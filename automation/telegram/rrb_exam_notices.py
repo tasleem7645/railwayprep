@@ -46,7 +46,16 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 RRB_BASE = 'https://rrb.indianrailways.gov.in'
-RRB_PROXY_URL = os.getenv('RRB_PROXY_URL', '').strip() or f"{SITE_URL.rstrip('/')}/api/rrb-proxy"
+SUPABASE_EDGE_ANON_KEY = os.getenv('SUPABASE_ANON_KEY', '').strip() or 'sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU'
+_ENV_PROXY = os.getenv('RRB_PROXY_URL', '').strip()
+RRB_PROXY_CANDIDATES = list(dict.fromkeys(
+    p for p in (
+        _ENV_PROXY,
+        'https://xzzupkexiztaustarwff.supabase.co/functions/v1/rrb-proxy',
+        f"{SITE_URL.rstrip('/')}/api/rrb-proxy",
+    ) if p
+))
+RRB_PROXY_URL = RRB_PROXY_CANDIDATES[0]
 
 RRB_BOARDS = [
     ('ahmedabad', 'RRB Ahmedabad'),
@@ -306,17 +315,28 @@ def fetch_board_recent_rows(slug, board_name, max_age_hours, now_utc, use_curl=F
     return found
 
 
-def fetch_board_via_proxy(slug, board_name, max_age_hours, now_utc):
-    """Fetch recent notices for one official RRB board via Cloudflare Pages /api/rrb-proxy."""
+def _proxy_headers(proxy_url):
+    headers = {**UA_HEADERS}
+    if '.supabase.co/functions/' in (proxy_url or ''):
+        headers['x-region'] = 'ap-south-1'
+        if SUPABASE_EDGE_ANON_KEY:
+            headers['apikey'] = SUPABASE_EDGE_ANON_KEY
+            if SUPABASE_EDGE_ANON_KEY.startswith('eyJ'):
+                headers['Authorization'] = f'Bearer {SUPABASE_EDGE_ANON_KEY}'
+    return headers
+
+
+def fetch_board_via_proxy(slug, board_name, max_age_hours, now_utc, proxy_url=RRB_PROXY_URL):
+    """Fetch recent notices for one official RRB board via regional/edge proxy."""
     portal_url = f'{RRB_BASE}/{slug}'
     found = []
-    if not RRB_PROXY_URL:
+    if not proxy_url:
         return found
     try:
         r = requests.get(
-            RRB_PROXY_URL,
+            proxy_url,
             params={'mode': 'board', 'slug': slug, 'hours': str(int(max_age_hours))},
-            headers=UA_HEADERS,
+            headers=_proxy_headers(proxy_url),
             timeout=(8, 22),
         )
         if r.status_code != 200:
@@ -337,6 +357,7 @@ def fetch_all_official_rrb(max_age_hours=48):
     # Quick single-board connectivity probe (avoids multi-minute hang if runner IP is blocked)
     use_curl = False
     use_proxy = False
+    active_proxy_url = ''
     probe_ok = False
     try:
         r_chk = requests.get(f'{RRB_BASE}/chandigarh', headers=UA_HEADERS, timeout=(6, 10), verify=False)
@@ -349,29 +370,39 @@ def fetch_all_official_rrb(max_age_hours=48):
             if raw_chk and b'notificationsCollectData' in raw_chk:
                 probe_ok = True
                 use_curl = True
-    if not probe_ok and RRB_PROXY_URL:
-        for proxy_probe_slug in ('ahmedabad', 'bengaluru', 'chandigarh'):
-            try:
-                r_px = requests.get(
-                    RRB_PROXY_URL,
-                    params={'mode': 'board', 'slug': proxy_probe_slug, 'hours': str(int(max_age_hours))},
-                    headers=UA_HEADERS,
-                    timeout=(8, 16),
-                )
-                if r_px.status_code == 200 and 'application/json' in (r_px.headers.get('content-type') or '') and r_px.json().get('ok'):
-                    probe_ok = True
-                    use_proxy = True
-                    print(f'Direct RRB blocked — using Cloudflare proxy ({RRB_PROXY_URL}) via {proxy_probe_slug} for 21-RRB scan!')
-                    break
-                print(f'RRB proxy probe ({proxy_probe_slug}): http={r_px.status_code}')
-            except Exception as e_px:
-                print(f'RRB proxy probe warn ({proxy_probe_slug}): {type(e_px).__name__}')
+    if not probe_ok and RRB_PROXY_CANDIDATES:
+        for candidate_proxy in RRB_PROXY_CANDIDATES:
+            for proxy_probe_slug in ('ahmedabad', 'bengaluru', 'chandigarh'):
+                try:
+                    r_px = requests.get(
+                        candidate_proxy,
+                        params={'mode': 'board', 'slug': proxy_probe_slug, 'hours': str(int(max_age_hours))},
+                        headers=_proxy_headers(candidate_proxy),
+                        timeout=(8, 16),
+                    )
+                    if r_px.status_code == 200 and 'application/json' in (r_px.headers.get('content-type') or '') and r_px.json().get('ok'):
+                        probe_ok = True
+                        use_proxy = True
+                        active_proxy_url = candidate_proxy
+                        print(f'Direct RRB blocked — using proxy ({candidate_proxy}) via {proxy_probe_slug} for 21-RRB scan!')
+                        break
+                    print(f'RRB proxy probe ({candidate_proxy.split("/")[2]}:{proxy_probe_slug}): http={r_px.status_code}')
+                    if r_px.status_code in (401, 404):
+                        break
+                except Exception as e_px:
+                    print(f'RRB proxy probe warn ({proxy_probe_slug}): {type(e_px).__name__}')
+            if probe_ok:
+                break
 
     if not probe_ok:
         print('Official RRB portal unreachable from current runner IP — using fresh news/FreeJobAlert/PIB feeds.')
         return []
 
-    fetcher = fetch_board_via_proxy if use_proxy else lambda s, n, h, dt: fetch_board_recent_rows(s, n, h, dt, use_curl)
+    fetcher = (
+        (lambda s, n, h, dt: fetch_board_via_proxy(s, n, h, dt, active_proxy_url))
+        if use_proxy
+        else (lambda s, n, h, dt: fetch_board_recent_rows(s, n, h, dt, use_curl))
+    )
     pool = ThreadPoolExecutor(max_workers=4)
     try:
         futs = [pool.submit(fetcher, slug, name, max_age_hours, now_utc) for slug, name in RRB_BOARDS]
@@ -422,6 +453,7 @@ def fetch_all_official_rrb(max_age_hours=48):
             'kind': 'official_rrb',
             'slug': g['slug'],
             'use_proxy': use_proxy,
+            'proxy_url': active_proxy_url,
             'cen': g['cen'],
             'category': g['category'],
             'headline': f"CEN {g['cen']}: {clean_title}",
@@ -481,10 +513,10 @@ def fetch_freejobalert_railway(max_age_hours=36):
             return _parse_freejobalert_html(r.text, max_age_hours, now_utc)
     except Exception as e:
         print('FreeJobAlert direct warn:', type(e).__name__)
-    if RRB_PROXY_URL:
+    for p_url in RRB_PROXY_CANDIDATES:
         try:
-            rp = requests.get(RRB_PROXY_URL, params={'mode': 'freejobalert'}, headers=UA_HEADERS, timeout=14)
-            if rp.status_code == 200:
+            rp = requests.get(p_url, params={'mode': 'freejobalert'}, headers=_proxy_headers(p_url), timeout=14)
+            if rp.status_code == 200 and 'application/json' in (rp.headers.get('content-type') or ''):
                 payload = rp.json()
                 if payload.get('ok'):
                     return _parse_freejobalert_html(payload.get('html', ''), max_age_hours, now_utc)
@@ -605,8 +637,8 @@ def render_pdf_preview_png(pdf_path, out_png_path, badge_title):
         return False
 
 
-def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh', use_proxy=False, board_slug=''):
-    """Download valid official PDF files (max 15 MB each) via warm session, curl, or Cloudflare proxy."""
+def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh', use_proxy=False, board_slug='', proxy_url=''):
+    """Download valid official PDF files (max 15 MB each) via warm session, curl, or regional proxy."""
     downloaded = []
     if not pdfs_map:
         return downloaded
@@ -627,6 +659,7 @@ def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh
         pdfs_map.items(),
         key=lambda kv: (0 if 'english' in kv[0].lower() else 1, kv[0]),
     )
+    proxy_list = list(dict.fromkeys([p for p in ([proxy_url] + RRB_PROXY_CANDIDATES) if p]))
     for lbl, url in ordered[:2]:
         try:
             content = b''
@@ -642,18 +675,20 @@ def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh
                     if not jar_path.exists():
                         _curl_fetch_bytes(portal_url, portal_url, jar_path, max_time=15)
                     content = _curl_fetch_bytes(url, portal_url, jar_path, max_time=25) or b''
-            if (use_proxy or content[:4] != b'%PDF') and RRB_PROXY_URL:
-                try:
-                    rp = requests.get(
-                        RRB_PROXY_URL,
-                        params={'mode': 'pdf', 'slug': slug, 'url': url},
-                        headers=UA_HEADERS,
-                        timeout=25,
-                    )
-                    if rp.status_code == 200 and rp.content[:4] == b'%PDF':
-                        content = rp.content
-                except Exception as ep:
-                    print('PDF proxy warn:', url[:55], type(ep).__name__)
+            if use_proxy or content[:4] != b'%PDF':
+                for p_url in proxy_list:
+                    try:
+                        rp = requests.get(
+                            p_url,
+                            params={'mode': 'pdf', 'slug': slug, 'url': url},
+                            headers=_proxy_headers(p_url),
+                            timeout=28,
+                        )
+                        if rp.status_code == 200 and rp.content[:4] == b'%PDF':
+                            content = rp.content
+                            break
+                    except Exception as ep:
+                        print('PDF proxy warn:', url[:55], type(ep).__name__)
             if content[:4] == b'%PDF' and len(content) <= 15 * 1024 * 1024:
                 safe_name = re.sub(r'[^A-Za-z0-9._-]+', '_', url.split('/')[-2] if '/examsDocuments' in url else lbl)[:80]
                 if not safe_name.lower().endswith('.pdf'):
@@ -790,6 +825,7 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                     portal_url=item.get('portal_url') or f'{RRB_BASE}/chandigarh',
                     use_proxy=item.get('use_proxy', False),
                     board_slug=item.get('slug', ''),
+                    proxy_url=item.get('proxy_url', ''),
                 )
                 if dl_pdfs:
                     preview_png = Path(td) / 'preview.png'

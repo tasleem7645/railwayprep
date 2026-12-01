@@ -31,6 +31,8 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID || '-1002047409648' }}
       TELEGRAM_NOTICE_CHANNEL_ID: ${{ secrets.TELEGRAM_NOTICE_CHANNEL_ID }}
+      RRB_PROXY_URL: ${{ secrets.RRB_PROXY_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       SITE_URL: 'https://railwayprep.com'
 
     steps:
