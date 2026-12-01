@@ -94,7 +94,7 @@ export async function onRequestGet({ request }) {
     try {
       const homeResp = await fetch(portalUrl, {
         headers: { 'User-Agent': UA, 'Accept-Language': 'en-IN,en;q=0.9,hi;q=0.8', Referer: portalUrl },
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(7000),
       });
       const homeHtml = await homeResp.text();
       if (!homeResp.ok || !homeHtml.includes('notificationsCollectData')) {
@@ -115,9 +115,9 @@ export async function onRequestGet({ request }) {
         }
       }
 
-      const tabs = [];
-      for (const relHref of Array.from(seenHrefs).slice(0, 6)) {
-        try {
+      const targetHrefs = Array.from(seenHrefs).slice(0, 5);
+      const settled = await Promise.allSettled(
+        targetHrefs.map(async (relHref) => {
           const tabResp = await fetch(`${RRB_BASE}${relHref}`, {
             headers: {
               'User-Agent': UA,
@@ -125,16 +125,18 @@ export async function onRequestGet({ request }) {
               Referer: portalUrl,
               ...(cookieHeader ? { Cookie: cookieHeader } : {}),
             },
-            signal: AbortSignal.timeout(10000),
+            signal: AbortSignal.timeout(6500),
           });
           const tabHtml = await tabResp.text();
           if (tabResp.ok && tabHtml && !tabHtml.includes('Request Rejected')) {
-            tabs.push({ href: relHref, html: tabHtml });
+            return { href: relHref, html: tabHtml };
           }
-        } catch {
-          // Skip individual slow tab cleanly
-        }
-      }
+          return null;
+        })
+      );
+      const tabs = settled
+        .filter((s) => s.status === 'fulfilled' && s.value)
+        .map((s) => s.value);
 
       return jsonResp({ ok: true, slug, colo, portal_url: portalUrl, tabs });
     } catch (err) {

@@ -350,19 +350,21 @@ def fetch_all_official_rrb(max_age_hours=48):
                 probe_ok = True
                 use_curl = True
     if not probe_ok and RRB_PROXY_URL:
-        try:
-            r_px = requests.get(
-                RRB_PROXY_URL,
-                params={'mode': 'board', 'slug': 'chandigarh', 'hours': str(int(max_age_hours))},
-                headers=UA_HEADERS,
-                timeout=(8, 16),
-            )
-            if r_px.status_code == 200 and r_px.json().get('ok'):
-                probe_ok = True
-                use_proxy = True
-                print(f'Direct RRB blocked — using Cloudflare proxy ({RRB_PROXY_URL}) for 21-RRB scan!')
-        except Exception as e_px:
-            print(f'RRB proxy probe warn: {type(e_px).__name__}')
+        for proxy_probe_slug in ('ahmedabad', 'bengaluru', 'chandigarh'):
+            try:
+                r_px = requests.get(
+                    RRB_PROXY_URL,
+                    params={'mode': 'board', 'slug': proxy_probe_slug, 'hours': str(int(max_age_hours))},
+                    headers=UA_HEADERS,
+                    timeout=(8, 16),
+                )
+                if r_px.status_code == 200 and 'application/json' in (r_px.headers.get('content-type') or '') and r_px.json().get('ok'):
+                    probe_ok = True
+                    use_proxy = True
+                    print(f'Direct RRB blocked — using Cloudflare proxy ({RRB_PROXY_URL}) via {proxy_probe_slug} for 21-RRB scan!')
+                    break
+            except Exception as e_px:
+                print(f'RRB proxy probe warn ({proxy_probe_slug}): {type(e_px).__name__}')
 
     if not probe_ok:
         print('Official RRB portal unreachable from current runner IP — using fresh news/FreeJobAlert/PIB feeds.')
