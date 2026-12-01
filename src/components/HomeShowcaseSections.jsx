@@ -135,7 +135,7 @@ export default function HomeShowcaseSections({
       isTabNav: true,
       tag: 'NEW • 5-LEVEL DRILL',
       title: 'Topic-Wise PYQ Bank & Instant CBT',
-      totalTests: '8,665+ Qs',
+      totalTests: '14,383+ Qs',
       accent: 'from-purple-500/20 via-slate-900 to-slate-950 border-purple-500/40',
       pillClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
       bullets: ['Exam → Year → Subject → Chapter → Topic', 'Instant Custom 10/15/25 Q Mini CBT', 'Bookmark & Accuracy Tracking'],

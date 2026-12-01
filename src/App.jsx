@@ -8,6 +8,16 @@ import AdBanner from './components/AdBanner';
 import HomeShowcaseSections from './components/HomeShowcaseSections';
 import MobileBottomNav from './components/MobileBottomNav';
 import LiveMegaBanner from './components/LiveMegaBanner';
+import StudentRetentionHub from './components/StudentRetentionHub';
+import HomeFaqSection from './components/HomeFaqSection';
+import CookieConsentBanner from './components/CookieConsentBanner';
+import {
+  ensureAdSenseScriptLoaded,
+  ensureGtagLoaded,
+  ensureSearchConsoleMeta,
+  trackEvent,
+  trackPageView,
+} from './utils/googleServices';
 import { supabase } from './lib/supabaseClient';
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
 import { RAILWAY_TESTS } from './data/mockTestData';
@@ -125,10 +135,23 @@ export default function App() {
       if (window.location.pathname !== targetPath || window.location.hash || (customSearch !== undefined && window.location.search !== nextSearch)) {
         window.history.pushState({ tab: cleanTab }, '', `${targetPath}${nextSearch}`);
       }
+      trackPageView(`${targetPath}${nextSearch}`, document.title, MONETIZATION_CONFIG.analytics?.gaMeasurementId);
     }
   };
 
-  const [selectedGoal, setSelectedGoal] = useState('RRB ALP (Loco Pilot 2025–26)');
+  const [selectedGoal, _setSelectedGoal] = useState(() => {
+    try {
+      return localStorage.getItem('railwayprep_target_goal_v1') || 'RRB ALP (Loco Pilot 2025–26)';
+    } catch {
+      return 'RRB ALP (Loco Pilot 2025–26)';
+    }
+  });
+  const setSelectedGoal = (goal) => {
+    _setSelectedGoal(goal);
+    try {
+      localStorage.setItem('railwayprep_target_goal_v1', goal);
+    } catch {}
+  };
   const [activeExamId, setActiveExamId] = useState(null);
   const [notesInitialHubMode, setNotesInitialHubMode] = useState('maths');
 
@@ -252,7 +275,22 @@ export default function App() {
     setActiveTab(tab);
   };
 
-  const [selectedLang, setSelectedLang] = useState('hi');
+  const [selectedLang, _setSelectedLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem('railwayprep_lang_pref_v1');
+      return saved === 'en' ? 'en' : 'hi';
+    } catch {
+      return 'hi';
+    }
+  });
+  const setSelectedLang = (lang) => {
+    const cleanLang = lang === 'en' ? 'en' : 'hi';
+    _setSelectedLang(cleanLang);
+    try {
+      localStorage.setItem('railwayprep_lang_pref_v1', cleanLang);
+    } catch {}
+  };
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
@@ -302,7 +340,29 @@ export default function App() {
           setCampaignStatus(data);
         }
       });
+
+      // Plug-and-play Google Search Console, GA4 & AdSense init (no-op unless configured via env)
+      ensureSearchConsoleMeta(MONETIZATION_CONFIG.analytics?.gscVerification);
+      const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
+      if (ensureGtagLoaded(gaId)) {
+        trackPageView(window.location.pathname + window.location.search, document.title, gaId);
+      }
+      if (MONETIZATION_CONFIG.adsense?.enabled) {
+        ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
+      }
     } catch (e) {}
+
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e);
+    };
+    const onAppInstalled = () => setDeferredInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onAppInstalled);
+    };
   }, []);
 
   const fetchUserProfile = async (userId) => {
@@ -585,10 +645,11 @@ export default function App() {
     if (loadingTestId) return;
     const access = getTestAccess(test);
     if (access === 'login_required') {
-      openAuthPrompt('🎁 Launch Offer: Sabhi 86+ Official Shifts & Solutions FREE unlock karne ke liye 10 sec mein Student Account Login karein!');
+      openAuthPrompt('🎁 Free Account Offer: 10 sec mein Student Login karke sabhi Shifts 2 & 3 FREE unlock karein!');
       return;
     }
     if (access === 'pass_pro_required') {
+      trackEvent('open_pass_pro_gate', { test_id: test.id });
       setIsPassProOpen(true);
       return;
     }
@@ -601,6 +662,7 @@ export default function App() {
       setSavedSession(null);
       setSelectedLang(lang);
       setActiveTest(hydrated);
+      trackEvent('start_mock_test', { test_id: test.id, exam: test.exam || 'RRB' });
     } catch (err) {
       console.error('Failed to load test questions:', err);
       alert('Test load karne mein problem aayi. Please internet check karke dobara try karein.');
@@ -649,6 +711,7 @@ export default function App() {
 
     // Record daily consecutive study streak locally for both guests and logged-in students
     setStudyStreak(recordStudyActivity({ questionsCount: test.questions.length, accuracy }));
+    trackEvent('submit_mock_test', { test_id: test.id, raw_score: rawScore, accuracy });
 
     // Record per-topic accuracy for Smart Weak-Topic Radar & Cloud Sync
     recordMockTopicStats(test.questions, answers);
@@ -887,6 +950,16 @@ export default function App() {
     }
   };
 
+  const handleInstallPwa = async () => {
+    if (!deferredInstallPrompt) return;
+    try {
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      trackEvent('pwa_install_prompt', { outcome });
+      setDeferredInstallPrompt(null);
+    } catch {}
+  };
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen bg-[#070B18] text-slate-100 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] overflow-x-clip">
@@ -908,6 +981,8 @@ export default function App() {
         studyStreak={studyStreak}
         onOpenAuth={() => openAuthPrompt('')}
         onOpenDashboard={() => setIsDashboardOpen(true)}
+        canInstallApp={Boolean(deferredInstallPrompt)}
+        onInstallApp={handleInstallPwa}
       />
 
       {/* Main Content Areas */}
@@ -943,6 +1018,19 @@ export default function App() {
 
             {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}
             <LiveNoticeTicker />
+
+            {/* Daily Study Habit, Mistakes Due & Last Score Retention Bar */}
+            <StudentRetentionHub
+              selectedGoal={selectedGoal}
+              studyStreak={studyStreak}
+              attemptSummaries={attemptSummaries}
+              railwayTests={RAILWAY_TESTS}
+              onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
+              onOpenMistakes={() => setIsMistakeModalOpen(true)}
+              onOpenPyqBank={() => setActiveTab('pyq-explorer')}
+              onOpenTestCatalog={() => setActiveTab('mock-tests')}
+              onViewAttemptResult={handleViewAttemptResult}
+            />
 
             {/* Ongoing / Incomplete Test Resume Banner (Testbook Style UX) */}
             {savedSession && (
@@ -1044,6 +1132,14 @@ export default function App() {
 
             {/* Daily Quiz Streak Section */}
             <DailyQuizCard onStartMock={() => setActiveTab('daily-quiz')} studyStreak={studyStreak} />
+
+            {/* Aspirant FAQ & Exam Preparation Guide */}
+            <HomeFaqSection
+              onOpenRoute={(routeKey) => {
+                setActiveTab(routeKey);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
           </>
         )}
 
@@ -1203,6 +1299,13 @@ export default function App() {
         onSelectTab={(tab) => {
           if (tab === 'super-coaching') setNotesInitialHubMode('maths');
           setActiveTab(tab);
+        }}
+      />
+
+      <CookieConsentBanner
+        onOpenPrivacy={() => {
+          setActiveTab('privacy-policy');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       />
 

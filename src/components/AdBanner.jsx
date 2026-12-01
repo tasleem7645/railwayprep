@@ -1,38 +1,53 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
-import { Crown, Sparkles, Send, Download, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Crown, Sparkles, Send, Download } from 'lucide-react';
+import { ensureAdSenseScriptLoaded, isValidAdSensePublisherId } from '../utils/googleServices';
 
-export default function AdBanner({ 
-  slot = 'header', 
-  onOpenPassPro, 
+export default function AdBanner({
+  slot = 'header',
+  onOpenPassPro,
   onOpenPdfModal,
   hideAds = false,
-  className = '' 
+  className = '',
 }) {
   const { adsense, payments, community } = MONETIZATION_CONFIG;
+  const insRef = useRef(null);
+  const pushedRef = useRef(false);
+
+  const hasValidPub = Boolean(adsense.enabled && !hideAds && isValidAdSensePublisherId(adsense.publisherId));
+  const resolvedSlotId = String(adsense.slots?.[slot] || adsense.slots?.headerBanner || '').trim();
+  const shouldRenderAdUnit = Boolean(hasValidPub && resolvedSlotId && !resolvedSlotId.includes('XXXX'));
+
+  useEffect(() => {
+    if (!hasValidPub) return;
+    ensureAdSenseScriptLoaded(adsense.publisherId);
+    if (!shouldRenderAdUnit || pushedRef.current || !insRef.current) return;
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      pushedRef.current = true;
+    } catch {}
+  }, [hasValidPub, shouldRenderAdUnit, adsense.publisherId]);
 
   if (!adsense.enabled || hideAds) return null;
 
-  const isRealAdSenseActive = adsense.publisherId && adsense.publisherId.startsWith('ca-pub-') && !adsense.publisherId.includes('XXXX');
-
-  // If real AdSense publisher ID is provided, render Google AdSense Tag
-  if (isRealAdSenseActive) {
+  if (shouldRenderAdUnit) {
     return (
-      <div className={`w-full overflow-hidden my-4 text-center ${className}`}>
-        <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Sponsored Advertisement</div>
+      <aside aria-label="Advertisement" className={`w-full overflow-hidden my-4 text-center min-h-[100px] ${className}`}>
+        <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Advertisement</div>
         <ins
+          ref={insRef}
           className="adsbygoogle"
-          style={{ display: 'block' }}
+          style={{ display: 'block', minHeight: '90px' }}
           data-ad-client={adsense.publisherId}
-          data-ad-slot={adsense.slots[slot] || adsense.slots.headerBanner}
+          data-ad-slot={resolvedSlotId}
           data-ad-format="auto"
           data-full-width-responsive="true"
         />
-      </div>
+      </aside>
     );
   }
 
-  // Fallback high-converting native sponsor/promo units (Custom Monetization)
+  // House Study Promo Unit (Displayed before AdSense slots go live or when Pass Pro promo is active)
   if (slot === 'result') {
     return (
       <div className={`p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-teal-950/40 border border-amber-500/30 my-4 shadow-xl ${className}`}>
@@ -44,20 +59,21 @@ export default function AdBanner({
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                  Recommended For You
+                  Featured Plan
                 </span>
-                <span className="text-xs text-slate-400 font-semibold">Special Aspirant Discount</span>
+                <span className="text-xs text-slate-400 font-semibold">Full Access Upgrade</span>
               </div>
               <h4 className="text-sm font-bold text-white mt-0.5">
-                Targeting 80+ in CBT-1? Get RailwayPrep <span className="text-amber-400">PASS PRO</span>
+                Targeting Higher CBT Score? Unlock RailwayPrep <span className="text-amber-400">PASS PRO</span>
               </h4>
               <p className="text-xs text-slate-400">
-                Unlock all 650+ CBT mock tests, pure subject sectionals &amp; all-India rank for just ₹{payments.passProPrice}/Yr.
+                Access all 651+ official shift mocks, subject sectionals &amp; all-India rank for ₹{payments.passProPrice}/Year.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
             <button
+              type="button"
               onClick={onOpenPassPro}
               className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 flex items-center justify-center gap-1.5 cursor-pointer transition-all"
             >
@@ -70,7 +86,6 @@ export default function AdBanner({
     );
   }
 
-  // Header / In-feed Banner
   return (
     <div className={`w-full p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-teal-950/40 to-slate-900 border border-teal-500/20 my-4 shadow-lg ${className}`}>
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -83,10 +98,10 @@ export default function AdBanner({
               <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">
                 Study Resource • Pro Vault
               </span>
-              <span className="text-xs text-teal-400 font-bold">RRB ALP 2025 & 2026 Bilingual Solved PDFs</span>
+              <span className="text-xs text-teal-400 font-bold">RRB ALP, NTPC &amp; Group D Solved PDFs</span>
             </div>
             <p className="text-xs text-slate-300 mt-0.5">
-              Download complete printable question bank PDFs with step-by-step solutions for rapid offline revision.
+              Download printable bilingual A4 shift papers with detailed explanations for offline revision.
             </p>
           </div>
         </div>
@@ -94,6 +109,7 @@ export default function AdBanner({
         <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
           {onOpenPdfModal && (
             <button
+              type="button"
               onClick={onOpenPdfModal}
               className="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-teal-950/50 cursor-pointer transition-all"
             >

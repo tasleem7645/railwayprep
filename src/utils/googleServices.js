@@ -1,0 +1,89 @@
+// Google AdSense, Google Analytics 4 (gtag.js) & Search Console plug-and-play loaders
+
+export function isValidAdSensePublisherId(pubId = '') {
+  const clean = String(pubId || '').trim();
+  return /^ca-pub-\d{10,20}$/.test(clean) && !clean.includes('XXXX');
+}
+
+export function isValidGaMeasurementId(gaId = '') {
+  const clean = String(gaId || '').trim();
+  return /^G-[A-Z0-9]{6,16}$/i.test(clean) && !clean.includes('XXXX');
+}
+
+export function ensureSearchConsoleMeta(token = '') {
+  if (typeof document === 'undefined') return;
+  const clean = String(token || '').trim();
+  if (!clean || clean.includes('XXXX')) return;
+  let meta = document.head.querySelector('meta[name="google-site-verification"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'google-site-verification');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', clean);
+}
+
+export function ensureAdSenseScriptLoaded(pubId = '') {
+  if (typeof document === 'undefined' || !isValidAdSensePublisherId(pubId)) return false;
+
+  let accountMeta = document.head.querySelector('meta[name="google-adsense-account"]');
+  if (!accountMeta) {
+    accountMeta = document.createElement('meta');
+    accountMeta.setAttribute('name', 'google-adsense-account');
+    document.head.appendChild(accountMeta);
+  }
+  accountMeta.setAttribute('content', pubId);
+
+  const existing = document.head.querySelector('script[data-rp-adsense="1"]');
+  if (existing) return true;
+
+  const s = document.createElement('script');
+  s.async = true;
+  s.crossOrigin = 'anonymous';
+  s.dataset.rpAdsense = '1';
+  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(pubId)}`;
+  document.head.appendChild(s);
+  return true;
+}
+
+export function ensureGtagLoaded(gaId = '') {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  if (!isValidGaMeasurementId(gaId)) return false;
+
+  if (!window.dataLayer) window.dataLayer = [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+  }
+
+  if (!document.head.querySelector('script[data-rp-gtag="1"]')) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.dataset.rpGtag = '1';
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(s);
+
+    window.gtag('js', new Date());
+    window.gtag('config', gaId, { send_page_view: false, anonymize_ip: true });
+  }
+  return true;
+}
+
+export function trackPageView(pagePath, pageTitle, gaId = '') {
+  try {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    if (gaId && !isValidGaMeasurementId(gaId)) return;
+    window.gtag('event', 'page_view', {
+      page_path: pagePath || window.location.pathname,
+      page_title: pageTitle || document.title,
+    });
+  } catch {}
+}
+
+export function trackEvent(eventName, params = {}) {
+  try {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    window.gtag('event', eventName, params);
+  } catch {}
+}

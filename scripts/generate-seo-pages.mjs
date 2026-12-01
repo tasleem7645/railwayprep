@@ -63,7 +63,7 @@ function buildStructuredData(route, meta) {
       '@type': 'Product',
       name: 'RailwayPrep Pass Pro (1 Year Annual VIP)',
       description:
-        'Unlimited access to 225+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 26 NCERT interactive science labs, and solved PDF exports.',
+        'Unlimited access to 651+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 14,383+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
       brand: { '@type': 'Brand', name: meta.brandName },
       offers: {
         '@type': 'Offer',
@@ -72,6 +72,39 @@ function buildStructuredData(route, meta) {
         availability: 'https://schema.org/InStock',
         url: `${SITE_ORIGIN}/pricing`,
       },
+    });
+  }
+
+  if (route.routeKey === 'home') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Are Shift-1 CBT mock tests and NCERT science notes free on RailwayPrep PRO?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Shift-1 of every RRB exam series (ALP, NTPC UG, Group D, Technician Grade III) and all NCERT Class 9 and 10 bilingual text notes remain completely free without login.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How are Shifts 2 and 3 and all 651+ mock tests unlocked?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: `Signing into a free student account immediately unlocks Shifts 2 and 3 across exams. Full access to all 651+ mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (₹${meta.passProPrice}/year) or by inviting 4 verified friends for 90 days free.`,
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Are mock tests and 14,383+ PYQ solutions bilingual in Hindi and English?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Both the CBT exam simulator and the topic-wise PYQ Bank provide full Hindi and English toggle support with step-by-step explanations.',
+          },
+        },
+      ],
     });
   }
 
@@ -184,24 +217,29 @@ function buildStaticBodyHtml(route, policies, meta) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro Annual VIP — ₹${meta.passProPrice} INR / ${meta.passProValidityDays} Days (Regular ₹${meta.passProRegularPrice})</h2>
-        <p>Instant digital access to 225+ bilingual CBT mock tests, 15 ITI trade tests, 8,665+ topic PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
+        <p>Instant digital access to 651+ bilingual CBT mock tests, 15 ITI trade tests, 14,383+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a> and <a href="/refund-policy">Refund Policy</a>.</p>
       </section>`;
   } else {
     mainInner = `
-      <section>
+      <article>
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
-        <p>Built for RRB ALP (CBT-1, CBT-2 Part A &amp; 15 ITI Trades, Stage-3 CBAT), RRB NTPC, RRB Group D Level-1, RRB Technician Grade I &amp; III, RRB JE &amp; RPF aspirants.</p>
-        <ul>
-          <li><a href="/mock-tests">225+ Bilingual Railway CBT Mock Tests</a></li>
-          <li><a href="/pyq-explorer">8,665+ Topic-Wise Railway PYQ Bank</a></li>
-          <li><a href="/super-coaching">NCERT Class 9 &amp; 10 Science Visual Pro Notes</a></li>
-          <li><a href="/pricing">Pass Pro Plans (₹${meta.passProPrice}/Year INR)</a></li>
-        </ul>
-      </section>`;
+        <section style="margin-top:20px;">
+          <h2>Complete Bilingual Railway CBT Preparation Ecosystem</h2>
+          <p>${escapeHtml(meta.brandName)} provides authentic TCS iON pattern mock simulation (+1 mark correct, -1/3 negative marking) across RRB ALP (CBT-1, CBT-2 Part A &amp; 15 ITI Trades, Stage-3 CBAT), RRB NTPC (Graduate &amp; Undergraduate), RRB Group D Level-1, RRB Technician Grade I &amp; III, RRB JE &amp; RPF examinations.</p>
+          <ul>
+            <li><a href="/mock-tests">651+ Bilingual Railway CBT Mock Tests</a> — Official shift full papers, pure subject sectionals &amp; 15 ITI technical trade mocks.</li>
+            <li><a href="/pyq-explorer">14,383+ Topic-Wise Railway PYQ Bank</a> — Filter by Exam, Cycle, Subject, Chapter &amp; Topic with instant mini CBT drills and Mistake Notebook spaced repetition.</li>
+            <li><a href="/super-coaching">Maths Mastery &amp; NCERT Class 9–10 Visual Science Pro Labs</a> — Animated SVG concepts, 2–4 solving methods per PYQ, and formula sheets.</li>
+            <li><a href="/syllabus">Updated RRB Syllabus &amp; 21-RRB Official Notices</a> — Complete stage-wise exam patterns, medical standards (A1/A2/B1), and live zone radar.</li>
+            <li><a href="/tools">RRB Score Calculator, Cutoff Gauge &amp; CBAT Psychometric Trainer</a> — Real-time normalized cutoff analysis and Stage-3 psycho batteries.</li>
+            <li><a href="/pricing">Pass Pro Plans (₹${meta.passProPrice}/Year INR)</a> — Shift 1 free without login; Shifts 2–3 free after signup.</li>
+          </ul>
+        </section>
+      </article>`;
   }
 
   return `${header}
@@ -211,7 +249,37 @@ function buildStaticBodyHtml(route, policies, meta) {
   ${footer}`;
 }
 
-function replaceOrInsertHeadMeta(html, route, structuredDataHtml) {
+function buildGoogleVerificationTags() {
+  const tags = [];
+  const pubId = String(process.env.VITE_ADSENSE_PUB_ID || '').trim();
+  const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || '').trim();
+  const gscToken = String(process.env.VITE_GSC_VERIFICATION || '').trim();
+
+  if (/^ca-pub-\d{10,20}$/.test(pubId) && !pubId.includes('XXXX')) {
+    tags.push(`<meta name="google-adsense-account" content="${escapeHtml(pubId)}" />`);
+    tags.push(
+      `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+        pubId
+      )}" crossorigin="anonymous"></script>`
+    );
+  }
+  if (gscToken && !gscToken.includes('XXXX')) {
+    tags.push(`<meta name="google-site-verification" content="${escapeHtml(gscToken)}" />`);
+  }
+  if (/^G-[A-Z0-9]{6,16}$/i.test(gaId) && !gaId.includes('XXXX')) {
+    tags.push(
+      `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>`
+    );
+    tags.push(
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${escapeHtml(
+        gaId
+      )}',{anonymize_ip:true});</script>`
+    );
+  }
+  return tags.join('\n    ');
+}
+
+function replaceOrInsertHeadMeta(html, route, structuredDataHtml, googleHeadTagsHtml = '') {
   const canonicalUrl = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
   let out = html;
 
@@ -253,7 +321,8 @@ function replaceOrInsertHeadMeta(html, route, structuredDataHtml) {
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
   );
 
-  out = out.replace(/<\/head>/i, `    ${structuredDataHtml}\n  </head>`);
+  const headInject = [structuredDataHtml, googleHeadTagsHtml].filter(Boolean).join('\n    ');
+  out = out.replace(/<\/head>/i, `    ${headInject}\n  </head>`);
   return out;
 }
 
@@ -285,12 +354,23 @@ function main() {
   const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
   const policies = getLegalPolicySections();
   const meta = getPublicBusinessMeta();
+  const googleHeadTagsHtml = buildGoogleVerificationTags();
+
+  const pubId = String(process.env.VITE_ADSENSE_PUB_ID || '').trim();
+  if (/^ca-pub-\d{10,20}$/.test(pubId) && !pubId.includes('XXXX')) {
+    const sellerId = pubId.replace(/^ca-/, '');
+    fs.writeFileSync(
+      path.join(DIST_DIR, 'ads.txt'),
+      `google.com, ${sellerId}, DIRECT, f08c47fec0942fa0\n`,
+      'utf8'
+    );
+  }
 
   let generatedCount = 0;
   for (const route of SEO_ROUTES) {
     const schemaHtml = buildStructuredData(route, meta);
     const bodyFallback = buildStaticBodyHtml(route, policies, meta);
-    let pageHtml = replaceOrInsertHeadMeta(baseHtml, route, schemaHtml);
+    let pageHtml = replaceOrInsertHeadMeta(baseHtml, route, schemaHtml, googleHeadTagsHtml);
     pageHtml = pageHtml.replace(
       /<div id="root"><\/div>/i,
       `<div id="root">${bodyFallback}</div>`

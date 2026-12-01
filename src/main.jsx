@@ -11,6 +11,13 @@ window.addEventListener('vite:preloadError', (event) => {
   }
 });
 
+// Register lightweight Network-First PWA Service Worker in production
+if (import.meta.env?.PROD && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />

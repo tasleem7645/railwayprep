@@ -150,7 +150,7 @@ export default function Footer({
                   className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
                 >
                   <CheckSquare className="w-3.5 h-3.5 text-purple-400" />
-                  <span>8,665+ Topic-Wise PYQ Bank</span>
+                  <span>14,383+ Topic-Wise PYQ Bank</span>
                 </a>
               </li>
               <li>
@@ -228,7 +228,7 @@ export default function Footer({
         {/* Crawlable Trust, Pricing & Compliance Footer Links */}
         <div className="pt-6 border-t border-slate-900 flex flex-col lg:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
-            © 2026-2027 RailwayPrep PRO. All Rights Reserved. Independent Educational Portal for Indian Railway Aspirants.
+            © {new Date().getFullYear()} RailwayPrep PRO. All Rights Reserved. Independent Educational Portal for Indian Railway Aspirants.
           </div>
           <nav aria-label="Footer legal and support links" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
             <a

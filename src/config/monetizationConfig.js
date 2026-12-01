@@ -14,6 +14,31 @@ const envAdSensePubId =
     ? import.meta.env.VITE_ADSENSE_PUB_ID
     : '';
 
+const envAdSenseSlotHeader =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADSENSE_SLOT_HEADER
+    ? import.meta.env.VITE_ADSENSE_SLOT_HEADER
+    : '';
+
+const envAdSenseSlotResult =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADSENSE_SLOT_RESULT
+    ? import.meta.env.VITE_ADSENSE_SLOT_RESULT
+    : '';
+
+const envAdSenseSlotInFeed =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADSENSE_SLOT_INFEED
+    ? import.meta.env.VITE_ADSENSE_SLOT_INFEED
+    : '';
+
+const envGaMeasurementId =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA_MEASUREMENT_ID
+    ? import.meta.env.VITE_GA_MEASUREMENT_ID
+    : '';
+
+const envGscVerification =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_GSC_VERIFICATION
+    ? import.meta.env.VITE_GSC_VERIFICATION
+    : '';
+
 export const MONETIZATION_CONFIG = {
   // 0. BRAND & COMPLIANCE PROFILE (Privacy-safe defaults until ready for KYC filing)
   business: {
@@ -58,14 +83,22 @@ export const MONETIZATION_CONFIG = {
     enabled: true,
     publisherId: envAdSensePubId, // Set via VITE_ADSENSE_PUB_ID once AdSense approves railwayprep.com
     slots: {
-      headerBanner: '',
-      resultPageBanner: '',
-      inFeedNative: '',
+      header: envAdSenseSlotHeader,
+      headerBanner: envAdSenseSlotHeader,
+      result: envAdSenseSlotResult,
+      resultPageBanner: envAdSenseSlotResult,
+      inFeedNative: envAdSenseSlotInFeed,
     },
     fallbackPromo: {
       showFallback: true,
       sponsorContactEmail: 'support@railwayprep.com',
     },
+  },
+
+  // 2B. GOOGLE ANALYTICS 4 & SEARCH CONSOLE VERIFICATION
+  analytics: {
+    gaMeasurementId: envGaMeasurementId, // Set via VITE_GA_MEASUREMENT_ID (G-XXXXXXXXXX)
+    gscVerification: envGscVerification, // Set via VITE_GSC_VERIFICATION
   },
 
   // 3. AFFILIATE MARKETING (Amazon Associates — Disclosed in AffiliateBooksSection)

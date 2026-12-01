@@ -69,7 +69,7 @@ export default function AffiliateBooksSection() {
                     {book.badge}
                   </span>
                   <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
-                    {book.discount}
+                    Bilingual PYQ
                   </span>
                 </div>
 
@@ -90,20 +90,12 @@ export default function AffiliateBooksSection() {
                   {book.title}
                 </h3>
 
-                {/* Rating & Reviews */}
-                <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-3">
-                  <div className="flex items-center gap-0.5 text-amber-400">
-                    <Star className="w-3.5 h-3.5 fill-amber-400" />
-                    <span className="font-bold text-white text-xs">{book.rating}</span>
-                  </div>
-                  <span className="text-slate-500">•</span>
-                  <span>({book.reviewsCount.toLocaleString()} ratings)</span>
-                </div>
-
-                {/* Price Display */}
-                <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-lg font-black text-white">₹{book.offerPrice}</span>
-                  <span className="text-xs text-slate-500 line-through">₹{book.regularPrice}</span>
+                {/* Edition & Syllabus Note (Amazon Associates Compliant — Live Pricing on Amazon) */}
+                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-4 pt-1 border-t border-slate-800/80">
+                  <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+                    <CheckCircle2 className="w-3.5 h-3.5" /> Syllabus Matched
+                  </span>
+                  <span className="text-amber-300 font-bold">Check Price on Amazon</span>
                 </div>
               </div>
 
@@ -111,11 +103,11 @@ export default function AffiliateBooksSection() {
               <a
                 href={book.buyUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow sponsored"
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-amber-500/20 active:scale-98 transition-all"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />
-                <span>Buy on Amazon</span>
+                <span>View on Amazon.in</span>
                 <ExternalLink className="w-3 h-3 text-slate-950/70" />
               </a>
             </div>

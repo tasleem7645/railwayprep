@@ -1,0 +1,60 @@
+{
+  "id": "/",
+  "name": "RailwayPrep PRO — Railway CBT Mock Simulator & Notes",
+  "short_name": "RailwayPrep",
+  "description": "651+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 14,383+ solved PYQs & NCERT Class 9-10 visual science labs.",
+  "start_url": "/?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#070B18",
+  "background_color": "#070B18",
+  "lang": "en-IN",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "CBT Mock Tests",
+      "short_name": "Mocks",
+      "description": "Open 651+ Official Railway CBT Shift Papers",
+      "url": "/mock-tests"
+    },
+    {
+      "name": "Topic-Wise PYQ Bank",
+      "short_name": "PYQ Bank",
+      "description": "Search 14,383+ Solved Railway PYQs",
+      "url": "/pyq-explorer"
+    },
+    {
+      "name": "Maths & NCERT Science Labs",
+      "short_name": "Notes",
+      "description": "Visual Maths Mastery & NCERT Class 9-10 Labs",
+      "url": "/super-coaching"
+    },
+    {
+      "name": "Daily Quiz Streak",
+      "short_name": "Daily Quiz",
+      "description": "Practice rapid daily Railway CBT questions",
+      "url": "/daily-quiz"
+    }
+  ]
+}

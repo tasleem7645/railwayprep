@@ -78,9 +78,9 @@ export default function PassProModal({
     setTimeout(() => setCopiedRef(false), 2500);
   };
 
-  const shareText = `🚂 Bhai Railway ALP / Group D / NTPC ke 225+ Bilingual CBT Mock Tests & NCERT Science Notes FREE practice karne ke liye mere link se join karo 👇\n${refLink}`;
+  const shareText = `🚂 Bhai Railway ALP / Group D / NTPC ke 651+ Bilingual CBT Mock Tests & NCERT Science Notes FREE practice karne ke liye mere link se join karo 👇\n${refLink}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent('🚂 Railway ALP / Group D / NTPC 225+ CBT Mock Tests Free Practice 👇')}`;
+  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent('🚂 Railway ALP / Group D / NTPC 651+ CBT Mock Tests Free Practice 👇')}`;
 
   const handleRazorpayCheckout = async () => {
     setErrorMsg('');
@@ -246,7 +246,7 @@ export default function PassProModal({
             </div>
             <h2 className="text-2xl font-black text-white">👑 Ad-Free VIP Pass Pro Active!</h2>
             <p className="text-xs text-slate-300 max-w-sm mx-auto">
-              Aapke account ({user?.email}) par sabhi 225+ CBT mock tests, NCERT Science Labs &amp; PDFs unlocked hain — aur 100% Ad-Free VIP mode chalu hai!
+              Aapke account ({user?.email}) par sabhi 651+ CBT mock tests, NCERT Science Labs &amp; PDFs unlocked hain — aur 100% Ad-Free VIP mode chalu hai!
             </p>
             <button
               onClick={onClose}
@@ -449,7 +449,7 @@ export default function PassProModal({
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
                     <ShieldOff className="w-3.5 h-3.5" />
-                    <span>Zero Ads VIP + All 225+ Mocks + NCERT Labs + PDFs</span>
+                    <span>Zero Ads VIP + All 651+ Mocks + NCERT Labs + PDFs</span>
                   </div>
                 </div>
 

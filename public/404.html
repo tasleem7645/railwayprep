@@ -4,9 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>RailwayPrep PRO | Page Redirect</title>
+    <title>Page Not Found | RailwayPrep PRO</title>
     <script>
-      // Never poison /assets/*.js with HTML; normalize trailing slashes / unknown paths cleanly
       if (!window.location.pathname.startsWith('/assets/')) {
         var cleanPath = window.location.pathname.replace(/\.html$/i, '').replace(/^\/+|\/+$/g, '').toLowerCase();
         var validRoutes = [
@@ -14,18 +13,25 @@
           'daily-quiz', 'books', 'tools', 'pricing', 'about-us', 'contact-us',
           'privacy-policy', 'terms-and-conditions', 'refund-policy', 'shipping-policy', 'disclaimer'
         ];
-        if (validRoutes.indexOf(cleanPath) !== -1 && window.location.pathname !== '/' + cleanPath) {
-          window.location.replace('/' + (cleanPath === 'home' ? '' : cleanPath) + (window.location.search || ''));
-        } else if (validRoutes.indexOf(cleanPath) !== -1) {
-          window.location.replace('/#' + cleanPath + (window.location.search || ''));
-        } else {
+        if (validRoutes.indexOf(cleanPath) !== -1 && cleanPath !== 'home') {
+          window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
+        } else if (cleanPath === 'home') {
           window.location.replace('/' + (window.location.search || ''));
         }
       }
     </script>
   </head>
-  <body style="background:#070B18;color:#e2e8f0;font-family:sans-serif;text-align:center;padding:48px;">
-    <h2>404 — Page Not Found</h2>
-    <p><a href="/" style="color:#2dd4bf;">Return to RailwayPrep PRO</a></p>
+  <body style="background:#070B18;color:#e2e8f0;font-family:sans-serif;text-align:center;padding:48px 20px;">
+    <h1 style="font-size:24px;margin-bottom:8px;">404 — Page Not Found</h1>
+    <p style="color:#94a3b8;font-size:14px;margin-bottom:24px;">
+      Yeh page move ho gaya hai ya मौजूद नहीं है। Neeche diye links se RailwayPrep PRO par wapas jaayein:
+    </p>
+    <nav style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:14px;">
+      <a href="/" style="color:#2dd4bf;font-weight:700;">Home</a>
+      <a href="/mock-tests" style="color:#5eead4;">651+ CBT Mocks</a>
+      <a href="/pyq-explorer" style="color:#5eead4;">14,383+ PYQ Bank</a>
+      <a href="/super-coaching" style="color:#5eead4;">Maths &amp; Science Notes</a>
+      <a href="/pricing" style="color:#fbbf24;">Pricing &amp; Plans</a>
+    </nav>
   </body>
 </html>

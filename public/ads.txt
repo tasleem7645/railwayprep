@@ -1,0 +1,5 @@
+# Google AdSense Authorized Digital Sellers (ads.txt)
+# During Cloudflare Pages / CI build, set VITE_ADSENSE_PUB_ID=ca-pub-XXXXXXXXXXXXXXXX
+# and build scripts automatically populate this file.
+# Manual fallback format once approved by AdSense:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

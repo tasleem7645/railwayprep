@@ -31,7 +31,7 @@ export const SEO_ROUTES = [
     path: '/pyq-explorer',
     title: 'Railway Topic-Wise PYQ Bank & Custom CBT Drill | RailwayPrep PRO',
     description:
-      'Explore 8,665+ bilingual Railway previous year questions sorted by Exam, Year, Subject, Chapter & Topic with instant custom 10/15/25-question CBT practice drills.',
+      'Explore 14,383+ bilingual Railway previous year questions sorted by Exam, Year, Subject, Chapter & Topic with instant custom 10/15/25-question CBT practice drills.',
     keywords: 'Railway PYQ topic wise, RRB ALP previous year questions, Group D science PYQ bank',
     changefreq: 'daily',
     priority: '0.9',
@@ -97,7 +97,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'Pass Pro Pricing & Plans (₹49/Year INR) | RailwayPrep PRO',
     description:
-      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 225+ CBT mock tests, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
+      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 651+ CBT mock tests, 14,383+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series pass 49',
     changefreq: 'weekly',
     priority: '0.9',

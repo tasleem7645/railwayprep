@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, Crown, Search, Globe, ChevronDown,
   Menu, X, BookOpen, CheckSquare, Zap, Flame, FileText, ShoppingBag,
-  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck
+  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
@@ -24,6 +24,8 @@ export default function Navbar({
   studyStreak = null,
   onOpenAuth,
   onOpenDashboard,
+  canInstallApp = false,
+  onInstallApp,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [goalDropdownOpen, setGoalDropdownOpen] = useState(false);
@@ -214,6 +216,18 @@ export default function Navbar({
 
             {/* Right: Crisp Always-Visible Utilities + High-Contrast Login/Profile Button */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              {canInstallApp && onInstallApp && (
+                <button
+                  type="button"
+                  onClick={onInstallApp}
+                  className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 text-[11px] font-extrabold text-emerald-300 transition-colors cursor-pointer shrink-0"
+                  title="Install RailwayPrep App on Home Screen"
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  <span>Install App</span>
+                </button>
+              )}
+
               {/* Language compact toggle */}
               <button
                 type="button"
@@ -389,6 +403,22 @@ export default function Navbar({
 
             {/* Grouped Testbook-Style Navigation List */}
             <div className="p-3 space-y-5 flex-1">
+              {canInstallApp && onInstallApp && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    onInstallApp();
+                  }}
+                  className="w-full p-3 rounded-2xl bg-gradient-to-r from-emerald-500/20 to-teal-500/15 border border-emerald-500/40 text-emerald-200 font-black text-xs flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <Smartphone className="w-4 h-4 text-emerald-400" />
+                    <span>Install Mobile App (Fast Access)</span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 shrink-0" />
+                </button>
+              )}
               {drawerSections.map((section) => (
                 <div key={section.heading}>
                   <div className="px-3 mb-1.5 text-[10px] font-black tracking-widest text-slate-500 uppercase">

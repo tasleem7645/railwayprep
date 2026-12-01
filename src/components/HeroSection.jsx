@@ -93,23 +93,23 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
           </div>
         </div>
 
-        {/* Live Social Proof Stats Cards (Testbook style) */}
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
-            <div className="text-2xl sm:text-3xl font-black text-white">50,000+</div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">Active Railway Aspirants</div>
+        {/* Verified Platform Coverage Stats (100% Authentic Metrics) */}
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto">
+          <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
+            <div className="text-2xl sm:text-3xl font-black text-white">651+</div>
+            <div className="text-xs text-slate-300 mt-1 font-semibold">Official CBT Mocks &amp; Trades</div>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
-            <div className="text-2xl sm:text-3xl font-black text-teal-400">99.2%</div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">ALP CBT Match Ratio</div>
+          <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
+            <div className="text-2xl sm:text-3xl font-black text-teal-400">14,383+</div>
+            <div className="text-xs text-slate-300 mt-1 font-semibold">Solved Bilingual PYQs</div>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
-            <div className="text-2xl sm:text-3xl font-black text-amber-400">4.9 / 5.0</div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">Student Rating ★★★★★</div>
+          <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
+            <div className="text-2xl sm:text-3xl font-black text-amber-400">26 + 4</div>
+            <div className="text-xs text-slate-300 mt-1 font-semibold">NCERT &amp; Maths Visual Labs</div>
           </div>
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800 text-center">
+          <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
             <div className="text-2xl sm:text-3xl font-black text-emerald-400">₹0 Free</div>
-            <div className="text-xs text-slate-400 mt-1 font-medium">Daily CBT Access</div>
+            <div className="text-xs text-slate-300 mt-1 font-semibold">Shift-1 Papers &amp; Daily Quiz</div>
           </div>
         </div>
 
