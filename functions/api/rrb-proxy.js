@@ -158,8 +158,9 @@ export async function onRequestGet({ request }) {
 
     try {
       const warmResp = await fetch(portalUrl, {
+        method: 'HEAD',
         headers: { 'User-Agent': UA, 'Accept-Language': 'en-IN,en;q=0.9,hi;q=0.8', Referer: portalUrl },
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(5000),
       });
       const cookieHeader = extractCookieHeader(warmResp);
       const pdfResp = await fetch(parsedTarget.toString(), {
@@ -169,7 +170,7 @@ export async function onRequestGet({ request }) {
           Referer: portalUrl,
           ...(cookieHeader ? { Cookie: cookieHeader } : {}),
         },
-        signal: AbortSignal.timeout(18000),
+        signal: AbortSignal.timeout(16000),
       });
       if (!pdfResp.ok) {
         return jsonResp({ ok: false, status: pdfResp.status, colo }, 502);

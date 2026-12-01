@@ -98,7 +98,7 @@ ACTION_POSITIVE_RE = re.compile(
 )
 
 NOISE_REJECT_RE = re.compile(
-    r'(\bibps\b|gramin bank|regional rural bank|office assistant|officer scale|bank po|bank clerk|\bsbi po\b|\bsbi clerk\b|\bhprca\b|\bcsir net\b|\bagniveer\b|army rally|accident|derail|crash|ticket price|vande bharat food|freight|share price|stock market|infinity offer|mahapack|coupon|testbook pass|course price|best books|preparation tips|how to prepare|salary and job profile|station name.*change|बदलेगा नाम)',
+    r'(\bibps\b|\brssb\b|\brsmssb\b|rajasthan cet|\bcet 12th\b|\bcet graduation\b|gramin bank|regional rural bank|office assistant|officer scale|bank po|bank clerk|\bsbi po\b|\bsbi clerk\b|\bhprca\b|\bcsir net\b|\bagniveer\b|army rally|recruitment fraud|booked for.*fraud|\bfraud\b|\barrested\b|accident|derail|crash|ticket price|vande bharat food|freight|share price|stock market|infinity offer|mahapack|coupon|testbook pass|course price|best books|preparation tips|how to prepare|salary and job profile|station name.*change|बदलेगा नाम)',
     re.I,
 )
 
@@ -363,6 +363,7 @@ def fetch_all_official_rrb(max_age_hours=48):
                     use_proxy = True
                     print(f'Direct RRB blocked — using Cloudflare proxy ({RRB_PROXY_URL}) via {proxy_probe_slug} for 21-RRB scan!')
                     break
+                print(f'RRB proxy probe ({proxy_probe_slug}): http={r_px.status_code}')
             except Exception as e_px:
                 print(f'RRB proxy probe warn ({proxy_probe_slug}): {type(e_px).__name__}')
 
