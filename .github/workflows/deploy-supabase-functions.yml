@@ -24,18 +24,18 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up Supabase CLI
+      - name: Set up Node.js
         if: steps.check_token.outputs.ready == 'true'
-        uses: supabase/setup-cli@v1
+        uses: actions/setup-node@v4
         with:
-          version: latest
+          node-version: '22'
 
       - name: Deploy rrb-proxy Edge Function (--no-verify-jwt)
         if: steps.check_token.outputs.ready == 'true'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
-          supabase functions deploy rrb-proxy --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy rrb-proxy --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
 
       - name: Verify Mumbai (ap-south-1) Edge Proxy Health
         if: steps.check_token.outputs.ready == 'true'
