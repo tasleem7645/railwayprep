@@ -22,20 +22,31 @@ def clean_text(val):
         return ''
     txt = str(val)
     txt = txt.replace('$$', '').replace('$', '')
-    txt = re.sub(r'(\d+)\s*\\frac\{([^{}]+)\}\{([^{}]+)\}', r'\1 \2/\3', txt)
-    txt = re.sub(r'\\frac\{([^{}]+)\}\{([^{}]+)\}', r'\1/\2', txt)
-    txt = re.sub(r'\\(?:mathbf|text|mathrm)\{([^{}]+)\}', r'\1', txt)
+    txt = re.sub(r'\\(?:left|right)\b', '', txt)
+    for _ in range(3):
+        txt = re.sub(r'(\d+)\s*\\frac\{([^{}]+)\}\{([^{}]+)\}', r'\1 \2/\3', txt)
+        txt = re.sub(r'\\frac\{([^{}]+)\}\{([^{}]+)\}', r'(\1)/(\2)', txt)
+        txt = re.sub(r'\\(?:mathbf|text|mathrm|operatorname|sqrt)\{([^{}]+)\}', r'\1', txt)
     txt = (
         txt.replace('\\times', '×')
         .replace('\\div', '÷')
+        .replace('\\cdot', '·')
+        .replace('\\pm', '±')
         .replace('\\Rightarrow', '⇒')
         .replace('\\implies', '⇒')
         .replace('\\%', '%')
         .replace('\\approx', '≈')
+        .replace('\\neq', '≠')
+        .replace('\\le', '≤')
+        .replace('\\ge', '≥')
+        .replace('\\pi', 'π')
+        .replace('\\theta', 'θ')
+        .replace('\\circ', '°')
         .replace('\\sqrt', '√')
         .replace('**', '')
         .replace('`', '')
     )
+    txt = re.sub(r'\(([A-Za-z0-9.]+)\)/\(([A-Za-z0-9.]+)\)', r'\1/\2', txt)
     return re.sub(r'\s+', ' ', txt).strip()
 
 
@@ -149,12 +160,13 @@ def build_poll_payload(item):
         opts_lines.append(f"<b>{letters[idx]})</b> {label}")
 
     intro_html = (
-        f"🎯 <b>Official PYQ Challenge</b> | <code>{html.escape(item['section'])}</code>\n"
-        f"📌 <i>Topic: {html.escape(item['topic'])}</i>\n\n"
+        f"🎯 <b>Official Railway PYQ प्रश्न</b> | <code>{html.escape(item['section'])}</code>\n"
+        f"📌 <i>टॉपिक: {html.escape(item['topic'])}</i>\n\n"
         f"🇮🇳 {html.escape(item['q_hi'])}\n"
         f"🇬🇧 <i>{html.escape(item['q_en'])}</i>\n\n"
         + '\n'.join(opts_lines)
-        + '\n\n👇 <i>नीचे पोल में सही विकल्प चुनें (2-Method Smart Solution लाइटबल्ब 💡 में देखें)!</i>'
+        + f"\n\n👇 <i>नीचे पोल में सही उत्तर चुनें (स्मार्ट ट्रिक 💡 आइकन में देखें)!</i>\n"
+        + f"🔗 <a href=\"{SITE_URL}/?utm_source=tg_pyq#pyq-explorer\">PYQ Explorer</a> • 📚 @RailwayPrep_Official"
     )
     poll_opts = [f"Option {letters[i]}" for i in range(len(item['opts_hi']))]
     return {
@@ -196,10 +208,7 @@ def run(dry_run=False):
 
     payload = build_poll_payload(item)
     cta_rows = [
-        [
-            {'text': '⚡ Practice Smart-Board PYQs', 'url': f'{SITE_URL}/?utm_source=tg_pyq#pyq-explorer'},
-            {'text': '🚀 Free CBT Mock', 'url': f'{SITE_URL}/?utm_source=tg_pyq#mock-tests'},
-        ]
+        [{'text': '⚡ Free CBT Mock & Smart-Board Solution • railwayprep.com', 'url': f'{SITE_URL}/?utm_source=tg_pyq#pyq-explorer'}]
     ]
     cta_markup = {'inline_keyboard': cta_rows}
 

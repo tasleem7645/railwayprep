@@ -11,6 +11,7 @@ from tg_client import (
     ADMIN_CHAT_ID,
     DATA_DIR,
     GROUP_ID,
+    GROUP_IDS,
     SITE_URL,
     load_state,
     save_state,
@@ -73,23 +74,23 @@ def handle_command(chat_id, text, reply_to=None):
     if cmd in ('/start', '/help'):
         msg = (
             "🚂 <b>RailwayPrep PRO Bot (@RailwayPrepOfficialBot)</b>\n\n"
-            "Available Commands:\n"
-            "• <code>/alerts</code> — Fastest 21-RRB Official Notices & PDFs (@RRB_Alerts_Official)\n"
-            "• <code>/mock</code> — Free Official RRB ALP & Group D CBT Mocks\n"
-            "• <code>/pyq Ohm</code> — Kisi bhi topic ke Official PYQs search karein\n"
-            "• <code>/cutoff</code> — Expected Cutoff Meter & Shift Rank\n"
-            "• <code>/pdf</code> — Bilingual Solved Shift PDFs"
+            "उपलब्ध कमांड्स:\n"
+            "• <code>/alerts</code> — सभी 21 RRBs के ताज़ा आधिकारिक नोटिस व PDF (@RRB_Alerts_Official)\n"
+            "• <code>/mock</code> — फ्री RRB ALP, NTPC व Group D CBT Mocks\n"
+            "• <code>/pyq Ohm</code> — किसी भी टॉपिक के Official PYQs खोजें\n"
+            "• <code>/cutoff</code> — Expected Cutoff मीटर व लाइव रैंक\n"
+            "• <code>/pdf</code> — द्विभाषी सॉल्व्ड शिफ्ट PDFs"
         )
         send_message(chat_id, msg, reply_to=reply_to)
     elif cmd == '/alerts':
         send_message(
             chat_id,
-            "🔔 <b>Fastest 21-RRB Real-Time Official Notices & Direct PDFs</b>\n"
-            "Admit Card, Exam City, Answer Key, Result & Official Notice PDF (Page-1 Preview सहित) बिना किसी शोर के तुरंत पाएँ:",
+            "🔔 <b>सभी 21 RRBs के सबसे तेज़ ऑफ़िशियल नोटिस व Direct PDFs</b>\n"
+            "Admit Card, Exam City, Answer Key, Result व Notice PDF (Page-1 Preview सहित) बिना किसी शोर के तुरंत पाएँ:",
             reply_markup={
                 'inline_keyboard': [
-                    [{'text': '🚨 Join @RRB_Alerts_Official', 'url': 'https://t.me/RRB_Alerts_Official'}],
-                    [{'text': '📚 Daily Study & Polls (@RailwayPrep_Official)', 'url': 'https://t.me/RailwayPrep_Official'}],
+                    [{'text': '🚨 @RRB_Alerts_Official जॉइन करें', 'url': 'https://t.me/RRB_Alerts_Official'}],
+                    [{'text': '📚 डेली Study व Polls (@RailwayPrep_Official)', 'url': 'https://t.me/RailwayPrep_Official'}],
                 ]
             },
             reply_to=reply_to,
@@ -98,30 +99,30 @@ def handle_command(chat_id, text, reply_to=None):
         send_message(
             chat_id,
             "🚀 <b>86+ Official Bilingual TCS CBT Mock Tests</b>\n"
-            "• Shift-1 har exam me bilkul FREE (Bina login bhi!)\n"
-            "• Shifts 2 & 3 Free Login ke baad!",
+            "• हर परीक्षा की Shift-1 बिल्कुल FREE (बिना लॉग-इन भी!)\n"
+            "• Shifts 2 & 3 फ्री अकाउंट लॉग-इन के बाद अनलॉक!",
             reply_markup={
-                'inline_keyboard': [[{'text': '📝 Open CBT Test Series', 'url': f'{SITE_URL}/?utm_source=tg_bot#mock-tests'}]]
+                'inline_keyboard': [[{'text': '📝 CBT Test Series खोलें', 'url': f'{SITE_URL}/?utm_source=tg_bot#mock-tests'}]]
             },
             reply_to=reply_to,
         )
     elif cmd == '/cutoff':
         send_message(
             chat_id,
-            "📊 <b>Expected Cutoff Meter & Live Shift Rank</b>\n"
-            "Test submit karte hi aapko Real-Time Percentile + UR/OBC/SC/ST Cutoff status dikhega!",
+            "📊 <b>Expected Cutoff मीटर व लाइव शिफ्ट रैंक</b>\n"
+            "टेस्ट सबमिट करते ही आपको Real-Time Percentile व UR/OBC/SC/ST संभावित कटऑफ़ दिखेगा!",
             reply_markup={
-                'inline_keyboard': [[{'text': '📊 Check Shift Tests', 'url': f'{SITE_URL}/?utm_source=tg_bot#mock-tests'}]]
+                'inline_keyboard': [[{'text': '📊 शिफ्ट टेस्ट देखें', 'url': f'{SITE_URL}/?utm_source=tg_bot#mock-tests'}]]
             },
             reply_to=reply_to,
         )
     elif cmd == '/pdf':
         send_message(
             chat_id,
-            "📄 <b>Built-In Bilingual Solved Shift PDFs</b>\n"
-            "Website par kisi bhi solved mock ya PYQ Explorer se A4 Solved Paper / Practice Sheet download karein.",
+            "📄 <b>द्विभाषी Solved Shift PDFs</b>\n"
+            "वेबसाइट पर किसी भी हल किए गए मॉक या PYQ Explorer से तुरंत A4 Solved Paper डाउनलोड करें।",
             reply_markup={
-                'inline_keyboard': [[{'text': '🔍 Open PYQ & PDF Tools', 'url': f'{SITE_URL}/?utm_source=tg_bot#pyq-explorer'}]]
+                'inline_keyboard': [[{'text': '🔍 PYQ व PDF टूल्स खोलें', 'url': f'{SITE_URL}/?utm_source=tg_bot#pyq-explorer'}]]
             },
             reply_to=reply_to,
         )
@@ -243,10 +244,10 @@ def sweep_updates(dry_run=False):
         chat_type = msg['chat'].get('type', '')
         text = msg.get('text') or msg.get('caption') or ''
         from_user = msg.get('from') or {}
-        is_anon_admin = bool(msg.get('sender_chat'))
+        is_anon_admin = bool(msg.get('sender_chat')) or bool(msg.get('is_automatic_forward'))
 
-        # Group Anti-Spam Guard
-        if str(chat_id) == str(GROUP_ID) and not is_anon_admin and not from_user.get('is_bot'):
+        # Group Anti-Spam Guard across all linked discussion groups
+        if str(chat_id) in GROUP_IDS and not is_anon_admin and not from_user.get('is_bot'):
             if text and not is_allowed_text(text):
                 if not dry_run:
                     try:
@@ -257,17 +258,17 @@ def sweep_updates(dry_run=False):
                 continue
 
             if msg.get('new_chat_members') and not dry_run:
-                names = ', '.join(m.get('first_name', 'Aspirant') for m in msg['new_chat_members'] if not m.get('is_bot'))
+                names = ', '.join(m.get('first_name', 'अभ्यर्थी') for m in msg['new_chat_members'] if not m.get('is_bot'))
                 if names:
                     send_message(
                         chat_id,
-                        f"👋 Swagat hai <b>{html.escape(names)}</b>!\n"
-                        f"Free CBT Mocks, Topic PYQs & Solved PDFs ke liye use karein <code>/mock</code> ya <code>/pyq</code>.",
+                        f"👋 स्वागत है <b>{html.escape(names)}</b>!\n"
+                        f"फ्री CBT Mocks, Topic PYQs व ऑफ़िशियल अलर्ट्स के लिए <code>/mock</code>, <code>/pyq</code> या <code>/alerts</code> का उपयोग करें।",
                         reply_to=msg['message_id'],
                     )
 
-        # Command Handler (Group or Private DM)
-        if text.startswith('/') and (chat_type == 'private' or str(chat_id) == str(GROUP_ID)):
+        # Command Handler (Protected Groups or Private DM)
+        if text.startswith('/') and (chat_type == 'private' or str(chat_id) in GROUP_IDS):
             if not dry_run:
                 try:
                     handle_command(chat_id, text, reply_to=msg['message_id'])

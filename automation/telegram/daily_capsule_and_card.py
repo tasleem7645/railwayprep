@@ -7,13 +7,57 @@ from pathlib import Path
 
 from tg_client import (
     CHANNEL_ID,
+    NOTICE_CHANNEL_ID,
     REPO_ROOT,
     SITE_URL,
+    STUDY_CHANNEL_ID,
     load_state,
     save_state,
     send_message,
     send_photo,
 )
+
+CHECKIN_PROMPTS = [
+    {
+        'target': 'notice',
+        'text': (
+            "📌 <b>RRB अभ्यर्थियों से एक छोटा-सा सवाल:</b>\n\n"
+            "आप मुख्य रूप से किस रेलवे भर्ती (<b>NTPC / ALP / Group D / Technician</b>) की तैयारी कर रहे हैं और आपका <b>RRB Zone</b> कौन-सा है?\n\n"
+            "👇 <i>नीचे कमेंट में लिखें — उसी परीक्षा के कटऑफ़, नोटिस व फ्री म टेस्ट की जानकारी प्राथमिकता से शेयर करेंगे!</i>\n"
+            "📲 @RRB_Alerts_Official"
+        ),
+    },
+    {
+        'target': 'study',
+        'text': (
+            "🎯 <b>ईमानदारी से बताइए — Railway CBT में आपका सबसे कमजोर विषय कौन-सा है?</b>\n\n"
+            "🔹 Maths (गिनती/स्पीड)\n"
+            "🔹 Reasoning (तर्कशक्ति)\n"
+            "🔹 General Science (NCERT)\n"
+            "🔹 Static GK / Current Affairs\n\n"
+            "👇 <i>नीचे कमेंट में विषय लिखें — कल का स्पेशल PYQ और फ़ॉर्मूला कार्ड उसी पर आएगा!</i>\n"
+            "📚 @RailwayPrep_Official"
+        ),
+    },
+    {
+        'target': 'notice',
+        'text': (
+            "🔔 <b>RRB फॉर्म व परीक्षा अपडेट चेक-इन:</b>\n\n"
+            "क्या आपने हाल ही में जारी <b>CEN Application Status / Exam Date नोटिस</b> चेक कर लिया?\n"
+            "कोई दिक्कत आ रही हो या ज़ोन/कटऑफ़ से जुड़ा सवाल हो तो 👇 <b>नीचे कमेंट में पूछें!</b>\n\n"
+            "🚨 @RRB_Alerts_Official • 📚 @RailwayPrep_Official"
+        ),
+    },
+    {
+        'target': 'study',
+        'text': (
+            "⏱ <b>स्पीड टेस्ट रिवीजन चेक:</b>\n\n"
+            "अभी आपके CBT Mock Test में औसत कितने अंक आ रहे हैं? और 90 मिनट में कितने सवाल हल हो पा रहे हैं?\n\n"
+            "🔗 <a href=\"https://railwayprep.com/?utm_source=tg_checkin#mock-tests\">फ्री Shift-1 CBT Mock टेस्ट यहाँ से दें</a>\n"
+            "👇 <i>अपना स्कोर व लक्ष्य नीचे कमेंट में साझा करें!</i> • 📚 @RailwayPrep_Official"
+        ),
+    },
+]
 
 CAPSULES = [
     {
@@ -180,21 +224,16 @@ def post_capsule(state, dry_run=False):
     cap = CAPSULES[idx]
     msg = (
         f"📚 <b>{cap['title']}</b>\n\n"
-        + '\n'.join(f"• {pt}" for pt in cap['points'])
-        + "\n\n🔖 <i>Save / Forward this capsule for quick exam revision!</i>"
+        + '\n'.join(f"🔹 {pt}" for pt in cap['points'])
+        + f"\n\n🎯 <a href=\"{SITE_URL}/?utm_source=tg_capsule#daily-quiz\">Daily Rapid Quiz खेलें</a> • "
+        + f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_capsule#pyq-explorer\">PYQ Explorer</a>\n"
+        + "💬 <i>इनमें से किस पॉइंट पर प्रश्न हमेशा पूछे जाते हैं? नीचे कमेंट में अपना शॉर्ट नोट जोड़ें 👇</i>\n"
+        + "🔖 <b>सेव व शेयर करें:</b> @RailwayPrep_Official"
     )
-    markup = {
-        'inline_keyboard': [
-            [
-                {'text': '⚡ Play Daily Rapid Quiz', 'url': f'{SITE_URL}/?utm_source=tg_capsule#daily-quiz'},
-                {'text': '🔍 PYQ Explorer', 'url': f'{SITE_URL}/?utm_source=tg_capsule#pyq-explorer'},
-            ]
-        ]
-    }
     if dry_run:
         print('DRY_RUN CAPSULE:', cap['title'])
         return
-    send_message(CHANNEL_ID, msg, reply_markup=markup)
+    send_message(STUDY_CHANNEL_ID, msg)
     state['capsule_index'] = (idx + 1) % len(CAPSULES)
     save_state(state)
     print('POSTED CAPSULE:', cap['title'])
@@ -205,65 +244,70 @@ def post_formula_card(state, dry_run=False):
     card = FORMULA_CARDS[idx]
     caption = (
         f"🧠 <b>{html.escape(card['title'])}</b> ({html.escape(card['tag'])})\n\n"
-        f"👉 Is topic ke official Railway PYQs solve karne ke liye niche click karein!\n"
-        f"💬 Doubts: @RailwayPrepDiscuss"
+        f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_card#pyq-explorer\">इस टॉपिक के Official PYQs हल करें</a> • "
+        f"🚀 <a href=\"{SITE_URL}/?utm_source=tg_card#mock-tests\">Free CBT Mock</a>\n\n"
+        f"💬 <i>किसी फ़ॉर्मूले या शॉर्ट-ट्रिक में संदेह हो तो नीचे कमेंट में पूछें 👇</i>\n"
+        f"📚 @RailwayPrep_Official"
     )
-    markup = {
-        'inline_keyboard': [
-            [
-                {'text': '🔍 Practice Related PYQs', 'url': f'{SITE_URL}/?utm_source=tg_card#pyq-explorer'},
-                {'text': '🚀 Free CBT Mock', 'url': f'{SITE_URL}/?utm_source=tg_card#mock-tests'},
-            ]
-        ]
-    }
     if dry_run:
         print('DRY_RUN CARD:', card['title'])
         return
     try:
         with tempfile.NamedTemporaryFile(suffix='.png') as tmp:
             render_card_png(card, tmp.name)
-            send_photo(CHANNEL_ID, tmp.name, caption=caption, reply_markup=markup)
+            send_photo(STUDY_CHANNEL_ID, tmp.name, caption=caption)
     except ImportError:
-        # Clean text fallback if Pillow is unavailable
         text = (
             f"📌 <b>{html.escape(card['tag'])} — {html.escape(card['title'])}</b>\n\n"
             + '\n'.join(f"<code>{html.escape(l)}</code>" for l in card['lines'])
-            + f"\n\n🌐 {SITE_URL}/#pyq-explorer"
+            + f"\n\n🌐 <a href=\"{SITE_URL}/#pyq-explorer\">Practice PYQs</a> • 📚 @RailwayPrep_Official"
         )
-        send_message(CHANNEL_ID, text, reply_markup=markup)
+        send_message(STUDY_CHANNEL_ID, text)
     state['card_index'] = (idx + 1) % len(FORMULA_CARDS)
     save_state(state)
     print('POSTED FORMULA CARD:', card['title'])
 
 
+def post_checkin(state, dry_run=False):
+    idx = state.get('checkin_index', 0) % len(CHECKIN_PROMPTS)
+    item = CHECKIN_PROMPTS[idx]
+    target = NOTICE_CHANNEL_ID if item['target'] == 'notice' else STUDY_CHANNEL_ID
+    if dry_run:
+        print('DRY_RUN CHECKIN ->', target, ':', item['text'][:90].replace('\n', ' '))
+        return
+    send_message(target, item['text'])
+    state['checkin_index'] = (idx + 1) % len(CHECKIN_PROMPTS)
+    save_state(state)
+    print('POSTED CHECKIN ->', target)
+
+
 def post_sunday_challenge(dry_run=False):
     msg = (
-        "🏆 <b>Sunday All-India RRB Live Shift Challenge!</b>\n\n"
-        "Aaj apni All-India preparation check karein Official TCS iON pattern par:\n\n"
-        "✅ <b>Free Official Shift-1 CBT Mock</b> (+1 / -0.33 Negative Marking)\n"
-        "📊 <b>Live Shift Leaderboard & Category Cutoff Meter (UR/OBC/SC/ST)</b>\n"
-        "📄 <b>Download Bilingual Solved Shift PDF</b>\n"
-        "🏅 Test finish karne ke baad apna <b>Score Card</b> @RailwayPrepDiscuss me share karein!"
+        "🏆 <b>रविवार ऑल-इंडिया RRB लाइव शिफ्ट चैलेंज!</b>\n\n"
+        "आज Official TCS iON पैटर्न पर अपनी रैंक व तैयारी परखें:\n\n"
+        "🔹 <b>Free Official Shift-1 CBT Mock</b> (+1 / -0.33 नेगेटिव मार्किंग)\n"
+        "🔹 <b>Live Shift Leaderboard & Category Cutoff Meter (UR/OBC/SC/ST)</b>\n"
+        "🔹 <b>Bilingual Solved Shift PDF डाउनलोड</b>\n\n"
+        f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_sunday#pyq-explorer\">5-Level PYQ Bank</a> • "
+        f"🚨 <a href=\"https://t.me/RRB_Alerts_Official\">RRB Notice Alerts</a>\n\n"
+        "💬 <i>टेस्ट देने के बाद अपना स्कोर व शिफ्ट रैंक नीचे कमेंट में जरूर शेयर करें 👇</i>\n"
+        "📚 @RailwayPrep_Official"
     )
     markup = {
         'inline_keyboard': [
-            [{'text': '🔥 Start Sunday CBT Challenge Now', 'url': f'{SITE_URL}/?utm_source=tg_sunday#mock-tests'}],
-            [
-                {'text': '🔍 5-Level PYQ Bank', 'url': f'{SITE_URL}/?utm_source=tg_sunday#pyq-explorer'},
-                {'text': '💬 Share Rank in Group', 'url': 'https://t.me/RailwayPrepDiscuss'},
-            ],
+            [{'text': '🔥 अभी Sunday CBT Challenge शुरू करें', 'url': f'{SITE_URL}/?utm_source=tg_sunday#mock-tests'}],
         ]
     }
     if dry_run:
         print('DRY_RUN SUNDAY CHALLENGE READY')
         return
-    send_message(CHANNEL_ID, msg, reply_markup=markup)
+    send_message(STUDY_CHANNEL_ID, msg, reply_markup=markup)
     print('POSTED SUNDAY CHALLENGE')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=['capsule', 'card', 'sunday'], required=True)
+    parser.add_argument('--mode', choices=['capsule', 'card', 'checkin', 'sunday'], required=True)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
 
@@ -272,5 +316,7 @@ if __name__ == '__main__':
         post_capsule(st, dry_run=args.dry_run)
     elif args.mode == 'card':
         post_formula_card(st, dry_run=args.dry_run)
+    elif args.mode == 'checkin':
+        post_checkin(st, dry_run=args.dry_run)
     elif args.mode == 'sunday':
         post_sunday_challenge(dry_run=args.dry_run)

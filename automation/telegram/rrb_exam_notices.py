@@ -598,12 +598,12 @@ def render_pdf_preview_png(pdf_path, out_png_path, badge_title):
                 new_h = int(src.height * (max_w / src.width))
                 src = src.resize((max_w, new_h), Image.Resampling.LANCZOS)
 
-            top_h, bot_h = 54, 46
+            top_h, bot_h = 32, 28
             canvas = Image.new('RGB', (src.width, src.height + top_h + bot_h), '#FFFFFF')
             canvas.paste(src, (0, top_h))
             draw = ImageDraw.Draw(canvas)
-            draw.rectangle([0, 0, canvas.width, top_h], fill='#0B1F33')
-            draw.rectangle([0, canvas.height - bot_h, canvas.width, canvas.height], fill='#0F766E')
+            draw.rectangle([0, 0, canvas.width, top_h], fill='#0F172A')
+            draw.rectangle([0, canvas.height - bot_h, canvas.width, canvas.height], fill='#115E59')
 
             font_hdr = ImageFont.load_default()
             font_ftr = font_hdr
@@ -614,16 +614,16 @@ def render_pdf_preview_png(pdf_path, out_png_path, badge_title):
             ):
                 if os.path.exists(fpath):
                     try:
-                        font_hdr = ImageFont.truetype(fpath, 22)
-                        font_ftr = ImageFont.truetype(fpath, 19)
+                        font_hdr = ImageFont.truetype(fpath, 16)
+                        font_ftr = ImageFont.truetype(fpath, 14)
                         break
                     except Exception:
                         pass
 
-            draw.text((20, 14), f'VERIFIED OFFICIAL RRB NOTICE  |  {badge_title[:55]}', fill='#FBBF24', font=font_hdr)
+            draw.text((14, 7), f'VERIFIED OFFICIAL RRB NOTICE  •  {badge_title[:48]}  •  @RRB_Alerts_Official', fill='#FBBF24', font=font_hdr)
             draw.text(
-                (20, canvas.height - bot_h + 12),
-                'RailwayPrep PRO Real-Time Radar  •  Free TCS CBT Mocks & Solved PDFs: railwayprep.com',
+                (14, canvas.height - bot_h + 6),
+                'Free CBT Mock & Solved PYQs: railwayprep.com   |   Join Alerts: @RRB_Alerts_Official',
                 fill='#ECFEFF',
                 font=font_ftr,
             )
@@ -635,6 +635,71 @@ def render_pdf_preview_png(pdf_path, out_png_path, badge_title):
     except Exception as e:
         print('PDF render warn:', e)
         return False
+
+
+def extract_pdf_key_points(pdf_path, max_points=3):
+    """Extract up to 3 complete high-signal factual sentences/bullets from Page 1 via pdftotext."""
+    if not shutil.which('pdftotext'):
+        return []
+    try:
+        res = subprocess.run(
+            ['pdftotext', '-f', '1', '-l', '1', str(pdf_path), '-'],
+            capture_output=True,
+            text=True,
+            timeout=6,
+        )
+        if res.returncode != 0 or not res.stdout:
+            return []
+        skip_re = re.compile(
+            r'^(government of india|ministry of railways|railway recruitment boards?|centralised employment notice|notice\s*$|cen\s*no\.?|\[various posts|website|page\s*\d+|dated?\s*[:\-]?\s*$)|beware of touts|illegal consideration|refer only to the official websites|unauthenticated sources',
+            re.I,
+        )
+        signal_re = re.compile(
+            r'(20\d{2}|january|february|march|april|may|june|july|august|september|october|november|december|tentative|schedule|cbt|shift|exam ?date|admit|e-?call|city intimation|shortlist|panel|cut ?off|cutoff|dv|medical|objection|answer key|vacancy|vacancies|portal|अभ्यर्थी|परीक्षा|तिथि)',
+            re.I,
+        )
+        # Rejoin wrapped PDF prose lines into logical paragraphs/numbered clauses
+        blocks = re.split(r'\n\s*\n|(?=\n\s*(?:\d+\.|[•\-●🔹])\s+)', res.stdout)
+        points = []
+        seen_norm = set()
+        for raw_blk in blocks:
+            blk = re.sub(r'\s+', ' ', raw_blk).strip(' :-•|')
+            if len(blk) < 30:
+                continue
+            if skip_re.search(blk):
+                continue
+            if not signal_re.search(blk):
+                continue
+            # Trim cleanly after 110+ chars at sentence end (not "No."/"Sl.") or word boundary under 225 chars
+            if len(blk) > 225:
+                sent_end = re.search(r'^(.{110,220}?(?<!No)(?<!Sl)(?<!Sr)\.\s|.{140,220}\s)', blk)
+                blk = (sent_end.group(1) if sent_end else blk[:218]).strip(' ,;') + '...'
+            norm = re.sub(r'[^a-z0-9]+', '', blk.lower())[:45]
+            if norm in seen_norm:
+                continue
+            seen_norm.add(norm)
+            points.append(blk)
+            if len(points) >= max_points:
+                break
+        return points
+    except Exception:
+        return []
+
+
+def human_pdf_filename(item, lbl, raw_url):
+    """Build clean readable @trendgk-style PDF filename without leading epoch hashes."""
+    stem = raw_url.split('/')[-2] if '/examsDocuments' in raw_url else ''
+    stem = re.sub(r'^\d{10,15}', '', stem)
+    stem = re.sub(r'[_\s]+', ' ', stem).replace('.pdf', '').strip(' -_')
+    stem = re.sub(r'\s*\(\d+\)\s*$', '', stem).strip()
+    if len(stem) < 10:
+        cen = re.sub(r'[^A-Za-z0-9-]+', '-', item.get('cen') or '').strip('-')
+        base_t = re.sub(r'[^A-Za-z0-9\s-]+', '', item.get('headline') or 'RRB Official Notice').strip()
+        stem = f'RRB {cen} {base_t}'.strip()
+    if not stem.lower().startswith('rrb'):
+        stem = f'RRB {stem}'
+    lang_tag = f' ({lbl})' if lbl and lbl.lower() not in stem.lower() and lbl.lower() != 'notice pdf' else ''
+    return f'{stem[:58].strip()}{lang_tag}.pdf'
 
 
 def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh', use_proxy=False, board_slug='', proxy_url=''):
@@ -702,35 +767,49 @@ def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh
 
 
 def build_notice_markup(item):
-    rows = []
-    if item.get('ext_link'):
-        rows.append([{'text': '🔗 Direct Official Candidate Link (Digialm/Portal)', 'url': item['ext_link']}])
-    rows.append([{'text': f"🌐 Official Source ({item['source'][:26]})", 'url': item['portal_url']}])
-    rows.append([
-        {'text': '🚀 Free CBT Mock', 'url': f'{SITE_URL}/?utm_source=tg_radar#mock-tests'},
-        {'text': '🧠 Smart-Board PYQs', 'url': f'{SITE_URL}/?utm_source=tg_radar#pyq-explorer'},
-    ])
-    if str(NOTICE_CHANNEL_ID) != str(CHANNEL_ID):
-        rows.append([{'text': '📚 Daily Study, Tricks & PDFs (@RailwayPrep_Official)', 'url': 'https://t.me/RailwayPrep_Official'}])
-    return {'inline_keyboard': rows}
+    # Match @trendgk's zero-button viral forwarding layout (clickable links live cleanly inside HTML prose)
+    return None
 
 
-def format_caption(item):
+def _build_engagement_prompt(item):
+    t = f"{item.get('headline', '')} {item.get('category', '')}".lower()
+    if 'application status' in t or 'स्टेटस' in t:
+        return "💬 <i>आपका Application Status Accept दिखा या Reject? नीचे कमेंट में बताएँ 👇</i>"
+    if 'admit card' in t or 'city intimation' in t or 'schedule' in t or 'exam date' in t:
+        return "💬 <i>आप किस RRB ज़ोन से परीक्षा दे रहे हैं और शिफ्ट किस तारीख़ को है? नीचे कमेंट में लिखें 👇</i>"
+    if 'answer key' in t or 'objection' in t:
+        return "💬 <i>आपके Raw Marks कितने बन रहे हैं और किस शिफ्ट में थे? कमेंट में साझा करें 👇</i>"
+    if 'result' in t or 'cut off' in t or 'cutoff' in t or 'panel' in t or 'list' in t or 'dv' in t:
+        return "💬 <i>क्या आपका रोल नंबर चयनित सूची में आया? कटऑफ़ व ज़ोन नीचे कमेंट में बताएँ 👇</i>"
+    return "💬 <i>इस अपडेट पर आपका क्या सवाल या सुझाव है? नीचे कमेंट में लिखें 👇</i>"
+
+
+def format_caption(item, key_points=None):
+    best_link = item.get('ext_link') or item.get('portal_url') or item.get('link') or ''
+    mock_link = f"{SITE_URL}/?utm_source=tg_radar#mock-tests"
+    prompt_line = _build_engagement_prompt(item)
+
     if item['kind'] == 'official_rrb':
+        bullets = ''
+        if key_points:
+            bullets = "\n\n📌 <b>मुख्य बातें:</b>\n" + '\n'.join(f"🔹 {html.escape(pt)}" for pt in key_points[:3])
         return (
-            f"🚨 <b>OFFICIAL RRB REAL-TIME ALERT</b>\n\n"
-            f"📌 <b>{html.escape(item['headline'])}</b>\n"
-            f"🏛 <b>Board:</b> {html.escape(item['source'])}\n"
-            f"📂 <b>Category:</b> {html.escape(item['category'])}\n"
-            f"🗓 <b>Published Date:</b> {html.escape(item['published'])}\n\n"
-            f"📄 <i>आधिकारिक नोटिस का विवरण नीचे संलग्न PDF व लिंक से तुरंत देखें!</i>"
+            f"📢 <b>{html.escape(item['headline'])}</b>\n\n"
+            f"🏛 <b>बोर्ड:</b> {html.escape(item['source'])} ({html.escape(item['published'])})"
+            f"{bullets}\n\n"
+            f"🔗 <a href=\"{html.escape(best_link)}\">आधिकारिक पोर्टल / लिंक खोलें</a> • "
+            f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+            f"{prompt_line}\n"
+            f"📲 <b>सबसे तेज़ रेलवे अलर्ट्स:</b> @RRB_Alerts_Official"
         )
+
     return (
-        f"📰 <b>RAILWAY EXAM BREAKING UPDATE</b>\n\n"
-        f"📢 <b>{html.escape(item['headline'])}</b>\n"
-        f"🏛 <b>Source:</b> {html.escape(item['source'])}\n"
-        f"🗓 <b>Time:</b> {html.escape(item['published'])}\n\n"
-        f"✅ <i>ताज़ा सरकारी सूचना — आधिकारिक पोर्टल व Free Bilingual TCS CBT Mock नीचे देखें!</i>"
+        f"📢 <b>{html.escape(item['headline'])}</b>\n\n"
+        f"🔹 <b>स्रोत:</b> {html.escape(item['source'])} • {html.escape(item['published'])}\n"
+        f"🔗 <a href=\"{html.escape(best_link)}\">पूरी जानकारी देखें</a> • "
+        f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+        f"{prompt_line}\n"
+        f"📲 <b>ताज़ा रेलवे अपडेट्स:</b> @RRB_Alerts_Official"
     )
 
 
@@ -805,7 +884,6 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
     print(f'Dispatching {len(to_post)} fresh notices (out of {len(fresh)} unseen, {len(candidates)} total) to chat={target_chat}...')
 
     for item in to_post:
-        caption = format_caption(item)
         markup = build_notice_markup(item)
 
         if dry_run:
@@ -828,6 +906,8 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                     proxy_url=item.get('proxy_url', ''),
                 )
                 if dl_pdfs:
+                    key_points = extract_pdf_key_points(dl_pdfs[0][1], max_points=3)
+                    caption = format_caption(item, key_points=key_points)
                     preview_png = Path(td) / 'preview.png'
                     badge = f"CEN {item['cen']} • {item['published']}" if item['cen'] else item['published']
                     if render_pdf_preview_png(dl_pdfs[0][1], preview_png, badge):
@@ -836,13 +916,17 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                     else:
                         send_message(target_chat, caption, reply_markup=markup)
                         posted_via_photo = True
-                    # Attach actual official PDF document(s) right below the preview!
-                    for lbl, pdf_path, _ in dl_pdfs:
-                        doc_cap = f"📄 <b>Official Notice PDF ({html.escape(lbl)})</b> — {html.escape(item['headline'][:120])}"
-                        send_document(target_chat, str(pdf_path), caption=doc_cap)
+                    # Attach official PDF document(s) right below with human-readable filename!
+                    for lbl, pdf_path, raw_pdf_url in dl_pdfs:
+                        clean_fname = human_pdf_filename(item, lbl, raw_pdf_url)
+                        doc_cap = (
+                            f"📄 <b>{html.escape(clean_fname[:-4])}</b>\n"
+                            f"📌 सेव व दोस्तों के साथ शेयर करें: @RRB_Alerts_Official"
+                        )
+                        send_document(target_chat, str(pdf_path), caption=doc_cap, filename=clean_fname)
 
         if not posted_via_photo:
-            send_message(target_chat, caption, reply_markup=markup)
+            send_message(target_chat, format_caption(item), reply_markup=markup)
 
         print('POSTED FRESH NOTICE:', item['headline'])
         state.setdefault('seen_notices', []).append(item['uid'])

@@ -8,6 +8,8 @@ on:
     - cron: '30 4,12 * * *'
     # 01:30 PM IST (08:00 UTC) - Branded Formula PNG Card
     - cron: '0 8 * * *'
+    # 08:00 PM IST (14:30 UTC) - Interactive Community Check-In Prompt
+    - cron: '30 14 * * *'
     # Sunday 09:00 AM IST (03:30 UTC) - Weekly Live Shift Challenge
     - cron: '30 3 * * 0'
     # Every 2 hours - Discussion Group Anti-Spam & Bot Commands (/pyq, /mock, /pdf)
@@ -24,6 +26,7 @@ on:
           - pyq
           - capsule
           - card
+          - checkin
           - sunday
           - group_sweep
 
@@ -43,6 +46,7 @@ jobs:
       TELEGRAM_STUDY_CHANNEL_ID: ${{ secrets.TELEGRAM_STUDY_CHANNEL_ID }}
       TELEGRAM_NOTICE_CHANNEL_ID: ${{ secrets.TELEGRAM_NOTICE_CHANNEL_ID }}
       TELEGRAM_GROUP_ID: ${{ secrets.TELEGRAM_GROUP_ID || '-1002815379745' }}
+      TELEGRAM_NOTICE_GROUP_ID: ${{ secrets.TELEGRAM_NOTICE_GROUP_ID }}
       TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -79,6 +83,9 @@ jobs:
           fi
           if [ "$MODE" = "card" ] || [ "$CRON" = "0 8 * * *" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode card
+          fi
+          if [ "$MODE" = "checkin" ] || [ "$CRON" = "30 14 * * *" ]; then
+            python automation/telegram/daily_capsule_and_card.py --mode checkin
           fi
           if [ "$MODE" = "sunday" ] || [ "$CRON" = "30 3 * * 0" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode sunday

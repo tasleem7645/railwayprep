@@ -19,9 +19,11 @@ BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '').strip()
 # - NOTICE_CHANNEL_ID: Dedicated search-friendly Railway Alerts channel (falls back to CHANNEL_ID if secret unset)
 CHANNEL_ID = os.getenv('TELEGRAM_CHANNEL_ID', '-1002047409648').strip()
 STUDY_CHANNEL_ID = os.getenv('TELEGRAM_STUDY_CHANNEL_ID', '').strip() or CHANNEL_ID
-NOTICE_CHANNEL_ID = os.getenv('TELEGRAM_NOTICE_CHANNEL_ID', '').strip() or CHANNEL_ID
+NOTICE_CHANNEL_ID = os.getenv('TELEGRAM_NOTICE_CHANNEL_ID', '').strip() or '-1006042419890'
 
 GROUP_ID = os.getenv('TELEGRAM_GROUP_ID', '-1002815379745').strip()
+NOTICE_GROUP_ID = os.getenv('TELEGRAM_NOTICE_GROUP_ID', '').strip() or '-1006052201333'
+GROUP_IDS = tuple(dict.fromkeys([g for g in (GROUP_ID, NOTICE_GROUP_ID) if g]))
 ADMIN_CHAT_ID = os.getenv('TELEGRAM_ADMIN_CHAT_ID', '').strip()
 
 
@@ -31,6 +33,7 @@ DEFAULT_STATE = {
     'seen_notice_fps': [],
     'capsule_index': 0,
     'card_index': 0,
+    'checkin_index': 0,
     'last_update_id': 0,
     'notified_payment_ids': [],
     'notified_report_ids': [],
