@@ -187,13 +187,22 @@ export default function Footer({
             </p>
             <div className="flex flex-col gap-2">
               <a
+                href={community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 text-slate-950 font-black text-xs shadow-md shadow-rose-950/30 transition-all"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Alerts ({community.telegramAlertsChannelName || '@RRB_Alerts_Official'})</span>
+              </a>
+              <a
                 href={community.telegramChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-md shadow-sky-950 transition-colors"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Channel ({community.telegramChannelName})</span>
+                <span>Study ({community.telegramChannelName})</span>
               </a>
               <a
                 href="/contact-us"

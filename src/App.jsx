@@ -1,6 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
+import LiveNoticeTicker from './components/LiveNoticeTicker';
 import DailyQuizCard from './components/DailyQuizCard';
 import Footer from './components/Footer';
 import AdBanner from './components/AdBanner';
@@ -939,6 +940,9 @@ export default function App() {
               }}
               onOpenPassPro={() => setIsPassProOpen(true)}
             />
+
+            {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}
+            <LiveNoticeTicker />
 
             {/* Ongoing / Incomplete Test Resume Banner (Testbook Style UX) */}
             {savedSession && (

@@ -33,6 +33,7 @@ from tg_client import (
     CHANNEL_ID,
     LIVE_CACHE_FILE,
     NOTICE_CHANNEL_ID,
+    PUBLIC_LIVE_CACHE_FILE,
     SITE_URL,
     load_state,
     save_state,
@@ -45,6 +46,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 IST = timezone(timedelta(hours=5, minutes=30))
 RRB_BASE = 'https://rrb.indianrailways.gov.in'
+RRB_PROXY_URL = os.getenv('RRB_PROXY_URL', '').strip() or f"{SITE_URL.rstrip('/')}/api/rrb-proxy"
 
 RRB_BOARDS = [
     ('ahmedabad', 'RRB Ahmedabad'),
@@ -222,6 +224,46 @@ def _curl_fetch_bytes(url, referer, cookie_jar, max_time=14):
     return None
 
 
+def _parse_tab_rows(tab_html, slug, board_name, portal_url, max_age_hours, now_utc):
+    """Parse notice rows from an official RRB /getdata HTML table fragment."""
+    found = []
+    if not tab_html or 'Request Rejected' in tab_html:
+        return found
+    for row_html in re.findall(r'<tr[^>]*>(.*?)</tr>', tab_html, re.S | re.I)[1:]:
+        tds = [clean_text(td) for td in re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S | re.I)]
+        if len(tds) < 5:
+            continue
+        cen, category, title, pub_str = tds[1], tds[2], tds[3], tds[4]
+        dt_utc = parse_dd_mm_yyyy_ist(pub_str)
+        if not is_within_age(dt_utc, max_age_hours, now_utc):
+            continue
+
+        pdfs = []
+        for opt_val, opt_lbl in re.findall(r'<option[^>]+value="([^"]+)"[^>]*>(.*?)</option>', row_html, re.S | re.I):
+            if '.pdf' in opt_val.lower() or '/-/image/' in opt_val.lower():
+                full_pdf = opt_val if opt_val.startswith('http') else f'{RRB_BASE}{quote(opt_val, safe="/:-_.()~")}'
+                lbl = clean_text(opt_lbl) or 'Notice PDF'
+                pdfs.append((lbl, full_pdf))
+
+        ext_links = re.findall(r"confirmAndOpen\(['\"]([^'\"]+)['\"]\)", row_html)
+        ext_links = [u.replace('//EForms', '/EForms') for u in ext_links]
+
+        found.append({
+            'kind': 'official_rrb',
+            'slug': slug,
+            'board': board_name,
+            'cen': cen,
+            'category': category,
+            'title': title,
+            'pub_str': pub_str,
+            'dt_utc': dt_utc,
+            'portal_url': portal_url,
+            'pdfs': pdfs,
+            'ext_links': ext_links,
+        })
+    return found
+
+
 def fetch_board_recent_rows(slug, board_name, max_age_hours, now_utc, use_curl=False):
     """Fetch recent notices for one official RRB board via warm session + getdata."""
     portal_url = f'{RRB_BASE}/{slug}'
@@ -258,42 +300,34 @@ def fetch_board_recent_rows(slug, board_name, max_age_hours, now_utc, use_curl=F
             for rel_href in list(cat_links.keys())[:6]:
                 q_part = rel_href.replace(' ', '%20')
                 tab_html = get_text_with_mode(f'{RRB_BASE}{q_part}', s=s, cookie_jar=cookie_jar)
-                if not tab_html or 'Request Rejected' in tab_html:
-                    continue
-                for row_html in re.findall(r'<tr[^>]*>(.*?)</tr>', tab_html, re.S | re.I)[1:]:
-                    tds = [clean_text(td) for td in re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S | re.I)]
-                    if len(tds) < 5:
-                        continue
-                    cen, category, title, pub_str = tds[1], tds[2], tds[3], tds[4]
-                    dt_utc = parse_dd_mm_yyyy_ist(pub_str)
-                    if not is_within_age(dt_utc, max_age_hours, now_utc):
-                        continue
-
-                    pdfs = []
-                    for opt_val, opt_lbl in re.findall(r'<option[^>]+value="([^"]+)"[^>]*>(.*?)</option>', row_html, re.S | re.I):
-                        if '.pdf' in opt_val.lower() or '/-/image/' in opt_val.lower():
-                            full_pdf = opt_val if opt_val.startswith('http') else f'{RRB_BASE}{quote(opt_val, safe="/:-_.()~")}'
-                            lbl = clean_text(opt_lbl) or 'Notice PDF'
-                            pdfs.append((lbl, full_pdf))
-
-                    ext_links = re.findall(r"confirmAndOpen\(['\"]([^'\"]+)['\"]\)", row_html)
-                    ext_links = [u.replace('//EForms', '/EForms') for u in ext_links]
-
-                    found.append({
-                        'kind': 'official_rrb',
-                        'slug': slug,
-                        'board': board_name,
-                        'cen': cen,
-                        'category': category,
-                        'title': title,
-                        'pub_str': pub_str,
-                        'dt_utc': dt_utc,
-                        'portal_url': portal_url,
-                        'pdfs': pdfs,
-                        'ext_links': ext_links,
-                    })
+                found.extend(_parse_tab_rows(tab_html, slug, board_name, portal_url, max_age_hours, now_utc))
     except Exception as e:
         print(f'RRB board warn ({slug}): {type(e).__name__}')
+    return found
+
+
+def fetch_board_via_proxy(slug, board_name, max_age_hours, now_utc):
+    """Fetch recent notices for one official RRB board via Cloudflare Pages /api/rrb-proxy."""
+    portal_url = f'{RRB_BASE}/{slug}'
+    found = []
+    if not RRB_PROXY_URL:
+        return found
+    try:
+        r = requests.get(
+            RRB_PROXY_URL,
+            params={'mode': 'board', 'slug': slug, 'hours': str(int(max_age_hours))},
+            headers=UA_HEADERS,
+            timeout=(8, 22),
+        )
+        if r.status_code != 200:
+            return found
+        data = r.json()
+        if not data.get('ok'):
+            return found
+        for tab in data.get('tabs') or []:
+            found.extend(_parse_tab_rows(tab.get('html', ''), slug, board_name, portal_url, max_age_hours, now_utc))
+    except Exception as e:
+        print(f'RRB proxy warn ({slug}): {type(e).__name__}')
     return found
 
 
@@ -302,6 +336,7 @@ def fetch_all_official_rrb(max_age_hours=48):
     raw_rows = []
     # Quick single-board connectivity probe (avoids multi-minute hang if runner IP is blocked)
     use_curl = False
+    use_proxy = False
     probe_ok = False
     try:
         r_chk = requests.get(f'{RRB_BASE}/chandigarh', headers=UA_HEADERS, timeout=(6, 10), verify=False)
@@ -314,13 +349,29 @@ def fetch_all_official_rrb(max_age_hours=48):
             if raw_chk and b'notificationsCollectData' in raw_chk:
                 probe_ok = True
                 use_curl = True
+    if not probe_ok and RRB_PROXY_URL:
+        try:
+            r_px = requests.get(
+                RRB_PROXY_URL,
+                params={'mode': 'board', 'slug': 'chandigarh', 'hours': str(int(max_age_hours))},
+                headers=UA_HEADERS,
+                timeout=(8, 16),
+            )
+            if r_px.status_code == 200 and r_px.json().get('ok'):
+                probe_ok = True
+                use_proxy = True
+                print(f'Direct RRB blocked — using Cloudflare proxy ({RRB_PROXY_URL}) for 21-RRB scan!')
+        except Exception as e_px:
+            print(f'RRB proxy probe warn: {type(e_px).__name__}')
+
     if not probe_ok:
         print('Official RRB portal unreachable from current runner IP — using fresh news/FreeJobAlert/PIB feeds.')
         return []
 
+    fetcher = fetch_board_via_proxy if use_proxy else lambda s, n, h, dt: fetch_board_recent_rows(s, n, h, dt, use_curl)
     pool = ThreadPoolExecutor(max_workers=4)
     try:
-        futs = [pool.submit(fetch_board_recent_rows, slug, name, max_age_hours, now_utc, use_curl) for slug, name in RRB_BOARDS]
+        futs = [pool.submit(fetcher, slug, name, max_age_hours, now_utc) for slug, name in RRB_BOARDS]
         try:
             for f in as_completed(futs, timeout=28):
                 raw_rows.extend(f.result())
@@ -366,6 +417,8 @@ def fetch_all_official_rrb(max_age_hours=48):
             'uid': make_uid('official', g['cen'], clean_title, g['pub_str'], g['slug'] if g['is_zone_specific'] else 'central'),
             'event_fp': compute_event_fingerprint(f"CEN {g['cen']} {g['category']} {clean_title}", g['dt_utc']),
             'kind': 'official_rrb',
+            'slug': g['slug'],
+            'use_proxy': use_proxy,
             'cen': g['cen'],
             'category': g['category'],
             'headline': f"CEN {g['cen']}: {clean_title}",
@@ -381,47 +434,60 @@ def fetch_all_official_rrb(max_age_hours=48):
     return items
 
 
-def fetch_freejobalert_railway(max_age_hours=36):
+def _parse_freejobalert_html(page_html, max_age_hours, now_utc):
     items = []
+    for row_html in re.findall(r'<tr[^>]*>(.*?)</tr>', page_html or '', re.S | re.I):
+        tds_raw = re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S | re.I)
+        if len(tds_raw) < 3:
+            continue
+        tds = [clean_text(c) for c in tds_raw]
+        dt_utc = parse_dd_mm_yyyy_ist(tds[0])
+        if not is_within_age(dt_utc, max_age_hours, now_utc):
+            continue
+        row_blob = ' | '.join(tds)
+        if NOISE_REJECT_RE.search(row_blob) or not RAILWAY_POSITIVE_RE.search(row_blob):
+            continue
+        link_m = re.search(r'href="(https?://[^"]+)"', row_html)
+        if not link_m:
+            continue
+        headline = ' — '.join(c for c in tds[1:4] if c)
+        items.append({
+            'uid': make_uid('fja', headline, tds[0]),
+            'event_fp': compute_event_fingerprint(headline, dt_utc),
+            'kind': 'portal_news',
+            'cen': '',
+            'category': 'Railway Vacancy / Notice',
+            'headline': headline[:180],
+            'source': 'FreeJobAlert Railway',
+            'link': link_m.group(1),
+            'portal_url': 'https://www.freejobalert.com/railway-jobs/',
+            'ext_link': '',
+            'pdfs_map': {},
+            'published': tds[0],
+            'dt_utc': dt_utc,
+            'priority': 2,
+        })
+    return items
+
+
+def fetch_freejobalert_railway(max_age_hours=36):
     now_utc = datetime.now(timezone.utc)
     try:
         r = requests.get('https://www.freejobalert.com/railway-jobs/', headers=UA_HEADERS, timeout=12)
-        if r.status_code != 200:
-            return items
-        for row_html in re.findall(r'<tr[^>]*>(.*?)</tr>', r.text, re.S | re.I):
-            tds_raw = re.findall(r'<td[^>]*>(.*?)</td>', row_html, re.S | re.I)
-            if len(tds_raw) < 3:
-                continue
-            tds = [clean_text(c) for c in tds_raw]
-            dt_utc = parse_dd_mm_yyyy_ist(tds[0])
-            if not is_within_age(dt_utc, max_age_hours, now_utc):
-                continue
-            row_blob = ' | '.join(tds)
-            if NOISE_REJECT_RE.search(row_blob) or not RAILWAY_POSITIVE_RE.search(row_blob):
-                continue
-            link_m = re.search(r'href="(https?://[^"]+)"', row_html)
-            if not link_m:
-                continue
-            headline = ' — '.join(c for c in tds[1:4] if c)
-            items.append({
-                'uid': make_uid('fja', headline, tds[0]),
-                'event_fp': compute_event_fingerprint(headline, dt_utc),
-                'kind': 'portal_news',
-                'cen': '',
-                'category': 'Railway Vacancy / Notice',
-                'headline': headline[:180],
-                'source': 'FreeJobAlert Railway',
-                'link': link_m.group(1),
-                'portal_url': 'https://www.freejobalert.com/railway-jobs/',
-                'ext_link': '',
-                'pdfs_map': {},
-                'published': tds[0],
-                'dt_utc': dt_utc,
-                'priority': 2,
-            })
+        if r.status_code == 200:
+            return _parse_freejobalert_html(r.text, max_age_hours, now_utc)
     except Exception as e:
-        print('FreeJobAlert Railway warn:', e)
-    return items
+        print('FreeJobAlert direct warn:', type(e).__name__)
+    if RRB_PROXY_URL:
+        try:
+            rp = requests.get(RRB_PROXY_URL, params={'mode': 'freejobalert'}, headers=UA_HEADERS, timeout=14)
+            if rp.status_code == 200:
+                payload = rp.json()
+                if payload.get('ok'):
+                    return _parse_freejobalert_html(payload.get('html', ''), max_age_hours, now_utc)
+        except Exception as ep:
+            print('FreeJobAlert proxy warn:', type(ep).__name__)
+    return []
 
 
 def fetch_fresh_news_feeds(max_age_hours=36):
@@ -536,20 +602,22 @@ def render_pdf_preview_png(pdf_path, out_png_path, badge_title):
         return False
 
 
-def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh'):
-    """Download valid official PDF files (max 15 MB each) using a warm RRB session cookie + curl fallback."""
+def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh', use_proxy=False, board_slug=''):
+    """Download valid official PDF files (max 15 MB each) via warm session, curl, or Cloudflare proxy."""
     downloaded = []
     if not pdfs_map:
         return downloaded
+    slug = (board_slug or portal_url.rstrip('/').rsplit('/', 1)[-1] or 'chandigarh').lower()
     s = requests.Session()
     s.headers.update({**UA_HEADERS, 'Referer': portal_url, 'Connection': 'keep-alive'})
     s.verify = False
     jar_path = Path(tmp_dir) / 'dl_cookies.txt'
     use_curl = False
-    try:
-        s.get(portal_url, timeout=12)
-    except Exception:
-        use_curl = bool(_curl_fetch_bytes(portal_url, portal_url, jar_path, max_time=15))
+    if not use_proxy:
+        try:
+            s.get(portal_url, timeout=12)
+        except Exception:
+            use_curl = bool(_curl_fetch_bytes(portal_url, portal_url, jar_path, max_time=15))
 
     # Order cleanly: English first (best crisp PNG preview), then Hindi
     ordered = sorted(
@@ -559,17 +627,30 @@ def download_official_pdfs(pdfs_map, tmp_dir, portal_url=f'{RRB_BASE}/chandigarh
     for lbl, url in ordered[:2]:
         try:
             content = b''
-            if not use_curl:
+            if not use_proxy:
+                if not use_curl:
+                    try:
+                        r = s.get(url, timeout=22)
+                        if r.status_code == 200:
+                            content = r.content
+                    except Exception:
+                        use_curl = True
+                if (use_curl or not content) and not content.startswith(b'%PDF'):
+                    if not jar_path.exists():
+                        _curl_fetch_bytes(portal_url, portal_url, jar_path, max_time=15)
+                    content = _curl_fetch_bytes(url, portal_url, jar_path, max_time=25) or b''
+            if (use_proxy or content[:4] != b'%PDF') and RRB_PROXY_URL:
                 try:
-                    r = s.get(url, timeout=22)
-                    if r.status_code == 200:
-                        content = r.content
-                except Exception:
-                    use_curl = True
-            if use_curl or not content:
-                if not jar_path.exists():
-                    _curl_fetch_bytes(portal_url, portal_url, jar_path, max_time=15)
-                content = _curl_fetch_bytes(url, portal_url, jar_path, max_time=25) or b''
+                    rp = requests.get(
+                        RRB_PROXY_URL,
+                        params={'mode': 'pdf', 'slug': slug, 'url': url},
+                        headers=UA_HEADERS,
+                        timeout=25,
+                    )
+                    if rp.status_code == 200 and rp.content[:4] == b'%PDF':
+                        content = rp.content
+                except Exception as ep:
+                    print('PDF proxy warn:', url[:55], type(ep).__name__)
             if content[:4] == b'%PDF' and len(content) <= 15 * 1024 * 1024:
                 safe_name = re.sub(r'[^A-Za-z0-9._-]+', '_', url.split('/')[-2] if '/examsDocuments' in url else lbl)[:80]
                 if not safe_name.lower().endswith('.pdf'):
@@ -637,7 +718,13 @@ def update_live_cache(candidates):
         }
         for c in candidates[:25]
     ]
-    LIVE_CACHE_FILE.write_text(json.dumps({'updated_at_ist': datetime.now(IST).isoformat(), 'notices': serializable}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    payload = json.dumps({'updated_at_ist': datetime.now(IST).isoformat(), 'notices': serializable}, indent=2, ensure_ascii=False) + '\n'
+    LIVE_CACHE_FILE.write_text(payload, encoding='utf-8')
+    try:
+        PUBLIC_LIVE_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        PUBLIC_LIVE_CACHE_FILE.write_text(payload, encoding='utf-8')
+    except Exception as e:
+        print('Public live cache write warn:', e)
 
 
 def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hours=36):
@@ -694,7 +781,13 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
         posted_via_photo = False
         if item['pdfs_map']:
             with tempfile.TemporaryDirectory() as td:
-                dl_pdfs = download_official_pdfs(item['pdfs_map'], td, portal_url=item.get('portal_url') or f'{RRB_BASE}/chandigarh')
+                dl_pdfs = download_official_pdfs(
+                    item['pdfs_map'],
+                    td,
+                    portal_url=item.get('portal_url') or f'{RRB_BASE}/chandigarh',
+                    use_proxy=item.get('use_proxy', False),
+                    board_slug=item.get('slug', ''),
+                )
                 if dl_pdfs:
                     preview_png = Path(td) / 'preview.png'
                     badge = f"CEN {item['cen']} • {item['published']}" if item['cen'] else item['published']

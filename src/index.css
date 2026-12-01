@@ -45,6 +45,15 @@
   touch-action: manipulation;
 }
 
+/* Native <dialog> top-layer scroll containment per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* KaTeX typography & mobile overflow protection */
 .katex-display {
   margin: 0.55rem 0;

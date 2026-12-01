@@ -8,6 +8,7 @@ import requests
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STATE_FILE = Path(__file__).resolve().parent / 'state.json'
 LIVE_CACHE_FILE = Path(__file__).resolve().parent / 'live_notices_cache.json'
+PUBLIC_LIVE_CACHE_FILE = REPO_ROOT / 'public' / 'live_notices_cache.json'
 DATA_DIR = REPO_ROOT / 'src' / 'data'
 
 SITE_URL = os.getenv('SITE_URL', 'https://railwayprep.com').rstrip('/')
