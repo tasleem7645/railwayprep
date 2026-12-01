@@ -180,9 +180,130 @@ export const SEO_ROUTES = [
     priority: '0.5',
     ogType: 'article',
   },
+  {
+    routeKey: 'guides',
+    path: '/guides',
+    title: 'Railway Exam Guides, Syllabi & Formula Handbooks | RailwayPrep PRO',
+    description:
+      'Complete bilingual RRB exam blueprints, CEN 01/2026 ALP Medical & CBAT guide, Physics/Chemistry/Maths formulas, NCERT 26-chapter science roadmap & zone cutoffs.',
+    keywords: 'Railway exam study guides, RRB ALP medical CBAT guide, Railway science maths formulas, RRB cutoff zone guide',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    routeKey: 'guides/rrb-alp-syllabus-medical-cbat',
+    path: '/guides/rrb-alp-syllabus-medical-cbat',
+    title: 'RRB ALP 2026 Syllabus, 11,127 Vacancies, A-1 Medical & CBAT Psycho Guide | RailwayPrep PRO',
+    description:
+      'Complete official breakdown of RRB ALP CEN 01/2026: 11,127 vacancies, CBT-1 & CBT-2 Part A/B pattern, 35% trade passing rule, A-1 eye medical standards, and 5 CBAT psycho batteries.',
+    keywords: 'RRB ALP 2026 syllabus, CEN 01/2026 vacancies, ALP A1 medical standard Annexure VIII, ALP CBAT 5 batteries',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/rrb-ntpc-ug-graduate-exam-guide',
+    path: '/guides/rrb-ntpc-ug-graduate-exam-guide',
+    title: 'RRB NTPC UG, Graduate Level & Station Master 2026 Exam Guide | RailwayPrep PRO',
+    description:
+      'Detailed syllabus, CBT-1 & CBT-2 question distribution, medical standards, and post-wise vacancies for RRB NTPC UG CEN 07/2026, NTPC Graduate CEN 06/2026 & Station Master CEN 08/2026.',
+    keywords: 'RRB NTPC UG 2026 syllabus, NTPC Graduate CEN 06/2026, Station Master CEN 08/2026 pattern',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/rrb-group-d-level1-rpf-guide',
+    path: '/guides/rrb-group-d-level1-rpf-guide',
+    title: 'RRB Group D Level-1 (22,195 Posts) & RPF SI/Constable Syllabus Guide | RailwayPrep PRO',
+    description:
+      'Complete CBT pattern, negative marking rules, Science 25 / Maths 25 / Reasoning 30 / GA 20 weightage, medical standards & syllabus for RRB Group D CEN 09/2025 & RPF recruitment.',
+    keywords: 'RRB Group D 22195 vacancy syllabus, CEN 09/2025 exam pattern, RPF SI constable syllabus',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/rrb-technician-je-exam-guide',
+    path: '/guides/rrb-technician-je-exam-guide',
+    title: 'RRB Technician Grade I/III (6,557 Posts) & RRB JE Complete Guide | RailwayPrep PRO',
+    description:
+      'Updated exam pattern, CBT marks distribution, Basic Science/Engineering & technical trade syllabus for RRB Technician CEN 02/2026 and Junior Engineer CEN 04/2026.',
+    keywords: 'RRB Technician Grade 3 syllabus, CEN 02/2026 6557 posts, RRB JE CEN 04/2026 pattern',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/physics-chemistry-railway-formulas',
+    path: '/guides/physics-chemistry-railway-formulas',
+    title: 'Railway CBT Physics & Chemistry Formula Handbook (Hindi & English) | RailwayPrep PRO',
+    description:
+      'Complete last-minute revision formulas for Railway Physics (Motion, Work-Energy, Electricity, Mirror/Lens Optics) and Chemistry (Common Salts, pH Scale & Reactivity Series).',
+    keywords: 'Railway Physics formulas Hindi English, Ohm law resistivity numericals RRB, Chemistry pH values washing soda POP',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/maths-reasoning-railway-formulas',
+    path: '/guides/maths-reasoning-railway-formulas',
+    title: 'Railway Maths & Reasoning Rapid Formula Sheet (Trains, CI-SI, Trig & Clock) | RailwayPrep PRO',
+    description:
+      'High-speed Railway CBT shortcuts for Trains & Relative Speed, 2-Yr/3-Yr CI-SI Difference, Trigonometry Value Table, 2D/3D Mensuration, Clock Angle & Dice Rules.',
+    keywords: 'Railway maths formulas online, CI SI difference formula RRB, Trigonometry table tricks, Clock mirror reasoning',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/maths-mastery-ch1-ch4-shortcuts',
+    path: '/guides/maths-mastery-ch1-ch4-shortcuts',
+    title: 'Railway Maths Mastery (Chapters 1–4): Number System, Percentage, Profit-Loss & SI/CI | RailwayPrep PRO',
+    description:
+      '60-second revision rules and RRB CBT trap alerts covering Co-Prime Divisibility (72/88/99), C9 Check, Fraction Bridge, AB Rule, Profit-Loss Multipliers & Compound Interest Shortcuts.',
+    keywords: 'Number system divisibility 72 88 C9 trick, Percentage AB rule fraction bridge, Profit loss RRB shortcuts',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/ncert-class-9-10-science-blueprint',
+    path: '/guides/ncert-class-9-10-science-blueprint',
+    title: 'NCERT Class 9 & 10 Complete 26-Chapter Railway Science Blueprint | RailwayPrep PRO',
+    description:
+      'Full chapter-by-chapter study roadmap across all 26 Class 9 & Class 10 NCERT Physics, Chemistry, and Biology chapters mapped to verified RRB ALP, Group D & Technician PYQ hotspots.',
+    keywords: 'NCERT class 9 10 science railway syllabus, 26 science chapters RRB Group D, NCERT bilingual notes',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/21-rrb-zones-expected-cutoff-guide',
+    path: '/guides/21-rrb-zones-expected-cutoff-guide',
+    title: 'RRB Zone-Wise Expected Cutoff Benchmarks & Shift Normalization Guide | RailwayPrep PRO',
+    description:
+      'Compare competition tiers across major RRBs (Prayagraj, Chandigarh, Patna, Ajmer, Kolkata, Secunderabad, Mumbai, Bilaspur, Guwahati), shift normalization impact & Part-B 35% qualifying rules.',
+    keywords: 'RRB zone wise expected cutoff 2026, Prayagraj Chandigarh Patna safe score, Railway shift normalization',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
 ];
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
+
+export function isStudyGuideRoute(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  return k === 'guides' || k.startsWith('guides/');
+}
+
+export function extractGuideSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!k.startsWith('guides/')) return null;
+  return k.slice('guides/'.length) || null;
+}
 
 export const LEGAL_PAGE_KEYS = [
   'about-us',

@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  extractGuideSlug,
+  isStudyGuideRoute,
   SEO_ROUTES,
   SITE_ORIGIN,
   LEGAL_PAGE_KEYS,
@@ -11,6 +13,13 @@ import {
   getLegalPolicySections,
   getPublicBusinessMeta,
 } from '../src/data/legalPoliciesContent.js';
+import { getAllStudyGuides, getStudyGuideBySlug } from '../src/data/studyGuidesData.js';
+import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
+import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
+import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
+import { CHEATSHEETS_DATA } from '../src/data/cheatsheetsData.js';
+import { RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../src/utils/cutoffCalculator.js';
+import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -141,9 +150,65 @@ function buildStructuredData(route, meta) {
     });
   }
 
+  if (route.routeKey.startsWith('guides/')) {
+    const g = getStudyGuideBySlug(extractGuideSlug(route.routeKey));
+    if (g) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: g.title,
+        description: g.description,
+        mainEntityOfPage: fullUrl,
+        author: { '@type': 'Organization', name: meta.brandName },
+        publisher: {
+          '@type': 'Organization',
+          name: meta.brandName,
+          logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/logo.jpg` },
+        },
+      });
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Study Guides', item: `${SITE_ORIGIN}/guides` },
+          { '@type': 'ListItem', position: 3, name: g.title, item: fullUrl },
+        ],
+      });
+    }
+  }
+
   return schemas
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join('\n    ');
+}
+
+function renderHtmlTable(headers = [], rows = []) {
+  if (!rows.length) return '';
+  return `<div style="overflow-x:auto;margin:14px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #1e293b;font-size:13px;"><thead><tr style="background:#0f172a;color:#5eead4;">${headers
+    .map((h) => `<th style="padding:8px 10px;border:1px solid #1e293b;text-align:left;">${escapeHtml(h)}</th>`)
+    .join('')}</tr></thead><tbody>${rows
+    .map(
+      (r) =>
+        `<tr>${r
+          .map((c) => `<td style="padding:8px 10px;border:1px solid #1e293b;vertical-align:top;">${escapeHtml(String(c ?? ''))}</td>`)
+          .join('')}</tr>`
+    )
+    .join('')}</tbody></table></div>`;
+}
+
+function renderGuideSectionsHtml(sections = []) {
+  return sections
+    .map(
+      (sec) => `<section style="margin-top:22px;">
+        <h2>${escapeHtml(sec.heading)}</h2>
+        ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
+        ${sec.bullets?.length ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('\n')}</ul>` : ''}
+        ${sec.table ? renderHtmlTable(sec.table.headers, sec.table.rows) : ''}
+        ${sec.callout ? `<p style="padding:10px 14px;background:#1e293b;border-left:4px solid #f59e0b;"><strong>Note:</strong> ${escapeHtml(sec.callout)}</p>` : ''}
+      </section>`
+    )
+    .join('\n');
 }
 
 function buildStaticNavAndFooterHtml(meta) {
@@ -152,6 +217,7 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/mock-tests', label: 'Test Series' },
     { href: '/pyq-explorer', label: 'PYQ Bank' },
     { href: '/super-coaching', label: 'NCERT Science Notes' },
+    { href: '/guides', label: 'Study Guides' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
     { href: '/pricing', label: `Pricing (₹${meta.passProPrice})` },
@@ -222,21 +288,275 @@ function buildStaticBodyHtml(route, policies, meta) {
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a> and <a href="/refund-policy">Refund Policy</a>.</p>
       </section>`;
-  } else {
+  } else if (route.routeKey === 'guides') {
+    const guides = getAllStudyGuides();
+    mainInner = `
+      <article>
+        <h1>Railway Exam Syllabi, Formula Handbooks &amp; Study Guides</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${guides
+          .map(
+            (g) => `<section style="margin-top:18px;padding-bottom:14px;border-bottom:1px solid #1e293b;">
+              <h2><a href="${escapeHtml(g.path)}" style="color:#5eead4;text-decoration:none;">${escapeHtml(g.title)}</a></h2>
+              <p><strong>${escapeHtml(g.category)}</strong> • ${escapeHtml(g.readTime)} • Updated ${escapeHtml(g.updatedAt)}</p>
+              <p>${escapeHtml(g.description)}</p>
+            </section>`
+          )
+          .join('\n')}
+      </article>`;
+  } else if (isStudyGuideRoute(route.routeKey)) {
+    const g = getStudyGuideBySlug(extractGuideSlug(route.routeKey));
+    const allGuides = getAllStudyGuides();
+    if (g) {
+      mainInner = `
+        <article>
+          <p><a href="/guides" style="color:#5eead4;">← All Railway Study Guides</a></p>
+          <h1>${escapeHtml(g.title)}</h1>
+          <p><strong>${escapeHtml(g.category)}</strong> • ${escapeHtml(g.readTime)} • Updated ${escapeHtml(g.updatedAt)}</p>
+          <p>${escapeHtml(g.description)}</p>
+          ${renderGuideSectionsHtml(g.sections)}
+          <section style="margin-top:26px;">
+            <h2>More Railway Preparation Guides</h2>
+            <ul>
+              ${allGuides
+                .filter((x) => x.slug !== g.slug)
+                .map((x) => `<li><a href="${escapeHtml(x.path)}" style="color:#5eead4;">${escapeHtml(x.title)}</a></li>`)
+                .join('\n')}
+            </ul>
+          </section>
+        </article>`;
+    }
+  } else if (route.routeKey === 'syllabus') {
     mainInner = `
       <article>
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Complete Bilingual Railway CBT Preparation Ecosystem</h2>
-          <p>${escapeHtml(meta.brandName)} provides authentic TCS iON pattern mock simulation (+1 mark correct, -1/3 negative marking) across RRB ALP (CBT-1, CBT-2 Part A &amp; 15 ITI Trades, Stage-3 CBAT), RRB NTPC (Graduate &amp; Undergraduate), RRB Group D Level-1, RRB Technician Grade I &amp; III, RRB JE &amp; RPF examinations.</p>
+          <h2>All 8 Railway Recruitment Pipelines (2025–2026 CEN Notifications)</h2>
+          ${renderHtmlTable(
+            ['Exam Name', 'Total Vacancies', 'Pay Scale', 'Age Limit', 'Stages / Pattern'],
+            RAILWAY_SYLLABUS.map((ex) => [
+              ex.name,
+              ex.totalVacancies,
+              ex.payScale,
+              ex.ageLimit,
+              (ex.stages || []).map((s) => s.stageName).join(' → '),
+            ])
+          )}
+        </section>
+        <section style="margin-top:20px;">
+          <h2>Detailed Exam Blueprints &amp; Medical Rules</h2>
           <ul>
-            <li><a href="/mock-tests">651+ Bilingual Railway CBT Mock Tests</a> — Official shift full papers, pure subject sectionals &amp; 15 ITI technical trade mocks.</li>
-            <li><a href="/pyq-explorer">14,383+ Topic-Wise Railway PYQ Bank</a> — Filter by Exam, Cycle, Subject, Chapter &amp; Topic with instant mini CBT drills and Mistake Notebook spaced repetition.</li>
-            <li><a href="/super-coaching">Maths Mastery &amp; NCERT Class 9–10 Visual Science Pro Labs</a> — Animated SVG concepts, 2–4 solving methods per PYQ, and formula sheets.</li>
-            <li><a href="/syllabus">Updated RRB Syllabus &amp; 21-RRB Official Notices</a> — Complete stage-wise exam patterns, medical standards (A1/A2/B1), and live zone radar.</li>
-            <li><a href="/tools">RRB Score Calculator, Cutoff Gauge &amp; CBAT Psychometric Trainer</a> — Real-time normalized cutoff analysis and Stage-3 psycho batteries.</li>
-            <li><a href="/pricing">Pass Pro Plans (₹${meta.passProPrice}/Year INR)</a> — Shift 1 free without login; Shifts 2–3 free after signup.</li>
+            <li><a href="/guides/rrb-alp-syllabus-medical-cbat" style="color:#5eead4;">RRB ALP CEN 01/2026 Complete Guide: 11,127 Vacancies, A-1 Vision &amp; 5 CBAT Batteries</a></li>
+            <li><a href="/guides/rrb-ntpc-ug-graduate-exam-guide" style="color:#5eead4;">RRB NTPC UG &amp; Graduate Level Complete Pattern &amp; Post-Wise Breakup</a></li>
+            <li><a href="/guides/rrb-group-d-level1-rpf-guide" style="color:#5eead4;">RRB Group D (22,195 Vacancies) &amp; RPF Syllabus Guide</a></li>
+            <li><a href="/guides/rrb-technician-je-exam-guide" style="color:#5eead4;">RRB Technician Grade I/III &amp; RRB JE CBT Syllabus Guide</a></li>
+          </ul>
+        </section>
+      </article>`;
+  } else if (route.routeKey === 'super-coaching') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>NCERT Class 9 &amp; 10 Complete 26-Chapter Bilingual Science Index</h2>
+          ${renderHtmlTable(
+            ['Class & Subject', 'Chapter', 'English & Hindi Title', 'PYQ Hits'],
+            NCERT_CHAPTER_CATALOG.map((c) => [
+              `${c.classId.toUpperCase()} • ${c.subjectId.toUpperCase()}`,
+              `Ch ${c.chapterNumber}`,
+              `${c.title?.en || ''} (${c.title?.hi || ''})`,
+              `${c.pyqHits || 0}+ RRB PYQs`,
+            ])
+          )}
+        </section>
+        <section style="margin-top:20px;">
+          <h2>Railway Mathematics Mastery Curriculum (13 Chapters — Ch 1–4 Live)</h2>
+          ${renderHtmlTable(
+            ['Ch #', 'Chapter Name', 'Track', 'Highlights'],
+            MATHS_CHAPTER_CATALOG.map((m) => [
+              `Ch ${m.chapterNumber}`,
+              m.taxonomyChapterName || m.id,
+              m.trackId,
+              m.status === 'live' ? 'LIVE Multi-Method Solved PYQs + SVG Labs' : 'Planned',
+            ])
+          )}
+        </section>
+        <p>Read downloadable formula reference guides: <a href="/guides/physics-chemistry-railway-formulas" style="color:#5eead4;">Physics &amp; Chemistry Formulas</a> and <a href="/guides/maths-reasoning-railway-formulas" style="color:#5eead4;">Maths &amp; Reasoning Formulas</a>.</p>
+      </article>`;
+  } else if (route.routeKey === 'mock-tests') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>Official Bilingual CBT Test Series Architecture (651+ Tests)</h2>
+          ${renderHtmlTable(
+            ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
+            [
+              ['RRB ALP 2026 CBT-1 (CEN 01/2026)', '9 Full Shifts (75 Qs / 60 Mins) + Subject Sectionals', 'Shift 1 Free (No Login) • Shifts 2–3 Free Login', '+1 Correct, -0.33 Negative'],
+              ['RRB ALP 2025 CBT-1 Solved Papers', '10 Official Shift Papers + Topic Sectionals', 'Shift 1 Free • Full Series via Pass Pro / Referral', '+1 Correct, -0.33 Negative'],
+              ['RRB ALP CBT-2 Part A & 15 ITI Trades', '2 Part-A Shifts (100 Qs) + 30 Technical Trade Tests', 'Part-A & Trade Shift 1 Free • 35% Trade Gauge', '+1 Correct, -0.33 Negative'],
+              ['RRB NTPC UG CBT-1 (CEN 06/2024)', '57 Official Shifts (GA 40, Maths 30, Reasoning 30)', 'Shift 1 + 3 Sectionals Free', '+1 Correct, -0.33 Negative'],
+              ['RRB Group D Level-1 (CEN 09/2025)', '48 Official 100-Q Bilingual Shifts + Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
+              ['RRB Technician Grade III (CEN 02/2024)', '23 Full 100-Q Shifts + 92 Subject Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
+            ]
+          )}
+        </section>
+        <section style="margin-top:20px;">
+          <h2>Official Railway Recruitment Exam Stages &amp; Passing Rules</h2>
+          ${renderHtmlTable(
+            ['Exam Track', 'Official Notification', 'Total Vacancies', 'Selection Stages'],
+            RAILWAY_SYLLABUS.slice(0, 6).map((ex) => [
+              ex.name,
+              ex.notificationNo || 'Official CEN',
+              ex.totalVacancies,
+              (ex.stages || []).map((s) => `${s.stageName} (${s.passPercentage || ''})`).join(' | '),
+            ])
+          )}
+        </section>
+        <section style="margin-top:18px;">
+          <h2>Post-Test Analytics, Mistake Notebook &amp; Offline PDFs</h2>
+          <ul>
+            <li>Instant raw score, +1 / -0.33 negative marking deduction analysis, accuracy percentage, and per-question speed radar.</li>
+            <li>Mistake Notebook automatic capture with SM-2 Spaced Repetition (Day 1 → Day 3 → Day 7 → Day 21) CBT re-tests.</li>
+            <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
+          </ul>
+        </section>
+      </article>`;
+  } else if (route.routeKey === 'pyq-explorer') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>5-Level Structured PYQ Filtering &amp; Custom Mini-CBT Generator</h2>
+          <p>Browse 14,383+ official bilingual Railway previous year questions sorted step-by-step across Exam → Recruitment Cycle → Subject (Mathematics, General Science, Reasoning, General Awareness, Basic Science &amp; Engg) → Chapter → Topic.</p>
+          <ul>
+            <li>Launch custom 10, 15, or 25-question timed Mini CBT drills on any weak chapter.</li>
+            <li>Star doubtful PYQs for instant cloud-synced bookmark revision across desktop and mobile.</li>
+            <li>Sync wrong answers automatically into your Mistake Notebook for targeted Day 1 / Day 3 / Day 7 / Day 21 recall drills.</li>
+          </ul>
+        </section>
+        <section style="margin-top:20px;">
+          <h2>Quick Maths &amp; Science Formula Highlights</h2>
+          ${renderHtmlTable(
+            ['Subject', 'High-Yield Topic', 'Sample Golden Tip'],
+            [
+              ...CHEATSHEETS_DATA.physics.map((p) => ['Physics', p.topic, p.examTip]),
+              ...CHEATSHEETS_DATA.chemistry.map((c) => ['Chemistry', c.topic, c.examTip]),
+              ...CHEATSHEETS_DATA.maths.map((m) => ['Mathematics', m.topic, m.examTip]),
+            ]
+          )}
+        </section>
+      </article>`;
+  } else if (route.routeKey === 'daily-quiz') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>Daily Bilingual Speed Quiz &amp; Consistency Streak System</h2>
+          <p>Consistent 10-minute daily revision builds calculation speed and reduces silly negative-marking errors across RRB ALP, Technician, NTPC, and Group D examinations. Completing even one daily rapid quiz or mock paper preserves your active daily streak across guest browsers and cloud-synced student accounts.</p>
+          ${renderHtmlTable(
+            ['Streak Milestone', 'Requirement', 'Purpose'],
+            [
+              ['First Step', 'Complete 1st CBT Test or Daily Quiz', 'Build baseline speed & accuracy tracking'],
+              ['3-Day Spark', 'Maintain 3 consecutive study days', 'Develop daily revision discipline across Science & Maths'],
+              ['7-Day Focus', 'Maintain 7 consecutive study days', 'Reinforce formulas using Mistake Notebook reviews'],
+              ['Rail Warrior', 'Complete 10+ full practice sets', 'Master 90-minute CBT endurance without fatigue'],
+              ['80%+ Sniper', 'Achieve 80%+ net accuracy in a test', 'Eliminate -0.33 negative-mark guesswork'],
+            ]
+          )}
+        </section>
+        <section style="margin-top:20px;">
+          <h2>Core Topic Drills Covered in Daily Quizzes &amp; Telegram Rapid-3</h2>
+          <ul>
+            ${[...CHEATSHEETS_DATA.physics, ...CHEATSHEETS_DATA.chemistry, ...CHEATSHEETS_DATA.maths]
+              .map((item) => `<li><strong>${escapeHtml(item.topic)}:</strong> ${escapeHtml(item.examTip)}</li>`)
+              .join('\n')}
+          </ul>
+          <p>Also join daily scheduled bilingual PYQ polls (10:00 AM, 06:00 PM &amp; 09:00 PM IST Super-3 Rapid Fire) on Telegram via <a href="https://t.me/RailwayPrep_Official" style="color:#5eead4;">@RailwayPrep_Official</a>.</p>
+        </section>
+      </article>`;
+  } else if (route.routeKey === 'tools') {
+    const alpExam = RAILWAY_SYLLABUS.find((e) => e.id === 'rrb-alp');
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>1. RRB Negative Marking Score Formula &amp; Shift Normalization</h2>
+          <p>All major Railway Recruitment Board CBT stages (ALP CBT-1/CBT-2, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per correct option and deduct 1/3rd (-0.333) mark for every wrong attempt. Our Score &amp; Cutoff Calculator estimates raw marks alongside normalized shift swings: ${SHIFT_DIFFICULTY_LEVELS.map((s) => `${s.label} (${s.badge})`).join(', ')}.</p>
+        </section>
+        <section style="margin-top:20px;">
+          <h2>2. Regional RRB Competition Tiers &amp; Expected Safe Benchmarks</h2>
+          ${renderHtmlTable(
+            ['Code', 'RRB Regional Zone', 'Competition Tier', 'Historical Safe Mark Estimate'],
+            RRB_ZONES.map((z) => [z.code, z.name, z.competition, `${z.expectedCutoff}+`])
+          )}
+        </section>
+        ${alpExam?.cbatDetails?.batteries?.length ? `<section style="margin-top:20px;">
+          <h2>3. Stage-3 RRB ALP CBAT Psychometric Trainer (5 Mandatory Batteries)</h2>
+          <p>${escapeHtml(alpExam.cbatDetails.qualifyingCriteria)} (${escapeHtml(alpExam.cbatDetails.meritContribution)}).</p>
+          <ul>
+            ${alpExam.cbatDetails.batteries.map((b) => `<li><strong>${escapeHtml(b.name)}:</strong> ${escapeHtml(b.desc)}</li>`).join('\n')}
+          </ul>
+        </section>` : ''}
+      </article>`;
+  } else if (route.routeKey === 'books') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>Syllabus-Matched Reference Books for RRB ALP, Technician, NTPC &amp; Group D</h2>
+          ${renderHtmlTable(
+            ['Recommended Book Title', 'Publisher', 'Preparation Focus'],
+            (MONETIZATION_CONFIG.affiliate?.recommendedBooks || []).map((b) => [
+              b.title,
+              b.publisher,
+              b.badge,
+            ])
+          )}
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">651+ Bilingual CBT Mocks</a>.</p>
+        </section>
+      </article>`;
+  } else {
+    // Rich Home Page (routeKey === 'home')
+    const guides = getAllStudyGuides();
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
+          <p>${escapeHtml(meta.brandName)} helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 651+ official bilingual mock papers (+1 / -0.33 negative marking), 14,383+ solved PYQs, 26 NCERT Class 9–10 visual science labs, and 13 Maths Mastery modules (Chapters 1–4 live).</p>
+          ${renderHtmlTable(
+            ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
+            RAILWAY_SYLLABUS.map((ex) => [
+              ex.shortName || ex.name,
+              `${ex.totalVacancies} (${ex.notificationNo || 'Official Notice'})`,
+              ex.meritFormula || (ex.stages || []).map((s) => s.stageName).join(' → '),
+            ])
+          )}
+        </section>
+        <section style="margin-top:22px;">
+          <h2>Essential Railway Study Guides &amp; Formula Handbooks</h2>
+          <ul>
+            ${guides
+              .map((g) => `<li><a href="${escapeHtml(g.path)}" style="color:#5eead4;">${escapeHtml(g.title)}</a> — ${escapeHtml(g.description)}</li>`)
+              .join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:22px;">
+          <h2>Core Portal Modules</h2>
+          <ul>
+            <li><a href="/mock-tests" style="color:#5eead4;">651+ Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
+            <li><a href="/pyq-explorer" style="color:#5eead4;">14,383+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
+            <li><a href="/super-coaching" style="color:#5eead4;">NCERT Class 9–10 Visual Science Notes (26 Chapters) &amp; Maths Mastery</a></li>
+            <li><a href="/pricing" style="color:#5eead4;">Pass Pro Annual Plan (₹${meta.passProPrice}/Year INR)</a> or Free 4-Referral Unlock</li>
           </ul>
         </section>
       </article>`;
@@ -381,7 +701,13 @@ function main() {
         ? indexHtmlPath
         : path.join(DIST_DIR, `${route.routeKey}.html`);
 
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf8');
+    if (route.routeKey === 'guides') {
+      const guidesIdx = path.join(DIST_DIR, 'guides', 'index.html');
+      fs.mkdirSync(path.dirname(guidesIdx), { recursive: true });
+      fs.writeFileSync(guidesIdx, pageHtml, 'utf8');
+    }
     generatedCount++;
   }
 

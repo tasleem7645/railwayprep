@@ -165,6 +165,16 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/guides"
+                  onClick={(e) => handleAnchorNav(e, 'guides')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <FileText className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Exam &amp; Formula Study Guides</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/pricing"
                   onClick={(e) => handleAnchorNav(e, 'pricing')}
                   className="text-amber-400 font-bold hover:underline flex items-center gap-1.5"

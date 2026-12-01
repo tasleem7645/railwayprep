@@ -37,7 +37,14 @@ import {
   saveAttemptSummary,
   hydrateAttemptSummariesFromCloud,
 } from './utils/testAttemptTracker';
-import { applyDocumentSeo, LEGAL_PAGE_KEYS, resolveRouteFromLocation, routeKeyToLegalTab } from './utils/seoConfig';
+import {
+  applyDocumentSeo,
+  extractGuideSlug,
+  isStudyGuideRoute,
+  LEGAL_PAGE_KEYS,
+  resolveRouteFromLocation,
+  routeKeyToLegalTab,
+} from './utils/seoConfig';
 import { lazyWithRetry, forceFreshReload, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { Play, Zap } from 'lucide-react';
 
@@ -59,6 +66,7 @@ const LegalCompliancePage = lazyWithRetry(() => import('./components/LegalCompli
 const PricingPageView = lazyWithRetry(() => import('./components/PricingPageView'), lazy);
 const TestSeriesExplorer = lazyWithRetry(() => import('./components/TestSeriesExplorer'), lazy);
 const PYQExplorerView = lazyWithRetry(() => import('./components/PYQExplorerView'), lazy);
+const StudyGuidesView = lazyWithRetry(() => import('./components/StudyGuidesView'), lazy);
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -1273,6 +1281,22 @@ export default function App() {
               onStartFreeTest={() => handleStartMock(RAILWAY_TESTS[0])}
               onNavigateRoute={setActiveTab}
             />
+          )}
+
+          {isStudyGuideRoute(activeTab) && (
+            <>
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+              <StudyGuidesView
+                activeGuideSlug={extractGuideSlug(activeTab)}
+                onSelectGuide={(slug) => setActiveTab(slug ? `guides/${slug}` : 'guides', '')}
+                onNavigateTab={(tab, customSearch) => {
+                  setActiveTab(tab, customSearch || '');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </>
           )}
 
           {LEGAL_PAGE_KEYS.includes(activeTab) && (

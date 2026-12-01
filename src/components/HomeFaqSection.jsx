@@ -63,34 +63,76 @@ export default function HomeFaqSection({ onOpenRoute }) {
       </div>
 
       {onOpenRoute && (
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400">
-          <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" /> Transparent Independent Portal
-          </span>
-          <span>•</span>
-          <a
-            href="/about-us"
-            onClick={(e) => { e.preventDefault(); onOpenRoute('about-us'); }}
-            className="hover:text-teal-300 underline"
-          >
-            About Us
-          </a>
-          <span>•</span>
-          <a
-            href="/privacy-policy"
-            onClick={(e) => { e.preventDefault(); onOpenRoute('privacy-policy'); }}
-            className="hover:text-teal-300 underline"
-          >
-            Privacy Policy
-          </a>
-          <span>•</span>
-          <a
-            href="/contact-us"
-            onClick={(e) => { e.preventDefault(); onOpenRoute('contact-us'); }}
-            className="hover:text-teal-300 underline"
-          >
-            Contact Support
-          </a>
+        <div className="mt-8 space-y-5">
+          <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <span className="text-xs font-black uppercase tracking-wider text-teal-300">
+                Featured Exam &amp; Formula Study Guides
+              </span>
+              <a
+                href="/guides"
+                onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }}
+                className="text-xs font-bold text-teal-400 hover:text-teal-300 underline"
+              >
+                View All 9 Guides →
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              {[
+                { key: 'guides/rrb-alp-syllabus-medical-cbat', label: '🚆 RRB ALP 2026 Syllabus, A-1 Medical & CBAT Guide' },
+                { key: 'guides/physics-chemistry-railway-formulas', label: '⚗️ Physics & Chemistry Bilingual Formula Handbook' },
+                { key: 'guides/maths-mastery-ch1-ch4-shortcuts', label: '📐 Maths Mastery (Ch 1–4): Divisibility, % & SI-CI Tricks' },
+                { key: 'guides/ncert-class-9-10-science-blueprint', label: '🧬 NCERT Class 9 & 10 Complete 26-Chapter Blueprint' },
+              ].map((g) => (
+                <a
+                  key={g.key}
+                  href={`/${g.key}`}
+                  onClick={(e) => { e.preventDefault(); onOpenRoute(g.key); }}
+                  className="px-3.5 py-2.5 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/40 text-slate-200 hover:text-teal-300 font-semibold transition-colors truncate"
+                >
+                  {g.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400">
+            <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+              <ShieldCheck className="w-3.5 h-3.5" /> Transparent Independent Portal
+            </span>
+            <span>•</span>
+            <a
+              href="/guides"
+              onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }}
+              className="text-teal-300 hover:text-teal-200 underline font-bold"
+            >
+              Exam &amp; Formula Study Guides
+            </a>
+            <span>•</span>
+            <a
+              href="/about-us"
+              onClick={(e) => { e.preventDefault(); onOpenRoute('about-us'); }}
+              className="hover:text-teal-300 underline"
+            >
+              About Us
+            </a>
+            <span>•</span>
+            <a
+              href="/privacy-policy"
+              onClick={(e) => { e.preventDefault(); onOpenRoute('privacy-policy'); }}
+              className="hover:text-teal-300 underline"
+            >
+              Privacy Policy
+            </a>
+            <span>•</span>
+            <a
+              href="/contact-us"
+              onClick={(e) => { e.preventDefault(); onOpenRoute('contact-us'); }}
+              className="hover:text-teal-300 underline"
+            >
+              Contact Support
+            </a>
+          </div>
         </div>
       )}
     </section>

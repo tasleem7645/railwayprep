@@ -11,9 +11,11 @@
         var validRoutes = [
           'home', 'mock-tests', 'pyq-explorer', 'super-coaching', 'syllabus',
           'daily-quiz', 'books', 'tools', 'pricing', 'about-us', 'contact-us',
-          'privacy-policy', 'terms-and-conditions', 'refund-policy', 'shipping-policy', 'disclaimer'
+          'privacy-policy', 'terms-and-conditions', 'refund-policy', 'shipping-policy', 'disclaimer', 'guides'
         ];
         if (validRoutes.indexOf(cleanPath) !== -1 && cleanPath !== 'home') {
+          window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
+        } else if (cleanPath.indexOf('guides/') === 0) {
           window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
         } else if (cleanPath === 'home') {
           window.location.replace('/' + (window.location.search || ''));
@@ -31,6 +33,7 @@
       <a href="/mock-tests" style="color:#5eead4;">651+ CBT Mocks</a>
       <a href="/pyq-explorer" style="color:#5eead4;">14,383+ PYQ Bank</a>
       <a href="/super-coaching" style="color:#5eead4;">Maths &amp; Science Notes</a>
+      <a href="/guides" style="color:#5eead4;">Study Guides</a>
       <a href="/pricing" style="color:#fbbf24;">Pricing &amp; Plans</a>
     </nav>
   </body>
