@@ -305,9 +305,169 @@ def post_sunday_challenge(dry_run=False):
     print('POSTED SUNDAY CHALLENGE')
 
 
+def post_rapid3(state, dry_run=False):
+    """09:00 PM IST: 3-question rapid-fire streak (Maths + Science + GK) for comment engagement."""
+    import random
+    import daily_pyq_poll
+    from tg_client import send_poll
+
+    seen = set(state.get('posted_pyqs', []))
+    all_qs = list(daily_pyq_poll.iter_all_questions())
+    random.shuffle(all_qs)
+
+    buckets = [
+        ('📐 गणित (Maths)', {'Mathematics'}),
+        ('🧪 सामान्य विज्ञान (Science)', {'General Science'}),
+        ('🌍 सामान्य ज्ञान (Static GK / CA)', {'General Awareness', 'General Awareness & Current Affairs'}),
+    ]
+
+    picked = []
+    used_uids = set()
+    for label, allowed_sections in buckets:
+        found = None
+        # First pass: unseen compact native poll questions (no intro_html needed)
+        for q in all_qs:
+            if q.get('section') not in allowed_sections or q['uid'] in seen or q['uid'] in used_uids:
+                continue
+            payload = daily_pyq_poll.build_poll_payload(q)
+            if payload and not payload.get('intro_html') and len(payload.get('poll_options') or []) == 4:
+                found = (label, q, payload)
+                break
+        # Fallback if all native ones were exhausted
+        if not found:
+            for q in all_qs:
+                if q.get('section') not in allowed_sections or q['uid'] in used_uids:
+                    continue
+                payload = daily_pyq_poll.build_poll_payload(q)
+                if payload and len(payload.get('poll_options') or []) == 4:
+                    found = (label, q, payload)
+                    break
+        if found:
+            used_uids.add(found[1]['uid'])
+            picked.append(found)
+
+    if not picked:
+        print('RAPID3: No eligible PYQs found.')
+        return
+
+    header_msg = (
+        "⚡ <b>रात 9 बजे का SUPER-3 RAPID FIRE TEST (Maths + Science + GK)</b>\n\n"
+        "🕒 तीनों ऑफ़िशियल रेलवे सवाल अभी हल करें और नीचे कमेंट में अपना स्कोर लिखें "
+        "(<b>3/3</b>, <b>2/3</b>, या <b>1/3</b>) 👇\n\n"
+        f"🌐 <a href=\"{SITE_URL}/?utm_source=tg_rapid3#mock-tests\">Full 75-Q CBT Mocks</a> • "
+        f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_rapid3#pyq-explorer\">14,383+ PYQ Bank</a>\n"
+        "📚 @RailwayPrep_Official"
+    )
+
+    if dry_run:
+        print('DRY_RUN RAPID3 count=', len(picked))
+        for lbl, q, pl in picked:
+            print('  ->', lbl, '|', q['uid'], '|', pl['poll_question'][:85].replace('\n', ' '))
+        return
+
+    send_message(STUDY_CHANNEL_ID, header_msg)
+    for lbl, q, pl in picked:
+        if pl.get('intro_html'):
+            send_message(STUDY_CHANNEL_ID, pl['intro_html'], disable_notification=True)
+            q_text = pl['poll_question'][:300]
+        else:
+            q_text = f"[{lbl}] {pl['poll_question']}"[:300]
+        send_poll(
+            STUDY_CHANNEL_ID,
+            question=q_text,
+            options=pl['poll_options'],
+            correct_option_id=pl['correct_idx'],
+            explanation=pl['explanation'],
+            disable_notification=True,
+        )
+        state.setdefault('posted_pyqs', []).append(q['uid'])
+
+    save_state(state)
+    print('POSTED RAPID3 PYQs:', [q['uid'] for _, q, _ in picked])
+
+
+def post_weekly_toppers(dry_run=False):
+    """Monday 08:30 AM IST: Fetch Supabase Live Mega leaderboard & post Hall of Fame PNG."""
+    import os
+    import requests
+    from datetime import datetime, timedelta, timezone
+    from visual_studio import render_toppers_poster
+
+    ist = timezone(timedelta(hours=5, minutes=30))
+    now_ist = datetime.now(ist)
+    prev_iso_y, prev_iso_w, _ = (now_ist - timedelta(days=7)).isocalendar()
+    week_key = f"{prev_iso_y}_w{prev_iso_w:02d}"
+    week_label = f"WEEK {prev_iso_w:02d} • {prev_iso_y}"
+    test_id = f"live_mega_{week_key}"
+    shift_title = "All-India RRB Live Mega Shift (TCS iON Official Pattern)"
+
+    sb_url = os.environ.get('SUPABASE_URL', '').strip() or 'https://xzzupkexiztaustarwff.supabase.co'
+    sb_key = (
+        os.environ.get('SUPABASE_SERVICE_ROLE_KEY', '').strip()
+        or os.environ.get('SUPABASE_ANON_KEY', '').strip()
+        or 'sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU'
+    )
+
+    lb_data = {}
+    try:
+        r = requests.post(
+            f"{sb_url.rstrip('/')}/rest/v1/rpc/get_shift_leaderboard",
+            json={'p_test_id': test_id},
+            headers={'apikey': sb_key, 'Content-Type': 'application/json'},
+            timeout=15,
+        )
+        if r.ok:
+            lb_data = r.json() or {}
+    except Exception as e:
+        print('Toppers RPC fetch warn:', e)
+
+    total_p = int(lb_data.get('total_participants') or 0)
+    toppers = list(lb_data.get('toppers') or [])
+
+    if dry_run:
+        print(f"DRY_RUN TOPPERS test_id={test_id} total_participants={total_p} toppers_rows={len(toppers)}")
+        return
+
+    if len(toppers) >= 3:
+        top_lines = '\n'.join(
+            f"🏅 <b>#{row.get('rank')} {html.escape(str(row.get('display_name') or 'Aspirant'))}</b> — "
+            f"{row.get('score')}/{row.get('total_marks')} ({row.get('accuracy')}% Acc)"
+            for row in toppers[:3]
+        )
+        caption = (
+            f"🏆 <b>ऑल-इंडिया लाइव मेगा टेस्ट — हॉल ऑफ़ फ़ेम ({html.escape(week_label)})</b>\n\n"
+            f"{top_lines}\n\n"
+            f"👥 कुल प्रतिभागी: <b>{total_p}</b> • औसत स्कोर: <b>{lb_data.get('avg_score', '--')}</b>\n\n"
+            f"🎯 <a href=\"{SITE_URL}/?utm_source=tg_toppers#mock-tests\">इस सप्ताह का Live Mega Test अभी दें</a>\n"
+            "💬 <i>आपकी क्या रैंक आई? नीचे कमेंट में अपना स्कोर और RRB ज़ोन लिखें 👇</i>\n"
+            "📚 @RailwayPrep_Official"
+        )
+    else:
+        caption = (
+            f"🏆 <b>ऑल-इंडिया RRB लाइव मेगा टेस्ट — पोज़िशन #1 अभी खाली है! ({html.escape(week_label)})</b>\n\n"
+            "इस सप्ताह के ऑफ़िशियल TCS iON पैटर्न <b>Live Mega Mock</b> में हिस्सा लेकर अपनी ऑल-इंडिया रैंक दर्ज करें!\n"
+            "✅ नेगेटिव मार्किंग (+1 / -0.33)\n"
+            "✅ UR / OBC / SC / ST लाइव कटऑफ मीटर\n"
+            "✅ अगले सोमवार Top Rankers की तस्वीर यहीं प्रकाशित होगी!\n\n"
+            "💬 <i>टेस्ट देने के बाद अपना स्कोर व लक्ष्य ज़ोन कमेंट में लिखें 👇</i>\n"
+            "📚 @RailwayPrep_Official"
+        )
+
+    markup = {
+        'inline_keyboard': [
+            [{'text': '🚀 अभी All-India Live Mock दें', 'url': f'{SITE_URL}/?utm_source=tg_toppers#mock-tests'}],
+        ]
+    }
+    with tempfile.TemporaryDirectory() as td:
+        poster_png = Path(td) / 'toppers_poster.png'
+        render_toppers_poster(lb_data, week_label, shift_title, poster_png)
+        send_photo(STUDY_CHANNEL_ID, str(poster_png), caption=caption, reply_markup=markup)
+    print(f'POSTED WEEKLY TOPPERS ({test_id}, participants={total_p})')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=['capsule', 'card', 'checkin', 'sunday'], required=True)
+    parser.add_argument('--mode', choices=['capsule', 'card', 'checkin', 'sunday', 'rapid3', 'toppers'], required=True)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
 
@@ -320,3 +480,7 @@ if __name__ == '__main__':
         post_checkin(st, dry_run=args.dry_run)
     elif args.mode == 'sunday':
         post_sunday_challenge(dry_run=args.dry_run)
+    elif args.mode == 'rapid3':
+        post_rapid3(st, dry_run=args.dry_run)
+    elif args.mode == 'toppers':
+        post_weekly_toppers(dry_run=args.dry_run)

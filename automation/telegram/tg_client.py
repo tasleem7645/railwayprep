@@ -84,13 +84,15 @@ def tg_api(method, payload=None, files=None, timeout=30):
     return data['result']
 
 
-def send_message(chat_id, text, reply_markup=None, parse_mode='HTML', disable_preview=True, reply_to=None):
+def send_message(chat_id, text, reply_markup=None, parse_mode='HTML', disable_preview=True, reply_to=None, disable_notification=False):
     payload = {
         'chat_id': chat_id,
         'text': text[:4096],
         'parse_mode': parse_mode,
         'disable_web_page_preview': disable_preview,
     }
+    if disable_notification:
+        payload['disable_notification'] = True
     if reply_markup:
         payload['reply_markup'] = reply_markup
     if reply_to:
@@ -111,7 +113,7 @@ def edit_message_text(chat_id, message_id, text, reply_markup=None, parse_mode='
     return tg_api('editMessageText', payload)
 
 
-def send_poll(chat_id, question, options, correct_option_id, explanation='', reply_markup=None):
+def send_poll(chat_id, question, options, correct_option_id, explanation='', reply_markup=None, disable_notification=False):
     payload = {
         'chat_id': chat_id,
         'question': question[:300],
@@ -120,6 +122,8 @@ def send_poll(chat_id, question, options, correct_option_id, explanation='', rep
         'correct_option_id': int(correct_option_id),
         'is_anonymous': True,
     }
+    if disable_notification:
+        payload['disable_notification'] = True
     if explanation:
         payload['explanation'] = str(explanation)[:200]
     if reply_markup:
@@ -127,26 +131,79 @@ def send_poll(chat_id, question, options, correct_option_id, explanation='', rep
     return tg_api('sendPoll', payload)
 
 
-def send_photo(chat_id, photo_path, caption='', reply_markup=None, parse_mode='HTML'):
+def send_photo(chat_id, photo_path, caption='', reply_markup=None, parse_mode='HTML', disable_notification=False):
     payload = {
         'chat_id': chat_id,
         'caption': caption[:1024],
         'parse_mode': parse_mode,
     }
+    if disable_notification:
+        payload['disable_notification'] = 'true'
     if reply_markup:
         payload['reply_markup'] = json.dumps(reply_markup)
     with open(photo_path, 'rb') as fp:
         return tg_api('sendPhoto', payload=payload, files={'photo': fp})
 
 
-def send_document(chat_id, doc_path, caption='', reply_markup=None, parse_mode='HTML', filename=None):
+def send_document(chat_id, doc_path, caption='', reply_markup=None, parse_mode='HTML', filename=None, disable_notification=False):
     payload = {
         'chat_id': chat_id,
         'caption': caption[:1024],
         'parse_mode': parse_mode,
     }
+    if disable_notification:
+        payload['disable_notification'] = 'true'
     if reply_markup:
         payload['reply_markup'] = json.dumps(reply_markup)
     out_name = filename or Path(doc_path).name
     with open(doc_path, 'rb') as fp:
         return tg_api('sendDocument', payload=payload, files={'document': (out_name, fp, 'application/pdf')}, timeout=60)
+
+
+def answer_callback_query(callback_query_id, text='', show_alert=False, url=''):
+    payload = {'callback_query_id': callback_query_id}
+    if text:
+        payload['text'] = str(text)[:200]
+    if show_alert:
+        payload['show_alert'] = True
+    if url:
+        payload['url'] = url
+    return tg_api('answerCallbackQuery', payload)
+
+
+def get_chat_member(chat_id, user_id):
+    try:
+        return tg_api('getChatMember', {'chat_id': chat_id, 'user_id': int(user_id)}, timeout=15)
+    except Exception:
+        return None
+
+
+def is_user_subscribed(user_id, chat_ids=None):
+    targets = chat_ids or [NOTICE_CHANNEL_ID, STUDY_CHANNEL_ID]
+    missing = []
+    for cid in targets:
+        member = get_chat_member(cid, user_id)
+        status = (member or {}).get('status', '')
+        if status not in ('member', 'administrator', 'creator'):
+            missing.append(str(cid))
+    return (len(missing) == 0), missing
+
+
+def set_chat_menu_button(url, text='🚀 Open CBT App', chat_id=None):
+    payload = {
+        'menu_button': {
+            'type': 'web_app',
+            'text': text,
+            'web_app': {'url': url},
+        }
+    }
+    if chat_id:
+        payload['chat_id'] = chat_id
+    return tg_api('setChatMenuButton', payload)
+
+
+def set_my_commands(commands, scope=None):
+    payload = {'commands': commands}
+    if scope:
+        payload['scope'] = scope
+    return tg_api('setMyCommands', payload)

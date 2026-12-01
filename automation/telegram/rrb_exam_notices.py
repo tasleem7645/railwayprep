@@ -844,6 +844,35 @@ def update_live_cache(candidates):
         print('Public live cache write warn:', e)
 
 
+HIGH_PRIORITY_PATTERNS = (
+    'admit card', 'hall ticket', 'e-call', 'ecall', 'call letter',
+    'city intimation', 'exam city', 'city slip',
+    'answer key', 'objection', 'response sheet',
+    'exam date', 'exam schedule', 'tentative schedule', 'postponed',
+    'result', 'cut off', 'cutoff', 'cut-off', 'scorecard', 'score card', 'merit list',
+    'vacancy', 'vacancies', 'recruitment', 'online application', 'apply online',
+    'application status', 'modification link', 'shortlist', 'cbt-1', 'cbt-2', 'cbt 1', 'cbt 2',
+)
+
+ROUTINE_SILENT_PATTERNS = (
+    'panel', 'replacement', 'additional', 'divisional allotment',
+    'medical', 'absentee', 'block date', 'corrigendum', 'empanelment',
+    'joining', 'appointment letter', 'waiting', 'standby',
+)
+
+
+def is_high_priority_alert(item):
+    """Nationwide exam/admit-card/result/news alerts chime loudly; minor routine zone panels stay silent."""
+    if item.get('kind') != 'official_rrb':
+        return True
+    txt = f"{item.get('headline', '')} {item.get('cen', '')}".lower()
+    if any(p in txt for p in HIGH_PRIORITY_PATTERNS):
+        return True
+    if any(p in txt for p in ROUTINE_SILENT_PATTERNS):
+        return False
+    return True
+
+
 def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hours=36):
     state = load_state()
     seen_uids = set(state.get('seen_notices', []))
@@ -885,11 +914,13 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
 
     for item in to_post:
         markup = build_notice_markup(item)
+        silent_mode = not is_high_priority_alert(item)
 
         if dry_run:
+            prio_tag = 'SILENT' if silent_mode else 'SOUND_ON'
+            visual_tag = f"PDFs: {list(item['pdfs_map'].keys())}" if item['pdfs_map'] else 'CARD_PNG'
             print(
-                f"DRY_RUN [{item['kind']}] ({item['published']}) {item['source']} -> {item['headline']}"
-                + (f" | PDFs: {list(item['pdfs_map'].keys())}" if item['pdfs_map'] else '')
+                f"DRY_RUN [{item['kind']}][{prio_tag}][{visual_tag}] ({item['published']}) {item['source']} -> {item['headline']}"
                 + (f" | EXT: {item['ext_link'][:60]}" if item.get('ext_link') else '')
             )
             continue
@@ -911,22 +942,33 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                     preview_png = Path(td) / 'preview.png'
                     badge = f"CEN {item['cen']} • {item['published']}" if item['cen'] else item['published']
                     if render_pdf_preview_png(dl_pdfs[0][1], preview_png, badge):
-                        send_photo(target_chat, str(preview_png), caption=caption, reply_markup=markup)
+                        send_photo(target_chat, str(preview_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
                         posted_via_photo = True
                     else:
-                        send_message(target_chat, caption, reply_markup=markup)
+                        send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
                         posted_via_photo = True
-                    # Attach official PDF document(s) right below with human-readable filename!
+                    # Attach official PDF document(s) quietly right below with human-readable filename!
                     for lbl, pdf_path, raw_pdf_url in dl_pdfs:
                         clean_fname = human_pdf_filename(item, lbl, raw_pdf_url)
                         doc_cap = (
                             f"📄 <b>{html.escape(clean_fname[:-4])}</b>\n"
                             f"📌 सेव व दोस्तों के साथ शेयर करें: @RRB_Alerts_Official"
                         )
-                        send_document(target_chat, str(pdf_path), caption=doc_cap, filename=clean_fname)
+                        send_document(target_chat, str(pdf_path), caption=doc_cap, filename=clean_fname, disable_notification=True)
 
         if not posted_via_photo:
-            send_message(target_chat, format_caption(item), reply_markup=markup)
+            caption = format_caption(item)
+            try:
+                from visual_studio import render_breaking_news_card
+                with tempfile.TemporaryDirectory() as td:
+                    card_png = Path(td) / 'breaking_card.png'
+                    render_breaking_news_card(item, card_png)
+                    send_photo(target_chat, str(card_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
+                    posted_via_photo = True
+            except Exception as e:
+                print('Breaking card fallback:', e)
+            if not posted_via_photo:
+                send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
 
         print('POSTED FRESH NOTICE:', item['headline'])
         state.setdefault('seen_notices', []).append(item['uid'])

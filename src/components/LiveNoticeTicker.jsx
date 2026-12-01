@@ -5,6 +5,13 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 const RAW_CACHE_URL =
   'https://raw.githubusercontent.com/tasleem7645/railwayprep/main/public/live_notices_cache.json';
 
+const RRB_ZONES = [
+  'Ahmedabad', 'Ajmer', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Bilaspur',
+  'Chandigarh', 'Chennai', 'Gorakhpur', 'Guwahati', 'Jammu-Srinagar',
+  'Kolkata', 'Malda', 'Mumbai', 'Muzaffarpur', 'Patna', 'Prayagraj',
+  'Ranchi', 'Secunderabad', 'Siliguri', 'Thiruvananthapuram',
+];
+
 function isPointerOutsideRect(event, element) {
   if (!element) return false;
   const r = element.getBoundingClientRect();
@@ -37,6 +44,7 @@ export default function LiveNoticeTicker() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [filterKind, setFilterKind] = useState('all');
+  const [selectedZone, setSelectedZone] = useState('all');
   const dialogRef = useRef(null);
   const pressedOutsideRef = useRef(false);
 
@@ -82,12 +90,21 @@ export default function LiveNoticeTicker() {
   }, [notices.length, isPaused]);
 
   const currentNotice = notices.length ? notices[activeIndex % notices.length] : null;
-  const filteredNotices =
+  const kindFilteredNotices =
     filterKind === 'official_rrb'
       ? notices.filter((n) => n.kind === 'official_rrb')
       : filterKind === 'news'
         ? notices.filter((n) => n.kind !== 'official_rrb')
         : notices;
+  const filteredNotices =
+    selectedZone === 'all'
+      ? kindFilteredNotices
+      : kindFilteredNotices.filter((n) => {
+          const src = (n.source || '').toLowerCase();
+          const hdl = (n.headline || '').toLowerCase();
+          const z = selectedZone.toLowerCase();
+          return src.includes(z) || src.includes('all 21 official') || hdl.includes(z);
+        });
 
   const openModal = () => {
     const dlg = dialogRef.current;
@@ -229,77 +246,115 @@ export default function LiveNoticeTicker() {
           </div>
 
           {/* Filter Strip */}
-          <div className="px-4 sm:px-5 py-2.5 border-b border-slate-800/80 flex flex-wrap items-center gap-2 bg-slate-900/50">
-            {[
-              { id: 'all', label: `All (${notices.length})` },
-              { id: 'official_rrb', label: `Official RRB PDFs (${notices.filter((n) => n.kind === 'official_rrb').length})` },
-              { id: 'news', label: `Exam Updates (${notices.filter((n) => n.kind !== 'official_rrb').length})` },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilterKind(tab.id)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
-                  filterKind === tab.id
-                    ? 'bg-teal-500 text-slate-950'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
+          <div className="px-4 sm:px-5 py-2.5 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 bg-slate-900/50">
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: 'all', label: `All (${notices.length})` },
+                { id: 'official_rrb', label: `Official RRB PDFs (${notices.filter((n) => n.kind === 'official_rrb').length})` },
+                { id: 'news', label: `Exam Updates (${notices.filter((n) => n.kind !== 'official_rrb').length})` },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilterKind(tab.id)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                    filterKind === tab.id
+                      ? 'bg-teal-500 text-slate-950'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <label htmlFor="rrb-zone-filter" className="text-[11px] font-bold text-slate-400">
+                Zone:
+              </label>
+              <select
+                id="rrb-zone-filter"
+                name="rrb-zone-filter"
+                value={selectedZone}
+                onChange={(e) => setSelectedZone(e.target.value)}
+                className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-100 focus:outline-none focus:border-teal-400 cursor-pointer"
               >
-                {tab.label}
-              </button>
-            ))}
+                <option value="all">All 21 RRB Zones</option>
+                {RRB_ZONES.map((z) => (
+                  <option key={z} value={z}>
+                    RRB {z}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {/* Notice List */}
           <div className="p-4 sm:p-5 space-y-2.5 overflow-y-auto flex-1">
-            {filteredNotices.map((item) => (
-              <a
-                key={item.uid || item.headline}
-                href={item.link || alertsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block p-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-teal-500/40 transition-all group"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
-                        item.kind === 'official_rrb'
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                          : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                      }`}
-                    >
-                      {item.kind === 'official_rrb' ? 'Official PDF' : 'Breaking'}
-                    </span>
-                    <span className="text-[11px] font-bold text-amber-300">{item.source}</span>
-                    {item.cen && (
-                      <span className="text-[10px] font-mono text-slate-400">CEN {item.cen}</span>
-                    )}
+            {filteredNotices.length === 0 ? (
+              <div className="py-10 text-center text-xs text-slate-400">
+                No notices matched this filter right now. Try selecting All 21 RRB Zones.
+              </div>
+            ) : (
+              filteredNotices.map((item) => (
+                <a
+                  key={item.uid || item.headline}
+                  href={item.link || alertsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block p-3.5 rounded-2xl bg-slate-900/90 hover:bg-slate-800/90 border border-slate-800 hover:border-teal-500/40 transition-all group"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
+                          item.kind === 'official_rrb'
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
+                        }`}
+                      >
+                        {item.kind === 'official_rrb' ? 'Official PDF' : 'Breaking'}
+                      </span>
+                      <span className="text-[11px] font-bold text-amber-300">{item.source}</span>
+                      {item.cen && (
+                        <span className="text-[10px] font-mono text-slate-400">CEN {item.cen}</span>
+                      )}
+                    </div>
+                    <span className="text-[10px] font-mono text-slate-400">{item.published}</span>
                   </div>
-                  <span className="text-[10px] font-mono text-slate-400">{item.published}</span>
-                </div>
-                <div className="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-teal-300 flex items-start justify-between gap-2">
-                  <span>{item.headline}</span>
-                  <FileText className="w-4 h-4 text-slate-500 group-hover:text-teal-400 shrink-0 mt-0.5" />
-                </div>
-              </a>
-            ))}
+                  <div className="text-xs sm:text-sm font-semibold text-slate-100 group-hover:text-teal-300 flex items-start justify-between gap-2">
+                    <span>{item.headline}</span>
+                    <FileText className="w-4 h-4 text-slate-500 group-hover:text-teal-400 shrink-0 mt-0.5" />
+                  </div>
+                </a>
+              ))
+            )}
           </div>
 
           {/* Modal Footer CTA */}
           <div className="p-4 border-t border-slate-800 bg-slate-950/70 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span className="text-xs text-slate-300">
-              Page-1 PDF Preview व Instant Notification Telegram पर पाने के लिए:
+              Page-1 PDF Preview, Instant Alerts & Free Revision PDFs Telegram पर पाने के लिए:
             </span>
-            <a
-              href={alertsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Join @RRB_Alerts_Official</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+              <a
+                href="https://t.me/RailwayPrepOfficialBot?start=formula"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-teal-500/40 text-teal-300 font-bold text-xs flex items-center justify-center gap-1.5"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Free Formula PDF Bot</span>
+              </a>
+              <a
+                href={alertsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Join @RRB_Alerts_Official</span>
+              </a>
+            </div>
           </div>
         </div>
       </dialog>

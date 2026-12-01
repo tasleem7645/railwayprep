@@ -4,16 +4,20 @@ on:
   schedule:
     # 07:30 AM IST (02:00 UTC) - Morning Static GK / Science Capsule
     - cron: '0 2 * * *'
+    # Monday 08:30 AM IST (03:00 UTC) - Weekly All-India Live Mock Hall of Fame Poster
+    - cron: '0 3 * * 1'
     # 10:00 AM & 06:00 PM IST (04:30 & 12:30 UTC) - Common-CBT Bilingual PYQ Quiz Poll
     - cron: '30 4,12 * * *'
     # 01:30 PM IST (08:00 UTC) - Branded Formula PNG Card
     - cron: '0 8 * * *'
     # 08:00 PM IST (14:30 UTC) - Interactive Community Check-In Prompt
     - cron: '30 14 * * *'
+    # 09:00 PM IST (15:30 UTC) - Super-3 Rapid Fire Mini Test (Maths + Science + GK)
+    - cron: '30 15 * * *'
     # Sunday 09:00 AM IST (03:30 UTC) - Weekly Live Shift Challenge
     - cron: '30 3 * * 0'
-    # Every 2 hours - Discussion Group Anti-Spam & Bot Commands (/pyq, /mock, /pdf)
-    - cron: '15 */2 * * *'
+    # Staggered every 15 mins (offset from */15 Notice Radar) - Bot Commands, /notes Gate & Anti-Spam
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
       job_mode:
@@ -27,7 +31,9 @@ on:
           - capsule
           - card
           - checkin
+          - rapid3
           - sunday
+          - toppers
           - group_sweep
 
 permissions:
@@ -49,12 +55,16 @@ jobs:
       TELEGRAM_NOTICE_GROUP_ID: ${{ secrets.TELEGRAM_NOTICE_GROUP_ID }}
       TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       SITE_URL: 'https://railwayprep.com'
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install Indic & Math Fonts (Devanagari + RAQM)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-noto-core fonts-lohit-deva libraqm0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -81,16 +91,22 @@ jobs:
           if [ "$MODE" = "capsule" ] || [ "$CRON" = "0 2 * * *" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode capsule
           fi
+          if [ "$MODE" = "toppers" ] || [ "$CRON" = "0 3 * * 1" ]; then
+            python automation/telegram/daily_capsule_and_card.py --mode toppers
+          fi
           if [ "$MODE" = "card" ] || [ "$CRON" = "0 8 * * *" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode card
           fi
           if [ "$MODE" = "checkin" ] || [ "$CRON" = "30 14 * * *" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode checkin
           fi
+          if [ "$MODE" = "rapid3" ] || [ "$CRON" = "30 15 * * *" ]; then
+            python automation/telegram/daily_capsule_and_card.py --mode rapid3
+          fi
           if [ "$MODE" = "sunday" ] || [ "$CRON" = "30 3 * * 0" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode sunday
           fi
-          if [ "$MODE" = "group_sweep" ] || [ "$MODE" = "all_safe" ] || [ "$CRON" = "15 */2 * * *" ]; then
+          if [ "$MODE" = "group_sweep" ] || [ "$MODE" = "all_safe" ] || [ "$CRON" = "7,22,37,52 * * * *" ]; then
             python automation/telegram/group_moderator_and_bot.py
           fi
 

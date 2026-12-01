@@ -7,17 +7,64 @@ import os
 import re
 import requests
 
+from pathlib import Path
+import tempfile
+
 from tg_client import (
     ADMIN_CHAT_ID,
     DATA_DIR,
     GROUP_ID,
     GROUP_IDS,
+    NOTICE_CHANNEL_ID,
     SITE_URL,
+    STUDY_CHANNEL_ID,
+    answer_callback_query,
+    is_user_subscribed,
     load_state,
     save_state,
+    send_document,
     send_message,
     tg_api,
 )
+
+LIVE_CACHE_FILE = Path(__file__).resolve().parent / 'live_notices_cache.json'
+PACK_CACHE_DIR = Path(tempfile.gettempdir()) / 'railwayprep_lead_packs'
+BOT_USERNAME = 'RailwayPrepOfficialBot'
+
+ZONE_ALIASES = {
+    'ahmedabad': ('ahmedabad', 'RRB Ahmedabad'),
+    'ajmer': ('ajmer', 'RRB Ajmer'),
+    'prayagraj': ('prayagraj', 'RRB Prayagraj'),
+    'allahabad': ('prayagraj', 'RRB Prayagraj'),
+    'bengaluru': ('bengaluru', 'RRB Bengaluru'),
+    'bangalore': ('bengaluru', 'RRB Bengaluru'),
+    'bhopal': ('bhopal', 'RRB Bhopal'),
+    'bhubaneswar': ('bhubaneswar', 'RRB Bhubaneswar'),
+    'bilaspur': ('bilaspur', 'RRB Bilaspur'),
+    'chandigarh': ('chandigarh', 'RRB Chandigarh'),
+    'chennai': ('chennai', 'RRB Chennai'),
+    'gorakhpur': ('gorakhpur', 'RRB Gorakhpur'),
+    'guwahati': ('guwahati', 'RRB Guwahati'),
+    'jammu': ('jammu', 'RRB Jammu-Srinagar'),
+    'srinagar': ('jammu', 'RRB Jammu-Srinagar'),
+    'kolkata': ('kolkata', 'RRB Kolkata'),
+    'malda': ('malda', 'RRB Malda'),
+    'mumbai': ('mumbai', 'RRB Mumbai'),
+    'muzaffarpur': ('muzaffarpur', 'RRB Muzaffarpur'),
+    'patna': ('patna', 'RRB Patna'),
+    'ranchi': ('ranchi', 'RRB Ranchi'),
+    'secunderabad': ('secunderabad', 'RRB Secunderabad'),
+    'siliguri': ('siliguri', 'RRB Siliguri'),
+    'thiruvananthapuram': ('thiruvananthapuram', 'RRB Thiruvananthapuram'),
+    'trivandrum': ('thiruvananthapuram', 'RRB Thiruvananthapuram'),
+}
+
+PACK_DEFS = {
+    'formula': ('📘 All-in-One Formula Handbook (Physics, Chem, Maths, Reasoning)', 'RailwayPrep_Physics_Chem_Maths_Formulas.pdf'),
+    'maths': ('📐 Top 40 High-Frequency Maths Solved PYQs (Bilingual)', 'RailwayPrep_Top40_Maths_Solved_PYQs.pdf'),
+    'science100': ('🧪 Top 60 NCERT General Science Most-Repeated PYQs', 'RailwayPrep_Top60_Science_PYQs_Bilingual.pdf'),
+    'gk100': ('🌍 Top 60 Static GK, Polity & Current Affairs PYQs', 'RailwayPrep_Top60_GK_Polity_History_PYQs.pdf'),
+}
 
 LINK_RE = re.compile(r'(https?://\S+|t\.me/\S+|telegram\.me/\S+|wa\.me/\S+)', re.IGNORECASE)
 ALLOWED_DOMAINS = (
@@ -66,22 +113,225 @@ def find_pyq_matches(keyword, limit=2):
     return hits
 
 
-def handle_command(chat_id, text, reply_to=None):
+def _load_live_notices():
+    if not LIVE_CACHE_FILE.exists():
+        return '', []
+    try:
+        data = json.loads(LIVE_CACHE_FILE.read_text(encoding='utf-8'))
+        return data.get('updated_at_ist', ''), data.get('notices', []) or []
+    except Exception:
+        return '', []
+
+
+def _get_or_build_pack_pdf(pack_key):
+    from visual_studio import build_lead_magnet_pdf
+    PACK_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    _, fname = PACK_DEFS[pack_key]
+    out_path = PACK_CACHE_DIR / fname
+    if not out_path.exists() or out_path.stat().st_size < 1024:
+        build_lead_magnet_pdf(pack_key, out_path)
+    return out_path, fname
+
+
+def _notes_hub_markup():
+    return {
+        'inline_keyboard': [
+            [{'text': '📘 Formula Handbook PDF (All Subjects)', 'callback_data': 'unlock:formula'}],
+            [{'text': '📐 Maths Top 40 PYQs Solved PDF', 'callback_data': 'unlock:maths'}],
+            [{'text': '🧪 Science Top 60 NCERT PYQs PDF', 'callback_data': 'unlock:science100'}],
+            [{'text': '🌍 GK & Current Affairs Top 60 PDF', 'callback_data': 'unlock:gk100'}],
+        ]
+    }
+
+
+def _join_gate_markup(pack_key):
+    return {
+        'inline_keyboard': [
+            [
+                {'text': '🚨 1. Join @RRB_Alerts_Official', 'url': 'https://t.me/RRB_Alerts_Official'},
+                {'text': '📚 2. Join @RailwayPrep_Official', 'url': 'https://t.me/RailwayPrep_Official'},
+            ],
+            [{'text': '✅ दोनों जॉइन कर लिए — PDF अनलॉक करें 📥', 'callback_data': f'unlock:{pack_key}'}],
+        ]
+    }
+
+
+def deliver_lead_pack(user_id, reply_chat_id, pack_key, callback_id=None, is_private=True, reply_to=None):
+    key = (pack_key or 'formula').strip().lower()
+    if key not in PACK_DEFS:
+        key = 'formula'
+    title, fname = PACK_DEFS[key]
+
+    if not user_id:
+        if callback_id:
+            answer_callback_query(callback_id, 'User verification failed.')
+        return
+
+    ok_sub, _ = is_user_subscribed(user_id, [NOTICE_CHANNEL_ID, STUDY_CHANNEL_ID])
+    if not ok_sub:
+        if callback_id:
+            answer_callback_query(callback_id, 'पहले दोनों चैनल्स जॉइन करें, फिर दुबारा दबाएँ!', show_alert=True)
+        gate_msg = (
+            f"🔒 <b>{html.escape(title)}</b>\n\n"
+            "यह प्रीमियम रिवीजन PDF पूरी तरह <b>FREE</b> है!\n"
+            "अनलॉक करने के लिए नीचे दिए दोनों आधिकारिक चैनल्स को जॉइन करें और फिर <b>✅ PDF अनलॉक करें</b> बटन दबाएँ 👇"
+        )
+        if is_private:
+            send_message(reply_chat_id, gate_msg, reply_markup=_join_gate_markup(key), reply_to=reply_to)
+        else:
+            send_message(
+                reply_chat_id,
+                gate_msg,
+                reply_markup={
+                    'inline_keyboard': [
+                        [{'text': '🚨 1. Join @RRB_Alerts_Official', 'url': 'https://t.me/RRB_Alerts_Official'}],
+                        [{'text': '📚 2. Join @RailwayPrep_Official', 'url': 'https://t.me/RailwayPrep_Official'}],
+                        [{'text': '📥 DM में अभी अनलॉक करें', 'url': f'https://t.me/{BOT_USERNAME}?start={key}'}],
+                    ]
+                },
+                reply_to=reply_to,
+            )
+        return
+
+    pdf_path, clean_fname = _get_or_build_pack_pdf(key)
+    caption = (
+        f"🎁 <b>{html.escape(title)}</b>\n\n"
+        "✅ आपकी दोनों चैनल्स की सदस्यता सत्यापित हो गई है!\n"
+        f"🌐 14,383+ Solved PYQs व Live CBT Mocks के लिए: <a href=\"{SITE_URL}/?utm_source=tg_pdf_pack\">RailwayPrep.com</a>\n"
+        "📌 अपने स्टडी ग्रुप्स में जरूर शेयर करें: @RailwayPrep_Official & @RRB_Alerts_Official"
+    )
+    try:
+        send_document(int(user_id), str(pdf_path), caption=caption, filename=clean_fname)
+        if callback_id:
+            answer_callback_query(callback_id, '✅ PDF आपके DM में भेज दिया गया है!')
+        elif not is_private:
+            send_message(
+                reply_chat_id,
+                f"📥 <b>{html.escape(title)}</b> आपके प्राइवेट DM (@{BOT_USERNAME}) में भेज दिया गया है!",
+                reply_to=reply_to,
+            )
+    except Exception as e:
+        print('DM pack delivery hint:', e)
+        if callback_id:
+            answer_callback_query(callback_id, 'DM में PDF पाने के लिए कृपया बॉट स्टार्ट करें!', show_alert=True)
+        send_message(
+            reply_chat_id,
+            f"📥 <b>{html.escape(title)}</b> पाने के लिए नीचे दिए बटन से बॉट DM खोलें (Telegram सुरक्षा हेतु पहली बार Start दबाना जरूरी है):",
+            reply_markup={'inline_keyboard': [[{'text': '📥 बॉट DM में PDF प्राप्त करें', 'url': f'https://t.me/{BOT_USERNAME}?start={key}'}]]},
+            reply_to=reply_to,
+        )
+
+
+def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='private'):
     parts = (text or '').strip().split(maxsplit=1)
     cmd = parts[0].split('@')[0].lower()
     arg = parts[1].strip() if len(parts) > 1 else ''
+    is_private = (chat_type == 'private')
+
+    if cmd == '/start' and arg.lower() in PACK_DEFS:
+        deliver_lead_pack(user_id, chat_id, arg.lower(), is_private=is_private, reply_to=reply_to)
+        return
 
     if cmd in ('/start', '/help'):
         msg = (
             "🚂 <b>RailwayPrep PRO Bot (@RailwayPrepOfficialBot)</b>\n\n"
             "उपलब्ध कमांड्स:\n"
-            "• <code>/alerts</code> — सभी 21 RRBs के ताज़ा आधिकारिक नोटिस व PDF (@RRB_Alerts_Official)\n"
+            "• <code>/notes</code> — फ्री Revision PDFs (Formula, Maths, Science, GK)\n"
+            "• <code>/status</code> — लाइव CEN परीक्षा स्टेटस व ताज़ा नोटिस\n"
+            "• <code>/zone Patna</code> — अपने RRB ज़ोन का लिंक व नोटिस खोजें\n"
+            "• <code>/alerts</code> — सभी 21 RRBs के ताज़ा आधिकारिक नोटिस (@RRB_Alerts_Official)\n"
             "• <code>/mock</code> — फ्री RRB ALP, NTPC व Group D CBT Mocks\n"
             "• <code>/pyq Ohm</code> — किसी भी टॉपिक के Official PYQs खोजें\n"
             "• <code>/cutoff</code> — Expected Cutoff मीटर व लाइव रैंक\n"
             "• <code>/pdf</code> — द्विभाषी सॉल्व्ड शिफ्ट PDFs"
         )
-        send_message(chat_id, msg, reply_to=reply_to)
+        send_message(chat_id, msg, reply_markup=_notes_hub_markup(), reply_to=reply_to)
+    elif cmd in ('/notes', '/formula', '/maths', '/science100', '/gk100'):
+        if cmd == '/notes':
+            send_message(
+                chat_id,
+                "📚 <b>RailwayPrep Free Revision PDF Library</b>\n\n"
+                "नीचे किसी भी पैक पर क्लिक करें (Join-to-Unlock @RRB_Alerts_Official + @RailwayPrep_Official):",
+                reply_markup=_notes_hub_markup(),
+                reply_to=reply_to,
+            )
+        else:
+            pack_key = cmd.lstrip('/')
+            deliver_lead_pack(user_id, chat_id, pack_key, is_private=is_private, reply_to=reply_to)
+    elif cmd == '/status':
+        updated_ist, notices = _load_live_notices()
+        stamp = updated_ist[:16].replace('T', ' ') if updated_ist else 'Live Radar'
+        top_items = notices[:4]
+        lines = [
+            f"📡 <b>LIVE RRB EXAM STATUS RADAR</b> <i>(Updated: {html.escape(stamp)} IST)</i>\n",
+            "🔹 <b>NTPC UG (CEN 07/2026):</b> CBT-1 Schedule Radar Active",
+            "🔹 <b>ALP & Technician (2024/2026):</b> CBT-1/2 PYQs & Panels Monitoring",
+            "🔹 <b>Group D Level-1 (CEN 08/2024):</b> Live 21-RRB Tracking Active",
+            "",
+            "🗞️ <b>ताज़ा आधिकारिक नोटिस (Latest 4):</b>",
+        ]
+        for n in top_items:
+            cen_str = f"[CEN {n['cen']}] " if n.get('cen') else ''
+            lines.append(
+                f"• <b>{html.escape(n.get('source', 'RRB'))}</b> {html.escape(cen_str)}"
+                f"({html.escape(n.get('published', ''))}): {html.escape((n.get('headline') or '')[:95])}"
+            )
+        send_message(
+            chat_id,
+            '\n'.join(lines),
+            reply_markup={
+                'inline_keyboard': [
+                    [{'text': '🚨 @RRB_Alerts_Official लाइव बोर्ड', 'url': 'https://t.me/RRB_Alerts_Official'}],
+                    [{'text': '📝 Free CBT Shift Test दें', 'url': f'{SITE_URL}/?utm_source=tg_status#mock-tests'}],
+                ]
+            },
+            reply_to=reply_to,
+        )
+    elif cmd == '/zone':
+        q_zone = re.sub(r'^rrb\s+', '', arg.lower().strip())
+        if not q_zone or q_zone not in ZONE_ALIASES:
+            zone_list = ', '.join(sorted({k.title() for k in ZONE_ALIASES}))
+            send_message(
+                chat_id,
+                "🗺️ <b>अपना RRB ज़ोन लिखें!</b>\n"
+                "उदाहरण: <code>/zone Patna</code> या <code>/zone Mumbai</code>\n\n"
+                f"<b>सपोर्टेड ज़ोन:</b> {html.escape(zone_list)}",
+                reply_to=reply_to,
+            )
+            return
+        slug, board_name = ZONE_ALIASES[q_zone]
+        portal_url = f"https://rrb.indianrailways.gov.in/{slug}"
+        _, notices = _load_live_notices()
+        matches = [
+            n for n in notices
+            if board_name.lower() in (n.get('source') or '').lower()
+            or 'all 21 official' in (n.get('source') or '').lower()
+            or slug in (n.get('headline') or '').lower()
+        ][:3]
+        lines = [
+            f"🏛️ <b>{html.escape(board_name)} — ज़ोनल डैशबोर्ड</b>",
+            f"🌐 आधिकारिक पोर्टल: <a href=\"{portal_url}\">{portal_url}</a>\n",
+            "📌 <b>इस ज़ोन से संबंधित ताज़ा नोटिस:</b>",
+        ]
+        if matches:
+            for m in matches:
+                lines.append(
+                    f"• <b>{html.escape(m.get('published', ''))}:</b> "
+                    f"<a href=\"{html.escape(m.get('link') or portal_url)}\">{html.escape((m.get('headline') or '')[:105])}</a>"
+                )
+        else:
+            lines.append("• वर्तमान में सभी नए नोटिस @RRB_Alerts_Official पर मॉनिटर किए जा रहे हैं।")
+        send_message(
+            chat_id,
+            '\n'.join(lines),
+            reply_markup={
+                'inline_keyboard': [
+                    [{'text': f'🔗 Open {board_name} Portal', 'url': portal_url}],
+                    [{'text': '🚨 Join @RRB_Alerts_Official', 'url': 'https://t.me/RRB_Alerts_Official'}],
+                ]
+            },
+            reply_to=reply_to,
+        )
     elif cmd == '/alerts':
         send_message(
             chat_id,
@@ -237,6 +487,34 @@ def sweep_updates(dry_run=False):
         uid = int(upd.get('update_id', 0))
         if uid > max_uid:
             max_uid = uid
+
+        cq = upd.get('callback_query')
+        if cq:
+            cq_id = cq.get('id')
+            data = (cq.get('data') or '').strip()
+            from_u = cq.get('from') or {}
+            cq_msg = cq.get('message') or {}
+            cq_chat = cq_msg.get('chat') or {}
+            cq_chat_id = cq_chat.get('id')
+            if data.startswith('unlock:') and not dry_run and cq_chat_id:
+                pack_key = data.split(':', 1)[1]
+                try:
+                    deliver_lead_pack(
+                        from_u.get('id'),
+                        cq_chat_id,
+                        pack_key,
+                        callback_id=cq_id,
+                        is_private=(cq_chat.get('type') == 'private'),
+                    )
+                except Exception as e:
+                    print('callback unlock err:', e)
+            elif not dry_run and cq_id:
+                try:
+                    answer_callback_query(cq_id)
+                except Exception:
+                    pass
+            continue
+
         msg = upd.get('message')
         if not msg:
             continue
@@ -263,7 +541,7 @@ def sweep_updates(dry_run=False):
                     send_message(
                         chat_id,
                         f"👋 स्वागत है <b>{html.escape(names)}</b>!\n"
-                        f"फ्री CBT Mocks, Topic PYQs व ऑफ़िशियल अलर्ट्स के लिए <code>/mock</code>, <code>/pyq</code> या <code>/alerts</code> का उपयोग करें।",
+                        f"फ्री Revision PDFs, Topic PYQs व ऑफ़िशियल अलर्ट्स के लिए <code>/notes</code>, <code>/pyq</code> या <code>/status</code> का उपयोग करें।",
                         reply_to=msg['message_id'],
                     )
 
@@ -271,7 +549,13 @@ def sweep_updates(dry_run=False):
         if text.startswith('/') and (chat_type == 'private' or str(chat_id) in GROUP_IDS):
             if not dry_run:
                 try:
-                    handle_command(chat_id, text, reply_to=msg['message_id'])
+                    handle_command(
+                        chat_id,
+                        text,
+                        reply_to=msg['message_id'],
+                        user_id=from_user.get('id'),
+                        chat_type=chat_type,
+                    )
                 except Exception as e:
                     print('cmd err:', e)
 
