@@ -34,7 +34,9 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
   }
   accountMeta.setAttribute('content', pubId);
 
-  const existing = document.head.querySelector('script[data-rp-adsense="1"]');
+  const existing = document.head.querySelector(
+    'script[data-rp-adsense="1"], script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+  );
   if (existing) return true;
 
   const s = document.createElement('script');
@@ -57,16 +59,23 @@ export function ensureGtagLoaded(gaId = '') {
     };
   }
 
-  if (!document.head.querySelector('script[data-rp-gtag="1"]')) {
-    const s = document.createElement('script');
-    s.async = true;
-    s.dataset.rpGtag = '1';
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-    document.head.appendChild(s);
-
-    window.gtag('js', new Date());
-    window.gtag('config', gaId, { send_page_view: false, anonymize_ip: true });
+  if (
+    document.head.querySelector(
+      'script[data-rp-gtag="1"], script[src*="googletagmanager.com/gtag/js"]'
+    )
+  ) {
+    // Already injected via static HTML <head> (which fires initial page_view automatically)
+    return false;
   }
+
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.rpGtag = '1';
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+  document.head.appendChild(s);
+
+  window.gtag('js', new Date());
+  window.gtag('config', gaId, { send_page_view: false, anonymize_ip: true });
   return true;
 }
 

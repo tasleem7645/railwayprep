@@ -573,13 +573,13 @@ function buildStaticBodyHtml(route, policies, meta) {
 function buildGoogleVerificationTags() {
   const tags = [];
   const pubId = String(process.env.VITE_ADSENSE_PUB_ID || '').trim();
-  const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || '').trim();
+  const gaId = String(process.env.VITE_GA_MEASUREMENT_ID || 'G-QZ0E3GB70N').trim();
   const gscToken = String(process.env.VITE_GSC_VERIFICATION || '').trim();
 
   if (/^ca-pub-\d{10,20}$/.test(pubId) && !pubId.includes('XXXX')) {
     tags.push(`<meta name="google-adsense-account" content="${escapeHtml(pubId)}" />`);
     tags.push(
-      `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+      `<script async data-rp-adsense="1" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
         pubId
       )}" crossorigin="anonymous"></script>`
     );
@@ -589,7 +589,7 @@ function buildGoogleVerificationTags() {
   }
   if (/^G-[A-Z0-9]{6,16}$/i.test(gaId) && !gaId.includes('XXXX')) {
     tags.push(
-      `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>`
+      `<script async data-rp-gtag="1" src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}"></script>`
     );
     tags.push(
       `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${escapeHtml(

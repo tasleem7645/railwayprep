@@ -32,7 +32,7 @@ const envAdSenseSlotInFeed =
 const envGaMeasurementId =
   typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA_MEASUREMENT_ID
     ? import.meta.env.VITE_GA_MEASUREMENT_ID
-    : '';
+    : 'G-QZ0E3GB70N';
 
 const envGscVerification =
   typeof import.meta !== 'undefined' && import.meta.env?.VITE_GSC_VERIFICATION
