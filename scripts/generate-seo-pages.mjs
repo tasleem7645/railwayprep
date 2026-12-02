@@ -69,16 +69,17 @@ function buildStructuredData(route, meta) {
   if (route.routeKey === 'pricing' || route.routeKey === 'home') {
     schemas.push({
       '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: 'RailwayPrep Pass Pro (1 Year Annual VIP)',
+      '@type': 'WebApplication',
+      name: 'RailwayPrep PRO CBT Simulator & Pass Pro',
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web, Android, iOS',
+      url: SITE_ORIGIN,
       description:
         'Unlimited access to 651+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 14,383+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
-      brand: { '@type': 'Brand', name: meta.brandName },
       offers: {
         '@type': 'Offer',
         priceCurrency: 'INR',
         price: String(meta.passProPrice),
-        availability: 'https://schema.org/InStock',
         url: `${SITE_ORIGIN}/pricing`,
       },
     });
