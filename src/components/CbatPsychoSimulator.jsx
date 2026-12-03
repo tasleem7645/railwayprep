@@ -14,6 +14,7 @@ import {
   computeCbatTScore,
   evaluateFullCbatResult,
 } from '../utils/cbatEngine';
+import { trackEvent } from '../utils/googleServices';
 
 function IsometricBrickCluster({ blocks, highlightLabel }) {
   // Painter's algorithm sort: lowest z first, then back-to-front along isometric view
@@ -237,6 +238,11 @@ export default function CbatPsychoSimulator({ onStartMock }) {
 
     const updatedScores = { ...batteryScores, [bId]: raw };
     setBatteryScores(updatedScores);
+    trackEvent('cbat_battery_complete', {
+      battery_id: bId,
+      raw_score: raw,
+      full_exam: Boolean(isFullExam),
+    });
 
     if (isFullExam) {
       if (batteryIdx < CBAT_BATTERIES.length - 1) {

@@ -40,10 +40,13 @@ import {
 import {
   applyDocumentSeo,
   extractGuideSlug,
+  extractToolSubTab,
   isStudyGuideRoute,
+  isToolRoute,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
   routeKeyToLegalTab,
+  toolSubTabToRouteKey,
 } from './utils/seoConfig';
 import { lazyWithRetry, forceFreshReload, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { Play, Zap } from 'lucide-react';
@@ -1262,14 +1265,16 @@ export default function App() {
             </>
           )}
 
-          {activeTab === 'tools' && (
+          {isToolRoute(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
                 <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
-              <AspirantToolsHub 
-                onStartMock={() => handleStartMock(RAILWAY_TESTS[0])} 
-                onOpenPassPro={() => setIsPassProOpen(true)} 
+              <AspirantToolsHub
+                initialTool={extractToolSubTab(activeTab)}
+                onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
+                onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+                onOpenPassPro={() => setIsPassProOpen(true)}
               />
             </>
           )}

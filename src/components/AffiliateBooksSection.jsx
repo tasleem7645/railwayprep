@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, Star, ExternalLink, ShoppingCart, Sparkles, CheckCircle2 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { trackEvent } from '../utils/googleServices';
 
 export default function AffiliateBooksSection() {
   const { affiliate } = MONETIZATION_CONFIG;
@@ -104,6 +105,13 @@ export default function AffiliateBooksSection() {
                 href={book.buyUrl}
                 target="_blank"
                 rel="noopener noreferrer nofollow sponsored"
+                onClick={() =>
+                  trackEvent('affiliate_book_click', {
+                    book_id: book.id,
+                    book_title: book.title,
+                    subject_filter: selectedSubject,
+                  })
+                }
                 className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-amber-500/20 active:scale-98 transition-all"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />

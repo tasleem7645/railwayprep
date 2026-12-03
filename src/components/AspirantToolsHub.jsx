@@ -2,16 +2,23 @@ import React, { useState, useEffect } from 'react';
 import { 
   Calculator, Scale, GraduationCap, BookOpen, Brain, 
   Calendar, CheckCircle2, AlertCircle, ArrowRight, Share2, 
-  Sparkles, RefreshCw, Trophy, Zap, Download, Copy, Check, Clock, Eye
+  Sparkles, RefreshCw, Trophy, Zap, Download, Copy, Check, Clock, Eye, FileCheck2
 } from 'lucide-react';
 import { CHEATSHEETS_DATA } from '../data/cheatsheetsData';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import CbatPsychoSimulator from './CbatPsychoSimulator';
+import AnswerKeyCheckerPanel from './AnswerKeyCheckerPanel';
+import { trackEvent } from '../utils/googleServices';
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
-export default function AspirantToolsHub({ onStartMock, onOpenPassPro, initialTool = 'calculator' }) {
-  const [activeTool, setActiveTool] = useState(initialTool || 'calculator'); // 'calculator' | 'normalization' | 'eligibility' | 'cheatsheets' | 'psycho' | 'calendar'
+export default function AspirantToolsHub({
+  onStartMock,
+  onOpenPassPro,
+  initialTool = 'calculator',
+  onSelectTool = null,
+}) {
+  const [activeTool, setActiveTool] = useState(initialTool || 'calculator');
 
   useEffect(() => {
     if (initialTool) setActiveTool(initialTool);
@@ -85,6 +92,11 @@ export default function AspirantToolsHub({ onStartMock, onOpenPassPro, initialTo
 
   // WhatsApp Share Result
   const handleShareOnWhatsApp = () => {
+    trackEvent('tool_whatsapp_share', {
+      tool_name: 'calculator',
+      exam: examPreset,
+      raw_score: Number(rawScore) || 0,
+    });
     const text = `🎯 *RailwayPrep Score Report*\nExam: ${examPreset.toUpperCase()}\nRaw Score: *${rawScore}* / ${totalQuestions}\nAccuracy: *${accuracy}%* (${correct} Correct, ${incorrect} Wrong)\nCheck your score here: https://railwayprep.com`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
@@ -109,6 +121,7 @@ export default function AspirantToolsHub({ onStartMock, onOpenPassPro, initialTo
       {/* Nav Tabs for Tools */}
       <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
         {[
+          { key: 'answer-key', label: '📄 Answer Key Score Checker', icon: FileCheck2 },
           { key: 'calculator', label: '🧮 स्कोर व निगेटिव मार्किंग', icon: Calculator },
           { key: 'normalization', label: '⚖️ नॉर्मलाइजेशन प्रिडिक्टर', icon: Scale },
           { key: 'eligibility', label: '🎓 ALP / टेक पोस्ट एलिजिबिलिटी', icon: GraduationCap },
@@ -116,12 +129,15 @@ export default function AspirantToolsHub({ onStartMock, onOpenPassPro, initialTo
           { key: 'psycho', label: '🧠 ALP साइको टेस्ट सिम्युलेटर', icon: Brain },
           { key: 'calendar', label: '📅 रेलवे परीक्षा कैलेंडर', icon: Calendar }
         ].map((t) => {
-          const Icon = t.icon;
           const isActive = activeTool === t.key;
           return (
             <button
               key={t.key}
-              onClick={() => setActiveTool(t.key)}
+              onClick={() => {
+                setActiveTool(t.key);
+                onSelectTool?.(t.key);
+                trackEvent('tool_use', { tool_name: t.key });
+              }}
               className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer ${
                 isActive
                   ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black shadow-lg shadow-teal-500/25 scale-102'
@@ -133,6 +149,11 @@ export default function AspirantToolsHub({ onStartMock, onOpenPassPro, initialTo
           );
         })}
       </div>
+
+      {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
+      {activeTool === 'answer-key' && (
+        <AnswerKeyCheckerPanel onStartMock={onStartMock} />
+      )}
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}
       {activeTool === 'calculator' && (

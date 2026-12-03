@@ -92,7 +92,8 @@ export default function Navbar({
     {
       heading: 'TOOLS & COMMUNITY',
       items: [
-        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
+        { label: 'Answer Key Score Checker', badge: 'NEW', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' },
+        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' || String(activeTab).startsWith('tools/') },
         { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-amber-500/20 text-amber-300', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
         { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
         { label: 'About, Privacy & Policies', icon: ShieldCheck, onClick: () => handleNav('privacy-policy'), active: LEGAL_PAGE_KEYS.includes(activeTab) },
@@ -191,7 +192,9 @@ export default function Navbar({
             {/* Center: Desktop Primary Nav (Crawlable Anchor Links + Instant SPA Routing) */}
             <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {desktopLinks.map((lnk) => {
-                const isActive = activeTab === lnk.id;
+                const isActive =
+                  activeTab === lnk.id ||
+                  (lnk.id === 'tools' && String(activeTab).startsWith('tools/'));
                 return (
                   <a
                     key={lnk.id}

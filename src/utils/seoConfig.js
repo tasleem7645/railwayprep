@@ -2,6 +2,94 @@
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
+export const TOOL_SUBROUTES = [
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rrb-answer-key-calculator',
+    path: '/tools/rrb-answer-key-calculator',
+    title: 'RRB Answer Key Score & Response Sheet Calculator 2026 | RailwayPrep PRO',
+    description:
+      'Upload or paste your RRB ALP, NTPC, Group D or Technician Digialm Answer Key HTML to calculate exact right/wrong count, -1/3 negative marking raw score, accuracy & section breakdown.',
+    keywords:
+      'RRB answer key score calculator, Railway response sheet marks checker, Digialm HTML parser RRB ALP NTPC Group D',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    subTab: 'calculator',
+    routeKey: 'tools/rrb-score-calculator',
+    path: '/tools/rrb-score-calculator',
+    title: 'RRB CBT Raw Score & -0.33 Negative Marking Calculator | RailwayPrep PRO',
+    description:
+      'Compute net CBT-1 & CBT-2 marks under Railway +1 / -0.333 negative marking for RRB ALP, Technician, NTPC and Group D with safe score verdict.',
+    keywords: 'RRB score calculator, Railway negative marking calculator, ALP CBT score checker',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'website',
+  },
+  {
+    subTab: 'normalization',
+    routeKey: 'tools/rrb-normalization-calculator',
+    path: '/tools/rrb-normalization-calculator',
+    title: 'RRB Normalization Marks & Zone Cutoff Predictor 2026 | RailwayPrep PRO',
+    description:
+      'Estimate shift difficulty normalization boost and check expected cutoff across all 21 Railway Recruitment Board zones (Prayagraj, Chandigarh, Patna, Ajmer, Secunderabad).',
+    keywords: 'RRB normalization calculator 2026, Railway shift marks normalization formula, RRB zone cutoff predictor',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'website',
+  },
+  {
+    subTab: 'psycho',
+    routeKey: 'tools/alp-cbat-psycho-test',
+    path: '/tools/alp-cbat-psycho-test',
+    title: 'Free RRB ALP CBAT Psycho Test Simulator Online (5 Batteries, T-Score 42+) | RailwayPrep PRO',
+    description:
+      'Practice all 5 official RRB ALP Stage-3 CBAT psychometric test batteries online with RDSO timing, Memory, Bricks, Directions, Concentration & Similarity tests.',
+    keywords: 'ALP CBAT psycho test simulator free, RRB ALP aptitude test online, T score 42 ALP psycho practice',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    subTab: 'eligibility',
+    routeKey: 'tools/rrb-eligibility-age-checker',
+    path: '/tools/rrb-eligibility-age-checker',
+    title: 'RRB ALP, Technician, NTPC & Group D Eligibility Checker 2026 | RailwayPrep PRO',
+    description:
+      'Verify official qualification, ITI / Diploma / B.Tech / 10+2 PCM post eligibility, Part-B trade mapping, and medical vision criteria across Railway CEN exams.',
+    keywords: 'RRB ALP eligibility checker, Railway technician trade eligibility ITI diploma, RRB qualification guide',
+    changefreq: 'monthly',
+    priority: '0.82',
+    ogType: 'website',
+  },
+  {
+    subTab: 'cheatsheets',
+    routeKey: 'tools/rrb-formula-cheatsheets',
+    path: '/tools/rrb-formula-cheatsheets',
+    title: 'Railway Maths, Physics & Chemistry Formula Cheatsheets | RailwayPrep PRO',
+    description:
+      'One-click copy formula sheets for Railway CBT Physics, Chemistry reactions, Trigonometry, Mensuration, Time & Work, and Profit & Loss shortcuts.',
+    keywords: 'Railway science formula sheet, RRB ALP maths shortcuts, Railway quick revision formulas',
+    changefreq: 'weekly',
+    priority: '0.86',
+    ogType: 'article',
+  },
+  {
+    subTab: 'calendar',
+    routeKey: 'tools/rrb-exam-calendar',
+    path: '/tools/rrb-exam-calendar',
+    title: 'RRB Exam Calendar 2026: ALP, Technician, NTPC & Group D Dates | RailwayPrep PRO',
+    description:
+      'Track Railway Recruitment Board 2026 CBT exam dates, tentative schedules, CEN vacancies, and selection stages for ALP, Technician, NTPC and Group D.',
+    keywords: 'RRB exam calendar 2026, Railway upcoming exam dates CEN 2026, NTPC Group D ALP exam schedule',
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'article',
+  },
+];
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -73,14 +161,15 @@ export const SEO_ROUTES = [
   {
     routeKey: 'tools',
     path: '/tools',
-    title: 'RRB Score Calculator, Expected Cutoff & ALP CBAT Psycho Tools | RailwayPrep PRO',
+    title: 'RRB Score Calculator, Answer Key Checker & ALP CBAT Psycho Tools | RailwayPrep PRO',
     description:
-      'Calculate negative-marked raw CBT score, check category-wise RRB expected cutoff gauges, and practice Stage-3 ALP CBAT psychometric batteries.',
-    keywords: 'RRB ALP score calculator, Railway normalized cutoff predictor, ALP CBAT psycho test practice',
+      'Calculate negative-marked raw CBT score, parse RRB Digialm Answer Keys, check normalized zone cutoffs, and practice Stage-3 ALP CBAT psychometric batteries.',
+    keywords: 'RRB ALP score calculator, RRB answer key marks checker, Railway normalized cutoff predictor, ALP CBAT psycho test practice',
     changefreq: 'weekly',
-    priority: '0.8',
+    priority: '0.85',
     ogType: 'website',
   },
+  ...TOOL_SUBROUTES,
   {
     routeKey: 'books',
     path: '/books',
@@ -303,6 +392,22 @@ export function extractGuideSlug(routeKey = '') {
   const k = String(routeKey || '').toLowerCase();
   if (!k.startsWith('guides/')) return null;
   return k.slice('guides/'.length) || null;
+}
+
+export function isToolRoute(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  return k === 'tools' || k.startsWith('tools/');
+}
+
+export function extractToolSubTab(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  const hit = TOOL_SUBROUTES.find((t) => t.routeKey === k);
+  return hit ? hit.subTab : 'calculator';
+}
+
+export function toolSubTabToRouteKey(subTab = '') {
+  const hit = TOOL_SUBROUTES.find((t) => t.subTab === subTab);
+  return hit ? hit.routeKey : 'tools';
 }
 
 export const LEGAL_PAGE_KEYS = [

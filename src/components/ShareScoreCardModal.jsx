@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Share2, Download, Copy, Check, Send, Sparkles, Flame } from 'lucide-react';
 import { generateScoreCardImage } from '../utils/scoreCardGenerator';
+import { trackEvent } from '../utils/googleServices';
 
 export default function ShareScoreCardModal({
   test,
@@ -79,6 +80,7 @@ export default function ShareScoreCardModal({
   };
 
   const handleNativeImageShare = async () => {
+    trackEvent('scorecard_share', { channel: 'native_whatsapp', test_id: test?.id || 'unknown', accuracy });
     if (!cardAsset?.blob) return;
     try {
       const file = new File([cardAsset.blob], 'RailwayPrep_ScoreCard.png', {
@@ -101,6 +103,7 @@ export default function ShareScoreCardModal({
   };
 
   const handleCopyCaption = () => {
+    trackEvent('scorecard_share', { channel: 'copy_caption', test_id: test?.id || 'unknown', accuracy });
     navigator.clipboard?.writeText(shareCaption);
     setCopiedCaption(true);
     setTimeout(() => setCopiedCaption(false), 2500);
@@ -174,6 +177,7 @@ export default function ShareScoreCardModal({
               href={`https://t.me/share/url?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(shareCaption)}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('scorecard_share', { channel: 'telegram', test_id: test?.id || 'unknown', accuracy })}
               className="py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
             >
               <Send className="w-3.5 h-3.5" />

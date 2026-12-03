@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,6 +10,7 @@ import {
   Search,
 } from 'lucide-react';
 import { getAllStudyGuides, getStudyGuideBySlug } from '../data/studyGuidesData';
+import { trackEvent } from '../utils/googleServices';
 
 export default function StudyGuidesView({
   activeGuideSlug = null,
@@ -21,6 +22,15 @@ export default function StudyGuidesView({
   const [query, setQuery] = useState('');
 
   const activeGuide = activeGuideSlug ? getStudyGuideBySlug(activeGuideSlug) : null;
+
+  useEffect(() => {
+    if (activeGuide?.slug) {
+      trackEvent('guide_open', {
+        guide_slug: activeGuide.slug,
+        category: activeGuide.category,
+      });
+    }
+  }, [activeGuide?.slug, activeGuide?.category]);
 
   const categories = useMemo(
     () => ['All', ...Array.from(new Set(allGuides.map((g) => g.category)))],
@@ -84,7 +94,13 @@ export default function StudyGuidesView({
             {activeGuide.ctaAction && (
               <button
                 type="button"
-                onClick={() => onNavigateTab?.(activeGuide.ctaAction.tab, activeGuide.ctaAction.search || '')}
+                onClick={() => {
+                  trackEvent('guide_cta_click', {
+                    guide_slug: activeGuide.slug,
+                    target_tab: activeGuide.ctaAction.tab,
+                  });
+                  onNavigateTab?.(activeGuide.ctaAction.tab, activeGuide.ctaAction.search || '');
+                }}
                 className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer shadow-lg shadow-teal-950/40"
               >
                 <Play className="w-3.5 h-3.5 fill-slate-950" />
@@ -94,7 +110,13 @@ export default function StudyGuidesView({
             {activeGuide.secondaryAction && (
               <button
                 type="button"
-                onClick={() => onNavigateTab?.(activeGuide.secondaryAction.tab, '')}
+                onClick={() => {
+                  trackEvent('guide_cta_click', {
+                    guide_slug: activeGuide.slug,
+                    target_tab: activeGuide.secondaryAction.tab,
+                  });
+                  onNavigateTab?.(activeGuide.secondaryAction.tab, '');
+                }}
                 className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5" />

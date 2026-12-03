@@ -10,6 +10,7 @@ import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { recordMockTopicStats } from '../utils/topicPerformance';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
+import { trackEvent } from '../utils/googleServices';
 
 export default function DailyQuizView({ onOpenPassPro, onOpenMistakes, onRecordStudy, studyStreak = null }) {
   const [activeTab, setActiveTab] = useState('today'); // 'today' | 'archive' | 'leaderboard'
@@ -46,6 +47,12 @@ export default function DailyQuizView({ onOpenPassPro, onOpenMistakes, onRecordS
       if (onRecordStudy) {
         onRecordStudy({ questionsCount: total, accuracy: Math.round(sessionAcc) });
       }
+      trackEvent('daily_quiz_complete', {
+        questions_count: total,
+        correct_count: newCorrect,
+        accuracy: Math.round(sessionAcc),
+        streak_days: updatedStreak,
+      });
     } catch (e) {
       console.warn('Failed to save quiz stats:', e);
     }

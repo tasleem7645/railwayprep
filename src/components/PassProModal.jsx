@@ -7,6 +7,7 @@ import {
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { supabase } from '../lib/supabaseClient';
 import { loadRazorpayCheckout } from '../utils/razorpayLoader';
+import { trackEvent } from '../utils/googleServices';
 
 export default function PassProModal({
   user,
@@ -73,6 +74,7 @@ export default function PassProModal({
   };
 
   const handleCopyRef = () => {
+    trackEvent('referral_share', { channel: 'copy_link' });
     navigator.clipboard?.writeText(refLink);
     setCopiedRef(true);
     setTimeout(() => setCopiedRef(false), 2500);
@@ -415,6 +417,7 @@ export default function PassProModal({
                         href={whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
                         className="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all"
                       >
                         <Share2 className="w-4 h-4" />
@@ -424,6 +427,7 @@ export default function PassProModal({
                         href={telegramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
                         className="py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all"
                       >
                         <Send className="w-4 h-4" />

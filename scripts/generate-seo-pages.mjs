@@ -3,11 +3,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   extractGuideSlug,
+  extractToolSubTab,
   isStudyGuideRoute,
+  isToolRoute,
   SEO_ROUTES,
   SITE_ORIGIN,
   LEGAL_PAGE_KEYS,
   routeKeyToLegalTab,
+  TOOL_SUBROUTES,
 } from '../src/utils/seoConfig.js';
 import {
   getLegalPolicySections,
@@ -481,15 +484,79 @@ function buildStaticBodyHtml(route, policies, meta) {
           <p>Also join daily scheduled bilingual PYQ polls (10:00 AM, 06:00 PM &amp; 09:00 PM IST Super-3 Rapid Fire) on Telegram via <a href="https://t.me/RailwayPrep_Official" style="color:#5eead4;">@RailwayPrep_Official</a>.</p>
         </section>
       </article>`;
-  } else if (route.routeKey === 'tools') {
+  } else if (route.routeKey === 'tools' || isToolRoute(route.routeKey)) {
+    const subTab = extractToolSubTab(route.routeKey);
     const alpExam = RAILWAY_SYLLABUS.find((e) => e.id === 'rrb-alp');
-    mainInner = `
-      <article>
-        <h1>${escapeHtml(route.title)}</h1>
-        <p>${escapeHtml(route.description)}</p>
+    const siblingLinksHtml = `
+      <section style="margin-top:24px;">
+        <h2>All Free Railway Aspirant Tools on RailwayPrep PRO</h2>
+        <ul>
+          ${TOOL_SUBROUTES.map(
+            (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', ''))}</a> — ${escapeHtml(t.description)}</li>`
+          ).join('\n')}
+        </ul>
+      </section>`;
+
+    let specificHtml = '';
+    if (subTab === 'answer-key') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>How to Calculate Your Exact RRB Score from Digialm Answer Key HTML</h2>
+          <ol>
+            <li>Open your official RRB ALP, NTPC, Group D, or Technician Answer Key link in Google Chrome.</li>
+            <li>Tap <strong>⋮ → Download (Save Page)</strong> on Android/Desktop to save the <code>.html</code> file locally.</li>
+            <li>Upload the saved <code>.html</code> response sheet (or paste copied text) directly inside the interactive checker above — everything runs 100% locally in your browser without uploading data anywhere.</li>
+            <li>Instantly view Right answers, Wrong answers, <code>-1/3 (-0.333)</code> negative penalty, accuracy percentage, and section-wise scores.</li>
+          </ol>
+        </section>`;
+    } else if (subTab === 'cheatsheets') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>Railway Maths, Physics &amp; Chemistry Quick Formula Revision</h2>
+          ${['physics', 'chemistry', 'maths']
+            .map(
+              (subj) => `<h3>${escapeHtml(subj.toUpperCase())} Formulas</h3><ul>${(CHEATSHEETS_DATA[subj] || [])
+                .map(
+                  (item) =>
+                    `<li><strong>${escapeHtml(item.topic)}:</strong> ${(item.formulas || [])
+                      .map((f) => `${escapeHtml(f.name)} (<code>${escapeHtml(f.formula)}</code>)`)
+                      .join('; ')}</li>`
+                )
+                .join('\n')}</ul>`
+            )
+            .join('\n')}
+        </section>`;
+    } else if (subTab === 'eligibility') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>RRB Recruitment Post Eligibility &amp; Medical Vision Benchmarks</h2>
+          ${renderHtmlTable(
+            ['Exam Track', 'Qualification / Age Note', 'Medical Standard'],
+            RAILWAY_SYLLABUS.map((ex) => [
+              ex.shortName || ex.name,
+              ex.qualification || ex.eligibilitySummary || '10th / ITI / Diploma / Degree (CEN specific)',
+              ex.medicalStandard || 'A1 / A2 / B1 / B2 / C1 per post',
+            ])
+          )}
+        </section>`;
+    } else if (subTab === 'calendar') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>RRB Recruitment Pipeline &amp; Exam Calendar Overview</h2>
+          ${renderHtmlTable(
+            ['Exam Track', 'Notification / Vacancies', 'Selection Stages'],
+            RAILWAY_SYLLABUS.map((ex) => [
+              ex.shortName || ex.name,
+              `${ex.totalVacancies} (${ex.notificationNo || 'CEN Update'})`,
+              (ex.stages || []).map((s) => s.stageName).join(' → '),
+            ])
+          )}
+        </section>`;
+    } else {
+      specificHtml = `
         <section style="margin-top:20px;">
           <h2>1. RRB Negative Marking Score Formula &amp; Shift Normalization</h2>
-          <p>All major Railway Recruitment Board CBT stages (ALP CBT-1/CBT-2, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per correct option and deduct 1/3rd (-0.333) mark for every wrong attempt. Our Score &amp; Cutoff Calculator estimates raw marks alongside normalized shift swings: ${SHIFT_DIFFICULTY_LEVELS.map((s) => `${s.label} (${s.badge})`).join(', ')}.</p>
+          <p>All major Railway Recruitment Board CBT stages (ALP CBT-1/CBT-2, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per correct option and deduct 1/3rd (-0.333) mark for every wrong attempt. Shift normalization estimates: ${SHIFT_DIFFICULTY_LEVELS.map((s) => `${s.label} (${s.badge})`).join(', ')}.</p>
         </section>
         <section style="margin-top:20px;">
           <h2>2. Regional RRB Competition Tiers &amp; Expected Safe Benchmarks</h2>
@@ -504,7 +571,15 @@ function buildStaticBodyHtml(route, policies, meta) {
           <ul>
             ${alpExam.cbatDetails.batteries.map((b) => `<li><strong>${escapeHtml(b.name)}:</strong> ${escapeHtml(b.desc)}</li>`).join('\n')}
           </ul>
-        </section>` : ''}
+        </section>` : ''}`;
+    }
+
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${specificHtml}
+        ${siblingLinksHtml}
       </article>`;
   } else if (route.routeKey === 'books') {
     mainInner = `
@@ -704,10 +779,10 @@ function main() {
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf8');
-    if (route.routeKey === 'guides') {
-      const guidesIdx = path.join(DIST_DIR, 'guides', 'index.html');
-      fs.mkdirSync(path.dirname(guidesIdx), { recursive: true });
-      fs.writeFileSync(guidesIdx, pageHtml, 'utf8');
+    if (route.routeKey === 'guides' || route.routeKey === 'tools') {
+      const subIdx = path.join(DIST_DIR, route.routeKey, 'index.html');
+      fs.mkdirSync(path.dirname(subIdx), { recursive: true });
+      fs.writeFileSync(subIdx, pageHtml, 'utf8');
     }
     generatedCount++;
   }
