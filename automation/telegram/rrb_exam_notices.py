@@ -40,6 +40,8 @@ from tg_client import (
     send_document,
     send_message,
     send_photo,
+    truncate_telegram_text,
+    visible_utf16_len,
 )
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -784,26 +786,53 @@ def _build_engagement_prompt(item):
     return "💬 <i>इस अपडेट पर आपका क्या सवाल या सुझाव है? नीचे कमेंट में लिखें 👇</i>"
 
 
-def format_caption(item, key_points=None):
+def _clip_plain(text, limit):
+    s = str(text or '').strip()
+    if len(s) <= limit:
+        return s
+    return s[: max(limit - 1, 1)].rstrip() + '…'
+
+
+def format_caption(item, key_points=None, max_len=1024):
     best_link = item.get('ext_link') or item.get('portal_url') or item.get('link') or ''
     mock_link = f"{SITE_URL}/?utm_source=tg_radar#mock-tests"
     prompt_line = _build_engagement_prompt(item)
 
     if item['kind'] == 'official_rrb':
-        bullets = ''
-        if key_points:
-            bullets = "\n\n📌 <b>मुख्य बातें:</b>\n" + '\n'.join(f"🔹 {html.escape(pt)}" for pt in key_points[:3])
-        return (
-            f"📢 <b>{html.escape(item['headline'])}</b>\n\n"
-            f"🏛 <b>बोर्ड:</b> {html.escape(item['source'])} ({html.escape(item['published'])})"
-            f"{bullets}\n\n"
-            f"🔗 <a href=\"{html.escape(best_link)}\">आधिकारिक पोर्टल / लिंक खोलें</a> • "
-            f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
-            f"{prompt_line}\n"
-            f"📲 <b>सबसे तेज़ रेलवे अलर्ट्स:</b> @RRB_Alerts_Official"
-        )
+        pts = [str(p).strip() for p in (key_points or []) if str(p).strip()][:3]
 
-    return (
+        def _render_official(headline_str, bullet_list):
+            bullets = ''
+            if bullet_list:
+                bullets = "\n\n📌 <b>मुख्य बातें:</b>\n" + '\n'.join(
+                    f"🔹 {html.escape(pt)}" for pt in bullet_list
+                )
+            return (
+                f"📢 <b>{html.escape(headline_str)}</b>\n\n"
+                f"🏛 <b>बोर्ड:</b> {html.escape(item['source'])} ({html.escape(item['published'])})"
+                f"{bullets}\n\n"
+                f"🔗 <a href=\"{html.escape(best_link)}\">आधिकारिक पोर्टल / लिंक खोलें</a> • "
+                f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+                f"{prompt_line}\n"
+                f"📲 <b>सबसे तेज़ रेलवे अलर्ट्स:</b> @RRB_Alerts_Official"
+            )
+
+        raw_headline = str(item.get('headline') or '')
+        attempts = [
+            (raw_headline, pts),
+            (raw_headline, [_clip_plain(p, 130) for p in pts]),
+            (raw_headline, [_clip_plain(p, 110) for p in pts[:2]]),
+            (raw_headline, [_clip_plain(p, 110) for p in pts[:1]]),
+            (raw_headline, []),
+            (_clip_plain(raw_headline, 180), []),
+        ]
+        for h_cand, b_cand in attempts:
+            candidate = _render_official(h_cand, b_cand)
+            if visible_utf16_len(candidate) <= max_len:
+                return candidate
+        return truncate_telegram_text(_render_official(_clip_plain(raw_headline, 180), []), max_len)
+
+    news_caption = (
         f"📢 <b>{html.escape(item['headline'])}</b>\n\n"
         f"🔹 <b>स्रोत:</b> {html.escape(item['source'])} • {html.escape(item['published'])}\n"
         f"🔗 <a href=\"{html.escape(best_link)}\">पूरी जानकारी देखें</a> • "
@@ -811,6 +840,17 @@ def format_caption(item, key_points=None):
         f"{prompt_line}\n"
         f"📲 <b>ताज़ा रेलवे अपडेट्स:</b> @RRB_Alerts_Official"
     )
+    if visible_utf16_len(news_caption) <= max_len:
+        return news_caption
+    compact_news = (
+        f"📢 <b>{html.escape(_clip_plain(item['headline'], 180))}</b>\n\n"
+        f"🔹 <b>स्रोत:</b> {html.escape(item['source'])} • {html.escape(item['published'])}\n"
+        f"🔗 <a href=\"{html.escape(best_link)}\">पूरी जानकारी देखें</a> • "
+        f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+        f"{prompt_line}\n"
+        f"📲 <b>ताज़ा रेलवे अपडेट्स:</b> @RRB_Alerts_Official"
+    )
+    return truncate_telegram_text(compact_news, max_len)
 
 
 def gather_all_candidates(official_hours=48, news_hours=36):
@@ -912,6 +952,8 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
     target_chat = NOTICE_CHANNEL_ID
     print(f'Dispatching {len(to_post)} fresh notices (out of {len(fresh)} unseen, {len(candidates)} total) to chat={target_chat}...')
 
+    posted_count = 0
+    failed_count = 0
     for item in to_post:
         markup = build_notice_markup(item)
         silent_mode = not is_high_priority_alert(item)
@@ -925,57 +967,67 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
             )
             continue
 
-        posted_via_photo = False
-        if item['pdfs_map']:
-            with tempfile.TemporaryDirectory() as td:
-                dl_pdfs = download_official_pdfs(
-                    item['pdfs_map'],
-                    td,
-                    portal_url=item.get('portal_url') or f'{RRB_BASE}/chandigarh',
-                    use_proxy=item.get('use_proxy', False),
-                    board_slug=item.get('slug', ''),
-                    proxy_url=item.get('proxy_url', ''),
-                )
-                if dl_pdfs:
-                    key_points = extract_pdf_key_points(dl_pdfs[0][1], max_points=3)
-                    caption = format_caption(item, key_points=key_points)
-                    preview_png = Path(td) / 'preview.png'
-                    badge = f"CEN {item['cen']} • {item['published']}" if item['cen'] else item['published']
-                    if render_pdf_preview_png(dl_pdfs[0][1], preview_png, badge):
-                        send_photo(target_chat, str(preview_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
-                        posted_via_photo = True
-                    else:
-                        send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
-                        posted_via_photo = True
-                    # Attach official PDF document(s) quietly right below with human-readable filename!
-                    for lbl, pdf_path, raw_pdf_url in dl_pdfs:
-                        clean_fname = human_pdf_filename(item, lbl, raw_pdf_url)
-                        doc_cap = (
-                            f"📄 <b>{html.escape(clean_fname[:-4])}</b>\n"
-                            f"📌 सेव व दोस्तों के साथ शेयर करें: @RRB_Alerts_Official"
-                        )
-                        send_document(target_chat, str(pdf_path), caption=doc_cap, filename=clean_fname, disable_notification=True)
-
-        if not posted_via_photo:
-            caption = format_caption(item)
-            try:
-                from visual_studio import render_breaking_news_card
+        try:
+            posted_via_photo = False
+            if item['pdfs_map']:
                 with tempfile.TemporaryDirectory() as td:
-                    card_png = Path(td) / 'breaking_card.png'
-                    render_breaking_news_card(item, card_png)
-                    send_photo(target_chat, str(card_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
-                    posted_via_photo = True
-            except Exception as e:
-                print('Breaking card fallback:', e)
-            if not posted_via_photo:
-                send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
+                    dl_pdfs = download_official_pdfs(
+                        item['pdfs_map'],
+                        td,
+                        portal_url=item.get('portal_url') or f'{RRB_BASE}/chandigarh',
+                        use_proxy=item.get('use_proxy', False),
+                        board_slug=item.get('slug', ''),
+                        proxy_url=item.get('proxy_url', ''),
+                    )
+                    if dl_pdfs:
+                        key_points = extract_pdf_key_points(dl_pdfs[0][1], max_points=3)
+                        preview_png = Path(td) / 'preview.png'
+                        badge = f"CEN {item['cen']} • {item['published']}" if item['cen'] else item['published']
+                        if render_pdf_preview_png(dl_pdfs[0][1], preview_png, badge):
+                            caption = format_caption(item, key_points=key_points, max_len=1024)
+                            send_photo(target_chat, str(preview_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
+                            posted_via_photo = True
+                        else:
+                            caption = format_caption(item, key_points=key_points, max_len=4096)
+                            send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
+                            posted_via_photo = True
+                        # Attach official PDF document(s) quietly right below with human-readable filename!
+                        for lbl, pdf_path, raw_pdf_url in dl_pdfs:
+                            clean_fname = human_pdf_filename(item, lbl, raw_pdf_url)
+                            doc_cap = (
+                                f"📄 <b>{html.escape(clean_fname[:-4])}</b>\n"
+                                f"📌 सेव व दोस्तों के साथ शेयर करें: @RRB_Alerts_Official"
+                            )
+                            send_document(target_chat, str(pdf_path), caption=doc_cap, filename=clean_fname, disable_notification=True)
 
-        print('POSTED FRESH NOTICE:', item['headline'])
-        state.setdefault('seen_notices', []).append(item['uid'])
-        state.setdefault('seen_notice_fps', []).append(item['event_fp'])
+            if not posted_via_photo:
+                try:
+                    from visual_studio import render_breaking_news_card
+                    with tempfile.TemporaryDirectory() as td:
+                        card_png = Path(td) / 'breaking_card.png'
+                        render_breaking_news_card(item, card_png)
+                        caption = format_caption(item, max_len=1024)
+                        send_photo(target_chat, str(card_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
+                        posted_via_photo = True
+                except Exception as e:
+                    print('Breaking card fallback:', e)
+                if not posted_via_photo:
+                    caption = format_caption(item, max_len=4096)
+                    send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
+
+            print('POSTED FRESH NOTICE:', item['headline'])
+            state.setdefault('seen_notices', []).append(item['uid'])
+            state.setdefault('seen_notice_fps', []).append(item['event_fp'])
+            posted_count += 1
+            save_state(state)
+        except Exception as exc:
+            failed_count += 1
+            print(f"ERROR posting notice [{item.get('source', '')}] {item.get('headline', '')[:80]}: {exc}")
 
     if not dry_run:
         save_state(state)
+    if failed_count > 0:
+        raise RuntimeError(f'{failed_count} notice(s) failed to post (posted_count={posted_count}).')
 
 
 if __name__ == '__main__':

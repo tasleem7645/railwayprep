@@ -1,8 +1,10 @@
 """Shared Telegram Bot API client and persistent state helpers (no hardcoded secrets)."""
 
+import html as html_lib
 import json
 import os
 from pathlib import Path
+import re
 import requests
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -84,10 +86,140 @@ def tg_api(method, payload=None, files=None, timeout=30):
     return data['result']
 
 
+_TG_TOKEN_RE = re.compile(r'<[^>]+>|&[A-Za-z0-9#]+;|[^<&]+|<|&')
+_TG_TAG_NAME_RE = re.compile(r'^<\s*(/?)\s*([a-zA-Z0-9_-]+)')
+_TG_SELF_CLOSING_TAGS = {'br', 'hr', 'img'}
+
+
+def _utf16_len(s):
+    """Return length in UTF-16 code units (matching Telegram Bot API limits)."""
+    return len(str(s).encode('utf-16-le')) // 2
+
+
+def visible_utf16_len(text, parse_mode='HTML'):
+    """Measure visible message length in UTF-16 code units after HTML unescaping."""
+    raw = str(text or '')
+    if str(parse_mode or '').upper() != 'HTML':
+        return _utf16_len(raw)
+    total = 0
+    for tok in _TG_TOKEN_RE.findall(raw):
+        if tok.startswith('<') and tok.endswith('>') and _TG_TAG_NAME_RE.match(tok):
+            continue
+        if tok.startswith('&') and tok.endswith(';'):
+            total += _utf16_len(html_lib.unescape(tok))
+        else:
+            total += _utf16_len(tok)
+    return total
+
+
+def truncate_telegram_text(text, max_len, parse_mode='HTML'):
+    """Truncate text/HTML cleanly to <= max_len UTF-16 chars without breaking entities or tags."""
+    raw = str(text or '')
+    if max_len <= 0:
+        return ''
+
+    if str(parse_mode or '').upper() != 'HTML':
+        if _utf16_len(raw) <= max_len:
+            return raw
+        out_chars = []
+        used = 0
+        budget = max(max_len - 1, 0)
+        for ch in raw:
+            u = _utf16_len(ch)
+            if used + u > budget:
+                break
+            out_chars.append(ch)
+            used += u
+        return ''.join(out_chars).rstrip() + ('…' if max_len >= 1 else '')
+
+    tokens = _TG_TOKEN_RE.findall(raw)
+    total_visible = visible_utf16_len(raw, parse_mode='HTML')
+    need_trim = total_visible > max_len
+    budget = max(max_len - 1, 0) if need_trim else max_len
+
+    out_parts = []
+    # Stack items: [tag_name, out_idx_before_open_tag, has_visible_content]
+    open_stack = []
+    used = 0
+    truncated = False
+
+    def _mark_stack_has_content():
+        for frame in open_stack:
+            frame[2] = True
+
+    for tok in tokens:
+        if tok.startswith('<') and tok.endswith('>'):
+            m = _TG_TAG_NAME_RE.match(tok)
+            if m:
+                is_close, tag_name = bool(m.group(1)), m.group(2).lower()
+                if is_close:
+                    for idx in range(len(open_stack) - 1, -1, -1):
+                        if open_stack[idx][0] == tag_name:
+                            # Remove matched frame (and implicitly close any stray inner frames)
+                            while len(open_stack) - 1 > idx:
+                                stray = open_stack.pop()
+                                out_parts.append(f'</{stray[0]}>')
+                            open_stack.pop()
+                            out_parts.append(tok)
+                            break
+                elif tag_name not in _TG_SELF_CLOSING_TAGS and not tok.endswith('/>'):
+                    open_stack.append([tag_name, len(out_parts), False])
+                    out_parts.append(tok)
+                else:
+                    out_parts.append(tok)
+                continue
+
+        if tok.startswith('&') and tok.endswith(';'):
+            u = _utf16_len(html_lib.unescape(tok))
+            if used + u > budget:
+                truncated = True
+                break
+            out_parts.append(tok)
+            used += u
+            _mark_stack_has_content()
+            continue
+
+        tok_u = _utf16_len(tok)
+        if used + tok_u <= budget:
+            out_parts.append(tok)
+            used += tok_u
+            if tok:
+                _mark_stack_has_content()
+            continue
+
+        # Partial char-by-char fit on plain text chunk
+        chunk = []
+        for ch in tok:
+            cu = _utf16_len(ch)
+            if used + cu > budget:
+                break
+            chunk.append(ch)
+            used += cu
+        partial = ''.join(chunk).rstrip()
+        if partial:
+            out_parts.append(partial)
+            _mark_stack_has_content()
+        truncated = True
+        break
+
+    # Drop trailing empty open tags whose content didn't fit before truncation
+    while open_stack and not open_stack[-1][2]:
+        _, start_idx, _ = open_stack.pop()
+        out_parts = out_parts[:start_idx]
+
+    result = ''.join(out_parts)
+    if truncated:
+        result = result.rstrip() + '…'
+
+    for tag_name, _, _ in reversed(open_stack):
+        result += f'</{tag_name}>'
+    return result
+
+
 def send_message(chat_id, text, reply_markup=None, parse_mode='HTML', disable_preview=True, reply_to=None, disable_notification=False):
     payload = {
         'chat_id': chat_id,
-        'text': text[:4096],
+        'text': truncate_telegram_text(text, 4096, parse_mode=parse_mode),
         'parse_mode': parse_mode,
         'disable_web_page_preview': disable_preview,
     }
@@ -104,7 +236,7 @@ def edit_message_text(chat_id, message_id, text, reply_markup=None, parse_mode='
     payload = {
         'chat_id': chat_id,
         'message_id': int(message_id),
-        'text': text[:4096],
+        'text': truncate_telegram_text(text, 4096, parse_mode=parse_mode),
         'parse_mode': parse_mode,
         'disable_web_page_preview': disable_preview,
     }
@@ -134,7 +266,7 @@ def send_poll(chat_id, question, options, correct_option_id, explanation='', rep
 def send_photo(chat_id, photo_path, caption='', reply_markup=None, parse_mode='HTML', disable_notification=False):
     payload = {
         'chat_id': chat_id,
-        'caption': caption[:1024],
+        'caption': truncate_telegram_text(caption, 1024, parse_mode=parse_mode),
         'parse_mode': parse_mode,
     }
     if disable_notification:
@@ -148,7 +280,7 @@ def send_photo(chat_id, photo_path, caption='', reply_markup=None, parse_mode='H
 def send_document(chat_id, doc_path, caption='', reply_markup=None, parse_mode='HTML', filename=None, disable_notification=False):
     payload = {
         'chat_id': chat_id,
-        'caption': caption[:1024],
+        'caption': truncate_telegram_text(caption, 1024, parse_mode=parse_mode),
         'parse_mode': parse_mode,
     }
     if disable_notification:

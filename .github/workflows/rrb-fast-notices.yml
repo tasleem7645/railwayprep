@@ -66,6 +66,7 @@ jobs:
           python automation/telegram/rrb_exam_notices.py --max-posts "$MAX_P" $SEED_FLAG
 
       - name: Persist deduplication state & live cache safely
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
