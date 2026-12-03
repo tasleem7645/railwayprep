@@ -22,6 +22,13 @@ import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import { CHEATSHEETS_DATA } from '../src/data/cheatsheetsData.js';
 import { RAILWAY_FLASHCARDS } from '../src/data/railwayFlashcardsData.js';
+import {
+  CURRENT_AFFAIRS_CAPSULES,
+  FORM_REJECTION_CHECKS,
+  OFFICIAL_21_RRB_ZONES_LINKS,
+  SYLLABUS_TRACKER_EXAMS,
+} from '../src/data/trafficToolsData.js';
+import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
 import { RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../src/utils/cutoffCalculator.js';
 import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
@@ -580,6 +587,51 @@ function buildStaticBodyHtml(route, policies, meta) {
               .join('\n')}
           </ul>
         </section>`;
+    } else if (subTab === 'cutoff-explorer') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>Regional RRB Competition Tiers &amp; Expected Safe Cutoff Comparison</h2>
+          ${renderHtmlTable(
+            ['Code', 'RRB Regional Zone', 'Competition Tier', 'Baseline Safe Benchmark'],
+            RRB_ZONES.map((z) => [z.code, z.name, z.competition, `${z.expectedCutoff}+`])
+          )}
+        </section>`;
+    } else if (subTab === 'syllabus-tracker') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>Exam-Wise CBT Subject Weightage &amp; Syllabus Breakdown</h2>
+          ${SYLLABUS_TRACKER_EXAMS.map(
+            (ex) => `<h3>${escapeHtml(ex.name)}</h3><p>${escapeHtml(ex.subTitle)}</p><ul>${ex.sections
+              .map((s) => `<li><strong>${escapeHtml(s.subject)} (~${s.weightPct}%):</strong> ${escapeHtml(s.topics.join('; '))}</li>`)
+              .join('\n')}</ul>`
+          ).join('\n')}
+        </section>`;
+    } else if (subTab === 'rejection-checker') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>8 Critical RRB Application Checks to Prevent Photo / Signature Rejection</h2>
+          <ul>
+            ${FORM_REJECTION_CHECKS.map((c) => `<li><strong>${escapeHtml(c.question)}</strong> — ${escapeHtml(c.fixTip)}</li>`).join('\n')}
+          </ul>
+        </section>`;
+    } else if (subTab === 'admit-links') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>All 21 Official RRB Regional Websites Directory</h2>
+          ${renderHtmlTable(
+            ['Code', 'Railway Recruitment Board', 'Official Portal URL'],
+            OFFICIAL_21_RRB_ZONES_LINKS.map((z) => [z.code, z.name, z.url])
+          )}
+        </section>`;
+    } else if (subTab === 'ncert-quiz') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>NCERT Class 9 &amp; Class 10 Science Chapter-Wise Railway PYQ Drills (26 Chapters)</h2>
+          ${renderHtmlTable(
+            ['Class', 'Subject', 'Chapter Title', 'Verified PYQ Hits'],
+            NCERT_CHAPTER_CATALOG.map((c) => [c.classId, c.subjectId, c.title.en, `${c.pyqHits} Hits`])
+          )}
+        </section>`;
     } else if (subTab === 'calendar') {
       specificHtml = `
         <section style="margin-top:20px;">
@@ -621,6 +673,41 @@ function buildStaticBodyHtml(route, policies, meta) {
         <p>${escapeHtml(route.description)}</p>
         ${specificHtml}
         ${siblingLinksHtml}
+      </article>`;
+  } else if (route.routeKey === 'free-pdfs') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>Free A4 Formula &amp; Cram PDF Packs</h2>
+          <ul>
+            ${FREE_PDF_PACKS.map(
+              (p) => `<li><strong>${escapeHtml(p.title)} (${escapeHtml(p.titleHi)}):</strong> ${escapeHtml(p.description)}</li>`
+            ).join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:20px;">
+          <h2>26 NCERT Class 9 &amp; 10 Visual Science Booklets</h2>
+          <ul>
+            ${NCERT_CHAPTER_CATALOG.map(
+              (c) => `<li><strong>${escapeHtml(c.title.en)}</strong> (${escapeHtml(c.classId)} ${escapeHtml(c.subjectId)} — ${c.pyqHits} PYQs mapped)</li>`
+            ).join('\n')}
+          </ul>
+        </section>
+      </article>`;
+  } else if (route.routeKey === 'current-affairs') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${CURRENT_AFFAIRS_CAPSULES.map(
+          (cap) => `<section style="margin-top:20px;">
+            <h2>${escapeHtml(cap.titleEn)} (${escapeHtml(cap.tag)})</h2>
+            <p>${escapeHtml(cap.titleHi)}</p>
+            <ul>${cap.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('\n')}</ul>
+          </section>`
+        ).join('\n')}
       </article>`;
   } else if (route.routeKey === 'books') {
     mainInner = `

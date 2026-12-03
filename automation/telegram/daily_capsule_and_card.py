@@ -226,7 +226,8 @@ def post_capsule(state, dry_run=False):
         f"📚 <b>{cap['title']}</b>\n\n"
         + '\n'.join(f"🔹 {pt}" for pt in cap['points'])
         + f"\n\n🎯 <a href=\"{SITE_URL}/?utm_source=tg_capsule#daily-quiz\">Daily Rapid Quiz खेलें</a> • "
-        + f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_capsule#pyq-explorer\">PYQ Explorer</a>\n"
+        + f"📰 <a href=\"{SITE_URL}/current-affairs?utm_source=tg_capsule\">Current Affairs Digest</a> • "
+        + f"📚 <a href=\"{SITE_URL}/free-pdfs?utm_source=tg_capsule\">Free Notes PDFs</a>\n"
         + "💬 <i>इनमें से किस पॉइंट पर प्रश्न हमेशा पूछे जाते हैं? नीचे कमेंट में अपना शॉर्ट नोट जोड़ें 👇</i>\n"
         + "🔖 <b>सेव व शेयर करें:</b> @RailwayPrep_Official"
     )

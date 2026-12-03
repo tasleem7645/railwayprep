@@ -124,6 +124,66 @@ export const TOOL_SUBROUTES = [
     priority: '0.86',
     ogType: 'website',
   },
+  {
+    subTab: 'cutoff-explorer',
+    routeKey: 'tools/rrb-cutoff-competition-archive',
+    path: '/tools/rrb-cutoff-competition-archive',
+    title: 'RRB Zone-Wise Competition & Expected Cutoff Explorer (All 15+ Zones) | RailwayPrep PRO',
+    description:
+      'Compare calibrated category-wise safe score benchmarks (UR/OBC/EWS/SC/ST) across Prayagraj, Patna, Chandigarh, Mumbai, Bilaspur, Secunderabad, Kolkata & Guwahati for ALP, NTPC & Group D.',
+    keywords: 'RRB zone wise cutoff explorer, Railway safe score comparison UR OBC SC ST, RRB competition tier list',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'website',
+  },
+  {
+    subTab: 'syllabus-tracker',
+    routeKey: 'tools/syllabus-tracker',
+    path: '/tools/syllabus-tracker',
+    title: 'Interactive RRB Syllabus Progress Tracker & Chapter Weightage | RailwayPrep PRO',
+    description:
+      'Track chapter-wise Railway CBT preparation progress with subject weightage percentages (Maths, Reasoning, Science, GA) and priority NCERT science chapters saved in browser.',
+    keywords: 'RRB ALP syllabus weightage tracker, Railway NTPC chapter wise marks distribution, RRB Group D checklist',
+    changefreq: 'weekly',
+    priority: '0.87',
+    ogType: 'website',
+  },
+  {
+    subTab: 'rejection-checker',
+    routeKey: 'tools/rrb-form-rejection-checker',
+    path: '/tools/rrb-form-rejection-checker',
+    title: 'RRB Form Rejection Pre-Check Quiz (Photo, Signature & Document Rules) | RailwayPrep PRO',
+    description:
+      'Audit 8 official RRB CEN application rules before submitting: plain background photo, 20-50 KB JPEG size, running-hand signature, single-zone rule & Central OBC-NCL certificate validity.',
+    keywords: 'RRB photo signature rejection reasons, Railway form invalid signature capital letters, RRB CEN check',
+    changefreq: 'monthly',
+    priority: '0.84',
+    ogType: 'website',
+  },
+  {
+    subTab: 'admit-links',
+    routeKey: 'tools/rrb-admit-card-links',
+    path: '/tools/rrb-admit-card-links',
+    title: 'Live RRB Admit Card, E-Call Letter, DV Links & 21 Official RRB Websites | RailwayPrep PRO',
+    description:
+      'Direct verified directory of all 21 official rrb.gov.in websites alongside live auto-synced e-call letter, city intimation, DV schedule & provisional result notice links.',
+    keywords: 'RRB admit card direct link, 21 RRB official website list, Railway e call letter city intimation portal',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'ncert-quiz',
+    routeKey: 'tools/ncert-chapter-quiz',
+    path: '/tools/ncert-chapter-quiz',
+    title: 'NCERT Class 9 & 10 Science Chapter-Wise Railway PYQ Quizzer (26 Chapters) | RailwayPrep PRO',
+    description:
+      'Attempt 624+ verified Railway previous year questions sorted across all 26 Class 9 and Class 10 NCERT Physics, Chemistry & Biology chapters with bilingual solutions.',
+    keywords: 'NCERT class 9 10 science MCQ railway, RRB Group D science chapter quiz Hindi English, NCERT PYQ practice',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
 ];
 
 export const SEO_ROUTES = [
@@ -216,6 +276,28 @@ export const SEO_ROUTES = [
     changefreq: 'monthly',
     priority: '0.7',
     ogType: 'website',
+  },
+  {
+    routeKey: 'free-pdfs',
+    path: '/free-pdfs',
+    title: 'Free Railway Formula PDFs, NCERT Revision Sheets & Zone Cram Packs | RailwayPrep PRO',
+    description:
+      'Print or download 100% free A4 formula sheets for Railway Physics, Chemistry, Maths shortcuts, 18 Railway Zones HQ, Biology Vitamins, and 26 NCERT science chapter notes.',
+    keywords: 'Railway science notes PDF free download Hindi, RRB maths formula PDF, NCERT Class 9 10 railway notes PDF',
+    changefreq: 'weekly',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    routeKey: 'current-affairs',
+    path: '/current-affairs',
+    title: 'Daily Railway GK, Vande Bharat, Kavach & National Current Affairs Digest | RailwayPrep PRO',
+    description:
+      'Read high-yield Railway Exam Current Affairs capsules (Kavach ATP, Freight Corridors, ISRO missions, Constitutional Articles) paired with instant bilingual MCQs.',
+    keywords: 'Railway current affairs Hindi English, RRB NTPC GK capsule 2026, Kavach EDFC WDFC ISRO MCQ',
+    changefreq: 'daily',
+    priority: '0.9',
+    ogType: 'article',
   },
   {
     routeKey: 'pricing',

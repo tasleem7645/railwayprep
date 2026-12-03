@@ -74,7 +74,10 @@ export default function Navbar({
       items: [
         { label: 'Home', icon: Home, onClick: () => handleNav('home'), active: activeTab === 'home' },
         { label: 'Maths & Science Pro Studio', badge: 'CH 1–4 LIVE', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: BookOpen, onClick: () => handleNav('super-coaching'), active: activeTab === 'super-coaching' },
+        { label: 'Free Formula & Notes PDFs', badge: 'FREE A4', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: FileText, onClick: () => handleNav('free-pdfs'), active: activeTab === 'free-pdfs' },
+        { label: 'Daily Current Affairs & GK', badge: 'DAILY', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Flame, onClick: () => handleNav('current-affairs'), active: activeTab === 'current-affairs' },
         { label: 'Exam & Formula Study Guides', badge: 'GUIDES', badgeColor: 'bg-sky-500/20 text-sky-300', icon: FileText, onClick: () => handleNav('guides'), active: activeTab === 'guides' || String(activeTab).startsWith('guides/') },
+        { label: '26 NCERT Chapter PYQ Quiz', badge: '624 PYQs', badgeColor: 'bg-teal-500/20 text-teal-300', icon: Zap, onClick: () => handleNav('tools/ncert-chapter-quiz'), active: activeTab === 'tools/ncert-chapter-quiz' },
         { label: 'Syllabus & Vacancies', icon: FileText, onClick: () => handleNav('syllabus'), active: activeTab === 'syllabus' },
         { label: 'Recommended Books', icon: ShoppingBag, onClick: () => handleNav('books'), active: activeTab === 'books' },
       ],
@@ -93,7 +96,10 @@ export default function Navbar({
       heading: 'TOOLS & COMMUNITY',
       items: [
         { label: 'Answer Key Score Checker', badge: 'NEW', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' },
+        { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
         { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
+        { label: 'Form Rejection Pre-Check', badge: 'AUDIT', badgeColor: 'bg-amber-500/20 text-amber-300', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-form-rejection-checker'), active: activeTab === 'tools/rrb-form-rejection-checker' },
+        { label: 'Syllabus & Weightage Tracker', badge: 'TRACK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: CheckSquare, onClick: () => handleNav('tools/syllabus-tracker'), active: activeTab === 'tools/syllabus-tracker' },
         { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
         { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
         { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' || String(activeTab).startsWith('tools/') },

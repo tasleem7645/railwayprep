@@ -175,6 +175,46 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/free-pdfs"
+                  onClick={(e) => handleAnchorNav(e, 'free-pdfs')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Free Notes &amp; Formula PDF Hub</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/current-affairs"
+                  onClick={(e) => handleAnchorNav(e, 'current-affairs')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Daily Current Affairs &amp; GK</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/rrb-admit-card-links"
+                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-admit-card-links')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-rose-400" />
+                  <span>Live Admit Card &amp; 21 RRB Links</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/ncert-chapter-quiz"
+                  onClick={(e) => handleAnchorNav(e, 'tools/ncert-chapter-quiz')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>NCERT 26 Chapter PYQ Quizzer</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/rrb-answer-key-calculator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-answer-key-calculator')}
                   className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"

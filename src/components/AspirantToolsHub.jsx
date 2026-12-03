@@ -11,6 +11,11 @@ import AnswerKeyCheckerPanel from './AnswerKeyCheckerPanel';
 import PhotoSignatureResizerPanel from './PhotoSignatureResizerPanel';
 import AgeSalaryCalculatorPanel from './AgeSalaryCalculatorPanel';
 import RapidFlashcardsPanel from './RapidFlashcardsPanel';
+import ZoneCutoffExplorerPanel from './ZoneCutoffExplorerPanel';
+import SyllabusTrackerPanel from './SyllabusTrackerPanel';
+import FormRejectionCheckerPanel from './FormRejectionCheckerPanel';
+import LiveAdmitCardHubPanel from './LiveAdmitCardHubPanel';
+import NcertChapterQuizPanel from './NcertChapterQuizPanel';
 import { trackEvent } from '../utils/googleServices';
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
@@ -125,7 +130,12 @@ export default function AspirantToolsHub({
       <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
         {[
           { key: 'answer-key', label: '📄 Answer Key Checker' },
+          { key: 'admit-links', label: '🎯 Admit Card & 21 RRBs' },
           { key: 'photo-resizer', label: '📸 Photo & Sign Resizer' },
+          { key: 'rejection-checker', label: '⚠️ Form Rejection Check' },
+          { key: 'ncert-quiz', label: '📖 26 NCERT PYQ Quiz' },
+          { key: 'syllabus-tracker', label: '📋 Syllabus Tracker' },
+          { key: 'cutoff-explorer', label: '📊 Zone Cutoff Explorer' },
           { key: 'age-salary', label: '🎂 Age & 7th CPC Salary' },
           { key: 'flashcards', label: '⚡ Rapid Flashcards' },
           { key: 'calculator', label: '🧮 स्कोर व निगेटिव मार्किंग' },
@@ -174,6 +184,41 @@ export default function AspirantToolsHub({
       {/* TOOL 0D: RAILWAY RAPID MEMORY FLASHCARDS */}
       {activeTool === 'flashcards' && (
         <RapidFlashcardsPanel />
+      )}
+
+      {/* TOOL 0E: ZONE-WISE CUTOFF & COMPETITION EXPLORER */}
+      {activeTool === 'cutoff-explorer' && (
+        <ZoneCutoffExplorerPanel onStartMock={onStartMock} />
+      )}
+
+      {/* TOOL 0F: INTERACTIVE SYLLABUS WEIGHTAGE & PROGRESS TRACKER */}
+      {activeTool === 'syllabus-tracker' && (
+        <SyllabusTrackerPanel onStartMock={onStartMock} />
+      )}
+
+      {/* TOOL 0G: RRB FORM REJECTION PRE-CHECK */}
+      {activeTool === 'rejection-checker' && (
+        <FormRejectionCheckerPanel
+          onSwitchTool={(nextKey) => {
+            setActiveTool(nextKey);
+            onSelectTool?.(nextKey);
+          }}
+        />
+      )}
+
+      {/* TOOL 0H: LIVE ADMIT CARD, E-CALL & 21 OFFICIAL RRBS */}
+      {activeTool === 'admit-links' && (
+        <LiveAdmitCardHubPanel
+          onSwitchTool={(nextKey) => {
+            setActiveTool(nextKey);
+            onSelectTool?.(nextKey);
+          }}
+        />
+      )}
+
+      {/* TOOL 0I: 26 NCERT CHAPTER PYQ QUIZZER */}
+      {activeTool === 'ncert-quiz' && (
+        <NcertChapterQuizPanel onStartMock={onStartMock} />
       )}
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}

@@ -32,6 +32,7 @@ import { buildWeakTopicMiniTest } from './utils/weakTopicQuizBuilder';
 import { applySrsBatchFromReTest } from './utils/mistakeSpacedRepetition';
 import { saveLiveMegaAttemptLocal } from './utils/liveMegaMock';
 import { mapTrackKeyToNestedState } from './utils/testSeriesHierarchy';
+import { parseChallengeParam } from './utils/challengeLinkHelper';
 import {
   loadAttemptSummaries,
   saveAttemptSummary,
@@ -70,6 +71,9 @@ const PricingPageView = lazyWithRetry(() => import('./components/PricingPageView
 const TestSeriesExplorer = lazyWithRetry(() => import('./components/TestSeriesExplorer'), lazy);
 const PYQExplorerView = lazyWithRetry(() => import('./components/PYQExplorerView'), lazy);
 const StudyGuidesView = lazyWithRetry(() => import('./components/StudyGuidesView'), lazy);
+const FreePdfHubView = lazyWithRetry(() => import('./components/FreePdfHubView'), lazy);
+const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsView'), lazy);
+const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -165,6 +169,9 @@ export default function App() {
   };
   const [activeExamId, setActiveExamId] = useState(null);
   const [notesInitialHubMode, setNotesInitialHubMode] = useState('maths');
+  const [challengeParam, setChallengeParam] = useState(() =>
+    typeof window !== 'undefined' ? parseChallengeParam(window.location.search) : null
+  );
 
   const [nestedTestSelection, setNestedTestSelection] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -209,6 +216,8 @@ export default function App() {
       const resolved = resolveRouteFromLocation(window.location.pathname, window.location.hash);
       _setActiveTab(resolved);
       applyDocumentSeo(resolved);
+      const nextChallenge = parseChallengeParam(window.location.search);
+      if (nextChallenge) setChallengeParam(nextChallenge);
       if (resolved === 'mock-tests') {
         const sp = new URLSearchParams(window.location.search);
         const ex = sp.get('exam');
@@ -1265,6 +1274,23 @@ export default function App() {
             </>
           )}
 
+          {activeTab === 'free-pdfs' && (
+            <FreePdfHubView
+              onOpenSuperCoaching={() => {
+                setNotesInitialHubMode('ncert');
+                setActiveTab('super-coaching');
+              }}
+              onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+            />
+          )}
+
+          {activeTab === 'current-affairs' && (
+            <DailyAffairsView
+              onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
+              onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+            />
+          )}
+
           {isToolRoute(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
@@ -1469,6 +1495,24 @@ export default function App() {
             initialTab={legalModalTab} 
             onClose={() => setLegalModalTab(null)} 
             onNavigateRoute={setActiveTab}
+          />
+        )}
+
+        {/* Viral 1-Question Friend Challenge Modal */}
+        {challengeParam && (
+          <ChallengeQuestionModal
+            challengeParam={challengeParam}
+            onClose={() => {
+              setChallengeParam(null);
+              if (typeof window !== 'undefined' && window.location.search.includes('challenge=')) {
+                const sp = new URLSearchParams(window.location.search);
+                sp.delete('challenge');
+                const rest = sp.toString();
+                window.history.replaceState({}, '', rest ? `${window.location.pathname}?${rest}` : window.location.pathname);
+              }
+            }}
+            onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
+            onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
           />
         )}
       </Suspense>

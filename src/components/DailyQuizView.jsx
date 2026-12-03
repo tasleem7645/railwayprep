@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Zap, Clock, Users, ArrowRight, Award, Trophy, Sparkles, 
-  CheckCircle2, XCircle, RotateCcw, ChevronRight, Bookmark, 
-  Check, X, HelpCircle, Flame, Calendar, Share2, Globe, Play
+import {
+  Zap, Clock, Users, ArrowRight, Award, Trophy, Sparkles,
+  CheckCircle2, XCircle, RotateCcw, ChevronRight, Bookmark,
+  Check, X, HelpCircle, Flame, Calendar, Share2, Globe, Play, Swords
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
@@ -11,6 +11,7 @@ import { recordMockTopicStats } from '../utils/topicPerformance';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
+import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 
 export default function DailyQuizView({ onOpenPassPro, onOpenMistakes, onRecordStudy, studyStreak = null }) {
   const [activeTab, setActiveTab] = useState('today'); // 'today' | 'archive' | 'leaderboard'
@@ -361,6 +362,20 @@ function RapidQuizRunnerModal({ quiz, onClose, onFinishQuiz, onOpenMistakes }) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [lang, setLang] = useState('hi');
   const [showReview, setShowReview] = useState(false);
+  const [challengeCopied, setChallengeCopied] = useState(false);
+
+  const handleShareChallenge = () => {
+    const shareUrl = buildChallengeUrl(quiz.id, currentIndex);
+    trackEvent('challenge_share', { quiz_id: quiz.id, q_index: currentIndex, channel: 'quiz_modal' });
+    navigator.clipboard?.writeText(shareUrl);
+    setChallengeCopied(true);
+    setTimeout(() => setChallengeCopied(false), 2000);
+    const qPreview = String(currentQ?.question?.hi || currentQ?.question?.en || 'Railway CBT PYQ').slice(0, 100);
+    const waText = `⚔️ *RailwayPrep MCQ Challenge!*\nक्या तुम इस सवाल का सही जवाब दे सकते हो?\n"${qPreview}"\n👇 अभी जवाब दो:\n${shareUrl}`;
+    if (typeof window !== 'undefined' && navigator.share) {
+      navigator.share({ title: 'RailwayPrep MCQ Challenge', text: waText, url: shareUrl }).catch(() => {});
+    }
+  };
 
   // Timer
   useEffect(() => {
@@ -497,7 +512,18 @@ function RapidQuizRunnerModal({ quiz, onClose, onFinishQuiz, onOpenMistakes }) {
             <h3 className="text-sm sm:text-base font-bold text-white mt-1 line-clamp-1">{quiz.title}</h3>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Viral 1-Question Friend Challenge */}
+            <button
+              type="button"
+              onClick={handleShareChallenge}
+              title="Copy or Share 1-Question Challenge Link"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-xs font-bold text-amber-300 hover:bg-amber-500/25 cursor-pointer"
+            >
+              {challengeCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Swords className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{challengeCopied ? 'Link Copied!' : 'Challenge'}</span>
+            </button>
+
             {/* Lang switcher */}
             <button
               onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
