@@ -93,6 +93,9 @@ export default function Navbar({
       heading: 'TOOLS & COMMUNITY',
       items: [
         { label: 'Answer Key Score Checker', badge: 'NEW', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' },
+        { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
+        { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
+        { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
         { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' || String(activeTab).startsWith('tools/') },
         { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-amber-500/20 text-amber-300', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
         { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },

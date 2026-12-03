@@ -21,6 +21,8 @@ import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import { CHEATSHEETS_DATA } from '../src/data/cheatsheetsData.js';
+import { RAILWAY_FLASHCARDS } from '../src/data/railwayFlashcardsData.js';
+import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
 import { RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../src/utils/cutoffCalculator.js';
 import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
@@ -538,6 +540,45 @@ function buildStaticBodyHtml(route, policies, meta) {
               ex.medicalStandard || 'A1 / A2 / B1 / B2 / C1 per post',
             ])
           )}
+        </section>`;
+    } else if (subTab === 'photo-resizer') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>Official RRB Photo &amp; Signature Dimension &amp; Size Presets</h2>
+          ${renderHtmlTable(
+            ['Upload Document Type', 'Dimensions', 'Allowed KB Size', 'Notes'],
+            [
+              ['RRB Passport Photo', '320 × 400 px (3.5×4.5 cm)', '20 KB – 50 KB', 'White/light background JPEG'],
+              ['Extended Exam Photo', '350 × 450 px', '30 KB – 70 KB', 'Optional portal preset'],
+              ['RRB Signature', '350 × 150 px (5×2 cm)', '10 KB – 40 KB', 'Black ink on plain white paper'],
+            ]
+          )}
+        </section>`;
+    } else if (subTab === 'age-salary') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>1. RRB Exam Age Limits (Before OBC +3 / SC-ST +5 / PwBD Relaxation)</h2>
+          ${renderHtmlTable(
+            ['Exam', 'Sample Post', 'UR Age Window'],
+            RAILWAY_AGE_BENCHMARKS.map((a) => [a.exam, a.post, `${a.minAge} – ${a.maxAgeUr} Years`])
+          )}
+        </section>
+        <section style="margin-top:20px;">
+          <h2>2. 7th CPC Indian Railways Entry Basic Pay Levels</h2>
+          ${renderHtmlTable(
+            ['Post & Pay Level', 'Entry Basic Pay', 'Running Allowance'],
+            RAILWAY_PAY_LEVELS.map((p) => [p.label, `₹${p.basicPay.toLocaleString('en-IN')}`, p.supportsRunning ? 'Applicable (ALP / Guard)' : 'Non-Running'])
+          )}
+        </section>`;
+    } else if (subTab === 'flashcards') {
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>High-Yield Railway GK, Zones HQ &amp; Science Memory Deck (${RAILWAY_FLASHCARDS.length} Cards)</h2>
+          <ul>
+            ${RAILWAY_FLASHCARDS.slice(0, 20)
+              .map((c) => `<li><strong>${escapeHtml(c.frontEn)}:</strong> ${escapeHtml(c.back)}</li>`)
+              .join('\n')}
+          </ul>
         </section>`;
     } else if (subTab === 'calendar') {
       specificHtml = `

@@ -185,6 +185,36 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/tools/rrb-photo-signature-resizer"
+                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-photo-signature-resizer')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Photo &amp; Sign KB Resizer</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/rrb-age-salary-calculator"
+                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-age-salary-calculator')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-amber-400" />
+                  <span>RRB Age &amp; Salary Calculator</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/railway-flashcards"
+                  onClick={(e) => handleAnchorNav(e, 'tools/railway-flashcards')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-sky-400" />
+                  <span>Railway Rapid Flashcards</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/alp-cbat-psycho-test"
                   onClick={(e) => handleAnchorNav(e, 'tools/alp-cbat-psycho-test')}
                   className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"

@@ -88,6 +88,42 @@ export const TOOL_SUBROUTES = [
     priority: '0.85',
     ogType: 'article',
   },
+  {
+    subTab: 'photo-resizer',
+    routeKey: 'tools/rrb-photo-signature-resizer',
+    path: '/tools/rrb-photo-signature-resizer',
+    title: 'RRB Photo & Signature KB Resizer (20-50 KB Photo, 10-40 KB Sign) | RailwayPrep PRO',
+    description:
+      'Free offline-safe browser tool to resize Railway exam passport photo (20-50 KB JPEG) and white-paper signature (10-40 KB) to exact RRB CEN upload guidelines.',
+    keywords: 'RRB photo resize 20 to 50 kb, Railway signature resizer 10 to 40 kb, RRB form photo compressor online',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    subTab: 'age-salary',
+    routeKey: 'tools/rrb-age-salary-calculator',
+    path: '/tools/rrb-age-salary-calculator',
+    title: 'RRB Age Eligibility Checker (DOB) & 7th CPC In-Hand Salary Calculator | RailwayPrep PRO',
+    description:
+      'Check exact Date of Birth age eligibility with OBC/SC/ST/PwBD relaxations across ALP, NTPC, Group D, Tech & RPF and calculate 7th CPC Railway In-Hand Salary & ALP Running Allowance.',
+    keywords: 'RRB age limit calculator DOB 2026, RRB ALP in hand salary running allowance, Group D NTPC salary calculator',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'website',
+  },
+  {
+    subTab: 'flashcards',
+    routeKey: 'tools/railway-flashcards',
+    path: '/tools/railway-flashcards',
+    title: 'Railway Rapid Flashcards: 18 Zones HQ, SI Units, Chemistry, Vitamins & Polity | RailwayPrep PRO',
+    description:
+      'Memorize high-yield bilingual Railway GK & Science facts fast using interactive flip flashcards: 18 Railway Zones HQ, SI Units, Alloys, Vitamins, and Constitutional Articles.',
+    keywords: 'Railway zone headquarters flashcards, RRB GK science quick revision cards, Railway alloys chemistry formulas',
+    changefreq: 'weekly',
+    priority: '0.86',
+    ogType: 'website',
+  },
 ];
 
 export const SEO_ROUTES = [

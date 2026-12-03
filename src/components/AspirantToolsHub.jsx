@@ -8,6 +8,9 @@ import { CHEATSHEETS_DATA } from '../data/cheatsheetsData';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import CbatPsychoSimulator from './CbatPsychoSimulator';
 import AnswerKeyCheckerPanel from './AnswerKeyCheckerPanel';
+import PhotoSignatureResizerPanel from './PhotoSignatureResizerPanel';
+import AgeSalaryCalculatorPanel from './AgeSalaryCalculatorPanel';
+import RapidFlashcardsPanel from './RapidFlashcardsPanel';
 import { trackEvent } from '../utils/googleServices';
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
@@ -114,20 +117,23 @@ export default function AspirantToolsHub({
           रेलवे अभ्यर्थी <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">स्मार्ट टूल्स एवं सुविधाएं</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 mt-2">
-          स्कोर कैलकुलेटर, नॉर्मलाइजेशन प्रिडिक्टर, ALP साइको टेस्ट सिम्युलेटर और त्वरित रिवीज़न फॉर्मूला शीट्स।
+          Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
         </p>
       </div>
 
       {/* Nav Tabs for Tools */}
       <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
         {[
-          { key: 'answer-key', label: '📄 Answer Key Score Checker', icon: FileCheck2 },
-          { key: 'calculator', label: '🧮 स्कोर व निगेटिव मार्किंग', icon: Calculator },
-          { key: 'normalization', label: '⚖️ नॉर्मलाइजेशन प्रिडिक्टर', icon: Scale },
-          { key: 'eligibility', label: '🎓 ALP / टेक पोस्ट एलिजिबिलिटी', icon: GraduationCap },
-          { key: 'cheatsheets', label: '⚡ फॉर्मूला व शॉर्टकट्स', icon: BookOpen },
-          { key: 'psycho', label: '🧠 ALP साइको टेस्ट सिम्युलेटर', icon: Brain },
-          { key: 'calendar', label: '📅 रेलवे परीक्षा कैलेंडर', icon: Calendar }
+          { key: 'answer-key', label: '📄 Answer Key Checker' },
+          { key: 'photo-resizer', label: '📸 Photo & Sign Resizer' },
+          { key: 'age-salary', label: '🎂 Age & 7th CPC Salary' },
+          { key: 'flashcards', label: '⚡ Rapid Flashcards' },
+          { key: 'calculator', label: '🧮 स्कोर व निगेटिव मार्किंग' },
+          { key: 'normalization', label: '⚖️ नॉर्मलाइजेशन प्रिडिक्टर' },
+          { key: 'eligibility', label: '🎓 ALP / टेक पोस्ट एलिजिबिलिटी' },
+          { key: 'cheatsheets', label: '📘 फॉर्मूला व शॉर्टकट्स' },
+          { key: 'psycho', label: '🧠 ALP साइको टेस्ट सिम्युलेटर' },
+          { key: 'calendar', label: '📅 रेलवे परीक्षा कैलेंडर' }
         ].map((t) => {
           const isActive = activeTool === t.key;
           return (
@@ -153,6 +159,21 @@ export default function AspirantToolsHub({
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {activeTool === 'answer-key' && (
         <AnswerKeyCheckerPanel onStartMock={onStartMock} />
+      )}
+
+      {/* TOOL 0B: RRB PHOTO & SIGNATURE KB RESIZER */}
+      {activeTool === 'photo-resizer' && (
+        <PhotoSignatureResizerPanel />
+      )}
+
+      {/* TOOL 0C: EXACT AGE ELIGIBILITY & 7TH CPC SALARY */}
+      {activeTool === 'age-salary' && (
+        <AgeSalaryCalculatorPanel />
+      )}
+
+      {/* TOOL 0D: RAILWAY RAPID MEMORY FLASHCARDS */}
+      {activeTool === 'flashcards' && (
+        <RapidFlashcardsPanel />
       )}
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}
