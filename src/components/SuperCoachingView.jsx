@@ -13,6 +13,7 @@ import NcertProReader from './ncert/NcertProReader';
 import MathsProReader from './maths/MathsProReader';
 import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
+import { isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
   CheckCircle2, Printer, Copy, Check, Crown, X, Lock,
@@ -60,6 +61,7 @@ export default function SuperCoachingView({
   const [activeChapterData, setActiveChapterData] = useState(null);
   const [activeMathsData, setActiveMathsData] = useState(null);
   const [loadingChapterId, setLoadingChapterId] = useState(null);
+  const [chapterLoadError, setChapterLoadError] = useState('');
 
   // Classic Formula / Shortcut Notes State
   const [selectedSubject, setSelectedSubject] = useState('All');
@@ -79,6 +81,7 @@ export default function SuperCoachingView({
   const handleOpenMathsChapter = async (chapter) => {
     if (chapter.status !== 'live' || !chapter.loader) return;
     setLoadingChapterId(chapter.id);
+    setChapterLoadError('');
     try {
       const mod = await chapter.loader();
       const loaded =
@@ -87,10 +90,13 @@ export default function SuperCoachingView({
         mod?.default ||
         Object.values(mod || {}).find((v) => v && typeof v === 'object' && Array.isArray(v.sections)) ||
         Object.values(mod || {})[0];
+      if (!loaded) throw new Error('Empty chapter module');
       setActiveMathsData(loaded);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       console.error('Failed to load Maths chapter:', err);
+      if (isChunkLoadError(err) && triggerOneTimeChunkReload()) return;
+      setChapterLoadError(catalogLang === 'hi' ? 'अध्याय लोड करने में समस्या आई। कृपया पुनः प्रयास करें।' : 'Failed to load chapter. Please retry.');
     } finally {
       setLoadingChapterId(null);
     }
@@ -99,6 +105,7 @@ export default function SuperCoachingView({
   const handleOpenNcertChapter = async (chapter) => {
     if (chapter.status !== 'live' || !chapter.loader) return;
     setLoadingChapterId(chapter.id);
+    setChapterLoadError('');
     try {
       const mod = await chapter.loader();
       const loaded =
@@ -107,10 +114,13 @@ export default function SuperCoachingView({
         mod?.default ||
         Object.values(mod || {}).find((v) => v && typeof v === 'object' && Array.isArray(v.sections)) ||
         Object.values(mod || {})[0];
+      if (!loaded) throw new Error('Empty chapter module');
       setActiveChapterData(loaded);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       console.error('Failed to load NCERT chapter:', err);
+      if (isChunkLoadError(err) && triggerOneTimeChunkReload()) return;
+      setChapterLoadError(catalogLang === 'hi' ? 'अध्याय लोड करने में समस्या आई। कृपया पेज रीलोड करके पुनः प्रयास करें।' : 'Failed to load chapter. Please reload and retry.');
     } finally {
       setLoadingChapterId(null);
     }
@@ -181,6 +191,18 @@ export default function SuperCoachingView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {chapterLoadError && (
+        <div className="mb-4 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center justify-between gap-3">
+          <span>{chapterLoadError}</span>
+          <button
+            type="button"
+            onClick={() => setChapterLoadError('')}
+            className="p-1 rounded-lg hover:bg-rose-500/20 text-rose-200 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
       {/* Top Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>

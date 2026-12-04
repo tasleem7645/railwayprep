@@ -8,6 +8,7 @@
  */
 import { parseMathSegments } from './mathParser.js';
 import { renderNcertDiagramSvg } from '../data/ncert/diagrams/chapterVectorDiagrams.js';
+import { normalizeConfusionBreaker, pickLocalizedArray } from './ncertDataHelper.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -112,7 +113,7 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
             .map((pid) => pyqMap.get(pid))
             .filter(Boolean)
             .map((pq) => {
-              const opts = pq.options[langMode === 'en' ? 'en' : 'hi'] || pq.options.en;
+              const opts = pickLocalizedArray(pq.options, langMode === 'en' ? 'en' : 'hi');
               const ansChar = String.fromCharCode(65 + (pq.correctIndex || 0));
               return `
                 <div class="pyq-box">
@@ -160,14 +161,17 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
         <div class="block-card">
           <div class="cheat-grid">
             ${chapterData.confusionBreakers
-              .map(
-                (cb) => `
+              .map((cb) => {
+                const { heading, isTrapPair, leftCard, rightCard } = normalizeConfusionBreaker(cb);
+                const leftBadge = isTrapPair ? (langMode === 'en' ? '✅ Correct Rule:' : '✅ सही नियम:') : '1)';
+                const rightBadge = isTrapPair ? (langMode === 'en' ? '⚠️ Exam Trap:' : '⚠️ भ्रम / जाल:') : '2)';
+                return `
               <div class="cheat-item">
-                <div style="font-weight:800;color:#9f1239;margin-bottom:3px">${renderSingleText(cb.pair, langMode)}</div>
-                <div><strong>1)</strong> ${renderSingleText(cb.left, langMode)}</div>
-                <div style="margin-top:2px"><strong>2)</strong> ${renderSingleText(cb.right, langMode)}</div>
-              </div>`
-              )
+                <div style="font-weight:800;color:#9f1239;margin-bottom:3px">${renderSingleText(heading, langMode)}</div>
+                <div><strong>${leftBadge}</strong> ${renderSingleText(leftCard, langMode)}</div>
+                <div style="margin-top:2px"><strong>${rightBadge}</strong> ${renderSingleText(rightCard, langMode)}</div>
+              </div>`;
+              })
               .join('')}
           </div>
         </div>
@@ -180,7 +184,7 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
       <div class="block-card">
         <h3>📊 ${renderSingleText(tbl.title, langMode)}</h3>
         <table class="data-table">
-          <thead><tr>${(tbl.headers[langMode === 'en' ? 'en' : 'hi'] || tbl.headers.en).map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+          <thead><tr>${pickLocalizedArray(tbl.headers, langMode === 'en' ? 'en' : 'hi').map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
           <tbody>
             ${tbl.rows.map((r) => `<tr>${r.map((c) => `<td>${typeof c === 'object' ? renderSingleText(c, langMode) : escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
           </tbody>

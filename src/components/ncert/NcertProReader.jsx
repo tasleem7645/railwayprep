@@ -40,6 +40,11 @@ import DiversityTaxonomyHierarchyLabSVG from './DiversityTaxonomyHierarchyLabSVG
 import EarthEnergyCarbonLabSVG from './EarthEnergyCarbonLabSVG';
 import { buildCustomTopicQuiz } from '../../utils/pyqHelper';
 import { renderPrintableNcertWindow } from '../../utils/ncertPdfGenerator';
+import {
+  pickLocalized,
+  pickLocalizedArray,
+  normalizeConfusionBreaker,
+} from '../../utils/ncertDataHelper';
 
 const REVISION_STORAGE_KEY = 'railwayprep_ncert_revised_v1';
 const MASTERY_STORAGE_KEY = 'railwayprep_ncert_mastery_v1';
@@ -211,9 +216,9 @@ export default function NcertProReader({
     if (!onStartChapterQuiz || !Array.isArray(chapterData.pyqBank) || chapterData.pyqBank.length === 0) return;
     const quiz = buildCustomTopicQuiz({
       examLabel: 'NCERT Pro Chapter Drill',
-      subjectLabel: chapterData.subjectLabel?.[lang] || 'General Science',
-      chapterLabel: chapterData.title[lang],
-      topicLabel: chapterData.title.en,
+      subjectLabel: pickLocalized(chapterData.subjectLabel, lang) || 'General Science',
+      chapterLabel: pickLocalized(chapterData.title, lang),
+      topicLabel: pickLocalized(chapterData.title, 'en'),
       questions: chapterData.pyqBank,
       maxQuestions: chapterData.pyqBank.length,
     });
@@ -228,9 +233,10 @@ export default function NcertProReader({
 
   const pyqStats = useMemo(() => {
     const answered = Object.keys(pyqAnswers).length;
-    const correct = Object.entries(pyqAnswers).filter(
-      ([qid, optIdx]) => pyqLookup.get(Number(qid))?.correctIndex === optIdx
-    ).length;
+    const correct = Object.entries(pyqAnswers).filter(([qid, optIdx]) => {
+      const q = pyqLookup.get(qid) ?? pyqLookup.get(Number(qid));
+      return q?.correctIndex === optIdx;
+    }).length;
     return { answered, correct };
   }, [pyqAnswers, pyqLookup]);
 
@@ -248,7 +254,7 @@ export default function NcertProReader({
               <span>{lang === 'hi' ? 'अध्याय' : 'Chapters'}</span>
             </button>
             <span className="text-sm sm:text-base font-black text-white truncate">
-              {chapterData.title[lang]}
+              {pickLocalized(chapterData.title, lang)}
             </span>
           </div>
 
@@ -333,21 +339,21 @@ export default function NcertProReader({
                 {chapterData.sourceCode}
               </span>
               <h1 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                {chapterData.title[lang]}
+                {pickLocalized(chapterData.title, lang)}
               </h1>
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
-                {chapterData.subtitle[lang]}
+                {pickLocalized(chapterData.subtitle, lang)}
               </p>
             </div>
 
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-2">
               {[
-                { val: chapterData.metrics.pages, en: 'Pages', hi: 'पृष्ठ' },
-                { val: chapterData.activities.length, en: 'Activities', hi: 'क्रियाकलाप' },
-                { val: chapterData.tables.length, en: 'Tables', hi: 'तालिकाएँ' },
-                { val: chapterData.metrics.svgLabs, en: 'SVG Labs', hi: 'SVG लैब' },
-                { val: chapterData.exercises.length, en: 'Exercises', hi: 'अभ्यास' },
-                { val: chapterData.pyqBank.length, en: 'RRB PYQs', hi: 'रेलवे PYQ' },
+                { val: chapterData.metrics?.pages ?? 0, en: 'Pages', hi: 'पृष्ठ' },
+                { val: chapterData.activities?.length ?? 0, en: 'Activities', hi: 'क्रियाकलाप' },
+                { val: chapterData.tables?.length ?? 0, en: 'Tables', hi: 'तालिकाएँ' },
+                { val: chapterData.metrics?.svgLabs ?? 0, en: 'SVG Labs', hi: 'SVG लैब' },
+                { val: chapterData.exercises?.length ?? 0, en: 'Exercises', hi: 'अभ्यास' },
+                { val: chapterData.pyqBank?.length ?? 0, en: 'RRB PYQs', hi: 'रेलवे PYQ' },
               ].map((stat, idx) => (
                 <div key={idx} className="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
                   <div className="text-base font-black text-teal-300">{stat.val}</div>
@@ -358,9 +364,11 @@ export default function NcertProReader({
           </div>
 
           <div className="lg:col-span-6 relative bg-[#070B18] min-h-[220px]">
-            <img src={chapterData.hero.imageUrl} alt={chapterData.title[lang]} className="w-full h-full object-cover max-h-80 lg:max-h-full" />
+            {chapterData.hero?.imageUrl && (
+              <img src={chapterData.hero.imageUrl} alt={pickLocalized(chapterData.title, lang)} className="w-full h-full object-cover max-h-80 lg:max-h-full" />
+            )}
             <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#070B18] via-[#070B18]/85 to-transparent">
-              <p className="text-xs text-slate-200 leading-snug">{chapterData.hero.caption[lang]}</p>
+              <p className="text-xs text-slate-200 leading-snug">{pickLocalized(chapterData.hero?.caption, lang)}</p>
             </div>
           </div>
         </div>
@@ -373,10 +381,10 @@ export default function NcertProReader({
               <span>{lang === 'hi' ? '60-सेकंड परीक्षा सुपर-रिवीजन (पूरा निचोड़)' : '60-Second Rapid Exam Summary'}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {chapterData.quickRevision60Sec.map((bullet, i) => (
+              {(chapterData.quickRevision60Sec || []).map((bullet, i) => (
                 <div key={i} className="flex items-start gap-2.5 text-[14px] sm:text-[15px] text-slate-100 leading-relaxed bg-slate-950/75 p-3 rounded-xl border border-slate-800">
                   <span className="text-teal-400 font-black shrink-0">{i + 1}.</span>
-                  <RichHighlightText text={bullet[lang]} />
+                  <RichHighlightText text={pickLocalized(bullet, lang)} />
                 </div>
               ))}
             </div>
@@ -398,7 +406,7 @@ export default function NcertProReader({
                     {chapterData.weightageBars.map((w, idx) => (
                       <div key={idx} className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
                         <div className="flex items-center justify-between text-xs font-bold text-white">
-                          <span className="truncate pr-2">{w.label[lang]}</span>
+                          <span className="truncate pr-2">{pickLocalized(w.label, lang)}</span>
                           <span className="text-teal-300 font-black shrink-0">{w.pct}%</span>
                         </div>
                         <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -419,10 +427,10 @@ export default function NcertProReader({
         {[
           { id: 'all', en: 'All Content (Complete NCERT+)', hi: 'संपूर्ण नोट्स (100% क्रमवार)' },
           { id: 'concepts', en: 'Concepts + Diagrams + Tricks', hi: 'संपूर्ण व्याख्या + चित्र + सूत्र' },
-          { id: 'activities', en: `Activities (${chapterData.activities.length}) & Tables`, hi: `क्रियाकलाप (${chapterData.activities.length}) व तालिकाएँ` },
+          { id: 'activities', en: `Activities (${chapterData.activities?.length ?? 0}) & Tables`, hi: `क्रियाकलाप (${chapterData.activities?.length ?? 0}) व तालिकाएँ` },
           { id: 'visuals', en: 'Microscopy & Scientists', hi: 'असली चित्र व वैज्ञानिक' },
-          { id: 'exercises', en: `Exercises (${chapterData.exercises.length}) & Flashcards`, hi: `अभ्यास (${chapterData.exercises.length}) व फ्लैशकार्ड` },
-          { id: 'pyqs', en: `All ${chapterData.pyqBank.length} RRB PYQs`, hi: `सभी ${chapterData.pyqBank.length} रेलवे PYQ` },
+          { id: 'exercises', en: `Exercises (${chapterData.exercises?.length ?? 0}) & Flashcards`, hi: `अभ्यास (${chapterData.exercises?.length ?? 0}) व फ्लैशकार्ड` },
+          { id: 'pyqs', en: `All ${chapterData.pyqBank?.length ?? 0} RRB PYQs`, hi: `सभी ${chapterData.pyqBank?.length ?? 0} रेलवे PYQ` },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -448,9 +456,9 @@ export default function NcertProReader({
                   <span className="px-3 py-1 rounded-xl bg-teal-500 text-slate-950 text-xs font-black">
                     {sec.number}
                   </span>
-                  <h2 className="text-lg sm:text-xl font-black text-white">{sec.title[lang]}</h2>
+                  <h2 className="text-lg sm:text-xl font-black text-white">{pickLocalized(sec.title, lang)}</h2>
                 </div>
-                <span className="text-xs font-bold text-slate-400">{sec.summaryTag[lang]}</span>
+                <span className="text-xs font-bold text-slate-400">{pickLocalized(sec.summaryTag, lang)}</span>
               </div>
 
               {sec.flowDiagramKey && <SectionFlowDiagramSVG flowKey={sec.flowDiagramKey} lang={lang} />}
@@ -467,31 +475,31 @@ export default function NcertProReader({
                   }}
                 >
                   <div className="p-3.5 sm:p-4 rounded-2xl bg-[#080D1B] border border-slate-700/80 space-y-2.5">
-                    {sec.realImage.title?.[lang] && (
-                      <div className="text-xs sm:text-sm font-black text-amber-300">{sec.realImage.title[lang]}</div>
+                    {pickLocalized(sec.realImage.title, lang) && (
+                      <div className="text-xs sm:text-sm font-black text-amber-300">{pickLocalized(sec.realImage.title, lang)}</div>
                     )}
                     <img
                       src={sec.realImage.url || sec.realImage.imageUrl}
-                      alt={sec.realImage.title?.[lang] || sec.title[lang]}
+                      alt={pickLocalized(sec.realImage.title, lang) || pickLocalized(sec.title, lang)}
                       onClick={() =>
                         setZoomedVisual({
                           imageUrl: sec.realImage.url || sec.realImage.imageUrl,
                           title: sec.realImage.title || sec.title,
                           figRef: { en: `NCERT Sec ${sec.number}`, hi: `NCERT भाग ${sec.number}` },
-                          hotspots: sec.realImage.caption ? [{ en: sec.realImage.caption.en, hi: sec.realImage.caption.hi }] : [],
+                          hotspots: sec.realImage.caption ? [sec.realImage.caption] : [],
                         })
                       }
                       className="w-full max-h-72 object-contain rounded-xl bg-black/50 border border-slate-800 cursor-pointer hover:brightness-110"
                     />
-                    {sec.realImage.caption?.[lang] && (
-                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">{sec.realImage.caption[lang]}</p>
+                    {pickLocalized(sec.realImage.caption, lang) && (
+                      <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">{pickLocalized(sec.realImage.caption, lang)}</p>
                     )}
                   </div>
                 </ProFeatureGate>
               )}
 
               <div className="space-y-6">
-                {sec.blocks.map((blk, bIdx) => {
+                {(sec.blocks || []).map((blk, bIdx) => {
                   const blockId = `${sec.id}_${bIdx}`;
                   const isBlkDone = Boolean(chapterMastery.done?.[blockId]);
                   const isBlkPinned = Boolean(chapterMastery.pinned?.[blockId]);
@@ -510,7 +518,7 @@ export default function NcertProReader({
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <h3 className={`text-base sm:text-lg font-black flex items-center gap-2 ${isMnemonicBlk ? 'text-amber-300' : 'text-emerald-300'}`}>
                           {isMnemonicBlk ? <Lightbulb className="w-5 h-5 shrink-0" /> : <BookOpen className="w-5 h-5 shrink-0" />}
-                          <span>{blkHeading[lang]}</span>
+                          <span>{pickLocalized(blkHeading, lang)}</span>
                         </h3>
 
                         <div className="flex items-center gap-1.5 shrink-0">
@@ -549,7 +557,7 @@ export default function NcertProReader({
                             {lang === 'hi' ? '📘 शिक्षक व्याख्या (Concept Clarity)' : '📘 Teacher Explanation (Mechanism & Why)'}
                           </span>
                           <div>
-                            <RichHighlightText text={conceptBody[lang]} />
+                            <RichHighlightText text={pickLocalized(conceptBody, lang)} />
                           </div>
                         </div>
                       )}
@@ -561,7 +569,7 @@ export default function NcertProReader({
                             <li key={k} className="flex items-start gap-2.5 text-[15px] sm:text-base text-slate-100 leading-7">
                               <span className="mt-2.5 w-2 h-2 rounded-full bg-teal-400 shrink-0" />
                               <div>
-                                <RichHighlightText text={bullet[lang]} />
+                                <RichHighlightText text={pickLocalized(bullet, lang)} />
                               </div>
                             </li>
                           ))}
@@ -584,24 +592,24 @@ export default function NcertProReader({
                           }}
                         >
                           <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 space-y-2.5">
-                            <div className="text-xs sm:text-sm font-black text-amber-300">{blk.realImage.title[lang]}</div>
+                            <div className="text-xs sm:text-sm font-black text-amber-300">{pickLocalized(blk.realImage.title, lang)}</div>
                             <div className={`grid gap-3 ${blk.realImage.secondaryUrl ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
                               <img
                                 src={blk.realImage.url}
-                                alt={blk.realImage.title[lang]}
-                                onClick={() => setZoomedVisual({ imageUrl: blk.realImage.url, title: blk.realImage.title, figRef: { en: 'Real Microscopy / Historical Asset', hi: 'असली प्रयोगशाला चित्र' }, hotspots: [{ en: blk.realImage.caption.en, hi: blk.realImage.caption.hi }] })}
+                                alt={pickLocalized(blk.realImage.title, lang)}
+                                onClick={() => setZoomedVisual({ imageUrl: blk.realImage.url, title: blk.realImage.title, figRef: { en: 'Real Microscopy / Historical Asset', hi: 'असली प्रयोगशाला चित्र' }, hotspots: blk.realImage.caption ? [blk.realImage.caption] : [] })}
                                 className="w-full max-h-64 object-contain rounded-xl bg-black/50 border border-slate-800 cursor-pointer hover:brightness-110"
                               />
                               {blk.realImage.secondaryUrl && (
                                 <img
                                   src={blk.realImage.secondaryUrl}
                                   alt="Comparison view"
-                                  onClick={() => setZoomedVisual({ imageUrl: blk.realImage.secondaryUrl, title: blk.realImage.title, figRef: { en: 'Real Comparison Image', hi: 'तुलनात्मक चित्र' }, hotspots: [{ en: blk.realImage.caption.en, hi: blk.realImage.caption.hi }] })}
+                                  onClick={() => setZoomedVisual({ imageUrl: blk.realImage.secondaryUrl, title: blk.realImage.title, figRef: { en: 'Real Comparison Image', hi: 'तुलनात्मक चित्र' }, hotspots: blk.realImage.caption ? [blk.realImage.caption] : [] })}
                                   className="w-full max-h-64 object-contain rounded-xl bg-black/50 border border-slate-800 cursor-pointer hover:brightness-110"
                                 />
                               )}
                             </div>
-                            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">{blk.realImage.caption[lang]}</p>
+                            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">{pickLocalized(blk.realImage.caption, lang)}</p>
                           </div>
                         </ProFeatureGate>
                       )}
@@ -614,7 +622,7 @@ export default function NcertProReader({
                             <span>{lang === 'hi' ? '🧠 परीक्षा स्मृति सूत्र (Exam Memory Key)' : '🧠 Exam Memory Key / Mnemonic'}</span>
                           </span>
                           <div>
-                            <RichHighlightText text={mnemonicBody[lang]} />
+                            <RichHighlightText text={pickLocalized(mnemonicBody, lang)} />
                           </div>
                         </div>
                       )}
@@ -627,7 +635,7 @@ export default function NcertProReader({
                             <span>{lang === 'hi' ? '🎯 NCERT+ एवं CBT उच्च-स्तरीय बिंदु' : '🎯 NCERT+ & Railway CBT Edge'}</span>
                           </span>
                           <div>
-                            <RichHighlightText text={blk.topperEdge[lang]} />
+                            <RichHighlightText text={pickLocalized(blk.topperEdge, lang)} />
                           </div>
                         </div>
                       )}
@@ -640,7 +648,7 @@ export default function NcertProReader({
                             <span>{lang === 'hi' ? '⚠️ -0.33 Trap Alert (परीक्षा में सावधानी)' : '⚠️ -0.33 Exam Trap Alert'}</span>
                           </span>
                           <div>
-                            <RichHighlightText text={blk.trapAlert[lang]} />
+                            <RichHighlightText text={pickLocalized(blk.trapAlert, lang)} />
                           </div>
                         </div>
                       )}
@@ -662,10 +670,10 @@ export default function NcertProReader({
                                 </span>
                               </div>
                               <p className="text-sm sm:text-[15px] font-bold text-white leading-relaxed">
-                                <MathText text={pq.question[lang]} />
+                                <MathText text={pickLocalized(pq.question, lang)} />
                               </p>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                {pq.options[lang].map((opt, oIdx) => {
+                                {pickLocalizedArray(pq.options, lang).map((opt, oIdx) => {
                                   const isCorr = oIdx === pq.correctIndex;
                                   const isPick = picked === oIdx;
                                   let cls = 'bg-slate-900/90 border-slate-700 text-slate-200 hover:border-cyan-400';
@@ -688,7 +696,7 @@ export default function NcertProReader({
                               </div>
                               {isAns && (
                                 <div className="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-xs sm:text-sm text-emerald-100 leading-relaxed">
-                                  <MathText text={pq.solution[lang]} />
+                                  <MathText text={pickLocalized(pq.solution, lang)} />
                                 </div>
                               )}
                             </div>
@@ -713,19 +721,38 @@ export default function NcertProReader({
                 <span>{lang === 'hi' ? 'अक्सर ग़लत होने वाले जोड़े (-0.33 Marks बचाएं!)' : 'High-Frequency Confusion Breakers (Save -0.33 Marks!)'}</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                {chapterData.confusionBreakers.map((cb, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-[#080D1B] border border-slate-800 space-y-2.5">
-                    <div className="text-sm font-black text-amber-300">{cb.pair[lang]}</div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
-                      <div className="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/30 text-slate-100 leading-relaxed">
-                        {cb.left[lang]}
+                {chapterData.confusionBreakers.map((cb, idx) => {
+                  const { heading, isTrapPair, leftCard, rightCard } = normalizeConfusionBreaker(cb);
+                  return (
+                    <div key={idx} className="p-4 rounded-2xl bg-[#080D1B] border border-slate-800 space-y-2.5">
+                      <div className="text-sm font-black text-amber-300">
+                        <RichHighlightText text={pickLocalized(heading, lang)} />
                       </div>
-                      <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-slate-100 leading-relaxed">
-                        {cb.right[lang]}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                        <div className="p-2.5 rounded-xl bg-teal-500/10 border border-teal-500/30 text-slate-100 leading-relaxed space-y-1">
+                          {isTrapPair && (
+                            <div className="text-[10px] font-black uppercase text-emerald-300">
+                              {lang === 'hi' ? '✅ सही नियम (Fact)' : '✅ Correct Rule'}
+                            </div>
+                          )}
+                          <div>
+                            <RichHighlightText text={pickLocalized(leftCard, lang)} />
+                          </div>
+                        </div>
+                        <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-slate-100 leading-relaxed space-y-1">
+                          {isTrapPair && (
+                            <div className="text-[10px] font-black uppercase text-rose-300">
+                              {lang === 'hi' ? '⚠️ भ्रम / Trap' : '⚠️ Common Trap'}
+                            </div>
+                          )}
+                          <div>
+                            <RichHighlightText text={pickLocalized(rightCard, lang)} />
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -740,13 +767,13 @@ export default function NcertProReader({
               <FlaskConical className="w-5 h-5" />
               <span>
                 {lang === 'hi'
-                  ? `सभी ${chapterData.activities.length} NCERT क्रियाकलाप (प्रयोग सारांश)`
-                  : `All ${chapterData.activities.length} NCERT Activities Lab Manual`}
+                  ? `सभी ${(chapterData.activities || []).length} NCERT क्रियाकलाप (प्रयोग सारांश)`
+                  : `All ${(chapterData.activities || []).length} NCERT Activities Lab Manual`}
               </span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {chapterData.activities.map((act, actIdx) => {
+              {(chapterData.activities || []).map((act, actIdx) => {
                 const actNum = act.num ?? (typeof act.id === 'string' ? act.id.replace(/^act-/i, '').replace(/-/g, '.') : String(actIdx + 1));
                 const actKey = act.num ?? act.id ?? actIdx;
                 const actSteps = act.steps || act.setup;
@@ -759,24 +786,24 @@ export default function NcertProReader({
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-black">
                       {lang === 'hi' ? `क्रियाकलाप ${actNum}` : `Activity ${actNum}`}
                     </span>
-                    <h3 className="text-base font-black text-white">{act.title[lang]}</h3>
-                    {act.materials?.[lang] && (
+                    <h3 className="text-base font-black text-white">{pickLocalized(act.title, lang)}</h3>
+                    {pickLocalized(act.materials, lang) && (
                       <div className="text-xs sm:text-sm text-amber-300 font-semibold">
                         {lang === 'hi' ? 'सामग्री: ' : 'Materials: '}
-                        {act.materials[lang]}
+                        {pickLocalized(act.materials, lang)}
                       </div>
                     )}
-                    {actSteps?.[lang] && (
+                    {pickLocalized(actSteps, lang) && (
                       <div className="text-sm text-slate-200 leading-relaxed whitespace-pre-line">
-                        <RichHighlightText text={actSteps[lang]} />
+                        <RichHighlightText text={pickLocalized(actSteps, lang)} />
                       </div>
                     )}
-                    {actTakeaway?.[lang] && (
+                    {pickLocalized(actTakeaway, lang) && (
                       <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm text-emerald-100 leading-relaxed">
                         <span className="font-black text-emerald-300 block text-xs uppercase mb-0.5">
                           {lang === 'hi' ? '🎯 परीक्षा निष्कर्ष' : '🎯 Exam Takeaway'}
                         </span>
-                        <RichHighlightText text={actTakeaway[lang]} />
+                        <RichHighlightText text={pickLocalized(actTakeaway, lang)} />
                       </div>
                     )}
 
@@ -786,9 +813,9 @@ export default function NcertProReader({
                         <div className="text-[11px] font-black text-cyan-300 uppercase">
                           {lang === 'hi' ? '🔬 प्रयोग पूर्वानुमान (बताइए आगे क्या होगा?)' : '🔬 Lab Observation Predictor'}
                         </div>
-                        <div className="text-xs font-bold text-white">{predPrompt[lang]}</div>
+                        <div className="text-xs font-bold text-white">{pickLocalized(predPrompt, lang)}</div>
                         <div className="flex flex-wrap gap-1.5">
-                          {pred.options[lang].map((opt, oIdx) => {
+                          {pickLocalizedArray(pred.options, lang).map((opt, oIdx) => {
                             const picked = activityPredictions[actKey];
                             const isDone = picked !== undefined;
                             const isCorr = oIdx === pred.correctIndex;
@@ -809,9 +836,9 @@ export default function NcertProReader({
                             );
                           })}
                         </div>
-                        {activityPredictions[actKey] !== undefined && pred.reason?.[lang] && (
+                        {activityPredictions[actKey] !== undefined && pickLocalized(pred.reason, lang) && (
                           <p className="text-[11px] text-emerald-200 leading-snug pt-0.5">
-                            <RichHighlightText text={pred.reason[lang]} />
+                            <RichHighlightText text={pickLocalized(pred.reason, lang)} />
                           </p>
                         )}
                       </div>
@@ -828,24 +855,24 @@ export default function NcertProReader({
               <span>{lang === 'hi' ? 'पूर्ण NCERT तालिकाएँ & मास्टर तुलना सारणी' : 'Complete NCERT & Master Tables'}</span>
             </div>
 
-            {chapterData.tables.map((tbl) => (
+            {(chapterData.tables || []).map((tbl) => (
               <div key={tbl.id} className="space-y-2">
-                <h3 className="text-sm sm:text-base font-black text-white">{tbl.title[lang]}</h3>
+                <h3 className="text-sm sm:text-base font-black text-white">{pickLocalized(tbl.title, lang)}</h3>
                 <div className="overflow-x-auto rounded-2xl border border-slate-800">
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead>
                       <tr className="bg-slate-900 border-b border-slate-800">
-                        {tbl.headers[lang].map((h, i) => (
+                        {pickLocalizedArray(tbl.headers, lang).map((h, i) => (
                           <th key={i} className="px-3.5 py-3 font-black text-cyan-300 whitespace-nowrap">{h}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/80 bg-[#080D1A]">
-                      {tbl.rows.map((row, rIdx) => (
+                      {(tbl.rows || []).map((row, rIdx) => (
                         <tr key={rIdx} className="hover:bg-slate-900/60">
-                          {row.map((cell, cIdx) => (
+                          {(Array.isArray(row) ? row : []).map((cell, cIdx) => (
                             <td key={cIdx} className={`px-3.5 py-3 leading-relaxed ${cIdx === 0 ? 'font-bold text-white' : 'text-slate-200'}`}>
-                              <MathText text={typeof cell === 'object' ? cell[lang] : String(cell)} />
+                              <MathText text={typeof cell === 'object' ? pickLocalized(cell, lang) : String(cell)} />
                             </td>
                           ))}
                         </tr>
@@ -875,24 +902,24 @@ export default function NcertProReader({
               featureTitle={{ en: 'HD Microscopy & Lab Gallery', hi: 'HD माइक्रोस्कोपी गैलरी अनलॉक करें' }}
             >
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                {chapterData.visualGallery.map((vis) => (
+                {(chapterData.visualGallery || []).map((vis) => (
                   <div key={vis.id} className="rounded-2xl bg-[#080D1B] border border-slate-800 overflow-hidden flex flex-col">
                     <div onClick={() => setZoomedVisual(vis)} className="relative group cursor-pointer aspect-video bg-slate-950 overflow-hidden">
-                      <img src={vis.imageUrl} alt={vis.title[lang]} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <img src={vis.imageUrl} alt={pickLocalized(vis.title, lang)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/75 border border-slate-700 text-[10px] font-black text-amber-300">
-                        {vis.figRef[lang]}
+                        {pickLocalized(vis.figRef, lang)}
                       </div>
                       <button type="button" className="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-black/75 text-white border border-slate-700">
                         <Maximize2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                     <div className="p-4 space-y-2 flex-1">
-                      <h3 className="text-sm font-black text-white leading-snug">{vis.title[lang]}</h3>
+                      <h3 className="text-sm font-black text-white leading-snug">{pickLocalized(vis.title, lang)}</h3>
                       <div className="space-y-1.5">
-                        {vis.hotspots.map((hs, i) => (
+                        {(vis.hotspots || []).map((hs, i) => (
                           <div key={i} className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-1.5">
                             <span className="text-teal-400 font-black">•</span>
-                            <RichHighlightText text={hs[lang]} />
+                            <RichHighlightText text={pickLocalized(hs, lang)} />
                           </div>
                         ))}
                       </div>
@@ -909,22 +936,22 @@ export default function NcertProReader({
               <span>{lang === 'hi' ? 'महान वैज्ञानिक एवं खोजें (असली ऐतिहासिक पोर्ट्रेट)' : 'Landmark Pioneers & Discoveries'}</span>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {chapterData.pioneers.map((p, idx) => (
+              {(chapterData.pioneers || []).map((p, idx) => (
                 <div key={idx} className="p-4 rounded-2xl bg-[#080D1B] border border-slate-800 space-y-3">
                   <div className="flex items-center gap-3">
                     {p.photoUrl && (
-                      <img src={p.photoUrl} alt={p.name[lang]} className="w-14 h-14 rounded-2xl object-cover border border-amber-500/40 shrink-0 bg-slate-900" />
+                      <img src={p.photoUrl} alt={pickLocalized(p.name, lang)} className="w-14 h-14 rounded-2xl object-cover border border-amber-500/40 shrink-0 bg-slate-900" />
                     )}
                     <div className="min-w-0">
                       <span className="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                        {p.badge[lang]}
+                        {pickLocalized(p.badge, lang)}
                       </span>
-                      <h3 className="text-sm font-black text-white mt-1 leading-snug">{p.name[lang]}</h3>
-                      <div className="text-[11px] text-slate-400">{p.country[lang]}</div>
+                      <h3 className="text-sm font-black text-white mt-1 leading-snug">{pickLocalized(p.name, lang)}</h3>
+                      <div className="text-[11px] text-slate-400">{pickLocalized(p.country, lang)}</div>
                     </div>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    <RichHighlightText text={p.fact[lang]} />
+                    <RichHighlightText text={pickLocalized(p.fact, lang)} />
                   </p>
                 </div>
               ))}
@@ -942,7 +969,7 @@ export default function NcertProReader({
               <span>{lang === 'hi' ? 'एक्टिव रिकॉल फ्लैशकार्ड्स (टैप करके उत्तर देखें)' : 'Active Recall Flip Flashcards'}</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {chapterData.flashcards.map((card, i) => {
+              {(chapterData.flashcards || []).map((card, i) => {
                 const flipped = Boolean(flippedCards[i]);
                 return (
                   <button
@@ -956,7 +983,7 @@ export default function NcertProReader({
                       {flipped ? (lang === 'hi' ? 'उत्तर ✓' : 'Answer ✓') : lang === 'hi' ? `कार्ड #${i + 1} • टैप करें` : `Card #${i + 1} • Flip`}
                     </span>
                     <div className="text-sm font-bold leading-relaxed my-1">
-                      <MathText text={flipped ? card.back[lang] : card.front[lang]} />
+                      <MathText text={pickLocalized(flipped ? card.back : card.front, lang)} />
                     </div>
                   </button>
                 );
@@ -967,10 +994,10 @@ export default function NcertProReader({
           <div className="rounded-3xl bg-slate-900/65 border border-slate-800 p-5 sm:p-7 space-y-3">
             <h2 className="text-base sm:text-lg font-black text-teal-300 flex items-center gap-2">
               <HelpCircle className="w-5 h-5" />
-              <span>{lang === 'hi' ? `पाठ्यपुस्तक "सोचिए और बताइए" (${chapterData.inTextQuestions.length} हल सहित)` : `NCERT In-Text Think & Answer (All ${chapterData.inTextQuestions.length})`}</span>
+              <span>{lang === 'hi' ? `पाठ्यपुस्तक "सोचिए और बताइए" (${(chapterData.inTextQuestions || []).length} हल सहित)` : `NCERT In-Text Think & Answer (All ${(chapterData.inTextQuestions || []).length})`}</span>
             </h2>
             <div className="space-y-2.5">
-              {chapterData.inTextQuestions.map((item, i) => {
+              {(chapterData.inTextQuestions || []).map((item, i) => {
                 const open = expandedInText[i] ?? true;
                 return (
                   <div key={i} className="rounded-2xl bg-[#080D1B] border border-slate-800 overflow-hidden">
@@ -980,13 +1007,13 @@ export default function NcertProReader({
                     >
                       <div className="text-sm sm:text-base font-bold text-white">
                         <span className="text-teal-400 mr-2">[{item.num}]</span>
-                        <MathText text={item.q[lang]} />
+                        <MathText text={pickLocalized(item.q, lang)} />
                       </div>
                       {open ? <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />}
                     </button>
                     {open && (
                       <div className="px-4 pb-3.5 pt-2 text-sm text-slate-200 leading-relaxed border-t border-slate-800/70">
-                        <RichHighlightText text={item.a[lang]} />
+                        <RichHighlightText text={pickLocalized(item.a, lang)} />
                       </div>
                     )}
                   </div>
@@ -998,10 +1025,10 @@ export default function NcertProReader({
           <div className="rounded-3xl bg-slate-900/65 border border-slate-800 p-5 sm:p-7 space-y-3">
             <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-              <span>{lang === 'hi' ? `सभी ${chapterData.exercises.length} NCERT अभ्यास प्रश्न (संपूर्ण सरल हल)` : `All ${chapterData.exercises.length} Solved NCERT Exercises`}</span>
+              <span>{lang === 'hi' ? `सभी ${(chapterData.exercises || []).length} NCERT अभ्यास प्रश्न (संपूर्ण सरल हल)` : `All ${(chapterData.exercises || []).length} Solved NCERT Exercises`}</span>
             </h2>
             <div className="space-y-2.5">
-              {chapterData.exercises.map((ex) => {
+              {(chapterData.exercises || []).map((ex) => {
                 const open = expandedEx[ex.num] ?? ex.num <= 4;
                 return (
                   <div key={ex.num} className="rounded-2xl bg-[#080D1B] border border-slate-800 overflow-hidden">
@@ -1011,13 +1038,13 @@ export default function NcertProReader({
                     >
                       <div className="text-sm sm:text-base font-bold text-white">
                         <span className="text-emerald-400 font-black mr-2">Q{ex.num}.</span>
-                        <MathText text={ex.q[lang]} />
+                        <MathText text={pickLocalized(ex.q, lang)} />
                       </div>
                       {open ? <ChevronUp className="w-4 h-4 text-slate-400 shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />}
                     </button>
                     {open && (
                       <div className="px-4 pb-4 pt-2 text-sm text-emerald-100 leading-relaxed border-t border-slate-800/70 bg-emerald-950/15">
-                        <RichHighlightText text={ex.a[lang]} />
+                        <RichHighlightText text={pickLocalized(ex.a, lang)} />
                       </div>
                     )}
                   </div>
@@ -1035,7 +1062,7 @@ export default function NcertProReader({
             <div>
               <h2 className="text-base sm:text-xl font-black text-amber-300 flex items-center gap-2">
                 <Zap className="w-5 h-5" />
-                <span>{lang === 'hi' ? `अध्याय के सभी ${chapterData.pyqBank.length} रेलवे PYQs (CBT टेस्ट मोड)` : `All ${chapterData.pyqBank.length} Verified Railway PYQs`}</span>
+                <span>{lang === 'hi' ? `अध्याय के सभी ${(chapterData.pyqBank || []).length} रेलवे PYQs (CBT टेस्ट मोड)` : `All ${(chapterData.pyqBank || []).length} Verified Railway PYQs`}</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
                 {lang === 'hi' ? 'RRB Group D, ALP, Technician Gr-III व NTPC से सत्यापित प्रश्न' : 'Verified from RRB Group D, ALP, Tech Gr-III & NTPC CBT shifts'}
@@ -1047,7 +1074,7 @@ export default function NcertProReader({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer"
             >
               {hasPassPro ? <Play className="w-4 h-4 fill-slate-950" /> : <Crown className="w-4 h-4 fill-slate-950" />}
-              <span>{lang === 'hi' ? `लाइव ${chapterData.pyqBank.length}-Q Chapter CBT दें` : `Launch ${chapterData.pyqBank.length}-Q Chapter CBT`}</span>
+              <span>{lang === 'hi' ? `लाइव ${(chapterData.pyqBank || []).length}-Q Chapter CBT दें` : `Launch ${(chapterData.pyqBank || []).length}-Q Chapter CBT`}</span>
             </button>
           </div>
 
@@ -1055,7 +1082,7 @@ export default function NcertProReader({
             hasPassPro={hasPassPro}
             onOpenPassPro={onOpenPassPro}
             lang={lang}
-            featureTitle={{ en: `All ${chapterData.pyqBank.length} Chapter PYQ CBT Practice Set`, hi: `अध्याय के सभी ${chapterData.pyqBank.length} रेलवे PYQs अनलॉक करें` }}
+            featureTitle={{ en: `All ${(chapterData.pyqBank || []).length} Chapter PYQ CBT Practice Set`, hi: `अध्याय के सभी ${(chapterData.pyqBank || []).length} रेलवे PYQs अनलॉक करें` }}
           >
             {pyqStats.answered > 0 && (
               <div className="mb-4 p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between text-sm">
@@ -1070,7 +1097,7 @@ export default function NcertProReader({
             )}
 
             <div className="space-y-4">
-              {chapterData.pyqBank.map((pq, idx) => {
+              {(chapterData.pyqBank || []).map((pq, idx) => {
                 const picked = pyqAnswers[pq.id];
                 const isAnswered = picked !== undefined;
                 return (
@@ -1082,10 +1109,10 @@ export default function NcertProReader({
                       <span className="text-xs text-slate-400 font-bold">PYQ #{idx + 1}</span>
                     </div>
                     <p className="text-sm sm:text-base font-bold text-white leading-relaxed">
-                      <MathText text={pq.question[lang]} />
+                      <MathText text={pickLocalized(pq.question, lang)} />
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {pq.options[lang].map((opt, oIdx) => {
+                      {pickLocalizedArray(pq.options, lang).map((opt, oIdx) => {
                         const isCorrect = oIdx === pq.correctIndex;
                         const isPicked = picked === oIdx;
                         let cls = 'bg-slate-900/90 border-slate-700 text-slate-200 hover:border-slate-500';
@@ -1108,7 +1135,7 @@ export default function NcertProReader({
                     </div>
                     {isAnswered && (
                       <div className="p-3 rounded-xl bg-teal-950/40 border border-teal-500/30 text-xs sm:text-sm text-teal-100 leading-relaxed">
-                        <MathText text={pq.solution[lang]} />
+                        <MathText text={pickLocalized(pq.solution, lang)} />
                       </div>
                     )}
                   </div>
@@ -1167,19 +1194,19 @@ export default function NcertProReader({
           <div onClick={(e) => e.stopPropagation()} className="max-w-4xl w-full rounded-3xl bg-[#090D1A] border border-slate-700 overflow-hidden shadow-2xl">
             <div className="p-3.5 border-b border-slate-800 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black text-amber-300 uppercase">{zoomedVisual.figRef[lang]}</span>
-                <h4 className="text-sm font-black text-white">{zoomedVisual.title[lang]}</h4>
+                <span className="text-[10px] font-black text-amber-300 uppercase">{pickLocalized(zoomedVisual.figRef, lang)}</span>
+                <h4 className="text-sm font-black text-white">{pickLocalized(zoomedVisual.title, lang)}</h4>
               </div>
               <button onClick={() => setZoomedVisual(null)} className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <img src={zoomedVisual.imageUrl} alt={zoomedVisual.title[lang]} className="w-full max-h-[70vh] object-contain bg-black" />
+            <img src={zoomedVisual.imageUrl} alt={pickLocalized(zoomedVisual.title, lang)} className="w-full max-h-[70vh] object-contain bg-black" />
             <div className="p-4 space-y-1.5 bg-slate-950">
-              {zoomedVisual.hotspots.map((hs, i) => (
+              {(zoomedVisual.hotspots || []).map((hs, i) => (
                 <div key={i} className="text-sm text-slate-200 flex items-start gap-2">
                   <span className="text-teal-400 font-black">•</span>
-                  <RichHighlightText text={hs[lang]} />
+                  <RichHighlightText text={pickLocalized(hs, lang)} />
                 </div>
               ))}
             </div>
