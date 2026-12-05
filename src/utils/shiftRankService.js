@@ -31,6 +31,7 @@ let rpcUnavailable = false;
 let v3StatsUnavailable = false;
 let v3ShiftsUnavailable = false;
 let v3ObjUnavailable = false;
+let v4MultiUnavailable = false;
 
 function isMissingRpcError(error) {
   const msg = `${error?.code || ''} ${error?.message || ''}`.toLowerCase();
@@ -241,40 +242,42 @@ export function computeMultiDimRankMatrix({
   zoneName = 'All-India',
   shiftStats = null,
   examShifts = null,
+  multidimStats = null,
 }) {
   const catUpper = String(category || 'UR').toUpperCase();
   const zoneUpper = String(zoneCode || 'ALL').toUpperCase();
-  const sTotal = Number(shiftStats?.total_in_shift || 0);
-  const sRank = shiftStats?.overall_rank ? Number(shiftStats.overall_rank) : null;
-  const sCatTotal = Number(shiftStats?.category_total || 0);
-  const sCatRank = shiftStats?.category_rank ? Number(shiftStats.category_rank) : null;
-  const sZoneTotal = zoneUpper === 'ALL' ? sTotal : Number(shiftStats?.zone_total || 0);
-  const sZoneRank = zoneUpper === 'ALL' ? sRank : (shiftStats?.zone_rank ? Number(shiftStats.zone_rank) : null);
-  const sCatZoneTotal = zoneUpper === 'ALL' ? sCatTotal : Number(shiftStats?.zone_cat_total || 0);
-  const sCatZoneRank = zoneUpper === 'ALL' ? sCatRank : (shiftStats?.zone_cat_rank ? Number(shiftStats.zone_cat_rank) : null);
+  const useSqlV4 = Boolean(multidimStats && Number(multidimStats.exam_total || 0) > 0);
+  const sTotal = Number((useSqlV4 && multidimStats.shift_total) || shiftStats?.total_in_shift || 0);
+  const sRank = (useSqlV4 && multidimStats.shift_rank) ? Number(multidimStats.shift_rank) : (shiftStats?.overall_rank ? Number(shiftStats.overall_rank) : null);
+  const sCatTotal = Number((useSqlV4 && multidimStats.shift_cat_total) ?? shiftStats?.category_total ?? 0);
+  const sCatRank = (useSqlV4 && multidimStats.shift_cat_rank) ? Number(multidimStats.shift_cat_rank) : (shiftStats?.category_rank ? Number(shiftStats.category_rank) : null);
+  const sZoneTotal = zoneUpper === 'ALL' ? sTotal : Number((useSqlV4 && multidimStats.shift_zone_total) ?? shiftStats?.zone_total ?? 0);
+  const sZoneRank = zoneUpper === 'ALL' ? sRank : ((useSqlV4 && multidimStats.shift_zone_rank) ? Number(multidimStats.shift_zone_rank) : (shiftStats?.zone_rank ? Number(shiftStats.zone_rank) : null));
+  const sCatZoneTotal = zoneUpper === 'ALL' ? sCatTotal : Number((useSqlV4 && multidimStats.shift_cat_zone_total) ?? shiftStats?.zone_cat_total ?? 0);
+  const sCatZoneRank = zoneUpper === 'ALL' ? sCatRank : ((useSqlV4 && multidimStats.shift_cat_zone_rank) ? Number(multidimStats.shift_cat_zone_rank) : (shiftStats?.zone_cat_rank ? Number(shiftStats.zone_cat_rank) : null));
 
   const shiftsList = Array.isArray(examShifts?.shifts) ? examShifts.shifts : [];
   const examTotalFromShifts = shiftsList.reduce((sum, sh) => sum + Number(sh.candidates || 0), 0);
-  const hasMultiShift = shiftsList.length >= 2 && examTotalFromShifts > sTotal && sTotal > 0;
-  const examTotal = Math.max(sTotal, examTotalFromShifts);
+  const hasMultiShift = (shiftsList.length >= 2 && examTotalFromShifts > sTotal && sTotal > 0) || (useSqlV4 && Number(multidimStats.exam_total || 0) > sTotal);
+  const examTotal = useSqlV4 ? Number(multidimStats.exam_total || sTotal) : Math.max(sTotal, examTotalFromShifts);
 
   const catShare = sTotal >= 5 && sCatTotal > 0 ? clampNum(sCatTotal / sTotal, 0.08, 0.62) : (DEFAULT_CAT_SHARES[catUpper] || 0.25);
   const zoneShare = zoneUpper === 'ALL' ? 1 : (sTotal >= 5 && sZoneTotal > 0 ? clampNum(sZoneTotal / sTotal, 0.04, 0.45) : 0.12);
 
-  const examCatTotal = hasMultiShift ? Math.max(sCatTotal, Math.round(examTotal * catShare)) : sCatTotal;
-  const examZoneTotal = zoneUpper === 'ALL' ? examTotal : (hasMultiShift ? Math.max(sZoneTotal, Math.round(examTotal * zoneShare)) : sZoneTotal);
-  const examCatZoneTotal = zoneUpper === 'ALL' ? examCatTotal : (hasMultiShift ? Math.max(sCatZoneTotal, Math.round(examZoneTotal * catShare)) : sCatZoneTotal);
+  const examCatTotal = useSqlV4 ? Number(multidimStats.exam_cat_total || 0) : (hasMultiShift ? Math.max(sCatTotal, Math.round(examTotal * catShare)) : sCatTotal);
+  const examZoneTotal = zoneUpper === 'ALL' ? examTotal : (useSqlV4 ? Number(multidimStats.exam_zone_total || 0) : (hasMultiShift ? Math.max(sZoneTotal, Math.round(examTotal * zoneShare)) : sZoneTotal));
+  const examCatZoneTotal = zoneUpper === 'ALL' ? examCatTotal : (useSqlV4 ? Number(multidimStats.exam_cat_zone_total || 0) : (hasMultiShift ? Math.max(sCatZoneTotal, Math.round(examZoneTotal * catShare)) : sCatZoneTotal));
 
-  let examRawRank = sRank;
-  let examNormRank = sRank;
-  let examRawCatRank = sCatRank;
-  let examNormCatRank = sCatRank;
-  let examRawZoneRank = sZoneRank;
-  let examNormZoneRank = sZoneRank;
-  let examRawCatZoneRank = sCatZoneRank;
-  let examNormCatZoneRank = sCatZoneRank;
+  let examRawRank = useSqlV4 ? (multidimStats.raw_overall_rank ?? sRank) : sRank;
+  let examNormRank = useSqlV4 ? (multidimStats.norm_overall_rank ?? sRank) : sRank;
+  let examRawCatRank = useSqlV4 ? (multidimStats.raw_cat_rank ?? sCatRank) : sCatRank;
+  let examNormCatRank = useSqlV4 ? (multidimStats.norm_cat_rank ?? sCatRank) : sCatRank;
+  let examRawZoneRank = useSqlV4 ? (multidimStats.raw_zone_rank ?? sZoneRank) : sZoneRank;
+  let examNormZoneRank = useSqlV4 ? (multidimStats.norm_zone_rank ?? sZoneRank) : sZoneRank;
+  let examRawCatZoneRank = useSqlV4 ? (multidimStats.raw_cat_zone_rank ?? sCatZoneRank) : sCatZoneRank;
+  let examNormCatZoneRank = useSqlV4 ? (multidimStats.norm_cat_zone_rank ?? sCatZoneRank) : sCatZoneRank;
 
-  if (sTotal > 0 && sRank) {
+  if (!useSqlV4 && sTotal > 0 && sRank) {
     const safeMax = Math.max(1, Number(maxMarks || 100));
     const shiftMean = Number(shiftStats?.shift_avg ?? rawScore);
     const globalMean = Number(examShifts?.global_avg ?? shiftMean);
@@ -319,17 +322,20 @@ export function computeMultiDimRankMatrix({
   }
 
   const mkRow = ({ key, label, iconType, accent, rank, outOf, scope, isExactLive, rawRefRank = null }) => {
-    const valid = Boolean(rank && outOf && outOf > 0);
-    const pctVal = valid ? clampNum((rank / outOf) * 100, 0.1, 100) : null;
+    const safeOutOf = Number(outOf || 0);
+    const valid = Boolean(rank && safeOutOf > 0);
+    const safeRank = valid ? clampNum(Number(rank), 1, safeOutOf) : null;
+    const pctVal = valid ? clampNum((safeRank / safeOutOf) * 100, 0.1, 100) : null;
     const topPctLabel = pctVal !== null ? (pctVal <= 1 ? 'Top 1%' : `Top ${pctVal.toFixed(1)}%`) : null;
-    const rankJump = valid && rawRefRank && rawRefRank > rank ? rawRefRank - rank : 0;
+    const safeRawRef = rawRefRank && safeOutOf > 0 ? clampNum(Number(rawRefRank), 1, safeOutOf) : null;
+    const rankJump = valid && safeRawRef && safeRawRef > safeRank ? safeRawRef - safeRank : 0;
     return {
       key,
       label,
       iconType,
       accent,
-      rank: valid ? rank : null,
-      outOf: outOf || 0,
+      rank: safeRank,
+      outOf: safeOutOf,
       topPctLabel,
       scope,
       isExactLive,
@@ -340,35 +346,36 @@ export function computeMultiDimRankMatrix({
   const zoneTitle = zoneUpper === 'ALL' ? 'All-India' : zoneName || zoneUpper;
 
   const rawCards = [
-    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examRawRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift }),
+    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examRawRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
     mkRow({ key: 'shift', label: 'Shift rank', iconType: 'clock', accent: 'sky', rank: sRank, outOf: sTotal, scope: 'shift', isExactLive: true }),
-    mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examRawCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift }),
-    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examRawZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift })] : []),
+    mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examRawCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
+    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examRawZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift })] : []),
     mkRow({ key: 'shift_category', label: 'Shift category rank', iconType: 'grid', accent: 'indigo', rank: sCatRank, outOf: sCatTotal, scope: 'shift', isExactLive: true }),
     ...(zoneUpper !== 'ALL' ? [
       mkRow({ key: 'shift_zone', label: 'Shift zone rank', iconType: 'grid', accent: 'teal', rank: sZoneRank, outOf: sZoneTotal, scope: 'shift', isExactLive: true }),
       mkRow({ key: 'shift_category_zone', label: 'Shift category zone rank', iconType: 'grid', accent: 'violet', rank: sCatZoneRank, outOf: sCatZoneTotal, scope: 'shift', isExactLive: true }),
-      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examRawCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift }),
+      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examRawCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
     ] : []),
-  ].filter((c) => c.rank !== null || c.key === 'shift' || c.key === 'shift_zone');
+  ].filter((c) => c.rank !== null && c.outOf > 0);
 
   const normCards = [
-    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examNormRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawRank }),
+    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examNormRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawRank }),
     mkRow({ key: 'shift', label: 'Shift rank', iconType: 'clock', accent: 'sky', rank: sRank, outOf: sTotal, scope: 'shift', isExactLive: true }),
-    mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examNormCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawCatRank }),
-    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examNormZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawZoneRank })] : []),
+    mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examNormCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawCatRank }),
+    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examNormZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawZoneRank })] : []),
     mkRow({ key: 'shift_category', label: 'Shift category rank', iconType: 'grid', accent: 'indigo', rank: sCatRank, outOf: sCatTotal, scope: 'shift', isExactLive: true }),
     ...(zoneUpper !== 'ALL' ? [
       mkRow({ key: 'shift_zone', label: 'Shift zone rank', iconType: 'grid', accent: 'teal', rank: sZoneRank, outOf: sZoneTotal, scope: 'shift', isExactLive: true }),
       mkRow({ key: 'shift_category_zone', label: 'Shift category zone rank', iconType: 'grid', accent: 'violet', rank: sCatZoneRank, outOf: sCatZoneTotal, scope: 'shift', isExactLive: true }),
-      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examNormCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawCatZoneRank }),
+      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examNormCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawCatZoneRank }),
     ] : []),
-  ].filter((c) => c.rank !== null || c.key === 'shift' || c.key === 'shift_zone');
+  ].filter((c) => c.rank !== null && c.outOf > 0);
 
   return {
     rawCards,
     normCards,
     hasMultiShift,
+    isSqlV4: useSqlV4,
     shiftCount: shiftsList.length,
     examTotal,
     shiftTotal: sTotal,
@@ -497,48 +504,91 @@ export async function fetchShiftRankAndPrediction({
 
   const deviceHash = getOrCreateAnonDeviceHash();
   let shiftStats = null;
+  let multidimStats = null;
   let sourceMode = 'local_verified';
 
   if (!rpcUnavailable && shiftKey) {
     try {
-      const rpcName = isSampleDemo ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
-      const rpcPayload = isSampleDemo
-        ? {
-            p_shift_key: shiftKey,
-            p_raw_score: Number(rawScore),
-            p_category: category,
-          }
-        : {
-            p_shift_key: shiftKey,
-            p_exam_title: examTitle || testDesc.label,
-            p_exam_preset: testDesc.id,
-            p_category: category,
-            p_zone_code: zoneCode,
-            p_raw_score: Number(rawScore),
-            p_max_marks: testDesc.maxMarks,
-            p_accuracy: Number(accuracy || 0),
-            p_device_hash: deviceHash,
-          };
+      if (!isSampleDemo && !v4MultiUnavailable) {
+        const { data: v4Data, error: v4Err } = await supabase.rpc('submit_answer_key_rank_v2', {
+          p_shift_key: shiftKey,
+          p_exam_title: examTitle || testDesc.label,
+          p_exam_preset: testDesc.id,
+          p_category: category,
+          p_zone_code: zoneCode,
+          p_raw_score: Number(rawScore),
+          p_norm_score: Number(normEst.normalizedScore),
+          p_max_marks: testDesc.maxMarks,
+          p_accuracy: Number(accuracy || 0),
+          p_reservation: reservation || 'none',
+          p_device_hash: deviceHash,
+        });
+        if (v4Err) {
+          if (isMissingRpcError(v4Err)) v4MultiUnavailable = true;
+        } else if (v4Data && typeof v4Data === 'object') {
+          multidimStats = v4Data;
+          sourceMode = 'live_supabase_v4';
+        }
+      }
 
-      const { data, error } = await supabase.rpc(rpcName, rpcPayload);
-      if (error) {
-        if (isMissingRpcError(error)) rpcUnavailable = true;
-      } else if (data && typeof data === 'object') {
-        shiftStats = data;
-        sourceMode = 'live_supabase';
-        if (!v3StatsUnavailable) {
-          const { data: v2Data, error: v2Err } = await supabase.rpc('get_answer_key_shift_stats_v2', {
-            p_shift_key: shiftKey,
-            p_raw_score: Number(rawScore),
-            p_category: category,
-            p_zone_code: zoneCode,
-            p_max_marks: testDesc.maxMarks,
-          });
-          if (v2Err) {
-            if (isMissingRpcError(v2Err)) v3StatsUnavailable = true;
-          } else if (v2Data && typeof v2Data === 'object') {
-            shiftStats = { ...shiftStats, ...v2Data };
-          }
+      if (!multidimStats) {
+        const rpcName = isSampleDemo ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
+        const rpcPayload = isSampleDemo
+          ? {
+              p_shift_key: shiftKey,
+              p_raw_score: Number(rawScore),
+              p_category: category,
+            }
+          : {
+              p_shift_key: shiftKey,
+              p_exam_title: examTitle || testDesc.label,
+              p_exam_preset: testDesc.id,
+              p_category: category,
+              p_zone_code: zoneCode,
+              p_raw_score: Number(rawScore),
+              p_max_marks: testDesc.maxMarks,
+              p_accuracy: Number(accuracy || 0),
+              p_device_hash: deviceHash,
+            };
+
+        const { data, error } = await supabase.rpc(rpcName, rpcPayload);
+        if (error) {
+          if (isMissingRpcError(error)) rpcUnavailable = true;
+        } else if (data && typeof data === 'object') {
+          shiftStats = data;
+          sourceMode = 'live_supabase';
+        }
+      }
+
+      if ((multidimStats || shiftStats) && !v3StatsUnavailable) {
+        const { data: v2Data, error: v2Err } = await supabase.rpc('get_answer_key_shift_stats_v2', {
+          p_shift_key: shiftKey,
+          p_raw_score: Number(rawScore),
+          p_category: category,
+          p_zone_code: zoneCode,
+          p_max_marks: testDesc.maxMarks,
+        });
+        if (v2Err) {
+          if (isMissingRpcError(v2Err)) v3StatsUnavailable = true;
+        } else if (v2Data && typeof v2Data === 'object') {
+          shiftStats = { ...(shiftStats || {}), ...v2Data };
+        }
+      }
+
+      if (isSampleDemo && !v4MultiUnavailable && !multidimStats) {
+        const { data: v4Read, error: v4ReadErr } = await supabase.rpc('get_answer_key_multidim_ranks', {
+          p_shift_key: shiftKey,
+          p_exam_preset: testDesc.id,
+          p_raw_score: Number(rawScore),
+          p_norm_score: Number(normEst.normalizedScore),
+          p_category: category,
+          p_zone_code: zoneCode,
+        });
+        if (v4ReadErr) {
+          if (isMissingRpcError(v4ReadErr)) v4MultiUnavailable = true;
+        } else if (v4Read && typeof v4Read === 'object') {
+          multidimStats = v4Read;
+          sourceMode = 'live_supabase_v4';
         }
       }
     } catch {
@@ -565,6 +615,7 @@ export async function fetchShiftRankAndPrediction({
   return {
     sourceMode,
     shiftStats,
+    multidimStats,
     distribution,
     cutoffBenchmark,
     threshold,

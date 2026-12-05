@@ -469,7 +469,7 @@ export default function AnswerKeyCheckerPanel({
   }, [rankReport, liveNormEst, activeMeritMax, activePresetObj.maxMarks]);
 
   const rankMatrix = useMemo(() => {
-    if (!result || !rankReport?.shiftStats?.total_in_shift) return null;
+    if (!result || (!rankReport?.shiftStats?.total_in_shift && !rankReport?.multidimStats?.exam_total)) return null;
     const normScore = liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? activeMeritScore;
     const zoneObj = RRB_ZONES.find((z) => z.code === zoneCode);
     return computeMultiDimRankMatrix({
@@ -481,6 +481,7 @@ export default function AnswerKeyCheckerPanel({
       zoneName: zoneObj?.name || zoneCode,
       shiftStats: rankReport.shiftStats,
       examShifts: shiftComparison,
+      multidimStats: rankReport.multidimStats || null,
     });
   }, [result, rankReport, liveNormEst, activeMeritScore, activeMeritMax, activePresetObj.maxMarks, category, zoneCode, shiftComparison]);
 
@@ -1482,6 +1483,8 @@ export default function AnswerKeyCheckerPanel({
                         <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300">
                           {rankLoading
                             ? 'Syncing...'
+                            : rankMatrix?.isSqlV4
+                            ? `${rankMatrix.examTotal.toLocaleString('en-IN')} in Exam DB`
                             : rankReport.shiftStats?.total_in_shift > 0
                             ? `${rankReport.shiftStats.total_in_shift.toLocaleString('en-IN')} in Shift`
                             : 'Fresh Shift'}
@@ -1489,20 +1492,24 @@ export default function AnswerKeyCheckerPanel({
                       </div>
                     </div>
 
-                    {rankReport.shiftStats?.total_in_shift > 0 && rankMatrix ? (
+                    {(rankReport.shiftStats?.total_in_shift > 0 || rankReport.multidimStats?.exam_total > 0) && rankMatrix ? (
                       <div className="space-y-4">
                         {[
                           {
                             visible: rankTabMode !== 'normalized',
                             title: 'Raw Rank Details',
-                            subtitle: 'Based on unnormalized raw marks',
+                            subtitle: rankMatrix.isSqlV4
+                              ? 'Live SQL database rank across exam & shift'
+                              : 'Based on unnormalized raw marks',
                             cards: rankMatrix.rawCards,
                             isNormSection: false,
                           },
                           {
                             visible: rankTabMode !== 'raw',
                             title: 'Normalization Rank Details',
-                            subtitle: rankMatrix.hasMultiShift
+                            subtitle: rankMatrix.isSqlV4
+                              ? `Live SQL V4 ranked by Normalized Score (${rankMatrix.examTotal.toLocaleString('en-IN')} candidates)`
+                              : rankMatrix.hasMultiShift
                               ? `Ranked on ${liveNormEst?.methodLabel || 'Normalized Score'} across ${rankMatrix.shiftCount} shifts`
                               : 'Projected normalized position across exam cohorts',
                             cards: rankMatrix.normCards,
