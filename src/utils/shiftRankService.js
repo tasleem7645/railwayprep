@@ -10,13 +10,6 @@ const DEVICE_HASH_KEY = 'railwayprep_ak_device_v1';
 const LOCAL_SHIFT_CACHE_KEY = 'railwayprep_ak_local_shifts_v1';
 const LOCAL_OBJ_FLAGS_KEY = 'railwayprep_ak_user_obj_flags_v1';
 
-const SB_URL =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) ||
-  'https://xzzupkexiztaustarwff.supabase.co';
-const SB_ANON =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) ||
-  'sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU';
-
 export const HORIZONTAL_RESERVATIONS = [
   { id: 'none', label: 'None (Standard)', offsetRatio: 0 },
   { id: 'ex_sm', label: 'Ex-Servicemen (Ex-SM)', offsetRatio: -0.14 },
@@ -35,39 +28,13 @@ export const RANK_EXAM_PRESETS = [
 ];
 
 let rpcUnavailable = false;
-let v3CapsPromise = null;
+let v3StatsUnavailable = false;
+let v3ShiftsUnavailable = false;
+let v3ObjUnavailable = false;
 
-/**
- * Inspects PostgREST OpenAPI paths once per session (HTTP 200 OK) so optional v3 RPCs
- * are only called after SQL migration runs — guaranteeing 0 console 404 errors.
- */
-async function getDeployedV3Capabilities() {
-  if (typeof window === 'undefined') {
-    return { statsV2: false, shiftsCmp: false, objFlags: false };
-  }
-  if (!v3CapsPromise) {
-    v3CapsPromise = fetch(`${SB_URL}/rest/v1/?apikey=${encodeURIComponent(SB_ANON)}`, {
-      method: 'GET',
-      headers: {
-        apikey: SB_ANON,
-        Accept: 'application/openapi+json',
-      },
-      signal: AbortSignal.timeout(5000),
-    })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((doc) => {
-        const paths = doc?.paths || {};
-        return {
-          statsV2: Boolean(paths['/rpc/get_answer_key_shift_stats_v2']),
-          shiftsCmp: Boolean(paths['/rpc/get_exam_shifts_comparison']),
-          objFlags: Boolean(
-            paths['/rpc/get_shift_objection_counts'] && paths['/rpc/flag_answer_key_objection']
-          ),
-        };
-      })
-      .catch(() => ({ statsV2: false, shiftsCmp: false, objFlags: false }));
-  }
-  return v3CapsPromise;
+function isMissingRpcError(error) {
+  const msg = `${error?.code || ''} ${error?.message || ''}`.toLowerCase();
+  return msg.includes('pgrst202') || msg.includes('does not exist') || msg.includes('42883') || error?.status === 404;
 }
 
 export function getOrCreateAnonDeviceHash() {
@@ -291,7 +258,6 @@ export async function fetchShiftRankAndPrediction({
   const deviceHash = getOrCreateAnonDeviceHash();
   let shiftStats = null;
   let sourceMode = 'local_verified';
-  const caps = await getDeployedV3Capabilities();
 
   if (!rpcUnavailable && shiftKey) {
     try {
@@ -316,23 +282,21 @@ export async function fetchShiftRankAndPrediction({
 
       const { data, error } = await supabase.rpc(rpcName, rpcPayload);
       if (error) {
-        const msg = `${error.code || ''} ${error.message || ''}`.toLowerCase();
-        if (msg.includes('pgrst202') || msg.includes('does not exist') || msg.includes('42883') || error.status === 404) {
-          rpcUnavailable = true;
-        }
+        if (isMissingRpcError(error)) rpcUnavailable = true;
       } else if (data && typeof data === 'object') {
         shiftStats = data;
         sourceMode = 'live_supabase';
-        // Upgrade with v2 Zone-Wise Rank & Distribution Histogram if v3 SQL migration is deployed
-        if (caps.statsV2) {
-          const { data: v2Data } = await supabase.rpc('get_answer_key_shift_stats_v2', {
+        if (!v3StatsUnavailable) {
+          const { data: v2Data, error: v2Err } = await supabase.rpc('get_answer_key_shift_stats_v2', {
             p_shift_key: shiftKey,
             p_raw_score: Number(rawScore),
             p_category: category,
             p_zone_code: zoneCode,
             p_max_marks: testDesc.maxMarks,
           });
-          if (v2Data && typeof v2Data === 'object') {
+          if (v2Err) {
+            if (isMissingRpcError(v2Err)) v3StatsUnavailable = true;
+          } else if (v2Data && typeof v2Data === 'object') {
             shiftStats = { ...shiftStats, ...v2Data };
           }
         }
@@ -373,15 +337,16 @@ export async function fetchShiftRankAndPrediction({
 }
 
 export async function fetchExamShiftsComparison(examPreset = 'ntpc-grad-2025') {
-  const caps = await getDeployedV3Capabilities();
-  if (!caps.shiftsCmp) {
+  if (v3ShiftsUnavailable) {
     return { source: 'baseline', global_avg: null, global_top: null, shifts: [] };
   }
   try {
     const { data, error } = await supabase.rpc('get_exam_shifts_comparison', {
       p_exam_preset: examPreset,
     });
-    if (!error && data && typeof data === 'object') {
+    if (error) {
+      if (isMissingRpcError(error)) v3ShiftsUnavailable = true;
+    } else if (data && typeof data === 'object') {
       return {
         source: 'live_supabase',
         global_avg: data.global_avg ?? null,
@@ -390,7 +355,7 @@ export async function fetchExamShiftsComparison(examPreset = 'ntpc-grad-2025') {
       };
     }
   } catch {
-    // Graceful baseline
+    v3ShiftsUnavailable = true;
   }
   return { source: 'baseline', global_avg: null, global_top: null, shifts: [] };
 }
@@ -412,19 +377,20 @@ export async function fetchShiftObjectionCounts(shiftKey) {
   userFlagged.forEach((qid) => {
     counts[qid] = Math.max(1, counts[qid] || 0);
   });
-  const caps = await getDeployedV3Capabilities();
-  if (!caps.objFlags || !shiftKey) {
+  if (v3ObjUnavailable || !shiftKey) {
     return { counts, userFlagged, isLive: false };
   }
   try {
     const { data, error } = await supabase.rpc('get_shift_objection_counts', {
       p_shift_key: shiftKey,
     });
-    if (!error && data && typeof data === 'object') {
+    if (error) {
+      if (isMissingRpcError(error)) v3ObjUnavailable = true;
+    } else if (data && typeof data === 'object') {
       return { counts: { ...counts, ...data }, userFlagged, isLive: true };
     }
   } catch {
-    // Fallback cleanly
+    v3ObjUnavailable = true;
   }
   return { counts, userFlagged, isLive: false };
 }
@@ -451,9 +417,8 @@ export async function toggleQuestionObjectionFlag({ shiftKey, questionId, examPr
     }
   }
 
-  const caps = await getDeployedV3Capabilities();
   const deviceHash = getOrCreateAnonDeviceHash();
-  if (caps.objFlags) {
+  if (!v3ObjUnavailable) {
     try {
       const { data, error } = await supabase.rpc('flag_answer_key_objection', {
         p_shift_key: shiftKey,
@@ -462,11 +427,13 @@ export async function toggleQuestionObjectionFlag({ shiftKey, questionId, examPr
         p_device_hash: deviceHash,
         p_active: active,
       });
-      if (!error && data && typeof data === 'object') {
+      if (error) {
+        if (isMissingRpcError(error)) v3ObjUnavailable = true;
+      } else if (data && typeof data === 'object') {
         return { counts: data, userFlagged: getLocalUserFlaggedQids(shiftKey), active, isLive: true };
       }
     } catch {
-      // Ignore network fallback
+      v3ObjUnavailable = true;
     }
   }
   const userFlagged = getLocalUserFlaggedQids(shiftKey);
