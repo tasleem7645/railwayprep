@@ -1,0 +1,216 @@
+import { supabase } from '../lib/supabaseClient';
+import {
+  getCutoffBenchmark,
+  estimateNormalizedScore,
+  evaluateCutoffStatus,
+} from './cutoffCalculator';
+
+const DEVICE_HASH_KEY = 'railwayprep_ak_device_v1';
+const LOCAL_SHIFT_CACHE_KEY = 'railwayprep_ak_local_shifts_v1';
+
+export const RANK_EXAM_PRESETS = [
+  { id: 'ntpc-grad-2025', label: 'RRB NTPC Graduate CBT-1 (CEN 05/2024 & 06/2025)', examYear: 'ntpc-grad-2025', stage: 'CBT-1', exam: 'RRB NTPC Graduate', maxMarks: 100 },
+  { id: 'ntpc-ug-2025', label: 'RRB NTPC UG 12th Level CBT-1 (CEN 06/2024)', examYear: 'ntpc-ug-2025', stage: 'CBT-1', exam: 'RRB NTPC UG', maxMarks: 100 },
+  { id: 'groupd-2025', label: 'RRB Group D Level-1 (CEN 09/2025)', examYear: 'groupd-2025', stage: 'CBT', exam: 'RRB Group D', maxMarks: 100 },
+  { id: 'tech3-2024', label: 'RRB Technician Grade-III (CEN 02/2024)', examYear: 'tech3-2024', stage: 'CBT', exam: 'RRB Technician Grade III', maxMarks: 100 },
+  { id: 'alp-cbt1', label: 'RRB ALP CBT-1 (CEN 01/2024 & 2026)', examYear: 'alp-2026', stage: 'CBT-1', exam: 'RRB ALP', maxMarks: 75 },
+  { id: 'cbt2', label: 'RRB ALP CBT-2 Part A (Merit 100 Marks)', examYear: 'cbt2', stage: 'CBT-2', exam: 'RRB ALP CBT-2 Part A', maxMarks: 100 },
+];
+
+let rpcUnavailable = false;
+
+export function getOrCreateAnonDeviceHash() {
+  if (typeof window === 'undefined') return 'ssr_anon';
+  try {
+    let existing = window.localStorage.getItem(DEVICE_HASH_KEY);
+    if (!existing) {
+      const rand = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      existing = `ak_${rand}`;
+      window.localStorage.setItem(DEVICE_HASH_KEY, existing);
+    }
+    return existing;
+  } catch {
+    return 'anon_mem';
+  }
+}
+
+export function getPresetMeta(examPreset = 'ntpc-grad-2025', maxMarksOverride = null) {
+  const preset = RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
+  return {
+    ...preset,
+    maxMarks: Number(maxMarksOverride || preset.maxMarks || 100),
+  };
+}
+
+export function buildRankCompareUrl({
+  examPreset = 'ntpc-grad-2025',
+  shiftKey = '',
+  examTitle = '',
+  origin = 'https://railwayprep.com',
+}) {
+  const base = `${String(origin).replace(/\/$/, '')}/tools/rrb-answer-key-calculator`;
+  const sp = new URLSearchParams();
+  if (examPreset) sp.set('exam', examPreset);
+  if (shiftKey) sp.set('shift', shiftKey);
+  if (examTitle) sp.set('label', examTitle.slice(0, 80));
+  return `${base}?${sp.toString()}`;
+}
+
+export function parseRankShareParams(search = '') {
+  const sp = new URLSearchParams(search || '');
+  const exam = sp.get('exam') || '';
+  const shift = sp.get('shift') || '';
+  const label = sp.get('label') || '';
+  if (!exam && !shift) return null;
+  return { exam, shift, label };
+}
+
+function readLocalShiftScores(shiftKey) {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_SHIFT_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return Array.isArray(parsed[shiftKey]) ? parsed[shiftKey] : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalShiftScore(shiftKey, deviceHash, rawScore, category) {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_SHIFT_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const list = Array.isArray(parsed[shiftKey]) ? parsed[shiftKey] : [];
+    const idx = list.findIndex((x) => x.d === deviceHash);
+    const row = { d: deviceHash, s: Number(rawScore), c: String(category || 'UR') };
+    if (idx >= 0) list[idx] = row;
+    else list.push(row);
+    parsed[shiftKey] = list.slice(-100);
+    window.localStorage.setItem(LOCAL_SHIFT_CACHE_KEY, JSON.stringify(parsed));
+    return list;
+  } catch {
+    return [{ d: deviceHash, s: Number(rawScore), c: String(category || 'UR') }];
+  }
+}
+
+function computeLocalShiftStats(entries = [], rawScore = 0, category = 'UR') {
+  if (!entries.length) {
+    return {
+      total_in_shift: 0,
+      shift_avg: null,
+      shift_topper: null,
+      overall_rank: null,
+      percentile: null,
+      category,
+      category_total: 0,
+      category_rank: null,
+    };
+  }
+  const scores = entries.map((e) => Number(e.s || 0));
+  const total = scores.length;
+  const avg = Number((scores.reduce((a, b) => a + b, 0) / total).toFixed(2));
+  const topper = Number(Math.max(...scores).toFixed(2));
+  const higher = scores.filter((s) => s > rawScore).length;
+  const rank = higher + 1;
+  const pct = Number(Math.max(1, Math.min(100, ((total - higher) / total) * 100)).toFixed(1));
+
+  const catScores = entries
+    .filter((e) => String(e.c || 'UR').toUpperCase() === String(category || 'UR').toUpperCase())
+    .map((e) => Number(e.s || 0));
+  const catTotal = catScores.length;
+  const catHigher = catScores.filter((s) => s > rawScore).length;
+
+  return {
+    total_in_shift: total,
+    shift_avg: avg,
+    shift_topper: topper,
+    overall_rank: rank,
+    percentile: pct,
+    category,
+    category_total: catTotal,
+    category_rank: catTotal > 0 ? catHigher + 1 : null,
+  };
+}
+
+/**
+ * Computes Zone Cutoff Verdict + Difficulty-Adjusted Normalization + Crowdsourced Shift Rank.
+ * Gracefully degrades to local session mirror if Supabase migration RPC is not yet active.
+ */
+export async function fetchShiftRankAndPrediction({
+  shiftKey,
+  examTitle,
+  examPreset = 'ntpc-grad-2025',
+  category = 'UR',
+  zoneCode = 'ALL',
+  rawScore = 0,
+  maxMarks = 100,
+  accuracy = 0,
+  isSampleDemo = false,
+  difficultyId = 'moderate',
+}) {
+  const testDesc = getPresetMeta(examPreset, maxMarks);
+  const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode);
+  const threshold = cutoffBenchmark.cutoffs[category] ?? cutoffBenchmark.cutoffs.UR;
+  const normEst = estimateNormalizedScore(rawScore, testDesc.maxMarks, difficultyId);
+  const rawCutoffEval = evaluateCutoffStatus(rawScore, threshold, testDesc.maxMarks);
+  const normCutoffEval = evaluateCutoffStatus(normEst.normalizedScore, threshold, testDesc.maxMarks);
+
+  const deviceHash = getOrCreateAnonDeviceHash();
+  let shiftStats = null;
+  let sourceMode = 'local_verified';
+
+  if (!rpcUnavailable && shiftKey) {
+    try {
+      const rpcName = isSampleDemo ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
+      const rpcPayload = isSampleDemo
+        ? {
+            p_shift_key: shiftKey,
+            p_raw_score: Number(rawScore),
+            p_category: category,
+          }
+        : {
+            p_shift_key: shiftKey,
+            p_exam_title: examTitle || testDesc.label,
+            p_exam_preset: testDesc.id,
+            p_category: category,
+            p_zone_code: zoneCode,
+            p_raw_score: Number(rawScore),
+            p_max_marks: testDesc.maxMarks,
+            p_accuracy: Number(accuracy || 0),
+            p_device_hash: deviceHash,
+          };
+
+      const { data, error } = await supabase.rpc(rpcName, rpcPayload);
+      if (error) {
+        const msg = `${error.code || ''} ${error.message || ''}`.toLowerCase();
+        if (msg.includes('pgrst202') || msg.includes('does not exist') || msg.includes('42883') || error.status === 404) {
+          rpcUnavailable = true;
+        }
+      } else if (data && typeof data === 'object') {
+        shiftStats = data;
+        sourceMode = 'live_supabase';
+      }
+    } catch {
+      rpcUnavailable = true;
+    }
+  }
+
+  if (!shiftStats) {
+    const entries = isSampleDemo
+      ? readLocalShiftScores(shiftKey)
+      : writeLocalShiftScore(shiftKey, deviceHash, rawScore, category);
+    shiftStats = computeLocalShiftStats(entries, rawScore, category);
+  }
+
+  return {
+    sourceMode,
+    shiftStats,
+    cutoffBenchmark,
+    threshold,
+    rawCutoffEval,
+    normCutoffEval,
+    normEst,
+    testDesc,
+  };
+}

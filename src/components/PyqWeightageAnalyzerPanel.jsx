@@ -16,12 +16,17 @@ import {
   RotateCcw,
   Search,
   Sparkles,
+  Swords,
+  Copy,
+  Check,
   TrendingUp,
   XCircle,
 } from 'lucide-react';
 import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import { MathText } from './QuestionContentRenderer';
 import { buildCustomTopicQuiz } from '../utils/pyqHelper';
+import { buildChallengeUrl } from '../utils/challengeLinkHelper';
+import { trackEvent } from '../utils/googleServices';
 
 const SUB_TABS = [
   { id: 'weightage', label: 'Chapter Weightage Matrix', icon: BarChart3 },
@@ -76,6 +81,7 @@ export default function PyqWeightageAnalyzerPanel({
   const [visibleCount, setVisibleCount] = useState(12);
   const [pickedAnswers, setPickedAnswers] = useState({});
   const [quizSize, setQuizSize] = useState(10);
+  const [copiedChallengeKey, setCopiedChallengeKey] = useState(null);
 
   useEffect(() => {
     if (activeSubTab !== 'repeated' || repeatedBank !== null) return undefined;
@@ -146,16 +152,40 @@ export default function PyqWeightageAnalyzerPanel({
   const filteredRepeatedQuestions = useMemo(() => {
     if (!repeatedBank) return [];
     const qLower = searchTerm.trim().toLowerCase();
-    return repeatedBank.filter((item) => {
-      if (repeatTypeFilter !== 'all' && item.repeatType !== repeatTypeFilter) return false;
-      if (repeatSubjectFilter !== 'ALL' && item.subject !== repeatSubjectFilter) return false;
-      if (qLower) {
-        const hay = `${item.question?.en || ''} ${item.question?.hi || ''} ${item.chapter || ''} ${item.subject || ''} ${(item.examBadges || []).join(' ')}`.toLowerCase();
-        if (!hay.includes(qLower)) return false;
-      }
-      return true;
-    });
+    return repeatedBank
+      .map((item, idx) => ({ ...item, _bankIndex: idx }))
+      .filter((item) => {
+        if (repeatTypeFilter !== 'all' && item.repeatType !== repeatTypeFilter) return false;
+        if (repeatSubjectFilter !== 'ALL' && item.subject !== repeatSubjectFilter) return false;
+        if (qLower) {
+          const hay = `${item.question?.en || ''} ${item.question?.hi || ''} ${item.chapter || ''} ${item.subject || ''} ${(item.examBadges || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
   }, [repeatedBank, repeatTypeFilter, repeatSubjectFilter, searchTerm]);
+
+  const handleChallengeFriend = (item) => {
+    const idx = typeof item._bankIndex === 'number' ? item._bankIndex : 0;
+    const url = buildChallengeUrl('repeat', idx);
+    const stem = (item.question?.hi || item.question?.en || '').slice(0, 120);
+    trackEvent('challenge_share', { quiz_id: 'repeat', q_index: idx, channel: 'repeated_pyq_whatsapp' });
+    const msg = `🔥 *Railway Repeated PYQ Challenge (${item.repeatCount}× Shifts)!*\nक्या तुम यह ${item.chapter} वाला सवाल 30 सेकंड में सॉल्व कर सकते हो? 🚂\n\n"${stem}..."\n\n👇 यहाँ क्लिक करके अभी उत्तर चेक करें:\n${url}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleCopyChallenge = async (item, qKey) => {
+    const idx = typeof item._bankIndex === 'number' ? item._bankIndex : 0;
+    const url = buildChallengeUrl('repeat', idx);
+    trackEvent('challenge_share', { quiz_id: 'repeat', q_index: idx, channel: 'repeated_pyq_copy' });
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedChallengeKey(qKey);
+      setTimeout(() => setCopiedChallengeKey(null), 2000);
+    } catch {
+      // Ignore clipboard restriction
+    }
+  };
 
   const displayedRepeated = useMemo(
     () => filteredRepeatedQuestions.slice(0, visibleCount),
@@ -798,6 +828,35 @@ export default function PyqWeightageAnalyzerPanel({
                         <MathText text={solText} />
                       </div>
                     )}
+
+                    {/* Viral Challenge Friend Footer */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/70 text-[11px]">
+                      <span className="text-slate-400 font-semibold">
+                        दोस्त को यह {item.repeatCount}× Repeated PYQ चैलेंज भेजें:
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleChallengeFriend(item)}
+                          className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Swords className="w-3.5 h-3.5" />
+                          <span>Challenge Friend on WhatsApp</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyChallenge(item, qKey)}
+                          className="px-2.5 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          {copiedChallengeKey === qKey ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                          <span>{copiedChallengeKey === qKey ? 'Copied!' : 'Link'}</span>
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 );
               })}

@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
-import { X, Swords, CheckCircle2, XCircle, Share2, Play, ArrowRight, Globe } from 'lucide-react';
-import { buildChallengeUrl, resolveChallengePayload } from '../utils/challengeLinkHelper';
+import React, { useState, useEffect } from 'react';
+import { X, Swords, CheckCircle2, XCircle, Share2, Play, ArrowRight, Globe, Repeat } from 'lucide-react';
+import {
+  buildChallengeUrl,
+  resolveChallengePayload,
+  resolveChallengePayloadAsync,
+} from '../utils/challengeLinkHelper';
+import { MathText } from './QuestionContentRenderer';
 import { trackEvent } from '../utils/googleServices';
 
 export default function ChallengeQuestionModal({
@@ -8,20 +13,77 @@ export default function ChallengeQuestionModal({
   onClose,
   onStartMock,
   onOpenDailyQuiz,
+  onOpenRepeatedPyqs,
 }) {
   const [activeParam, setActiveParam] = useState(challengeParam);
+  const [resolved, setResolved] = useState(() => {
+    const sync = resolveChallengePayload(challengeParam);
+    return sync && !sync.isAsync ? sync : null;
+  });
+  const [loading, setLoading] = useState(() => {
+    const sync = resolveChallengePayload(challengeParam);
+    return Boolean(sync && sync.isAsync);
+  });
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [lang, setLang] = useState('hi');
 
-  const resolved = resolveChallengePayload(activeParam);
-  if (!resolved) return null;
+  useEffect(() => {
+    let alive = true;
+    const sync = resolveChallengePayload(activeParam);
+    if (!sync) {
+      setResolved(null);
+      setLoading(false);
+      return undefined;
+    }
+    if (!sync.isAsync) {
+      setResolved(sync);
+      setLoading(false);
+      return undefined;
+    }
+    setLoading(true);
+    resolveChallengePayloadAsync(activeParam)
+      .then((res) => {
+        if (alive) setResolved(res);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [activeParam]);
 
-  const { quiz, qIndex, question } = resolved;
-  const options = lang === 'hi' ? (question.options?.hi || question.options?.en || []) : (question.options?.en || question.options?.hi || []);
-  const qText = lang === 'hi' ? (question.question?.hi || question.question?.en) : (question.question?.en || question.question?.hi);
-  const solText = lang === 'hi' ? (question.solution?.hi || question.solution?.en) : (question.solution?.en || question.solution?.hi);
+  if (!loading && !resolved) return null;
+
+  if (loading || !resolved) {
+    return (
+      <div className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-[#090D1A] border border-amber-500/45 rounded-3xl p-6 text-center text-xs text-slate-300 font-bold">
+          Loading Official Challenge Question...
+        </div>
+      </div>
+    );
+  }
+
+  const { quiz, qIndex, question, isRepeatedPyq } = resolved;
+  const options =
+    lang === 'hi'
+      ? question.options?.hi || question.options?.en || []
+      : question.options?.en || question.options?.hi || [];
+  const qText =
+    lang === 'hi'
+      ? question.question?.hi || question.question?.en
+      : question.question?.en || question.question?.hi;
+  const solText =
+    lang === 'hi'
+      ? question.solution?.hi || question.solution?.en
+      : question.solution?.en || question.solution?.hi;
+  const correctIdx =
+    lang === 'hi' && typeof question.correctIndexHi === 'number'
+      ? question.correctIndexHi
+      : question.correctIndex;
   const isAnswered = selectedIdx !== null;
-  const isCorrect = selectedIdx === question.correctIndex;
+  const isCorrect = selectedIdx === correctIdx;
 
   const handlePick = (idx) => {
     if (isAnswered) return;
@@ -29,7 +91,7 @@ export default function ChallengeQuestionModal({
     trackEvent('challenge_answered', {
       quiz_id: quiz.id,
       q_index: qIndex,
-      is_correct: idx === question.correctIndex,
+      is_correct: idx === correctIdx,
     });
   };
 
@@ -44,7 +106,10 @@ export default function ChallengeQuestionModal({
   const handleShareWhatsApp = () => {
     const url = buildChallengeUrl(quiz.id, qIndex);
     trackEvent('challenge_share', { quiz_id: quiz.id, q_index: qIndex, channel: 'whatsapp_modal' });
-    const msg = `⚔️ *RailwayPrep MCQ Challenge!*\nक्या तुम इस Railway सवाल का सही जवाब दे सकते हो? 🚂\n\n"${String(qText).slice(0, 120)}..."\n\nयहाँ क्लिक करके अभी जवाब दो 👇\n${url}`;
+    const header = isRepeatedPyq
+      ? `🔁 *Railway Repeated PYQ Challenge (${question.repeatCount}× Shifts)!*`
+      : '⚔️ *RailwayPrep MCQ Challenge!*';
+    const msg = `${header}\nक्या तुम इस Railway सवाल का सही जवाब दे सकते हो? 🚂\n\n"${String(qText).slice(0, 120)}..."\n\nयहाँ क्लिक करके अभी जवाब दो 👇\n${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -60,10 +125,12 @@ export default function ChallengeQuestionModal({
           <X className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center justify-between pr-9">
+        <div className="flex flex-wrap items-center justify-between gap-2 pr-9">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-black uppercase">
-            <Swords className="w-3.5 h-3.5" />
-            <span>Friend Challenge • {quiz.subject}</span>
+            {isRepeatedPyq ? <Repeat className="w-3.5 h-3.5" /> : <Swords className="w-3.5 h-3.5" />}
+            <span>
+              {isRepeatedPyq ? `Repeated PYQ (${question.repeatCount}× Shifts)` : `Friend Challenge • ${quiz.subject}`}
+            </span>
           </div>
           <button
             type="button"
@@ -75,11 +142,26 @@ export default function ChallengeQuestionModal({
           </button>
         </div>
 
-        <h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">{qText}</h3>
+        {isRepeatedPyq && Array.isArray(question.examBadges) && question.examBadges.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {question.examBadges.map((ex) => (
+              <span
+                key={ex}
+                className="px-2 py-0.5 rounded-md bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[10px] font-bold"
+              >
+                {ex}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <h3 className="text-sm sm:text-base font-bold text-white leading-relaxed whitespace-pre-line">
+          <MathText text={qText} />
+        </h3>
 
         <div className="space-y-2 text-xs">
           {options.map((opt, idx) => {
-            const isOptCorrect = idx === question.correctIndex;
+            const isOptCorrect = idx === correctIdx;
             const isPicked = selectedIdx === idx;
             let cls = 'bg-slate-950 border-slate-800 text-slate-200 hover:border-teal-400';
             if (isAnswered) {
@@ -93,9 +175,9 @@ export default function ChallengeQuestionModal({
                 onClick={() => handlePick(idx)}
                 className={`w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-all ${cls}`}
               >
-                <span>
+                <span className="min-w-0">
                   <strong className="mr-2">{String.fromCharCode(65 + idx)}.</strong>
-                  {opt}
+                  <MathText text={opt} />
                 </span>
                 {isAnswered && isOptCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
                 {isAnswered && isPicked && !isOptCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
@@ -113,7 +195,11 @@ export default function ChallengeQuestionModal({
             <div className="font-black">
               {isCorrect ? '🎉 बिल्कुल सही जवाब! (+1.00)' : '❌ गलत जवाब! (-0.33 Negative)'}
             </div>
-            {solText && <div className="text-slate-200 leading-relaxed">{solText}</div>}
+            {solText && (
+              <div className="text-slate-200 leading-relaxed">
+                <MathText text={solText} />
+              </div>
+            )}
           </div>
         )}
 
@@ -140,11 +226,12 @@ export default function ChallengeQuestionModal({
             type="button"
             onClick={() => {
               onClose();
-              onOpenDailyQuiz?.();
+              if (isRepeatedPyq && onOpenRepeatedPyqs) onOpenRepeatedPyqs();
+              else onOpenDailyQuiz?.();
             }}
             className="py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 text-slate-200 font-bold text-xs cursor-pointer"
           >
-            More Daily Quizzes
+            {isRepeatedPyq ? 'All 120 Top Repeats' : 'More Daily Quizzes'}
           </button>
           <button
             type="button"
@@ -154,7 +241,7 @@ export default function ChallengeQuestionModal({
             }}
             className="py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
           >
-            <Play className="w-3.5 h-3.5 fill-slate-950" /> 1,075+ Free Mocks
+            <Play className="w-3.5 h-3.5 fill-slate-950" /> Free CBT Mocks
           </button>
         </div>
       </div>

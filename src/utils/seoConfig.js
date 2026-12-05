@@ -9,11 +9,11 @@ export const TOOL_SUBROUTES = [
     subTab: 'answer-key',
     routeKey: 'tools/rrb-answer-key-calculator',
     path: '/tools/rrb-answer-key-calculator',
-    title: 'RRB Answer Key Score & Response Sheet Calculator 2026 | RailwayPrep PRO',
+    title: 'RRB Answer Key Score, Shift Rank & Percentile Predictor 2026 | RailwayPrep PRO',
     description:
-      'Upload or paste your RRB ALP, NTPC, Group D or Technician Digialm Answer Key HTML to calculate exact right/wrong count, -1/3 negative marking raw score, accuracy & section breakdown.',
+      'Upload or paste your RRB ALP, NTPC, Group D or Technician Digialm Answer Key HTML to calculate exact score, live shift rank, percentile, normalized marks and zone cutoff.',
     keywords:
-      'RRB answer key score calculator, Railway response sheet marks checker, Digialm HTML parser RRB ALP NTPC Group D',
+      'RRB answer key score calculator, Railway shift rank predictor, NTPC percentile calculator, Digialm HTML parser RRB ALP NTPC Group D',
     changefreq: 'weekly',
     priority: '0.9',
     ogType: 'website',

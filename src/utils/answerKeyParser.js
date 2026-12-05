@@ -217,6 +217,11 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong) {
     examTitle = stripTags(titleMatch[1]).slice(0, 120);
   }
 
+  const dateMatch = rawHtml.match(/(?:Test|Exam)\s*Date\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+  const timeMatch = rawHtml.match(/(?:Test|Exam|Shift)\s*Time\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+  const shiftDate = dateMatch ? stripTags(dateMatch[1]).slice(0, 40) : '';
+  const shiftTime = timeMatch ? stripTags(timeMatch[1]).slice(0, 40) : '';
+
   let currentSection = 'General / Overall';
   const items = [];
 
@@ -289,12 +294,43 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong) {
     );
   }
 
+  const shiftKey = buildShiftKey(examTitle, shiftDate, shiftTime);
+  const examPreset = inferExamPreset(examTitle);
+
   return {
     format: 'digialm_html',
     examTitle,
+    shiftDate,
+    shiftTime,
+    shiftKey,
+    examPreset,
     ...summary,
     warnings,
   };
+}
+
+export function buildShiftKey(examTitle = '', shiftDate = '', shiftTime = '') {
+  const combined = [examTitle, shiftDate, shiftTime].filter(Boolean).join(' ').toLowerCase();
+  const slug = combined
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 96);
+  return slug || 'rrb_general_cbt_shift';
+}
+
+export function inferExamPreset(title = '') {
+  const t = String(title || '').toLowerCase();
+  if (t.includes('cbt-2') || t.includes('cbt 2') || t.includes('part a')) return 'cbt2';
+  if (t.includes('technician') || t.includes('tech')) return 'tech3-2024';
+  if (t.includes('group d') || t.includes('level-1') || t.includes('level 1')) return 'groupd-2025';
+  if (t.includes('ug') || t.includes('undergraduate') || t.includes('12th') || t.includes('06/2024')) {
+    return 'ntpc-ug-2025';
+  }
+  if (t.includes('ntpc') || t.includes('graduate') || t.includes('05/2024') || t.includes('06/2025')) {
+    return 'ntpc-grad-2025';
+  }
+  if (t.includes('alp')) return 'alp-cbt1';
+  return 'ntpc-grad-2025';
 }
 
 function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong) {
@@ -348,6 +384,10 @@ function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong) {
   return {
     format: 'text',
     examTitle: 'Pasted RRB Response Text',
+    shiftDate: '',
+    shiftTime: '',
+    shiftKey: 'rrb_pasted_response_shift',
+    examPreset: inferExamPreset(clean.slice(0, 400)),
     ...summary,
     warnings,
   };

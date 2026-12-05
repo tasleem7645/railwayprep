@@ -1573,6 +1573,7 @@ export default function App() {
               }
             }}
             onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
+            onOpenRepeatedPyqs={() => setActiveTab('tools/railway-pyq-weightage-repeated')}
             onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
           />
         )}
