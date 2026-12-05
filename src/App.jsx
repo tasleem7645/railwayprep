@@ -1334,6 +1334,7 @@ export default function App() {
               </div>
               <AspirantToolsHub
                 initialTool={extractToolSubTab(activeTab)}
+                initialRouteKey={activeTab}
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
                 onStartCustomQuiz={(customQuiz) => {

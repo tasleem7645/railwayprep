@@ -45,17 +45,40 @@ function unescapeHtmlBasic(s: string): string {
     .replace(/&gt;/g, '>');
 }
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-region',
+};
+
+const ANSWERKEY_ALLOWED_SUFFIXES = [
+  'digialm.com',
+  'tcsion.com',
+  'cbexams.com',
+  'sscexam.in',
+  'sscexam.org',
+];
+
+function isAllowlistedAnswerKeyHost(hostname = '') {
+  const host = String(hostname || '').toLowerCase().replace(/\.+$/, '');
+  return ANSWERKEY_ALLOWED_SUFFIXES.some((sfx) => host === sfx || host.endsWith(`.${sfx}`));
+}
+
 function jsonResp(payload: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      ...CORS_HEADERS,
     },
   });
 }
 
 Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: CORS_HEADERS });
+  }
   if (req.method !== 'GET') {
     return jsonResp({ ok: false, error: 'Method not allowed' }, 405);
   }
@@ -66,6 +89,65 @@ Deno.serve(async (req: Request) => {
 
   if (mode === 'health') {
     return jsonResp({ ok: true, service: 'supabase-rrb-proxy', region });
+  }
+
+  if (mode === 'answerkey') {
+    const rawTarget = (reqUrl.searchParams.get('url') || '').trim();
+    let parsedTarget: URL;
+    try {
+      parsedTarget = new URL(rawTarget);
+    } catch {
+      return jsonResp({ ok: false, kind: 'broken', error: 'Invalid Answer Key URL' }, 400);
+    }
+    if (parsedTarget.protocol !== 'https:' || !isAllowlistedAnswerKeyHost(parsedTarget.hostname)) {
+      return jsonResp(
+        { ok: false, kind: 'broken', error: 'Only official Digialm / TCS iON / CBExams HTTPS links are supported.' },
+        403
+      );
+    }
+
+    const candidateUrls = [
+      parsedTarget.hostname.toLowerCase() === 'rrb.digialm.com'
+        ? parsedTarget.toString().replace(/^(https:\/\/)rrb\.digialm\.com/i, '$1cdn.digialm.com')
+        : parsedTarget.toString(),
+    ];
+    if (candidateUrls[0] !== parsedTarget.toString()) {
+      candidateUrls.push(parsedTarget.toString());
+    }
+
+    let lastStatus = 502;
+    for (const target of candidateUrls) {
+      try {
+        const resp = await fetch(target, {
+          headers: {
+            'User-Agent': UA,
+            'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            'Accept-Language': 'en-IN,en;q=0.9,hi;q=0.8',
+          },
+          signal: AbortSignal.timeout(20000),
+        });
+        lastStatus = resp.status;
+        if (resp.status === 404 || resp.status === 410) {
+          return jsonResp({ ok: false, kind: 'broken', status: resp.status, region, error: 'Answer key link not found or expired' }, 404);
+        }
+        const html = await resp.text();
+        if (html.length > 10 * 1024 * 1024) {
+          return jsonResp({ ok: false, kind: 'broken', region, error: 'Response sheet exceeds 10MB cap' }, 413);
+        }
+        if (/server too busy|service unavailable|runtime error|server error in/i.test(html.slice(0, 4000))) {
+          continue;
+        }
+        if (resp.ok && /<(html|body|table|div)\b/i.test(html)) {
+          return jsonResp({ ok: true, status: resp.status, region, finalUrl: target, html });
+        }
+      } catch {
+        // Try next candidate URL
+      }
+    }
+    return jsonResp(
+      { ok: false, kind: 'busy', status: lastStatus, region, error: 'Upstream answer key server busy or timed out' },
+      502
+    );
   }
 
   if (mode === 'freejobalert') {

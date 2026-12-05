@@ -27,6 +27,7 @@ export default function AspirantToolsHub({
   onStartCustomQuiz = null,
   onOpenPassPro,
   initialTool = 'calculator',
+  initialRouteKey = 'tools',
   onSelectTool = null,
   onNavigateRoute = null,
 }) {
@@ -173,7 +174,12 @@ export default function AspirantToolsHub({
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {activeTool === 'answer-key' && (
-        <AnswerKeyCheckerPanel onStartMock={onStartMock} />
+        <AnswerKeyCheckerPanel
+          onStartMock={onStartMock}
+          onStartCustomQuiz={onStartCustomQuiz}
+          onNavigateRoute={onNavigateRoute}
+          initialRouteKey={initialRouteKey}
+        />
       )}
 
       {/* TOOL 0B: RRB PHOTO & SIGNATURE KB RESIZER */}

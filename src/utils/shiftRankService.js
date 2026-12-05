@@ -3,10 +3,19 @@ import {
   getCutoffBenchmark,
   estimateNormalizedScore,
   evaluateCutoffStatus,
+  RRB_ZONES,
 } from './cutoffCalculator';
 
 const DEVICE_HASH_KEY = 'railwayprep_ak_device_v1';
 const LOCAL_SHIFT_CACHE_KEY = 'railwayprep_ak_local_shifts_v1';
+
+export const HORIZONTAL_RESERVATIONS = [
+  { id: 'none', label: 'None (Standard)', offsetRatio: 0 },
+  { id: 'ex_sm', label: 'Ex-Servicemen (Ex-SM)', offsetRatio: -0.14 },
+  { id: 'oh', label: 'PwBD - OH (Orthopaedic)', offsetRatio: -0.10 },
+  { id: 'hh', label: 'PwBD - HH (Hearing)', offsetRatio: -0.15 },
+  { id: 'vh', label: 'PwBD - VH (Visual)', offsetRatio: -0.12 },
+];
 
 export const RANK_EXAM_PRESETS = [
   { id: 'ntpc-grad-2025', label: 'RRB NTPC Graduate CBT-1 (CEN 05/2024 & 06/2025)', examYear: 'ntpc-grad-2025', stage: 'CBT-1', exam: 'RRB NTPC Graduate', maxMarks: 100 },
@@ -142,6 +151,7 @@ export async function fetchShiftRankAndPrediction({
   examTitle,
   examPreset = 'ntpc-grad-2025',
   category = 'UR',
+  reservation = 'none',
   zoneCode = 'ALL',
   rawScore = 0,
   maxMarks = 100,
@@ -151,10 +161,28 @@ export async function fetchShiftRankAndPrediction({
 }) {
   const testDesc = getPresetMeta(examPreset, maxMarks);
   const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode);
-  const threshold = cutoffBenchmark.cutoffs[category] ?? cutoffBenchmark.cutoffs.UR;
+  const resMeta = HORIZONTAL_RESERVATIONS.find((r) => r.id === reservation) || HORIZONTAL_RESERVATIONS[0];
+  const baseThreshold = cutoffBenchmark.cutoffs[category] ?? cutoffBenchmark.cutoffs.UR;
+  const threshold = Number(Math.max(testDesc.maxMarks * 0.25, baseThreshold + testDesc.maxMarks * resMeta.offsetRatio).toFixed(2));
   const normEst = estimateNormalizedScore(rawScore, testDesc.maxMarks, difficultyId);
   const rawCutoffEval = evaluateCutoffStatus(rawScore, threshold, testDesc.maxMarks);
   const normCutoffEval = evaluateCutoffStatus(normEst.normalizedScore, threshold, testDesc.maxMarks);
+
+  // Compare Normalized Score across all 21 RRB Zones at once!
+  const allZoneBenchmarks = RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => {
+    const zb = getCutoffBenchmark(testDesc, z.code);
+    const zThreshBase = zb.cutoffs[category] ?? zb.cutoffs.UR;
+    const zThresh = Number(Math.max(testDesc.maxMarks * 0.25, zThreshBase + testDesc.maxMarks * resMeta.offsetRatio).toFixed(2));
+    const ev = evaluateCutoffStatus(normEst.normalizedScore, zThresh, testDesc.maxMarks);
+    return {
+      code: z.code,
+      name: z.name,
+      competition: z.competition,
+      cutoff: zThresh,
+      delta: ev.delta,
+      status: ev.status,
+    };
+  });
 
   const deviceHash = getOrCreateAnonDeviceHash();
   let shiftStats = null;
@@ -212,5 +240,6 @@ export async function fetchShiftRankAndPrediction({
     normCutoffEval,
     normEst,
     testDesc,
+    allZoneBenchmarks,
   };
 }

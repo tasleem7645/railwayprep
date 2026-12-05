@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   FileCheck2,
   Upload,
@@ -16,46 +16,148 @@ import {
   Check,
   Zap,
   ShieldCheck,
+  Link2,
+  ClipboardPaste,
+  Download,
+  ChevronDown,
+  ChevronUp,
+  History,
+  MapPin,
+  Search,
+  Lock,
+  Target,
 } from 'lucide-react';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
 import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../utils/cutoffCalculator';
 import {
   RANK_EXAM_PRESETS,
+  HORIZONTAL_RESERVATIONS,
   fetchShiftRankAndPrediction,
   buildRankCompareUrl,
   parseRankShareParams,
 } from '../utils/shiftRankService';
+import {
+  isLikelyAnswerKeyUrl,
+  normalizeAnswerKeyUrl,
+  fetchAnswerKeyHtmlFromUrl,
+  prefetchAnswerKeyHtml,
+  loadAnswerKeyHistory,
+  saveAnswerKeyHistoryEntry,
+} from '../utils/answerKeyUrlFetcher';
+import { generateScoreCardImage } from '../utils/scoreCardGenerator';
+import { buildCustomTopicQuiz } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
 
 const ZONES_LIST = RRB_ZONES;
 
-export default function AnswerKeyCheckerPanel({ onStartMock }) {
-  const [inputTab, setInputTab] = useState('html'); // 'html' | 'manual'
+const OPTION_LABELS = { 1: 'A / 1', 2: 'B / 2', 3: 'C / 3', 4: 'D / 4' };
+
+const ROUTE_TO_PRESET = {
+  'tools/rrb-ntpc-answer-key-calculator': 'ntpc-grad-2025',
+  'tools/rrb-alp-answer-key-calculator': 'alp-cbt1',
+  'tools/rrb-group-d-answer-key-calculator': 'groupd-2025',
+  'tools/rrb-technician-je-answer-key-calculator': 'tech3-2024',
+};
+
+const QUICK_EXAM_SWITCHER = [
+  { route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC Grad / UG', preset: 'ntpc-grad-2025' },
+  { route: 'tools/rrb-alp-answer-key-calculator', label: 'ALP CBT-1 / 2', preset: 'alp-cbt1' },
+  { route: 'tools/rrb-group-d-answer-key-calculator', label: 'Group D L-1', preset: 'groupd-2025' },
+  { route: 'tools/rrb-technician-je-answer-key-calculator', label: 'Tech Gr-III / JE', preset: 'tech3-2024' },
+];
+
+const CHECKER_FAQS = [
+  {
+    q: 'How to check RRB Answer Key directly via Digialm URL without downloading HTML?',
+    a: 'Open your official RRB regional response sheet in Chrome/mobile browser, copy the full address-bar URL (https://rrb.digialm.com/... or cdn.digialm.com/...), tap "Paste URL" above, select Category & Zone, and press Calculate. Our Mumbai Edge Proxy auto-rewrites rrb.digialm.com to fast cdn.digialm.com and computes everything in seconds.',
+  },
+  {
+    q: 'What is the official Railway negative marking & bonus question formula?',
+    a: 'All major RRB CBT stages (ALP CBT-1/CBT-2 Part A, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per right answer and deduct -1/3 (-0.333) mark per incorrect answer. Official dropped/bonus questions automatically credit full marks (+1).',
+  },
+  {
+    q: 'How does RailwayPrep PRO calculate Normalized Score & Live Shift Rank?',
+    a: 'Your score is calibrated anonymously against real candidates in your exact Shift Key in our live database (overall rank, category rank, percentile, shift mean) plus a difficulty-adjusted normalization estimate across all 21 RRB zones.',
+  },
+  {
+    q: 'Is my Roll Number or personal details stored or leaked anywhere?',
+    a: 'No! Candidate Name, Roll Number, and Exam Centre stay 100% private inside your own browser memory/localStorage and are NEVER uploaded to our servers. Only your anonymous shift score statistics are used for Live Shift Rank.',
+  },
+  {
+    q: 'What if official RRB Digialm link already expired after 7 days?',
+    a: 'If you saved your response sheet page (.html) before the window closed, switch to "Upload .HTML / Paste" above or restore from your "Recent Saved Checks" history, or use "Manual Score Rank Check" anytime.',
+  },
+  {
+    q: 'How do I challenge wrong official questions (Objection Tracker)?',
+    a: 'Scroll to the "Question Audit & Objection Tracker" panel inside your result report, filter by "Wrong Only", copy the exact 6–11 digit Digialm Question ID with one click, and attach it with our verified PYQ solution on your RRB portal.',
+  },
+];
+
+export default function AnswerKeyCheckerPanel({
+  onStartMock,
+  onStartCustomQuiz = null,
+  onNavigateRoute = null,
+  initialRouteKey = 'tools/rrb-answer-key-calculator',
+}) {
+  const [inputTab, setInputTab] = useState('url'); // 'url' | 'html' | 'manual'
+  const [answerKeyUrl, setAnswerKeyUrl] = useState('');
+  const [urlStatusMsg, setUrlStatusMsg] = useState('');
+  const [fetchingUrl, setFetchingUrl] = useState(false);
+
   const [rawInput, setRawInput] = useState('');
   const [fileName, setFileName] = useState('');
   const [markingMode, setMarkingMode] = useState('rrb_standard'); // 'rrb_standard' | 'no_negative'
+  const [countMarkedReview, setCountMarkedReview] = useState(true);
+  const [countBonus, setCountBonus] = useState(true);
+
   const [result, setResult] = useState(null);
   const [parseError, setParseError] = useState('');
   const [isSampleDemo, setIsSampleDemo] = useState(false);
 
   // Rank & Normalization Profile Controls
-  const [examPreset, setExamPreset] = useState('ntpc-grad-2025');
+  const [examPreset, setExamPreset] = useState(
+    () => ROUTE_TO_PRESET[initialRouteKey] || 'ntpc-grad-2025'
+  );
   const [manualShiftLabel, setManualShiftLabel] = useState('16 Mar 2026 Shift 1');
   const [manualScoreInput, setManualScoreInput] = useState('68.67');
   const [category, setCategory] = useState('UR');
+  const [reservation, setReservation] = useState('none');
   const [zoneCode, setZoneCode] = useState('ALL');
   const [difficultyId, setDifficultyId] = useState('moderate');
 
-  // Crowdsourced Shift Telemetry + Zone Cutoff Prediction State
+  // Telemetry + Addon Panels
   const [rankReport, setRankReport] = useState(null);
   const [rankLoading, setRankLoading] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedQid, setCopiedQid] = useState(null);
+  const [downloadingPng, setDownloadingPng] = useState(false);
+  const [launchingDrill, setLaunchingDrill] = useState(false);
+  const [showAllZones, setShowAllZones] = useState(false);
+  const [qFilter, setQFilter] = useState('wrong'); // 'wrong' | 'bonus' | 'unattempted' | 'all'
+  const [qSearch, setQSearch] = useState('');
+  const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
 
   const fileRef = useRef(null);
 
-  // Hydrate shared friend rank comparison links (?exam=...&shift=...&label=...)
+  useEffect(() => {
+    if (ROUTE_TO_PRESET[initialRouteKey]) {
+      setExamPreset(ROUTE_TO_PRESET[initialRouteKey]);
+    }
+  }, [initialRouteKey]);
+
+  // Hydrate shared friend rank URLs OR ?url= Digialm links
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams(window.location.search || '');
+    const directKeyUrl = sp.get('url');
+    if (directKeyUrl && isLikelyAnswerKeyUrl(directKeyUrl)) {
+      const cdn = normalizeAnswerKeyUrl(directKeyUrl);
+      setAnswerKeyUrl(cdn);
+      setInputTab('url');
+      prefetchAnswerKeyHtml(cdn);
+      return;
+    }
     const shared = parseRankShareParams(window.location.search);
     if (!shared) return;
     if (shared.exam) setExamPreset(shared.exam);
@@ -63,13 +165,119 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
     setInputTab('manual');
   }, []);
 
-  const getMarkingValues = (mode) =>
-    mode === 'no_negative'
-      ? { positivePerCorrect: 1, negativePerWrong: 0 }
-      : { positivePerCorrect: 1, negativePerWrong: 1 / 3 };
+  const getParserOptions = (
+    mode = markingMode,
+    mr = countMarkedReview,
+    bonus = countBonus
+  ) => ({
+    positivePerCorrect: 1,
+    negativePerWrong: mode === 'no_negative' ? 0 : 1 / 3,
+    countMarkedReviewAsAttempted: mr,
+    countBonus: bonus,
+  });
 
   const activePresetObj =
     RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
+
+  const applyParsedResult = (parsed, sampleFlag = false, sourceKind = 'html') => {
+    setIsSampleDemo(sampleFlag);
+    if (parsed.examPreset) setExamPreset(parsed.examPreset);
+    setResult(parsed);
+    if (!sampleFlag && parsed.format === 'digialm_html') {
+      const updatedHist = saveAnswerKeyHistoryEntry(parsed);
+      setSavedHistory(updatedHist);
+    }
+    trackEvent('answer_key_parsed', {
+      source_kind: sourceKind,
+      format: parsed.format,
+      total_questions: parsed.totalQuestions,
+      raw_score: parsed.rawScore,
+      accuracy: parsed.accuracy,
+    });
+  };
+
+  const evaluateHtmlInput = (
+    text,
+    mode = markingMode,
+    sourceKind = 'manual',
+    mr = countMarkedReview,
+    bonus = countBonus
+  ) => {
+    setParseError('');
+    const trimmed = String(text || '').trim();
+    if (!trimmed) {
+      setResult(null);
+      setParseError('कृपया पहले RRB Answer Key की .html फ़ाइल अपलोड करें या टेक्स्ट पेस्ट करें।');
+      return;
+    }
+    const parsed = parseRrbAnswerKey(trimmed, getParserOptions(mode, mr, bonus));
+    if (!parsed || parsed.totalQuestions === 0) {
+      setResult(null);
+      setParseError(
+        'इस इनपुट में Digialm Answer Key पैटर्न (Question ID / Chosen Option / rightAns) नहीं मिला। कृपया डायरेक्ट URL पेस्ट करें, Chrome से सेव की गई .html फ़ाइल चुनें या "Try Sample Shift" आज़माएँ।'
+      );
+      return;
+    }
+    applyParsedResult(parsed, sourceKind === 'sample_demo', sourceKind);
+  };
+
+  const handleUrlChange = (val) => {
+    const rewritten = normalizeAnswerKeyUrl(val);
+    setAnswerKeyUrl(rewritten);
+    setParseError('');
+    if (isLikelyAnswerKeyUrl(rewritten)) {
+      prefetchAnswerKeyHtml(rewritten);
+    }
+  };
+
+  const handlePasteUrlFromClipboard = async () => {
+    setParseError('');
+    try {
+      const clip = (await navigator.clipboard.readText()).trim();
+      if (!clip) {
+        setParseError('क्लिपबोर्ड खाली है। कृपया पहले अपने ब्राउज़र से Digialm Answer Key URL कॉपी करें।');
+        return;
+      }
+      const rewritten = normalizeAnswerKeyUrl(clip);
+      setAnswerKeyUrl(rewritten);
+      if (isLikelyAnswerKeyUrl(rewritten)) {
+        prefetchAnswerKeyHtml(rewritten);
+        setUrlStatusMsg('URL pasted & prefetched! Click Calculate.');
+      }
+    } catch {
+      setParseError('ब्राउज़र ने क्लिपबोर्ड अनुमति नहीं दी — कृपया URL बॉक्स में सीधे पेस्ट (Ctrl+V / Long-Press Paste) करें।');
+    }
+  };
+
+  const handleFetchAndCalculateUrl = async () => {
+    setParseError('');
+    const norm = normalizeAnswerKeyUrl(answerKeyUrl);
+    setAnswerKeyUrl(norm);
+    if (!isLikelyAnswerKeyUrl(norm)) {
+      setParseError(
+        'कृपया आधिकारिक https://cdn.digialm.com/... या https://rrb.digialm.com/... Answer Key URL पेस्ट करें (या .HTML फ़ाइल अपलोड करें)।'
+      );
+      return;
+    }
+    setFetchingUrl(true);
+    setUrlStatusMsg('Connecting to cdn.digialm.com via Mumbai Proxy...');
+    try {
+      const { html } = await fetchAnswerKeyHtmlFromUrl(norm, (msg) => setUrlStatusMsg(msg));
+      setRawInput(html);
+      setFileName('Fetched via Official URL');
+      setUrlStatusMsg('Fetched & parsed successfully!');
+      evaluateHtmlInput(html, markingMode, 'url_proxy_fetch');
+    } catch (err) {
+      setUrlStatusMsg('');
+      const msg =
+        err?.kind === 'broken'
+          ? 'यह Answer Key लिंक या तो अमान्य है या आधिकारिक विंडो बंद हो चुकी है। यदि आपने पेज सेव किया था तो "Upload .HTML" का उपयोग करें, अन्यथा "Manual Score Rank" से तुरंत रैंक देखें।'
+          : 'आधिकारिक Answer Key सर्वर अभी व्यस्त है। कृपया 10 सेकंड बाद पुनः प्रयास करें या "Upload .HTML" से चेक करें।';
+      setParseError(msg);
+    } finally {
+      setFetchingUrl(false);
+    }
+  };
 
   const computeManualResult = () => {
     const maxMarks = activePresetObj.maxMarks || 100;
@@ -84,6 +292,9 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
     const shiftKey = buildShiftKey(`${activePresetObj.exam} ${label}`);
     setResult({
       format: 'manual_score',
+      rollNumber: '',
+      candidateName: '',
+      venue: '',
       examTitle: `${activePresetObj.exam} • ${label}`,
       shiftDate: '',
       shiftTime: label,
@@ -94,11 +305,14 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
       unattempted: null,
       correct: null,
       wrong: null,
+      bonus: 0,
       positiveMarks: Number(parsedNum.toFixed(2)),
       negativePenalty: 0,
       rawScore: Number(parsedNum.toFixed(2)),
       accuracy: Number(((parsedNum / maxMarks) * 100).toFixed(1)),
+      weakestSection: 'General Awareness',
       sections: [],
+      questions: [],
       warnings: [],
     });
     trackEvent('answer_key_manual_rank', {
@@ -107,36 +321,7 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
     });
   };
 
-  const evaluateInput = (text, mode = markingMode, sourceKind = 'manual') => {
-    setParseError('');
-    const trimmed = String(text || '').trim();
-    if (!trimmed) {
-      setResult(null);
-      setParseError('कृपया पहले RRB Answer Key की .html फ़ाइल अपलोड करें या टेक्स्ट पेस्ट करें।');
-      return;
-    }
-    const parsed = parseRrbAnswerKey(trimmed, getMarkingValues(mode));
-    if (!parsed || parsed.totalQuestions === 0) {
-      setResult(null);
-      setParseError(
-        'इस इनपुट में Digialm Answer Key पैटर्न (Question ID / Chosen Option / rightAns) नहीं मिला। कृपया Chrome से सेव की गई .html फ़ाइल चुनें या "Try Sample Shift" बटन आज़माएँ।'
-      );
-      return;
-    }
-    const sampleFlag = sourceKind === 'sample_demo';
-    setIsSampleDemo(sampleFlag);
-    if (parsed.examPreset) setExamPreset(parsed.examPreset);
-    setResult(parsed);
-    trackEvent('answer_key_parsed', {
-      source_kind: sourceKind,
-      format: parsed.format,
-      total_questions: parsed.totalQuestions,
-      raw_score: parsed.rawScore,
-      accuracy: parsed.accuracy,
-    });
-  };
-
-  // Refresh Rank & Zone Cutoff whenever result OR category/zone/difficulty updates
+  // Refresh Rank, Horizontal Cutoff & 21 RRB Benchmarks cleanly on parameter change
   useEffect(() => {
     if (!result) {
       setRankReport(null);
@@ -149,6 +334,7 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
       examTitle: result.examTitle,
       examPreset: result.examPreset || examPreset,
       category,
+      reservation,
       zoneCode,
       rawScore: result.rawScore,
       maxMarks: result.totalQuestions || activePresetObj.maxMarks,
@@ -165,7 +351,7 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
     return () => {
       alive = false;
     };
-  }, [result, examPreset, category, zoneCode, difficultyId, isSampleDemo, activePresetObj.maxMarks]);
+  }, [result, examPreset, category, reservation, zoneCode, difficultyId, isSampleDemo, activePresetObj.maxMarks]);
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
@@ -179,15 +365,17 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
     reader.onload = () => {
       const content = String(reader.result || '');
       setRawInput(content);
-      evaluateInput(content, markingMode, 'file_upload');
+      evaluateHtmlInput(content, markingMode, 'file_upload');
     };
     reader.readAsText(file);
   };
 
-  const handleModeChange = (nextMode) => {
+  const handleRuleChange = (nextMode, nextMr, nextBonus) => {
     setMarkingMode(nextMode);
-    if (inputTab === 'html' && rawInput.trim()) {
-      evaluateInput(rawInput, nextMode, isSampleDemo ? 'sample_demo' : 'marking_toggle');
+    setCountMarkedReview(nextMr);
+    setCountBonus(nextBonus);
+    if (rawInput.trim() && result?.format !== 'manual_score') {
+      evaluateHtmlInput(rawInput, nextMode, isSampleDemo ? 'sample_demo' : 'rule_toggle', nextMr, nextBonus);
     }
   };
 
@@ -195,11 +383,20 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
     setInputTab('html');
     setFileName('RRB_ALP_Sample_Response_Sheet.html');
     setRawInput(SAMPLE_RRB_RESPONSE_HTML);
-    evaluateInput(SAMPLE_RRB_RESPONSE_HTML, markingMode, 'sample_demo');
+    evaluateHtmlInput(SAMPLE_RRB_RESPONSE_HTML, markingMode, 'sample_demo');
+  };
+
+  const handleRestoreHistory = (histItem) => {
+    setParseError('');
+    setIsSampleDemo(false);
+    if (histItem.examPreset) setExamPreset(histItem.examPreset);
+    setResult(histItem);
   };
 
   const handleReset = () => {
     setRawInput('');
+    setAnswerKeyUrl('');
+    setUrlStatusMsg('');
     setFileName('');
     setResult(null);
     setRankReport(null);
@@ -219,7 +416,7 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
   const handleShareWhatsApp = () => {
     if (!result) return;
     trackEvent('tool_whatsapp_share', {
-      tool_name: 'answer-key-rank',
+      tool_name: 'answer-key-rank-pro',
       raw_score: result.rawScore,
     });
     const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
@@ -234,7 +431,7 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
         ? `⚡ Borderline (${category} Target Zone)`
         : `📊 Target Benchmark Check`;
 
-    const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\n👇 इसी Shift पर अपनी रैंक व पर्सेंटाइल चेक करो (URL या Score डालकर):\n${shareUrl}`;
+    const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\n👇 इसी Shift पर अपनी रैंक व पर्सेंटाइल चेक करो (Direct Answer Key URL या Score डालकर):\n${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -244,102 +441,273 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2200);
     } catch {
-      // Ignore clipboard failures in restricted webviews
+      // Ignore clipboard failures
     }
   };
 
+  const handleDownloadScorecardPng = async () => {
+    if (!result || downloadingPng) return;
+    setDownloadingPng(true);
+    try {
+      const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
+      const pct = rankReport?.shiftStats?.percentile;
+      const rankLbl =
+        rankReport?.shiftStats?.overall_rank && rankReport?.shiftStats?.total_in_shift > 0
+          ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
+          : 'Fresh Shift';
+      const cStatus = rankReport?.normCutoffEval?.status || 'borderline';
+      const cText =
+        cStatus === 'safe'
+          ? `Norm ${normScore} (${rankReport?.cutoffBenchmark?.zone?.name || 'Zone'} Safe +${rankReport?.normCutoffEval?.delta})`
+          : `Norm ${normScore} vs ${category} Cutoff ${rankReport?.threshold ?? '-'}`;
+
+      const { dataUrl, fileName: pngName } = await generateScoreCardImage({
+        testTitle: result.examTitle,
+        score: result.rawScore,
+        maxMarks: result.totalQuestions,
+        accuracy: result.accuracy,
+        correctCount: result.correct ?? '—',
+        wrongCount: result.wrong ?? '—',
+        timeTakenText: result.shiftTime || result.shiftDate || 'Official Key',
+        percentile: pct,
+        rankLabel: rankLbl,
+        cutoffBadge: `${category} • ${rankReport?.cutoffBenchmark?.zone?.code || 'ALL'}`,
+        cutoffText: cText,
+        cutoffStatus: cStatus,
+        studentName: result.candidateName || 'Railway Aspirant',
+        inviteUrl: shareUrl,
+      });
+
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `RailwayPrep_${(result.shiftKey || 'ScoreCard').slice(0, 32)}_${pngName}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      trackEvent('answer_key_scorecard_png', { exam_preset: result.examPreset || examPreset });
+    } catch {
+      // Ignore canvas blob failure silently
+    } finally {
+      setDownloadingPng(false);
+    }
+  };
+
+  const handleLaunchWeakDrill = async () => {
+    if (!result || launchingDrill) return;
+    setLaunchingDrill(true);
+    try {
+      const mod = await import('../data/repeatedPyqsBankData.js');
+      const bank = mod.REPEATED_PYQS_BANK || [];
+      const weakName = String(result.weakestSection || '').toLowerCase();
+      let matched = bank.filter((q) => {
+        const hay = `${q.subject || ''} ${q.chapter || ''}`.toLowerCase();
+        if (weakName.includes('math') || weakName.includes('quant')) return hay.includes('math');
+        if (weakName.includes('reason') || weakName.includes('intell')) return hay.includes('reason');
+        if (weakName.includes('scien')) return hay.includes('scien');
+        if (weakName.includes('aware') || weakName.includes('gk')) return hay.includes('aware');
+        return true;
+      });
+      if (matched.length < 10) matched = bank;
+      const customQuiz = buildCustomTopicQuiz({
+        examLabel: 'Weak Section Booster Drill',
+        subjectLabel: result.weakestSection || 'Mixed High-Yield',
+        chapterLabel: 'Verified Top Repeated PYQs',
+        topicLabel: '15-Q Recovery CBT',
+        questions: matched,
+        maxQuestions: 15,
+      });
+      if (customQuiz && onStartCustomQuiz) {
+        trackEvent('answer_key_weak_drill_launch', { weak_section: result.weakestSection });
+        onStartCustomQuiz(customQuiz);
+      } else {
+        onStartMock?.();
+      }
+    } finally {
+      setLaunchingDrill(false);
+    }
+  };
+
+  const filteredQuestionsAudit = useMemo(() => {
+    const qs = result?.questions || [];
+    if (!qs.length) return [];
+    const searchLow = qSearch.trim().toLowerCase();
+    return qs.filter((q) => {
+      if (qFilter === 'wrong' && q.status !== 'wrong') return false;
+      if (qFilter === 'bonus' && q.status !== 'bonus') return false;
+      if (qFilter === 'unattempted' && q.status !== 'unattempted') return false;
+      if (searchLow) {
+        const hay = `${q.id} ${q.section} ${q.snippet}`.toLowerCase();
+        if (!hay.includes(searchLow)) return false;
+      }
+      return true;
+    });
+  }, [result, qFilter, qSearch]);
+
+  const safeZonesCount = useMemo(() => {
+    return (rankReport?.allZoneBenchmarks || []).filter((z) => z.status === 'safe').length;
+  }, [rankReport]);
+
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      {/* Left: Input & Rank Profile Settings */}
-      <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="space-y-8">
+      {/* TOP EXAM TRACK SWITCHER + SAVED HISTORY BAR */}
+      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0C1324] to-teal-950/35 border border-slate-800 p-5 sm:p-6 shadow-xl space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-teal-400" />
-              <span>RRB Answer Key Score &amp; Live Shift Rank Checker</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 text-[11px] font-black uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>TCS Digialm CDN URL • HTML Parser • Live Rank Engine</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+              <FileCheck2 className="w-6 h-6 text-teal-400 shrink-0" />
+              <span>RRB Answer Key URL, Shift Rank &amp; Cutoff Analyzer</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              Digialm Answer Key से तुरंत स्कोर, शिफ्ट रैंक, परसेंटाइल, नॉर्मलाइज्ड मार्क्स और 21 RRB ज़ोन का संभावित कट-ऑफ चेक करें।
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              अपनी आधिकारिक Digialm Answer Key URL सीधे पेस्ट करें (या .HTML अपलोड करें) — तुरंत स्कोर, 21 RRB ज़ोन कट-ऑफ, नॉर्मलाइज्ड मार्क्स, HD स्कोरकार्ड व Objection Question ID पाएं।
             </p>
           </div>
+
           <button
             type="button"
             onClick={handleLoadSample}
-            className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shrink-0"
+            className="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-black flex items-center gap-1.5 cursor-pointer self-start shrink-0"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Try Sample Shift</span>
+            <Sparkles className="w-4 h-4" />
+            <span>Try Sample Shift Demo</span>
           </button>
         </div>
 
-        {/* Mode Switcher: Digialm .HTML Upload vs Quick Manual Score Rank */}
-        <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-950 border border-slate-800">
-          <button
-            type="button"
-            onClick={() => {
-              setInputTab('html');
-              setParseError('');
-            }}
-            className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-              inputTab === 'html'
-                ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-950/50'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Upload className="w-3.5 h-3.5" />
-            <span>Upload Digialm .HTML</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setInputTab('manual');
-              setParseError('');
-            }}
-            className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
-              inputTab === 'manual'
-                ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-950/50'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>Manual Score Rank Check</span>
-          </button>
+        {/* Dedicated Exam Calculator Quick Links */}
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
+          <span className="text-[10px] font-black uppercase text-slate-400 mr-1">Exam Shortcuts:</span>
+          {QUICK_EXAM_SWITCHER.map((item) => {
+            const isCurr = initialRouteKey === item.route || examPreset === item.preset;
+            return (
+              <button
+                key={item.route}
+                type="button"
+                onClick={() => {
+                  setExamPreset(item.preset);
+                  onNavigateRoute?.(item.route);
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+                  isCurr
+                    ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/60'
+                    : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
 
-        {inputTab === 'html' ? (
-          <>
-            <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 text-xs text-slate-300 space-y-1">
-              <div className="font-bold text-teal-300">📱 फोन से Answer Key कैसे चेक करें (100% प्राइवेट — बिना पासवर्ड/पर्सनल डेटा):</div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                1. Chrome में अपनी RRB Digialm Answer Key खोलें → ऊपर दाएँ <strong>⋮ → Download</strong> दबाकर <code>.html</code> फ़ाइल सेव करें।
-                <br />
-                2. नीचे <strong>Upload Answer Key .HTML</strong> दबाकर फ़ाइल चुनें (या HTML/टेक्स्ट पेस्ट करें)।
-              </p>
-            </div>
+        {/* Recent Saved Scorecards Strip */}
+        {savedHistory.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/70">
+            <span className="text-[11px] font-bold text-slate-400 inline-flex items-center gap-1">
+              <History className="w-3.5 h-3.5 text-teal-400" /> Saved Checks:
+            </span>
+            {savedHistory.map((h) => (
+              <button
+                key={h.shiftKey}
+                type="button"
+                onClick={() => handleRestoreHistory(h)}
+                className="px-2.5 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-teal-300 cursor-pointer truncate max-w-[230px]"
+              >
+                {h.examTitle.slice(0, 28)} ({h.rawScore}/{h.totalQuestions})
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
 
-            {/* Negative Marking Toggle + File Picker */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+      {/* MAIN TWO-COLUMN CHECKER + REPORT GRID */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        {/* LEFT COLUMN: INPUTS, MARKING RULES & PROFILE */}
+        <div className="lg:col-span-5 bg-slate-900/75 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+          {/* 3 Input Modes */}
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-950 border border-slate-800 text-[11px] font-black">
+            <button
+              type="button"
+              onClick={() => {
+                setInputTab('url');
+                setParseError('');
+              }}
+              className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                inputTab === 'url' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Link2 className="w-3.5 h-3.5 shrink-0" />
+              <span>Paste URL</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInputTab('html');
+                setParseError('');
+              }}
+              className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                inputTab === 'html' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Upload className="w-3.5 h-3.5 shrink-0" />
+              <span>Upload .HTML</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setInputTab('manual');
+                setParseError('');
+              }}
+              className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                inputTab === 'manual' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <span>Manual Rank</span>
+            </button>
+          </div>
+
+          {/* MODE 1: DIRECT ANSWER KEY URL */}
+          {inputTab === 'url' && (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <label className="text-xs font-extrabold text-slate-200">
+                  Official Digialm / TCS iON Answer Key URL
+                </label>
                 <button
                   type="button"
-                  onClick={() => handleModeChange('rrb_standard')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                    markingMode === 'rrb_standard' ? 'bg-teal-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
-                  }`}
+                  onClick={handlePasteUrlFromClipboard}
+                  className="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                 >
-                  RRB (+1 / -0.33)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleModeChange('no_negative')}
-                  className={`px-3 py-1.5 rounded-lg font-bold transition-all cursor-pointer ${
-                    markingMode === 'no_negative' ? 'bg-teal-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  No Negative
+                  <ClipboardPaste className="w-3.5 h-3.5" />
+                  <span>Paste URL</span>
                 </button>
               </div>
+              <input
+                type="url"
+                value={answerKeyUrl}
+                onChange={(e) => handleUrlChange(e.target.value)}
+                placeholder="https://cdn.digialm.com/... या https://rrb.digialm.com/..."
+                className="w-full rounded-2xl bg-slate-950 border border-slate-700 focus:border-teal-400 focus:outline-none px-3.5 py-3 text-xs font-mono text-white placeholder-slate-500"
+              />
+              {answerKeyUrl.includes('cdn.digialm.com') && (
+                <div className="text-[11px] text-teal-300 font-bold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Fast Digialm CDN auto-enabled &amp; background prefetch active.</span>
+                </div>
+              )}
+              {urlStatusMsg && (
+                <div className="text-[11px] text-cyan-300 font-bold bg-cyan-500/10 border border-cyan-500/30 rounded-xl px-3 py-2">
+                  {urlStatusMsg}
+                </div>
+              )}
+            </div>
+          )}
 
+          {/* MODE 2: OFFLINE HTML UPLOAD OR TEXT PASTE */}
+          {inputTab === 'html' && (
+            <div className="space-y-3">
               <input
                 ref={fileRef}
                 type="file"
@@ -350,102 +718,132 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center gap-2 cursor-pointer shadow-md shadow-teal-950/40"
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-teal-950/40"
               >
                 <Upload className="w-4 h-4" />
-                <span>{fileName ? 'Change .HTML File' : 'Upload Answer Key .HTML'}</span>
+                <span>{fileName ? `Loaded: ${fileName.slice(0, 28)} (Change)` : 'Upload Saved Digialm .HTML File'}</span>
               </button>
-            </div>
-
-            {fileName && (
-              <div className="text-[11px] text-emerald-400 font-semibold flex items-center justify-between bg-emerald-500/10 border border-emerald-500/25 px-3 py-2 rounded-xl">
-                <span className="truncate">Loaded: {fileName}</span>
-                <button type="button" onClick={handleReset} className="text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer ml-2 shrink-0">
-                  <RotateCcw className="w-3 h-3" /> Reset
-                </button>
-              </div>
-            )}
-
-            <div>
-              <label className="text-[11px] font-bold text-slate-400 block mb-1.5">
-                या अपनी Response Sheet का HTML / कॉपी किया टेक्स्ट यहाँ पेस्ट करें:
-              </label>
               <textarea
                 rows={4}
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
-                placeholder="Digialm Response Sheet HTML या कॉपी टेक्स्ट (Question ID / Chosen Option) यहाँ पेस्ट करें..."
+                placeholder="या Chrome से कॉपी किया Response Sheet HTML / टेक्स्ट यहाँ पेस्ट करें..."
                 className="w-full rounded-2xl bg-slate-950 border border-slate-800 focus:border-teal-500 focus:outline-none p-3 text-xs font-mono text-slate-200"
               />
             </div>
-          </>
-        ) : (
-          <div className="space-y-4 p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
-            <div>
-              <label className="text-[11px] font-bold text-slate-400 block mb-1.5">
-                Select Railway Exam Track
-              </label>
-              <select
-                value={examPreset}
-                onChange={(e) => setExamPreset(e.target.value)}
-                className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400"
-              >
-                {RANK_EXAM_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label} (Max {p.maxMarks})
-                  </option>
-                ))}
-              </select>
-            </div>
+          )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* MODE 3: QUICK MANUAL SCORE RANK CHECK */}
+          {inputTab === 'manual' && (
+            <div className="space-y-3 p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
               <div>
-                <label className="text-[11px] font-bold text-slate-400 block mb-1.5">
-                  Exam Date &amp; Shift
-                </label>
-                <input
-                  type="text"
-                  value={manualShiftLabel}
-                  onChange={(e) => setManualShiftLabel(e.target.value)}
-                  placeholder="e.g. 16 Mar 2026 Shift 1"
+                <label className="text-[11px] font-bold text-slate-400 block mb-1">Exam Track</label>
+                <select
+                  value={examPreset}
+                  onChange={(e) => setExamPreset(e.target.value)}
                   className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-teal-400"
-                />
+                >
+                  {RANK_EXAM_PRESETS.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label} (Max {p.maxMarks})
+                    </option>
+                  ))}
+                </select>
               </div>
-              <div>
-                <label className="text-[11px] font-bold text-slate-400 block mb-1.5">
-                  Your Raw Marks (out of {activePresetObj.maxMarks})
-                </label>
-                <input
-                  type="number"
-                  step="0.33"
-                  min="0"
-                  max={activePresetObj.maxMarks}
-                  value={manualScoreInput}
-                  onChange={(e) => setManualScoreInput(e.target.value)}
-                  className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-black text-teal-300 focus:outline-none focus:border-teal-400"
-                />
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="text-[11px] font-bold text-slate-400 block mb-1">Shift Date / Label</label>
+                  <input
+                    type="text"
+                    value={manualShiftLabel}
+                    onChange={(e) => setManualShiftLabel(e.target.value)}
+                    placeholder="16 Mar 2026 Shift 1"
+                    className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white"
+                  />
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold text-slate-400 block mb-1">
+                    Raw Score (0–{activePresetObj.maxMarks})
+                  </label>
+                  <input
+                    type="number"
+                    step="0.33"
+                    min="0"
+                    max={activePresetObj.maxMarks}
+                    value={manualScoreInput}
+                    onChange={(e) => setManualScoreInput(e.target.value)}
+                    className="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-black text-teal-300"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Rank & Zone Cutoff Profile Controls (Category + RRB Zone + Difficulty) */}
-        <div className="p-4 rounded-2xl bg-slate-950/85 border border-slate-800/90 space-y-3">
-          <div className="text-[11px] font-black uppercase text-cyan-300 tracking-wider flex items-center gap-1.5">
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Rank, Normalization &amp; Zone Cutoff Settings</span>
-          </div>
+          {/* MARKING RULES (Only for URL/HTML modes) */}
+          {inputTab !== 'manual' && (
+            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-slate-300">Marking Scheme:</span>
+                <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => handleRuleChange('rrb_standard', countMarkedReview, countBonus)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ${
+                      markingMode === 'rrb_standard' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    +1 / -0.33
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRuleChange('no_negative', countMarkedReview, countBonus)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ${
+                      markingMode === 'no_negative' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    +1 / 0
+                  </button>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 text-[11px] text-slate-300">
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={countMarkedReview}
+                    onChange={(e) => handleRuleChange(markingMode, e.target.checked, countBonus)}
+                    className="accent-teal-400 rounded"
+                  />
+                  <span>Count Marked-for-Review</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={countBonus}
+                    onChange={(e) => handleRuleChange(markingMode, countMarkedReview, e.target.checked)}
+                    className="accent-teal-400 rounded"
+                  />
+                  <span>Award Dropped Bonus</span>
+                </label>
+              </div>
+            </div>
+          )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {/* RANK & RESERVATION CONTROLS */}
+          <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
+            <div className="text-[11px] font-black uppercase text-cyan-300 tracking-wider flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5" />
+              <span>Category, Horizontal Reservation &amp; Zone</span>
+            </div>
+
             <div>
-              <label className="text-[10px] font-bold text-slate-400 block mb-1">Category</label>
-              <div className="flex flex-wrap gap-1">
+              <label className="text-[10px] font-bold text-slate-400 block mb-1">Category (Required for Rank)</label>
+              <div className="grid grid-cols-5 gap-1">
                 {CUTOFF_CATEGORIES.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setCategory(c)}
-                    className={`px-2 py-1 rounded-lg text-[11px] font-black border cursor-pointer ${
+                    className={`py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
                       category === c
                         ? 'bg-teal-500 text-slate-950 border-teal-400'
                         : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
@@ -457,27 +855,43 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
               </div>
             </div>
 
-            <div>
-              <label className="text-[10px] font-bold text-slate-400 block mb-1">Target RRB Zone</label>
-              <select
-                value={zoneCode}
-                onChange={(e) => setZoneCode(e.target.value)}
-                className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400"
-              >
-                {ZONES_LIST.map((z) => (
-                  <option key={z.code} value={z.code}>
-                    {z.code === 'ALL' ? 'All-India Avg' : `${z.name} (${z.competition})`}
-                  </option>
-                ))}
-              </select>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Horizontal Quota</label>
+                <select
+                  value={reservation}
+                  onChange={(e) => setReservation(e.target.value)}
+                  className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-2 text-xs font-bold text-white"
+                >
+                  {HORIZONTAL_RESERVATIONS.map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Target RRB Zone</label>
+                <select
+                  value={zoneCode}
+                  onChange={(e) => setZoneCode(e.target.value)}
+                  className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-2 text-xs font-bold text-white"
+                >
+                  {ZONES_LIST.map((z) => (
+                    <option key={z.code} value={z.code}>
+                      {z.code === 'ALL' ? 'All-India Average' : `${z.name} (${z.competition})`}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-400 block mb-1">Shift Hardness</label>
+              <label className="text-[10px] font-bold text-slate-400 block mb-1">Shift Difficulty Level</label>
               <select
                 value={difficultyId}
                 onChange={(e) => setDifficultyId(e.target.value)}
-                className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-1.5 text-xs font-bold text-white focus:outline-none focus:border-teal-400"
+                className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-2 text-xs font-bold text-white"
               >
                 {SHIFT_DIFFICULTY_LEVELS.map((lvl) => (
                   <option key={lvl.id} value={lvl.id}>
@@ -487,247 +901,539 @@ export default function AnswerKeyCheckerPanel({ onStartMock }) {
               </select>
             </div>
           </div>
-        </div>
 
-        {parseError && (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{parseError}</span>
-          </div>
-        )}
+          {parseError && (
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{parseError}</span>
+            </div>
+          )}
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() =>
-              inputTab === 'html'
-                ? evaluateInput(rawInput, markingMode, 'manual_calculate')
-                : computeManualResult()
-            }
-            className="px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg shadow-teal-950/40"
-          >
-            {inputTab === 'html' ? 'Calculate Score & Shift Rank →' : 'Check Live Shift Rank & Cutoff →'}
-          </button>
-          {inputTab === 'html' && rawInput && (
+          {/* SUBMIT & RESET */}
+          <div className="flex gap-2.5">
             <button
               type="button"
-              onClick={handleReset}
-              className="px-4 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold text-xs cursor-pointer"
+              disabled={fetchingUrl}
+              onClick={() => {
+                if (inputTab === 'url') handleFetchAndCalculateUrl();
+                else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
+                else computeManualResult();
+              }}
+              className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg shadow-teal-950/40"
             >
-              Clear
+              {fetchingUrl
+                ? 'Fetching Digialm Sheet...'
+                : inputTab === 'url'
+                ? 'Calculate Score & Shift Rank →'
+                : inputTab === 'html'
+                ? 'Parse HTML & Check Rank →'
+                : 'Check Live Shift Rank & Cutoff →'}
             </button>
+            {result && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="px-3.5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold text-xs cursor-pointer"
+                title="Reset"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span>Roll Number &amp; Candidate Name remain 100% private in your browser only.</span>
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN: COMPREHENSIVE SCORE, RANK, 21 RRB ZONES & QUESTION AUDIT */}
+        <div className="lg:col-span-7 space-y-5">
+          {result ? (
+            <>
+              {/* TOP SCORECARD CARD */}
+              <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/35 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+                {/* Private Candidate Metadata Banner */}
+                {(result.rollNumber || result.shiftDate || result.shiftTime || result.venue) && (
+                  <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                    {result.rollNumber && (
+                      <div>
+                        <span className="text-slate-500 block text-[10px]">Roll No (Private)</span>
+                        <strong className="text-white font-mono">{result.rollNumber}</strong>
+                      </div>
+                    )}
+                    {result.shiftDate && (
+                      <div>
+                        <span className="text-slate-500 block text-[10px]">Exam Date</span>
+                        <strong className="text-teal-300">{result.shiftDate}</strong>
+                      </div>
+                    )}
+                    {result.shiftTime && (
+                      <div>
+                        <span className="text-slate-500 block text-[10px]">Shift Time</span>
+                        <strong className="text-cyan-300">{result.shiftTime}</strong>
+                      </div>
+                    )}
+                    {result.venue && (
+                      <div className="truncate">
+                        <span className="text-slate-500 block text-[10px]">Test Centre</span>
+                        <strong className="text-slate-300 truncate block">{result.venue}</strong>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Score & Normalized Hero */}
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div className="text-[11px] font-black uppercase text-teal-300 tracking-wider">
+                      {result.examTitle}
+                    </div>
+                    <div className="text-4xl sm:text-5xl font-black text-white mt-1">
+                      {result.rawScore}{' '}
+                      <span className="text-lg text-slate-500 font-semibold">/ {result.totalQuestions}</span>
+                    </div>
+                    <div className="text-xs text-slate-400 mt-1">
+                      Accuracy: <strong className="text-amber-300">{result.accuracy}%</strong>
+                      {result.format !== 'manual_score' && (
+                        <>
+                          {' '}• Positive: <strong className="text-emerald-400">+{result.positiveMarks}</strong> • Negative:{' '}
+                          <strong className="text-rose-400">-{result.negativePenalty}</strong>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  {rankReport?.normEst && (
+                    <div className="px-4 py-3 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-right">
+                      <div className="text-[10px] font-black uppercase text-cyan-300">
+                        Normalized Estimate
+                      </div>
+                      <div className="text-2xl font-black text-white mt-0.5">
+                        {rankReport.normEst.normalizedScore}{' '}
+                        <span className="text-xs text-emerald-300">(+{rankReport.normEst.boost})</span>
+                      </div>
+                      <div className="text-[10px] text-slate-300">
+                        {rankReport.normEst.difficulty.label}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right / Wrong / Bonus / Skipped Grid */}
+                {result.format !== 'manual_score' && (
+                  <div className="grid grid-cols-4 gap-2 text-center">
+                    <div className="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25">
+                      <div className="text-[10px] text-slate-400">Right</div>
+                      <div className="text-lg font-black text-emerald-300">
+                        {result.correct}
+                        {result.bonus > 0 && (
+                          <span className="text-xs text-amber-300 ml-1">+{result.bonus}</span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-slate-950/90 border border-rose-500/25">
+                      <div className="text-[10px] text-slate-400">Wrong</div>
+                      <div className="text-lg font-black text-rose-300">{result.wrong}</div>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-slate-950/90 border border-amber-500/25">
+                      <div className="text-[10px] text-slate-400">Bonus</div>
+                      <div className="text-lg font-black text-amber-300">{result.bonus}</div>
+                    </div>
+                    <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
+                      <div className="text-[10px] text-slate-400">Skipped</div>
+                      <div className="text-lg font-black text-slate-200">{result.unattempted}</div>
+                    </div>
+                  </div>
+                )}
+
+                {/* LIVE CROWDSOURCED SHIFT RANK + ZONE CUTOFF VERDICT */}
+                {rankReport && (
+                  <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/35 space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-black uppercase text-teal-300 flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5" />
+                        <span>Live Crowdsourced Shift Rank &amp; Percentile</span>
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300">
+                        {rankLoading
+                          ? 'Syncing...'
+                          : rankReport.shiftStats?.total_in_shift > 0
+                          ? `${rankReport.shiftStats.total_in_shift} Checked in Shift`
+                          : 'Fresh Shift • Invite Shiftmates'}
+                      </span>
+                    </div>
+
+                    {rankReport.shiftStats?.total_in_shift > 0 ? (
+                      <>
+                        <div className="grid grid-cols-3 gap-2 text-center">
+                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div className="text-[10px] text-slate-400">Shift Rank</div>
+                            <div className="text-base font-black text-amber-300">
+                              #{rankReport.shiftStats.overall_rank}{' '}
+                              <span className="text-[10px] text-slate-500">/ {rankReport.shiftStats.total_in_shift}</span>
+                            </div>
+                          </div>
+                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div className="text-[10px] text-slate-400">{category} Rank</div>
+                            <div className="text-base font-black text-cyan-300">
+                              {rankReport.shiftStats.category_rank
+                                ? `#${rankReport.shiftStats.category_rank} / ${rankReport.shiftStats.category_total}`
+                                : '—'}
+                            </div>
+                          </div>
+                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div className="text-[10px] text-slate-400">Percentile</div>
+                            <div className="text-base font-black text-emerald-300">
+                              {rankReport.shiftStats.percentile}%
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] text-slate-400">
+                          <span>Shift Avg: <strong className="text-slate-200">{rankReport.shiftStats.shift_avg}</strong></span>
+                          <span>Topper Score: <strong className="text-amber-300">{rankReport.shiftStats.shift_topper}</strong></span>
+                        </div>
+                      </>
+                    ) : (
+                      <p className="text-[11px] text-slate-400 leading-relaxed">
+                        आप इस शिफ्ट में पहले रैंक चेकर हैं! नीचे दिए <strong>WhatsApp Share</strong> बटन से अपने शिफ्ट ग्रुप में लिंक भेजें ताकि रियल शिफ्ट एवरेज व परसेंटाइल तुरंत अपडेट हो।
+                      </p>
+                    )}
+
+                    {/* Target Zone Cutoff Verdict + Expand 21 Zones Toggle */}
+                    <div className="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[10px] text-slate-400">
+                          {rankReport.cutoffBenchmark.zone.name} ({category}{reservation !== 'none' ? ` + ${reservation.toUpperCase()}` : ''}) Safe Benchmark: <strong className="text-white">{rankReport.threshold}</strong>
+                        </div>
+                        <div className="text-xs font-black mt-0.5 flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                          {rankReport.normCutoffEval.status === 'safe' ? (
+                            <span className="text-emerald-300">
+                              Safe Zone (+{rankReport.normCutoffEval.delta} Above Cutoff After Norm.)
+                            </span>
+                          ) : rankReport.normCutoffEval.status === 'borderline' ? (
+                            <span className="text-amber-300">
+                              Borderline ({rankReport.normCutoffEval.delta} vs Cutoff — Target CBT-2 Boost)
+                            </span>
+                          ) : (
+                            <span className="text-rose-300">
+                              {Math.abs(rankReport.normCutoffEval.delta)} Marks Short ({rankReport.normEst.normalizedScore} Norm Est)
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowAllZones((v) => !v)}
+                        className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-black text-cyan-300 inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>Safe in {safeZonesCount}/21 RRBs</span>
+                        {showAllZones ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      </button>
+                    </div>
+
+                    {/* All 21 RRB Zones Matrix */}
+                    {showAllZones && (
+                      <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-60 overflow-y-auto pr-1 text-[11px]">
+                        {(rankReport.allZoneBenchmarks || []).map((z) => (
+                          <div
+                            key={z.code}
+                            className="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between gap-2"
+                          >
+                            <span className="font-bold text-slate-200 truncate">{z.name}</span>
+                            <span
+                              className={`font-black shrink-0 ${
+                                z.status === 'safe'
+                                  ? 'text-emerald-300'
+                                  : z.status === 'borderline'
+                                  ? 'text-amber-300'
+                                  : 'text-rose-400'
+                              }`}
+                            >
+                              {z.cutoff} ({z.delta >= 0 ? `+${z.delta}` : z.delta})
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {result.warnings?.length > 0 && (
+                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
+                    {result.warnings[0]}
+                  </div>
+                )}
+
+                {/* SECTION-WISE TABLE (RankGuruJi Clean Tabular Summary + Bonus) */}
+                {result.sections?.length > 0 && (
+                  <div className="overflow-x-auto rounded-2xl border border-slate-800">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-950 text-teal-300 font-black uppercase text-[10px]">
+                        <tr>
+                          <th className="px-3 py-2.5">Section</th>
+                          <th className="px-2 py-2.5 text-center">Total</th>
+                          <th className="px-2 py-2.5 text-center">Right</th>
+                          <th className="px-2 py-2.5 text-center">Wrong</th>
+                          <th className="px-2 py-2.5 text-center">NA</th>
+                          <th className="px-2 py-2.5 text-center">Acc%</th>
+                          <th className="px-3 py-2.5 text-right">Marks</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/80 bg-slate-950/60">
+                        {result.sections.map((sec) => (
+                          <tr key={sec.name} className="hover:bg-slate-800/30">
+                            <td className="px-3 py-2.5 font-bold text-white">{sec.name}</td>
+                            <td className="px-2 py-2.5 text-center text-slate-400">{sec.total}</td>
+                            <td className="px-2 py-2.5 text-center font-bold text-emerald-300">
+                              {sec.correct}
+                              {sec.bonus > 0 && <span className="text-amber-300">+{sec.bonus}</span>}
+                            </td>
+                            <td className="px-2 py-2.5 text-center font-bold text-rose-300">{sec.wrong}</td>
+                            <td className="px-2 py-2.5 text-center text-slate-400">{sec.unattempted}</td>
+                            <td className="px-2 py-2.5 text-center text-amber-300 font-bold">{sec.accuracy}%</td>
+                            <td className="px-3 py-2.5 text-right font-black text-teal-300">{sec.rawScore}</td>
+                          </tr>
+                        ))}
+                        <tr className="bg-amber-400/15 text-white font-black">
+                          <td className="px-3 py-2.5 text-amber-300">Total Overall</td>
+                          <td className="px-2 py-2.5 text-center">{result.totalQuestions}</td>
+                          <td className="px-2 py-2.5 text-center text-emerald-300">
+                            {result.correct}
+                            {result.bonus > 0 && <span className="text-amber-300">+{result.bonus}</span>}
+                          </td>
+                          <td className="px-2 py-2.5 text-center text-rose-300">{result.wrong}</td>
+                          <td className="px-2 py-2.5 text-center">{result.unattempted}</td>
+                          <td className="px-2 py-2.5 text-center text-amber-300">{result.accuracy}%</td>
+                          <td className="px-3 py-2.5 text-right text-amber-300">{result.rawScore}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {/* ACTION & VIRAL SHARE BUTTONS */}
+                <div className="space-y-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      disabled={downloadingPng}
+                      onClick={handleDownloadScorecardPng}
+                      className="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-amber-950/40"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>{downloadingPng ? 'Generating HD PNG...' : 'Download HD Scorecard PNG'}</span>
+                    </button>
+
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={handleShareWhatsApp}
+                        className="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Share2 className="w-4 h-4" />
+                        <span>Share Rank WhatsApp</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleCopyShareLink}
+                        className="px-3 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      >
+                        {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Weak-Section Practice Loop (Exclusive RailwayPrep Advantage) */}
+                  <button
+                    type="button"
+                    disabled={launchingDrill}
+                    onClick={handleLaunchWeakDrill}
+                    className="w-full py-3 px-4 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Target className="w-4 h-4 text-cyan-400" />
+                    <span>
+                      {launchingDrill
+                        ? 'Preparing Live 15-Q Recovery CBT...'
+                        : result.weakestSection
+                        ? `Boost Weakest Section (${result.weakestSection}): Launch 15-Q Official PYQ Mini CBT →`
+                        : 'Practice Top Repeated PYQs in Live TCS CBT →'}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              {/* QUESTION AUDIT & OBJECTION INSPECTOR (RANKGURUJI DOES NOT HAVE THIS!) */}
+              {result.questions?.length > 0 && (
+                <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                        <TrendingUp className="w-4 h-4 text-amber-400" />
+                        <span>Question Audit &amp; Objection ID Tracker</span>
+                      </h3>
+                      <p className="text-[11px] text-slate-400">
+                        गलत या Bonus प्रश्नों की Question ID एक क्लिक में कॉपी करें (RRB Objection Raise करने के लिए उपयोगी)।
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                      {[
+                        { id: 'wrong', label: `Wrong (${result.wrong})` },
+                        { id: 'bonus', label: `Bonus (${result.bonus})` },
+                        { id: 'unattempted', label: `Skipped (${result.unattempted})` },
+                        { id: 'all', label: `All (${result.totalQuestions})` },
+                      ].map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setQFilter(tab.id)}
+                          className={`px-2.5 py-1 rounded-lg border cursor-pointer ${
+                            qFilter === tab.id
+                              ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
+                              : 'bg-slate-950 text-slate-300 border-slate-800'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={qSearch}
+                      onChange={(e) => setQSearch(e.target.value)}
+                      placeholder="Filter by Question ID, Section or keyword..."
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500"
+                    />
+                  </div>
+
+                  <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                    {filteredQuestionsAudit.length === 0 ? (
+                      <div className="py-6 text-center text-xs text-slate-400">
+                        इस फ़िल्टर में कोई प्रश्न नहीं मिला।
+                      </div>
+                    ) : (
+                      filteredQuestionsAudit.slice(0, 60).map((q) => (
+                        <div
+                          key={`${q.qNo}-${q.id}`}
+                          className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                        >
+                          <div className="min-w-0 space-y-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-black text-slate-300">
+                                Q.{q.qNo}
+                              </span>
+                              <span className="text-[10px] font-bold text-teal-300">{q.section}</span>
+                              {q.status === 'wrong' && (
+                                <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-black">
+                                  Chosen {OPTION_LABELS[q.chosenOption] || q.chosenOption} → Right {OPTION_LABELS[q.correctOption] || q.correctOption}
+                                </span>
+                              )}
+                              {q.status === 'correct' && (
+                                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-black">
+                                  ✓ Correct ({OPTION_LABELS[q.chosenOption] || q.chosenOption})
+                                </span>
+                              )}
+                              {q.status === 'bonus' && (
+                                <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-black">
+                                  ★ Bonus / Dropped (+1)
+                                </span>
+                              )}
+                            </div>
+                            {q.snippet && (
+                              <div className="text-[11px] text-slate-300 truncate">{q.snippet}</div>
+                            )}
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(q.id);
+                                setCopiedQid(q.id);
+                                setTimeout(() => setCopiedQid(null), 1600);
+                              } catch {
+                                // Ignore
+                              }
+                            }}
+                            className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono font-bold text-cyan-300 inline-flex items-center gap-1 shrink-0 cursor-pointer self-start sm:self-center"
+                          >
+                            {copiedQid === q.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                            <span>ID: {q.id}</span>
+                          </button>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-8 sm:p-10 text-center space-y-4">
+              <FileCheck2 className="w-12 h-12 text-teal-400 mx-auto" />
+              <div className="text-base sm:text-lg font-black text-white">
+                Instant Digialm Scorecard, Live Rank &amp; 21-Zone Verdict Appears Here
+              </div>
+              <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
+                बाएँ बॉक्स में अपनी आधिकारिक <strong>Digialm URL</strong> पेस्ट करें, सेव की गई <strong>.HTML</strong> अपलोड करें, या तुरंत सैंपल देखने के लिए <strong>&ldquo;Try Sample Shift Demo&rdquo;</strong> दबाएँ।
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left text-xs">
+                <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
+                  <div className="font-black text-teal-300">1. Auto CDN Fetch</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">Rewrites <code>rrb.digialm.com</code> to fast CDN automatically.</div>
+                </div>
+                <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
+                  <div className="font-black text-amber-300">2. All 21 RRB Matrix</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">Checks safety across every RRB zone + PwBD/Ex-SM quota.</div>
+                </div>
+                <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
+                  <div className="font-black text-cyan-300">3. Objection Tracker</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">1-Click Copy Wrong &amp; Bonus Question IDs + HD PNG Card.</div>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>
 
-      {/* Right: Parsed Score, Live Shift Rank & Normalized Cutoff Report */}
-      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
-        {result ? (
-          <>
-            <div>
-              <div className="text-[11px] font-bold text-teal-300 uppercase tracking-wider truncate">
-                {result.examTitle}
-              </div>
-              <div className="flex items-baseline justify-between gap-2 mt-2">
-                <div className="text-4xl sm:text-5xl font-black text-white">
-                  {result.rawScore}{' '}
-                  <span className="text-lg text-slate-500 font-semibold">/ {result.totalQuestions}</span>
-                </div>
-                {rankReport?.normEst && (
-                  <div className="px-3 py-1.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-right">
-                    <div className="text-[10px] font-black uppercase text-cyan-300">Norm. Estimate</div>
-                    <div className="text-base font-black text-white">
-                      {rankReport.normEst.normalizedScore}{' '}
-                      <span className="text-[11px] text-emerald-300">(+{rankReport.normEst.boost})</span>
-                    </div>
+      {/* INTERACTIVE FAQ ACCORDION FOR HIGH USER DWELL TIME */}
+      <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-5 sm:p-7 space-y-4">
+        <h3 className="text-base sm:text-lg font-black text-white">
+          Frequently Asked Questions — RRB Answer Key &amp; Shift Rank Predictor
+        </h3>
+        <div className="space-y-2">
+          {CHECKER_FAQS.map((item, idx) => {
+            const isOpen = openFaqIdx === idx;
+            return (
+              <div key={item.q} className="rounded-2xl bg-slate-950/90 border border-slate-800 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
+                  className="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-extrabold text-white cursor-pointer"
+                >
+                  <span>{item.q}</span>
+                  {isOpen ? (
+                    <ChevronUp className="w-4 h-4 text-teal-400 shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+                  )}
+                </button>
+                {isOpen && (
+                  <div className="px-4 pb-4 text-xs text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+                    {item.a}
                   </div>
                 )}
               </div>
-
-              {result.format !== 'manual_score' ? (
-                <div className="text-xs text-slate-400 mt-1">
-                  Positive: <span className="text-emerald-400 font-bold">+{result.positiveMarks}</span> • Negative:{' '}
-                  <span className="text-rose-400 font-bold">-{result.negativePenalty}</span> • Accuracy:{' '}
-                  <span className="text-amber-300 font-bold">{result.accuracy}%</span>
-                </div>
-              ) : (
-                <div className="text-xs text-slate-400 mt-1">
-                  Percentage Score: <span className="text-amber-300 font-bold">{result.accuracy}%</span> • Category:{' '}
-                  <span className="text-teal-300 font-bold">{category}</span>
-                </div>
-              )}
-            </div>
-
-            {result.format !== 'manual_score' && (
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 mx-auto mb-1" />
-                  <div className="text-base font-black text-emerald-300">{result.correct}</div>
-                  <div className="text-[10px] text-slate-400">Right</div>
-                </div>
-                <div className="p-3 rounded-2xl bg-slate-950/90 border border-rose-500/25">
-                  <XCircle className="w-4 h-4 text-rose-400 mx-auto mb-1" />
-                  <div className="text-base font-black text-rose-300">{result.wrong}</div>
-                  <div className="text-[10px] text-slate-400">Wrong</div>
-                </div>
-                <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
-                  <div className="text-xs font-bold text-slate-400 mb-1">--</div>
-                  <div className="text-base font-black text-slate-200">{result.unattempted}</div>
-                  <div className="text-[10px] text-slate-400">Skipped</div>
-                </div>
-              </div>
-            )}
-
-            {/* Live Crowdsourced Shift Rank & Percentile Box */}
-            {rankReport && (
-              <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/35 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-black uppercase text-teal-300 flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5" />
-                    <span>Live Shift Rank &amp; Percentile</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300">
-                    {rankLoading
-                      ? 'Syncing...'
-                      : rankReport.shiftStats?.total_in_shift > 0
-                      ? `${rankReport.shiftStats.total_in_shift} Checked in Shift`
-                      : 'Fresh Shift • Invite Shiftmates'}
-                  </span>
-                </div>
-
-                {rankReport.shiftStats?.total_in_shift > 0 ? (
-                  <>
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <div className="text-[10px] text-slate-400">Shift Rank</div>
-                        <div className="text-sm font-black text-amber-300">
-                          #{rankReport.shiftStats.overall_rank}{' '}
-                          <span className="text-[10px] text-slate-500">/ {rankReport.shiftStats.total_in_shift}</span>
-                        </div>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <div className="text-[10px] text-slate-400">{category} Rank</div>
-                        <div className="text-sm font-black text-cyan-300">
-                          {rankReport.shiftStats.category_rank
-                            ? `#${rankReport.shiftStats.category_rank} / ${rankReport.shiftStats.category_total}`
-                            : '—'}
-                        </div>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                        <div className="text-[10px] text-slate-400">Percentile</div>
-                        <div className="text-sm font-black text-emerald-300">
-                          {rankReport.shiftStats.percentile}%
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Shift Avg: <strong className="text-slate-200">{rankReport.shiftStats.shift_avg}</strong></span>
-                      <span>Topper: <strong className="text-amber-300">{rankReport.shiftStats.shift_topper}</strong></span>
-                    </div>
-                  </>
-                ) : (
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
-                    आप इस शिफ्ट में रैंक चेक करने वाले पहले अभ्यर्थी हैं! नीचे दिए <strong>WhatsApp Share</strong> बटन से अपने शिफ्ट ग्रुप में लिंक भेजें ताकि रियल शिफ्ट एवरेज और परसेंटाइल तुरंत अपडेट हो।
-                  </p>
-                )}
-
-                {/* Zone & Category Qualification Verdict */}
-                <div className="pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-[10px] text-slate-400 truncate">
-                      {rankReport.cutoffBenchmark.zone.name} • {category} Safe Benchmark: <strong className="text-white">{rankReport.threshold}</strong>
-                    </div>
-                    <div className="text-xs font-black mt-0.5 flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                      {rankReport.normCutoffEval.status === 'safe' ? (
-                        <span className="text-emerald-300">
-                          Safe Zone (+{rankReport.normCutoffEval.delta} Above Cutoff After Norm.)
-                        </span>
-                      ) : rankReport.normCutoffEval.status === 'borderline' ? (
-                        <span className="text-amber-300">
-                          Borderline ({rankReport.normCutoffEval.delta} vs Cutoff — Boost Accuracy)
-                        </span>
-                      ) : (
-                        <span className="text-rose-300">
-                          {Math.abs(rankReport.normCutoffEval.delta)} Marks Behind ({rankReport.normEst.normalizedScore} Norm Est)
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <TrendingUp className="w-5 h-5 text-teal-400 shrink-0" />
-                </div>
-              </div>
-            )}
-
-            {result.warnings?.length > 0 && (
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
-                {result.warnings[0]}
-              </div>
-            )}
-
-            {/* Section Breakdown */}
-            {result.sections?.length > 0 && (
-              <div className="space-y-2">
-                <div className="text-xs font-extrabold text-slate-300 uppercase tracking-wider">Section Breakdown</div>
-                <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-                  {result.sections.map((sec) => (
-                    <div
-                      key={sec.name}
-                      className="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2 text-xs"
-                    >
-                      <div className="min-w-0">
-                        <div className="font-bold text-white truncate">{sec.name}</div>
-                        <div className="text-[11px] text-slate-400">
-                          {sec.correct}R / {sec.wrong}W / {sec.unattempted}S (of {sec.total})
-                        </div>
-                      </div>
-                      <div className="font-black text-teal-300 shrink-0">{sec.rawScore}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div className="flex flex-col gap-2.5 pt-1">
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={handleShareWhatsApp}
-                  className="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <Share2 className="w-4 h-4" />
-                  <span>Challenge Shiftmates on WhatsApp</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopyShareLink}
-                  className="px-3.5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shrink-0"
-                >
-                  {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-                  <span>{copiedLink ? 'Copied!' : 'Copy'}</span>
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onStartMock?.()}
-                className="w-full py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5" />
-                <span>Practice Weak Subjects in CBT Mock</span>
-              </button>
-            </div>
-          </>
-        ) : (
-          <div className="py-10 text-center space-y-3">
-            <FileCheck2 className="w-10 h-10 text-teal-400/70 mx-auto" />
-            <div className="text-sm font-black text-white">Your Rank, Score &amp; Cutoff Report Appears Here</div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              अपनी Digialm <code>.html</code> फ़ाइल अपलोड करें, या डेमो देखने के लिए <strong>&ldquo;Try Sample Shift&rdquo;</strong> दबाएँ, या बिना फाइल के तुरंत <strong>Manual Score Rank Check</strong> करें।
-            </p>
-          </div>
-        )}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

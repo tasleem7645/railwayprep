@@ -318,6 +318,76 @@ function buildStructuredData(route, meta, extra = {}) {
     }
   }
 
+  if (route.routeKey === 'tools' || isToolRoute(route.routeKey)) {
+    const subTab = extractToolSubTab(route.routeKey);
+    const cleanTitle = route.title.replace(' | RailwayPrep PRO', '');
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Aspirant Tools', item: `${SITE_ORIGIN}/tools` },
+        { '@type': 'ListItem', position: 3, name: cleanTitle, item: fullUrl },
+      ],
+    });
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: cleanTitle,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web, Android, iOS',
+      url: fullUrl,
+      description: route.description,
+      inLanguage: ['en', 'hi'],
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR',
+      },
+    });
+
+    if (subTab === 'answer-key') {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How to check RRB Answer Key marks directly via Digialm URL?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Copy your official response sheet link from Chrome (rrb.digialm.com or cdn.digialm.com), paste it into RailwayPrep PRO Answer Key Checker, select Category, Horizontal Quota & RRB Zone, and click Calculate to view instant raw score, live shift rank, percentile and 21-zone expected cutoff.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the negative marking rule for RRB NTPC, ALP, Technician & Group D?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Each correct answer awards +1.00 mark, 1/3rd (-0.333) mark is deducted for each wrong answer, unattempted questions carry 0 penalty, and official dropped/bonus questions credit +1 mark.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does RailwayPrep keep Roll Number and Candidate Name private?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Candidate Name, Roll Number, and Test Centre remain strictly inside your browser memory/localStorage and are never uploaded. Only anonymous aggregate shift scores are used for Live Shift Rank calculation.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can I also inspect wrong Question IDs to raise RRB Objections?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. After parsing your Answer Key, scroll to the Question Audit & Objection ID Tracker, filter by Wrong Only or Bonus, and copy exact Question IDs with one click.',
+            },
+          },
+        ],
+      });
+    }
+  }
+
   return schemas
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join('\n    ');
@@ -803,13 +873,28 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     if (subTab === 'answer-key') {
       specificHtml = `
         <section style="margin-top:20px;">
-          <h2>How to Calculate Your Exact RRB Score from Digialm Answer Key HTML</h2>
+          <h2>How to Check RRB Answer Key via Direct URL or Offline .HTML</h2>
           <ol>
-            <li>Open your official RRB ALP, NTPC, Group D, or Technician Answer Key link in Google Chrome.</li>
-            <li>Tap <strong>⋮ → Download (Save Page)</strong> on Android/Desktop to save the <code>.html</code> file locally.</li>
-            <li>Upload the saved <code>.html</code> response sheet (or paste copied text) directly inside the interactive checker above — everything runs 100% locally in your browser without uploading data anywhere.</li>
-            <li>Instantly view Right answers, Wrong answers, <code>-1/3 (-0.333)</code> negative penalty, accuracy percentage, and section-wise scores.</li>
+            <li>Open your official RRB NTPC, ALP, Group D, Technician or JE response sheet on Chrome / Mobile Browser.</li>
+            <li><strong>Option A (1-Click URL):</strong> Copy the address-bar URL (<code>https://rrb.digialm.com/...</code> or <code>cdn.digialm.com</code>) and click <strong>Paste URL</strong> inside our checker — <code>rrb.digialm.com</code> links are automatically upgraded to fast <code>cdn.digialm.com</code>.</li>
+            <li><strong>Option B (Saved .HTML):</strong> Save the page via Chrome <strong>⋮ → Download</strong> and upload it anytime — works even after official RRB links expire after 7 days.</li>
+            <li>View section-wise marks, dropped bonus questions, HD 1080×1350 Scorecard PNG download, live crowdsourced shift rank, 21 RRB cutoffs &amp; Question ID Objection Tracker.</li>
           </ol>
+          <h2 style="margin-top:22px;">All 21 RRB Zone Expected Safe Benchmarks &amp; Competition Tiers</h2>
+          ${renderHtmlTable(
+            ['Zone Code', 'RRB Region', 'Competition Tier', 'Historical Reference Cutoff'],
+            RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => [z.code, z.name, z.competition, `${z.expectedCutoff}+ Marks`])
+          )}
+          <h2 style="margin-top:22px;">Railway CBT Official Marking Rules</h2>
+          ${renderHtmlTable(
+            ['Exam Track', 'Total Questions / Duration', 'Marking &amp; Shortlist Formula'],
+            [
+              ['RRB NTPC Graduate &amp; UG CBT-1', '100 Qs • 90 Mins (GA 40, Maths 30, Reasoning 30)', '+1 Correct, -1/3 Wrong, Bonus +1 on Dropped Qs'],
+              ['RRB ALP CBT-1 / CBT-2 Pt-A', '75 Qs (60m) CBT-1 • 100 Qs (90m) Pt-A', '+1 Correct, -1/3 Wrong + 35% Trade Qualifying'],
+              ['RRB Group D Level-1 (CEN 09/2025)', '100 Qs • 90 Mins (Sci 25, Maths 25, Reas 30, GA 20)', '+1 Correct, -1/3 Wrong • PET 3x Shortlist'],
+              ['RRB Technician Grade-III &amp; JE', '100 Qs • 90 Mins (+1 / -0.333)', 'Zone + Category + PwBD/Ex-SM Merit Normalization'],
+            ]
+          )}
         </section>`;
     } else if (subTab === 'cheatsheets') {
       specificHtml = `

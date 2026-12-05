@@ -1,11 +1,18 @@
-// Client-side parser for RRB Digialm / TCS iON Answer Key Response Sheets (.html or pasted text)
+// Client-side parser for RRB Digialm / TCS iON & Eduquity Answer Key Response Sheets (.html, fetched HTML, or pasted text)
 
 export const SAMPLE_RRB_RESPONSE_HTML = `<!doctype html>
 <html>
 <body>
 <div class="grp-cntnr">
   <div class="main-info-pnl">
-    <table><tr><td>Test Name</td><td>RRB ALP CEN 01/2026 CBT-1 Sample Shift</td></tr></table>
+    <table>
+      <tr><td>Roll Number</td><td>144202609001842</td></tr>
+      <tr><td>Candidate Name</td><td>SAMPLE ASPIRANT</td></tr>
+      <tr><td>Test Center Name</td><td>TCS iON Digital Zone iDZ Patna</td></tr>
+      <tr><td>Test Date</td><td>16/03/2026</td></tr>
+      <tr><td>Test Time</td><td>9:00 AM - 10:30 AM</td></tr>
+      <tr><td>Test Name</td><td>RRB ALP CEN 01/2026 CBT-1 Sample Shift</td></tr>
+    </table>
   </div>
   <div class="section-cntnr">
     <div class="section-lbl"><span>Section : </span><span>Mathematics</span></div>
@@ -114,201 +121,6 @@ function extractOptionIndex(text = '') {
   return letterMap[tok] || null;
 }
 
-function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1 / 3) {
-  const sectionMap = new Map();
-  let totalQuestions = 0;
-  let attempted = 0;
-  let unattempted = 0;
-  let correct = 0;
-  let wrong = 0;
-  let unknownKeyCount = 0;
-
-  for (const item of items) {
-    const secName = item.section || 'Overall Section';
-    if (!sectionMap.has(secName)) {
-      sectionMap.set(secName, {
-        name: secName,
-        total: 0,
-        attempted: 0,
-        unattempted: 0,
-        correct: 0,
-        wrong: 0,
-        rawScore: 0,
-      });
-    }
-    const sec = sectionMap.get(secName);
-    totalQuestions += 1;
-    sec.total += 1;
-
-    const chosen = item.chosenOption;
-    const right = item.correctOption;
-
-    if (!chosen || chosen === '--') {
-      unattempted += 1;
-      sec.unattempted += 1;
-      continue;
-    }
-
-    attempted += 1;
-    sec.attempted += 1;
-
-    if (!right) {
-      unknownKeyCount += 1;
-      continue;
-    }
-
-    if (Number(chosen) === Number(right)) {
-      correct += 1;
-      sec.correct += 1;
-    } else {
-      wrong += 1;
-      sec.wrong += 1;
-    }
-  }
-
-  for (const sec of sectionMap.values()) {
-    sec.rawScore = Number(
-      Math.max(0, sec.correct * positivePerCorrect - sec.wrong * negativePerWrong).toFixed(2)
-    );
-  }
-
-  const positiveMarks = Number((correct * positivePerCorrect).toFixed(2));
-  const negativePenalty = Number((wrong * negativePerWrong).toFixed(2));
-  const rawScore = Number(Math.max(0, positiveMarks - negativePenalty).toFixed(2));
-  const evaluatedAttempted = correct + wrong;
-  const accuracy = evaluatedAttempted > 0 ? Number(((correct / evaluatedAttempted) * 100).toFixed(1)) : 0;
-
-  return {
-    totalQuestions,
-    attempted,
-    unattempted,
-    correct,
-    wrong,
-    unknownKeyCount,
-    positiveMarks,
-    negativePenalty,
-    rawScore,
-    accuracy,
-    sections: Array.from(sectionMap.values()),
-  };
-}
-
-function splitDigialmQuestionBlocks(html) {
-  const tokens = [];
-  const markerRe = /<div\b[^>]*class=["'][^"']*(section-lbl|question-pnl)[^"']*["'][^>]*>/gi;
-  let match;
-  while ((match = markerRe.exec(html)) !== null) {
-    tokens.push({
-      type: match[1].toLowerCase(),
-      index: match.index,
-    });
-  }
-  return tokens;
-}
-
-function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong) {
-  const tokens = splitDigialmQuestionBlocks(rawHtml);
-  if (!tokens.length) return null;
-
-  let examTitle = 'RRB CBT Response Sheet';
-  const titleMatch = rawHtml.match(/Test\s*Name\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i) ||
-    rawHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  if (titleMatch && stripTags(titleMatch[1])) {
-    examTitle = stripTags(titleMatch[1]).slice(0, 120);
-  }
-
-  const dateMatch = rawHtml.match(/(?:Test|Exam)\s*Date\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-  const timeMatch = rawHtml.match(/(?:Test|Exam|Shift)\s*Time\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-  const shiftDate = dateMatch ? stripTags(dateMatch[1]).slice(0, 40) : '';
-  const shiftTime = timeMatch ? stripTags(timeMatch[1]).slice(0, 40) : '';
-
-  let currentSection = 'General / Overall';
-  const items = [];
-
-  for (let i = 0; i < tokens.length; i++) {
-    const start = tokens[i].index;
-    const end = i + 1 < tokens.length ? tokens[i + 1].index : rawHtml.length;
-    const slice = rawHtml.slice(start, end);
-
-    if (tokens[i].type === 'section-lbl') {
-      const text = stripTags(slice).replace(/^section\s*:\s*/i, '').trim();
-      if (text) currentSection = text.slice(0, 80);
-      continue;
-    }
-
-    // Parse single question-pnl chunk
-    const qIdMatch = slice.match(/Question\s*ID\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-    const chosenMatch = slice.match(/Chosen\s*Option\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-    const statusMatch = slice.match(/Status\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-
-    let chosenOption = null;
-    if (chosenMatch) {
-      const cText = stripTags(chosenMatch[1]);
-      if (cText && cText !== '--' && cText !== '-') {
-        const numMatch = cText.match(/[1-4A-D]/i);
-        if (numMatch) {
-          const ch = numMatch[0].toUpperCase();
-          chosenOption = ch >= '1' && ch <= '4' ? Number(ch) : { A: 1, B: 2, C: 3, D: 4 }[ch];
-        }
-      }
-    }
-    const statusText = statusMatch ? stripTags(statusMatch[1]).toLowerCase() : '';
-    if (statusText.includes('not answered') || statusText.includes('not attempted')) {
-      chosenOption = null;
-    }
-
-    // Find correct option: td with class="rightAns" or img tick inside td
-    let correctOption = null;
-    const tdRe = /<td([^>]*)>([\s\S]*?)<\/td>/gi;
-    let tdMatch;
-    while ((tdMatch = tdRe.exec(slice)) !== null) {
-      const attrs = tdMatch[1] || '';
-      const inner = tdMatch[2] || '';
-      const isRightTd =
-        /class=["'][^"']*rightAns[^"']*["']/i.test(attrs) ||
-        /tick[^"']*\.(png|gif|svg)/i.test(inner);
-      if (isRightTd) {
-        const idx = extractOptionIndex(stripTags(inner));
-        if (idx) {
-          correctOption = idx;
-          break;
-        }
-      }
-    }
-
-    items.push({
-      id: qIdMatch ? stripTags(qIdMatch[1]) : String(items.length + 1),
-      section: currentSection,
-      chosenOption,
-      correctOption,
-    });
-  }
-
-  if (!items.length) return null;
-
-  const summary = buildSectionSummary(items, positivePerCorrect, negativePerWrong);
-  const warnings = [];
-  if (summary.unknownKeyCount > 0 && summary.correct === 0 && summary.wrong === 0) {
-    warnings.push(
-      'Attempted/Unattempted count detected, but right-answer tags (rightAns / tick icon) were missing in this HTML.'
-    );
-  }
-
-  const shiftKey = buildShiftKey(examTitle, shiftDate, shiftTime);
-  const examPreset = inferExamPreset(examTitle);
-
-  return {
-    format: 'digialm_html',
-    examTitle,
-    shiftDate,
-    shiftTime,
-    shiftKey,
-    examPreset,
-    ...summary,
-    warnings,
-  };
-}
-
 export function buildShiftKey(examTitle = '', shiftDate = '', shiftTime = '') {
   const combined = [examTitle, shiftDate, shiftTime].filter(Boolean).join(' ').toLowerCase();
   const slug = combined
@@ -333,29 +145,319 @@ export function inferExamPreset(title = '') {
   return 'ntpc-grad-2025';
 }
 
-function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong) {
+function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1 / 3, countBonus = true) {
+  const sectionMap = new Map();
+  let totalQuestions = 0;
+  let attempted = 0;
+  let unattempted = 0;
+  let correct = 0;
+  let wrong = 0;
+  let bonus = 0;
+  let unknownKeyCount = 0;
+  const detailedQuestions = [];
+
+  items.forEach((item, idx) => {
+    const secName = item.section || 'Overall Section';
+    if (!sectionMap.has(secName)) {
+      sectionMap.set(secName, {
+        name: secName,
+        total: 0,
+        attempted: 0,
+        unattempted: 0,
+        correct: 0,
+        wrong: 0,
+        bonus: 0,
+        accuracy: 0,
+        rawScore: 0,
+      });
+    }
+    const sec = sectionMap.get(secName);
+    totalQuestions += 1;
+    sec.total += 1;
+
+    const chosen = item.chosenOption;
+    const right = item.correctOption;
+    let status = 'unattempted';
+
+    if (item.isBonus) {
+      bonus += 1;
+      sec.bonus += 1;
+      status = 'bonus';
+    } else if (!chosen || chosen === '--') {
+      unattempted += 1;
+      sec.unattempted += 1;
+      status = 'unattempted';
+    } else {
+      attempted += 1;
+      sec.attempted += 1;
+
+      if (!right) {
+        unknownKeyCount += 1;
+        status = 'unknown';
+      } else if (Number(chosen) === Number(right)) {
+        correct += 1;
+        sec.correct += 1;
+        status = 'correct';
+      } else {
+        wrong += 1;
+        sec.wrong += 1;
+        status = 'wrong';
+      }
+    }
+
+    detailedQuestions.push({
+      qNo: idx + 1,
+      id: item.id,
+      section: secName,
+      snippet: item.snippet || '',
+      chosenOption: chosen,
+      correctOption: right,
+      status,
+      rawStatus: item.rawStatus || '',
+    });
+  });
+
+  const sectionsList = Array.from(sectionMap.values()).map((sec) => {
+    const effectiveCorrect = sec.correct + (countBonus ? sec.bonus : 0);
+    const raw = Math.max(0, effectiveCorrect * positivePerCorrect - sec.wrong * negativePerWrong);
+    const evalAtt = sec.correct + sec.wrong;
+    return {
+      ...sec,
+      rawScore: Number(raw.toFixed(2)),
+      accuracy: evalAtt > 0 ? Number(((sec.correct / evalAtt) * 100).toFixed(1)) : 0,
+    };
+  });
+
+  const effectiveTotalCorrect = correct + (countBonus ? bonus : 0);
+  const positiveMarks = Number((effectiveTotalCorrect * positivePerCorrect).toFixed(2));
+  const negativePenalty = Number((wrong * negativePerWrong).toFixed(2));
+  const rawScore = Number(Math.max(0, positiveMarks - negativePenalty).toFixed(2));
+  const evaluatedAttempted = correct + wrong;
+  const accuracy = evaluatedAttempted > 0 ? Number(((correct / evaluatedAttempted) * 100).toFixed(1)) : 0;
+
+  const weakestSection =
+    sectionsList.length > 0
+      ? [...sectionsList].sort((a, b) => a.accuracy - b.accuracy || b.wrong - a.wrong)[0]?.name || ''
+      : '';
+
+  return {
+    totalQuestions,
+    attempted,
+    unattempted,
+    correct,
+    wrong,
+    bonus,
+    unknownKeyCount,
+    positiveMarks,
+    negativePenalty,
+    rawScore,
+    accuracy,
+    weakestSection,
+    sections: sectionsList,
+    questions: detailedQuestions,
+  };
+}
+
+function splitDigialmQuestionBlocks(html) {
+  const tokens = [];
+  const markerRe = /<div\b[^>]*class=["'][^"']*(section-lbl|question-pnl)[^"']*["'][^>]*>/gi;
+  let match;
+  while ((match = markerRe.exec(html)) !== null) {
+    tokens.push({
+      type: match[1].toLowerCase(),
+      index: match.index,
+    });
+  }
+  return tokens;
+}
+
+function extractMainInfoFields(rawHtml) {
+  const info = {
+    rollNumber: '',
+    candidateName: '',
+    venue: '',
+    examTitle: 'RRB CBT Response Sheet',
+    shiftDate: '',
+    shiftTime: '',
+  };
+
+  const panelMatch = rawHtml.match(/<div\b[^>]*class=["'][^"']*main-info-pnl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
+  const scope = panelMatch ? panelMatch[1] : rawHtml.slice(0, 12000);
+  const trRe = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
+  let trMatch;
+  while ((trMatch = trRe.exec(scope)) !== null) {
+    const tdRe = /<td\b[^>]*>([\s\S]*?)<\/td>/gi;
+    const cells = [];
+    let tdMatch;
+    while ((tdMatch = tdRe.exec(trMatch[1])) !== null) {
+      cells.push(stripTags(tdMatch[1]));
+    }
+    if (cells.length < 2) continue;
+    const k = cells[0].toLowerCase();
+    const v = cells[1].trim();
+    if (!v) continue;
+
+    if (k.includes('roll') || k.includes('participant id') || k.includes('registration')) {
+      info.rollNumber = v.slice(0, 40);
+    } else if (k.includes('candidate name') || k.includes('participant name') || k.includes('applicant')) {
+      info.candidateName = v.slice(0, 60);
+    } else if (k.includes('center') || k.includes('centre') || k.includes('venue')) {
+      info.venue = v.slice(0, 80);
+    } else if (k.includes('test name') || k.includes('exam name') || k.includes('subject') || k.includes('post name')) {
+      info.examTitle = v.slice(0, 120);
+    } else if (k.includes('test date') || k.includes('exam date') || /^\d{2}\/\d{2}\/\d{4}$/.test(v)) {
+      info.shiftDate = v.slice(0, 40);
+    } else if (k.includes('test time') || k.includes('exam time') || k.includes('shift time')) {
+      info.shiftTime = v.slice(0, 40);
+    }
+  }
+
+  if (info.examTitle === 'RRB CBT Response Sheet') {
+    const titleMatch = rawHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if (titleMatch && stripTags(titleMatch[1])) {
+      info.examTitle = stripTags(titleMatch[1]).slice(0, 120);
+    }
+  }
+  return info;
+}
+
+function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, options = {}) {
+  const tokens = splitDigialmQuestionBlocks(rawHtml);
+  if (!tokens.length) return null;
+
+  const { countMarkedReviewAsAttempted = true, countBonus = true } = options;
+  const candInfo = extractMainInfoFields(rawHtml);
+
+  let currentSection = 'General / Overall';
+  const items = [];
+
+  for (let i = 0; i < tokens.length; i += 1) {
+    const start = tokens[i].index;
+    const end = i + 1 < tokens.length ? tokens[i + 1].index : rawHtml.length;
+    const slice = rawHtml.slice(start, end);
+
+    if (tokens[i].type === 'section-lbl') {
+      const text = stripTags(slice).replace(/^section\s*:\s*/i, '').trim();
+      if (text) currentSection = text.slice(0, 80);
+      continue;
+    }
+
+    const qIdMatch = slice.match(/Question\s*ID\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+    const chosenMatch = slice.match(/Chosen\s*Option\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+    const statusMatch = slice.match(/Status\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+    const rawStatus = statusMatch ? stripTags(statusMatch[1]) : '';
+    const statusLower = rawStatus.toLowerCase();
+
+    let chosenOption = null;
+    if (chosenMatch) {
+      const cText = stripTags(chosenMatch[1]);
+      if (cText && cText !== '--' && cText !== '-') {
+        const numMatch = cText.match(/[1-4A-D]/i);
+        if (numMatch) {
+          const ch = numMatch[0].toUpperCase();
+          chosenOption = ch >= '1' && ch <= '4' ? Number(ch) : { A: 1, B: 2, C: 3, D: 4 }[ch];
+        }
+      }
+    }
+
+    const isNotAnswered = statusLower.includes('not answered') || statusLower.includes('not attempted');
+    const isMarkedOnly = statusLower === 'marked for review';
+    if (isNotAnswered || (isMarkedOnly && !countMarkedReviewAsAttempted)) {
+      chosenOption = null;
+    }
+
+    // Extract clean prompt snippet (first td inside questionRowTbl that is not option)
+    let snippet = '';
+    const qRowMatch = slice.match(/<table\b[^>]*class=["'][^"']*questionRowTbl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
+    if (qRowMatch) {
+      const firstQ = qRowMatch[1].match(/Q\.\s*\d+[\s\S]{5,240}/i);
+      const rawPrompt = stripTags(firstQ ? firstQ[0] : qRowMatch[1]);
+      snippet = rawPrompt.slice(0, 165);
+    }
+
+    let correctOption = null;
+    let hasRightCell = false;
+    const tdRe = /<td([^>]*)>([\s\S]*?)<\/td>/gi;
+    let tdMatch;
+    while ((tdMatch = tdRe.exec(slice)) !== null) {
+      const attrs = tdMatch[1] || '';
+      const inner = tdMatch[2] || '';
+      const isRightTd =
+        /class=["'][^"']*rightAns[^"']*["']/i.test(attrs) ||
+        /tick[^"']*\.(png|gif|svg)/i.test(inner);
+      if (isRightTd) {
+        hasRightCell = true;
+        const idx = extractOptionIndex(stripTags(inner));
+        if (idx) {
+          correctOption = idx;
+          break;
+        }
+      }
+    }
+
+    // Official dropped/bonus questions have zero rightAns or explicit "drop / bonus / ignored" notice
+    const isBonus =
+      (!hasRightCell && /discrepancy|ignored|dropped|bonus|full marks awarded/i.test(slice)) ||
+      (hasRightCell && !correctOption);
+
+    items.push({
+      id: qIdMatch ? stripTags(qIdMatch[1]) : String(items.length + 1),
+      section: currentSection,
+      snippet,
+      chosenOption,
+      correctOption,
+      isBonus,
+      rawStatus,
+    });
+  }
+
+  if (!items.length) return null;
+
+  const summary = buildSectionSummary(items, positivePerCorrect, negativePerWrong, countBonus);
+  const warnings = [];
+  if (summary.unknownKeyCount > 0 && summary.correct === 0 && summary.wrong === 0 && summary.bonus === 0) {
+    warnings.push(
+      'Attempted/Unattempted count detected, but right-answer tags (rightAns / tick icon) were missing in this HTML.'
+    );
+  }
+
+  const shiftKey = buildShiftKey(candInfo.examTitle, candInfo.shiftDate, candInfo.shiftTime);
+  const examPreset = inferExamPreset(candInfo.examTitle);
+
+  return {
+    format: 'digialm_html',
+    ...candInfo,
+    shiftKey,
+    examPreset,
+    ...summary,
+    warnings,
+  };
+}
+
+function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong, options = {}) {
   const clean = String(rawText || '').replace(/\r/g, '');
   if (!clean.trim()) return null;
 
-  // Match blocks either separated by Q.<num> or Question ID :
   const blocks = clean
     .split(/(?=(?:^|\n)\s*(?:Q\.\s*\d+\b|Question\s*ID\s*:))/i)
     .filter((b) => /(?:Question\s*ID\s*:|Chosen\s*Option\s*:|Status\s*:)/i.test(b));
 
   if (!blocks.length) return null;
 
+  const { countMarkedReviewAsAttempted = true, countBonus = true } = options;
   const items = blocks.map((blk, i) => {
     const idMatch = blk.match(/Question\s*ID\s*:\s*([A-Za-z0-9_-]+)/i);
     const chosenMatch = blk.match(/Chosen\s*Option\s*:\s*([1-4A-D]|--|-)/i);
     const statusMatch = blk.match(/Status\s*:\s*([^\n]+)/i);
     const rightMatch = blk.match(/(?:Correct\s*(?:Option|Answer)|Right\s*Answer)\s*:\s*([1-4A-D])/i);
+    const rawStatus = statusMatch ? statusMatch[1].trim() : '';
 
     let chosenOption = null;
     if (chosenMatch && chosenMatch[1] !== '--' && chosenMatch[1] !== '-') {
       const ch = chosenMatch[1].toUpperCase();
       chosenOption = ch >= '1' && ch <= '4' ? Number(ch) : { A: 1, B: 2, C: 3, D: 4 }[ch];
     }
-    if (statusMatch && /not\s*answered|not\s*attempted/i.test(statusMatch[1])) {
+    if (statusMatch && (/not\s*answered|not\s*attempted/i.test(rawStatus) || (/^marked for review$/i.test(rawStatus) && !countMarkedReviewAsAttempted))) {
       chosenOption = null;
     }
 
@@ -365,24 +467,32 @@ function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong) {
       correctOption = rch >= '1' && rch <= '4' ? Number(rch) : { A: 1, B: 2, C: 3, D: 4 }[rch];
     }
 
+    const firstLine = blk.split('\n').find((l) => l.trim().length > 8 && !/^(Question ID|Status|Chosen)/i.test(l.trim())) || '';
+
     return {
       id: idMatch ? idMatch[1] : String(i + 1),
       section: 'Pasted Response Text',
+      snippet: firstLine.trim().slice(0, 160),
       chosenOption,
       correctOption,
+      isBonus: false,
+      rawStatus,
     };
   });
 
-  const summary = buildSectionSummary(items, positivePerCorrect, negativePerWrong);
+  const summary = buildSectionSummary(items, positivePerCorrect, negativePerWrong, countBonus);
   const warnings = [];
   if (summary.unknownKeyCount > 0) {
     warnings.push(
-      'Plain copied text from Chrome drops Digialm green/red answer tags unless "Correct Option: X" appears. For exact Right/Wrong marks, save/download the RRB Answer Key page as an .html file in Chrome and upload it above!'
+      'Plain copied text from Chrome drops Digialm green/red answer tags unless "Correct Option: X" appears. For exact Right/Wrong marks, paste your official Digialm URL directly above or upload the saved .html file!'
     );
   }
 
   return {
     format: 'text',
+    rollNumber: '',
+    candidateName: '',
+    venue: '',
     examTitle: 'Pasted RRB Response Text',
     shiftDate: '',
     shiftTime: '',
@@ -394,16 +504,31 @@ function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong) {
 }
 
 /**
- * Parse RRB Digialm HTML or pasted response text with configurable negative marking.
+ * Parse RRB Digialm HTML or pasted response text with configurable negative marking,
+ * bonus question credit & marked-for-review rules.
  */
-export function parseRrbAnswerKey(rawInput, { positivePerCorrect = 1, negativePerWrong = 1 / 3 } = {}) {
+export function parseRrbAnswerKey(
+  rawInput,
+  {
+    positivePerCorrect = 1,
+    negativePerWrong = 1 / 3,
+    countMarkedReviewAsAttempted = true,
+    countBonus = true,
+  } = {}
+) {
   const input = String(rawInput || '').trim();
   if (!input) return null;
 
   if (/<[a-z][\s\S]*>/i.test(input)) {
-    const parsedHtml = parseDigialmHtmlString(input, positivePerCorrect, negativePerWrong);
+    const parsedHtml = parseDigialmHtmlString(input, positivePerCorrect, negativePerWrong, {
+      countMarkedReviewAsAttempted,
+      countBonus,
+    });
     if (parsedHtml) return parsedHtml;
   }
 
-  return parsePlainResponseText(input, positivePerCorrect, negativePerWrong);
+  return parsePlainResponseText(input, positivePerCorrect, negativePerWrong, {
+    countMarkedReviewAsAttempted,
+    countBonus,
+  });
 }

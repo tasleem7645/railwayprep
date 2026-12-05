@@ -9,11 +9,63 @@ export const TOOL_SUBROUTES = [
     subTab: 'answer-key',
     routeKey: 'tools/rrb-answer-key-calculator',
     path: '/tools/rrb-answer-key-calculator',
-    title: 'RRB Answer Key Score, Shift Rank & Percentile Predictor 2026 | RailwayPrep PRO',
+    title: 'RRB Answer Key URL Score, Shift Rank & Percentile Predictor 2026 | RailwayPrep PRO',
     description:
-      'Upload or paste your RRB ALP, NTPC, Group D or Technician Digialm Answer Key HTML to calculate exact score, live shift rank, percentile, normalized marks and zone cutoff.',
+      'Paste your official Digialm CDN / rrb.digialm.com Answer Key URL or upload .HTML to calculate exact raw marks (-1/3 negative), bonus questions, live shift rank, 21 RRB zone cutoffs & HD scorecard PNG.',
     keywords:
-      'RRB answer key score calculator, Railway shift rank predictor, NTPC percentile calculator, Digialm HTML parser RRB ALP NTPC Group D',
+      'RRB answer key score calculator, Digialm URL rank predictor, RRB shift percentile calculator, NTPC Group D ALP Technician answer key checker',
+    changefreq: 'daily',
+    priority: '0.95',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rrb-ntpc-answer-key-calculator',
+    path: '/tools/rrb-ntpc-answer-key-calculator',
+    title: 'RRB NTPC CBT-1 & CBT-2 Answer Key Calculator 2026 | Rank & Cut-off Predictor',
+    description:
+      'Check RRB NTPC Graduate (CEN 05/2024 & 06/2025) and NTPC UG CBT-1/CBT-2 marks instantly via official Digialm Answer Key URL. Get normalized estimate, live shift rank, 21 RRB zone cutoff & weak-section PYQ drill.',
+    keywords:
+      'RRB NTPC answer key calculator 2026, NTPC CBT 1 rank predictor, NTPC shift average percentile, rrb digialm url score checker',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rrb-alp-answer-key-calculator',
+    path: '/tools/rrb-alp-answer-key-calculator',
+    title: 'RRB ALP CBT-1 & CBT-2 Answer Key Score Calculator 2026 | Rank & Trade Cutoff',
+    description:
+      'Paste RRB ALP Answer Key URL or upload response sheet HTML to calculate 75-mark CBT-1 or 100-mark CBT-2 Part A + 35% Trade Part B score, live shift rank and 21-zone expected cutoff.',
+    keywords:
+      'RRB ALP answer key calculator 2026, ALP CBT 1 rank predictor, ALP CBT 2 Part A score calculator, ALP CEN 01/2026 response sheet checker',
+    changefreq: 'weekly',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rrb-group-d-answer-key-calculator',
+    path: '/tools/rrb-group-d-answer-key-calculator',
+    title: 'RRB Group D Level-1 Answer Key Marks & PET Rank Predictor 2026 | RailwayPrep PRO',
+    description:
+      'Check RRB Group D Level-1 (CEN 09/2025) response sheet marks via direct Digialm URL or HTML file. Get +1 / -0.33 score, bonus marks, normalized estimate & PET shortlisting prediction across all 21 RRBs.',
+    keywords:
+      'RRB Group D answer key calculator, Group D Level 1 rank predictor, Railway Group D normalized marks checker',
+    changefreq: 'weekly',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rrb-technician-je-answer-key-calculator',
+    path: '/tools/rrb-technician-je-answer-key-calculator',
+    title: 'RRB Technician Grade I/III & RRB JE Answer Key Rank Predictor 2026 | RailwayPrep PRO',
+    description:
+      'Instantly compute RRB Technician Grade-III, Grade-I Signal and RRB JE CBT marks using official Digialm Answer Key URL, view Objection Question IDs, live shift rank and zone cutoffs.',
+    keywords:
+      'RRB Technician answer key calculator, RRB JE CBT 1 rank predictor, Technician Grade 3 response sheet checker',
     changefreq: 'weekly',
     priority: '0.9',
     ogType: 'website',
