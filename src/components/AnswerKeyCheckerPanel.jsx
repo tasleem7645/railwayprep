@@ -26,6 +26,10 @@ import {
   Search,
   Lock,
   Target,
+  Bookmark,
+  FileText,
+  Scale,
+  ExternalLink,
 } from 'lucide-react';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
 import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../utils/cutoffCalculator';
@@ -45,8 +49,11 @@ import {
   saveAnswerKeyHistoryEntry,
 } from '../utils/answerKeyUrlFetcher';
 import { generateScoreCardImage } from '../utils/scoreCardGenerator';
+import { saveWrongAnswerKeyQuestionsToMistakes } from '../utils/answerKeyMistakeBridge';
+import { exportAnswerKeyCleanPdf } from '../utils/answerKeyPdfExport';
 import { buildCustomTopicQuiz } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
+import AnswerKeyVisualAnalytics from './AnswerKeyVisualAnalytics';
 
 const ZONES_LIST = RRB_ZONES;
 
@@ -137,6 +144,10 @@ export default function AnswerKeyCheckerPanel({
   const [qSearch, setQSearch] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
+  const [mistakeSaveFeedback, setMistakeSaveFeedback] = useState(null);
+  const [expandedQKey, setExpandedQKey] = useState(null);
+  const [objectionDraftKey, setObjectionDraftKey] = useState(null);
+  const [copiedObjDraft, setCopiedObjDraft] = useState(null);
 
   const fileRef = useRef(null);
 
@@ -1217,30 +1228,43 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* ACTION & VIRAL SHARE BUTTONS */}
                 <div className="space-y-2.5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <button
                       type="button"
                       disabled={downloadingPng}
                       onClick={handleDownloadScorecardPng}
-                      className="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-amber-950/40"
+                      className="py-3 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-amber-950/40"
                     >
-                      <Download className="w-4 h-4" />
-                      <span>{downloadingPng ? 'Generating HD PNG...' : 'Download HD Scorecard PNG'}</span>
+                      <Download className="w-4 h-4 shrink-0" />
+                      <span>{downloadingPng ? 'Rendering PNG...' : 'HD Scorecard PNG'}</span>
                     </button>
 
-                    <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        trackEvent('answer_key_export_a4_pdf', { exam_preset: result.examPreset || examPreset });
+                        exportAnswerKeyCleanPdf({ result, rankReport, category });
+                      }}
+                      className="py-3 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-cyan-500/45 text-cyan-300 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4 shrink-0" />
+                      <span>Save Clean A4 PDF</span>
+                    </button>
+
+                    <div className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={handleShareWhatsApp}
                         className="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                       >
-                        <Share2 className="w-4 h-4" />
-                        <span>Share Rank WhatsApp</span>
+                        <Share2 className="w-4 h-4 shrink-0" />
+                        <span>Share Rank</span>
                       </button>
                       <button
                         type="button"
                         onClick={handleCopyShareLink}
                         className="px-3 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs inline-flex items-center gap-1 cursor-pointer shrink-0"
+                        title="Copy Share Link"
                       >
                         {copiedLink ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                       </button>
@@ -1266,20 +1290,60 @@ export default function AnswerKeyCheckerPanel({
                 </div>
               </div>
 
-              {/* QUESTION AUDIT & OBJECTION INSPECTOR (RANKGURUJI DOES NOT HAVE THIS!) */}
+              {/* VISUAL ANALYTICS, WHAT-IF SIMULATOR, OFFICIAL NORMALIZATION & NEXT-STAGE ROADMAP */}
+              <AnswerKeyVisualAnalytics
+                result={result}
+                rankReport={rankReport}
+                examPreset={result.examPreset || examPreset}
+                difficultyId={difficultyId}
+                onNavigateRoute={onNavigateRoute}
+              />
+
+              {/* QUESTION AUDIT, OPTIONS VIEWER, OBJECTION DRAFTER & Galti Diary IMPORT */}
               {result.questions?.length > 0 && (
                 <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
                         <TrendingUp className="w-4 h-4 text-amber-400" />
-                        <span>Question Audit &amp; Objection ID Tracker</span>
+                        <span>Question Audit, 4-Option Review &amp; Objection ID Tracker</span>
                       </h3>
                       <p className="text-[11px] text-slate-400">
-                        गलत या Bonus प्रश्नों की Question ID एक क्लिक में कॉपी करें (RRB Objection Raise करने के लिए उपयोगी)।
+                        सभी विकल्प देखें, गलत सवाल अपनी <strong>गलती डायरी</strong> में जोड़ें या <strong>Objection Draft</strong> कॉपी करें।
                       </p>
                     </div>
 
+                    {result.wrong > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const res = saveWrongAnswerKeyQuestionsToMistakes({
+                            questions: result.questions,
+                            examTitle: result.examTitle,
+                          });
+                          setMistakeSaveFeedback(res);
+                          trackEvent('answer_key_import_mistakes', { added: res.added });
+                        }}
+                        className="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                      >
+                        <Bookmark className="w-3.5 h-3.5 text-rose-400" />
+                        <span>Save {result.wrong} Wrong Qs to गलती डायरी</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {mistakeSaveFeedback && (
+                    <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        ✓ {mistakeSaveFeedback.added > 0
+                          ? `Added ${mistakeSaveFeedback.added} new wrong questions to मेरी गलती डायरी (Total: ${mistakeSaveFeedback.total})!`
+                          : `All wrong questions are already synced in मेरी गलती डायरी (Total: ${mistakeSaveFeedback.total}).`}
+                      </span>
+                      <span className="text-[11px] font-bold text-emerald-300">Open गलती डायरी anytime to practice SRS revision!</span>
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
                       {[
                         { id: 'wrong', label: `Wrong (${result.wrong})` },
@@ -1314,62 +1378,166 @@ export default function AnswerKeyCheckerPanel({
                     />
                   </div>
 
-                  <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                  <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
                     {filteredQuestionsAudit.length === 0 ? (
                       <div className="py-6 text-center text-xs text-slate-400">
                         इस फ़िल्टर में कोई प्रश्न नहीं मिला।
                       </div>
                     ) : (
-                      filteredQuestionsAudit.slice(0, 60).map((q) => (
-                        <div
-                          key={`${q.qNo}-${q.id}`}
-                          className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                        >
-                          <div className="min-w-0 space-y-1">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-black text-slate-300">
-                                Q.{q.qNo}
-                              </span>
-                              <span className="text-[10px] font-bold text-teal-300">{q.section}</span>
-                              {q.status === 'wrong' && (
-                                <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-black">
-                                  Chosen {OPTION_LABELS[q.chosenOption] || q.chosenOption} → Right {OPTION_LABELS[q.correctOption] || q.correctOption}
-                                </span>
-                              )}
-                              {q.status === 'correct' && (
-                                <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-black">
-                                  ✓ Correct ({OPTION_LABELS[q.chosenOption] || q.chosenOption})
-                                </span>
-                              )}
-                              {q.status === 'bonus' && (
-                                <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-black">
-                                  ★ Bonus / Dropped (+1)
-                                </span>
-                              )}
+                      filteredQuestionsAudit.slice(0, 60).map((q) => {
+                        const rowKey = `${q.qNo}-${q.id}`;
+                        const isExpanded = expandedQKey === rowKey;
+                        const showObjDraft = objectionDraftKey === rowKey;
+                        const objDraftText = `Official RRB Answer Key Objection Representation\nExam: ${result.examTitle}\nShift Date/Time: ${result.shiftDate || 'N/A'} (${result.shiftTime || 'N/A'})\nSection: ${q.section}\nQuestion ID: ${q.id}\nOfficial Answer Key Shown: Option ${q.correctOption || 'N/A'}\nCandidate Response: Option ${q.chosenOption || 'N/A'}\nQuestion Text: ${q.fullQuestion || q.snippet}\n\nJustification: As per NCERT / standard Railway reference text, the official answer marked for Question ID ${q.id} requires expert re-verification / full bonus credit due to discrepancy in question options.`;
+
+                        return (
+                          <div
+                            key={rowKey}
+                            className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5 text-xs"
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                              <div className="min-w-0 space-y-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-black text-slate-300">
+                                    Q.{q.qNo}
+                                  </span>
+                                  <span className="text-[10px] font-bold text-teal-300">{q.section}</span>
+                                  {q.status === 'wrong' && (
+                                    <span className="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[10px] font-black">
+                                      Chosen {OPTION_LABELS[q.chosenOption] || q.chosenOption} → Right {OPTION_LABELS[q.correctOption] || q.correctOption}
+                                    </span>
+                                  )}
+                                  {q.status === 'correct' && (
+                                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-black">
+                                      ✓ Correct ({OPTION_LABELS[q.chosenOption] || q.chosenOption})
+                                    </span>
+                                  )}
+                                  {q.status === 'bonus' && (
+                                    <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-black">
+                                      ★ Bonus / Dropped (+1)
+                                    </span>
+                                  )}
+                                </div>
+                                {q.snippet && (
+                                  <div className="text-[11px] text-slate-200 leading-relaxed">
+                                    {isExpanded ? q.fullQuestion || q.snippet : q.snippet}
+                                  </div>
+                                )}
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                                {Array.isArray(q.options) && q.options.length > 0 && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setExpandedQKey(isExpanded ? null : rowKey)}
+                                    className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-extrabold text-slate-200 inline-flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <span>{isExpanded ? 'Hide Opts' : 'View Opts'}</span>
+                                    {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => setObjectionDraftKey(showObjDraft ? null : rowKey)}
+                                  className="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-[10px] font-extrabold text-amber-300 inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  <Scale className="w-3 h-3" />
+                                  <span>Objection</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    try {
+                                      await navigator.clipboard.writeText(q.id);
+                                      setCopiedQid(q.id);
+                                      setTimeout(() => setCopiedQid(null), 1600);
+                                    } catch {
+                                      // Ignore
+                                    }
+                                  }}
+                                  className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono font-bold text-cyan-300 inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  {copiedQid === q.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                                  <span>ID: {q.id}</span>
+                                </button>
+                              </div>
                             </div>
-                            {q.snippet && (
-                              <div className="text-[11px] text-slate-300 truncate">{q.snippet}</div>
+
+                            {/* Expanded 4-Option Breakdown + Embedded Digialm Image */}
+                            {isExpanded && (
+                              <div className="pt-2 border-t border-slate-800/80 space-y-2">
+                                {q.imageUrl && (
+                                  <img
+                                    src={q.imageUrl}
+                                    alt={`Question ${q.qNo} diagram`}
+                                    className="max-h-40 rounded-xl bg-white p-1.5 border border-slate-700"
+                                  />
+                                )}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
+                                  {q.options.map((opTxt, oIdx) => {
+                                    const num = oIdx + 1;
+                                    const isR = q.correctOption === num;
+                                    const isC = q.chosenOption === num;
+                                    let cls = 'bg-slate-900 border-slate-800 text-slate-300';
+                                    if (isR) cls = 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300 font-bold';
+                                    else if (isC) cls = 'bg-rose-500/15 border-rose-500/60 text-rose-300';
+                                    return (
+                                      <div key={num} className={`px-2.5 py-2 rounded-xl border ${cls}`}>
+                                        <strong>{num}.</strong> {opTxt || `Option ${num}`}
+                                        {isR && <span className="ml-1.5 text-[10px]">✓ Official</span>}
+                                        {isC && !isR && <span className="ml-1.5 text-[10px]">✗ Yours</span>}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Official RRB Objection Proof Draft & Google Verify */}
+                            {showObjDraft && (
+                              <div className="p-3 rounded-xl bg-amber-950/25 border border-amber-500/35 space-y-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="text-[11px] font-black text-amber-300">
+                                    Official RRB Objection Representation Draft (QID {q.id})
+                                  </span>
+                                  <div className="flex items-center gap-2">
+                                    <a
+                                      href={`https://www.google.com/search?q=${encodeURIComponent(
+                                        String(q.fullQuestion || q.snippet || '').replace(/^Q\.\s*\d+\s*/, '').slice(0, 120)
+                                      )}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-cyan-300 inline-flex items-center gap-1"
+                                    >
+                                      <span>Google Verify</span>
+                                      <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                    <button
+                                      type="button"
+                                      onClick={async () => {
+                                        try {
+                                          await navigator.clipboard.writeText(objDraftText);
+                                          setCopiedObjDraft(rowKey);
+                                          setTimeout(() => setCopiedObjDraft(null), 1800);
+                                        } catch {
+                                          // Ignore
+                                        }
+                                      }}
+                                      className="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[10px] font-black inline-flex items-center gap-1 cursor-pointer"
+                                    >
+                                      {copiedObjDraft === rowKey ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                                      <span>{copiedObjDraft === rowKey ? 'Copied Draft!' : 'Copy Draft'}</span>
+                                    </button>
+                                  </div>
+                                </div>
+                                <pre className="text-[10px] font-mono text-slate-300 whitespace-pre-wrap leading-relaxed bg-slate-950 p-2.5 rounded-lg border border-slate-800">
+                                  {objDraftText}
+                                </pre>
+                              </div>
                             )}
                           </div>
-
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              try {
-                                await navigator.clipboard.writeText(q.id);
-                                setCopiedQid(q.id);
-                                setTimeout(() => setCopiedQid(null), 1600);
-                              } catch {
-                                // Ignore
-                              }
-                            }}
-                            className="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] font-mono font-bold text-cyan-300 inline-flex items-center gap-1 shrink-0 cursor-pointer self-start sm:self-center"
-                          >
-                            {copiedQid === q.id ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                            <span>ID: {q.id}</span>
-                          </button>
-                        </div>
-                      ))
+                        );
+                      })
                     )}
                   </div>
                 </div>

@@ -210,6 +210,9 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
       id: item.id,
       section: secName,
       snippet: item.snippet || '',
+      fullQuestion: item.fullQuestion || item.snippet || '',
+      options: Array.isArray(item.options) ? item.options : [],
+      imageUrl: item.imageUrl || '',
       chosenOption: chosen,
       correctOption: right,
       status,
@@ -250,7 +253,10 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
     unknownKeyCount,
     positiveMarks,
     negativePenalty,
+    negativePerWrong: Number(negativePerWrong.toFixed(4)),
+    positivePerCorrect,
     rawScore,
+    zeroGuessScore: positiveMarks,
     accuracy,
     weakestSection,
     sections: sectionsList,
@@ -366,13 +372,37 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, o
       chosenOption = null;
     }
 
-    // Extract clean prompt snippet (first td inside questionRowTbl that is not option)
+    // Extract clean prompt text, all 4 options & optional question diagram inside questionRowTbl
     let snippet = '';
+    let fullQuestion = '';
+    let imageUrl = '';
+    const extractedOptions = [];
     const qRowMatch = slice.match(/<table\b[^>]*class=["'][^"']*questionRowTbl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
     if (qRowMatch) {
-      const firstQ = qRowMatch[1].match(/Q\.\s*\d+[\s\S]{5,240}/i);
-      const rawPrompt = stripTags(firstQ ? firstQ[0] : qRowMatch[1]);
-      snippet = rawPrompt.slice(0, 165);
+      const qHtml = qRowMatch[1];
+      const imgMatch = qHtml.match(/<img\b[^>]*src=["']([^"']+)["']/i);
+      if (imgMatch && imgMatch[1] && !/tick|cross|right|wrong/i.test(imgMatch[1])) {
+        imageUrl = imgMatch[1].trim();
+      }
+      const trs = qHtml.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) || [];
+      const promptParts = [];
+      for (const tr of trs) {
+        const cleanRow = stripTags(tr);
+        if (!cleanRow) continue;
+        const optIdx = extractOptionIndex(cleanRow);
+        const isOptClass = /class=["'][^"']*(?:rightAns|wrngAns)[^"']*["']/i.test(tr);
+        if (optIdx && (isOptClass || /^[1-4A-D]\s*[.):]/.test(cleanRow))) {
+          extractedOptions[optIdx - 1] = cleanRow.replace(/^(?:option\s*)?[1-4A-D]\s*[.):\-]\s*/i, '').trim();
+        } else if (!/^(?:Ans|Q\.\s*\d+\s*Ans)$/i.test(cleanRow)) {
+          promptParts.push(cleanRow);
+        }
+      }
+      fullQuestion = promptParts.join(' ').trim();
+      if (!fullQuestion) {
+        const firstQ = qHtml.match(/Q\.\s*\d+[\s\S]{5,280}/i);
+        fullQuestion = stripTags(firstQ ? firstQ[0] : qHtml);
+      }
+      snippet = fullQuestion.slice(0, 165);
     }
 
     let correctOption = null;
@@ -404,6 +434,9 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, o
       id: qIdMatch ? stripTags(qIdMatch[1]) : String(items.length + 1),
       section: currentSection,
       snippet,
+      fullQuestion,
+      options: extractedOptions,
+      imageUrl,
       chosenOption,
       correctOption,
       isBonus,
