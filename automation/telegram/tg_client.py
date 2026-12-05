@@ -339,3 +339,24 @@ def set_my_commands(commands, scope=None):
     if scope:
         payload['scope'] = scope
     return tg_api('setMyCommands', payload)
+
+
+def pin_chat_message(chat_id, message_id, disable_notification=True):
+    return tg_api(
+        'pinChatMessage',
+        {
+            'chat_id': chat_id,
+            'message_id': int(message_id),
+            'disable_notification': bool(disable_notification),
+        },
+    )
+
+
+def set_chat_description(chat_id, description):
+    return tg_api(
+        'setChatDescription',
+        {
+            'chat_id': chat_id,
+            'description': str(description or '')[:255],
+        },
+    )

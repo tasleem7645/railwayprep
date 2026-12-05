@@ -5,6 +5,7 @@ import html
 import json
 import os
 import re
+from urllib.parse import quote
 import requests
 
 from pathlib import Path
@@ -76,7 +77,9 @@ ALLOWED_DOMAINS = (
     'rrbcdg.gov.in',
     'rrbapply.gov.in',
     'rrb.digialm.com',
+    'cdn.digialm.com',
 )
+DIGIALM_URL_RE = re.compile(r'https?://[^\s<>"\']*digialm\.com/[^\s<>"\']+', re.IGNORECASE)
 SPAM_WORDS = ('crypto airdrop', 'betting', '1win', 'aviator', 'earn money fast', 'paid promo', 'dm for leaks', 'paper leak')
 
 
@@ -236,6 +239,8 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
         msg = (
             "🚂 <b>RailwayPrep PRO Bot (@RailwayPrepOfficialBot)</b>\n\n"
             "उपलब्ध कमांड्स:\n"
+            "• <code>/answerkey</code> — ऑफ़िशियल Digialm URL से Live Score &amp; Normalized Rank देखें\n"
+            "• <code>/rank</code> — Raw, Shift, Category, Zone &amp; Shift+Category+Zone Rank\n"
             "• <code>/notes</code> — फ्री Revision PDFs (Formula, Maths, Science, GK)\n"
             "• <code>/status</code> — लाइव CEN परीक्षा स्टेटस व ताज़ा नोटिस\n"
             "• <code>/zone Patna</code> — अपने RRB ज़ोन का लिंक व नोटिस खोजें\n"
@@ -345,6 +350,30 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             },
             reply_to=reply_to,
         )
+    elif cmd in ('/answerkey', '/rank'):
+        send_message(
+            chat_id,
+            "🧮 <b>RRB Answer Key &amp; Live Multi-Shift Rank Checker (FREE • 0 Ads)</b>\n\n"
+            "अपनी आधिकारिक <code>rrb.digialm.com</code> URL पेस्ट करें (या .HTML अपलोड करें) और तुरंत पाएं:\n"
+            "• <b>Raw Marks + Official TCS Normalized Score</b>\n"
+            "• <b>8-Layer Live Rank:</b> Overall, Shift, Category, Zone &amp; Shift+Category+Zone Rank\n"
+            "• <b>Smart Subject Split (ALP):</b> Maths, Reasoning, Science &amp; GA अलग-अलग\n"
+            "• <b>1080×1350 HD QR Scorecard PNG</b> + Question ID Objection Tracker",
+            reply_markup={
+                'inline_keyboard': [
+                    [{'text': '🧮 Open RRB Answer Key Checker', 'url': f'{SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_bot'}],
+                    [
+                        {'text': '🚆 ALP CBT-1/2', 'url': f'{SITE_URL}/tools/rrb-alp-answer-key-calculator?utm_source=tg_bot'},
+                        {'text': '📋 NTPC Grad/UG', 'url': f'{SITE_URL}/tools/rrb-ntpc-answer-key-calculator?utm_source=tg_bot'},
+                    ],
+                    [
+                        {'text': '🔧 Group D L-1', 'url': f'{SITE_URL}/tools/rrb-group-d-answer-key-calculator?utm_source=tg_bot'},
+                        {'text': '⚡ Tech / JE', 'url': f'{SITE_URL}/tools/rrb-technician-je-answer-key-calculator?utm_source=tg_bot'},
+                    ],
+                ]
+            },
+            reply_to=reply_to,
+        )
     elif cmd == '/mock':
         send_message(
             chat_id,
@@ -359,10 +388,13 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
     elif cmd == '/cutoff':
         send_message(
             chat_id,
-            "📊 <b>Expected Cutoff मीटर व लाइव शिफ्ट रैंक</b>\n"
-            "टेस्ट सबमिट करते ही आपको Real-Time Percentile व UR/OBC/SC/ST संभावित कटऑफ़ दिखेगा!",
+            "📊 <b>21 RRB ज़ोन Expected Cutoff व लाइव शिफ्ट रैंक</b>\n"
+            "अपनी Answer Key से सभी 21 RRB ज़ोन्स (Patna, Prayagraj, Chandigarh, Secunderabad, Bilaspur आदि) का कट-ऑफ़ व लाइव नॉर्मलाइज्ड रैंक देखें!",
             reply_markup={
-                'inline_keyboard': [[{'text': '📊 शिफ्ट टेस्ट देखें', 'url': f'{SITE_URL}/?utm_source=tg_bot#mock-tests'}]]
+                'inline_keyboard': [
+                    [{'text': '🧮 Live Rank & Cutoff Checker', 'url': f'{SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_bot'}],
+                    [{'text': '🗺️ All 21 RRB Zone Portals', 'url': f'{SITE_URL}/rrb?utm_source=tg_bot'}],
+                ]
             },
             reply_to=reply_to,
         )
@@ -541,9 +573,27 @@ def sweep_updates(dry_run=False):
                     send_message(
                         chat_id,
                         f"👋 स्वागत है <b>{html.escape(names)}</b>!\n"
-                        f"फ्री Revision PDFs, Topic PYQs व ऑफ़िशियल अलर्ट्स के लिए <code>/notes</code>, <code>/pyq</code> या <code>/status</code> का उपयोग करें।",
+                        f"फ्री Revision PDFs, Answer Key Rank, Topic PYQs व ऑफ़िशियल अलर्ट्स के लिए <code>/answerkey</code>, <code>/notes</code>, <code>/pyq</code> या <code>/status</code> का उपयोग करें।",
                         reply_to=msg['message_id'],
                     )
+
+        # Auto-assist when an aspirant drops a Digialm URL in group or private DM
+        digialm_match = DIGIALM_URL_RE.search(text or '') if not text.startswith('/') else None
+        if digialm_match and (chat_type == 'private' or str(chat_id) in GROUP_IDS):
+            raw_ak_url = digialm_match.group(0).rstrip('.,;)')
+            direct_checker = f"{SITE_URL}/tools/rrb-answer-key-calculator?url={quote(raw_ak_url, safe='')}&utm_source=tg_url_assist"
+            if not dry_run:
+                try:
+                    send_message(
+                        chat_id,
+                        "🧮 <b>1-क्लिक में अपना RRB स्कोर व लाइव Shift + Zone Rank देखें!</b>\n"
+                        "आपका Digialm लिंक सुरक्षित रूप से सीधे आपके ब्राउज़र में पार्स होगा (Roll No. पूर्णतः निजी रहता है):",
+                        reply_markup={'inline_keyboard': [[{'text': '⚡ Check My Score & Normalized Rank', 'url': direct_checker}]]},
+                        reply_to=msg['message_id'],
+                    )
+                except Exception as e:
+                    print('digialm auto assist err:', e)
+            continue
 
         # Command Handler (Protected Groups or Private DM)
         if text.startswith('/') and (chat_type == 'private' or str(chat_id) in GROUP_IDS):
