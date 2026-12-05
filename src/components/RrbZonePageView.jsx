@@ -344,6 +344,41 @@ export default function RrbZonePageView({
           )}
         </section>
 
+        {/* Exam-Wise Answer Key Checkers for This RRB Zone */}
+        <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0C1324] to-teal-950/30 border border-teal-500/30 p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-base font-black text-white">
+              Check {activeZone.name} ({activeZone.code}) Live Shift Rank &amp; Answer Key
+            </h3>
+            <span className="text-[11px] text-teal-300 font-bold">Instant Digialm URL &amp; .HTML Parser</span>
+          </div>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            {activeZone.name} ज़ोन से परीक्षा देने के बाद अपनी Digialm Answer Key URL पेस्ट करके सीधे {activeZone.code} Zone Rank, Shift Category Zone Rank और 35% Trade Eligibility जांचें:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: `ALP CBT-1/2 (${activeZone.code})` },
+              { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: `NTPC Grad/UG (${activeZone.code})` },
+              { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: `Group D Level-1 (${activeZone.code})` },
+              { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: `Technician / JE (${activeZone.code})` },
+              { href: '/tools/rrb-answer-key-calculator', route: 'tools/rrb-answer-key-calculator', label: 'All-in-One Answer Key Checker' },
+            ].map((item) => (
+              <a
+                key={item.route}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateTab?.(item.route, '');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/50 text-xs font-bold text-teal-300 transition-colors"
+              >
+                {item.label} →
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* All 21 RRB Zones Internal Links */}
         <section className="rounded-3xl bg-slate-900/50 border border-slate-800/80 p-6 space-y-4">
           <h3 className="text-base font-black text-white">Explore Other Official RRB Zones</h3>

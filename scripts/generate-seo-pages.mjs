@@ -526,6 +526,18 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p><strong>${escapeHtml(g.category)}</strong> • ${escapeHtml(g.readTime)} • Updated ${escapeHtml(g.updatedAt)}</p>
           <p>${escapeHtml(g.description)}</p>
           ${renderGuideSectionsHtml(g.sections)}
+          <section style="margin-top:24px;padding:16px;border:1px solid #1e293b;border-radius:14px;background:#0f172a;">
+            <h2>Verify Official RRB Answer Key &amp; Expected Shift Cutoff</h2>
+            <p>Already appeared for this Railway CBT exam? Paste your Digialm Response Sheet URL or saved .HTML file for instant negative-marking calculation, multi-shift normalization rank, and 21-zone safety verdict:</p>
+            <ul>
+              <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Unified Digialm Answer Key &amp; Live Shift Rank Checker</a></li>
+              <li><a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">RRB ALP CBT-1 &amp; CBT-2 (+ Trade Part B) Score Calculator</a></li>
+              <li><a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">RRB NTPC Graduate &amp; UG CBT-1 Answer Key Rank Predictor</a></li>
+              <li><a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">RRB Group D Level-1 Score &amp; PET Shortlist Checker</a></li>
+              <li><a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">RRB Technician Grade I/III &amp; JE Answer Key Calculator</a></li>
+              <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Regional Portals &amp; Zone Cutoffs</a></li>
+            </ul>
+          </section>
           <section style="margin-top:26px;">
             <h2>More Railway Preparation Guides</h2>
             <ul>
@@ -750,6 +762,18 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ${displayNotices.map((n) => `<li><strong>[${escapeHtml(n.source || 'RRB')}${n.cen ? ` • CEN ${escapeHtml(n.cen)}` : ''}]</strong> ${escapeHtml(n.headline)} (${escapeHtml(n.published || '')})</li>`).join('\n')}
             </ul>
           </section>` : ''}
+          <section style="margin-top:22px;padding:16px;border:1px solid #1e293b;border-radius:14px;background:#0f172a;">
+            <h2>Check Your ${escapeHtml(zone.name)} Answer Key Score &amp; Zone Rank</h2>
+            <p>Appeared from ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})? Select your exam calculator to check raw score, TCS normalized marks, ${escapeHtml(zone.name)} Zone Rank, and Category+Zone Rank in seconds:</p>
+            <ul>
+              <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">All-in-One RRB Digialm URL Answer Key Checker (${escapeHtml(zone.code)})</a></li>
+              <li><a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">RRB ALP CBT-1 &amp; CBT-2 Answer Key Rank Checker</a></li>
+              <li><a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">RRB NTPC Grad / UG Answer Key Calculator</a></li>
+              <li><a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">RRB Group D Level-1 Answer Key Rank Predictor</a></li>
+              <li><a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">RRB Technician Gr-I/III &amp; JE Answer Key Calculator</a></li>
+              <li><a href="/tools/rrb-cutoff-competition-archive" style="color:#5eead4;">Compare All 21 RRB Zone Cutoffs &amp; Competition Archive</a></li>
+            </ul>
+          </section>
           <section style="margin-top:22px;">
             <h2>All 21 RRB Regional Portals &amp; Cutoffs</h2>
             <ul>
@@ -871,6 +895,44 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
 
     let specificHtml = '';
     if (subTab === 'answer-key') {
+      const EXAM_FOCUS_COPY = {
+        'tools/rrb-alp-answer-key-calculator': {
+          heading: 'RRB ALP CBT-1 & CBT-2 (Part A + 35% Trade Part B) Evaluation Guide',
+          summary:
+            'Because Digialm ALP CBT-1 response sheets often group all 75 questions under one generic label ("RRB ALP"), RailwayPrep PRO automatically classifies questions into Mathematics, Reasoning, General Science, and Current Affairs so you can spot weak areas instantly. For CBT-2, Part A (100 marks) and Part B Qualifying Trade (75 marks, strict 35% threshold) are separated cleanly.',
+          guideHref: '/guides/rrb-alp-syllabus-medical-cbat',
+          guideTitle: 'RRB ALP Syllabus, Medical A1 & CBAT Psycho Guide',
+        },
+        'tools/rrb-ntpc-answer-key-calculator': {
+          heading: 'RRB NTPC Graduate & Undergraduate CBT-1 / CBT-2 Normalization & Merit Guide',
+          summary:
+            'Compare General Awareness (40 Qs), Mathematics (30 Qs), and General Intelligence & Reasoning (30 Qs) accuracy under official +1 / -0.333 Railway marking. Calibrated separately for Graduate (15× shortlisting) and 12th UG (20× shortlisting) cutoffs across all 21 RRBs.',
+          guideHref: '/guides/rrb-ntpc-ug-graduate-exam-guide',
+          guideTitle: 'RRB NTPC Graduate & 12th Level Complete Exam Guide',
+        },
+        'tools/rrb-group-d-answer-key-calculator': {
+          heading: 'RRB Group D Level-1 (CEN 09/2025) Score, Percentile & PET Shortlist Guide',
+          summary:
+            'Check section accuracy across General Science (25 Qs), Mathematics (25 Qs), Reasoning (30 Qs), and General Awareness (20 Qs). Includes percentile estimate required for 3× PET Physical Efficiency Test qualification.',
+          guideHref: '/guides/rrb-group-d-level1-rpf-guide',
+          guideTitle: 'RRB Group D Level-1 PET, Document Verification & Medical Guide',
+        },
+        'tools/rrb-technician-je-answer-key-calculator': {
+          heading: 'RRB Technician Grade I Signal, Grade III & RRB JE Answer Key Guide',
+          summary:
+            'Audit subject-wise net score, bonus dropped questions, Question IDs for official objections, and zone-wise UR/OBC/EWS/SC/ST safe marks for ITI Technician and Diploma/Engineering Junior Engineer tracks.',
+          guideHref: '/guides/rrb-technician-je-exam-guide',
+          guideTitle: 'RRB Technician Grade I/III & RRB JE Detailed Pattern Guide',
+        },
+      };
+      const focused = EXAM_FOCUS_COPY[route.routeKey] || {
+        heading: 'RRB Official TCS Normalization Formula & Multi-Dimensional Rank Engine',
+        summary:
+          'RailwayPrep PRO computes both Raw Ranks and Normalized Ranks across 8 distinct cohorts — Overall Exam, Shift, Category, Zone, Shift+Category, Shift+Zone, Shift+Category+Zone, and Category+Zone — without intrusive ads or forced login walls.',
+        guideHref: '/guides/21-rrb-zones-expected-cutoff-guide',
+        guideTitle: 'All 21 RRB Zones Expected Cutoff & Difficulty Guide',
+      };
+
       specificHtml = `
         <section style="margin-top:20px;">
           <h2>How to Check RRB Answer Key via Direct URL or Offline .HTML</h2>
@@ -878,8 +940,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li>Open your official RRB NTPC, ALP, Group D, Technician or JE response sheet on Chrome / Mobile Browser.</li>
             <li><strong>Option A (1-Click URL):</strong> Copy the address-bar URL (<code>https://rrb.digialm.com/...</code> or <code>cdn.digialm.com</code>) and click <strong>Paste URL</strong> inside our checker — <code>rrb.digialm.com</code> links are automatically upgraded to fast <code>cdn.digialm.com</code>.</li>
             <li><strong>Option B (Saved .HTML):</strong> Save the page via Chrome <strong>⋮ → Download</strong> and upload it anytime — works even after official RRB links expire after 7 days.</li>
-            <li>View section-wise marks, dropped bonus questions, HD 1080×1350 Scorecard PNG download, live crowdsourced shift rank, 21 RRB cutoffs &amp; Question ID Objection Tracker.</li>
+            <li>View section-wise marks, auto subject breakdown, dropped bonus questions, HD 1080×1350 Scorecard PNG with QR code, live crowdsourced Raw + Normalized ranks, 21 RRB cutoffs &amp; Question ID Objection Tracker.</li>
           </ol>
+          <h2 style="margin-top:22px;">${escapeHtml(focused.heading)}</h2>
+          <p>${escapeHtml(focused.summary)}</p>
+          <p><strong>Official RRB Normalization Concept:</strong> Across multi-shift Railway CBT exams, candidate scores are normalized using the TCS/RRB shift mean and top-0.1% average adjustment so aspirants in tougher shifts do not lose rank against easier shifts. While your <em>within-shift</em> rank remains unchanged, your <em>all-shifts Overall, Category, and Zone rank</em> updates dynamically after normalization.</p>
           <h2 style="margin-top:22px;">All 21 RRB Zone Expected Safe Benchmarks &amp; Competition Tiers</h2>
           ${renderHtmlTable(
             ['Zone Code', 'RRB Region', 'Competition Tier', 'Historical Reference Cutoff'],
@@ -895,6 +960,16 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['RRB Technician Grade-III &amp; JE', '100 Qs • 90 Mins (+1 / -0.333)', 'Zone + Category + PwBD/Ex-SM Merit Normalization'],
             ]
           )}
+          <h2 style="margin-top:22px;">Related Exam Calculators, Zone Portals &amp; Syllabus Guides</h2>
+          <ul>
+            <li><a href="${escapeHtml(focused.guideHref)}" style="color:#5eead4;">${escapeHtml(focused.guideTitle)}</a></li>
+            <li><a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">21 RRB Zones Expected Cutoff &amp; Vacancy Strategy Guide</a></li>
+            <li><a href="/rrb" style="color:#5eead4;">Explore All 21 Official RRB Regional Websites &amp; Cutoffs</a></li>
+            <li><a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">RRB ALP Answer Key Score &amp; Trade Cutoff Calculator</a></li>
+            <li><a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">RRB NTPC CBT-1 &amp; CBT-2 Answer Key Rank Predictor</a></li>
+            <li><a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">RRB Group D Answer Key Marks &amp; PET Rank Calculator</a></li>
+            <li><a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">RRB Technician Gr I/III &amp; JE Answer Key Calculator</a></li>
+          </ul>
         </section>`;
     } else if (subTab === 'cheatsheets') {
       specificHtml = `

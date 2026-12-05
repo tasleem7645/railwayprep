@@ -192,6 +192,44 @@ export default function StudyGuidesView({
           ))}
         </div>
 
+        {/* Contextual Answer Key & Zone Rank Internal Links */}
+        <section className="rounded-2xl bg-gradient-to-r from-teal-950/35 via-slate-900 to-slate-900 border border-teal-500/30 p-5 sm:p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm sm:text-base font-black text-white">
+              Verify Your RRB Answer Key Score, Normalized Marks &amp; Live Shift Rank
+            </h3>
+            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
+              Zero Ads • 100% Private
+            </span>
+          </div>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            आधिकारिक Digialm URL या सेव की गई .HTML शीट से तुरंत Raw व TCS Normalized Rank, विषयवार सटीकता और सभी 21 RRB ज़ोन का कट-ऑफ़ चेक करें:
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { href: '/tools/rrb-answer-key-calculator', route: 'tools/rrb-answer-key-calculator', label: 'RRB Answer Key Calculator' },
+              { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: 'ALP CBT-1 / 2 Checker' },
+              { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC Grad & UG Checker' },
+              { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: 'Group D Level-1 Checker' },
+              { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: 'Tech & JE Checker' },
+              { href: '/rrb', route: 'rrb', label: 'All 21 RRB Zone Cutoffs' },
+            ].map((item) => (
+              <a
+                key={item.route}
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateTab?.(item.route, '');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/45 text-xs font-bold text-teal-300 transition-colors"
+              >
+                {item.label} →
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* Related Guides */}
         <aside className="rounded-2xl bg-slate-900/70 border border-slate-800 p-5 sm:p-6 space-y-4">
           <h3 className="text-sm font-black text-white uppercase tracking-wider">

@@ -2340,6 +2340,70 @@ export default function AnswerKeyCheckerPanel({
         </div>
       </div>
 
+      {/* BILINGUAL NORMALIZATION, MARKING FORMULA & INTERNAL SEO GUIDE */}
+      <section className="rounded-3xl bg-slate-900/75 border border-slate-800 p-5 sm:p-7 space-y-5">
+        <div className="space-y-1.5">
+          <h3 className="text-base sm:text-lg font-black text-white">
+            RRB Official TCS Normalization Formula, Raw vs Normalized Rank &amp; Evaluation Guide
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            रेलवे भर्ती बोर्ड (RRB ALP, NTPC, Group D, Technician व JE) की बहु-शिफ्ट CBT परीक्षाओं में कठिन शिफ्ट और आसान शिफ्ट के बीच बराबरी रखने के लिए <strong>TCS / Equipercentile नॉर्मलाइजेशन फ़ॉर्मूला</strong> लागू किया जाता है — इसलिए कठिन शिफ्ट के छात्रों का ऑल-इंडिया व ज़ोनल रैंक नॉर्मलाइजेशन के बाद तेज़ी से ऊपर जाता है।
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+            <div className="font-black text-emerald-300">+1 / -0.333 Marking Rule</div>
+            <p className="text-[11px] text-slate-300 leading-relaxed">
+              प्रत्येक सही उत्तर पर <strong>+1 अंक</strong> और गलत उत्तर पर <strong>-1/3 (-0.333) अंक</strong> कटते हैं। Dropped या Ignore किए गए प्रश्नों पर <strong>Full Bonus (+1)</strong> मिलता है और Unattempted पर 0 कटौती होती है।
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+            <div className="font-black text-cyan-300">Raw vs Normalized Rank Engine</div>
+            <p className="text-[11px] text-slate-300 leading-relaxed">
+              एक ही शिफ्ट के भीतर रैंक (<em>Shift Rank, Shift Category, Shift+Category+Zone</em>) समान रहती है, जबकि सभी शिफ्ट्स के कुल पूल में (<em>Overall, Category, Zone</em>) आपकी पोज़ीशन शिफ्ट की कठिनाई के अनुसार अपडेट होती है।
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+            <div className="font-black text-amber-300">Single-Section AI Subject Split</div>
+            <p className="text-[11px] text-slate-300 leading-relaxed">
+              RRB ALP CBT-1 जैसी शीट्स जहाँ Digialm सभी 75 प्रश्न 1 ही सेक्शन में देता है, वहाँ RailwayPrep अपने-आप Maths, Reasoning, General Science व Current Affairs का अलग स्कोर दिखाता है।
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-2 border-t border-slate-800/80 space-y-2.5">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+            Dedicated RRB Exam Checkers, Zone Cutoffs &amp; Official Guides
+          </div>
+          <div className="flex flex-wrap gap-2 text-xs">
+            {[
+              { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: 'ALP CBT-1 & 2 Checker' },
+              { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC Grad & UG Checker' },
+              { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: 'Group D Level-1 Checker' },
+              { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: 'Technician & JE Checker' },
+              { href: '/rrb', route: 'rrb', label: 'All 21 RRB Zones & Cutoffs' },
+              { href: '/guides/21-rrb-zones-expected-cutoff-guide', route: 'guides/21-rrb-zones-expected-cutoff-guide', label: 'Expected Cutoff Guide 2026' },
+            ].map((lnk) => (
+              <a
+                key={lnk.route}
+                href={lnk.href}
+                onClick={(e) => {
+                  if (onNavigateRoute) {
+                    e.preventDefault();
+                    onNavigateRoute(lnk.route);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/40 text-[11px] font-bold text-teal-300 transition-colors"
+              >
+                {lnk.label} →
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* INTERACTIVE FAQ ACCORDION FOR HIGH USER DWELL TIME */}
       <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-5 sm:p-7 space-y-4">
         <h3 className="text-base sm:text-lg font-black text-white">
