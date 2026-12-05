@@ -158,6 +158,62 @@ export function prefetchAnswerKeyHtml(rawUrl) {
   fetchAnswerKeyHtmlFromUrl(normUrl).catch(() => {});
 }
 
+const IDB_NAME = 'RailwayPrepAnswerKeyVault';
+const IDB_STORE = 'sheets';
+
+function openVaultDb() {
+  if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+  return new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: 'shiftKey' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function idbPutSheet(entry) {
+  const db = await openVaultDb();
+  if (!db) return;
+  try {
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put({ ...entry, savedAt: Date.now() });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
+  } catch {
+    // Ignore IDB write error
+  }
+}
+
+export async function loadFullHistorySheet(shiftKey) {
+  if (!shiftKey) return null;
+  const db = await openVaultDb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(shiftKey);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+export const DIGIALM_BOOKMARKLET_CODE =
+  "javascript:(function(){var u=location.href;if(!/digialm|tcsion|cbexams/i.test(u)){var f=document.querySelector('iframe[src*=\"digialm\"],iframe[src*=\"cdn.\"]');if(f&&f.src)u=f.src;}window.open('https://railwayprep.com/tools/rrb-answer-key-calculator?url='+encodeURIComponent(u),'_blank');})();";
+
 export function loadAnswerKeyHistory() {
   if (typeof window === 'undefined') return [];
   try {
@@ -171,14 +227,20 @@ export function loadAnswerKeyHistory() {
 
 export function saveAnswerKeyHistoryEntry(entry) {
   if (typeof window === 'undefined' || !entry?.shiftKey) return [];
+  // Store full 150-question payload safely in IndexedDB (avoids 5MB localStorage quota overflow)
+  idbPutSheet({
+    ...entry,
+    questions: Array.isArray(entry.questions) ? entry.questions.slice(0, 200) : [],
+  });
   try {
     const prev = loadAnswerKeyHistory().filter((x) => x.shiftKey !== entry.shiftKey);
-    const compact = {
+    const lightweightSummary = {
       ...entry,
-      questions: Array.isArray(entry.questions) ? entry.questions.slice(0, 150) : [],
+      questions: [],
+      hasIndexedQuestions: Array.isArray(entry.questions) && entry.questions.length > 0,
       savedAt: Date.now(),
     };
-    const next = [compact, ...prev].slice(0, 5);
+    const next = [lightweightSummary, ...prev].slice(0, 8);
     window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
     return next;
   } catch {

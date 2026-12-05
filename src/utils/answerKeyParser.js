@@ -224,27 +224,73 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
     const effectiveCorrect = sec.correct + (countBonus ? sec.bonus : 0);
     const raw = Math.max(0, effectiveCorrect * positivePerCorrect - sec.wrong * negativePerWrong);
     const evalAtt = sec.correct + sec.wrong;
+    const secMaxMarks = Number((sec.total * positivePerCorrect).toFixed(2));
+    const isQualifying =
+      totalQuestions >= 140 && /part\s*[-–:]?\s*b|trade|qualif/i.test(sec.name);
+    const qualifyingPct =
+      secMaxMarks > 0 ? Number(((raw / secMaxMarks) * 100).toFixed(1)) : 0;
+
     return {
       ...sec,
+      maxMarks: secMaxMarks,
       rawScore: Number(raw.toFixed(2)),
       accuracy: evalAtt > 0 ? Number(((sec.correct / evalAtt) * 100).toFixed(1)) : 0,
+      isQualifying,
+      qualifyingThresholdPct: 35,
+      qualifyingPct,
+      qualifyingPassed: isQualifying ? qualifyingPct >= 35 : true,
     };
   });
+
+  const qualifyingSections = sectionsList.filter((s) => s.isQualifying);
+  const meritSections = sectionsList.filter((s) => !s.isQualifying);
+  let meritSummary = null;
+  if (qualifyingSections.length > 0 && meritSections.length > 0) {
+    const meritQuestions = meritSections.reduce((sum, s) => sum + s.total, 0);
+    const meritMaxMarks = Number((meritQuestions * positivePerCorrect).toFixed(2));
+    const meritRaw = Number(meritSections.reduce((sum, s) => sum + s.rawScore, 0).toFixed(2));
+    const meritCorrect = meritSections.reduce((sum, s) => sum + s.correct, 0);
+    const meritWrong = meritSections.reduce((sum, s) => sum + s.wrong, 0);
+    const meritBonus = meritSections.reduce((sum, s) => sum + s.bonus, 0);
+    const meritSkipped = meritSections.reduce((sum, s) => sum + s.unattempted, 0);
+    const meritEval = meritCorrect + meritWrong;
+    const qSec = qualifyingSections[0];
+
+    meritSummary = {
+      meritQuestions,
+      maxMarks: meritMaxMarks,
+      rawScore: meritRaw,
+      correct: meritCorrect,
+      wrong: meritWrong,
+      bonus: meritBonus,
+      unattempted: meritSkipped,
+      accuracy: meritEval > 0 ? Number(((meritCorrect / meritEval) * 100).toFixed(1)) : 0,
+      qualifyingName: qSec.name,
+      qualifyingScore: qSec.rawScore,
+      qualifyingMaxMarks: qSec.maxMarks,
+      qualifyingPct: qSec.qualifyingPct,
+      qualifyingPassed: qSec.qualifyingPassed,
+    };
+  }
 
   const effectiveTotalCorrect = correct + (countBonus ? bonus : 0);
   const positiveMarks = Number((effectiveTotalCorrect * positivePerCorrect).toFixed(2));
   const negativePenalty = Number((wrong * negativePerWrong).toFixed(2));
   const rawScore = Number(Math.max(0, positiveMarks - negativePenalty).toFixed(2));
+  const maxPossibleMarks = Number((totalQuestions * positivePerCorrect).toFixed(2));
   const evaluatedAttempted = correct + wrong;
   const accuracy = evaluatedAttempted > 0 ? Number(((correct / evaluatedAttempted) * 100).toFixed(1)) : 0;
 
   const weakestSection =
-    sectionsList.length > 0
+    meritSections.length > 0
+      ? [...meritSections].sort((a, b) => a.accuracy - b.accuracy || b.wrong - a.wrong)[0]?.name || ''
+      : sectionsList.length > 0
       ? [...sectionsList].sort((a, b) => a.accuracy - b.accuracy || b.wrong - a.wrong)[0]?.name || ''
       : '';
 
   return {
     totalQuestions,
+    maxMarks: maxPossibleMarks,
     attempted,
     unattempted,
     correct,
@@ -260,17 +306,20 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
     accuracy,
     weakestSection,
     sections: sectionsList,
+    meritSummary,
     questions: detailedQuestions,
   };
 }
 
 function splitDigialmQuestionBlocks(html) {
   const tokens = [];
-  const markerRe = /<div\b[^>]*class=["'][^"']*(section-lbl|question-pnl)[^"']*["'][^>]*>/gi;
+  const markerRe =
+    /<div\b[^>]*class=["'][^"']*(section-lbl|question-pnl|questionBlock|ques-pnl|question_box)[^"']*["'][^>]*>/gi;
   let match;
   while ((match = markerRe.exec(html)) !== null) {
+    const rawCls = match[1].toLowerCase();
     tokens.push({
-      type: match[1].toLowerCase(),
+      type: rawCls === 'section-lbl' ? 'section-lbl' : 'question-pnl',
       index: match.index,
     });
   }
@@ -303,17 +352,17 @@ function extractMainInfoFields(rawHtml) {
     const v = cells[1].trim();
     if (!v) continue;
 
-    if (k.includes('roll') || k.includes('participant id') || k.includes('registration')) {
+    if (k.includes('roll') || k.includes('participant id') || k.includes('registration') || k.includes('अनुक्रमांक')) {
       info.rollNumber = v.slice(0, 40);
-    } else if (k.includes('candidate name') || k.includes('participant name') || k.includes('applicant')) {
+    } else if (k.includes('candidate name') || k.includes('participant name') || k.includes('applicant') || k.includes('उम्मीदवार') || k.includes('अभ्यर्थी')) {
       info.candidateName = v.slice(0, 60);
-    } else if (k.includes('center') || k.includes('centre') || k.includes('venue')) {
+    } else if (k.includes('center') || k.includes('centre') || k.includes('venue') || k.includes('केंद्र')) {
       info.venue = v.slice(0, 80);
-    } else if (k.includes('test name') || k.includes('exam name') || k.includes('subject') || k.includes('post name')) {
+    } else if (k.includes('test name') || k.includes('exam name') || k.includes('subject') || k.includes('post name') || k.includes('परीक्षा का नाम')) {
       info.examTitle = v.slice(0, 120);
-    } else if (k.includes('test date') || k.includes('exam date') || /^\d{2}\/\d{2}\/\d{4}$/.test(v)) {
+    } else if (k.includes('test date') || k.includes('exam date') || k.includes('तिथि') || /^\d{2}\/\d{2}\/\d{4}$/.test(v)) {
       info.shiftDate = v.slice(0, 40);
-    } else if (k.includes('test time') || k.includes('exam time') || k.includes('shift time')) {
+    } else if (k.includes('test time') || k.includes('exam time') || k.includes('shift time') || k.includes('समय')) {
       info.shiftTime = v.slice(0, 40);
     }
   }
@@ -348,9 +397,9 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, o
       continue;
     }
 
-    const qIdMatch = slice.match(/Question\s*ID\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-    const chosenMatch = slice.match(/Chosen\s*Option\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
-    const statusMatch = slice.match(/Status\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+    const qIdMatch = slice.match(/(?:Question\s*ID|प्रश्न\s*(?:आईडी|संख्या))\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+    const chosenMatch = slice.match(/(?:Chosen\s*Option|दिया\s*गया\s*उत्तर|चुना\s*गया\s*विकल्प)\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
+    const statusMatch = slice.match(/(?:Status|स्थिति)\s*:\s*<\/td>\s*<td[^>]*>([\s\S]*?)<\/td>/i);
     const rawStatus = statusMatch ? stripTags(statusMatch[1]) : '';
     const statusLower = rawStatus.toLowerCase();
 
@@ -366,7 +415,10 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, o
       }
     }
 
-    const isNotAnswered = statusLower.includes('not answered') || statusLower.includes('not attempted');
+    const isNotAnswered =
+      statusLower.includes('not answered') ||
+      statusLower.includes('not attempted') ||
+      statusLower.includes('अनुत्तरित');
     const isMarkedOnly = statusLower === 'marked for review';
     if (isNotAnswered || (isMarkedOnly && !countMarkedReviewAsAttempted)) {
       chosenOption = null;
@@ -414,6 +466,7 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, o
       const inner = tdMatch[2] || '';
       const isRightTd =
         /class=["'][^"']*rightAns[^"']*["']/i.test(attrs) ||
+        /color:\s*(?:green|#008000|#047857|#16a34a)/i.test(attrs) ||
         /tick[^"']*\.(png|gif|svg)/i.test(inner);
       if (isRightTd) {
         hasRightCell = true;

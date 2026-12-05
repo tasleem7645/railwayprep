@@ -84,15 +84,17 @@ export default function AnswerKeyVisualAnalytics({
   rankReport,
   examPreset = 'ntpc-grad-2025',
   difficultyId = 'moderate',
+  shiftComparison = null,
   onNavigateRoute = null,
 }) {
-  const maxMarks = Number(result?.totalQuestions || 100);
+  const activeMax = Number(result?.meritSummary?.maxMarks || result?.maxMarks || result?.totalQuestions || 100);
+  const maxMarks = activeMax;
   const wrongCount = Number(result?.wrong || 0);
   const correctCount = Number(result?.correct || 0);
   const bonusCount = Number(result?.bonus || 0);
   const negPenalty = Number(result?.negativePenalty || 0);
   const negPerWrong = Number(result?.negativePerWrong ?? 1 / 3);
-  const rawScore = Number(result?.rawScore || 0);
+  const rawScore = Number(result?.meritSummary?.rawScore ?? result?.rawScore ?? 0);
 
   // 1. Interactive "What-If Wrong Guess Eliminator" Slider
   const [skipWrongPct, setSkipWrongPct] = useState(50);
@@ -123,19 +125,43 @@ export default function AnswerKeyVisualAnalytics({
     };
   }, [wrongCount, skipWrongPct, negPerWrong, maxMarks, rawScore, correctCount, difficultyId, rankReport]);
 
-  // 2. Official RRB M_ij Normalization Formula Simulator
+  // 2. Official RRB M_ij Normalization Formula Simulator (auto-seeded from live shift & global data)
   const seededShiftMean =
     rankReport?.shiftStats?.shift_avg != null
       ? Number(rankReport.shiftStats.shift_avg)
       : Number((maxMarks * 0.52).toFixed(1));
+  const seededBaseMean =
+    shiftComparison?.global_avg != null
+      ? Number(shiftComparison.global_avg)
+      : Number((maxMarks * 0.56).toFixed(1));
+  const seededShiftTop =
+    rankReport?.shiftStats?.shift_top_avg != null
+      ? Number(rankReport.shiftStats.shift_top_avg)
+      : Number((maxMarks * 0.78).toFixed(1));
+  const seededGlobalTop =
+    shiftComparison?.global_top != null
+      ? Number(shiftComparison.global_top)
+      : Number((maxMarks * 0.82).toFixed(1));
+
   const [shiftMean, setShiftMean] = useState(seededShiftMean);
-  const [baseMean, setBaseMean] = useState(() => Number((maxMarks * 0.56).toFixed(1)));
-  const [shiftTopAvg, setShiftTopAvg] = useState(() => Number((maxMarks * 0.78).toFixed(1)));
-  const [globalTopAvg, setGlobalTopAvg] = useState(() => Number((maxMarks * 0.82).toFixed(1)));
+  const [baseMean, setBaseMean] = useState(seededBaseMean);
+  const [shiftTopAvg, setShiftTopAvg] = useState(seededShiftTop);
+  const [globalTopAvg, setGlobalTopAvg] = useState(seededGlobalTop);
+
+  React.useEffect(() => {
+    setShiftMean(seededShiftMean);
+  }, [seededShiftMean]);
+  React.useEffect(() => {
+    setBaseMean(seededBaseMean);
+  }, [seededBaseMean]);
+  React.useEffect(() => {
+    setShiftTopAvg(seededShiftTop);
+  }, [seededShiftTop]);
+  React.useEffect(() => {
+    setGlobalTopAvg(seededGlobalTop);
+  }, [seededGlobalTop]);
 
   const officialNormScore = useMemo(() => {
-    // M_ij = ((M_gt - M_gq) / (M_ti - M_iq)) * (M_ij_raw - M_iq) + M_gm
-    // Simplified standard RRB CEN equivalence using M_gq = 0.30*maxMarks & M_gm = baseMean
     const Mgq = maxMarks * 0.3;
     const denom = Math.max(5, shiftTopAvg - shiftMean);
     const numer = Math.max(5, globalTopAvg - Mgq);
@@ -144,6 +170,25 @@ export default function AnswerKeyVisualAnalytics({
   }, [maxMarks, shiftTopAvg, shiftMean, globalTopAvg, rawScore, baseMean]);
 
   const roadmap = NEXT_STAGE_GUIDES[examPreset] || NEXT_STAGE_GUIDES['ntpc-grad-2025'];
+
+  // 3. Score Distribution Bands (dynamic marks ranges for any maxMarks)
+  const distBands = useMemo(() => {
+    const counts = rankReport?.distribution?.counts || [12, 26, 34, 20, 8];
+    const sum = Math.max(1, counts.reduce((a, b) => a + Number(b || 0), 0));
+    const userBand = rankReport?.distribution?.userBand ?? 2;
+    const thresholds = [0, 0.3, 0.45, 0.6, 0.75, 1.0].map((r) =>
+      Number((r * maxMarks).toFixed(maxMarks % 10 === 0 ? 0 : 1))
+    );
+    return counts.map((c, idx) => {
+      const share = Math.round((Number(c || 0) / sum) * 100);
+      return {
+        label: `${thresholds[idx]}–${thresholds[idx + 1]}`,
+        count: Number(c || 0),
+        share,
+        isUser: idx === userBand,
+      };
+    });
+  }, [rankReport, maxMarks]);
 
   return (
     <div className="space-y-5">
@@ -196,6 +241,121 @@ export default function AnswerKeyVisualAnalytics({
                 </div>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* 1B. SHIFT MARKS DISTRIBUTION HISTOGRAM */}
+      {rankReport && (
+        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                <Flame className="w-4 h-4 text-teal-400" />
+                <span>Shift Score Distribution Curve (Score Brackets)</span>
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                {rankReport.distribution?.isEstimated
+                  ? 'Calibrated bell-curve benchmark for this exam level — live shift bars auto-populate as shiftmates check.'
+                  : 'Real crowdsourced score brackets submitted by candidates in your exact shift.'}
+              </p>
+            </div>
+            <span className="px-2.5 py-1 rounded-lg bg-teal-500/15 border border-teal-500/35 text-[10px] font-black text-teal-300">
+              {rankReport.distribution?.isEstimated ? 'CALIBRATED CURVE' : 'LIVE SHIFT DATA'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-5 gap-2 items-end h-36 pt-6 px-1">
+            {distBands.map((b) => {
+              const barH = Math.max(14, Math.min(100, b.share * 1.9));
+              return (
+                <div key={b.label} className="flex flex-col items-center justify-end h-full gap-1.5">
+                  <div className="text-[10px] font-black text-slate-300">
+                    {b.isUser && (
+                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-teal-500 text-slate-950 text-[9px] font-black">
+                        YOU
+                      </span>
+                    )}
+                    {b.share}%
+                  </div>
+                  <div className="w-full flex-1 flex items-end">
+                    <div
+                      style={{ height: `${barH}%` }}
+                      className={`w-full rounded-t-xl transition-all ${
+                        b.isUser
+                          ? 'bg-gradient-to-t from-teal-500 to-emerald-300 shadow-lg shadow-teal-500/25 border border-teal-300/60'
+                          : 'bg-slate-800 hover:bg-slate-700 border border-slate-700/60'
+                      }`}
+                    />
+                  </div>
+                  <div
+                    className={`text-[10px] font-bold truncate max-w-full ${
+                      b.isUser ? 'text-teal-300' : 'text-slate-400'
+                    }`}
+                  >
+                    {b.label}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 1C. MULTI-SHIFT DIFFICULTY & AVERAGE LEADERBOARD (When Exam Shifts Data Available) */}
+      {shiftComparison?.shifts?.length > 0 && (
+        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>All-Shifts Difficulty &amp; Average Leaderboard</span>
+            </h3>
+            {shiftComparison.global_avg !== null && (
+              <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-bold text-cyan-300">
+                All-Shift Mean (M_gm): {shiftComparison.global_avg}
+              </span>
+            )}
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-slate-800">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-black">
+                <tr>
+                  <th className="px-3 py-2">Shift</th>
+                  <th className="px-2 py-2 text-center">Checked</th>
+                  <th className="px-2 py-2 text-center">Avg (M_iq)</th>
+                  <th className="px-2 py-2 text-center">Topper</th>
+                  <th className="px-3 py-2 text-right">Difficulty</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80 bg-slate-950/60">
+                {shiftComparison.shifts.slice(0, 8).map((sh) => {
+                  const isCurrent = sh.shift_key === result?.shiftKey;
+                  const gAvg = Number(shiftComparison.global_avg || sh.avg_score);
+                  const diffLabel =
+                    Number(sh.avg_score) <= gAvg - 2
+                      ? { txt: 'Hard (+Gain)', cls: 'bg-rose-500/15 text-rose-300' }
+                      : Number(sh.avg_score) >= gAvg + 2
+                      ? { txt: 'Easy Shift', cls: 'bg-emerald-500/15 text-emerald-300' }
+                      : { txt: 'Moderate', cls: 'bg-amber-500/15 text-amber-300' };
+                  return (
+                    <tr key={sh.shift_key} className={isCurrent ? 'bg-teal-500/10' : 'hover:bg-slate-800/30'}>
+                      <td className="px-3 py-2 font-bold text-white max-w-[210px] truncate">
+                        {isCurrent && <span className="text-teal-300 mr-1">★</span>}
+                        {sh.exam_title || sh.shift_key}
+                      </td>
+                      <td className="px-2 py-2 text-center text-slate-300 font-bold">{sh.candidates}</td>
+                      <td className="px-2 py-2 text-center text-cyan-300 font-black">{sh.avg_score}</td>
+                      <td className="px-2 py-2 text-center text-amber-300 font-bold">{sh.topper_score}</td>
+                      <td className="px-3 py-2 text-right">
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-black ${diffLabel.cls}`}>
+                          {diffLabel.txt}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
@@ -254,6 +414,121 @@ export default function AnswerKeyVisualAnalytics({
                 {whatIf.projSafe > whatIf.currSafe ? `+${whatIf.projSafe - whatIf.currSafe} extra zones!` : 'Current tier'}
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 1B. SHIFT MARKS DISTRIBUTION HISTOGRAM */}
+      {rankReport && (
+        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
+                <Flame className="w-4 h-4 text-teal-400" />
+                <span>Shift Score Distribution Curve (Score Brackets)</span>
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                {rankReport.distribution?.isEstimated
+                  ? 'Calibrated bell-curve benchmark for this exam level — live shift bars auto-populate as shiftmates check.'
+                  : 'Real crowdsourced score brackets submitted by candidates in your exact shift.'}
+              </p>
+            </div>
+            <span className="px-2.5 py-1 rounded-lg bg-teal-500/15 border border-teal-500/35 text-[10px] font-black text-teal-300">
+              {rankReport.distribution?.isEstimated ? 'CALIBRATED CURVE' : 'LIVE SHIFT DATA'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-5 gap-2 items-end h-36 pt-6 px-1">
+            {distBands.map((b) => {
+              const barH = Math.max(14, Math.min(100, b.share * 1.9));
+              return (
+                <div key={b.label} className="flex flex-col items-center justify-end h-full gap-1.5">
+                  <div className="text-[10px] font-black text-slate-300">
+                    {b.isUser && (
+                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-teal-500 text-slate-950 text-[9px] font-black">
+                        YOU
+                      </span>
+                    )}
+                    {b.share}%
+                  </div>
+                  <div className="w-full flex-1 flex items-end">
+                    <div
+                      style={{ height: `${barH}%` }}
+                      className={`w-full rounded-t-xl transition-all ${
+                        b.isUser
+                          ? 'bg-gradient-to-t from-teal-500 to-emerald-300 shadow-lg shadow-teal-500/25 border border-teal-300/60'
+                          : 'bg-slate-800 hover:bg-slate-700 border border-slate-700/60'
+                      }`}
+                    />
+                  </div>
+                  <div
+                    className={`text-[10px] font-bold truncate max-w-full ${
+                      b.isUser ? 'text-teal-300' : 'text-slate-400'
+                    }`}
+                  >
+                    {b.label}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 1C. MULTI-SHIFT DIFFICULTY & AVERAGE LEADERBOARD (When Exam Shifts Data Available) */}
+      {shiftComparison?.shifts?.length > 0 && (
+        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
+              <Award className="w-4 h-4 text-amber-400" />
+              <span>All-Shifts Difficulty &amp; Average Leaderboard</span>
+            </h3>
+            {shiftComparison.global_avg !== null && (
+              <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-700 text-[10px] font-bold text-cyan-300">
+                All-Shift Mean (M_gm): {shiftComparison.global_avg}
+              </span>
+            )}
+          </div>
+          <div className="overflow-x-auto rounded-2xl border border-slate-800">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-black">
+                <tr>
+                  <th className="px-3 py-2">Shift</th>
+                  <th className="px-2 py-2 text-center">Checked</th>
+                  <th className="px-2 py-2 text-center">Avg (M_iq)</th>
+                  <th className="px-2 py-2 text-center">Topper</th>
+                  <th className="px-3 py-2 text-right">Difficulty</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80 bg-slate-950/60">
+                {shiftComparison.shifts.slice(0, 8).map((sh) => {
+                  const isCurrent = sh.shift_key === result?.shiftKey;
+                  const gAvg = Number(shiftComparison.global_avg || sh.avg_score);
+                  const diffLabel =
+                    Number(sh.avg_score) <= gAvg - 2
+                      ? { txt: 'Hard (+Gain)', cls: 'bg-rose-500/15 text-rose-300' }
+                      : Number(sh.avg_score) >= gAvg + 2
+                      ? { txt: 'Easy Shift', cls: 'bg-emerald-500/15 text-emerald-300' }
+                      : { txt: 'Moderate', cls: 'bg-amber-500/15 text-amber-300' };
+                  return (
+                    <tr key={sh.shift_key} className={isCurrent ? 'bg-teal-500/10' : 'hover:bg-slate-800/30'}>
+                      <td className="px-3 py-2 font-bold text-white max-w-[210px] truncate">
+                        {isCurrent && <span className="text-teal-300 mr-1">★</span>}
+                        {sh.exam_title || sh.shift_key}
+                      </td>
+                      <td className="px-2 py-2 text-center text-slate-300 font-bold">{sh.candidates}</td>
+                      <td className="px-2 py-2 text-center text-cyan-300 font-black">{sh.avg_score}</td>
+                      <td className="px-2 py-2 text-center text-amber-300 font-bold">{sh.topper_score}</td>
+                      <td className="px-3 py-2 text-right">
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-black ${diffLabel.cls}`}>
+                          {diffLabel.txt}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
       )}

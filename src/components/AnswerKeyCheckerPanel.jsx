@@ -32,6 +32,11 @@ import {
   ExternalLink,
   Eye,
   X,
+  Flame,
+  QrCode,
+  Sun,
+  Moon,
+  Swords,
 } from 'lucide-react';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
 import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../utils/cutoffCalculator';
@@ -39,6 +44,9 @@ import {
   RANK_EXAM_PRESETS,
   HORIZONTAL_RESERVATIONS,
   fetchShiftRankAndPrediction,
+  fetchExamShiftsComparison,
+  fetchShiftObjectionCounts,
+  toggleQuestionObjectionFlag,
   buildRankCompareUrl,
   parseRankShareParams,
 } from '../utils/shiftRankService';
@@ -49,9 +57,11 @@ import {
   prefetchAnswerKeyHtml,
   loadAnswerKeyHistory,
   saveAnswerKeyHistoryEntry,
+  loadFullHistorySheet,
+  DIGIALM_BOOKMARKLET_CODE,
 } from '../utils/answerKeyUrlFetcher';
 import { generateScoreCardImage } from '../utils/scoreCardGenerator';
-import { saveWrongAnswerKeyQuestionsToMistakes } from '../utils/answerKeyMistakeBridge';
+import { saveWrongAnswerKeyQuestionsToMistakes, buildAnswerKeyPracticeQuiz } from '../utils/answerKeyMistakeBridge';
 import { exportAnswerKeyCleanPdf } from '../utils/answerKeyPdfExport';
 import { buildCustomTopicQuiz } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
@@ -60,6 +70,13 @@ import AnswerKeyVisualAnalytics from './AnswerKeyVisualAnalytics';
 const ZONES_LIST = RRB_ZONES;
 
 const OPTION_LABELS = { 1: 'A / 1', 2: 'B / 2', 3: 'C / 3', 4: 'D / 4' };
+
+const MARKING_PRESETS = {
+  rrb_standard: { id: 'rrb_standard', label: '+1 / -0.33', pos: 1, neg: 1 / 3, ruleText: 'Official RRB +1 / -0.33 Rule' },
+  quarter_neg: { id: 'quarter_neg', label: '+1 / -0.25', pos: 1, neg: 0.25, ruleText: 'Marking Rule: +1 / -0.25 Negative' },
+  double_marks: { id: 'double_marks', label: '+2 / -0.50', pos: 2, neg: 0.5, ruleText: 'Marking Rule: +2 / -0.50 Negative' },
+  no_negative: { id: 'no_negative', label: '+1 / 0', pos: 1, neg: 0, ruleText: 'Marking Rule: +1 / 0 (No Negative)' },
+};
 
 const ROUTE_TO_PRESET = {
   'tools/rrb-ntpc-answer-key-calculator': 'ntpc-grad-2025',
@@ -142,6 +159,8 @@ export default function AnswerKeyCheckerPanel({
   const [copiedQid, setCopiedQid] = useState(null);
   const [downloadingPng, setDownloadingPng] = useState(false);
   const [includeNameOnPng, setIncludeNameOnPng] = useState(true);
+  const [pngTheme, setPngTheme] = useState('dark'); // 'dark' | 'light'
+  const [includeQrOnPng, setIncludeQrOnPng] = useState(true);
   const [pngPreviewAsset, setPngPreviewAsset] = useState(null);
   const [launchingDrill, setLaunchingDrill] = useState(false);
   const [showAllZones, setShowAllZones] = useState(false);
@@ -153,6 +172,11 @@ export default function AnswerKeyCheckerPanel({
   const [expandedQKey, setExpandedQKey] = useState(null);
   const [objectionDraftKey, setObjectionDraftKey] = useState(null);
   const [copiedObjDraft, setCopiedObjDraft] = useState(null);
+  const [friendBenchmark, setFriendBenchmark] = useState(null);
+  const [shiftComparison, setShiftComparison] = useState(null);
+  const [objectionData, setObjectionData] = useState({ counts: {}, userFlagged: [], isLive: false });
+  const [showBookmarklet, setShowBookmarklet] = useState(false);
+  const [copiedBookmarklet, setCopiedBookmarklet] = useState(false);
 
   const fileRef = useRef(null);
 
@@ -178,19 +202,29 @@ export default function AnswerKeyCheckerPanel({
     if (!shared) return;
     if (shared.exam) setExamPreset(shared.exam);
     if (shared.label) setManualShiftLabel(shared.label);
-    setInputTab('manual');
+    if (shared.friendScore !== null) {
+      setFriendBenchmark({
+        score: shared.friendScore,
+        acc: shared.friendAcc,
+        label: shared.label || 'Friend Shift Score',
+      });
+    }
+    setInputTab('url');
   }, []);
 
   const getParserOptions = (
     mode = markingMode,
     mr = countMarkedReview,
     bonus = countBonus
-  ) => ({
-    positivePerCorrect: 1,
-    negativePerWrong: mode === 'no_negative' ? 0 : 1 / 3,
-    countMarkedReviewAsAttempted: mr,
-    countBonus: bonus,
-  });
+  ) => {
+    const preset = MARKING_PRESETS[mode] || MARKING_PRESETS.rrb_standard;
+    return {
+      positivePerCorrect: preset.pos,
+      negativePerWrong: preset.neg,
+      countMarkedReviewAsAttempted: mr,
+      countBonus: bonus,
+    };
+  };
 
   const activePresetObj =
     RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
@@ -337,6 +371,9 @@ export default function AnswerKeyCheckerPanel({
     });
   };
 
+  const activeMeritScore = result?.meritSummary?.rawScore ?? result?.rawScore ?? 0;
+  const activeMeritMax = result?.meritSummary?.maxMarks ?? result?.maxMarks ?? result?.totalQuestions ?? activePresetObj.maxMarks;
+
   // Refresh Rank, Horizontal Cutoff & 21 RRB Benchmarks cleanly on parameter change
   useEffect(() => {
     if (!result) {
@@ -352,9 +389,9 @@ export default function AnswerKeyCheckerPanel({
       category,
       reservation,
       zoneCode,
-      rawScore: result.rawScore,
-      maxMarks: result.totalQuestions || activePresetObj.maxMarks,
-      accuracy: result.accuracy,
+      rawScore: activeMeritScore,
+      maxMarks: activeMeritMax || activePresetObj.maxMarks,
+      accuracy: result.meritSummary?.accuracy ?? result.accuracy,
       isSampleDemo,
       difficultyId,
     })
@@ -367,7 +404,33 @@ export default function AnswerKeyCheckerPanel({
     return () => {
       alive = false;
     };
-  }, [result, examPreset, category, reservation, zoneCode, difficultyId, isSampleDemo, activePresetObj.maxMarks]);
+  }, [result, examPreset, category, reservation, zoneCode, difficultyId, isSampleDemo, activePresetObj.maxMarks, activeMeritScore, activeMeritMax]);
+
+  // Load Exam Multi-Shift Difficulty Leaderboard + Crowd Objection Consensus Counts
+  useEffect(() => {
+    let alive = true;
+    const presetKey = result?.examPreset || examPreset;
+    fetchExamShiftsComparison(presetKey).then((cmp) => {
+      if (alive) setShiftComparison(cmp);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [result?.examPreset, examPreset]);
+
+  useEffect(() => {
+    if (!result?.shiftKey) {
+      setObjectionData({ counts: {}, userFlagged: [], isLive: false });
+      return undefined;
+    }
+    let alive = true;
+    fetchShiftObjectionCounts(result.shiftKey).then((objRes) => {
+      if (alive && objRes) setObjectionData(objRes);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [result?.shiftKey]);
 
   useEffect(() => {
     setPngPreviewAsset(null);
@@ -384,7 +447,7 @@ export default function AnswerKeyCheckerPanel({
     return () => {
       alive = false;
     };
-  }, [includeNameOnPng, category, zoneCode, reservation, difficultyId, rankReport?.normEst?.normalizedScore, rankReport?.shiftStats?.overall_rank]);
+  }, [includeNameOnPng, pngTheme, includeQrOnPng, category, zoneCode, reservation, difficultyId, rankReport?.normEst?.normalizedScore, rankReport?.shiftStats?.overall_rank]);
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
@@ -419,11 +482,17 @@ export default function AnswerKeyCheckerPanel({
     evaluateHtmlInput(SAMPLE_RRB_RESPONSE_HTML, markingMode, 'sample_demo');
   };
 
-  const handleRestoreHistory = (histItem) => {
+  const handleRestoreHistory = async (histItem) => {
     setParseError('');
     setIsSampleDemo(false);
     if (histItem.examPreset) setExamPreset(histItem.examPreset);
     setResult(histItem);
+    if ((!histItem.questions || !histItem.questions.length) && histItem.hasIndexedQuestions) {
+      const fullSheet = await loadFullHistorySheet(histItem.shiftKey);
+      if (fullSheet?.questions?.length) {
+        setResult(fullSheet);
+      }
+    }
   };
 
   const handleReset = () => {
@@ -449,6 +518,8 @@ export default function AnswerKeyCheckerPanel({
         examPreset: result.examPreset || examPreset,
         shiftKey: result.shiftKey,
         examTitle: result.shiftTime || result.examTitle,
+        friendScore: activeMeritScore,
+        friendAcc: result.meritSummary?.accuracy ?? result.accuracy,
       })
     : directCheckerUrl;
 
@@ -517,19 +588,19 @@ export default function AnswerKeyCheckerPanel({
         : `Norm ${normScore} (Target ${rankReport?.threshold ?? '-'})`;
 
     const shiftMetaLine = [result.shiftDate, result.venue].filter(Boolean).join(' • ');
-    const markingLabel =
-      markingMode === 'no_negative'
-        ? 'Marking Rule: +1 / 0 (No Negative)'
-        : 'Official RRB +1 / -0.33 Rule';
+    const markingLabel = (MARKING_PRESETS[markingMode] || MARKING_PRESETS.rrb_standard).ruleText;
+    const qualifyingNote = result.meritSummary
+      ? `Part B Qualifying: ${result.meritSummary.qualifyingScore}/${result.meritSummary.qualifyingMaxMarks} (${result.meritSummary.qualifyingPct}% • ${result.meritSummary.qualifyingPassed ? 'PASS' : 'FAIL'})`
+      : '';
 
     const asset = await generateScoreCardImage({
       testTitle: result.examTitle,
-      score: result.rawScore,
-      maxMarks: result.totalQuestions,
-      accuracy: result.accuracy,
-      correctCount: result.correct ?? '—',
-      wrongCount: result.wrong ?? '—',
-      skippedCount: result.unattempted ?? null,
+      score: activeMeritScore,
+      maxMarks: activeMeritMax,
+      accuracy: result.meritSummary?.accuracy ?? result.accuracy,
+      correctCount: result.meritSummary?.correct ?? result.correct ?? '—',
+      wrongCount: result.meritSummary?.wrong ?? result.wrong ?? '—',
+      skippedCount: result.meritSummary?.unattempted ?? result.unattempted ?? null,
       timeTakenText: result.shiftTime || result.shiftDate || 'Official Shift',
       percentile: pct,
       rankLabel: rankLbl,
@@ -546,6 +617,9 @@ export default function AnswerKeyCheckerPanel({
       normBoost,
       sections: result.sections || [],
       markingLabel,
+      cardTheme: pngTheme,
+      includeQr: includeQrOnPng,
+      qualifyingNote,
     });
     return {
       ...asset,
@@ -594,6 +668,34 @@ export default function AnswerKeyCheckerPanel({
       // Fallback to WhatsApp URL share below
     }
     handleShareWhatsApp();
+  };
+
+  const handleLaunchOwnWrongCbt = () => {
+    if (!result || !onStartCustomQuiz) return;
+    const quiz = buildAnswerKeyPracticeQuiz({
+      result,
+      mode: result.wrong > 0 ? 'wrong' : 'unattempted',
+      maxQuestions: 30,
+    });
+    if (quiz) {
+      trackEvent('answer_key_reattempt_wrong_cbt', { q_count: quiz.totalQuestions });
+      onStartCustomQuiz(quiz);
+    } else {
+      handleLaunchWeakDrill();
+    }
+  };
+
+  const handleToggleQuestionFlag = async (qid) => {
+    if (!result?.shiftKey || !qid) return;
+    const res = await toggleQuestionObjectionFlag({
+      shiftKey: result.shiftKey,
+      questionId: qid,
+      examPreset: result.examPreset || examPreset,
+    });
+    if (res) {
+      setObjectionData(res);
+      trackEvent('answer_key_flag_objection', { qid, active: res.active });
+    }
   };
 
   const handleLaunchWeakDrill = async () => {
@@ -748,6 +850,37 @@ export default function AnswerKeyCheckerPanel({
         )}
       </div>
 
+      {/* FRIEND VS-BATTLE CHALLENGE BANNER (When opened via ?fs= friend rank share URL) */}
+      {friendBenchmark && (
+        <div className="rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-900 to-teal-500/15 border border-amber-400/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Swords className="w-5 h-5 text-amber-300 shrink-0" />
+            <div className="text-xs">
+              <div className="font-black text-amber-200">
+                Shiftmate Head-to-Head Challenge: Target {friendBenchmark.score}{' '}
+                {friendBenchmark.acc ? `(${friendBenchmark.acc}% Accuracy)` : ''}
+              </div>
+              <div className="text-[11px] text-slate-300">
+                नीचे अपनी Digialm URL या स्कोर डालें और देखें आप अपने शिफ्टमेट से कितने अंक आगे या पीछे हैं!
+              </div>
+            </div>
+          </div>
+          {result && (
+            <span
+              className={`px-3 py-1 rounded-xl text-xs font-black ${
+                activeMeritScore >= friendBenchmark.score
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+              }`}
+            >
+              {activeMeritScore >= friendBenchmark.score
+                ? `🏆 You Lead (+${(activeMeritScore - friendBenchmark.score).toFixed(2)})`
+                : `⚡ Behind (${(activeMeritScore - friendBenchmark.score).toFixed(2)})`}
+            </span>
+          )}
+        </div>
+      )}
+
       {/* MAIN TWO-COLUMN CHECKER + REPORT GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* LEFT COLUMN: INPUTS, MARKING RULES & PROFILE */}
@@ -829,6 +962,45 @@ export default function AnswerKeyCheckerPanel({
                   {urlStatusMsg}
                 </div>
               )}
+
+              {/* Chrome Mobile / Locked Portal 1-Tap Bookmarklet Helper */}
+              <div className="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setShowBookmarklet((v) => !v)}
+                  className="w-full flex items-center justify-between text-slate-300 font-bold cursor-pointer"
+                >
+                  <span>URL नहीं मिल रहा / Login portal के अंदर खुला है? (1-Tap Chrome Extractor)</span>
+                  {showBookmarklet ? <ChevronUp className="w-3.5 h-3.5 text-teal-400" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400" />}
+                </button>
+                {showBookmarklet && (
+                  <div className="mt-2 pt-2 border-t border-slate-800 space-y-2 text-slate-400 leading-relaxed">
+                    <p>
+                      ऑफिशियल <strong className="text-slate-200">rrb.digialm.com</strong> टैब में URL कॉपी करने या HTML सेव करने के लिए Chrome के <strong className="text-teal-300">Share / Download Page</strong> दबाएँ और &ldquo;Upload .HTML&rdquo; चुनें — या यह 1-Tap Bookmarklet बुकमार्क में सेव करें:
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <code className="flex-1 truncate px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono text-[10px] text-cyan-300">
+                        {DIGIALM_BOOKMARKLET_CODE}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(DIGIALM_BOOKMARKLET_CODE);
+                            setCopiedBookmarklet(true);
+                            setTimeout(() => setCopiedBookmarklet(false), 2000);
+                          } catch {
+                            // Ignore
+                          }
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-500/40 text-teal-200 text-[10px] font-black cursor-pointer shrink-0"
+                      >
+                        {copiedBookmarklet ? 'Copied ✓' : 'Copy Code'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
@@ -909,27 +1081,21 @@ export default function AnswerKeyCheckerPanel({
           {/* MARKING RULES (Only for URL/HTML modes) */}
           {inputTab !== 'manual' && (
             <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2.5">
-              <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-slate-300">Marking Scheme:</span>
-                <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => handleRuleChange('rrb_standard', countMarkedReview, countBonus)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ${
-                      markingMode === 'rrb_standard' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    +1 / -0.33
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRuleChange('no_negative', countMarkedReview, countBonus)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer ${
-                      markingMode === 'no_negative' ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
-                    }`}
-                  >
-                    +1 / 0
-                  </button>
+                <div className="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                  {Object.values(MARKING_PRESETS).map((mp) => (
+                    <button
+                      key={mp.id}
+                      type="button"
+                      onClick={() => handleRuleChange(mp.id, countMarkedReview, countBonus)}
+                      className={`px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ${
+                        markingMode === mp.id ? 'bg-teal-500 text-slate-950' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {mp.label}
+                    </button>
+                  ))}
                 </div>
               </div>
               <div className="flex flex-wrap gap-3 text-[11px] text-slate-300">
@@ -1115,13 +1281,18 @@ export default function AnswerKeyCheckerPanel({
                   <div>
                     <div className="text-[11px] font-black uppercase text-teal-300 tracking-wider">
                       {result.examTitle}
+                      {result.meritSummary && (
+                        <span className="ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px]">
+                          Part-A Merit Isolated
+                        </span>
+                      )}
                     </div>
                     <div className="text-4xl sm:text-5xl font-black text-white mt-1">
-                      {result.rawScore}{' '}
-                      <span className="text-lg text-slate-500 font-semibold">/ {result.totalQuestions}</span>
+                      {activeMeritScore}{' '}
+                      <span className="text-lg text-slate-500 font-semibold">/ {activeMeritMax}</span>
                     </div>
                     <div className="text-xs text-slate-400 mt-1">
-                      Accuracy: <strong className="text-amber-300">{result.accuracy}%</strong>
+                      Accuracy: <strong className="text-amber-300">{result.meritSummary?.accuracy ?? result.accuracy}%</strong>
                       {result.format !== 'manual_score' && (
                         <>
                           {' '}• Positive: <strong className="text-emerald-400">+{result.positiveMarks}</strong> • Negative:{' '}
@@ -1129,6 +1300,15 @@ export default function AnswerKeyCheckerPanel({
                         </>
                       )}
                     </div>
+                    {result.meritSummary && (
+                      <div className="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px]">
+                        <span className="text-slate-400">{result.meritSummary.qualifyingName}:</span>
+                        <strong className={result.meritSummary.qualifyingPassed ? 'text-emerald-300' : 'text-rose-300'}>
+                          {result.meritSummary.qualifyingScore}/{result.meritSummary.qualifyingMaxMarks} ({result.meritSummary.qualifyingPct}% •{' '}
+                          {result.meritSummary.qualifyingPassed ? 'QUALIFIED ≥35%' : 'BELOW 35%'})
+                        </strong>
+                      </div>
+                    )}
                   </div>
 
                   {rankReport?.normEst && (
@@ -1193,7 +1373,7 @@ export default function AnswerKeyCheckerPanel({
 
                     {rankReport.shiftStats?.total_in_shift > 0 ? (
                       <>
-                        <div className="grid grid-cols-3 gap-2 text-center">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                           <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
                             <div className="text-[10px] text-slate-400">Shift Rank</div>
                             <div className="text-base font-black text-amber-300">
@@ -1207,6 +1387,16 @@ export default function AnswerKeyCheckerPanel({
                               {rankReport.shiftStats.category_rank
                                 ? `#${rankReport.shiftStats.category_rank} / ${rankReport.shiftStats.category_total}`
                                 : '—'}
+                            </div>
+                          </div>
+                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div className="text-[10px] text-slate-400">{zoneCode} Zone Rank</div>
+                            <div className="text-base font-black text-teal-300">
+                              {rankReport.shiftStats.zone_rank
+                                ? `#${rankReport.shiftStats.zone_rank} / ${rankReport.shiftStats.zone_total}`
+                                : zoneCode === 'ALL'
+                                ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
+                                : 'Pending'}
                             </div>
                           </div>
                           <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
@@ -1419,19 +1609,46 @@ export default function AnswerKeyCheckerPanel({
                     </div>
                   </div>
 
-                  {/* Privacy Toggle for PNG Scorecard */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/75 border border-slate-800/80 text-[11px] text-slate-300">
-                    <label className="inline-flex items-center gap-2 cursor-pointer font-semibold">
-                      <input
-                        type="checkbox"
-                        checked={includeNameOnPng}
-                        onChange={(e) => setIncludeNameOnPng(e.target.checked)}
-                        className="accent-amber-400 rounded"
-                      />
-                      <span>
-                        Show Candidate Name on PNG ({result.candidateName || 'Railway Aspirant'})
-                      </span>
-                    </label>
+                  {/* Privacy, QR Code & Theme Controls for PNG Scorecard */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-slate-950/75 border border-slate-800/80 text-[11px] text-slate-300">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
+                        <input
+                          type="checkbox"
+                          checked={includeNameOnPng}
+                          onChange={(e) => setIncludeNameOnPng(e.target.checked)}
+                          className="accent-amber-400 rounded"
+                        />
+                        <span>Name ({result.candidateName || 'Aspirant'})</span>
+                      </label>
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
+                        <input
+                          type="checkbox"
+                          checked={includeQrOnPng}
+                          onChange={(e) => setIncludeQrOnPng(e.target.checked)}
+                          className="accent-teal-400 rounded"
+                        />
+                        <QrCode className="w-3.5 h-3.5 text-teal-400" />
+                        <span>Scan QR</span>
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setPngTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-black text-slate-200 cursor-pointer"
+                      >
+                        {pngTheme === 'dark' ? (
+                          <>
+                            <Moon className="w-3 h-3 text-amber-300" />
+                            <span>Dark Card</span>
+                          </>
+                        ) : (
+                          <>
+                            <Sun className="w-3 h-3 text-amber-300" />
+                            <span>Light Print</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                     <button
                       type="button"
                       onClick={() => handleDownloadScorecardPng(true)}
@@ -1475,31 +1692,53 @@ export default function AnswerKeyCheckerPanel({
                     </div>
                   )}
 
-                  {/* Weak-Section Practice Loop (Exclusive RailwayPrep Advantage) */}
-                  <button
-                    type="button"
-                    disabled={launchingDrill}
-                    onClick={handleLaunchWeakDrill}
-                    className="w-full py-3 px-4 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <Target className="w-4 h-4 text-cyan-400" />
-                    <span>
-                      {launchingDrill
-                        ? 'Preparing Live 15-Q Recovery CBT...'
-                        : result.weakestSection
-                        ? `Boost Weakest Section (${result.weakestSection}): Launch 15-Q Official PYQ Mini CBT →`
-                        : 'Practice Top Repeated PYQs in Live TCS CBT →'}
-                    </span>
-                  </button>
+                  {/* Re-Attempt Own Wrong Shift Questions + Weak-Section PYQ Drill */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {result.format !== 'manual_score' && (result.wrong > 0 || result.unattempted > 0) && onStartCustomQuiz && (
+                      <button
+                        type="button"
+                        onClick={handleLaunchOwnWrongCbt}
+                        className="py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500/20 to-rose-500/15 hover:brightness-110 border border-amber-400/45 text-amber-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <Play className="w-4 h-4 text-amber-300 fill-amber-300 shrink-0" />
+                        <span>
+                          {result.wrong > 0
+                            ? `Re-Attempt My ${Math.min(30, result.wrong)} Wrong Shift Qs in Live CBT →`
+                            : `Practice My ${Math.min(30, result.unattempted)} Skipped Shift Qs Live →`}
+                        </span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      disabled={launchingDrill}
+                      onClick={handleLaunchWeakDrill}
+                      className={`py-3 px-4 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 font-black text-xs flex items-center justify-center gap-2 cursor-pointer ${
+                        result.format === 'manual_score' || (!result.wrong && !result.unattempted) || !onStartCustomQuiz
+                          ? 'sm:col-span-2'
+                          : ''
+                      }`}
+                    >
+                      <Target className="w-4 h-4 text-cyan-400 shrink-0" />
+                      <span>
+                        {launchingDrill
+                          ? 'Preparing Live 15-Q Recovery CBT...'
+                          : result.weakestSection
+                          ? `Boost Weakest (${result.weakestSection}): 15-Q Official PYQ CBT →`
+                          : 'Practice Top Repeated PYQs in Live TCS CBT →'}
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
-              {/* VISUAL ANALYTICS, WHAT-IF SIMULATOR, OFFICIAL NORMALIZATION & NEXT-STAGE ROADMAP */}
+              {/* VISUAL ANALYTICS, HISTOGRAM, SHIFT COMPARISON, WHAT-IF & M_ij NORMALIZATION */}
               <AnswerKeyVisualAnalytics
                 result={result}
                 rankReport={rankReport}
                 examPreset={result.examPreset || examPreset}
                 difficultyId={difficultyId}
+                shiftComparison={shiftComparison}
                 onNavigateRoute={onNavigateRoute}
               />
 
@@ -1582,6 +1821,32 @@ export default function AnswerKeyCheckerPanel({
                     />
                   </div>
 
+                  {/* Crowd-Flagged Wrong Official Answer Consensus Strip */}
+                  {Object.keys(objectionData.counts || {}).length > 0 && (
+                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="font-black text-rose-300 inline-flex items-center gap-1">
+                        <Flame className="w-3.5 h-3.5 text-amber-400" />
+                        Crowd Flagged Wrong Key QIDs:
+                      </span>
+                      {Object.entries(objectionData.counts)
+                        .sort((a, b) => Number(b[1]) - Number(a[1]))
+                        .slice(0, 5)
+                        .map(([qid, cnt]) => (
+                          <button
+                            key={qid}
+                            type="button"
+                            onClick={() => {
+                              setQFilter('all');
+                              setQSearch(qid);
+                            }}
+                            className="px-2 py-0.5 rounded-lg bg-slate-950 border border-rose-500/35 text-amber-200 font-mono font-bold hover:border-amber-400 cursor-pointer"
+                          >
+                            {qid} ({cnt})
+                          </button>
+                        ))}
+                    </div>
+                  )}
+
                   <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
                     {filteredQuestionsAudit.length === 0 ? (
                       <div className="py-6 text-center text-xs text-slate-400">
@@ -1640,6 +1905,21 @@ export default function AnswerKeyCheckerPanel({
                                     {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                                   </button>
                                 )}
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleQuestionFlag(q.id)}
+                                  className={`px-2.5 py-1.5 rounded-xl border text-[10px] font-extrabold inline-flex items-center gap-1 cursor-pointer ${
+                                    objectionData.userFlagged?.includes(String(q.id))
+                                      ? 'bg-rose-500/20 border-rose-500/50 text-rose-200'
+                                      : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-300'
+                                  }`}
+                                  title="Report/Flag Official Key Error in Crowd Consensus"
+                                >
+                                  <Flame className="w-3 h-3 text-amber-400" />
+                                  <span>
+                                    Flag ({objectionData.counts?.[String(q.id)] || 0})
+                                  </span>
+                                </button>
                                 <button
                                   type="button"
                                   onClick={() => setObjectionDraftKey(showObjDraft ? null : rowKey)}

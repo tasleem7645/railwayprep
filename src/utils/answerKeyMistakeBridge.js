@@ -1,7 +1,41 @@
-// Bridge to import verified wrong answers from Digialm Answer Key directly into Mistake Notebook (गलती डायरी)
+// Bridge to import verified wrong answers from Digialm Answer Key into Mistake Notebook (गलती डायरी)
+// and build instant Live Timed CBT Re-Attempt Quizzes directly from a student's own Digialm sheet.
 import { notifyStudyStateChanged } from './studySyncEvents';
 
 const MISTAKE_STORAGE_KEY = 'railwayprep_mistake_notebook';
+
+export function formatAnswerKeyQuestionForCbt(q, idx = 0, examTitle = 'RRB CBT Response Sheet') {
+  const cleanOpts =
+    Array.isArray(q.options) && q.options.length >= 2
+      ? [0, 1, 2, 3].map((i) => q.options[i] || `Option ${i + 1}`)
+      : ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
+  const rightIdx = q.correctOption ? Math.max(0, Math.min(3, Number(q.correctOption) - 1)) : 0;
+  const chosenIdx = q.chosenOption ? Math.max(0, Math.min(3, Number(q.chosenOption) - 1)) : -1;
+  const promptTxt = String(q.fullQuestion || q.snippet || `Question ${q.qNo || idx + 1}`).trim();
+  const rightText = cleanOpts[rightIdx] || '';
+
+  return {
+    id: idx + 1,
+    shiftQuestionNo: q.qNo || idx + 1,
+    originalId: `ak_${q.id}`,
+    section: q.section || 'General',
+    subject: q.section || 'General',
+    topic: `${String(examTitle || 'RRB Key').slice(0, 34)} • QID ${q.id}`,
+    question: { en: promptTxt, hi: promptTxt },
+    options: { en: cleanOpts, hi: cleanOpts },
+    image: q.imageUrl || null,
+    userAnswerIndex: chosenIdx,
+    correctIndex: rightIdx,
+    explanation: {
+      en: `Official RRB Digialm Key: Option ${rightIdx + 1} (${rightText}). Question ID: ${q.id}.`,
+      hi: `आधिकारिक रेलवे उत्तर कुंजी: विकल्प ${rightIdx + 1} (${rightText})। प्रश्न ID: ${q.id}।`,
+    },
+    solution: {
+      en: `Official RRB Digialm Key: Option ${rightIdx + 1} (${rightText}). Uploaded Question ID: ${q.id}.`,
+      hi: `आधिकारिक रेलवे उत्तर कुंजी: विकल्प ${rightIdx + 1} (${rightText})। प्रश्न ID: ${q.id}।`,
+    },
+  };
+}
 
 export function saveWrongAnswerKeyQuestionsToMistakes({
   questions = [],
@@ -26,40 +60,22 @@ export function saveWrongAnswerKeyQuestionsToMistakes({
   const now = Date.now();
   const toAdd = [];
 
-  for (const q of wrongQs) {
-    const uid = `ak_${q.id}`;
-    if (seenIds.has(uid)) continue;
+  wrongQs.forEach((q, idx) => {
+    const formatted = formatAnswerKeyQuestionForCbt(q, idx, examTitle);
+    const uid = formatted.originalId;
+    if (seenIds.has(uid)) return;
     seenIds.add(uid);
 
-    const cleanOpts =
-      Array.isArray(q.options) && q.options.length >= 2
-        ? [0, 1, 2, 3].map((i) => q.options[i] || `Option ${i + 1}`)
-        : ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
-    const rightIdx = q.correctOption ? Math.max(0, Math.min(3, Number(q.correctOption) - 1)) : 0;
-    const chosenIdx = q.chosenOption ? Math.max(0, Math.min(3, Number(q.chosenOption) - 1)) : -1;
-    const promptTxt = String(q.fullQuestion || q.snippet || '').trim();
-    const rightText = cleanOpts[rightIdx] || '';
-
     toAdd.push({
+      ...formatted,
       id: uid,
-      shiftQuestionNo: q.qNo,
-      subject: q.section || 'General',
-      topic: `${String(examTitle || 'RRB Key').slice(0, 34)} • QID ${q.id}`,
-      question: { en: promptTxt, hi: promptTxt },
-      options: { en: cleanOpts, hi: cleanOpts },
-      userAnswerIndex: chosenIdx,
-      correctIndex: rightIdx,
-      solution: {
-        en: `Official RRB Digialm Key: Option ${rightIdx + 1} (${rightText}). Uploaded Question ID: ${q.id}.`,
-        hi: `आधिकारिक रेलवे उत्तर कुंजी: विकल्प ${rightIdx + 1} (${rightText})। प्रश्न ID: ${q.id}।`,
-      },
       srsStreak: 0,
       srsIntervalDays: 1,
       srsReviewCount: 0,
       srsMastered: false,
       srsNextReviewAt: now,
     });
-  }
+  });
 
   const merged = [...toAdd, ...existing].slice(0, 300);
   try {
@@ -69,4 +85,47 @@ export function saveWrongAnswerKeyQuestionsToMistakes({
     // Ignore storage quota exceptions
   }
   return { added: toAdd.length, total: merged.length };
+}
+
+export function buildAnswerKeyPracticeQuiz({ result, mode = 'wrong', maxQuestions = 30 } = {}) {
+  const allQs = Array.isArray(result?.questions) ? result.questions : [];
+  const filtered = allQs.filter((q) => {
+    if (!q || (!q.fullQuestion && !q.snippet)) return false;
+    if (mode === 'wrong') return q.status === 'wrong';
+    if (mode === 'unattempted') return q.status === 'unattempted';
+    if (mode === 'all_weak') return q.status === 'wrong' || q.status === 'unattempted';
+    return true;
+  });
+  if (!filtered.length) return null;
+
+  const picked = filtered.slice(0, maxQuestions);
+  const reindexed = picked.map((q, idx) => formatAnswerKeyQuestionForCbt(q, idx, result.examTitle));
+  const uniqueSections = Array.from(new Set(reindexed.map((q) => q.section || 'General')));
+  const modeLabel =
+    mode === 'wrong'
+      ? 'My Wrong Shift Questions'
+      : mode === 'unattempted'
+      ? 'My Skipped Shift Questions'
+      : 'My Wrong + Skipped Recovery';
+
+  return {
+    id: `ak_reattempt_${Date.now()}`,
+    isCustomTopicQuiz: true,
+    isFreeDemo: true,
+    title: `${modeLabel} (${reindexed.length} Qs)`,
+    subTitle: `${result?.examTitle || 'Official RRB Shift'} • Live Re-Attempt CBT`,
+    exam: result?.examTitle || 'RRB Official Sheet Re-Attempt',
+    stage: 'Shift Recovery CBT',
+    category: 'topic-quiz',
+    badge: 'Answer Key Recovery',
+    badgeColor: 'amber',
+    shiftDate: result?.shiftDate || 'Official Response Sheet',
+    durationMinutes: Math.max(5, Math.ceil(reindexed.length * 0.9)),
+    totalQuestions: reindexed.length,
+    maxMarks: Number((reindexed.length * (result?.positivePerCorrect || 1)).toFixed(2)),
+    positiveMarks: Number(result?.positivePerCorrect || 1),
+    negativeMarks: Number(result?.negativePerWrong ?? 0.33),
+    sections: ['All Sections', ...uniqueSections],
+    questions: reindexed,
+  };
 }
