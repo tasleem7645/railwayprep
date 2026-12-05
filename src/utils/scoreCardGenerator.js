@@ -144,6 +144,7 @@ export async function generateScoreCardImage({
   cardTheme = 'dark',
   includeQr = true,
   qualifyingNote = '',
+  maskedRoll = '',
 }) {
   const T = THEMES[cardTheme === 'light' ? 'light' : 'dark'];
   const W = 1080;
@@ -254,16 +255,10 @@ export async function generateScoreCardImage({
 
   ctx.textAlign = 'left';
   ctx.fillStyle = T.brandSub;
-  drawFittedText(
-    ctx,
-    `CANDIDATE: ${String(studentName || 'Railway Aspirant').toUpperCase()}`,
-    110,
-    230,
-    W - 220,
-    20,
-    15,
-    '800'
-  );
+  const candidateHeader = maskedRoll
+    ? `CANDIDATE: ${String(studentName || 'Railway Aspirant').toUpperCase()}  •  ROLL: ${maskedRoll}`
+    : `CANDIDATE: ${String(studentName || 'Railway Aspirant').toUpperCase()}`;
+  drawFittedText(ctx, candidateHeader, 110, 230, W - 220, 20, 14, '800');
 
   ctx.fillStyle = T.titleText;
   drawFittedText(ctx, testTitle || 'Railway CBT Examination', 110, 276, W - 220, 32, 20, '800');

@@ -78,6 +78,23 @@ function setCachedHtml(url, html) {
   }
 }
 
+function inspectHtmlProblem(html) {
+  if (typeof html !== 'string') return 'busy';
+  const trimmed = html.trim();
+  if (trimmed.length < 300 || trimmed[0] === '{' || trimmed[0] === '[') return 'busy';
+  const titleMatch = trimmed.match(/<title[^>]*>([\s\S]{0,200}?)<\/title>/i);
+  const title = titleMatch ? titleMatch[1] : '';
+  if (/\b(404|410)\b|not found/i.test(title)) return 'broken';
+  if (
+    /server error in '\/' application|server too busy|service unavailable|runtime error|just a moment/i.test(
+      trimmed.slice(0, 5000)
+    )
+  ) {
+    return 'busy';
+  }
+  return null;
+}
+
 async function fetchProxyOnce(normUrl) {
   const endpoint = `${SUPABASE_PROXY_BASE}?mode=answerkey&url=${encodeURIComponent(normUrl)}`;
   const resp = await fetch(endpoint, {
@@ -95,7 +112,15 @@ async function fetchProxyOnce(normUrl) {
     body = null;
   }
   if (resp.ok && body?.ok && typeof body.html === 'string' && body.html.length > 300) {
-    return { html: body.html, finalUrl: body.finalUrl || normUrl };
+    const htmlProb = inspectHtmlProblem(body.html);
+    if (!htmlProb) {
+      return { html: body.html, finalUrl: body.finalUrl || normUrl };
+    }
+    const probErr = new Error(
+      htmlProb === 'broken' ? 'Response sheet page not found (404)' : 'Exam server temporarily busy'
+    );
+    probErr.kind = htmlProb;
+    throw probErr;
   }
   const kind = body?.kind || (resp.status === 404 || resp.status === 403 || resp.status === 400 ? 'broken' : 'busy');
   const err = new Error(body?.error || `HTTP ${resp.status}`);

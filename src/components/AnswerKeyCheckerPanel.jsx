@@ -218,11 +218,20 @@ export default function AnswerKeyCheckerPanel({
     bonus = countBonus
   ) => {
     const preset = MARKING_PRESETS[mode] || MARKING_PRESETS.rrb_standard;
+    let sourceOrigin = 'https://cdn.digialm.com';
+    try {
+      if (answerKeyUrl) {
+        sourceOrigin = new URL(normalizeAnswerKeyUrl(answerKeyUrl)).origin;
+      }
+    } catch {
+      // Fallback to official Digialm CDN origin
+    }
     return {
       positivePerCorrect: preset.pos,
       negativePerWrong: preset.neg,
       countMarkedReviewAsAttempted: mr,
       countBonus: bonus,
+      sourceOrigin,
     };
   };
 
@@ -587,7 +596,17 @@ export default function AnswerKeyCheckerPanel({
         ? `Norm ${normScore} (Borderline ${deltaStr})`
         : `Norm ${normScore} (Target ${rankReport?.threshold ?? '-'})`;
 
-    const shiftMetaLine = [result.shiftDate, result.venue].filter(Boolean).join(' • ');
+    const rawRoll = String(result.rollNumber || '').trim();
+    const maskedRoll =
+      includeNameOnPng && rawRoll.length >= 4
+        ? `${'•'.repeat(Math.max(4, rawRoll.length - 4))}${rawRoll.slice(-4)}`
+        : '';
+    const shiftMetaLine = [
+      result.shiftDate,
+      includeNameOnPng ? result.venue : '',
+    ]
+      .filter(Boolean)
+      .join(' • ');
     const markingLabel = (MARKING_PRESETS[markingMode] || MARKING_PRESETS.rrb_standard).ruleText;
     const qualifyingNote = result.meritSummary
       ? `Part B Qualifying: ${result.meritSummary.qualifyingScore}/${result.meritSummary.qualifyingMaxMarks} (${result.meritSummary.qualifyingPct}% • ${result.meritSummary.qualifyingPassed ? 'PASS' : 'FAIL'})`
@@ -610,6 +629,7 @@ export default function AnswerKeyCheckerPanel({
       studentName: includeNameOnPng
         ? result.candidateName || 'Railway Aspirant'
         : 'RRB Aspirant',
+      maskedRoll,
       inviteUrl: directCheckerUrl,
       isAnswerKey: true,
       shiftMetaLine,
@@ -739,10 +759,11 @@ export default function AnswerKeyCheckerPanel({
     const searchLow = qSearch.trim().toLowerCase();
     return qs.filter((q) => {
       if (qFilter === 'wrong' && q.status !== 'wrong') return false;
+      if (qFilter === 'correct' && q.status !== 'correct') return false;
       if (qFilter === 'bonus' && q.status !== 'bonus') return false;
       if (qFilter === 'unattempted' && q.status !== 'unattempted') return false;
       if (searchLow) {
-        const hay = `${q.id} ${q.section} ${q.snippet}`.toLowerCase();
+        const hay = `${q.id} ${q.section} ${q.snippet} ${q.fullQuestion || ''}`.toLowerCase();
         if (!hay.includes(searchLow)) return false;
       }
       return true;
@@ -1380,6 +1401,11 @@ export default function AnswerKeyCheckerPanel({
                               #{rankReport.shiftStats.overall_rank}{' '}
                               <span className="text-[10px] text-slate-500">/ {rankReport.shiftStats.total_in_shift}</span>
                             </div>
+                            {rankReport.shiftStats.overall_rank && (
+                              <div className="text-[9px] font-bold text-amber-200/80 mt-0.5">
+                                Top {Math.max(0.1, (rankReport.shiftStats.overall_rank / rankReport.shiftStats.total_in_shift) * 100).toFixed(1)}%
+                              </div>
+                            )}
                           </div>
                           <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
                             <div className="text-[10px] text-slate-400">{category} Rank</div>
@@ -1388,6 +1414,11 @@ export default function AnswerKeyCheckerPanel({
                                 ? `#${rankReport.shiftStats.category_rank} / ${rankReport.shiftStats.category_total}`
                                 : '—'}
                             </div>
+                            {rankReport.shiftStats.category_rank && rankReport.shiftStats.category_total > 0 && (
+                              <div className="text-[9px] font-bold text-cyan-200/80 mt-0.5">
+                                Top {Math.max(0.1, (rankReport.shiftStats.category_rank / rankReport.shiftStats.category_total) * 100).toFixed(1)}%
+                              </div>
+                            )}
                           </div>
                           <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
                             <div className="text-[10px] text-slate-400">{zoneCode} Zone Rank</div>
@@ -1398,15 +1429,37 @@ export default function AnswerKeyCheckerPanel({
                                 ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
                                 : 'Pending'}
                             </div>
+                            {((rankReport.shiftStats.zone_rank && rankReport.shiftStats.zone_total > 0) || zoneCode === 'ALL') && (
+                              <div className="text-[9px] font-bold text-teal-200/80 mt-0.5">
+                                Top{' '}
+                                {Math.max(
+                                  0.1,
+                                  ((rankReport.shiftStats.zone_rank || rankReport.shiftStats.overall_rank) /
+                                    (rankReport.shiftStats.zone_total || rankReport.shiftStats.total_in_shift)) *
+                                    100
+                                ).toFixed(1)}
+                                %
+                              </div>
+                            )}
                           </div>
                           <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
                             <div className="text-[10px] text-slate-400">Percentile</div>
                             <div className="text-base font-black text-emerald-300">
                               {rankReport.shiftStats.percentile}%
                             </div>
+                            {Number.isFinite(Number(rankReport.shiftStats.shift_avg)) && (
+                              <div
+                                className={`text-[9px] font-bold mt-0.5 ${
+                                  activeMeritScore >= rankReport.shiftStats.shift_avg ? 'text-emerald-300' : 'text-rose-300'
+                                }`}
+                              >
+                                {activeMeritScore >= rankReport.shiftStats.shift_avg ? '+' : ''}
+                                {(activeMeritScore - rankReport.shiftStats.shift_avg).toFixed(2)} vs Avg
+                              </div>
+                            )}
                           </div>
                         </div>
-                        <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                           <span>Shift Avg: <strong className="text-slate-200">{rankReport.shiftStats.shift_avg}</strong></span>
                           <span>Topper Score: <strong className="text-amber-300">{rankReport.shiftStats.shift_topper}</strong></span>
                         </div>
@@ -1551,6 +1604,50 @@ export default function AnswerKeyCheckerPanel({
                   </div>
                 )}
 
+                {/* BILINGUAL AUTO SUBJECT BREAKDOWN (When Digialm Groups Entire Paper Into 1 Label e.g. RRB ALP) */}
+                {Array.isArray(result.subjectBreakdown) && result.subjectBreakdown.length > 1 && (
+                  <div className="rounded-2xl border border-teal-500/25 bg-teal-950/15 overflow-x-auto">
+                    <div className="px-3.5 py-2.5 border-b border-teal-500/20 flex flex-wrap items-center justify-between gap-2 bg-slate-900/85">
+                      <span className="text-xs font-black text-teal-300 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Smart Subject Breakdown (Auto-Split from Single Section)</span>
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        Digialm lumped {result.totalQuestions} Qs under 1 section — classified across Maths, Reasoning, Science &amp; GA
+                      </span>
+                    </div>
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="text-[10px] uppercase tracking-wider text-slate-400 bg-slate-950/70 border-b border-slate-800">
+                          <th className="px-3 py-2">Estimated Subject</th>
+                          <th className="px-2 py-2 text-center">Qs</th>
+                          <th className="px-2 py-2 text-center text-emerald-300">Right</th>
+                          <th className="px-2 py-2 text-center text-rose-300">Wrong</th>
+                          <th className="px-2 py-2 text-center">Skip</th>
+                          <th className="px-2 py-2 text-center">Acc %</th>
+                          <th className="px-3 py-2 text-right">Net Score</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/70">
+                        {result.subjectBreakdown.map((sub) => (
+                          <tr key={sub.name} className="hover:bg-slate-900/50">
+                            <td className="px-3 py-2 font-bold text-slate-200">{sub.name}</td>
+                            <td className="px-2 py-2 text-center text-slate-400">{sub.total}</td>
+                            <td className="px-2 py-2 text-center font-bold text-emerald-300">
+                              {sub.correct}
+                              {sub.bonus > 0 && <span className="text-amber-300">+{sub.bonus}</span>}
+                            </td>
+                            <td className="px-2 py-2 text-center font-bold text-rose-300">{sub.wrong}</td>
+                            <td className="px-2 py-2 text-center text-slate-400">{sub.unattempted}</td>
+                            <td className="px-2 py-2 text-center text-amber-300 font-bold">{sub.accuracy}%</td>
+                            <td className="px-3 py-2 text-right font-black text-cyan-300">{sub.rawScore}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
                 {/* ACTION & VIRAL SHARE BUTTONS */}
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1619,7 +1716,7 @@ export default function AnswerKeyCheckerPanel({
                           onChange={(e) => setIncludeNameOnPng(e.target.checked)}
                           className="accent-amber-400 rounded"
                         />
-                        <span>Name ({result.candidateName || 'Aspirant'})</span>
+                        <span>Name &amp; Masked Roll ({result.candidateName || 'Aspirant'})</span>
                       </label>
                       <label className="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
                         <input
@@ -1790,6 +1887,7 @@ export default function AnswerKeyCheckerPanel({
                     <div className="flex flex-wrap gap-1.5 text-[11px] font-bold">
                       {[
                         { id: 'wrong', label: `Wrong (${result.wrong})` },
+                        { id: 'correct', label: `Correct (${result.correct})` },
                         { id: 'bonus', label: `Bonus (${result.bonus})` },
                         { id: 'unattempted', label: `Skipped (${result.unattempted})` },
                         { id: 'all', label: `All (${result.totalQuestions})` },
@@ -1853,7 +1951,7 @@ export default function AnswerKeyCheckerPanel({
                         इस फ़िल्टर में कोई प्रश्न नहीं मिला।
                       </div>
                     ) : (
-                      filteredQuestionsAudit.slice(0, 60).map((q) => {
+                      filteredQuestionsAudit.slice(0, 120).map((q) => {
                         const rowKey = `${q.qNo}-${q.id}`;
                         const isExpanded = expandedQKey === rowKey;
                         const showObjDraft = objectionDraftKey === rowKey;
@@ -1887,15 +1985,26 @@ export default function AnswerKeyCheckerPanel({
                                     </span>
                                   )}
                                 </div>
-                                {q.snippet && (
+                                {q.snippet ? (
                                   <div className="text-[11px] text-slate-200 leading-relaxed">
                                     {isExpanded ? q.fullQuestion || q.snippet : q.snippet}
+                                    {!isExpanded && q.questionImages?.length > 0 && (
+                                      <span className="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-[9px] font-bold text-cyan-300">
+                                        {q.questionImages.length} img
+                                      </span>
+                                    )}
                                   </div>
-                                )}
+                                ) : q.questionImages?.length > 0 ? (
+                                  <div className="text-[11px] text-cyan-300 font-semibold">
+                                    [Formula / Figure Question ({q.questionImages.length} image) — click View Opts]
+                                  </div>
+                                ) : null}
                               </div>
 
                               <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                                {Array.isArray(q.options) && q.options.length > 0 && (
+                                {((Array.isArray(q.options) && q.options.some(Boolean)) ||
+                                  (Array.isArray(q.optionImages) && q.optionImages.some(Boolean)) ||
+                                  (Array.isArray(q.questionImages) && q.questionImages.length > 0)) && (
                                   <button
                                     type="button"
                                     onClick={() => setExpandedQKey(isExpanded ? null : rowKey)}
@@ -1947,29 +2056,53 @@ export default function AnswerKeyCheckerPanel({
                               </div>
                             </div>
 
-                            {/* Expanded 4-Option Breakdown + Embedded Digialm Image */}
+                            {/* Expanded 4-Option Breakdown + Embedded Digialm Images & Option IDs */}
                             {isExpanded && (
                               <div className="pt-2 border-t border-slate-800/80 space-y-2">
-                                {q.imageUrl && (
-                                  <img
-                                    src={q.imageUrl}
-                                    alt={`Question ${q.qNo} diagram`}
-                                    className="max-h-40 rounded-xl bg-white p-1.5 border border-slate-700"
-                                  />
+                                {(q.questionImages?.length > 0 || q.imageUrl) && (
+                                  <div className="flex flex-wrap gap-2">
+                                    {(q.questionImages?.length > 0 ? q.questionImages : [q.imageUrl]).map((imgSrc, imgIdx) => (
+                                      <img
+                                        key={imgIdx}
+                                        src={imgSrc}
+                                        alt={`Question ${q.qNo} diagram ${imgIdx + 1}`}
+                                        className="max-h-48 rounded-xl bg-white p-1.5 border border-slate-700"
+                                      />
+                                    ))}
+                                  </div>
                                 )}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px]">
                                   {q.options.map((opTxt, oIdx) => {
                                     const num = oIdx + 1;
+                                    const opImg = q.optionImages?.[oIdx];
+                                    const opId = q.optionIds?.[oIdx];
                                     const isR = q.correctOption === num;
                                     const isC = q.chosenOption === num;
                                     let cls = 'bg-slate-900 border-slate-800 text-slate-300';
                                     if (isR) cls = 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300 font-bold';
                                     else if (isC) cls = 'bg-rose-500/15 border-rose-500/60 text-rose-300';
                                     return (
-                                      <div key={num} className={`px-2.5 py-2 rounded-xl border ${cls}`}>
-                                        <strong>{num}.</strong> {opTxt || `Option ${num}`}
-                                        {isR && <span className="ml-1.5 text-[10px]">✓ Official</span>}
-                                        {isC && !isR && <span className="ml-1.5 text-[10px]">✗ Yours</span>}
+                                      <div key={num} className={`px-2.5 py-2 rounded-xl border space-y-1 ${cls}`}>
+                                        <div className="flex items-start justify-between gap-2">
+                                          <div className="min-w-0">
+                                            <strong>{num}.</strong>{' '}
+                                            {opTxt || (opImg ? 'Figure / Formula Option' : `Option ${num}`)}
+                                            {isR && <span className="ml-1.5 text-[10px]">✓ Official</span>}
+                                            {isC && !isR && <span className="ml-1.5 text-[10px]">✗ Yours</span>}
+                                          </div>
+                                          {opId && (
+                                            <span className="shrink-0 font-mono text-[9px] text-slate-400">
+                                              #{opId}
+                                            </span>
+                                          )}
+                                        </div>
+                                        {opImg && (
+                                          <img
+                                            src={opImg}
+                                            alt={`Question ${q.qNo} option ${num}`}
+                                            className="max-h-24 rounded-lg bg-white p-1 border border-slate-300"
+                                          />
+                                        )}
                                       </div>
                                     );
                                   })}

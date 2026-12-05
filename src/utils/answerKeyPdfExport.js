@@ -42,12 +42,23 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
         </div>
         <div class="qstem">${esc(q.fullQuestion || q.snippet || '')}</div>
         ${
+          Array.isArray(q.questionImages) && q.questionImages.length > 0
+            ? `<div style="margin:6px 0">${q.questionImages
+                .slice(0, 3)
+                .map((src) => `<img src="${esc(src)}" style="max-height:70px;margin-right:6px;border:1px solid #cbd5e1;padding:2px;border-radius:4px;" />`)
+                .join('')}</div>`
+            : ''
+        }
+        ${
           Array.isArray(q.options) && q.options.length > 0
             ? `<ol class="opts">${q.options
                 .map((op, i) => {
                   const isR = q.correctOption === i + 1;
                   const isC = q.chosenOption === i + 1;
-                  return `<li class="${isR ? 'right' : isC ? 'wrong' : ''}">${esc(op)}${isR ? ' ✓ (Official)' : isC ? ' ✗ (Your Pick)' : ''}</li>`;
+                  const opImg = q.optionImages?.[i]
+                    ? `<img src="${esc(q.optionImages[i])}" style="max-height:28px;vertical-align:middle;margin-left:4px;" />`
+                    : '';
+                  return `<li class="${isR ? 'right' : isC ? 'wrong' : ''}">${esc(op)}${opImg}${isR ? ' ✓ (Official)' : isC ? ' ✗ (Your Pick)' : ''}</li>`;
                 })
                 .join('')}</ol>`
             : ''
