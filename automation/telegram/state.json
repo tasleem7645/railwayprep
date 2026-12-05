@@ -217,5 +217,18 @@
     "rrbNtpcUg2025_shift7:45",
     "rrbGroupD2025_shift8:6",
     "rrbGroupD2025_shift41:99"
-  ]
+  ],
+  "pinned_answer_key_v1": {
+    "sent_at": "2026-12-05T17:40:47.611432+00:00",
+    "channels": {
+      "-1002047409648": {
+        "message_id": 119,
+        "pinned": true
+      },
+      "-1006042419890": {
+        "message_id": 95,
+        "pinned": true
+      }
+    }
+  }
 }
