@@ -94,6 +94,7 @@ function buildStructuredData(route, meta, extra = {}) {
       '@context': 'https://schema.org',
       '@type': 'EducationalOrganization',
       name: meta.brandName,
+      alternateName: ['RailwayPrep', 'railwayprep.com', 'Railway Prep', 'RailwayPrep PRO'],
       url: SITE_ORIGIN,
       logo: `${SITE_ORIGIN}/logo.jpg`,
       email: meta.supportEmail,
@@ -102,7 +103,8 @@ function buildStructuredData(route, meta, extra = {}) {
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: meta.brandName,
+      name: 'RailwayPrep',
+      alternateName: ['RailwayPrep PRO', 'railwayprep.com', 'Railway Prep'],
       url: SITE_ORIGIN,
       potentialAction: {
         '@type': 'SearchAction',
@@ -1214,7 +1216,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p>${escapeHtml(meta.brandName)} helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 1,075+ official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, 26 NCERT Class 9–10 visual science labs, and 13 Maths Mastery modules (Chapters 1–4 live).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 1,075+ official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and 13 Maths Mastery modules (Chapters 1–4 live).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1235,9 +1237,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:22px;">
           <h2>Core Portal Modules</h2>
           <ul>
+            <li><a href="/tools/rrb-answer-key-calculator" style="color:#5eead4;">RRB Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor</a> (<a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">ALP</a>, <a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">NTPC</a>, <a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">Group D</a>, <a href="/tools/rrb-technician-je-answer-key-calculator" style="color:#5eead4;">Tech/JE</a>)</li>
             <li><a href="/mock-tests" style="color:#5eead4;">1,075+ Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">21,483+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
+            <li><a href="/tools" style="color:#5eead4;">All 17 Free Railway Exam Calculators, Normalization &amp; Tools</a></li>
             <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
             <li><a href="/pricing" style="color:#5eead4;">Pass Pro Annual Plan (₹${meta.passProPrice}/Year INR)</a> or Free 4-Referral Unlock</li>
           </ul>
