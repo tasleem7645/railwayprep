@@ -36,6 +36,7 @@ on:
           - toppers
           - group_sweep
           - answerkey_launch
+          - answerkey_bio
 
 permissions:
   contents: write
@@ -112,6 +113,9 @@ jobs:
           fi
           if [ "$MODE" = "answerkey_launch" ]; then
             python automation/telegram/broadcast_answer_key_launch.py --force
+          fi
+          if [ "$MODE" = "answerkey_bio" ]; then
+            python automation/telegram/broadcast_answer_key_launch.py --bio-only
           fi
 
       - name: Persist deduplication state.json safely

@@ -84,9 +84,9 @@ CHANNEL_DESCRIPTIONS = {
 }
 
 
-def run_broadcast(dry_run=False, force=False):
+def run_broadcast(dry_run=False, force=False, bio_only=False):
     state = load_state()
-    if state.get('pinned_answer_key_v1') and not force:
+    if not bio_only and state.get('pinned_answer_key_v1') and not force:
         print('SKIP: pinned_answer_key_v1 already completed; pass --force to re-send.')
         return
 
@@ -96,7 +96,7 @@ def run_broadcast(dry_run=False, force=False):
             channels.append(cid)
 
     if dry_run or not BOT_TOKEN:
-        print('DRY_RUN targets:', channels)
+        print('DRY_RUN targets:', channels, '| bio_only=', bio_only)
         print('Announcement HTML chars:', len(ANNOUNCEMENT_HTML))
         return
 
@@ -107,14 +107,20 @@ def run_broadcast(dry_run=False, force=False):
         print('setMyCommands non-fatal warn:', exc)
 
     results = {}
+    bio_results = {}
     for cid in channels:
         desc = CHANNEL_DESCRIPTIONS.get(cid)
         if desc:
             try:
                 set_chat_description(cid, desc)
+                bio_results[str(cid)] = True
                 print('UPDATED_CHANNEL_DESC:', cid)
             except Exception as exc:
+                bio_results[str(cid)] = False
                 print(f'setChatDescription skip ({cid}): {exc}')
+
+        if bio_only:
+            continue
 
         try:
             sent = send_message(
@@ -138,10 +144,21 @@ def run_broadcast(dry_run=False, force=False):
         except Exception as sexc:
             print(f'send_message error ({cid}): {sexc}')
 
+    if bio_only:
+        if any(bio_results.values()):
+            entry = dict(state.get('pinned_answer_key_v1') or {})
+            entry['bio_updated_at'] = datetime.now(timezone.utc).isoformat()
+            entry['bio_channels'] = bio_results
+            state['pinned_answer_key_v1'] = entry
+            save_state(state)
+            print('SAVED_BIO_STATE:', bio_results)
+        return
+
     if results:
         state['pinned_answer_key_v1'] = {
             'sent_at': datetime.now(timezone.utc).isoformat(),
             'channels': results,
+            'bio_channels': bio_results,
         }
         save_state(state)
         print('SAVED_BROADCAST_STATE:', results)
@@ -151,5 +168,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--force', action='store_true')
+    parser.add_argument('--bio-only', action='store_true')
     args = parser.parse_args()
-    run_broadcast(dry_run=args.dry_run, force=args.force)
+    run_broadcast(dry_run=args.dry_run, force=args.force, bio_only=args.bio_only)
