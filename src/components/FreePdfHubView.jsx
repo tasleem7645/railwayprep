@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { FileText, Printer, Download, BookOpen, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { FREE_PDF_PACKS, buildFreePdfSheetHtml } from '../utils/freePdfBuilder';
 import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
+import { getNcertSlugByChapterId } from '../data/seoExpansionData';
 import { trackEvent } from '../utils/googleServices';
 
-export default function FreePdfHubView({ onOpenSuperCoaching, onStartMock }) {
+export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, onStartMock }) {
   const [downloadedId, setDownloadedId] = useState(null);
   const [subjectFilter, setSubjectFilter] = useState('all');
 
@@ -145,31 +146,40 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onStartMock }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {ncertFiltered.map((ch) => (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => {
-                trackEvent('free_pdf_open', { pack_id: ch.id, action: 'open_ncert_notes' });
-                onOpenSuperCoaching?.();
-              }}
-              className="p-4 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/40 text-left transition-all cursor-pointer flex flex-col justify-between gap-2"
-            >
-              <div>
-                <div className="flex items-center justify-between text-[10px] font-bold text-teal-300 uppercase">
-                  <span>{ch.classId === 'class9' ? 'Class 9' : 'Class 10'} • {ch.subjectId}</span>
-                  <span className="text-amber-300">{ch.pyqHits} PYQs Mapped</span>
+          {ncertFiltered.map((ch) => {
+            const slug = getNcertSlugByChapterId(ch.id);
+            const href = slug ? `/notes/${slug}` : '/notes';
+            return (
+              <a
+                key={ch.id}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  trackEvent('free_pdf_open', { pack_id: ch.id, action: 'open_ncert_notes' });
+                  if (onOpenNcertSlug && slug) {
+                    onOpenNcertSlug(slug);
+                  } else {
+                    onOpenSuperCoaching?.();
+                  }
+                }}
+                className="p-4 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/40 text-left transition-all cursor-pointer flex flex-col justify-between gap-2"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-[10px] font-bold text-teal-300 uppercase">
+                    <span>{ch.classId === 'class9' ? 'Class 9' : 'Class 10'} • {ch.subjectId}</span>
+                    <span className="text-amber-300">{ch.pyqHits} PYQs Mapped</span>
+                  </div>
+                  <div className="font-bold text-xs sm:text-sm text-white mt-1 line-clamp-2">
+                    {ch.title.en}
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{ch.title.hi}</div>
                 </div>
-                <div className="font-bold text-xs sm:text-sm text-white mt-1 line-clamp-2">
-                  {ch.title.en}
+                <div className="text-[11px] font-bold text-emerald-400 flex items-center gap-1 pt-1">
+                  <FileText className="w-3.5 h-3.5" /> Open Interactive Notes &amp; PDF <ArrowRight className="w-3 h-3" />
                 </div>
-                <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{ch.title.hi}</div>
-              </div>
-              <div className="text-[11px] font-bold text-emerald-400 flex items-center gap-1 pt-1">
-                <FileText className="w-3.5 h-3.5" /> Open Interactive Notes &amp; PDF <ArrowRight className="w-3 h-3" />
-              </div>
-            </button>
-          ))}
+              </a>
+            );
+          })}
         </div>
       </div>
 

@@ -5,6 +5,7 @@ import {
   SUBJECT_SECTIONS,
   NCERT_CHAPTER_CATALOG,
 } from '../data/ncert/ncertCatalog';
+import { getNcertSlugByChapterId } from '../data/seoExpansionData';
 import {
   MATHS_TRACKS,
   MATHS_CHAPTER_CATALOG,
@@ -50,6 +51,8 @@ export default function SuperCoachingView({
   hideAds = false,
   onStartChapterQuiz,
   initialHubMode = 'maths',
+  initialNcertChapterId = null,
+  onNcertChapterChange = null,
 }) {
   const [hubMode, setHubMode] = useState(initialHubMode); // 'maths' | 'ncert' | 'shortcuts'
   const [selectedClass, setSelectedClass] = useState('class9'); // 'class9' | 'class10'
@@ -102,7 +105,7 @@ export default function SuperCoachingView({
     }
   };
 
-  const handleOpenNcertChapter = async (chapter) => {
+  const handleOpenNcertChapter = async (chapter, opts = {}) => {
     if (chapter.status !== 'live' || !chapter.loader) return;
     setLoadingChapterId(chapter.id);
     setChapterLoadError('');
@@ -116,6 +119,9 @@ export default function SuperCoachingView({
         Object.values(mod || {})[0];
       if (!loaded) throw new Error('Empty chapter module');
       setActiveChapterData(loaded);
+      if (!opts.skipUrlCallback) {
+        onNcertChapterChange?.(chapter);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       console.error('Failed to load NCERT chapter:', err);
@@ -125,6 +131,20 @@ export default function SuperCoachingView({
       setLoadingChapterId(null);
     }
   };
+
+  useEffect(() => {
+    if (!initialNcertChapterId) {
+      setActiveChapterData(null);
+      return;
+    }
+    const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === initialNcertChapterId);
+    if (!target) return;
+    setHubMode('ncert');
+    setSelectedClass(target.classId);
+    if (activeChapterData?.id !== target.id) {
+      handleOpenNcertChapter(target, { skipUrlCallback: true });
+    }
+  }, [initialNcertChapterId]);
 
   const handleDownloadClick = () => {
     if (isPdfUnlocked) {
@@ -180,7 +200,10 @@ export default function SuperCoachingView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <NcertProReader
           chapterData={activeChapterData}
-          onBack={() => setActiveChapterData(null)}
+          onBack={() => {
+            setActiveChapterData(null);
+            onNcertChapterChange?.(null);
+          }}
           hasPassPro={hasPassPro}
           onOpenPassPro={onOpenPassPro}
           onStartChapterQuiz={onStartChapterQuiz}
@@ -658,7 +681,15 @@ export default function SuperCoachingView({
                                     {ch.activitiesCount} Activities • {ch.figuresCount} Figs Mapped • {ch.pages}p
                                   </span>
                                 </span>
-                                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">
+                                <a
+                                  href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    handleOpenNcertChapter(ch);
+                                  }}
+                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black"
+                                >
                                   <span>
                                     {loadingChapterId === ch.id
                                       ? 'Loading...'
@@ -667,7 +698,7 @@ export default function SuperCoachingView({
                                       : 'Open Studio'}
                                   </span>
                                   <ChevronRight className="w-3.5 h-3.5" />
-                                </span>
+                                </a>
                               </div>
                             ) : (
                               <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">

@@ -25,6 +25,7 @@ export default function AspirantToolsHub({
   onOpenPassPro,
   initialTool = 'calculator',
   onSelectTool = null,
+  onNavigateRoute = null,
 }) {
   const [activeTool, setActiveTool] = useState(initialTool || 'calculator');
 
@@ -188,7 +189,7 @@ export default function AspirantToolsHub({
 
       {/* TOOL 0E: ZONE-WISE CUTOFF & COMPETITION EXPLORER */}
       {activeTool === 'cutoff-explorer' && (
-        <ZoneCutoffExplorerPanel onStartMock={onStartMock} />
+        <ZoneCutoffExplorerPanel onStartMock={onStartMock} onNavigateRoute={onNavigateRoute} />
       )}
 
       {/* TOOL 0F: INTERACTIVE SYLLABUS WEIGHTAGE & PROGRESS TRACKER */}
@@ -213,6 +214,7 @@ export default function AspirantToolsHub({
             setActiveTool(nextKey);
             onSelectTool?.(nextKey);
           }}
+          onNavigateRoute={onNavigateRoute}
         />
       )}
 

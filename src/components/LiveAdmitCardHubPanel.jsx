@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { BellRing, ExternalLink, FileCheck2, Globe, Search } from 'lucide-react';
 import { OFFICIAL_21_RRB_ZONES_LINKS } from '../data/trafficToolsData';
+import { getRrbZoneSeoByCode } from '../data/seoExpansionData';
 import { trackEvent } from '../utils/googleServices';
 
-export default function LiveAdmitCardHubPanel({ onSwitchTool }) {
+export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute }) {
   const [notices, setNotices] = useState([]);
   const [updatedAt, setUpdatedAt] = useState('');
   const [filterCat, setFilterCat] = useState('All');
@@ -155,7 +156,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool }) {
               <Globe className="w-5 h-5 text-teal-400" />
               <span>All 21 Official RRB Regional Websites Directory</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">नकली वेबसाइटों से बचें — सीधे आधिकारिक .gov.in / .nic.in पोर्टल खोलें:</p>
+            <p className="text-xs text-slate-400 mt-0.5">नकली वेबसाइटों से बचें — सीधे आधिकारिक .gov.in / .nic.in पोर्टल या <a href="/rrb" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb'); }} className="text-teal-300 font-bold hover:underline">Zone Cutoff &amp; Notices Hub →</a> खोलें:</p>
           </div>
           <div className="relative w-full sm:w-64">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -170,22 +171,41 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {filteredZones.map((z) => (
-            <a
-              key={z.code}
-              href={z.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('official_rrb_site_click', { rrb_code: z.code })}
-              className="p-3.5 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/40 flex items-center justify-between gap-2 text-xs transition-all"
-            >
-              <div>
-                <div className="font-bold text-white">{z.name}</div>
-                <div className="text-[11px] font-mono text-teal-400 truncate">{z.url}</div>
+          {filteredZones.map((z) => {
+            const zoneSeo = getRrbZoneSeoByCode(z.code);
+            return (
+              <div
+                key={z.code}
+                className="p-3.5 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/40 flex flex-col justify-between gap-2 text-xs transition-all"
+              >
+                <a
+                  href={z.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('official_rrb_site_click', { rrb_code: z.code })}
+                  className="flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="font-bold text-white">{z.name}</div>
+                    <div className="text-[11px] font-mono text-teal-400 truncate">{z.url}</div>
+                  </div>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                </a>
+                {zoneSeo && (
+                  <a
+                    href={zoneSeo.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateRoute?.(zoneSeo.routeKey);
+                    }}
+                    className="text-[10px] font-bold text-emerald-400 hover:underline pt-1 border-t border-slate-800/80"
+                  >
+                    View {z.code} Safe Cutoff &amp; Zone Notices →
+                  </a>
+                )}
               </div>
-              <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            </a>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

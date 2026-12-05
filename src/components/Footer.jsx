@@ -145,6 +145,26 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/notes"
+                  onClick={(e) => handleAnchorNav(e, 'notes')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <FileText className="w-3.5 h-3.5 text-teal-400" />
+                  <span>All 26 NCERT Chapter Notes Index</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/rrb"
+                  onClick={(e) => handleAnchorNav(e, 'rrb')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>All 21 RRB Zones Portals &amp; Cutoffs</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/pyq-explorer"
                   onClick={(e) => handleAnchorNav(e, 'pyq-explorer')}
                   className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"

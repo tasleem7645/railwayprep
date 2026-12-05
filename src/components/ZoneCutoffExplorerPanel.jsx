@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { BarChart3, Search, ArrowRight } from 'lucide-react';
 import { CUTOFF_CATEGORIES, RRB_ZONES, getCutoffBenchmark } from '../utils/cutoffCalculator';
+import { getRrbZoneSeoByCode } from '../data/seoExpansionData';
 import { trackEvent } from '../utils/googleServices';
 
 const TRACK_OPTIONS = [
@@ -11,7 +12,7 @@ const TRACK_OPTIONS = [
   { id: 'groupd', label: 'RRB Group D Level-1 (100 Marks)', test: { title: 'RRB Group D Level-1', exam: 'Group D', maxMarks: 100 } },
 ];
 
-export default function ZoneCutoffExplorerPanel({ onStartMock }) {
+export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }) {
   const [trackId, setTrackId] = useState('alp_cbt1');
   const [category, setCategory] = useState('UR');
   const [query, setQuery] = useState('');
@@ -25,8 +26,8 @@ export default function ZoneCutoffExplorerPanel({ onStartMock }) {
       return `${z.code} ${z.name} ${z.competition}`.toLowerCase().includes(q);
     }).map((z) => {
       const bm = getCutoffBenchmark(activeTrack.test, z.code);
-      const val = bm.categories?.[category] ?? 0;
-      const allAvg = getCutoffBenchmark(activeTrack.test, 'ALL').categories?.[category] ?? val;
+      const val = bm.cutoffs?.[category] ?? 0;
+      const allAvg = getCutoffBenchmark(activeTrack.test, 'ALL').cutoffs?.[category] ?? val;
       const delta = Number((val - allAvg).toFixed(1));
       return {
         ...z,
@@ -53,7 +54,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock }) {
             <span>RRB Zone-Wise Competition &amp; Safe Cutoff Explorer</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            सभी 15 प्रमुख RRB ज़ोन में परीक्षा व श्रेणी के अनुसार कैलिब्रेटेड Safe Target Benchmark की तुलना करें।
+            सभी 21 प्रमुख RRB ज़ोन में परीक्षा व श्रेणी के अनुसार कैलिब्रेटेड Safe Target Benchmark की तुलना करें।
           </p>
         </div>
 
@@ -135,8 +136,25 @@ export default function ZoneCutoffExplorerPanel({ onStartMock }) {
             {rows.map((r) => (
               <tr key={r.code} className="hover:bg-slate-900/60">
                 <td className="py-3 px-4 font-bold text-white">
-                  {r.name}{' '}
-                  <span className="text-[10px] font-mono text-teal-400 ml-1">({r.code})</span>
+                  {(() => {
+                    const zoneSeo = getRrbZoneSeoByCode(r.code);
+                    return zoneSeo ? (
+                      <a
+                        href={zoneSeo.path}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigateRoute?.(zoneSeo.routeKey);
+                        }}
+                        className="hover:text-teal-300 hover:underline"
+                      >
+                        {r.name} <span className="text-[10px] font-mono text-teal-400 ml-1">({r.code})</span>
+                      </a>
+                    ) : (
+                      <>
+                        {r.name} <span className="text-[10px] font-mono text-teal-400 ml-1">({r.code})</span>
+                      </>
+                    );
+                  })()}
                 </td>
                 <td className="py-3 px-4">
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${badgeClass(r.competition)}`}>

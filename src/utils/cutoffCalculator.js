@@ -21,6 +21,12 @@ export const RRB_ZONES = [
   { code: 'SBC', name: 'Bengaluru', competition: 'Moderate', offsetRatio: -0.025, expectedCutoff: 44 },
   { code: 'BPL', name: 'Bhopal', competition: 'Moderate', offsetRatio: -0.01, expectedCutoff: 47 },
   { code: 'GKP', name: 'Gorakhpur', competition: 'Moderate', offsetRatio: 0, expectedCutoff: 49 },
+  { code: 'BBS', name: 'Bhubaneswar', competition: 'Moderate', offsetRatio: -0.015, expectedCutoff: 46 },
+  { code: 'MLDT', name: 'Malda', competition: 'Moderate', offsetRatio: -0.015, expectedCutoff: 46 },
+  { code: 'MFP', name: 'Muzaffarpur', competition: 'Moderate', offsetRatio: -0.01, expectedCutoff: 47 },
+  { code: 'TVC', name: 'Thiruvananthapuram', competition: 'Moderate', offsetRatio: -0.02, expectedCutoff: 45 },
+  { code: 'SXR', name: 'Jammu-Srinagar', competition: 'Low', offsetRatio: -0.03, expectedCutoff: 43 },
+  { code: 'SGUJ', name: 'Siliguri', competition: 'Low', offsetRatio: -0.03, expectedCutoff: 43 },
   { code: 'GHY', name: 'Guwahati', competition: 'Low', offsetRatio: -0.04, expectedCutoff: 42 },
 ];
 

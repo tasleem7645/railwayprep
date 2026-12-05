@@ -3,7 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   extractGuideSlug,
+  extractNcertNoteSlug,
+  extractRrbZoneSlug,
   extractToolSubTab,
+  isNcertNotesRoute,
+  isRrbZoneRoute,
   isStudyGuideRoute,
   isToolRoute,
   SEO_ROUTES,
@@ -13,13 +17,28 @@ import {
   TOOL_SUBROUTES,
 } from '../src/utils/seoConfig.js';
 import {
+  NCERT_SEO_CHAPTERS,
+  RRB_ZONE_SEO_ENTRIES,
+  getNcertSeoBySlug,
+  getRrbZoneSeoBySlug,
+  matchNoticesForZone,
+} from '../src/data/seoExpansionData.js';
+import {
   getLegalPolicySections,
   getPublicBusinessMeta,
 } from '../src/data/legalPoliciesContent.js';
-import { getAllStudyGuides, getStudyGuideBySlug } from '../src/data/studyGuidesData.js';
+import {
+  cleanMathMarkupToReadable,
+  getAllStudyGuides,
+  getStudyGuideBySlug,
+} from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
+import {
+  normalizeConfusionBreaker,
+  pickLocalized,
+} from '../src/utils/ncertDataHelper.js';
 import { CHEATSHEETS_DATA } from '../src/data/cheatsheetsData.js';
 import { RAILWAY_FLASHCARDS } from '../src/data/railwayFlashcardsData.js';
 import {
@@ -30,13 +49,33 @@ import {
 } from '../src/data/trafficToolsData.js';
 import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
-import { RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../src/utils/cutoffCalculator.js';
+import {
+  CUTOFF_CATEGORIES,
+  getCutoffBenchmark,
+  RRB_ZONES,
+  SHIFT_DIFFICULTY_LEVELS,
+} from '../src/utils/cutoffCalculator.js';
 import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
+const ZONE_SEO_CUTOFF_TRACKS = [
+  { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
+  { id: 'alp_cbt2_a', label: 'RRB ALP CBT-2 Part A', test: { title: 'RRB ALP CBT-2 Part A', maxMarks: 100 } },
+  { id: 'ntpc_ug', label: 'RRB NTPC CBT-1', test: { title: 'RRB NTPC UG', exam: 'RRB NTPC', maxMarks: 100 } },
+  { id: 'tech3', label: 'RRB Technician Gr-III', test: { title: 'RRB Technician Grade III', exam: 'Technician', maxMarks: 100 } },
+  { id: 'groupd', label: 'RRB Group D Level-1', test: { title: 'RRB Group D Level-1', exam: 'Group D', maxMarks: 100 } },
+];
+
+function cleanReadableText(raw = '') {
+  return cleanMathMarkupToReadable(String(raw || ''))
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .trim();
+}
 
 function escapeHtml(str = '') {
   return String(str)
@@ -46,7 +85,7 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
-function buildStructuredData(route, meta) {
+function buildStructuredData(route, meta, extra = {}) {
   const fullUrl = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
   const schemas = [
     {
@@ -191,6 +230,92 @@ function buildStructuredData(route, meta) {
     }
   }
 
+  if (route.routeKey.startsWith('notes/')) {
+    const noteMeta = getNcertSeoBySlug(extractNcertNoteSlug(route.routeKey));
+    const chapterData = noteMeta ? extra.ncertDataMap?.get(noteMeta.chapterId) : null;
+    if (noteMeta) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'LearningResource',
+        name: noteMeta.title,
+        description: noteMeta.description,
+        educationalLevel: noteMeta.classLabel,
+        learningResourceType: 'Revision Notes & Practice PYQs',
+        inLanguage: ['en', 'hi'],
+        url: fullUrl,
+        provider: { '@type': 'Organization', name: meta.brandName, url: SITE_ORIGIN },
+      });
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'NCERT Science Notes', item: `${SITE_ORIGIN}/notes` },
+          { '@type': 'ListItem', position: 3, name: `${noteMeta.classLabel}: ${noteMeta.titleEn}`, item: fullUrl },
+        ],
+      });
+      const samplePyqs = (chapterData?.pyqBank || chapterData?.pyqs || []).slice(0, 3);
+      if (samplePyqs.length > 0) {
+        schemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: samplePyqs.map((q) => {
+            const opts = pickLocalized(q.options, 'en');
+            const correctOpt = Array.isArray(q.options?.en) ? q.options.en[q.correctIndex] : opts;
+            const sol = cleanReadableText(pickLocalized(q.solution || q.explanation, 'en'));
+            return {
+              '@type': 'Question',
+              name: cleanReadableText(pickLocalized(q.question, 'en')),
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: `${correctOpt ? `Answer: ${cleanReadableText(correctOpt)}. ` : ''}${sol}`,
+              },
+            };
+          }),
+        });
+      }
+    }
+  }
+
+  if (route.routeKey.startsWith('rrb/')) {
+    const zone = getRrbZoneSeoBySlug(extractRrbZoneSlug(route.routeKey));
+    if (zone) {
+      const alpBm = getCutoffBenchmark({ title: 'RRB ALP CBT-1', maxMarks: 75 }, zone.code);
+      const groupDBm = getCutoffBenchmark({ title: 'RRB Group D Level-1', exam: 'Group D', maxMarks: 100 }, zone.code);
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'All 21 RRB Zones', item: `${SITE_ORIGIN}/rrb` },
+          { '@type': 'ListItem', position: 3, name: `${zone.name} (${zone.code})`, item: fullUrl },
+        ],
+      });
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: `What is the official website of ${zone.name} (${zone.code})?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `The verified official website of ${zone.name} is ${zone.officialUrl}, serving ${zone.railwayZone} (${zone.states}).`,
+            },
+          },
+          {
+            '@type': 'Question',
+            name: `What is the expected safe cutoff for ${zone.name} in RRB ALP and Group D?`,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: `${zone.name} falls in the ${zone.competition} competition tier. Expected UR safe benchmark is ~${alpBm.cutoffs.UR}/75 for ALP CBT-1 and ~${groupDBm.cutoffs.UR}/100 for Group D Level-1 (plus 35% mandatory in ALP CBT-2 Part B Trade Test).`,
+            },
+          },
+        ],
+      });
+    }
+  }
+
   return schemas
     .map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`)
     .join('\n    ');
@@ -229,8 +354,9 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/', label: 'Home' },
     { href: '/mock-tests', label: 'Test Series' },
     { href: '/pyq-explorer', label: 'PYQ Bank' },
-    { href: '/super-coaching', label: 'NCERT Science Notes' },
+    { href: '/notes', label: 'NCERT Science Notes' },
     { href: '/guides', label: 'Study Guides' },
+    { href: '/rrb', label: '21 RRB Zones' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
     { href: '/pricing', label: `Pricing (₹${meta.passProPrice})` },
@@ -266,7 +392,7 @@ function buildStaticNavAndFooterHtml(meta) {
   };
 }
 
-function buildStaticBodyHtml(route, policies, meta) {
+function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   const { header, footer } = buildStaticNavAndFooterHtml(meta);
   let mainInner = '';
 
@@ -374,15 +500,11 @@ function buildStaticBodyHtml(route, policies, meta) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>NCERT Class 9 &amp; 10 Complete 26-Chapter Bilingual Science Index</h2>
-          ${renderHtmlTable(
-            ['Class & Subject', 'Chapter', 'English & Hindi Title', 'PYQ Hits'],
-            NCERT_CHAPTER_CATALOG.map((c) => [
-              `${c.classId.toUpperCase()} • ${c.subjectId.toUpperCase()}`,
-              `Ch ${c.chapterNumber}`,
-              `${c.title?.en || ''} (${c.title?.hi || ''})`,
-              `${c.pyqHits || 0}+ RRB PYQs`,
-            ])
-          )}
+          <ul>
+            ${NCERT_SEO_CHAPTERS.map(
+              (c) => `<li><a href="${escapeHtml(c.path)}" style="color:#5eead4;">${escapeHtml(c.classLabel)} ${escapeHtml(c.subjectLabel)} Ch ${c.chapterNumber}: ${escapeHtml(c.titleEn)} (${escapeHtml(c.titleHi)})</a> — ${c.pyqHits}+ RRB PYQs</li>`
+            ).join('\n')}
+          </ul>
         </section>
         <section style="margin-top:20px;">
           <h2>Railway Mathematics Mastery Curriculum (13 Chapters — Ch 1–4 Live)</h2>
@@ -398,6 +520,174 @@ function buildStaticBodyHtml(route, policies, meta) {
         </section>
         <p>Read downloadable formula reference guides: <a href="/guides/physics-chemistry-railway-formulas" style="color:#5eead4;">Physics &amp; Chemistry Formulas</a> and <a href="/guides/maths-reasoning-railway-formulas" style="color:#5eead4;">Maths &amp; Reasoning Formulas</a>.</p>
       </article>`;
+  } else if (route.routeKey === 'notes') {
+    const groups = [
+      { title: 'Class 9 NCERT Science Chapters (New 2026–27 Edition)', list: NCERT_SEO_CHAPTERS.filter((c) => c.classId === 'class9') },
+      { title: 'Class 10 NCERT Science Chapters (Board + Railway Core)', list: NCERT_SEO_CHAPTERS.filter((c) => c.classId === 'class10') },
+    ];
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${groups
+          .map(
+            (grp) => `<section style="margin-top:22px;">
+              <h2>${escapeHtml(grp.title)}</h2>
+              <ul>
+                ${grp.list
+                  .map(
+                    (c) => `<li style="margin-bottom:10px;"><a href="${escapeHtml(c.path)}" style="color:#5eead4;font-weight:700;">${escapeHtml(c.subjectLabel)} Ch ${c.chapterNumber}: ${escapeHtml(c.titleEn)} (${escapeHtml(c.titleHi)})</a> — ${c.pyqHits}+ RRB PYQs • ${escapeHtml(c.taglineEn)}</li>`
+                  )
+                  .join('\n')}
+              </ul>
+            </section>`
+          )
+          .join('\n')}
+        <p style="margin-top:20px;">Also explore <a href="/tools/ncert-chapter-quiz" style="color:#5eead4;">NCERT 26-Chapter PYQ Quizzer</a> and <a href="/free-pdfs" style="color:#5eead4;">Free Printable Science PDFs</a>.</p>
+      </article>`;
+  } else if (isNcertNotesRoute(route.routeKey)) {
+    const noteMeta = getNcertSeoBySlug(extractNcertNoteSlug(route.routeKey));
+    const chapterData = noteMeta ? extra.ncertDataMap?.get(noteMeta.chapterId) : null;
+    if (noteMeta) {
+      const quickBullets = (chapterData?.quickRevision60Sec || []).map((item) =>
+        cleanReadableText(pickLocalized(item, 'en'))
+      );
+      const quickBulletsHi = (chapterData?.quickRevision60Sec || []).map((item) =>
+        cleanReadableText(pickLocalized(item, 'hi'))
+      );
+      const secTitles = (chapterData?.sections || []).map((s) => ({
+        en: cleanReadableText(pickLocalized(s.title, 'en')),
+        hi: cleanReadableText(pickLocalized(s.title, 'hi')),
+        tag: cleanReadableText(pickLocalized(s.summaryTag, 'en')),
+      }));
+      const traps = (chapterData?.confusionBreakers || []).map((cb) => {
+        const norm = normalizeConfusionBreaker(cb);
+        return [
+          cleanReadableText(pickLocalized(norm.heading, 'en')),
+          cleanReadableText(pickLocalized(norm.leftCard, 'en')),
+          cleanReadableText(pickLocalized(norm.rightCard, 'en')),
+        ];
+      });
+      const samplePyqs = (chapterData?.pyqBank || chapterData?.pyqs || []).slice(0, 6);
+      const siblingNotes = NCERT_SEO_CHAPTERS.filter(
+        (n) => n.chapterId !== noteMeta.chapterId && (n.classId === noteMeta.classId || n.subjectId === noteMeta.subjectId)
+      ).slice(0, 8);
+
+      mainInner = `
+        <article>
+          <p><a href="/notes" style="color:#5eead4;">← All 26 NCERT Class 9 &amp; 10 Science Chapters</a> | <a href="/super-coaching" style="color:#5eead4;">Open Interactive Visual Labs</a></p>
+          <h1>NCERT ${escapeHtml(noteMeta.classLabel)} ${escapeHtml(noteMeta.subjectLabel)} Chapter ${noteMeta.chapterNumber}: ${escapeHtml(noteMeta.titleEn)} (${escapeHtml(noteMeta.titleHi)})</h1>
+          <p>${escapeHtml(noteMeta.taglineEn)}</p>
+          <p>${escapeHtml(noteMeta.taglineHi)}</p>
+          ${chapterData?.weightageBars?.length ? `<section style="margin-top:20px;">
+            <h2>Railway CBT Exam Weightage Breakdown (${noteMeta.pyqHits}+ PYQ Hits)</h2>
+            ${renderHtmlTable(
+              ['Topic Area', 'Estimated Chapter Weightage'],
+              chapterData.weightageBars.map((w) => [cleanReadableText(pickLocalized(w.label, 'en')), `${w.pct}%`])
+            )}
+          </section>` : ''}
+          ${quickBullets.length ? `<section style="margin-top:20px;">
+            <h2>60-Second Rapid Revision Highlights (English &amp; Hindi)</h2>
+            <ul>${quickBullets.map((b, idx) => `<li>${escapeHtml(b)}${quickBulletsHi[idx] ? `<br/><span style="color:#94a3b8;">${escapeHtml(quickBulletsHi[idx])}</span>` : ''}</li>`).join('\n')}</ul>
+          </section>` : ''}
+          ${secTitles.length ? `<section style="margin-top:20px;">
+            <h2>Complete Chapter Sections Covered</h2>
+            <ol>${secTitles.map((s) => `<li><strong>${escapeHtml(s.en)}</strong> (${escapeHtml(s.hi)})${s.tag ? ` — ${escapeHtml(s.tag)}` : ''}</li>`).join('\n')}</ol>
+          </section>` : ''}
+          ${traps.length ? `<section style="margin-top:20px;">
+            <h2>Common RRB Exam Traps &amp; Confusion Breakers</h2>
+            ${renderHtmlTable(['Concept Pair / Trap', 'Key Fact / Truth', 'Common Exam Trap / Contrast'], traps)}
+          </section>` : ''}
+          ${samplePyqs.length ? `<section style="margin-top:20px;">
+            <h2>Verified Railway Previous Year Questions (RRB ALP / Group D / NTPC / Technician)</h2>
+            ${samplePyqs
+              .map((q, idx) => {
+                const qEn = cleanReadableText(pickLocalized(q.question, 'en'));
+                const qHi = cleanReadableText(pickLocalized(q.question, 'hi'));
+                const ans = Array.isArray(q.options?.en) ? cleanReadableText(q.options.en[q.correctIndex]) : '';
+                const sol = cleanReadableText(pickLocalized(q.solution || q.explanation, 'en'));
+                return `<div style="margin:12px 0;padding:12px;border:1px solid #1e293b;border-radius:8px;">
+                  <p><strong>Q${idx + 1} (${escapeHtml(q.examTag || 'RRB PYQ')}):</strong> ${escapeHtml(qEn)}</p>
+                  ${qHi ? `<p style="color:#cbd5e1;">${escapeHtml(qHi)}</p>` : ''}
+                  <p style="color:#5eead4;"><strong>Answer:</strong> ${escapeHtml(ans)}${sol ? ` — ${escapeHtml(sol)}` : ''}</p>
+                </div>`;
+              })
+              .join('\n')}
+          </section>` : ''}
+          <section style="margin-top:22px;">
+            <h2>Related NCERT Class 9 &amp; 10 Science Chapter Notes</h2>
+            <ul>
+              ${siblingNotes.map((s) => `<li><a href="${escapeHtml(s.path)}" style="color:#5eead4;">${escapeHtml(s.classLabel)} ${escapeHtml(s.subjectLabel)} Ch ${s.chapterNumber}: ${escapeHtml(s.titleEn)}</a></li>`).join('\n')}
+            </ul>
+          </section>
+        </article>`;
+    }
+  } else if (route.routeKey === 'rrb') {
+    mainInner = `
+      <article>
+        <h1>${escapeHtml(route.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:20px;">
+          <h2>All 21 Railway Recruitment Boards — Official Links, Regions &amp; Safe Cutoff Hubs</h2>
+          <ul>
+            ${RRB_ZONE_SEO_ENTRIES.map(
+              (z) => `<li style="margin-bottom:10px;"><a href="${escapeHtml(z.path)}" style="color:#5eead4;font-weight:700;">${escapeHtml(z.name)} (${escapeHtml(z.code)})</a> — ${escapeHtml(z.railwayZone)} (${escapeHtml(z.states)}) • Competition: ${escapeHtml(z.competition)} • Official: ${escapeHtml(z.officialUrl)}</li>`
+            ).join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:20px;">
+          <h2>Regional RRB Competition Tier Comparison Table</h2>
+          ${renderHtmlTable(
+            ['Code', 'RRB Board', 'Railway Zone', 'Competition', 'Baseline Safe Target'],
+            RRB_ZONE_SEO_ENTRIES.map((z) => [z.code, z.name, z.railwayZone, z.competition, `${z.expectedCutoff}+`])
+          )}
+        </section>
+      </article>`;
+  } else if (isRrbZoneRoute(route.routeKey)) {
+    const zone = getRrbZoneSeoBySlug(extractRrbZoneSlug(route.routeKey));
+    if (zone) {
+      const cutoffRows = ZONE_SEO_CUTOFF_TRACKS.map((tr) => {
+        const bm = getCutoffBenchmark(tr.test, zone.code);
+        return [
+          tr.label,
+          tr.test.maxMarks,
+          ...CUTOFF_CATEGORIES.map((cat) => bm.cutoffs?.[cat] ?? '-'),
+        ];
+      });
+      const directNotices = matchNoticesForZone(extra.liveNotices || [], zone);
+      const displayNotices = (directNotices.length > 0 ? directNotices : (extra.liveNotices || [])).slice(0, 8);
+
+      mainInner = `
+        <article>
+          <p><a href="/rrb" style="color:#5eead4;">← All 21 Official RRB Zones Directory</a> | <a href="/tools/rrb-admit-card-links" style="color:#5eead4;">Live Admit Card Hub</a></p>
+          <h1>${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Official Website, Live Notices &amp; Safe Cutoff 2026</h1>
+          <p>${escapeHtml(zone.description)}</p>
+          <ul>
+            <li><strong>Official Website:</strong> <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="color:#5eead4;">${escapeHtml(zone.officialUrl)}</a></li>
+            <li><strong>Railway Zone:</strong> ${escapeHtml(zone.railwayZone)}</li>
+            <li><strong>States / Coverage:</strong> ${escapeHtml(zone.states)}</li>
+            <li><strong>Competition Tier:</strong> ${escapeHtml(zone.competition)}</li>
+          </ul>
+          <section style="margin-top:20px;">
+            <h2>${escapeHtml(zone.name)} Category-Wise Expected Safe Cutoff Benchmarks</h2>
+            ${renderHtmlTable(['Exam Stage', 'Max Marks', ...CUTOFF_CATEGORIES], cutoffRows)}
+          </section>
+          ${displayNotices.length ? `<section style="margin-top:20px;">
+            <h2>${directNotices.length > 0 ? `${escapeHtml(zone.name)} Live Official Notices` : 'Latest Railway Recruitment Board Notices'}</h2>
+            <ul>
+              ${displayNotices.map((n) => `<li><strong>[${escapeHtml(n.source || 'RRB')}${n.cen ? ` • CEN ${escapeHtml(n.cen)}` : ''}]</strong> ${escapeHtml(n.headline)} (${escapeHtml(n.published || '')})</li>`).join('\n')}
+            </ul>
+          </section>` : ''}
+          <section style="margin-top:22px;">
+            <h2>All 21 RRB Regional Portals &amp; Cutoffs</h2>
+            <ul>
+              ${RRB_ZONE_SEO_ENTRIES.filter((z) => z.code !== zone.code)
+                .map((z) => `<li><a href="${escapeHtml(z.path)}" style="color:#5eead4;">${escapeHtml(z.name)} (${escapeHtml(z.code)})</a> — ${escapeHtml(z.competition)} Competition</li>`)
+                .join('\n')}
+            </ul>
+          </section>
+        </article>`;
+    }
   } else if (route.routeKey === 'mock-tests') {
     mainInner = `
       <article>
@@ -759,7 +1049,8 @@ function buildStaticBodyHtml(route, policies, meta) {
           <ul>
             <li><a href="/mock-tests" style="color:#5eead4;">651+ Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
             <li><a href="/pyq-explorer" style="color:#5eead4;">14,383+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
-            <li><a href="/super-coaching" style="color:#5eead4;">NCERT Class 9–10 Visual Science Notes (26 Chapters) &amp; Maths Mastery</a></li>
+            <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
+            <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
             <li><a href="/pricing" style="color:#5eead4;">Pass Pro Annual Plan (₹${meta.passProPrice}/Year INR)</a> or Free 4-Referral Unlock</li>
           </ul>
         </section>
@@ -869,7 +1160,37 @@ ${items}
 `;
 }
 
-function main() {
+async function loadNcertDataMap() {
+  const map = new Map();
+  for (const ch of NCERT_CHAPTER_CATALOG) {
+    if (typeof ch.loader !== 'function') continue;
+    try {
+      const mod = await ch.loader();
+      const loaded =
+        (mod && mod.sections ? mod : null) ||
+        mod?.CH2_CELL_DATA ||
+        mod?.default ||
+        Object.values(mod || {}).find((v) => v && typeof v === 'object' && Array.isArray(v.sections)) ||
+        Object.values(mod || {})[0];
+      if (loaded) map.set(ch.id, loaded);
+    } catch (err) {
+      console.warn(`⚠️ SEO Generator: Failed loading ${ch.id}:`, err?.message || err);
+    }
+  }
+  return map;
+}
+
+function loadLiveNoticesCache() {
+  try {
+    const raw = fs.readFileSync(path.join(PUBLIC_DIR, 'live_notices_cache.json'), 'utf8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed?.notices) ? parsed.notices : [];
+  } catch {
+    return [];
+  }
+}
+
+async function main() {
   const indexHtmlPath = path.join(DIST_DIR, 'index.html');
   if (!fs.existsSync(indexHtmlPath)) {
     throw new Error('dist/index.html not found. Run vite build first.');
@@ -879,6 +1200,9 @@ function main() {
   const policies = getLegalPolicySections();
   const meta = getPublicBusinessMeta();
   const googleHeadTagsHtml = buildGoogleVerificationTags();
+  const ncertDataMap = await loadNcertDataMap();
+  const liveNotices = loadLiveNoticesCache();
+  const extra = { ncertDataMap, liveNotices };
 
   const pubId = String(process.env.VITE_ADSENSE_PUB_ID || '').trim();
   if (/^ca-pub-\d{10,20}$/.test(pubId) && !pubId.includes('XXXX')) {
@@ -892,8 +1216,8 @@ function main() {
 
   let generatedCount = 0;
   for (const route of SEO_ROUTES) {
-    const schemaHtml = buildStructuredData(route, meta);
-    const bodyFallback = buildStaticBodyHtml(route, policies, meta);
+    const schemaHtml = buildStructuredData(route, meta, extra);
+    const bodyFallback = buildStaticBodyHtml(route, policies, meta, extra);
     let pageHtml = replaceOrInsertHeadMeta(baseHtml, route, schemaHtml, googleHeadTagsHtml);
     pageHtml = pageHtml.replace(
       /<div id="root"><\/div>/i,
@@ -907,7 +1231,12 @@ function main() {
 
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, pageHtml, 'utf8');
-    if (route.routeKey === 'guides' || route.routeKey === 'tools') {
+    if (
+      route.routeKey === 'guides' ||
+      route.routeKey === 'tools' ||
+      route.routeKey === 'notes' ||
+      route.routeKey === 'rrb'
+    ) {
       const subIdx = path.join(DIST_DIR, route.routeKey, 'index.html');
       fs.mkdirSync(path.dirname(subIdx), { recursive: true });
       fs.writeFileSync(subIdx, pageHtml, 'utf8');
@@ -922,4 +1251,7 @@ function main() {
   console.log(`✅ SEO Generator: Wrote ${generatedCount} static crawlable route HTML files + sitemap.xml`);
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

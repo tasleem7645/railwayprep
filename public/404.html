@@ -10,12 +10,18 @@
         var cleanPath = window.location.pathname.replace(/\.html$/i, '').replace(/^\/+|\/+$/g, '').toLowerCase();
         var validRoutes = [
           'home', 'mock-tests', 'pyq-explorer', 'super-coaching', 'syllabus',
-          'daily-quiz', 'books', 'tools', 'pricing', 'about-us', 'contact-us',
+          'daily-quiz', 'books', 'tools', 'free-pdfs', 'current-affairs',
+          'notes', 'rrb', 'pricing', 'about-us', 'contact-us',
           'privacy-policy', 'terms-and-conditions', 'refund-policy', 'shipping-policy', 'disclaimer', 'guides'
         ];
         if (validRoutes.indexOf(cleanPath) !== -1 && cleanPath !== 'home') {
           window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
-        } else if (cleanPath.indexOf('guides/') === 0) {
+        } else if (
+          cleanPath.indexOf('guides/') === 0 ||
+          cleanPath.indexOf('notes/') === 0 ||
+          cleanPath.indexOf('rrb/') === 0 ||
+          cleanPath.indexOf('tools/') === 0
+        ) {
           window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
         } else if (cleanPath === 'home') {
           window.location.replace('/' + (window.location.search || ''));

@@ -19,6 +19,14 @@
   Cache-Control: no-cache, no-store, must-revalidate
   Pragma: no-cache
 
+/notes/*
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
+
+/rrb/*
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
+
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
   Content-Type: application/javascript; charset=utf-8

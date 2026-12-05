@@ -41,7 +41,11 @@ import {
 import {
   applyDocumentSeo,
   extractGuideSlug,
+  extractNcertNoteSlug,
+  extractRrbZoneSlug,
   extractToolSubTab,
+  isNcertNotesRoute,
+  isRrbZoneRoute,
   isStudyGuideRoute,
   isToolRoute,
   LEGAL_PAGE_KEYS,
@@ -49,6 +53,10 @@ import {
   routeKeyToLegalTab,
   toolSubTabToRouteKey,
 } from './utils/seoConfig';
+import {
+  getNcertSeoBySlug,
+  getNcertSlugByChapterId,
+} from './data/seoExpansionData';
 import { lazyWithRetry, forceFreshReload, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { Play, Zap } from 'lucide-react';
 
@@ -74,6 +82,7 @@ const StudyGuidesView = lazyWithRetry(() => import('./components/StudyGuidesView
 const FreePdfHubView = lazyWithRetry(() => import('./components/FreePdfHubView'), lazy);
 const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsView'), lazy);
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
+const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -1228,12 +1237,25 @@ export default function App() {
             </>
           )}
 
-          {activeTab === 'super-coaching' && (
+          {(activeTab === 'super-coaching' || isNcertNotesRoute(activeTab)) && (
             <SuperCoachingView 
               onOpenPassPro={() => setIsPassProOpen(true)} 
               hasPassPro={hasPassPro}
               hideAds={isPaidPro}
-              initialHubMode={notesInitialHubMode}
+              initialHubMode={isNcertNotesRoute(activeTab) ? 'ncert' : notesInitialHubMode}
+              initialNcertChapterId={
+                isNcertNotesRoute(activeTab)
+                  ? getNcertSeoBySlug(extractNcertNoteSlug(activeTab))?.chapterId || null
+                  : null
+              }
+              onNcertChapterChange={(ch) => {
+                if (ch?.id) {
+                  const slug = getNcertSlugByChapterId(ch.id);
+                  if (slug) setActiveTab(`notes/${slug}`, '');
+                } else if (isNcertNotesRoute(activeTab)) {
+                  setActiveTab('notes', '');
+                }
+              }}
               onStartChapterQuiz={(quiz, quizLang) => handleStartMock(quiz, quizLang)}
             />
           )}
@@ -1278,7 +1300,11 @@ export default function App() {
             <FreePdfHubView
               onOpenSuperCoaching={() => {
                 setNotesInitialHubMode('ncert');
-                setActiveTab('super-coaching');
+                setActiveTab('notes');
+              }}
+              onOpenNcertSlug={(slug) => {
+                setActiveTab(slug ? `notes/${slug}` : 'notes', '');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
             />
@@ -1301,6 +1327,10 @@ export default function App() {
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
                 onOpenPassPro={() => setIsPassProOpen(true)}
+                onNavigateRoute={(routeKey) => {
+                  setActiveTab(routeKey, '');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
               />
             </>
           )}
@@ -1322,6 +1352,23 @@ export default function App() {
               <StudyGuidesView
                 activeGuideSlug={extractGuideSlug(activeTab)}
                 onSelectGuide={(slug) => setActiveTab(slug ? `guides/${slug}` : 'guides', '')}
+                onNavigateTab={(tab, customSearch) => {
+                  setActiveTab(tab, customSearch || '');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            </>
+          )}
+
+          {isRrbZoneRoute(activeTab) && (
+            <>
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+              <RrbZonePageView
+                activeZoneSlug={extractRrbZoneSlug(activeTab)}
+                onSelectZoneSlug={(slug) => setActiveTab(slug ? `rrb/${slug}` : 'rrb', '')}
+                onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
                 onNavigateTab={(tab, customSearch) => {
                   setActiveTab(tab, customSearch || '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });

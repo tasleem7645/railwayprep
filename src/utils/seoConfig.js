@@ -1,5 +1,7 @@
 // Shared SEO metadata & route definitions (used by BOTH App.jsx runtime and scripts/generate-seo-pages.mjs)
 
+import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
+
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
 export const TOOL_SUBROUTES = [
@@ -497,9 +499,32 @@ export const SEO_ROUTES = [
     priority: '0.85',
     ogType: 'article',
   },
+  ...EXPANSION_SEO_ROUTES,
 ];
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
+
+export function isNcertNotesRoute(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  return k === 'notes' || k.startsWith('notes/');
+}
+
+export function extractNcertNoteSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!k.startsWith('notes/')) return null;
+  return k.slice('notes/'.length) || null;
+}
+
+export function isRrbZoneRoute(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  return k === 'rrb' || k.startsWith('rrb/');
+}
+
+export function extractRrbZoneSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!k.startsWith('rrb/')) return null;
+  return k.slice('rrb/'.length) || null;
+}
 
 export function isStudyGuideRoute(routeKey = '') {
   const k = String(routeKey || '').toLowerCase();
