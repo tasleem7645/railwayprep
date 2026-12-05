@@ -1,5 +1,6 @@
 /**
  * Pure HTML5 Canvas PNG Score Card Generator (1080x1350 - ideal 4:5 ratio for WhatsApp Status & Telegram).
+ * Supports both CBT Mock Test results and Official Digialm Answer Key reports with strict overflow protection.
  */
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -16,32 +17,35 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
-  const words = String(text || '').split(/\s+/);
-  let line = '';
-  let currentY = y;
-  let lineCount = 0;
-
-  for (let i = 0; i < words.length; i++) {
-    const testLine = line ? `${line} ${words[i]}` : words[i];
-    if (ctx.measureText(testLine).width > maxWidth && line) {
-      lineCount++;
-      if (lineCount >= maxLines) {
-        ctx.fillText(`${line}...`, x, currentY);
-        return currentY + lineHeight;
-      }
-      ctx.fillText(line, x, currentY);
-      line = words[i];
-      currentY += lineHeight;
-    } else {
-      line = testLine;
+function drawFittedText(
+  ctx,
+  text,
+  x,
+  y,
+  maxWidth,
+  startSizePx = 28,
+  minSizePx = 15,
+  weight = '700',
+  family = 'sans-serif'
+) {
+  const str = String(text ?? '');
+  let size = startSizePx;
+  while (size > minSizePx) {
+    ctx.font = `${weight} ${size}px ${family}`;
+    if (ctx.measureText(str).width <= maxWidth) break;
+    size -= 1;
+  }
+  ctx.font = `${weight} ${size}px ${family}`;
+  // Safety ellipsis only if even minSizePx exceeds maxWidth
+  let out = str;
+  if (ctx.measureText(out).width > maxWidth) {
+    while (out.length > 4 && ctx.measureText(`${out}…`).width > maxWidth) {
+      out = out.slice(0, -1);
     }
+    out = `${out}…`;
   }
-  if (line) {
-    ctx.fillText(line, x, currentY);
-    currentY += lineHeight;
-  }
-  return currentY;
+  ctx.fillText(out, x, y);
+  return { size, width: ctx.measureText(out).width };
 }
 
 function loadImage(src) {
@@ -61,15 +65,22 @@ export async function generateScoreCardImage({
   accuracy,
   correctCount,
   wrongCount,
+  skippedCount = null,
   timeTakenText,
-  percentile,
-  rankLabel,
+  percentile = null,
+  rankLabel = null,
   cutoffBadge,
   cutoffText,
   cutoffStatus,
   studentName = 'Railway Aspirant',
   streakDays = 0,
-  inviteUrl = 'https://railwayprep.com',
+  inviteUrl = 'https://railwayprep.com/tools/rrb-answer-key-calculator',
+  isAnswerKey = false,
+  shiftMetaLine = '',
+  normalizedScore = null,
+  normBoost = null,
+  sections = [],
+  markingLabel = 'Official RRB +1 / -0.33 Rule',
 }) {
   const W = 1080;
   const H = 1350;
@@ -104,71 +115,133 @@ export async function generateScoreCardImage({
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  // 2. Top Brand Row (Logo + Name + Streak Badge)
+  // 2. Top Brand Row (Logo + Name + Badge)
   const logoImg = await loadImage('/logo.jpg');
   if (logoImg) {
     ctx.save();
-    drawRoundedRect(ctx, 76, 78, 86, 86, 20);
+    drawRoundedRect(ctx, 76, 74, 82, 82, 20);
     ctx.clip();
-    ctx.drawImage(logoImg, 76, 78, 86, 86);
+    ctx.drawImage(logoImg, 76, 74, 82, 82);
     ctx.restore();
   } else {
-    drawRoundedRect(ctx, 76, 78, 86, 86, 20);
+    drawRoundedRect(ctx, 76, 74, 82, 82, 20);
     ctx.fillStyle = '#14B8A6';
     ctx.fill();
   }
 
+  ctx.textAlign = 'left';
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '800 38px sans-serif';
-  ctx.fillText('RailwayPrep', 184, 118);
+  ctx.fillText('RailwayPrep', 180, 112);
 
-  // PRO pill next to title
   const nameWidth = ctx.measureText('RailwayPrep').width;
-  drawRoundedRect(ctx, 184 + nameWidth + 14, 88, 76, 34, 8);
+  drawRoundedRect(ctx, 180 + nameWidth + 14, 82, 76, 34, 8);
   ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
   ctx.fill();
   ctx.fillStyle = '#FCD34D';
   ctx.font = '800 20px sans-serif';
-  ctx.fillText('PRO', 184 + nameWidth + 30, 112);
+  ctx.fillText('PRO', 180 + nameWidth + 30, 106);
 
   ctx.fillStyle = '#2DD4BF';
-  ctx.font = '600 22px sans-serif';
-  ctx.fillText('Official TCS iON CBT Simulator', 184, 152);
+  ctx.font = '600 21px sans-serif';
+  ctx.fillText(
+    isAnswerKey ? 'Official Digialm Answer Key & Rank Analyzer' : 'Official TCS iON CBT Simulator',
+    180,
+    146
+  );
 
-  // Streak Pill top-right
+  // Top-right badge (Streak or Verified Official Key pill)
   if (streakDays >= 1) {
     const streakLabel = `🔥 ${streakDays} Day Streak`;
-    ctx.font = '800 24px sans-serif';
-    const sw = ctx.measureText(streakLabel).width + 44;
-    drawRoundedRect(ctx, W - 76 - sw, 92, sw, 52, 26);
+    ctx.font = '800 22px sans-serif';
+    const sw = ctx.measureText(streakLabel).width + 40;
+    drawRoundedRect(ctx, W - 76 - sw, 86, sw, 48, 24);
     ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
     ctx.fill();
     ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
     ctx.lineWidth = 2;
     ctx.stroke();
     ctx.fillStyle = '#FCD34D';
-    ctx.fillText(streakLabel, W - 76 - sw + 22, 126);
+    ctx.fillText(streakLabel, W - 76 - sw + 20, 118);
+  } else if (isAnswerKey) {
+    const badgeLbl = '✓ VERIFIED KEY';
+    ctx.font = '800 18px sans-serif';
+    const sw = ctx.measureText(badgeLbl).width + 32;
+    drawRoundedRect(ctx, W - 76 - sw, 88, sw, 44, 22);
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#6EE7B7';
+    ctx.fillText(badgeLbl, W - 76 - sw + 16, 116);
   }
 
-  // 3. Test Title & Aspirant Name Card
-  drawRoundedRect(ctx, 76, 200, W - 152, 175, 28);
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  // 3. Test Title & Candidate Box (with Section Chips when Answer Key)
+  const hasSecs = isAnswerKey && Array.isArray(sections) && sections.length > 0;
+  drawRoundedRect(ctx, 76, 186, W - 152, hasSecs ? 202 : 172, 28);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
   ctx.lineWidth = 2;
   ctx.stroke();
 
+  ctx.textAlign = 'left';
   ctx.fillStyle = '#2DD4BF';
-  ctx.font = '800 20px sans-serif';
-  ctx.fillText(`CANDIDATE: ${String(studentName).toUpperCase().slice(0, 28)}`, 112, 246);
+  drawFittedText(
+    ctx,
+    `CANDIDATE: ${String(studentName || 'Railway Aspirant').toUpperCase()}`,
+    110,
+    230,
+    W - 220,
+    20,
+    15,
+    '800'
+  );
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 32px sans-serif';
-  wrapText(ctx, testTitle, 112, 296, W - 224, 42, 2);
+  drawFittedText(ctx, testTitle || 'Railway CBT Examination', 110, 276, W - 220, 32, 20, '800');
+
+  if (shiftMetaLine) {
+    ctx.fillStyle = '#94A3B8';
+    drawFittedText(ctx, shiftMetaLine, 110, 314, W - 220, 19, 14, '600');
+  }
+
+  // Compact Sectional Pills inside candidate box cleanly bounded
+  if (hasSecs) {
+    const shownSecs = sections.slice(0, 4);
+    const chipGap = 12;
+    const chipAreaW = W - 220;
+    const chipW = (chipAreaW - chipGap * (shownSecs.length - 1)) / shownSecs.length;
+    shownSecs.forEach((sec, idx) => {
+      const cx = 110 + idx * (chipW + chipGap);
+      const cy = 330;
+      drawRoundedRect(ctx, cx, cy, chipW, 42, 12);
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.85)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(45, 212, 191, 0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const shortName = String(sec.name || 'Sec')
+        .replace(/General Intelligence & Reasoning/i, 'Reasoning')
+        .replace(/General Awareness/i, 'GA/GK')
+        .replace(/General Science/i, 'Science')
+        .replace(/Mathematics/i, 'Maths')
+        .slice(0, 10);
+      const secTotal = sec.total ? `/${sec.total}` : '';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E2E8F0';
+      drawFittedText(ctx, `${shortName}: ${sec.rawScore}${secTotal}`, cx + chipW / 2, cy + 27, chipW - 18, 17, 11, '800');
+    });
+    ctx.textAlign = 'left';
+  }
 
   // 4. Giant Hero Score Card
-  drawRoundedRect(ctx, 76, 405, W - 152, 275, 34);
-  const scoreCardGrad = ctx.createLinearGradient(76, 405, W - 76, 680);
+  const heroY = hasSecs ? 412 : 390;
+  const heroH = 266;
+  drawRoundedRect(ctx, 76, heroY, W - 152, heroH, 34);
+  const scoreCardGrad = ctx.createLinearGradient(76, heroY, W - 76, heroY + heroH);
   scoreCardGrad.addColorStop(0, 'rgba(13, 148, 136, 0.22)');
   scoreCardGrad.addColorStop(1, 'rgba(16, 185, 129, 0.10)');
   ctx.fillStyle = scoreCardGrad;
@@ -179,19 +252,29 @@ export async function generateScoreCardImage({
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#94A3B8';
-  ctx.font = '700 24px sans-serif';
-  ctx.fillText('TOTAL CBT SCORE', W / 2, 462);
+  ctx.font = '700 23px sans-serif';
+  ctx.fillText(isAnswerKey ? 'RAW ANSWER KEY SCORE' : 'TOTAL CBT SCORE', W / 2, heroY + 54);
 
+  // Optically center `score / maxMarks` strictly together
+  const scoreStr = `${score}`;
+  const maxStr = `/ ${maxMarks}`;
+  ctx.font = '900 108px sans-serif';
+  const sW = ctx.measureText(scoreStr).width;
+  ctx.font = '700 42px sans-serif';
+  const mW = ctx.measureText(maxStr).width;
+  const totalScoreW = sW + 16 + mW;
+  const startX = W / 2 - totalScoreW / 2;
+
+  ctx.textAlign = 'left';
   ctx.fillStyle = '#5EEAD4';
-  ctx.font = '900 112px sans-serif';
-  ctx.fillText(`${score}`, W / 2 - 75, 578);
+  ctx.font = '900 108px sans-serif';
+  ctx.fillText(scoreStr, startX, heroY + 168);
 
-  const scoreWidth = ctx.measureText(`${score}`).width;
   ctx.fillStyle = '#94A3B8';
-  ctx.font = '700 44px sans-serif';
-  ctx.fillText(`/ ${maxMarks}`, W / 2 + scoreWidth / 2 + 12, 576);
+  ctx.font = '700 42px sans-serif';
+  ctx.fillText(maxStr, startX + sW + 16, heroY + 166);
 
-  // Cutoff Status Pill inside Score Card
+  // Cutoff Verdict Pill strictly fitted inside card bounds (never clipped!)
   const pillColor =
     cutoffStatus === 'safe'
       ? { bg: 'rgba(16, 185, 129, 0.25)', border: '#10B981', text: '#6EE7B7' }
@@ -199,54 +282,80 @@ export async function generateScoreCardImage({
       ? { bg: 'rgba(245, 158, 11, 0.22)', border: '#F59E0B', text: '#FCD34D' }
       : { bg: 'rgba(244, 63, 94, 0.22)', border: '#F43F5E', text: '#FDA4AF' };
 
-  const verdictLabel = `${cutoffBadge || 'SCORECARD'}  •  ${cutoffText || ''}`.slice(0, 52);
-  ctx.font = '800 24px sans-serif';
-  const vw = Math.min(W - 220, ctx.measureText(verdictLabel).width + 56);
-  drawRoundedRect(ctx, W / 2 - vw / 2, 608, vw, 48, 24);
+  const verdictLabel = [cutoffBadge || 'SCORECARD', cutoffText || ''].filter(Boolean).join('  •  ');
+  const maxPillInnerW = W - 260;
+  let pillFont = 22;
+  while (pillFont > 15) {
+    ctx.font = `800 ${pillFont}px sans-serif`;
+    if (ctx.measureText(verdictLabel).width <= maxPillInnerW) break;
+    pillFont -= 1;
+  }
+  ctx.font = `800 ${pillFont}px sans-serif`;
+  const vw = Math.min(W - 196, ctx.measureText(verdictLabel).width + 52);
+  drawRoundedRect(ctx, W / 2 - vw / 2, heroY + 198, vw, 46, 23);
   ctx.fillStyle = pillColor.bg;
   ctx.fill();
   ctx.strokeStyle = pillColor.border;
   ctx.lineWidth = 2;
   ctx.stroke();
-  ctx.fillStyle = pillColor.text;
-  ctx.fillText(verdictLabel, W / 2, 640);
 
-  // 5. 2x2 Metrics Grid
+  ctx.textAlign = 'center';
+  ctx.fillStyle = pillColor.text;
+  drawFittedText(ctx, verdictLabel, W / 2, heroY + 228, vw - 36, pillFont, 14, '800');
+
+  // 5. 2x2 Metrics Grid cleanly positioned above footer
+  const gridY = heroY + heroH + 26;
   const boxW = (W - 152 - 28) / 2;
-  const boxH = 165;
+  const boxH = 160;
+
+  const pctDisplay = percentile !== null && percentile !== undefined ? `${percentile}%ile` : rankLabel || 'Live Rank';
+  const attemptSub =
+    skippedCount !== null && skippedCount !== undefined
+      ? `${correctCount} Right • ${wrongCount} Wrong • ${skippedCount} Skip`
+      : `${correctCount} Correct • ${wrongCount} Wrong`;
+
   const metrics = [
     {
       label: 'ACCURACY',
       val: `${accuracy}%`,
-      sub: `${correctCount} Correct • ${wrongCount} Wrong`,
+      sub: attemptSub,
       color: '#34D399',
       x: 76,
-      y: 710,
+      y: gridY,
     },
     {
-      label: 'PERCENTILE & RANK',
-      val: `${percentile}%ile`,
-      sub: rankLabel || 'All-India CBT Engine',
+      label: isAnswerKey ? 'SHIFT RANK & PERCENTILE' : 'PERCENTILE & RANK',
+      val: pctDisplay,
+      sub: rankLabel && percentile !== null && percentile !== undefined ? rankLabel : 'Crowdsourced Shift Rank',
       color: '#FBBF24',
       x: 76 + boxW + 28,
-      y: 710,
+      y: gridY,
     },
     {
-      label: 'TIME TAKEN',
-      val: `${timeTakenText}`,
-      sub: 'Official TCS Negative (-0.33)',
+      label: isAnswerKey ? 'EXAM SHIFT' : 'TIME TAKEN',
+      val: `${timeTakenText || 'Verified'}`,
+      sub: markingLabel || 'Official RRB +1 / -0.33 Rule',
       color: '#C084FC',
       x: 76,
-      y: 710 + boxH + 24,
+      y: gridY + boxH + 22,
     },
-    {
-      label: 'EXAM LEVEL',
-      val: 'OFFICIAL PYQ',
-      sub: 'Bilingual Hindi & English CBT',
-      color: '#38BDF8',
-      x: 76 + boxW + 28,
-      y: 710 + boxH + 24,
-    },
+    isAnswerKey && normalizedScore !== null
+      ? {
+          label: 'NORMALIZED ESTIMATE',
+          val: `${normalizedScore}`,
+          sub: `${normBoost !== null ? `+${normBoost} Difficulty Gain` : 'Calibrated Benchmark'}`,
+          color: '#38BDF8',
+          x: 76 + boxW + 28,
+          y: gridY + boxH + 22,
+        }
+      : {
+          label: 'EXAM LEVEL',
+          val: 'OFFICIAL PYQ',
+          sub: 'Bilingual Hindi & English CBT',
+          color: '#38BDF8',
+          x: 76 + boxW + 28,
+          y: gridY + boxH + 22,
+        },
   ];
 
   metrics.forEach((m) => {
@@ -259,21 +368,21 @@ export async function generateScoreCardImage({
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#94A3B8';
-    ctx.font = '700 20px sans-serif';
-    ctx.fillText(m.label, m.x + 28, m.y + 44);
+    ctx.font = '700 18px sans-serif';
+    ctx.fillText(m.label, m.x + 26, m.y + 42);
 
     ctx.fillStyle = m.color;
-    ctx.font = '900 46px sans-serif';
-    ctx.fillText(m.val, m.x + 28, m.y + 102);
+    drawFittedText(ctx, m.val, m.x + 26, m.y + 98, boxW - 52, 42, 22, '900');
 
     ctx.fillStyle = '#CBD5E1';
-    ctx.font = '600 20px sans-serif';
-    ctx.fillText(m.sub, m.x + 28, m.y + 138);
+    drawFittedText(ctx, m.sub, m.x + 26, m.y + 134, boxW - 52, 19, 13, '600');
   });
 
-  // 6. Viral Footer Challenge Bar
-  drawRoundedRect(ctx, 76, 1098, W - 152, 176, 30);
-  const footGrad = ctx.createLinearGradient(76, 1098, W - 76, 1274);
+  // 6. Crisp Auto-Fitted Viral Footer Challenge & Clean Checker URL Bar
+  const footY = 1094;
+  const footH = 182;
+  drawRoundedRect(ctx, 76, footY, W - 152, footH, 30);
+  const footGrad = ctx.createLinearGradient(76, footY, W - 76, footY + footH);
   footGrad.addColorStop(0, 'rgba(16, 185, 129, 0.22)');
   footGrad.addColorStop(1, 'rgba(20, 184, 166, 0.14)');
   ctx.fillStyle = footGrad;
@@ -284,16 +393,44 @@ export async function generateScoreCardImage({
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#FFFFFF';
-  ctx.font = '800 30px sans-serif';
-  ctx.fillText('🚂 Can You Beat My Score in This Railway Shift?', W / 2, 1152);
+  drawFittedText(
+    ctx,
+    isAnswerKey
+      ? '🚂 Check Your RRB Answer Key, Shift Rank & Cut-off Free!'
+      : '🚂 Can You Beat My Score in This Railway Shift?',
+    W / 2,
+    footY + 48,
+    W - 210,
+    28,
+    18,
+    '800'
+  );
 
   ctx.fillStyle = '#CBD5E1';
-  ctx.font = '600 22px sans-serif';
-  ctx.fillText('Practice 1,075+ Official ALP, NTPC Grad/UG, Group D & Trade CBT Mock Tests FREE:', W / 2, 1192);
+  drawFittedText(
+    ctx,
+    'Direct Digialm URL • 21 RRB Zones Matrix • 21,525+ Bilingual PYQs',
+    W / 2,
+    footY + 86,
+    W - 210,
+    21,
+    15,
+    '600'
+  );
+
+  // Clean Highlighted URL Pill inside Footer — guaranteed centered with zero overflow
+  const displayUrl = String(inviteUrl || 'https://railwayprep.com/tools/rrb-answer-key-calculator')
+    .split('?')[0]
+    .replace(/^https?:\/\//i, '');
+  drawRoundedRect(ctx, 118, footY + 108, W - 236, 52, 16);
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(94, 234, 212, 0.45)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
 
   ctx.fillStyle = '#5EEAD4';
-  ctx.font = '800 28px monospace';
-  ctx.fillText(inviteUrl.replace(/^https?:\/\//, ''), W / 2, 1244);
+  drawFittedText(ctx, displayUrl, W / 2, footY + 142, W - 280, 24, 15, '800', 'monospace');
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(

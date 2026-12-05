@@ -1053,6 +1053,7 @@ export default function App() {
                 setActiveTab('super-coaching');
               }}
               onOpenPassPro={() => setIsPassProOpen(true)}
+              onOpenAnswerKey={() => setActiveTab('tools/rrb-answer-key-calculator')}
             />
 
             {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}

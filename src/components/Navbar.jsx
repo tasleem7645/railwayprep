@@ -95,15 +95,15 @@ export default function Navbar({
     {
       heading: 'TOOLS & COMMUNITY',
       items: [
+        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key')) },
         { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
-        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' },
         { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
         { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
         { label: 'Form Rejection Pre-Check', badge: 'AUDIT', badgeColor: 'bg-amber-500/20 text-amber-300', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-form-rejection-checker'), active: activeTab === 'tools/rrb-form-rejection-checker' },
         { label: 'Syllabus & Weightage Tracker', badge: 'TRACK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: CheckSquare, onClick: () => handleNav('tools/syllabus-tracker'), active: activeTab === 'tools/syllabus-tracker' },
         { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
         { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
-        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' || String(activeTab).startsWith('tools/') },
+        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
         { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-amber-500/20 text-amber-300', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
         { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
         { label: 'About, Privacy & Policies', icon: ShieldCheck, onClick: () => handleNav('privacy-policy'), active: LEGAL_PAGE_KEYS.includes(activeTab) },
@@ -117,6 +117,7 @@ export default function Navbar({
   const desktopLinks = [
     { id: 'home', href: '/', label: 'Home' },
     { id: 'mock-tests', href: '/mock-tests', label: 'Test Series' },
+    { id: 'tools/rrb-answer-key-calculator', href: '/tools/rrb-answer-key-calculator', label: 'Answer Key' },
     { id: 'pyq-explorer', href: '/pyq-explorer', label: 'PYQ Bank' },
     { id: 'daily-quiz', href: '/daily-quiz', label: 'Daily Quiz' },
     { id: 'super-coaching', href: '/super-coaching', label: 'Maths & Notes' },
@@ -202,9 +203,13 @@ export default function Navbar({
             {/* Center: Desktop Primary Nav (Crawlable Anchor Links + Instant SPA Routing) */}
             <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {desktopLinks.map((lnk) => {
+                const isAnswerKeyRoute =
+                  activeTab === 'tools/rrb-answer-key-calculator' ||
+                  (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key'));
                 const isActive =
                   activeTab === lnk.id ||
-                  (lnk.id === 'tools' && String(activeTab).startsWith('tools/'));
+                  (lnk.id === 'tools/rrb-answer-key-calculator' && isAnswerKeyRoute) ||
+                  (lnk.id === 'tools' && String(activeTab).startsWith('tools/') && !isAnswerKeyRoute);
                 return (
                   <a
                     key={lnk.id}

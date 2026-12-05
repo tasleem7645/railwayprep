@@ -30,6 +30,8 @@ import {
   FileText,
   Scale,
   ExternalLink,
+  Eye,
+  X,
 } from 'lucide-react';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
 import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../utils/cutoffCalculator';
@@ -136,8 +138,11 @@ export default function AnswerKeyCheckerPanel({
   const [rankReport, setRankReport] = useState(null);
   const [rankLoading, setRankLoading] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedCheckerUrl, setCopiedCheckerUrl] = useState(false);
   const [copiedQid, setCopiedQid] = useState(null);
   const [downloadingPng, setDownloadingPng] = useState(false);
+  const [includeNameOnPng, setIncludeNameOnPng] = useState(true);
+  const [pngPreviewAsset, setPngPreviewAsset] = useState(null);
   const [launchingDrill, setLaunchingDrill] = useState(false);
   const [showAllZones, setShowAllZones] = useState(false);
   const [qFilter, setQFilter] = useState('wrong'); // 'wrong' | 'bonus' | 'unattempted' | 'all'
@@ -364,6 +369,23 @@ export default function AnswerKeyCheckerPanel({
     };
   }, [result, examPreset, category, reservation, zoneCode, difficultyId, isSampleDemo, activePresetObj.maxMarks]);
 
+  useEffect(() => {
+    setPngPreviewAsset(null);
+  }, [result]);
+
+  useEffect(() => {
+    if (!pngPreviewAsset || !result) return undefined;
+    let alive = true;
+    buildScorecardAsset()
+      .then((asset) => {
+        if (alive) setPngPreviewAsset(asset);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [includeNameOnPng, category, zoneCode, reservation, difficultyId, rankReport?.normEst?.normalizedScore, rankReport?.shiftStats?.overall_rank]);
+
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -416,13 +438,29 @@ export default function AnswerKeyCheckerPanel({
     if (fileRef.current) fileRef.current.value = '';
   };
 
+  const activeRouteSlug =
+    initialRouteKey?.startsWith('tools/rrb-') && initialRouteKey.includes('answer-key')
+      ? initialRouteKey
+      : 'tools/rrb-answer-key-calculator';
+  const directCheckerUrl = `https://railwayprep.com/${activeRouteSlug}`;
+
   const shareUrl = result
     ? buildRankCompareUrl({
         examPreset: result.examPreset || examPreset,
         shiftKey: result.shiftKey,
         examTitle: result.shiftTime || result.examTitle,
       })
-    : 'https://railwayprep.com/tools/rrb-answer-key-calculator';
+    : directCheckerUrl;
+
+  const handleCopyCheckerUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(directCheckerUrl);
+      setCopiedCheckerUrl(true);
+      setTimeout(() => setCopiedCheckerUrl(false), 2200);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
 
   const handleShareWhatsApp = () => {
     if (!result) return;
@@ -456,51 +494,106 @@ export default function AnswerKeyCheckerPanel({
     }
   };
 
-  const handleDownloadScorecardPng = async () => {
+  const buildScorecardAsset = async () => {
+    const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
+    const normBoost = rankReport?.normEst?.boost ?? null;
+    const pct = rankReport?.shiftStats?.percentile;
+    const rankLbl =
+      rankReport?.shiftStats?.overall_rank && rankReport?.shiftStats?.total_in_shift > 0
+        ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
+        : 'Fresh Shift';
+    const cStatus = rankReport?.normCutoffEval?.status || 'borderline';
+    const deltaVal = rankReport?.normCutoffEval?.delta;
+    const deltaStr = Number.isFinite(Number(deltaVal))
+      ? Number(deltaVal) >= 0
+        ? `+${deltaVal}`
+        : `${deltaVal}`
+      : '';
+    const cText =
+      cStatus === 'safe'
+        ? `Norm ${normScore} (Safe ${deltaStr})`
+        : cStatus === 'borderline'
+        ? `Norm ${normScore} (Borderline ${deltaStr})`
+        : `Norm ${normScore} (Target ${rankReport?.threshold ?? '-'})`;
+
+    const shiftMetaLine = [result.shiftDate, result.venue].filter(Boolean).join(' • ');
+    const markingLabel =
+      markingMode === 'no_negative'
+        ? 'Marking Rule: +1 / 0 (No Negative)'
+        : 'Official RRB +1 / -0.33 Rule';
+
+    const asset = await generateScoreCardImage({
+      testTitle: result.examTitle,
+      score: result.rawScore,
+      maxMarks: result.totalQuestions,
+      accuracy: result.accuracy,
+      correctCount: result.correct ?? '—',
+      wrongCount: result.wrong ?? '—',
+      skippedCount: result.unattempted ?? null,
+      timeTakenText: result.shiftTime || result.shiftDate || 'Official Shift',
+      percentile: pct,
+      rankLabel: rankLbl,
+      cutoffBadge: `${category} • ${rankReport?.cutoffBenchmark?.zone?.code || 'ALL'}`,
+      cutoffText: cText,
+      cutoffStatus: cStatus,
+      studentName: includeNameOnPng
+        ? result.candidateName || 'Railway Aspirant'
+        : 'RRB Aspirant',
+      inviteUrl: directCheckerUrl,
+      isAnswerKey: true,
+      shiftMetaLine,
+      normalizedScore: normScore,
+      normBoost,
+      sections: result.sections || [],
+      markingLabel,
+    });
+    return {
+      ...asset,
+      downloadName: `RailwayPrep_${(result.shiftKey || 'ScoreCard').slice(0, 32)}_${asset.fileName}`,
+    };
+  };
+
+  const handleDownloadScorecardPng = async (previewOnly = false) => {
     if (!result || downloadingPng) return;
     setDownloadingPng(true);
     try {
-      const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
-      const pct = rankReport?.shiftStats?.percentile;
-      const rankLbl =
-        rankReport?.shiftStats?.overall_rank && rankReport?.shiftStats?.total_in_shift > 0
-          ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
-          : 'Fresh Shift';
-      const cStatus = rankReport?.normCutoffEval?.status || 'borderline';
-      const cText =
-        cStatus === 'safe'
-          ? `Norm ${normScore} (${rankReport?.cutoffBenchmark?.zone?.name || 'Zone'} Safe +${rankReport?.normCutoffEval?.delta})`
-          : `Norm ${normScore} vs ${category} Cutoff ${rankReport?.threshold ?? '-'}`;
-
-      const { dataUrl, fileName: pngName } = await generateScoreCardImage({
-        testTitle: result.examTitle,
-        score: result.rawScore,
-        maxMarks: result.totalQuestions,
-        accuracy: result.accuracy,
-        correctCount: result.correct ?? '—',
-        wrongCount: result.wrong ?? '—',
-        timeTakenText: result.shiftTime || result.shiftDate || 'Official Key',
-        percentile: pct,
-        rankLabel: rankLbl,
-        cutoffBadge: `${category} • ${rankReport?.cutoffBenchmark?.zone?.code || 'ALL'}`,
-        cutoffText: cText,
-        cutoffStatus: cStatus,
-        studentName: result.candidateName || 'Railway Aspirant',
-        inviteUrl: shareUrl,
-      });
-
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      a.download = `RailwayPrep_${(result.shiftKey || 'ScoreCard').slice(0, 32)}_${pngName}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      trackEvent('answer_key_scorecard_png', { exam_preset: result.examPreset || examPreset });
+      const asset = await buildScorecardAsset();
+      setPngPreviewAsset(asset);
+      if (!previewOnly) {
+        const a = document.createElement('a');
+        a.href = asset.dataUrl;
+        a.download = asset.downloadName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        trackEvent('answer_key_scorecard_png', { exam_preset: result.examPreset || examPreset });
+      }
     } catch {
       // Ignore canvas blob failure silently
     } finally {
       setDownloadingPng(false);
     }
+  };
+
+  const handleNativeSharePng = async () => {
+    if (!pngPreviewAsset?.blob || !result) return;
+    const shareText = `🎯 My ${result.examTitle} Score: ${result.rawScore}/${result.totalQuestions} (${result.accuracy}% Accuracy)\n\nCheck your own RRB Answer Key & Shift Rank free:\n${directCheckerUrl}`;
+    try {
+      const file = new File([pngPreviewAsset.blob], pngPreviewAsset.downloadName || 'RailwayPrep_ScoreCard.png', {
+        type: 'image/png',
+      });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          title: `RailwayPrep Scorecard: ${result.rawScore}/${result.totalQuestions}`,
+          text: shareText,
+          files: [file],
+        });
+        return;
+      }
+    } catch {
+      // Fallback to WhatsApp URL share below
+    }
+    handleShareWhatsApp();
   };
 
   const handleLaunchWeakDrill = async () => {
@@ -575,6 +668,29 @@ export default function AnswerKeyCheckerPanel({
             <p className="text-xs sm:text-sm text-slate-300 mt-1">
               अपनी आधिकारिक Digialm Answer Key URL सीधे पेस्ट करें (या .HTML अपलोड करें) — तुरंत स्कोर, 21 RRB ज़ोन कट-ऑफ, नॉर्मलाइज्ड मार्क्स, HD स्कोरकार्ड व Objection Question ID पाएं।
             </p>
+            <div className="mt-3 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-teal-500/35 text-xs">
+              <span className="text-[10px] font-black uppercase text-teal-400">Direct Checker Link:</span>
+              <code className="font-mono text-[11px] sm:text-xs font-bold text-cyan-200 select-all">
+                {directCheckerUrl.replace(/^https?:\/\//, '')}
+              </code>
+              <button
+                type="button"
+                onClick={handleCopyCheckerUrl}
+                className="px-2.5 py-1 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/40 text-teal-200 text-[10px] font-black inline-flex items-center gap-1 cursor-pointer transition-colors"
+              >
+                {copiedCheckerUrl ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-400" />
+                    <span>Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span>Copy Link</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
 
           <button
@@ -1195,20 +1311,39 @@ export default function AnswerKeyCheckerPanel({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-800/80 bg-slate-950/60">
-                        {result.sections.map((sec) => (
-                          <tr key={sec.name} className="hover:bg-slate-800/30">
-                            <td className="px-3 py-2.5 font-bold text-white">{sec.name}</td>
-                            <td className="px-2 py-2.5 text-center text-slate-400">{sec.total}</td>
-                            <td className="px-2 py-2.5 text-center font-bold text-emerald-300">
-                              {sec.correct}
-                              {sec.bonus > 0 && <span className="text-amber-300">+{sec.bonus}</span>}
-                            </td>
-                            <td className="px-2 py-2.5 text-center font-bold text-rose-300">{sec.wrong}</td>
-                            <td className="px-2 py-2.5 text-center text-slate-400">{sec.unattempted}</td>
-                            <td className="px-2 py-2.5 text-center text-amber-300 font-bold">{sec.accuracy}%</td>
-                            <td className="px-3 py-2.5 text-right font-black text-teal-300">{sec.rawScore}</td>
-                          </tr>
-                        ))}
+                        {result.sections.map((sec) => {
+                          const isQualifyingTrade =
+                            result.totalQuestions >= 140 && /part\s*b|trade|qualif/i.test(sec.name);
+                          const secPct =
+                            sec.total > 0 ? Math.round((sec.rawScore / sec.total) * 100) : 0;
+                          return (
+                            <tr key={sec.name} className="hover:bg-slate-800/30">
+                              <td className="px-3 py-2.5 font-bold text-white">
+                                <span>{sec.name}</span>
+                                {isQualifyingTrade && (
+                                  <span
+                                    className={`ml-1.5 inline-block px-1.5 py-0.5 rounded text-[9px] font-black ${
+                                      secPct >= 35
+                                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                        : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                                    }`}
+                                  >
+                                    Qualifying {secPct}% ({secPct >= 35 ? 'Pass ≥35%' : 'Need 35%'})
+                                  </span>
+                                )}
+                              </td>
+                              <td className="px-2 py-2.5 text-center text-slate-400">{sec.total}</td>
+                              <td className="px-2 py-2.5 text-center font-bold text-emerald-300">
+                                {sec.correct}
+                                {sec.bonus > 0 && <span className="text-amber-300">+{sec.bonus}</span>}
+                              </td>
+                              <td className="px-2 py-2.5 text-center font-bold text-rose-300">{sec.wrong}</td>
+                              <td className="px-2 py-2.5 text-center text-slate-400">{sec.unattempted}</td>
+                              <td className="px-2 py-2.5 text-center text-amber-300 font-bold">{sec.accuracy}%</td>
+                              <td className="px-3 py-2.5 text-right font-black text-teal-300">{sec.rawScore}</td>
+                            </tr>
+                          );
+                        })}
                         <tr className="bg-amber-400/15 text-white font-black">
                           <td className="px-3 py-2.5 text-amber-300">Total Overall</td>
                           <td className="px-2 py-2.5 text-center">{result.totalQuestions}</td>
@@ -1227,17 +1362,30 @@ export default function AnswerKeyCheckerPanel({
                 )}
 
                 {/* ACTION & VIRAL SHARE BUTTONS */}
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <button
-                      type="button"
-                      disabled={downloadingPng}
-                      onClick={handleDownloadScorecardPng}
-                      className="py-3 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-amber-950/40"
-                    >
-                      <Download className="w-4 h-4 shrink-0" />
-                      <span>{downloadingPng ? 'Rendering PNG...' : 'HD Scorecard PNG'}</span>
-                    </button>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        disabled={downloadingPng}
+                        onClick={() => handleDownloadScorecardPng(false)}
+                        className="flex-1 py-3 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-amber-950/40"
+                      >
+                        <Download className="w-4 h-4 shrink-0" />
+                        <span>{downloadingPng ? 'Rendering...' : 'HD Scorecard PNG'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={downloadingPng}
+                        onClick={() =>
+                          pngPreviewAsset ? setPngPreviewAsset(null) : handleDownloadScorecardPng(true)
+                        }
+                        title="Preview HD Scorecard PNG"
+                        className="px-3 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold text-xs inline-flex items-center justify-center cursor-pointer shrink-0"
+                      >
+                        {pngPreviewAsset ? <X className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
 
                     <button
                       type="button"
@@ -1270,6 +1418,62 @@ export default function AnswerKeyCheckerPanel({
                       </button>
                     </div>
                   </div>
+
+                  {/* Privacy Toggle for PNG Scorecard */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/75 border border-slate-800/80 text-[11px] text-slate-300">
+                    <label className="inline-flex items-center gap-2 cursor-pointer font-semibold">
+                      <input
+                        type="checkbox"
+                        checked={includeNameOnPng}
+                        onChange={(e) => setIncludeNameOnPng(e.target.checked)}
+                        className="accent-amber-400 rounded"
+                      />
+                      <span>
+                        Show Candidate Name on PNG ({result.candidateName || 'Railway Aspirant'})
+                      </span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => handleDownloadScorecardPng(true)}
+                      className="text-[11px] font-black text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer"
+                    >
+                      {pngPreviewAsset ? 'Refresh PNG Preview' : 'Preview PNG Card →'}
+                    </button>
+                  </div>
+
+                  {/* Live Inline HD Scorecard PNG Preview */}
+                  {pngPreviewAsset?.dataUrl && (
+                    <div className="rounded-2xl bg-slate-950 border border-amber-500/35 p-3 sm:p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-black text-amber-300">
+                          HD Scorecard Preview (4:5 Status &amp; Telegram Ready)
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleNativeSharePng}
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Share2 className="w-3.5 h-3.5" />
+                            <span>Share PNG</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadScorecardPng(false)}
+                            className="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Download</span>
+                          </button>
+                        </div>
+                      </div>
+                      <img
+                        src={pngPreviewAsset.dataUrl}
+                        alt="Generated RailwayPrep Answer Key HD Scorecard"
+                        className="w-full max-w-sm mx-auto rounded-2xl border border-slate-800 shadow-2xl"
+                      />
+                    </div>
+                  )}
 
                   {/* Weak-Section Practice Loop (Exclusive RailwayPrep Advantage) */}
                   <button

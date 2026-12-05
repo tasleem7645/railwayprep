@@ -1,10 +1,10 @@
 import React from 'react';
 import { 
   CheckCircle2, Sparkles, Play, ShieldCheck, Flame, 
-  Users, Award, BarChart3, Clock, ArrowRight, Zap, Target
+  Users, Award, BarChart3, Clock, ArrowRight, Zap, Target, FileCheck2
 } from 'lucide-react';
 
-export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro }) {
+export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro, onOpenAnswerKey }) {
   return (
     <div className="relative overflow-hidden pt-5 pb-9 sm:pt-8 sm:pb-12 border-b border-slate-800/60">
       {/* Background radial glow */}
@@ -53,6 +53,27 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
                 <ArrowRight className="w-4 h-4 text-emerald-400" />
               </button>
             </div>
+
+            {/* Direct Quick Access Strip: RRB Official Answer Key & Shift Rank Checker */}
+            {onOpenAnswerKey && (
+              <div className="mt-3.5 flex justify-center lg:justify-start">
+                <a
+                  href="/tools/rrb-answer-key-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onOpenAnswerKey();
+                    }
+                  }}
+                  className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-sm"
+                >
+                  <FileCheck2 className="w-4 h-4 text-cyan-300 shrink-0" />
+                  <span>Official Digialm Answer Key &amp; Shift Rank Checker</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-cyan-400/20 text-cyan-200 text-[10px] font-black">URL / HTML</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                </a>
+              </div>
+            )}
 
             {/* Micro trust checkmarks */}
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-400">

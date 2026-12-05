@@ -173,7 +173,7 @@ export default function HomeShowcaseSections({
     { label: 'Topic PYQs', badge: 'NEW', icon: Search, color: 'text-cyan-400 bg-cyan-500/15 border-cyan-500/30', onClick: () => onOpenTab('pyq-explorer') },
     { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30', onClick: onOpenPdfModal },
     { label: 'गलती डायरी', badge: 'CBT', icon: Bookmark, color: 'text-rose-400 bg-rose-500/15 border-rose-500/30', onClick: onOpenMistakes },
-    { label: 'Rank Tools', badge: 'HOT', icon: Calculator, color: 'text-teal-400 bg-teal-500/15 border-teal-500/30', onClick: () => onOpenTab('tools') },
+    { label: 'Answer Key', badge: 'RANK', icon: Calculator, color: 'text-teal-400 bg-teal-500/15 border-teal-500/30', onClick: () => onOpenTab('tools/rrb-answer-key-calculator') },
     {
       label: 'Telegram',
       badge: 'JOIN',
