@@ -194,7 +194,7 @@ export const SEO_ROUTES = [
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
     description:
-      'Practice 795+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
+      'Practice 1,075+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests with negative marking analytics, topic PYQs, and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway',
     changefreq: 'daily',
@@ -204,9 +204,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway CBT Test Series (795+ Mocks) | ALP, NTPC, Group D & ITI Trades | RailwayPrep PRO',
+    title: 'Railway CBT Test Series (1,075+ Mocks) | ALP, NTPC, Group D & ITI Trades | RailwayPrep PRO',
     description:
-      'Attempt 795+ bilingual full-length shift pattern papers, pure subject sectionals, chapter drills, and 15 ITI Trade CBT mock tests for RRB ALP, Technician, NTPC Grad/UG & Group D.',
+      'Attempt 1,075+ bilingual full-length shift pattern papers, pure subject sectionals, chapter drills, and 15 ITI Trade CBT mock tests for RRB ALP, Technician, NTPC Grad/UG & Group D.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
     changefreq: 'daily',
     priority: '0.95',
@@ -217,7 +217,7 @@ export const SEO_ROUTES = [
     path: '/pyq-explorer',
     title: 'Railway Topic-Wise PYQ Bank & Custom CBT Drill | RailwayPrep PRO',
     description:
-      'Explore 16,783+ bilingual Railway previous year questions sorted by Exam, Year, Subject, Chapter & Topic with instant custom 10/15/25-question CBT practice drills.',
+      'Explore 21,483+ bilingual Railway previous year questions sorted by Exam, Year, Subject, Chapter & Topic with instant custom 10/15/25-question CBT practice drills.',
     keywords: 'Railway PYQ topic wise, RRB ALP previous year questions, Group D science PYQ bank',
     changefreq: 'daily',
     priority: '0.9',
@@ -306,7 +306,7 @@ export const SEO_ROUTES = [
     path: '/pricing',
     title: 'Pass Pro Pricing & Plans (₹49/Year INR) | RailwayPrep PRO',
     description:
-      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 795+ CBT mock tests, 16,783+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
+      'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 1,075+ CBT mock tests, 21,483+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series pass 49',
     changefreq: 'weekly',
     priority: '0.9',

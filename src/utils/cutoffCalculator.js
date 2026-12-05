@@ -89,7 +89,7 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL') {
     preset = RATIO_SETS.tradeQualifying;
   } else if (test?.examYear === 'tech3-2024' || test?.exam?.includes('Technician')) {
     preset = RATIO_SETS.tech3;
-  } else if (test?.examYear === 'ntpc-grad-2025' || test?.exam?.includes('Graduate')) {
+  } else if (test?.examYear === 'ntpc-grad-2025' || test?.examYear === 'ntpc-grad-2024' || test?.exam?.includes('Graduate')) {
     preset = RATIO_SETS.ntpcGradCbt1;
   } else if (test?.examYear === 'ntpc-ug-2025' || test?.exam?.includes('NTPC')) {
     preset = RATIO_SETS.ntpcUgCbt1;

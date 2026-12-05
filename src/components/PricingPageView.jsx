@@ -17,8 +17,8 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
   { name: 'Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly' },
-  { name: '795+ Full Shifts, Sectionals & 15 ITI Trades', free: 'Shift 1–3 Only', pro: 'All 795+ Tests Unlocked' },
-  { name: '16,783+ Topic-Wise PYQ Bank & Mini CBTs', free: 'Demo Access', pro: 'Unlimited Custom Drills' },
+  { name: '1,075+ Full Shifts, Sectionals & 15 ITI Trades', free: 'Shift 1–3 Only', pro: 'All 1,075+ Tests Unlocked' },
+  { name: '21,483+ Topic-Wise PYQ Bank & Mini CBTs', free: 'Demo Access', pro: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs + Visuals' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads' },
   { name: 'Mistake Notebook SRS & Speed Radar Analytics', free: 'Basic Track', pro: 'Full SRS + Priority Support' },
@@ -77,7 +77,7 @@ export default function PricingPageView({
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
           Start free without credit cards. Upgrade to Pass Pro anytime for{' '}
-          <strong className="text-white">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 795+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
+          <strong className="text-white">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 1,075+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
       </header>
 
@@ -139,8 +139,8 @@ export default function PricingPageView({
             </p>
             <ul className="mt-5 space-y-2.5 text-xs text-slate-100">
               {[
-                'All 795+ Full-Length Mocks, Pure Sectionals & 15 ITI Trades',
-                '16,783+ Topic-Wise PYQs + Unlimited Custom Mini CBTs',
+                'All 1,075+ Full-Length Mocks, Pure Sectionals & 15 ITI Trades',
+                '21,483+ Topic-Wise PYQs + Unlimited Custom Mini CBTs',
                 'All 26 NCERT Class 9–10 Animated SVG Science Labs',
                 'Unlimited A4 Bilingual Solved PDF Exports',
                 '100% Ad-Free VIP Reading & Test Mode',
@@ -180,7 +180,7 @@ export default function PricingPageView({
             </p>
             <ul className="mt-5 space-y-2.5 text-xs text-slate-200">
               {[
-                'Unlocks All 795+ Mock Shifts & Trades',
+                'Unlocks All 1,075+ Mock Shifts & Trades',
                 'Unlocks All NCERT Interactive Pro Labs',
                 'Unlocks Solved Shift & Chapter PDF Exports',
                 'Instant auto-activation on 4th verified signup',

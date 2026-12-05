@@ -49,14 +49,14 @@ export function getLegalPolicySections() {
           heading: '2. What We Provide',
           paragraphs: [
             '• Realistic CBT Exam Simulation: Bilingual (English & हिंदी) timed mock test interface with real-exam question palettes, section navigation, negative marking (-1/3), per-question speed radar analytics, and mistake tracking.',
-            '• Topic-Wise PYQ Bank & Solved Papers: 16,783+ structured bilingual previous year questions filterable by exam, year, subject, chapter, and topic, plus printable A4 bilingual practice & solved PDF sheets.',
+            '• Topic-Wise PYQ Bank & Solved Papers: 21,483+ structured bilingual previous year questions filterable by exam, year, subject, chapter, and topic, plus printable A4 bilingual practice & solved PDF sheets.',
             '• Complete NCERT Class 9 & 10 Bilingual Pro Science Notes: Chapter-wise Physics, Chemistry & Biology notes featuring animated SVG interactive labs, visual diagrams, railway hotspot callouts, and memory tricks.',
           ],
         },
         {
           heading: '3. Accessible & Affordable Learning Model',
           paragraphs: [
-            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 795+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
+            `Shift 1 of every exam series and full NCERT Science text notes remain open for free student access. Students seeking full test series coverage across 1,075+ mocks, interactive labs, and printable solved PDFs can unlock Pass Pro via our ₹${meta.passProPrice}/year plan or earn a 90-day trial by inviting verified friends during launch promotions.`,
           ],
         },
         {

@@ -82,7 +82,7 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
                   <img src="/logo.jpg" alt="RailwayPrep" className="w-8 h-8 rounded-lg object-cover border border-teal-500/40" />
                   <div>
                     <div className="text-xs font-black text-white">RailwayPrep Engine v2.0</div>
-                    <div className="text-[10px] text-teal-300 font-semibold">795+ Mocks, Sectionals &amp; Trades</div>
+                    <div className="text-[10px] text-teal-300 font-semibold">1,075+ Mocks, Sectionals &amp; Trades</div>
                   </div>
                 </div>
                 <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase">
@@ -96,11 +96,11 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
         {/* Verified Platform Coverage Stats (100% Authentic Metrics) */}
         <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-4xl mx-auto">
           <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
-            <div className="text-2xl sm:text-3xl font-black text-white">795+</div>
+            <div className="text-2xl sm:text-3xl font-black text-white">1,075+</div>
             <div className="text-xs text-slate-300 mt-1 font-semibold">Official CBT Mocks &amp; Trades</div>
           </div>
           <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
-            <div className="text-2xl sm:text-3xl font-black text-teal-400">16,783+</div>
+            <div className="text-2xl sm:text-3xl font-black text-teal-400">21,483+</div>
             <div className="text-xs text-slate-300 mt-1 font-semibold">Solved Bilingual PYQs</div>
           </div>
           <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
