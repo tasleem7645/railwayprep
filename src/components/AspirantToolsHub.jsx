@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { 
   Calculator, Scale, GraduationCap, BookOpen, Brain, 
   Calendar, CheckCircle2, AlertCircle, ArrowRight, Share2, 
@@ -18,10 +18,13 @@ import LiveAdmitCardHubPanel from './LiveAdmitCardHubPanel';
 import NcertChapterQuizPanel from './NcertChapterQuizPanel';
 import { trackEvent } from '../utils/googleServices';
 
+const PyqWeightageAnalyzerPanel = lazy(() => import('./PyqWeightageAnalyzerPanel'));
+
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
 export default function AspirantToolsHub({
   onStartMock,
+  onStartCustomQuiz = null,
   onOpenPassPro,
   initialTool = 'calculator',
   onSelectTool = null,
@@ -131,6 +134,7 @@ export default function AspirantToolsHub({
       <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
         {[
           { key: 'answer-key', label: '📄 Answer Key Checker' },
+          { key: 'pyq-weightage', label: '📊 PYQ Weightage & Repeats' },
           { key: 'admit-links', label: '🎯 Admit Card & 21 RRBs' },
           { key: 'photo-resizer', label: '📸 Photo & Sign Resizer' },
           { key: 'rejection-checker', label: '⚠️ Form Rejection Check' },
@@ -221,6 +225,23 @@ export default function AspirantToolsHub({
       {/* TOOL 0I: 26 NCERT CHAPTER PYQ QUIZZER */}
       {activeTool === 'ncert-quiz' && (
         <NcertChapterQuizPanel onStartMock={onStartMock} />
+      )}
+
+      {/* TOOL 0J: EXAM WEIGHTAGE MATRIX, TREND RADAR & TOP REPEATED PYQS ANALYZER */}
+      {activeTool === 'pyq-weightage' && (
+        <Suspense
+          fallback={
+            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-16 text-center text-sm text-slate-300 font-bold">
+              Loading PYQ Weightage &amp; Repeated Questions Analyzer...
+            </div>
+          }
+        >
+          <PyqWeightageAnalyzerPanel
+            onStartCustomQuiz={onStartCustomQuiz}
+            onStartMock={onStartMock}
+            onNavigateRoute={onNavigateRoute}
+          />
+        </Suspense>
       )}
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}

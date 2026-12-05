@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, Crown, Search, Globe, ChevronDown,
   Menu, X, BookOpen, CheckSquare, Zap, Flame, FileText, ShoppingBag,
-  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone
+  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone, BarChart3
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
@@ -95,7 +95,8 @@ export default function Navbar({
     {
       heading: 'TOOLS & COMMUNITY',
       items: [
-        { label: 'Answer Key Score Checker', badge: 'NEW', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' },
+        { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
+        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' },
         { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
         { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
         { label: 'Form Rejection Pre-Check', badge: 'AUDIT', badgeColor: 'bg-amber-500/20 text-amber-300', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-form-rejection-checker'), active: activeTab === 'tools/rrb-form-rejection-checker' },

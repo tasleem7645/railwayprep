@@ -49,6 +49,7 @@ import {
 } from '../src/data/trafficToolsData.js';
 import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
+import { PYQ_WEIGHTAGE_STATS } from '../src/data/pyqWeightageStatsData.js';
 import {
   CUTOFF_CATEGORIES,
   getCutoffBenchmark,
@@ -922,6 +923,31 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           ${renderHtmlTable(
             ['Class', 'Subject', 'Chapter Title', 'Verified PYQ Hits'],
             NCERT_CHAPTER_CATALOG.map((c) => [c.classId, c.subjectId, c.title.en, `${c.pyqHits} Hits`])
+          )}
+        </section>`;
+    } else if (subTab === 'pyq-weightage') {
+      const combinedProfile = PYQ_WEIGHTAGE_STATS.examProfiles?.[0];
+      const topChapters = (combinedProfile?.subjects || [])
+        .flatMap((s) =>
+          (s.chapters || [])
+            .filter((c) => !String(c.chapter || '').startsWith('Miscellaneous'))
+            .map((c) => [s.subject, c.chapter, `${c.count} Qs`, `${c.avgPerShift} Q/Shift`, `${c.pctInSubject}%`])
+        )
+        .slice(0, 28);
+      const trendRows = (PYQ_WEIGHTAGE_STATS.ntpcGradTrends || [])
+        .slice(0, 15)
+        .map((t) => [t.subject, t.chapter, `${t.prevAvg} Q/sh`, `${t.currAvg} Q/sh`, `${t.delta > 0 ? '+' : ''}${t.delta}`]);
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>Official Railway CBT Chapter-Wise Weightage Matrix (${PYQ_WEIGHTAGE_STATS.summary?.totalUniqueQuestions?.toLocaleString('en-IN') || '21,525'} PYQs Across ${PYQ_WEIGHTAGE_STATS.summary?.totalShifts || 220} Shifts)</h2>
+          ${renderHtmlTable(
+            ['Subject', 'Chapter', 'Total Official PYQs', 'Avg Qs / Shift', 'Subject Share'],
+            topChapters
+          )}
+          <h2 style="margin-top:24px;">RRB NTPC Graduate Pattern Shift: Jun 2025 (47 Shifts) vs Mar 2026 (24 Shifts)</h2>
+          ${renderHtmlTable(
+            ['Subject', 'Chapter', 'Jun 2025 Avg', 'Mar 2026 Avg', 'Shift Delta'],
+            trendRows
           )}
         </section>`;
     } else if (subTab === 'calendar') {

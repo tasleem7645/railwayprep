@@ -1336,6 +1336,10 @@ export default function App() {
                 initialTool={extractToolSubTab(activeTab)}
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+                onStartCustomQuiz={(customQuiz) => {
+                  setSavedSession(null);
+                  setActiveTest(customQuiz);
+                }}
                 onOpenPassPro={() => setIsPassProOpen(true)}
                 onNavigateRoute={(routeKey) => {
                   setActiveTab(routeKey, '');

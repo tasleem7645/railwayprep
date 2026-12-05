@@ -186,6 +186,19 @@ export const TOOL_SUBROUTES = [
     priority: '0.9',
     ogType: 'website',
   },
+  {
+    subTab: 'pyq-weightage',
+    routeKey: 'tools/railway-pyq-weightage-repeated',
+    path: '/tools/railway-pyq-weightage-repeated',
+    title: 'RRB Exam Weightage Matrix, Trend Radar & Top Repeated PYQs (21,525+ Qs) | RailwayPrep PRO',
+    description:
+      'Analyze chapter-wise weightage across 21,525 official Railway CBT questions (220 shifts), compare NTPC Graduate 2025 vs 2026 shift trends, and practice 120 top repeated PYQs in a live TCS mini CBT.',
+    keywords:
+      'RRB NTPC chapter wise weightage, railway most repeated PYQs, RRB Group D science weightage, NTPC graduate 2025 vs 2026 trend, TCS railway repeated questions',
+    changefreq: 'weekly',
+    priority: '0.95',
+    ogType: 'website',
+  },
 ];
 
 export const SEO_ROUTES = [

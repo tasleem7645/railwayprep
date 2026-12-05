@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, Send, AlertCircle, Bookmark, CheckSquare, Crown, ShieldCheck, Truck, Mail, Info, Tag } from 'lucide-react';
+import { FileText, Send, AlertCircle, Bookmark, CheckSquare, Crown, ShieldCheck, Truck, Mail, Info, Tag, BarChart3 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
 export default function Footer({
@@ -231,6 +231,16 @@ export default function Footer({
                 >
                   <CheckSquare className="w-3.5 h-3.5 text-cyan-400" />
                   <span>NCERT 26 Chapter PYQ Quizzer</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/tools/railway-pyq-weightage-repeated"
+                  onClick={(e) => handleAnchorNav(e, 'tools/railway-pyq-weightage-repeated')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <BarChart3 className="w-3.5 h-3.5 text-amber-400" />
+                  <span>PYQ Weightage &amp; Top Repeats</span>
                 </a>
               </li>
               <li>
