@@ -37,9 +37,13 @@ import {
   Sun,
   Moon,
   Swords,
+  Clock,
+  Tag,
+  LayoutGrid,
+  ArrowUpRight,
 } from 'lucide-react';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
-import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS } from '../utils/cutoffCalculator';
+import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 import {
   RANK_EXAM_PRESETS,
   HORIZONTAL_RESERVATIONS,
@@ -49,6 +53,8 @@ import {
   toggleQuestionObjectionFlag,
   buildRankCompareUrl,
   parseRankShareParams,
+  computeCrowdTcsNormalization,
+  computeMultiDimRankMatrix,
 } from '../utils/shiftRankService';
 import {
   isLikelyAnswerKeyUrl,
@@ -165,6 +171,7 @@ export default function AnswerKeyCheckerPanel({
   const [launchingDrill, setLaunchingDrill] = useState(false);
   const [showAllZones, setShowAllZones] = useState(false);
   const [qFilter, setQFilter] = useState('wrong'); // 'wrong' | 'bonus' | 'unattempted' | 'all'
+  const [rankTabMode, setRankTabMode] = useState('both'); // 'both' | 'raw' | 'normalized'
   const [qSearch, setQSearch] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
@@ -441,6 +448,42 @@ export default function AnswerKeyCheckerPanel({
     };
   }, [result?.shiftKey]);
 
+  const liveNormEst = useMemo(() => {
+    if (!result) return null;
+    return computeCrowdTcsNormalization({
+      rawScore: activeMeritScore,
+      maxMarks: activeMeritMax || activePresetObj.maxMarks,
+      difficultyId,
+      shiftStats: rankReport?.shiftStats || null,
+      examShifts: shiftComparison,
+    });
+  }, [result, activeMeritScore, activeMeritMax, activePresetObj.maxMarks, difficultyId, rankReport?.shiftStats, shiftComparison]);
+
+  const liveNormCutoffEval = useMemo(() => {
+    if (!rankReport || !liveNormEst) return rankReport?.normCutoffEval || null;
+    return evaluateCutoffStatus(
+      liveNormEst.normalizedScore,
+      rankReport.threshold,
+      activeMeritMax || activePresetObj.maxMarks
+    );
+  }, [rankReport, liveNormEst, activeMeritMax, activePresetObj.maxMarks]);
+
+  const rankMatrix = useMemo(() => {
+    if (!result || !rankReport?.shiftStats?.total_in_shift) return null;
+    const normScore = liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? activeMeritScore;
+    const zoneObj = RRB_ZONES.find((z) => z.code === zoneCode);
+    return computeMultiDimRankMatrix({
+      rawScore: activeMeritScore,
+      normScore,
+      maxMarks: activeMeritMax || activePresetObj.maxMarks,
+      category,
+      zoneCode,
+      zoneName: zoneObj?.name || zoneCode,
+      shiftStats: rankReport.shiftStats,
+      examShifts: shiftComparison,
+    });
+  }, [result, rankReport, liveNormEst, activeMeritScore, activeMeritMax, activePresetObj.maxMarks, category, zoneCode, shiftComparison]);
+
   useEffect(() => {
     setPngPreviewAsset(null);
   }, [result]);
@@ -456,7 +499,7 @@ export default function AnswerKeyCheckerPanel({
     return () => {
       alive = false;
     };
-  }, [includeNameOnPng, pngTheme, includeQrOnPng, category, zoneCode, reservation, difficultyId, rankReport?.normEst?.normalizedScore, rankReport?.shiftStats?.overall_rank]);
+  }, [includeNameOnPng, pngTheme, includeQrOnPng, category, zoneCode, reservation, difficultyId, liveNormEst?.normalizedScore, rankReport?.normEst?.normalizedScore, rankReport?.shiftStats?.overall_rank]);
 
   const handleFileUpload = (e) => {
     const file = e.target.files?.[0];
@@ -575,15 +618,16 @@ export default function AnswerKeyCheckerPanel({
   };
 
   const buildScorecardAsset = async () => {
-    const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
-    const normBoost = rankReport?.normEst?.boost ?? null;
+    const normScore = liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? result.rawScore;
+    const normBoost = liveNormEst?.boost ?? rankReport?.normEst?.boost ?? null;
     const pct = rankReport?.shiftStats?.percentile;
     const rankLbl =
       rankReport?.shiftStats?.overall_rank && rankReport?.shiftStats?.total_in_shift > 0
         ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
         : 'Fresh Shift';
-    const cStatus = rankReport?.normCutoffEval?.status || 'borderline';
-    const deltaVal = rankReport?.normCutoffEval?.delta;
+    const cutoffEvalObj = liveNormCutoffEval || rankReport?.normCutoffEval;
+    const cStatus = cutoffEvalObj?.status || 'borderline';
+    const deltaVal = cutoffEvalObj?.delta;
     const deltaStr = Number.isFinite(Number(deltaVal))
       ? Number(deltaVal) >= 0
         ? `+${deltaVal}`
@@ -1267,6 +1311,17 @@ export default function AnswerKeyCheckerPanel({
             <>
               {/* TOP SCORECARD CARD */}
               <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/35 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+                {/* Official RRB / Digialm Board Header Banner (extracted directly from sheet) */}
+                {result.examBannerUrl && (
+                  <div className="p-2.5 rounded-2xl bg-white border border-slate-700/60 shadow-inner flex items-center justify-center overflow-hidden">
+                    <img
+                      src={result.examBannerUrl}
+                      alt={result.examOrgTitle || result.examTitle || 'Official RRB Header'}
+                      className="max-h-16 sm:max-h-20 w-auto max-w-full object-contain"
+                    />
+                  </div>
+                )}
+
                 {/* Private Candidate Metadata Banner */}
                 {(result.rollNumber || result.shiftDate || result.shiftTime || result.venue) && (
                   <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
@@ -1297,9 +1352,9 @@ export default function AnswerKeyCheckerPanel({
                   </div>
                 )}
 
-                {/* Score & Normalized Hero */}
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
+                {/* Score & Normalized Dual Hero */}
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-[11px] font-black uppercase text-teal-300 tracking-wider">
                       {result.examTitle}
                       {result.meritSummary && (
@@ -1308,11 +1363,7 @@ export default function AnswerKeyCheckerPanel({
                         </span>
                       )}
                     </div>
-                    <div className="text-4xl sm:text-5xl font-black text-white mt-1">
-                      {activeMeritScore}{' '}
-                      <span className="text-lg text-slate-500 font-semibold">/ {activeMeritMax}</span>
-                    </div>
-                    <div className="text-xs text-slate-400 mt-1">
+                    <div className="text-[11px] text-slate-400">
                       Accuracy: <strong className="text-amber-300">{result.meritSummary?.accuracy ?? result.accuracy}%</strong>
                       {result.format !== 'manual_score' && (
                         <>
@@ -1321,29 +1372,53 @@ export default function AnswerKeyCheckerPanel({
                         </>
                       )}
                     </div>
-                    {result.meritSummary && (
-                      <div className="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px]">
-                        <span className="text-slate-400">{result.meritSummary.qualifyingName}:</span>
-                        <strong className={result.meritSummary.qualifyingPassed ? 'text-emerald-300' : 'text-rose-300'}>
-                          {result.meritSummary.qualifyingScore}/{result.meritSummary.qualifyingMaxMarks} ({result.meritSummary.qualifyingPct}% •{' '}
-                          {result.meritSummary.qualifyingPassed ? 'QUALIFIED ≥35%' : 'BELOW 35%'})
-                        </strong>
-                      </div>
-                    )}
                   </div>
 
-                  {rankReport?.normEst && (
-                    <div className="px-4 py-3 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 text-right">
-                      <div className="text-[10px] font-black uppercase text-cyan-300">
-                        Normalized Estimate
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-950/75 via-slate-950 to-slate-950 border border-emerald-500/45 shadow-lg">
+                      <div className="text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                        Raw Marks
                       </div>
-                      <div className="text-2xl font-black text-white mt-0.5">
-                        {rankReport.normEst.normalizedScore}{' '}
-                        <span className="text-xs text-emerald-300">(+{rankReport.normEst.boost})</span>
+                      <div className="text-3xl sm:text-4xl font-black text-white mt-1 tabular-nums">
+                        {activeMeritScore}{' '}
+                        <span className="text-base text-slate-500 font-semibold">/ {activeMeritMax}</span>
                       </div>
-                      <div className="text-[10px] text-slate-300">
-                        {rankReport.normEst.difficulty.label}
+                      <div className="text-[10px] text-slate-400 mt-1">
+                        Official Response Score
                       </div>
+                    </div>
+
+                    {(liveNormEst || rankReport?.normEst) && (() => {
+                      const normObj = liveNormEst || rankReport.normEst;
+                      return (
+                        <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/75 via-slate-950 to-slate-950 border border-cyan-400/45 shadow-lg">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-cyan-300">
+                              Normalization Mark
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-[9px] font-black text-cyan-200">
+                              {normObj.boost >= 0 ? `+${normObj.boost}` : normObj.boost} Shift Diff
+                            </span>
+                          </div>
+                          <div className="text-3xl sm:text-4xl font-black text-cyan-200 mt-1 tabular-nums">
+                            {normObj.normalizedScore}{' '}
+                            <span className="text-base text-slate-500 font-semibold">/ {activeMeritMax}</span>
+                          </div>
+                          <div className="text-[10px] text-slate-400 mt-1">
+                            {normObj.methodLabel || normObj.difficulty?.label}
+                          </div>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  {result.meritSummary && (
+                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px]">
+                      <span className="text-slate-400">{result.meritSummary.qualifyingName}:</span>
+                      <strong className={result.meritSummary.qualifyingPassed ? 'text-emerald-300' : 'text-rose-300'}>
+                        {result.meritSummary.qualifyingScore}/{result.meritSummary.qualifyingMaxMarks} ({result.meritSummary.qualifyingPct}% •{' '}
+                        {result.meritSummary.qualifyingPassed ? 'QUALIFIED ≥35%' : 'BELOW 35%'})
+                      </strong>
                     </div>
                   )}
                 </div>
@@ -1378,95 +1453,155 @@ export default function AnswerKeyCheckerPanel({
                 {/* LIVE CROWDSOURCED SHIFT RANK + ZONE CUTOFF VERDICT */}
                 {rankReport && (
                   <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/35 space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-black uppercase text-teal-300 flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5" />
-                        <span>Live Crowdsourced Shift Rank &amp; Percentile</span>
+                        <span>Multi-Dimensional Raw &amp; Normalized Rank Engine</span>
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300">
-                        {rankLoading
-                          ? 'Syncing...'
-                          : rankReport.shiftStats?.total_in_shift > 0
-                          ? `${rankReport.shiftStats.total_in_shift} Checked in Shift`
-                          : 'Fresh Shift • Invite Shiftmates'}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <div className="inline-flex rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-[10px] font-bold">
+                          {[
+                            { id: 'both', label: 'Both' },
+                            { id: 'raw', label: 'Raw' },
+                            { id: 'normalized', label: 'Norm' },
+                          ].map((m) => (
+                            <button
+                              key={m.id}
+                              type="button"
+                              onClick={() => setRankTabMode(m.id)}
+                              className={`px-2 py-0.5 rounded-md cursor-pointer transition ${
+                                rankTabMode === m.id
+                                  ? 'bg-teal-500 text-slate-950 font-black'
+                                  : 'text-slate-400 hover:text-slate-200'
+                              }`}
+                            >
+                              {m.label}
+                            </button>
+                          ))}
+                        </div>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300">
+                          {rankLoading
+                            ? 'Syncing...'
+                            : rankReport.shiftStats?.total_in_shift > 0
+                            ? `${rankReport.shiftStats.total_in_shift.toLocaleString('en-IN')} in Shift`
+                            : 'Fresh Shift'}
+                        </span>
+                      </div>
                     </div>
 
-                    {rankReport.shiftStats?.total_in_shift > 0 ? (
-                      <>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="text-[10px] text-slate-400">Shift Rank</div>
-                            <div className="text-base font-black text-amber-300">
-                              #{rankReport.shiftStats.overall_rank}{' '}
-                              <span className="text-[10px] text-slate-500">/ {rankReport.shiftStats.total_in_shift}</span>
-                            </div>
-                            {rankReport.shiftStats.overall_rank && (
-                              <div className="text-[9px] font-bold text-amber-200/80 mt-0.5">
-                                Top {Math.max(0.1, (rankReport.shiftStats.overall_rank / rankReport.shiftStats.total_in_shift) * 100).toFixed(1)}%
+                    {rankReport.shiftStats?.total_in_shift > 0 && rankMatrix ? (
+                      <div className="space-y-4">
+                        {[
+                          {
+                            visible: rankTabMode !== 'normalized',
+                            title: 'Raw Rank Details',
+                            subtitle: 'Based on unnormalized raw marks',
+                            cards: rankMatrix.rawCards,
+                            isNormSection: false,
+                          },
+                          {
+                            visible: rankTabMode !== 'raw',
+                            title: 'Normalization Rank Details',
+                            subtitle: rankMatrix.hasMultiShift
+                              ? `Ranked on ${liveNormEst?.methodLabel || 'Normalized Score'} across ${rankMatrix.shiftCount} shifts`
+                              : 'Projected normalized position across exam cohorts',
+                            cards: rankMatrix.normCards,
+                            isNormSection: true,
+                          },
+                        ]
+                          .filter((sec) => sec.visible && sec.cards.length > 0)
+                          .map((sec) => (
+                            <div key={sec.title} className="space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-slate-800/80">
+                                <span className="text-xs font-black text-white flex items-center gap-1.5">
+                                  {sec.isNormSection ? (
+                                    <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
+                                  ) : (
+                                    <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                                  )}
+                                  <span>{sec.title}</span>
+                                </span>
+                                <span className="text-[10px] text-slate-400">{sec.subtitle}</span>
                               </div>
-                            )}
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="text-[10px] text-slate-400">{category} Rank</div>
-                            <div className="text-base font-black text-cyan-300">
-                              {rankReport.shiftStats.category_rank
-                                ? `#${rankReport.shiftStats.category_rank} / ${rankReport.shiftStats.category_total}`
-                                : '—'}
-                            </div>
-                            {rankReport.shiftStats.category_rank && rankReport.shiftStats.category_total > 0 && (
-                              <div className="text-[9px] font-bold text-cyan-200/80 mt-0.5">
-                                Top {Math.max(0.1, (rankReport.shiftStats.category_rank / rankReport.shiftStats.category_total) * 100).toFixed(1)}%
+
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                {sec.cards.map((card) => {
+                                  const accentMap = {
+                                    rose: { icon: 'text-rose-400', box: 'border-rose-500/40 bg-rose-500/10 text-rose-300', row: 'border-rose-500/20' },
+                                    sky: { icon: 'text-sky-400', box: 'border-sky-500/40 bg-sky-500/10 text-sky-300', row: 'border-sky-500/20' },
+                                    amber: { icon: 'text-amber-400', box: 'border-amber-500/40 bg-amber-500/10 text-amber-300', row: 'border-amber-500/20' },
+                                    emerald: { icon: 'text-emerald-400', box: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300', row: 'border-emerald-500/20' },
+                                    indigo: { icon: 'text-indigo-400', box: 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300', row: 'border-indigo-500/20' },
+                                    teal: { icon: 'text-teal-400', box: 'border-teal-500/40 bg-teal-500/10 text-teal-300', row: 'border-teal-500/20' },
+                                    violet: { icon: 'text-violet-400', box: 'border-violet-500/40 bg-violet-500/10 text-violet-300', row: 'border-violet-500/20' },
+                                    cyan: { icon: 'text-cyan-400', box: 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300', row: 'border-cyan-500/20' },
+                                  };
+                                  const st = accentMap[card.accent] || accentMap.indigo;
+                                  return (
+                                    <div
+                                      key={`${sec.title}-${card.key}`}
+                                      className={`px-3 py-2.5 rounded-xl bg-slate-900/95 border ${st.row} flex items-center justify-between gap-2.5`}
+                                    >
+                                      <div className="min-w-0 space-y-0.5">
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                          {card.iconType === 'trophy' && <Trophy className={`w-3.5 h-3.5 shrink-0 ${st.icon}`} />}
+                                          {card.iconType === 'clock' && <Clock className={`w-3.5 h-3.5 shrink-0 ${st.icon}`} />}
+                                          {card.iconType === 'tag' && <Tag className={`w-3.5 h-3.5 shrink-0 ${st.icon}`} />}
+                                          {card.iconType === 'pin' && <MapPin className={`w-3.5 h-3.5 shrink-0 ${st.icon}`} />}
+                                          {card.iconType === 'grid' && <LayoutGrid className={`w-3.5 h-3.5 shrink-0 ${st.icon}`} />}
+                                          <span className="text-[11px] sm:text-xs font-extrabold text-slate-100 truncate">
+                                            {card.label}
+                                          </span>
+                                          {card.rankJump > 0 && (
+                                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-black">
+                                              ↑ +{card.rankJump.toLocaleString('en-IN')}
+                                            </span>
+                                          )}
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+                                          <span>
+                                            Out of <strong className="text-slate-200">{Number(card.outOf || 0).toLocaleString('en-IN')}</strong>
+                                          </span>
+                                          {card.topPctLabel && (
+                                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[9px] font-black text-emerald-300">
+                                              <ArrowUpRight className="w-2.5 h-2.5" />
+                                              {card.topPctLabel}
+                                            </span>
+                                          )}
+                                          <span className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">
+                                            {card.isExactLive ? '• Live DB' : '• Cross-Shift'}
+                                          </span>
+                                        </div>
+                                      </div>
+
+                                      <div className={`shrink-0 min-w-[54px] px-2.5 py-1.5 rounded-lg border text-center font-black text-sm tabular-nums ${st.box}`}>
+                                        {card.rank ? Number(card.rank).toLocaleString('en-IN') : '—'}
+                                      </div>
+                                    </div>
+                                  );
+                                })}
                               </div>
-                            )}
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="text-[10px] text-slate-400">{zoneCode} Zone Rank</div>
-                            <div className="text-base font-black text-teal-300">
-                              {rankReport.shiftStats.zone_rank
-                                ? `#${rankReport.shiftStats.zone_rank} / ${rankReport.shiftStats.zone_total}`
-                                : zoneCode === 'ALL'
-                                ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
-                                : 'Pending'}
                             </div>
-                            {((rankReport.shiftStats.zone_rank && rankReport.shiftStats.zone_total > 0) || zoneCode === 'ALL') && (
-                              <div className="text-[9px] font-bold text-teal-200/80 mt-0.5">
-                                Top{' '}
-                                {Math.max(
-                                  0.1,
-                                  ((rankReport.shiftStats.zone_rank || rankReport.shiftStats.overall_rank) /
-                                    (rankReport.shiftStats.zone_total || rankReport.shiftStats.total_in_shift)) *
-                                    100
-                                ).toFixed(1)}
-                                %
-                              </div>
-                            )}
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-                            <div className="text-[10px] text-slate-400">Percentile</div>
-                            <div className="text-base font-black text-emerald-300">
-                              {rankReport.shiftStats.percentile}%
-                            </div>
-                            {Number.isFinite(Number(rankReport.shiftStats.shift_avg)) && (
-                              <div
-                                className={`text-[9px] font-bold mt-0.5 ${
-                                  activeMeritScore >= rankReport.shiftStats.shift_avg ? 'text-emerald-300' : 'text-rose-300'
-                                }`}
-                              >
-                                {activeMeritScore >= rankReport.shiftStats.shift_avg ? '+' : ''}
-                                {(activeMeritScore - rankReport.shiftStats.shift_avg).toFixed(2)} vs Avg
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                          ))}
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
                           <span>Shift Avg: <strong className="text-slate-200">{rankReport.shiftStats.shift_avg}</strong></span>
+                          <span>Shift Percentile: <strong className="text-emerald-300">{rankReport.shiftStats.percentile}%</strong></span>
+                          {Number.isFinite(Number(rankReport.shiftStats.shift_avg)) && (
+                            <span>
+                              vs Avg:{' '}
+                              <strong className={activeMeritScore >= rankReport.shiftStats.shift_avg ? 'text-emerald-300' : 'text-rose-300'}>
+                                {activeMeritScore >= rankReport.shiftStats.shift_avg ? '+' : ''}
+                                {(activeMeritScore - rankReport.shiftStats.shift_avg).toFixed(2)}
+                              </strong>
+                            </span>
+                          )}
                           <span>Topper Score: <strong className="text-amber-300">{rankReport.shiftStats.shift_topper}</strong></span>
                         </div>
-                      </>
+                      </div>
                     ) : (
                       <p className="text-[11px] text-slate-400 leading-relaxed">
-                        आप इस शिफ्ट में पहले रैंक चेकर हैं! नीचे दिए <strong>WhatsApp Share</strong> बटन से अपने शिफ्ट ग्रुप में लिंक भेजें ताकि रियल शिफ्ट एवरेज व परसेंटाइल तुरंत अपडेट हो।
+                        आप इस शिफ्ट में पहले रैंक चेकर हैं! नीचे दिए <strong>WhatsApp Share</strong> बटन से अपने शिफ्ट ग्रुप में लिंक भेजें ताकि रियल शिफ्ट एवरेज व मल्टी-डायमेंशनल रैंक तुरंत अपडेट हो।
                       </p>
                     )}
 
@@ -1478,19 +1613,29 @@ export default function AnswerKeyCheckerPanel({
                         </div>
                         <div className="text-xs font-black mt-0.5 flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                          {rankReport.normCutoffEval.status === 'safe' ? (
-                            <span className="text-emerald-300">
-                              Safe Zone (+{rankReport.normCutoffEval.delta} Above Cutoff After Norm.)
-                            </span>
-                          ) : rankReport.normCutoffEval.status === 'borderline' ? (
-                            <span className="text-amber-300">
-                              Borderline ({rankReport.normCutoffEval.delta} vs Cutoff — Target CBT-2 Boost)
-                            </span>
-                          ) : (
-                            <span className="text-rose-300">
-                              {Math.abs(rankReport.normCutoffEval.delta)} Marks Short ({rankReport.normEst.normalizedScore} Norm Est)
-                            </span>
-                          )}
+                          {(() => {
+                            const effEval = liveNormCutoffEval || rankReport.normCutoffEval;
+                            const effScore = liveNormEst?.normalizedScore ?? rankReport.normEst.normalizedScore;
+                            if (effEval.status === 'safe') {
+                              return (
+                                <span className="text-emerald-300">
+                                  Safe Zone (+{effEval.delta} Above Cutoff After Norm.)
+                                </span>
+                              );
+                            }
+                            if (effEval.status === 'borderline') {
+                              return (
+                                <span className="text-amber-300">
+                                  Borderline ({effEval.delta} vs Cutoff — Target CBT-2 Boost)
+                                </span>
+                              );
+                            }
+                            return (
+                              <span className="text-rose-300">
+                                {Math.abs(effEval.delta)} Marks Short ({effScore} Norm Est)
+                              </span>
+                            );
+                          })()}
                         </div>
                       </div>
 

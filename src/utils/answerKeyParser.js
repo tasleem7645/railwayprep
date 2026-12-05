@@ -413,7 +413,7 @@ function splitDigialmQuestionBlocks(html) {
   return tokens;
 }
 
-function extractMainInfoFields(rawHtml) {
+function extractMainInfoFields(rawHtml, sourceOrigin = 'https://cdn.digialm.com') {
   const info = {
     rollNumber: '',
     candidateName: '',
@@ -421,10 +421,27 @@ function extractMainInfoFields(rawHtml) {
     examTitle: 'RRB CBT Response Sheet',
     shiftDate: '',
     shiftTime: '',
+    examBannerUrl: '',
+    examOrgTitle: '',
   };
 
   const panelMatch = rawHtml.match(/<div\b[^>]*class=["'][^"']*main-info-pnl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
   const scope = panelMatch ? panelMatch[1] : rawHtml.slice(0, 12000);
+
+  // Extract official Digialm RRB board banner image & title placed right above metadata <table>
+  const preTableHtml = scope.split(/<table\b/i)[0] || '';
+  const bannerCandidates = extractNonMarkerImages(preTableHtml, sourceOrigin);
+  if (bannerCandidates.length > 0) {
+    info.examBannerUrl = bannerCandidates[0];
+  } else if (panelMatch && panelMatch.index > 0) {
+    const prePanelSlice = rawHtml.slice(Math.max(0, panelMatch.index - 800), panelMatch.index);
+    const outerImgs = extractNonMarkerImages(prePanelSlice, sourceOrigin);
+    if (outerImgs.length > 0) info.examBannerUrl = outerImgs[outerImgs.length - 1];
+  }
+  const orgText = stripTags(preTableHtml);
+  if (orgText && orgText.length > 4) {
+    info.examOrgTitle = orgText.slice(0, 160);
+  }
   const trRe = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
   let trMatch;
   while ((trMatch = trRe.exec(scope)) !== null) {
@@ -472,7 +489,7 @@ function parseDigialmHtmlString(rawHtml, positivePerCorrect, negativePerWrong, o
     countBonus = true,
     sourceOrigin = 'https://cdn.digialm.com',
   } = options;
-  const candInfo = extractMainInfoFields(rawHtml);
+  const candInfo = extractMainInfoFields(rawHtml, sourceOrigin);
 
   let currentSection = 'General / Overall';
   const items = [];

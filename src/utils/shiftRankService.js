@@ -152,6 +152,229 @@ function computeDistributionBands(entries = [], rawScore = 0, maxMarks = 100) {
   return { counts, userBand, isEstimated: entries.length < 5 };
 }
 
+function clampNum(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function normalCdf(z) {
+  const sign = z < 0 ? -1 : 1;
+  const x = Math.abs(z) / Math.SQRT2;
+  const t = 1 / (1 + 0.3275911 * x);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-x * x);
+  return 0.5 * (1 + sign * y);
+}
+
+function invNormalCdf(p) {
+  const prob = clampNum(Number(p || 0.5), 0.005, 0.995);
+  const sign = prob < 0.5 ? -1 : 1;
+  const q = prob < 0.5 ? prob : 1 - prob;
+  const t = Math.sqrt(-2 * Math.log(q));
+  const c0 = 2.515517;
+  const c1 = 0.802853;
+  const c2 = 0.010328;
+  const d1 = 1.432788;
+  const d2 = 0.189269;
+  const d3 = 0.001308;
+  const num = c0 + c1 * t + c2 * t * t;
+  const den = 1 + d1 * t + d2 * t * t + d3 * t * t * t;
+  return sign * (t - num / den);
+}
+
+const DEFAULT_CAT_SHARES = { UR: 0.38, OBC: 0.32, EWS: 0.11, SC: 0.13, ST: 0.06 };
+
+export function computeCrowdTcsNormalization({
+  rawScore = 0,
+  maxMarks = 100,
+  difficultyId = 'moderate',
+  shiftStats = null,
+  examShifts = null,
+}) {
+  const baseEst = estimateNormalizedScore(rawScore, maxMarks, difficultyId);
+  const shiftsList = Array.isArray(examShifts?.shifts) ? examShifts.shifts : [];
+  const totalInShift = Number(shiftStats?.total_in_shift || 0);
+  const mIq = Number(shiftStats?.shift_avg);
+  const mTi = Number(shiftStats?.shift_top_avg);
+  const mGm = Number(examShifts?.global_avg);
+  const mGtRaw = Number(examShifts?.global_top);
+
+  if (
+    totalInShift >= 5 &&
+    shiftsList.length >= 2 &&
+    Number.isFinite(mIq) &&
+    Number.isFinite(mTi) &&
+    Number.isFinite(mGm) &&
+    Number.isFinite(mGtRaw) &&
+    mTi > mIq + 3 &&
+    mGtRaw > mGm + 3
+  ) {
+    const safeMax = Math.max(1, Number(maxMarks || 100));
+    const maxShiftMean = Math.max(mIq, ...shiftsList.map((s) => Number(s.avg_score || 0)));
+    const mGt = Math.max(mGtRaw * 0.92, mGm + safeMax * 0.14);
+    const mGq = mGm + safeMax * 0.10;
+    const rawScale = (mGt - mGq) / Math.max(3, mTi - mIq);
+    const scale = clampNum(rawScale, 0.82, 1.28);
+    const tcsScore = Number(
+      clampNum(scale * (Number(rawScore || 0) - mIq) + maxShiftMean, 0, safeMax).toFixed(2)
+    );
+    return {
+      ...baseEst,
+      normalizedScore: tcsScore,
+      boost: Number((tcsScore - Number(rawScore || 0)).toFixed(2)),
+      method: 'crowd_tcs',
+      methodLabel: 'TCS Official Crowd Formula',
+    };
+  }
+
+  return {
+    ...baseEst,
+    method: 'difficulty_est',
+    methodLabel: `${baseEst.difficulty?.label || 'Moderate'} Est.`,
+  };
+}
+
+export function computeMultiDimRankMatrix({
+  rawScore = 0,
+  normScore = 0,
+  maxMarks = 100,
+  category = 'UR',
+  zoneCode = 'ALL',
+  zoneName = 'All-India',
+  shiftStats = null,
+  examShifts = null,
+}) {
+  const catUpper = String(category || 'UR').toUpperCase();
+  const zoneUpper = String(zoneCode || 'ALL').toUpperCase();
+  const sTotal = Number(shiftStats?.total_in_shift || 0);
+  const sRank = shiftStats?.overall_rank ? Number(shiftStats.overall_rank) : null;
+  const sCatTotal = Number(shiftStats?.category_total || 0);
+  const sCatRank = shiftStats?.category_rank ? Number(shiftStats.category_rank) : null;
+  const sZoneTotal = zoneUpper === 'ALL' ? sTotal : Number(shiftStats?.zone_total || 0);
+  const sZoneRank = zoneUpper === 'ALL' ? sRank : (shiftStats?.zone_rank ? Number(shiftStats.zone_rank) : null);
+  const sCatZoneTotal = zoneUpper === 'ALL' ? sCatTotal : Number(shiftStats?.zone_cat_total || 0);
+  const sCatZoneRank = zoneUpper === 'ALL' ? sCatRank : (shiftStats?.zone_cat_rank ? Number(shiftStats.zone_cat_rank) : null);
+
+  const shiftsList = Array.isArray(examShifts?.shifts) ? examShifts.shifts : [];
+  const examTotalFromShifts = shiftsList.reduce((sum, sh) => sum + Number(sh.candidates || 0), 0);
+  const hasMultiShift = shiftsList.length >= 2 && examTotalFromShifts > sTotal && sTotal > 0;
+  const examTotal = Math.max(sTotal, examTotalFromShifts);
+
+  const catShare = sTotal >= 5 && sCatTotal > 0 ? clampNum(sCatTotal / sTotal, 0.08, 0.62) : (DEFAULT_CAT_SHARES[catUpper] || 0.25);
+  const zoneShare = zoneUpper === 'ALL' ? 1 : (sTotal >= 5 && sZoneTotal > 0 ? clampNum(sZoneTotal / sTotal, 0.04, 0.45) : 0.12);
+
+  const examCatTotal = hasMultiShift ? Math.max(sCatTotal, Math.round(examTotal * catShare)) : sCatTotal;
+  const examZoneTotal = zoneUpper === 'ALL' ? examTotal : (hasMultiShift ? Math.max(sZoneTotal, Math.round(examTotal * zoneShare)) : sZoneTotal);
+  const examCatZoneTotal = zoneUpper === 'ALL' ? examCatTotal : (hasMultiShift ? Math.max(sCatZoneTotal, Math.round(examZoneTotal * catShare)) : sCatZoneTotal);
+
+  let examRawRank = sRank;
+  let examNormRank = sRank;
+  let examRawCatRank = sCatRank;
+  let examNormCatRank = sCatRank;
+  let examRawZoneRank = sZoneRank;
+  let examNormZoneRank = sZoneRank;
+  let examRawCatZoneRank = sCatZoneRank;
+  let examNormCatZoneRank = sCatZoneRank;
+
+  if (sTotal > 0 && sRank) {
+    const safeMax = Math.max(1, Number(maxMarks || 100));
+    const shiftMean = Number(shiftStats?.shift_avg ?? rawScore);
+    const globalMean = Number(examShifts?.global_avg ?? shiftMean);
+    const topRef = Math.max(Number(shiftStats?.shift_topper || 0), Number(examShifts?.global_top || 0), safeMax * 0.8);
+    const spread = Math.max(safeMax * 0.08, (topRef - globalMean) * 0.55, 4);
+
+    const pShift = clampNum((sTotal - sRank + 0.5) / sTotal, 0.008, 0.992);
+    const zShift = invNormalCdf(pShift);
+    const zRawExam = hasMultiShift ? zShift + (shiftMean - globalMean) / spread * 0.6 : zShift;
+    const boostDelta = Number(normScore || rawScore) - Number(rawScore || 0);
+    const zNormExam = zRawExam + Math.max(0, boostDelta) / spread;
+
+    const rawSurv = 1 - normalCdf(zRawExam);
+    const normSurv = 1 - normalCdf(zNormExam);
+
+    if (hasMultiShift) {
+      examRawRank = clampNum(Math.round(rawSurv * examTotal) + 1, Math.max(1, sRank), examTotal);
+      examNormRank = clampNum(Math.round(normSurv * examTotal) + 1, 1, examRawRank);
+
+      const catScaleRaw = clampNum((sCatRank && sCatTotal > 0 ? sCatRank / sCatTotal : rawSurv), 0.01, 1);
+      const catScaleNorm = clampNum(rawSurv > 0 ? catScaleRaw * (normSurv / Math.max(0.005, rawSurv)) : normSurv, 0.005, catScaleRaw);
+      examRawCatRank = examCatTotal > 0 ? clampNum(Math.round(catScaleRaw * examCatTotal), Math.max(1, sCatRank || 1), examCatTotal) : null;
+      examNormCatRank = examCatTotal > 0 && examRawCatRank ? clampNum(Math.round(catScaleNorm * examCatTotal), 1, examRawCatRank) : null;
+
+      if (zoneUpper !== 'ALL') {
+        const zScaleRaw = clampNum((sZoneRank && sZoneTotal > 0 ? sZoneRank / sZoneTotal : rawSurv), 0.01, 1);
+        const zScaleNorm = clampNum(rawSurv > 0 ? zScaleRaw * (normSurv / Math.max(0.005, rawSurv)) : normSurv, 0.005, zScaleRaw);
+        examRawZoneRank = examZoneTotal > 0 ? clampNum(Math.round(zScaleRaw * examZoneTotal), Math.max(1, sZoneRank || 1), examZoneTotal) : null;
+        examNormZoneRank = examZoneTotal > 0 && examRawZoneRank ? clampNum(Math.round(zScaleNorm * examZoneTotal), 1, examRawZoneRank) : null;
+
+        const czScaleRaw = clampNum((sCatZoneRank && sCatZoneTotal > 0 ? sCatZoneRank / sCatZoneTotal : catScaleRaw), 0.01, 1);
+        const czScaleNorm = clampNum(rawSurv > 0 ? czScaleRaw * (normSurv / Math.max(0.005, rawSurv)) : normSurv, 0.005, czScaleRaw);
+        examRawCatZoneRank = examCatZoneTotal > 0 ? clampNum(Math.round(czScaleRaw * examCatZoneTotal), Math.max(1, sCatZoneRank || 1), examCatZoneTotal) : null;
+        examNormCatZoneRank = examCatZoneTotal > 0 && examRawCatZoneRank ? clampNum(Math.round(czScaleNorm * examCatZoneTotal), 1, examRawCatZoneRank) : null;
+      } else {
+        examRawZoneRank = examRawRank;
+        examNormZoneRank = examNormRank;
+        examRawCatZoneRank = examRawCatRank;
+        examNormCatZoneRank = examNormCatRank;
+      }
+    }
+  }
+
+  const mkRow = ({ key, label, iconType, accent, rank, outOf, scope, isExactLive, rawRefRank = null }) => {
+    const valid = Boolean(rank && outOf && outOf > 0);
+    const pctVal = valid ? clampNum((rank / outOf) * 100, 0.1, 100) : null;
+    const topPctLabel = pctVal !== null ? (pctVal <= 1 ? 'Top 1%' : `Top ${pctVal.toFixed(1)}%`) : null;
+    const rankJump = valid && rawRefRank && rawRefRank > rank ? rawRefRank - rank : 0;
+    return {
+      key,
+      label,
+      iconType,
+      accent,
+      rank: valid ? rank : null,
+      outOf: outOf || 0,
+      topPctLabel,
+      scope,
+      isExactLive,
+      rankJump,
+    };
+  };
+
+  const zoneTitle = zoneUpper === 'ALL' ? 'All-India' : zoneName || zoneUpper;
+
+  const rawCards = [
+    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examRawRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift }),
+    mkRow({ key: 'shift', label: 'Shift rank', iconType: 'clock', accent: 'sky', rank: sRank, outOf: sTotal, scope: 'shift', isExactLive: true }),
+    mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examRawCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift }),
+    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examRawZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift })] : []),
+    mkRow({ key: 'shift_category', label: 'Shift category rank', iconType: 'grid', accent: 'indigo', rank: sCatRank, outOf: sCatTotal, scope: 'shift', isExactLive: true }),
+    ...(zoneUpper !== 'ALL' ? [
+      mkRow({ key: 'shift_zone', label: 'Shift zone rank', iconType: 'grid', accent: 'teal', rank: sZoneRank, outOf: sZoneTotal, scope: 'shift', isExactLive: true }),
+      mkRow({ key: 'shift_category_zone', label: 'Shift category zone rank', iconType: 'grid', accent: 'violet', rank: sCatZoneRank, outOf: sCatZoneTotal, scope: 'shift', isExactLive: true }),
+      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examRawCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: !hasMultiShift }),
+    ] : []),
+  ].filter((c) => c.rank !== null || c.key === 'shift' || c.key === 'shift_zone');
+
+  const normCards = [
+    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examNormRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawRank }),
+    mkRow({ key: 'shift', label: 'Shift rank', iconType: 'clock', accent: 'sky', rank: sRank, outOf: sTotal, scope: 'shift', isExactLive: true }),
+    mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examNormCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawCatRank }),
+    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examNormZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawZoneRank })] : []),
+    mkRow({ key: 'shift_category', label: 'Shift category rank', iconType: 'grid', accent: 'indigo', rank: sCatRank, outOf: sCatTotal, scope: 'shift', isExactLive: true }),
+    ...(zoneUpper !== 'ALL' ? [
+      mkRow({ key: 'shift_zone', label: 'Shift zone rank', iconType: 'grid', accent: 'teal', rank: sZoneRank, outOf: sZoneTotal, scope: 'shift', isExactLive: true }),
+      mkRow({ key: 'shift_category_zone', label: 'Shift category zone rank', iconType: 'grid', accent: 'violet', rank: sCatZoneRank, outOf: sCatZoneTotal, scope: 'shift', isExactLive: true }),
+      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examNormCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: false, rawRefRank: examRawCatZoneRank }),
+    ] : []),
+  ].filter((c) => c.rank !== null || c.key === 'shift' || c.key === 'shift_zone');
+
+  return {
+    rawCards,
+    normCards,
+    hasMultiShift,
+    shiftCount: shiftsList.length,
+    examTotal,
+    shiftTotal: sTotal,
+  };
+}
+
 function computeLocalShiftStats(entries = [], rawScore = 0, category = 'UR', zoneCode = 'ALL', maxMarks = 100) {
   if (!entries.length) {
     return {
@@ -166,6 +389,8 @@ function computeLocalShiftStats(entries = [], rawScore = 0, category = 'UR', zon
       zone_code: zoneCode,
       zone_total: 0,
       zone_rank: null,
+      zone_cat_total: 0,
+      zone_cat_rank: null,
       distribution: buildFallbackDistribution(rawScore, maxMarks, null).counts,
     };
   }
@@ -193,6 +418,19 @@ function computeLocalShiftStats(entries = [], rawScore = 0, category = 'UR', zon
   const zoneTotal = zoneScores.length;
   const zoneHigher = zoneScores.filter((s) => s > rawScore).length;
 
+  const zoneCatScores =
+    zoneUpper === 'ALL'
+      ? catScores
+      : entries
+          .filter(
+            (e) =>
+              String(e.z || 'ALL').toUpperCase() === zoneUpper &&
+              String(e.c || 'UR').toUpperCase() === String(category || 'UR').toUpperCase()
+          )
+          .map((e) => Number(e.s || 0));
+  const zoneCatTotal = zoneCatScores.length;
+  const zoneCatHigher = zoneCatScores.filter((s) => s > rawScore).length;
+
   const dist = computeDistributionBands(entries, rawScore, maxMarks);
 
   return {
@@ -207,6 +445,8 @@ function computeLocalShiftStats(entries = [], rawScore = 0, category = 'UR', zon
     zone_code: zoneUpper,
     zone_total: zoneTotal,
     zone_rank: zoneTotal > 0 ? zoneHigher + 1 : null,
+    zone_cat_total: zoneCatTotal,
+    zone_cat_rank: zoneCatTotal > 0 ? zoneCatHigher + 1 : null,
     distribution: dist.counts,
   };
 }
