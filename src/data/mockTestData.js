@@ -1,6 +1,7 @@
 import { CBT2_PART_B_TESTS } from './tradeTestsData';
 import { GROUP_D_TESTS } from './groupDTestsData';
 import { NTPC_UG_TESTS } from './ntpcUgTestsData';
+import { NTPC_GRAD_TESTS } from './ntpcGradTestsData';
 import { TECH3_TESTS } from './tech3TestsData';
 
 
@@ -2396,6 +2397,11 @@ export const RAILWAY_TESTS = [
   // RRB NTPC UG 2024 CBT-1 (CEN 06/2024 - 57 SHIFTS + SECTIONALS)
   // ==========================================
   ...NTPC_UG_TESTS,
+
+  // ==========================================
+  // RRB NTPC GRADUATE (CEN 06/2025 HELD MAR 2026 - 24 SHIFTS + 120 SECTIONALS)
+  // ==========================================
+  ...NTPC_GRAD_TESTS,
 
   // ==========================================
   // RRB TECHNICIAN GRADE III 2024 (CEN 02/2024 - 23 SHIFTS + 92 SECTIONALS)

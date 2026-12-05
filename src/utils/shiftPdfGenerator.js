@@ -398,7 +398,7 @@ export function buildPrintableShiftHtml(test, options = {}) {
     ${answerKeySection}
 
     <footer class="sheet-footer">
-      Generated on <b>${escapeHtml(origin)}</b> • Practice 651+ Official Railway Mock Tests & Chapter PYQs Online.
+      Generated on <b>${escapeHtml(origin)}</b> • Practice 795+ Official Railway Mock Tests & Chapter PYQs Online.
     </footer>
   </main>
 </body>

@@ -154,7 +154,7 @@ export default function ChallengeQuestionModal({
             }}
             className="py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
           >
-            <Play className="w-3.5 h-3.5 fill-slate-950" /> 650+ Free Mocks
+            <Play className="w-3.5 h-3.5 fill-slate-950" /> 795+ Free Mocks
           </button>
         </div>
       </div>

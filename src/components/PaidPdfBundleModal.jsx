@@ -292,7 +292,7 @@ export default function PaidPdfBundleModal({
               ) : (
                 <div className="space-y-2.5 pt-1">
                   <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200">
-                    Shift 1 har exam ka PDF <strong>100% Free</strong> hai! Is Shift ka Solved PDF (aur sabhi 651+ Mock Tests + Shift PDFs) unlock karne ke liye <strong>Pass Pro (₹49)</strong> ya <strong>4 Verified Referrals</strong> complete karein.
+                    Shift 1 har exam ka PDF <strong>100% Free</strong> hai! Is Shift ka Solved PDF (aur sabhi 795+ Mock Tests + Shift PDFs) unlock karne ke liye <strong>Pass Pro (₹49)</strong> ya <strong>4 Verified Referrals</strong> complete karein.
                   </div>
                   <button
                     type="button"

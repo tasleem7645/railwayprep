@@ -68,8 +68,17 @@ export default function HomeShowcaseSections({
 
   const examSeriesPacks = [
     {
+      key: 'ntpc-grad-2025',
+      tag: 'LATEST • 24 OFFICIAL SHIFTS',
+      title: 'RRB NTPC Graduate (CEN 06/2025) CBT-1',
+      totalTests: countByYear((t) => t.examYear === 'ntpc-grad-2025' || t.exam?.includes('Graduate')),
+      accent: 'from-violet-500/20 via-slate-900 to-slate-950 border-violet-500/45',
+      pillClass: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+      bullets: ['24 Official 100-Q Bilingual Shifts (Mar 2026)', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
+    },
+    {
       key: 'tech3-2024',
-      tag: 'NEW • 23 OFFICIAL SHIFTS',
+      tag: '23 OFFICIAL SHIFTS',
       title: 'RRB Technician Grade III 2024 (CEN 02/2024)',
       totalTests: countByYear((t) => t.examYear === 'tech3-2024' || t.exam?.includes('Technician')),
       accent: 'from-cyan-500/20 via-slate-900 to-slate-950 border-cyan-500/45',
@@ -80,7 +89,7 @@ export default function HomeShowcaseSections({
       key: 'ntpc-ug-2025',
       tag: '57 OFFICIAL SHIFTS',
       title: 'RRB NTPC UG 2024 CBT-1 (All 57 Shifts)',
-      totalTests: countByYear((t) => t.examYear === 'ntpc-ug-2025' || t.exam?.includes('NTPC')),
+      totalTests: countByYear((t) => t.examYear === 'ntpc-ug-2025' || (t.exam?.includes('NTPC') && !t.exam?.includes('Graduate'))),
       accent: 'from-sky-500/20 via-slate-900 to-slate-950 border-sky-500/45',
       pillClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
       bullets: ['57 Official 100-Q Bilingual Shifts', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 3 Sectionals Free'],
@@ -89,7 +98,7 @@ export default function HomeShowcaseSections({
       key: '2026',
       tag: 'TRENDING • SHIFT 1 FREE',
       title: 'RRB ALP 2026 CBT-1 Complete Test Series',
-      totalTests: countByYear((t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'tech3-2024'),
+      totalTests: countByYear((t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'tech3-2024'),
       accent: 'from-teal-500/20 via-slate-900 to-slate-950 border-teal-500/40',
       pillClass: 'bg-teal-500/20 text-teal-300 border-teal-500/40',
       bullets: ['9 Official Full Shifts (75 Qs)', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
@@ -135,7 +144,7 @@ export default function HomeShowcaseSections({
       isTabNav: true,
       tag: 'NEW • 5-LEVEL DRILL',
       title: 'Topic-Wise PYQ Bank & Instant CBT',
-      totalTests: '14,383+ Qs',
+      totalTests: '16,783+ Qs',
       accent: 'from-purple-500/20 via-slate-900 to-slate-950 border-purple-500/40',
       pillClass: 'bg-purple-500/20 text-purple-300 border-purple-500/40',
       bullets: ['Exam → Year → Subject → Chapter → Topic', 'Instant Custom 10/15/25 Q Mini CBT', 'Bookmark & Accuracy Tracking'],
@@ -144,10 +153,10 @@ export default function HomeShowcaseSections({
 
   // Pick representative Free Demo Shift-1 cards for quick 1-click launch on Home
   const featuredDemos = [
+    railwayTests.find((t) => t.examYear === 'ntpc-grad-2025' && t.category !== 'sectional' && isGuestDemoTest(t)),
     railwayTests.find((t) => t.examYear === 'tech3-2024' && t.category !== 'sectional' && isGuestDemoTest(t)),
     railwayTests.find((t) => t.id === 'rrb-alp-shift-1') || railwayTests[0],
     railwayTests.find((t) => t.examYear === 'ntpc-ug-2025' && t.category !== 'sectional' && isGuestDemoTest(t)),
-    railwayTests.find((t) => t.examYear === 'groupd-2025' && t.category !== 'sectional' && isGuestDemoTest(t)),
   ].filter(Boolean);
 
   const quickActions = [

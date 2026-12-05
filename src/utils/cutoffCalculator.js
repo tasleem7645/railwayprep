@@ -55,6 +55,12 @@ const RATIO_SETS = {
     note: 'Safe CBT-2 shortlisting range (20x vacancies) calibrated across RRB zones.',
     ratios: { UR: 0.71, OBC: 0.67, EWS: 0.64, SC: 0.59, ST: 0.52 },
   },
+  ntpcGradCbt1: {
+    label: 'RRB NTPC Graduate (CEN 06/2025) CBT-1 Benchmark',
+    mode: 'merit',
+    note: 'Safe CBT-2 shortlisting range (15x vacancies) calibrated across RRB zones for Graduate posts.',
+    ratios: { UR: 0.73, OBC: 0.69, EWS: 0.66, SC: 0.61, ST: 0.54 },
+  },
   tech3: {
     label: 'RRB Technician Grade III (CEN 02/2024) Benchmark',
     mode: 'merit',
@@ -83,6 +89,8 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL') {
     preset = RATIO_SETS.tradeQualifying;
   } else if (test?.examYear === 'tech3-2024' || test?.exam?.includes('Technician')) {
     preset = RATIO_SETS.tech3;
+  } else if (test?.examYear === 'ntpc-grad-2025' || test?.exam?.includes('Graduate')) {
+    preset = RATIO_SETS.ntpcGradCbt1;
   } else if (test?.examYear === 'ntpc-ug-2025' || test?.exam?.includes('NTPC')) {
     preset = RATIO_SETS.ntpcUgCbt1;
   } else if (test?.examYear === 'groupd-2025' || test?.exam?.includes('Group D')) {

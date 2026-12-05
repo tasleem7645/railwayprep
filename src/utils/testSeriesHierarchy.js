@@ -74,6 +74,32 @@ export const EXAM_CATALOG_DEFS = [
     ],
   },
   {
+    key: 'ntpc-grad',
+    title: 'RRB NTPC Graduate (CEN 06/2025)',
+    shortTitle: 'RRB NTPC Grad',
+    badge: 'NEW • 24 Shifts + 120 Sectionals',
+    accent: 'from-violet-500/20 via-slate-900 to-slate-950 border-violet-500/40',
+    pillClass: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+    icon: '🎖️',
+    ncertRecommended: true,
+    years: [
+      {
+        key: '2026',
+        label: '2026 CEN 06/2025 CBT-1 Cycle',
+        shortLabel: 'Held Mar 2026',
+        subtitle: 'GA 40 • Maths 30 • Reasoning 30 Bilingual Shift Bank',
+        cbts: [
+          {
+            key: 'cbt1',
+            label: 'CBT-1 (Prelims)',
+            shortLabel: 'CBT-1',
+            patternInfo: '100 Qs • 90 Mins • 24 Full Shifts + 120 Subject Sectionals',
+          },
+        ],
+      },
+    ],
+  },
+  {
     key: 'ntpc-ug',
     title: 'RRB NTPC Undergraduate (CEN 06/2024)',
     shortTitle: 'RRB NTPC UG',
@@ -176,6 +202,16 @@ export function resolveSectionKey(test) {
 
 export function classifyCatalogTest(test) {
   if (!test) return null;
+
+  if (test.examYear === 'ntpc-grad-2025' || test.exam?.includes('Graduate')) {
+    return {
+      examKey: 'ntpc-grad',
+      yearKey: '2026',
+      cbtKey: 'cbt1',
+      modeKey: test.category === 'sectional' ? 'sectional' : 'full',
+      sectionKey: resolveSectionKey(test),
+    };
+  }
 
   if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
     return {
@@ -304,6 +340,8 @@ export function mapTrackKeyToNestedState(trackKey) {
       return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'alp-cbat':
       return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbat', modeKey: 'cbat', sectionKey: null, tradeKey: null };
+    case 'ntpc-grad-2025':
+      return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
     case 'ntpc-ug-2025':
       return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
     case 'groupd-2025':
@@ -311,6 +349,7 @@ export function mapTrackKeyToNestedState(trackKey) {
     case 'tech3-2024':
       return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: null, sectionKey: null, tradeKey: null };
     case 'alp':
+    case 'ntpc-grad':
     case 'ntpc-ug':
     case 'groupd':
     case 'tech3':

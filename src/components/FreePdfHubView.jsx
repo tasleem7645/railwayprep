@@ -187,7 +187,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       <div className="p-6 rounded-3xl bg-gradient-to-r from-teal-950/70 via-slate-900 to-emerald-950/70 border border-teal-500/35 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-base sm:text-lg font-black text-white">नोट्स पढ़ लिए? अब असली CBT शिफ्ट मॉक में खुद को परखें!</h3>
-          <p className="text-xs text-slate-300 mt-0.5">651+ द्विभाषी मॉक टेस्ट व 14,383+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
+          <p className="text-xs text-slate-300 mt-0.5">795+ द्विभाषी मॉक टेस्ट व 16,783+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
         </div>
         <button
           type="button"

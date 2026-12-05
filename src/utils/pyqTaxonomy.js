@@ -51,6 +51,19 @@ export const EXAM_HIERARCHY = [
     ],
   },
   {
+    key: 'ntpc-grad',
+    label: '🎖️ RRB NTPC Graduate (CEN 06/2025)',
+    shortLabel: 'RRB NTPC Grad',
+    years: [
+      {
+        key: 'ntpc-grad-2025',
+        label: 'CBT-1 Official Answer Keys (24 Shifts • Mar 2026)',
+        shortLabel: 'NTPC Grad CBT-1',
+        filter: (t) => t.examYear === 'ntpc-grad-2025' && t.category !== 'sectional',
+      },
+    ],
+  },
+  {
     key: 'ntpc-ug',
     label: '🎓 RRB NTPC UG (CEN 06/2024)',
     shortLabel: 'RRB NTPC UG',

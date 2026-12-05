@@ -263,6 +263,10 @@ export default function App() {
       setNestedTestSelection(mapTrackKeyToNestedState('tech3'));
       setActiveExamId('tech_02_2026');
       setActiveTab('mock-tests', '?exam=tech3');
+    } else if (goal.includes('NTPC') && goal.includes('Graduate')) {
+      setNestedTestSelection(mapTrackKeyToNestedState('ntpc-grad'));
+      setActiveExamId('rrb-ntpc-grad');
+      setActiveTab('mock-tests', '?exam=ntpc-grad');
     } else if (goal.includes('NTPC')) {
       setNestedTestSelection(mapTrackKeyToNestedState('ntpc-ug'));
       setActiveExamId('ntpc_ug_07_2026');
@@ -611,6 +615,9 @@ export default function App() {
     if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
       return test.tech3ShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('-s1-');
     }
+    if (test.examYear === 'ntpc-grad-2025' || test.exam?.includes('Graduate')) {
+      return test.ntpcGradShiftNo === 1;
+    }
     if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
       return test.ntpcUgShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('s1-');
     }
@@ -636,6 +643,9 @@ export default function App() {
     if (!test) return false;
     if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
       return test.tech3ShiftNo === 2 || test.tech3ShiftNo === 3;
+    }
+    if (test.examYear === 'ntpc-grad-2025' || test.exam?.includes('Graduate')) {
+      return test.ntpcGradShiftNo === 2 || test.ntpcGradShiftNo === 3;
     }
     if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
       return test.ntpcUgShiftNo === 2 || test.ntpcUgShiftNo === 3;

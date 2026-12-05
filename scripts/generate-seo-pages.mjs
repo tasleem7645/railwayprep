@@ -65,7 +65,8 @@ const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const ZONE_SEO_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
   { id: 'alp_cbt2_a', label: 'RRB ALP CBT-2 Part A', test: { title: 'RRB ALP CBT-2 Part A', maxMarks: 100 } },
-  { id: 'ntpc_ug', label: 'RRB NTPC CBT-1', test: { title: 'RRB NTPC UG', exam: 'RRB NTPC', maxMarks: 100 } },
+  { id: 'ntpc_ug', label: 'RRB NTPC UG CBT-1', test: { title: 'RRB NTPC UG', exam: 'RRB NTPC', maxMarks: 100 } },
+  { id: 'ntpc_grad', label: 'RRB NTPC Graduate CBT-1', test: { title: 'RRB NTPC Graduate', exam: 'RRB NTPC Graduate', maxMarks: 100 } },
   { id: 'tech3', label: 'RRB Technician Gr-III', test: { title: 'RRB Technician Grade III', exam: 'Technician', maxMarks: 100 } },
   { id: 'groupd', label: 'RRB Group D Level-1', test: { title: 'RRB Group D Level-1', exam: 'Group D', maxMarks: 100 } },
 ];
@@ -126,7 +127,7 @@ function buildStructuredData(route, meta, extra = {}) {
       operatingSystem: 'Web, Android, iOS',
       url: SITE_ORIGIN,
       description:
-        'Unlimited access to 651+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 14,383+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
+        'Unlimited access to 795+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 16,783+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
       offers: {
         '@type': 'Offer',
         priceCurrency: 'INR',
@@ -146,20 +147,20 @@ function buildStructuredData(route, meta, extra = {}) {
           name: 'Are Shift-1 CBT mock tests and NCERT science notes free on RailwayPrep PRO?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Shift-1 of every RRB exam series (ALP, NTPC UG, Group D, Technician Grade III) and all NCERT Class 9 and 10 bilingual text notes remain completely free without login.',
+            text: 'Yes. Shift-1 of every RRB exam series (ALP, NTPC Grad/UG, Group D, Technician Grade III) and all NCERT Class 9 and 10 bilingual text notes remain completely free without login.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How are Shifts 2 and 3 and all 651+ mock tests unlocked?',
+          name: 'How are Shifts 2 and 3 and all 795+ mock tests unlocked?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Signing into a free student account immediately unlocks Shifts 2 and 3 across exams. Full access to all 651+ mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (₹${meta.passProPrice}/year) or by inviting 4 verified friends for 90 days free.`,
+            text: `Signing into a free student account immediately unlocks Shifts 2 and 3 across exams. Full access to all 795+ mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (₹${meta.passProPrice}/year) or by inviting 4 verified friends for 90 days free.`,
           },
         },
         {
           '@type': 'Question',
-          name: 'Are mock tests and 14,383+ PYQ solutions bilingual in Hindi and English?',
+          name: 'Are mock tests and 16,783+ PYQ solutions bilingual in Hindi and English?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Yes. Both the CBT exam simulator and the topic-wise PYQ Bank provide full Hindi and English toggle support with step-by-step explanations.',
@@ -422,7 +423,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2>Free Plan — ₹0 Forever</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro Annual VIP — ₹${meta.passProPrice} INR / ${meta.passProValidityDays} Days (Regular ₹${meta.passProRegularPrice})</h2>
-        <p>Instant digital access to 651+ bilingual CBT mock tests, 15 ITI trade tests, 14,383+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
+        <p>Instant digital access to 795+ bilingual CBT mock tests, 15 ITI trade tests, 16,783+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
         <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
         <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a> and <a href="/refund-policy">Refund Policy</a>.</p>
@@ -694,13 +695,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
-          <h2>Official Bilingual CBT Test Series Architecture (651+ Tests)</h2>
+          <h2>Official Bilingual CBT Test Series Architecture (795+ Tests)</h2>
           ${renderHtmlTable(
             ['Test Series Track', 'Paper Structure', 'Access Tier', 'Marking Pattern'],
             [
               ['RRB ALP 2026 CBT-1 (CEN 01/2026)', '9 Full Shifts (75 Qs / 60 Mins) + Subject Sectionals', 'Shift 1 Free (No Login) • Shifts 2–3 Free Login', '+1 Correct, -0.33 Negative'],
               ['RRB ALP 2025 CBT-1 Solved Papers', '10 Official Shift Papers + Topic Sectionals', 'Shift 1 Free • Full Series via Pass Pro / Referral', '+1 Correct, -0.33 Negative'],
               ['RRB ALP CBT-2 Part A & 15 ITI Trades', '2 Part-A Shifts (100 Qs) + 30 Technical Trade Tests', 'Part-A & Trade Shift 1 Free • 35% Trade Gauge', '+1 Correct, -0.33 Negative'],
+              ['RRB NTPC Graduate CBT-1 (CEN 06/2025)', '24 Official Shifts (GA 40, Maths 30, Reasoning 30)', 'Shift 1 + 5 Sectionals Free', '+1 Correct, -0.33 Negative'],
               ['RRB NTPC UG CBT-1 (CEN 06/2024)', '57 Official Shifts (GA 40, Maths 30, Reasoning 30)', 'Shift 1 + 3 Sectionals Free', '+1 Correct, -0.33 Negative'],
               ['RRB Group D Level-1 (CEN 09/2025)', '48 Official 100-Q Bilingual Shifts + Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
               ['RRB Technician Grade III (CEN 02/2024)', '23 Full 100-Q Shifts + 92 Subject Sectionals', 'Shift 1 + 4 Sectionals Free', '+1 Correct, -0.33 Negative'],
@@ -735,7 +737,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>5-Level Structured PYQ Filtering &amp; Custom Mini-CBT Generator</h2>
-          <p>Browse 14,383+ official bilingual Railway previous year questions sorted step-by-step across Exam → Recruitment Cycle → Subject (Mathematics, General Science, Reasoning, General Awareness, Basic Science &amp; Engg) → Chapter → Topic.</p>
+          <p>Browse 16,783+ official bilingual Railway previous year questions sorted step-by-step across Exam → Recruitment Cycle → Subject (Mathematics, General Science, Reasoning, General Awareness, Basic Science &amp; Engg) → Chapter → Topic.</p>
           <ul>
             <li>Launch custom 10, 15, or 25-question timed Mini CBT drills on any weak chapter.</li>
             <li>Star doubtful PYQs for instant cloud-synced bookmark revision across desktop and mobile.</li>
@@ -1014,7 +1016,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               b.badge,
             ])
           )}
-          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">651+ Bilingual CBT Mocks</a>.</p>
+          <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">795+ Bilingual CBT Mocks</a>.</p>
         </section>
       </article>`;
   } else {
@@ -1026,7 +1028,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p>${escapeHtml(meta.brandName)} helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 651+ official bilingual mock papers (+1 / -0.33 negative marking), 14,383+ solved PYQs, 26 NCERT Class 9–10 visual science labs, and 13 Maths Mastery modules (Chapters 1–4 live).</p>
+          <p>${escapeHtml(meta.brandName)} helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 795+ official bilingual mock papers (+1 / -0.33 negative marking), 16,783+ solved PYQs, 26 NCERT Class 9–10 visual science labs, and 13 Maths Mastery modules (Chapters 1–4 live).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
@@ -1047,8 +1049,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:22px;">
           <h2>Core Portal Modules</h2>
           <ul>
-            <li><a href="/mock-tests" style="color:#5eead4;">651+ Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
-            <li><a href="/pyq-explorer" style="color:#5eead4;">14,383+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
+            <li><a href="/mock-tests" style="color:#5eead4;">795+ Bilingual Railway CBT Mock Tests</a> (Shift 1 free without login; Shifts 2–3 free after signup)</li>
+            <li><a href="/pyq-explorer" style="color:#5eead4;">16,783+ Topic-Wise Railway PYQ Bank</a> with Star Bookmarks &amp; Mistake Notebook SRS</li>
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
             <li><a href="/pricing" style="color:#5eead4;">Pass Pro Annual Plan (₹${meta.passProPrice}/Year INR)</a> or Free 4-Referral Unlock</li>
