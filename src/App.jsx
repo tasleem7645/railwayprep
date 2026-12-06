@@ -1348,13 +1348,16 @@ export default function App() {
               <AspirantToolsHub
                 initialTool={extractToolSubTab(activeTab)}
                 initialRouteKey={activeTab}
+                user={session?.user || null}
+                hasPassPro={hasPassPro}
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
                 onStartCustomQuiz={(customQuiz) => {
                   setSavedSession(null);
                   setActiveTest(customQuiz);
                 }}
-                onOpenPassPro={() => setIsPassProOpen(true)}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
+                onOpenPassPro={(tab) => openPassProModal(tab)}
                 onNavigateRoute={(routeKey) => {
                   setActiveTab(routeKey, '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });

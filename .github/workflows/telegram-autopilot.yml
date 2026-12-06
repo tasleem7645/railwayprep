@@ -35,6 +35,7 @@ on:
           - sunday
           - toppers
           - group_sweep
+          - admin_digest
           - answerkey_launch
           - answerkey_bio
 
@@ -50,6 +51,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_ADMIN_BOT_TOKEN: ${{ secrets.TELEGRAM_ADMIN_BOT_TOKEN }}
       TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID || '-1002047409648' }}
       TELEGRAM_STUDY_CHANNEL_ID: ${{ secrets.TELEGRAM_STUDY_CHANNEL_ID }}
       TELEGRAM_NOTICE_CHANNEL_ID: ${{ secrets.TELEGRAM_NOTICE_CHANNEL_ID }}
@@ -104,6 +106,10 @@ jobs:
           fi
           if [ "$MODE" = "rapid3" ] || [ "$CRON" = "30 15 * * *" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode rapid3
+            python automation/telegram/admin_daily_digest.py
+          fi
+          if [ "$MODE" = "admin_digest" ]; then
+            python automation/telegram/admin_daily_digest.py
           fi
           if [ "$MODE" = "sunday" ] || [ "$CRON" = "30 3 * * 0" ]; then
             python automation/telegram/daily_capsule_and_card.py --mode sunday

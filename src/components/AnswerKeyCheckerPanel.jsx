@@ -41,6 +41,8 @@ import {
   Tag,
   LayoutGrid,
   ArrowUpRight,
+  Crown,
+  LogIn,
 } from 'lucide-react';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
 import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS, evaluateCutoffStatus } from '../utils/cutoffCalculator';
@@ -129,6 +131,10 @@ export default function AnswerKeyCheckerPanel({
   onStartMock,
   onStartCustomQuiz = null,
   onNavigateRoute = null,
+  user = null,
+  hasPassPro = false,
+  onOpenAuth = null,
+  onOpenPassPro = null,
   initialRouteKey = 'tools/rrb-answer-key-calculator',
 }) {
   const [inputTab, setInputTab] = useState('url'); // 'url' | 'html' | 'manual'
@@ -1978,6 +1984,55 @@ export default function AnswerKeyCheckerPanel({
                       </span>
                     </button>
                   </div>
+
+                  {/* Answer Key -> Login & Pass Pro Conversion Bridge */}
+                  {!user && onOpenAuth ? (
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-teal-950/70 via-emerald-950/50 to-slate-900 border border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-0.5 text-left">
+                        <div className="text-xs font-black text-teal-300 flex items-center gap-1.5">
+                          <ShieldCheck className="w-4 h-4 shrink-0" />
+                          <span>Save Your Score, Shift Rank &amp; Wrong Questions FREE!</span>
+                        </div>
+                        <p className="text-[11px] text-slate-300">
+                          10-sec free account banayein aur sabhi exams ki Shifts 2–3 Live Mocks + Solved PDFs unlock karein.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          trackEvent('ak_login_bridge_click', { exam_preset: result.examPreset || examPreset });
+                          onOpenAuth('Apna Answer Key Score save karne aur Shift 2-3 Mocks unlock karne ke liye free Login karein!');
+                        }}
+                        className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
+                      >
+                        <LogIn className="w-4 h-4" />
+                        <span>Save Result Free →</span>
+                      </button>
+                    </div>
+                  ) : !hasPassPro && onOpenPassPro ? (
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/60 via-yellow-950/35 to-slate-900 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-0.5 text-left">
+                        <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
+                          <Crown className="w-4 h-4 fill-amber-300 shrink-0" />
+                          <span>Is Shift ke Kamzor Topics ko 10x Strong Karein — Pass Pro ₹49/yr</span>
+                        </div>
+                        <p className="text-[11px] text-slate-300">
+                          All 1,075+ Official PYQ CBT Mocks, NCERT Visual Labs &amp; Bilingual PDFs (ya 4 Friends invite karke FREE).
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          trackEvent('ak_passpro_bridge_click', { exam_preset: result.examPreset || examPreset });
+                          onOpenPassPro('paid');
+                        }}
+                        className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
+                      >
+                        <Crown className="w-4 h-4" />
+                        <span>Unlock Pass Pro →</span>
+                      </button>
+                    </div>
+                  ) : null}
                 </div>
               </div>
 

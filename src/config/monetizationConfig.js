@@ -63,6 +63,11 @@ export const MONETIZATION_CONFIG = {
     passProPrice: 49, // In INR (₹49 for 1 Year Pass Pro — all mock tests, NCERT Pro labs & solved PDFs)
     passProRegularPrice: 499, // Strikethrough comparison price in INR
     passProValidityDays: 365,
+    coupons: [
+      { code: 'RAIL10', discountInr: 10, label: 'Launch Offer — Flat ₹10 OFF (Pay ₹39)', active: true },
+      { code: 'ALP20', discountInr: 10, label: 'ALP Special — ₹10 OFF (Pay ₹39)', active: true },
+      { code: 'EXAM10', discountInr: 10, label: 'Exam Season — ₹10 OFF (Pay ₹39)', active: true },
+    ],
     whatsappSupportNumber: '', // Optional verified support WhatsApp number (digits with country code)
     enablePaywall: true, // Shift 1 Open; Shifts 2-3 Free w/ Login; Shifts 4+ Pass Pro OR 4 Referrals
     requireLoginForRemaining: true,
@@ -174,6 +179,28 @@ export const MONETIZATION_CONFIG = {
     membersCount: 'RailwayPrep Community',
     emailContact: 'support@railwayprep.com',
   },
+};
+
+export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONFIG.payments.passProPrice) => {
+  const cleanCode = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+  const base = Number(basePrice || 49);
+  if (!cleanCode) {
+    return { valid: false, code: '', discountInr: 0, finalPrice: base, message: '' };
+  }
+  const list = MONETIZATION_CONFIG.payments.coupons || [];
+  const hit = list.find((c) => c.active !== false && String(c.code || '').toUpperCase() === cleanCode);
+  if (!hit) {
+    return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'Invalid ya expired promo code.' };
+  }
+  const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 19)));
+  const finalPrice = Math.max(19, base - discountInr);
+  return {
+    valid: true,
+    code: hit.code,
+    discountInr,
+    finalPrice,
+    message: hit.label || `${hit.code} applied (₹${discountInr} OFF)`,
+  };
 };
 
 export const isPlaceholderValue = (val = '') => {

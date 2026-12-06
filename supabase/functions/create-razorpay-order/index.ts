@@ -17,6 +17,12 @@ const PLAN_CATALOG: Record<string, { amountInr: number; description: string }> =
   },
 };
 
+const COUPON_DISCOUNTS_INR: Record<string, number> = {
+  RAIL10: 10,
+  ALP20: 10,
+  EXAM10: 10,
+};
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
@@ -57,9 +63,12 @@ Deno.serve(async (req) => {
     const planKey = typeof body.planKey === 'string' && PLAN_CATALOG[body.planKey]
       ? body.planKey
       : 'pass_pro_annual';
+    const rawCoupon = typeof body.couponCode === 'string' ? body.couponCode.trim().toUpperCase() : '';
+    const discountInr = COUPON_DISCOUNTS_INR[rawCoupon] || 0;
 
     const plan = PLAN_CATALOG[planKey];
-    const amountPaise = Math.round(plan.amountInr * 100);
+    const effectiveInr = Math.max(19, plan.amountInr - discountInr);
+    const amountPaise = Math.round(effectiveInr * 100);
     const receipt = `rprep_${user.id.replace(/-/g, '').slice(0, 12)}_${Date.now()}`;
 
     const basicAuth = btoa(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`);
@@ -77,6 +86,7 @@ Deno.serve(async (req) => {
           user_id: user.id,
           user_email: user.email || '',
           plan_key: planKey,
+          coupon_code: discountInr > 0 ? rawCoupon : '',
         },
       }),
     });
@@ -93,12 +103,13 @@ Deno.serve(async (req) => {
     await adminClient.from('pass_pro_payments').insert({
       user_id: user.id,
       user_email: user.email || '',
-      amount: plan.amountInr,
+      amount: effectiveInr,
       currency: 'INR',
       plan_key: planKey,
       payment_method: 'razorpay',
       razorpay_order_id: orderData.id,
       utr_or_payment_id: `order_${orderData.id}`,
+      notes: discountInr > 0 ? `Coupon: ${rawCoupon} (-₹${discountInr})` : null,
       status: 'pending',
     });
 

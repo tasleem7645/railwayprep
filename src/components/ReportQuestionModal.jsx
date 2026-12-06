@@ -35,10 +35,11 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
         .trim()
         .slice(0, 220);
 
+      const questionUid = String(targetQuestion.uid || `q_${Date.now()}`);
       const { error } = await supabase.from('question_reports').insert({
         reporter_id: currentUser?.id || null,
         reporter_email: currentUser?.email || 'Guest Student',
-        question_uid: String(targetQuestion.uid || `q_${Date.now()}`),
+        question_uid: questionUid,
         test_id: targetQuestion.testId ? String(targetQuestion.testId) : null,
         shift_title: targetQuestion.shiftTitle ? String(targetQuestion.shiftTitle).slice(0, 140) : null,
         question_no: Number.isFinite(Number(targetQuestion.questionNo))
@@ -51,6 +52,11 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
       });
 
       if (error) throw error;
+      supabase.functions
+        .invoke('telegram-notify', {
+          body: { mode: 'report_alert', question_uid: questionUid },
+        })
+        .catch(() => {});
       setSubmitted(true);
     } catch (err) {
       setErrorMsg(

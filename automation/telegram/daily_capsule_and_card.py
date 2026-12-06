@@ -261,7 +261,7 @@ def post_formula_card(state, dry_run=False):
         text = (
             f"📌 <b>{html.escape(card['tag'])} — {html.escape(card['title'])}</b>\n\n"
             + '\n'.join(f"<code>{html.escape(l)}</code>" for l in card['lines'])
-            + f"\n\n🌐 <a href=\"{SITE_URL}/#pyq-explorer\">Practice PYQs</a> • 📚 @RailwayPrep_Official"
+            + f"\n\n🌐 <a href=\"{SITE_URL}/?utm_source=tg_card&utm_medium=telegram#pyq-explorer\">Practice PYQs</a> • 📚 @RailwayPrep_Official"
         )
         send_message(STUDY_CHANNEL_ID, text)
     state['card_index'] = (idx + 1) % len(FORMULA_CARDS)

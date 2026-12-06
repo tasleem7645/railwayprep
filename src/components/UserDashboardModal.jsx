@@ -78,6 +78,7 @@ export default function UserDashboardModal({
   const [allProfiles, setAllProfiles] = useState([]);
   const [loadingPayments, setLoadingPayments] = useState(false);
   const [syncingSheets, setSyncingSheets] = useState(false);
+  const [connectingBot, setConnectingBot] = useState(false);
   const [questionReports, setQuestionReports] = useState([]);
   const [loadingReports, setLoadingReports] = useState(false);
   const [reportFilter, setReportFilter] = useState('open'); // 'open' | 'all'
@@ -245,6 +246,32 @@ export default function UserDashboardModal({
     }
   };
 
+  const handleActivateTelegramBot = async () => {
+    if (connectingBot) return;
+    setConnectingBot(true);
+    setAdminMsg('');
+    try {
+      const { data, error } = await supabase.functions.invoke('telegram-notify', {
+        body: { mode: 'register_webhook' },
+      });
+      if (error) {
+        const detail = await extractFnError(error);
+        throw new Error(detail);
+      }
+      if (data?.setup_needed === 'TELEGRAM_ADMIN_BOT_TOKEN') {
+        setAdminMsg('ℹ️ Supabase Secrets mein TELEGRAM_ADMIN_BOT_TOKEN (naya private Admin Bot token) aur TELEGRAM_ADMIN_CHAT_ID add karein, phir dobara dabayein.');
+      } else if (data?.ok) {
+        setAdminMsg(`🤖 Telegram Admin Bot @${data.bot_username || 'AdminBot'} 24x7 Webhook Activated! Ab Telegram mein /pending ya /stats bhejein.`);
+      } else {
+        setAdminMsg(`⚠️ Bot webhook setup error: ${data?.error || data?.telegram_response?.description || 'Check secrets'}`);
+      }
+    } catch (err) {
+      setAdminMsg(`⚠️ Bot webhook setup failed (${err.message}).`);
+    } finally {
+      setConnectingBot(false);
+    }
+  };
+
   const handleVerifyPayment = async (paymentId, approve) => {
     setActionLoadingId(paymentId);
     setAdminMsg('');
@@ -255,8 +282,12 @@ export default function UserDashboardModal({
       });
       if (error) throw error;
       setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 1 Year!' : '❌ Payment Marked Rejected.');
-      // Non-blocking sync of approved/rejected row to Google Sheets Ledger
-      supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: paymentId } }).catch(() => {});
+      // Non-blocking sync of approved/rejected row to Google Sheets Ledger + Email Receipt
+      supabase.functions
+        .invoke('sheets-sync', {
+          body: { mode: 'payment', payment_id: paymentId, send_receipt_email: Boolean(approve) },
+        })
+        .catch(() => {});
       await fetchAdminPayments();
       if (onRefreshProfile) onRefreshProfile();
     } catch (err) {
@@ -1118,6 +1149,15 @@ export default function UserDashboardModal({
                     </button>
                     <button
                       type="button"
+                      disabled={connectingBot}
+                      onClick={handleActivateTelegramBot}
+                      className="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>{connectingBot ? 'Activating Bot...' : 'Activate Telegram Bot'}</span>
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => printIncomeProofStatementPdf({ payments, profiles: allProfiles })}
                       className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
@@ -1210,6 +1250,11 @@ export default function UserDashboardModal({
                             <div className="text-xs text-slate-300 font-mono">
                               UTR/Ref: <b className="text-amber-300">{p.utr_or_payment_id}</b> • ₹{p.amount}
                             </div>
+                            {p.notes && (
+                              <div className="text-[10px] text-teal-300 font-bold">
+                                {p.notes}
+                              </div>
+                            )}
                             <div className="text-[10px] text-slate-500">
                               {new Date(p.created_at).toLocaleString('en-IN')}
                             </div>

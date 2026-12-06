@@ -413,7 +413,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             send_message(
                 chat_id,
                 "🔍 Topic naam likhein! Example: <code>/pyq Newton</code> ya <code>/pyq Trigonometry</code>",
-                reply_markup={'inline_keyboard': [[{'text': '🔍 Open 5-Level PYQ Bank', 'url': f'{SITE_URL}/#pyq-explorer'}]]},
+                reply_markup={'inline_keyboard': [[{'text': '🔍 Open 5-Level PYQ Bank', 'url': f'{SITE_URL}/?utm_source=tg_bot&utm_medium=telegram#pyq-explorer'}]]},
                 reply_to=reply_to,
             )
             return
@@ -422,7 +422,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             send_message(
                 chat_id,
                 f"🔍 <b>{html.escape(arg)}</b> ke liye website ke full 5-Level PYQ Explorer me search karein 👇",
-                reply_markup={'inline_keyboard': [[{'text': '🔍 Search All PYQs on Website', 'url': f'{SITE_URL}/#pyq-explorer'}]]},
+                reply_markup={'inline_keyboard': [[{'text': '🔍 Search All PYQs on Website', 'url': f'{SITE_URL}/?utm_source=tg_bot&utm_medium=telegram#pyq-explorer'}]]},
                 reply_to=reply_to,
             )
             return
@@ -442,7 +442,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
         send_message(
             chat_id,
             '\n'.join(lines),
-            reply_markup={'inline_keyboard': [[{'text': '⚡ Practice Full Topic Quiz', 'url': f'{SITE_URL}/#pyq-explorer'}]]},
+            reply_markup={'inline_keyboard': [[{'text': '⚡ Practice Full Topic Quiz', 'url': f'{SITE_URL}/?utm_source=tg_bot&utm_medium=telegram#pyq-explorer'}]]},
             reply_to=reply_to,
         )
 
