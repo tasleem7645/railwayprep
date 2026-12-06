@@ -326,6 +326,11 @@ export default function App() {
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
+  const [passProInitialTab, setPassProInitialTab] = useState(null);
+  const openPassProModal = (tab = null) => {
+    setPassProInitialTab(tab === 'paid' || tab === 'referral' ? tab : null);
+    setIsPassProOpen(true);
+  };
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [isMistakeModalOpen, setIsMistakeModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState(null);
@@ -1250,7 +1255,7 @@ export default function App() {
 
           {(activeTab === 'super-coaching' || isNcertNotesRoute(activeTab)) && (
             <SuperCoachingView 
-              onOpenPassPro={() => setIsPassProOpen(true)} 
+              onOpenPassPro={() => openPassProModal('paid')} 
               hasPassPro={hasPassPro}
               hideAds={isPaidPro}
               initialHubMode={isNcertNotesRoute(activeTab) ? 'ncert' : notesInitialHubMode}
@@ -1354,7 +1359,7 @@ export default function App() {
           {activeTab === 'pricing' && (
             <PricingPageView
               hasPassPro={hasPassPro}
-              onOpenPassPro={() => setIsPassProOpen(true)}
+              onOpenPassPro={(tab) => openPassProModal(tab)}
               onStartFreeTest={() => handleStartMock(RAILWAY_TESTS[0])}
               onNavigateRoute={setActiveTab}
             />
@@ -1490,8 +1495,16 @@ export default function App() {
             profile={profile}
             hasPassPro={hasPassPro}
             campaignStatus={campaignStatus}
-            onClose={() => setIsPassProOpen(false)} 
-            onOpenAuth={(msg) => { setIsPassProOpen(false); openAuthPrompt(msg); }}
+            initialTab={passProInitialTab}
+            onClose={() => {
+              setIsPassProOpen(false);
+              setPassProInitialTab(null);
+            }} 
+            onOpenAuth={(msg) => {
+              setIsPassProOpen(false);
+              setPassProInitialTab(null);
+              openAuthPrompt(msg);
+            }}
             onUnlockSuccess={() => session?.user?.id && fetchUserProfile(session.user.id)}
             onNavigateRoute={setActiveTab}
           />

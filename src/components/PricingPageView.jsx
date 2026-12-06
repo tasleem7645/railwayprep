@@ -12,7 +12,7 @@ import {
   FileText,
   Zap,
 } from 'lucide-react';
-import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
@@ -51,6 +51,8 @@ export default function PricingPageView({
   onNavigateRoute,
 }) {
   const { payments, referral } = MONETIZATION_CONFIG;
+  const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
+  const hasDirectUpi = Boolean(payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId));
   const [openFaq, setOpenFaq] = useState(0);
 
   const handleLink = (e, routeKey) => {
@@ -154,7 +156,7 @@ export default function PricingPageView({
           </div>
           <button
             type="button"
-            onClick={onOpenPassPro}
+            onClick={() => onOpenPassPro?.('paid')}
             className="mt-6 w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xl shadow-amber-500/20 cursor-pointer transition-all"
           >
             <Crown className="w-4 h-4 fill-slate-950" />
@@ -194,7 +196,7 @@ export default function PricingPageView({
           </div>
           <button
             type="button"
-            onClick={onOpenPassPro}
+            onClick={() => onOpenPassPro?.('referral')}
             className="mt-6 w-full py-3 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-black text-xs cursor-pointer transition-colors"
           >
             Open Referral Tracker →
@@ -207,9 +209,21 @@ export default function PricingPageView({
         <div className="flex items-start gap-2.5">
           <Lock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold text-white">Secure Online Checkout</div>
+            <div className="font-bold text-white">
+              {hasRazorpayKey
+                ? 'Secure Online Checkout'
+                : hasDirectUpi
+                ? `Direct UPI & PayZapp QR (${payments.upiId})`
+                : 'Secure Online Checkout'}
+            </div>
             <div className="text-[11px] text-slate-400">
-              UPI, Debit/Credit Cards & NetBanking processed via PCI-DSS compliant Razorpay gateway.
+              {hasRazorpayKey && hasDirectUpi
+                ? `Pay via Razorpay (Cards/NetBanking) or directly via UPI/QR (${payments.upiId}) with 12-digit UTR verification.`
+                : hasRazorpayKey
+                ? 'UPI, Debit/Credit Cards & NetBanking processed via PCI-DSS compliant Razorpay gateway.'
+                : hasDirectUpi
+                ? `Pay ₹${payments.passProPrice} directly using PayZapp QR, GPay, PhonePe or Paytm (${payments.upiId}) and submit 12-digit UTR.`
+                : 'UPI, Debit/Credit Cards & NetBanking processed securely.'}
             </div>
           </div>
         </div>

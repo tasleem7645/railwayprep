@@ -7,6 +7,7 @@ import {
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { supabase } from '../lib/supabaseClient';
 import { loadRazorpayCheckout } from '../utils/razorpayLoader';
+import { drawQrCodeOnCanvas } from '../utils/qrCanvas';
 import { trackEvent } from '../utils/googleServices';
 
 export default function PassProModal({
@@ -14,6 +15,7 @@ export default function PassProModal({
   profile,
   hasPassPro,
   campaignStatus,
+  initialTab = null,
   onClose,
   onOpenAuth,
   onUnlockSuccess,
@@ -21,18 +23,26 @@ export default function PassProModal({
 }) {
   const { payments, referral, community } = MONETIZATION_CONFIG;
   const isPaidPro = Boolean(hasPassPro && profile?.pass_pro_plan === 'paid');
-  const [activeTab, setActiveTab] = useState(
-    campaignStatus?.is_active !== false ? 'referral' : 'paid'
-  ); // 'referral' | 'paid'
+  const resolvedDefaultTab =
+    initialTab === 'paid' || initialTab === 'referral'
+      ? initialTab
+      : campaignStatus?.is_active !== false
+      ? 'referral'
+      : 'paid';
+  const [activeTab, setActiveTab] = useState(resolvedDefaultTab); // 'referral' | 'paid'
   const [copiedUPI, setCopiedUPI] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
-  const [showQR, setShowQR] = useState(false);
+  const [showQR, setShowQR] = useState(true);
+  const [qrImgFailed, setQrImgFailed] = useState(false);
+  const [refreshingPayment, setRefreshingPayment] = useState(false);
   const [utrInput, setUtrInput] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [pendingPayment, setPendingPayment] = useState(null);
+  const utrInputRef = React.useRef(null);
+  const fallbackCanvasRef = React.useRef(null);
 
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasRealUpi = Boolean(
@@ -41,6 +51,29 @@ export default function PassProModal({
   const upiIntentUrl = hasRealUpi
     ? `upi://pay?pa=${payments.upiId}&pn=${encodeURIComponent(payments.payeeName)}&am=${payments.passProPrice}&cu=INR&tn=RailwayPrepVIP`
     : '';
+  const qrImgSrc = payments.upiQrImage || '';
+
+  useEffect(() => {
+    if (initialTab === 'paid' || initialTab === 'referral') {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!qrImgFailed || !showQR || !upiIntentUrl || !fallbackCanvasRef.current) return;
+    try {
+      const ctx = fallbackCanvasRef.current.getContext('2d');
+      if (ctx) drawQrCodeOnCanvas(ctx, upiIntentUrl, 0, 0, 176);
+    } catch {}
+  }, [qrImgFailed, showQR, upiIntentUrl]);
 
   const refCode = profile?.referral_code || '';
   const refLink = refCode ? `${window.location.origin}/?ref=${refCode}` : window.location.origin;
@@ -49,28 +82,41 @@ export default function PassProModal({
   const maxSeats = campaignStatus?.max_seats ?? referral.maxSeats;
   const campaignActive = campaignStatus?.is_active !== false && seatsLeft > 0;
 
-  useEffect(() => {
+  const fetchLatestPayment = React.useCallback(async () => {
     if (!user?.id) return;
-    let isMounted = true;
-    supabase
+    const { data } = await supabase
       .from('pass_pro_payments')
       .select('*')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
-      .limit(1)
-      .then(({ data }) => {
-        if (isMounted && data && data.length > 0) {
-          setPendingPayment(data[0]);
-        }
-      });
-    return () => { isMounted = false; };
+      .limit(1);
+    if (data && data.length > 0) {
+      setPendingPayment(data[0]);
+    }
   }, [user?.id]);
+
+  useEffect(() => {
+    if (!user?.id) return;
+    fetchLatestPayment();
+  }, [user?.id, fetchLatestPayment]);
 
   const handleCopyUPI = () => {
     if (!hasRealUpi) return;
     navigator.clipboard?.writeText(payments.upiId);
+    trackEvent('upi_id_copied', { upi_id: payments.upiId, amount: payments.passProPrice });
     setCopiedUPI(true);
     setTimeout(() => setCopiedUPI(false), 2500);
+  };
+
+  const handleRefreshPaymentStatus = async () => {
+    if (refreshingPayment) return;
+    setRefreshingPayment(true);
+    try {
+      await fetchLatestPayment();
+      if (onUnlockSuccess) await onUnlockSuccess();
+    } finally {
+      setRefreshingPayment(false);
+    }
   };
 
   const handleCopyRef = () => {
@@ -184,9 +230,10 @@ export default function PassProModal({
       return;
     }
 
-    const cleanUTR = utrInput.trim();
-    if (cleanUTR.length < 10) {
-      setErrorMsg('Kripya sahi 12-digit UPI UTR / Transaction Reference Number daalein.');
+    const cleanUTR = utrInput.replace(/\s+/g, '').trim();
+    if (cleanUTR.length < 10 || !/^[A-Za-z0-9]{10,24}$/.test(cleanUTR)) {
+      setErrorMsg('Kripya sahi 12-digit UPI UTR / Transaction Reference Number daalein (sirf letters/digits, kam se kam 10 characters).');
+      utrInputRef.current?.focus();
       return;
     }
 
@@ -212,10 +259,12 @@ export default function PassProModal({
         throw error;
       }
 
+      trackEvent('upi_utr_submitted', { amount: payments.passProPrice, upi_id: payments.upiId });
       setPendingPayment(data);
       setUtrInput('');
     } catch (err) {
       setErrorMsg(err.message || 'UTR submit karne mein samasya aayi. Dobara try karein.');
+      utrInputRef.current?.focus();
     } finally {
       setSubmitting(false);
     }
@@ -230,12 +279,22 @@ export default function PassProModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="passpro-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && onClose) onClose();
+      }}
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
+    >
       <div className="max-w-lg w-full max-h-[92vh] bg-[#090D1A] border border-amber-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-y-auto custom-scrollbar">
         <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close Pass Pro dialog"
           className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
@@ -262,16 +321,36 @@ export default function PassProModal({
             <div className="w-14 h-14 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center mx-auto">
               <Clock className="w-7 h-7 animate-pulse" />
             </div>
-            <h2 className="text-xl font-black text-white">Payment Verification Pending</h2>
+            <h2 id="passpro-modal-title" className="text-xl font-black text-white">Payment Verification Pending</h2>
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm mx-auto">
-              Aapka Payment Ref <b className="text-amber-300 font-mono">{pendingPayment.utr_or_payment_id}</b> receive ho gaya hai. Verify hote hi 5–15 min mein aapka 1-Year Ad-Free VIP Pass activate ho jayega!
+              Aapka Payment Ref <b className="text-amber-300 font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}) receive ho gaya hai. Verify hote hi 5–15 min mein aapka 1-Year Ad-Free VIP Pass activate ho jayega!
             </p>
-            <button
-              onClick={onClose}
-              className="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer"
-            >
-              Close
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                disabled={refreshingPayment}
+                onClick={handleRefreshPaymentStatus}
+                className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs cursor-pointer disabled:opacity-60"
+              >
+                {refreshingPayment ? 'Checking...' : 'Check Activation Status'}
+              </button>
+              <a
+                href={community.telegramBotUrl || 'https://t.me/RailwayPrepOfficialBot'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 font-bold text-xs inline-flex items-center gap-1.5"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Fast Verify on Telegram</span>
+              </a>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
           </div>
         ) : (
           <>
@@ -281,7 +360,7 @@ export default function PassProModal({
                 <Crown className="w-3.5 h-3.5 fill-amber-300" />
                 <span>Unlock All 1,075+ Tests &amp; Pro Notes</span>
               </div>
-              <h2 className="text-2xl font-black text-white tracking-tight">
+              <h2 id="passpro-modal-title" className="text-2xl font-black text-white tracking-tight">
                 RailwayPrep <span className="text-amber-400">PASS PRO</span>
               </h2>
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
@@ -465,20 +544,45 @@ export default function PassProModal({
                 )}
 
                 {errorMsg && (
-                  <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-start gap-2">
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-start gap-2"
+                  >
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span>{errorMsg}</span>
                   </div>
                 )}
 
+                {pendingPayment?.status === 'rejected' && !errorMsg && (
+                  <div className="p-2.5 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                    <span>
+                      Pichhla UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) verify nahi ho paya. Kripya ₹{payments.passProPrice} pay karke sahi 12-digit UTR dobara submit karein.
+                    </span>
+                  </div>
+                )}
+
                 {!user ? (
-                  <button
-                    onClick={() => onOpenAuth && onOpenAuth('Pass Pro buy karne ke liye pehle Login karein')}
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
-                  >
-                    <LogIn className="w-4 h-4" />
-                    <span>Login / Create Free Account to Continue</span>
-                  </button>
+                  <div className="p-4 rounded-2xl bg-slate-900/75 border border-amber-500/30 space-y-3 text-center">
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      {hasRealUpi ? (
+                        <>
+                          <b className="text-amber-300 font-mono">{payments.upiId}</b> (PayZapp / GPay / PhonePe) se ₹{payments.passProPrice} pay karne aur apna VIP Pass activate karne ke liye pehle 10-second mein login karein:
+                        </>
+                      ) : (
+                        <>Pass Pro buy karne aur apne account par 1 Year VIP unlock karne ke liye pehle login karein:</>
+                      )}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => onOpenAuth && onOpenAuth('Pass Pro buy karne ke liye pehle Login karein')}
+                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                    >
+                      <LogIn className="w-4 h-4" />
+                      <span>Login / Create Free Account to Pay ₹{payments.passProPrice}</span>
+                    </button>
+                  </div>
                 ) : (
                   <div className="space-y-3">
                     {hasRazorpayKey && (
@@ -499,70 +603,136 @@ export default function PassProModal({
                     )}
 
                     {hasRealUpi && (
-                      <>
-                        <a
-                          href={upiIntentUrl}
-                          className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer"
-                        >
-                          <Smartphone className="w-4 h-4" />
-                          <span>⚡ Pay ₹{payments.passProPrice} via UPI App</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </a>
+                      <div className="p-3.5 rounded-2xl bg-slate-900/75 border border-amber-500/35 space-y-3">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-black text-amber-300">
+                            Step 1: Pay ₹{payments.passProPrice} via UPI / PayZapp QR
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+                            Payee: MD
+                          </span>
+                        </div>
 
-                        <button
-                          type="button"
-                          onClick={() => setShowQR(!showQR)}
-                          className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 border border-slate-800 cursor-pointer"
-                        >
-                          <QrCode className="w-4 h-4" />
-                          <span>{showQR ? 'Hide UPI QR Code' : 'Scan UPI QR Code'}</span>
-                        </button>
+                        {showQR && (
+                          <div className="p-3.5 rounded-2xl bg-white text-slate-950 text-center max-w-[235px] mx-auto shadow-xl">
+                            {qrImgSrc && !qrImgFailed ? (
+                              <img
+                                src={qrImgSrc}
+                                alt="PayZapp UPI QR Code for railwayprep@pz"
+                                onError={() => setQrImgFailed(true)}
+                                className="w-44 h-44 mx-auto object-contain rounded-lg"
+                              />
+                            ) : (
+                              <canvas
+                                ref={fallbackCanvasRef}
+                                width={176}
+                                height={176}
+                                className="w-44 h-44 mx-auto"
+                              />
+                            )}
+                            <div className="text-xs font-black mt-1.5 text-slate-900">
+                              Scan &amp; Pay ₹{payments.passProPrice} • MD
+                            </div>
+                            <div className="text-[10px] font-mono text-slate-600">{payments.upiId}</div>
+                            {qrImgSrc && (
+                              <a
+                                href={qrImgSrc}
+                                download="RailwayPrep-PayZapp-QR.jpg"
+                                className="mt-2 inline-flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold hover:bg-slate-800"
+                              >
+                                Save QR (Gallery Scan)
+                              </a>
+                            )}
+                          </div>
+                        )}
 
                         <div className="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
                           <div>
-                            <div className="text-[10px] text-slate-400">Merchant UPI ID:</div>
-                            <div className="font-mono text-amber-300 font-bold">{payments.upiId}</div>
+                            <div className="text-[10px] text-slate-400">Official UPI ID (PayZapp / GPay / PhonePe):</div>
+                            <div className="font-mono text-amber-300 font-bold text-sm">{payments.upiId}</div>
                           </div>
                           <button
                             type="button"
                             onClick={handleCopyUPI}
-                            className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center gap-1 cursor-pointer"
                           >
                             {copiedUPI ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                            <span>{copiedUPI ? 'Copied!' : 'Copy'}</span>
+                            <span>{copiedUPI ? 'Copied!' : 'Copy UPI'}</span>
                           </button>
                         </div>
 
-                        {showQR && (
-                          <div className="p-4 rounded-2xl bg-white text-slate-950 text-center max-w-xs mx-auto shadow-xl">
-                            <img
-                              src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiIntentUrl)}`}
-                              alt="UPI QR Code"
-                              className="w-44 h-44 mx-auto"
-                            />
-                            <div className="text-xs font-black mt-2">Scan &amp; Pay ₹{payments.passProPrice}</div>
-                          </div>
-                        )}
-
-                        <form onSubmit={handleVerifyUTR} className="pt-2 border-t border-slate-800 flex gap-2">
-                          <input
-                            type="text"
-                            value={utrInput}
-                            onChange={(e) => setUtrInput(e.target.value)}
-                            placeholder="Enter 12-digit UPI UTR / Ref No."
-                            required
-                            minLength={10}
-                            className="flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
-                          />
-                          <button
-                            type="submit"
-                            disabled={submitting}
-                            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer disabled:opacity-60"
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <a
+                            href={upiIntentUrl}
+                            onClick={() => trackEvent('upi_intent_click', { upi_id: payments.upiId, amount: payments.passProPrice })}
+                            className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer"
                           >
-                            {submitting ? 'Sending...' : 'Submit UTR'}
+                            <Smartphone className="w-4 h-4" />
+                            <span>⚡ Pay ₹{payments.passProPrice} via UPI App</span>
+                          </a>
+
+                          <button
+                            type="button"
+                            onClick={() => setShowQR(!showQR)}
+                            className="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-800 cursor-pointer"
+                          >
+                            <QrCode className="w-4 h-4" />
+                            <span>{showQR ? 'Hide QR Code' : 'Show PayZapp QR'}</span>
                           </button>
+                        </div>
+
+                        <p className="text-[10px] text-slate-400 leading-relaxed">
+                          Tip: Agar mobile par button direct na khule, to upar <b className="text-amber-300">{payments.upiId}</b> copy karein ya QR Save karke PhonePe / GPay / PayZapp → Scan from Gallery se ₹{payments.passProPrice} pay karein.
+                        </p>
+
+                        <form
+                          onSubmit={handleVerifyUTR}
+                          aria-label="Submit UPI Transaction Reference Number"
+                          className="pt-3 border-t border-slate-800 space-y-2"
+                        >
+                          <label
+                            htmlFor="passpro-utr-input"
+                            className="block text-[11px] font-black text-white"
+                          >
+                            Step 2: 12-Digit UPI UTR / Ref No. daalein <span aria-hidden="true" className="text-amber-400">*</span>
+                          </label>
+                          <div className="flex flex-col sm:flex-row gap-2">
+                            <input
+                              ref={utrInputRef}
+                              id="passpro-utr-input"
+                              name="utr"
+                              type="text"
+                              inputMode="numeric"
+                              autoCorrect="off"
+                              autoCapitalize="none"
+                              spellCheck={false}
+                              enterKeyHint="done"
+                              value={utrInput}
+                              onChange={(e) => {
+                                setUtrInput(e.target.value);
+                                if (errorMsg) setErrorMsg('');
+                              }}
+                              placeholder="e.g. 432918274612"
+                              required
+                              minLength={10}
+                              maxLength={24}
+                              aria-invalid={Boolean(errorMsg)}
+                              aria-describedby="passpro-utr-help"
+                              className="flex-1 px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                            />
+                            <button
+                              type="submit"
+                              disabled={submitting}
+                              className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer disabled:opacity-60"
+                            >
+                              {submitting ? 'Verifying...' : 'Submit UTR ✓'}
+                            </button>
+                          </div>
+                          <p id="passpro-utr-help" className="text-[10px] text-slate-400">
+                            Payment receipt mein likha 12-digit UTR / UPI Reference ID daalte hi 5–15 min mein VIP Pass activate ho jayega.
+                          </p>
                         </form>
-                      </>
+                      </div>
                     )}
 
                     {!hasRazorpayKey && !hasRealUpi && (

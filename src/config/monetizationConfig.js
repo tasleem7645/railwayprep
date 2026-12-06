@@ -56,9 +56,10 @@ export const MONETIZATION_CONFIG = {
 
   // 1. PAYMENTS & PASS PRO SUBSCRIPTION (INR)
   payments: {
-    upiId: '', // Optional: Set your verified Merchant UPI ID only when live
+    upiId: 'railwayprep@pz', // Verified PayZapp UPI ID
     payeeName: 'RailwayPrep PRO',
-    enableManualUpiFallback: false, // Keep false so unconfigured QR/UPI IDs never display
+    upiQrImage: '/upi-payzapp-qr.jpg', // Static PayZapp QR asset in public/
+    enableManualUpiFallback: true, // Enable Direct UPI App + QR + 12-digit UTR checkout
     passProPrice: 49, // In INR (₹49 for 1 Year Pass Pro — all mock tests, NCERT Pro labs & solved PDFs)
     passProRegularPrice: 499, // Strikethrough comparison price in INR
     passProValidityDays: 365,
