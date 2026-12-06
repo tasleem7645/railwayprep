@@ -1,14 +1,16 @@
-name: Deploy Supabase Edge Proxy (Mumbai)
+name: Deploy Supabase Edge Functions (Mumbai & Sync)
 
 on:
   push:
     branches: [main]
     paths:
       - 'supabase/functions/rrb-proxy/**'
+      - 'supabase/functions/sheets-sync/**'
+      - 'supabase/functions/telegram-notify/**'
   workflow_dispatch:
 
 jobs:
-  deploy-rrb-proxy:
+  deploy-edge-functions:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,12 +32,14 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Deploy rrb-proxy Edge Function (--no-verify-jwt)
+      - name: Deploy Edge Functions (--no-verify-jwt)
         if: steps.check_token.outputs.ready == 'true'
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: |
           npx -y supabase functions deploy rrb-proxy --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy sheets-sync --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy telegram-notify --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
 
       - name: Verify Mumbai (ap-south-1) Edge Proxy Health
         if: steps.check_token.outputs.ready == 'true'

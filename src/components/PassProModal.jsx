@@ -248,7 +248,10 @@ export default function PassProModal({
               })
               .select()
               .single();
-            if (insRow) setPendingPayment(insRow);
+            if (insRow) {
+              setPendingPayment(insRow);
+              supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: insRow.id } }).catch(() => {});
+            }
             if (onUnlockSuccess) onUnlockSuccess();
           }
         },
@@ -305,6 +308,9 @@ export default function PassProModal({
       }
 
       trackEvent('upi_utr_submitted', { amount: payments.passProPrice, upi_id: payments.upiId });
+      if (data?.id) {
+        supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: data.id } }).catch(() => {});
+      }
       setPendingPayment(data);
       setUtrInput('');
     } catch (err) {

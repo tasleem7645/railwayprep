@@ -448,6 +448,13 @@ export default function App() {
         setProfile(profileData);
         const notExpired = !profileData.pass_pro_expires_at || new Date(profileData.pass_pro_expires_at) > new Date();
         setHasPassPro(Boolean(profileData.is_pass_pro && notExpired));
+        try {
+          const syncMarkerKey = `railwayprep_gsheet_prof_${userId}`;
+          if (!sessionStorage.getItem(syncMarkerKey)) {
+            sessionStorage.setItem(syncMarkerKey, '1');
+            supabase.functions.invoke('sheets-sync', { body: { mode: 'profile', user_id: userId } }).catch(() => {});
+          }
+        } catch {}
       }
       // Also restore cloud saved incomplete test session if none locally
       const { data: cloudSess } = await supabase

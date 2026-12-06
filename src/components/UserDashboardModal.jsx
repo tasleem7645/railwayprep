@@ -12,6 +12,12 @@ import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { pushStudyStateToCloud, getLocalCloudPayload } from '../utils/cloudStudySync';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
+import {
+  exportIncomeProofCsv,
+  exportUsersCrmCsv,
+  printIncomeProofStatementPdf,
+  formatIstDateTime,
+} from '../utils/incomeLedgerExport';
 
 const OFFICIAL_TEST_IDS = new Set(RAILWAY_TESTS.map((t) => t.id));
 
@@ -67,9 +73,11 @@ export default function UserDashboardModal({
   const [myLatestPayment, setMyLatestPayment] = useState(null);
 
   // Admin state
-  const [adminSubTab, setAdminSubTab] = useState('payments'); // 'payments' | 'reports'
+  const [adminSubTab, setAdminSubTab] = useState('payments'); // 'payments' | 'users' | 'reports'
   const [payments, setPayments] = useState([]);
+  const [allProfiles, setAllProfiles] = useState([]);
   const [loadingPayments, setLoadingPayments] = useState(false);
+  const [syncingSheets, setSyncingSheets] = useState(false);
   const [questionReports, setQuestionReports] = useState([]);
   const [loadingReports, setLoadingReports] = useState(false);
   const [reportFilter, setReportFilter] = useState('open'); // 'open' | 'all'
@@ -157,18 +165,40 @@ export default function UserDashboardModal({
   const fetchAdminPayments = async () => {
     setLoadingPayments(true);
     try {
-      const { data, error } = await supabase
-        .from('pass_pro_payments')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(50);
-      if (!error && data) {
-        setPayments(data);
-      }
+      const [{ data: payData, error: payErr }, { data: profData, error: profErr }] = await Promise.all([
+        supabase.from('pass_pro_payments').select('*').order('created_at', { ascending: false }).limit(500),
+        supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(500),
+      ]);
+      if (!payErr && payData) setPayments(payData);
+      if (!profErr && profData) setAllProfiles(profData);
     } catch (e) {
       console.warn('Error fetching admin payments:', e);
     } finally {
       setLoadingPayments(false);
+    }
+  };
+
+  const handleSyncToGoogleSheets = async () => {
+    if (syncingSheets) return;
+    setSyncingSheets(true);
+    setAdminMsg('');
+    try {
+      const { data, error } = await supabase.functions.invoke('sheets-sync', {
+        body: { mode: 'full_sync' },
+      });
+      if (error) throw error;
+      if (data?.configured === false) {
+        setAdminMsg('ℹ️ Supabase me GSHEETS_WEBHOOK_URL secret abhi set nahi hai. Tab tak niche Export CSV / ITR Statement PDF 1-click me download karein!');
+      } else if (data?.ok) {
+        const sr = data.sheet_response || {};
+        setAdminMsg(`✅ Google Sheet synced! (${sr.payments_synced ?? payments.length} payments + ${sr.users_synced ?? allProfiles.length} users updated)`);
+      } else {
+        setAdminMsg(`⚠️ Google Sheet sync error: ${data?.error || 'Check GSHEETS_WEBHOOK_URL secret'}`);
+      }
+    } catch (err) {
+      setAdminMsg(`⚠️ Google Sheet sync unavailable (${err.message}). Aap Export CSV / ITR PDF se turant backup le sakte hain.`);
+    } finally {
+      setSyncingSheets(false);
     }
   };
 
@@ -182,6 +212,8 @@ export default function UserDashboardModal({
       });
       if (error) throw error;
       setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 1 Year!' : '❌ Payment Marked Rejected.');
+      // Non-blocking sync of approved/rejected row to Google Sheets Ledger
+      supabase.functions.invoke('sheets-sync', { body: { mode: 'payment', payment_id: paymentId } }).catch(() => {});
       await fetchAdminPayments();
       if (onRefreshProfile) onRefreshProfile();
     } catch (err) {
@@ -928,9 +960,9 @@ export default function UserDashboardModal({
           {/* ADMIN TAB */}
           {activeTab === 'admin' && isAdmin && (
             <div className="space-y-4">
-              {/* Admin Sub-Tabs: Payment Approvals vs Question Error Queue */}
+              {/* Admin Sub-Tabs: Payment Approvals vs Users CRM vs Question Error Queue */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setAdminSubTab('payments')}
@@ -941,6 +973,18 @@ export default function UserDashboardModal({
                     }`}
                   >
                     UPI Approvals ({payments.filter((p) => p.status === 'pending').length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAdminSubTab('users')}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      adminSubTab === 'users'
+                        ? 'bg-teal-500 text-slate-950'
+                        : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    <Users className="w-3.5 h-3.5" />
+                    <span>Users CRM ({allProfiles.length})</span>
                   </button>
                   <button
                     type="button"
@@ -959,16 +1003,16 @@ export default function UserDashboardModal({
                 </div>
                 <button
                   type="button"
-                  onClick={() => (adminSubTab === 'payments' ? fetchAdminPayments() : fetchAdminReports())}
+                  onClick={() => (adminSubTab === 'reports' ? fetchAdminReports() : fetchAdminPayments())}
                   className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white cursor-pointer"
                 >
                   <RefreshCw
                     className={`w-4 h-4 ${
-                      adminSubTab === 'payments'
-                        ? loadingPayments
+                      adminSubTab === 'reports'
+                        ? loadingReports
                           ? 'animate-spin'
                           : ''
-                        : loadingReports
+                        : loadingPayments
                         ? 'animate-spin'
                         : ''
                     }`}
@@ -976,13 +1020,119 @@ export default function UserDashboardModal({
                 </button>
               </div>
 
+              {/* Income Proof Ledger & Google Sheets Sync Controls */}
+              {(adminSubTab === 'payments' || adminSubTab === 'users') && (
+                <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-emerald-500/30 space-y-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                    <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                      <div className="text-[10px] text-slate-400">Settled Income</div>
+                      <div className="font-black text-emerald-400 text-sm">
+                        ₹{payments.filter((p) => p.status === 'approved').reduce((s, p) => s + Number(p.amount || 0), 0)}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                      <div className="text-[10px] text-slate-400">Approved Txns</div>
+                      <div className="font-black text-white text-sm">
+                        {payments.filter((p) => p.status === 'approved').length}
+                      </div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                      <div className="text-[10px] text-slate-400">Registered Users</div>
+                      <div className="font-black text-teal-300 text-sm">{allProfiles.length}</div>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+                      <div className="text-[10px] text-slate-400">VIP Paid Users</div>
+                      <div className="font-black text-amber-300 text-sm">
+                        {allProfiles.filter((u) => u.pass_pro_plan === 'paid').length}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <button
+                      type="button"
+                      disabled={syncingSheets}
+                      onClick={handleSyncToGoogleSheets}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    >
+                      <RefreshCw className={`w-3.5 h-3.5 ${syncingSheets ? 'animate-spin' : ''}`} />
+                      <span>{syncingSheets ? 'Syncing Sheet...' : 'Sync to Google Sheet'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => exportIncomeProofCsv(payments, allProfiles)}
+                      className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Income Proof CSV</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => exportUsersCrmCsv(allProfiles)}
+                      className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-teal-500/40 text-teal-300 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Users CRM CSV</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => printIncomeProofStatementPdf({ payments, profiles: allProfiles })}
+                      className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Printer className="w-3.5 h-3.5" />
+                      <span>ITR / Bank Proof PDF</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {adminMsg && (
                 <div className="p-3 rounded-xl bg-teal-950/60 border border-teal-500/40 text-teal-300 text-xs font-bold">
                   {adminMsg}
                 </div>
               )}
 
-              {adminSubTab === 'payments' ? (
+              {adminSubTab === 'users' ? (
+                <div className="space-y-2.5">
+                  <div>
+                    <h3 className="text-sm font-bold text-white">Registered Aspirants CRM ({allProfiles.length})</h3>
+                    <p className="text-[11px] text-slate-400">
+                      Sabhi registered students ki email, exam target, plan tier aur referral summary yahan dekhein ya Google Sheet mein sync karein.
+                    </p>
+                  </div>
+                  {loadingPayments ? (
+                    <div className="py-10 text-center text-xs text-slate-400">Loading users CRM...</div>
+                  ) : allProfiles.length === 0 ? (
+                    <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
+                      Abhi koi user record nahi mila.
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {allProfiles.map((u) => (
+                        <div key={u.id} className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                          <div className="space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-white">{u.full_name || 'Aspirant'}</span>
+                              <span className="text-slate-400 font-mono text-[11px]">{u.email}</span>
+                              <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
+                                u.pass_pro_plan === 'paid'
+                                  ? 'bg-emerald-500/20 text-emerald-300'
+                                  : u.is_pass_pro
+                                  ? 'bg-teal-500/20 text-teal-300'
+                                  : 'bg-slate-800 text-slate-400'
+                              }`}>
+                                {u.pass_pro_plan || 'free'}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-400">
+                              Exam: {u.target_exam || 'RRB ALP'} • Ref: <b className="font-mono text-teal-300">{u.referral_code || '-'}</b> ({u.referral_count || 0} invites) • Joined: {formatIstDateTime(u.created_at)}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : adminSubTab === 'payments' ? (
                 <>
                   <div>
                     <h3 className="text-sm font-bold text-white">UPI / Payment Requests</h3>
