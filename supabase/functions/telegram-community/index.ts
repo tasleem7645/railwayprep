@@ -257,7 +257,7 @@ async function handleAiAsk(opts: {
       maxOutputTokens: 600,
     });
 
-    if (!vRes.configured || !vRes.text || !vRes.model) {
+    if (!vRes.configured) {
       await tgApi(opts.botToken, 'sendMessage', {
         chat_id: opts.chatId,
         reply_to_message_id: opts.replyTo,
@@ -265,6 +265,21 @@ async function handleAiAsk(opts: {
         text:
           `ℹ️ Live Image AI abhi setup pending hai — Website par PYQ Smart-Board solution dekhein:\n` +
           `👉 <a href="${SITE_URL}/tools/ai-photo-doubt-solver?utm_source=tg_fallback">RailwayPrep AI Photo Solver</a>`,
+      });
+      return;
+    }
+
+    if (!vRes.text || !vRes.model) {
+      const reason = escHtml((vRes.error || 'Vision API busy').slice(0, 130));
+      await tgApi(opts.botToken, 'sendMessage', {
+        chat_id: opts.chatId,
+        reply_to_message_id: opts.replyTo,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        text:
+          `⚠️ <b>Image AI abhi busy hai</b> (<code>${reason}</code>)\n` +
+          `Kripya clear cropped image 10 sec baad dubara bhejein ya Website Photo Solver try karein:\n` +
+          `👉 <a href="${SITE_URL}/tools/ai-photo-doubt-solver?utm_source=tg_vision_retry">RailwayPrep AI Photo Solver</a>`,
       });
       return;
     }
@@ -339,14 +354,28 @@ async function handleAiAsk(opts: {
     520
   );
 
-  if (!aiRes.configured || !aiRes.text || !aiRes.model || !aiRes.provider) {
+  if (!aiRes.configured) {
     await tgApi(opts.botToken, 'sendMessage', {
       chat_id: opts.chatId,
       reply_to_message_id: opts.replyTo,
       parse_mode: 'HTML',
       text:
-        `ℹ️ AI Engine abhi busy/unconfigured hai. Is topic ke verified PYQs website par dekhein:\n` +
+        `ℹ️ AI Engine setup pending hai. Is topic ke verified PYQs website par dekhein:\n` +
         `👉 <a href="${SITE_URL}/pyq-explorer?utm_source=tg_ai_fb">Search PYQ Smart-Board Solutions</a>`,
+    });
+    return;
+  }
+
+  if (!aiRes.text || !aiRes.model || !aiRes.provider) {
+    const reason = escHtml((aiRes.error || 'Providers busy').slice(0, 110));
+    await tgApi(opts.botToken, 'sendMessage', {
+      chat_id: opts.chatId,
+      reply_to_message_id: opts.replyTo,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+      text:
+        `⏳ AI Engine abhi heavy traffic par hai (${reason}). Thodi der baad dubara <code>/ask</code> bhejein ya verified PYQs dekhein:\n` +
+        `👉 <a href="${SITE_URL}/pyq-explorer?utm_source=tg_ai_retry">Search PYQ Smart-Board Solutions</a>`,
     });
     return;
   }

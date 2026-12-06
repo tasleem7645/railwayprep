@@ -134,35 +134,25 @@ jobs:
                       print('SECRETS_API_WARN:', he.code, he.read().decode('utf-8')[:220])
 
           adm_tok = os.environ.get('TELEGRAM_ADMIN_BOT_TOKEN', '').strip()
-          wh_sec = os.environ.get('TELEGRAM_ADMIN_WEBHOOK_SECRET', '').strip()
-          if adm_tok and wh_sec:
-              for method, body in [
-                  ('setWebhook', {
-                      'url': 'https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-notify',
-                      'secret_token': wh_sec,
-                      'allowed_updates': ['message', 'callback_query'],
-                      'drop_pending_updates': False,
-                  }),
-                  ('setMyCommands', {
-                      'commands': [
-                          {'command': 'pending', 'description': 'Review & approve pending UPI payments'},
-                          {'command': 'stats', 'description': 'Live Users, VIP & Settled Income stats'},
-                          {'command': 'reports', 'description': 'Resolve open question error reports'},
-                          {'command': 'sync', 'description': 'Sync all data to Google Sheet now'},
-                          {'command': 'grant', 'description': 'Grant Pass Pro: /grant email@gmail.com'},
-                          {'command': 'help', 'description': 'Show admin bot commands'},
-                      ],
-                  }),
-              ]:
-                  req = urllib.request.Request(
-                      f'https://api.telegram.org/bot{adm_tok}/{method}',
-                      data=json.dumps(body).encode('utf-8'),
-                      headers={'Content-Type': 'application/json'},
-                      method='POST',
-                  )
-                  with urllib.request.urlopen(req, timeout=20) as resp:
-                      res = json.loads(resp.read().decode('utf-8'))
-                      print(f'TG_{method}_OK:', res.get('ok'), res.get('description', ''))
+          if adm_tok:
+              digest_sec = hashlib.sha256(f'{adm_tok}:railwayprep-digest'.encode('utf-8')).hexdigest()[:48]
+              sync_req = urllib.request.Request(
+                  'https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-notify',
+                  data=json.dumps({'mode': 'sync_admin_webhook'}).encode('utf-8'),
+                  headers={
+                      'Content-Type': 'application/json',
+                      'apikey': 'sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU',
+                      'x-admin-digest-secret': digest_sec,
+                  },
+                  method='POST',
+              )
+              with urllib.request.urlopen(sync_req, timeout=25) as resp:
+                  res = json.loads(resp.read().decode('utf-8'))
+                  print('TG_ADMIN_SYNC_OK:', res.get('ok'), res.get('bot_username'), res.get('commands_ok'))
+              info_req = urllib.request.Request(f'https://api.telegram.org/bot{adm_tok}/getWebhookInfo', method='GET')
+              with urllib.request.urlopen(info_req, timeout=15) as iresp:
+                  ires = json.loads(iresp.read().decode('utf-8')).get('result', {})
+                  print('TG_ADMIN_WEBHOOK_INFO:', ires.get('url'), 'pending:', ires.get('pending_update_count'), 'last_err:', ires.get('last_error_message', ''))
 
           pub_tok = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
           if pub_tok:

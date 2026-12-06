@@ -32,6 +32,44 @@ function jsonRes(body: unknown, status = 200) {
   });
 }
 
+async function registerAdminTelegramWebhook(
+  adminBotToken: string,
+  supabaseUrl: string,
+  serviceRoleKey: string,
+  explicitSecret: string
+) {
+  const webhookUrl = `${supabaseUrl.replace(/\/$/, '')}/functions/v1/telegram-notify`;
+  const secretToken = await computeWebhookSecret(adminBotToken, serviceRoleKey, explicitSecret);
+
+  const [meRes, whRes, cmdRes] = await Promise.all([
+    tgCall(adminBotToken, 'getMe', {}),
+    tgCall(adminBotToken, 'setWebhook', {
+      url: webhookUrl,
+      secret_token: secretToken,
+      allowed_updates: ['message', 'callback_query'],
+      drop_pending_updates: false,
+    }),
+    tgCall(adminBotToken, 'setMyCommands', {
+      commands: [
+        { command: 'pending', description: 'Review & approve pending UPI payments' },
+        { command: 'stats', description: 'Live Users, VIP & Settled Income stats' },
+        { command: 'reports', description: 'Resolve open question error reports' },
+        { command: 'sync', description: 'Sync all data to Google Sheet now' },
+        { command: 'grant', description: 'Grant Pass Pro: /grant email@gmail.com' },
+        { command: 'help', description: 'Show admin bot commands' },
+      ],
+    }),
+  ]);
+
+  return {
+    ok: Boolean(whRes?.ok),
+    bot_username: meRes?.result?.username || '',
+    webhook_url: webhookUrl,
+    telegram_response: whRes,
+    commands_ok: Boolean(cmdRes?.ok),
+  };
+}
+
 function escHtml(val: unknown): string {
   return String(val ?? '')
     .replace(/&/g, '&amp;')
@@ -757,6 +795,30 @@ Deno.serve(async (req) => {
       return jsonRes({ ok: Boolean(tgRes?.ok), mode: 'send_digest', telegram_response: tgRes });
     }
 
+    // 1C. Sync Admin Bot Webhook using Supabase's own runtime secrets (prevents CI/GitHub secret mismatch)
+    if (mode === 'sync_admin_webhook') {
+      const expectedWh = await computeWebhookSecret(ADMIN_BOT_TOKEN || BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY, EXPLICIT_WH_SECRET);
+      const expectedDigest = await computeDigestSecret(ADMIN_BOT_TOKEN || BOT_TOKEN);
+      const recvWh = (req.headers.get('x-telegram-bot-api-secret-token') || '').trim();
+      const recvDigest = (req.headers.get('x-admin-digest-secret') || '').trim();
+      const authorized =
+        Boolean(expectedWh && recvWh === expectedWh) ||
+        Boolean(expectedDigest && recvDigest === expectedDigest);
+      if (!authorized) {
+        return jsonRes({ ok: false, error: 'Unauthorized webhook sync trigger' }, 403);
+      }
+      if (!ADMIN_BOT_TOKEN) {
+        return jsonRes({ ok: false, error: 'TELEGRAM_ADMIN_BOT_TOKEN missing in Supabase Secrets' }, 400);
+      }
+      const syncOut = await registerAdminTelegramWebhook(
+        ADMIN_BOT_TOKEN,
+        SUPABASE_URL,
+        SUPABASE_SERVICE_ROLE_KEY,
+        EXPLICIT_WH_SECRET
+      );
+      return jsonRes(syncOut);
+    }
+
     // 2. Auto-UTR Verifier from Gmail + Apps Script Trigger (strictly requires GSHEETS_WEBHOOK_SECRET)
     if (mode === 'auto_verify_utr') {
       const providedSecret = String(req.headers.get('x-sheets-secret') || payload.secret || '').trim();
@@ -832,36 +894,14 @@ Deno.serve(async (req) => {
         });
       }
 
-      const webhookUrl = `${SUPABASE_URL.replace(/\/$/, '')}/functions/v1/telegram-notify`;
-      const secretToken = await computeWebhookSecret(ADMIN_BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY, EXPLICIT_WH_SECRET);
+      const syncOut = await registerAdminTelegramWebhook(
+        ADMIN_BOT_TOKEN,
+        SUPABASE_URL,
+        SUPABASE_SERVICE_ROLE_KEY,
+        EXPLICIT_WH_SECRET
+      );
 
-      const [meRes, whRes, cmdRes] = await Promise.all([
-        tgCall(ADMIN_BOT_TOKEN, 'getMe', {}),
-        tgCall(ADMIN_BOT_TOKEN, 'setWebhook', {
-          url: webhookUrl,
-          secret_token: secretToken,
-          allowed_updates: ['message', 'callback_query'],
-          drop_pending_updates: false,
-        }),
-        tgCall(ADMIN_BOT_TOKEN, 'setMyCommands', {
-          commands: [
-            { command: 'pending', description: 'Review & approve pending UPI payments' },
-            { command: 'stats', description: 'Live Users, VIP & Settled Income stats' },
-            { command: 'reports', description: 'Resolve open question error reports' },
-            { command: 'sync', description: 'Sync all data to Google Sheet now' },
-            { command: 'grant', description: 'Grant Pass Pro: /grant email@gmail.com' },
-            { command: 'help', description: 'Show admin bot commands' },
-          ],
-        }),
-      ]);
-
-      return jsonRes({
-        ok: Boolean(whRes?.ok),
-        bot_username: meRes?.result?.username || '',
-        webhook_url: webhookUrl,
-        telegram_response: whRes,
-        commands_ok: Boolean(cmdRes?.ok),
-      });
+      return jsonRes(syncOut);
     }
 
     // 4. Real-Time Payment Alert (from PassProModal or Supabase DB Webhook)

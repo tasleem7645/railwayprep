@@ -64,12 +64,26 @@ export async function invokeAiMentor(bodyPayload) {
     let msg = error.message || 'AI Mentor service unavailable';
     let limitReached = false;
     try {
-      if (error.context && typeof error.context.json === 'function') {
+      if (error.context && typeof error.context.text === 'function') {
+        const raw = await error.context.text();
+        try {
+          const j = JSON.parse(raw);
+          if (j?.limit_reached) limitReached = true;
+          if (j?.error) msg = j.error;
+        } catch {
+          if (raw && raw.trim().length > 0 && raw.length < 300) {
+            msg = raw.trim();
+          }
+        }
+      } else if (error.context && typeof error.context.json === 'function') {
         const j = await error.context.json();
         if (j?.limit_reached) limitReached = true;
         if (j?.error) msg = j.error;
       }
     } catch {}
+    if (/Failed to send a request to the Edge Function/i.test(msg)) {
+      msg = 'AI Server network timeout ya connection drop — kripya 5 sec baad dubara Send dabaye!';
+    }
     const err = new Error(msg);
     err.limitReached = limitReached;
     throw err;
