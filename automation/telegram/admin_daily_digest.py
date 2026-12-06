@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import datetime, timedelta, timezone
+import hashlib
 import os
 import sys
 from pathlib import Path
@@ -39,14 +40,21 @@ def send_admin_digest(dry_run: bool = False):
     admin_token = os.getenv('TELEGRAM_ADMIN_BOT_TOKEN', '').strip() or BOT_TOKEN
 
     if not (sb_url and sb_key):
-        if wh_secret and not dry_run:
+        if (wh_secret or admin_token) and not dry_run:
             edge_base = (sb_url or 'https://xzzupkexiztaustarwff.supabase.co').rstrip('/')
+            digest_sig = (
+                hashlib.sha256(f'{admin_token}:railwayprep-digest'.encode('utf-8')).hexdigest()[:48]
+                if admin_token
+                else ''
+            )
+            hdrs = {'Content-Type': 'application/json'}
+            if wh_secret:
+                hdrs['x-telegram-bot-api-secret-token'] = wh_secret
+            if digest_sig:
+                hdrs['x-admin-digest-secret'] = digest_sig
             r = requests.post(
                 f'{edge_base}/functions/v1/telegram-notify',
-                headers={
-                    'Content-Type': 'application/json',
-                    'x-telegram-bot-api-secret-token': wh_secret,
-                },
+                headers=hdrs,
                 json={'mode': 'send_digest'},
                 timeout=20,
             )

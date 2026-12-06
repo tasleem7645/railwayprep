@@ -108,8 +108,11 @@ jobs:
                       },
                       method='POST',
                   )
-                  with urllib.request.urlopen(sreq, timeout=20) as sresp:
-                      print('SECRETS_API_STATUS:', sresp.status)
+                  try:
+                      with urllib.request.urlopen(sreq, timeout=20) as sresp:
+                          print('SECRETS_API_STATUS:', sresp.status)
+                  except urllib.error.HTTPError as he:
+                      print('SECRETS_API_WARN:', he.code, he.read().decode('utf-8')[:220])
 
           adm_tok = os.environ.get('TELEGRAM_ADMIN_BOT_TOKEN', '').strip()
           wh_sec = os.environ.get('TELEGRAM_ADMIN_WEBHOOK_SECRET', '').strip()

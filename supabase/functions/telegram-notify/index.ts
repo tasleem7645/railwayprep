@@ -21,7 +21,7 @@ import {
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type, x-sheets-secret, x-telegram-bot-api-secret-token',
+    'authorization, x-client-info, apikey, content-type, x-sheets-secret, x-telegram-bot-api-secret-token, x-admin-digest-secret',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
 };
 
@@ -37,6 +37,16 @@ function escHtml(val: unknown): string {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+async function computeDigestSecret(botToken: string): Promise<string> {
+  if (!botToken) return '';
+  const data = new TextEncoder().encode(`${botToken}:railwayprep-digest`);
+  const hashBuf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuf))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 48);
 }
 
 async function computeWebhookSecret(botToken: string, serviceKey: string, explicitSecret: string): Promise<string> {
@@ -638,11 +648,16 @@ Deno.serve(async (req) => {
 
     const mode = String(payload.mode || '');
 
-    // 1B. Nightly Business Digest Push (verified via TELEGRAM_ADMIN_WEBHOOK_SECRET)
+    // 1B. Nightly Business Digest Push (verified via TELEGRAM_ADMIN_WEBHOOK_SECRET or BOT_TOKEN SHA256 digest)
     if (mode === 'send_digest') {
-      const expectedSecret = await computeWebhookSecret(ADMIN_BOT_TOKEN || BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY, EXPLICIT_WH_SECRET);
-      const recvSecret = (req.headers.get('x-telegram-bot-api-secret-token') || '').trim();
-      if (!expectedSecret || recvSecret !== expectedSecret) {
+      const expectedWh = await computeWebhookSecret(ADMIN_BOT_TOKEN || BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY, EXPLICIT_WH_SECRET);
+      const expectedDigest = await computeDigestSecret(ADMIN_BOT_TOKEN || BOT_TOKEN);
+      const recvWh = (req.headers.get('x-telegram-bot-api-secret-token') || '').trim();
+      const recvDigest = (req.headers.get('x-admin-digest-secret') || '').trim();
+      const authorized =
+        Boolean(expectedWh && recvWh === expectedWh) ||
+        Boolean(expectedDigest && recvDigest === expectedDigest);
+      if (!authorized) {
         return jsonRes({ ok: false, error: 'Unauthorized digest trigger' }, 403);
       }
       const statsText = await buildStatsMessage(adminClient);
