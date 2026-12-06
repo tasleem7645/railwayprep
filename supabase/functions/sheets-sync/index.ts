@@ -65,16 +65,16 @@ Deno.serve(async (req) => {
 
   try {
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
-    const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') || '';
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
     const GSHEETS_WEBHOOK_URL = (Deno.env.get('GSHEETS_WEBHOOK_URL') || '').trim();
     const GSHEETS_WEBHOOK_SECRET = (Deno.env.get('GSHEETS_WEBHOOK_SECRET') || '').trim();
     const ADMIN_EMAIL = (Deno.env.get('ADMIN_EMAIL') || 'mdtasleem7645@gmail.com').toLowerCase();
 
     if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
-      return jsonRes({ ok: false, error: 'Missing Supabase server credentials' }, 500);
+      return jsonRes({ ok: false, stage: 'env', error: 'Missing Supabase server credentials' }, 500);
     }
 
+    const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const body = await req.json().catch(() => ({}));
     const headerSecret = (req.headers.get('x-sheets-secret') || '').trim();
     const hasSecretBypass = Boolean(GSHEETS_WEBHOOK_SECRET && headerSecret === GSHEETS_WEBHOOK_SECRET);
@@ -82,22 +82,45 @@ Deno.serve(async (req) => {
     let callerEmail = '';
     let callerId = '';
     if (!hasSecretBypass) {
-      const authHeader = req.headers.get('Authorization') || '';
-      if (!authHeader || !SUPABASE_ANON_KEY) {
-        return jsonRes({ ok: false, error: 'Missing Authorization' }, 401);
+      const authHeader = req.headers.get('Authorization') || req.headers.get('authorization') || '';
+      const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+      if (!token) {
+        return jsonRes({ ok: false, stage: 'auth', error: 'Missing Authorization Bearer token' }, 401);
       }
-      const userClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        global: { headers: { Authorization: authHeader } },
-      });
-      const { data: authData, error: authErr } = await userClient.auth.getUser();
+      const { data: authData, error: authErr } = await adminClient.auth.getUser(token);
       if (authErr || !authData?.user) {
-        return jsonRes({ ok: false, error: 'Invalid session' }, 401);
+        return jsonRes(
+          { ok: false, stage: 'auth', error: `Session verify failed: ${authErr?.message || 'Invalid session'}` },
+          401
+        );
       }
       callerId = authData.user.id;
       callerEmail = String(authData.user.email || '').toLowerCase();
     }
 
     const isAdminCaller = hasSecretBypass || callerEmail === ADMIN_EMAIL;
+    const mode = String(
+      body.mode ||
+        (body.table === 'pass_pro_payments'
+          ? 'webhook_payment'
+          : body.table === 'profiles'
+          ? 'webhook_profile'
+          : '')
+    );
+
+    // Admin snapshot allows Dashboard Admin tab to reliably hydrate Users CRM & Payments even if client RLS blocks profiles
+    if (mode === 'admin_snapshot') {
+      if (!isAdminCaller) {
+        return jsonRes({ ok: false, stage: 'authz', error: 'Admin permission required' }, 403);
+      }
+      const [{ data: allProfiles, error: profErr }, { data: allPayments, error: payErr }] = await Promise.all([
+        adminClient.from('profiles').select('*').order('created_at', { ascending: false }).limit(500),
+        adminClient.from('pass_pro_payments').select('*').order('created_at', { ascending: false }).limit(500),
+      ]);
+      if (profErr) return jsonRes({ ok: false, stage: 'db_profiles', error: profErr.message }, 500);
+      if (payErr) return jsonRes({ ok: false, stage: 'db_payments', error: payErr.message }, 500);
+      return jsonRes({ ok: true, profiles: allProfiles || [], payments: allPayments || [] });
+    }
 
     if (!GSHEETS_WEBHOOK_URL) {
       return jsonRes({
@@ -108,21 +131,18 @@ Deno.serve(async (req) => {
       });
     }
 
-    const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const mode = String(body.mode || (body.table === 'pass_pro_payments' ? 'webhook_payment' : body.table === 'profiles' ? 'webhook_profile' : ''));
-
     let outboundPayload: Record<string, unknown> | null = null;
 
     if (mode === 'full_sync') {
       if (!isAdminCaller) {
-        return jsonRes({ ok: false, error: 'Admin permission required for full_sync' }, 403);
+        return jsonRes({ ok: false, stage: 'authz', error: 'Admin permission required for full_sync' }, 403);
       }
       const [{ data: allProfiles, error: profErr }, { data: allPayments, error: payErr }] = await Promise.all([
         adminClient.from('profiles').select('*').order('created_at', { ascending: false }).limit(5000),
         adminClient.from('pass_pro_payments').select('*').order('created_at', { ascending: false }).limit(5000),
       ]);
-      if (profErr) throw profErr;
-      if (payErr) throw payErr;
+      if (profErr) return jsonRes({ ok: false, stage: 'db_profiles', error: profErr.message }, 500);
+      if (payErr) return jsonRes({ ok: false, stage: 'db_payments', error: payErr.message }, 500);
 
       const nameMap = new Map<string, string>();
       for (const u of allProfiles || []) {
@@ -137,16 +157,16 @@ Deno.serve(async (req) => {
       };
     } else if (mode === 'payment' || mode === 'webhook_payment') {
       const paymentId = String(body.payment_id || body.record?.id || '').trim();
-      if (!paymentId) return jsonRes({ ok: false, error: 'Missing payment_id' }, 400);
+      if (!paymentId) return jsonRes({ ok: false, stage: 'input', error: 'Missing payment_id' }, 400);
 
       const { data: pRow, error: pErr } = await adminClient
         .from('pass_pro_payments')
         .select('*')
         .eq('id', paymentId)
         .single();
-      if (pErr || !pRow) return jsonRes({ ok: false, error: 'Payment not found' }, 404);
+      if (pErr || !pRow) return jsonRes({ ok: false, stage: 'db_payment', error: 'Payment not found' }, 404);
       if (!isAdminCaller && String(pRow.user_id) !== callerId) {
-        return jsonRes({ ok: false, error: 'Forbidden' }, 403);
+        return jsonRes({ ok: false, stage: 'authz', error: 'Forbidden' }, 403);
       }
 
       const { data: uRow } = await adminClient.from('profiles').select('*').eq('id', pRow.user_id).single();
@@ -158,9 +178,9 @@ Deno.serve(async (req) => {
       };
     } else if (mode === 'profile' || mode === 'webhook_profile') {
       const targetUserId = String(body.user_id || body.record?.id || callerId || '').trim();
-      if (!targetUserId) return jsonRes({ ok: false, error: 'Missing user_id' }, 400);
+      if (!targetUserId) return jsonRes({ ok: false, stage: 'input', error: 'Missing user_id' }, 400);
       if (!isAdminCaller && targetUserId !== callerId) {
-        return jsonRes({ ok: false, error: 'Forbidden' }, 403);
+        return jsonRes({ ok: false, stage: 'authz', error: 'Forbidden' }, 403);
       }
 
       const { data: uRow, error: uErr } = await adminClient
@@ -168,7 +188,7 @@ Deno.serve(async (req) => {
         .select('*')
         .eq('id', targetUserId)
         .single();
-      if (uErr || !uRow) return jsonRes({ ok: false, error: 'Profile not found' }, 404);
+      if (uErr || !uRow) return jsonRes({ ok: false, stage: 'db_profile', error: 'Profile not found' }, 404);
 
       outboundPayload = {
         secret: GSHEETS_WEBHOOK_SECRET || undefined,
@@ -176,7 +196,7 @@ Deno.serve(async (req) => {
         profile: enrichProfile(uRow),
       };
     } else {
-      return jsonRes({ ok: false, error: `Unsupported mode: ${mode || 'empty'}` }, 400);
+      return jsonRes({ ok: false, stage: 'input', error: `Unsupported mode: ${mode || 'empty'}` }, 400);
     }
 
     const gsRes = await fetch(GSHEETS_WEBHOOK_URL, {
@@ -186,14 +206,31 @@ Deno.serve(async (req) => {
     });
     const gsText = await gsRes.text();
     let gsJson: Record<string, unknown> = {};
+    let parsedJson = false;
     try {
       gsJson = JSON.parse(gsText);
+      parsedJson = true;
     } catch {
-      gsJson = { raw: gsText.slice(0, 240) };
+      gsJson = { raw: gsText.slice(0, 220) };
     }
 
-    return jsonRes({ ok: gsRes.ok && gsJson.ok !== false, configured: true, sheet_response: gsJson });
+    if (!parsedJson && /<html|<!doctype/i.test(gsText)) {
+      const hint = gsText.includes('accounts.google') || gsText.includes('ServiceLogin')
+        ? 'Google Apps Script requires "Who has access = Anyone" (currently redirecting to Google Login).'
+        : gsRes.status === 404
+        ? 'GSHEETS_WEBHOOK_URL returned 404 (check the copied /exec URL in Supabase Secrets).'
+        : `Google Apps Script returned HTML (HTTP ${gsRes.status}). Check Deployment URL & Anyone access.`;
+      return jsonRes({ ok: false, configured: true, stage: 'apps_script', http_status: gsRes.status, error: hint }, 200);
+    }
+
+    return jsonRes({
+      ok: gsRes.ok && gsJson.ok !== false,
+      configured: true,
+      http_status: gsRes.status,
+      error: gsJson.ok === false ? String(gsJson.error || 'Apps Script error') : undefined,
+      sheet_response: gsJson,
+    });
   } catch (err) {
-    return jsonRes({ ok: false, error: String((err as Error)?.message || err) }, 500);
+    return jsonRes({ ok: false, stage: 'runtime', error: String((err as Error)?.message || err) }, 500);
   }
 });

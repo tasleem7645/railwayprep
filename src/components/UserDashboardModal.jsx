@@ -162,6 +162,20 @@ export default function UserDashboardModal({
     }
   };
 
+  const extractFnError = async (err) => {
+    let msg = err?.message || 'Unknown error';
+    try {
+      const ctx = err?.context;
+      if (ctx && typeof ctx.json === 'function') {
+        const body = await ctx.json();
+        if (body?.error) {
+          msg = `${body.stage ? `[${body.stage}] ` : ''}${body.error}`;
+        }
+      }
+    } catch {}
+    return msg;
+  };
+
   const fetchAdminPayments = async () => {
     setLoadingPayments(true);
     try {
@@ -171,6 +185,20 @@ export default function UserDashboardModal({
       ]);
       if (!payErr && payData) setPayments(payData);
       if (!profErr && profData) setAllProfiles(profData);
+
+      // Fallback via sheets-sync admin_snapshot if client RLS blocked profiles/payments
+      if (payErr || profErr || !profData || profData.length === 0) {
+        const { data: snapData, error: snapErr } = await supabase.functions.invoke('sheets-sync', {
+          body: { mode: 'admin_snapshot' },
+        });
+        if (!snapErr && snapData?.ok) {
+          if (Array.isArray(snapData.payments)) setPayments(snapData.payments);
+          if (Array.isArray(snapData.profiles)) setAllProfiles(snapData.profiles);
+        } else if (profErr || payErr) {
+          const detail = snapErr ? await extractFnError(snapErr) : (profErr?.message || payErr?.message);
+          setAdminMsg(`ℹ️ Admin fetch notice: ${detail}`);
+        }
+      }
     } catch (e) {
       console.warn('Error fetching admin payments:', e);
     } finally {
@@ -186,7 +214,10 @@ export default function UserDashboardModal({
       const { data, error } = await supabase.functions.invoke('sheets-sync', {
         body: { mode: 'full_sync' },
       });
-      if (error) throw error;
+      if (error) {
+        const detail = await extractFnError(error);
+        throw new Error(detail);
+      }
       if (data?.configured === false) {
         setAdminMsg('ℹ️ Supabase me GSHEETS_WEBHOOK_URL secret abhi set nahi hai. Tab tak niche Export CSV / ITR Statement PDF 1-click me download karein!');
       } else if (data?.ok) {
@@ -196,7 +227,7 @@ export default function UserDashboardModal({
         setAdminMsg(`⚠️ Google Sheet sync error: ${data?.error || 'Check GSHEETS_WEBHOOK_URL secret'}`);
       }
     } catch (err) {
-      setAdminMsg(`⚠️ Google Sheet sync unavailable (${err.message}). Aap Export CSV / ITR PDF se turant backup le sakte hain.`);
+      setAdminMsg(`⚠️ Google Sheet sync failed (${err.message}).`);
     } finally {
       setSyncingSheets(false);
     }
