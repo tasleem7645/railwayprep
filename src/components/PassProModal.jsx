@@ -2,12 +2,19 @@ import React, { useState, useEffect } from 'react';
 import {
   X, Crown, CheckCircle2, QrCode, Copy, Check, Smartphone,
   ArrowRight, Clock, AlertCircle, ShieldCheck, LogIn, Gift,
-  Share2, Send, Users, Flame, Sparkles, ShieldOff, Lock
+  Share2, Send, Users, Flame, Sparkles, ShieldOff, Lock,
+  Download, Printer, FileText
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { supabase } from '../lib/supabaseClient';
 import { loadRazorpayCheckout } from '../utils/razorpayLoader';
 import { drawQrCodeOnCanvas } from '../utils/qrCanvas';
+import {
+  generateOrderCode,
+  buildUpiPaymentUri,
+  downloadPaymentReceiptPng,
+  printPaymentReceiptPdf,
+} from '../utils/paymentReceiptGenerator';
 import { trackEvent } from '../utils/googleServices';
 
 export default function PassProModal({
@@ -33,6 +40,7 @@ export default function PassProModal({
   const [copiedUPI, setCopiedUPI] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [showQR, setShowQR] = useState(true);
+  const [qrMode, setQrMode] = useState('dynamic'); // 'dynamic' | 'payzapp'
   const [qrImgFailed, setQrImgFailed] = useState(false);
   const [refreshingPayment, setRefreshingPayment] = useState(false);
   const [utrInput, setUtrInput] = useState('');
@@ -42,14 +50,21 @@ export default function PassProModal({
   const [successMsg, setSuccessMsg] = useState('');
   const [pendingPayment, setPendingPayment] = useState(null);
   const utrInputRef = React.useRef(null);
-  const fallbackCanvasRef = React.useRef(null);
+  const dynamicCanvasRef = React.useRef(null);
 
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasRealUpi = Boolean(
     payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId)
   );
+  const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP49');
   const upiIntentUrl = hasRealUpi
-    ? `upi://pay?pa=${payments.upiId}&pn=${encodeURIComponent(payments.payeeName)}&am=${payments.passProPrice}&cu=INR&tn=RailwayPrepVIP`
+    ? buildUpiPaymentUri({
+        upiId: payments.upiId,
+        payeeName: payments.payeeName,
+        amount: payments.passProPrice,
+        orderNote: orderCode,
+        appScheme: 'upi',
+      })
     : '';
   const qrImgSrc = payments.upiQrImage || '';
 
@@ -68,12 +83,42 @@ export default function PassProModal({
   }, [onClose]);
 
   useEffect(() => {
-    if (!qrImgFailed || !showQR || !upiIntentUrl || !fallbackCanvasRef.current) return;
+    if (!showQR || !upiIntentUrl || activeTab !== 'paid') return;
+    if (qrMode !== 'dynamic' && !qrImgFailed) return;
+    const canvas = dynamicCanvasRef.current;
+    if (!canvas) return;
     try {
-      const ctx = fallbackCanvasRef.current.getContext('2d');
-      if (ctx) drawQrCodeOnCanvas(ctx, upiIntentUrl, 0, 0, 176);
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawQrCodeOnCanvas(ctx, upiIntentUrl, 0, 0, canvas.width, '#0F172A', '#FFFFFF');
+      }
     } catch {}
-  }, [qrImgFailed, showQR, upiIntentUrl]);
+  }, [qrMode, qrImgFailed, showQR, upiIntentUrl, activeTab, user?.id]);
+
+  const handleDownloadCurrentQr = () => {
+    if (qrMode === 'dynamic' || qrImgFailed) {
+      const canvas = dynamicCanvasRef.current;
+      if (!canvas) return;
+      const a = document.createElement('a');
+      a.download = `RailwayPrep-UPI-Rs${payments.passProPrice}-${orderCode}.png`;
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      trackEvent('upi_qr_downloaded', { mode: 'dynamic', amount: payments.passProPrice });
+      return;
+    }
+    if (qrImgSrc) {
+      const a = document.createElement('a');
+      a.download = 'RailwayPrep-PayZapp-QR.jpg';
+      a.href = qrImgSrc;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      trackEvent('upi_qr_downloaded', { mode: 'payzapp', amount: payments.passProPrice });
+    }
+  };
 
   const refCode = profile?.referral_code || '';
   const refLink = refCode ? `${window.location.origin}/?ref=${refCode}` : window.location.origin;
@@ -305,11 +350,36 @@ export default function PassProModal({
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto">
               <Crown className="w-8 h-8 fill-emerald-400" />
             </div>
-            <h2 className="text-2xl font-black text-white">👑 Ad-Free VIP Pass Pro Active!</h2>
+            <h2 id="passpro-modal-title" className="text-2xl font-black text-white">👑 Ad-Free VIP Pass Pro Active!</h2>
             <p className="text-xs text-slate-300 max-w-sm mx-auto">
               Aapke account ({user?.email}) par sabhi 1,075+ CBT mock tests, NCERT Science Labs &amp; PDFs unlocked hain — aur 100% Ad-Free VIP mode chalu hai!
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  downloadPaymentReceiptPng({ payment: pendingPayment, user, profile });
+                  trackEvent('payment_receipt_download', { format: 'png', status: 'approved' });
+                }}
+                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Receipt (PNG)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  printPaymentReceiptPdf({ payment: pendingPayment, user, profile });
+                  trackEvent('payment_receipt_download', { format: 'pdf', status: 'approved' });
+                }}
+                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-teal-500/40 text-teal-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print / PDF Receipt</span>
+              </button>
+            </div>
             <button
+              type="button"
               onClick={onClose}
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-xs shadow-lg cursor-pointer"
             >
@@ -325,6 +395,30 @@ export default function PassProModal({
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm mx-auto">
               Aapka Payment Ref <b className="text-amber-300 font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}) receive ho gaya hai. Verify hote hi 5–15 min mein aapka 1-Year Ad-Free VIP Pass activate ho jayega!
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  downloadPaymentReceiptPng({ payment: pendingPayment, user, profile });
+                  trackEvent('payment_receipt_download', { format: 'png', status: 'pending' });
+                }}
+                className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Acknowledgement Slip (PNG)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  printPaymentReceiptPdf({ payment: pendingPayment, user, profile });
+                  trackEvent('payment_receipt_download', { format: 'pdf', status: 'pending' });
+                }}
+                className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print / PDF Slip</span>
+              </button>
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <button
                 type="button"
@@ -604,18 +698,44 @@ export default function PassProModal({
 
                     {hasRealUpi && (
                       <div className="p-3.5 rounded-2xl bg-slate-900/75 border border-amber-500/35 space-y-3">
-                        <div className="flex items-center justify-between gap-2 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <span className="font-black text-amber-300">
-                            Step 1: Pay ₹{payments.passProPrice} via UPI / PayZapp QR
+                            Step 1: Pay Fixed ₹{payments.passProPrice} via UPI QR / App
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
-                            Payee: MD
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
+                            Ref: {orderCode} • Payee: MD
                           </span>
                         </div>
 
+                        {/* Dual QR Mode Switcher: Dynamic Fixed ₹49 QR vs Official PayZapp QR */}
+                        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 text-[11px]">
+                          <button
+                            type="button"
+                            onClick={() => { setQrMode('dynamic'); setShowQR(true); }}
+                            className={`py-1.5 px-2 rounded-lg font-black cursor-pointer transition-all ${
+                              qrMode === 'dynamic'
+                                ? 'bg-amber-500 text-slate-950 shadow'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            ⚡ Dynamic ₹{payments.passProPrice} QR
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => { setQrMode('payzapp'); setShowQR(true); }}
+                            className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-all ${
+                              qrMode === 'payzapp'
+                                ? 'bg-teal-500 text-slate-950 shadow font-black'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            🏦 Official PayZapp QR
+                          </button>
+                        </div>
+
                         {showQR && (
-                          <div className="p-3.5 rounded-2xl bg-white text-slate-950 text-center max-w-[235px] mx-auto shadow-xl">
-                            {qrImgSrc && !qrImgFailed ? (
+                          <div className="p-3.5 rounded-2xl bg-white text-slate-950 text-center max-w-[248px] mx-auto shadow-xl">
+                            {qrMode === 'payzapp' && qrImgSrc && !qrImgFailed ? (
                               <img
                                 src={qrImgSrc}
                                 alt="PayZapp UPI QR Code for railwayprep@pz"
@@ -624,25 +744,27 @@ export default function PassProModal({
                               />
                             ) : (
                               <canvas
-                                ref={fallbackCanvasRef}
-                                width={176}
-                                height={176}
+                                ref={dynamicCanvasRef}
+                                width={184}
+                                height={184}
+                                aria-label={`Dynamic UPI QR Code for ₹${payments.passProPrice} to ${payments.upiId}`}
                                 className="w-44 h-44 mx-auto"
                               />
                             )}
                             <div className="text-xs font-black mt-1.5 text-slate-900">
-                              Scan &amp; Pay ₹{payments.passProPrice} • MD
+                              {qrMode === 'dynamic'
+                                ? `Fixed Amount: ₹${payments.passProPrice} • Ref ${orderCode}`
+                                : `Scan & Pay ₹${payments.passProPrice} • MD`}
                             </div>
                             <div className="text-[10px] font-mono text-slate-600">{payments.upiId}</div>
-                            {qrImgSrc && (
-                              <a
-                                href={qrImgSrc}
-                                download="RailwayPrep-PayZapp-QR.jpg"
-                                className="mt-2 inline-flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold hover:bg-slate-800"
-                              >
-                                Save QR (Gallery Scan)
-                              </a>
-                            )}
+                            <button
+                              type="button"
+                              onClick={handleDownloadCurrentQr}
+                              className="mt-2 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[10px] font-bold hover:bg-slate-800 cursor-pointer"
+                            >
+                              <Download className="w-3 h-3" />
+                              <span>Save QR (Gallery Scan)</span>
+                            </button>
                           </div>
                         )}
 
@@ -661,28 +783,45 @@ export default function PassProModal({
                           </button>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          <a
-                            href={upiIntentUrl}
-                            onClick={() => trackEvent('upi_intent_click', { upi_id: payments.upiId, amount: payments.passProPrice })}
-                            className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer"
-                          >
-                            <Smartphone className="w-4 h-4" />
-                            <span>⚡ Pay ₹{payments.passProPrice} via UPI App</span>
-                          </a>
-
-                          <button
-                            type="button"
-                            onClick={() => setShowQR(!showQR)}
-                            className="py-2.5 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-800 cursor-pointer"
-                          >
-                            <QrCode className="w-4 h-4" />
-                            <span>{showQR ? 'Hide QR Code' : 'Show PayZapp QR'}</span>
-                          </button>
+                        {/* Quick-Pay Fixed-Amount UPI App Launcher Strip */}
+                        <div className="space-y-1.5">
+                          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
+                            1-Tap Pay Fixed ₹{payments.passProPrice} Direct App Launcher:
+                          </div>
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                            {[
+                              { id: 'gpay', label: 'GPay ₹49', scheme: 'gpay', cls: 'bg-slate-950 border-sky-500/40 text-sky-300 hover:bg-sky-950/50' },
+                              { id: 'phonepe', label: 'PhonePe ₹49', scheme: 'phonepe', cls: 'bg-slate-950 border-purple-500/40 text-purple-300 hover:bg-purple-950/50' },
+                              { id: 'paytm', label: 'Paytm ₹49', scheme: 'paytm', cls: 'bg-slate-950 border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/50' },
+                              { id: 'upi', label: 'Any UPI App', scheme: 'upi', cls: 'bg-gradient-to-r from-amber-500 to-yellow-500 border-amber-400 text-slate-950 font-black' },
+                            ].map((app) => (
+                              <a
+                                key={app.id}
+                                href={buildUpiPaymentUri({
+                                  upiId: payments.upiId,
+                                  payeeName: payments.payeeName,
+                                  amount: payments.passProPrice,
+                                  orderNote: orderCode,
+                                  appScheme: app.scheme,
+                                })}
+                                onClick={() =>
+                                  trackEvent('upi_intent_click', {
+                                    app: app.id,
+                                    upi_id: payments.upiId,
+                                    amount: payments.passProPrice,
+                                  })
+                                }
+                                className={`py-2 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${app.cls}`}
+                              >
+                                <Smartphone className="w-3 h-3 shrink-0" />
+                                <span>{app.label}</span>
+                              </a>
+                            ))}
+                          </div>
                         </div>
 
                         <p className="text-[10px] text-slate-400 leading-relaxed">
-                          Tip: Agar mobile par button direct na khule, to upar <b className="text-amber-300">{payments.upiId}</b> copy karein ya QR Save karke PhonePe / GPay / PayZapp → Scan from Gallery se ₹{payments.passProPrice} pay karein.
+                          Tip: Agar aapke UPI app mein Dynamic intent ya Personal UPI warning aaye, to <b className="text-teal-300">Official PayZapp QR</b> tab chunein aur Save QR / <b className="text-amber-300">{payments.upiId}</b> copy karke ₹{payments.passProPrice} pay karein.
                         </p>
 
                         <form

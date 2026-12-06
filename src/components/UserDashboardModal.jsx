@@ -3,7 +3,7 @@ import {
   X, User, Crown, LogOut, Trophy, Clock, CheckCircle2, XCircle,
   ShieldCheck, RefreshCw, Sparkles, Calendar, AlertCircle,
   Copy, Check, Share2, Send, Gift, Users, Flame, Flag, Trash2,
-  BarChart3, Target, Cloud, TrendingUp, Eye, Zap
+  BarChart3, Target, Cloud, TrendingUp, Eye, Zap, Download, Printer
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
@@ -11,6 +11,7 @@ import { RAILWAY_TESTS } from '../data/mockTestData';
 import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { pushStudyStateToCloud, getLocalCloudPayload } from '../utils/cloudStudySync';
+import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
 
 const OFFICIAL_TEST_IDS = new Set(RAILWAY_TESTS.map((t) => t.id));
 
@@ -63,6 +64,7 @@ export default function UserDashboardModal({
   const [copiedLink, setCopiedLink] = useState(false);
   const [referralsList, setReferralsList] = useState([]);
   const [loadingReferrals, setLoadingReferrals] = useState(false);
+  const [myLatestPayment, setMyLatestPayment] = useState(null);
 
   // Admin state
   const [adminSubTab, setAdminSubTab] = useState('payments'); // 'payments' | 'reports'
@@ -77,6 +79,7 @@ export default function UserDashboardModal({
   useEffect(() => {
     if (activeTab === 'profile' && user?.id) {
       fetchMyReferrals();
+      fetchMyLatestPayment();
     }
     if ((activeTab === 'history' || activeTab === 'analytics') && user?.id) {
       fetchTestHistory();
@@ -86,6 +89,19 @@ export default function UserDashboardModal({
       fetchAdminReports();
     }
   }, [activeTab, user?.id, isAdmin]);
+
+  const fetchMyLatestPayment = async () => {
+    if (!user?.id) return;
+    try {
+      const { data } = await supabase
+        .from('pass_pro_payments')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(1);
+      if (data && data.length > 0) setMyLatestPayment(data[0]);
+    } catch {}
+  };
 
   const handleManualCloudSync = async () => {
     if (!user?.id || syncingCloudNow) return;
@@ -352,14 +368,37 @@ export default function UserDashboardModal({
                     )}
                   </div>
 
-                  {!hasPassPro && (
-                    <button
-                      onClick={() => { onClose(); onOpenPassPro(); }}
-                      className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-xs shadow-lg cursor-pointer shrink-0"
-                    >
-                      Upgrade to Pass Pro (₹49)
-                    </button>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {(profile?.pass_pro_plan === 'paid' || myLatestPayment) && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => downloadPaymentReceiptPng({ payment: myLatestPayment, user, profile })}
+                          className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          <span>Receipt PNG</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => printPaymentReceiptPdf({ payment: myLatestPayment, user, profile })}
+                          className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-teal-500/40 text-teal-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Printer className="w-3.5 h-3.5" />
+                          <span>PDF Receipt</span>
+                        </button>
+                      </>
+                    )}
+                    {!hasPassPro && (
+                      <button
+                        type="button"
+                        onClick={() => { onClose(); onOpenPassPro(); }}
+                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-xs shadow-lg cursor-pointer"
+                      >
+                        Upgrade to Pass Pro (₹49)
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
 

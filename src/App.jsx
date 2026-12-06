@@ -1541,7 +1541,7 @@ export default function App() {
             launchingWeakTopicKey={launchingWeakTopicKey}
             onClose={() => setIsDashboardOpen(false)}
             onLogout={handleLogout}
-            onOpenPassPro={() => setIsPassProOpen(true)}
+            onOpenPassPro={() => openPassProModal('paid')}
             onRefreshProfile={() => fetchUserProfile(session.user.id)}
           />
         )}
@@ -1556,7 +1556,7 @@ export default function App() {
             onClose={() => setIsPdfModalOpen(false)}
             onOpenPassPro={() => {
               setIsPdfModalOpen(false);
-              setIsPassProOpen(true);
+              openPassProModal('paid');
             }}
             onOpenAuth={(msg) => {
               setIsPdfModalOpen(false);
