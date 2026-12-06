@@ -69,10 +69,75 @@ jobs:
               print('SQL_FIX_HTTP_WARN:', e.code, e.read().decode('utf-8')[:300])
           PY
 
-      - name: Verify Mumbai (ap-south-1) Edge Proxy Health
+      - name: Sync Telegram Admin Secrets & Webhook to Supabase
+        if: steps.check_token.outputs.ready == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          TELEGRAM_ADMIN_BOT_TOKEN: ${{ secrets.TELEGRAM_ADMIN_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          TELEGRAM_ADMIN_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_ADMIN_WEBHOOK_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.request
+
+          pairs = []
+          for k in ('TELEGRAM_ADMIN_BOT_TOKEN', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_ADMIN_CHAT_ID', 'TELEGRAM_ADMIN_WEBHOOK_SECRET'):
+              v = os.environ.get(k, '').strip()
+              if v:
+                  pairs.append(f'{k}={v}')
+          if pairs:
+              r = subprocess.run(
+                  ['npx', '-y', 'supabase', 'secrets', 'set', '--project-ref', 'xzzupkexiztaustarwff', *pairs],
+                  capture_output=True,
+                  text=True,
+              )
+              print('SECRETS_SET_RC:', r.returncode)
+              if r.stdout:
+                  print(r.stdout[:300])
+              if r.returncode != 0 and r.stderr:
+                  print('SECRETS_SET_WARN:', r.stderr[:300])
+
+          adm_tok = os.environ.get('TELEGRAM_ADMIN_BOT_TOKEN', '').strip()
+          wh_sec = os.environ.get('TELEGRAM_ADMIN_WEBHOOK_SECRET', '').strip()
+          if adm_tok and wh_sec:
+              for method, body in [
+                  ('setWebhook', {
+                      'url': 'https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-notify',
+                      'secret_token': wh_sec,
+                      'allowed_updates': ['message', 'callback_query'],
+                      'drop_pending_updates': False,
+                  }),
+                  ('setMyCommands', {
+                      'commands': [
+                          {'command': 'pending', 'description': 'Review & approve pending UPI payments'},
+                          {'command': 'stats', 'description': 'Live Users, VIP & Settled Income stats'},
+                          {'command': 'reports', 'description': 'Resolve open question error reports'},
+                          {'command': 'sync', 'description': 'Sync all data to Google Sheet now'},
+                          {'command': 'grant', 'description': 'Grant Pass Pro: /grant email@gmail.com'},
+                          {'command': 'help', 'description': 'Show admin bot commands'},
+                      ],
+                  }),
+              ]:
+                  req = urllib.request.Request(
+                      f'https://api.telegram.org/bot{adm_tok}/{method}',
+                      data=json.dumps(body).encode('utf-8'),
+                      headers={'Content-Type': 'application/json'},
+                      method='POST',
+                  )
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      res = json.loads(resp.read().decode('utf-8'))
+                      print(f'TG_{method}_OK:', res.get('ok'), res.get('description', ''))
+          PY
+
+      - name: Verify Mumbai (ap-south-1) Edge Proxy & Telegram Health
         if: steps.check_token.outputs.ready == 'true'
         run: |
           curl -sfSL --max-time 15 \
             -H "apikey: sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU" \
             -H "x-region: ap-south-1" \
             "https://xzzupkexiztaustarwff.supabase.co/functions/v1/rrb-proxy?mode=health"
+          echo ""
+          curl -sfSL --max-time 15 \
+            -H "apikey: sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU" \
+            "https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-notify"
