@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Sparkles,
   Crown,
   LogIn,
   Loader2,
@@ -10,20 +9,16 @@ import {
   Zap,
   Layers,
   Target,
+  Volume2,
+  Square,
 } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient';
 import { trackEvent } from '../utils/googleServices';
-import { notifyStudyStateChanged } from '../utils/studySyncEvents';
-
-const MISTAKE_STORAGE_KEY = 'railwayprep_mistake_notebook';
-
-function hashQuestionFallback(str) {
-  let h = 0;
-  for (let i = 0; i < str.length; i += 1) {
-    h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
-  }
-  return `ai_${Math.abs(h).toString(36)}`;
-}
+import {
+  invokeAiMentor,
+  saveTrickToMistakeNotebook,
+  speakAiText,
+  stopAiSpeech,
+} from '../utils/aiMentorHelper';
 
 export default function AiTrickTutorBox({
   question = '',
@@ -46,14 +41,17 @@ export default function AiTrickTutorBox({
   const [errorMsg, setErrorMsg] = useState('');
   const [limitHit, setLimitHit] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
 
-  // Reset local transient state cleanly when navigating to a different question
   useEffect(() => {
     setResponsesByMode({});
     setErrorMsg('');
     setLimitHit(false);
     setSavedNote(false);
     setSelectedMode('shortcut');
+    setSpeaking(false);
+    stopAiSpeech();
+    return () => stopAiSpeech();
   }, [question, userWrongOption]);
 
   const activeEntry = responsesByMode[`${selectedMode}_${lang}`] || null;
@@ -63,6 +61,8 @@ export default function AiTrickTutorBox({
     setErrorMsg('');
     setLimitHit(false);
     setSavedNote(false);
+    stopAiSpeech();
+    setSpeaking(false);
 
     if (!user) {
       if (onOpenAuth) onOpenAuth('✨ AI Hindi Trick Tutor use karne ke liye free account login karein!');
@@ -76,35 +76,15 @@ export default function AiTrickTutorBox({
 
     setLoading(true);
     try {
-      const { data, error } = await supabase.functions.invoke('ai-tutor', {
-        body: {
-          question,
-          options,
-          correctOption,
-          userWrongOption: modeOverride === 'why_wrong' ? userWrongOption : '',
-          topic,
-          lang,
-          mode: modeOverride,
-        },
+      const data = await invokeAiMentor({
+        question,
+        options,
+        correctOption,
+        userWrongOption: modeOverride === 'why_wrong' ? userWrongOption : '',
+        topic,
+        lang,
+        mode: modeOverride,
       });
-
-      if (error) {
-        let msg = error.message || 'AI Tutor service unavailable';
-        try {
-          if (error.context && typeof error.context.json === 'function') {
-            const j = await error.context.json();
-            if (j?.limit_reached) setLimitHit(true);
-            if (j?.error) msg = j.error;
-          }
-        } catch {}
-        throw new Error(msg);
-      }
-
-      if (data?.limit_reached) {
-        setLimitHit(true);
-        setErrorMsg(data.error || 'Daily free limit reached. Upgrade to Maha Pack VIP!');
-        return;
-      }
 
       if (data?.configured === false) {
         const fallbackText = fallbackHint
@@ -138,50 +118,39 @@ export default function AiTrickTutorBox({
         tier: data.tier || (hasPassPro ? 'vip' : 'free'),
       });
     } catch (err) {
+      if (err?.limitReached) setLimitHit(true);
       setErrorMsg(err?.message || 'AI Tutor load karne mein problem aayi.');
     } finally {
       setLoading(false);
     }
   };
 
+  const handleToggleSpeech = () => {
+    if (!activeEntry?.text) return;
+    if (speaking) {
+      stopAiSpeech();
+      setSpeaking(false);
+    } else {
+      setSpeaking(true);
+      speakAiText(activeEntry.text, lang, () => setSpeaking(false));
+      trackEvent('ai_tutor_audio_listen', { topic, lang });
+    }
+  };
+
   const handleSaveToMistakeNotebook = () => {
     if (!activeEntry?.text || !question) return;
-    try {
-      const parsed = JSON.parse(localStorage.getItem(MISTAKE_STORAGE_KEY) || '[]');
-      const list = Array.isArray(parsed) ? parsed : [];
-      const targetId = questionId || hashQuestionFallback(question);
-      const normQ = question.trim().toLowerCase().slice(0, 120);
-
-      const idx = list.findIndex((item) => {
-        if (item?.id === targetId) return true;
-        const iq =
-          typeof item?.question === 'object'
-            ? item.question?.[lang] || item.question?.en || item.question?.hi || ''
-            : String(item?.question || '');
-        return iq.trim().toLowerCase().slice(0, 120) === normQ;
-      });
-
-      if (idx >= 0) {
-        list[idx] = { ...list[idx], aiTrickNote: activeEntry.text };
-      } else {
-        const correctIdx = Math.max(0, options.findIndex((o) => String(o) === String(correctOption)));
-        list.push({
-          id: targetId,
-          subject: subject || topic.split('•')[0]?.trim() || 'Railway Exam',
-          topic,
-          question,
-          options,
-          correctIndex: correctIdx,
-          solution: fallbackHint || activeEntry.text,
-          aiTrickNote: activeEntry.text,
-        });
-      }
-
-      localStorage.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(list));
-      notifyStudyStateChanged();
-      setSavedNote(true);
-      trackEvent('ai_trick_saved_to_notebook', { topic });
-    } catch {}
+    const ok = saveTrickToMistakeNotebook({
+      question,
+      options,
+      correctOption,
+      topic,
+      subject,
+      questionId,
+      lang,
+      fallbackHint,
+      aiText: activeEntry.text,
+    });
+    if (ok) setSavedNote(true);
   };
 
   const modeTabs = [
@@ -294,7 +263,20 @@ export default function AiTrickTutorBox({
 
           <div className="whitespace-pre-wrap leading-relaxed">{activeEntry.text}</div>
 
-          <div className="pt-1 flex justify-end">
+          <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={handleToggleSpeech}
+              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all border ${
+                speaking
+                  ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                  : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-200'
+              }`}
+            >
+              {speaking ? <Square className="w-3 h-3 fill-amber-200" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
+              <span>{speaking ? 'Stop Audio' : 'सुनें (Free Voice)'}</span>
+            </button>
+
             <button
               type="button"
               onClick={handleSaveToMistakeNotebook}

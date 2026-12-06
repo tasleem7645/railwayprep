@@ -4,8 +4,15 @@ import { CURRENT_AFFAIRS_CAPSULES } from '../data/trafficToolsData';
 import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
+import AiInlineActionCard from './AiInlineActionCard';
 
-export default function DailyAffairsView({ onOpenDailyQuiz, onStartMock }) {
+export default function DailyAffairsView({
+  user = null,
+  onOpenAuth = null,
+  onOpenPassPro = null,
+  onOpenDailyQuiz,
+  onStartMock,
+}) {
   const [selectedTag, setSelectedTag] = useState('All');
   const [quizAnswers, setQuizAnswers] = useState({});
 
@@ -98,6 +105,20 @@ export default function DailyAffairsView({ onOpenDailyQuiz, onStartMock }) {
                 </li>
               ))}
             </ul>
+            <AiInlineActionCard
+              title="🎯 AI Expected Exam Angle"
+              buttonLabel="Expected 1-Mark MCQ"
+              payloadBuilder={() => ({
+                mode: 'concept_help',
+                topic: `Current Affairs: ${cap.tag}`,
+                conceptTitle: cap.titleEn,
+                conceptSnippet: (cap.points || []).join(' | '),
+              })}
+              user={user}
+              onOpenAuth={onOpenAuth}
+              onOpenPassPro={onOpenPassPro}
+              compact
+            />
           </article>
         ))}
       </div>

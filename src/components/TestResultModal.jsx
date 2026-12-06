@@ -11,6 +11,7 @@ import AdBanner from './AdBanner';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
+import AiInlineActionCard from './AiInlineActionCard';
 import ExpectedCutoffCard from './ExpectedCutoffCard';
 import ShiftLeaderboardTab from './ShiftLeaderboardTab';
 import ShareScoreCardModal from './ShareScoreCardModal';
@@ -620,6 +621,32 @@ export default function TestResultModal({
                 </>
               )}
             </div>
+
+            <AiInlineActionCard
+              title="🧠 AI Weakness Coach & 7-Day Recovery Plan"
+              subtitle="Aapke score, -0.33 errors aur speed timing ke basis par personalized strategy"
+              buttonLabel="Generate 7-Day AI Plan"
+              payloadBuilder={() => ({
+                mode: 'test_recovery',
+                testSummary: {
+                  testTitle: test?.title,
+                  finalScore,
+                  correctCount,
+                  wrongCount,
+                  unattemptedCount,
+                  accuracy,
+                  slowSections:
+                    speedReport?.sectionSpeed
+                      ?.filter((s) => s.paceStatus === 'slow')
+                      ?.map((s) => s.section) || [],
+                },
+              })}
+              lang={reviewLang}
+              user={user}
+              onOpenAuth={onOpenAuth}
+              onOpenPassPro={onOpenPassPro}
+              allowWhatsApp
+            />
 
             {/* Quick Action to jump to Solutions */}
             <div className="p-5 rounded-2xl bg-gradient-to-r from-teal-950/40 via-slate-900/60 to-purple-950/40 border border-teal-500/30 flex flex-wrap items-center justify-between gap-4">

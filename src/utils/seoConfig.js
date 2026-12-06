@@ -275,6 +275,18 @@ export const TOOL_SUBROUTES = [
     priority: '0.9',
     ogType: 'website',
   },
+  {
+    subTab: 'photo-doubt',
+    routeKey: 'tools/ai-photo-doubt-solver',
+    path: '/tools/ai-photo-doubt-solver',
+    title: 'AI Photo & Screenshot Question Doubt Solver for RRB Exams | RailwayPrep PRO',
+    description:
+      'Upload or snap any Railway Maths, Science, or Reasoning question photo to get an instant bilingual step-by-step solution and 5-second CBT shortcut trick.',
+    keywords: 'AI photo doubt solver railway maths, snap and solve RRB PYQ screenshot, RailwayPrep AI tutor',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
 ];
 
 export const SEO_ROUTES = [

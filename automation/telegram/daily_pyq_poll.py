@@ -15,6 +15,7 @@ from tg_client import (
     send_message,
     send_poll,
 )
+from ai_helper import generate_poll_trick_tip
 
 
 def clean_text(val):
@@ -207,6 +208,13 @@ def run(dry_run=False):
         return
 
     payload = build_poll_payload(item)
+    if not dry_run:
+        ai_tip = generate_poll_trick_tip(
+            item['q_hi'],
+            item['opts_hi'][item['correct_hi']] if 0 <= item['correct_hi'] < len(item['opts_hi']) else '',
+        )
+        if ai_tip:
+            payload['explanation'] = ai_tip
     cta_rows = [
         [{'text': '⚡ Free CBT Mock & Smart-Board Solution • railwayprep.com', 'url': f'{SITE_URL}/?utm_source=tg_pyq#pyq-explorer'}]
     ]

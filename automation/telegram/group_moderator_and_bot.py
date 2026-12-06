@@ -506,6 +506,21 @@ def check_supabase_admin_queues(state, dry_run=False):
 
 def sweep_updates(dry_run=False):
     state = load_state()
+
+    # Coexistence guard: if @RailwayPrepOfficialBot is bound to real-time Supabase telegram-community webhook,
+    # skip getUpdates polling (prevents 409 Conflict) while keeping admin queue notifier active cleanly.
+    if not dry_run:
+        try:
+            wh = tg_api('getWebhookInfo', {})
+            wh_url = str((wh or {}).get('url') or '').strip()
+            if 'telegram-community' in wh_url:
+                print('Real-time webhook active (%s) — skipping getUpdates polling.' % wh_url)
+                check_supabase_admin_queues(state, dry_run=dry_run)
+                save_state(state)
+                return
+        except Exception as e:
+            print('getWebhookInfo check warn:', e)
+
     offset = int(state.get('last_update_id', 0)) + 1
 
     try:

@@ -85,6 +85,7 @@ const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsVi
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
+const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -1281,7 +1282,9 @@ export default function App() {
 
           {(activeTab === 'super-coaching' || isNcertNotesRoute(activeTab)) && (
             <SuperCoachingView 
-              onOpenPassPro={() => openPassProModal('paid')} 
+              user={session?.user || null}
+              onOpenAuth={(msg) => openAuthPrompt(msg)}
+              onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)} 
               hasPassPro={hasPassPro}
               hideAds={isPaidPro}
               initialHubMode={isNcertNotesRoute(activeTab) ? 'ncert' : notesInitialHubMode}
@@ -1321,7 +1324,10 @@ export default function App() {
                 <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <DailyQuizView 
-                onOpenPassPro={() => setIsPassProOpen(true)} 
+                user={session?.user || null}
+                hasPassPro={hasPassPro}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
+                onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)} 
                 onOpenMistakes={() => setIsMistakeModalOpen(true)}
                 onRecordStudy={(payload) => setStudyStreak(recordStudyActivity(payload))}
                 studyStreak={studyStreak}
@@ -1354,6 +1360,9 @@ export default function App() {
 
           {activeTab === 'current-affairs' && (
             <DailyAffairsView
+              user={session?.user || null}
+              onOpenAuth={(msg) => openAuthPrompt(msg)}
+              onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
               onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
               onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
             />
@@ -1505,6 +1514,9 @@ export default function App() {
         {isMistakeModalOpen && (
           <MistakeNotebookModal 
             initialSubject={mistakeInitialSubject}
+            user={session?.user || null}
+            onOpenAuth={(msg) => openAuthPrompt(msg)}
+            onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
             onClose={() => {
               setIsMistakeModalOpen(false);
               setMistakeInitialSubject('all');
@@ -1629,6 +1641,14 @@ export default function App() {
         {focusTimerOpen && (
           <FocusPomodoroWidget onClose={() => setFocusTimerOpen(false)} />
         )}
+
+        <AiSaarthiWidget
+          user={session?.user || null}
+          lang={selectedLang}
+          onOpenAuth={(msg) => openAuthPrompt(msg)}
+          onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
+          onNavigateRoute={(r) => setActiveTab(r, '')}
+        />
       </Suspense>
     </div>
     </ErrorBoundary>

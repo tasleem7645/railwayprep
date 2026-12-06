@@ -98,6 +98,7 @@ export default function Navbar({
       heading: 'TOOLS & COMMUNITY',
       items: [
         { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key')) },
+        { label: 'AI Photo Doubt Solver', badge: 'AI', badgeColor: 'bg-indigo-500/20 text-indigo-300', icon: Sparkles, onClick: () => handleNav('tools/ai-photo-doubt-solver'), active: activeTab === 'tools/ai-photo-doubt-solver' },
         { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
         { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
         { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },

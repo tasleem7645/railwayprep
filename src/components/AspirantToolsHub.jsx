@@ -20,6 +20,7 @@ import { trackEvent } from '../utils/googleServices';
 
 const PyqWeightageAnalyzerPanel = lazy(() => import('./PyqWeightageAnalyzerPanel'));
 const MedicalAndDvToolsPanel = lazy(() => import('./MedicalAndDvToolsPanel'));
+const PhotoDoubtSolverPanel = lazy(() => import('./PhotoDoubtSolverPanel'));
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
@@ -139,6 +140,7 @@ export default function AspirantToolsHub({
       <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
         {[
           { key: 'answer-key', label: '📄 Answer Key Checker' },
+          { key: 'photo-doubt', label: '📸 AI Photo Doubt Solver' },
           { key: 'pyq-weightage', label: '📊 PYQ Weightage & Repeats' },
           { key: 'admit-links', label: '🎯 Admit Card & 21 RRBs' },
           { key: 'medical-eye', label: '👁️ A-1/A-2 Medical Eye Test' },
@@ -272,6 +274,24 @@ export default function AspirantToolsHub({
           <MedicalAndDvToolsPanel
             key={activeTool}
             initialMode={activeTool === 'dv-checker' ? 'dv' : 'medical'}
+          />
+        </Suspense>
+      )}
+
+      {/* TOOL 0L: MULTIMODAL AI PHOTO DOUBT SOLVER */}
+      {activeTool === 'photo-doubt' && (
+        <Suspense
+          fallback={
+            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-16 text-center text-sm text-slate-300 font-bold">
+              Loading AI Photo Doubt Solver...
+            </div>
+          }
+        >
+          <PhotoDoubtSolverPanel
+            user={user}
+            hasPassPro={hasPassPro}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
           />
         </Suspense>
       )}

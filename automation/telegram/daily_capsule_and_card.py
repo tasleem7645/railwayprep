@@ -16,6 +16,7 @@ from tg_client import (
     send_message,
     send_photo,
 )
+from ai_helper import generate_capsule_mnemonic
 
 CHECKIN_PROMPTS = [
     {
@@ -222,9 +223,12 @@ def render_card_png(card, out_path):
 def post_capsule(state, dry_run=False):
     idx = state.get('capsule_index', 0) % len(CAPSULES)
     cap = CAPSULES[idx]
+    ai_trick = None if dry_run else generate_capsule_mnemonic(cap['title'], cap['points'])
+    ai_block = f"\n\n🧠 <b>AI Memory Trick:</b> {html.escape(ai_trick)}" if ai_trick else ''
     msg = (
         f"📚 <b>{cap['title']}</b>\n\n"
         + '\n'.join(f"🔹 {pt}" for pt in cap['points'])
+        + ai_block
         + f"\n\n🎯 <a href=\"{SITE_URL}/?utm_source=tg_capsule#daily-quiz\">Daily Rapid Quiz खेलें</a> • "
         + f"📰 <a href=\"{SITE_URL}/current-affairs?utm_source=tg_capsule\">Current Affairs Digest</a> • "
         + f"📚 <a href=\"{SITE_URL}/free-pdfs?utm_source=tg_capsule\">Free Notes PDFs</a>\n"

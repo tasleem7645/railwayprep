@@ -43,6 +43,7 @@ from tg_client import (
     truncate_telegram_text,
     visible_utf16_len,
 )
+from ai_helper import decode_notice_key_points
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -981,6 +982,8 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                     )
                     if dl_pdfs:
                         key_points = extract_pdf_key_points(dl_pdfs[0][1], max_points=3)
+                        if not key_points:
+                            key_points = decode_notice_key_points(item['headline'], item['source'])
                         preview_png = Path(td) / 'preview.png'
                         badge = f"CEN {item['cen']} • {item['published']}" if item['cen'] else item['published']
                         if render_pdf_preview_png(dl_pdfs[0][1], preview_png, badge):
@@ -1001,18 +1004,19 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                             send_document(target_chat, str(pdf_path), caption=doc_cap, filename=clean_fname, disable_notification=True)
 
             if not posted_via_photo:
+                fallback_pts = decode_notice_key_points(item['headline'], item['source']) if item['kind'] == 'official_rrb' else []
                 try:
                     from visual_studio import render_breaking_news_card
                     with tempfile.TemporaryDirectory() as td:
                         card_png = Path(td) / 'breaking_card.png'
                         render_breaking_news_card(item, card_png)
-                        caption = format_caption(item, max_len=1024)
+                        caption = format_caption(item, key_points=fallback_pts, max_len=1024)
                         send_photo(target_chat, str(card_png), caption=caption, reply_markup=markup, disable_notification=silent_mode)
                         posted_via_photo = True
                 except Exception as e:
                     print('Breaking card fallback:', e)
                 if not posted_via_photo:
-                    caption = format_caption(item, max_len=4096)
+                    caption = format_caption(item, key_points=fallback_pts, max_len=4096)
                     send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
 
             print('POSTED FRESH NOTICE:', item['headline'])

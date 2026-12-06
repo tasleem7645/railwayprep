@@ -44,6 +44,7 @@ import {
   Crown,
   LogIn,
 } from 'lucide-react';
+import AiInlineActionCard from './AiInlineActionCard';
 import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
 import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 import {
@@ -1663,6 +1664,30 @@ export default function AnswerKeyCheckerPanel({
                       </button>
                     </div>
 
+                    <AiInlineActionCard
+                      title="🤖 AI Rank Verdict & Next-Stage Advisor"
+                      subtitle="Aapke score, zone cutoff aur normalization ke mutabik CBT-2 / Medical / DV plan"
+                      buttonLabel="Get AI Verdict & Strategy"
+                      payloadBuilder={() => ({
+                        mode: 'answer_key_advisor',
+                        rankSummary: {
+                          exam: result.examTitle,
+                          category,
+                          reservation,
+                          zone: rankReport?.cutoffBenchmark?.zone?.name,
+                          rawMarks: result.rawScore,
+                          normalizedEst: liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore,
+                          threshold: rankReport?.threshold,
+                          accuracy: result.accuracy,
+                          wrongCount: result.wrongCount,
+                        },
+                      })}
+                      user={user}
+                      onOpenAuth={onOpenAuth}
+                      onOpenPassPro={onOpenPassPro}
+                      compact
+                    />
+
                     {/* All 21 RRB Zones Matrix */}
                     {showAllZones && (
                       <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-60 overflow-y-auto pr-1 text-[11px]">
@@ -2363,6 +2388,26 @@ export default function AnswerKeyCheckerPanel({
                                 <pre className="text-[10px] font-mono text-slate-300 whitespace-pre-wrap leading-relaxed bg-slate-950 p-2.5 rounded-lg border border-slate-800">
                                   {objDraftText}
                                 </pre>
+                                <AiInlineActionCard
+                                  title="⚖️ Verify Objection & Draft Legal Proof"
+                                  subtitle="AI check karega ki challenge genuine hai (ya ₹50 bachayein) + formal draft banayega"
+                                  buttonLabel="Verify with AI"
+                                  payloadBuilder={() => ({
+                                    mode: 'answer_key_advisor',
+                                    rankSummary: {
+                                      exam: result.examTitle,
+                                      questionId: q.id,
+                                      section: q.section,
+                                      disputedQuestion: q.fullQuestion || q.snippet,
+                                      chosenOption: q.chosenOption,
+                                      officialOption: q.correctOption,
+                                    },
+                                  })}
+                                  user={user}
+                                  onOpenAuth={onOpenAuth}
+                                  onOpenPassPro={onOpenPassPro}
+                                  compact
+                                />
                               </div>
                             )}
                           </div>

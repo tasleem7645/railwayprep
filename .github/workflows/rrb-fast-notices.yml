@@ -33,6 +33,9 @@ jobs:
       TELEGRAM_NOTICE_CHANNEL_ID: ${{ secrets.TELEGRAM_NOTICE_CHANNEL_ID }}
       RRB_PROXY_URL: ${{ secrets.RRB_PROXY_URL }}
       SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
       SITE_URL: 'https://railwayprep.com'
 
     steps:

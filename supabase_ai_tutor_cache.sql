@@ -1,5 +1,5 @@
 -- =========================================================================
--- RailwayPrep PRO: Global AI Tutor Cache & Persistent Daily Quotas
+-- RailwayPrep PRO: Global AI Tutor Cache, Website Quotas & Telegram AI Limits
 -- Idempotent migration (safe to run repeatedly via CI or SQL Editor)
 -- =========================================================================
 
@@ -30,8 +30,19 @@ CREATE TABLE IF NOT EXISTS public.ai_tutor_daily_usage (
   PRIMARY KEY (user_id, usage_date)
 );
 
+CREATE TABLE IF NOT EXISTS public.telegram_ai_daily_usage (
+  tg_user_id BIGINT NOT NULL,
+  usage_date DATE NOT NULL,
+  fresh_calls INTEGER NOT NULL DEFAULT 0,
+  cache_hits INTEGER NOT NULL DEFAULT 0,
+  last_model TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (tg_user_id, usage_date)
+);
+
 ALTER TABLE public.ai_explanation_cache ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.ai_tutor_daily_usage ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.telegram_ai_daily_usage ENABLE ROW LEVEL SECURITY;
 
 DO $$
 BEGIN
@@ -52,4 +63,5 @@ END $$;
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.ai_explanation_cache TO service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.ai_tutor_daily_usage TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.telegram_ai_daily_usage TO service_role;
 GRANT SELECT ON TABLE public.ai_tutor_daily_usage TO authenticated;

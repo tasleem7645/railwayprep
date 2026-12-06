@@ -8,6 +8,7 @@ on:
       - 'supabase/functions/rrb-proxy/**'
       - 'supabase/functions/sheets-sync/**'
       - 'supabase/functions/telegram-notify/**'
+      - 'supabase/functions/telegram-community/**'
       - 'supabase/functions/create-razorpay-order/**'
       - 'supabase/functions/ai-tutor/**'
       - 'supabase_admin_ledger_fix.sql'
@@ -45,6 +46,7 @@ jobs:
           npx -y supabase functions deploy rrb-proxy --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy sheets-sync --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy telegram-notify --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy telegram-community --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy create-razorpay-order --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy ai-tutor --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
 
@@ -83,12 +85,23 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           TELEGRAM_ADMIN_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_ADMIN_WEBHOOK_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, subprocess, urllib.request
+          import hashlib, json, os, subprocess, urllib.request
 
           pairs = []
-          for k in ('TELEGRAM_ADMIN_BOT_TOKEN', 'TELEGRAM_BOT_TOKEN', 'TELEGRAM_ADMIN_CHAT_ID', 'TELEGRAM_ADMIN_WEBHOOK_SECRET'):
+          for k in (
+              'TELEGRAM_ADMIN_BOT_TOKEN',
+              'TELEGRAM_BOT_TOKEN',
+              'TELEGRAM_ADMIN_CHAT_ID',
+              'TELEGRAM_ADMIN_WEBHOOK_SECRET',
+              'GEMINI_API_KEY',
+              'GROQ_API_KEY',
+              'SARVAM_API_KEY',
+          ):
               v = os.environ.get(k, '').strip()
               if v:
                   pairs.append(f'{k}={v}')
@@ -150,6 +163,39 @@ jobs:
                   with urllib.request.urlopen(req, timeout=20) as resp:
                       res = json.loads(resp.read().decode('utf-8'))
                       print(f'TG_{method}_OK:', res.get('ok'), res.get('description', ''))
+
+          pub_tok = os.environ.get('TELEGRAM_BOT_TOKEN', '').strip()
+          if pub_tok:
+              comm_sec = hashlib.sha256(f'{pub_tok}:community_wh_v1'.encode('utf-8')).hexdigest()[:48]
+              for method, body in [
+                  ('setWebhook', {
+                      'url': 'https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-community',
+                      'secret_token': comm_sec,
+                      'allowed_updates': ['message', 'callback_query'],
+                      'drop_pending_updates': False,
+                  }),
+                  ('setMyCommands', {
+                      'commands': [
+                          {'command': 'ask', 'description': 'Ask AI Doubt / Photo Shortcut Trick'},
+                          {'command': 'answerkey', 'description': 'RRB Answer Key & Live Shift Rank'},
+                          {'command': 'medical', 'description': 'A-1 / A-2 Medical Eye Test Simulator'},
+                          {'command': 'dv', 'description': 'OBC-NCL / EWS Crucial Date Checker'},
+                          {'command': 'pyq', 'description': 'Search 21,525+ Solved Railway PYQs'},
+                          {'command': 'notes', 'description': 'Maths Mastery & NCERT Science PDFs'},
+                          {'command': 'zone', 'description': 'Check 21 RRB Zone Cutoffs'},
+                          {'command': 'status', 'description': 'Bot Status & Live Help'},
+                      ],
+                  }),
+              ]:
+                  req = urllib.request.Request(
+                      f'https://api.telegram.org/bot{pub_tok}/{method}',
+                      data=json.dumps(body).encode('utf-8'),
+                      headers={'Content-Type': 'application/json'},
+                      method='POST',
+                  )
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      res = json.loads(resp.read().decode('utf-8'))
+                      print(f'TG_COMM_{method}_OK:', res.get('ok'), res.get('description', ''))
           PY
 
       - name: Verify Mumbai (ap-south-1) Edge Proxy & Telegram Health
@@ -163,3 +209,7 @@ jobs:
           curl -sfSL --max-time 15 \
             -H "apikey: sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU" \
             "https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-notify"
+          echo ""
+          curl -sfSL --max-time 15 \
+            -H "apikey: sb_publishable_ZfuiNOVgwfPbafSTWO5yhg_mxuKZAdU" \
+            "https://xzzupkexiztaustarwff.supabase.co/functions/v1/telegram-community?mode=health"

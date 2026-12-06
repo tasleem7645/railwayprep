@@ -14,6 +14,7 @@ import NcertProReader from './ncert/NcertProReader';
 import MathsProReader from './maths/MathsProReader';
 import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
+import AiInlineActionCard from './AiInlineActionCard';
 import { isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
@@ -46,6 +47,8 @@ const SUBJECT_STYLES = {
 };
 
 export default function SuperCoachingView({
+  user = null,
+  onOpenAuth = null,
   onOpenPassPro,
   hasPassPro = false,
   hideAds = false,
@@ -182,13 +185,29 @@ export default function SuperCoachingView({
   // If full Maths Mastery Pro Reader is open
   if (hubMode === 'maths' && activeMathsData) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <MathsProReader
           chapterData={activeMathsData}
           onBack={() => setActiveMathsData(null)}
           hasPassPro={hasPassPro}
           onOpenPassPro={onOpenPassPro}
           onStartChapterQuiz={onStartChapterQuiz}
+        />
+        <AiInlineActionCard
+          title={`✨ AI Maths Concept Trick: ${activeMathsData.title || 'Chapter Doubt'}`}
+          subtitle="Is chapter ka easiest exam-hall shortcut + expected 1-mark trap samjhein"
+          buttonLabel="Explain Chapter Trick with AI"
+          payloadBuilder={() => ({
+            mode: 'concept_help',
+            topic: 'Railway Maths Mastery',
+            conceptTitle: activeMathsData.title || activeMathsData.id,
+            conceptSnippet: activeMathsData.summary || activeMathsData.subtitle || '',
+          })}
+          lang={catalogLang}
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          compact
         />
       </div>
     );
@@ -197,7 +216,7 @@ export default function SuperCoachingView({
   // If a full NCERT Chapter Reader is open, render the immersive reader workspace
   if (hubMode === 'ncert' && activeChapterData) {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <NcertProReader
           chapterData={activeChapterData}
           onBack={() => {
@@ -207,6 +226,22 @@ export default function SuperCoachingView({
           hasPassPro={hasPassPro}
           onOpenPassPro={onOpenPassPro}
           onStartChapterQuiz={onStartChapterQuiz}
+        />
+        <AiInlineActionCard
+          title={`✨ AI NCERT Concept Summary: ${activeChapterData.title || 'Science Chapter'}`}
+          subtitle="Exam-hall memory trick + expected RRB Group D / ALP MCQ samjhein"
+          buttonLabel="Get AI NCERT Cheat Note"
+          payloadBuilder={() => ({
+            mode: 'concept_help',
+            topic: 'NCERT Class 9-10 Science',
+            conceptTitle: activeChapterData.title || activeChapterData.id,
+            conceptSnippet: activeChapterData.summary || activeChapterData.subtitle || '',
+          })}
+          lang={catalogLang}
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          compact
         />
       </div>
     );

@@ -13,6 +13,7 @@ import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { pushStudyStateToCloud, getLocalCloudPayload } from '../utils/cloudStudySync';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
+import AiInlineActionCard from './AiInlineActionCard';
 import {
   exportIncomeProofCsv,
   exportUsersCrmCsv,
@@ -990,6 +991,32 @@ export default function UserDashboardModal({
                   </div>
                 </div>
               </div>
+
+              <AiInlineActionCard
+                title="🎯 Today's 25-Min Smart Study Plan (AI)"
+                subtitle="Aapki Weak-Topic Radar, Mistake Diary aur Streak ke hisaab se roz ka target"
+                buttonLabel="Get Today's 25-Min Target"
+                cacheStorageKey={`rp_daily_ai_plan_${user?.id || 'u'}_${new Date().toISOString().slice(0, 10)}`}
+                cacheTtlMs={18 * 60 * 60 * 1000}
+                payloadBuilder={() => ({
+                  mode: 'daily_plan',
+                  dashboardSummary: {
+                    activeStreak: streakInfo.activeStreak,
+                    totalMocks: analyticsReport.summary.totalMocks,
+                    avgAccuracy: analyticsReport.summary.avgAccuracy,
+                    activeMistakes: analyticsReport.summary.activeMistakesCount,
+                    weakTopics: analyticsReport.weakTopics?.slice(0, 5)?.map((t) => `${t.topic} (${t.accuracy}%)`) || [],
+                  },
+                })}
+                user={user}
+                onOpenAuth={onRefreshProfile}
+                onOpenPassPro={(tab, pk) => {
+                  onClose();
+                  onOpenPassPro(tab, pk);
+                }}
+                allowWhatsApp
+                compact
+              />
 
               {/* Last 6 Mock Tests Accuracy Trend */}
               {analyticsReport.recentTrend.length > 0 && (

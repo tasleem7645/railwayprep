@@ -18,8 +18,17 @@ import {
   summarizeMistakeSrs,
 } from '../utils/mistakeSpacedRepetition';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
+import AiInlineActionCard from './AiInlineActionCard';
+import { speakAiText, stopAiSpeech } from '../utils/aiMentorHelper';
 
-export default function MistakeNotebookModal({ onClose, onStartCustomTest, initialSubject = 'all' }) {
+export default function MistakeNotebookModal({
+  onClose,
+  onStartCustomTest,
+  initialSubject = 'all',
+  user = null,
+  onOpenAuth = null,
+  onOpenPassPro = null,
+}) {
   const [mistakes, setMistakes] = useState([]);
   const [selectedSubject, setSelectedSubject] = useState(initialSubject || 'all');
   const [activeQuestion, setActiveQuestion] = useState(null);
@@ -277,6 +286,29 @@ export default function MistakeNotebookModal({ onClose, onStartCustomTest, initi
 
         {/* Question Cards List */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
+          {mistakes.length > 0 && (
+            <AiInlineActionCard
+              title="🧠 AI Mistake Pattern Diagnosis"
+              subtitle="Aapki galti diary ke topics dekhkar recurring silly errors aur fix bataayega"
+              buttonLabel="Spot My Mistake Pattern"
+              payloadBuilder={() => ({
+                mode: 'test_recovery',
+                testSummary: {
+                  testTitle: 'Mistake Notebook SRS Audit',
+                  totalSavedMistakes: mistakes.length,
+                  dueToday: dueMistakes.length,
+                  topSubjectsAndTopics: mistakes
+                    .slice(0, 12)
+                    .map((m) => `${m.subject || 'Subject'}: ${m.topic || 'Question'}`),
+                },
+              })}
+              lang={lang}
+              user={user}
+              onOpenAuth={onOpenAuth}
+              onOpenPassPro={onOpenPassPro}
+              compact
+            />
+          )}
           {filteredMistakes.length === 0 ? (
             <div className="text-center py-12">
               <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3 opacity-60" />
@@ -403,11 +435,21 @@ export default function MistakeNotebookModal({ onClose, onStartCustomTest, initi
                       </div>
                     )}
                     {q.aiTrickNote && (
-                      <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/35 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">
-                        <div className="text-[11px] font-black text-indigo-300 mb-1">
-                          ✨ Saved AI 5-Sec Shortcut Note
+                      <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/35 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-black text-indigo-300">
+                            ✨ Saved AI 5-Sec Shortcut Note
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => speakAiText(q.aiTrickNote, lang)}
+                            onDoubleClick={() => stopAiSpeech()}
+                            className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-bold text-teal-300 cursor-pointer"
+                          >
+                            🔊 सुनें
+                          </button>
                         </div>
-                        {q.aiTrickNote}
+                        <div>{q.aiTrickNote}</div>
                       </div>
                     )}
                   </div>

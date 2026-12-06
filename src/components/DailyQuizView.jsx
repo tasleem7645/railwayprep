@@ -12,8 +12,17 @@ import QuestionContentRenderer, { OptionContentRenderer, MathText } from './Ques
 import { getQuestionImage } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
 import { buildChallengeUrl } from '../utils/challengeLinkHelper';
+import AiTrickTutorBox from './AiTrickTutorBox';
 
-export default function DailyQuizView({ onOpenPassPro, onOpenMistakes, onRecordStudy, studyStreak = null }) {
+export default function DailyQuizView({
+  user = null,
+  hasPassPro = false,
+  onOpenAuth = null,
+  onOpenPassPro,
+  onOpenMistakes,
+  onRecordStudy,
+  studyStreak = null,
+}) {
   const [activeTab, setActiveTab] = useState('today'); // 'today' | 'archive' | 'leaderboard'
   const [activeQuiz, setActiveQuiz] = useState(null);
   
@@ -342,6 +351,10 @@ export default function DailyQuizView({ onOpenPassPro, onOpenMistakes, onRecordS
       {activeQuiz && (
         <RapidQuizRunnerModal
           quiz={activeQuiz}
+          user={user}
+          hasPassPro={hasPassPro}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
           onClose={() => setActiveQuiz(null)}
           onFinishQuiz={(correctCount, total) => {
             saveStats(correctCount, total);
@@ -355,7 +368,16 @@ export default function DailyQuizView({ onOpenPassPro, onOpenMistakes, onRecordS
 }
 
 // Subcomponent: Dedicated In-built 10-Question Quiz Runner Modal
-function RapidQuizRunnerModal({ quiz, onClose, onFinishQuiz, onOpenMistakes }) {
+function RapidQuizRunnerModal({
+  quiz,
+  user = null,
+  hasPassPro = false,
+  onOpenAuth = null,
+  onOpenPassPro = null,
+  onClose,
+  onFinishQuiz,
+  onOpenMistakes,
+}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [timeLeft, setTimeLeft] = useState(quiz.durationMins * 60);
@@ -688,11 +710,46 @@ function RapidQuizRunnerModal({ quiz, onClose, onFinishQuiz, onOpenMistakes }) {
 
               {/* Solution box in review mode */}
               {isSubmitted && currentQ.solution && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-teal-500/30 text-xs space-y-1">
+                <div className="p-4 rounded-xl bg-slate-950 border border-teal-500/30 text-xs space-y-2">
                   <div className="font-bold text-teal-400">💡 विस्तृत समाधान (Solution):</div>
                   <div className="text-slate-300 leading-relaxed">
                     <MathText text={lang === 'hi' ? (currentQ.solution?.hi || currentQ.solution?.en) : (currentQ.solution?.en || currentQ.solution?.hi)} />
                   </div>
+                  <AiTrickTutorBox
+                    question={
+                      lang === 'hi'
+                        ? currentQ.question?.hi || currentQ.question?.en || ''
+                        : currentQ.question?.en || currentQ.question?.hi || ''
+                    }
+                    options={
+                      (lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || []
+                    }
+                    correctOption={
+                      ((lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || [])[
+                        currentQ.correctIndex
+                      ] || ''
+                    }
+                    userWrongOption={
+                      answers[currentQ.id] !== undefined && answers[currentQ.id] !== currentQ.correctIndex
+                        ? ((lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || [])[
+                            answers[currentQ.id]
+                          ] || ''
+                        : ''
+                    }
+                    questionId={`dq_${currentQ.id}`}
+                    subject={currentQ.subject || quiz.subject || 'Daily Rapid Quiz'}
+                    topic={currentQ.topic || quiz.title || 'Daily Rapid Quiz'}
+                    lang={lang}
+                    fallbackHint={
+                      lang === 'hi'
+                        ? currentQ.solution?.hi || currentQ.solution?.en || ''
+                        : currentQ.solution?.en || currentQ.solution?.hi || ''
+                    }
+                    user={user}
+                    hasPassPro={hasPassPro}
+                    onOpenAuth={onOpenAuth}
+                    onOpenPassPro={onOpenPassPro}
+                  />
                 </div>
               )}
             </>
