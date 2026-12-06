@@ -921,6 +921,13 @@ export default function TestResultModal({
                       }
                       options={getOptionsList(activeReviewQ, reviewLang)}
                       correctOption={getOptionsList(activeReviewQ, reviewLang)[activeReviewQ.correctIndex] || ''}
+                      userWrongOption={
+                        userAns !== undefined && userAns !== activeReviewQ.correctIndex
+                          ? getOptionsList(activeReviewQ, reviewLang)[userAns] || ''
+                          : ''
+                      }
+                      questionId={`${test.id}_${activeReviewQ.id}`}
+                      subject={activeReviewQ.subject || activeReviewQ.section || 'General Science'}
                       topic={activeReviewQ.topic || activeReviewQ.section || test.title}
                       lang={reviewLang}
                       fallbackHint={

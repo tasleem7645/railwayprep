@@ -217,14 +217,17 @@ async function rejectPaymentRecord(
 }
 
 async function buildStatsMessage(adminClient: SupabaseClient) {
-  const [{ data: profiles }, { data: payments }, { data: openReports }] = await Promise.all([
+  const [{ data: profiles }, { data: payments }, { data: openReports }, cacheRes] = await Promise.all([
     adminClient.from('profiles').select('id, pass_pro_plan, created_at').limit(5000),
     adminClient.from('pass_pro_payments').select('id, amount, status, created_at').limit(5000),
     adminClient.from('question_reports').select('id').eq('status', 'open').limit(500),
+    adminClient.from('ai_explanation_cache').select('hit_count').limit(5000),
   ]);
 
   const profList = profiles || [];
   const payList = payments || [];
+  const cacheList = !cacheRes.error && Array.isArray(cacheRes.data) ? cacheRes.data : [];
+  const aiTotalHits = cacheList.reduce((s, r) => s + Number(r.hit_count || 1), 0);
   const todayIst = toIstString(new Date().toISOString()).slice(0, 10);
 
   const paidUsers = profList.filter((u) => u.pass_pro_plan === 'paid').length;
@@ -241,6 +244,7 @@ async function buildStatsMessage(adminClient: SupabaseClient) {
     `• Settled Income: <b>₹${settledInr}</b> (${approvedPays.length} txns)\n` +
     `• Pending UTR Queue: <b>${pendingPays.length}</b>\n` +
     `• Open Question Reports: <b>${(openReports || []).length}</b>\n` +
+    `• AI Cached Bank: <b>${cacheList.length} Qs</b> (${aiTotalHits} total serves)\n` +
     `🕒 <i>${escHtml(toIstString(new Date().toISOString()))} IST</i>`
   );
 }

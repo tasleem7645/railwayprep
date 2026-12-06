@@ -402,6 +402,14 @@ export default function MistakeNotebookModal({ onClose, onStartCustomTest, initi
                         <MathText text={sol || 'Official Railway Answer Key solution.'} />
                       </div>
                     )}
+                    {q.aiTrickNote && (
+                      <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/35 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed">
+                        <div className="text-[11px] font-black text-indigo-300 mb-1">
+                          ✨ Saved AI 5-Sec Shortcut Note
+                        </div>
+                        {q.aiTrickNote}
+                      </div>
+                    )}
                   </div>
                 </div>
               );

@@ -1014,6 +1014,8 @@ export default function PYQExplorerView({
                       }
                       options={opts}
                       correctOption={opts[correctIdx] || ''}
+                      questionId={q.id}
+                      subject={q._subject || 'Railway PYQ'}
                       topic={`${q._subject} • ${q._topic}`}
                       lang={lang}
                       fallbackHint={
