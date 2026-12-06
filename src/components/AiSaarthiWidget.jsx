@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Bot,
   X,
@@ -10,9 +10,15 @@ import {
   Crown,
   Volume2,
   Square,
+  GripVertical,
+  Move,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import { invokeAiMentor, speakAiText, stopAiSpeech } from '../utils/aiMentorHelper';
+
+const POS_STORAGE_KEY = 'railwayprep_saarthi_pos_v1';
+const DRAG_THRESHOLD_PX = 5;
+const KEY_STEP_PX = 20;
 
 const QUICK_PROMPTS = [
   'ALP A-1 Eye Test 6/6 & color rule kya hai?',
@@ -44,8 +50,228 @@ export default function AiSaarthiWidget({
   const [errorMsg, setErrorMsg] = useState('');
   const [limitHit, setLimitHit] = useState(false);
   const [speakingIdx, setSpeakingIdx] = useState(null);
+  const [pillPos, setPillPos] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(POS_STORAGE_KEY) || 'null');
+      if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+        return { x: saved.x, y: saved.y };
+      }
+    } catch {}
+    return null;
+  });
+  const [drawerPos, setDrawerPos] = useState(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [liveAnnouncement, setLiveAnnouncement] = useState('');
+
+  const containerRef = useRef(null);
+  const dragSessionRef = useRef(null);
+  const suppressNextClickRef = useRef(false);
+  const announceTimerRef = useRef(null);
 
   useEffect(() => () => stopAiSpeech(), []);
+
+  useEffect(() => () => clearTimeout(announceTimerRef.current), []);
+
+  const announcePosition = useCallback((x, y, elW, elH) => {
+    if (typeof window === 'undefined') return;
+    const midX = window.innerWidth / 2;
+    const midY = window.innerHeight / 2;
+    const vSide = y + elH / 2 < midY ? 'top' : 'bottom';
+    const hSide = x + elW / 2 < midX ? 'left' : 'right';
+    clearTimeout(announceTimerRef.current);
+    setLiveAnnouncement(`AI Saarthi moved to ${vSide} ${hSide}`);
+    announceTimerRef.current = setTimeout(() => setLiveAnnouncement(''), 1100);
+  }, []);
+
+  const clampToViewport = useCallback((x, y, elWidth, elHeight) => {
+    if (typeof window === 'undefined') return { x, y };
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const padX = 8;
+    const topSafe = 64; // Keep clear of sticky top navbar
+    const bottomSafe = vw < 1024 ? 76 : 16; // Keep clear of MobileBottomNav on mobile
+    const maxLeft = Math.max(padX, vw - elWidth - padX);
+    const maxTop = Math.max(topSafe, vh - elHeight - bottomSafe);
+    return {
+      x: Math.round(Math.max(padX, Math.min(x, maxLeft))),
+      y: Math.round(Math.max(topSafe, Math.min(y, maxTop))),
+    };
+  }, []);
+
+  // Re-clamp saved position whenever viewport resizes / rotates or open state switches
+  useEffect(() => {
+    const syncBounds = () => {
+      const el = containerRef.current;
+      if (!el) return;
+      const w = el.offsetWidth || (open ? 360 : 145);
+      const h = el.offsetHeight || (open ? 420 : 42);
+      if (!open && pillPos) {
+        const clamped = clampToViewport(pillPos.x, pillPos.y, w, h);
+        if (clamped.x !== pillPos.x || clamped.y !== pillPos.y) {
+          setPillPos(clamped);
+        }
+      } else if (open) {
+        if (drawerPos) {
+          const clamped = clampToViewport(drawerPos.x, drawerPos.y, w, h);
+          if (clamped.x !== drawerPos.x || clamped.y !== drawerPos.y) {
+            setDrawerPos(clamped);
+          }
+        } else if (pillPos) {
+          // Anchor open drawer smoothly near user's pill position without clipping offscreen
+          setDrawerPos(clampToViewport(pillPos.x - Math.max(0, w - 150), pillPos.y - Math.max(0, h - 46), w, h));
+        }
+      }
+    };
+    const raf = requestAnimationFrame(syncBounds);
+    window.addEventListener('resize', syncBounds);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', syncBounds);
+    };
+  }, [open, pillPos, drawerPos, clampToViewport]);
+
+  const startPointerDrag = useCallback(
+    (event, mode) => {
+      if (event.button !== undefined && event.button !== 0) return;
+      // Ignore child interactive controls unless the handle itself or closed pill was pressed
+      if (mode === 'drawer') {
+        const btn = event.target?.closest?.('button, input, textarea, a');
+        if (btn && btn !== event.currentTarget) return;
+      }
+      const el = containerRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const handleEl = event.currentTarget;
+      try {
+        handleEl.setPointerCapture(event.pointerId);
+      } catch {}
+
+      dragSessionRef.current = {
+        pointerId: event.pointerId,
+        mode,
+        startX: event.clientX,
+        startY: event.clientY,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        elW: rect.width,
+        elH: rect.height,
+        moved: false,
+      };
+    },
+    []
+  );
+
+  const movePointerDrag = useCallback(
+    (event) => {
+      const sess = dragSessionRef.current;
+      if (!sess || event.pointerId !== sess.pointerId) return;
+      const dist = Math.hypot(event.clientX - sess.startX, event.clientY - sess.startY);
+      if (!sess.moved) {
+        if (dist < DRAG_THRESHOLD_PX) return;
+        sess.moved = true;
+        setIsDragging(true);
+      }
+      const next = clampToViewport(
+        event.clientX - sess.offsetX,
+        event.clientY - sess.offsetY,
+        sess.elW,
+        sess.elH
+      );
+      if (sess.mode === 'pill') {
+        setPillPos(next);
+      } else {
+        setDrawerPos(next);
+      }
+    },
+    [clampToViewport]
+  );
+
+  const endPointerDrag = useCallback(
+    (event) => {
+      const sess = dragSessionRef.current;
+      if (!sess || (event?.pointerId !== undefined && event.pointerId !== sess.pointerId)) return;
+      dragSessionRef.current = null;
+      setIsDragging(false);
+
+      if (sess.moved) {
+        suppressNextClickRef.current = true;
+        setTimeout(() => {
+          suppressNextClickRef.current = false;
+        }, 120);
+
+        const el = containerRef.current;
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          const finalPos = clampToViewport(rect.left, rect.top, sess.elW, sess.elH);
+          if (sess.mode === 'pill') {
+            setPillPos(finalPos);
+            try {
+              localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(finalPos));
+            } catch {}
+          } else {
+            setDrawerPos(finalPos);
+          }
+          announcePosition(finalPos.x, finalPos.y, sess.elW, sess.elH);
+        }
+      }
+    },
+    [clampToViewport, announcePosition]
+  );
+
+  const handleDragKeyDown = useCallback(
+    (event, mode) => {
+      const deltas = {
+        ArrowLeft: [-KEY_STEP_PX, 0],
+        ArrowRight: [KEY_STEP_PX, 0],
+        ArrowUp: [0, -KEY_STEP_PX],
+        ArrowDown: [0, KEY_STEP_PX],
+      }[event.key];
+      if (!deltas) return;
+      event.preventDefault();
+      const el = containerRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const next = clampToViewport(rect.left + deltas[0], rect.top + deltas[1], rect.width, rect.height);
+      if (mode === 'pill') {
+        setPillPos(next);
+        try {
+          localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(next));
+        } catch {}
+      } else {
+        setDrawerPos(next);
+      }
+      announcePosition(next.x, next.y, rect.width, rect.height);
+    },
+    [clampToViewport, announcePosition]
+  );
+
+  const cycleCornerDock = useCallback(() => {
+    const el = containerRef.current;
+    if (!el || typeof window === 'undefined') return;
+    const rect = el.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const corners = [
+      clampToViewport(vw - w - 12, vh - h - (vw < 1024 ? 76 : 16), w, h), // bottom-right
+      clampToViewport(10, vh - h - (vw < 1024 ? 76 : 16), w, h), // bottom-left
+      clampToViewport(10, 68, w, h), // top-left
+      clampToViewport(vw - w - 12, 68, w, h), // top-right
+    ];
+    const currentIdx = corners.findIndex(
+      (c) => Math.abs(c.x - rect.left) < 40 && Math.abs(c.y - rect.top) < 40
+    );
+    const next = corners[(currentIdx + 1) % corners.length];
+    setDrawerPos(next);
+    const pillNext = clampToViewport(next.x + Math.max(0, w - 150), next.y + Math.max(0, h - 46), 145, 42);
+    setPillPos(pillNext);
+    try {
+      localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(pillNext));
+    } catch {}
+    announcePosition(next.x, next.y, w, h);
+  }, [clampToViewport, announcePosition]);
 
   const handleSend = async (overrideText = null) => {
     const q = String(overrideText ?? query).trim();
@@ -95,49 +321,139 @@ export default function AiSaarthiWidget({
   };
 
   if (!open) {
+    const pillStyle = pillPos
+      ? { left: `${pillPos.x}px`, top: `${pillPos.y}px`, right: 'auto', bottom: 'auto' }
+      : undefined;
+
     return (
-      <button
-        type="button"
-        onClick={() => {
-          setOpen(true);
-          trackEvent('ai_saarthi_open');
-        }}
-        aria-label="Open RailwayPrep AI Saarthi Mentor"
-        className="fixed bottom-20 lg:bottom-5 right-4 z-40 px-4 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-500 text-white font-black text-xs shadow-2xl shadow-indigo-950/80 border border-indigo-300/40 flex items-center gap-2 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-      >
-        <Bot className="w-4 h-4 text-amber-300" />
-        <span>AI Saarthi</span>
-        <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[9px] font-black">24×7</span>
-      </button>
+      <>
+        <div className="sr-only" aria-live="polite">
+          {liveAnnouncement}
+        </div>
+        <button
+          ref={containerRef}
+          type="button"
+          style={{
+            ...pillStyle,
+            touchAction: 'none',
+            WebkitUserSelect: 'none',
+            userSelect: 'none',
+          }}
+          onPointerDown={(e) => startPointerDrag(e, 'pill')}
+          onPointerMove={movePointerDrag}
+          onPointerUp={endPointerDrag}
+          onPointerCancel={endPointerDrag}
+          onLostPointerCapture={endPointerDrag}
+          onKeyDown={(e) => handleDragKeyDown(e, 'pill')}
+          onClick={() => {
+            if (suppressNextClickRef.current) return;
+            if (pillPos && typeof window !== 'undefined') {
+              const estW = Math.min(window.innerWidth - 24, 384);
+              const estH = Math.min(Math.round(window.innerHeight * 0.72), 460);
+              setDrawerPos(
+                clampToViewport(
+                  pillPos.x - Math.max(0, estW - 145),
+                  pillPos.y - Math.max(0, estH - 44),
+                  estW,
+                  estH
+                )
+              );
+            } else {
+              setDrawerPos(null);
+            }
+            setOpen(true);
+            trackEvent('ai_saarthi_open');
+          }}
+          title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
+          aria-label="Open RailwayPrep AI Saarthi Mentor. Drag to slide anywhere or use arrow keys to reposition."
+          className={`fixed bottom-20 lg:bottom-5 right-4 z-40 print:hidden pl-2.5 pr-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-500 text-white font-black text-xs shadow-2xl shadow-indigo-950/80 border border-indigo-300/40 flex items-center gap-1.5 select-none ${
+            isDragging
+              ? 'scale-105 cursor-grabbing ring-2 ring-teal-300/70 transition-none'
+              : 'hover:scale-105 active:scale-95 cursor-grab transition-transform'
+          }`}
+        >
+          <GripVertical className="w-3.5 h-3.5 text-white/75 shrink-0" />
+          <Bot className="w-4 h-4 text-amber-300 shrink-0" />
+          <span>AI Saarthi</span>
+          <span className="px-1.5 py-0.5 rounded-full bg-white/15 text-[9px] font-black">24×7</span>
+        </button>
+      </>
     );
   }
 
+  const drawerStyle = drawerPos
+    ? { left: `${drawerPos.x}px`, top: `${drawerPos.y}px`, right: 'auto', bottom: 'auto' }
+    : undefined;
+
   return (
-    <div className="fixed bottom-20 lg:bottom-5 right-3 sm:right-5 z-40 w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-slate-900 border border-indigo-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] animate-fade-in">
-      <div className="px-4 py-3 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 border-b border-slate-800 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center">
-            <Bot className="w-4 h-4 text-teal-300" />
-          </div>
-          <div>
-            <div className="text-xs font-black text-white flex items-center gap-1.5">
-              <span>RailwayPrep AI Saarthi</span>
-              <Sparkles className="w-3 h-3 text-amber-300" />
+    <>
+      <div className="sr-only" aria-live="polite">
+        {liveAnnouncement}
+      </div>
+      <div
+        ref={containerRef}
+        style={drawerStyle}
+        className={`fixed bottom-20 lg:bottom-5 right-3 sm:right-5 z-40 print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-slate-900 border border-indigo-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] ${
+          isDragging ? 'ring-2 ring-teal-400/70' : 'animate-fade-in'
+        }`}
+      >
+        <div className="px-3.5 py-2.5 bg-gradient-to-r from-indigo-950 via-slate-900 to-teal-950 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              style={{
+                touchAction: 'none',
+                WebkitUserSelect: 'none',
+                userSelect: 'none',
+              }}
+              onPointerDown={(e) => startPointerDrag(e, 'drawer')}
+              onPointerMove={movePointerDrag}
+              onPointerUp={endPointerDrag}
+              onPointerCancel={endPointerDrag}
+              onLostPointerCapture={endPointerDrag}
+              onKeyDown={(e) => handleDragKeyDown(e, 'drawer')}
+              aria-label="Drag AI Saarthi panel handle. Use arrow keys to move."
+              title="Drag to move AI Saarthi • Arrow keys to nudge"
+              className={`p-1.5 rounded-lg bg-slate-800/70 border border-slate-700/80 text-slate-300 hover:text-teal-300 shrink-0 ${
+                isDragging ? 'cursor-grabbing text-teal-300' : 'cursor-grab'
+              }`}
+            >
+              <GripVertical className="w-3.5 h-3.5" />
+            </button>
+            <div className="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center shrink-0">
+              <Bot className="w-4 h-4 text-teal-300" />
             </div>
-            <div className="text-[10px] text-slate-400">Free 2/day • Maha VIP 50/day Mentor</div>
+            <div className="min-w-0">
+              <div className="text-xs font-black text-white flex items-center gap-1.5 truncate">
+                <span>RailwayPrep AI Saarthi</span>
+                <Sparkles className="w-3 h-3 text-amber-300 shrink-0" />
+              </div>
+              <div className="text-[10px] text-slate-400 truncate">Free 2/day • Maha VIP 50/day Mentor</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={cycleCornerDock}
+              title="Move to another corner"
+              aria-label="Move AI Saarthi to next screen corner"
+              className="p-1.5 rounded-xl bg-slate-800/80 text-slate-400 hover:text-teal-300 cursor-pointer"
+            >
+              <Move className="w-3.5 h-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                stopAiSpeech();
+                setOpen(false);
+              }}
+              aria-label="Close AI Saarthi"
+              className="p-1.5 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            stopAiSpeech();
-            setOpen(false);
-          }}
-          className="p-1.5 rounded-xl bg-slate-800/80 text-slate-400 hover:text-white cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
 
       <div className="flex-1 overflow-y-auto p-3.5 space-y-3 custom-scrollbar text-xs">
         <div className="flex flex-wrap gap-1.5">
@@ -270,5 +586,6 @@ export default function AiSaarthiWidget({
         )}
       </form>
     </div>
+    </>
   );
 }
