@@ -638,6 +638,29 @@ Deno.serve(async (req) => {
 
     const mode = String(payload.mode || '');
 
+    // 1B. Nightly Business Digest Push (verified via TELEGRAM_ADMIN_WEBHOOK_SECRET)
+    if (mode === 'send_digest') {
+      const expectedSecret = await computeWebhookSecret(ADMIN_BOT_TOKEN || BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY, EXPLICIT_WH_SECRET);
+      const recvSecret = (req.headers.get('x-telegram-bot-api-secret-token') || '').trim();
+      if (!expectedSecret || recvSecret !== expectedSecret) {
+        return jsonRes({ ok: false, error: 'Unauthorized digest trigger' }, 403);
+      }
+      const statsText = await buildStatsMessage(adminClient);
+      const tgRes = await tgCall(BOT_TOKEN, 'sendMessage', {
+        chat_id: ADMIN_CHAT_ID,
+        text: statsText.replace('Live Admin Stats', 'Nightly Business Digest'),
+        parse_mode: 'HTML',
+        disable_web_page_preview: true,
+        reply_markup: {
+          inline_keyboard: [[
+            { text: '🔄 Sync Google Sheet', callback_data: 'sync_sheets' },
+            { text: '♻️ Refresh Stats', callback_data: 'stats_refresh' },
+          ]],
+        },
+      });
+      return jsonRes({ ok: Boolean(tgRes?.ok), mode: 'send_digest', telegram_response: tgRes });
+    }
+
     // 2. Auto-UTR Verifier from Gmail + Apps Script Trigger (strictly requires GSHEETS_WEBHOOK_SECRET)
     if (mode === 'auto_verify_utr') {
       const providedSecret = String(req.headers.get('x-sheets-secret') || payload.secret || '').trim();

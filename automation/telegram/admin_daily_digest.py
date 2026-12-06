@@ -35,10 +35,24 @@ def fetch_table(sb_url: str, sb_key: str, table: str, select: str) -> list:
 def send_admin_digest(dry_run: bool = False):
     sb_url = os.getenv('SUPABASE_URL', '').strip()
     sb_key = os.getenv('SUPABASE_SERVICE_ROLE_KEY', '').strip()
+    wh_secret = os.getenv('TELEGRAM_ADMIN_WEBHOOK_SECRET', '').strip()
     admin_token = os.getenv('TELEGRAM_ADMIN_BOT_TOKEN', '').strip() or BOT_TOKEN
 
     if not (sb_url and sb_key):
-        print('ADMIN_DIGEST: SUPABASE_URL/SERVICE_ROLE_KEY not set — skipping.')
+        if wh_secret and not dry_run:
+            edge_base = (sb_url or 'https://xzzupkexiztaustarwff.supabase.co').rstrip('/')
+            r = requests.post(
+                f'{edge_base}/functions/v1/telegram-notify',
+                headers={
+                    'Content-Type': 'application/json',
+                    'x-telegram-bot-api-secret-token': wh_secret,
+                },
+                json={'mode': 'send_digest'},
+                timeout=20,
+            )
+            print('ADMIN_DIGEST_EDGE:', r.status_code, r.text[:200])
+            return
+        print('ADMIN_DIGEST: SUPABASE_SERVICE_ROLE_KEY & TELEGRAM_ADMIN_WEBHOOK_SECRET not set — skipping.')
         return
     if not (admin_token and ADMIN_CHAT_ID):
         print('ADMIN_DIGEST: Bot token / ADMIN_CHAT_ID missing — skipping.')

@@ -88,15 +88,28 @@ jobs:
                   pairs.append(f'{k}={v}')
           if pairs:
               r = subprocess.run(
-                  ['npx', '-y', 'supabase', 'secrets', 'set', '--project-ref', 'xzzupkexiztaustarwff', *pairs],
+                  ['npx', '-y', 'supabase', 'secrets', 'set', '--project-ref', 'xzzupkexiztaustarwff', '--yes', *pairs],
+                  input='y\n',
                   capture_output=True,
                   text=True,
               )
               print('SECRETS_SET_RC:', r.returncode)
               if r.stdout:
                   print(r.stdout[:300])
-              if r.returncode != 0 and r.stderr:
-                  print('SECRETS_SET_WARN:', r.stderr[:300])
+              if r.returncode != 0:
+                  print('SECRETS_SET_WARN:', r.stderr[-300:])
+                  secret_items = [{'name': p.split('=', 1)[0], 'value': p.split('=', 1)[1]} for p in pairs]
+                  sreq = urllib.request.Request(
+                      'https://api.supabase.com/v1/projects/xzzupkexiztaustarwff/secrets',
+                      data=json.dumps(secret_items).encode('utf-8'),
+                      headers={
+                          'Authorization': f"Bearer {os.environ['SUPABASE_ACCESS_TOKEN']}",
+                          'Content-Type': 'application/json',
+                      },
+                      method='POST',
+                  )
+                  with urllib.request.urlopen(sreq, timeout=20) as sresp:
+                      print('SECRETS_API_STATUS:', sresp.status)
 
           adm_tok = os.environ.get('TELEGRAM_ADMIN_BOT_TOKEN', '').strip()
           wh_sec = os.environ.get('TELEGRAM_ADMIN_WEBHOOK_SECRET', '').strip()
