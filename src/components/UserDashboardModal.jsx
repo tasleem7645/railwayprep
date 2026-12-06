@@ -186,17 +186,29 @@ export default function UserDashboardModal({
       if (!payErr && payData) setPayments(payData);
       if (!profErr && profData) setAllProfiles(profData);
 
-      // Fallback via sheets-sync admin_snapshot if client RLS blocked profiles/payments
+      // Fallback via admin_get_ledger_snapshot RPC / sheets-sync if client RLS blocked profiles/payments
       if (payErr || profErr || !profData || profData.length === 0) {
-        const { data: snapData, error: snapErr } = await supabase.functions.invoke('sheets-sync', {
-          body: { mode: 'admin_snapshot' },
-        });
-        if (!snapErr && snapData?.ok) {
-          if (Array.isArray(snapData.payments)) setPayments(snapData.payments);
-          if (Array.isArray(snapData.profiles)) setAllProfiles(snapData.profiles);
-        } else if (profErr || payErr) {
-          const detail = snapErr ? await extractFnError(snapErr) : (profErr?.message || payErr?.message);
-          setAdminMsg(`ℹ️ Admin fetch notice: ${detail}`);
+        let resolvedFromRpc = false;
+        try {
+          const { data: rpcSnap, error: rpcErr } = await supabase.rpc('admin_get_ledger_snapshot');
+          if (!rpcErr && rpcSnap) {
+            if (Array.isArray(rpcSnap.payments)) setPayments(rpcSnap.payments);
+            if (Array.isArray(rpcSnap.profiles)) setAllProfiles(rpcSnap.profiles);
+            resolvedFromRpc = true;
+          }
+        } catch {}
+
+        if (!resolvedFromRpc) {
+          const { data: snapData, error: snapErr } = await supabase.functions.invoke('sheets-sync', {
+            body: { mode: 'admin_snapshot' },
+          });
+          if (!snapErr && snapData?.ok) {
+            if (Array.isArray(snapData.payments)) setPayments(snapData.payments);
+            if (Array.isArray(snapData.profiles)) setAllProfiles(snapData.profiles);
+          } else if (profErr || payErr) {
+            const detail = snapErr ? await extractFnError(snapErr) : (profErr?.message || payErr?.message);
+            setAdminMsg(`ℹ️ Admin fetch notice: ${detail}`);
+          }
         }
       }
     } catch (e) {
