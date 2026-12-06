@@ -19,6 +19,7 @@ import NcertChapterQuizPanel from './NcertChapterQuizPanel';
 import { trackEvent } from '../utils/googleServices';
 
 const PyqWeightageAnalyzerPanel = lazy(() => import('./PyqWeightageAnalyzerPanel'));
+const MedicalAndDvToolsPanel = lazy(() => import('./MedicalAndDvToolsPanel'));
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
@@ -140,6 +141,8 @@ export default function AspirantToolsHub({
           { key: 'answer-key', label: '📄 Answer Key Checker' },
           { key: 'pyq-weightage', label: '📊 PYQ Weightage & Repeats' },
           { key: 'admit-links', label: '🎯 Admit Card & 21 RRBs' },
+          { key: 'medical-eye', label: '👁️ A-1/A-2 Medical Eye Test' },
+          { key: 'dv-checker', label: '📋 DV & Caste Checker' },
           { key: 'photo-resizer', label: '📸 Photo & Sign Resizer' },
           { key: 'rejection-checker', label: '⚠️ Form Rejection Check' },
           { key: 'ncert-quiz', label: '📖 26 NCERT PYQ Quiz' },
@@ -253,6 +256,22 @@ export default function AspirantToolsHub({
             onStartCustomQuiz={onStartCustomQuiz}
             onStartMock={onStartMock}
             onNavigateRoute={onNavigateRoute}
+          />
+        </Suspense>
+      )}
+
+      {/* TOOL 0K: A-1/A-2 MEDICAL VISION SIMULATOR & DV CRUCIAL DATE CHECKER */}
+      {(activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
+        <Suspense
+          fallback={
+            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-16 text-center text-sm text-slate-300 font-bold">
+              Loading RRB Medical &amp; DV Simulator...
+            </div>
+          }
+        >
+          <MedicalAndDvToolsPanel
+            key={activeTool}
+            initialMode={activeTool === 'dv-checker' ? 'dv' : 'medical'}
           />
         </Suspense>
       )}

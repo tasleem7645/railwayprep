@@ -6,7 +6,9 @@ import {
 } from 'lucide-react';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
+import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
+import { trackEvent } from '../utils/googleServices';
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
 import {
@@ -31,6 +33,7 @@ export default function PYQExplorerView({
   railwayTests,
   getTestAccess,
   session,
+  hasPassPro = false,
   onOpenAuth,
   onOpenPassPro,
   onStartTopicQuiz,
@@ -277,6 +280,19 @@ export default function PYQExplorerView({
   useEffect(() => {
     setPage(1);
   }, [selectedSubject, selectedChapter, selectedTopic, searchQuery, statusFilter]);
+
+  useEffect(() => {
+    const cleanQ = searchQuery.trim();
+    if (cleanQ.length < 3 || loadingPack || filteredQuestions.length > 0) return undefined;
+    const t = setTimeout(() => {
+      trackEvent('pyq_zero_result_search', {
+        query: cleanQ.slice(0, 60),
+        exam: selectedExamKey,
+        subject: selectedSubject,
+      });
+    }, 750);
+    return () => clearTimeout(t);
+  }, [searchQuery, filteredQuestions.length, loadingPack, selectedExamKey, selectedSubject]);
 
   const totalPages = Math.max(1, Math.ceil(filteredQuestions.length / QUESTIONS_PER_PAGE));
   const pagedQuestions = useMemo(() => {
@@ -987,9 +1003,29 @@ export default function PYQExplorerView({
                   </div>
                 </div>
 
-                {isSolShown && q.solution && (
-                  <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/30">
-                    <MultiMethodSolutionBox solution={q.solution} lang={lang} compact />
+                {isSolShown && (
+                  <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/30 space-y-2">
+                    {q.solution && <MultiMethodSolutionBox solution={q.solution} lang={lang} compact />}
+                    <AiTrickTutorBox
+                      question={
+                        typeof q.question === 'object'
+                          ? q.question?.[lang] || q.question?.en || q.question?.hi || ''
+                          : String(q.question || '')
+                      }
+                      options={opts}
+                      correctOption={opts[correctIdx] || ''}
+                      topic={`${q._subject} • ${q._topic}`}
+                      lang={lang}
+                      fallbackHint={
+                        typeof q.solution === 'object'
+                          ? q.solution?.trick?.[lang] || q.solution?.[lang] || q.solution?.en || ''
+                          : String(q.solution || '')
+                      }
+                      user={session?.user || null}
+                      hasPassPro={hasPassPro}
+                      onOpenAuth={onOpenAuth}
+                      onOpenPassPro={onOpenPassPro}
+                    />
                   </div>
                 )}
               </div>

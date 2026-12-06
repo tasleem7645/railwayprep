@@ -39,6 +39,16 @@ const envGscVerification =
     ? import.meta.env.VITE_GSC_VERIFICATION
     : '';
 
+const envClarityProjectId =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_CLARITY_PROJECT_ID
+    ? import.meta.env.VITE_CLARITY_PROJECT_ID
+    : '';
+
+const envVapidPublicKey =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_VAPID_PUBLIC_KEY
+    ? import.meta.env.VITE_VAPID_PUBLIC_KEY
+    : '';
+
 export const MONETIZATION_CONFIG = {
   // 0. BRAND & COMPLIANCE PROFILE (Privacy-safe defaults until ready for KYC filing)
   business: {
@@ -63,10 +73,43 @@ export const MONETIZATION_CONFIG = {
     passProPrice: 49, // In INR (₹49 for 1 Year Pass Pro — all mock tests, NCERT Pro labs & solved PDFs)
     passProRegularPrice: 499, // Strikethrough comparison price in INR
     passProValidityDays: 365,
+    plans: {
+      cbat_express_15d: {
+        key: 'cbat_express_15d',
+        name: 'Exam Express & CBAT Pass',
+        badge: '15-Day Sprint',
+        price: 19,
+        regularPrice: 99,
+        validityDays: 15,
+        tagNote: '[15D Express]',
+        tagline: 'Last-minute exam & ALP CBAT Psycho rapid access (15 Days)',
+      },
+      pass_pro_annual: {
+        key: 'pass_pro_annual',
+        name: 'RailwayPrep Pass Pro',
+        badge: 'Most Popular',
+        price: 49,
+        regularPrice: 499,
+        validityDays: 365,
+        tagNote: '',
+        tagline: 'All 1,075+ Bilingual Mocks, PYQs, NCERT Labs & A4 PDFs (1 Year)',
+      },
+      maha_pack_vip: {
+        key: 'maha_pack_vip',
+        name: 'Railway Maha Pack VIP',
+        badge: 'All-In-One VIP',
+        price: 149,
+        regularPrice: 999,
+        validityDays: 365,
+        tagNote: '[MAHA VIP]',
+        tagline: '1 Year All-India VIP + CBAT Pro + Unlimited AI Trick Tutor + Crash PDFs',
+      },
+    },
     coupons: [
-      { code: 'RAIL10', discountInr: 10, label: 'Launch Offer — Flat ₹10 OFF (Pay ₹39)', active: true },
-      { code: 'ALP20', discountInr: 10, label: 'ALP Special — ₹10 OFF (Pay ₹39)', active: true },
-      { code: 'EXAM10', discountInr: 10, label: 'Exam Season — ₹10 OFF (Pay ₹39)', active: true },
+      { code: 'RAIL10', discountInr: 10, label: 'Launch Offer — Flat ₹10 OFF', active: true },
+      { code: 'ALP20', discountInr: 10, label: 'ALP Special — ₹10 OFF', active: true },
+      { code: 'EXAM10', discountInr: 10, label: 'Exam Season — ₹10 OFF', active: true },
+      { code: 'MAHA20', discountInr: 20, label: 'Maha Pack — Flat ₹20 OFF', active: true },
     ],
     whatsappSupportNumber: '', // Optional verified support WhatsApp number (digits with country code)
     enablePaywall: true, // Shift 1 Open; Shifts 2-3 Free w/ Login; Shifts 4+ Pass Pro OR 4 Referrals
@@ -101,10 +144,12 @@ export const MONETIZATION_CONFIG = {
     },
   },
 
-  // 2B. GOOGLE ANALYTICS 4 & SEARCH CONSOLE VERIFICATION
+  // 2B. GOOGLE ANALYTICS 4, CLARITY HEATMAPS, PUSH & SEARCH CONSOLE VERIFICATION
   analytics: {
     gaMeasurementId: envGaMeasurementId, // Set via VITE_GA_MEASUREMENT_ID (G-XXXXXXXXXX)
     gscVerification: envGscVerification, // Set via VITE_GSC_VERIFICATION
+    clarityProjectId: envClarityProjectId, // Set via VITE_CLARITY_PROJECT_ID for Microsoft Clarity heatmaps
+    vapidPublicKey: envVapidPublicKey, // Optional Web Push VAPID public key
   },
 
   // 3. AFFILIATE MARKETING (Amazon Associates — Disclosed in AffiliateBooksSection)

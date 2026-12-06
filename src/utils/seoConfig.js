@@ -251,6 +251,30 @@ export const TOOL_SUBROUTES = [
     priority: '0.95',
     ogType: 'website',
   },
+  {
+    subTab: 'medical-eye',
+    routeKey: 'tools/rrb-medical-eye-test-simulator',
+    path: '/tools/rrb-medical-eye-test-simulator',
+    title: 'RRB A-1 / A-2 Medical Eye Test Simulator (Ishihara + 6/6 Acuity) | RailwayPrep PRO',
+    description:
+      'Free online Ishihara Colour Blindness plate test & Landolt-C 6/6 distant vision acuity simulator for RRB ALP, Technician, and NTPC Station Master medical screening.',
+    keywords: 'RRB ALP A1 medical eye test online, Ishihara color blindness test railway, station master A2 vision 6/6 test',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    subTab: 'dv-checker',
+    routeKey: 'tools/rrb-document-verification-checker',
+    path: '/tools/rrb-document-verification-checker',
+    title: 'RRB Document Verification (DV) & OBC-NCL / EWS Crucial Date Checker | RailwayPrep PRO',
+    description:
+      'Validate OBC-NCL & EWS Financial Year crucial dates, Central Govt Railway Annexure formats, and complete Document Verification checklist for ALP, NTPC & Group D.',
+    keywords: 'RRB OBC NCL crucial date check, Railway EWS certificate format DV, RRB document verification checklist',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
 ];
 
 export const SEO_ROUTES = [

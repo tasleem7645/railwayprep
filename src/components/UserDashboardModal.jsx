@@ -3,7 +3,8 @@ import {
   X, User, Crown, LogOut, Trophy, Clock, CheckCircle2, XCircle,
   ShieldCheck, RefreshCw, Sparkles, Calendar, AlertCircle,
   Copy, Check, Share2, Send, Gift, Users, Flame, Flag, Trash2,
-  BarChart3, Target, Cloud, TrendingUp, Eye, Zap, Download, Printer
+  BarChart3, Target, Cloud, TrendingUp, Eye, Zap, Download, Printer,
+  Bell, WifiOff, AlertTriangle
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
@@ -71,6 +72,104 @@ export default function UserDashboardModal({
   const [referralsList, setReferralsList] = useState([]);
   const [loadingReferrals, setLoadingReferrals] = useState(false);
   const [myLatestPayment, setMyLatestPayment] = useState(null);
+  const [travelPackStatus, setTravelPackStatus] = useState('idle'); // 'idle' | 'caching' | 'ready' | 'unsupported'
+  const [travelPackCount, setTravelPackCount] = useState(0);
+  const [pushPerm, setPushPerm] = useState(() =>
+    typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported'
+  );
+
+  const expiresAtMs = profile?.pass_pro_expires_at ? new Date(profile.pass_pro_expires_at).getTime() : 0;
+  const daysUntilExpiry = expiresAtMs > 0 ? Math.ceil((expiresAtMs - Date.now()) / (24 * 60 * 60 * 1000)) : null;
+  const showExpiryWarning = Boolean(
+    hasPassPro && daysUntilExpiry !== null && daysUntilExpiry <= 7 && daysUntilExpiry >= 0
+  );
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return undefined;
+    const onSwMsg = (event) => {
+      if (event?.data?.type === 'TRAVEL_PACK_READY') {
+        setTravelPackCount(Number(event.data.cachedCount || 0));
+        setTravelPackStatus('ready');
+      }
+    };
+    navigator.serviceWorker.addEventListener('message', onSwMsg);
+    return () => navigator.serviceWorker.removeEventListener('message', onSwMsg);
+  }, []);
+
+  const handleCacheTravelPack = async () => {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
+      setTravelPackStatus('unsupported');
+      return;
+    }
+    try {
+      setTravelPackStatus('caching');
+      const reg = await navigator.serviceWorker.ready;
+      const controller = navigator.serviceWorker.controller || reg?.active;
+      if (!controller) {
+        setTravelPackStatus('unsupported');
+        return;
+      }
+      const loadedAssets =
+        typeof performance !== 'undefined' && performance.getEntriesByType
+          ? performance
+              .getEntriesByType('resource')
+              .map((entry) => {
+                try {
+                  const u = new URL(entry.name);
+                  return u.origin === window.location.origin ? u.pathname : null;
+                } catch {
+                  return null;
+                }
+              })
+              .filter(
+                (p) =>
+                  p &&
+                  (p.startsWith('/assets/') ||
+                    p.startsWith('/maths-notes/') ||
+                    p.startsWith('/ncert-notes/'))
+              )
+          : [];
+      const urls = Array.from(
+        new Set([
+          '/',
+          '/daily-quiz/',
+          '/tools/',
+          '/guides/',
+          '/pyq-explorer/',
+          '/super-coaching/',
+          '/live_notices_cache.json',
+          '/manifest.webmanifest',
+          '/icons/icon-192.png',
+          '/hero-cbt-visual.webp',
+          '/logo.webp',
+          ...loadedAssets,
+        ])
+      ).slice(0, 40);
+      controller.postMessage({ type: 'CACHE_TRAVEL_PACK', urls });
+    } catch {
+      setTravelPackStatus('unsupported');
+    }
+  };
+
+  const handleEnableExamPush = async () => {
+    if (typeof window === 'undefined' || !('Notification' in window)) {
+      setPushPerm('unsupported');
+      return;
+    }
+    try {
+      const perm = await Notification.requestPermission();
+      setPushPerm(perm);
+      if (perm === 'granted' && 'serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && typeof reg.showNotification === 'function') {
+          await reg.showNotification('RailwayPrep Exam Alerts Enabled ✓', {
+            body: '21-RRB Official Notices, Answer Keys aur Daily Quiz updates live milenge.',
+            icon: '/icons/icon-192.png',
+          });
+        }
+      }
+    } catch {}
+  };
 
   // Admin state
   const [adminSubTab, setAdminSubTab] = useState('payments'); // 'payments' | 'users' | 'reports'
@@ -508,6 +607,32 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              {showExpiryWarning && (
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-slate-900 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start gap-2.5 text-xs">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-black text-amber-300">
+                        Pass Expiring in {daysUntilExpiry === 0 ? 'Less than 24h' : `${daysUntilExpiry} Day${daysUntilExpiry > 1 ? 's' : ''}`}!
+                      </div>
+                      <p className="text-slate-300 mt-0.5">
+                        Apna access aur Mistake Notebook unbroken rakhne ke liye <span className="font-mono font-bold text-emerald-300">RAIL10</span> (10% OFF) ke saath renew karein.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenPassPro('paid', 'pass_pro_annual');
+                    }}
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition-all"
+                  >
+                    Renew With RAIL10 →
+                  </button>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
                   <div className="flex items-center justify-between text-slate-400">
@@ -547,10 +672,19 @@ export default function UserDashboardModal({
                     <Flame className={`w-4 h-4 ${streakInfo.activeStreak > 0 ? 'text-amber-400 fill-amber-400' : 'text-slate-400'}`} />
                     <span className="text-xs font-black text-white uppercase tracking-wide">Daily Study Streak & Badges</span>
                   </div>
-                  <div className="flex items-center gap-3 text-[11px] font-bold">
+                  <div className="flex items-center gap-3 text-[11px] font-bold flex-wrap">
                     <span className="text-amber-300">🔥 Current: {streakInfo.activeStreak}d</span>
                     <span className="text-slate-400">Best: {streakInfo.bestStreak}d</span>
                     <span className="text-teal-300">Sets: {streakInfo.totalSessions}</span>
+                    {streakInfo.streakBonusActive ? (
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-black">
+                        🎁 48h Streak Bonus Pro Active ✓
+                      </span>
+                    ) : (
+                      <span className="text-[10px] text-amber-300/80 font-semibold">
+                        (7d Streak = 48h Free Pro)
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -572,6 +706,74 @@ export default function UserDashboardModal({
                       </div>
                     );
                   })}
+                </div>
+              </div>
+
+              {/* Offline Train Travel Mode + Official Exam Alert Push */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-4 rounded-2xl bg-slate-900/70 border border-cyan-500/25 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-black text-cyan-300">
+                      <WifiOff className="w-4 h-4 shrink-0" />
+                      <span>Offline Train Travel Mode</span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                      Low-network ya train safar ke liye Notes, Daily Quiz &amp; Notices ko offline cache karein.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCacheTravelPack}
+                    disabled={travelPackStatus === 'caching'}
+                    className={`w-full py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all border ${
+                      travelPackStatus === 'ready'
+                        ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                        : 'bg-cyan-500/15 hover:bg-cyan-500/25 border-cyan-500/35 text-cyan-200'
+                    }`}
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>
+                      {travelPackStatus === 'caching'
+                        ? 'Caching Offline Pack...'
+                        : travelPackStatus === 'ready'
+                        ? `Offline Pack Ready (${travelPackCount} files ✓)`
+                        : travelPackStatus === 'unsupported'
+                        ? 'PWA Cache HTTPS Build Par Active Hota Hai'
+                        : 'Save Offline Travel Pack'}
+                    </span>
+                  </button>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-slate-900/70 border border-indigo-500/25 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-black text-indigo-300">
+                      <Bell className="w-4 h-4 shrink-0" />
+                      <span>RRB Exam &amp; Answer Key Alerts</span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                      21-RRB official notices, admit card aur answer key release hote hi browser notification paayein.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleEnableExamPush}
+                    className={`w-full py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all border ${
+                      pushPerm === 'granted'
+                        ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                        : 'bg-indigo-500/15 hover:bg-indigo-500/25 border-indigo-500/35 text-indigo-200'
+                    }`}
+                  >
+                    <Bell className="w-3.5 h-3.5" />
+                    <span>
+                      {pushPerm === 'granted'
+                        ? 'Exam Alerts Enabled ✓'
+                        : pushPerm === 'denied'
+                        ? 'Blocked in Browser Settings'
+                        : pushPerm === 'unsupported'
+                        ? 'Alerts Unsupported on This Browser'
+                        : 'Enable Exam Alert Notifications'}
+                    </span>
+                  </button>
                 </div>
               </div>
 

@@ -2000,8 +2000,14 @@ export default function AnswerKeyCheckerPanel({
                       <button
                         type="button"
                         onClick={() => {
+                          if (result.questions?.length) {
+                            saveWrongAnswerKeyQuestionsToMistakes({
+                              questions: result.questions,
+                              examTitle: result.examTitle || 'RRB Digialm Response Sheet',
+                            });
+                          }
                           trackEvent('ak_login_bridge_click', { exam_preset: result.examPreset || examPreset });
-                          onOpenAuth('Apna Answer Key Score save karne aur Shift 2-3 Mocks unlock karne ke liye free Login karein!');
+                          onOpenAuth('Apna Answer Key Score save karne aur wrong questions Cloud Mistake Notebook mein sync karne ke liye free Login karein!');
                         }}
                         className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
                       >

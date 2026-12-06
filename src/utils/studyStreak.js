@@ -40,6 +40,8 @@ function readRawStreak() {
         totalQuestions: Number(parsed.totalQuestions || 0),
         bestAccuracy: Number(parsed.bestAccuracy || 0),
         lastActiveDate: parsed.lastActiveDate || null,
+        streakBonusUntil: Number(parsed.streakBonusUntil || 0),
+        streakRewardClaimedCount: Number(parsed.streakRewardClaimedCount || 0),
       };
     }
   } catch {}
@@ -50,6 +52,8 @@ function readRawStreak() {
     totalQuestions: 0,
     bestAccuracy: 0,
     lastActiveDate: null,
+    streakBonusUntil: 0,
+    streakRewardClaimedCount: 0,
   };
 }
 
@@ -59,13 +63,20 @@ export function getStudyStreak() {
   const yesterday = getYesterdayKey();
   const isAlive = data.lastActiveDate === today || data.lastActiveDate === yesterday;
   const activeStreak = isAlive ? data.currentStreak : 0;
+  const bonusActive = Number(data.streakBonusUntil || 0) > Date.now();
 
   return {
     ...data,
     activeStreak,
     practicedToday: data.lastActiveDate === today,
+    streakBonusActive: bonusActive,
     unlockedBadges: STREAK_BADGES.filter((b) => b.check(data)).map((b) => b.id),
   };
+}
+
+export function hasActiveStreakBonus() {
+  const data = readRawStreak();
+  return Number(data.streakBonusUntil || 0) > Date.now();
 }
 
 export function recordStudyActivity({ questionsCount = 0, accuracy = 0 } = {}) {
@@ -83,6 +94,15 @@ export function recordStudyActivity({ questionsCount = 0, accuracy = 0 } = {}) {
   }
 
   const nextBest = Math.max(prev.bestStreak, nextStreak);
+  let bonusUntil = Number(prev.streakBonusUntil || 0);
+  let rewardCount = Number(prev.streakRewardClaimedCount || 0);
+
+  // Unlock a 48-hour PRO Trial Bonus every time a 7-day study streak milestone is reached
+  if (nextStreak > 0 && nextStreak % 7 === 0 && prev.currentStreak !== nextStreak && Date.now() >= bonusUntil) {
+    bonusUntil = Date.now() + 48 * 3600 * 1000;
+    rewardCount += 1;
+  }
+
   const nextData = {
     currentStreak: nextStreak,
     bestStreak: nextBest,
@@ -90,6 +110,8 @@ export function recordStudyActivity({ questionsCount = 0, accuracy = 0 } = {}) {
     totalQuestions: prev.totalQuestions + Math.max(0, Number(questionsCount) || 0),
     bestAccuracy: Math.max(prev.bestAccuracy, Number(accuracy) || 0),
     lastActiveDate: today,
+    streakBonusUntil: bonusUntil,
+    streakRewardClaimedCount: rewardCount,
   };
 
   try {

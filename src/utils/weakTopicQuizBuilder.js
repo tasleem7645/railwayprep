@@ -5,6 +5,7 @@
 
 import { classifyQuestionTaxonomy } from './pyqTaxonomy.js';
 import { buildCustomTopicQuiz } from './pyqHelper.js';
+import { loadTestQuestions } from '../data/testQuestionLoader.js';
 
 function normalizeSubjectBucket(raw = '') {
   const s = String(raw || '').toLowerCase();
@@ -76,8 +77,6 @@ export async function buildWeakTopicMiniTest({
   getTestAccess,
   maxQuestions = 15,
 }) {
-  const { loadTestQuestions } = await import('../data/testQuestionLoader.js');
-
   const accessibleTests = (Array.isArray(railwayTests) ? railwayTests : []).filter((t) => {
     if (!t || t.category === 'sectional') return false;
     return getTestAccess ? getTestAccess(t) === 'open' : Boolean(t.isFreeDemo);

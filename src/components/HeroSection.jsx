@@ -4,7 +4,7 @@ import {
   Users, Award, BarChart3, Clock, ArrowRight, Zap, Target, FileCheck2
 } from 'lucide-react';
 
-export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro, onOpenAnswerKey }) {
+export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro, onOpenAnswerKey, publicStats = null }) {
   return (
     <div className="relative overflow-hidden pt-5 pb-9 sm:pt-8 sm:pb-12 border-b border-slate-800/60">
       {/* Background radial glow */}
@@ -49,7 +49,7 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
                 onClick={onExploreNotes}
                 className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-900/90 border border-emerald-500/50 hover:border-teal-400 text-emerald-200 font-bold text-sm sm:text-base hover:bg-slate-800 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Maths Mastery &amp; Pro Notes (Ch 1–4 LIVE)</span>
+                <span>Maths Mastery &amp; Pro Visual Notes</span>
                 <ArrowRight className="w-4 h-4 text-emerald-400" />
               </button>
             </div>
@@ -93,14 +93,24 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
           <div className="lg:col-span-5">
             <div className="relative rounded-3xl overflow-hidden border border-teal-500/30 bg-[#070B18] shadow-2xl shadow-teal-950/50 group">
               <img
-                src="/hero-cbt-visual.jpg"
+                src="/hero-cbt-visual.webp"
                 alt="RailwayPrep PRO Computer-Based Test Exam Simulator"
+                width="1200"
+                height="669"
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-auto object-cover aspect-video group-hover:scale-[1.02] transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070B18] via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 bg-slate-950/80 backdrop-blur-md border border-slate-800/90 rounded-2xl px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
-                  <img src="/logo.jpg" alt="RailwayPrep" className="w-8 h-8 rounded-lg object-cover border border-teal-500/40" />
+                  <img
+                    src="/logo.webp"
+                    alt="RailwayPrep"
+                    width="32"
+                    height="32"
+                    className="w-8 h-8 rounded-lg object-cover border border-teal-500/40"
+                  />
                   <div>
                     <div className="text-xs font-black text-white">RailwayPrep Engine v2.0</div>
                     <div className="text-[10px] text-teal-300 font-semibold">1,075+ Mocks, Sectionals &amp; Trades</div>
@@ -129,8 +139,16 @@ export default function HeroSection({ onStartMock, onExploreNotes, onOpenPassPro
             <div className="text-xs text-slate-300 mt-1 font-semibold">NCERT &amp; Maths Visual Labs</div>
           </div>
           <div className="p-4 rounded-xl bg-slate-900/75 border border-slate-800 text-center">
-            <div className="text-2xl sm:text-3xl font-black text-emerald-400">₹0 Free</div>
-            <div className="text-xs text-slate-300 mt-1 font-semibold">Shift-1 Papers &amp; Daily Quiz</div>
+            <div className="text-2xl sm:text-3xl font-black text-emerald-400">
+              {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
+                ? `${publicStats.test_attempts + publicStats.parsed_scorecards}+`
+                : '₹0 Free'}
+            </div>
+            <div className="text-xs text-slate-300 mt-1 font-semibold">
+              {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
+                ? 'Live Mocks & Scorecards Analyzed'
+                : 'Shift-1 Papers & Daily Quiz'}
+            </div>
           </div>
         </div>
 

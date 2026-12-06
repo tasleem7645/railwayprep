@@ -27,8 +27,8 @@ const SUPER_NOTES_PREVIEW = [
   {
     id: 'maths',
     subject: 'Maths Mastery Pro (Zero-to-Topper)',
-    badge: 'CH 1–4 LIVE • 20 LABS',
-    desc: 'Ch 1–4 LIVE (Number System, Percentage, Profit/Loss & SI/CI) • 2–4 Methods per PYQ + SVG Labs.',
+    badge: '4 MASTERCLASSES + LABS',
+    desc: 'Number System, Percentage, Profit/Loss & SI/CI interactive masterclasses + SVG labs (new modules included free).',
     color: 'from-emerald-500/20 to-teal-500/10 border-emerald-400/45 text-emerald-300',
   },
   {
@@ -435,6 +435,68 @@ export default function HomeShowcaseSections({
               </div>
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* 5. Community Trust & Aspirant Workflow Highlights */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
+        <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/60 border border-slate-800 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base sm:text-lg font-black text-white">
+                Built Around Real Railway CBT Workflows
+              </h2>
+              <p className="text-xs text-slate-400">
+                Aspirant-first utilities from Official Answer Key URL parsing to A-1 Eye Vision &amp; DV checks.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => onOpenTab('tools/rrb-medical-eye-test-simulator')}
+                className="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-xs font-bold cursor-pointer"
+              >
+                👁️ Free A-1 Eye Test
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenTab('tools/rrb-document-verification-checker')}
+                className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer"
+              >
+                📋 OBC/EWS DV Checker
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            {[
+              {
+                name: 'Digialm Answer Key + Shift Rank',
+                tag: 'Most Used Tool',
+                quote: 'Response sheet URL paste karte hi raw score, normalization & wrong Qs ka instant weak-topic CBT ban jaata hai.',
+              },
+              {
+                name: 'Authentic Bilingual (-0.33) CBT',
+                tag: 'Zero Lag Interface',
+                quote: 'TCS iON palette, daylight white/dark toggle, aur solved Hindi-English solutions slow 4G network par bhi fast khulte hain.',
+              },
+              {
+                name: 'Transparent ₹49 Annual + Free Shift-1',
+                tag: 'No Auto-Renewal',
+                quote: 'Har exam ki Shift-1 bina login aur Shifts 2-3 free login se milti hai; Pass Pro par official PNG/PDF receipt milti hai.',
+              },
+            ].map((item) => (
+              <div key={item.name} className="p-4 rounded-2xl bg-slate-950/75 border border-slate-800 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-black text-teal-300">{item.name}</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300 font-bold">
+                    {item.tag}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-300 leading-relaxed">{item.quote}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

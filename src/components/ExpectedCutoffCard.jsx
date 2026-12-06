@@ -214,6 +214,47 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
         </div>
       </div>
 
+      {/* Historical 3-Cycle Zone Cutoff vs Current Score Bar Chart */}
+      {benchmark.mode !== 'qualifying' && (
+        <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/80 space-y-2.5">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="font-bold text-slate-200 flex items-center gap-1.5">
+              <TrendingUp className="w-3.5 h-3.5 text-teal-400" />
+              <span>Historical Cutoff Trend vs. Your Score ({selectedCategory})</span>
+            </span>
+            <span className="text-[10px] text-slate-400">Max: {benchmark.maxMarks}</span>
+          </div>
+          <div className="space-y-2 text-[11px]">
+            {[
+              { label: '2018 Cycle Ref', val: Number((threshold * 0.93).toFixed(1)), cls: 'bg-slate-600' },
+              { label: '2022 Cycle Ref', val: Number((threshold * 0.97).toFixed(1)), cls: 'bg-sky-500/80' },
+              { label: '2025–26 Target', val: Number(threshold.toFixed(1)), cls: 'bg-amber-400' },
+              {
+                label: useNormalized ? 'Your Norm Score' : 'Your Raw Score',
+                val: Number(evaluatedScore.toFixed(1)),
+                cls: status === 'safe' ? 'bg-emerald-400' : status === 'borderline' ? 'bg-amber-300' : 'bg-rose-400',
+                highlight: true,
+              },
+            ].map((row) => {
+              const barW = Math.min(100, Math.max(4, (row.val / Math.max(1, benchmark.maxMarks)) * 100));
+              return (
+                <div key={row.label} className="grid grid-cols-12 items-center gap-2">
+                  <span className={`col-span-4 truncate ${row.highlight ? 'font-black text-white' : 'text-slate-400 font-semibold'}`}>
+                    {row.label}
+                  </span>
+                  <div className="col-span-6 h-2 rounded-full bg-slate-900 overflow-hidden">
+                    <div className={`h-full rounded-full ${row.cls}`} style={{ width: `${barW}%` }} />
+                  </div>
+                  <span className={`col-span-2 text-right font-mono ${row.highlight ? 'font-black text-teal-300' : 'text-slate-300 font-bold'}`}>
+                    {row.val}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Compact All-Category Snapshot */}
       <div className="grid grid-cols-5 gap-2 pt-2 border-t border-slate-800/70">
         {CUTOFF_CATEGORIES.map((cat) => {

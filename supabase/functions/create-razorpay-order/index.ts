@@ -15,12 +15,21 @@ const PLAN_CATALOG: Record<string, { amountInr: number; description: string }> =
     amountInr: 49,
     description: 'RailwayPrep Pass Pro (1 Year Unlimited Access)',
   },
+  maha_pack_vip: {
+    amountInr: 149,
+    description: 'Railway Maha Pack VIP (1 Year + CBAT + AI Tutor + Crash PDFs)',
+  },
+  cbat_express_15d: {
+    amountInr: 19,
+    description: 'Exam Express & CBAT Micro-Pass (15 Days)',
+  },
 };
 
 const COUPON_DISCOUNTS_INR: Record<string, number> = {
   RAIL10: 10,
   ALP20: 10,
   EXAM10: 10,
+  MAHA20: 20,
 };
 
 Deno.serve(async (req) => {

@@ -19,12 +19,22 @@ export function buildReceiptNo(payment: Record<string, unknown>): string {
   return `RP-${seed.slice(0, 8).toUpperCase()}`;
 }
 
+export function resolvePlanDisplayName(p: Record<string, unknown>): string {
+  const notes = String(p.notes || '').toUpperCase();
+  const amt = Number(p.amount || 49);
+  if (notes.includes('MAHA') || amt >= 120) return 'Railway Maha Pack VIP (365 Days)';
+  if (notes.includes('15D') || notes.includes('EXPRESS') || (amt > 0 && amt <= 25)) {
+    return 'Exam Express / CBAT Pass (15 Days)';
+  }
+  return 'RailwayPrep Pass Pro (365 Days)';
+}
+
 export function enrichPayment(p: Record<string, unknown>, profileName?: string) {
   return {
     ...p,
     receipt_no: buildReceiptNo(p),
     student_name: profileName || String(p.user_email || '').split('@')[0] || 'Aspirant',
-    plan_name: 'RailwayPrep Pass Pro (365 Days)',
+    plan_name: resolvePlanDisplayName(p),
     payee_account: 'railwayprep@pz (MD)',
     created_at_ist: toIstString(p.created_at as string | null),
     verified_at_ist: toIstString(p.verified_at as string | null),

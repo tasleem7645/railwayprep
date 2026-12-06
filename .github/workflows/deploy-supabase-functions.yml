@@ -9,6 +9,7 @@ on:
       - 'supabase/functions/sheets-sync/**'
       - 'supabase/functions/telegram-notify/**'
       - 'supabase/functions/create-razorpay-order/**'
+      - 'supabase/functions/ai-tutor/**'
       - 'supabase_admin_ledger_fix.sql'
   workflow_dispatch:
 
@@ -44,6 +45,7 @@ jobs:
           npx -y supabase functions deploy sheets-sync --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy telegram-notify --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy create-razorpay-order --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy ai-tutor --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
 
       - name: Apply Admin Ledger SQL Grants Fix via Management API
         if: steps.check_token.outputs.ready == 'true'

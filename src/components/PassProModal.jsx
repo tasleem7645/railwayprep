@@ -23,12 +23,14 @@ export default function PassProModal({
   hasPassPro,
   campaignStatus,
   initialTab = null,
+  initialPlanKey = 'pass_pro_annual',
   onClose,
   onOpenAuth,
   onUnlockSuccess,
   onNavigateRoute,
 }) {
   const { payments, referral, community } = MONETIZATION_CONFIG;
+  const planCatalog = payments.plans || {};
   const isPaidPro = Boolean(hasPassPro && profile?.pass_pro_plan === 'paid');
   const resolvedDefaultTab =
     initialTab === 'paid' || initialTab === 'referral'
@@ -37,6 +39,9 @@ export default function PassProModal({
       ? 'referral'
       : 'paid';
   const [activeTab, setActiveTab] = useState(resolvedDefaultTab); // 'referral' | 'paid'
+  const [selectedPlanKey, setSelectedPlanKey] = useState(
+    planCatalog[initialPlanKey] ? initialPlanKey : 'pass_pro_annual'
+  );
   const [copiedUPI, setCopiedUPI] = useState(false);
   const [copiedRef, setCopiedRef] = useState(false);
   const [showQR, setShowQR] = useState(true);
@@ -47,6 +52,14 @@ export default function PassProModal({
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponMsg, setCouponMsg] = useState('');
+  const [abandonedCheckout, setAbandonedCheckout] = useState(() => {
+    try {
+      const ts = Number(localStorage.getItem('railwayprep_checkout_started_ts') || 0);
+      return ts > 0 && Date.now() - ts > 15000 && Date.now() - ts < 48 * 3600 * 1000;
+    } catch {
+      return false;
+    }
+  });
   const [submitting, setSubmitting] = useState(false);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -55,11 +68,30 @@ export default function PassProModal({
   const utrInputRef = React.useRef(null);
   const dynamicCanvasRef = React.useRef(null);
 
+  const activePlan = planCatalog[selectedPlanKey] || {
+    key: 'pass_pro_annual',
+    name: 'RailwayPrep Pass Pro',
+    price: payments.passProPrice,
+    regularPrice: payments.passProRegularPrice,
+    validityDays: payments.passProValidityDays,
+    tagNote: '',
+    tagline: 'Zero Ads VIP + All 1,075+ Mocks + NCERT Labs + PDFs',
+  };
+
+  const markCheckoutIntentStarted = () => {
+    try {
+      localStorage.setItem('railwayprep_checkout_started_ts', String(Date.now()));
+    } catch {}
+  };
+
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasRealUpi = Boolean(
     payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId)
   );
-  const effectivePrice = appliedCoupon?.valid ? appliedCoupon.finalPrice : payments.passProPrice;
+  const effectivePrice =
+    activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
+      ? resolvePassProCoupon(appliedCoupon.code, activePlan.price).finalPrice
+      : activePlan.price;
   const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP49');
   const upiIntentUrl = hasRealUpi
     ? buildUpiPaymentUri({
@@ -101,13 +133,19 @@ export default function PassProModal({
   }, [qrMode, qrImgFailed, showQR, upiIntentUrl, activeTab, user?.id]);
 
   const handleApplyCoupon = (rawCode) => {
+    if (activePlan.key === 'cbat_express_15d') {
+      setAppliedCoupon(null);
+      setCouponMsg('Coupons apply on ₹49 Pass Pro & ₹149 Maha Pack plans.');
+      return;
+    }
     const codeToCheck = typeof rawCode === 'string' ? rawCode : couponInput;
     if (typeof rawCode === 'string') setCouponInput(rawCode);
-    const res = resolvePassProCoupon(codeToCheck, payments.passProPrice);
+    const res = resolvePassProCoupon(codeToCheck, activePlan.price);
     if (res.valid) {
       setAppliedCoupon(res);
+      setAbandonedCheckout(false);
       setCouponMsg(`✅ ${res.message}`);
-      trackEvent('promo_coupon_applied', { code: res.code, final_price: res.finalPrice });
+      trackEvent('promo_coupon_applied', { code: res.code, final_price: res.finalPrice, plan: activePlan.key });
     } else {
       setAppliedCoupon(null);
       setCouponMsg(res.message || 'Invalid coupon code.');
@@ -115,6 +153,7 @@ export default function PassProModal({
   };
 
   const handleDownloadCurrentQr = () => {
+    markCheckoutIntentStarted();
     if (qrMode === 'dynamic' || qrImgFailed) {
       const canvas = dynamicCanvasRef.current;
       if (!canvas) return;
@@ -165,8 +204,9 @@ export default function PassProModal({
 
   const handleCopyUPI = () => {
     if (!hasRealUpi) return;
+    markCheckoutIntentStarted();
     navigator.clipboard?.writeText(payments.upiId);
-    trackEvent('upi_id_copied', { upi_id: payments.upiId, amount: payments.passProPrice });
+    trackEvent('upi_id_copied', { upi_id: payments.upiId, amount: effectivePrice });
     setCopiedUPI(true);
     setTimeout(() => setCopiedUPI(false), 2500);
   };
@@ -213,7 +253,10 @@ export default function PassProModal({
       // Try server-side authoritative Razorpay Order creation first
       try {
         const { data: orderData, error: fnErr } = await supabase.functions.invoke('create-razorpay-order', {
-          body: { planKey: 'pass_pro_annual', couponCode: appliedCoupon?.valid ? appliedCoupon.code : '' },
+          body: {
+            planKey: activePlan.key,
+            couponCode: activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid ? appliedCoupon.code : '',
+          },
         });
         if (!fnErr && orderData?.order_id) {
           orderPayload = orderData;
@@ -254,9 +297,11 @@ export default function PassProModal({
           }
 
           if (response?.razorpay_payment_id) {
-            const payNotes = appliedCoupon?.valid
-              ? `Coupon: ${appliedCoupon.code} (-₹${appliedCoupon.discountInr}) | Ref: ${orderCode}`
-              : `Ref: ${orderCode}`;
+            const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
+            const payNotes =
+              activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
+                ? `${planNotePrefix}Coupon: ${appliedCoupon.code} (-₹${appliedCoupon.discountInr}) | Ref: ${orderCode}`
+                : `${planNotePrefix}Ref: ${orderCode}`;
             const { data: insRow } = await supabase
               .from('pass_pro_payments')
               .insert({
@@ -310,9 +355,11 @@ export default function PassProModal({
 
     setSubmitting(true);
     try {
-      const payNotes = appliedCoupon?.valid
-        ? `Coupon: ${appliedCoupon.code} (-₹${appliedCoupon.discountInr}) | Ref: ${orderCode}`
-        : `Ref: ${orderCode}`;
+      const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
+      const payNotes =
+        activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
+          ? `${planNotePrefix}Coupon: ${appliedCoupon.code} (-₹${appliedCoupon.discountInr}) | Ref: ${orderCode}`
+          : `${planNotePrefix}Ref: ${orderCode}`;
       const { data, error } = await supabase
         .from('pass_pro_payments')
         .insert({
@@ -333,6 +380,11 @@ export default function PassProModal({
         }
         throw error;
       }
+
+      try {
+        localStorage.removeItem('railwayprep_checkout_started_ts');
+      } catch {}
+      setAbandonedCheckout(false);
 
       trackEvent('upi_utr_submitted', {
         amount: effectivePrice,
@@ -650,24 +702,80 @@ export default function PassProModal({
               </div>
             )}
 
-            {/* TAB 2: PAID VIP AD-FREE PASS PRO (₹49 / 1 YEAR) */}
+            {/* TAB 2: TIERED PASS PRO CHECKOUT */}
             {activeTab === 'paid' && (
               <div className="space-y-3">
-                {/* Transparent Pricing & Inclusions Card (Always Visible Before Login Too) */}
+                {/* 3-Tier Plan Selector */}
+                {Object.keys(planCatalog).length > 1 && (
+                  <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-900 border border-slate-800 text-center">
+                    {[
+                      planCatalog.cbat_express_15d,
+                      planCatalog.pass_pro_annual,
+                      planCatalog.maha_pack_vip,
+                    ]
+                      .filter(Boolean)
+                      .map((pl) => {
+                        const active = selectedPlanKey === pl.key;
+                        return (
+                          <button
+                            key={pl.key}
+                            type="button"
+                            onClick={() => {
+                              setSelectedPlanKey(pl.key);
+                              if (pl.key === 'cbat_express_15d') {
+                                setAppliedCoupon(null);
+                                setCouponMsg('');
+                              }
+                            }}
+                            className={`py-2 px-1.5 rounded-xl transition-all cursor-pointer ${
+                              active
+                                ? 'bg-amber-500 text-slate-950 font-black shadow'
+                                : 'text-slate-300 hover:bg-slate-800/70'
+                            }`}
+                          >
+                            <div className="text-[10px] font-black leading-tight">
+                              {pl.key === 'cbat_express_15d' ? '15-Day Express' : pl.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro 1-Yr'}
+                            </div>
+                            <div className={`text-xs font-black mt-0.5 ${active ? 'text-slate-950' : 'text-amber-300'}`}>
+                              ₹{pl.price}
+                            </div>
+                          </button>
+                        );
+                      })}
+                  </div>
+                )}
+
+                {/* Abandoned Checkout Nudge */}
+                {abandonedCheckout && !appliedCoupon?.valid && activePlan.key !== 'cbat_express_15d' && (
+                  <div className="p-2.5 rounded-xl bg-amber-950/50 border border-amber-400/50 flex items-center justify-between gap-2 text-[11px] text-amber-200">
+                    <span>⚡ Adhura checkout poora karein — ₹10 OFF instant!</span>
+                    <button
+                      type="button"
+                      onClick={() => handleApplyCoupon('RAIL10')}
+                      className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px] shrink-0 cursor-pointer"
+                    >
+                      Apply RAIL10
+                    </button>
+                  </div>
+                )}
+
+                {/* Transparent Pricing & Inclusions Card */}
                 <div className="p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 text-center space-y-2">
                   <div className="text-xs font-bold text-slate-400 line-through">
-                    Standard Plan: ₹{payments.passProRegularPrice} / Year
+                    Standard Plan: ₹{activePlan.regularPrice}
                   </div>
                   <div className="text-3xl font-black text-white flex items-center justify-center gap-2">
                     <span className="text-amber-400">₹{effectivePrice}</span>
-                    {appliedCoupon?.valid && (
-                      <span className="text-sm text-slate-500 line-through font-bold">₹{payments.passProPrice}</span>
+                    {activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid && (
+                      <span className="text-sm text-slate-500 line-through font-bold">₹{activePlan.price}</span>
                     )}
-                    <span className="text-xs text-slate-400 font-normal">INR / 1 Full Year ({payments.passProValidityDays} Days)</span>
+                    <span className="text-xs text-slate-400 font-normal">
+                      INR / {activePlan.validityDays} Days
+                    </span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
-                    <ShieldOff className="w-3.5 h-3.5" />
-                    <span>Zero Ads VIP + All 1,075+ Mocks + NCERT Labs + PDFs</span>
+                    <ShieldOff className="w-3.5 h-3.5 shrink-0" />
+                    <span>{activePlan.tagline}</span>
                   </div>
                 </div>
 
@@ -900,13 +1008,15 @@ export default function PassProModal({
                                   orderNote: appliedCoupon?.valid ? `${orderCode}-${appliedCoupon.code}` : orderCode,
                                   appScheme: app.scheme,
                                 })}
-                                onClick={() =>
+                                onClick={() => {
+                                  markCheckoutIntentStarted();
                                   trackEvent('upi_intent_click', {
                                     app: app.id,
                                     upi_id: payments.upiId,
                                     amount: effectivePrice,
-                                  })
-                                }
+                                    plan: activePlan.key,
+                                  });
+                                }}
                                 className={`py-2 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors ${app.cls}`}
                               >
                                 <Smartphone className="w-3 h-3 shrink-0" />

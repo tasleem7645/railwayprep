@@ -128,7 +128,7 @@ export default function PricingPageView({
           <div>
             <div className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
               <Crown className="w-3.5 h-3.5 fill-amber-400" />
-              <span>Annual All-Access</span>
+              <span>Annual All-Access + Maha Pack Option</span>
             </div>
             <h2 className="text-xl font-black text-white mt-1">RailwayPrep Pass Pro</h2>
             <div className="mt-4 flex items-baseline gap-2">
@@ -136,15 +136,23 @@ export default function PricingPageView({
               <span className="text-sm text-slate-500 line-through">₹{payments.passProRegularPrice}</span>
               <span className="text-xs text-slate-300 font-semibold">/ {payments.passProValidityDays} Days (1 Year)</span>
             </div>
+            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+                15-Day Express: ₹19
+              </span>
+              <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300">
+                Maha Pack VIP (Unlimited AI): ₹149
+              </span>
+            </div>
             <p className="text-xs text-slate-300 mt-2">
-              Complete bilingual CBT & NCERT Science Vault with zero ads and unlimited A4 PDF downloads.
+              Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
             </p>
             <ul className="mt-5 space-y-2.5 text-xs text-slate-100">
               {[
                 'All 1,075+ Full-Length Mocks, Pure Sectionals & 15 ITI Trades',
                 '21,483+ Topic-Wise PYQs + Unlimited Custom Mini CBTs',
                 'All 26 NCERT Class 9–10 Animated SVG Science Labs',
-                'Unlimited A4 Bilingual Solved PDF Exports',
+                'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor (Maha Pack)',
                 '100% Ad-Free VIP Reading & Test Mode',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2">
@@ -154,15 +162,33 @@ export default function PricingPageView({
               ))}
             </ul>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenPassPro?.('paid')}
-            className="mt-6 w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xl shadow-amber-500/20 cursor-pointer transition-all"
-          >
-            <Crown className="w-4 h-4 fill-slate-950" />
-            <span>{hasPassPro ? 'Pass Pro Active ✓ Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="mt-6 space-y-2">
+            <button
+              type="button"
+              onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xl shadow-amber-500/20 cursor-pointer transition-all"
+            >
+              <Crown className="w-4 h-4 fill-slate-950" />
+              <span>{hasPassPro ? 'Pass Pro Active ✓ Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <div className="grid grid-cols-2 gap-1.5">
+              <button
+                type="button"
+                onClick={() => onOpenPassPro?.('paid', 'cbat_express_15d')}
+                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-700 text-teal-300 font-bold text-[11px] cursor-pointer"
+              >
+                ₹19 • 15-Day Express
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
+                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-900 border border-amber-500/40 text-amber-300 font-bold text-[11px] cursor-pointer"
+              >
+                ₹149 • Maha Pack VIP
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Plan 3: Free Referral Trial */}

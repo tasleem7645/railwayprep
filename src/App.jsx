@@ -13,6 +13,7 @@ import HomeFaqSection from './components/HomeFaqSection';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import {
   ensureAdSenseScriptLoaded,
+  ensureClarityLoaded,
   ensureGtagLoaded,
   ensureSearchConsoleMeta,
   trackEvent,
@@ -22,7 +23,7 @@ import { supabase } from './lib/supabaseClient';
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
 import { RAILWAY_TESTS } from './data/mockTestData';
 import { hydrateTest } from './data/testQuestionLoader';
-import { getStudyStreak, recordStudyActivity } from './utils/studyStreak';
+import { getStudyStreak, hasActiveStreakBonus, recordStudyActivity } from './utils/studyStreak';
 import { isEphemeralQuizId, normalizeMistakeCategory } from './utils/mistakeTestBuilder';
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
 import { recordMockTopicStats } from './utils/topicPerformance';
@@ -83,6 +84,7 @@ const FreePdfHubView = lazyWithRetry(() => import('./components/FreePdfHubView')
 const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsView'), lazy);
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
+const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -327,10 +329,14 @@ export default function App() {
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
   const [passProInitialTab, setPassProInitialTab] = useState(null);
-  const openPassProModal = (tab = null) => {
+  const [passProInitialPlanKey, setPassProInitialPlanKey] = useState('pass_pro_annual');
+  const openPassProModal = (tab = null, planKey = 'pass_pro_annual') => {
     setPassProInitialTab(tab === 'paid' || tab === 'referral' ? tab : null);
+    setPassProInitialPlanKey(planKey || 'pass_pro_annual');
     setIsPassProOpen(true);
   };
+  const [focusTimerOpen, setFocusTimerOpen] = useState(false);
+  const [publicStats, setPublicStats] = useState(null);
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [isMistakeModalOpen, setIsMistakeModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState(null);
@@ -379,8 +385,9 @@ export default function App() {
         }
       });
 
-      // Plug-and-play Google Search Console, GA4 & AdSense init (no-op unless configured via env)
+      // Plug-and-play Google Search Console, GA4, Microsoft Clarity & AdSense init (no-op unless configured via env)
       ensureSearchConsoleMeta(MONETIZATION_CONFIG.analytics?.gscVerification);
+      ensureClarityLoaded(MONETIZATION_CONFIG.analytics?.clarityProjectId);
       const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
       if (ensureGtagLoaded(gaId)) {
         trackPageView(window.location.pathname + window.location.search, document.title, gaId);
@@ -388,6 +395,15 @@ export default function App() {
       if (MONETIZATION_CONFIG.adsense?.enabled) {
         ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
       }
+
+      // Non-blocking fetch of cached public counters for homepage social proof
+      const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';
+      fetch(`${sbUrl}/functions/v1/telegram-notify?mode=public_stats`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.ok) setPublicStats(data);
+        })
+        .catch(() => {});
     } catch (e) {}
 
     const onBeforeInstall = (e) => {
@@ -677,7 +693,7 @@ export default function App() {
 
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
-    if (test?.isLiveMegaMock || isGuestDemoTest(test) || hasPassPro) return 'open';
+    if (test?.isLiveMegaMock || isGuestDemoTest(test) || hasPassPro || hasActiveStreakBonus()) return 'open';
     if (isLoginFreeTest(test)) {
       return session?.user ? 'open' : 'login_required';
     }
@@ -1034,6 +1050,7 @@ export default function App() {
         onOpenDashboard={() => setIsDashboardOpen(true)}
         canInstallApp={Boolean(deferredInstallPrompt)}
         onInstallApp={handleInstallPwa}
+        onToggleFocusTimer={() => setFocusTimerOpen((prev) => !prev)}
       />
 
       {/* Main Content Areas */}
@@ -1064,8 +1081,9 @@ export default function App() {
                 setNotesInitialHubMode('maths');
                 setActiveTab('super-coaching');
               }}
-              onOpenPassPro={() => setIsPassProOpen(true)}
+              onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
               onOpenAnswerKey={() => setActiveTab('tools/rrb-answer-key-calculator')}
+              publicStats={publicStats}
             />
 
             {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}
@@ -1250,8 +1268,9 @@ export default function App() {
                 railwayTests={RAILWAY_TESTS}
                 getTestAccess={getTestAccess}
                 session={session}
+                hasPassPro={hasPassPro}
                 onOpenAuth={openAuthPrompt}
-                onOpenPassPro={() => setIsPassProOpen(true)}
+                onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
                 onStartTopicQuiz={(customQuiz) => {
                   setSavedSession(null);
                   setActiveTest(customQuiz);
@@ -1369,7 +1388,7 @@ export default function App() {
           {activeTab === 'pricing' && (
             <PricingPageView
               hasPassPro={hasPassPro}
-              onOpenPassPro={(tab) => openPassProModal(tab)}
+              onOpenPassPro={(tab, planKey) => openPassProModal(tab, planKey)}
               onStartFreeTest={() => handleStartMock(RAILWAY_TESTS[0])}
               onNavigateRoute={setActiveTab}
             />
@@ -1471,10 +1490,11 @@ export default function App() {
             result={testResult}
             user={session?.user || null}
             profile={profile}
+            hasPassPro={hasPassPro}
             studyStreak={studyStreak}
             onClose={() => setTestResult(null)}
             onRetake={handleRetakeTest}
-            onOpenPassPro={() => setIsPassProOpen(true)}
+            onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
             onOpenMistakes={() => setIsMistakeModalOpen(true)}
             onOpenAuth={(msg) => { setTestResult(null); openAuthPrompt(msg); }}
             hideAds={isPaidPro}
@@ -1506,13 +1526,16 @@ export default function App() {
             hasPassPro={hasPassPro}
             campaignStatus={campaignStatus}
             initialTab={passProInitialTab}
+            initialPlanKey={passProInitialPlanKey}
             onClose={() => {
               setIsPassProOpen(false);
               setPassProInitialTab(null);
+              setPassProInitialPlanKey('pass_pro_annual');
             }} 
             onOpenAuth={(msg) => {
               setIsPassProOpen(false);
               setPassProInitialTab(null);
+              setPassProInitialPlanKey('pass_pro_annual');
               openAuthPrompt(msg);
             }}
             onUnlockSuccess={() => session?.user?.id && fetchUserProfile(session.user.id)}
@@ -1551,7 +1574,7 @@ export default function App() {
             launchingWeakTopicKey={launchingWeakTopicKey}
             onClose={() => setIsDashboardOpen(false)}
             onLogout={handleLogout}
-            onOpenPassPro={() => openPassProModal('paid')}
+            onOpenPassPro={(tab = 'paid', planKey = 'pass_pro_annual') => openPassProModal(tab, planKey)}
             onRefreshProfile={() => fetchUserProfile(session.user.id)}
           />
         )}
@@ -1601,6 +1624,10 @@ export default function App() {
             onOpenRepeatedPyqs={() => setActiveTab('tools/railway-pyq-weightage-repeated')}
             onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
           />
+        )}
+
+        {focusTimerOpen && (
+          <FocusPomodoroWidget onClose={() => setFocusTimerOpen(false)} />
         )}
       </Suspense>
     </div>

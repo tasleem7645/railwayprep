@@ -36,8 +36,11 @@ export default function Footer({
               className="flex items-center gap-2.5 cursor-pointer group w-fit"
             >
               <img
-                src="/logo.jpg"
+                src="/logo.webp"
                 alt="RailwayPrep PRO"
+                width="36"
+                height="36"
+                loading="lazy"
                 className="w-9 h-9 rounded-lg object-cover border border-teal-500/40 shadow-md group-hover:scale-105 transition-transform"
               />
               <span className="text-base font-black text-white group-hover:text-teal-400 transition-colors">
@@ -245,6 +248,16 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/tools/rrb-medical-eye-test-simulator"
+                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-medical-eye-test-simulator')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>A-1/A-2 Medical Eye Test &amp; DV Check</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/rrb-answer-key-calculator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-answer-key-calculator')}
                   className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"
@@ -333,6 +346,15 @@ export default function Footer({
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Study ({community.telegramChannelName})</span>
+              </a>
+              <a
+                href={community.telegramBotUrl || 'https://t.me/RailwayPrepOfficialBot'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-xs transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" />
+                <span>Support &amp; Notes Bot ({community.telegramBotName || '@RailwayPrepOfficialBot'})</span>
               </a>
               <a
                 href="/contact-us"

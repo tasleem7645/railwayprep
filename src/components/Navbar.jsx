@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, Crown, Search, Globe, ChevronDown,
   Menu, X, BookOpen, CheckSquare, Zap, Flame, FileText, ShoppingBag,
-  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone, BarChart3
+  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone, BarChart3,
+  Eye, Timer
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
@@ -26,6 +27,7 @@ export default function Navbar({
   onOpenDashboard,
   canInstallApp = false,
   onInstallApp,
+  onToggleFocusTimer = null,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [goalDropdownOpen, setGoalDropdownOpen] = useState(false);
@@ -73,7 +75,7 @@ export default function Navbar({
       heading: 'LEARN',
       items: [
         { label: 'Home', icon: Home, onClick: () => handleNav('home'), active: activeTab === 'home' },
-        { label: 'Maths & Science Pro Studio', badge: 'CH 1–4 LIVE', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: BookOpen, onClick: () => handleNav('super-coaching'), active: activeTab === 'super-coaching' },
+        { label: 'Maths & Science Pro Studio', badge: 'PRO STUDIO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: BookOpen, onClick: () => handleNav('super-coaching'), active: activeTab === 'super-coaching' },
         { label: 'Free Formula & Notes PDFs', badge: 'FREE A4', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: FileText, onClick: () => handleNav('free-pdfs'), active: activeTab === 'free-pdfs' },
         { label: 'Daily Current Affairs & GK', badge: 'DAILY', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Flame, onClick: () => handleNav('current-affairs'), active: activeTab === 'current-affairs' },
         { label: 'Exam & Formula Study Guides', badge: 'GUIDES', badgeColor: 'bg-sky-500/20 text-sky-300', icon: FileText, onClick: () => handleNav('guides'), active: activeTab === 'guides' || String(activeTab).startsWith('guides/') },
@@ -103,6 +105,8 @@ export default function Navbar({
         { label: 'Syllabus & Weightage Tracker', badge: 'TRACK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: CheckSquare, onClick: () => handleNav('tools/syllabus-tracker'), active: activeTab === 'tools/syllabus-tracker' },
         { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
         { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
+        { label: 'A-1/A-2 Medical Eye Test', badge: 'EYE', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: Eye, onClick: () => handleNav('tools/rrb-medical-eye-test-simulator'), active: activeTab === 'tools/rrb-medical-eye-test-simulator' },
+        { label: 'DV & Caste Date Checker', badge: 'DV', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-document-verification-checker'), active: activeTab === 'tools/rrb-document-verification-checker' },
         { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
         { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-amber-500/20 text-amber-300', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
         { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
@@ -151,8 +155,10 @@ export default function Navbar({
                 className="flex items-center gap-2 cursor-pointer group shrink-0 text-left"
               >
                 <img
-                  src="/logo.jpg"
+                  src="/logo.webp"
                   alt="RailwayPrep PRO"
+                  width="36"
+                  height="36"
                   className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl object-cover border border-teal-500/40 shadow-md shadow-teal-500/20 shrink-0"
                 />
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
@@ -257,6 +263,19 @@ export default function Navbar({
                 <Globe className="w-3.5 h-3.5 text-teal-400" />
                 <span>{selectedLang === 'hi' ? 'हिं' : 'EN'}</span>
               </button>
+
+              {/* Focus Pomodoro Toggle (Library Mode) */}
+              {onToggleFocusTimer && (
+                <button
+                  type="button"
+                  onClick={onToggleFocusTimer}
+                  className="hidden sm:flex items-center justify-center p-1.5 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-teal-500/50 text-teal-300 transition-colors cursor-pointer"
+                  title="Library Focus Pomodoro Timer & Soft Rain Sound"
+                  aria-label="Open Library Focus Timer"
+                >
+                  <Timer className="w-3.5 h-3.5" />
+                </button>
+              )}
 
               {/* Streak Pill (Desktop & Tablet) */}
               <button

@@ -45,6 +45,12 @@
   touch-action: manipulation;
 }
 
+/* Defer layout/paint workload cleanly for strictly below-the-fold sections */
+.heavy-section-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 320px;
+}
+
 /* Native <dialog> top-layer scroll containment per modern web guidance */
 dialog:modal {
   overscroll-behavior: contain;

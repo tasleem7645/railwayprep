@@ -90,6 +90,25 @@ export function trackPageView(pagePath, pageTitle, gaId = '') {
   } catch {}
 }
 
+export function ensureClarityLoaded(clarityId = '') {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  const clean = String(clarityId || '').trim();
+  if (!/^[a-z0-9]{6,20}$/i.test(clean) || clean.includes('XXXX')) return false;
+  if (document.head.querySelector('script[data-rp-clarity="1"]')) return false;
+
+  window.clarity =
+    window.clarity ||
+    function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.rpClarity = '1';
+  s.src = `https://www.clarity.ms/tag/${encodeURIComponent(clean)}`;
+  document.head.appendChild(s);
+  return true;
+}
+
 export function trackEvent(eventName, params = {}) {
   try {
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;

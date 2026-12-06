@@ -127,6 +127,9 @@ function buildReportCard(r: Record<string, unknown>) {
               { text: '✅ Mark Resolved', callback_data: `rep_ok:${rid}` },
               { text: '🗑️ Dismiss Report', callback_data: `rep_no:${rid}` },
             ],
+            ...(r.reporter_id
+              ? [[{ text: '🏆 Resolve + 7d Bounty VIP', callback_data: `rep_bounty:${rid}` }]]
+              : []),
           ],
         }
       : undefined;
@@ -151,7 +154,12 @@ async function approvePaymentRecord(
   }
 
   const nowIso = new Date().toISOString();
-  const expiresIso = new Date(Date.now() + 365 * 86400 * 1000).toISOString();
+  const notesUpper = String(pRow.notes || '').toUpperCase();
+  const amtNum = Number(pRow.amount || 49);
+  const validityDays = notesUpper.includes('15D') || notesUpper.includes('EXPRESS') || (amtNum > 0 && amtNum <= 25)
+    ? 15
+    : 365;
+  const expiresIso = new Date(Date.now() + validityDays * 86400 * 1000).toISOString();
 
   const { error: upPayErr } = await adminClient
     .from('pass_pro_payments')
@@ -332,15 +340,20 @@ async function handleTelegramWebhookUpdate(
       return jsonRes({ ok: true, action: 'pay_no', pid });
     }
 
-    if (data.startsWith('rep_ok:') || data.startsWith('rep_no:')) {
-      const isResolve = data.startsWith('rep_ok:');
-      const rid = data.slice(7).trim();
+    if (data.startsWith('rep_ok:') || data.startsWith('rep_no:') || data.startsWith('rep_bounty:')) {
+      const isBounty = data.startsWith('rep_bounty:');
+      const isResolve = data.startsWith('rep_ok:') || isBounty;
+      const rid = (isBounty ? data.slice(11) : data.slice(7)).trim();
       const nextStatus = isResolve ? 'resolved' : 'dismissed';
       const nowIso = new Date().toISOString();
 
       const { data: rRow, error: upErr } = await adminClient
         .from('question_reports')
-        .update({ status: nextStatus, resolved_at: nowIso })
+        .update({
+          status: nextStatus,
+          resolved_at: nowIso,
+          ...(isBounty ? { admin_notes: 'Resolved with +7 Days Error Bounty Pass Pro' } : {}),
+        })
         .eq('id', rid)
         .select('*')
         .single();
@@ -354,10 +367,38 @@ async function handleTelegramWebhookUpdate(
         return jsonRes({ ok: false, error: upErr?.message || 'Not found' });
       }
 
+      let bountyAwarded = false;
+      if (isBounty && rRow.reporter_id) {
+        const { data: repProf } = await adminClient
+          .from('profiles')
+          .select('id, pass_pro_plan, pass_pro_expires_at')
+          .eq('id', rRow.reporter_id)
+          .single();
+        if (repProf) {
+          const baseMs = Math.max(
+            Date.now(),
+            repProf.pass_pro_expires_at ? new Date(repProf.pass_pro_expires_at).getTime() : 0
+          );
+          const nextExp = new Date(baseMs + 7 * 86400 * 1000).toISOString();
+          await adminClient
+            .from('profiles')
+            .update({
+              is_pass_pro: true,
+              pass_pro_plan: repProf.pass_pro_plan === 'paid' ? 'paid' : 'referral_trial',
+              pass_pro_expires_at: nextExp,
+              updated_at: nowIso,
+            })
+            .eq('id', repProf.id);
+          await syncSingleProfileToGoogleSheets(adminClient, sheetsCfg, String(repProf.id)).catch(() => {});
+          bountyAwarded = true;
+        }
+      }
+
       const doneText =
-        `${isResolve ? '✅ <b>REPORT RESOLVED</b>' : '🗑️ <b>REPORT DISMISSED</b>'}\n` +
+        `${isBounty ? '🏆 <b>RESOLVED + 7d BOUNTY AWARDED</b>' : isResolve ? '✅ <b>REPORT RESOLVED</b>' : '🗑️ <b>REPORT DISMISSED</b>'}\n` +
         `• Shift: ${escHtml(rRow.shift_title || 'PYQ')} (Q.${escHtml(rRow.question_no ?? '-')})\n` +
         `• Issue: ${escHtml(rRow.issue_type)}\n` +
+        (bountyAwarded ? `• Reporter: <code>${escHtml(rRow.reporter_email)}</code> (+7 Days VIP)\n` : '') +
         `🕒 <i>${escHtml(toIstString(nowIso))} IST</i>`;
 
       if (chatId && msgId) {
@@ -370,9 +411,13 @@ async function handleTelegramWebhookUpdate(
       }
       await tgCall(botToken, 'answerCallbackQuery', {
         callback_query_id: cqId,
-        text: isResolve ? '✅ Marked Resolved!' : '🗑️ Report Dismissed',
+        text: bountyAwarded
+          ? '🏆 Resolved & +7d Pass Pro Bounty awarded!'
+          : isResolve
+          ? '✅ Marked Resolved!'
+          : '🗑️ Report Dismissed',
       });
-      return jsonRes({ ok: true, action: nextStatus, rid });
+      return jsonRes({ ok: true, action: nextStatus, rid, bountyAwarded });
     }
 
     if (data === 'sync_sheets') {
@@ -605,6 +650,38 @@ Deno.serve(async (req) => {
   const ADMIN_EMAIL = (Deno.env.get('ADMIN_EMAIL') || 'mdtasleem7645@gmail.com').toLowerCase();
   const GSHEETS_WEBHOOK_URL = (Deno.env.get('GSHEETS_WEBHOOK_URL') || '').trim();
   const GSHEETS_WEBHOOK_SECRET = (Deno.env.get('GSHEETS_WEBHOOK_SECRET') || '').trim();
+
+  const reqUrl = new URL(req.url);
+  if (req.method === 'GET' && reqUrl.searchParams.get('mode') === 'public_stats' && SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const [uRes, tRes, akRes] = await Promise.all([
+        adminClient.from('profiles').select('id', { count: 'exact', head: true }),
+        adminClient.from('test_attempts').select('id', { count: 'exact', head: true }),
+        adminClient.from('answer_key_shift_entries').select('id', { count: 'exact', head: true }),
+      ]);
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          stats: {
+            registered_users: Number(uRes?.count || 0),
+            test_attempts: Number(tRes?.count || 0),
+            parsed_scorecards: Number(akRes?.count || 0),
+          },
+        }),
+        {
+          status: 200,
+          headers: {
+            ...corsHeaders,
+            'Content-Type': 'application/json',
+            'Cache-Control': 'public, max-age=120',
+          },
+        }
+      );
+    } catch {
+      return jsonRes({ ok: true, stats: { registered_users: 0, test_attempts: 0, parsed_scorecards: 0 } });
+    }
+  }
 
   if (req.method === 'GET') {
     return jsonRes({

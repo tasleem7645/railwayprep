@@ -10,6 +10,7 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import AdBanner from './AdBanner';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
+import AiTrickTutorBox from './AiTrickTutorBox';
 import ExpectedCutoffCard from './ExpectedCutoffCard';
 import ShiftLeaderboardTab from './ShiftLeaderboardTab';
 import ShareScoreCardModal from './ShareScoreCardModal';
@@ -29,6 +30,7 @@ export default function TestResultModal({
   result,
   user = null,
   profile = null,
+  hasPassPro = false,
   studyStreak = null,
   onClose,
   onRetake,
@@ -910,6 +912,27 @@ export default function TestResultModal({
                     {activeReviewQ.solution && (
                       <MultiMethodSolutionBox solution={activeReviewQ.solution} lang={reviewLang} />
                     )}
+
+                    <AiTrickTutorBox
+                      question={
+                        typeof activeReviewQ.question === 'object'
+                          ? activeReviewQ.question?.[reviewLang] || activeReviewQ.question?.en || activeReviewQ.question?.hi || ''
+                          : String(activeReviewQ.question || '')
+                      }
+                      options={getOptionsList(activeReviewQ, reviewLang)}
+                      correctOption={getOptionsList(activeReviewQ, reviewLang)[activeReviewQ.correctIndex] || ''}
+                      topic={activeReviewQ.topic || activeReviewQ.section || test.title}
+                      lang={reviewLang}
+                      fallbackHint={
+                        typeof activeReviewQ.solution === 'object'
+                          ? activeReviewQ.solution?.trick?.[reviewLang] || activeReviewQ.solution?.[reviewLang] || activeReviewQ.solution?.en || ''
+                          : String(activeReviewQ.solution || '')
+                      }
+                      user={user}
+                      hasPassPro={Boolean(hasPassPro || profile?.is_pass_pro)}
+                      onOpenAuth={onOpenAuth}
+                      onOpenPassPro={onOpenPassPro}
+                    />
                   </div>
 
                   {/* Previous / Next Review Question Buttons */}

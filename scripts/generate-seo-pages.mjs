@@ -593,14 +593,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </ul>
         </section>
         <section style="margin-top:20px;">
-          <h2>Railway Mathematics Mastery Curriculum (13 Chapters — Ch 1–4 Live)</h2>
+          <h2>Railway Mathematics Mastery Curriculum (Active Masterclasses &amp; Track Roadmap)</h2>
           ${renderHtmlTable(
-            ['Ch #', 'Chapter Name', 'Track', 'Highlights'],
+            ['Ch #', 'Chapter Name', 'Track', 'Status'],
             MATHS_CHAPTER_CATALOG.map((m) => [
               `Ch ${m.chapterNumber}`,
               m.taxonomyChapterName || m.id,
               m.trackId,
-              m.status === 'live' ? 'LIVE Multi-Method Solved PYQs + SVG Labs' : 'Planned',
+              m.status === 'live' ? 'LIVE Multi-Method Solved PYQs + SVG Labs' : 'Included Upcoming Release',
             ])
           )}
         </section>
@@ -1216,7 +1216,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <section style="margin-top:20px;">
           <h2>All-India Railway Recruitment Syllabus &amp; Mock Coverage</h2>
-          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 1,075+ official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and 13 Maths Mastery modules (Chapters 1–4 live).</p>
+          <p><strong>RailwayPrep.com</strong> (${escapeHtml(meta.brandName)}) helps Indian Railway candidates prepare for RRB ALP, NTPC, Group D, Technician, JE &amp; RPF using 1,075+ official bilingual mock papers (+1 / -0.33 negative marking), 21,483+ solved PYQs, live Answer Key &amp; Shift Rank calculators, 26 NCERT Class 9–10 visual science labs, and interactive Maths Mastery Pro modules (weekly releases included free).</p>
           ${renderHtmlTable(
             ['Exam Track', 'Vacancies / Notification', 'Merit & Selection Pipeline'],
             RAILWAY_SYLLABUS.map((ex) => [
