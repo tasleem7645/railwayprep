@@ -681,7 +681,7 @@ export default function PassProModal({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
-                        className="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all"
+                        className="min-h-[42px] py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all"
                       >
                         <Share2 className="w-4 h-4" />
                         <span>Share on WhatsApp</span>
@@ -691,7 +691,7 @@ export default function PassProModal({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
-                        className="py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all"
+                        className="min-h-[42px] py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all"
                       >
                         <Send className="w-4 h-4" />
                         <span>Share on Telegram</span>

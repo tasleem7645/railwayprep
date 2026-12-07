@@ -295,13 +295,13 @@ export default function CBTMockTestModal({
     let base = "h-8.5 sm:h-9 text-xs font-bold flex items-center justify-center transition-all cursor-pointer relative shadow-sm ";
 
     if (isAnswered && isMarked) {
-      base += "rounded-full bg-purple-700 text-white border-2 border-emerald-400 font-black";
+      base += "rounded-full bg-purple-700 text-white rp-keep-white border-2 border-emerald-400 font-black";
     } else if (isMarked) {
-      base += "rounded-full bg-purple-600 text-white border border-purple-400 font-bold";
+      base += "rounded-full bg-purple-600 text-white rp-keep-white border border-purple-400 font-bold";
     } else if (isAnswered) {
-      base += "rounded-md bg-emerald-600 text-white font-extrabold shadow-sm";
+      base += "rounded-md bg-emerald-600 text-white rp-keep-white font-extrabold shadow-sm";
     } else if (isVisited) {
-      base += "rounded-md bg-rose-600 text-white font-bold shadow-sm";
+      base += "rounded-md bg-rose-600 text-white rp-keep-white font-bold shadow-sm";
     } else {
       base += "rounded-md bg-[#131B2A] text-slate-300 border border-slate-700 hover:bg-slate-700";
     }
@@ -510,7 +510,7 @@ export default function CBTMockTestModal({
 
             <button
               onClick={() => setHasStarted(true)}
-              className="w-full sm:w-auto px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-blue-900/50 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
+              className="w-full sm:w-auto px-8 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white rp-keep-white font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-blue-900/50 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
             >
               <span>Agree and Continue</span>
               <ChevronRight className="w-4 h-4" />
@@ -593,7 +593,7 @@ export default function CBTMockTestModal({
             onClick={() => setIsPaletteOpen(!isPaletteOpen)}
             className={`p-1.5 sm:px-2.5 sm:py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
               isPaletteOpen
-                ? 'bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-900/40'
+                ? 'bg-blue-600 text-white rp-keep-white border-blue-500 shadow-md shadow-blue-900/40'
                 : 'bg-[#202531] text-slate-200 border-slate-700 hover:border-slate-500'
             }`}
             title="Toggle Question Palette"
@@ -626,7 +626,7 @@ export default function CBTMockTestModal({
                   onClick={() => handleSectionTabClick(sec)}
                   className={`px-2.5 py-1 rounded-md text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-950/60 ring-2 ring-blue-400/50'
+                      ? 'bg-blue-600 text-white rp-keep-white shadow-md shadow-blue-950/60 ring-2 ring-blue-400/50'
                       : isCurrentActive
                       ? 'bg-[#182848] text-blue-300 border border-blue-500/50'
                       : 'bg-[#151922] hover:bg-[#1e2430] text-slate-300 hover:text-white border border-slate-700/80'
@@ -810,7 +810,7 @@ export default function CBTMockTestModal({
             {/* 3. Save & Next Button (Solid Vibrant Blue #2563eb - Exact Testbook Screenshot 2) */}
             <button
               onClick={handleSaveAndNext}
-              className={`px-5 sm:px-8 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer ${examLightMode ? 'shadow-md shadow-blue-600/20' : 'shadow-lg shadow-blue-900/50'}`}
+              className={`px-5 sm:px-8 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white rp-keep-white font-bold text-xs sm:text-sm transition-all cursor-pointer ${examLightMode ? 'shadow-md shadow-blue-600/20' : 'shadow-lg shadow-blue-900/50'}`}
             >
               Save & Next
             </button>
@@ -883,7 +883,7 @@ export default function CBTMockTestModal({
                   setIsPaused(false);
                   setShowPauseModal(false);
                 }}
-                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-900 transition-all cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white rp-keep-white font-bold text-xs shadow-md shadow-blue-900 transition-all cursor-pointer"
               >
                 टेस्ट जारी रखें (Resume Test Now)
               </button>

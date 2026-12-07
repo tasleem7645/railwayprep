@@ -969,7 +969,7 @@ export default function PYQExplorerView({
                               hasAnswered && isCorrect
                                 ? 'bg-emerald-500 text-slate-950'
                                 : hasAnswered && isPicked
-                                ? 'bg-rose-500 text-white'
+                                ? 'bg-rose-500 text-white rp-keep-white'
                                 : 'bg-slate-800 text-slate-300'
                             }`}
                           >

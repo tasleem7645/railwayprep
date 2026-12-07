@@ -644,7 +644,7 @@ export default function UserDashboardModal({
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Admin Queue</span>
               {questionReports.filter((r) => r.status === 'open').length > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black leading-none">
+                <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white rp-keep-white text-[10px] font-black leading-none">
                   {questionReports.filter((r) => r.status === 'open').length}
                 </span>
               )}
@@ -1579,7 +1579,7 @@ export default function UserDashboardModal({
                     onClick={() => setAdminSubTab('reports')}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                       adminSubTab === 'reports'
-                        ? 'bg-rose-500 text-white'
+                        ? 'bg-rose-500 text-white rp-keep-white'
                         : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white'
                     }`}
                   >

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "RailwayPrep PRO — Railway CBT Mock Simulator & Notes",
   "short_name": "RailwayPrep",
-  "description": "651+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 14,383+ solved PYQs & NCERT Class 9-10 visual science labs.",
+  "description": "1,075+ bilingual RRB ALP, NTPC, Group D, Technician & ITI Trade CBT mock tests, 21,483+ solved PYQs & NCERT Class 9-10 visual science labs.",
   "start_url": "/?utm_source=pwa&utm_medium=app&utm_campaign=homescreen",
   "scope": "/",
   "display": "standalone",
@@ -35,13 +35,13 @@
     {
       "name": "CBT Mock Tests",
       "short_name": "Mocks",
-      "description": "Open 651+ Official Railway CBT Shift Papers",
+      "description": "Open 1,075+ Official Railway CBT Shift Papers",
       "url": "/mock-tests"
     },
     {
       "name": "Topic-Wise PYQ Bank",
       "short_name": "PYQ Bank",
-      "description": "Search 14,383+ Solved Railway PYQs",
+      "description": "Search 21,483+ Solved Railway PYQs",
       "url": "/pyq-explorer"
     },
     {

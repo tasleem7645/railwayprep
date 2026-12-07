@@ -342,7 +342,7 @@ export default function Footer({
                 href={community.telegramChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-md shadow-sky-950 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-sky-500 hover:bg-sky-400 text-white rp-keep-white font-bold text-xs shadow-md shadow-sky-950 transition-colors"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Study ({community.telegramChannelName})</span>

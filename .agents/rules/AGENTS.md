@@ -11,7 +11,11 @@
    - Never commit `.env`, API keys, service account JSONs, or bot secrets.
 
 3. **Specialist Job-Profile Routing (Use the Right Skill + MCP):**
-   - **UI/UX & Layout Design:** Read `.agents/skills/portal-qa-perf/SKILL.md` + use `stitch` MCP + `modern-web-guidance` + `a11y-debugging`.
+   - **UI/UX & Editorial Design:** Read `.agents/skills/frontend-design/SKILL.md` + `.agents/skills/portal-qa-perf/SKILL.md` + use `stitch` MCP + `modern-web-guidance`.
+   - **Dual-Theme & Tailwind v4 Tokens:** Read `.agents/skills/tailwind-v4-design-tokens/SKILL.md` before editing CSS or theme-sensitive cards/buttons.
+   - **Bundle Splitting & Core Web Vitals:** Read `.agents/skills/react-bundle-architecture/SKILL.md` before modifying `vite.config.js`, `index.html`, or lazy imports.
+   - **Mobile Ergonomics & Bilingual A11y:** Read `.agents/skills/wcag-bilingual-a11y/SKILL.md` + `a11y-debugging` for `>=40px` touch targets and Devanagari legibility.
+   - **CRO, Copy Hygiene & Trust Signals:** Read `.agents/skills/edtech-cro-trust/SKILL.md` when updating counts, pricing, checkout, or legal/trust disclosures.
    - **EdTech Covers, Thumbnails & Banners:** Read `.agents/skills/banner-thumbnail-maker/SKILL.md` + `.agents/skills/edtech-visual-studio/SKILL.md` + use `google_flow_mcp` (`Nano Banana Pro` / `Nano Banana 2.1`) or `image-generator` + `scripts/banner_thumbnail_studio.py` + `scripts/optimize_edtech_images.py`.
    - **Visual Notes & Infographics:** Read `.agents/skills/infographic-notes-engine/SKILL.md` + use `InfographicTemplateSVG.jsx` (4 archetypes: `hub_wheel`, `petal_mindmap`, `layered_stack`, `spine_timeline`).
    - **AI Waterfall & Supabase Edge Functions:** Read `.agents/skills/ai-edge-ops/SKILL.md` + `gemini-api_gemini-api-docs` MCP.

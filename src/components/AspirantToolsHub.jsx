@@ -605,7 +605,7 @@ export default function AspirantToolsHub({
             <div className="space-y-3 pt-4 border-t border-slate-800/80">
               <button
                 onClick={handleShareOnWhatsApp}
-                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer transition-all"
+                className="w-full min-h-[42px] py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer transition-all"
               >
                 <Share2 className="w-4 h-4" />
                 <span>Share Score Card on WhatsApp</span>

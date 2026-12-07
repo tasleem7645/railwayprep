@@ -517,7 +517,7 @@ export default function CbatPsychoSimulator({
           <button
             type="button"
             onClick={launchFullExam}
-            className="px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-xs font-black cursor-pointer"
+            className="px-5 py-2.5 min-h-[40px] rounded-xl bg-purple-500 hover:bg-purple-400 text-white rp-keep-white text-xs font-black cursor-pointer"
           >
             Retake Full CBAT Exam
           </button>

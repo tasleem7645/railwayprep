@@ -30,7 +30,7 @@ export default function MobileBottomNav({
                 onSelectTab(item.id);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`relative flex flex-col items-center justify-center py-1 rounded-xl transition-colors cursor-pointer touch-manipulation ${
+              className={`relative min-h-[44px] flex flex-col items-center justify-center py-1 rounded-xl transition-colors cursor-pointer touch-manipulation ${
                 active
                   ? 'text-teal-400 font-black'
                   : item.hot

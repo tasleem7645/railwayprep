@@ -212,8 +212,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         {/* Header */}
         <div className="text-center mb-6">
           <img
-            src="/logo.jpg"
+            src="/logo.webp"
             alt="RailwayPrep PRO"
+            width="56"
+            height="56"
             className="w-14 h-14 rounded-2xl object-cover mx-auto mb-3 border border-teal-500/40 shadow-lg shadow-teal-500/20"
           />
           <h2 className="text-xl font-black text-white">

@@ -816,8 +816,8 @@ export default function TestResultModal({
                   const isSelected = idx === reviewIndex;
 
                   let colorClass = 'bg-slate-800 text-slate-400 border-slate-700';
-                  if (isCorrect) colorClass = 'bg-emerald-600/90 text-white border-emerald-500';
-                  else if (isAttempted) colorClass = 'bg-rose-600/90 text-white border-rose-500';
+                  if (isCorrect) colorClass = 'bg-emerald-600/90 text-white rp-keep-white border-emerald-500';
+                  else if (isAttempted) colorClass = 'bg-rose-600/90 text-white rp-keep-white border-rose-500';
 
                   return (
                     <button
@@ -979,7 +979,7 @@ export default function TestResultModal({
                               isOfficialCorrect 
                                 ? 'bg-emerald-500 text-slate-950' 
                                 : isUserSelected 
-                                ? 'bg-rose-500 text-white' 
+                                ? 'bg-rose-500 text-white rp-keep-white' 
                                 : 'bg-slate-800 text-slate-400'
                             }`}>
                               {letter}
