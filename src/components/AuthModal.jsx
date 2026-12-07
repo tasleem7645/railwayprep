@@ -1,6 +1,24 @@
-import React, { useState, useEffect } from 'react';
-import { X, Mail, Lock, User, LogIn, UserPlus, Sparkles, AlertCircle, CheckCircle2, Gift } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import {
+  X,
+  Mail,
+  Lock,
+  User,
+  LogIn,
+  UserPlus,
+  AlertCircle,
+  CheckCircle2,
+  Gift,
+  ShieldCheck,
+} from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import {
+  buildSupabaseIdTokenPayload,
+  clampGoogleButtonWidth,
+  initializeGoogleIdentityClient,
+  loadGoogleIdentityScript,
+  shouldUseGoogleIdentityServices,
+} from '../utils/googleIdentityAuth';
 
 export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' }) {
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
@@ -12,6 +30,18 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
+  const useGis = useMemo(() => shouldUseGoogleIdentityServices(), []);
+  const [gisState, setGisState] = useState(() => (useGis ? 'loading' : 'fallback'));
+  const googleBtnContainerRef = useRef(null);
+  const rawNonceRef = useRef('');
+  const onAuthSuccessRef = useRef(onAuthSuccess);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onAuthSuccessRef.current = onAuthSuccess;
+    onCloseRef.current = onClose;
+  }, [onAuthSuccess, onClose]);
+
   useEffect(() => {
     try {
       const pendingRef = localStorage.getItem('railwayprep_pending_ref');
@@ -22,7 +52,87 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (e) {}
   }, []);
 
-  const handleGoogleLogin = async () => {
+  const handleGisCredential = useCallback(async (response) => {
+    if (!response?.credential) {
+      setErrorMsg('Google sign-in did not return a credential. Please try again.');
+      return;
+    }
+    setErrorMsg('');
+    setSuccessMsg('');
+    setLoading(true);
+
+    try {
+      const payload = buildSupabaseIdTokenPayload(response.credential, rawNonceRef.current);
+      const { data, error } = await supabase.auth.signInWithIdToken(payload);
+      if (error) throw error;
+      if (onAuthSuccessRef.current && data?.session) {
+        onAuthSuccessRef.current(data.session);
+      }
+      if (onCloseRef.current) onCloseRef.current();
+    } catch (err) {
+      setErrorMsg(
+        err?.message ||
+          'Google sign-in failed. Aap niche diye alternate Google login se bhi try kar sakte hain.'
+      );
+      setLoading(false);
+      try {
+        const initRes = await initializeGoogleIdentityClient({ callback: handleGisCredential });
+        if (initRes) rawNonceRef.current = initRes.rawNonce;
+      } catch {}
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!useGis) {
+      setGisState('fallback');
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    async function setupGoogleIdentityButton() {
+      try {
+        const ok = await loadGoogleIdentityScript(5000);
+        if (cancelled) return;
+        const container = googleBtnContainerRef.current;
+        if (!ok || !window.google?.accounts?.id || !container) {
+          setGisState('fallback');
+          return;
+        }
+
+        const initRes = await initializeGoogleIdentityClient({
+          callback: handleGisCredential,
+          shouldAbort: () => cancelled,
+        });
+        if (!initRes || cancelled) return;
+        rawNonceRef.current = initRes.rawNonce;
+
+        container.innerHTML = '';
+        const btnWidth = clampGoogleButtonWidth(
+          container.parentElement?.clientWidth || container.clientWidth
+        );
+        window.google.accounts.id.renderButton(container, {
+          type: 'standard',
+          theme: 'outline',
+          size: 'large',
+          text: 'continue_with',
+          shape: 'rectangular',
+          logo_alignment: 'left',
+          width: btnWidth,
+        });
+        setGisState('ready');
+      } catch {
+        if (!cancelled) setGisState('fallback');
+      }
+    }
+
+    setupGoogleIdentityButton();
+    return () => {
+      cancelled = true;
+    };
+  }, [useGis, handleGisCredential]);
+
+  const handleGoogleOAuthFallback = async () => {
     setErrorMsg('');
     setLoading(true);
     try {
@@ -87,13 +197,14 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-md w-full bg-[#090D1A] border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="max-w-md w-full bg-[#090D1A] border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden my-auto">
         <div className="absolute -top-12 -right-12 w-40 h-40 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
 
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+          aria-label="Close login modal"
         >
           <X className="w-5 h-5" />
         </button>
@@ -119,21 +230,47 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           )}
         </div>
 
-        {/* Google Sign-In Button */}
-        <button
-          type="button"
-          onClick={handleGoogleLogin}
-          disabled={loading}
-          className="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer disabled:opacity-60"
-        >
-          <svg className="w-4 h-4" viewBox="0 0 24 24">
-            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
-            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
-            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
-          </svg>
-          <span>Continue with Google</span>
-        </button>
+        {/* Google Sign-In Section (Branded GIS on railwayprep.com + OAuth Fallback) */}
+        <div className="w-full space-y-2">
+          <div
+            ref={googleBtnContainerRef}
+            className={
+              gisState === 'ready'
+                ? `w-full flex justify-center min-h-[44px] ${loading ? 'opacity-60 pointer-events-none' : ''}`
+                : 'w-full h-0 overflow-hidden'
+            }
+          />
+
+          {gisState !== 'ready' && (
+            <button
+              type="button"
+              onClick={handleGoogleOAuthFallback}
+              disabled={loading}
+              className="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer disabled:opacity-60"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+          )}
+
+          {gisState === 'ready' && (
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={handleGoogleOAuthFallback}
+                disabled={loading}
+                className="text-[11px] text-slate-400 hover:text-teal-300 underline underline-offset-2 transition-colors cursor-pointer disabled:opacity-50"
+              >
+                Popup blocked or in-app browser? Use alternate Google sign-in
+              </button>
+            </div>
+          )}
+        </div>
 
         <div className="flex items-center gap-3 my-5">
           <div className="flex-1 h-px bg-slate-800" />
@@ -253,6 +390,35 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             </span>
           </button>
         </form>
+
+        {/* Official HTTPS Domain & Policy Trust Footer */}
+        <div className="mt-5 pt-4 border-t border-slate-800/80 flex flex-col items-center gap-1.5 text-[11px] text-slate-400 text-center">
+          <div className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Verified HTTPS Portal • railwayprep.com</span>
+          </div>
+          <div>
+            By continuing, you agree to our{' '}
+            <a
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-teal-300 underline"
+            >
+              Privacy Policy
+            </a>{' '}
+            &amp;{' '}
+            <a
+              href="/terms-and-conditions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-teal-300 underline"
+            >
+              Terms
+            </a>
+            .
+          </div>
+        </div>
       </div>
     </div>
   );

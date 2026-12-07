@@ -4,6 +4,17 @@ import App from './App';
 import './index.css';
 import { triggerOneTimeChunkReload } from './utils/chunkRecovery';
 
+// Defense-in-depth HTTPS redirect for production domain
+if (
+  typeof window !== 'undefined' &&
+  window.location.protocol === 'http:' &&
+  (window.location.hostname === 'railwayprep.com' || window.location.hostname === 'www.railwayprep.com')
+) {
+  window.location.replace(
+    `https://railwayprep.com${window.location.pathname}${window.location.search}${window.location.hash}`
+  );
+}
+
 // Recover seamlessly if a user has an old tab open right after a new deployment
 window.addEventListener('vite:preloadError', (event) => {
   if (triggerOneTimeChunkReload()) {
