@@ -12,12 +12,37 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes('node_modules')) return undefined;
-          if (id.includes('@supabase/')) return 'vendor-supabase';
-          if (id.includes('lucide-react')) return 'vendor-lucide';
-          if (id.includes('katex')) return 'vendor-katex';
-          if (id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
-          return 'vendor-misc';
+          if (id.includes('node_modules')) {
+            if (id.includes('@supabase/')) return 'vendor-supabase';
+            if (id.includes('lucide-react')) return 'vendor-lucide';
+            if (id.includes('katex')) return 'vendor-katex';
+            if (id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
+            return 'vendor-misc';
+          }
+          if (id.includes('/src/data/ntpcUgTestsData')) return 'data-tests-ntpc-ug';
+          if (id.includes('/src/data/ntpcGrad2024TestsData')) return 'data-tests-ntpc-g24';
+          if (id.includes('/src/data/ntpcGradTestsData')) return 'data-tests-ntpc-g25';
+          if (
+            id.includes('/src/data/mockTestData') ||
+            id.includes('/src/data/groupDTestsData') ||
+            id.includes('/src/data/tech3TestsData') ||
+            id.includes('/src/data/tradeTestsData')
+          ) {
+            return 'data-tests-core';
+          }
+          if (
+            id.includes('/src/data/railwaySyllabusData') ||
+            id.includes('/src/data/cheatsheetsData') ||
+            id.includes('/src/data/studyGuidesData')
+          ) {
+            return 'data-guides-syllabus';
+          }
+          if (id.includes('/src/data/repeatedPyqsBankData') || id.includes('/src/data/pyqWeightageStatsData')) {
+            return 'data-pyq-bank';
+          }
+          if (id.includes('/src/components/ncert/')) return 'labs-ncert';
+          if (id.includes('/src/components/maths/')) return 'labs-maths';
+          return undefined;
         },
       },
     },

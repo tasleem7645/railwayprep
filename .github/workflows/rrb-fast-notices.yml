@@ -79,4 +79,11 @@ jobs:
             git pull --rebase origin main
             git push
             node scripts/ping-indexnow.mjs || true
+            if [ -n "${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" ] && [ -f public/live_notices_cache.json ]; then
+              curl -sfSL --max-time 15 -X POST \
+                -H "Content-Type: application/json" \
+                -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+                -d @public/live_notices_cache.json \
+                "https://xzzupkexiztaustarwff.supabase.co/functions/v1/rrb-proxy?mode=sync_notices" || true
+            fi
           fi

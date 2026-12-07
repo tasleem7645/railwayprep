@@ -22,6 +22,7 @@ import {
   submitCacheFeedback,
   writePromptCache,
 } from '../_shared/aiWaterfall.ts';
+import { retrieveRrbKnowledge } from '../_shared/rrbKnowledgeBase.ts';
 
 const ADMIN_EMAIL = 'mdtasleem7645@gmail.com';
 const FREE_FRESH_LIMIT = 2;
@@ -57,10 +58,11 @@ type TutorMode =
   | 'quota';
 
 export interface SaarthiAction {
-  type: 'launch_weak_drill' | 'open_mistake_cbt' | 'navigate';
+  type: 'launch_weak_drill' | 'launch_adaptive_mock' | 'open_mistake_cbt' | 'navigate';
   label: string;
   route?: string;
   filter?: string;
+  maxQuestions?: number;
   weakItem?: { subject: string; topic: string };
 }
 
@@ -255,6 +257,17 @@ function extractSaarthiActions(
             filter: parts[1] || 'due',
           });
         }
+      } else if (kind === 'ADAPTIVE_MOCK') {
+        const qCount = Math.min(50, Math.max(15, Number(parts[1]) || 30));
+        const key = `adaptive:${qCount}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          actions.push({
+            type: 'launch_adaptive_mock',
+            label: `🧬 Launch ${qCount}-Q Adaptive AI Mock`,
+            maxQuestions: qCount,
+          });
+        }
       } else if (kind === 'OPEN_ROUTE' && parts[1] && ALLOWED_ACTION_ROUTES.has(parts[1])) {
         const key = `route:${parts[1]}`;
         if (!seen.has(key)) {
@@ -276,6 +289,18 @@ function extractSaarthiActions(
   const weakTopics = Array.isArray(appContext?.weakTopics)
     ? (appContext.weakTopics as Array<{ subject?: string; topic?: string; accuracy?: number }>)
     : [];
+
+  if (
+    /(adaptive|personalized|custom mock|full mock|मेरे लिए टेस्ट|अडैप्टिव|मॉक बनाओ)/.test(q) &&
+    !actions.some((a) => a.type === 'launch_adaptive_mock')
+  ) {
+    const reqCount = q.includes('50') ? 50 : 30;
+    actions.unshift({
+      type: 'launch_adaptive_mock',
+      label: `🧬 Generate My ${reqCount}-Q Adaptive AI Mock`,
+      maxQuestions: reqCount,
+    });
+  }
 
   if (
     actions.length === 0 &&
@@ -560,13 +585,18 @@ function buildModePrompts(
     if (liveNoticesSummary) {
       ctxLines.push(`Latest Verified RRB Notices Cache: ${liveNoticesSummary.slice(0, 550)}`);
     }
+    const rrbKb = retrieveRrbKnowledge(query, String(appCtx.activeTab || ''));
+    if (rrbKb) {
+      ctxLines.push(rrbKb);
+    }
 
     const saarthiSystem = [
       'You are "RailwayPrep AI Saarthi", super-intelligent 24x7 coach on railwayprep.com for RRB ALP, Technician, NTPC, Group D, JE & RPF exams.',
       'Respond cleanly in Hinglish (or English if student asks in English) with bullet steps and `$...$` KaTeX math when solving equations.',
       'Portal Capabilities: Free Shift-1 Mocks, Shifts 2-3 after login, ₹19 Express (15d), ₹49 Pass Pro (RAIL10 -> ₹39, 15 fresh AI/day), ₹149 Maha Pack VIP (MAHA20 -> ₹129, 50 fresh AI/day), Answer Key Rank Predictor, A-1/A-2 Medical Eye Test Simulator, DV OBC/EWS Crucial Date Checker, AI Photo Doubt Solver, 26 NCERT Labs, 13 Maths Mastery chapters, 21,525+ PYQs, 5-Battery ALP CBAT Simulator.',
-      'Never invent official RRB exam dates — cite the Latest Verified RRB Notices Cache if relevant or advise checking live RRB notices on railwayprep.com.',
-      'OPTIONAL AGENTIC ACTIONS: If the student wants to immediately practice a weak topic or due mistakes or open a portal tool, append ONE compact marker on the final line:',
+      'Never invent official RRB exam dates — cite the Official Rule / Latest Verified RRB Notices Cache if relevant or advise checking live RRB notices on railwayprep.com.',
+      'OPTIONAL AGENTIC ACTIONS: If the student wants to immediately practice a weak topic, adaptive mock, due mistakes, or open a portal tool, append ONE compact marker on the final line:',
+      '- Adaptive Personalized Mock (30 or 50 Qs): [[ACTION:ADAPTIVE_MOCK|30]]',
       '- Weak Topic 15-Q Test: [[ACTION:WEAK_DRILL|SubjectName|TopicName]]',
       '- Due Mistake CBT: [[ACTION:MISTAKE_CBT|due]]',
       '- Open Portal Tool: [[ACTION:OPEN_ROUTE|route_slug|Button Label]] (allowed routes: mock-tests, pyq-explorer, daily-quiz, super-coaching, syllabus, pricing, tools/rrb-answer-key-calculator, tools/rrb-medical-eye-test-simulator, tools/rrb-document-verification-checker, tools/ai-photo-doubt-solver, tools/alp-cbat-psycho-test, tools/zone-cutoff, tools/age-salary-calculator, tools/rapid-flashcards)',

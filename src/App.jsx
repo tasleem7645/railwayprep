@@ -26,10 +26,11 @@ import { hydrateTest } from './data/testQuestionLoader';
 import { getStudyStreak, hasActiveStreakBonus, recordStudyActivity } from './utils/studyStreak';
 import { isEphemeralQuizId, normalizeMistakeCategory } from './utils/mistakeTestBuilder';
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
-import { recordMockTopicStats } from './utils/topicPerformance';
+import { recordMockTopicStats, analyzeWeakTopics, readTopicStats } from './utils/topicPerformance';
 import { syncStudyStateOnLogin, pushStudyStateToCloud } from './utils/cloudStudySync';
-import { saveTestSpeedProfile, getTestSpeedProfile } from './utils/speedAnalytics';
-import { buildWeakTopicMiniTest } from './utils/weakTopicQuizBuilder';
+import { saveTestSpeedProfile, getTestSpeedProfile, readAllSpeedProfiles } from './utils/speedAnalytics';
+import { buildWeakTopicMiniTest, buildAdaptivePersonalizedMock } from './utils/weakTopicQuizBuilder';
+import { loadPyqProgress } from './utils/pyqProgress';
 import { applySrsBatchFromReTest } from './utils/mistakeSpacedRepetition';
 import { saveLiveMegaAttemptLocal } from './utils/liveMegaMock';
 import { mapTrackKeyToNestedState } from './utils/testSeriesHierarchy';
@@ -357,6 +358,7 @@ export default function App() {
   const [cloudSyncState, setCloudSyncState] = useState({ status: 'idle', syncedAt: null });
   const [reopeningAttemptId, setReopeningAttemptId] = useState(null);
   const [launchingWeakTopicKey, setLaunchingWeakTopicKey] = useState(null);
+  const [launchingAdaptive, setLaunchingAdaptive] = useState(false);
   const [mistakeInitialSubject, setMistakeInitialSubject] = useState('all');
 
   const isPaidPro = Boolean(hasPassPro && profile?.pass_pro_plan === 'paid');
@@ -997,6 +999,51 @@ export default function App() {
     }
   };
 
+  const handleLaunchAdaptiveMock = async (maxQuestions = 30) => {
+    if (launchingAdaptive) return;
+    setLaunchingAdaptive(true);
+    try {
+      let mistakes = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
+        mistakes = Array.isArray(parsed) ? parsed : [];
+      } catch {}
+      const report = analyzeWeakTopics({
+        topicStats: readTopicStats(),
+        mistakes,
+        pyqProgress: loadPyqProgress(),
+        testAttempts: [],
+      });
+      const speedProfiles = readAllSpeedProfiles();
+      const adaptiveTest = await buildAdaptivePersonalizedMock({
+        weakTopics: report?.weakTopics || [],
+        speedProfiles,
+        railwayTests: RAILWAY_TESTS,
+        getTestAccess,
+        maxQuestions,
+      });
+      if (!adaptiveTest) {
+        alert('Adaptive mock generate karne ke liye questions load nahi ho paaye. Dobara try karein.');
+        return;
+      }
+      setIsDashboardOpen(false);
+      setSavedSession(null);
+      setActiveTest(adaptiveTest);
+      trackEvent('launch_adaptive_mock', { max_q: adaptiveTest.totalQuestions });
+    } catch (err) {
+      console.error('Failed to build adaptive mock:', err);
+      alert('Adaptive AI Mock generate karne mein samasya aayi.');
+    } finally {
+      setLaunchingAdaptive(false);
+    }
+  };
+
+  const handleStartChallengeTest = async (testId, challengerMeta) => {
+    const matched = RAILWAY_TESTS.find((t) => t.id === testId) || RAILWAY_TESTS[0];
+    if (!matched) return;
+    await handleStartMock({ ...matched, challengedBy: challengerMeta });
+  };
+
   const handleOpenMegaResult = async (megaPayload, attemptSummary) => {
     if (!megaPayload || reopeningAttemptId) return;
     setReopeningAttemptId(megaPayload.id);
@@ -1583,7 +1630,9 @@ export default function App() {
             reopeningAttemptId={reopeningAttemptId}
             onLaunchWeakTopicDrill={handleLaunchWeakTopicDrill}
             onLaunchWeakMiniMock={handleLaunchWeakMiniMock}
+            onLaunchAdaptiveMock={handleLaunchAdaptiveMock}
             launchingWeakTopicKey={launchingWeakTopicKey}
+            launchingAdaptive={launchingAdaptive}
             onClose={() => setIsDashboardOpen(false)}
             onLogout={handleLogout}
             onOpenPassPro={(tab = 'paid', planKey = 'pass_pro_annual') => openPassProModal(tab, planKey)}
@@ -1635,6 +1684,7 @@ export default function App() {
             onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
             onOpenRepeatedPyqs={() => setActiveTab('tools/railway-pyq-weightage-repeated')}
             onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+            onStartChallengeTest={handleStartChallengeTest}
           />
         )}
 
@@ -1650,6 +1700,7 @@ export default function App() {
           onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
           onNavigateRoute={(r) => setActiveTab(r, '')}
           onLaunchWeakMiniMock={handleLaunchWeakMiniMock}
+          onLaunchAdaptiveMock={handleLaunchAdaptiveMock}
           onOpenMistakes={(filter) => {
             setMistakeInitialSubject(filter || 'due');
             setIsMistakeModalOpen(true);

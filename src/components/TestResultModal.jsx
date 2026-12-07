@@ -4,9 +4,10 @@ import {
   Trophy, CheckCircle2, XCircle, Clock, Zap, Target, 
   RotateCcw, ArrowRight, Eye, ChevronDown, ChevronUp, Share2, Award,
   Globe, Check, X, HelpCircle, BookOpen, Layers, BarChart3, Filter,
-  Printer, Bookmark, Flag, Send
+  Printer, Bookmark, Flag, Send, Swords
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { buildCbtChallengeUrl } from '../utils/challengeLinkHelper';
 import AdBanner from './AdBanner';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
@@ -267,6 +268,30 @@ export default function TestResultModal({
               <span>Share Score Card</span>
             </button>
             <button
+              type="button"
+              onClick={() => {
+                const name =
+                  profile?.full_name ||
+                  user?.user_metadata?.full_name ||
+                  (user?.email ? user.email.split('@')[0] : 'Aspirant');
+                const url = buildCbtChallengeUrl({
+                  testId: test.id,
+                  testTitle: test.title,
+                  score: finalScore,
+                  maxMarks: test.maxMarks,
+                  accuracy,
+                  challengerName: name,
+                });
+                const msg = `⚔️ *Beat My RailwayPrep Score Challenge!*\n\nMaine *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya!\nKya tum mujhe hara sakte ho? 👇\n${url}`;
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+              }}
+              className="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Send 1-vs-1 Beat My Score WhatsApp Challenge Link"
+            >
+              <Swords className="w-3.5 h-3.5" />
+              <span>Beat My Score</span>
+            </button>
+            <button
               onClick={() =>
                 renderPrintableShiftWindow(test, {
                   langMode: reviewLang === 'hi' ? 'bilingual' : 'en',
@@ -314,6 +339,36 @@ export default function TestResultModal({
             </button>
           </div>
         </div>
+
+        {/* Optional 1-vs-1 Friend Duel Result Banner */}
+        {test.challengedBy && (
+          <div
+            className={`mt-5 p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 ${
+              Number(finalScore) > Number(test.challengedBy.score || 0)
+                ? 'bg-emerald-950/40 border-emerald-500/45 text-emerald-200'
+                : Number(finalScore) === Number(test.challengedBy.score || 0)
+                ? 'bg-amber-950/40 border-amber-500/45 text-amber-200'
+                : 'bg-rose-950/40 border-rose-500/45 text-rose-200'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Swords className="w-5 h-5 text-amber-300 shrink-0" />
+              <div className="text-xs sm:text-sm">
+                <div className="font-black">
+                  {Number(finalScore) > Number(test.challengedBy.score || 0)
+                    ? `🏆 Duel Won! You beat ${test.challengedBy.challengerName}!`
+                    : Number(finalScore) === Number(test.challengedBy.score || 0)
+                    ? `🤝 Tie Match with ${test.challengedBy.challengerName}!`
+                    : `🔥 Close Duel! ${test.challengedBy.challengerName} leads by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks`}
+                </div>
+                <div className="text-[11px] opacity-85">
+                  You: <b>{finalScore}/{test.maxMarks} ({accuracy}%)</b> vs {test.challengedBy.challengerName}:{' '}
+                  <b>{test.challengedBy.score}/{test.challengedBy.maxMarks} ({test.challengedBy.accuracy}%)</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* 4 Key Stat Badges */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">

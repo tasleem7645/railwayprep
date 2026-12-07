@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Trophy, Clock, Users, Zap, Crown, ArrowRight, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { Trophy, Clock, Users, Zap, Crown, ArrowRight, ChevronDown, ChevronUp, Sparkles, Swords } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import {
   getWeeklyMegaMockStatus,
@@ -7,6 +7,7 @@ import {
   formatCountdownParts,
   getLiveMegaAttemptLocal,
 } from '../utils/liveMegaMock';
+import { buildCbtChallengeUrl } from '../utils/challengeLinkHelper';
 
 export default function LiveMegaBanner({
   railwayTests = [],
@@ -44,14 +45,17 @@ export default function LiveMegaBanner({
   const prevLocalAttempt = getLiveMegaAttemptLocal(megaStatus.prevLiveTestId);
 
   useEffect(() => {
-    if (!activeLeaderboardId) return;
+    if (!activeLeaderboardId) return undefined;
     let cancelled = false;
-    supabase
-      .rpc('get_shift_leaderboard', { p_test_id: activeLeaderboardId, p_user_score: null })
-      .then(({ data }) => {
+    (async () => {
+      try {
+        const { data } = await supabase.rpc('get_shift_leaderboard', {
+          p_test_id: activeLeaderboardId,
+          p_user_score: null,
+        });
         if (!cancelled && data) setLiveStats(data);
-      })
-      .catch(() => {});
+      } catch {}
+    })();
     return () => {
       cancelled = true;
     };
@@ -187,6 +191,28 @@ export default function LiveMegaBanner({
                 <span>AIR Toppers</span>
                 {showToppers ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
+
+              {localAttempt && activeShift && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const url = buildCbtChallengeUrl({
+                      testId: activeShift.id,
+                      testTitle: `Weekend Mega: ${activeShift.title}`,
+                      score: localAttempt.score,
+                      maxMarks: activeShift.maxMarks || 100,
+                      accuracy: localAttempt.accuracy || 0,
+                      challengerName: 'Me',
+                    });
+                    const msg = `⚔️ *All-India Weekend Mega Mock Challenge!*\nMaine *${localAttempt.score}/${activeShift.maxMarks || 100}* score kiya!\nBeat my score here 👇\n${url}`;
+                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+                  }}
+                  className="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-black text-xs cursor-pointer flex items-center gap-1"
+                >
+                  <Swords className="w-3.5 h-3.5" />
+                  <span>Challenge Friend</span>
+                </button>
+              )}
             </div>
           </div>
         </div>

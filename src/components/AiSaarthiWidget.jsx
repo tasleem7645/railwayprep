@@ -14,13 +14,17 @@ import {
   Move,
   RotateCcw,
   Target,
+  Mic,
+  MicOff,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
   fetchAiQuota,
   getSaarthiTelemetryContext,
   invokeAiMentorStream,
+  isSpeechRecognitionSupported,
   speakAiText,
+  startVoiceRecognition,
   stopAiSpeech,
 } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
@@ -42,7 +46,7 @@ const DEFAULT_WELCOME_MSG = {
 
 const BASE_QUICK_PROMPTS = [
   'ALP A-1 Eye Test 6/6 & color rule kya hai?',
-  'OBC-NCL / EWS DV crucial date kab ki chahiye?',
+  'Mere liye 30-Q Adaptive AI Mock banao',
   'Mere weak topic par 15-Q mini test launch karo',
   'Maths % / Profit-Loss C9 shortcut trick sikhao',
 ];
@@ -55,6 +59,7 @@ export default function AiSaarthiWidget({
   onOpenPassPro = null,
   onNavigateRoute = null,
   onLaunchWeakMiniMock = null,
+  onLaunchAdaptiveMock = null,
   onOpenMistakes = null,
 }) {
   const [open, setOpen] = useState(false);
@@ -77,14 +82,19 @@ export default function AiSaarthiWidget({
   const [drawerPos, setDrawerPos] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const [listening, setListening] = useState(false);
 
   const containerRef = useRef(null);
   const chatScrollRef = useRef(null);
   const dragSessionRef = useRef(null);
   const suppressNextClickRef = useRef(false);
   const announceTimerRef = useRef(null);
+  const stopVoiceRef = useRef(null);
 
-  useEffect(() => () => stopAiSpeech(), []);
+  useEffect(() => () => {
+    stopAiSpeech();
+    stopVoiceRef.current?.();
+  }, []);
   useEffect(() => () => clearTimeout(announceTimerRef.current), []);
 
   useEffect(() => {
@@ -312,7 +322,11 @@ export default function AiSaarthiWidget({
 
   const handleActionClick = (action) => {
     if (!action) return;
-    if (action.type === 'launch_weak_drill' && action.weakItem && onLaunchWeakMiniMock) {
+    if (action.type === 'launch_adaptive_mock' && onLaunchAdaptiveMock) {
+      setOpen(false);
+      onLaunchAdaptiveMock(action.maxQuestions || 30);
+      trackEvent('ai_saarthi_adaptive_mock', { max_q: action.maxQuestions || 30 });
+    } else if (action.type === 'launch_weak_drill' && action.weakItem && onLaunchWeakMiniMock) {
       setOpen(false);
       onLaunchWeakMiniMock(action.weakItem);
       trackEvent('ai_saarthi_action_drill', { topic: action.weakItem.topic });
@@ -323,6 +337,27 @@ export default function AiSaarthiWidget({
       setOpen(false);
       onNavigateRoute(action.route);
     }
+  };
+
+  const handleToggleVoiceInput = () => {
+    if (listening) {
+      stopVoiceRef.current?.();
+      stopVoiceRef.current = null;
+      setListening(false);
+      return;
+    }
+    setErrorMsg('');
+    setListening(true);
+    stopVoiceRef.current = startVoiceRecognition({
+      lang,
+      onInterim: (txt) => setQuery(txt),
+      onFinal: (txt) => setQuery(txt),
+      onError: (msg) => setErrorMsg(msg),
+      onEnd: () => {
+        setListening(false);
+        stopVoiceRef.current = null;
+      },
+    });
   };
 
   const handleSend = async (overrideText = null) => {
@@ -708,9 +743,24 @@ export default function AiSaarthiWidget({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Sawal / Follow-up / Drill puchhein..."
+                placeholder={listening ? 'Sun raha hoon... boliye!' : 'Sawal / Follow-up / Drill puchhein...'}
                 className="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
               />
+              {isSpeechRecognitionSupported() && (
+                <button
+                  type="button"
+                  onClick={handleToggleVoiceInput}
+                  title={listening ? 'Stop Mic' : 'Speak in Hindi/English'}
+                  aria-label={listening ? 'Stop voice input' : 'Speak question with microphone'}
+                  className={`p-2.5 rounded-xl border cursor-pointer shrink-0 transition-colors ${
+                    listening
+                      ? 'bg-rose-500 border-rose-400 text-white animate-pulse'
+                      : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-teal-300'
+                  }`}
+                >
+                  {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                </button>
+              )}
               <button
                 type="submit"
                 disabled={loading || !query.trim()}

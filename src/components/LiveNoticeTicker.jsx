@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BellRing, ChevronLeft, ChevronRight, ExternalLink, FileText, Radio, Send, X } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
-
-const RAW_CACHE_URL =
-  'https://raw.githubusercontent.com/tasleem7645/railwayprep/main/public/live_notices_cache.json';
+import { fetchLatestLiveNotices } from '../utils/liveNoticesHelper';
 
 const RRB_ZONES = [
   'Ahmedabad', 'Ajmer', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Bilaspur',
@@ -23,22 +21,6 @@ function isPointerOutsideRect(event, element) {
   );
 }
 
-async function fetchCacheJson(url, timeoutMs = 3500) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const resp = await fetch(url, { signal: controller.signal, cache: 'no-store' });
-    if (!resp.ok) return null;
-    const data = await resp.json();
-    if (!data || !Array.isArray(data.notices)) return null;
-    return data;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 export default function LiveNoticeTicker() {
   const [feedData, setFeedData] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -54,22 +36,8 @@ export default function LiveNoticeTicker() {
   useEffect(() => {
     let cancelled = false;
     async function loadNotices() {
-      const [localData, remoteData] = await Promise.all([
-        fetchCacheJson('/live_notices_cache.json', 2500),
-        fetchCacheJson(RAW_CACHE_URL, 3500),
-      ]);
-      if (cancelled) return;
-
-      const best = (() => {
-        if (remoteData && localData) {
-          const rTs = Date.parse(remoteData.updated_at_ist || '') || 0;
-          const lTs = Date.parse(localData.updated_at_ist || '') || 0;
-          return rTs >= lTs ? remoteData : localData;
-        }
-        return remoteData || localData;
-      })();
-
-      if (best?.notices?.length) {
+      const best = await fetchLatestLiveNotices();
+      if (!cancelled && best?.notices?.length) {
         setFeedData(best);
       }
     }

@@ -16,13 +16,17 @@ import {
   Crop,
   Send,
   MessageCircleQuestion,
+  Mic,
+  MicOff,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
   compressImageToBase64,
   invokeAiMentor,
+  isSpeechRecognitionSupported,
   saveTrickToMistakeNotebook,
   speakAiText,
+  startVoiceRecognition,
   stopAiSpeech,
   transformDataUrlToBase64,
 } from '../utils/aiMentorHelper';
@@ -57,8 +61,13 @@ export default function PhotoDoubtSolverPanel({
   const [followupInput, setFollowupInput] = useState('');
   const [followupLoading, setFollowupLoading] = useState(false);
   const [followupReplies, setFollowupReplies] = useState([]);
+  const [listeningHint, setListeningHint] = useState(false);
+  const stopHintVoiceRef = React.useRef(null);
 
-  useEffect(() => () => stopAiSpeech(), []);
+  useEffect(() => () => {
+    stopAiSpeech();
+    stopHintVoiceRef.current?.();
+  }, []);
 
   const applyTransform = async (baseUrl, nextRot, nextCrop) => {
     if (!baseUrl) return;
@@ -348,13 +357,48 @@ export default function PhotoDoubtSolverPanel({
             </div>
           )}
 
-          <input
-            type="text"
-            value={caption}
-            onChange={(e) => setCaption(e.target.value)}
-            placeholder="Optional hint: e.g., Find x, or explain C9 method..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
-          />
+          <div className="flex items-center gap-2">
+            <input
+              type="text"
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder={listeningHint ? 'Sun raha hoon... apna hint boliye' : 'Optional hint: e.g., Find x, or explain C9 method...'}
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
+            />
+            {isSpeechRecognitionSupported() && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (listeningHint) {
+                    stopHintVoiceRef.current?.();
+                    stopHintVoiceRef.current = null;
+                    setListeningHint(false);
+                    return;
+                  }
+                  setErrorMsg('');
+                  setListeningHint(true);
+                  stopHintVoiceRef.current = startVoiceRecognition({
+                    lang,
+                    onInterim: (t) => setCaption(t),
+                    onFinal: (t) => setCaption(t),
+                    onError: (msg) => setErrorMsg(msg),
+                    onEnd: () => {
+                      setListeningHint(false);
+                      stopHintVoiceRef.current = null;
+                    },
+                  });
+                }}
+                title={listeningHint ? 'Stop Mic' : 'Speak hint with Mic'}
+                className={`p-2.5 rounded-xl border cursor-pointer shrink-0 ${
+                  listeningHint
+                    ? 'bg-rose-500 border-rose-400 text-white animate-pulse'
+                    : 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-teal-300'
+                }`}
+              >
+                {listeningHint ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+            )}
+          </div>
 
           <div className="flex items-center gap-2">
             <button

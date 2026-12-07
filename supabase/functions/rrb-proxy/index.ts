@@ -1,6 +1,8 @@
 // Supabase Edge Function (pinned via x-region: ap-south-1 Mumbai):
 // Strictly allowlisted official RRB portal & FreeJobAlert proxy for 24x7 CI notice radar.
 
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 const RRB_BASE = 'https://rrb.indianrailways.gov.in';
 const ALLOWED_SLUGS = new Set([
   'ahmedabad', 'ajmer', 'prayagraj', 'bengaluru', 'bhopal', 'bhubaneswar',
@@ -47,8 +49,8 @@ function unescapeHtmlBasic(s: string): string {
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-region',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-region, x-notice-sync-secret',
 };
 
 const ANSWERKEY_ALLOWED_SUFFIXES = [
@@ -79,16 +81,90 @@ Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
-  if (req.method !== 'GET') {
-    return jsonResp({ ok: false, error: 'Method not allowed' }, 405);
-  }
 
   const reqUrl = new URL(req.url);
   const mode = reqUrl.searchParams.get('mode') || 'health';
   const region = Deno.env.get('SB_REGION') || 'unknown';
 
+  // Private-repo resilient Live Notices Sync (POST from CI) & Public Read (GET ?mode=notices)
+  if (mode === 'sync_notices' && req.method === 'POST') {
+    const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+      return jsonResp({ ok: false, error: 'Missing Supabase server credentials' }, 500);
+    }
+    const authHeader = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+    const syncSecret = (req.headers.get('x-notice-sync-secret') || '').trim();
+    const envSyncSecret = (Deno.env.get('RRB_NOTICE_SYNC_SECRET') || '').trim();
+    const authorized =
+      (authHeader && authHeader === SUPABASE_SERVICE_ROLE_KEY) ||
+      (envSyncSecret && syncSecret === envSyncSecret);
+    if (!authorized) {
+      return jsonResp({ ok: false, error: 'Unauthorized notice sync' }, 401);
+    }
+
+    const body = await req.json().catch(() => null);
+    if (!body || !Array.isArray(body.notices)) {
+      return jsonResp({ ok: false, error: 'Invalid notices payload' }, 400);
+    }
+    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { error } = await admin.from('ai_explanation_cache').upsert(
+      {
+        cache_key: 'rrb_live_notices_v1',
+        mode: 'system_notices',
+        lang: 'hi',
+        topic: 'Live RRB Notices Cache',
+        question_preview: String(body.updated_at_ist || ''),
+        model_used: 'notice-radar',
+        provider: 'system',
+        explanation: JSON.stringify(body),
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'cache_key' }
+    );
+    if (error) return jsonResp({ ok: false, error: error.message }, 500);
+    return jsonResp({ ok: true, count: body.notices.length, updated_at_ist: body.updated_at_ist || '' });
+  }
+
+  if (req.method !== 'GET') {
+    return jsonResp({ ok: false, error: 'Method not allowed' }, 405);
+  }
+
   if (mode === 'health') {
     return jsonResp({ ok: true, service: 'supabase-rrb-proxy', region });
+  }
+
+  if (mode === 'notices') {
+    const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || '';
+    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+    if (SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY) {
+      try {
+        const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+        const { data } = await admin
+          .from('ai_explanation_cache')
+          .select('explanation')
+          .eq('cache_key', 'rrb_live_notices_v1')
+          .maybeSingle();
+        if (data?.explanation) {
+          const parsed = JSON.parse(data.explanation);
+          if (parsed && Array.isArray(parsed.notices)) {
+            return jsonResp(parsed);
+          }
+        }
+      } catch {}
+    }
+    try {
+      const siteResp = await fetch('https://railwayprep.com/live_notices_cache.json', {
+        signal: AbortSignal.timeout(3500),
+      });
+      if (siteResp.ok) {
+        const siteJson = await siteResp.json();
+        if (siteJson && Array.isArray(siteJson.notices)) {
+          return jsonResp(siteJson);
+        }
+      }
+    } catch {}
+    return jsonResp({ updated_at_ist: '', notices: [] });
   }
 
   if (mode === 'answerkey') {

@@ -41,7 +41,9 @@ export default function UserDashboardModal({
   reopeningAttemptId = null,
   onLaunchWeakTopicDrill,
   onLaunchWeakMiniMock,
+  onLaunchAdaptiveMock,
   launchingWeakTopicKey = null,
+  launchingAdaptive = false,
   onClose,
   onLogout,
   onOpenPassPro,
@@ -213,8 +215,19 @@ export default function UserDashboardModal({
       if (perm === 'granted' && 'serviceWorker' in navigator) {
         const reg = await navigator.serviceWorker.ready;
         if (reg && typeof reg.showNotification === 'function') {
-          await reg.showNotification('RailwayPrep Exam Alerts Enabled ✓', {
-            body: '21-RRB Official Notices, Answer Keys aur Daily Quiz updates live milenge.',
+          let dueCount = 0;
+          try {
+            const list = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
+            const now = Date.now();
+            dueCount = Array.isArray(list)
+              ? list.filter((m) => m && !m.srsMastered && Number(m.srsNextReviewAt || 0) <= now).length
+              : 0;
+          } catch {}
+          await reg.showNotification('RailwayPrep Exam & SM-2 Alerts Enabled ✓', {
+            body:
+              dueCount > 0
+                ? `21-RRB Notices live milenge + Aaj ke ${dueCount} Due Mistakes revision ke liye ready hain!`
+                : '21-RRB Official Notices, Answer Keys aur Daily Quiz updates live milenge.',
             icon: '/icons/icon-192.png',
           });
         }
@@ -1197,6 +1210,40 @@ export default function UserDashboardModal({
                         </div>
                       );
                     })}
+                  </div>
+                </div>
+              )}
+
+              {/* Personalized Adaptive AI Mock Generator Card */}
+              {onLaunchAdaptiveMock && (
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-900 to-teal-950/40 border border-indigo-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-1">
+                    <div className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+                      <Sparkles className="w-4 h-4 text-amber-300" />
+                      <span>🧬 Personalized Adaptive AI Mock Builder</span>
+                    </div>
+                    <p className="text-[11px] text-slate-300">
+                      Aapke Weak Topics (50%) + Speed-Trap Sections (30%) + Mixed Revision (20%) ko milakar custom CBT paper banata hai.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={launchingAdaptive}
+                      onClick={() => onLaunchAdaptiveMock(30)}
+                      className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
+                    >
+                      {launchingAdaptive ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 fill-slate-950" />}
+                      <span>{launchingAdaptive ? 'Building...' : '30-Q Adaptive CBT'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={launchingAdaptive}
+                      onClick={() => onLaunchAdaptiveMock(50)}
+                      className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer disabled:opacity-60"
+                    >
+                      50-Q Full
+                    </button>
                   </div>
                 </div>
               )}

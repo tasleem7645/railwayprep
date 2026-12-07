@@ -19,6 +19,7 @@ import {
 } from '../data/seoExpansionData';
 import { CUTOFF_CATEGORIES, getCutoffBenchmark } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
+import { fetchLatestLiveNotices } from '../utils/liveNoticesHelper';
 
 const ZONE_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
@@ -51,31 +52,12 @@ export default function RrbZonePageView({
 
   useEffect(() => {
     let mounted = true;
-    const loadNotices = async () => {
-      try {
-        const res = await fetch('/live_notices_cache.json');
-        if (!res.ok) throw new Error('local cache miss');
-        const data = await res.json();
-        if (mounted && Array.isArray(data?.notices)) {
-          setNotices(data.notices);
-          setUpdatedAt(data.updated_at_ist || '');
-        }
-      } catch {
-        try {
-          const fbRes = await fetch(
-            'https://raw.githubusercontent.com/tasleem7645/railwayprep/main/public/live_notices_cache.json'
-          );
-          if (fbRes.ok) {
-            const fbData = await fbRes.json();
-            if (mounted && Array.isArray(fbData?.notices)) {
-              setNotices(fbData.notices);
-              setUpdatedAt(fbData.updated_at_ist || '');
-            }
-          }
-        } catch {}
+    fetchLatestLiveNotices().then((data) => {
+      if (mounted && Array.isArray(data?.notices)) {
+        setNotices(data.notices);
+        setUpdatedAt(data.updated_at_ist || '');
       }
-    };
-    loadNotices();
+    });
     return () => {
       mounted = false;
     };

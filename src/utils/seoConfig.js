@@ -600,6 +600,39 @@ export const SEO_ROUTES = [
     priority: '0.85',
     ogType: 'article',
   },
+  {
+    routeKey: 'guides/static-gk-railway-100-facts',
+    path: '/guides/static-gk-railway-100-facts',
+    title: '100+ Most Repeated Railway Static GK Facts (18 Zones, Polity & Dances) | RailwayPrep PRO',
+    description:
+      'High-yield RRB NTPC, Group D & RPF Static GK revision guide covering all 18 Indian Railway Zone Headquarters, key Constitutional Articles, Classical Dances & UNESCO Sites.',
+    keywords: 'Railway static GK 100 facts, 18 railway zone HQ list, RRB NTPC static GK repeated questions',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/biology-human-body-vitamins-railway-guide',
+    path: '/guides/biology-human-body-vitamins-railway-guide',
+    title: 'Railway Biology Master Guide: Vitamins, Blood Groups & Disease Hotspots | RailwayPrep PRO',
+    description:
+      'Targeted RRB Group D, ALP & NTPC Biology revision covering Vitamin chemical names & deficiency diseases, Blood groups, Cell Organelles & causative agents.',
+    keywords: 'Railway biology vitamins scientific names, RRB Group D science biology important questions, Human blood organelles NCERT',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'article',
+  },
+  {
+    routeKey: 'guides/reasoning-tricks-syllogism-coding-series-guide',
+    path: '/guides/reasoning-tricks-syllogism-coding-series-guide',
+    title: 'RRB Reasoning 25/25 Tricks: Syllogism, Series, Clock, Dice & Coding Guide | RailwayPrep PRO',
+    description:
+      'Master high-scoring Railway CBT Reasoning shortcuts: Syllogism either-or traps, EJOTY coding, Clock mirror/water angle formula, Dice & Number Series patterns.',
+    keywords: 'RRB reasoning tricks Hindi English, Syllogism either or rule railway, Clock angle formula 30H 11M/2',
+    changefreq: 'weekly',
+    priority: '0.88',
+    ogType: 'article',
+  },
   ...EXPANSION_SEO_ROUTES,
 ];
 

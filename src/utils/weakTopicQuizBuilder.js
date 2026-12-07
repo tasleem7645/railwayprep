@@ -156,3 +156,144 @@ export async function buildWeakTopicMiniTest({
     durationMinutes: Math.max(8, selected.length),
   };
 }
+
+/**
+ * Builds a personalized Adaptive Mock blending:
+ * - 50% Weak Topics (from topicPerformance)
+ * - 30% Speed-Trap / Slow Sections (from speedAnalytics speedProfiles)
+ * - 20% Mixed Revision Boosters across unlocked official shifts
+ */
+export async function buildAdaptivePersonalizedMock({
+  weakTopics = [],
+  speedProfiles = {},
+  railwayTests = [],
+  getTestAccess,
+  maxQuestions = 30,
+}) {
+  const safeMax = Math.max(15, Math.min(75, Number(maxQuestions) || 30));
+  const accessibleTests = (Array.isArray(railwayTests) ? railwayTests : []).filter((t) => {
+    if (!t || t.category === 'sectional') return false;
+    return getTestAccess ? getTestAccess(t) === 'open' : Boolean(t.isFreeDemo);
+  });
+  if (accessibleTests.length === 0) return null;
+
+  // Pick a balanced pool of up to 16 shifts across available exam presets
+  const bucketMap = new Map();
+  accessibleTests.forEach((t) => {
+    const key = t.examYear || (t.stage?.includes('CBT-2') ? 'cbt2' : 'alp-2026');
+    if (!bucketMap.has(key)) bucketMap.set(key, []);
+    bucketMap.get(key).push(t);
+  });
+  const prioritizedShifts = [];
+  let rIdx = 0;
+  const keys = Array.from(bucketMap.keys());
+  while (prioritizedShifts.length < 16) {
+    let added = false;
+    for (const k of keys) {
+      const list = bucketMap.get(k);
+      if (rIdx < list.length) {
+        prioritizedShifts.push(list[rIdx]);
+        added = true;
+        if (prioritizedShifts.length >= 16) break;
+      }
+    }
+    if (!added) break;
+    rIdx += 1;
+  }
+
+  const loadedChunks = await Promise.all(
+    prioritizedShifts.map(async (test) => {
+      try {
+        const qs = await loadTestQuestions(test);
+        return (qs || []).map((q, idx) => {
+          const tax = classifyQuestionTaxonomy(q);
+          return {
+            ...q,
+            _uid: `${test.id}_${q.id || idx}`,
+            _subject: tax.subject,
+            _chapter: tax.chapter,
+            _topic: tax.topic,
+          };
+        });
+      } catch {
+        return [];
+      }
+    })
+  );
+
+  const allPool = loadedChunks.flat();
+  if (allPool.length === 0) return null;
+
+  const picked = [];
+  const usedPrompts = new Set();
+  const addUnique = (q) => {
+    if (!q) return false;
+    const key = (q.question?.en || q.question?.hi || String(q.question || '')).slice(0, 120).trim();
+    if (!key || usedPrompts.has(key)) return false;
+    usedPrompts.add(key);
+    picked.push(q);
+    return true;
+  };
+
+  // 1. 50% Weak Topics
+  const weakQuota = Math.round(safeMax * 0.5);
+  const safeWeak = Array.isArray(weakTopics) ? weakTopics : [];
+  if (safeWeak.length > 0) {
+    const perWeak = Math.max(3, Math.ceil(weakQuota / Math.min(4, safeWeak.length)));
+    for (const wt of safeWeak.slice(0, 4)) {
+      if (picked.length >= weakQuota) break;
+      const matches = selectWeakTopicQuestions(allPool, wt, perWeak);
+      for (const m of matches) {
+        if (picked.length >= weakQuota) break;
+        addUnique(m);
+      }
+    }
+  }
+
+  // 2. 30% Speed-Trap / Slow Sections from speedProfiles
+  const trapQuota = picked.length + Math.round(safeMax * 0.3);
+  const slowSections = [];
+  Object.values(speedProfiles || {}).forEach((prof) => {
+    if (Array.isArray(prof?.slowSections)) {
+      prof.slowSections.forEach((s) => slowSections.push(s));
+    }
+  });
+  const targetSlowBuckets = Array.from(new Set(slowSections.map((s) => normalizeSubjectBucket(s)).filter(Boolean)));
+  if (targetSlowBuckets.length > 0) {
+    for (const q of allPool) {
+      if (picked.length >= trapQuota) break;
+      const qb = normalizeSubjectBucket(q._subject || q.section || '');
+      if (targetSlowBuckets.includes(qb)) {
+        addUnique(q);
+      }
+    }
+  }
+
+  // 3. Remaining 20%+ Confidence / Mixed Revision across all subjects
+  const shuffled = [...allPool].sort(() => Math.random() - 0.5);
+  for (const q of shuffled) {
+    if (picked.length >= safeMax) break;
+    addUnique(q);
+  }
+
+  const baseQuiz = buildCustomTopicQuiz({
+    examLabel: 'Adaptive AI Mock',
+    subjectLabel: 'Personalized Mixed',
+    chapterLabel: 'Weak Topics + Speed Traps',
+    topicLabel: `Adaptive ${picked.length}-Q Personalized CBT`,
+    questions: picked,
+    maxQuestions: safeMax,
+  });
+
+  return {
+    ...baseQuiz,
+    id: `adaptive_mock_${Date.now()}`,
+    isAdaptiveMock: true,
+    isWeakTopicDrill: true,
+    title: `Adaptive AI Mock (${picked.length} Qs) — Weak & Speed Focus`,
+    subTitle: '50% Weak Topics • 30% Speed Traps • 20% Mixed Revision • +1 / -1/3 Marking',
+    badge: 'Adaptive AI CBT',
+    badgeColor: 'indigo',
+    durationMinutes: Math.max(15, Math.round(picked.length * 0.85)),
+  };
+}

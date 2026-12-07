@@ -511,3 +511,61 @@ export function transformDataUrlToBase64(
     img.src = dataUrl;
   });
 }
+
+export function isSpeechRecognitionSupported() {
+  if (typeof window === 'undefined') return false;
+  return Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+export function startVoiceRecognition({
+  lang = 'hi',
+  onInterim = null,
+  onFinal = null,
+  onError = null,
+  onEnd = null,
+} = {}) {
+  if (!isSpeechRecognitionSupported()) {
+    onError?.('Voice input is not supported in this browser.');
+    onEnd?.();
+    return null;
+  }
+  try {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new SpeechRec();
+    rec.lang = lang === 'en' ? 'en-IN' : 'hi-IN';
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+
+    rec.onresult = (event) => {
+      let interim = '';
+      let finalStr = '';
+      for (let i = event.resultIndex; i < event.results.length; i += 1) {
+        const transcript = event.results[i][0]?.transcript || '';
+        if (event.results[i].isFinal) {
+          finalStr += transcript;
+        } else {
+          interim += transcript;
+        }
+      }
+      if (interim && typeof onInterim === 'function') onInterim(interim.trim());
+      if (finalStr && typeof onFinal === 'function') onFinal(finalStr.trim());
+    };
+    rec.onerror = (ev) => {
+      onError?.(ev?.error === 'not-allowed' ? 'Mic permission denied.' : 'Could not hear clearly — retry.');
+    };
+    rec.onend = () => {
+      onEnd?.();
+    };
+    rec.start();
+    return () => {
+      try {
+        rec.stop();
+      } catch {}
+    };
+  } catch {
+    onError?.('Mic start failed.');
+    onEnd?.();
+    return null;
+  }
+}

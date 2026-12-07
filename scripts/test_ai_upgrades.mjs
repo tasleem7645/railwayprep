@@ -94,3 +94,43 @@ test('Edge functions export valid module markers and expected AI capabilities', 
   assert.ok(tgBot.includes('resolveLinkedWebTier'));
   assert.ok(tgBot.includes("arg.toLowerCase().startsWith('link_')"));
 });
+
+test('buildCbtChallengeUrl and parseChallengeParam round-trip 1-vs-1 CBT duel links', async () => {
+  const { buildCbtChallengeUrl, parseChallengeParam, resolveChallengePayload } = await import(
+    '../src/utils/challengeLinkHelper.js'
+  );
+  const url = buildCbtChallengeUrl({
+    testId: 'alp_shift_1',
+    testTitle: 'RRB ALP Shift 1',
+    score: 54.67,
+    maxMarks: 75,
+    accuracy: 82,
+    challengerName: 'Aman',
+  });
+  const query = url.split('?')[1];
+  const parsed = parseChallengeParam(`?${query}`);
+  assert.equal(parsed.quizId, 'cbt');
+  assert.equal(parsed.testId, 'alp_shift_1');
+  assert.equal(parsed.score, 54.67);
+  assert.equal(parsed.maxMarks, 75);
+  assert.equal(parsed.accuracy, 82);
+  assert.equal(parsed.challengerName, 'Aman');
+
+  const resolved = resolveChallengePayload(parsed);
+  assert.equal(resolved.isCbtChallenge, true);
+  assert.equal(resolved.cbtChallenge.testId, 'alp_shift_1');
+});
+
+test('studyGuidesData and seoConfig include Static GK, Biology, and Reasoning guides', async () => {
+  const { getAllStudyGuides } = await import('../src/data/studyGuidesData.js');
+  const { VALID_ROUTE_KEYS } = await import('../src/utils/seoConfig.js');
+  const slugs = new Set(getAllStudyGuides().map((g) => g.slug));
+  for (const expected of [
+    'static-gk-railway-100-facts',
+    'biology-human-body-vitamins-railway-guide',
+    'reasoning-tricks-syllogism-coding-series-guide',
+  ]) {
+    assert.ok(slugs.has(expected), `Missing guide ${expected}`);
+    assert.ok(VALID_ROUTE_KEYS.includes(`guides/${expected}`), `Missing SEO route guides/${expected}`);
+  }
+});

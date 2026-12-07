@@ -12,6 +12,7 @@ export default function ChallengeQuestionModal({
   challengeParam,
   onClose,
   onStartMock,
+  onStartChallengeTest,
   onOpenDailyQuiz,
   onOpenRepeatedPyqs,
 }) {
@@ -60,6 +61,76 @@ export default function ChallengeQuestionModal({
       <div className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-[#090D1A] border border-amber-500/45 rounded-3xl p-6 text-center text-xs text-slate-300 font-bold">
           Loading Official Challenge Question...
+        </div>
+      </div>
+    );
+  }
+
+  if (resolved.isCbtChallenge && resolved.cbtChallenge) {
+    const ch = resolved.cbtChallenge;
+    return (
+      <div className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div className="max-w-md w-full bg-[#090D1A] border border-amber-500/50 rounded-3xl p-6 shadow-2xl space-y-5 relative my-auto">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close challenge modal"
+            className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-black uppercase">
+            <Swords className="w-3.5 h-3.5" />
+            <span>1-vs-1 CBT Score Duel</span>
+          </div>
+
+          <div className="space-y-1.5">
+            <h3 className="text-xl font-black text-white">
+              Beat {ch.challengerName}&apos;s Score! ⚔️
+            </h3>
+            <p className="text-xs text-slate-400">
+              {ch.challengerName} ne <b className="text-teal-300">{ch.testTitle}</b> complete kiya aur aapko challenge bheja hai:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+              <div className="text-[10px] text-slate-400 uppercase font-bold">Target Score</div>
+              <div className="text-2xl font-black text-amber-300 mt-0.5">
+                {ch.score} <span className="text-xs text-slate-500">/ {ch.maxMarks}</span>
+              </div>
+            </div>
+            <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+              <div className="text-[10px] text-slate-400 uppercase font-bold">Target Accuracy</div>
+              <div className="text-2xl font-black text-emerald-300 mt-0.5">{ch.accuracy}%</div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                if (onStartChallengeTest) {
+                  onStartChallengeTest(ch.testId, ch);
+                } else {
+                  onStartMock?.();
+                }
+              }}
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+            >
+              <Play className="w-4 h-4 fill-slate-950" />
+              <span>Accept Challenge &amp; Start Same CBT</span>
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold text-xs cursor-pointer"
+            >
+              Maybe Later
+            </button>
+          </div>
         </div>
       </div>
     );

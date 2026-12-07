@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import { SUPER_COACHING_DATA } from '../data/superCoachingData';
 import {
   NCERT_CLASSES,
@@ -10,12 +10,13 @@ import {
   MATHS_TRACKS,
   MATHS_CHAPTER_CATALOG,
 } from '../data/maths/mathsCatalog';
-import NcertProReader from './ncert/NcertProReader';
-import MathsProReader from './maths/MathsProReader';
 import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
-import { isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
+import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
+
+const NcertProReader = lazyWithRetry(() => import('./ncert/NcertProReader'), lazy);
+const MathsProReader = lazyWithRetry(() => import('./maths/MathsProReader'), lazy);
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
   CheckCircle2, Printer, Copy, Check, Crown, X, Lock,
@@ -186,13 +187,21 @@ export default function SuperCoachingView({
   if (hubMode === 'maths' && activeMathsData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
-        <MathsProReader
-          chapterData={activeMathsData}
-          onBack={() => setActiveMathsData(null)}
-          hasPassPro={hasPassPro}
-          onOpenPassPro={onOpenPassPro}
-          onStartChapterQuiz={onStartChapterQuiz}
-        />
+        <Suspense
+          fallback={
+            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-20 text-center text-xs font-bold text-slate-300">
+              Loading Interactive Maths Mastery Reader...
+            </div>
+          }
+        >
+          <MathsProReader
+            chapterData={activeMathsData}
+            onBack={() => setActiveMathsData(null)}
+            hasPassPro={hasPassPro}
+            onOpenPassPro={onOpenPassPro}
+            onStartChapterQuiz={onStartChapterQuiz}
+          />
+        </Suspense>
         <AiInlineActionCard
           title={`✨ AI Maths Concept Trick: ${activeMathsData.title || 'Chapter Doubt'}`}
           subtitle="Is chapter ka easiest exam-hall shortcut + expected 1-mark trap samjhein"
@@ -217,16 +226,24 @@ export default function SuperCoachingView({
   if (hubMode === 'ncert' && activeChapterData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
-        <NcertProReader
-          chapterData={activeChapterData}
-          onBack={() => {
-            setActiveChapterData(null);
-            onNcertChapterChange?.(null);
-          }}
-          hasPassPro={hasPassPro}
-          onOpenPassPro={onOpenPassPro}
-          onStartChapterQuiz={onStartChapterQuiz}
-        />
+        <Suspense
+          fallback={
+            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-20 text-center text-xs font-bold text-slate-300">
+              Loading Interactive NCERT Visual Lab...
+            </div>
+          }
+        >
+          <NcertProReader
+            chapterData={activeChapterData}
+            onBack={() => {
+              setActiveChapterData(null);
+              onNcertChapterChange?.(null);
+            }}
+            hasPassPro={hasPassPro}
+            onOpenPassPro={onOpenPassPro}
+            onStartChapterQuiz={onStartChapterQuiz}
+          />
+        </Suspense>
         <AiInlineActionCard
           title={`✨ AI NCERT Concept Summary: ${activeChapterData.title || 'Science Chapter'}`}
           subtitle="Exam-hall memory trick + expected RRB Group D / ALP MCQ samjhein"

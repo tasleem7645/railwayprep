@@ -400,6 +400,139 @@ export function getAllStudyGuides() {
       secondaryAction: { label: 'Practice Free Shift-1 Mock', tab: 'mock-tests' },
       sections: buildZoneCutoffSections(),
     },
+    {
+      slug: 'static-gk-railway-100-facts',
+      routeKey: 'guides/static-gk-railway-100-facts',
+      path: '/guides/static-gk-railway-100-facts',
+      category: 'General Awareness',
+      readTime: '7 Min Read',
+      updatedAt: 'December 2026',
+      title: '100+ Most Repeated Railway Static GK Facts (18 Zones, Polity, Rivers & Classical Dances)',
+      description:
+        'High-yield RRB NTPC, Group D & RPF Static GK revision guide covering all 18 Indian Railway Zone Headquarters, key Constitutional Articles, Folk/Classical Dances, National Parks & UNESCO Sites.',
+      keywords:
+        'Railway static GK 100 facts Hindi English, 18 railway zone HQ list, RRB NTPC static GK repeated questions, Indian constitution articles railway',
+      ctaAction: { label: 'Practice Static GK & CA PYQs', tab: 'pyq-explorer' },
+      secondaryAction: { label: 'Flip Rapid GK Flashcards', tab: 'tools/railway-flashcards' },
+      sections: [
+        {
+          heading: 'All 18 Indian Railway Zone Headquarters (100% Exam Favorite)',
+          paragraphs: [
+            'RRB NTPC, ALP aur Group D mein lagbhag har shift mein 1–2 marks Zone Headquarters, Metro Railway, ya Newest Zone (SCoR Visakhapatnam) se pooche jate hain.',
+          ],
+          table: {
+            headers: ['Railway Zone', 'Headquarters', 'Key Exam Highlight'],
+            rows: [
+              ['Northern Railway (NR)', 'New Delhi', 'Largest zone by route kilometres'],
+              ['Central Railway (CR)', 'Mumbai CSMT', 'First train 1853 Bombay-Thane'],
+              ['Western Railway (WR)', 'Mumbai Churchgate', 'High-density suburban + freight'],
+              ['Eastern Railway (ER)', 'Kolkata (Fairlie Place)', 'Kolkata hosts ER, SER & Metro'],
+              ['South Central (SCR)', 'Secunderabad', 'Major Kavach corridor rollout'],
+              ['East Central (ECR)', 'Hajipur (Bihar)', 'Often confused with Patna!'],
+              ['South East Central (SECR)', 'Bilaspur', 'Highest freight loading zone'],
+              ['South Western (SWR)', 'Hubballi (Karnataka)', 'World longest railway platform'],
+              ['West Central (WCR)', 'Jabalpur', 'First 100% electrified zone'],
+              ['South Coast (SCoR)', 'Visakhapatnam', 'Newest 18th Railway Zone'],
+            ],
+          },
+        },
+        {
+          heading: 'Must-Know Constitutional Articles, Classical Dances & UNESCO Facts',
+          paragraphs: ['TCS shifts mein baar-baar repeat hone wale high-probability Static GK topics:'],
+          bullets: [
+            'Polity Articles: Art 14 (Equality), Art 17 (Untouchability), Art 21A (Right to Education), Art 32 (Constitutional Remedies), Art 40 (Panchayat), Art 51A (Fundamental Duties), Art 61 (President Impeachment), Art 110 (Money Bill), Art 324 (Election Commission), Art 352/356/360 (Emergencies).',
+            '8 Classical Dances: Bharatanatyam (Tamil Nadu), Kathak (North India/UP), Kathakali & Mohiniyattam (Kerala), Kuchipudi (Andhra Pradesh), Odissi (Odisha), Manipuri (Manipur), Sattriya (Assam).',
+            'Indian Railways Facts: First electric train 1925 (Bombay VT–Kurla), Vande Bharat Express (Train 18, ICF Chennai), Kavach indigenous ATP safety system, Dedicated Freight Corridors (EDFC & WDFC).',
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'biology-human-body-vitamins-railway-guide',
+      routeKey: 'guides/biology-human-body-vitamins-railway-guide',
+      path: '/guides/biology-human-body-vitamins-railway-guide',
+      category: 'NCERT Science',
+      readTime: '6 Min Read',
+      updatedAt: 'December 2026',
+      title: 'Railway Biology Master Guide: Vitamins, Human Blood, Organs & Disease Hotspots',
+      description:
+        'Targeted RRB Group D, ALP & NTPC Biology revision covering Vitamin chemical names & deficiency diseases, Blood groups (Universal Donor/Acceptor), Cell Organelles & Plant Hormones.',
+      keywords:
+        'Railway biology notes vitamins scientific names, RRB Group D science biology important questions, Human blood heart organelles NCERT',
+      ctaAction: { label: 'Open NCERT Biology Visual Labs', tab: 'super-coaching' },
+      secondaryAction: { label: 'Solve Science Topic PYQs', tab: 'pyq-explorer' },
+      sections: [
+        {
+          heading: 'Vitamins — Chemical Names, Solubility & Deficiency Diseases',
+          paragraphs: [
+            'Water-soluble vitamins = B-complex & C (not stored long-term); Fat-soluble vitamins = A, D, E, K.',
+          ],
+          table: {
+            headers: ['Vitamin', 'Chemical Name', 'Deficiency Disease / Exam Trap'],
+            rows: [
+              ['Vitamin A', 'Retinol', 'Night Blindness (रतोंधी), Xerophthalmia'],
+              ['Vitamin B1', 'Thiamine', 'Beri-Beri'],
+              ['Vitamin B12', 'Cyanocobalamin', 'Pernicious Anaemia (Contains Cobalt!)'],
+              ['Vitamin C', 'Ascorbic Acid', 'Scurvy (Bleeding gums; heat sensitive)'],
+              ['Vitamin D', 'Calciferol', 'Rickets (Children) / Osteomalacia (Adults)'],
+              ['Vitamin E', 'Tocopherol', 'Anti-sterility / Muscle weakness'],
+              ['Vitamin K', 'Phylloquinone', 'Delayed Blood Clotting'],
+            ],
+          },
+        },
+        {
+          heading: 'Human Blood, Cell Organelles & Plant Kingdom Shortcuts',
+          paragraphs: ['NCERT Class 9 & 10 Biology ke sabse zyada repeat hone wale 1-mark facts:'],
+          bullets: [
+            'Blood Groups (Karl Landsteiner): O-negative = Universal Donor; AB-positive = Universal Recipient; Normal Human Blood pH = 7.35–7.45 (Slightly alkaline); RBC lifespan = 120 days (Spleen = Graveyard of RBC).',
+            'Cell Powerhouse & Traps: Mitochondria (ATP powerhouse, has own DNA), Lysosome (Suicidal bag), Ribosome (Protein factory), Xylem (Water transport unidirectional), Phloem (Food transport bidirectional).',
+            'Diseases Causative Agents: Malaria (Plasmodium protozoa via female Anopheles), Dengue (Virus via Aedes aegypti), Tuberculosis/Typhoid (Bacteria), Kala-Azar (Leishmania).',
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'reasoning-tricks-syllogism-coding-series-guide',
+      routeKey: 'guides/reasoning-tricks-syllogism-coding-series-guide',
+      path: '/guides/reasoning-tricks-syllogism-coding-series-guide',
+      category: 'Reasoning Mastery',
+      readTime: '6 Min Read',
+      updatedAt: 'December 2026',
+      title: 'RRB Reasoning 25/25 Scoring Guide: Syllogism, Series, Blood Relation, Clock & Dice Tricks',
+      description:
+        'Master high-scoring Railway CBT Reasoning shortcuts: 100-50 & Venn Syllogism traps, Alphabet EJOTY/Opposite pair codes, Clock mirror angle formula, Standard vs General Dice & Missing Number patterns.',
+      keywords:
+        'RRB reasoning tricks Hindi English, Syllogism either or rule railway, Clock angle formula 30H 11M/2, Alphabet opposite EJOTY coding decoding',
+      ctaAction: { label: 'Practice Reasoning PYQ Drills', tab: 'pyq-explorer' },
+      secondaryAction: { label: 'Attempt Full CBT Mock Test', tab: 'mock-tests' },
+      sections: [
+        {
+          heading: 'Top 5 High-Frequency Reasoning Formulas & Traps',
+          paragraphs: [
+            'Reasoning RRB ALP (25 Qs), NTPC (30–35 Qs) aur Group D (30 Qs) mein 95%+ accuracy ke saath time bachane wala section hai.',
+          ],
+          table: {
+            headers: ['Topic', '5-Sec Formula / Rule', 'Common CBT Trap'],
+            rows: [
+              ['Clock Angle', 'θ = |30H - (11/2)M|; Reflex = 360° - θ', 'Check if acute (<180°) or reflex asked'],
+              ['Clock Mirror / Water', 'Mirror: 11:60 - Time | Water: 18:30 - Time', 'If Min > 30 in Water, subtract from 17:90'],
+              ['Alphabet Coding', 'EJOTY (5,10,15,20,25); Opposite sum = 27', 'Check +1/-1 shift vs Reverse order first'],
+              ['Dice (One Face Common)', 'Rotate clockwise from common face to match', 'Opposite faces never appear adjacent'],
+              ['Syllogism (Either-Or)', 'Both conclusions false + Same elements + Complementary pair (Some + No / All + Some not)', 'Never assume "All A are B" implies "All B are A"'],
+            ],
+          },
+        },
+        {
+          heading: 'Number Series & Seating Arrangement 10-Second Checklist',
+          paragraphs: ['Time-waster series questions mein 30 sec se zyada atakne se bachne ka order:'],
+          bullets: [
+            'Number Series Order: (1) Difference of differences → (2) ×n ± k → (3) Square/Cube ± n (e.g., n²+n or n³-n) → (4) Alternate series.',
+            'Direction & Shadow: Morning (Sun East → Shadow West); Evening (Sun West → Shadow East). Facing North + Left shadow = Morning.',
+            'Ranking / Total Persons: Total = (Left + Right) - 1; Always check overlapping case in "minimum number of persons" questions.',
+          ],
+        },
+      ],
+    },
   ];
   return _CACHED_GUIDES;
 }

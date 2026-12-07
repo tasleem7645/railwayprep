@@ -3,6 +3,7 @@ import { BellRing, ExternalLink, FileCheck2, Globe, Search } from 'lucide-react'
 import { OFFICIAL_21_RRB_ZONES_LINKS } from '../data/trafficToolsData';
 import { getRrbZoneSeoByCode } from '../data/seoExpansionData';
 import { trackEvent } from '../utils/googleServices';
+import { fetchLatestLiveNotices } from '../utils/liveNoticesHelper';
 
 export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute }) {
   const [notices, setNotices] = useState([]);
@@ -12,31 +13,12 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
 
   useEffect(() => {
     let mounted = true;
-    const load = async () => {
-      try {
-        const res = await fetch('/live_notices_cache.json');
-        if (!res.ok) throw new Error('local cache miss');
-        const data = await res.json();
-        if (mounted && Array.isArray(data?.notices)) {
-          setNotices(data.notices);
-          setUpdatedAt(data.updated_at_ist || '');
-        }
-      } catch {
-        try {
-          const fallbackRes = await fetch(
-            'https://raw.githubusercontent.com/tasleem7645/railwayprep/main/public/live_notices_cache.json'
-          );
-          if (fallbackRes.ok) {
-            const fbData = await fallbackRes.json();
-            if (mounted && Array.isArray(fbData?.notices)) {
-              setNotices(fbData.notices);
-              setUpdatedAt(fbData.updated_at_ist || '');
-            }
-          }
-        } catch {}
+    fetchLatestLiveNotices().then((data) => {
+      if (mounted && Array.isArray(data?.notices)) {
+        setNotices(data.notices);
+        setUpdatedAt(data.updated_at_ist || '');
       }
-    };
-    load();
+    });
     return () => {
       mounted = false;
     };
