@@ -28,5 +28,5 @@ Use this skill when building or refreshing visual assets in `public/images/`, `p
 
 ## Validation
 1. Inspect generated images visually with `read_file` before wiring into UI.
-2. Confirm every `<img />` has `width`, `height`, `loading="lazy"` (except above-the-fold hero LCP), and `alt` text.
+2. Confirm every `<img />` has `width`, `height`, `decoding="async"`, and `alt` text (reserve `loading="lazy"` only for far-below-fold grids; never defer primary above-the-fold route cards).
 3. Run `pnpm build` and verify asset paths in `dist/`.

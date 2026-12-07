@@ -12,7 +12,7 @@
 
 3. **Specialist Job-Profile Routing (Use the Right Skill + MCP):**
    - **UI/UX & Layout Design:** Read `.agents/skills/portal-qa-perf/SKILL.md` + use `stitch` MCP + `modern-web-guidance` + `a11y-debugging`.
-   - **EdTech Covers, Thumbnails & Banners:** Read `.agents/skills/edtech-visual-studio/SKILL.md` + use `image-generator` / `google_flow_mcp` + `scripts/optimize_edtech_images.py`.
+   - **EdTech Covers, Thumbnails & Banners:** Read `.agents/skills/banner-thumbnail-maker/SKILL.md` + `.agents/skills/edtech-visual-studio/SKILL.md` + use `google_flow_mcp` (`Nano Banana Pro` / `Nano Banana 2.1`) or `image-generator` + `scripts/banner_thumbnail_studio.py` + `scripts/optimize_edtech_images.py`.
    - **Visual Notes & Infographics:** Read `.agents/skills/infographic-notes-engine/SKILL.md` + use `InfographicTemplateSVG.jsx` (4 archetypes: `hub_wheel`, `petal_mindmap`, `layered_stack`, `spine_timeline`).
    - **AI Waterfall & Supabase Edge Functions:** Read `.agents/skills/ai-edge-ops/SKILL.md` + `gemini-api_gemini-api-docs` MCP.
    - **Syllabus, Maths & PYQ Content:** Read `.agents/skills/syllabus-content-architect/SKILL.md` + `youtube-transcript` + `web-browser`.
