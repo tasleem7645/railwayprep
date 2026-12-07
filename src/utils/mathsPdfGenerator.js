@@ -5,6 +5,8 @@
  */
 import { parseMathSegments } from './mathParser.js';
 import { renderMathsDiagramSvg } from '../data/maths/diagrams/mathsDiagramRegistry.js';
+import { buildChapterVisualInfographic } from '../data/infographics/chapterInfographicBuilder.js';
+import { renderInfographicSvg } from '../data/infographics/infographicSvgRenderer.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -56,9 +58,15 @@ export function buildPrintableMathsBookHtml(chapterData, options = {}) {
   const cleanHost = origin.replace(/^https?:\/\//, '').replace(/\/$/, '');
   const isHi = langMode !== 'en';
 
-  const blueprintSvg = chapterData.blueprintSvgKey
-    ? `<div class="svg-wrap">${renderMathsDiagramSvg(chapterData.blueprintSvgKey, { lang: langMode, theme: 'light' })}</div>`
+  const infoSpec = buildChapterVisualInfographic(chapterData, 'maths');
+  const infoSvg = infoSpec
+    ? `<div class="svg-wrap">${renderInfographicSvg(infoSpec, { lang: langMode === 'en' ? 'en' : 'hi', theme: 'light' })}</div>`
     : '';
+  const blueprintSvg =
+    infoSvg +
+    (chapterData.blueprintSvgKey
+      ? `<div class="svg-wrap">${renderMathsDiagramSvg(chapterData.blueprintSvgKey, { lang: langMode, theme: 'light' })}</div>`
+      : '');
 
   const sectionsHtml = (chapterData.sections || [])
     .map((sec) => {

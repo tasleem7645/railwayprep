@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, lazy, Suspense } from 'react';
 import {
   ArrowLeft, Crown, Sparkles, BookOpen, FlaskConical, Table2,
   Lightbulb, Zap, CheckCircle2, Printer, Maximize2, X,
@@ -7,37 +7,9 @@ import {
 } from 'lucide-react';
 import { MathText } from '../QuestionContentRenderer';
 import ProFeatureGate from './ProFeatureGate';
-import {
-  MicroscopeScaleExplorerSVG,
-  OsmosisBilayerSimulatorSVG,
-  InteractiveCellExplorerSVG,
-  MitosisMeiosisAnimatorSVG,
-  SectionFlowDiagramSVG,
-} from './CellInteractiveLabs';
-import { MotionSimulatorLabSVG } from './MotionInteractiveLabs';
-import { EnergyMachinesLabSVG } from './EnergyMachinesLab';
-import { AtomBuilderLabSVG } from './AtomBuilderLabSVG';
-import { ForcesMotionLabSVG } from './ForcesMotionLabSVG';
-import { AcidsBasesPhLabSVG } from './AcidsBasesPhLabSVG';
-import { OpticsRayLensLabSVG } from './OpticsRayLensLabSVG';
-import { ElectricityCircuitLabSVG } from './ElectricityCircuitLabSVG';
-import { MixturesSeparationLabSVG } from './MixturesSeparationLabSVG';
-import { CarbonAllotropeIupacLabSVG } from './CarbonAllotropeIupacLabSVG';
-import { EcosystemEnergyOzoneLabSVG } from './EcosystemEnergyOzoneLabSVG';
-import { ChemicalReactionsBalanceLabSVG } from './ChemicalReactionsBalanceLabSVG';
-import { LifeProcessesSystemLabSVG } from './LifeProcessesSystemLabSVG';
-import { MetalsReactivityMetallurgyLabSVG } from './MetalsReactivityMetallurgyLabSVG';
-import { ReproductionModesAnatomyLabSVG } from './ReproductionModesAnatomyLabSVG';
-import { MagneticEffectsDomesticLabSVG } from './MagneticEffectsDomesticLabSVG';
-import { ControlCoordinationLabSVG } from './ControlCoordinationLabSVG';
-import { MendelGeneticsSexLabSVG } from './MendelGeneticsSexLabSVG';
-import { HumanEyePrismLabSVG } from './HumanEyePrismLabSVG';
-import { ScienceMethodUnitsLabSVG } from './ScienceMethodUnitsLabSVG';
-import { SoundWavesSonarLabSVG } from './SoundWavesSonarLabSVG';
-import ChemicalFormulaValencyLabSVG from './ChemicalFormulaValencyLabSVG';
-import ReproductionPollinationCycleLabSVG from './ReproductionPollinationCycleLabSVG';
-import DiversityTaxonomyHierarchyLabSVG from './DiversityTaxonomyHierarchyLabSVG';
-import EarthEnergyCarbonLabSVG from './EarthEnergyCarbonLabSVG';
+import SectionFlowDiagramSVG from './SectionFlowDiagramSVG';
+import InfographicTemplateSVG from '../infographics/InfographicTemplateSVG';
+import { buildChapterVisualInfographic } from '../../data/infographics/chapterInfographicBuilder';
 import { buildCustomTopicQuiz } from '../../utils/pyqHelper';
 import { renderPrintableNcertWindow } from '../../utils/ncertPdfGenerator';
 import {
@@ -45,6 +17,40 @@ import {
   pickLocalizedArray,
   normalizeConfusionBreaker,
 } from '../../utils/ncertDataHelper';
+
+const lazyNamed = (loader, exportName) =>
+  lazy(() => loader().then((m) => ({ default: m[exportName] })));
+
+const NCERT_LAB_COMPONENTS = {
+  'microscope-scale': lazyNamed(() => import('./CellInteractiveLabs'), 'MicroscopeScaleExplorerSVG'),
+  'osmosis-bilayer': lazyNamed(() => import('./CellInteractiveLabs'), 'OsmosisBilayerSimulatorSVG'),
+  'cell-explorer': lazyNamed(() => import('./CellInteractiveLabs'), 'InteractiveCellExplorerSVG'),
+  'mitosis-meiosis': lazyNamed(() => import('./CellInteractiveLabs'), 'MitosisMeiosisAnimatorSVG'),
+  'motion-graph-lab': lazyNamed(() => import('./MotionInteractiveLabs'), 'MotionSimulatorLabSVG'),
+  'energy-machines-lab': lazyNamed(() => import('./EnergyMachinesLab'), 'EnergyMachinesLabSVG'),
+  'atom-builder-lab': lazyNamed(() => import('./AtomBuilderLabSVG'), 'AtomBuilderLabSVG'),
+  'forces-motion-lab': lazyNamed(() => import('./ForcesMotionLabSVG'), 'ForcesMotionLabSVG'),
+  'acids-bases-ph-lab': lazyNamed(() => import('./AcidsBasesPhLabSVG'), 'AcidsBasesPhLabSVG'),
+  'optics-ray-lens-lab': lazyNamed(() => import('./OpticsRayLensLabSVG'), 'OpticsRayLensLabSVG'),
+  'electricity-circuit-lab': lazyNamed(() => import('./ElectricityCircuitLabSVG'), 'ElectricityCircuitLabSVG'),
+  'mixtures-separation-lab': lazyNamed(() => import('./MixturesSeparationLabSVG'), 'MixturesSeparationLabSVG'),
+  'carbon-allotrope-iupac-lab': lazyNamed(() => import('./CarbonAllotropeIupacLabSVG'), 'CarbonAllotropeIupacLabSVG'),
+  'ecosystem-energy-ozone-lab': lazyNamed(() => import('./EcosystemEnergyOzoneLabSVG'), 'EcosystemEnergyOzoneLabSVG'),
+  'chemical-reactions-balance-lab': lazyNamed(() => import('./ChemicalReactionsBalanceLabSVG'), 'ChemicalReactionsBalanceLabSVG'),
+  'life-processes-system-lab': lazyNamed(() => import('./LifeProcessesSystemLabSVG'), 'LifeProcessesSystemLabSVG'),
+  'metals-reactivity-metallurgy-lab': lazyNamed(() => import('./MetalsReactivityMetallurgyLabSVG'), 'MetalsReactivityMetallurgyLabSVG'),
+  'reproduction-modes-anatomy-lab': lazyNamed(() => import('./ReproductionModesAnatomyLabSVG'), 'ReproductionModesAnatomyLabSVG'),
+  'magnetic-effects-domestic-lab': lazyNamed(() => import('./MagneticEffectsDomesticLabSVG'), 'MagneticEffectsDomesticLabSVG'),
+  'control-coordination-lab': lazyNamed(() => import('./ControlCoordinationLabSVG'), 'ControlCoordinationLabSVG'),
+  'mendel-genetics-sex-lab': lazyNamed(() => import('./MendelGeneticsSexLabSVG'), 'MendelGeneticsSexLabSVG'),
+  'human-eye-prism-lab': lazyNamed(() => import('./HumanEyePrismLabSVG'), 'HumanEyePrismLabSVG'),
+  'science-method-units-lab': lazyNamed(() => import('./ScienceMethodUnitsLabSVG'), 'ScienceMethodUnitsLabSVG'),
+  'sound-waves-sonar-lab': lazyNamed(() => import('./SoundWavesSonarLabSVG'), 'SoundWavesSonarLabSVG'),
+  'chem-formula-valency-lab': lazy(() => import('./ChemicalFormulaValencyLabSVG')),
+  'reproduction-pollination-cycle-lab': lazy(() => import('./ReproductionPollinationCycleLabSVG')),
+  'diversity-taxonomy-hierarchy-lab': lazy(() => import('./DiversityTaxonomyHierarchyLabSVG')),
+  'earth-energy-carbon-lab': lazy(() => import('./EarthEnergyCarbonLabSVG')),
+};
 
 const REVISION_STORAGE_KEY = 'railwayprep_ncert_revised_v1';
 const MASTERY_STORAGE_KEY = 'railwayprep_ncert_mastery_v1';
@@ -127,6 +133,10 @@ export default function NcertProReader({
     () => (chapterData.sections || []).reduce((acc, s) => acc + (s.blocks?.length || 0), 0),
     [chapterData.sections]
   );
+  const chapterInfographic = useMemo(
+    () => buildChapterVisualInfographic(chapterData, 'ncert'),
+    [chapterData]
+  );
 
   const chapterMastery = masteryMap[chapterData.id] || { done: {}, pinned: {} };
   const doneCount = Object.values(chapterMastery.done || {}).filter(Boolean).length;
@@ -152,43 +162,15 @@ export default function NcertProReader({
     } catch {}
   };
 
-  const handleOpenPdfOption = (pdfLangMode) => {
+  const handleOpenPdfOption = async (pdfLangMode) => {
     const win = window.open('', '_blank');
-    renderPrintableNcertWindow(chapterData, { langMode: pdfLangMode }, win);
     setShowPdfModal(false);
+    await renderPrintableNcertWindow(chapterData, { langMode: pdfLangMode }, win);
   };
 
   const renderSvgLab = (labKey, titleObj) => {
-    let comp = null;
-    if (labKey === 'microscope-scale') comp = <MicroscopeScaleExplorerSVG lang={lang} />;
-    else if (labKey === 'osmosis-bilayer') comp = <OsmosisBilayerSimulatorSVG lang={lang} />;
-    else if (labKey === 'cell-explorer') comp = <InteractiveCellExplorerSVG lang={lang} />;
-    else if (labKey === 'mitosis-meiosis') comp = <MitosisMeiosisAnimatorSVG lang={lang} />;
-    else if (labKey === 'motion-graph-lab') comp = <MotionSimulatorLabSVG lang={lang} />;
-    else if (labKey === 'energy-machines-lab') comp = <EnergyMachinesLabSVG lang={lang} />;
-    else if (labKey === 'atom-builder-lab') comp = <AtomBuilderLabSVG lang={lang} />;
-    else if (labKey === 'forces-motion-lab') comp = <ForcesMotionLabSVG lang={lang} />;
-    else if (labKey === 'acids-bases-ph-lab') comp = <AcidsBasesPhLabSVG lang={lang} />;
-    else if (labKey === 'optics-ray-lens-lab') comp = <OpticsRayLensLabSVG lang={lang} />;
-    else if (labKey === 'electricity-circuit-lab') comp = <ElectricityCircuitLabSVG lang={lang} />;
-    else if (labKey === 'mixtures-separation-lab') comp = <MixturesSeparationLabSVG lang={lang} />;
-    else if (labKey === 'carbon-allotrope-iupac-lab') comp = <CarbonAllotropeIupacLabSVG lang={lang} />;
-    else if (labKey === 'ecosystem-energy-ozone-lab') comp = <EcosystemEnergyOzoneLabSVG lang={lang} />;
-    else if (labKey === 'chemical-reactions-balance-lab') comp = <ChemicalReactionsBalanceLabSVG lang={lang} />;
-    else if (labKey === 'life-processes-system-lab') comp = <LifeProcessesSystemLabSVG lang={lang} />;
-    else if (labKey === 'metals-reactivity-metallurgy-lab') comp = <MetalsReactivityMetallurgyLabSVG lang={lang} />;
-    else if (labKey === 'reproduction-modes-anatomy-lab') comp = <ReproductionModesAnatomyLabSVG lang={lang} />;
-    else if (labKey === 'magnetic-effects-domestic-lab') comp = <MagneticEffectsDomesticLabSVG lang={lang} />;
-    else if (labKey === 'control-coordination-lab') comp = <ControlCoordinationLabSVG lang={lang} />;
-    else if (labKey === 'mendel-genetics-sex-lab') comp = <MendelGeneticsSexLabSVG lang={lang} />;
-    else if (labKey === 'human-eye-prism-lab') comp = <HumanEyePrismLabSVG lang={lang} />;
-    else if (labKey === 'science-method-units-lab') comp = <ScienceMethodUnitsLabSVG lang={lang} />;
-    else if (labKey === 'sound-waves-sonar-lab') comp = <SoundWavesSonarLabSVG lang={lang} />;
-    else if (labKey === 'chem-formula-valency-lab') comp = <ChemicalFormulaValencyLabSVG lang={lang} />;
-    else if (labKey === 'reproduction-pollination-cycle-lab') comp = <ReproductionPollinationCycleLabSVG lang={lang} />;
-    else if (labKey === 'diversity-taxonomy-hierarchy-lab') comp = <DiversityTaxonomyHierarchyLabSVG lang={lang} />;
-    else if (labKey === 'earth-energy-carbon-lab') comp = <EarthEnergyCarbonLabSVG lang={lang} />;
-    if (!comp) return null;
+    const LabComp = NCERT_LAB_COMPONENTS[labKey];
+    if (!LabComp) return null;
 
     return (
       <div className="my-5">
@@ -202,7 +184,15 @@ export default function NcertProReader({
             hi: 'Pass Pro इंटरैक्टिव लैब: किसी भी भाग को टच करें, एनिमेशन चलाएं और 100% कॉन्सेप्ट पक्का करें।',
           }}
         >
-          {comp}
+          <Suspense
+            fallback={
+              <div className="rounded-2xl border border-slate-800 bg-[#070D1B] py-12 text-center text-xs font-bold text-slate-400">
+                {lang === 'hi' ? 'इंटरैक्टिव लैब लोड हो रही है...' : 'Loading Interactive SVG Lab...'}
+              </div>
+            }
+          >
+            <LabComp lang={lang} />
+          </Suspense>
         </ProFeatureGate>
       </div>
     );
@@ -391,8 +381,15 @@ export default function NcertProReader({
           </div>
 
           {/* Chapter Blueprint Mind-Map & RRB Sub-Topic Weightage Radar */}
-          {(chapterData.blueprintSvgKey || Array.isArray(chapterData.weightageBars)) && (
+          {(chapterInfographic || chapterData.blueprintSvgKey || Array.isArray(chapterData.weightageBars)) && (
             <div className="mt-4 space-y-3">
+              {chapterInfographic && (
+                <InfographicTemplateSVG
+                  spec={chapterInfographic}
+                  lang={lang}
+                  badgeLabel={lang === 'hi' ? 'विज़ुअल अध्याय इन्फोग्राफिक (4-मोड)' : 'Visual Chapter Infographic'}
+                />
+              )}
               {chapterData.blueprintSvgKey && (
                 <SectionFlowDiagramSVG flowKey={chapterData.blueprintSvgKey} lang={lang} />
               )}

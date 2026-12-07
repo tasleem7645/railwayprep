@@ -30,17 +30,13 @@ export default defineConfig({
           ) {
             return 'data-tests-core';
           }
-          if (
-            id.includes('/src/data/railwaySyllabusData') ||
-            id.includes('/src/data/cheatsheetsData') ||
-            id.includes('/src/data/studyGuidesData')
-          ) {
-            return 'data-guides-syllabus';
-          }
+          if (id.includes('/src/data/railwaySyllabusData')) return 'data-syllabus';
+          if (id.includes('/src/data/cheatsheetsData')) return 'data-cheatsheets';
+          if (id.includes('/src/data/studyGuidesData')) return 'data-guides';
           if (id.includes('/src/data/repeatedPyqsBankData') || id.includes('/src/data/pyqWeightageStatsData')) {
             return 'data-pyq-bank';
           }
-          if (id.includes('/src/components/ncert/')) return 'labs-ncert';
+          if (id.includes('/src/components/ncert/NcertProReader')) return 'ncert-reader';
           if (id.includes('/src/components/maths/')) return 'labs-maths';
           return undefined;
         },

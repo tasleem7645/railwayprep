@@ -618,7 +618,7 @@ function buildModePrompts(
   cacheSecondary: string;
   topic: string;
   tools?: BuiltinTool[];
-  thinkingLevel?: 'low' | 'medium' | 'high';
+  thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high';
   maxTokens: number;
   history?: ChatTurn[];
 } {
@@ -747,8 +747,8 @@ function buildModePrompts(
       cachePrimary: '',
       cacheSecondary: '',
       topic: String(s.testTitle || 'Test Recovery'),
-      thinkingLevel: 'medium',
-      maxTokens: 1300,
+      thinkingLevel: 'low',
+      maxTokens: 1050,
     };
   }
 
@@ -936,7 +936,7 @@ function buildModePrompts(
     cacheSecondary: mode === 'why_wrong' ? '' : correctOption,
     topic,
     tools: isMath ? ['code_execution'] : undefined,
-    thinkingLevel: isMath ? 'medium' : 'low',
+    thinkingLevel: isMath ? 'low' : 'minimal',
     maxTokens: 1100,
   };
 }

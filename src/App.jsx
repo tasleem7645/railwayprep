@@ -298,12 +298,13 @@ export default function App() {
   };
 
   const handleNavigateFromFooter = (tab, opts = {}) => {
-    if (opts.examId) {
-      setActiveExamId(opts.examId);
+    const safeOpts = opts && typeof opts === 'object' ? opts : {};
+    if (safeOpts.examId) {
+      setActiveExamId(safeOpts.examId);
     }
     if (tab === 'mock-tests') {
-      const nextSel = opts.year ? mapTrackKeyToNestedState(opts.year) : mapTrackKeyToNestedState(null);
-      if (opts.filter === 'sectional' && nextSel.cbtKey) {
+      const nextSel = safeOpts.year ? mapTrackKeyToNestedState(safeOpts.year) : mapTrackKeyToNestedState(null);
+      if (safeOpts.filter === 'sectional' && nextSel.cbtKey) {
         nextSel.modeKey = 'sectional';
       }
       setNestedTestSelection(nextSel);

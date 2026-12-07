@@ -13,6 +13,7 @@ on:
       - 'supabase/functions/ai-tutor/**'
       - 'supabase_admin_ledger_fix.sql'
       - 'supabase_ai_tutor_cache.sql'
+      - 'supabase_ai_evolution.sql'
   workflow_dispatch:
 
 jobs:
@@ -57,7 +58,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.error
-          for fname in ('supabase_admin_ledger_fix.sql', 'supabase_ai_tutor_cache.sql'):
+          for fname in ('supabase_admin_ledger_fix.sql', 'supabase_ai_tutor_cache.sql', 'supabase_ai_evolution.sql'):
               if not os.path.exists(fname):
                   continue
               sql = open(fname, encoding='utf-8').read()

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Play, Pause, RotateCcw, Sparkles, Microscope, Droplets, GitBranch, Layers } from 'lucide-react';
-import { renderNcertDiagramSvg } from '../../data/ncert/diagrams/chapterVectorDiagrams';
 
 /**
  * Custom Animated & Interactive React + SVG Labs for Class 9 Biology Ch 2 (Cell)
@@ -1026,18 +1025,5 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
         {captions[step][lang]}
       </div>
     </div>
-  );
-}
-
-// ==================== 5. SHARED VECTOR ANATOMY & FLOW DIAGRAMS ====================
-export function SectionFlowDiagramSVG({ flowKey, lang = 'hi' }) {
-  const svgMarkup = renderNcertDiagramSvg(flowKey, { lang, theme: 'dark' });
-  if (!svgMarkup) return null;
-
-  return (
-    <div
-      className="rounded-2xl border border-slate-800 bg-[#070D1B] p-2.5 sm:p-3.5 overflow-x-auto"
-      dangerouslySetInnerHTML={{ __html: svgMarkup }}
-    />
   );
 }

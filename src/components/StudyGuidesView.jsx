@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { getAllStudyGuides, getStudyGuideBySlug } from '../data/studyGuidesData';
 import { trackEvent } from '../utils/googleServices';
+import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
+import { STUDY_GUIDE_INFOGRAPHICS, RRB_PIPELINE_INFOGRAPHIC } from '../data/infographics/portalInfographicsData';
 
 export default function StudyGuidesView({
   activeGuideSlug = null,
@@ -55,6 +57,9 @@ export default function StudyGuidesView({
 
   if (activeGuide) {
     const related = allGuides.filter((g) => g.slug !== activeGuide.slug).slice(0, 3);
+    const guideInfographicRaw = STUDY_GUIDE_INFOGRAPHICS[activeGuide.slug] || 'pipeline';
+    const guideInfographic =
+      guideInfographicRaw === 'pipeline' ? RRB_PIPELINE_INFOGRAPHIC : guideInfographicRaw;
     return (
       <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
         {/* Top Breadcrumb */}
@@ -125,6 +130,15 @@ export default function StudyGuidesView({
             )}
           </div>
         </header>
+
+        {/* Guide Visual Infographic */}
+        {guideInfographic && (
+          <InfographicTemplateSVG
+            spec={guideInfographic}
+            lang="hi"
+            badgeLabel="Exam Visual Blueprint & Flowchart"
+          />
+        )}
 
         {/* Guide Sections */}
         <div className="space-y-6">

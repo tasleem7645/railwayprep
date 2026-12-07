@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
+import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
+import { buildSyllabusPipelineInfographic } from '../data/infographics/portalInfographicsData';
 import { 
   FileText, Clock, Award, CheckCircle2, AlertTriangle, 
   Sparkles, Play, ChevronRight, BookOpen, Layers, ShieldCheck,
@@ -145,7 +147,13 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
       </div>
 
       {/* Step-by-Step Selection Pipeline Stepper (CBT1 -> CBT2 -> Psycho/Typing -> DV -> Medical -> Final) */}
-      <div className="mb-10">
+      <div className="mb-10 space-y-5">
+        <InfographicTemplateSVG
+          spec={buildSyllabusPipelineInfographic(activeExam)}
+          lang="en"
+          badgeLabel={`${activeExam.shortName} Visual Pipeline`}
+        />
+
         <div className="flex items-center gap-2 mb-4">
           <Activity className="w-4 h-4 text-teal-400" />
           <h3 className="text-lg font-black text-white">Official Selection Pipeline & Stages</h3>

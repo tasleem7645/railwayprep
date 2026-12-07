@@ -7,7 +7,9 @@
  * - Professional classroom coaching labels, inline English science terms & zero 3rd-party mentions
  */
 import { parseMathSegments } from './mathParser.js';
-import { renderNcertDiagramSvg } from '../data/ncert/diagrams/chapterVectorDiagrams.js';
+import { loadNcertDiagramSvg } from '../data/ncert/diagrams/ncertDiagramLoader.js';
+import { buildChapterVisualInfographic } from '../data/infographics/chapterInfographicBuilder.js';
+import { renderInfographicSvg } from '../data/infographics/infographicSvgRenderer.js';
 import { normalizeConfusionBreaker, pickLocalizedArray } from './ncertDataHelper.js';
 
 function escapeHtml(str) {
@@ -64,7 +66,7 @@ function renderSingleText(obj, langMode) {
   return formatRichTextHtml(obj[langMode] || obj.hi || obj.en || '');
 }
 
-export function buildPrintableNcertBookHtml(chapterData, options = {}) {
+export async function buildPrintableNcertBookHtml(chapterData, options = {}) {
   const {
     langMode = 'hi', // 'hi' | 'en' | 'bilingual'
     origin = typeof window !== 'undefined' ? window.location.origin : 'https://railwayprep.com',
@@ -78,9 +80,33 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
     chapterData.title?.[svgLang] || chapterData.title?.en || chapterData.id
   );
 
-  const blueprintSvg = chapterData.blueprintSvgKey
-    ? `<div class="svg-wrap">${renderNcertDiagramSvg(chapterData.blueprintSvgKey, { lang: svgLang, theme: 'light' })}</div>`
+  // Preload only the vector plates used in this chapter
+  const neededKeys = new Set();
+  if (chapterData.blueprintSvgKey) neededKeys.add(chapterData.blueprintSvgKey);
+  (chapterData.sections || []).forEach((sec) => {
+    if (sec.flowDiagramKey) neededKeys.add(sec.flowDiagramKey);
+    (sec.blocks || []).forEach((blk) => {
+      if (blk.diagramKey) neededKeys.add(blk.diagramKey);
+    });
+  });
+  const svgCache = new Map();
+  await Promise.all(
+    Array.from(neededKeys).map(async (k) => {
+      const markup = await loadNcertDiagramSvg(k, { lang: svgLang, theme: 'light' });
+      if (markup) svgCache.set(k, markup);
+    })
+  );
+  const getSvg = (k) => (k ? svgCache.get(k) || '' : '');
+
+  const infoSpec = buildChapterVisualInfographic(chapterData, 'ncert');
+  const infoSvgHtml = infoSpec
+    ? `<div class="svg-wrap">${renderInfographicSvg(infoSpec, { lang: svgLang, theme: 'light' })}</div>`
     : '';
+  const blueprintSvg =
+    infoSvgHtml +
+    (chapterData.blueprintSvgKey && getSvg(chapterData.blueprintSvgKey)
+      ? `<div class="svg-wrap">${getSvg(chapterData.blueprintSvgKey)}</div>`
+      : '');
 
   const renderRealImageHtml = (img) => {
     if (!img || (!img.url && !img.imageUrl)) return '';
@@ -94,8 +120,8 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
 
   const secHtml = (chapterData.sections || [])
     .map((sec) => {
-      const flowSvg = sec.flowDiagramKey
-        ? `<div class="svg-wrap">${renderNcertDiagramSvg(sec.flowDiagramKey, { lang: svgLang, theme: 'light' })}</div>`
+      const flowSvg = sec.flowDiagramKey && getSvg(sec.flowDiagramKey)
+        ? `<div class="svg-wrap">${getSvg(sec.flowDiagramKey)}</div>`
         : '';
       const secImgHtml = renderRealImageHtml(sec.realImage);
 
@@ -105,8 +131,8 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
           const isMnemonicBlk = blk.type === 'mnemonic' || blk.type === 'viralTrick';
           const conceptBody = !isMnemonicBlk ? (blk.conceptStory || blk.desiIntuition || blk.content) : null;
           const mnemonicBody = blk.viralTrick || (isMnemonicBlk ? (blk.content || blk.conceptStory || blk.desiIntuition) : null);
-          const blkSvg = blk.diagramKey
-            ? `<div class="svg-wrap">${renderNcertDiagramSvg(blk.diagramKey, { lang: svgLang, theme: 'light' })}</div>`
+          const blkSvg = blk.diagramKey && getSvg(blk.diagramKey)
+            ? `<div class="svg-wrap">${getSvg(blk.diagramKey)}</div>`
             : '';
 
           const pyqsHtml = (blk.inlinePyqIds || [])
@@ -511,8 +537,8 @@ export function buildPrintableNcertBookHtml(chapterData, options = {}) {
 </html>`;
 }
 
-export function renderPrintableNcertWindow(chapterData, options = {}, preOpenedWindow = null) {
-  const html = buildPrintableNcertBookHtml(chapterData, options);
+export async function renderPrintableNcertWindow(chapterData, options = {}, preOpenedWindow = null) {
+  const html = await buildPrintableNcertBookHtml(chapterData, options);
   const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
   const blobUrl = URL.createObjectURL(blob);
 

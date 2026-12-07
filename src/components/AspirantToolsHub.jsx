@@ -54,6 +54,37 @@ const TOOL_TABS = [
   { key: 'calendar', cat: 'forms', label: 'रेलवे परीक्षा कैलेंडर' },
 ];
 
+const FEATURED_TOOL_CARDS = [
+  {
+    key: 'answer-key',
+    badge: 'MOST USED',
+    title: 'Digialm Answer Key & Shift Rank',
+    desc: 'Paste response sheet URL for raw score, TCS normalization & 8-dim rank.',
+    image: '/images/slide-answer-key.webp',
+  },
+  {
+    key: 'pyq-weightage',
+    badge: '21,525+ PYQs',
+    title: 'PYQ Weightage & Trend Radar',
+    desc: 'Spot highest-weightage Physics, Chemistry, Maths & GK chapters across shifts.',
+    image: '/images/tool-pyq-radar.webp',
+  },
+  {
+    key: 'psycho',
+    badge: 'STAGE 3 + A1',
+    title: 'ALP CBAT Psycho & Medical Lab',
+    desc: '5 timed T-42 batteries + Snellen 6/6 & Ishihara color vision self-check.',
+    image: '/images/tool-cbat-medical.webp',
+  },
+  {
+    key: 'photo-doubt',
+    badge: 'AI VISION',
+    title: 'AI Photo Doubt Solver',
+    desc: 'Snap any printed or handwritten Railway question for instant bilingual solution.',
+    image: '/images/notes-maths.webp',
+  },
+];
+
 export default function AspirantToolsHub({
   onStartMock,
   onStartCustomQuiz = null,
@@ -169,6 +200,52 @@ export default function AspirantToolsHub({
         <p className="text-xs sm:text-sm text-slate-400 mt-2">
           Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
         </p>
+      </div>
+
+      {/* Featured Visual Flagship Tools Strip */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        {FEATURED_TOOL_CARDS.map((card) => {
+          const isSelected = activeTool === card.key;
+          return (
+            <button
+              key={card.key}
+              type="button"
+              onClick={() => {
+                setActiveTool(card.key);
+                onSelectTool?.(card.key);
+                trackEvent('tool_use', { tool_name: card.key });
+              }}
+              className={`text-left rounded-2xl border overflow-hidden transition-all cursor-pointer flex flex-col justify-between group ${
+                isSelected
+                  ? 'bg-slate-900 border-teal-400 ring-1 ring-teal-400/50 shadow-lg'
+                  : 'bg-slate-900/75 border-slate-800 hover:border-teal-500/50 hover:-translate-y-0.5'
+              }`}
+            >
+              <div>
+                <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+                  <img
+                    src={card.image}
+                    alt={card.title}
+                    width="768"
+                    height="432"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />
+                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-slate-950/85 border border-white/15 text-[9.5px] font-extrabold text-teal-300">
+                    {card.badge}
+                  </span>
+                </div>
+                <div className="p-3.5">
+                  <div className="text-xs sm:text-sm font-extrabold text-white group-hover:text-teal-300 transition-colors line-clamp-1">
+                    {card.title}
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">{card.desc}</p>
+                </div>
+              </div>
+            </button>
+          );
+        })}
       </div>
 
       {/* Categorized Tool Directory Picker */}

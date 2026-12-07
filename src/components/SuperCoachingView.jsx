@@ -13,6 +13,8 @@ import {
 import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
+import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
+import { FORMULA_VAULT_INFOGRAPHICS } from '../data/infographics/portalInfographicsData';
 import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
 
 const NcertProReader = lazyWithRetry(() => import('./ncert/NcertProReader'), lazy);
@@ -58,7 +60,9 @@ export default function SuperCoachingView({
   initialNcertChapterId = null,
   onNcertChapterChange = null,
 }) {
-  const [hubMode, setHubMode] = useState(initialHubMode); // 'maths' | 'ncert' | 'shortcuts'
+  const [hubMode, setHubMode] = useState(() =>
+    String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'maths'
+  ); // 'maths' | 'ncert' | 'shortcuts'
   const [selectedClass, setSelectedClass] = useState('class9'); // 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
@@ -71,18 +75,40 @@ export default function SuperCoachingView({
   const [chapterLoadError, setChapterLoadError] = useState('');
 
   // Classic Formula / Shortcut Notes State
-  const [selectedSubject, setSelectedSubject] = useState('All');
+  const [selectedSubject, setSelectedSubject] = useState(() => {
+    if (initialHubMode === 'shortcuts:reasoning') return 'Reasoning';
+    if (initialHubMode === 'shortcuts:gk') return 'Static GK & CA';
+    return 'All';
+  });
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeNote, setActiveNote] = useState(SUPER_COACHING_DATA[0]);
+  const [activeNote, setActiveNote] = useState(() => {
+    if (initialHubMode === 'shortcuts:reasoning') {
+      return SUPER_COACHING_DATA.find((n) => n.subject === 'Reasoning') || SUPER_COACHING_DATA[0];
+    }
+    if (initialHubMode === 'shortcuts:gk') {
+      return SUPER_COACHING_DATA.find((n) => n.subject === 'Static GK & CA') || SUPER_COACHING_DATA[0];
+    }
+    return SUPER_COACHING_DATA[0];
+  });
   const [showExportModal, setShowExportModal] = useState(false);
   const [copiedAll, setCopiedAll] = useState(false);
 
   const isPdfUnlocked = hasPassPro;
 
   useEffect(() => {
-    if (initialHubMode) {
-      setHubMode(initialHubMode);
+    if (!initialHubMode) return;
+    if (String(initialHubMode).startsWith('shortcuts')) {
+      setHubMode('shortcuts');
+      if (initialHubMode === 'shortcuts:reasoning') {
+        setSelectedSubject('Reasoning');
+        setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Reasoning') || SUPER_COACHING_DATA[0]);
+      } else if (initialHubMode === 'shortcuts:gk') {
+        setSelectedSubject('Static GK & CA');
+        setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Static GK & CA') || SUPER_COACHING_DATA[0]);
+      }
+      return;
     }
+    setHubMode(initialHubMode);
   }, [initialHubMode]);
 
   const handleOpenMathsChapter = async (chapter) => {
@@ -799,7 +825,7 @@ export default function SuperCoachingView({
         <div>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 my-6">
             <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              {['All', 'General Science', 'Mathematics', 'Reasoning'].map((sub) => (
+              {['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => (
                 <button
                   key={sub}
                   onClick={() => setSelectedSubject(sub)}
@@ -877,6 +903,14 @@ export default function SuperCoachingView({
               </div>
 
               <div className="mt-6 space-y-6">
+                {activeNote?.infographicKey && FORMULA_VAULT_INFOGRAPHICS[activeNote.infographicKey] && (
+                  <InfographicTemplateSVG
+                    spec={FORMULA_VAULT_INFOGRAPHICS[activeNote.infographicKey]}
+                    lang={catalogLang}
+                    badgeLabel={catalogLang === 'hi' ? 'इन्फोग्राफिक सारांश चार्ट' : 'Visual Infographic Summary'}
+                  />
+                )}
+
                 {activeNote.points.map((point, idx) => (
                   <div key={idx} className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
                     <h4 className="text-sm font-bold text-teal-300 flex items-center gap-2">

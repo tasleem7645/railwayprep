@@ -5,6 +5,13 @@ import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
 import { getNcertSlugByChapterId } from '../data/seoExpansionData';
 import { trackEvent } from '../utils/googleServices';
 
+const PACK_COVERS = {
+  'physics-a4': '/images/notes-science.webp',
+  'chemistry-a4': '/images/slide-ncert-labs.webp',
+  'maths-a4': '/images/notes-maths.webp',
+  'gk-zones-cram': '/images/pdf-gk.webp',
+};
+
 export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, onStartMock }) {
   const [downloadedId, setDownloadedId] = useState(null);
   const [subjectFilter, setSubjectFilter] = useState('all');
@@ -70,21 +77,36 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
         {FREE_PDF_PACKS.map((pack) => (
           <div
             key={pack.id}
-            className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/45 transition-all shadow-xl flex flex-col justify-between gap-5"
+            className="rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/45 transition-all shadow-xl flex flex-col justify-between overflow-hidden group"
           >
             <div>
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[10px] font-black uppercase">
-                  {pack.badge}
-                </span>
-                <span className="text-[11px] font-bold text-slate-400">{pack.topicCount} Topics / Cards</span>
+              <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+                <img
+                  src={PACK_COVERS[pack.id] || '/images/pdf-gk.webp'}
+                  alt={pack.title}
+                  width="768"
+                  height="432"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/20 to-transparent pointer-events-none" />
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-teal-300 text-[10px] font-black uppercase">
+                    {pack.badge}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-lg bg-slate-950/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-slate-200">
+                    {pack.topicCount} Topics / Cards
+                  </span>
+                </div>
               </div>
-              <h2 className="text-lg font-black text-white">{pack.title}</h2>
-              <p className="text-xs text-teal-300 font-semibold mt-0.5">{pack.titleHi}</p>
-              <p className="text-xs text-slate-400 mt-2 leading-relaxed">{pack.description}</p>
+              <div className="p-6 pb-4">
+                <h2 className="text-lg font-black text-white">{pack.title}</h2>
+                <p className="text-xs text-teal-300 font-semibold mt-0.5">{pack.titleHi}</p>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">{pack.description}</p>
+              </div>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="px-6 pb-6 flex flex-wrap gap-2.5">
               <button
                 type="button"
                 onClick={() => handlePrintSheet(pack.id)}

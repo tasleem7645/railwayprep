@@ -253,7 +253,7 @@ export interface InvokeTextOptions {
   history?: ChatTurn[];
   maxTokens?: number;
   tools?: BuiltinTool[];
-  thinkingLevel?: 'low' | 'medium' | 'high';
+  thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high';
   responseSchema?: Record<string, unknown>;
 }
 
@@ -262,7 +262,17 @@ type VisionOrTextInput =
   | Array<{ type: 'text'; text: string } | { type: 'image'; data: string; mime_type: string }>;
 
 function supportsThinkingLevel(model: string): boolean {
-  return /(gemini-3\.[68]|gemini-4)/i.test(model);
+  return /(gemini-3\.[1568]|gemini-4|gemini-2\.5)/i.test(model);
+}
+
+function normalizeThinkingLevel(
+  model: string,
+  requested?: 'minimal' | 'low' | 'medium' | 'high'
+): 'minimal' | 'low' | 'medium' | 'high' | undefined {
+  if (!requested) return undefined;
+  const supportsMinimal = /(gemini-3\.[156]-flash|gemini-3-flash)/i.test(model);
+  if (requested === 'minimal' && !supportsMinimal) return 'low';
+  return requested;
 }
 
 function supportsServerTools(model: string): boolean {
@@ -370,13 +380,15 @@ async function callGeminiSingleAttempt(opts: {
   systemPrompt: string;
   maxOutputTokens: number;
   timeoutMs: number;
+  deadlineMs: number;
   tools?: BuiltinTool[];
-  thinkingLevel?: 'low' | 'medium' | 'high';
+  thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high';
   responseSchema?: Record<string, unknown>;
   onDelta?: (chunk: string) => void;
 }): Promise<{ text: string; httpStatus: number }> {
   const allowTools = Boolean(opts.tools?.length && supportsServerTools(opts.model));
   const useStream = Boolean(opts.onDelta && !opts.responseSchema);
+  const effectiveThinking = normalizeThinkingLevel(opts.model, opts.thinkingLevel);
 
   const buildInteractionBody = (withToolsAndThinking: boolean) => {
     const effectiveInput =
@@ -387,8 +399,8 @@ async function callGeminiSingleAttempt(opts: {
     const genConfig: Record<string, unknown> = {
       max_output_tokens: opts.maxOutputTokens,
     };
-    if (withToolsAndThinking && opts.thinkingLevel && supportsThinkingLevel(opts.model)) {
-      genConfig.thinking_level = opts.thinkingLevel;
+    if (withToolsAndThinking && effectiveThinking && supportsThinkingLevel(opts.model)) {
+      genConfig.thinking_level = effectiveThinking;
     }
 
     const reqBody: Record<string, unknown> = {
@@ -415,7 +427,11 @@ async function callGeminiSingleAttempt(opts: {
   };
 
   let interactionErr = '';
-  for (const useAdvanced of allowTools || opts.thinkingLevel ? [true, false] : [false]) {
+  for (const useAdvanced of allowTools || effectiveThinking ? [true, false] : [false]) {
+    const remMs = opts.deadlineMs - Date.now();
+    if (remMs < 2000) {
+      throw new Error(interactionErr || 'Gemini time budget reached');
+    }
     try {
       const endpoint = useStream
         ? 'https://generativelanguage.googleapis.com/v1beta/interactions?alt=sse'
@@ -430,7 +446,7 @@ async function callGeminiSingleAttempt(opts: {
           ...(useStream ? { Accept: 'text/event-stream' } : {}),
         },
         body: JSON.stringify(buildInteractionBody(useAdvanced)),
-        signal: AbortSignal.timeout(opts.timeoutMs),
+        signal: AbortSignal.timeout(Math.min(opts.timeoutMs, remMs)),
       });
 
       if (interResp.ok) {
@@ -470,11 +486,17 @@ async function callGeminiSingleAttempt(opts: {
       const status = (err as { status?: number })?.status;
       if (status === 429 || status === 403 || status === 401) throw err;
       interactionErr = String((err as Error)?.message || err);
-      if (!useAdvanced) break;
+      // Do not waste another full timeout retrying interactions without thinking/tools on network timeout
+      break;
     }
   }
 
-  // Fallback: Standard generateContent REST endpoint
+  // Fallback: Standard generateContent REST endpoint (only if sufficient provider budget remains)
+  const gcRemainingMs = opts.deadlineMs - Date.now();
+  if (gcRemainingMs < 2200) {
+    throw new Error(interactionErr || 'Gemini time budget reached');
+  }
+
   const currentParts =
     typeof opts.inputPayload === 'string'
       ? [{ text: opts.inputPayload }]
@@ -497,6 +519,11 @@ async function callGeminiSingleAttempt(opts: {
   const generationConfig: Record<string, unknown> = {
     maxOutputTokens: opts.maxOutputTokens,
   };
+  if (effectiveThinking && supportsThinkingLevel(opts.model)) {
+    generationConfig.thinkingConfig = {
+      thinkingLevel: effectiveThinking.toUpperCase(),
+    };
+  }
   if (opts.responseSchema) {
     generationConfig.responseMimeType = 'application/json';
     generationConfig.responseSchema = opts.responseSchema;
@@ -514,7 +541,7 @@ async function callGeminiSingleAttempt(opts: {
       contents,
       generationConfig,
     }),
-    signal: AbortSignal.timeout(Math.min(opts.timeoutMs, 11000)),
+    signal: AbortSignal.timeout(Math.min(opts.timeoutMs, gcRemainingMs)),
   });
 
   const gcData = (await gcResp.json().catch(() => ({}))) as Record<string, unknown>;
@@ -547,20 +574,22 @@ async function callGeminiModels(
     overallBudgetMs?: number;
     history?: ChatTurn[];
     tools?: BuiltinTool[];
-    thinkingLevel?: 'low' | 'medium' | 'high';
+    thinkingLevel?: 'minimal' | 'low' | 'medium' | 'high';
     responseSchema?: Record<string, unknown>;
     onDelta?: (chunk: string) => void;
   } = {}
 ): Promise<{ text: string; model: string }> {
   const orderedKeys = rotateKeys(apiKeys);
   const started = Date.now();
-  const budgetMs = opts.overallBudgetMs ?? 15000;
-  const perCallTimeoutMs = opts.perCallTimeoutMs ?? 9500;
+  const budgetMs = opts.overallBudgetMs ?? 12500;
+  const deadlineMs = started + budgetMs;
+  const perCallTimeoutMs = opts.perCallTimeoutMs ?? 6500;
   let lastErr: unknown = null;
 
   for (const apiKey of orderedKeys) {
     for (const model of models) {
-      if (Date.now() - started > budgetMs) {
+      const rem = deadlineMs - Date.now();
+      if (rem < 2000) {
         throw lastErr || new Error('Gemini time budget reached');
       }
       try {
@@ -571,7 +600,8 @@ async function callGeminiModels(
           history: opts.history,
           systemPrompt,
           maxOutputTokens,
-          timeoutMs: perCallTimeoutMs,
+          timeoutMs: Math.min(perCallTimeoutMs, rem),
+          deadlineMs,
           tools: opts.tools,
           thinkingLevel: opts.thinkingLevel,
           responseSchema: opts.responseSchema,
@@ -762,11 +792,13 @@ async function runTextWaterfallCore(
     )
   );
 
-  const deadline = Date.now() + 25000;
+  const deadline = Date.now() + 28000;
+  const hasFallbackProviders = order.some((p) => p !== 'gemini' && (keyPools[p] || []).length > 0);
   const errors: string[] = [];
 
   for (const p of order) {
-    if (Date.now() >= deadline) {
+    const remainingGlobalMs = deadline - Date.now();
+    if (remainingGlobalMs <= 1500) {
       errors.push(`${p}: skipped (timeout budget)`);
       break;
     }
@@ -775,9 +807,14 @@ async function runTextWaterfallCore(
 
     try {
       if (p === 'gemini') {
+        const geminiCap = hasFallbackProviders
+          ? opts.tools?.length
+            ? 14500
+            : 12000
+          : Math.max(8000, remainingGlobalMs - 1000);
         const res = await callGeminiModels(keys, geminiModels, opts.userPrompt, opts.systemPrompt, maxTokens, {
-          perCallTimeoutMs: opts.tools?.length ? 11500 : 8500,
-          overallBudgetMs: Math.min(15500, Math.max(5000, deadline - Date.now() - 4000)),
+          perCallTimeoutMs: opts.tools?.length ? 8500 : 6500,
+          overallBudgetMs: Math.min(geminiCap, Math.max(5000, remainingGlobalMs - (hasFallbackProviders ? 12000 : 1000))),
           history: opts.history,
           tools: opts.tools,
           thinkingLevel: opts.thinkingLevel,

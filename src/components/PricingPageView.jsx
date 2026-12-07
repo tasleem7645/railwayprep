@@ -81,6 +81,43 @@ export default function PricingPageView({
         </p>
       </header>
 
+      {/* Visual All-Access Showcase Card */}
+      <div className="rounded-3xl bg-slate-900/80 border border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-xl">
+        <div className="rp-keep-dark md:col-span-5 relative aspect-[16/9] md:aspect-auto bg-[#090E1A] overflow-hidden">
+          <img
+            src="/images/promo-pass-pro.webp"
+            alt="RailwayPrep Pass Pro All-Access Benefits"
+            width="960"
+            height="540"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-[#0F172A]/70 pointer-events-none" />
+        </div>
+        <div className="md:col-span-7 p-5 sm:p-6 flex flex-col justify-center gap-3">
+          <div className="text-[11px] font-extrabold uppercase tracking-wider text-teal-400">
+            All-in-One CBT + NCERT Labs + AI Vault
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
+            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+              <div className="text-base font-black text-white">1,075+</div>
+              <div className="text-[10px] text-slate-400 font-semibold">Official Shifts</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+              <div className="text-base font-black text-teal-300">26 + 13</div>
+              <div className="text-[10px] text-slate-400 font-semibold">NCERT &amp; Maths</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+              <div className="text-base font-black text-amber-300">21,483+</div>
+              <div className="text-[10px] text-slate-400 font-semibold">Solved PYQs</div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+              <div className="text-base font-black text-emerald-300">₹0 Auto</div>
+              <div className="text-[10px] text-slate-400 font-semibold">No Renewal Trap</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* 3 Plan Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {/* Plan 1: Free Forever */}

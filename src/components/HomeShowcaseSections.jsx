@@ -23,6 +23,8 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 const SUPER_NOTES_PREVIEW = [
   {
     id: 'science',
+    image: '/images/notes-science.webp',
+    hubRoute: 'ncert',
     subject: 'General Science (NCERT)',
     badge: '26 Visual Chapters',
     desc: "Ohm's Law, Optics, Periodic Table, Vitamins & Human Systems with interactive SVG diagrams.",
@@ -30,23 +32,29 @@ const SUPER_NOTES_PREVIEW = [
   },
   {
     id: 'maths',
+    image: '/images/notes-maths.webp',
+    hubRoute: 'maths',
     subject: 'Maths Mastery Pro',
-    badge: '4 Masterclasses',
+    badge: 'Smart Board + Labs',
     desc: 'Number System, Percentage, Profit/Loss & SI/CI interactive masterclasses + 2-sec ratio tricks.',
     accentIcon: 'text-emerald-400 bg-emerald-500/12 border-emerald-500/25',
   },
   {
     id: 'reasoning',
+    image: '/images/notes-reasoning.webp',
+    hubRoute: 'shortcuts:reasoning',
     subject: 'Reasoning Mind Maps',
     badge: 'CBT Pattern',
-    desc: 'Syllogism Venn rules, Coding-Decoding, Mirror & Clock shortcuts built for rapid solving.',
+    desc: 'Syllogism 100-50 rules, Coding-Decoding, Mirror & Clock shortcuts with visual infographics.',
     accentIcon: 'text-sky-400 bg-sky-500/12 border-sky-500/25',
   },
   {
     id: 'gk',
+    image: '/images/notes-gk.webp',
+    hubRoute: 'shortcuts:gk',
     subject: 'Railway Static GK & CA',
     badge: 'High Yield',
-    desc: '21 RRB Zones, Constitutional Articles, Railway Budget, Kavach & Vande Bharat updates.',
+    desc: '21 RRB Zones Hub Wheel, Railway History 1853→Kavach timeline, Articles & Vande Bharat updates.',
     accentIcon: 'text-amber-400 bg-amber-500/12 border-amber-500/25',
   },
 ];
@@ -74,7 +82,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
   },
   {
     id: 'ai-saarthi',
-    image: '/images/track-pyq.webp',
+    image: '/images/tool-pyq-radar.webp',
     badge: 'AI DOUBT + PHOTO SOLVER',
     title: 'AI Saarthi & 3-Gear Unseen Predictor',
     desc: 'Photo snap karke step-by-step bilingual explanation aur 5-second shortcut paayein, plus unseen 2026 pattern drills.',
@@ -477,35 +485,43 @@ export default function HomeShowcaseSections({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {SUPER_NOTES_PREVIEW.map((n) => (
             <button
               key={n.id}
               type="button"
-              onClick={() =>
-                onOpenTab(
-                  'super-coaching',
-                  n.id === 'science' ? 'ncert' : n.id === 'maths' ? 'maths' : 'shortcuts'
-                )
-              }
-              className="p-4 rounded-2xl bg-slate-900/75 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/45 text-left hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group"
+              onClick={() => onOpenTab('super-coaching', n.hubRoute)}
+              className="rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/50 text-left hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group overflow-hidden shadow-lg"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className={`w-9 h-9 rounded-xl border flex items-center justify-center ${n.accentIcon}`}>
-                    <BookOpen className="w-4 h-4" />
-                  </span>
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-slate-950/80 text-slate-300 border border-slate-800">
-                    {n.badge}
-                  </span>
+                <div className="rp-keep-dark relative aspect-[16/9] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+                  <img
+                    src={n.image}
+                    alt={n.subject}
+                    width="768"
+                    height="432"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/25 to-transparent pointer-events-none" />
+                  <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                    <span className={`w-7 h-7 rounded-lg border flex items-center justify-center backdrop-blur-md bg-slate-950/80 ${n.accentIcon}`}>
+                      <BookOpen className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-md text-teal-300 border border-white/15">
+                      {n.badge}
+                    </span>
+                  </div>
                 </div>
-                <div className="font-display text-sm font-bold text-white group-hover:text-teal-300 transition-colors mb-1">
-                  {n.subject}
+                <div className="p-4">
+                  <div className="font-display text-sm sm:text-base font-bold text-white group-hover:text-teal-300 transition-colors mb-1">
+                    {n.subject}
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">{n.desc}</p>
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">{n.desc}</p>
               </div>
-              <div className="mt-3.5 text-[11px] font-bold text-teal-400 flex items-center gap-1">
-                <span>Read Chapter Notes</span>
+              <div className="px-4 pb-4 text-[11px] font-bold text-teal-400 flex items-center gap-1">
+                <span>Read Visual Notes</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </button>
@@ -560,7 +576,6 @@ export default function HomeShowcaseSections({
                     alt={feat.title}
                     width="640"
                     height="358"
-                    loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -596,6 +611,66 @@ export default function HomeShowcaseSections({
             );
           }}
         />
+      </section>
+
+      {/* 6. Pass Pro VIP EdTech Promo Banner */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
+        <div className="rounded-3xl bg-slate-900/85 border border-amber-500/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+          <div className="rp-keep-dark lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#090E1A] overflow-hidden">
+            <img
+              src="/images/promo-pass-pro.webp"
+              alt="RailwayPrep Pass Pro All-Access Membership"
+              width="960"
+              height="540"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-[#0F172A]/80 pointer-events-none" />
+            <div className="absolute top-3 left-3 flex items-center gap-1.5">
+              <span className="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+                PASS PRO • ₹{MONETIZATION_CONFIG.payments.passProPrice}/YR
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
+                One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
+              </div>
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight">
+                Unlock 1,075+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">RAIL10</code> or invite 4 friends for a free 90-day unlock.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-200">
+              <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800">✓ 15 ITI Trade Tests</span>
+              <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800">✓ 21,483+ PYQ Drills</span>
+              <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800">✓ 100% Ad-Free Mode</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={onOpenPassPro}
+                className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md cursor-pointer transition-colors"
+              >
+                <span>Unlock Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenTab('pricing')}
+                className="px-4 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer transition-colors"
+              >
+                Compare All 3 Plans
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );

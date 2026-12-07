@@ -11,6 +11,8 @@ import PercentageLabSVG from './PercentageLabSVG';
 import ProfitLossLabSVG from './ProfitLossLabSVG';
 import SiCiLabSVG from './SiCiLabSVG';
 import ProFeatureGate from '../ncert/ProFeatureGate';
+import InfographicTemplateSVG from '../infographics/InfographicTemplateSVG';
+import { buildChapterVisualInfographic } from '../../data/infographics/chapterInfographicBuilder';
 import { renderMathsDiagramSvg } from '../../data/maths/diagrams/mathsDiagramRegistry';
 import { buildCustomTopicQuiz } from '../../utils/pyqHelper';
 import {
@@ -151,6 +153,10 @@ export default function MathsProReader({
         ? renderMathsDiagramSvg(chapterData.blueprintSvgKey, { lang, theme: 'dark' })
         : '',
     [chapterData.blueprintSvgKey, lang]
+  );
+  const mathsInfographic = useMemo(
+    () => buildChapterVisualInfographic(chapterData, 'maths'),
+    [chapterData]
   );
 
   return (
@@ -368,6 +374,14 @@ export default function MathsProReader({
             </button>
           ))}
         </div>
+
+        {mathsInfographic && (
+          <InfographicTemplateSVG
+            spec={mathsInfographic}
+            lang={lang}
+            badgeLabel={isHi ? 'स्मार्ट बोर्ड विज़ुअल इन्फोग्राफिक' : 'Smart Board Visual Infographic'}
+          />
+        )}
 
         {blueprintSvgHtml && (
           <div
