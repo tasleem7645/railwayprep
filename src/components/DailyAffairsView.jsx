@@ -48,15 +48,13 @@ export default function DailyAffairsView({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Hero Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-extrabold text-xs mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/12 border border-amber-500/30 text-amber-300 font-bold text-xs mb-3">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           <span>Synced with @RailwayPrep_Official Daily GK Capsules</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Railway Current Affairs &amp;{' '}
-          <span className="bg-gradient-to-r from-amber-300 to-teal-400 bg-clip-text text-transparent">
-            High-Yield GK Digest
-          </span>
+          <span className="text-teal-400">High-Yield GK Digest</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 mt-2">
           RRB NTPC, ALP, Group D व Technician के लिए रेल, विज्ञान, ISRO और संविधान के सबसे ज़रूरी रिवीज़न बुलेट्स + तुरंत 5 MCQ अभ्यास।

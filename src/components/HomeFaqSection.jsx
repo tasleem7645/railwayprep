@@ -36,7 +36,7 @@ export default function HomeFaqSection({ onOpenRoute }) {
           <HelpCircle className="w-3.5 h-3.5" />
           <span>Aspirant Guide &amp; Platform FAQs</span>
         </div>
-        <h2 id="home-faq-heading" className="text-xl sm:text-2xl font-black text-white tracking-tight">
+        <h2 id="home-faq-heading" className="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">
           Frequently Asked Questions (रेलवे परीक्षा तैयारी गाइड)
         </h2>
         <p className="text-xs text-slate-400 mt-1.5">

@@ -43,7 +43,7 @@ export default function Footer({
                 loading="lazy"
                 className="w-9 h-9 rounded-lg object-cover border border-teal-500/40 shadow-md group-hover:scale-105 transition-transform"
               />
-              <span className="text-base font-black text-white group-hover:text-teal-400 transition-colors">
+              <span className="font-display text-base font-extrabold text-white group-hover:text-teal-400 transition-colors">
                 RailwayPrep PRO
               </span>
             </a>

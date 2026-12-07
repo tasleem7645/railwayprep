@@ -95,11 +95,11 @@ export default function LiveNoticeTicker() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="min-h-[54px] rounded-2xl bg-slate-900/90 border border-rose-500/35 px-3 sm:px-4 py-2.5 shadow-lg shadow-rose-950/20 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+      <div className="min-h-[52px] rounded-2xl bg-slate-900/80 border border-slate-800/90 px-3 sm:px-4 py-2.5 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
         {/* Left Live Status + Active Rotating Notice */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-black uppercase tracking-wider shrink-0">
-            <Radio className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/12 border border-rose-500/30 text-rose-300 text-[10px] font-bold uppercase tracking-wider shrink-0">
+            <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
             <span>RRB Live</span>
           </span>
 
@@ -166,7 +166,7 @@ export default function LiveNoticeTicker() {
             href={alertsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:brightness-110 text-slate-950 font-black text-[11px] flex items-center gap-1.5 shadow-md shadow-rose-950/30 transition-all"
+            className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow-sm transition-colors"
           >
             <Send className="w-3.5 h-3.5" />
             <span>@RRB_Alerts_Official</span>
@@ -188,13 +188,13 @@ export default function LiveNoticeTicker() {
           }
           pressedOutsideRef.current = false;
         }}
-        className="m-auto w-[min(94vw,46rem)] max-h-[85vh] rounded-3xl bg-[#0B1120] text-slate-100 border border-slate-700/80 shadow-2xl p-0 backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(94vw,46rem)] max-h-[85vh] rounded-2xl bg-[#0B1120] text-slate-100 border border-slate-700/80 shadow-2xl p-0 backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm"
       >
         <div className="flex flex-col max-h-[85vh]">
           <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between gap-3">
             <div>
-              <h1 id="live-notices-dialog-title" className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                <Radio className="w-4 h-4 text-rose-400 animate-pulse" />
+              <h1 id="live-notices-dialog-title" className="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <Radio className="w-4 h-4 text-rose-400" />
                 <span>Real-Time 21-RRB Official Notice Board</span>
               </h1>
               <p className="text-[11px] text-slate-400 mt-0.5">

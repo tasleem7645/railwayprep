@@ -269,11 +269,11 @@ export default function StudyGuidesView({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-7">
       <header className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 text-xs font-black uppercase">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 text-xs font-bold uppercase">
           <FileText className="w-3.5 h-3.5" />
           <span>Verified Railway Study Guides &amp; Formula Compendium</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
           Railway Exam Syllabi, Formula Handbooks &amp; Strategy Guides
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">

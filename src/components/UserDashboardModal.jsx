@@ -570,16 +570,16 @@ export default function UserDashboardModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-3xl w-full max-h-[90vh] bg-[#090D1A] border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-2xl relative flex flex-col overflow-hidden">
+      <div className="max-w-3xl w-full max-h-[90vh] bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl relative flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-teal-500 to-emerald-400 text-slate-950 font-black flex items-center justify-center text-base uppercase">
+            <div className="w-10 h-10 rounded-xl bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-base uppercase">
               {displayName.charAt(0)}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-black text-white">{displayName}</h2>
+                <h2 className="font-display text-base sm:text-lg font-bold text-white">{displayName}</h2>
                 {hasPassPro && (
                   <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center gap-1">
                     <Crown className="w-3 h-3 fill-amber-300" /> PASS PRO
@@ -618,7 +618,7 @@ export default function UserDashboardModal({
             onClick={() => setActiveTab('analytics')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'analytics'
-                ? 'bg-gradient-to-r from-indigo-500 to-teal-400 text-slate-950 shadow-sm'
+                ? 'bg-teal-500 text-slate-950 shadow-sm'
                 : 'bg-slate-900 text-slate-300 border border-slate-800 hover:text-white'
             }`}
           >

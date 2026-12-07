@@ -92,6 +92,7 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
+const QuickSearchModal = lazyWithRetry(() => import('./components/QuickSearchModal'), lazy);
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -332,6 +333,49 @@ export default function App() {
       localStorage.setItem('railwayprep_lang_pref_v1', cleanLang);
     } catch {}
   };
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('railwayprep_theme_v1') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+  const toggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      try {
+        localStorage.setItem('railwayprep_theme_v1', next);
+        document.documentElement.dataset.theme = next;
+        const m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = next;
+        const tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.content = next === 'light' ? '#F8FAFC' : '#090E1A';
+      } catch {}
+      return next;
+    });
+  };
+  const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onGlobalSearchKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsQuickSearchOpen((prev) => !prev);
+      } else if (
+        e.key === '/' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !/^(INPUT|TEXTAREA|SELECT)$/i.test(document.activeElement?.tagName || '') &&
+        !document.activeElement?.isContentEditable
+      ) {
+        e.preventDefault();
+        setIsQuickSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onGlobalSearchKey);
+    return () => window.removeEventListener('keydown', onGlobalSearchKey);
+  }, []);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
@@ -1116,7 +1160,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[#070B18] text-slate-100 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] overflow-x-clip">
+      <div className="min-h-screen flex flex-col overflow-x-clip">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -1138,6 +1182,9 @@ export default function App() {
         canInstallApp={Boolean(deferredInstallPrompt)}
         onInstallApp={handleInstallPwa}
         onToggleFocusTimer={() => setFocusTimerOpen((prev) => !prev)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenSearch={() => setIsQuickSearchOpen(true)}
       />
 
       {/* Main Content Areas */}
@@ -1170,6 +1217,9 @@ export default function App() {
               }}
               onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
               onOpenAnswerKey={() => setActiveTab('tools/rrb-answer-key-calculator')}
+              onOpenTab={(tab) => setActiveTab(tab)}
+              onOpenSearch={() => setIsQuickSearchOpen(true)}
+              selectedLang={selectedLang}
               publicStats={publicStats}
             />
 
@@ -1179,6 +1229,7 @@ export default function App() {
             {/* Daily Study Habit, Mistakes Due & Last Score Retention Bar */}
             <StudentRetentionHub
               selectedGoal={selectedGoal}
+              onSelectGoal={setSelectedGoal}
               studyStreak={studyStreak}
               attemptSummaries={attemptSummaries}
               railwayTests={RAILWAY_TESTS}
@@ -1249,9 +1300,10 @@ export default function App() {
               />
             </div>
 
-            {/* Compact Testbook-style Home Sections (Series Carousel, Quick Dock, 3 Free Demos, Notes Strip) */}
+            {/* Compact Home Sections (Illustrated Carousel, Quick Dock, Free Shift-1 Demos, Visual Walkthrough) */}
             <HomeShowcaseSections
               railwayTests={RAILWAY_TESTS}
+              selectedGoal={selectedGoal}
               onSelectExamTrack={(yearKey) => {
                 const nextSel = mapTrackKeyToNestedState(yearKey);
                 setNestedTestSelection(nextSel);
@@ -1302,8 +1354,13 @@ export default function App() {
 
         <Suspense
           fallback={
-            <div className="max-w-7xl mx-auto px-4 py-16 text-center text-xs text-slate-400">
-              Loading module...
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5" aria-busy="true" aria-label="Loading module">
+              <div className="h-8 w-64 rounded-xl rp-shimmer" />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="h-44 rounded-2xl rp-shimmer" />
+                <div className="h-44 rounded-2xl rp-shimmer" />
+                <div className="h-44 rounded-2xl rp-shimmer" />
+              </div>
             </div>
           }
         >
@@ -1540,7 +1597,7 @@ export default function App() {
         onNavigateTab={handleNavigateFromFooter}
       />
 
-      {/* Testbook-style Mobile Sticky Bottom Navigation */}
+      {/* Mobile Sticky Bottom Navigation */}
       <MobileBottomNav
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -1729,6 +1786,20 @@ export default function App() {
 
         {focusTimerOpen && (
           <FocusPomodoroWidget onClose={() => setFocusTimerOpen(false)} />
+        )}
+
+        {isQuickSearchOpen && (
+          <QuickSearchModal
+            isOpen={isQuickSearchOpen}
+            onClose={() => setIsQuickSearchOpen(false)}
+            railwayTests={RAILWAY_TESTS}
+            onSelectTab={(tab) => {
+              setActiveTab(tab, '');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onStartMock={(test) => handleStartMock(test)}
+            onOpenMistakes={() => setIsMistakeModalOpen(true)}
+          />
         )}
 
         <AiSaarthiWidget

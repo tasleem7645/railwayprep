@@ -1,11 +1,60 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --rp-canvas: #090e1a;
+  --rp-surface: #0f172a;
+  --rp-surface-elevated: #162033;
+  --rp-border: rgba(148, 163, 184, 0.14);
+  --rp-text: #f1f5f9;
+  --rp-text-muted: #94a3b8;
+  --rp-accent: #14b8a6;
+  --rp-accent-strong: #0d9488;
+  --rp-amber: #f59e0b;
+  --rp-scrollbar-track: #090e1a;
+  --rp-scrollbar-thumb: #1e293b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --rp-canvas: #f8fafc;
+  --rp-surface: #ffffff;
+  --rp-surface-elevated: #f1f5f9;
+  --rp-border: rgba(15, 23, 42, 0.1);
+  --rp-text: #0f172a;
+  --rp-text-muted: #475569;
+  --rp-accent: #0d9488;
+  --rp-accent-strong: #0f766e;
+  --rp-amber: #d97706;
+  --rp-scrollbar-track: #f1f5f9;
+  --rp-scrollbar-thumb: #cbd5e1;
+}
+
 @layer base {
-  body {
-    background-color: #070B18;
-    color: #F1F5F9;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  html {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    accent-color: var(--rp-accent);
   }
+
+  body {
+    background-color: var(--rp-canvas);
+    color: var(--rp-text);
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom scrollbars */
@@ -14,22 +63,27 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090D1A;
+  background: var(--rp-scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: var(--rp-scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0D9488;
+  background: var(--rp-accent-strong);
 }
 
-/* Glow effects */
+/* Refined Editorial Surfaces & Glows */
+.rp-surface-card {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-border);
+}
+
 .glow-teal {
-  box-shadow: 0 0 25px -5px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 12px 32px -10px rgba(20, 184, 166, 0.36);
 }
 .glow-gold {
-  box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 12px 32px -10px rgba(245, 158, 11, 0.34);
 }
 
 /* Hide scrollbars cleanly inside horizontal carousels & filter strips */
@@ -41,8 +95,49 @@
   display: none;
 }
 
+/* Accessible Scroll-Snap Carousel Track */
+.rp-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.rp-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
 .touch-manipulation {
   touch-action: manipulation;
+}
+
+/* Subtle shimmer skeleton loader */
+.rp-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(148, 163, 184, 0.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    animation: rp-shimmer-sweep 1.5s infinite;
+  }
+}
+@keyframes rp-shimmer-sweep {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 /* Defer layout/paint workload cleanly for strictly below-the-fold sections */
@@ -70,6 +165,143 @@ dialog::backdrop {
 }
 .katex {
   font-size: 1.04em;
+}
+
+/* ============================================================================
+   Paper Light Mode (High-Contrast Exam & Revision Surface Adaptation)
+   Keeps .rp-keep-dark cards & bright solid CTAs intact across all views.
+   ============================================================================ */
+:root[data-theme="light"] .bg-\[\#070B18\],
+:root[data-theme="light"] .bg-\[\#070B18\]\/95,
+:root[data-theme="light"] .bg-\[\#090D1A\],
+:root[data-theme="light"] .bg-\[\#090E1A\],
+:root[data-theme="light"] .bg-\[\#090E1A\]\/90,
+:root[data-theme="light"] .bg-\[\#050811\] {
+  background-color: #f8fafc;
+}
+
+:root[data-theme="light"] header.bg-\[\#090E1A\]\/90 {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+:root[data-theme="light"] .bg-\[\#0B1120\],
+:root[data-theme="light"] .bg-\[\#0B1020\],
+:root[data-theme="light"] .bg-\[\#0B1020\]\/95,
+:root[data-theme="light"] .bg-slate-950,
+:root[data-theme="light"] .bg-slate-950\/95,
+:root[data-theme="light"] .bg-slate-950\/90,
+:root[data-theme="light"] .bg-slate-950\/85,
+:root[data-theme="light"] .bg-slate-950\/80,
+:root[data-theme="light"] .bg-slate-950\/75,
+:root[data-theme="light"] .bg-slate-950\/70,
+:root[data-theme="light"] .bg-slate-950\/60,
+:root[data-theme="light"] .bg-slate-950\/40,
+:root[data-theme="light"] .bg-slate-900,
+:root[data-theme="light"] .bg-slate-900\/95,
+:root[data-theme="light"] .bg-slate-900\/90,
+:root[data-theme="light"] .bg-slate-900\/85,
+:root[data-theme="light"] .bg-slate-900\/80,
+:root[data-theme="light"] .bg-slate-900\/75,
+:root[data-theme="light"] .bg-slate-900\/70,
+:root[data-theme="light"] .bg-slate-900\/65,
+:root[data-theme="light"] .bg-slate-900\/60 {
+  background-color: #ffffff;
+}
+
+:root[data-theme="light"] .bg-gradient-to-r[class*="950"],
+:root[data-theme="light"] .bg-gradient-to-br[class*="950"],
+:root[data-theme="light"] .bg-gradient-to-r[class*="slate-900"] {
+  background-image: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+}
+
+:root[data-theme="light"] .bg-slate-900\/50,
+:root[data-theme="light"] .bg-slate-800,
+:root[data-theme="light"] .bg-slate-800\/80,
+:root[data-theme="light"] .bg-slate-800\/60 {
+  background-color: #f1f5f9;
+}
+
+:root[data-theme="light"] .border-slate-800,
+:root[data-theme="light"] .border-slate-800\/90,
+:root[data-theme="light"] .border-slate-800\/80,
+:root[data-theme="light"] .border-slate-800\/70,
+:root[data-theme="light"] .border-slate-800\/60,
+:root[data-theme="light"] .border-slate-700,
+:root[data-theme="light"] .border-slate-700\/80 {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root[data-theme="light"] .text-white:not(.rp-keep-white),
+:root[data-theme="light"] .text-slate-100:not(.rp-keep-white) {
+  color: #0f172a;
+}
+
+:root[data-theme="light"] .text-slate-200:not(.rp-keep-white) {
+  color: #1e293b;
+}
+
+:root[data-theme="light"] .text-slate-300:not(.rp-keep-white),
+:root[data-theme="light"] .text-slate-300\/90:not(.rp-keep-white) {
+  color: #334155;
+}
+
+:root[data-theme="light"] .text-slate-400:not(.rp-keep-white) {
+  color: #475569;
+}
+
+:root[data-theme="light"] .text-teal-300:not(.rp-keep-white),
+:root[data-theme="light"] .text-teal-400:not(.rp-keep-white) {
+  color: #0f766e;
+}
+
+:root[data-theme="light"] .text-emerald-300:not(.rp-keep-white),
+:root[data-theme="light"] .text-emerald-400:not(.rp-keep-white),
+:root[data-theme="light"] .text-emerald-200:not(.rp-keep-white) {
+  color: #047857;
+}
+
+:root[data-theme="light"] .text-amber-300:not(.rp-keep-white),
+:root[data-theme="light"] .text-amber-400:not(.rp-keep-white) {
+  color: #b45309;
+}
+
+:root[data-theme="light"] .text-cyan-200:not(.rp-keep-white),
+:root[data-theme="light"] .text-cyan-300:not(.rp-keep-white),
+:root[data-theme="light"] .text-sky-300:not(.rp-keep-white) {
+  color: #0369a1;
+}
+
+:root[data-theme="light"] .text-rose-300:not(.rp-keep-white) {
+  color: #be123c;
+}
+
+:root[data-theme="light"] .text-indigo-300:not(.rp-keep-white),
+:root[data-theme="light"] .text-violet-300:not(.rp-keep-white) {
+  color: #4338ca;
+}
+
+:root[data-theme="light"] .rp-keep-dark {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+  border-color: rgba(20, 184, 166, 0.28) !important;
+}
+:root[data-theme="light"] .rp-keep-dark .text-white,
+:root[data-theme="light"] .rp-keep-dark .text-slate-100,
+:root[data-theme="light"] .rp-keep-dark .text-slate-200 {
+  color: #f8fafc !important;
+}
+:root[data-theme="light"] .rp-keep-dark .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+:root[data-theme="light"] .rp-keep-dark .text-teal-300 {
+  color: #5eead4 !important;
+}
+:root[data-theme="light"] .rp-keep-dark .text-amber-300 {
+  color: #fcd34d !important;
+}
+
+:root[data-theme="light"] .rp-shimmer {
+  background-color: rgba(15, 23, 42, 0.08);
 }
 
 @media print {

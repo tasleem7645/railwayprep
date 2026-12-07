@@ -24,6 +24,36 @@ const PhotoDoubtSolverPanel = lazy(() => import('./PhotoDoubtSolverPanel'));
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
+const TOOL_CATEGORIES = [
+  { id: 'all', label: 'All Tools (19)' },
+  { id: 'rank', label: 'Score & Rank' },
+  { id: 'study', label: 'AI & Study' },
+  { id: 'medical', label: 'Medical & DV' },
+  { id: 'forms', label: 'Form Utilities' },
+];
+
+const TOOL_TABS = [
+  { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', badge: 'HOT' },
+  { key: 'photo-doubt', cat: 'study', label: 'AI Photo Doubt Solver', badge: 'AI' },
+  { key: 'pyq-weightage', cat: 'study', label: 'PYQ Weightage & Repeats', badge: '21K+' },
+  { key: 'admit-links', cat: 'forms', label: 'Admit Card & 21 RRBs', badge: 'LIVE' },
+  { key: 'medical-eye', cat: 'medical', label: 'A-1 / A-2 Medical Eye Test', badge: 'EYE' },
+  { key: 'dv-checker', cat: 'medical', label: 'DV & Caste Date Checker', badge: 'DV' },
+  { key: 'psycho', cat: 'medical', label: 'ALP CBAT Psycho Simulator', badge: 'T-42' },
+  { key: 'cutoff-explorer', cat: 'rank', label: 'Zone Cutoff Explorer' },
+  { key: 'calculator', cat: 'rank', label: 'स्कोर व निगेटिव मार्किंग' },
+  { key: 'normalization', cat: 'rank', label: 'नॉर्मलाइजेशन प्रिडिक्टर' },
+  { key: 'ncert-quiz', cat: 'study', label: '26 NCERT PYQ Quiz' },
+  { key: 'flashcards', cat: 'study', label: 'Rapid Flashcards' },
+  { key: 'cheatsheets', cat: 'study', label: 'फॉर्मूला व शॉर्टकट्स' },
+  { key: 'syllabus-tracker', cat: 'study', label: 'Syllabus Tracker' },
+  { key: 'photo-resizer', cat: 'forms', label: 'Photo & Sign Resizer' },
+  { key: 'rejection-checker', cat: 'forms', label: 'Form Rejection Check' },
+  { key: 'age-salary', cat: 'forms', label: 'Age & 7th CPC Salary' },
+  { key: 'eligibility', cat: 'forms', label: 'ALP / टेक एलिजिबिलिटी' },
+  { key: 'calendar', cat: 'forms', label: 'रेलवे परीक्षा कैलेंडर' },
+];
+
 export default function AspirantToolsHub({
   onStartMock,
   onStartCustomQuiz = null,
@@ -37,6 +67,7 @@ export default function AspirantToolsHub({
   onNavigateRoute = null,
 }) {
   const [activeTool, setActiveTool] = useState(initialTool || 'calculator');
+  const [toolCat, setToolCat] = useState('all');
 
   useEffect(() => {
     if (initialTool) setActiveTool(initialTool);
@@ -119,65 +150,83 @@ export default function AspirantToolsHub({
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
+  const visibleToolTabs =
+    toolCat === 'all'
+      ? TOOL_TABS
+      : TOOL_TABS.filter((t) => t.cat === toolCat || t.key === activeTool);
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {/* Header Banner */}
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 font-extrabold text-xs mb-3">
+      <div className="text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs mb-3">
           <Sparkles className="w-3.5 h-3.5 text-teal-400" />
           <span>RRB Aspirant Smart Utilities Hub • 100% Free Tools</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          रेलवे अभ्यर्थी <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">स्मार्ट टूल्स एवं सुविधाएं</span>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          रेलवे अभ्यर्थी <span className="text-teal-400">स्मार्ट टूल्स एवं सुविधाएं</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 mt-2">
           Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
         </p>
       </div>
 
-      {/* Nav Tabs for Tools */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
-        {[
-          { key: 'answer-key', label: '📄 Answer Key Checker' },
-          { key: 'photo-doubt', label: '📸 AI Photo Doubt Solver' },
-          { key: 'pyq-weightage', label: '📊 PYQ Weightage & Repeats' },
-          { key: 'admit-links', label: '🎯 Admit Card & 21 RRBs' },
-          { key: 'medical-eye', label: '👁️ A-1/A-2 Medical Eye Test' },
-          { key: 'dv-checker', label: '📋 DV & Caste Checker' },
-          { key: 'photo-resizer', label: '📸 Photo & Sign Resizer' },
-          { key: 'rejection-checker', label: '⚠️ Form Rejection Check' },
-          { key: 'ncert-quiz', label: '📖 26 NCERT PYQ Quiz' },
-          { key: 'syllabus-tracker', label: '📋 Syllabus Tracker' },
-          { key: 'cutoff-explorer', label: '📊 Zone Cutoff Explorer' },
-          { key: 'age-salary', label: '🎂 Age & 7th CPC Salary' },
-          { key: 'flashcards', label: '⚡ Rapid Flashcards' },
-          { key: 'calculator', label: '🧮 स्कोर व निगेटिव मार्किंग' },
-          { key: 'normalization', label: '⚖️ नॉर्मलाइजेशन प्रिडिक्टर' },
-          { key: 'eligibility', label: '🎓 ALP / टेक पोस्ट एलिजिबिलिटी' },
-          { key: 'cheatsheets', label: '📘 फॉर्मूला व शॉर्टकट्स' },
-          { key: 'psycho', label: '🧠 ALP साइको टेस्ट सिम्युलेटर' },
-          { key: 'calendar', label: '📅 रेलवे परीक्षा कैलेंडर' }
-        ].map((t) => {
-          const isActive = activeTool === t.key;
-          return (
-            <button
-              key={t.key}
-              onClick={() => {
-                setActiveTool(t.key);
-                onSelectTool?.(t.key);
-                trackEvent('tool_use', { tool_name: t.key });
-              }}
-              className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer ${
-                isActive
-                  ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black shadow-lg shadow-teal-500/25 scale-102'
-                  : 'bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <span>{t.label}</span>
-            </button>
-          );
-        })}
+      {/* Categorized Tool Directory Picker */}
+      <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-3.5 sm:p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {TOOL_CATEGORIES.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => setToolCat(c.id)}
+                className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                  toolCat === c.id
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-slate-950/70 text-slate-400 hover:text-white border border-slate-800'
+                }`}
+              >
+                {c.label}
+              </button>
+            ))}
+          </div>
+          <span className="text-[11px] text-slate-400 hidden sm:inline">
+            Active: <b className="text-teal-300">{TOOL_TABS.find((t) => t.key === activeTool)?.label}</b>
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {visibleToolTabs.map((t) => {
+            const isActive = activeTool === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => {
+                  setActiveTool(t.key);
+                  onSelectTool?.(t.key);
+                  trackEvent('tool_use', { tool_name: t.key });
+                }}
+                className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer border ${
+                  isActive
+                    ? 'bg-teal-500 text-slate-950 border-teal-400 font-bold shadow-sm'
+                    : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+                }`}
+              >
+                <span>{t.label}</span>
+                {t.badge && (
+                  <span
+                    className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                      isActive ? 'bg-slate-950/15 text-slate-950' : 'bg-teal-500/15 text-teal-300'
+                    }`}
+                  >
+                    {t.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
@@ -253,8 +302,9 @@ export default function AspirantToolsHub({
       {activeTool === 'pyq-weightage' && (
         <Suspense
           fallback={
-            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-16 text-center text-sm text-slate-300 font-bold">
-              Loading PYQ Weightage &amp; Repeated Questions Analyzer...
+            <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 space-y-4">
+              <div className="h-6 w-56 rounded-lg rp-shimmer" />
+              <div className="h-36 rounded-xl rp-shimmer" />
             </div>
           }
         >
@@ -270,8 +320,9 @@ export default function AspirantToolsHub({
       {(activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
         <Suspense
           fallback={
-            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-16 text-center text-sm text-slate-300 font-bold">
-              Loading RRB Medical &amp; DV Simulator...
+            <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 space-y-4">
+              <div className="h-6 w-48 rounded-lg rp-shimmer" />
+              <div className="h-36 rounded-xl rp-shimmer" />
             </div>
           }
         >
@@ -286,8 +337,9 @@ export default function AspirantToolsHub({
       {activeTool === 'photo-doubt' && (
         <Suspense
           fallback={
-            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-16 text-center text-sm text-slate-300 font-bold">
-              Loading AI Photo Doubt Solver...
+            <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 space-y-4">
+              <div className="h-6 w-48 rounded-lg rp-shimmer" />
+              <div className="h-36 rounded-xl rp-shimmer" />
             </div>
           }
         >

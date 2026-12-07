@@ -27,6 +27,14 @@ import {
   getInitialSelectionForExam,
 } from '../utils/testSeriesHierarchy';
 
+function getExamVisualImage(examKey = '') {
+  const k = String(examKey || '').toLowerCase();
+  if (k.includes('ntpc')) return '/images/track-ntpc.webp';
+  if (k.includes('group')) return '/images/track-groupd.webp';
+  if (k.includes('tech')) return '/images/track-tech.webp';
+  return '/images/track-alp.webp';
+}
+
 export default function TestSeriesExplorer({
   railwayTests = [],
   selection,
@@ -311,16 +319,19 @@ export default function TestSeriesExplorer({
   );
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-5">
-      {/* Compact Header + Global Search */}
-      <div className="text-center space-y-2.5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 font-extrabold text-xs">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6">
+      {/* Catalog Hero Header + Search */}
+      <div className="text-center max-w-2xl mx-auto space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
           <Sparkles className="w-3.5 h-3.5 text-teal-400" />
           <span>{railwayTests.length} Bilingual Railway CBT Tests</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
           Railway Online Test Series
         </h1>
+        <p className="text-xs sm:text-sm text-slate-400">
+          Pick your official CEN exam track, filter by CBT stage or ITI trade, or search any shift date instantly.
+        </p>
         <div className="relative max-w-xl mx-auto pt-1">
           <Search className="w-4 h-4 text-teal-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
@@ -328,7 +339,7 @@ export default function TestSeriesExplorer({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search exam, shift date, trade or subject (e.g. 03 Nov, NTPC, Electrician)..."
-            className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-teal-400 text-xs sm:text-sm text-white focus:outline-none"
+            className="w-full pl-10 pr-9 py-3 rounded-xl bg-slate-900 border border-slate-700/90 focus:border-teal-400 text-xs sm:text-sm text-white focus:outline-none shadow-sm"
           />
           {searchQuery && (
             <button
@@ -408,53 +419,78 @@ export default function TestSeriesExplorer({
             </div>
           )}
 
-          {/* Clean Clickable Exam List Rows (>) */}
-          <div className="rounded-3xl bg-[#0B1120] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-2xl">
-            <div className="px-5 py-3.5 bg-slate-900/75 text-[11px] font-black uppercase tracking-wider text-teal-400">
-              Select Exam Series ({examStats.length})
+          {/* Illustrated Exam Series Grid */}
+          <div>
+            <div className="flex items-center justify-between mb-3 px-1">
+              <h2 className="font-display text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <span className="w-1 h-4 rounded-full bg-teal-400" />
+                <span>Select Official Exam Track ({examStats.length})</span>
+              </h2>
+              <span className="text-[11px] text-slate-400">Shift-1 Free on Every Track</span>
             </div>
-            {examStats.map((exam) => {
-              const examItems = annotatedCatalog.filter((x) => x.meta?.examKey === exam.key);
-              const attemptedCount = examItems.filter((x) => Boolean(attemptSummaries[x.test.id])).length;
 
-              return (
-                <button
-                  key={exam.key}
-                  type="button"
-                  onClick={() => onChangeSelection(getInitialSelectionForExam(exam.key))}
-                  className="w-full p-4 sm:px-6 hover:bg-slate-900/80 transition-colors flex items-center justify-between gap-4 text-left cursor-pointer group"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <span className="w-11 h-11 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-2xl shrink-0">
-                      {exam.icon}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-sm sm:text-base font-black text-white group-hover:text-teal-300 transition-colors">
-                        {exam.title}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {examStats.map((exam) => {
+                const examItems = annotatedCatalog.filter((x) => x.meta?.examKey === exam.key);
+                const attemptedCount = examItems.filter((x) => Boolean(attemptSummaries[x.test.id])).length;
+
+                return (
+                  <button
+                    key={exam.key}
+                    type="button"
+                    onClick={() => onChangeSelection(getInitialSelectionForExam(exam.key))}
+                    className="rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/60 overflow-hidden text-left cursor-pointer group transition-all hover:-translate-y-0.5 shadow-lg flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="rp-keep-dark relative aspect-[16/7] bg-[#0B1120] overflow-hidden border-b border-slate-800">
+                        <img
+                          src={getExamVisualImage(exam.key)}
+                          alt={exam.title}
+                          width="640"
+                          height="358"
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/35 to-transparent" />
+                        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                          <span className="px-2 py-0.5 rounded-lg bg-slate-950/85 border border-white/15 text-[10px] font-bold text-emerald-300 tabular-nums">
+                            {exam.freeCount} Free Tests
+                          </span>
+                          <span className="px-2 py-0.5 rounded-lg bg-slate-950/85 border border-white/15 text-[10px] font-mono font-bold text-white tabular-nums">
+                            {exam.totalCount} Total
+                          </span>
+                        </div>
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400 mt-1">
-                        <span className="font-bold text-slate-200">{exam.totalCount} Tests</span>
-                        <span>•</span>
-                        <span className="font-bold text-emerald-400">{exam.freeCount} Free</span>
-                        <span>•</span>
-                        <span>{exam.years.length} Year Cycle{exam.years.length > 1 ? 's' : ''}</span>
-                        {attemptedCount > 0 && (
-                          <>
-                            <span>•</span>
-                            <span className="text-teal-300 font-semibold">{attemptedCount} Done</span>
-                          </>
-                        )}
+
+                      <div className="p-4">
+                        <h3 className="font-display text-base font-bold text-white group-hover:text-teal-300 transition-colors">
+                          {exam.title}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400 mt-1.5 tabular-nums">
+                          <span>{exam.years.length} Year Cycle{exam.years.length > 1 ? 's' : ''}</span>
+                          {attemptedCount > 0 && (
+                            <>
+                              <span>•</span>
+                              <span className="text-teal-300 font-semibold">{attemptedCount} Completed</span>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <ChevronRight className="w-5 h-5 text-slate-500 group-hover:text-teal-300 group-hover:translate-x-0.5 transition-all shrink-0" />
-                </button>
-              );
-            })}
+
+                    <div className="px-4 pb-4 flex items-center justify-between text-xs font-bold text-teal-400">
+                      <span>Explore Shifts &amp; Sectionals</span>
+                      <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Syllabus & Prep List Rows */}
-          <div className="rounded-3xl bg-[#0B1120] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden">
+          <div className="rounded-2xl bg-slate-900/75 border border-slate-800 divide-y divide-slate-800/80 overflow-hidden">
             <div className="px-5 py-3 bg-slate-900/60 text-[11px] font-black uppercase tracking-wider text-slate-400">
               Syllabus &amp; Other Railway Exams
             </div>

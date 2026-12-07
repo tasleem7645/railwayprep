@@ -75,45 +75,43 @@ export default function DailyQuizView({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       
       {/* Top Header Banner with Streak Counter */}
-      <div className="rounded-3xl bg-gradient-to-r from-teal-950/70 via-slate-900 to-emerald-950/70 border border-teal-500/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden mb-8">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
+      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 shadow-lg relative overflow-hidden mb-7">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold uppercase mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase mb-3">
               <Zap className="w-3.5 h-3.5 fill-amber-300" />
               <span>Free Daily Practice Streak</span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
               Daily Rapid Speed Quizzes
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak and see your All-India percentile rank!
+              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak and check your All-India percentile rank.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300 mt-4">
-              <span className="flex items-center gap-1.5 bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-800">
+            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-4 tabular-nums">
+              <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
                 <Clock className="w-4 h-4 text-teal-400" /> 10 Mins Duration
               </span>
-              <span className="flex items-center gap-1.5 bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-800">
+              <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
                 <Award className="w-4 h-4 text-amber-400" /> 10 Marks (+1.0, -0.33)
               </span>
-              <span className="flex items-center gap-1.5 bg-slate-900/80 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Users className="w-4 h-4 text-emerald-400" /> 15,000+ Daily Aspirants
+              <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
+                <Users className="w-4 h-4 text-emerald-400" /> Bilingual Instant Rank
               </span>
             </div>
           </div>
 
           {/* Streak Box */}
-          <div className="flex items-center gap-4 bg-slate-950/80 border border-amber-500/30 rounded-2xl p-4 sm:p-5 shrink-0 shadow-lg">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
-              <Flame className="w-8 h-8 fill-amber-400 animate-bounce" />
+          <div className="flex items-center gap-4 bg-slate-950/85 border border-slate-800 rounded-2xl p-4 sm:p-5 shrink-0 shadow-sm tabular-nums">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400">
+              <Flame className="w-6 h-6 fill-amber-400" />
             </div>
             <div>
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Your Daily Streak</div>
-              <div className="text-2xl sm:text-3xl font-black text-amber-300">
-                {studyStreak ? studyStreak.activeStreak : streakData.streak} Days 🔥
+              <div className="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">
+                {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
               </div>
               <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
                 {streakData.totalSolved} Questions Solved • {streakData.accuracy}% Acc.
@@ -124,24 +122,24 @@ export default function DailyQuizView({
       </div>
 
       {/* Tabs navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-4 mb-8 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-2 border-b border-slate-800 pb-4 mb-7 overflow-x-auto no-scrollbar">
         <button
           onClick={() => setActiveTab('today')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
             activeTab === 'today'
-              ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black shadow-lg shadow-teal-950'
+              ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
               : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
           }`}
         >
           <Zap className="w-4 h-4" />
-          <span>Today's Live Quizzes ({todayQuizzes.length})</span>
+          <span>Today&apos;s Live Quizzes ({todayQuizzes.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('archive')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
             activeTab === 'archive'
-              ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black shadow-lg shadow-teal-950'
+              ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
               : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
           }`}
         >
@@ -523,15 +521,15 @@ function RapidQuizRunnerModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-2xl w-full max-h-[92vh] bg-[#090D1A] border border-teal-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
+      <div className="max-w-2xl w-full max-h-[92vh] bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
         
         {/* Top bar */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-800">
           <div>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40">
+            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
               {quiz.subject}
             </span>
-            <h3 className="text-sm sm:text-base font-bold text-white mt-1 line-clamp-1">{quiz.title}</h3>
+            <h3 className="font-display text-sm sm:text-base font-bold text-white mt-1 line-clamp-1">{quiz.title}</h3>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">

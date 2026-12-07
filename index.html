@@ -7,7 +7,19 @@
     <meta name="description" content="Practice 1,075+ bilingual RRB ALP, NTPC, Group D, Technician &amp; ITI Trade CBT mock tests, 21,483+ solved PYQs with negative marking analytics, and NCERT Class 9-10 Science visual labs." />
     <meta name="keywords" content="RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#070B18" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#090E1A" />
+    <script>
+      try {
+        var t = localStorage.getItem('railwayprep_theme_v1');
+        var theme = t === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = theme;
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.content = theme === 'light' ? '#F8FAFC' : '#090E1A';
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="https://railwayprep.com/" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
@@ -33,10 +45,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://checkout.razorpay.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
   </head>
-  <body class="bg-[#090D1A] text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-teal-500 selection:text-white">
+  <body class="antialiased selection:bg-teal-500 selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

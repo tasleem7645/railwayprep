@@ -392,15 +392,13 @@ export default function RrbZonePageView({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="text-center max-w-3xl mx-auto space-y-2.5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 font-extrabold text-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
           <Globe className="w-3.5 h-3.5 text-teal-400" />
           <span>21 Regional Railway Recruitment Boards Directory</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           All 21 RRB Zones:{' '}
-          <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
-            Official Portals, Cutoffs &amp; Notices
-          </span>
+          <span className="text-teal-400">Official Portals, Cutoffs &amp; Notices</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-400">
           अपने RRB ज़ोन का चयन करें — आधिकारिक वेबसाइट लिंक, प्रतिस्पर्धा स्तर (Very High / High / Moderate / Low), और ALP/NTPC/Group D Safe Cutoff देखें।

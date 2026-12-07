@@ -828,54 +828,77 @@ export default function AnswerKeyCheckerPanel({
 
   return (
     <div className="space-y-8">
-      {/* TOP EXAM TRACK SWITCHER + SAVED HISTORY BAR */}
-      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0C1324] to-teal-950/35 border border-slate-800 p-5 sm:p-6 shadow-xl space-y-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 text-[11px] font-black uppercase tracking-wider mb-2">
+      {/* TOP EXAM TRACK SWITCHER + VISUAL STEP WORKFLOW */}
+      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 shadow-lg space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 text-[11px] font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
               <span>TCS Digialm CDN URL • HTML Parser • Live Rank Engine</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
               <FileCheck2 className="w-6 h-6 text-teal-400 shrink-0" />
               <span>RRB Answer Key URL, Shift Rank &amp; Cutoff Analyzer</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
               अपनी आधिकारिक Digialm Answer Key URL सीधे पेस्ट करें (या .HTML अपलोड करें) — तुरंत स्कोर, 21 RRB ज़ोन कट-ऑफ, नॉर्मलाइज्ड मार्क्स, HD स्कोरकार्ड व Objection Question ID पाएं।
             </p>
-            <div className="mt-3 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-teal-500/35 text-xs">
-              <span className="text-[10px] font-black uppercase text-teal-400">Direct Checker Link:</span>
-              <code className="font-mono text-[11px] sm:text-xs font-bold text-cyan-200 select-all">
-                {directCheckerUrl.replace(/^https?:\/\//, '')}
-              </code>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800 text-xs">
+                <span className="text-[10px] font-bold uppercase text-teal-400">Direct Link:</span>
+                <code className="font-mono text-[11px] sm:text-xs font-semibold text-cyan-200 select-all">
+                  {directCheckerUrl.replace(/^https?:\/\//, '')}
+                </code>
+                <button
+                  type="button"
+                  onClick={handleCopyCheckerUrl}
+                  className="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-200 text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  {copiedCheckerUrl ? (
+                    <>
+                      <Check className="w-3 h-3 text-emerald-400" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={handleCopyCheckerUrl}
-                className="px-2.5 py-1 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/40 text-teal-200 text-[10px] font-black inline-flex items-center gap-1 cursor-pointer transition-colors"
+                onClick={handleLoadSample}
+                className="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
               >
-                {copiedCheckerUrl ? (
-                  <>
-                    <Check className="w-3 h-3 text-emerald-400" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3 h-3" />
-                    <span>Copy Link</span>
-                  </>
-                )}
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Try Sample Shift Demo</span>
               </button>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleLoadSample}
-            className="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-black flex items-center gap-1.5 cursor-pointer self-start shrink-0"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Try Sample Shift Demo</span>
-          </button>
+          <div className="lg:col-span-4">
+            <div className="rp-keep-dark relative rounded-xl overflow-hidden border border-slate-800 bg-[#0B1120] aspect-[16/9]">
+              <img
+                src="/images/slide-answer-key.webp"
+                alt="Digialm Answer Key Normalization and Rank Engine"
+                width="1200"
+                height="670"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-teal-300">
+                  1. Paste URL / HTML
+                </span>
+                <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-amber-300">
+                  2. Get 8-Dim AIR
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Dedicated Exam Calculator Quick Links */}

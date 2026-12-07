@@ -50,13 +50,13 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-extrabold text-xs mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 font-bold text-xs mb-3">
           <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
           <span>100% Free Printable Study Notes &amp; Formula Sheets</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Free Railway Formula &amp;{' '}
-          <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="text-teal-400">
             NCERT Revision PDFs
           </span>
         </h1>

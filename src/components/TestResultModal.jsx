@@ -249,33 +249,33 @@ export default function TestResultModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#070B18]/95 backdrop-blur-md overflow-y-auto p-3 sm:p-6 flex justify-center select-none">
-      <div className="w-full max-w-5xl bg-[#090D1A] border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl my-auto">
+      <div className="w-full max-w-5xl bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl my-auto">
         
         {/* Top Header Card */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
           <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 text-slate-950 flex items-center justify-center shadow-xl shadow-amber-500/20 shrink-0">
-              <Trophy className="w-7 h-7 font-black" />
+            <div className="w-12 h-12 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shadow-sm shrink-0">
+              <Trophy className="w-6 h-6" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`px-2 py-0.5 rounded font-extrabold text-[11px] ${
+                <span className={`px-2 py-0.5 rounded font-bold text-[11px] ${
                   isHistoricalReview
-                    ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                    : 'bg-teal-500/20 text-teal-300'
+                    ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30'
+                    : 'bg-teal-500/15 text-teal-300'
                 }`}>
                   {isHistoricalReview ? 'SAVED ATTEMPT REVIEW' : 'TEST COMPLETED'}
                 </span>
                 <span className="text-xs text-slate-400">{test.shiftDate || 'Official Paper'}</span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mt-0.5">{test.title}</h2>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-0.5">{test.title}</h2>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setIsShareCardOpen(true)}
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer shadow-md shadow-emerald-950/50"
+              className="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
               title="Create Score Card for WhatsApp Status"
             >
               <Share2 className="w-3.5 h-3.5" />

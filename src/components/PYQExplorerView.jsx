@@ -376,27 +376,36 @@ export default function PYQExplorerView({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {/* Top Hero & Instant Quiz Box */}
-      <div className="rounded-3xl bg-gradient-to-br from-teal-950/60 via-slate-900 to-indigo-950/40 border border-teal-500/30 p-6 sm:p-8 shadow-2xl relative overflow-hidden">
-        <div className="absolute -top-12 -right-12 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-7 shadow-xl relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 text-xs font-black uppercase mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/12 text-teal-300 border border-teal-500/30 text-xs font-bold uppercase mb-3">
               <FolderTree className="w-3.5 h-3.5" />
               <span>5-Level Smart PYQ Drill: Exam → Year → Subject → Chapter → Topic</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-              Topic-Wise Railway PYQ Explorer & Quiz Engine
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Topic-Wise Railway PYQ Explorer &amp; Quiz Engine
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-              Apne target <b>Exam</b> aur <b>Year</b> ke andar kisi bhi <b>Subject → Chapter → Specific Topic</b> par click karke practice karein, chapter mastery track karein, ⭐ bookmark karein aur instant CBT Mock test lagayein!
+              Apne target <b>Exam</b> aur <b>Year</b> ke andar kisi bhi <b>Subject → Chapter → Specific Topic</b> par click karke practice karein, chapter mastery track karein, bookmark karein aur instant CBT Mock test lagayein.
             </p>
           </div>
 
           {/* Dynamic Instant Quiz Launch Card */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/85 border border-teal-500/35 shrink-0 space-y-3 min-w-[270px]">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-400 font-semibold">Selected Pool Ready:</span>
-              <span className="font-black text-teal-300">{filteredQuestions.length} PYQs</span>
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/85 border border-slate-800 shrink-0 space-y-3 min-w-[270px] lg:max-w-[320px]">
+            <div className="rp-keep-dark relative rounded-xl overflow-hidden aspect-[16/6] border border-slate-800/80">
+              <img
+                src="/images/track-pyq.webp"
+                alt="PYQ Explorer Vault"
+                width="640"
+                height="358"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
+              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-xs tabular-nums">
+                <span className="text-slate-300 font-semibold">Selected Pool Ready:</span>
+                <span className="font-bold text-teal-300">{filteredQuestions.length} PYQs</span>
+              </div>
             </div>
             <div className="grid grid-cols-4 gap-1.5">
               {[10, 15, 25, 'all'].map((cnt) => (
@@ -404,7 +413,7 @@ export default function PYQExplorerView({
                   key={cnt}
                   type="button"
                   onClick={() => setQuizSize(cnt)}
-                  className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-all ${
+                  className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-all tabular-nums ${
                     quizSize === cnt
                       ? 'bg-amber-400 text-slate-950 border-amber-400'
                       : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
@@ -418,7 +427,7 @@ export default function PYQExplorerView({
               type="button"
               disabled={filteredQuestions.length === 0 || loadingPack}
               onClick={() => handleLaunchTopicQuiz()}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-950 cursor-pointer disabled:opacity-50 transition-all"
+              className="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50 transition-colors"
             >
               <Zap className="w-4 h-4 fill-slate-950" />
               <span>
@@ -429,7 +438,7 @@ export default function PYQExplorerView({
               type="button"
               disabled={filteredQuestions.length === 0 || loadingPack}
               onClick={handleExportChapterPdf}
-              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-300 border border-teal-500/40 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
+              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-300 border border-slate-700 hover:border-teal-500/40 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Export Chapter PDF (Up to 50 Qs)</span>

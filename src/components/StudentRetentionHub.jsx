@@ -13,6 +13,15 @@ import { summarizeMistakeSrs } from '../utils/mistakeSpacedRepetition';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { STUDY_SYNC_EVENT } from '../utils/studySyncEvents';
 
+const GOAL_OPTIONS = [
+  'RRB ALP (Loco Pilot 2025–26)',
+  'RRB NTPC Graduate & UG (CEN 06/2024)',
+  'RRB Technician Grade III (CEN 02/2024)',
+  'RRB Group D (Level-1)',
+  'RRB JE & DMS (CEN 04/2026)',
+  'RPF SI & Constable',
+];
+
 function readLocalRetentionSnapshot() {
   try {
     const rawMistakes = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
@@ -33,6 +42,7 @@ function readLocalRetentionSnapshot() {
 
 export default function StudentRetentionHub({
   selectedGoal,
+  onSelectGoal,
   studyStreak,
   attemptSummaries = {},
   railwayTests = [],
@@ -73,31 +83,49 @@ export default function StudentRetentionHub({
       aria-label="Personal Daily Study Tracker"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5"
     >
-      <div className="rounded-2xl bg-[#0B1120] border border-slate-800/90 p-3.5 sm:p-4 shadow-lg">
+      <div className="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-3.5 sm:p-4 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Left: Personalized Status & Today's Habit */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          {/* Left: Personalized Status & Inline Exam Goal Personalizer */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold ${
                 practicedToday
-                  ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
-                  : 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                  ? 'bg-emerald-500/12 border-emerald-500/35 text-emerald-300'
+                  : 'bg-amber-500/12 border-amber-500/35 text-amber-300'
               }`}
             >
               <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'fill-amber-400 text-amber-400' : ''}`} />
               <span>
                 {practicedToday
-                  ? `आज का लक्ष्य सक्रिय ✅ (${activeStreak}d Streak)`
+                  ? `आज का लक्ष्य सक्रिय (${activeStreak}d Streak)`
                   : activeStreak > 0
-                  ? `${activeStreak}d Streak बचाएँ — आज 1 Quiz हल करें`
-                  : 'आज का Daily Study Target शुरू करें'}
+                  ? `${activeStreak}d Streak बचाएँ — 1 Quiz हल करें`
+                  : 'Daily Study Target शुरू करें'}
               </span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-300">
-              <Target className="w-3.5 h-3.5 text-teal-400" />
-              <span className="truncate max-w-[200px] sm:max-w-xs">{selectedGoal}</span>
-            </span>
+            {onSelectGoal ? (
+              <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/70 border border-slate-800 hover:border-teal-500/40 text-[11px] font-semibold text-slate-300 transition-colors cursor-pointer">
+                <Target className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                <select
+                  aria-label="Select Target Railway Exam"
+                  value={selectedGoal}
+                  onChange={(e) => onSelectGoal(e.target.value)}
+                  className="bg-transparent text-slate-200 font-semibold focus:outline-none cursor-pointer max-w-[180px] sm:max-w-xs truncate"
+                >
+                  {GOAL_OPTIONS.map((g) => (
+                    <option key={g} value={g} className="bg-slate-900 text-white">
+                      {g}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] font-semibold text-slate-300">
+                <Target className="w-3.5 h-3.5 text-teal-400" />
+                <span className="truncate max-w-[200px] sm:max-w-xs">{selectedGoal}</span>
+              </span>
+            )}
           </div>
 
           {/* Right: Smart Retention Quick Jumps */}
@@ -106,7 +134,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenDailyQuiz}
-                className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-xs flex items-center gap-1.5 hover:brightness-105 cursor-pointer transition-all"
+                className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
               >
                 <Zap className="w-3.5 h-3.5 fill-slate-950" />
                 <span>2-Min Daily Quiz</span>
@@ -117,16 +145,16 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-rose-500/12 hover:bg-rose-500/20 border border-rose-500/35 text-rose-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Bookmark className="w-3.5 h-3.5" />
-                <span>{snapshot.dueMistakes} गलतियाँ Revision हेतु बाकी</span>
+                <span>{snapshot.dueMistakes} गलतियाँ Revision बाकी</span>
               </button>
             ) : snapshot.totalMistakes > 0 ? (
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Mistake Notebook ({snapshot.totalMistakes})</span>
@@ -137,7 +165,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenPyqBank}
-                className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-sky-500/12 hover:bg-sky-500/20 border border-sky-500/35 text-sky-300 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Star className="w-3.5 h-3.5 fill-sky-400 text-sky-400" />
                 <span>{snapshot.bookmarksCount} Starred PYQs</span>
@@ -148,7 +176,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={() => onViewAttemptResult(latestTestObj)}
-                className="px-3 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors max-w-[230px]"
+                className="px-3 py-1.5 rounded-xl bg-teal-500/12 hover:bg-teal-500/20 border border-teal-500/35 text-teal-300 font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors max-w-[230px] tabular-nums"
               >
                 <Play className="w-3 h-3 shrink-0" />
                 <span className="truncate">Last Score: {latestAttempt.score}/{latestAttempt.totalMarks}</span>

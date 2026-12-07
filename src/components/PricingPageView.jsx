@@ -67,31 +67,29 @@ export default function PricingPageView({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
       {/* Header */}
       <header className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>Transparent INR Pricing • No Auto-Renewal Traps</span>
+          <span>Transparent INR Pricing • No Auto-Renewal</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           Affordable Access Built for{' '}
-          <span className="bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-300 bg-clip-text text-transparent">
-            Indian Railway Aspirants
-          </span>
+          <span className="text-teal-400">Indian Railway Aspirants</span>
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
           Start free without credit cards. Upgrade to Pass Pro anytime for{' '}
-          <strong className="text-white">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 1,075+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
+          <strong className="text-white tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 1,075+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
       </header>
 
       {/* 3 Plan Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {/* Plan 1: Free Forever */}
-        <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 flex flex-col justify-between">
+        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-black uppercase tracking-wider text-teal-400">Starter Plan</div>
-            <h2 className="text-xl font-black text-white mt-1">Free Aspirant Access</h2>
-            <div className="mt-4 flex items-baseline gap-1.5">
-              <span className="text-3xl font-black text-white">₹0</span>
+            <div className="text-xs font-bold uppercase tracking-wider text-teal-400">Starter Plan</div>
+            <h2 className="font-display text-xl font-bold text-white mt-1">Free Aspirant Access</h2>
+            <div className="mt-4 flex items-baseline gap-1.5 tabular-nums">
+              <span className="font-display text-3xl font-extrabold text-white">₹0</span>
               <span className="text-xs text-slate-400">/ Forever Free</span>
             </div>
             <p className="text-xs text-slate-400 mt-2">
@@ -121,26 +119,26 @@ export default function PricingPageView({
         </div>
 
         {/* Plan 2: Pass Pro VIP (Featured) */}
-        <div className="rounded-3xl bg-gradient-to-b from-amber-950/40 via-[#0C1224] to-slate-950 border-2 border-amber-400/70 p-6 flex flex-col justify-between shadow-2xl shadow-amber-950/30 relative">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow">
-            Most Popular • 90% Launch Discount
+        <div className="rounded-2xl bg-slate-900 border-2 border-amber-400/75 p-6 flex flex-col justify-between shadow-2xl relative">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shadow whitespace-nowrap">
+            Most Popular • Launch Price
           </div>
           <div>
-            <div className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
               <Crown className="w-3.5 h-3.5 fill-amber-400" />
-              <span>Annual All-Access + Maha Pack Option</span>
+              <span>Annual All-Access + Maha Pack</span>
             </div>
-            <h2 className="text-xl font-black text-white mt-1">RailwayPrep Pass Pro</h2>
-            <div className="mt-4 flex items-baseline gap-2">
-              <span className="text-4xl font-black text-amber-300">₹{payments.passProPrice}</span>
+            <h2 className="font-display text-xl font-bold text-white mt-1">RailwayPrep Pass Pro</h2>
+            <div className="mt-4 flex items-baseline gap-2 tabular-nums">
+              <span className="font-display text-4xl font-extrabold text-amber-300">₹{payments.passProPrice}</span>
               <span className="text-sm text-slate-500 line-through">₹{payments.passProRegularPrice}</span>
-              <span className="text-xs text-slate-300 font-semibold">/ {payments.passProValidityDays} Days (1 Year)</span>
+              <span className="text-xs text-slate-300 font-semibold">/ {payments.passProValidityDays} Days</span>
             </div>
-            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold tabular-nums">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/12 border border-emerald-500/30 text-emerald-300">
                 15-Day Express: ₹19
               </span>
-              <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-300">
+              <span className="px-2 py-0.5 rounded bg-amber-500/12 border border-amber-500/30 text-amber-300">
                 Maha Pack VIP (Unlimited AI): ₹149
               </span>
             </div>
@@ -166,24 +164,24 @@ export default function PricingPageView({
             <button
               type="button"
               onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xl shadow-amber-500/20 cursor-pointer transition-all"
+              className="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-colors"
             >
               <Crown className="w-4 h-4 fill-slate-950" />
               <span>{hasPassPro ? 'Pass Pro Active ✓ Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
-            <div className="grid grid-cols-2 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5 tabular-nums">
               <button
                 type="button"
                 onClick={() => onOpenPassPro?.('paid', 'cbat_express_15d')}
-                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-700 text-teal-300 font-bold text-[11px] cursor-pointer"
+                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-teal-300 font-bold text-[11px] cursor-pointer"
               >
                 ₹19 • 15-Day Express
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
-                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-900 border border-amber-500/40 text-amber-300 font-bold text-[11px] cursor-pointer"
+                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/35 text-amber-300 font-bold text-[11px] cursor-pointer"
               >
                 ₹149 • Maha Pack VIP
               </button>
@@ -192,15 +190,15 @@ export default function PricingPageView({
         </div>
 
         {/* Plan 3: Free Referral Trial */}
-        <div className="rounded-3xl bg-slate-900/75 border border-teal-500/35 p-6 flex flex-col justify-between">
+        <div className="rounded-2xl bg-slate-900/80 border border-teal-500/35 p-6 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
               <Gift className="w-3.5 h-3.5" />
               <span>Community Reward</span>
             </div>
-            <h2 className="text-xl font-black text-white mt-1">Earn Free Pass Pro</h2>
-            <div className="mt-4 flex items-baseline gap-1.5">
-              <span className="text-3xl font-black text-emerald-300">₹0</span>
+            <h2 className="font-display text-xl font-bold text-white mt-1">Earn Free Pass Pro</h2>
+            <div className="mt-4 flex items-baseline gap-1.5 tabular-nums">
+              <span className="font-display text-3xl font-extrabold text-emerald-300">₹0</span>
               <span className="text-xs text-slate-400">/ 90 Days (4 Invites)</span>
             </div>
             <p className="text-xs text-slate-400 mt-2">
@@ -280,10 +278,10 @@ export default function PricingPageView({
       </div>
 
       {/* Feature Comparison Table */}
-      <section className="rounded-3xl bg-[#0B1120] border border-slate-800 overflow-hidden">
+      <section className="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-black text-white">Free vs Pass Pro Feature Breakdown</h2>
-          <span className="text-[11px] font-bold text-slate-400">Currency: INR (₹)</span>
+          <h2 className="font-display text-base sm:text-lg font-bold text-white">Free vs Pass Pro Feature Breakdown</h2>
+          <span className="text-[11px] font-semibold text-slate-400">Currency: INR (₹)</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">

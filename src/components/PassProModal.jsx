@@ -423,7 +423,7 @@ export default function PassProModal({
       }}
       className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
     >
-      <div className="max-w-lg w-full max-h-[92vh] bg-[#090D1A] border border-amber-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-y-auto custom-scrollbar">
+      <div className="max-w-lg w-full max-h-[92vh] bg-[#090D1A] border border-amber-500/35 rounded-2xl p-5 sm:p-7 shadow-2xl relative overflow-y-auto custom-scrollbar">
         <div className="absolute top-0 right-0 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <button
@@ -478,10 +478,10 @@ export default function PassProModal({
           </div>
         ) : pendingPayment?.status === 'pending' ? (
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center mx-auto">
-              <Clock className="w-7 h-7 animate-pulse" />
+            <div className="w-14 h-14 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/35 flex items-center justify-center mx-auto">
+              <Clock className="w-7 h-7" />
             </div>
-            <h2 id="passpro-modal-title" className="text-xl font-black text-white">Payment Verification Pending</h2>
+            <h2 id="passpro-modal-title" className="font-display text-xl font-bold text-white">Payment Verification Pending</h2>
             <p className="text-xs text-slate-300 leading-relaxed max-w-sm mx-auto">
               Aapka Payment Ref <b className="text-amber-300 font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}) receive ho gaya hai. Verify hote hi 5–15 min mein aapka 1-Year Ad-Free VIP Pass activate ho jayega!
             </p>
@@ -540,11 +540,11 @@ export default function PassProModal({
           <>
             {/* Header */}
             <div className="text-center pb-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-black uppercase mb-2.5">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 text-xs font-bold uppercase mb-2.5">
                 <Crown className="w-3.5 h-3.5 fill-amber-300" />
                 <span>Unlock All 1,075+ Tests &amp; Pro Notes</span>
               </div>
-              <h2 id="passpro-modal-title" className="text-2xl font-black text-white tracking-tight">
+              <h2 id="passpro-modal-title" className="font-display text-2xl font-extrabold text-white tracking-tight">
                 RailwayPrep <span className="text-amber-400">PASS PRO</span>
               </h2>
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
