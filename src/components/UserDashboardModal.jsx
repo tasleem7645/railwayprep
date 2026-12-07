@@ -78,6 +78,56 @@ export default function UserDashboardModal({
   const [pushPerm, setPushPerm] = useState(() =>
     typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported'
   );
+  const [tgLink, setTgLink] = useState(null);
+  const [tgLinkCode, setTgLinkCode] = useState('');
+  const [tgLinking, setTgLinking] = useState(false);
+
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    let active = true;
+    (async () => {
+      try {
+        const { data } = await supabase
+          .from('telegram_account_links')
+          .select('tg_user_id, tg_username, linked_at')
+          .eq('user_id', user.id)
+          .maybeSingle();
+        if (active && data?.tg_user_id) setTgLink(data);
+      } catch {}
+    })();
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
+
+  const handleGenerateTelegramLink = async () => {
+    if (!user?.id || tgLinking) return;
+    setTgLinking(true);
+    try {
+      const code = Math.random().toString(36).slice(2, 8).toUpperCase() + Date.now().toString(36).slice(-2).toUpperCase();
+      const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+      const { error } = await supabase.from('telegram_link_codes').insert({
+        code,
+        user_id: user.id,
+        expires_at: expiresAt,
+      });
+      if (!error) {
+        setTgLinkCode(code);
+      }
+    } catch {}
+    setTgLinking(false);
+  };
+
+  const handleUnlinkTelegram = async () => {
+    if (!user?.id || tgLinking) return;
+    setTgLinking(true);
+    try {
+      await supabase.from('telegram_account_links').delete().eq('user_id', user.id);
+      setTgLink(null);
+      setTgLinkCode('');
+    } catch {}
+    setTgLinking(false);
+  };
 
   const expiresAtMs = profile?.pass_pro_expires_at ? new Date(profile.pass_pro_expires_at).getTime() : 0;
   const daysUntilExpiry = expiresAtMs > 0 ? Math.ceil((expiresAtMs - Date.now()) / (24 * 60 * 60 * 1000)) : null;
@@ -933,6 +983,60 @@ export default function UserDashboardModal({
                   </div>
                 );
               })()}
+
+              {/* Telegram AI Bot Account Sync Card */}
+              <div className="p-4 rounded-2xl bg-slate-900/70 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Send className="w-4 h-4 text-sky-400" />
+                    <span className="text-xs font-black text-white uppercase tracking-wide">
+                      Telegram AI Bot Sync (@RailwayPrepOfficialBot)
+                    </span>
+                    {tgLink && (
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                        Linked ✓ {tgLink.tg_username ? `@${tgLink.tg_username}` : `ID ${tgLink.tg_user_id}`}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-400">
+                    Link karne par aapka Website Pass Pro / Maha VIP AI quota (15–50/day) Telegram Bot par bhi unlock hoga aur Telegram doubts 1 click mein Mistake Diary mein save honge!
+                  </p>
+                  {tgLinkCode && !tgLink && (
+                    <div className="pt-1 flex flex-wrap items-center gap-2">
+                      <a
+                        href={`https://t.me/RailwayPrepOfficialBot?start=link_${tgLinkCode}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5"
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Open Telegram &amp; Tap Start (15m valid)</span>
+                      </a>
+                      <span className="text-[10px] font-mono text-slate-400">Code: {tgLinkCode}</span>
+                    </div>
+                  )}
+                </div>
+
+                {tgLink ? (
+                  <button
+                    type="button"
+                    disabled={tgLinking}
+                    onClick={handleUnlinkTelegram}
+                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700 text-slate-300 hover:text-rose-300 text-xs font-bold shrink-0 cursor-pointer"
+                  >
+                    Unlink Bot
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={tgLinking}
+                    onClick={handleGenerateTelegramLink}
+                    className="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
+                  >
+                    {tgLinking ? 'Generating...' : tgLinkCode ? 'Regenerate Link' : 'Connect Telegram Bot'}
+                  </button>
+                )}
+              </div>
 
               <div className="pt-3 border-t border-slate-800 flex justify-end">
                 <button

@@ -3,7 +3,7 @@ import {
   X, Bookmark, CheckCircle2, AlertCircle, Trash2,
   RefreshCw, BookOpen, ChevronRight, Sparkles, Filter, Check, Zap
 } from 'lucide-react';
-import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
+import QuestionContentRenderer, { OptionContentRenderer, MathText, AiFormattedText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import { getQuestionImage } from '../utils/pyqHelper';
 import {
@@ -287,27 +287,43 @@ export default function MistakeNotebookModal({
         {/* Question Cards List */}
         <div className="p-6 overflow-y-auto space-y-6 flex-1">
           {mistakes.length > 0 && (
-            <AiInlineActionCard
-              title="🧠 AI Mistake Pattern Diagnosis"
-              subtitle="Aapki galti diary ke topics dekhkar recurring silly errors aur fix bataayega"
-              buttonLabel="Spot My Mistake Pattern"
-              payloadBuilder={() => ({
-                mode: 'test_recovery',
-                testSummary: {
-                  testTitle: 'Mistake Notebook SRS Audit',
-                  totalSavedMistakes: mistakes.length,
-                  dueToday: dueMistakes.length,
-                  topSubjectsAndTopics: mistakes
-                    .slice(0, 12)
-                    .map((m) => `${m.subject || 'Subject'}: ${m.topic || 'Question'}`),
-                },
-              })}
-              lang={lang}
-              user={user}
-              onOpenAuth={onOpenAuth}
-              onOpenPassPro={onOpenPassPro}
-              compact
-            />
+            <div className="space-y-2.5">
+              <AiInlineActionCard
+                title="🧠 AI Mistake Pattern Diagnosis"
+                subtitle="Aapki galti diary ke topics dekhkar recurring silly errors aur fix bataayega"
+                buttonLabel="Spot My Mistake Pattern"
+                payloadBuilder={() => ({
+                  mode: 'test_recovery',
+                  testSummary: {
+                    testTitle: 'Mistake Notebook SRS Audit',
+                    totalSavedMistakes: mistakes.length,
+                    dueToday: dueMistakes.length,
+                    masteredCount: srsSummary.masteredCount,
+                    subjectBreakdown: subjectCounts,
+                    topSubjectsAndTopics: mistakes
+                      .slice(0, 14)
+                      .map((m) => `${m.subject || 'Subject'}: ${m.topic || 'Question'}${m.srsMastered ? ' (Mastered)' : ''}`),
+                  },
+                })}
+                lang={lang}
+                user={user}
+                onOpenAuth={onOpenAuth}
+                onOpenPassPro={onOpenPassPro}
+                compact
+              />
+              {dueMistakes.length > 0 && onStartCustomTest && (
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleLaunchReTest(null, dueMistakes, 'due')}
+                    className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:brightness-115 border border-amber-400/45 text-amber-200 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Zap className="w-3.5 h-3.5 text-amber-300" />
+                    <span>Launch Due Mistakes CBT ({dueMistakes.length} Qs)</span>
+                  </button>
+                </div>
+              )}
+            </div>
           )}
           {filteredMistakes.length === 0 ? (
             <div className="text-center py-12">
@@ -449,7 +465,7 @@ export default function MistakeNotebookModal({
                             🔊 सुनें
                           </button>
                         </div>
-                        <div>{q.aiTrickNote}</div>
+                        <AiFormattedText text={q.aiTrickNote} />
                       </div>
                     )}
                   </div>

@@ -77,6 +77,58 @@ export function RichFormatText({ text = '', className = '' }) {
   return className ? <span className={className}>{content}</span> : <>{content}</>;
 }
 
+function normalizeLatexDelimiters(raw = '') {
+  return String(raw || '')
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_m, inner) => `$$${inner.trim()}$$`)
+    .replace(/\\\((.+?)\\\)/g, (_m, inner) => `$${inner.trim()}$`);
+}
+
+/**
+ * Rich AI response renderer supporting KaTeX math, **bold**, `chips`, ==highlights==, headings, and bullet lists.
+ */
+export function AiFormattedText({ text = '', className = '' }) {
+  const normalized = normalizeLatexDelimiters(text);
+  if (!normalized.trim()) return null;
+
+  const lines = normalized.split('\n');
+  return (
+    <div className={`space-y-1.5 leading-relaxed ${className}`}>
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) return <div key={idx} className="h-1" />;
+
+        if (/^#{1,3}\s+/.test(line)) {
+          const title = line.replace(/^#{1,3}\s+/, '');
+          return (
+            <div key={idx} className="font-black text-teal-200 pt-0.5">
+              <RichFormatText text={title} />
+            </div>
+          );
+        }
+
+        const bulletMatch = line.match(/^(?:[-•*]|\d+[.)])\s+(.+)$/);
+        if (bulletMatch) {
+          const prefix = line.match(/^(\d+[.)])/)?.[1] || '•';
+          return (
+            <div key={idx} className="flex items-start gap-2 pl-0.5">
+              <span className="text-teal-400 font-black shrink-0">{prefix}</span>
+              <span className="min-w-0 flex-1 break-words">
+                <RichFormatText text={bulletMatch[1]} />
+              </span>
+            </div>
+          );
+        }
+
+        return (
+          <div key={idx} className="break-words">
+            <RichFormatText text={rawLine} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * Renders an option value that may contain plain text, KaTeX math, inline figure/fraction PNGs (`![alt](url)`), or both.
  */

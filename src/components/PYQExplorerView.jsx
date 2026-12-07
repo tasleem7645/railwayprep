@@ -1014,6 +1014,7 @@ export default function PYQExplorerView({
                       }
                       options={opts}
                       correctOption={opts[correctIdx] || ''}
+                      questionImage={getQuestionImage(q, lang)}
                       questionId={q.id}
                       subject={q._subject || 'Railway PYQ'}
                       topic={`${q._subject} • ${q._topic}`}

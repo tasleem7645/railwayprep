@@ -12,6 +12,10 @@ import {
   Check,
   Globe,
   Trash2,
+  RotateCw,
+  Crop,
+  Send,
+  MessageCircleQuestion,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
@@ -20,7 +24,10 @@ import {
   saveTrickToMistakeNotebook,
   speakAiText,
   stopAiSpeech,
+  transformDataUrlToBase64,
 } from '../utils/aiMentorHelper';
+import { AiFormattedText } from './QuestionContentRenderer';
+import AiFeedbackBar from './AiFeedbackBar';
 
 export default function PhotoDoubtSolverPanel({
   user = null,
@@ -28,30 +35,66 @@ export default function PhotoDoubtSolverPanel({
   onOpenAuth = null,
   onOpenPassPro = null,
 }) {
+  const [sourceDataUrl, setSourceDataUrl] = useState('');
   const [previewUrl, setPreviewUrl] = useState('');
   const [imageB64, setImageB64] = useState('');
   const [mimeType, setMimeType] = useState('image/jpeg');
+  const [rotationDeg, setRotationDeg] = useState(0);
+  const [cropMode, setCropMode] = useState(false);
+  const [cropBox, setCropBox] = useState({ top: 0, bottom: 0, left: 0, right: 0 });
   const [caption, setCaption] = useState('');
   const [lang, setLang] = useState('hi');
   const [loading, setLoading] = useState(false);
   const [answer, setAnswer] = useState('');
+  const [structuredMcq, setStructuredMcq] = useState(null);
+  const [cacheKey, setCacheKey] = useState('');
   const [modelUsed, setModelUsed] = useState('');
+  const [remainingFresh, setRemainingFresh] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [limitHit, setLimitHit] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
+  const [followupInput, setFollowupInput] = useState('');
+  const [followupLoading, setFollowupLoading] = useState(false);
+  const [followupReplies, setFollowupReplies] = useState([]);
 
   useEffect(() => () => stopAiSpeech(), []);
+
+  const applyTransform = async (baseUrl, nextRot, nextCrop) => {
+    if (!baseUrl) return;
+    const cropRect = {
+      x: nextCrop.left / 100,
+      y: nextCrop.top / 100,
+      w: Math.max(0.15, (100 - nextCrop.left - nextCrop.right) / 100),
+      h: Math.max(0.15, (100 - nextCrop.top - nextCrop.bottom) / 100),
+    };
+    const res = await transformDataUrlToBase64(baseUrl, {
+      rotationDeg: nextRot,
+      cropRect,
+      maxWidth: 1024,
+      quality: 0.85,
+    });
+    setPreviewUrl(res.dataUrl);
+    setImageB64(res.base64);
+    setMimeType(res.mimeType);
+  };
 
   const handleFilePick = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setErrorMsg('');
     setAnswer('');
+    setStructuredMcq(null);
+    setCacheKey('');
+    setFollowupReplies([]);
     setLimitHit(false);
     setSavedNote(false);
+    setRotationDeg(0);
+    setCropBox({ top: 0, bottom: 0, left: 0, right: 0 });
+    setCropMode(false);
     try {
-      const compressed = await compressImageToBase64(file, 1024, 0.8);
+      const compressed = await compressImageToBase64(file, 1400, 0.88);
+      setSourceDataUrl(compressed.dataUrl);
       setPreviewUrl(compressed.dataUrl);
       setImageB64(compressed.base64);
       setMimeType(compressed.mimeType);
@@ -60,10 +103,27 @@ export default function PhotoDoubtSolverPanel({
     }
   };
 
+  const handleRotate = async () => {
+    if (!sourceDataUrl) return;
+    const nextRot = (rotationDeg + 90) % 360;
+    setRotationDeg(nextRot);
+    await applyTransform(sourceDataUrl, nextRot, cropBox);
+  };
+
+  const handleCropChange = async (edge, val) => {
+    const num = Math.max(0, Math.min(40, Number(val) || 0));
+    const nextCrop = { ...cropBox, [edge]: num };
+    setCropBox(nextCrop);
+    if (sourceDataUrl) {
+      await applyTransform(sourceDataUrl, rotationDeg, nextCrop);
+    }
+  };
+
   const handleSolvePhoto = async () => {
     setErrorMsg('');
     setLimitHit(false);
     setSavedNote(false);
+    setFollowupReplies([]);
     stopAiSpeech();
     setSpeaking(false);
 
@@ -95,13 +155,57 @@ export default function PhotoDoubtSolverPanel({
       }
 
       setAnswer(data.explanation);
-      setModelUsed(data.model || 'gemini-flash');
-      trackEvent('ai_photo_doubt_solved', { tier: data.tier || (hasPassPro ? 'vip' : 'free') });
+      setStructuredMcq(data.structuredMcq || null);
+      setCacheKey(data.cacheKey || '');
+      setModelUsed(data.cached ? '⚡ Instant Cached' : data.model || 'gemini-flash');
+      if (typeof data.remaining_fresh === 'number') {
+        setRemainingFresh(data.remaining_fresh);
+      }
+      trackEvent('ai_photo_doubt_solved', {
+        tier: data.tier || (hasPassPro ? 'vip' : 'free'),
+        cached: Boolean(data.cached),
+      });
     } catch (err) {
       if (err?.limitReached) setLimitHit(true);
       setErrorMsg(err?.message || 'Photo solve karne mein samasya aayi.');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleFollowup = async (e) => {
+    e.preventDefault();
+    const fq = followupInput.trim();
+    if (!fq || followupLoading || !answer) return;
+    if (!user) {
+      if (onOpenAuth) onOpenAuth('✨ Follow-up puchhne ke liye login karein!');
+      return;
+    }
+    setFollowupInput('');
+    setErrorMsg('');
+    setFollowupLoading(true);
+    try {
+      const data = await invokeAiMentor({
+        mode: 'followup',
+        question: structuredMcq?.question || caption || 'Uploaded Photo Question',
+        topic: structuredMcq?.topic || 'AI Photo Doubt',
+        lang,
+        previousExplanation: answer,
+        followupQuery: fq,
+        history: followupReplies.slice(-3).flatMap((f) => [
+          { role: 'user', text: f.q },
+          { role: 'assistant', text: f.a },
+        ]),
+      });
+      if (!data?.ok || !data?.explanation) {
+        throw new Error(data?.error || 'Follow-up response nahi mil paaya.');
+      }
+      setFollowupReplies((prev) => [...prev, { q: fq, a: data.explanation }]);
+    } catch (err) {
+      if (err?.limitReached) setLimitHit(true);
+      setErrorMsg(err?.message || 'Follow-up solve karne mein samasya aayi.');
+    } finally {
+      setFollowupLoading(false);
     }
   };
 
@@ -119,9 +223,15 @@ export default function PhotoDoubtSolverPanel({
   const handleSaveMistake = () => {
     if (!answer) return;
     const ok = saveTrickToMistakeNotebook({
-      question: caption.trim() || `Photo Doubt (${new Date().toLocaleDateString('en-IN')})`,
-      topic: 'AI Photo Doubt',
-      subject: 'Maths & Science Photo Doubt',
+      question:
+        structuredMcq?.question ||
+        caption.trim() ||
+        `Photo Doubt (${new Date().toLocaleDateString('en-IN')})`,
+      options: Array.isArray(structuredMcq?.options) ? structuredMcq.options : [],
+      correctIndex:
+        Number.isFinite(Number(structuredMcq?.correctIndex)) ? Number(structuredMcq.correctIndex) : 0,
+      topic: structuredMcq?.topic || 'AI Photo Doubt',
+      subject: structuredMcq?.subject || 'Maths & Science Photo Doubt',
       lang,
       aiText: answer,
     });
@@ -134,14 +244,14 @@ export default function PhotoDoubtSolverPanel({
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 text-[10px] font-black uppercase mb-1.5">
             <Sparkles className="w-3 h-3 text-amber-300" />
-            <span>Multimodal AI Camera Tutor • Free &amp; Maha VIP</span>
+            <span>Multimodal AI Camera Tutor • Auto-Zoom &amp; Python Verified</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
             <Camera className="w-6 h-6 text-teal-400" />
             <span>AI Photo / Book Screenshot Doubt Solver</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            YCT / Rukmini किताब, नोटबुक या PDF के किसी भी कठिन सवाल की फ़ोटो अपलोड करें — 5 सेकंड में स्टेप-बाय-स्टेप समाधान व CBT शॉर्ट ट्रिक पाएं।
+            YCT / Rukmini किताब, नोटबुक या PDF के किसी भी कठिन सवाल की फ़ोटो अपलोड, Rotate व Crop करें — 5 सेकंड में स्टेप-बाय-स्टेप समाधान व Playable MCQ पाएं।
           </p>
         </div>
 
@@ -157,7 +267,7 @@ export default function PhotoDoubtSolverPanel({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-4">
-          <label className="block p-6 rounded-2xl border-2 border-dashed border-indigo-400/40 hover:border-teal-400/70 bg-slate-950/70 text-center cursor-pointer transition-all">
+          <label className="block p-5 rounded-2xl border-2 border-dashed border-indigo-400/40 hover:border-teal-400/70 bg-slate-950/70 text-center cursor-pointer transition-all">
             <input
               type="file"
               accept="image/*"
@@ -174,7 +284,7 @@ export default function PhotoDoubtSolverPanel({
                 />
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-teal-300">
                   <Upload className="w-3.5 h-3.5" />
-                  <span>Change / Crop Another Photo</span>
+                  <span>Change Photo</span>
                 </span>
               </div>
             ) : (
@@ -189,6 +299,54 @@ export default function PhotoDoubtSolverPanel({
               </div>
             )}
           </label>
+
+          {previewUrl && (
+            <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={handleRotate}
+                  className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RotateCw className="w-3.5 h-3.5 text-teal-300" />
+                  <span>Rotate 90°</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCropMode((c) => !c)}
+                  className={`px-3 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+                    cropMode
+                      ? 'bg-indigo-500/25 border-indigo-400 text-indigo-200'
+                      : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
+                  }`}
+                >
+                  <Crop className="w-3.5 h-3.5 text-amber-300" />
+                  <span>{cropMode ? 'Hide Trim' : 'Trim Margins'}</span>
+                </button>
+              </div>
+
+              {cropMode && (
+                <div className="grid grid-cols-2 gap-2 text-[10px] text-slate-400 pt-1">
+                  {['top', 'bottom', 'left', 'right'].map((edge) => (
+                    <label key={edge} className="space-y-0.5">
+                      <div className="flex justify-between capitalize">
+                        <span>Trim {edge}</span>
+                        <span className="text-teal-300 font-bold">{cropBox[edge]}%</span>
+                      </div>
+                      <input
+                        type="range"
+                        min="0"
+                        max="38"
+                        value={cropBox[edge]}
+                        onChange={(e) => handleCropChange(edge, e.target.value)}
+                        className="w-full accent-teal-400 cursor-pointer"
+                      />
+                    </label>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           <input
             type="text"
@@ -212,9 +370,12 @@ export default function PhotoDoubtSolverPanel({
               <button
                 type="button"
                 onClick={() => {
+                  setSourceDataUrl('');
                   setPreviewUrl('');
                   setImageB64('');
                   setAnswer('');
+                  setStructuredMcq(null);
+                  setFollowupReplies([]);
                 }}
                 aria-label="Clear photo"
                 className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-rose-300 cursor-pointer"
@@ -261,27 +422,45 @@ export default function PhotoDoubtSolverPanel({
           )}
 
           {answer ? (
-            <div className="p-5 rounded-2xl bg-slate-950/90 border border-indigo-400/40 space-y-3 text-xs sm:text-sm text-slate-100">
+            <div className="p-5 rounded-2xl bg-slate-950/90 border border-indigo-400/40 space-y-3.5 text-xs sm:text-sm text-slate-100">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
-                <span className="font-black text-indigo-300">✨ AI Step-by-Step Solution</span>
-                {modelUsed && (
-                  <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">
-                    {modelUsed}
-                  </span>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-black text-indigo-300">✨ AI Step-by-Step Solution</span>
+                  {structuredMcq?.subject && (
+                    <span className="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 text-[10px] font-bold">
+                      {structuredMcq.subject} • {structuredMcq.topic}
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  {modelUsed && (
+                    <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">
+                      {modelUsed}
+                    </span>
+                  )}
+                  {remainingFresh !== null && (
+                    <span className="text-[10px] text-slate-400 font-bold">
+                      Fresh left: {remainingFresh}
+                    </span>
+                  )}
+                </div>
               </div>
 
-              <div className="whitespace-pre-wrap leading-relaxed text-xs sm:text-sm">{answer}</div>
+              <AiFormattedText text={answer} className="text-xs sm:text-sm" />
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80">
-                <button
-                  type="button"
-                  onClick={handleToggleAudio}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  {speaking ? <Square className="w-3 h-3 fill-amber-300 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
-                  <span>{speaking ? 'Stop Audio' : 'सुनें (Free Voice)'}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleToggleAudio}
+                    className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {speaking ? <Square className="w-3 h-3 fill-amber-300 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
+                    <span>{speaking ? 'Stop Audio' : 'सुनें (AI Voice)'}</span>
+                  </button>
+                  <AiFeedbackBar cacheKey={cacheKey} />
+                </div>
+
                 <button
                   type="button"
                   onClick={handleSaveMistake}
@@ -292,17 +471,53 @@ export default function PhotoDoubtSolverPanel({
                   }`}
                 >
                   {savedNote ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
-                  <span>{savedNote ? 'Saved to Mistake Notebook ✓' : 'Save to Mistake Notebook'}</span>
+                  <span>
+                    {savedNote
+                      ? 'Saved as Playable Mistake ✓'
+                      : structuredMcq?.options?.length
+                      ? 'Save Extracted MCQ to Diary'
+                      : 'Save to Mistake Notebook'}
+                  </span>
                 </button>
+              </div>
+
+              {/* Follow-up Question on Solved Image */}
+              <div className="pt-2.5 border-t border-slate-800/80 space-y-2">
+                {followupReplies.map((fr, idx) => (
+                  <div key={idx} className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+                    <div className="text-[11px] font-bold text-teal-300 flex items-center gap-1">
+                      <MessageCircleQuestion className="w-3.5 h-3.5 shrink-0" />
+                      <span>{fr.q}</span>
+                    </div>
+                    <AiFormattedText text={fr.a} className="text-xs text-slate-200" />
+                  </div>
+                ))}
+
+                <form onSubmit={handleFollowup} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={followupInput}
+                    onChange={(e) => setFollowupInput(e.target.value)}
+                    placeholder="Is solution par koi follow-up doubt puchhein (e.g., Step 2 kaise aaya?)"
+                    className="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                  />
+                  <button
+                    type="submit"
+                    disabled={followupLoading || !followupInput.trim()}
+                    className="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold inline-flex items-center gap-1 disabled:opacity-50 cursor-pointer shrink-0"
+                  >
+                    {followupLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                  </button>
+                </form>
               </div>
             </div>
           ) : (
             <div className="p-6 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3 text-xs text-slate-300">
-              <div className="font-black text-white text-sm">कैसे काम करता है AI Camera Solver?</div>
+              <div className="font-black text-white text-sm">कैसे काम करता है AI Camera Solver 2.0?</div>
               <ul className="space-y-1.5 text-slate-400">
-                <li>1️⃣ किसी भी Maths, Reasoning, General Science या PYQ प्रश्न की साफ़ फ़ोटो खींचें।</li>
-                <li>2️⃣ हमारा Gemini Vision मॉडल सवाल पढ़कर बेसिक विधि + 5-सेकंड शॉर्टकट बताएगा।</li>
-                <li>3️⃣ चाहें तो जवाब को हिंदी ऑडियो में सुनें या गलती डायरी (Mistake Notebook) में सेव करें।</li>
+                <li>1️⃣ किसी भी Maths, Reasoning, General Science या PYQ प्रश्न की फ़ोटो अपलोड करें (चाहें तो Rotate / Crop करें)।</li>
+                <li>2️⃣ हमारा Gemini Vision + Python Engine सवाल को Auto-Zoom व Verify करके सटीक स्टेप्स व 5-सेकंड शॉर्ट ट्रिक देगा।</li>
+                <li>3️⃣ Subject/Options ऑटो-एक्सट्रैक्ट होकर आपकी Mistake Notebook में playable MCQ के रूप में सेव हो जाएंगे।</li>
               </ul>
               <div className="p-3 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-300 text-[11px] font-semibold">
                 💡 Telegram Tip: आप हमारे ग्रुप @RailwayPrepDiscuss में भी सीधे फ़ोटो + <code>/ask</code> भेज सकते हैं!

@@ -1645,9 +1645,15 @@ export default function App() {
         <AiSaarthiWidget
           user={session?.user || null}
           lang={selectedLang}
+          activeTab={_activeTab}
           onOpenAuth={(msg) => openAuthPrompt(msg)}
           onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
           onNavigateRoute={(r) => setActiveTab(r, '')}
+          onLaunchWeakMiniMock={handleLaunchWeakMiniMock}
+          onOpenMistakes={(filter) => {
+            setMistakeInitialSubject(filter || 'due');
+            setIsMistakeModalOpen(true);
+          }}
         />
       </Suspense>
     </div>

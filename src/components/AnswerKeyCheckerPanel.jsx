@@ -2390,10 +2390,12 @@ export default function AnswerKeyCheckerPanel({
                                 </pre>
                                 <AiInlineActionCard
                                   title="⚖️ Verify Objection & Draft Legal Proof"
-                                  subtitle="AI check karega ki challenge genuine hai (ya ₹50 bachayein) + formal draft banayega"
+                                  subtitle="AI Python/Search se check karega ki challenge genuine hai (ya ₹50 bachayein) + formal draft banayega"
                                   buttonLabel="Verify with AI"
                                   payloadBuilder={() => ({
                                     mode: 'answer_key_advisor',
+                                    questionImage:
+                                      q.imageUrl || (Array.isArray(q.questionImages) && q.questionImages[0]) || undefined,
                                     rankSummary: {
                                       exam: result.examTitle,
                                       questionId: q.id,

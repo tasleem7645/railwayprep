@@ -2,10 +2,15 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Layers, RotateCcw, Shuffle, CheckCircle2, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
 import { FLASHCARD_CATEGORIES, RAILWAY_FLASHCARDS } from '../data/railwayFlashcardsData';
 import { trackEvent } from '../utils/googleServices';
+import AiInlineActionCard from './AiInlineActionCard';
 
 const STORAGE_KEY = 'railwayprep_flashcards_mastered_v1';
 
-export default function RapidFlashcardsPanel() {
+export default function RapidFlashcardsPanel({
+  user = null,
+  onOpenAuth = null,
+  onOpenPassPro = null,
+}) {
   const [selectedCat, setSelectedCat] = useState('all');
   const [flipped, setFlipped] = useState(false);
   const [cardIdx, setCardIdx] = useState(0);
@@ -224,6 +229,28 @@ export default function RapidFlashcardsPanel() {
               <span>{isMastered ? 'Mastered ✓ (Tap to Unmark)' : 'Got It — Mark Mastered →'}</span>
             </button>
           </div>
+
+          <AiInlineActionCard
+            key={currentCard.id}
+            title="✨ AI Memory Hook & Exam Trap Check"
+            subtitle="Is card ko 1 second mein yaad rakhne ki funny Hinglish trick + 1 expected RRB MCQ"
+            buttonLabel="Get AI Memory Hook"
+            payloadBuilder={() => ({
+              mode: 'flashcard_mnemonic',
+              flashcard: {
+                id: currentCard.id,
+                category: currentCard.category,
+                frontEn: currentCard.frontEn,
+                frontHi: currentCard.frontHi,
+                back: currentCard.back,
+                tip: currentCard.tip,
+              },
+            })}
+            user={user}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
+            compact
+          />
         </div>
       )}
     </div>

@@ -639,6 +639,14 @@ export default function TestResultModal({
                     speedReport?.sectionSpeed
                       ?.filter((s) => s.paceStatus === 'slow')
                       ?.map((s) => s.section) || [],
+                  speedBuckets: speedReport?.hasRealTiming
+                    ? {
+                        superfastRight: speedReport?.buckets?.superfastRight?.length || 0,
+                        rushMistakes: speedReport?.buckets?.rushMistakes?.length || 0,
+                        overtimeTraps: speedReport?.buckets?.overtimeTraps?.length || 0,
+                        sunkCostSkips: speedReport?.buckets?.sunkCostSkips?.length || 0,
+                      }
+                    : undefined,
                 },
               })}
               lang={reviewLang}
@@ -951,6 +959,26 @@ export default function TestResultModal({
                       userWrongOption={
                         userAns !== undefined && userAns !== activeReviewQ.correctIndex
                           ? getOptionsList(activeReviewQ, reviewLang)[userAns] || ''
+                          : ''
+                      }
+                      questionImage={getQuestionImage(activeReviewQ, reviewLang)}
+                      timeSpentSeconds={
+                        speedReport.hasRealTiming ? Number(questionTimes?.[activeReviewQ.id] || 0) : 0
+                      }
+                      idealSeconds={
+                        classifyQuestionSpeed(
+                          activeReviewQ,
+                          questionTimes?.[activeReviewQ.id] || 0,
+                          userAns
+                        ).idealSeconds
+                      }
+                      paceLabel={
+                        speedReport.hasRealTiming
+                          ? classifyQuestionSpeed(
+                              activeReviewQ,
+                              questionTimes?.[activeReviewQ.id] || 0,
+                              userAns
+                            ).label
                           : ''
                       }
                       questionId={`${test.id}_${activeReviewQ.id}`}

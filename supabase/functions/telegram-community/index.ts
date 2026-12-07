@@ -10,11 +10,13 @@ import { createClient, SupabaseClient } from 'https://esm.sh/@supabase/supabase-
 import {
   bumpPromptCacheHit,
   computeCacheKey,
+  findSimilarPromptCache,
   getTodayIst,
   invokeGeminiVision,
   invokeTextWaterfall,
   jsonRes,
   readPromptCache,
+  submitCacheFeedback,
   writePromptCache,
 } from '../_shared/aiWaterfall.ts';
 
@@ -67,6 +69,69 @@ function formatAiReplyHtml(rawText: string, cached: boolean, model: string): str
     `🔗 <i>Save AI Tricks + Full 21,525 PYQ Bank:</i> <a href="${SITE_URL}/pyq-explorer?utm_source=tg_group_ai">RailwayPrep PYQ Explorer</a>\n` +
     `👑 <i>50/day AI + Photo Doubt Solver:</i> <a href="${SITE_URL}/pricing?utm_source=tg_group_ai">Maha VIP ₹129 (Code: MAHA20)</a>`
   );
+}
+
+function buildAiReplyMarkup(cacheKey?: string) {
+  if (!cacheKey || cacheKey.length < 24) return undefined;
+  const prefix = cacheKey.slice(0, 32);
+  return {
+    inline_keyboard: [
+      [
+        { text: '👍 Helpful', callback_data: `v:1:${prefix}` },
+        { text: '👎 Wrong', callback_data: `v:-1:${prefix}` },
+        { text: '📌 Save to Diary', callback_data: `s:${prefix}` },
+      ],
+    ],
+  };
+}
+
+async function resolveLinkedWebTier(
+  adminClient: SupabaseClient,
+  tgUserId: number
+): Promise<{ userId: string | null; freshLimit: number; totalLimit: number; preferPremium: boolean; tierLabel: string }> {
+  try {
+    const { data: link } = await adminClient
+      .from('telegram_account_links')
+      .select('user_id')
+      .eq('tg_user_id', tgUserId)
+      .maybeSingle();
+    if (!link?.user_id) {
+      return { userId: null, freshLimit: TG_FRESH_LIMIT, totalLimit: TG_TOTAL_LIMIT, preferPremium: false, tierLabel: 'free' };
+    }
+    const { data: prof } = await adminClient
+      .from('profiles')
+      .select('email, is_admin, is_pass_pro, pass_pro_plan, pass_pro_expires_at')
+      .eq('id', link.user_id)
+      .maybeSingle();
+
+    if (prof?.is_admin || String(prof?.email || '').toLowerCase() === 'mdtasleem7645@gmail.com') {
+      return { userId: link.user_id, freshLimit: 1000, totalLimit: 99999, preferPremium: true, tierLabel: 'admin' };
+    }
+    const isProActive = Boolean(
+      prof?.is_pass_pro &&
+        (!prof?.pass_pro_expires_at || new Date(prof.pass_pro_expires_at).getTime() > Date.now())
+    );
+    if (!isProActive) {
+      return { userId: link.user_id, freshLimit: TG_FRESH_LIMIT, totalLimit: 8, preferPremium: false, tierLabel: 'linked_free' };
+    }
+    if (prof?.pass_pro_plan !== 'paid') {
+      return { userId: link.user_id, freshLimit: 5, totalLimit: 9999, preferPremium: false, tierLabel: 'referral_trial' };
+    }
+    const { data: latestPay } = await adminClient
+      .from('pass_pro_payments')
+      .select('amount, notes')
+      .eq('user_id', link.user_id)
+      .eq('status', 'approved')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const isMaha = Number(latestPay?.amount || 0) >= 120 || String(latestPay?.notes || '').includes('[MAHA VIP]');
+    return isMaha
+      ? { userId: link.user_id, freshLimit: 50, totalLimit: 9999, preferPremium: true, tierLabel: 'maha_vip' }
+      : { userId: link.user_id, freshLimit: 15, totalLimit: 9999, preferPremium: false, tierLabel: 'pass_pro' };
+  } catch {
+    return { userId: null, freshLimit: TG_FRESH_LIMIT, totalLimit: TG_TOTAL_LIMIT, preferPremium: false, tierLabel: 'free' };
+  }
 }
 
 async function sha256Hex(input: string): Promise<string> {
@@ -198,7 +263,10 @@ async function handleAiAsk(opts: {
   photos?: Array<Record<string, unknown>>;
 }) {
   const today = getTodayIst();
-  const usage = await readTgUsage(opts.adminClient, opts.tgUserId, today);
+  const [usage, tierInfo] = await Promise.all([
+    readTgUsage(opts.adminClient, opts.tgUserId, today),
+    resolveLinkedWebTier(opts.adminClient, opts.tgUserId),
+  ]);
   const hasPhoto = Array.isArray(opts.photos) && opts.photos.length > 0;
   const cleanQuery = opts.queryText.trim().slice(0, 900);
 
@@ -211,20 +279,20 @@ async function handleAiAsk(opts: {
         `✨ <b>RailwayPrep AI Tutor Use Karein:</b>\n` +
         `• Likhein: <code>/ask Train 120m long crosses pole in 6s speed?</code>\n` +
         `• Ya kisi Maths/Science question ki <b>Photo</b> bhejkar caption me <code>/ask</code> likhein!\n` +
-        `• Free Limit: <b>${TG_FRESH_LIMIT} fresh doubts/day</b>`,
+        `• Daily Limit (${escHtml(tierInfo.tierLabel)}): <b>${tierInfo.freshLimit} fresh doubts/day</b>`,
     });
     return;
   }
 
   // Handle Photo Question in Telegram
   if (hasPhoto && opts.photos) {
-    if (usage.fresh >= TG_FRESH_LIMIT) {
+    if (usage.fresh >= tierInfo.freshLimit) {
       await tgApi(opts.botToken, 'sendMessage', {
         chat_id: opts.chatId,
         reply_to_message_id: opts.replyTo,
         parse_mode: 'HTML',
         text:
-          `⏳ Aaj ke <b>${TG_FRESH_LIMIT} Telegram AI doubts</b> poore ho gaye!\n` +
+          `⏳ Aaj ke <b>${tierInfo.freshLimit} Telegram AI doubts</b> poore ho gaye!\n` +
           `🚀 Website par <b>Free 2/day + Camera Photo Doubt Solver</b> ke liye login karein:\n` +
           `👉 <a href="${SITE_URL}/tools/ai-photo-doubt-solver?utm_source=tg_limit">RailwayPrep Photo Doubt Solver</a>`,
       });
@@ -253,8 +321,9 @@ async function handleAiAsk(opts: {
         '3. **5-Sec CBT Short Trick + Correct Answer**',
       ].join('\n'),
       systemPrompt: 'You are @RailwayPrepOfficialBot AI coach for Indian Railway CBT exams (ALP, NTPC, Group D). Keep formatting concise for Telegram.',
-      preferPremium: false,
-      maxOutputTokens: 600,
+      preferPremium: tierInfo.preferPremium,
+      maxOutputTokens: 850,
+      enableCodeExecution: true,
     });
 
     if (!vRes.configured) {
@@ -284,6 +353,20 @@ async function handleAiAsk(opts: {
       return;
     }
 
+    const imgFingerprint = await sha256Hex(`${img.base64.slice(0, 6000)}:${img.base64.length}`);
+    const photoCacheKey = await computeCacheKey('photo_doubt', 'hi', imgFingerprint, cleanQuery);
+    await writePromptCache(opts.adminClient, {
+      cacheKey: photoCacheKey,
+      mode: 'photo_doubt',
+      lang: 'hi',
+      topic: 'Telegram Photo Doubt',
+      questionPreview: cleanQuery || 'Telegram Photo Doubt',
+      modelUsed: vRes.model,
+      provider: vRes.provider || 'gemini',
+      explanation: vRes.text,
+      sourceType: 'vision',
+    });
+
     await recordTgUsage(opts.adminClient, opts.tgUserId, today, usage.fresh + 1, usage.cached, vRes.model, usage.useDb);
     await tgApi(opts.botToken, 'sendMessage', {
       chat_id: opts.chatId,
@@ -291,16 +374,25 @@ async function handleAiAsk(opts: {
       parse_mode: 'HTML',
       disable_web_page_preview: true,
       text: formatAiReplyHtml(vRes.text, false, vRes.model),
+      reply_markup: buildAiReplyMarkup(photoCacheKey),
     });
     return;
   }
 
-  // Handle Text Doubt (Check Supabase Cache FIRST for ₹0 repeat cost!)
+  // Handle Text Doubt (Check Exact Cache + Number-Aware Fuzzy Cache FIRST for ₹0 repeat cost!)
   const cacheKey = await computeCacheKey('shortcut', 'hi', cleanQuery, '');
-  const cachedRow = await readPromptCache(opts.adminClient, cacheKey);
+  let resolvedKey = cacheKey;
+  let cachedRow = await readPromptCache(opts.adminClient, cacheKey);
+  if (!cachedRow) {
+    const sim = await findSimilarPromptCache(opts.adminClient, 'shortcut', 'hi', cleanQuery, 0.65);
+    if (sim?.explanation) {
+      cachedRow = sim;
+      resolvedKey = sim.cache_key || cacheKey;
+    }
+  }
 
   if (cachedRow) {
-    if (usage.fresh + usage.cached >= TG_TOTAL_LIMIT) {
+    if (usage.fresh + usage.cached >= tierInfo.totalLimit) {
       await tgApi(opts.botToken, 'sendMessage', {
         chat_id: opts.chatId,
         reply_to_message_id: opts.replyTo,
@@ -313,7 +405,7 @@ async function handleAiAsk(opts: {
       return;
     }
 
-    await bumpPromptCacheHit(opts.adminClient, cacheKey, cachedRow.hit_count);
+    await bumpPromptCacheHit(opts.adminClient, resolvedKey, cachedRow.hit_count);
     await recordTgUsage(opts.adminClient, opts.tgUserId, today, usage.fresh, usage.cached + 1, cachedRow.model_used, usage.useDb);
     await tgApi(opts.botToken, 'sendMessage', {
       chat_id: opts.chatId,
@@ -321,17 +413,18 @@ async function handleAiAsk(opts: {
       parse_mode: 'HTML',
       disable_web_page_preview: true,
       text: formatAiReplyHtml(cachedRow.explanation, true, cachedRow.model_used),
+      reply_markup: buildAiReplyMarkup(resolvedKey),
     });
     return;
   }
 
-  if (usage.fresh >= TG_FRESH_LIMIT) {
+  if (usage.fresh >= tierInfo.freshLimit) {
     await tgApi(opts.botToken, 'sendMessage', {
       chat_id: opts.chatId,
       reply_to_message_id: opts.replyTo,
       parse_mode: 'HTML',
       text:
-        `⏳ Aaj ke <b>${TG_FRESH_LIMIT} fresh Telegram AI doubts</b> poore ho gaye!\n` +
+        `⏳ Aaj ke <b>${tierInfo.freshLimit} fresh Telegram AI doubts</b> poore ho gaye!\n` +
         `💡 Website par <b>2 free AI doubts + Mistake Notebook Save</b> roz milte hain:\n` +
         `👉 <a href="${SITE_URL}/pyq-explorer?utm_source=tg_limit">RailwayPrep PYQ Explorer</a>`,
     });
@@ -347,12 +440,16 @@ async function handleAiAsk(opts: {
     `3. **-0.33 Trap Alert** (1 line)`,
   ].join('\n');
 
-  const aiRes = await invokeTextWaterfall(
-    false,
-    'You are @RailwayPrepOfficialBot, an expert Indian Railway (RRB ALP, NTPC, Group D, Technician) teacher. Keep answers crisp, calculation-accurate, under 180 words, and helpful.',
-    prompt,
-    520
-  );
+  const isMath = /(\d+\s*[+\-*/=^%]|train|speed|percent|profit|loss|ratio|interest|ohm|volt|work|time|angle)/i.test(cleanQuery);
+  const aiRes = await invokeTextWaterfall({
+    preferPremium: tierInfo.preferPremium,
+    systemPrompt:
+      'You are @RailwayPrepOfficialBot, an expert Indian Railway (RRB ALP, NTPC, Group D, Technician) teacher. Keep answers crisp, calculation-accurate, under 180 words, and helpful.',
+    userPrompt: prompt,
+    maxTokens: 780,
+    tools: isMath ? ['code_execution'] : undefined,
+    thinkingLevel: 'low',
+  });
 
   if (!aiRes.configured) {
     await tgApi(opts.botToken, 'sendMessage', {
@@ -398,18 +495,66 @@ async function handleAiAsk(opts: {
     parse_mode: 'HTML',
     disable_web_page_preview: true,
     text: formatAiReplyHtml(aiRes.text, false, aiRes.model),
+    reply_markup: buildAiReplyMarkup(cacheKey),
   });
 }
 
 async function handleStaticCommand(
   botToken: string,
+  adminClient: SupabaseClient,
   chatId: number,
   replyTo: number,
+  tgUserId: number,
+  tgUsername: string,
   text: string
 ) {
   const parts = text.trim().split(/\s+/);
   const cmd = parts[0].split('@')[0].toLowerCase();
   const arg = parts.slice(1).join(' ').trim();
+
+  if (cmd === '/start' && arg.toLowerCase().startsWith('link_')) {
+    const code = arg.slice(5).trim();
+    if (!code) return true;
+    const { data: codeRow } = await adminClient
+      .from('telegram_link_codes')
+      .select('code, user_id, expires_at')
+      .eq('code', code)
+      .maybeSingle();
+
+    if (!codeRow || new Date(codeRow.expires_at).getTime() <= Date.now()) {
+      await tgApi(botToken, 'sendMessage', {
+        chat_id: chatId,
+        reply_to_message_id: replyTo,
+        parse_mode: 'HTML',
+        text: `⚠️ Yeh Telegram link code expire ho gaya hai ya invalid hai. Website Dashboard → Account se naya link generate karein.`,
+      });
+      return true;
+    }
+
+    await adminClient.from('telegram_account_links').upsert(
+      {
+        tg_user_id: tgUserId,
+        user_id: codeRow.user_id,
+        tg_username: tgUsername || null,
+        linked_at: new Date().toISOString(),
+      },
+      { onConflict: 'tg_user_id' }
+    );
+    await adminClient.from('telegram_link_codes').delete().eq('code', code);
+
+    const tierInfo = await resolveLinkedWebTier(adminClient, tgUserId);
+    await tgApi(botToken, 'sendMessage', {
+      chat_id: chatId,
+      reply_to_message_id: replyTo,
+      parse_mode: 'HTML',
+      text:
+        `✅ <b>RailwayPrep Website Account Linked!</b>\n` +
+        `• Active Plan: <b>${escHtml(tierInfo.tierLabel.toUpperCase())}</b>\n` +
+        `• Telegram AI Limit: <b>${tierInfo.freshLimit}/day</b>\n` +
+        `• Ab kisi bhi AI reply par <b>📌 Save to Diary</b> dabate hi woh aapki Website Mistake Notebook mein sync hoga!`,
+    });
+    return true;
+  }
 
   if (cmd === '/start' || cmd === '/help') {
     await tgApi(botToken, 'sendMessage', {
@@ -592,9 +737,98 @@ Deno.serve(async (req) => {
     }
 
     const update = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+    const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const cq = update.callback_query as Record<string, unknown> | undefined;
     if (cq?.id) {
-      await tgApi(BOT_TOKEN, 'answerCallbackQuery', { callback_query_id: cq.id });
+      const cqData = String(cq.data || '');
+      const cqUserId = Number((cq.from as Record<string, unknown>)?.id || 0);
+      let toast = 'Done!';
+
+      if (cqData.startsWith('v:') && cqUserId) {
+        const parts = cqData.split(':');
+        const voteVal: 1 | -1 = Number(parts[1]) < 0 ? -1 : 1;
+        const keyPrefix = parts[2] || '';
+        const { data: row } = await adminClient
+          .from('ai_explanation_cache')
+          .select('cache_key')
+          .like('cache_key', `${keyPrefix}%`)
+          .limit(1)
+          .maybeSingle();
+        if (row?.cache_key) {
+          await submitCacheFeedback(adminClient, {
+            cacheKey: row.cache_key,
+            actorKey: `tg:${cqUserId}`,
+            vote: voteVal,
+          });
+          toast = voteVal > 0 ? '👍 Thanks for verifying!' : '👎 Flagged for quality review!';
+        }
+      } else if (cqData.startsWith('s:') && cqUserId) {
+        const keyPrefix = cqData.slice(2);
+        const { data: link } = await adminClient
+          .from('telegram_account_links')
+          .select('user_id')
+          .eq('tg_user_id', cqUserId)
+          .maybeSingle();
+
+        if (!link?.user_id) {
+          toast = 'Link Website Account in Dashboard → Account first!';
+        } else {
+          const { data: row } = await adminClient
+            .from('ai_explanation_cache')
+            .select('cache_key, topic, question_preview, explanation')
+            .like('cache_key', `${keyPrefix}%`)
+            .limit(1)
+            .maybeSingle();
+          if (row?.explanation) {
+            const { data: st } = await adminClient
+              .from('user_study_state')
+              .select('mistakes_json, pyq_progress_json, streak_json')
+              .eq('user_id', link.user_id)
+              .maybeSingle();
+            const existing = Array.isArray(st?.mistakes_json) ? st.mistakes_json : [];
+            const id = `tg_${keyPrefix.slice(0, 14)}`;
+            const already = existing.some((m: Record<string, unknown>) => m?.id === id);
+            if (!already) {
+              const now = Date.now();
+              const nextMistakes = [
+                {
+                  id,
+                  subject: 'Telegram AI Doubt',
+                  topic: row.topic || 'Telegram Doubt',
+                  question: { hi: row.question_preview || 'Telegram AI Doubt', en: row.question_preview || 'Telegram AI Doubt' },
+                  options: { hi: ['Review Solution'], en: ['Review Solution'] },
+                  correctIndex: 0,
+                  solution: { hi: row.explanation, en: row.explanation },
+                  aiTrickNote: row.explanation,
+                  srsStreak: 0,
+                  srsIntervalDays: 1,
+                  srsReviewCount: 0,
+                  srsMastered: false,
+                  srsNextReviewAt: now,
+                },
+                ...existing,
+              ].slice(0, 300);
+              await adminClient.from('user_study_state').upsert(
+                {
+                  user_id: link.user_id,
+                  mistakes_json: nextMistakes,
+                  pyq_progress_json: st?.pyq_progress_json || {},
+                  streak_json: st?.streak_json || {},
+                  updated_at: new Date().toISOString(),
+                },
+                { onConflict: 'user_id' }
+              );
+            }
+            toast = '📌 Saved to your Website Mistake Diary!';
+          }
+        }
+      }
+
+      await tgApi(BOT_TOKEN, 'answerCallbackQuery', {
+        callback_query_id: cq.id,
+        text: toast,
+        show_alert: toast.startsWith('Link Website'),
+      });
       return jsonRes({ ok: true });
     }
 
@@ -661,7 +895,6 @@ Deno.serve(async (req) => {
       return jsonRes({ ok: true, action: 'digialm_assist' });
     }
 
-    const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const lowerText = text.toLowerCase();
     const replyFrom = ((msg.reply_to_message as Record<string, unknown>)?.from as Record<string, unknown>) || {};
     const repliedToBot =
@@ -690,7 +923,8 @@ Deno.serve(async (req) => {
 
     // 4. Other Instant Commands
     if (text.startsWith('/')) {
-      await handleStaticCommand(BOT_TOKEN, chatId, msgId, text);
+      const tgUsername = String(fromUser.username || '');
+      await handleStaticCommand(BOT_TOKEN, adminClient, chatId, msgId, tgUserId, tgUsername, text);
     }
 
     return jsonRes({ ok: true });

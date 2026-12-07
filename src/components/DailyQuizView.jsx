@@ -736,6 +736,7 @@ function RapidQuizRunnerModal({
                           ] || ''
                         : ''
                     }
+                    questionImage={getQuestionImage(currentQ, lang)}
                     questionId={`dq_${currentQ.id}`}
                     subject={currentQ.subject || quiz.subject || 'Daily Rapid Quiz'}
                     topic={currentQ.topic || quiz.title || 'Daily Rapid Quiz'}

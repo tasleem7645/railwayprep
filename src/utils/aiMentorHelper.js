@@ -1,13 +1,37 @@
-import { supabase } from '../lib/supabaseClient';
-import { notifyStudyStateChanged } from './studySyncEvents';
-import { trackEvent } from './googleServices';
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabase } from '../lib/supabaseClient.js';
+import { notifyStudyStateChanged } from './studySyncEvents.js';
+import { trackEvent } from './googleServices.js';
+import { analyzeWeakTopics, readTopicStats } from './topicPerformance.js';
+import { isMistakeDue } from './mistakeSpacedRepetition.js';
+import { loadPyqProgress } from './pyqProgress.js';
 
 export const MISTAKE_STORAGE_KEY = 'railwayprep_mistake_notebook';
 
+let activeTtsAudio = null;
+let ttsSessionSeq = 0;
+const ttsAudioCache = new Map();
+
 export function cleanTextForSpeech(text = '') {
   return String(text || '')
+    .replace(/\[\[ACTION:[^\]]+\]\]/g, ' ')
+    .replace(/\\d?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '$1 by $2')
+    .replace(/\\sqrt\s*\{([^{}]+)\}/g, 'square root of $1')
+    .replace(/\\times/g, ' times ')
+    .replace(/\\div/g, ' divided by ')
+    .replace(/\\pm/g, ' plus or minus ')
+    .replace(/\\leq?/g, ' less than or equal to ')
+    .replace(/\\geq?/g, ' greater than or equal to ')
+    .replace(/\\neq/g, ' not equal to ')
+    .replace(/\\theta/g, ' theta ')
+    .replace(/\\pi/g, ' pi ')
+    .replace(/\\circ|\^\\circ/g, ' degrees ')
+    .replace(/\^2\b/g, ' square ')
+    .replace(/\^3\b/g, ' cube ')
+    .replace(/\\[a-zA-Z]+/g, ' ')
+    .replace(/₹/g, 'rupees ')
+    .replace(/%/g, ' percent ')
     .replace(/\*\*/g, '')
-    .replace(/[`#>*]/g, ' ')
+    .replace(/[`#>*${}\\]/g, ' ')
     .replace(/[^\p{L}\p{N}\p{P}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -15,6 +39,14 @@ export function cleanTextForSpeech(text = '') {
 }
 
 export function stopAiSpeech() {
+  ttsSessionSeq += 1;
+  try {
+    if (activeTtsAudio) {
+      activeTtsAudio.pause();
+      activeTtsAudio.src = '';
+      activeTtsAudio = null;
+    }
+  } catch {}
   try {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -22,30 +54,26 @@ export function stopAiSpeech() {
   } catch {}
 }
 
-export function speakAiText(text, lang = 'hi', onEnd = null) {
+function speakWithBrowserSynthesis(cleaned, lang = 'hi', onEnd = null, token = ttsSessionSeq) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
     if (typeof onEnd === 'function') onEnd();
     return false;
   }
   try {
+    if (token !== ttsSessionSeq) return false;
     window.speechSynthesis.cancel();
-    const cleaned = cleanTextForSpeech(text);
-    if (!cleaned) {
-      if (typeof onEnd === 'function') onEnd();
-      return false;
-    }
     const utter = new SpeechSynthesisUtterance(cleaned);
     utter.lang = lang === 'en' ? 'en-IN' : 'hi-IN';
-    utter.rate = 0.96;
+    utter.rate = 0.97;
     const voices = window.speechSynthesis.getVoices?.() || [];
     const targetPrefix = lang === 'en' ? 'en-IN' : 'hi';
     const match = voices.find((v) => v.lang?.toLowerCase().startsWith(targetPrefix.toLowerCase()));
     if (match) utter.voice = match;
     utter.onend = () => {
-      if (typeof onEnd === 'function') onEnd();
+      if (token === ttsSessionSeq && typeof onEnd === 'function') onEnd();
     };
     utter.onerror = () => {
-      if (typeof onEnd === 'function') onEnd();
+      if (token === ttsSessionSeq && typeof onEnd === 'function') onEnd();
     };
     window.speechSynthesis.speak(utter);
     return true;
@@ -53,6 +81,82 @@ export function speakAiText(text, lang = 'hi', onEnd = null) {
     if (typeof onEnd === 'function') onEnd();
     return false;
   }
+}
+
+export function speakAiText(text, lang = 'hi', onEnd = null, opts = {}) {
+  stopAiSpeech();
+  const token = ttsSessionSeq;
+  const cleaned = cleanTextForSpeech(text);
+  if (!cleaned) {
+    if (typeof onEnd === 'function') onEnd();
+    return false;
+  }
+
+  const allowCloudTts = opts?.preferCloud !== false && typeof window !== 'undefined' && typeof Audio !== 'undefined';
+  if (!allowCloudTts) {
+    return speakWithBrowserSynthesis(cleaned, lang, onEnd, token);
+  }
+
+  const cacheKey = `${lang}::${cleaned.slice(0, 400)}`;
+  const playBase64Audio = (b64, mime = 'audio/wav') => {
+    if (token !== ttsSessionSeq) return;
+    try {
+      const audio = new Audio(`data:${mime};base64,${b64}`);
+      activeTtsAudio = audio;
+      audio.onended = () => {
+        if (activeTtsAudio === audio) activeTtsAudio = null;
+        if (token === ttsSessionSeq && typeof onEnd === 'function') onEnd();
+      };
+      audio.onerror = () => {
+        if (activeTtsAudio === audio) activeTtsAudio = null;
+        speakWithBrowserSynthesis(cleaned, lang, onEnd, token);
+      };
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => speakWithBrowserSynthesis(cleaned, lang, onEnd, token));
+      }
+    } catch {
+      speakWithBrowserSynthesis(cleaned, lang, onEnd, token);
+    }
+  };
+
+  if (ttsAudioCache.has(cacheKey)) {
+    const cached = ttsAudioCache.get(cacheKey);
+    playBase64Audio(cached.audioBase64, cached.mimeType);
+    return true;
+  }
+
+  // Try natural Indian Hinglish cloud TTS (Sarvam) when logged in; seamlessly fall back to browser TTS
+  (async () => {
+    try {
+      const { data: sess } = await supabase.auth.getSession();
+      if (!sess?.session?.access_token || token !== ttsSessionSeq) {
+        speakWithBrowserSynthesis(cleaned, lang, onEnd, token);
+        return;
+      }
+      const { data } = await supabase.functions.invoke('ai-tutor', {
+        body: { mode: 'tts', text: cleaned.slice(0, 900), lang },
+      });
+      if (token !== ttsSessionSeq) return;
+      if (data?.available && data?.audioBase64) {
+        if (ttsAudioCache.size > 15) {
+          const oldestKey = ttsAudioCache.keys().next().value;
+          if (oldestKey) ttsAudioCache.delete(oldestKey);
+        }
+        ttsAudioCache.set(cacheKey, {
+          audioBase64: data.audioBase64,
+          mimeType: data.mimeType || 'audio/wav',
+        });
+        playBase64Audio(data.audioBase64, data.mimeType || 'audio/wav');
+        return;
+      }
+    } catch {}
+    if (token === ttsSessionSeq) {
+      speakWithBrowserSynthesis(cleaned, lang, onEnd, token);
+    }
+  })();
+
+  return true;
 }
 
 export async function invokeAiMentor(bodyPayload) {
@@ -98,6 +202,153 @@ export async function invokeAiMentor(bodyPayload) {
   return data;
 }
 
+export async function invokeAiMentorStream(bodyPayload, { onDelta = null } = {}) {
+  try {
+    const { data: sessData } = await supabase.auth.getSession();
+    const token = sessData?.session?.access_token || '';
+    if (!token) {
+      throw new Error('Login required to use AI Doubt Tutor');
+    }
+
+    const resp = await fetch(`${SUPABASE_URL}/functions/v1/ai-tutor`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ ...bodyPayload, stream: true }),
+    });
+
+    const contentType = resp.headers.get('content-type') || '';
+    if (!resp.ok) {
+      const errJson = await resp.json().catch(() => ({}));
+      const err = new Error(errJson?.error || `AI stream HTTP ${resp.status}`);
+      err.limitReached = Boolean(errJson?.limit_reached || resp.status === 429);
+      throw err;
+    }
+
+    if (!contentType.includes('text/event-stream') || !resp.body) {
+      const jsonData = await resp.json();
+      if (jsonData?.limit_reached) {
+        const err = new Error(jsonData.error || 'Daily free limit reached.');
+        err.limitReached = true;
+        throw err;
+      }
+      if (jsonData?.explanation && typeof onDelta === 'function') {
+        onDelta(jsonData.explanation, jsonData.explanation);
+      }
+      return jsonData;
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let accumulated = '';
+    let donePayload = null;
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || '';
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line.startsWith('data:')) continue;
+        const jsonStr = line.slice(5).trim();
+        if (!jsonStr || jsonStr === '[DONE]') continue;
+        try {
+          const ev = JSON.parse(jsonStr);
+          if (ev?.type === 'delta' && typeof ev.text === 'string') {
+            accumulated += ev.text;
+            const visible = accumulated.replace(/\[\[ACTION:[^\]]*(?:\]\])?/g, '').trimEnd();
+            if (typeof onDelta === 'function') onDelta(ev.text, visible);
+          } else if (ev?.type === 'done') {
+            donePayload = ev;
+          } else if (ev?.type === 'error') {
+            const err = new Error(ev.error || 'AI stream error');
+            err.limitReached = Boolean(ev.limit_reached);
+            throw err;
+          }
+        } catch (parseOrStreamErr) {
+          if (parseOrStreamErr?.message && !/JSON/.test(parseOrStreamErr.message)) {
+            throw parseOrStreamErr;
+          }
+        }
+      }
+    }
+
+    if (donePayload) return donePayload;
+    if (accumulated) {
+      return { ok: true, configured: true, explanation: accumulated };
+    }
+    return await invokeAiMentor(bodyPayload);
+  } catch (err) {
+    if (err?.limitReached || /Login required/i.test(String(err?.message || ''))) {
+      throw err;
+    }
+    // Safe fallback to standard Supabase invoke if streaming fetch hits browser/network issues
+    const res = await invokeAiMentor(bodyPayload);
+    if (res?.explanation && typeof onDelta === 'function') {
+      onDelta(res.explanation, res.explanation);
+    }
+    return res;
+  }
+}
+
+export async function submitAiFeedback(cacheKey, vote, reason = '') {
+  if (!cacheKey) return { ok: false };
+  try {
+    const { data, error } = await supabase.functions.invoke('ai-tutor', {
+      body: { mode: 'feedback', cacheKey, vote, reason },
+    });
+    if (error) return { ok: false };
+    trackEvent('ai_feedback_vote', { vote });
+    return data || { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export async function fetchAiQuota() {
+  try {
+    const { data, error } = await supabase.functions.invoke('ai-tutor', {
+      body: { mode: 'quota' },
+    });
+    if (error || !data?.ok) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+export function getSaarthiTelemetryContext(extra = {}) {
+  const ctx = { ...extra };
+  if (typeof window === 'undefined') return ctx;
+  try {
+    const mistakes = JSON.parse(localStorage.getItem(MISTAKE_STORAGE_KEY) || '[]');
+    const safeMistakes = Array.isArray(mistakes) ? mistakes : [];
+    const streakRaw = JSON.parse(localStorage.getItem('railwayprep_study_streak_v1') || '{}');
+    const topicStats = readTopicStats();
+    const pyqProgress = loadPyqProgress();
+    const report = analyzeWeakTopics({
+      testAttempts: [],
+      topicStats,
+      pyqProgress,
+      mistakes: safeMistakes,
+    });
+    ctx.dueMistakesCount = safeMistakes.filter((m) => isMistakeDue(m)).length;
+    ctx.streakDays = Number(streakRaw?.currentStreak || 0);
+    ctx.weakTopics = (report?.weakTopics || []).slice(0, 4).map((w) => ({
+      subject: w.subject,
+      topic: w.topic,
+      accuracy: w.accuracy,
+    }));
+  } catch {}
+  return ctx;
+}
+
 export function hashQuestionFallback(str = '') {
   let h = 0;
   for (let i = 0; i < str.length; i += 1) {
@@ -110,11 +361,13 @@ export function saveTrickToMistakeNotebook({
   question,
   options = [],
   correctOption = '',
+  correctIndex = null,
   topic = 'Railway Exam',
   subject = '',
   questionId = '',
   lang = 'hi',
   fallbackHint = '',
+  image = null,
   aiText,
 }) {
   if (!aiText || !question) return false;
@@ -136,16 +389,26 @@ export function saveTrickToMistakeNotebook({
     if (idx >= 0) {
       list[idx] = { ...list[idx], aiTrickNote: aiText };
     } else {
-      const correctIdx = Math.max(0, options.findIndex((o) => String(o) === String(correctOption)));
+      const resolvedCorrectIdx =
+        Number.isFinite(Number(correctIndex)) && Number(correctIndex) >= 0
+          ? Number(correctIndex)
+          : Math.max(0, options.findIndex((o) => String(o) === String(correctOption)));
+      const now = Date.now();
       list.push({
         id: targetId,
         subject: subject || topic.split('•')[0]?.trim() || 'Railway Exam',
         topic,
         question,
         options,
-        correctIndex: correctIdx,
+        correctIndex: resolvedCorrectIdx,
+        ...(image ? { image } : {}),
         solution: fallbackHint || aiText,
         aiTrickNote: aiText,
+        srsStreak: 0,
+        srsIntervalDays: 1,
+        srsReviewCount: 0,
+        srsMastered: false,
+        srsNextReviewAt: now,
       });
     }
 
@@ -158,7 +421,7 @@ export function saveTrickToMistakeNotebook({
   }
 }
 
-export function compressImageToBase64(file, maxWidth = 1024, quality = 0.8) {
+export function compressImageToBase64(file, maxWidth = 1024, quality = 0.82) {
   return new Promise((resolve, reject) => {
     if (!file) {
       reject(new Error('No image selected'));
@@ -183,10 +446,68 @@ export function compressImageToBase64(file, maxWidth = 1024, quality = 0.8) {
           dataUrl,
           base64: dataUrl.split(',')[1] || '',
           mimeType: 'image/jpeg',
+          width: w,
+          height: h,
         });
       };
       img.src = String(reader.result || '');
     };
     reader.readAsDataURL(file);
+  });
+}
+
+export function transformDataUrlToBase64(
+  dataUrl,
+  { rotationDeg = 0, cropRect = null, maxWidth = 1024, quality = 0.85 } = {}
+) {
+  return new Promise((resolve, reject) => {
+    if (!dataUrl) {
+      reject(new Error('No image data'));
+      return;
+    }
+    const img = new Image();
+    img.onerror = () => reject(new Error('Invalid image data'));
+    img.onload = () => {
+      const rot = ((rotationDeg % 360) + 360) % 360;
+      const rotCanvas = document.createElement('canvas');
+      const swap = rot === 90 || rot === 270;
+      rotCanvas.width = swap ? img.height : img.width;
+      rotCanvas.height = swap ? img.width : img.height;
+      const rCtx = rotCanvas.getContext('2d');
+      rCtx.translate(rotCanvas.width / 2, rotCanvas.height / 2);
+      rCtx.rotate((rot * Math.PI) / 180);
+      rCtx.drawImage(img, -img.width / 2, -img.height / 2);
+
+      // Normalized cropRect { x, y, w, h } in [0..1]
+      const rx = cropRect ? Math.max(0, Math.min(0.95, Number(cropRect.x || 0))) : 0;
+      const ry = cropRect ? Math.max(0, Math.min(0.95, Number(cropRect.y || 0))) : 0;
+      const rw = cropRect ? Math.max(0.05, Math.min(1 - rx, Number(cropRect.w || 1))) : 1;
+      const rh = cropRect ? Math.max(0.05, Math.min(1 - ry, Number(cropRect.h || 1))) : 1;
+
+      const sx = Math.round(rx * rotCanvas.width);
+      const sy = Math.round(ry * rotCanvas.height);
+      const sw = Math.max(10, Math.round(rw * rotCanvas.width));
+      const sh = Math.max(10, Math.round(rh * rotCanvas.height));
+
+      const scale = sw > maxWidth ? maxWidth / sw : 1;
+      const outW = Math.max(1, Math.round(sw * scale));
+      const outH = Math.max(1, Math.round(sh * scale));
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = outW;
+      outCanvas.height = outH;
+      const oCtx = outCanvas.getContext('2d');
+      oCtx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
+
+      const nextDataUrl = outCanvas.toDataURL('image/jpeg', quality);
+      resolve({
+        dataUrl: nextDataUrl,
+        base64: nextDataUrl.split(',')[1] || '',
+        mimeType: 'image/jpeg',
+        width: outW,
+        height: outH,
+      });
+    };
+    img.src = dataUrl;
   });
 }

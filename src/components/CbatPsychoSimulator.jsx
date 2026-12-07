@@ -15,6 +15,7 @@ import {
   evaluateFullCbatResult,
 } from '../utils/cbatEngine';
 import { trackEvent } from '../utils/googleServices';
+import AiInlineActionCard from './AiInlineActionCard';
 
 function IsometricBrickCluster({ blocks, highlightLabel }) {
   // Painter's algorithm sort: lowest z first, then back-to-front along isometric view
@@ -137,7 +138,12 @@ function SimilarityGlyphSvg({ glyph, size = 76 }) {
   );
 }
 
-export default function CbatPsychoSimulator({ onStartMock }) {
+export default function CbatPsychoSimulator({
+  onStartMock,
+  user = null,
+  onOpenAuth = null,
+  onOpenPassPro = null,
+}) {
   // 'hub' | 'briefing' | 'running' | 'battery_result' | 'final_result'
   const [stage, setStage] = useState('hub');
   const [isFullExam, setIsFullExam] = useState(false);
@@ -474,6 +480,31 @@ export default function CbatPsychoSimulator({ onStartMock }) {
             );
           })}
         </div>
+
+        <AiInlineActionCard
+          title="🧠 AI CBAT Psycho Coach (T >= 42 Strategy)"
+          subtitle="Aapke 5-battery T-scores ke hisaab se speed, visual scanning aur memory drill tips"
+          buttonLabel="Get AI CBAT Coaching"
+          payloadBuilder={() => ({
+            mode: 'cbat_coach',
+            cbatSummary: {
+              allQualified: report.allQualified,
+              averageTScore: report.averageTScore,
+              meritContributionOutOf30: report.meritContributionOutOf30,
+              batteries: report.batteryResults.map((b) => ({
+                name: b.name,
+                rawScore: b.rawScore,
+                totalItems: b.totalItems,
+                tScore: Number(b.tScore.toFixed(1)),
+                qualified: b.qualified,
+              })),
+            },
+          })}
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          compact
+        />
 
         <div className="flex flex-wrap justify-end gap-3 pt-2">
           <button

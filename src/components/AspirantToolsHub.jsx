@@ -206,7 +206,11 @@ export default function AspirantToolsHub({
 
       {/* TOOL 0D: RAILWAY RAPID MEMORY FLASHCARDS */}
       {activeTool === 'flashcards' && (
-        <RapidFlashcardsPanel />
+        <RapidFlashcardsPanel
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+        />
       )}
 
       {/* TOOL 0E: ZONE-WISE CUTOFF & COMPETITION EXPLORER */}
@@ -786,7 +790,12 @@ export default function AspirantToolsHub({
       {/* TOOL 5: PSYCHO TEST (CBAT) MINI-SIMULATOR */}
       {/* TOOL 5: FULL 5-BATTERY ALP CBAT PSYCHO SIMULATOR */}
       {activeTool === 'psycho' && (
-        <CbatPsychoSimulator onStartMock={onStartMock} />
+        <CbatPsychoSimulator
+          onStartMock={onStartMock}
+          user={user}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+        />
       )}
 
       {/* TOOL 6: EXAM CALENDAR */}
