@@ -30,6 +30,11 @@ import { recordMockTopicStats, analyzeWeakTopics, readTopicStats } from './utils
 import { syncStudyStateOnLogin, pushStudyStateToCloud } from './utils/cloudStudySync';
 import { saveTestSpeedProfile, getTestSpeedProfile, readAllSpeedProfiles } from './utils/speedAnalytics';
 import { buildWeakTopicMiniTest, buildAdaptivePersonalizedMock } from './utils/weakTopicQuizBuilder';
+import {
+  computeExamReadinessScore,
+  normalizeExamKey,
+  submitTestQuestionTelemetry,
+} from './utils/questionTelemetry';
 import { loadPyqProgress } from './utils/pyqProgress';
 import { applySrsBatchFromReTest } from './utils/mistakeSpacedRepetition';
 import { saveLiveMegaAttemptLocal } from './utils/liveMegaMock';
@@ -791,6 +796,14 @@ export default function App() {
       saveTestSpeedProfile(test.id, resultData.questionTimes);
     }
 
+    // Aggregate anonymous crowd question trap telemetry (`question_telemetry`)
+    void submitTestQuestionTelemetry(
+      test,
+      answers,
+      resultData.questionTimes || {},
+      test.targetExam || test.exam || profile?.target_exam || 'all'
+    );
+
     // Save attempted score & accuracy locally so TestCards update immediately
     if (!test.isCustomTopicQuiz && !test.isMistakeReTest) {
       setAttemptSummaries(
@@ -999,28 +1012,50 @@ export default function App() {
     }
   };
 
-  const handleLaunchAdaptiveMock = async (maxQuestions = 30) => {
+  const handleLaunchAdaptiveMock = async (arg = 30) => {
     if (launchingAdaptive) return;
     setLaunchingAdaptive(true);
     try {
+      const opts = typeof arg === 'object' && arg !== null ? arg : { maxQuestions: Number(arg) || 30 };
+      const maxQuestions = Math.max(15, Math.min(75, Number(opts.maxQuestions) || 30));
+      let savedExam = '';
+      try {
+        savedExam = localStorage.getItem('railwayprep_target_exam') || '';
+      } catch {}
+      const targetExam = normalizeExamKey(opts.targetExam || savedExam || profile?.target_exam || 'all');
+
       let mistakes = [];
       try {
         const parsed = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
         mistakes = Array.isArray(parsed) ? parsed : [];
       } catch {}
+      const pyqProgress = loadPyqProgress();
       const report = analyzeWeakTopics({
         topicStats: readTopicStats(),
         mistakes,
-        pyqProgress: loadPyqProgress(),
+        pyqProgress,
         testAttempts: [],
       });
       const speedProfiles = readAllSpeedProfiles();
+      const readiness = computeExamReadinessScore({
+        weakTopicsReport: report,
+        speedProfiles,
+        mistakes,
+        pyqProgress,
+        targetExam,
+      });
+      const gear = ['foundation', 'hybrid', 'topper'].includes(opts.gear)
+        ? opts.gear
+        : readiness.recommendedGear || 'hybrid';
+
       const adaptiveTest = await buildAdaptivePersonalizedMock({
         weakTopics: report?.weakTopics || [],
         speedProfiles,
         railwayTests: RAILWAY_TESTS,
         getTestAccess,
         maxQuestions,
+        targetExam,
+        gear,
       });
       if (!adaptiveTest) {
         alert('Adaptive mock generate karne ke liye questions load nahi ho paaye. Dobara try karein.');
@@ -1029,7 +1064,11 @@ export default function App() {
       setIsDashboardOpen(false);
       setSavedSession(null);
       setActiveTest(adaptiveTest);
-      trackEvent('launch_adaptive_mock', { max_q: adaptiveTest.totalQuestions });
+      trackEvent('launch_adaptive_mock', {
+        max_q: adaptiveTest.totalQuestions,
+        target_exam: targetExam,
+        gear,
+      });
     } catch (err) {
       console.error('Failed to build adaptive mock:', err);
       alert('Adaptive AI Mock generate karne mein samasya aayi.');

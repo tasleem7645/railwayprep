@@ -18,12 +18,14 @@ import {
   MessageCircleQuestion,
   Mic,
   MicOff,
+  FlaskConical,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
   compressImageToBase64,
   invokeAiMentor,
   isSpeechRecognitionSupported,
+  requestTwinVerification,
   saveTrickToMistakeNotebook,
   speakAiText,
   startVoiceRecognition,
@@ -62,6 +64,9 @@ export default function PhotoDoubtSolverPanel({
   const [followupLoading, setFollowupLoading] = useState(false);
   const [followupReplies, setFollowupReplies] = useState([]);
   const [listeningHint, setListeningHint] = useState(false);
+  const [twinLoading, setTwinLoading] = useState(false);
+  const [twinData, setTwinData] = useState(null);
+  const [twinSelected, setTwinSelected] = useState(null);
   const stopHintVoiceRef = React.useRef(null);
 
   useEffect(() => () => {
@@ -96,6 +101,8 @@ export default function PhotoDoubtSolverPanel({
     setStructuredMcq(null);
     setCacheKey('');
     setFollowupReplies([]);
+    setTwinData(null);
+    setTwinSelected(null);
     setLimitHit(false);
     setSavedNote(false);
     setRotationDeg(0);
@@ -245,6 +252,57 @@ export default function PhotoDoubtSolverPanel({
       aiText: answer,
     });
     if (ok) setSavedNote(true);
+  };
+
+  const handlePhotoTwinCheck = async () => {
+    const qText = structuredMcq?.question || caption.trim() || answer.slice(0, 260);
+    if (!qText || twinLoading) return;
+    if (!user) {
+      if (onOpenAuth) onOpenAuth('🧪 Twin Verification ke liye free login karein!');
+      return;
+    }
+    setTwinLoading(true);
+    setTwinSelected(null);
+    setErrorMsg('');
+    try {
+      const correctOpt =
+        Array.isArray(structuredMcq?.options) && Number.isFinite(Number(structuredMcq?.correctIndex))
+          ? structuredMcq.options[structuredMcq.correctIndex] || ''
+          : '';
+      const res = await requestTwinVerification({
+        question: qText,
+        correctOption: correctOpt,
+        topic: structuredMcq?.topic || 'Railway Doubt',
+        lang,
+      });
+      if (!res?.ok || !res?.twinMcq) {
+        throw new Error(res?.error || 'Could not generate 15-sec check');
+      }
+      setTwinData(res.twinMcq);
+    } catch (err) {
+      if (err?.limitReached) setLimitHit(true);
+      setErrorMsg(err?.message || 'Twin check error');
+    } finally {
+      setTwinLoading(false);
+    }
+  };
+
+  const handlePhotoTwinPick = (idx) => {
+    if (twinSelected !== null || !twinData) return;
+    setTwinSelected(idx);
+    if (idx !== Number(twinData.correctIndex)) {
+      saveTrickToMistakeNotebook({
+        question: twinData.question,
+        options: twinData.options || [],
+        correctIndex: Number(twinData.correctIndex || 0),
+        topic: structuredMcq?.topic || 'Photo Twin Check',
+        subject: structuredMcq?.subject || 'Maths & Science Photo Doubt',
+        lang,
+        fallbackHint: twinData.quickWhy || '',
+        aiText: twinData.quickWhy || answer,
+      });
+      setSavedNote(true);
+    }
   };
 
   return (
@@ -502,6 +560,15 @@ export default function PhotoDoubtSolverPanel({
                     {speaking ? <Square className="w-3 h-3 fill-amber-300 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
                     <span>{speaking ? 'Stop Audio' : 'सुनें (AI Voice)'}</span>
                   </button>
+                  <button
+                    type="button"
+                    disabled={twinLoading}
+                    onClick={handlePhotoTwinCheck}
+                    className="px-3 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-xs font-bold text-teal-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  >
+                    {twinLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FlaskConical className="w-3.5 h-3.5" />}
+                    <span>15s Twin Check</span>
+                  </button>
                   <AiFeedbackBar cacheKey={cacheKey} />
                 </div>
 
@@ -524,6 +591,52 @@ export default function PhotoDoubtSolverPanel({
                   </span>
                 </button>
               </div>
+
+              {/* 15-Sec Verification Check */}
+              {twinData && (
+                <div className="p-3.5 rounded-xl bg-slate-900/95 border border-teal-500/40 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-black text-teal-300">
+                    <span>🧪 15-Sec Concept Check</span>
+                    {twinSelected !== null && (
+                      <span className={twinSelected === twinData.correctIndex ? 'text-emerald-300' : 'text-rose-300'}>
+                        {twinSelected === twinData.correctIndex ? '✅ Concept Clear!' : '❌ Added to SM-2 Diary'}
+                      </span>
+                    )}
+                  </div>
+                  <AiFormattedText text={twinData.question} className="text-xs text-white" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {(twinData.options || []).map((opt, idx) => {
+                      const isCorrect = idx === twinData.correctIndex;
+                      const picked = twinSelected === idx;
+                      const cls =
+                        twinSelected === null
+                          ? 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-slate-200'
+                          : isCorrect
+                          ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold'
+                          : picked
+                          ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+                          : 'bg-slate-950/50 border-slate-800 text-slate-500';
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          disabled={twinSelected !== null}
+                          onClick={() => handlePhotoTwinPick(idx)}
+                          className={`p-2 rounded-lg border text-left text-xs cursor-pointer transition-colors ${cls}`}
+                        >
+                          <span className="font-black mr-1">{String.fromCharCode(65 + idx)})</span>
+                          <span>{opt}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {twinSelected !== null && twinData.quickWhy && (
+                    <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
+                      <AiFormattedText text={twinData.quickWhy} />
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Follow-up Question on Solved Image */}
               <div className="pt-2.5 border-t border-slate-800/80 space-y-2">

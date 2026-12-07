@@ -17,6 +17,7 @@ import {
   invokeTextStreamWaterfall,
   invokeTextWaterfall,
   jsonRes,
+  normalizeCacheText,
   readPromptCache,
   sha256Hex,
   submitCacheFeedback,
@@ -53,6 +54,12 @@ type TutorMode =
   | 'followup'
   | 'cbat_coach'
   | 'flashcard_mnemonic'
+  | 'next_variant'
+  | 'twin_check'
+  | 'vote_predicted'
+  | 'get_memory'
+  | 'clear_memory'
+  | 'heal_cache'
   | 'feedback'
   | 'tts'
   | 'quota';
@@ -63,7 +70,229 @@ export interface SaarthiAction {
   route?: string;
   filter?: string;
   maxQuestions?: number;
+  gear?: 'foundation' | 'hybrid' | 'topper';
+  targetExam?: string;
   weakItem?: { subject: string; topic: string };
+}
+
+interface UserPersonalContext {
+  targetExam: string;
+  examKey: string;
+  skillLevel: 'foundation' | 'hybrid' | 'topper';
+  preferredStyle: string;
+  recentAvgAcc: number;
+  recentAttemptsCount: number;
+  rushMistakeCount: number;
+  slowTrapCount: number;
+  slowSections: string[];
+  rollingSummary: string;
+  promptBlock: string;
+}
+
+function normalizeExamKeyServer(raw = ''): string {
+  const s = String(raw || '').toLowerCase();
+  if (!s || s === 'all') return 'all';
+  if (s.includes('tech')) return 'technician';
+  if (s.includes('group') || s.includes('level-1')) return 'groupd';
+  if (s.includes('ntpc')) return 'ntpc';
+  if (s.includes('je')) return 'je';
+  if (s.includes('rpf')) return 'rpf';
+  if (s.includes('alp') || s.includes('loco')) return 'alp';
+  return 'all';
+}
+
+async function loadUserPersonalContext(
+  adminClient: SupabaseClient,
+  userId: string
+): Promise<UserPersonalContext> {
+  const fallback: UserPersonalContext = {
+    targetExam: 'RRB ALP / NTPC / Group D',
+    examKey: 'all',
+    skillLevel: 'hybrid',
+    preferredStyle: 'shortcut',
+    recentAvgAcc: 0,
+    recentAttemptsCount: 0,
+    rushMistakeCount: 0,
+    slowTrapCount: 0,
+    slowSections: [],
+    rollingSummary: '',
+    promptBlock: '',
+  };
+  try {
+    const [profRes, attRes, studyRes, memRes] = await Promise.allSettled([
+      adminClient.from('profiles').select('target_exam').eq('id', userId).maybeSingle(),
+      adminClient
+        .from('test_attempts')
+        .select('test_title, score, total_marks, accuracy')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+        .limit(5),
+      adminClient
+        .from('user_study_state')
+        .select('streak_json')
+        .eq('user_id', userId)
+        .maybeSingle(),
+      adminClient
+        .from('user_ai_memory')
+        .select('target_exam, skill_level, preferred_style, rolling_summary')
+        .eq('user_id', userId)
+        .maybeSingle(),
+    ]);
+
+    const profExam =
+      profRes.status === 'fulfilled' ? String(profRes.value?.data?.target_exam || '') : '';
+    const memData = memRes.status === 'fulfilled' ? memRes.value?.data : null;
+    const rawTarget = String(memData?.target_exam && memData.target_exam !== 'all' ? memData.target_exam : profExam || 'RRB ALP / NTPC');
+    const examKey = normalizeExamKeyServer(rawTarget);
+
+    const attempts =
+      attRes.status === 'fulfilled' && Array.isArray(attRes.value?.data)
+        ? (attRes.value.data as Array<{ test_title?: string; accuracy?: number }>)
+        : [];
+    const recentAvgAcc =
+      attempts.length > 0
+        ? Math.round(attempts.reduce((s, a) => s + Number(a.accuracy || 0), 0) / attempts.length)
+        : 0;
+
+    let rushMistakeCount = 0;
+    let slowTrapCount = 0;
+    const slowSectionsSet = new Set<string>();
+    const streakJson =
+      studyRes.status === 'fulfilled' && studyRes.value?.data?.streak_json
+        ? (studyRes.value.data.streak_json as Record<string, unknown>)
+        : null;
+    const speedProfiles =
+      streakJson?.speedProfiles && typeof streakJson.speedProfiles === 'object'
+        ? (streakJson.speedProfiles as Record<string, { buckets?: Record<string, number>; slowSections?: string[] }>)
+        : {};
+    Object.values(speedProfiles).forEach((sp) => {
+      rushMistakeCount += Number(sp?.buckets?.rush_mistake || 0);
+      slowTrapCount += Number(sp?.buckets?.overtime_wrong || 0) + Number(sp?.buckets?.sunk_cost_skip || 0);
+      if (Array.isArray(sp?.slowSections)) {
+        sp.slowSections.forEach((sec) => sec && slowSectionsSet.add(String(sec)));
+      }
+    });
+
+    const inferredGear: 'foundation' | 'hybrid' | 'topper' =
+      recentAvgAcc >= 76 && rushMistakeCount < 10
+        ? 'topper'
+        : recentAvgAcc > 0 && recentAvgAcc < 58
+        ? 'foundation'
+        : 'hybrid';
+
+    const skillLevel = (['foundation', 'hybrid', 'topper'].includes(String(memData?.skill_level || ''))
+      ? memData?.skill_level
+      : inferredGear) as 'foundation' | 'hybrid' | 'topper';
+    const rollingSummary = String(memData?.rolling_summary || '').trim().slice(0, 500);
+    const slowSections = Array.from(slowSectionsSet).slice(0, 4);
+
+    const lines: string[] = [];
+    lines.push(`Target Exam: ${rawTarget} (key=${examKey})`);
+    if (attempts.length > 0) {
+      lines.push(`Last ${attempts.length} Mock Avg Accuracy: ${recentAvgAcc}% (Recommended Gear: ${skillLevel})`);
+    }
+    if (rushMistakeCount >= 3 || slowTrapCount >= 3) {
+      lines.push(
+        `Speed Behavior: ${rushMistakeCount} fast <=12s rush mistakes, ${slowTrapCount} slow traps${slowSections.length ? `; slow sections: ${slowSections.join(', ')}` : ''}`
+      );
+    }
+    if (rollingSummary) {
+      lines.push(`Cross-Session Memory: ${rollingSummary}`);
+    }
+    if (recentAvgAcc >= 75) {
+      lines.push(
+        `Coaching Note: Student's PYQ accuracy is already strong (${recentAvgAcc}%). Encourage Gear-2 Hybrid or Gear-3 Topper Unseen Tough mocks so they are ready for surprise 2026/27 questions, not just PYQs.`
+      );
+    }
+
+    return {
+      targetExam: rawTarget,
+      examKey,
+      skillLevel,
+      preferredStyle: String(memData?.preferred_style || 'shortcut'),
+      recentAvgAcc,
+      recentAttemptsCount: attempts.length,
+      rushMistakeCount,
+      slowTrapCount,
+      slowSections,
+      rollingSummary,
+      promptBlock: lines.join('\n'),
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+function buildPersonalNudge(
+  ctx: UserPersonalContext,
+  opts: { timeSpentSeconds?: number; idealSeconds?: number; lang?: 'hi' | 'en'; mode?: TutorMode }
+): string {
+  const isEn = opts.lang === 'en';
+  const spent = Number(opts.timeSpentSeconds || 0);
+  const ideal = Number(opts.idealSeconds || 45);
+  if (spent > 0 && spent <= 12 && (opts.mode === 'why_wrong' || ctx.rushMistakeCount >= 2)) {
+    return isEn
+      ? `⚡ Rush-Mistake Pattern: Answered in ${spent}s! You often lose -0.33 to <12s rush clicks—verify units & sign before locking.`
+      : `⚡ Speed-Trap Alert: Yeh sawal ${spent}s mein mark hua! Jaldi mein -0.33 gawane se bachne ke liye option lock karne se pehle unit/sign zaroor check karein.`;
+  }
+  if (spent >= Math.round(ideal * 1.35) && opts.mode === 'why_wrong') {
+    return isEn
+      ? `⏳ Time-Trap Alert (${spent}s vs ${ideal}s ideal): Mark for review next time if steps take >60s.`
+      : `⏳ Time-Waster Alert (${spent}s lage vs ${ideal}s ideal): Exam mein 60s cross hote hi Mark & Skip rule use karein.`;
+  }
+  if (ctx.recentAvgAcc >= 76 && (opts.mode === 'shortcut' || opts.mode === 'basic')) {
+    return isEn
+      ? `🚀 PYQ Base Solid (${ctx.recentAvgAcc}% avg): Click "Solve Harder 2026 Variant" below to train on unseen pattern twists!`
+      : `🚀 PYQ Score Solid (${ctx.recentAvgAcc}% avg): Naye unseen exam pattern ke liye neeche "Harder 2026 Variant" zaroor try karein!`;
+  }
+  if (ctx.rushMistakeCount >= 4 && opts.mode === 'why_wrong') {
+    return isEn
+      ? `🎯 Personal Pattern: You have ${ctx.rushMistakeCount} recent <=12s rush mistakes across mocks—slow down by 5s on tricky options.`
+      : `🎯 Aapka Pattern: Pichhle mocks mein ${ctx.rushMistakeCount} baar <=12s rush mistakes hui hain — options 5 sec dhyan se padhein.`;
+  }
+  return '';
+}
+
+async function saveUserChatTurnMemory(
+  adminClient: SupabaseClient,
+  userId: string,
+  personalCtx: UserPersonalContext,
+  userQuery: string,
+  assistantReply: string,
+  prevHistory: ChatTurn[]
+) {
+  try {
+    const mergedHistory = [
+      ...prevHistory.slice(-10),
+      { role: 'user' as const, text: userQuery.slice(0, 450) },
+      { role: 'assistant' as const, text: assistantReply.slice(0, 550) },
+    ].slice(-12);
+
+    const cleanTopicCue = userQuery.replace(/\s+/g, ' ').trim().slice(0, 110);
+    const updatedSummary = [
+      `Target=${personalCtx.examKey}`,
+      personalCtx.recentAvgAcc > 0 ? `Acc=${personalCtx.recentAvgAcc}%` : '',
+      personalCtx.rushMistakeCount >= 3 ? `RushTraps=${personalCtx.rushMistakeCount}` : '',
+      cleanTopicCue ? `LastFocus="${cleanTopicCue}"` : '',
+    ]
+      .filter(Boolean)
+      .join(' | ')
+      .slice(0, 450);
+
+    await adminClient.from('user_ai_memory').upsert(
+      {
+        user_id: userId,
+        target_exam: personalCtx.examKey || 'all',
+        skill_level: personalCtx.skillLevel,
+        preferred_style: personalCtx.preferredStyle,
+        rolling_summary: updatedSummary,
+        chat_history_json: mergedHistory,
+        readiness_score: Math.min(98, Math.max(20, personalCtx.recentAvgAcc || 40)),
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'user_id' }
+    );
+  } catch {}
 }
 
 async function resolveUserTier(
@@ -259,13 +488,25 @@ function extractSaarthiActions(
         }
       } else if (kind === 'ADAPTIVE_MOCK') {
         const qCount = Math.min(50, Math.max(15, Number(parts[1]) || 30));
-        const key = `adaptive:${qCount}`;
+        const rawGear = String(parts[2] || '').toLowerCase();
+        const gear: 'foundation' | 'hybrid' | 'topper' = ['foundation', 'hybrid', 'topper'].includes(rawGear)
+          ? (rawGear as 'foundation' | 'hybrid' | 'topper')
+          : 'hybrid';
+        const targetExam = String(parts[3] || '').trim() || undefined;
+        const key = `adaptive:${qCount}:${gear}`;
         if (!seen.has(key)) {
           seen.add(key);
           actions.push({
             type: 'launch_adaptive_mock',
-            label: `🧬 Launch ${qCount}-Q Adaptive AI Mock`,
+            label:
+              gear === 'topper'
+                ? `🚀 Launch ${qCount}-Q Unseen Topper CBT`
+                : gear === 'foundation'
+                ? `🧬 Launch ${qCount}-Q PYQ Base Mock`
+                : `🧬 Launch ${qCount}-Q 2026 Hybrid Mock`,
             maxQuestions: qCount,
+            gear,
+            targetExam,
           });
         }
       } else if (kind === 'OPEN_ROUTE' && parts[1] && ALLOWED_ACTION_ROUTES.has(parts[1])) {
@@ -291,14 +532,23 @@ function extractSaarthiActions(
     : [];
 
   if (
-    /(adaptive|personalized|custom mock|full mock|मेरे लिए टेस्ट|अडैप्टिव|मॉक बनाओ)/.test(q) &&
+    /(adaptive|personalized|custom mock|full mock|unseen|harder|new pattern|2026|2027|मेरे लिए टेस्ट|अडैप्टिव|मॉक बनाओ|नया पैटर्न)/.test(q) &&
     !actions.some((a) => a.type === 'launch_adaptive_mock')
   ) {
     const reqCount = q.includes('50') ? 50 : 30;
+    const inferredGear: 'foundation' | 'hybrid' | 'topper' = /(100% unseen|topper|surprise|tough|hard|कठिन)/.test(q)
+      ? 'topper'
+      : /(pyq only|foundation|basic)/.test(q)
+      ? 'foundation'
+      : 'hybrid';
     actions.unshift({
       type: 'launch_adaptive_mock',
-      label: `🧬 Generate My ${reqCount}-Q Adaptive AI Mock`,
+      label:
+        inferredGear === 'topper'
+          ? `🚀 Generate ${reqCount}-Q Topper Unseen CBT`
+          : `🧬 Generate ${reqCount}-Q ${inferredGear === 'foundation' ? 'PYQ Base' : '2026 Hybrid'} Mock`,
       maxQuestions: reqCount,
+      gear: inferredGear,
     });
   }
 
@@ -359,7 +609,8 @@ function buildModePrompts(
   mode: TutorMode,
   payload: Record<string, unknown>,
   langLabel: string,
-  liveNoticesSummary = ''
+  liveNoticesSummary = '',
+  personalCtx?: UserPersonalContext
 ): {
   systemPrompt: string;
   userPrompt: string;
@@ -483,13 +734,16 @@ function buildModePrompts(
     return {
       systemPrompt,
       userPrompt: [
+        personalCtx?.promptBlock ? `[Student Personal Profile]\n${personalCtx.promptBlock}\n` : '',
         `Analyze this Indian Railway aspirant's performance telemetry (includes accuracy, negative marking, and speed buckets):`,
         summaryText,
         `\nRespond in ${langLabel} with a laser-focused recovery roadmap:`,
         `1. **Main Score & Speed Leak Diagnosis** (spot rush/silly mistakes vs time-waster traps vs topic gaps in 2–3 lines)`,
-        `2. **Next 7-Day Action Plan** (exact daily 30-min task split across weak topics & Mistake Notebook SRS)`,
-        `3. **Score Jump Target** (realistic motivating +marks target if mistakes are fixed)`,
-      ].join('\n'),
+        `2. **Next 7-Day Action Plan** (exact daily 30-min task split across weak topics, Mistake Notebook SRS, and Hybrid Unseen Practice)`,
+        `3. **Score Jump Target & Gear Check** (motivating +marks target and whether to switch to Gear-2 Hybrid or Gear-3 Topper Unseen mocks)`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
       cachePrimary: '',
       cacheSecondary: '',
       topic: String(s.testTitle || 'Test Recovery'),
@@ -543,12 +797,15 @@ function buildModePrompts(
     return {
       systemPrompt,
       userPrompt: [
+        personalCtx?.promptBlock ? `[Student Personal Profile]\n${personalCtx.promptBlock}\n` : '',
         `Generate today's 25-minute micro-routine for this Railway aspirant:`,
         JSON.stringify(d).slice(0, 1300),
         `\nIn ${langLabel} give:`,
-        `• **Today's 3-Block 25-Min Schedule** (Minute 0–10 Mistakes/SRS, Minute 10–20 Weak Topic Drill, Minute 20–25 NCERT/Formula)`,
-        `• **1-Line Streak Motivation**`,
-      ].join('\n'),
+        `• **Today's 3-Block 25-Min Schedule** (Minute 0–10 Mistakes/SRS, Minute 10–20 Target Exam Weak/Unseen Hybrid Drill, Minute 20–25 NCERT/Formula)`,
+        `• **1-Line Streak & Next-Exam Readiness Tip**`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
       cachePrimary: '',
       cacheSecondary: '',
       topic: String(d.goal || 'Daily Study Plan'),
@@ -571,7 +828,12 @@ function buildModePrompts(
     if (needsSearch) tools.push('google_search');
 
     const ctxLines: string[] = [];
+    if (personalCtx?.promptBlock) ctxLines.push(personalCtx.promptBlock);
     if (appCtx.activeTab) ctxLines.push(`Current Page: ${String(appCtx.activeTab)}`);
+    if (appCtx.targetExam) ctxLines.push(`Selected Exam Focus: ${String(appCtx.targetExam)}`);
+    if (Number(appCtx.readinessPct || 0) > 0) {
+      ctxLines.push(`Live Selection Readiness: ${Number(appCtx.readinessPct)}% (Recommended Gear: ${String(appCtx.recommendedGear || personalCtx?.skillLevel || 'hybrid')})`);
+    }
     if (appCtx.currentChapter) ctxLines.push(`Open Chapter/Tool: ${String(appCtx.currentChapter)}`);
     if (Number(appCtx.streakDays || 0) > 0) ctxLines.push(`Study Streak: ${Number(appCtx.streakDays)} days`);
     if (Number(appCtx.dueMistakesCount || 0) > 0) ctxLines.push(`Due Mistake Diary Questions: ${Number(appCtx.dueMistakesCount)}`);
@@ -591,12 +853,13 @@ function buildModePrompts(
     }
 
     const saarthiSystem = [
-      'You are "RailwayPrep AI Saarthi", super-intelligent 24x7 coach on railwayprep.com for RRB ALP, Technician, NTPC, Group D, JE & RPF exams.',
+      'You are "RailwayPrep AI Saarthi", super-intelligent personal 24x7 coach on railwayprep.com for RRB ALP, Technician, NTPC, Group D, JE & RPF exams.',
+      'Tailor every advice to the student personal telemetry (target exam, mock accuracy trend, speed/rush trap history, cross-session memory). Remind high-accuracy students (>75% PYQs) to step up to Gear-2 Hybrid (40% Unseen Tough) or Gear-3 Topper Unseen CBT so unexpected new-pattern questions in the real exam never surprise them.',
       'Respond cleanly in Hinglish (or English if student asks in English) with bullet steps and `$...$` KaTeX math when solving equations.',
-      'Portal Capabilities: Free Shift-1 Mocks, Shifts 2-3 after login, ₹19 Express (15d), ₹49 Pass Pro (RAIL10 -> ₹39, 15 fresh AI/day), ₹149 Maha Pack VIP (MAHA20 -> ₹129, 50 fresh AI/day), Answer Key Rank Predictor, A-1/A-2 Medical Eye Test Simulator, DV OBC/EWS Crucial Date Checker, AI Photo Doubt Solver, 26 NCERT Labs, 13 Maths Mastery chapters, 21,525+ PYQs, 5-Battery ALP CBAT Simulator.',
+      'Portal Capabilities: Free Shift-1 Mocks, Shifts 2-3 after login, ₹19 Express (15d), ₹49 Pass Pro (RAIL10 -> ₹39, 15 fresh AI/day), ₹149 Maha Pack VIP (MAHA20 -> ₹129, 50 fresh AI/day), Answer Key Rank Predictor, A-1/A-2 Medical Eye Test Simulator, DV OBC/EWS Crucial Date Checker, AI Photo Doubt Solver, 3-Gear Adaptive Unseen Mocks, 26 NCERT Labs, 13 Maths Mastery chapters, 21,525+ PYQs, 5-Battery ALP CBAT Simulator.',
       'Never invent official RRB exam dates — cite the Official Rule / Latest Verified RRB Notices Cache if relevant or advise checking live RRB notices on railwayprep.com.',
-      'OPTIONAL AGENTIC ACTIONS: If the student wants to immediately practice a weak topic, adaptive mock, due mistakes, or open a portal tool, append ONE compact marker on the final line:',
-      '- Adaptive Personalized Mock (30 or 50 Qs): [[ACTION:ADAPTIVE_MOCK|30]]',
+      'OPTIONAL AGENTIC ACTIONS: If the student wants to immediately practice weak topics, new-pattern mocks, due mistakes, or open a portal tool, append ONE compact marker on the final line:',
+      '- Adaptive Personalized Mock (gear: foundation | hybrid | topper, optional exam key): [[ACTION:ADAPTIVE_MOCK|30|hybrid|alp]]',
       '- Weak Topic 15-Q Test: [[ACTION:WEAK_DRILL|SubjectName|TopicName]]',
       '- Due Mistake CBT: [[ACTION:MISTAKE_CBT|due]]',
       '- Open Portal Tool: [[ACTION:OPEN_ROUTE|route_slug|Button Label]] (allowed routes: mock-tests, pyq-explorer, daily-quiz, super-coaching, syllabus, pricing, tools/rrb-answer-key-calculator, tools/rrb-medical-eye-test-simulator, tools/rrb-document-verification-checker, tools/ai-photo-doubt-solver, tools/alp-cbat-psycho-test, tools/zone-cutoff, tools/age-salary-calculator, tools/rapid-flashcards)',
@@ -649,6 +912,7 @@ function buildModePrompts(
     );
   } else if (mode === 'why_wrong' && userWrongOption) {
     baseLines.push(
+      personalCtx?.rushMistakeCount >= 2 ? `User Speed Habit: ${personalCtx.rushMistakeCount} recent <=12s rush mistakes.` : '',
       `Student Selected Wrong Option: ${userWrongOption}`,
       `\nExplain in ${langLabel}:`,
       `1. **Why "${userWrongOption}" is a Classic CBT Trap** (pinpoint exact error${timeSpentSeconds > 0 ? ' + address their speed/pacing pattern' : ''} in 2 lines)`,
@@ -675,6 +939,52 @@ function buildModePrompts(
     thinkingLevel: isMath ? 'medium' : 'low',
     maxTokens: 1100,
   };
+}
+
+const TWIN_CHECK_SCHEMA = {
+  type: 'object',
+  properties: {
+    question: { type: 'string' },
+    options: { type: 'array', items: { type: 'string' } },
+    correct_index: { type: 'integer' },
+    quick_why: { type: 'string' },
+  },
+  required: ['question', 'options', 'correct_index', 'quick_why'],
+};
+
+const NEXT_VARIANT_SCHEMA = {
+  type: 'object',
+  properties: {
+    subject: { type: 'string' },
+    topic: { type: 'string' },
+    difficulty: { type: 'string' },
+    question_hi: { type: 'string' },
+    question_en: { type: 'string' },
+    options_hi: { type: 'array', items: { type: 'string' } },
+    options_en: { type: 'array', items: { type: 'string' } },
+    correct_index: { type: 'integer' },
+    solution_hi: { type: 'string' },
+    solution_en: { type: 'string' },
+  },
+  required: [
+    'question_hi',
+    'question_en',
+    'options_hi',
+    'options_en',
+    'correct_index',
+    'solution_hi',
+    'solution_en',
+  ],
+};
+
+function safeParseJsonObject(raw: string): Record<string, unknown> | null {
+  const cleaned = String(raw || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```$/i, '').trim();
+  try {
+    const parsed = JSON.parse(cleaned);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
 }
 
 const PHOTO_DOUBT_SCHEMA = {
@@ -765,6 +1075,12 @@ Deno.serve(async (req) => {
       'followup',
       'cbat_coach',
       'flashcard_mnemonic',
+      'next_variant',
+      'twin_check',
+      'vote_predicted',
+      'get_memory',
+      'clear_memory',
+      'heal_cache',
       'feedback',
       'tts',
       'quota',
@@ -824,6 +1140,384 @@ Deno.serve(async (req) => {
         available: true,
         audioBase64: ttsRes.audioBase64,
         mimeType: ttsRes.mimeType || 'audio/wav',
+      });
+    }
+
+    // 0D. Cross-Device User AI Twin Memory & Predicted Question Voting & Admin Self-Heal (₹0 quota)
+    if (mode === 'get_memory') {
+      const personalCtx = await loadUserPersonalContext(adminClient, userId);
+      let chatHistory: ChatTurn[] = [];
+      let skillLevel = personalCtx.skillLevel;
+      let targetExam = personalCtx.examKey;
+      try {
+        const { data: mRow } = await adminClient
+          .from('user_ai_memory')
+          .select('chat_history_json, rolling_summary, skill_level, target_exam, readiness_score')
+          .eq('user_id', userId)
+          .maybeSingle();
+        if (mRow && Array.isArray(mRow.chat_history_json)) {
+          chatHistory = parseHistory(mRow.chat_history_json);
+        }
+        if (mRow?.skill_level) skillLevel = mRow.skill_level;
+        if (mRow?.target_exam) targetExam = mRow.target_exam;
+      } catch {}
+      return jsonRes({
+        ok: true,
+        targetExam,
+        skillLevel,
+        recentAvgAcc: personalCtx.recentAvgAcc,
+        rushMistakeCount: personalCtx.rushMistakeCount,
+        rollingSummary: personalCtx.rollingSummary,
+        chatHistory,
+      });
+    }
+
+    if (mode === 'clear_memory') {
+      try {
+        await adminClient
+          .from('user_ai_memory')
+          .update({ chat_history_json: [], rolling_summary: '', updated_at: new Date().toISOString() })
+          .eq('user_id', userId);
+      } catch {}
+      return jsonRes({ ok: true });
+    }
+
+    if (mode === 'vote_predicted') {
+      const qId = String(body.predictedId || body.questionId || '').replace(/^pred_/, '').trim();
+      const voteVal = Number(body.vote) < 0 ? -1 : 1;
+      if (!qId) return jsonRes({ ok: false, error: 'Missing predictedId' }, 400);
+      try {
+        const { data, error } = await adminClient.rpc('vote_predicted_question', {
+          p_question_id: qId,
+          p_actor_key: `web:${userId}`,
+          p_vote: voteVal,
+        });
+        if (error) return jsonRes({ ok: false, error: error.message }, 400);
+        return jsonRes({ ok: true, result: Array.isArray(data) ? data[0] : data });
+      } catch {
+        return jsonRes({ ok: true });
+      }
+    }
+
+    if (mode === 'heal_cache') {
+      if (tier !== 'admin') {
+        return jsonRes({ ok: false, error: 'Admin only' }, 403);
+      }
+      const minDown = Math.max(1, Number(body.minDown || 1));
+      const { data: staleRows, error: staleErr } = await adminClient.rpc('find_stale_negative_ai_cache', {
+        p_min_down: minDown,
+      });
+      if (staleErr || !Array.isArray(staleRows) || staleRows.length === 0) {
+        return jsonRes({ ok: true, healed: 0, message: 'No low-rated cache entries needing repair.' });
+      }
+      let healed = 0;
+      for (const row of staleRows.slice(0, 3)) {
+        const res = await invokeTextWaterfall({
+          preferPremium: true,
+          systemPrompt:
+            'You are RailwayPrep Quality Auditor AI. Fix errors, clarify steps, and verify every arithmetic/formula calculation via Python code_execution.',
+          userPrompt: [
+            `Previously flagged answer received ${row.thumbs_down} downvotes. Feedback reasons: ${row.feedback_reasons}`,
+            `Topic: ${row.topic} | Language: ${row.lang === 'en' ? 'English' : 'Hinglish'}`,
+            `Question: ${row.question_preview}`,
+            `Old Faulty Explanation:\n${String(row.explanation || '').slice(0, 800)}`,
+            `\nGenerate a crystal-clear, 100% accurate replacement with 5-sec shortcut + trap alert.`,
+          ].join('\n'),
+          tools: ['code_execution'],
+          thinkingLevel: 'medium',
+          maxTokens: 1100,
+        });
+        if (res.configured && res.text && res.model) {
+          await adminClient
+            .from('ai_explanation_cache')
+            .update({
+              explanation: res.text,
+              model_used: res.model,
+              provider: res.provider || 'gemini',
+              source_type: 'self_healed',
+              thumbs_down: 0,
+              updated_at: new Date().toISOString(),
+            })
+            .eq('cache_key', row.cache_key);
+          healed += 1;
+        }
+      }
+      return jsonRes({ ok: true, healed, totalFlagged: staleRows.length });
+    }
+
+    // Load User Personal Profile + Speed Tendency + Cross-Session Memory for personalization
+    const needsPersonalCtx =
+      mode === 'saarthi_chat' ||
+      mode === 'shortcut' ||
+      mode === 'basic' ||
+      mode === 'why_wrong' ||
+      mode === 'daily_plan' ||
+      mode === 'test_recovery' ||
+      mode === 'next_variant' ||
+      mode === 'twin_check';
+    const personalCtx = needsPersonalCtx ? await loadUserPersonalContext(adminClient, userId) : undefined;
+    const personalNudge =
+      personalCtx && (mode === 'shortcut' || mode === 'basic' || mode === 'why_wrong')
+        ? buildPersonalNudge(personalCtx, {
+            timeSpentSeconds: Number(body.timeSpentSeconds || 0),
+            idealSeconds: Number(body.idealSeconds || 0),
+            lang: langCode,
+            mode,
+          })
+        : '';
+
+    // Track crowd AI-doubt clicks on confusing questions without blocking response
+    const questionUid = String(body.questionUid || '').trim();
+    if (questionUid && (mode === 'shortcut' || mode === 'basic' || mode === 'why_wrong' || mode === 'next_variant')) {
+      void (async () => {
+        try {
+          await adminClient.rpc('bump_question_doubt_click', {
+            p_uid: questionUid.slice(0, 120),
+            p_exam_key: personalCtx?.examKey || 'all',
+            p_subject: String(body.subject || '').slice(0, 80),
+            p_topic: String(body.topic || '').slice(0, 120),
+          });
+        } catch {}
+      })();
+    }
+
+    // 0E. Post-Doubt 15-Sec Twin Check Mini-MCQ (Verify Understanding)
+    if (mode === 'twin_check') {
+      const baseQ = String(body.question || '').trim().slice(0, 1000);
+      const correctOpt = String(body.correctOption || '').trim().slice(0, 260);
+      const topicStr = String(body.topic || 'Railway Exam CBT').trim().slice(0, 100);
+      if (!baseQ) return jsonRes({ ok: false, error: 'Question required for twin check' }, 400);
+
+      const twinCacheKey = await computeCacheKey('twin_check', langCode, baseQ, correctOpt);
+      const cachedTwin = await readPromptCache(adminClient, twinCacheKey);
+      if (cachedTwin?.structured_json) {
+        await bumpPromptCacheHit(adminClient, twinCacheKey, cachedTwin.hit_count);
+        await recordDailyUsage(adminClient, userId, today, usage.fresh, usage.cached + 1, cachedTwin.model_used, usage.useDb);
+        return jsonRes({
+          ok: true,
+          configured: true,
+          cached: true,
+          cacheKey: twinCacheKey,
+          model: cachedTwin.model_used,
+          provider: cachedTwin.provider,
+          fresh_used: usage.fresh,
+          fresh_limit: limits.freshLimit,
+          remaining_fresh: Math.max(0, limits.freshLimit - usage.fresh),
+          twinMcq: cachedTwin.structured_json,
+          explanation: cachedTwin.explanation,
+        });
+      }
+
+      if (usage.fresh >= limits.freshLimit) {
+        return jsonRes(
+          {
+            ok: false,
+            limit_reached: true,
+            tier,
+            fresh_limit: limits.freshLimit,
+            fresh_used: usage.fresh,
+            error: `Daily fresh AI quota (${limits.freshLimit}/day) reached.`,
+          },
+          429
+        );
+      }
+
+      const aiRes = await invokeTextWaterfall({
+        preferPremium: limits.preferPremium,
+        systemPrompt:
+          'Generate ONE crisp 15-second verification MCQ testing the exact same Railway exam concept as the reference question, but with DIFFERENT numbers or changed scenario. Verify calculation with Python code_execution before answering.',
+        userPrompt: [
+          `Topic: ${topicStr} | Target Exam: ${personalCtx?.targetExam || 'RRB CBT'}`,
+          `Reference Question: ${baseQ}`,
+          correctOpt ? `Reference Correct Answer: ${correctOpt}` : '',
+          `Return STRICT JSON in ${langLabel} matching schema: question (concise), options (4 strings), correct_index (0-3), quick_why (1-2 crisp lines explaining answer).`,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+        tools: isMathOrCalcTopic(topicStr, baseQ) ? ['code_execution'] : undefined,
+        responseSchema: TWIN_CHECK_SCHEMA,
+        thinkingLevel: 'low',
+        maxTokens: 650,
+      });
+
+      if (!aiRes.configured) {
+        return jsonRes({ ok: true, configured: false, setup_needed: 'GEMINI_API_KEY' });
+      }
+      const parsed = safeParseJsonObject(aiRes.text || '');
+      const opts = Array.isArray(parsed?.options) ? parsed.options.map((o) => String(o)).slice(0, 4) : [];
+      if (!parsed?.question || opts.length < 2 || !aiRes.model) {
+        return jsonRes({ ok: false, error: 'Could not build 15-sec twin check — retry.' }, 502);
+      }
+      const twinMcq = {
+        question: String(parsed.question),
+        options: opts,
+        correctIndex: Math.max(0, Math.min(opts.length - 1, Number(parsed.correct_index || 0))),
+        quickWhy: String(parsed.quick_why || ''),
+      };
+      await writePromptCache(adminClient, {
+        cacheKey: twinCacheKey,
+        mode: 'twin_check',
+        lang: langCode,
+        topic: topicStr,
+        questionPreview: baseQ,
+        modelUsed: aiRes.model,
+        provider: aiRes.provider || 'gemini',
+        explanation: twinMcq.quickWhy || twinMcq.question,
+        sourceType: 'twin_check',
+        structuredJson: twinMcq,
+      });
+      await recordDailyUsage(adminClient, userId, today, usage.fresh + 1, usage.cached, aiRes.model, usage.useDb);
+      return jsonRes({
+        ok: true,
+        configured: true,
+        cached: false,
+        cacheKey: twinCacheKey,
+        model: aiRes.model,
+        provider: aiRes.provider,
+        fresh_used: usage.fresh + 1,
+        fresh_limit: limits.freshLimit,
+        remaining_fresh: Math.max(0, limits.freshLimit - (usage.fresh + 1)),
+        twinMcq,
+        explanation: twinMcq.quickWhy,
+      });
+    }
+
+    // 0F. Next-Exam Harder 2026/27 Unseen Variant Generator (Self-Growing Community Mock Pool)
+    if (mode === 'next_variant') {
+      const baseQ = String(body.question || '').trim().slice(0, 1200);
+      const correctOpt = String(body.correctOption || '').trim().slice(0, 260);
+      const subjStr = String(body.subject || 'General Science').trim().slice(0, 80);
+      const topicStr = String(body.topic || 'Railway CBT').trim().slice(0, 100);
+      const reqExamKey = normalizeExamKeyServer(String(body.targetExam || personalCtx?.examKey || 'all'));
+      const forceFresh = Boolean(body.forceFresh);
+      if (!baseQ) return jsonRes({ ok: false, error: 'Base question required' }, 400);
+
+      const srcHash = await sha256Hex(`${reqExamKey}::${normalizeCacheText(baseQ)}`.slice(0, 500));
+      if (!forceFresh) {
+        try {
+          const { data: existingPred } = await adminClient
+            .from('ai_predicted_questions')
+            .select('*')
+            .eq('source_pyq_hash', srcHash)
+            .order('thumbs_up', { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          if (existingPred && Number(existingPred.thumbs_down || 0) <= Number(existingPred.thumbs_up || 0) + 1) {
+            await recordDailyUsage(adminClient, userId, today, usage.fresh, usage.cached + 1, existingPred.model_used || 'predicted-pool', usage.useDb);
+            return jsonRes({
+              ok: true,
+              configured: true,
+              cached: true,
+              model: existingPred.model_used || 'predicted-pool',
+              fresh_used: usage.fresh,
+              fresh_limit: limits.freshLimit,
+              remaining_fresh: Math.max(0, limits.freshLimit - usage.fresh),
+              variantQuestion: {
+                id: `pred_${existingPred.id}`,
+                predictedDbId: existingPred.id,
+                examKey: existingPred.exam_key,
+                subject: existingPred.subject,
+                topic: existingPred.topic,
+                difficulty: existingPred.difficulty,
+                question: { hi: existingPred.question_hi, en: existingPred.question_en },
+                options: { hi: existingPred.options_hi, en: existingPred.options_en },
+                correctIndex: existingPred.correct_index,
+                solution: { hi: existingPred.solution_hi, en: existingPred.solution_en },
+              },
+            });
+          }
+        } catch {}
+      }
+
+      if (usage.fresh >= limits.freshLimit) {
+        return jsonRes(
+          {
+            ok: false,
+            limit_reached: true,
+            tier,
+            fresh_limit: limits.freshLimit,
+            fresh_used: usage.fresh,
+            error: `Daily fresh AI quota (${limits.freshLimit}/day) reached.`,
+          },
+          429
+        );
+      }
+
+      const aiRes = await invokeTextWaterfall({
+        preferPremium: true,
+        systemPrompt:
+          'You are Senior TCS/RRB Exam Paper Setter for 2026-2027 Railway CBT (ALP/NTPC/Group D/JE/Technician). Elevate historical PYQs into UNSEEN moderate-to-hard exam questions (multi-step twists, Assertion-Reason, or combined concepts). Always verify numericals via Python code_execution so options and correct_index match 100%.',
+        userPrompt: [
+          `Target Exam: ${reqExamKey.toUpperCase()} | Subject: ${subjStr} | Topic: ${topicStr}`,
+          `Reference PYQ: ${baseQ}`,
+          correctOpt ? `Reference Answer: ${correctOpt}` : '',
+          `Create ONE brand-new unseen harder 2026/27 pattern MCQ in BOTH Hindi and English (4 clean options each, zero ambiguity, 0-based correct_index, concise solution_hi & solution_en with shortcut).`,
+        ]
+          .filter(Boolean)
+          .join('\n'),
+        tools: ['code_execution'],
+        responseSchema: NEXT_VARIANT_SCHEMA,
+        thinkingLevel: 'medium',
+        maxTokens: 1200,
+      });
+
+      if (!aiRes.configured) {
+        return jsonRes({ ok: true, configured: false, setup_needed: 'GEMINI_API_KEY' });
+      }
+      const parsed = safeParseJsonObject(aiRes.text || '');
+      const optsHi = Array.isArray(parsed?.options_hi) ? parsed.options_hi.map((o) => String(o)).slice(0, 4) : [];
+      const optsEn = Array.isArray(parsed?.options_en) ? parsed.options_en.map((o) => String(o)).slice(0, 4) : optsHi;
+      if (!parsed?.question_hi || !parsed?.question_en || optsHi.length < 2 || !aiRes.model) {
+        return jsonRes({ ok: false, error: 'Could not craft unseen variant — please retry.' }, 502);
+      }
+      const correctIdx = Math.max(0, Math.min(optsHi.length - 1, Number(parsed.correct_index || 0)));
+      const diffRaw = String(parsed.difficulty || 'hard').toLowerCase();
+      const difficulty = ['pyq_plus', 'moderate', 'hard', 'statement'].includes(diffRaw) ? diffRaw : 'hard';
+      const predId = `ai_${(await sha256Hex(`${srcHash}:${parsed.question_en}:${Date.now()}`)).slice(0, 14)}`;
+
+      try {
+        await adminClient.from('ai_predicted_questions').insert({
+          id: predId,
+          exam_key: reqExamKey || 'all',
+          subject: String(parsed.subject || subjStr).slice(0, 80),
+          topic: String(parsed.topic || topicStr).slice(0, 120),
+          difficulty,
+          question_hi: String(parsed.question_hi),
+          question_en: String(parsed.question_en),
+          options_hi: optsHi,
+          options_en: optsEn,
+          correct_index: correctIdx,
+          solution_hi: String(parsed.solution_hi || ''),
+          solution_en: String(parsed.solution_en || ''),
+          source_pyq_hash: srcHash,
+          model_used: aiRes.model,
+          verified: false,
+          created_by: userId,
+        });
+      } catch {}
+
+      await recordDailyUsage(adminClient, userId, today, usage.fresh + 1, usage.cached, aiRes.model, usage.useDb);
+      return jsonRes({
+        ok: true,
+        configured: true,
+        cached: false,
+        model: aiRes.model,
+        provider: aiRes.provider,
+        fresh_used: usage.fresh + 1,
+        fresh_limit: limits.freshLimit,
+        remaining_fresh: Math.max(0, limits.freshLimit - (usage.fresh + 1)),
+        variantQuestion: {
+          id: `pred_${predId}`,
+          predictedDbId: predId,
+          examKey: reqExamKey,
+          subject: String(parsed.subject || subjStr),
+          topic: String(parsed.topic || topicStr),
+          difficulty,
+          question: { hi: String(parsed.question_hi), en: String(parsed.question_en) },
+          options: { hi: optsHi, en: optsEn },
+          correctIndex: correctIdx,
+          solution: { hi: String(parsed.solution_hi || ''), en: String(parsed.solution_en || '') },
+        },
       });
     }
 
@@ -1023,7 +1717,7 @@ Deno.serve(async (req) => {
 
     // 3. Text / Agentic Modes
     const liveNoticesSummary = mode === 'saarthi_chat' ? await getLiveNoticesBrief() : '';
-    const built = buildModePrompts(mode, body, langLabel, liveNoticesSummary);
+    const built = buildModePrompts(mode, body, langLabel, liveNoticesSummary, personalCtx);
     if (
       (mode === 'shortcut' || mode === 'basic' || mode === 'why_wrong') &&
       !String(body.question || '').trim()
@@ -1080,6 +1774,7 @@ Deno.serve(async (req) => {
         fresh_used: usage.fresh,
         fresh_limit: limits.freshLimit,
         remaining_fresh: Math.max(0, limits.freshLimit - usage.fresh),
+        personalNudge: personalNudge || undefined,
         explanation: cachedRow.explanation,
       });
     }
@@ -1184,6 +1879,9 @@ Deno.serve(async (req) => {
             }
 
             await recordDailyUsage(adminClient, userId, today, usage.fresh + 1, usage.cached, aiRes.model, usage.useDb);
+            if (mode === 'saarthi_chat' && personalCtx) {
+              await saveUserChatTurnMemory(adminClient, userId, personalCtx, saarthiQuery, cleanText, built.history || []);
+            }
 
             sendEvent({
               type: 'done',
@@ -1198,6 +1896,7 @@ Deno.serve(async (req) => {
               fresh_used: usage.fresh + 1,
               fresh_limit: limits.freshLimit,
               remaining_fresh: Math.max(0, limits.freshLimit - (usage.fresh + 1)),
+              personalNudge: personalNudge || undefined,
               suggestedRoutes: mode === 'saarthi_chat' ? inferSaarthiRoutes(saarthiQuery) : undefined,
               suggestedActions: mode === 'saarthi_chat' ? actions : undefined,
               explanation: cleanText,
@@ -1267,6 +1966,9 @@ Deno.serve(async (req) => {
     }
 
     await recordDailyUsage(adminClient, userId, today, usage.fresh + 1, usage.cached, aiRes.model, usage.useDb);
+    if (mode === 'saarthi_chat' && personalCtx) {
+      await saveUserChatTurnMemory(adminClient, userId, personalCtx, saarthiQuery, cleanText, built.history || []);
+    }
 
     return jsonRes({
       ok: true,
@@ -1280,6 +1982,7 @@ Deno.serve(async (req) => {
       fresh_used: usage.fresh + 1,
       fresh_limit: limits.freshLimit,
       remaining_fresh: Math.max(0, limits.freshLimit - (usage.fresh + 1)),
+      personalNudge: personalNudge || undefined,
       suggestedRoutes: mode === 'saarthi_chat' ? inferSaarthiRoutes(saarthiQuery) : undefined,
       suggestedActions: mode === 'saarthi_chat' ? actions : undefined,
       explanation: cleanText,

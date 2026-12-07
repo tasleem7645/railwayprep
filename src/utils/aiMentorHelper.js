@@ -4,8 +4,11 @@ import { trackEvent } from './googleServices.js';
 import { analyzeWeakTopics, readTopicStats } from './topicPerformance.js';
 import { isMistakeDue } from './mistakeSpacedRepetition.js';
 import { loadPyqProgress } from './pyqProgress.js';
+import { readAllSpeedProfiles } from './speedAnalytics.js';
+import { computeExamReadinessScore, normalizeExamKey } from './questionTelemetry.js';
 
 export const MISTAKE_STORAGE_KEY = 'railwayprep_mistake_notebook';
+export const SAARTHI_HISTORY_STORAGE_KEY = 'railwayprep_saarthi_chat_v1';
 
 let activeTtsAudio = null;
 let ttsSessionSeq = 0;
@@ -332,14 +335,27 @@ export function getSaarthiTelemetryContext(extra = {}) {
     const streakRaw = JSON.parse(localStorage.getItem('railwayprep_study_streak_v1') || '{}');
     const topicStats = readTopicStats();
     const pyqProgress = loadPyqProgress();
+    const speedProfiles = readAllSpeedProfiles();
     const report = analyzeWeakTopics({
       testAttempts: [],
       topicStats,
       pyqProgress,
       mistakes: safeMistakes,
     });
+    const targetExam = normalizeExamKey(extra.targetExam || localStorage.getItem('railwayprep_target_exam') || 'all');
+    const readiness = computeExamReadinessScore({
+      weakTopicsReport: report,
+      speedProfiles,
+      mistakes: safeMistakes,
+      pyqProgress,
+      targetExam,
+    });
     ctx.dueMistakesCount = safeMistakes.filter((m) => isMistakeDue(m)).length;
     ctx.streakDays = Number(streakRaw?.currentStreak || 0);
+    ctx.targetExam = targetExam;
+    ctx.readinessPct = readiness.readinessPct;
+    ctx.recommendedGear = readiness.recommendedGear;
+    ctx.speedTrapRate = readiness.speedTrapRate;
     ctx.weakTopics = (report?.weakTopics || []).slice(0, 4).map((w) => ({
       subject: w.subject,
       topic: w.topic,
@@ -347,6 +363,112 @@ export function getSaarthiTelemetryContext(extra = {}) {
     }));
   } catch {}
   return ctx;
+}
+
+export async function requestTwinVerification({
+  question,
+  correctOption = '',
+  topic = 'Railway CBT',
+  lang = 'hi',
+} = {}) {
+  return await invokeAiMentor({
+    mode: 'twin_check',
+    question,
+    correctOption,
+    topic,
+    lang,
+  });
+}
+
+export async function requestNextExamVariant({
+  question,
+  options = [],
+  correctOption = '',
+  subject = 'General Science',
+  topic = 'Railway CBT',
+  targetExam = 'all',
+  questionUid = '',
+  lang = 'hi',
+  forceFresh = false,
+} = {}) {
+  return await invokeAiMentor({
+    mode: 'next_variant',
+    question,
+    options,
+    correctOption,
+    subject,
+    topic,
+    targetExam,
+    questionUid,
+    lang,
+    forceFresh,
+  });
+}
+
+export async function votePredictedQuestion(predictedId, vote) {
+  if (!predictedId) return { ok: false };
+  try {
+    return await invokeAiMentor({
+      mode: 'vote_predicted',
+      predictedId,
+      vote,
+    });
+  } catch {
+    return { ok: false };
+  }
+}
+
+export function loadSaarthiLocalHistory() {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAARTHI_HISTORY_STORAGE_KEY) || '[]');
+    return Array.isArray(raw)
+      ? raw.filter((m) => m && typeof m.text === 'string' && m.text.trim().length > 0).slice(-14)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveSaarthiLocalHistory(messages = []) {
+  if (typeof window === 'undefined') return;
+  try {
+    const clean = (Array.isArray(messages) ? messages : [])
+      .filter((m) => m && !m.streaming && typeof m.text === 'string' && m.text.trim().length > 0)
+      .slice(-14)
+      .map((m) => ({
+        role: m.role === 'assistant' ? 'assistant' : 'user',
+        text: m.text.slice(0, 1200),
+        routes: Array.isArray(m.routes) ? m.routes : undefined,
+        actions: Array.isArray(m.actions) ? m.actions : undefined,
+        cacheKey: m.cacheKey || undefined,
+        model: m.model || undefined,
+      }));
+    localStorage.setItem(SAARTHI_HISTORY_STORAGE_KEY, JSON.stringify(clean));
+  } catch {}
+}
+
+export async function syncSaarthiMemoryFromCloud() {
+  try {
+    const res = await invokeAiMentor({ mode: 'get_memory' });
+    if (res?.ok && Array.isArray(res.chatHistory) && res.chatHistory.length > 0) {
+      return res;
+    }
+    return res;
+  } catch {
+    return null;
+  }
+}
+
+export async function clearSaarthiPersistentHistory() {
+  try {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(SAARTHI_HISTORY_STORAGE_KEY);
+    }
+  } catch {}
+  try {
+    await invokeAiMentor({ mode: 'clear_memory' });
+  } catch {}
 }
 
 export function hashQuestionFallback(str = '') {

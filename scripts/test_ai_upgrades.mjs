@@ -134,3 +134,120 @@ test('studyGuidesData and seoConfig include Static GK, Biology, and Reasoning gu
     assert.ok(VALID_ROUTE_KEYS.includes(`guides/${expected}`), `Missing SEO route guides/${expected}`);
   }
 });
+
+test('PREDICTED_QUESTIONS_BANK contains valid bilingual unseen 2026/27 pattern questions', async () => {
+  const { PREDICTED_QUESTIONS_BANK } = await import('../src/data/predictedQuestionsBank.js');
+  assert.ok(Array.isArray(PREDICTED_QUESTIONS_BANK) && PREDICTED_QUESTIONS_BANK.length >= 24);
+  const seenIds = new Set();
+  for (const q of PREDICTED_QUESTIONS_BANK) {
+    assert.ok(q.id && !seenIds.has(q.id), `Duplicate predicted id: ${q.id}`);
+    seenIds.add(q.id);
+    assert.ok(q.question?.hi && q.question?.en, `Missing bilingual question on ${q.id}`);
+    assert.equal(q.options?.hi?.length, 4, `Expected 4 hi options on ${q.id}`);
+    assert.equal(q.options?.en?.length, 4, `Expected 4 en options on ${q.id}`);
+    assert.ok(q.correctIndex >= 0 && q.correctIndex <= 3, `Invalid correctIndex on ${q.id}`);
+    assert.ok(['pyq_plus', 'moderate', 'hard', 'statement'].includes(q.difficulty));
+    assert.ok(q.solution?.hi && q.solution?.en, `Missing bilingual solution on ${q.id}`);
+  }
+});
+
+test('assembleAdaptiveQuestionsPool supports Gear 1 PYQ, Gear 2 Hybrid (40% Unseen), and Gear 3 Topper Unseen', async () => {
+  const { PREDICTED_QUESTIONS_BANK } = await import('../src/data/predictedQuestionsBank.js');
+  const { assembleAdaptiveQuestionsPool } = await import('../src/utils/questionTelemetry.js');
+
+  const fakePyqs = Array.from({ length: 30 }, (_, i) => ({
+    _uid: `shift1_${i + 1}`,
+    _subject: i % 2 === 0 ? 'Mathematics' : 'General Science',
+    _topic: i % 2 === 0 ? 'Trains' : 'Electricity',
+    section: i % 2 === 0 ? 'Mathematics' : 'General Science',
+    question: { en: `Official PYQ sample question #${i + 1}`, hi: `PYQ प्रश्न ${i + 1}` },
+    options: { en: ['A', 'B', 'C', 'D'], hi: ['A', 'B', 'C', 'D'] },
+    correctIndex: 0,
+  }));
+
+  const gear1 = assembleAdaptiveQuestionsPool({
+    pyqPool: fakePyqs,
+    predictedPool: PREDICTED_QUESTIONS_BANK,
+    maxQuestions: 20,
+    gear: 'foundation',
+    targetExam: 'alp',
+  });
+  assert.equal(gear1.questions.length, 20);
+  assert.equal(gear1.unseenCount, 0);
+
+  const gear2 = assembleAdaptiveQuestionsPool({
+    pyqPool: fakePyqs,
+    predictedPool: PREDICTED_QUESTIONS_BANK,
+    weakTopics: [{ subject: 'Mathematics', topic: 'Trains', accuracy: 40 }],
+    maxQuestions: 20,
+    gear: 'hybrid',
+    targetExam: 'alp',
+  });
+  assert.equal(gear2.questions.length, 20);
+  assert.equal(gear2.unseenCount, 8); // 40% unseen
+  assert.equal(gear2.pyqCount, 12); // 60% PYQ
+
+  const gear3 = assembleAdaptiveQuestionsPool({
+    pyqPool: fakePyqs,
+    predictedPool: PREDICTED_QUESTIONS_BANK,
+    maxQuestions: 20,
+    gear: 'topper',
+    targetExam: 'ntpc',
+  });
+  assert.equal(gear3.questions.length, 20);
+  assert.equal(gear3.unseenCount, 20);
+});
+
+test('computeExamReadinessScore adjusts recommended gear across accuracy and speed trap levels', async () => {
+  const { computeExamReadinessScore, normalizeExamKey } = await import('../src/utils/questionTelemetry.js');
+  assert.equal(normalizeExamKey('RRB ALP (Loco Pilot 2026)'), 'alp');
+  assert.equal(normalizeExamKey('RRB NTPC Graduate Level'), 'ntpc');
+  assert.equal(normalizeExamKey('Group D Level-1'), 'groupd');
+
+  const beginner = computeExamReadinessScore({
+    testAttempts: [{ accuracy: 44 }, { accuracy: 48 }],
+    speedProfiles: {},
+    targetExam: 'alp',
+  });
+  assert.equal(beginner.recommendedGear, 'foundation');
+
+  const pro = computeExamReadinessScore({
+    testAttempts: [{ accuracy: 82 }, { accuracy: 86 }, { accuracy: 79 }],
+    speedProfiles: { s1: { buckets: { superfast_right: 12, ideal_right: 10, rush_mistake: 1 } } },
+    targetExam: 'ntpc',
+  });
+  assert.equal(pro.recommendedGear, 'topper');
+});
+
+test('supabase_ai_evolution.sql and ai-tutor include self-learning telemetry and personal memory schema', () => {
+  const sql = fs.readFileSync(path.join(rootDir, 'supabase_ai_evolution.sql'), 'utf8');
+  for (const marker of [
+    'CREATE TABLE IF NOT EXISTS public.ai_predicted_questions',
+    'CREATE TABLE IF NOT EXISTS public.question_telemetry',
+    'CREATE TABLE IF NOT EXISTS public.user_ai_memory',
+    'CREATE OR REPLACE FUNCTION public.record_question_telemetry_batch',
+    'CREATE OR REPLACE FUNCTION public.vote_predicted_question',
+    'CREATE OR REPLACE FUNCTION public.find_stale_negative_ai_cache',
+  ]) {
+    assert.ok(sql.includes(marker), `Missing SQL block: ${marker}`);
+  }
+
+  const aiTutor = fs.readFileSync(path.join(rootDir, 'supabase/functions/ai-tutor/index.ts'), 'utf8');
+  for (const modeMarker of [
+    'loadUserPersonalContext',
+    'saveUserChatTurnMemory',
+    'TWIN_CHECK_SCHEMA',
+    'NEXT_VARIANT_SCHEMA',
+    'vote_predicted',
+    'heal_cache',
+  ]) {
+    assert.ok(aiTutor.includes(modeMarker), `Missing ai-tutor capability: ${modeMarker}`);
+  }
+});
+
+test('buildSeedVariantCandidates produces deterministic source hashes for self-healing evolution script', async () => {
+  const { buildSeedVariantCandidates } = await import('./self_heal_ai_cache.mjs');
+  const items = buildSeedVariantCandidates(3);
+  assert.ok(items.length >= 3);
+  assert.equal(items[0].sourceHash.length, 64);
+});

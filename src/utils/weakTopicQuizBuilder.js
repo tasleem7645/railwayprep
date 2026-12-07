@@ -6,70 +6,15 @@
 import { classifyQuestionTaxonomy } from './pyqTaxonomy.js';
 import { buildCustomTopicQuiz } from './pyqHelper.js';
 import { loadTestQuestions } from '../data/testQuestionLoader.js';
+import {
+  assembleAdaptiveQuestionsPool,
+  fetchPredictedQuestionsPool,
+  normalizeExamKey,
+  selectWeakTopicQuestions,
+  testMatchesExamKey,
+} from './questionTelemetry.js';
 
-function normalizeSubjectBucket(raw = '') {
-  const s = String(raw || '').toLowerCase();
-  if (s.includes('engineering') || s.includes('bse') || s.includes('trade')) return 'bse';
-  if (s.includes('science') || s.includes('physics') || s.includes('chem') || s.includes('bio')) return 'science';
-  if (s.includes('math') || s.includes('quant') || s.includes('arith')) return 'math';
-  if (s.includes('reason') || s.includes('intel')) return 'reasoning';
-  if (s.includes('awareness') || s.includes('gk') || s.includes('current') || s === 'ga') return 'ga';
-  return s;
-}
-
-function getSearchTokens(text = '') {
-  return String(text || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter((tok) => tok.length >= 3 && !['and', 'the', 'for', 'with', 'mix', 'all', 'practice', 'official'].includes(tok));
-}
-
-export function selectWeakTopicQuestions(classifiedQuestions = [], weakItem = {}, maxQuestions = 15) {
-  const safePool = Array.isArray(classifiedQuestions) ? classifiedQuestions : [];
-  if (safePool.length === 0) return [];
-
-  const targetTopic = String(weakItem?.topic || '').trim().toLowerCase();
-  const targetSubjectBucket = normalizeSubjectBucket(weakItem?.subject || '');
-  const topicTokens = getSearchTokens(targetTopic);
-
-  const tier1 = [];
-  const tier2 = [];
-  const tier3 = [];
-  const seenPrompts = new Set();
-
-  safePool.forEach((q) => {
-    const qText = (q.question?.en || q.question?.hi || String(q.question || '')).slice(0, 120).trim();
-    if (!qText || seenPrompts.has(qText)) return;
-    seenPrompts.add(qText);
-
-    const taxTopic = String(q._topic || q.topic || '').toLowerCase();
-    const taxChapter = String(q._chapter || '').toLowerCase();
-    const taxSubjectBucket = normalizeSubjectBucket(q._subject || q.section || '');
-    const blob = `${taxTopic} ${taxChapter} ${qText.toLowerCase()}`;
-
-    const isExactTopic = targetTopic && (taxTopic === targetTopic || taxTopic.includes(targetTopic) || targetTopic.includes(taxTopic));
-    const tokenHits = topicTokens.filter((tok) => blob.includes(tok)).length;
-
-    if (isExactTopic) {
-      tier1.push(q);
-    } else if (tokenHits >= 1 && (!targetSubjectBucket || taxSubjectBucket === targetSubjectBucket)) {
-      tier2.push(q);
-    } else if (targetSubjectBucket && taxSubjectBucket === targetSubjectBucket) {
-      tier3.push(q);
-    }
-  });
-
-  const combined = [...tier1, ...tier2];
-  if (combined.length < maxQuestions) {
-    combined.push(...tier3.slice(0, maxQuestions - combined.length));
-  }
-  if (combined.length === 0) {
-    combined.push(...safePool.slice(0, maxQuestions));
-  }
-
-  return combined.slice(0, maxQuestions);
-}
+export { selectWeakTopicQuestions, assembleAdaptiveQuestionsPool };
 
 export async function buildWeakTopicMiniTest({
   weakItem,
@@ -157,143 +102,125 @@ export async function buildWeakTopicMiniTest({
   };
 }
 
-/**
- * Builds a personalized Adaptive Mock blending:
- * - 50% Weak Topics (from topicPerformance)
- * - 30% Speed-Trap / Slow Sections (from speedAnalytics speedProfiles)
- * - 20% Mixed Revision Boosters across unlocked official shifts
- */
 export async function buildAdaptivePersonalizedMock({
   weakTopics = [],
   speedProfiles = {},
   railwayTests = [],
   getTestAccess,
   maxQuestions = 30,
+  targetExam = 'all',
+  gear = 'hybrid',
+  predictedPool = null,
+  crowdTrapMap = {},
 }) {
   const safeMax = Math.max(15, Math.min(75, Number(maxQuestions) || 30));
+  const safeGear = ['foundation', 'hybrid', 'topper'].includes(gear) ? gear : 'hybrid';
+  const normExam = normalizeExamKey(targetExam);
+
   const accessibleTests = (Array.isArray(railwayTests) ? railwayTests : []).filter((t) => {
     if (!t || t.category === 'sectional') return false;
     return getTestAccess ? getTestAccess(t) === 'open' : Boolean(t.isFreeDemo);
   });
-  if (accessibleTests.length === 0) return null;
 
-  // Pick a balanced pool of up to 16 shifts across available exam presets
-  const bucketMap = new Map();
-  accessibleTests.forEach((t) => {
-    const key = t.examYear || (t.stage?.includes('CBT-2') ? 'cbt2' : 'alp-2026');
-    if (!bucketMap.has(key)) bucketMap.set(key, []);
-    bucketMap.get(key).push(t);
-  });
-  const prioritizedShifts = [];
-  let rIdx = 0;
-  const keys = Array.from(bucketMap.keys());
-  while (prioritizedShifts.length < 16) {
-    let added = false;
-    for (const k of keys) {
-      const list = bucketMap.get(k);
-      if (rIdx < list.length) {
-        prioritizedShifts.push(list[rIdx]);
-        added = true;
-        if (prioritizedShifts.length >= 16) break;
-      }
-    }
-    if (!added) break;
-    rIdx += 1;
+  // Load unseen predicted questions in parallel with exam-matched PYQ shifts
+  const predPromise = Array.isArray(predictedPool)
+    ? Promise.resolve(predictedPool)
+    : safeGear === 'foundation'
+    ? Promise.resolve([])
+    : fetchPredictedQuestionsPool({ examKey: normExam, maxLimit: 80 });
+
+  // Order accessible shifts so tests matching user's targetExam load first
+  const examMatched = accessibleTests.filter((t) => testMatchesExamKey(t, normExam));
+  const orderedSource = examMatched.length >= 4 ? [...examMatched, ...accessibleTests] : accessibleTests;
+  const dedupedShifts = [];
+  const seenShiftIds = new Set();
+  for (const t of orderedSource) {
+    if (!t?.id || seenShiftIds.has(t.id)) continue;
+    seenShiftIds.add(t.id);
+    dedupedShifts.push(t);
+    if (dedupedShifts.length >= 16) break;
   }
 
-  const loadedChunks = await Promise.all(
-    prioritizedShifts.map(async (test) => {
-      try {
-        const qs = await loadTestQuestions(test);
-        return (qs || []).map((q, idx) => {
-          const tax = classifyQuestionTaxonomy(q);
-          return {
-            ...q,
-            _uid: `${test.id}_${q.id || idx}`,
-            _subject: tax.subject,
-            _chapter: tax.chapter,
-            _topic: tax.topic,
-          };
-        });
-      } catch {
-        return [];
-      }
-    })
-  );
+  const [resolvedPred, loadedChunks] = await Promise.all([
+    predPromise,
+    Promise.all(
+      dedupedShifts.map(async (test) => {
+        try {
+          const qs = await loadTestQuestions(test);
+          return (qs || []).map((q, idx) => {
+            const tax = classifyQuestionTaxonomy(q);
+            return {
+              ...q,
+              _uid: `${test.id}_${q.id || idx}`,
+              _subject: tax.subject,
+              _chapter: tax.chapter,
+              _topic: tax.topic,
+            };
+          });
+        } catch {
+          return [];
+        }
+      })
+    ),
+  ]);
 
   const allPool = loadedChunks.flat();
-  if (allPool.length === 0) return null;
+  if (allPool.length === 0 && (!resolvedPred || resolvedPred.length === 0)) return null;
 
-  const picked = [];
-  const usedPrompts = new Set();
-  const addUnique = (q) => {
-    if (!q) return false;
-    const key = (q.question?.en || q.question?.hi || String(q.question || '')).slice(0, 120).trim();
-    if (!key || usedPrompts.has(key)) return false;
-    usedPrompts.add(key);
-    picked.push(q);
-    return true;
-  };
-
-  // 1. 50% Weak Topics
-  const weakQuota = Math.round(safeMax * 0.5);
-  const safeWeak = Array.isArray(weakTopics) ? weakTopics : [];
-  if (safeWeak.length > 0) {
-    const perWeak = Math.max(3, Math.ceil(weakQuota / Math.min(4, safeWeak.length)));
-    for (const wt of safeWeak.slice(0, 4)) {
-      if (picked.length >= weakQuota) break;
-      const matches = selectWeakTopicQuestions(allPool, wt, perWeak);
-      for (const m of matches) {
-        if (picked.length >= weakQuota) break;
-        addUnique(m);
-      }
-    }
-  }
-
-  // 2. 30% Speed-Trap / Slow Sections from speedProfiles
-  const trapQuota = picked.length + Math.round(safeMax * 0.3);
-  const slowSections = [];
-  Object.values(speedProfiles || {}).forEach((prof) => {
-    if (Array.isArray(prof?.slowSections)) {
-      prof.slowSections.forEach((s) => slowSections.push(s));
-    }
+  const { questions: assembled, unseenCount, pyqCount } = assembleAdaptiveQuestionsPool({
+    pyqPool: allPool,
+    predictedPool: resolvedPred,
+    weakTopics,
+    speedProfiles,
+    maxQuestions: safeMax,
+    gear: safeGear,
+    targetExam: normExam,
+    crowdTrapMap,
   });
-  const targetSlowBuckets = Array.from(new Set(slowSections.map((s) => normalizeSubjectBucket(s)).filter(Boolean)));
-  if (targetSlowBuckets.length > 0) {
-    for (const q of allPool) {
-      if (picked.length >= trapQuota) break;
-      const qb = normalizeSubjectBucket(q._subject || q.section || '');
-      if (targetSlowBuckets.includes(qb)) {
-        addUnique(q);
-      }
-    }
-  }
 
-  // 3. Remaining 20%+ Confidence / Mixed Revision across all subjects
-  const shuffled = [...allPool].sort(() => Math.random() - 0.5);
-  for (const q of shuffled) {
-    if (picked.length >= safeMax) break;
-    addUnique(q);
-  }
+  if (assembled.length === 0) return null;
+
+  const examPretty = normExam === 'all' ? 'RRB Mixed' : normExam.toUpperCase();
+  const gearBadge =
+    safeGear === 'topper'
+      ? 'Gear 3: Topper Unseen'
+      : safeGear === 'hybrid'
+      ? 'Gear 2: 2026 Hybrid'
+      : 'Gear 1: PYQ Base';
 
   const baseQuiz = buildCustomTopicQuiz({
-    examLabel: 'Adaptive AI Mock',
-    subjectLabel: 'Personalized Mixed',
-    chapterLabel: 'Weak Topics + Speed Traps',
-    topicLabel: `Adaptive ${picked.length}-Q Personalized CBT`,
-    questions: picked,
+    examLabel: `${examPretty} ${gearBadge}`,
+    subjectLabel: unseenCount > 0 ? 'PYQ + Predicted New Pattern' : 'PYQ Focus',
+    chapterLabel: gearBadge,
+    topicLabel: `${examPretty} ${gearBadge} (${assembled.length} Qs)`,
+    questions: assembled,
     maxQuestions: safeMax,
   });
 
+  // Preserve custom index & telemetry IDs (`pred_...` or official shift UID) on reindexed array
+  const enrichedQuestions = (baseQuiz.questions || []).map((q, i) => ({
+    ...q,
+    _telemetryUid: assembled[i]?._uid || (assembled[i]?.isPredictedNew ? assembled[i]?.id : `${q.originalId || q.id}`),
+    isPredictedNew: Boolean(assembled[i]?.isPredictedNew),
+    difficulty: assembled[i]?.difficulty || q.difficulty,
+  }));
+
   return {
     ...baseQuiz,
-    id: `adaptive_mock_${Date.now()}`,
+    questions: enrichedQuestions,
+    id: `adaptive_${normExam}_${safeGear}_${Date.now()}`,
     isAdaptiveMock: true,
     isWeakTopicDrill: true,
-    title: `Adaptive AI Mock (${picked.length} Qs) — Weak & Speed Focus`,
-    subTitle: '50% Weak Topics • 30% Speed Traps • 20% Mixed Revision • +1 / -1/3 Marking',
-    badge: 'Adaptive AI CBT',
-    badgeColor: 'indigo',
-    durationMinutes: Math.max(15, Math.round(picked.length * 0.85)),
+    adaptiveGear: safeGear,
+    targetExam: normExam,
+    unseenCount,
+    title: `${examPretty} ${gearBadge} (${enrichedQuestions.length} Qs)`,
+    subTitle:
+      unseenCount > 0
+        ? `${unseenCount} New/Twisted 2026 Qs + ${pyqCount} Weak/Speed PYQs • +1 / -1/3 Marking`
+        : `50% Weak Topics • 30% Speed Traps • 20% Mixed Revision • +1 / -1/3 Marking`,
+    badge: gearBadge,
+    badgeColor: safeGear === 'topper' ? 'amber' : 'indigo',
+    durationMinutes: Math.max(15, Math.round(enrichedQuestions.length * (safeGear === 'topper' ? 0.95 : 0.85))),
   };
 }

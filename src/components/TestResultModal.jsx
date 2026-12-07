@@ -20,6 +20,7 @@ import ReportQuestionModal from './ReportQuestionModal';
 import { getCutoffBenchmark, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 import { renderPrintableShiftWindow } from '../utils/shiftPdfGenerator';
 import { getQuestionImage } from '../utils/pyqHelper';
+import { fetchCrowdTrapMap, normalizeExamKey } from '../utils/questionTelemetry';
 import { supabase } from '../lib/supabaseClient';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import {
@@ -69,6 +70,19 @@ export default function TestResultModal({
   // Language in review mode: 'hi' | 'en'
   const [reviewLang, setReviewLang] = useState('hi');
   const [reportTarget, setReportTarget] = useState(null);
+  const [crowdMap, setCrowdMap] = useState({});
+
+  useEffect(() => {
+    if (activeTab !== 'solutions' || !Array.isArray(test?.questions)) return undefined;
+    let active = true;
+    const uids = test.questions.slice(0, 100).map((q) => q._telemetryUid || q._uid || `${test.id}_${q.originalId || q.id}`);
+    fetchCrowdTrapMap(uids).then((m) => {
+      if (active && m) setCrowdMap(m);
+    });
+    return () => {
+      active = false;
+    };
+  }, [activeTab, test]);
 
   // Trigger celebration confetti for fresh submissions only
   useEffect(() => {
@@ -845,6 +859,21 @@ export default function TestResultModal({
                           • {activeReviewQ.topic}
                         </span>
                       )}
+                      {activeReviewQ.isPredictedNew && (
+                        <span className="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-black">
+                          🚀 2026 Unseen Pattern
+                        </span>
+                      )}
+                      {(() => {
+                        const tUid = activeReviewQ._telemetryUid || activeReviewQ._uid || `${test.id}_${activeReviewQ.originalId || activeReviewQ.id}`;
+                        const cStat = crowdMap[tUid];
+                        if (!cStat?.badgeText) return null;
+                        return (
+                          <span className="px-2.5 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 text-[10px] font-black">
+                            {cStat.badgeText}
+                          </span>
+                        );
+                      })()}
                       {speedReport.hasRealTiming && (() => {
                         const qSpeed = classifyQuestionSpeed(
                           activeReviewQ,
@@ -1036,9 +1065,10 @@ export default function TestResultModal({
                             ).label
                           : ''
                       }
-                      questionId={`${test.id}_${activeReviewQ.id}`}
+                      questionId={activeReviewQ._telemetryUid || `${test.id}_${activeReviewQ.originalId || activeReviewQ.id}`}
                       subject={activeReviewQ.subject || activeReviewQ.section || 'General Science'}
                       topic={activeReviewQ.topic || activeReviewQ.section || test.title}
+                      targetExam={normalizeExamKey(profile?.target_exam || test.exam || 'all')}
                       lang={reviewLang}
                       fallbackHint={
                         typeof activeReviewQ.solution === 'object'

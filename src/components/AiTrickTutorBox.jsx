@@ -13,13 +13,20 @@ import {
   Square,
   Send,
   MessageCircleQuestion,
+  FlaskConical,
+  Sparkles,
+  ThumbsUp,
+  ThumbsDown,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
   invokeAiMentor,
+  requestNextExamVariant,
+  requestTwinVerification,
   saveTrickToMistakeNotebook,
   speakAiText,
   stopAiSpeech,
+  votePredictedQuestion,
 } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
@@ -42,6 +49,7 @@ export default function AiTrickTutorBox({
   questionId = '',
   subject = '',
   topic = 'Railway PYQ',
+  targetExam = 'all',
   lang = 'hi',
   fallbackHint = '',
   user = null,
@@ -55,6 +63,13 @@ export default function AiTrickTutorBox({
   const [followupInput, setFollowupInput] = useState('');
   const [followupLoading, setFollowupLoading] = useState(false);
   const [followupReplies, setFollowupReplies] = useState([]);
+  const [twinLoading, setTwinLoading] = useState(false);
+  const [twinData, setTwinData] = useState(null);
+  const [twinSelected, setTwinSelected] = useState(null);
+  const [variantLoading, setVariantLoading] = useState(false);
+  const [variantData, setVariantData] = useState(null);
+  const [variantSelected, setVariantSelected] = useState(null);
+  const [variantVote, setVariantVote] = useState(0);
   const [errorMsg, setErrorMsg] = useState('');
   const [limitHit, setLimitHit] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
@@ -64,6 +79,11 @@ export default function AiTrickTutorBox({
     setResponsesByMode({});
     setFollowupReplies([]);
     setFollowupInput('');
+    setTwinData(null);
+    setTwinSelected(null);
+    setVariantData(null);
+    setVariantSelected(null);
+    setVariantVote(0);
     setErrorMsg('');
     setLimitHit(false);
     setSavedNote(false);
@@ -104,6 +124,8 @@ export default function AiTrickTutorBox({
         timeSpentSeconds: Number(timeSpentSeconds || 0) || undefined,
         idealSeconds: Number(idealSeconds || 0) || undefined,
         paceLabel: paceLabel || undefined,
+        questionUid: questionId || undefined,
+        subject: subject || undefined,
         topic,
         lang,
         mode: modeOverride,
@@ -130,6 +152,7 @@ export default function AiTrickTutorBox({
           text: data.explanation,
           cached: Boolean(data.cached),
           fuzzyCached: Boolean(data.fuzzy_cached),
+          personalNudge: data.personalNudge || '',
           cacheKey: data.cacheKey || '',
           model: data.model || 'gemini-flash',
           provider: data.provider || 'gemini',
@@ -214,6 +237,97 @@ export default function AiTrickTutorBox({
       aiText: activeEntry.text,
     });
     if (ok) setSavedNote(true);
+  };
+
+  const handleTwinCheck = async () => {
+    if (twinLoading) return;
+    if (!user) {
+      if (onOpenAuth) onOpenAuth('🧪 15-Sec Twin Verification ke liye free login karein!');
+      return;
+    }
+    setErrorMsg('');
+    setLimitHit(false);
+    setTwinLoading(true);
+    setTwinSelected(null);
+    try {
+      const res = await requestTwinVerification({
+        question,
+        correctOption,
+        topic,
+        lang,
+      });
+      if (!res?.ok || !res?.twinMcq) {
+        throw new Error(res?.error || 'Could not generate twin check');
+      }
+      setTwinData(res.twinMcq);
+      trackEvent('ai_twin_check_generated', { topic });
+    } catch (err) {
+      if (err?.limitReached) setLimitHit(true);
+      setErrorMsg(err?.message || 'Twin check error');
+    } finally {
+      setTwinLoading(false);
+    }
+  };
+
+  const handleTwinPick = (idx) => {
+    if (twinSelected !== null || !twinData) return;
+    setTwinSelected(idx);
+    if (idx !== Number(twinData.correctIndex)) {
+      // Auto-add missed twin verification to SM-2 Mistake Notebook for Day-1 spaced repetition
+      saveTrickToMistakeNotebook({
+        question: twinData.question,
+        options: twinData.options || [],
+        correctIndex: Number(twinData.correctIndex || 0),
+        topic,
+        subject: subject || topic,
+        lang,
+        fallbackHint: twinData.quickWhy || '',
+        aiText: twinData.quickWhy || activeEntry?.text || '',
+      });
+      setSavedNote(true);
+    }
+  };
+
+  const handleGenerateNextVariant = async (forceFresh = false) => {
+    if (variantLoading) return;
+    if (!user) {
+      if (onOpenAuth) onOpenAuth('⚡ Harder 2026 Variant solve karne ke liye free login karein!');
+      return;
+    }
+    setErrorMsg('');
+    setLimitHit(false);
+    setVariantLoading(true);
+    setVariantSelected(null);
+    setVariantVote(0);
+    try {
+      const res = await requestNextExamVariant({
+        question,
+        options,
+        correctOption,
+        subject: subject || 'General Science',
+        topic,
+        targetExam,
+        questionUid: questionId || '',
+        lang,
+        forceFresh,
+      });
+      if (!res?.ok || !res?.variantQuestion) {
+        throw new Error(res?.error || 'Could not build harder 2026 variant');
+      }
+      setVariantData(res.variantQuestion);
+      trackEvent('ai_next_variant_generated', { topic, target_exam: targetExam });
+    } catch (err) {
+      if (err?.limitReached) setLimitHit(true);
+      setErrorMsg(err?.message || 'Next variant error');
+    } finally {
+      setVariantLoading(false);
+    }
+  };
+
+  const handleVoteVariant = async (v) => {
+    if (!variantData?.predictedDbId) return;
+    setVariantVote(v);
+    await votePredictedQuestion(variantData.predictedDbId, v);
   };
 
   const modeTabs = [
@@ -324,6 +438,12 @@ export default function AiTrickTutorBox({
             </div>
           </div>
 
+          {activeEntry.personalNudge && (
+            <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-[11px] font-semibold text-amber-200 leading-snug">
+              {activeEntry.personalNudge}
+            </div>
+          )}
+
           <AiFormattedText text={activeEntry.text} />
 
           <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
@@ -339,6 +459,26 @@ export default function AiTrickTutorBox({
               >
                 {speaking ? <Square className="w-3 h-3 fill-amber-200" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
                 <span>{speaking ? 'Stop Audio' : 'सुनें (AI Voice)'}</span>
+              </button>
+              <button
+                type="button"
+                disabled={twinLoading}
+                onClick={handleTwinCheck}
+                className="px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                title="Test yourself with 1 changed-number verification MCQ"
+              >
+                {twinLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <FlaskConical className="w-3 h-3" />}
+                <span>15s Twin Check</span>
+              </button>
+              <button
+                type="button"
+                disabled={variantLoading}
+                onClick={() => handleGenerateNextVariant(false)}
+                className="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                title="Practice an unseen tougher 2026/27 exam-pattern twist"
+              >
+                {variantLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
+                <span>Harder 2026 Variant</span>
               </button>
               <AiFeedbackBar cacheKey={activeEntry.cacheKey} />
             </div>
@@ -356,6 +496,135 @@ export default function AiTrickTutorBox({
               <span>{savedNote ? 'Saved to Mistake Notebook ✓' : 'Save Trick to Mistake Notebook'}</span>
             </button>
           </div>
+
+          {twinData && (
+            <div className="p-3 rounded-xl bg-slate-950/90 border border-teal-500/40 space-y-2">
+              <div className="text-[11px] font-black text-teal-300 flex items-center justify-between">
+                <span>🧪 15-Sec Concept Check (Same Trick, New Numbers)</span>
+                {twinSelected !== null && (
+                  <span className={twinSelected === twinData.correctIndex ? 'text-emerald-300' : 'text-rose-300'}>
+                    {twinSelected === twinData.correctIndex ? '✅ Concept Locked!' : '❌ Saved to SM-2 Diary'}
+                  </span>
+                )}
+              </div>
+              <AiFormattedText text={twinData.question} className="text-[11px] text-white" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {(twinData.options || []).map((opt, idx) => {
+                  const isCorrect = idx === twinData.correctIndex;
+                  const picked = twinSelected === idx;
+                  const cls =
+                    twinSelected === null
+                      ? 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
+                      : isCorrect
+                      ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold'
+                      : picked
+                      ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+                      : 'bg-slate-900/50 border-slate-800 text-slate-500';
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={twinSelected !== null}
+                      onClick={() => handleTwinPick(idx)}
+                      className={`p-2 rounded-lg border text-left text-[11px] cursor-pointer transition-colors ${cls}`}
+                    >
+                      <span className="font-black mr-1">{String.fromCharCode(65 + idx)})</span>
+                      <span>{opt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {twinSelected !== null && twinData.quickWhy && (
+                <div className="text-[11px] text-slate-300 pt-1 border-t border-slate-800">
+                  <AiFormattedText text={twinData.quickWhy} />
+                </div>
+              )}
+            </div>
+          )}
+
+          {variantData && (
+            <div className="p-3.5 rounded-xl bg-slate-950/95 border border-amber-400/45 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-black text-amber-300">
+                  ⚡ Next-Exam 2026/27 Unseen Variant ({variantData.difficulty || 'hard'})
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={variantLoading}
+                    onClick={() => handleGenerateNextVariant(true)}
+                    className="px-2 py-0.5 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10px] text-slate-300 font-bold cursor-pointer"
+                  >
+                    ↻ New Twist
+                  </button>
+                </div>
+              </div>
+              <AiFormattedText
+                text={variantData.question?.[lang] || variantData.question?.en || variantData.question?.hi || ''}
+                className="text-xs text-white"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {(variantData.options?.[lang] || variantData.options?.en || variantData.options?.hi || []).map((opt, idx) => {
+                  const isCorrect = idx === variantData.correctIndex;
+                  const picked = variantSelected === idx;
+                  const cls =
+                    variantSelected === null
+                      ? 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
+                      : isCorrect
+                      ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold'
+                      : picked
+                      ? 'bg-rose-500/20 border-rose-400 text-rose-200'
+                      : 'bg-slate-900/50 border-slate-800 text-slate-500';
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      disabled={variantSelected !== null}
+                      onClick={() => setVariantSelected(idx)}
+                      className={`p-2 rounded-lg border text-left text-[11px] cursor-pointer transition-colors ${cls}`}
+                    >
+                      <span className="font-black mr-1">{String.fromCharCode(65 + idx)})</span>
+                      <span>{opt}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {variantSelected !== null && (
+                <div className="space-y-2 pt-1.5 border-t border-slate-800">
+                  <AiFormattedText
+                    text={variantData.solution?.[lang] || variantData.solution?.en || variantData.solution?.hi || ''}
+                    className="text-[11px] text-slate-200"
+                  />
+                  {variantData.predictedDbId && (
+                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <span>Added to RailwayPrep Unseen Mock Pool! Rate question quality:</span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleVoteVariant(1)}
+                          className={`px-2 py-0.5 rounded border cursor-pointer inline-flex items-center gap-1 ${
+                            variantVote === 1 ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'border-slate-700'
+                          }`}
+                        >
+                          <ThumbsUp className="w-3 h-3" />
+                          <span>Good Exam Level</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleVoteVariant(-1)}
+                          className={`px-2 py-0.5 rounded border cursor-pointer inline-flex items-center gap-1 ${
+                            variantVote === -1 ? 'bg-rose-500/25 border-rose-400 text-rose-200' : 'border-slate-700'
+                          }`}
+                        >
+                          <ThumbsDown className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Follow-up Doubt Section */}
           <div className="pt-2.5 border-t border-indigo-400/20 space-y-2">

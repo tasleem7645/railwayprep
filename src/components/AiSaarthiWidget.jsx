@@ -19,13 +19,17 @@ import {
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
+  clearSaarthiPersistentHistory,
   fetchAiQuota,
   getSaarthiTelemetryContext,
   invokeAiMentorStream,
   isSpeechRecognitionSupported,
+  loadSaarthiLocalHistory,
+  saveSaarthiLocalHistory,
   speakAiText,
   startVoiceRecognition,
   stopAiSpeech,
+  syncSaarthiMemoryFromCloud,
 } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
@@ -46,9 +50,9 @@ const DEFAULT_WELCOME_MSG = {
 
 const BASE_QUICK_PROMPTS = [
   'ALP A-1 Eye Test 6/6 & color rule kya hai?',
-  'Mere liye 30-Q Adaptive AI Mock banao',
+  'Mere liye 30-Q 2026 Hybrid Mock (New+PYQ) banao',
   'Mere weak topic par 15-Q mini test launch karo',
-  'Maths % / Profit-Loss C9 shortcut trick sikhao',
+  '100% Unseen Tough Topper Mock chalao',
 ];
 
 export default function AiSaarthiWidget({
@@ -65,7 +69,11 @@ export default function AiSaarthiWidget({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState([DEFAULT_WELCOME_MSG]);
+  const [messages, setMessages] = useState(() => {
+    const saved = loadSaarthiLocalHistory();
+    return saved.length > 0 ? [DEFAULT_WELCOME_MSG, ...saved] : [DEFAULT_WELCOME_MSG];
+  });
+  const [cloudMemSynced, setCloudMemSynced] = useState(false);
   const [quotaInfo, setQuotaInfo] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [limitHit, setLimitHit] = useState(false);
@@ -103,7 +111,22 @@ export default function AiSaarthiWidget({
         if (q) setQuotaInfo(q);
       });
     }
-  }, [open, user, quotaInfo]);
+    if (open && user && !cloudMemSynced) {
+      setCloudMemSynced(true);
+      syncSaarthiMemoryFromCloud().then((mem) => {
+        if (mem?.chatHistory?.length > 0) {
+          setMessages((prev) => (prev.length <= 1 ? [DEFAULT_WELCOME_MSG, ...mem.chatHistory] : prev));
+        }
+      });
+    }
+  }, [open, user, quotaInfo, cloudMemSynced]);
+
+  useEffect(() => {
+    const toPersist = messages.slice(1);
+    if (toPersist.length > 0 && !toPersist.some((m) => m.streaming)) {
+      saveSaarthiLocalHistory(toPersist);
+    }
+  }, [messages]);
 
   useEffect(() => {
     if (open && chatScrollRef.current) {
@@ -324,8 +347,15 @@ export default function AiSaarthiWidget({
     if (!action) return;
     if (action.type === 'launch_adaptive_mock' && onLaunchAdaptiveMock) {
       setOpen(false);
-      onLaunchAdaptiveMock(action.maxQuestions || 30);
-      trackEvent('ai_saarthi_adaptive_mock', { max_q: action.maxQuestions || 30 });
+      onLaunchAdaptiveMock({
+        maxQuestions: action.maxQuestions || 30,
+        gear: action.gear || 'hybrid',
+        targetExam: action.targetExam,
+      });
+      trackEvent('ai_saarthi_adaptive_mock', {
+        max_q: action.maxQuestions || 30,
+        gear: action.gear || 'hybrid',
+      });
     } else if (action.type === 'launch_weak_drill' && action.weakItem && onLaunchWeakMiniMock) {
       setOpen(false);
       onLaunchWeakMiniMock(action.weakItem);
@@ -569,6 +599,7 @@ export default function AiSaarthiWidget({
                   setSpeakingIdx(null);
                   setMessages([DEFAULT_WELCOME_MSG]);
                   setErrorMsg('');
+                  clearSaarthiPersistentHistory();
                 }}
                 title="Clear conversation"
                 aria-label="Clear conversation"

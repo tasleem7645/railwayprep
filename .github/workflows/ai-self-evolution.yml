@@ -1,0 +1,50 @@
+name: Autonomous AI Cache Healing & Unseen Question Evolution
+
+on:
+  schedule:
+    # Runs once daily at 01:30 AM IST (20:00 UTC)
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      heal_limit:
+        description: 'Max downvoted AI cache entries to regenerate'
+        default: '10'
+      seed_predicted:
+        description: 'Max new unseen 2026/27 questions to add'
+        default: '5'
+      prewarm_limit:
+        description: 'Max repeated PYQs to pre-warm'
+        default: '15'
+
+jobs:
+  evolve-ai-knowledge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Supabase JS client (lightweight runner check)
+        run: npm install --no-save @supabase/supabase-js
+
+      - name: Run Self-Healing AI Cache & Unseen Question Growth
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          HEAL_LIMIT: ${{ github.event.inputs.heal_limit || '10' }}
+          SEED_PREDICTED: ${{ github.event.inputs.seed_predicted || '5' }}
+          PREWARM_LIMIT: ${{ github.event.inputs.prewarm_limit || '15' }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "GEMINI_API_KEY or SUPABASE_SERVICE_ROLE_KEY secret not set — running dry-run verification only."
+            node scripts/self_heal_ai_cache.mjs --dry-run
+            node scripts/prewarm_ai_cache.mjs --dry-run --limit=10
+            exit 0
+          fi
+          node scripts/self_heal_ai_cache.mjs --heal-limit="$HEAL_LIMIT" --seed-predicted="$SEED_PREDICTED"
+          node scripts/prewarm_ai_cache.mjs --limit="$PREWARM_LIMIT" --lang=hi --mode=shortcut

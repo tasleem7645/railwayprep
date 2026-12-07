@@ -10,6 +10,7 @@ import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
 import { trackEvent } from '../utils/googleServices';
 import { loadTestQuestions } from '../data/testQuestionLoader';
+import { fetchCrowdTrapMap } from '../utils/questionTelemetry';
 import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
 import {
   HOT_PYQ_KEYWORDS,
@@ -63,6 +64,7 @@ export default function PYQExplorerView({
   const [revealedSolutions, setRevealedSolutions] = useState({});
   const [quizSize, setQuizSize] = useState(10);
   const [reportTarget, setReportTarget] = useState(null);
+  const [crowdMap, setCrowdMap] = useState({});
 
   const activeExam = useMemo(
     () => EXAM_HIERARCHY.find((e) => e.key === selectedExamKey) || EXAM_HIERARCHY[0],
@@ -299,6 +301,20 @@ export default function PYQExplorerView({
     const start = (page - 1) * QUESTIONS_PER_PAGE;
     return filteredQuestions.slice(start, start + QUESTIONS_PER_PAGE);
   }, [filteredQuestions, page]);
+
+  useEffect(() => {
+    if (pagedQuestions.length === 0) return undefined;
+    let active = true;
+    const uids = pagedQuestions.map((q) => q._uid).filter(Boolean);
+    fetchCrowdTrapMap(uids).then((m) => {
+      if (active && m && Object.keys(m).length > 0) {
+        setCrowdMap((prev) => ({ ...prev, ...m }));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [pagedQuestions]);
 
   const handleLaunchTopicQuiz = (overridePool = null) => {
     const pool = Array.isArray(overridePool) ? overridePool : filteredQuestions;
@@ -873,6 +889,11 @@ export default function PYQExplorerView({
                     <span className="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 font-semibold">
                       {q._topic}
                     </span>
+                    {crowdMap[q._uid]?.badgeText && (
+                      <span className="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 font-black">
+                        {crowdMap[q._uid].badgeText}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -1015,9 +1036,10 @@ export default function PYQExplorerView({
                       options={opts}
                       correctOption={opts[correctIdx] || ''}
                       questionImage={getQuestionImage(q, lang)}
-                      questionId={q.id}
+                      questionId={q._uid || q.id}
                       subject={q._subject || 'Railway PYQ'}
                       topic={`${q._subject} • ${q._topic}`}
+                      targetExam={selectedExamKey || 'all'}
                       lang={lang}
                       fallbackHint={
                         typeof q.solution === 'object'

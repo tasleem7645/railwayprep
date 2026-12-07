@@ -12,6 +12,13 @@ import { RAILWAY_TESTS } from '../data/mockTestData';
 import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { pushStudyStateToCloud, getLocalCloudPayload } from '../utils/cloudStudySync';
+import { readAllSpeedProfiles } from '../utils/speedAnalytics';
+import {
+  EXAM_TRACK_OPTIONS,
+  GEAR_LEVEL_OPTIONS,
+  computeExamReadinessScore,
+  normalizeExamKey,
+} from '../utils/questionTelemetry';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
 import AiInlineActionCard from './AiInlineActionCard';
 import {
@@ -69,6 +76,45 @@ export default function UserDashboardModal({
       testAttempts: attempts,
     });
   }, [attempts, activeTab, cloudSyncState?.syncedAt]);
+
+  const [adaptiveExam, setAdaptiveExam] = useState(() => {
+    try {
+      const saved = localStorage.getItem('railwayprep_target_exam');
+      if (saved) return normalizeExamKey(saved);
+    } catch {}
+    return normalizeExamKey(profile?.target_exam || 'all');
+  });
+  const [adaptiveGear, setAdaptiveGear] = useState('hybrid');
+  const gearTouchedRef = React.useRef(false);
+
+  const readinessReport = useMemo(() => {
+    let mistakes = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
+      mistakes = Array.isArray(parsed) ? parsed : [];
+    } catch {}
+    return computeExamReadinessScore({
+      testAttempts: attempts,
+      weakTopicsReport: analyticsReport,
+      speedProfiles: readAllSpeedProfiles(),
+      mistakes,
+      pyqProgress: loadPyqProgress(),
+      targetExam: adaptiveExam,
+    });
+  }, [attempts, analyticsReport, adaptiveExam, activeTab]);
+
+  useEffect(() => {
+    if (!gearTouchedRef.current && readinessReport?.recommendedGear) {
+      setAdaptiveGear(readinessReport.recommendedGear);
+    }
+  }, [readinessReport?.recommendedGear]);
+
+  const handleSelectTargetExam = (examKey) => {
+    setAdaptiveExam(examKey);
+    try {
+      localStorage.setItem('railwayprep_target_exam', examKey);
+    } catch {}
+  };
 
   // Referral link & friends list state
   const [copiedLink, setCopiedLink] = useState(false);
@@ -1214,39 +1260,127 @@ export default function UserDashboardModal({
                 </div>
               )}
 
-              {/* Personalized Adaptive AI Mock Generator Card */}
-              {onLaunchAdaptiveMock && (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/60 via-slate-900 to-teal-950/40 border border-indigo-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              {/* Selection Readiness & 3-Gear Exam-Ready AI Mock Builder */}
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/65 via-slate-900 to-teal-950/45 border border-indigo-400/40 space-y-3.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
                   <div className="space-y-1">
-                    <div className="text-xs sm:text-sm font-black text-white flex items-center gap-1.5">
+                    <div className="text-xs sm:text-sm font-black text-white flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-300" />
-                      <span>🧬 Personalized Adaptive AI Mock Builder</span>
+                      <span>🧬 Selection Readiness &amp; 2026/27 Exam Pattern Simulator</span>
                     </div>
-                    <p className="text-[11px] text-slate-300">
-                      Aapke Weak Topics (50%) + Speed-Trap Sections (30%) + Mixed Revision (20%) ko milakar custom CBT paper banata hai.
-                    </p>
+                    <p className="text-[11px] text-slate-300 leading-relaxed">{readinessReport.diagnosis}</p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      disabled={launchingAdaptive}
-                      onClick={() => onLaunchAdaptiveMock(30)}
-                      className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
-                    >
-                      {launchingAdaptive ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 fill-slate-950" />}
-                      <span>{launchingAdaptive ? 'Building...' : '30-Q Adaptive CBT'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={launchingAdaptive}
-                      onClick={() => onLaunchAdaptiveMock(50)}
-                      className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer disabled:opacity-60"
-                    >
-                      50-Q Full
-                    </button>
+                  <div className="px-3 py-2 rounded-xl bg-slate-950/90 border border-teal-500/40 text-center shrink-0">
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">Exam Readiness</div>
+                    <div className="text-lg font-black text-teal-300">{readinessReport.readinessPct}%</div>
+                    <div className="text-[9px] font-bold text-amber-300">{readinessReport.gearLabel}</div>
                   </div>
                 </div>
-              )}
+
+                {onLaunchAdaptiveMock && (
+                  <div className="space-y-3">
+                    <div className="space-y-1.5">
+                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        1. Target Exam Track
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {EXAM_TRACK_OPTIONS.map((ex) => (
+                          <button
+                            key={ex.id}
+                            type="button"
+                            onClick={() => handleSelectTargetExam(ex.id)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
+                              adaptiveExam === ex.id
+                                ? 'bg-teal-500 text-slate-950 border-teal-300'
+                                : 'bg-slate-950/80 hover:bg-slate-800 text-slate-300 border-slate-700'
+                            }`}
+                          >
+                            {ex.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        2. Difficulty &amp; New-Question Mix (Sirf PYQ Nahi, Upcoming Pattern Bhi!)
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        {GEAR_LEVEL_OPTIONS.map((g) => {
+                          const active = adaptiveGear === g.id;
+                          const isRec = readinessReport.recommendedGear === g.id;
+                          return (
+                            <button
+                              key={g.id}
+                              type="button"
+                              onClick={() => {
+                                gearTouchedRef.current = true;
+                                setAdaptiveGear(g.id);
+                              }}
+                              className={`p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
+                                active
+                                  ? 'bg-indigo-500/25 border-indigo-400 text-white shadow'
+                                  : 'bg-slate-950/75 hover:bg-slate-900 border-slate-800 text-slate-300'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-1 text-[11px] font-black">
+                                <span>{g.shortLabel}</span>
+                                {isRec && (
+                                  <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px]">
+                                    AI Pick
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[10px] text-slate-400 mt-0.5">{g.desc}</div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <span className="text-[11px] text-slate-400">
+                        {adaptiveGear === 'topper'
+                          ? '🚀 100% Unseen 2026/27 Multi-Concept & Tough Level'
+                          : adaptiveGear === 'hybrid'
+                          ? '⚡ 60% Weak/Speed PYQs + 40% Unseen New-Pattern Qs'
+                          : '📚 100% Target-Exam Weak & Speed-Trap PYQs'}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          disabled={launchingAdaptive}
+                          onClick={() =>
+                            onLaunchAdaptiveMock({
+                              maxQuestions: 30,
+                              targetExam: adaptiveExam,
+                              gear: adaptiveGear,
+                            })
+                          }
+                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
+                        >
+                          {launchingAdaptive ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 fill-slate-950" />}
+                          <span>{launchingAdaptive ? 'Building CBT...' : 'Launch 30-Q CBT'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={launchingAdaptive}
+                          onClick={() =>
+                            onLaunchAdaptiveMock({
+                              maxQuestions: 50,
+                              targetExam: adaptiveExam,
+                              gear: adaptiveGear,
+                            })
+                          }
+                          className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer disabled:opacity-60"
+                        >
+                          50-Q Full
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
 
               {/* Actionable Weak Topics Radar */}
               {analyticsReport.weakTopics.length > 0 ? (
