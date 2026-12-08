@@ -1332,9 +1332,15 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
       prefixes.some((p) => f.startsWith(p)) &&
       !baseHtml.includes(f)
   );
-  return matched
-    .map((f) => `<link rel="modulepreload" crossorigin href="/assets/${escapeHtml(f)}" />`)
-    .join('\n    ');
+  const preloads = matched.map(
+    (f) => `<link rel="modulepreload" crossorigin href="/assets/${escapeHtml(f)}" />`
+  );
+  if (rk === 'mock-tests') {
+    preloads.push('<link rel="preload" as="image" href="/images/track-alp.webp" fetchpriority="high" />');
+  } else if (rk === 'pricing') {
+    preloads.push('<link rel="preload" as="image" href="/images/promo-pass-pro.webp" fetchpriority="high" />');
+  }
+  return preloads.join('\n    ');
 }
 
 function replaceOrInsertHeadMeta(

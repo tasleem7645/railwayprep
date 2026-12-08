@@ -18,6 +18,7 @@ import {
 import TestCard from './TestCard';
 import AdBanner from './AdBanner';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
+import { HOME_CATALOG_COUNTS } from '../data/featuredHomeTests';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
@@ -326,7 +327,7 @@ export default function TestSeriesExplorer({
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
           <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-          <span>{railwayTests.length} Bilingual Railway CBT Tests</span>
+          <span>{(railwayTests.length >= 100 ? railwayTests.length : HOME_CATALOG_COUNTS.total).toLocaleString()} Bilingual Railway CBT Tests</span>
         </div>
         <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
           Railway Online Test Series
@@ -432,7 +433,7 @@ export default function TestSeriesExplorer({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {examStats.map((exam) => {
+              {examStats.map((exam, idx) => {
                 const examItems = annotatedCatalog.filter((x) => x.meta?.examKey === exam.key);
                 const attemptedCount = examItems.filter((x) => Boolean(attemptSummaries[x.test.id])).length;
 
@@ -450,7 +451,8 @@ export default function TestSeriesExplorer({
                           alt={exam.title}
                           width="640"
                           height="358"
-                          loading="lazy"
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          fetchPriority={idx === 0 ? 'high' : 'auto'}
                           decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />

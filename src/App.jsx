@@ -97,10 +97,10 @@ const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget
 function RouteLoadingFallback({ route }) {
   if (route === 'mock-tests') {
     return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[75vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[80vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
-            <span>{(HOME_CATALOG_COUNTS?.total || 1077).toLocaleString()}+ Bilingual Railway CBT Tests</span>
+            <span>{(HOME_CATALOG_COUNTS?.total || 1077).toLocaleString()} Bilingual Railway CBT Tests</span>
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Railway Online Test Series
@@ -108,12 +108,13 @@ function RouteLoadingFallback({ route }) {
           <p className="text-xs sm:text-sm text-slate-400">
             Pick your official CEN exam track, filter by CBT stage or ITI trade, or search any shift date instantly.
           </p>
+          <div className="h-11 max-w-xl mx-auto rounded-xl rp-shimmer" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="h-36 rounded-2xl rp-shimmer" />
-          <div className="h-36 rounded-2xl rp-shimmer" />
-          <div className="h-36 rounded-2xl rp-shimmer" />
-          <div className="h-36 rounded-2xl rp-shimmer" />
+        <div className="h-28 rounded-2xl rp-shimmer" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="h-52 rounded-2xl rp-shimmer" />
+          <div className="h-52 rounded-2xl rp-shimmer" />
+          <div className="h-52 rounded-2xl rp-shimmer" />
         </div>
       </div>
     );
@@ -126,12 +127,12 @@ function RouteLoadingFallback({ route }) {
   const description = String(meta?.description || '').trim();
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[75vh]" aria-busy="true" aria-label="Loading module">
-      <div className="max-w-3xl space-y-3">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[80vh]" aria-busy="true" aria-label="Loading module">
+      <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
           <span>RailwayPrep PRO • Interactive Module</span>
         </div>
-        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
           {heading}
         </h1>
         {description && (
@@ -140,12 +141,12 @@ function RouteLoadingFallback({ route }) {
           </p>
         )}
       </div>
+      <div className="h-44 rounded-3xl rp-shimmer" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="h-40 rounded-2xl rp-shimmer" />
-        <div className="h-40 rounded-2xl rp-shimmer" />
-        <div className="h-40 rounded-2xl rp-shimmer" />
+        <div className="h-44 rounded-2xl rp-shimmer" />
+        <div className="h-44 rounded-2xl rp-shimmer" />
+        <div className="h-44 rounded-2xl rp-shimmer" />
       </div>
-      <div className="h-52 rounded-2xl rp-shimmer" />
     </div>
   );
 }

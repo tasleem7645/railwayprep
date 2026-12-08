@@ -89,6 +89,9 @@ export default function PricingPageView({
             alt="RailwayPrep Pass Pro All-Access Benefits"
             width="960"
             height="540"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-[#0F172A]/70 pointer-events-none" />
