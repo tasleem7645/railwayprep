@@ -75,7 +75,7 @@ export default function StudentRetentionHub({
       aria-label="Personal Daily Study Tracker"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5"
     >
-      <div className="rounded-2xl bg-slate-900/75 border border-slate-800/90 p-3.5 sm:p-4 shadow-sm">
+      <div className="rp-card-editorial rounded-2xl bg-slate-900/75 border border-slate-800/90 p-3.5 sm:p-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Left: Personalized Status & Inline Exam Goal Personalizer */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -126,7 +126,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenDailyQuiz}
-                className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                className="rp-cta-amber px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <Zap className="w-3.5 h-3.5 fill-slate-950" />
                 <span>2-Min Daily Quiz</span>

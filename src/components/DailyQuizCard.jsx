@@ -8,7 +8,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10">
-      <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 shadow-xl relative overflow-hidden">
+      <div className="rp-card-editorial rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 relative overflow-hidden">
         {/* Subtle top-right ambient accent */}
         <div className="absolute -top-16 -right-16 w-56 h-56 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -63,7 +63,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
             <button
               type="button"
               onClick={onStartMock}
-              className="w-full lg:w-auto px-8 py-3.5 sm:py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm shadow-lg glow-teal active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="rp-cta-primary w-full lg:w-auto px-8 py-3.5 sm:py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
             >
               <span>Attempt Daily Quiz Free</span>
               <ArrowRight className="w-4 h-4" />

@@ -166,8 +166,12 @@ export default function Navbar({
 
   return (
     <>
-      {/* Clean Single-Row Sticky Header */}
-      <header className="sticky top-0 z-40 print:hidden bg-[#090E1A]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-sm">
+      {/* Clean Single-Row Sticky Header with Scroll Elevation & Reading Hairline */}
+      <header className="rp-sticky-header sticky top-0 z-40 print:hidden bg-[#090E1A]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-sm relative">
+        <div
+          aria-hidden="true"
+          className="rp-scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-teal-400 via-cyan-300 to-amber-400 opacity-85"
+        />
         <div className="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6 xl:px-8">
           <div className="flex items-center justify-between gap-1.5 sm:gap-2 h-14 sm:h-16 min-w-0">
             {/* Left: Mobile Drawer Trigger + Brand Identity + Exam Goal Switcher */}
@@ -263,13 +267,19 @@ export default function Navbar({
                       }
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`min-h-[40px] px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
+                    className={`rp-press relative min-h-[40px] px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
                       isActive
                         ? 'text-teal-300 bg-teal-500/12 font-bold'
                         : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                     }`}
                   >
                     {lnk.label}
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-teal-400"
+                      />
+                    )}
                   </a>
                 );
               })}
@@ -456,7 +466,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="min-h-[40px] flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm hover:brightness-105 transition-all cursor-pointer shrink-0 touch-manipulation"
+                className="rp-cta-amber min-h-[40px] flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[11px] sm:text-xs font-extrabold hover:brightness-105 cursor-pointer shrink-0 touch-manipulation"
               >
                 <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-slate-950" />
                 <span className="hidden md:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
@@ -468,7 +478,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenDashboard}
-                  className="min-h-[40px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-teal-400/50 hover:border-teal-300 text-xs font-bold text-white transition-all cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-press min-h-[40px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-teal-400/50 hover:border-teal-300 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
                   <span className="w-5 h-5 rounded-full bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
@@ -482,7 +492,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="min-h-[40px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-[11px] sm:text-xs font-extrabold shadow-sm transition-all cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-cta-primary min-h-[40px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-[11px] sm:text-xs font-extrabold cursor-pointer shrink-0 touch-manipulation"
                 >
                   <LogIn className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Login</span>

@@ -4,23 +4,35 @@ import {
   Calendar, CheckCircle2, AlertCircle, ArrowRight, Share2, 
   Sparkles, RefreshCw, Trophy, Zap, Download, Copy, Check, Clock, Eye, FileCheck2
 } from 'lucide-react';
-import { CHEATSHEETS_DATA } from '../data/cheatsheetsData';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
-import CbatPsychoSimulator from './CbatPsychoSimulator';
-import AnswerKeyCheckerPanel from './AnswerKeyCheckerPanel';
-import PhotoSignatureResizerPanel from './PhotoSignatureResizerPanel';
-import AgeSalaryCalculatorPanel from './AgeSalaryCalculatorPanel';
-import RapidFlashcardsPanel from './RapidFlashcardsPanel';
-import ZoneCutoffExplorerPanel from './ZoneCutoffExplorerPanel';
-import SyllabusTrackerPanel from './SyllabusTrackerPanel';
-import FormRejectionCheckerPanel from './FormRejectionCheckerPanel';
-import LiveAdmitCardHubPanel from './LiveAdmitCardHubPanel';
-import NcertChapterQuizPanel from './NcertChapterQuizPanel';
 import { trackEvent } from '../utils/googleServices';
+import { lazyWithRetry } from '../utils/chunkRecovery';
 
-const PyqWeightageAnalyzerPanel = lazy(() => import('./PyqWeightageAnalyzerPanel'));
-const MedicalAndDvToolsPanel = lazy(() => import('./MedicalAndDvToolsPanel'));
-const PhotoDoubtSolverPanel = lazy(() => import('./PhotoDoubtSolverPanel'));
+const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
+const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
+const PhotoSignatureResizerPanel = lazyWithRetry(() => import('./PhotoSignatureResizerPanel'), lazy);
+const AgeSalaryCalculatorPanel = lazyWithRetry(() => import('./AgeSalaryCalculatorPanel'), lazy);
+const RapidFlashcardsPanel = lazyWithRetry(() => import('./RapidFlashcardsPanel'), lazy);
+const ZoneCutoffExplorerPanel = lazyWithRetry(() => import('./ZoneCutoffExplorerPanel'), lazy);
+const SyllabusTrackerPanel = lazyWithRetry(() => import('./SyllabusTrackerPanel'), lazy);
+const FormRejectionCheckerPanel = lazyWithRetry(() => import('./FormRejectionCheckerPanel'), lazy);
+const LiveAdmitCardHubPanel = lazyWithRetry(() => import('./LiveAdmitCardHubPanel'), lazy);
+const NcertChapterQuizPanel = lazyWithRetry(() => import('./NcertChapterQuizPanel'), lazy);
+const PyqWeightageAnalyzerPanel = lazyWithRetry(() => import('./PyqWeightageAnalyzerPanel'), lazy);
+const MedicalAndDvToolsPanel = lazyWithRetry(() => import('./MedicalAndDvToolsPanel'), lazy);
+const PhotoDoubtSolverPanel = lazyWithRetry(() => import('./PhotoDoubtSolverPanel'), lazy);
+
+const ToolPanelSkeleton = (
+  <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[420px]">
+    <div className="h-6 w-56 rounded-lg rp-shimmer" />
+    <div className="h-4 w-72 rounded-lg rp-shimmer" />
+    <div className="h-44 rounded-xl rp-shimmer" />
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="h-20 rounded-xl rp-shimmer" />
+      <div className="h-20 rounded-xl rp-shimmer" />
+    </div>
+  </div>
+);
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
@@ -160,10 +172,24 @@ export default function AspirantToolsHub({
   const [userEdu, setUserEdu] = useState('iti'); // 'iti' | 'diploma' | 'btech' | '12pcm' | 'graduate'
   const [userTrade, setUserTrade] = useState('electrician'); // 'electrician' | 'fitter' | 'mech' | 'elec_engg' | 'pcm' | 'other'
 
-  // Tool 4: Cheatsheets State
+  // Tool 4: Cheatsheets State (lazy-loaded on demand to keep tools hub chunk compact)
   const [cheatSubject, setCheatSubject] = useState('physics');
   const [cheatSearch, setCheatSearch] = useState('');
   const [copiedId, setCopiedId] = useState(null);
+  const [cheatsheetsData, setCheatsheetsData] = useState(null);
+
+  useEffect(() => {
+    if (activeTool !== 'cheatsheets' || cheatsheetsData) return undefined;
+    let cancelled = false;
+    import('../data/cheatsheetsData')
+      .then((mod) => {
+        if (!cancelled && mod?.CHEATSHEETS_DATA) setCheatsheetsData(mod.CHEATSHEETS_DATA);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTool, cheatsheetsData]);
 
   const handleCopyFormula = (text, id) => {
     navigator.clipboard?.writeText(text);
@@ -309,72 +335,90 @@ export default function AspirantToolsHub({
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {activeTool === 'answer-key' && (
-        <AnswerKeyCheckerPanel
-          onStartMock={onStartMock}
-          onStartCustomQuiz={onStartCustomQuiz}
-          onNavigateRoute={onNavigateRoute}
-          user={user}
-          profile={profile}
-          hasPassPro={hasPassPro}
-          onOpenAuth={onOpenAuth}
-          onOpenPassPro={onOpenPassPro}
-          initialRouteKey={initialRouteKey}
-        />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <AnswerKeyCheckerPanel
+            onStartMock={onStartMock}
+            onStartCustomQuiz={onStartCustomQuiz}
+            onNavigateRoute={onNavigateRoute}
+            user={user}
+            profile={profile}
+            hasPassPro={hasPassPro}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
+            initialRouteKey={initialRouteKey}
+          />
+        </Suspense>
       )}
 
       {/* TOOL 0B: RRB PHOTO & SIGNATURE KB RESIZER */}
       {activeTool === 'photo-resizer' && (
-        <PhotoSignatureResizerPanel />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <PhotoSignatureResizerPanel />
+        </Suspense>
       )}
 
       {/* TOOL 0C: EXACT AGE ELIGIBILITY & 7TH CPC SALARY */}
       {activeTool === 'age-salary' && (
-        <AgeSalaryCalculatorPanel />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <AgeSalaryCalculatorPanel />
+        </Suspense>
       )}
 
       {/* TOOL 0D: RAILWAY RAPID MEMORY FLASHCARDS */}
       {activeTool === 'flashcards' && (
-        <RapidFlashcardsPanel
-          user={user}
-          onOpenAuth={onOpenAuth}
-          onOpenPassPro={onOpenPassPro}
-        />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <RapidFlashcardsPanel
+            user={user}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
+          />
+        </Suspense>
       )}
 
       {/* TOOL 0E: ZONE-WISE CUTOFF & COMPETITION EXPLORER */}
       {activeTool === 'cutoff-explorer' && (
-        <ZoneCutoffExplorerPanel onStartMock={onStartMock} onNavigateRoute={onNavigateRoute} />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <ZoneCutoffExplorerPanel onStartMock={onStartMock} onNavigateRoute={onNavigateRoute} />
+        </Suspense>
       )}
 
       {/* TOOL 0F: INTERACTIVE SYLLABUS WEIGHTAGE & PROGRESS TRACKER */}
       {activeTool === 'syllabus-tracker' && (
-        <SyllabusTrackerPanel onStartMock={onStartMock} />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <SyllabusTrackerPanel onStartMock={onStartMock} />
+        </Suspense>
       )}
 
       {/* TOOL 0G: RRB FORM REJECTION PRE-CHECK */}
       {activeTool === 'rejection-checker' && (
-        <FormRejectionCheckerPanel
-          onSwitchTool={(nextKey) => {
-            setActiveTool(nextKey);
-            onSelectTool?.(nextKey);
-          }}
-        />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <FormRejectionCheckerPanel
+            onSwitchTool={(nextKey) => {
+              setActiveTool(nextKey);
+              onSelectTool?.(nextKey);
+            }}
+          />
+        </Suspense>
       )}
 
       {/* TOOL 0H: LIVE ADMIT CARD, E-CALL & 21 OFFICIAL RRBS */}
       {activeTool === 'admit-links' && (
-        <LiveAdmitCardHubPanel
-          onSwitchTool={(nextKey) => {
-            setActiveTool(nextKey);
-            onSelectTool?.(nextKey);
-          }}
-          onNavigateRoute={onNavigateRoute}
-        />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <LiveAdmitCardHubPanel
+            onSwitchTool={(nextKey) => {
+              setActiveTool(nextKey);
+              onSelectTool?.(nextKey);
+            }}
+            onNavigateRoute={onNavigateRoute}
+          />
+        </Suspense>
       )}
 
       {/* TOOL 0I: 26 NCERT CHAPTER PYQ QUIZZER */}
       {activeTool === 'ncert-quiz' && (
-        <NcertChapterQuizPanel onStartMock={onStartMock} />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <NcertChapterQuizPanel onStartMock={onStartMock} />
+        </Suspense>
       )}
 
       {/* TOOL 0J: EXAM WEIGHTAGE MATRIX, TREND RADAR & TOP REPEATED PYQS ANALYZER */}
@@ -859,7 +903,7 @@ export default function AspirantToolsHub({
 
           {/* Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {(CHEATSHEETS_DATA[cheatSubject] || [])
+            {((cheatsheetsData?.[cheatSubject]) || [])
               .filter(item => 
                 item.topic.toLowerCase().includes(cheatSearch.toLowerCase()) ||
                 item.formulas.some(f => f.name.toLowerCase().includes(cheatSearch.toLowerCase()) || f.formula.toLowerCase().includes(cheatSearch.toLowerCase()))
@@ -918,15 +962,16 @@ export default function AspirantToolsHub({
         </div>
       )}
 
-      {/* TOOL 5: PSYCHO TEST (CBAT) MINI-SIMULATOR */}
       {/* TOOL 5: FULL 5-BATTERY ALP CBAT PSYCHO SIMULATOR */}
       {activeTool === 'psycho' && (
-        <CbatPsychoSimulator
-          onStartMock={onStartMock}
-          user={user}
-          onOpenAuth={onOpenAuth}
-          onOpenPassPro={onOpenPassPro}
-        />
+        <Suspense fallback={ToolPanelSkeleton}>
+          <CbatPsychoSimulator
+            onStartMock={onStartMock}
+            user={user}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
+          />
+        </Suspense>
       )}
 
       {/* TOOL 6: EXAM CALENDAR */}

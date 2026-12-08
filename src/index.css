@@ -6,6 +6,7 @@
   --rp-surface: #0f172a;
   --rp-surface-elevated: #162033;
   --rp-border: rgba(148, 163, 184, 0.14);
+  --rp-border-highlight: rgba(255, 255, 255, 0.08);
   --rp-text: #f1f5f9;
   --rp-text-muted: #94a3b8;
   --rp-accent: #14b8a6;
@@ -21,6 +22,7 @@
   --rp-surface: #ffffff;
   --rp-surface-elevated: #f1f5f9;
   --rp-border: rgba(15, 23, 42, 0.1);
+  --rp-border-highlight: rgba(15, 23, 42, 0.04);
   --rp-text: #0f172a;
   --rp-text-muted: #475569;
   --rp-accent: #0d9488;
@@ -30,26 +32,34 @@
   --rp-scrollbar-thumb: #cbd5e1;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-family: 'Satoshi', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     accent-color: var(--rp-accent);
+    scroll-padding-top: 4.5rem;
   }
 
   body {
     background-color: var(--rp-canvas);
     color: var(--rp-text);
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-family: 'Satoshi', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Cabinet Grotesk', 'Satoshi', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
 }
 
 .font-display {
-  font-family: 'Outfit', 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-family: 'Cabinet Grotesk', 'Satoshi', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
 
 .font-mono,
@@ -73,10 +83,153 @@
   background: var(--rp-accent-strong);
 }
 
-/* Refined Editorial Surfaces & Glows */
+/* Refined Editorial Surfaces, Tactile Micro-Interactions & Glows */
 .rp-surface-card {
   background-color: var(--rp-surface);
   border: 1px solid var(--rp-border);
+  box-shadow: inset 0 1px 0 var(--rp-border-highlight);
+}
+
+.rp-card-editorial {
+  box-shadow:
+    inset 0 1px 0 var(--rp-border-highlight),
+    0 10px 28px -14px rgba(2, 6, 23, 0.55);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease,
+              box-shadow 220ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rp-card-editorial:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(20, 184, 166, 0.16),
+      0 18px 36px -16px rgba(20, 184, 166, 0.22);
+  }
+}
+
+:root[data-theme="light"] .rp-card-editorial {
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 10px 24px -16px rgba(15, 23, 42, 0.12);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-theme="light"] .rp-card-editorial:hover {
+    box-shadow:
+      0 10px 28px -12px rgba(13, 148, 136, 0.18),
+      0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+}
+
+.rp-cta-primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 12px 28px -10px rgba(20, 184, 166, 0.45);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 160ms ease,
+              box-shadow 200ms ease;
+}
+
+.rp-cta-primary:active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rp-cta-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    pointer-events: none;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .rp-cta-primary:hover::after {
+    transform: translateX(110%) skewX(-18deg);
+  }
+}
+
+.rp-cta-amber {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 12px 28px -10px rgba(245, 158, 11, 0.42);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 160ms ease,
+              box-shadow 200ms ease;
+}
+
+.rp-cta-amber:active {
+  transform: scale(0.975);
+}
+
+.rp-press {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 160ms ease,
+              border-color 160ms ease,
+              color 160ms ease;
+}
+
+.rp-press:active {
+  transform: scale(0.97);
+}
+
+/* Scroll-Driven Header Shadow & Hairline Reading Progress (modern-web-guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes rp-header-elevate {
+      from {
+        box-shadow: 0 1px 0 rgba(148, 163, 184, 0.08);
+      }
+      to {
+        box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.65);
+      }
+    }
+
+    @keyframes rp-scroll-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .rp-sticky-header {
+      animation: rp-header-elevate linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 120px;
+    }
+
+    .rp-scroll-progress {
+      transform-origin: 0 50%;
+      animation: rp-scroll-progress-grow auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Smooth intrinsic height reveal for FAQ accordions */
+.rp-details-panel > summary::-webkit-details-marker {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rp-details-panel::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: block-size 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 200ms ease,
+                content-visibility 260ms allow-discrete;
+  }
+  .rp-details-panel[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
 }
 
 .glow-teal {
@@ -111,6 +264,45 @@
 @media (prefers-reduced-motion: no-preference) {
   .rp-carousel-track {
     scroll-behavior: smooth;
+  }
+}
+
+/* Horizontal Scrollability Affordance Fade (modern-web-guidance) */
+@property --rp-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --rp-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes rp-reveal-fade-start {
+      to {
+        --rp-fade-start: var(--rp-fade-size);
+      }
+    }
+    @keyframes rp-hide-fade-end {
+      from {
+        --rp-fade-end: var(--rp-fade-size);
+      }
+    }
+
+    .rp-carousel-fade {
+      --rp-fade-size: 2.25rem;
+      scroll-padding-inline: var(--rp-fade-size);
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--rp-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--rp-fade-end) 100% no-repeat no-clip;
+      animation: rp-reveal-fade-start linear both, rp-hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--rp-fade-size), calc(100% - var(--rp-fade-size)) 100%;
+    }
   }
 }
 
@@ -305,6 +497,13 @@ dialog::backdrop {
 
 :root[data-theme="light"] .rp-shimmer {
   background-color: rgba(15, 23, 42, 0.08);
+}
+
+.rp-footer-wordmark {
+  color: rgba(148, 163, 184, 0.14);
+}
+:root[data-theme="light"] .rp-footer-wordmark {
+  color: rgba(15, 23, 42, 0.08);
 }
 
 @media print {

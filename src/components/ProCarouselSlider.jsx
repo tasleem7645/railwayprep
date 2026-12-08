@@ -212,7 +212,7 @@ export default function ProCarouselSlider({
             type="button"
             onClick={() => handleStep(-1)}
             aria-label="Previous slide"
-            className={`pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center border transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
+            className={`rp-press pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center border transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
               variant === 'hero'
                 ? 'rp-keep-dark bg-slate-950/80 hover:bg-slate-900 text-white rp-keep-white border-white/25 backdrop-blur-md shadow-lg opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100'
                 : `bg-slate-900/95 hover:bg-teal-500 text-slate-200 hover:text-slate-950 border-slate-700 shadow-xl ${
@@ -227,7 +227,7 @@ export default function ProCarouselSlider({
             type="button"
             onClick={() => handleStep(1)}
             aria-label="Next slide"
-            className={`pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center border transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
+            className={`rp-press pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center border transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
               variant === 'hero'
                 ? 'rp-keep-dark bg-slate-950/80 hover:bg-slate-900 text-white rp-keep-white border-white/25 backdrop-blur-md shadow-lg opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100'
                 : `bg-slate-900/95 hover:bg-teal-500 text-slate-200 hover:text-slate-950 border-slate-700 shadow-xl ${
@@ -248,7 +248,7 @@ export default function ProCarouselSlider({
         aria-label="Slides"
         onKeyDown={handleKeyDown}
         className={`rp-carousel-track focus-visible:outline-2 focus-visible:outline-teal-400 rounded-2xl ${
-          variant === 'hero' ? 'gap-0' : `${gapClass} pb-2`
+          variant === 'hero' ? 'gap-0' : `rp-carousel-fade ${gapClass} pb-2`
         }`}
       >
         {items.map((item, idx) => (
@@ -282,7 +282,7 @@ export default function ProCarouselSlider({
               type="button"
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
-              className="w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-slate-300 flex items-center justify-center cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-teal-400"
+              className="rp-press w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 text-slate-300 flex items-center justify-center cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-teal-400"
               title={isPaused ? 'Resume slides' : 'Pause slides'}
             >
               {isPaused ? <Play className="w-3 h-3 fill-current" /> : <Pause className="w-3 h-3" />}
@@ -300,7 +300,7 @@ export default function ProCarouselSlider({
                     onClick={() => scrollToSlide(idx)}
                     aria-label={`Go to slide ${idx + 1} of ${total}`}
                     aria-current={active ? 'true' : undefined}
-                    className="min-w-[28px] min-h-[36px] p-2 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-teal-400 rounded-full flex items-center justify-center"
+                    className="min-w-[32px] min-h-[40px] p-2 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-teal-400 rounded-full flex items-center justify-center"
                   >
                     <span
                       className={`block h-1.5 rounded-full transition-all duration-300 ${

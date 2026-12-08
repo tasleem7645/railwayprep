@@ -24,7 +24,7 @@ export default function TestCard({
 
   return (
     <div
-      className={`p-5 rounded-2xl bg-slate-900/80 border transition-all shadow-lg hover:-translate-y-0.5 flex flex-col justify-between group h-full ${
+      className={`rp-card-editorial p-5 rounded-2xl bg-slate-900/80 border flex flex-col justify-between group h-full ${
         accessStatus === 'pass_pro_required'
           ? 'border-amber-500/25 hover:border-amber-500/50'
           : hasAttempt
@@ -216,7 +216,7 @@ export default function TestCard({
             type="button"
             disabled={Boolean(loadingTestId)}
             onClick={() => onStartMock(test)}
-            className="w-full py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+            className="rp-cta-primary w-full py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 touch-manipulation"
           >
             <Play className="w-3.5 h-3.5 fill-slate-950" />
             <span>{loadingTestId === test.id ? 'Loading Shift...' : 'Attempt Free Shift-1 Mock'}</span>

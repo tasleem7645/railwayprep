@@ -279,8 +279,8 @@ export default function HomeShowcaseSections({
             const matchedGoal = isGoalMatch(pack.key, selectedGoal);
             return (
               <div
-                className={`h-full rounded-2xl bg-slate-900/80 border overflow-hidden flex flex-col justify-between shadow-lg hover:border-teal-500/60 transition-all group ${
-                  matchedGoal ? 'border-teal-500/50' : 'border-slate-800/90'
+                className={`rp-card-editorial h-full rounded-2xl bg-slate-900/80 border overflow-hidden flex flex-col justify-between group ${
+                  matchedGoal ? 'border-teal-500/50' : 'border-slate-800/90 hover:border-teal-500/60'
                 }`}
               >
                 <div>
@@ -331,7 +331,7 @@ export default function HomeShowcaseSections({
                   <button
                     type="button"
                     onClick={() => (pack.isTabNav ? onOpenTab('pyq-explorer') : onSelectExamTrack(pack.key))}
-                    className="w-full py-2.5 rounded-xl bg-slate-950/80 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-teal-500/35 font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="rp-press w-full py-2.5 rounded-xl bg-slate-950/80 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-teal-500/35 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
                   >
                     <span>{pack.isTabNav ? 'Explore Topic PYQs' : 'Open Test Series'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -372,7 +372,7 @@ export default function HomeShowcaseSections({
                     href={act.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-800/50 transition-colors touch-manipulation"
+                    className="rp-press group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-800/50 touch-manipulation"
                   >
                     {inner}
                   </a>
@@ -383,7 +383,7 @@ export default function HomeShowcaseSections({
                   key={act.label}
                   type="button"
                   onClick={act.onClick}
-                  className="group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-800/50 transition-colors cursor-pointer touch-manipulation"
+                  className="rp-press group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer touch-manipulation"
                 >
                   {inner}
                 </button>
@@ -458,7 +458,7 @@ export default function HomeShowcaseSections({
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm cursor-pointer shrink-0 transition-colors"
+            className="rp-cta-primary w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 touch-manipulation"
           >
             <Play className="w-3.5 h-3.5 fill-slate-950" />
             <span>Open Full Test Catalog →</span>
@@ -496,7 +496,7 @@ export default function HomeShowcaseSections({
               key={n.id}
               type="button"
               onClick={() => onOpenTab('super-coaching', n.hubRoute)}
-              className="rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/50 text-left hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between group overflow-hidden shadow-lg"
+              className="rp-card-editorial rp-press rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/50 text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
             >
               <div>
                 <div className="rp-keep-dark relative aspect-[16/9] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
@@ -575,7 +575,7 @@ export default function HomeShowcaseSections({
           renderItem={(feat) => {
             const Icon = feat.icon;
             return (
-              <div className="h-full rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-teal-500/45 transition-all group">
+              <div className="rp-card-editorial h-full rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-teal-500/45 group">
                 <div className="rp-keep-dark sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#0B1120] overflow-hidden">
                   <img
                     src={feat.image}
@@ -622,7 +622,7 @@ export default function HomeShowcaseSections({
 
       {/* 6. Pass Pro VIP EdTech Promo Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
-        <div className="rounded-3xl bg-slate-900/85 border border-amber-500/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+        <div className="rp-card-editorial rounded-3xl bg-slate-900/85 border border-amber-500/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div className="rp-keep-dark lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#090E1A] overflow-hidden">
             <img
               src="/images/promo-pass-pro.webp"
@@ -664,7 +664,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md cursor-pointer transition-colors"
+                className="rp-cta-amber px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>Unlock Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -672,7 +672,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={() => onOpenTab('pricing')}
-                className="px-4 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer transition-colors"
+                className="rp-press px-4 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer touch-manipulation"
               >
                 Compare All 3 Plans
               </button>

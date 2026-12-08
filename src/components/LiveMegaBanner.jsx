@@ -92,7 +92,7 @@ export default function LiveMegaBanner({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5">
       <div
-        className={`rounded-2xl border p-4 sm:p-5 shadow-lg transition-all bg-slate-900/80 ${
+        className={`rp-card-editorial rounded-2xl border p-4 sm:p-5 bg-slate-900/80 ${
           megaStatus.isWeekendLive ? 'border-amber-500/45' : 'border-slate-800/90'
         }`}
       >

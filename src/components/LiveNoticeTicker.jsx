@@ -107,7 +107,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="min-h-[52px] rounded-2xl bg-slate-900/80 border border-slate-800/90 px-3 sm:px-4 py-2.5 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
+      <div className="rp-card-editorial min-h-[52px] rounded-2xl bg-slate-900/80 border border-slate-800/90 px-3 sm:px-4 py-2.5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
         {/* Left Live Status + Active Rotating Notice */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/12 border border-rose-500/30 text-rose-300 text-[10px] font-bold uppercase tracking-wider shrink-0">
@@ -174,7 +174,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
             <button
               type="button"
               onClick={openModal}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="rp-press px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer touch-manipulation"
             >
               <BellRing className="w-3.5 h-3.5 text-amber-400" />
               <span>All Notices ({notices.length})</span>
@@ -184,7 +184,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
             href={alertsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow-sm transition-colors"
+            className="rp-cta-amber px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 touch-manipulation"
           >
             <Send className="w-3.5 h-3.5" />
             <span>@RRB_Alerts_Official</span>

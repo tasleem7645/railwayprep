@@ -95,6 +95,26 @@ const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodo
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 const QuickSearchModal = lazyWithRetry(() => import('./components/QuickSearchModal'), lazy);
 
+// Eagerly fetch active sub-route chunk in parallel on direct deep-link loads (zero impact on `/` homepage)
+if (typeof window !== 'undefined') {
+  const initialRoute = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+  if (initialRoute === 'mock-tests') {
+    import('./components/TestSeriesExplorer').catch(() => {});
+    loadFullRailwayTests().catch(() => {});
+  } else if (isToolRoute(initialRoute)) {
+    import('./components/AspirantToolsHub').catch(() => {});
+    if (initialRoute.includes('answer-key')) {
+      import('./components/AnswerKeyCheckerPanel').catch(() => {});
+    }
+  } else if (initialRoute === 'pricing') {
+    import('./components/PricingPageView').catch(() => {});
+  } else if (initialRoute === 'pyq-explorer') {
+    import('./components/PYQExplorerView').catch(() => {});
+  } else if (initialRoute === 'super-coaching' || isNcertNotesRoute(initialRoute)) {
+    import('./components/SuperCoachingView').catch(() => {});
+  }
+}
+
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -1450,13 +1470,14 @@ export default function App() {
 
         <Suspense
           fallback={
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5" aria-busy="true" aria-label="Loading module">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5 min-h-[75vh]" aria-busy="true" aria-label="Loading module">
               <div className="h-8 w-64 rounded-xl rp-shimmer" />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="h-44 rounded-2xl rp-shimmer" />
                 <div className="h-44 rounded-2xl rp-shimmer" />
                 <div className="h-44 rounded-2xl rp-shimmer" />
               </div>
+              <div className="h-56 rounded-2xl rp-shimmer" />
             </div>
           }
         >

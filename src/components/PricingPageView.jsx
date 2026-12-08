@@ -121,7 +121,7 @@ export default function PricingPageView({
       {/* 3 Plan Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
         {/* Plan 1: Free Forever */}
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 flex flex-col justify-between">
+        <div className="rp-card-editorial rounded-2xl bg-slate-900/80 border border-slate-800 p-6 flex flex-col justify-between">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-teal-400">Starter Plan</div>
             <h2 className="font-display text-xl font-bold text-white mt-1">Free Aspirant Access</h2>
@@ -149,14 +149,14 @@ export default function PricingPageView({
           <button
             type="button"
             onClick={onStartFreeTest}
-            className="mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs cursor-pointer transition-colors"
+            className="rp-press mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs cursor-pointer touch-manipulation"
           >
             Start Free Mock Test →
           </button>
         </div>
 
         {/* Plan 2: Pass Pro VIP (Featured) */}
-        <div className="rounded-2xl bg-slate-900 border-2 border-amber-400/75 p-6 flex flex-col justify-between shadow-2xl relative">
+        <div className="rp-card-editorial rounded-2xl bg-slate-900 border-2 border-amber-400/75 p-6 flex flex-col justify-between shadow-2xl relative glow-gold">
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shadow whitespace-nowrap">
             Most Popular • Launch Price
           </div>
@@ -201,7 +201,7 @@ export default function PricingPageView({
             <button
               type="button"
               onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer transition-colors"
+              className="rp-cta-amber w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
             >
               <Crown className="w-4 h-4 fill-slate-950" />
               <span>{hasPassPro ? 'Pass Pro Active ✓ Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
@@ -227,7 +227,7 @@ export default function PricingPageView({
         </div>
 
         {/* Plan 3: Free Referral Trial */}
-        <div className="rounded-2xl bg-slate-900/80 border border-teal-500/35 p-6 flex flex-col justify-between">
+        <div className="rp-card-editorial rounded-2xl bg-slate-900/80 border border-teal-500/35 p-6 flex flex-col justify-between">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
               <Gift className="w-3.5 h-3.5" />

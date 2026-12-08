@@ -135,93 +135,20 @@ export default function HeroSection({
   return (
     <section
       aria-label="RailwayPrep PRO Hero Overview"
-      className="relative overflow-hidden pt-6 pb-10 sm:pt-9 sm:pb-12 border-b border-slate-800/70"
+      className="relative overflow-hidden pt-5 pb-8 sm:pt-8 sm:pb-11 border-b border-slate-800/70"
     >
-      {/* Subtle architectural ambient glow (restrained, high-craft SaaS depth) */}
+      {/* Subtle architectural ambient glow & hairline grid depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[360px] rounded-full bg-gradient-to-r from-teal-500/12 via-sky-500/8 to-amber-500/8 blur-3xl -z-10"
+        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[920px] h-[360px] rounded-full bg-gradient-to-r from-teal-500/14 via-cyan-500/8 to-amber-500/10 blur-3xl -z-10"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Live Breaking Answer Key Promo Strip (Mobile-First Above-the-Fold PR) */}
-        <a
-          href="/tools/rrb-paramedical-answer-key-calculator"
-          onClick={(e) => {
-            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (onOpenParamedicalKey || onOpenAnswerKey)) {
-              e.preventDefault();
-              (onOpenParamedicalKey || onOpenAnswerKey)();
-            }
-          }}
-          className="mb-5 sm:mb-6 rounded-2xl bg-gradient-to-r from-rose-950/60 via-slate-900 to-teal-950/55 border border-rose-500/40 hover:border-teal-400/60 px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-lg transition-all group"
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600 text-white rp-keep-white text-[10px] font-black uppercase tracking-wider shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              <span>KEY OUT</span>
-            </span>
-            <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-extrabold text-white group-hover:text-teal-300 transition-colors truncate">
-                RRB Paramedical Categories 2026 Answer Key Out (CEN 05/2026)
-              </div>
-              <div className="text-[11px] text-slate-300 truncate">
-                Official Login Link + Instant Marks, Shift Rank, 21-RRB Cutoff &amp; ₹10 Welcome Wallet Gift
-              </div>
-            </div>
-          </div>
-          <span className="min-h-[40px] px-3.5 py-2 rounded-xl bg-teal-500 group-hover:bg-teal-400 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors">
-            <span>Check Marks &amp; Rank</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </span>
-        </a>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-          {/* Left Editorial Copy & Action Stack */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left Editorial Copy & Focused CTA Stack */}
           <div className="lg:col-span-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-200 text-[11px] sm:text-xs font-semibold mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-teal-400 shrink-0" />
-              <span>RRB ALP 2026 • NTPC • Group D • Technician</span>
-              <span className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 text-[10px] font-bold hidden sm:inline">
-                CEN 2026 Ready
-              </span>
-            </div>
-
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.1rem] font-extrabold text-white tracking-tight leading-[1.12]">
-              Train on India&apos;s Sharpest{' '}
-              <span className="text-teal-400">Railway CBT Simulator</span>
-            </h1>
-
-            <p className="mt-3.5 text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Attempt 1,075+ bilingual exam-pattern mock tests, analyze official Digialm answer keys, and master NCERT science &amp; 2-second maths — all in one zero-lag workspace.
-            </p>
-
-            {/* Primary & Secondary CTAs */}
-            <div className="mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-              <button
-                type="button"
-                onClick={onStartMock}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg glow-teal active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <Play className="w-4 h-4 fill-slate-950 text-slate-950" />
-                <span>Start Shift-1 Free Mock</span>
-                <span className="text-[10px] bg-slate-950/15 text-slate-950 font-bold px-2 py-0.5 rounded-full">
-                  FREE
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onExploreNotes}
-                className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/60 text-slate-100 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 text-teal-400" />
-                <span>Maths &amp; NCERT Labs</span>
-                <ArrowRight className="w-4 h-4 text-slate-400" />
-              </button>
-            </div>
-
-            {/* Quick Action Strip: Paramedical + Digialm Answer Key + Instant Search */}
-            <div className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            {/* Compact Breaking Alert Pill + Exam Scope (Eliminates mobile redundancy) */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3.5">
               {(onOpenParamedicalKey || onOpenAnswerKey) && (
                 <a
                   href="/tools/rrb-paramedical-answer-key-calculator"
@@ -231,15 +158,61 @@ export default function HeroSection({
                       (onOpenParamedicalKey || onOpenAnswerKey)();
                     }
                   }}
-                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-rose-500/45 hover:border-teal-500/60 text-slate-200 text-xs font-semibold transition-all cursor-pointer"
+                  className="rp-press inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-slate-800 border border-rose-500/45 hover:border-teal-400/60 text-xs font-bold text-white shadow-sm transition-colors group"
                 >
-                  <FileCheck2 className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-                  <span>Paramedical 2026 Answer Key</span>
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-mono font-bold">
-                    OUT
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white rp-keep-white text-[9px] font-black uppercase tracking-wider shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    <span>KEY OUT</span>
                   </span>
+                  <span className="text-[11px] sm:text-xs font-bold group-hover:text-teal-300 transition-colors">
+                    Paramedical 2026 + ₹10 Gift
+                  </span>
+                  <ArrowRight className="w-3 h-3 text-teal-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
                 </a>
               )}
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 text-[11px] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" />
+                <span>ALP • NTPC • Group D • Tech</span>
+              </div>
+            </div>
+
+            <h1 className="font-display text-[2.05rem] sm:text-[2.7rem] lg:text-[3.3rem] font-extrabold text-white tracking-[-0.025em] leading-[1.06]">
+              Train on India&apos;s Sharpest{' '}
+              <span className="text-teal-400">Railway CBT Simulator</span>
+            </h1>
+
+            <p className="mt-3 sm:mt-3.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              1,075+ bilingual exam-pattern mock tests, instant Digialm answer key rank checks, and NCERT science + 2-second maths labs — built for zero-lag mobile prep.
+            </p>
+
+            {/* Focused Primary + Secondary CTA Pair (CTA.gallery hierarchy) */}
+            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={onStartMock}
+                className="rp-cta-primary w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              >
+                <Play className="w-4 h-4 fill-slate-950 text-slate-950 shrink-0" />
+                <span>Start Shift-1 Free Mock</span>
+                <span className="text-[10px] bg-slate-950/15 text-slate-950 font-black px-2 py-0.5 rounded-full">
+                  NO LOGIN
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreNotes}
+                className="rp-press w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/60 text-slate-100 font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              >
+                <BookOpen className="w-4 h-4 text-teal-400 shrink-0" />
+                <span>Maths &amp; NCERT Labs</span>
+                <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+              </button>
+            </div>
+
+            {/* Compact Single-Row Utility Pills */}
+            <div className="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2">
               {onOpenAnswerKey && (
                 <a
                   href="/tools/rrb-answer-key-calculator"
@@ -249,7 +222,7 @@ export default function HeroSection({
                       onOpenAnswerKey();
                     }
                   }}
-                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/90 hover:border-teal-500/50 text-slate-200 text-xs font-semibold transition-all cursor-pointer"
+                  className="rp-press inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/50 text-slate-200 text-xs font-semibold cursor-pointer touch-manipulation"
                 >
                   <FileCheck2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
                   <span>All RRB Answer Keys</span>
@@ -263,10 +236,10 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={onOpenSearch}
-                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 text-slate-300 text-xs font-semibold transition-all cursor-pointer"
+                  className="rp-press inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-semibold cursor-pointer touch-manipulation"
                 >
-                  <Search className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Search Exams &amp; Zones</span>
+                  <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>Search Exams</span>
                   <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400">
                     ⌘K
                   </kbd>
@@ -275,9 +248,9 @@ export default function HeroSection({
             </div>
 
             {/* Micro Trust Signals */}
-            <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-slate-400">
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-400">
               <span className="flex items-center gap-1.5 font-medium text-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> No Login for Shift-1
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> Instant Free Demo
               </span>
               <span className="flex items-center gap-1.5 font-medium text-slate-300">
                 <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> हिंदी + English Switch
@@ -290,26 +263,26 @@ export default function HeroSection({
 
           {/* Right Interactive Showcase: 4-Slide Visual Carousel OR Live 1-Click CBT Challenge */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/75 p-3 sm:p-3.5 shadow-2xl">
-              {/* Interactive Mode Tabs */}
-              <div className="flex items-center justify-between gap-2 mb-3 px-1">
+            <div className="rp-card-editorial rounded-3xl border border-slate-800/90 bg-slate-900/80 p-2.5 sm:p-3.5">
+              {/* Interactive Segmented Mode Switcher */}
+              <div className="flex items-center justify-between gap-2 mb-2.5 px-0.5">
                 <div className="inline-flex p-1 rounded-xl bg-slate-950/90 border border-slate-800">
                   <button
                     type="button"
                     onClick={() => setShowcaseMode('slides')}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`rp-press min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
                       showcaseMode === 'slides'
                         ? 'bg-teal-500 text-slate-950 shadow-sm'
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     <MonitorPlay className="w-3.5 h-3.5" />
-                    <span>Platform Highlights</span>
+                    <span>Highlights</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowcaseMode('live_q')}
-                    className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    className={`rp-press min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
                       showcaseMode === 'live_q'
                         ? 'bg-teal-500 text-slate-950 shadow-sm'
                         : 'text-slate-300 hover:text-white'
@@ -322,7 +295,7 @@ export default function HeroSection({
 
                 <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
                   <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{showcaseMode === 'slides' ? '4 Key Modules' : 'Instant Trick Demo'}</span>
+                  <span>{showcaseMode === 'slides' ? '4 Core Modules' : 'Instant Trick Demo'}</span>
                 </span>
               </div>
 
@@ -347,7 +320,7 @@ export default function HeroSection({
                       <div className="absolute inset-0 bg-gradient-to-t from-[#070B18] via-[#070B18]/45 to-transparent pointer-events-none" />
 
                       {/* Top Pill */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                         <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-teal-300 text-[10px] font-bold tracking-wider uppercase">
                           {slide.badge}
                         </span>
@@ -356,20 +329,20 @@ export default function HeroSection({
                         </span>
                       </div>
 
-                      {/* Bottom Caption & CTA */}
-                      <div className="absolute bottom-3 left-3 right-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      {/* Bottom Caption & CTA (no awkward mid-sentence 1-line clipping) */}
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-slate-950/88 backdrop-blur-md border border-white/12 p-2.5 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <h2 className="font-display text-sm sm:text-base font-bold text-white truncate">
+                          <h2 className="font-display text-sm sm:text-base font-bold text-white leading-tight truncate">
                             {slide.title}
                           </h2>
-                          <p className="text-[11px] text-slate-300 line-clamp-1 mt-0.5">
+                          <p className="text-[11px] text-slate-300 line-clamp-2 leading-snug mt-0.5">
                             {slide.subtitle}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleSlideAction(slide.actionKey)}
-                          className="min-h-[40px] px-3.5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                          className="rp-press min-h-[38px] px-3.5 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer touch-manipulation"
                         >
                           <span>{slide.ctaLabel}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -380,7 +353,7 @@ export default function HeroSection({
                 />
               ) : (
                 /* Interactive Bilingual Micro-CBT Simulator */
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 sm:p-5 flex flex-col justify-between min-h-[275px] sm:min-h-[310px]">
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/85 p-4 sm:p-5 flex flex-col justify-between min-h-[275px] sm:min-h-[310px]">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="text-[11px] font-bold text-teal-300 bg-teal-500/10 border border-teal-500/25 px-2.5 py-0.5 rounded-full">
@@ -390,7 +363,7 @@ export default function HeroSection({
                         <button
                           type="button"
                           onClick={() => setSampleLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-                          className="min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200 hover:border-teal-500/50 cursor-pointer"
+                          className="rp-press min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200 hover:border-teal-500/50 cursor-pointer touch-manipulation"
                         >
                           {sampleLang === 'hi' ? 'EN में देखें' : 'हिं में देखें'}
                         </button>
@@ -400,7 +373,7 @@ export default function HeroSection({
                             setPickedOption(null);
                             setSampleIdx((i) => (i + 1) % HERO_SAMPLE_QUESTIONS.length);
                           }}
-                          className="min-w-[38px] min-h-[38px] p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-teal-300 flex items-center justify-center cursor-pointer"
+                          className="rp-press min-w-[38px] min-h-[38px] p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-teal-300 flex items-center justify-center cursor-pointer touch-manipulation"
                           title="Next sample question"
                           aria-label="Next sample question"
                         >
@@ -429,7 +402,7 @@ export default function HeroSection({
                             key={opt}
                             type="button"
                             onClick={() => setPickedOption(oIdx)}
-                            className={`px-3 py-2 rounded-xl border text-left text-xs transition-all cursor-pointer flex items-center gap-2 ${cls}`}
+                            className={`rp-press min-h-[40px] px-3 py-2 rounded-xl border text-left text-xs flex items-center gap-2 cursor-pointer touch-manipulation ${cls}`}
                           >
                             <span className="w-5 h-5 rounded-md bg-slate-800/90 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
                               {String.fromCharCode(65 + oIdx)}
@@ -461,7 +434,7 @@ export default function HeroSection({
                     <button
                       type="button"
                       onClick={onStartMock}
-                      className="min-h-[40px] px-3.5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer flex items-center justify-center gap-1"
+                      className="rp-cta-primary min-h-[40px] px-3.5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer flex items-center justify-center gap-1 touch-manipulation"
                     >
                       <span>Full 75-Q CBT</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -473,46 +446,46 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* Clean Metrics Strip (Tabular Numbers) */}
-        <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div className="p-4 rounded-2xl bg-slate-900/65 border border-slate-800/90 flex items-center justify-between gap-3">
+        {/* Architectural Bento Metrics Strip (Tabular Numbers) */}
+        <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
             <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums">1,075+</div>
-              <div className="text-xs text-slate-400 font-medium mt-0.5">Official CBT Mocks &amp; Trades</div>
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">1,075+</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Official CBT Mocks &amp; Trades</div>
             </div>
             <span className="w-9 h-9 rounded-xl bg-teal-500/12 border border-teal-500/25 text-teal-400 flex items-center justify-center shrink-0">
               <Play className="w-4 h-4" />
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900/65 border border-slate-800/90 flex items-center justify-between gap-3">
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
             <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-teal-400 tabular-nums">21,483+</div>
-              <div className="text-xs text-slate-400 font-medium mt-0.5">Solved Bilingual PYQs</div>
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-teal-400 tabular-nums tracking-tight">21,483+</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Solved Bilingual PYQs</div>
             </div>
             <span className="w-9 h-9 rounded-xl bg-sky-500/12 border border-sky-500/25 text-sky-400 flex items-center justify-center shrink-0">
               <Search className="w-4 h-4" />
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900/65 border border-slate-800/90 flex items-center justify-between gap-3">
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
             <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-amber-400 tabular-nums">26 + 4</div>
-              <div className="text-xs text-slate-400 font-medium mt-0.5">NCERT &amp; Maths Visual Labs</div>
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-amber-400 tabular-nums tracking-tight">26 + 4</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">NCERT &amp; Maths Visual Labs</div>
             </div>
             <span className="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </span>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-900/65 border border-slate-800/90 flex items-center justify-between gap-3">
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
             <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums">
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums tracking-tight">
                 {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
                   ? `${publicStats.test_attempts + publicStats.parsed_scorecards}+`
                   : '₹0 Free'}
               </div>
-              <div className="text-xs text-slate-400 font-medium mt-0.5">
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">
                 {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
                   ? 'Mocks & Scorecards Analyzed'
                   : 'Shift-1 Papers & Daily Quiz'}

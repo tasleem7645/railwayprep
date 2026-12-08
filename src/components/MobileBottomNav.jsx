@@ -30,21 +30,27 @@ export default function MobileBottomNav({
                 onSelectTab(item.id);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`relative min-h-[44px] flex flex-col items-center justify-center py-1 rounded-xl transition-colors cursor-pointer touch-manipulation ${
+              className={`rp-press relative min-h-[44px] flex flex-col items-center justify-center py-1 rounded-xl transition-colors cursor-pointer touch-manipulation ${
                 active
-                  ? 'text-teal-400 font-black'
+                  ? 'text-teal-400 font-black bg-teal-500/8'
                   : item.hot
                   ? 'text-emerald-300 hover:text-emerald-200 font-extrabold'
                   : 'text-slate-400 hover:text-slate-200 font-semibold'
               }`}
               aria-current={active ? 'page' : undefined}
             >
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-0.5 rounded-full bg-teal-400"
+                />
+              )}
               {item.hot && (
                 <span className="absolute top-0.5 right-1.5 px-1 py-0 rounded-full bg-emerald-500 text-slate-950 text-[8px] font-black leading-tight shadow-xs">
                   NEW
                 </span>
               )}
-              <Icon className={`w-5 h-5 ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />
+              <Icon className={`w-5 h-5 transition-transform duration-200 ${active ? 'stroke-[2.5] scale-105' : 'stroke-[1.9]'}`} />
               <span className="text-[10px] mt-0.5 leading-none truncate max-w-full">{item.label}</span>
             </button>
           );

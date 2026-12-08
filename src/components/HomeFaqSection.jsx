@@ -49,11 +49,11 @@ export default function HomeFaqSection({ onOpenRoute }) {
           <details
             key={item.q}
             open={idx === 0}
-            className="group rounded-2xl bg-slate-900/75 border border-slate-800 open:border-teal-500/45 transition-colors"
+            className="rp-details-panel rp-card-editorial group rounded-2xl bg-slate-900/75 border border-slate-800 open:border-teal-500/45 transition-colors"
           >
             <summary className="list-none flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 cursor-pointer text-xs sm:text-sm font-bold text-slate-100 select-none">
               <span>{item.q}</span>
-              <ChevronDown className="w-4 h-4 text-teal-400 shrink-0 transition-transform group-open:rotate-180" />
+              <ChevronDown className="w-4 h-4 text-teal-400 shrink-0 transition-transform duration-200 group-open:rotate-180" />
             </summary>
             <div className="px-4 sm:px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
               {item.a}
