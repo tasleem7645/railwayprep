@@ -2,30 +2,28 @@
 name: banner-thumbnail-maker
 description: >-
   Creates high-converting EdTech banners, course & test-series thumbnails, promotional
-  Pass Pro posters, and Telegram/YouTube HD share graphics using Google Flow MCP
-  (Nano Banana 2.1 / Nano Banana Pro / Veo) paired with bilingual Hindi+English
-  typographic compositing via scripts/banner_thumbnail_studio.py.
+  Pass Pro posters, and Telegram/YouTube HD share graphics using AntiGem's native
+  image-generator subagent + free visual-studio MCP (Pillow studio gradients, Kroki
+  diagrams, WebP optimization) paired with bilingual Hindi+English typographic
+  compositing via scripts/banner_thumbnail_studio.py.
 ---
 
-# Nano Banana, Banner & Thumbnail Maker Studio
+# Free Banner, Thumbnail & Infographic Maker Studio
 
-Use this skill whenever asked to create promotional banners, YouTube/Telegram/card thumbnails, exam launch posters, offer cards, or Nano Banana artwork for RailwayPrep PRO.
+Use this skill whenever asked to create promotional banners, YouTube/Telegram/card thumbnails, exam launch posters, offer cards, or studio artwork for RailwayPrep PRO.
 
-## 1. Google Flow (`google_flow_mcp`) + Nano Banana Pipeline
-1. **Verify Login First:** Always call `flow_status`.
-   - If `logged_in` is `false` or Flow shows Sign-In (`accounts.google.com`), ask the user to sign into the open **Google Flow** tab in the AntiGem Browser first. Never fake or bypass credentials.
-2. **Choose Model (`flow_generate_image`):**
-   - `Nano Banana Pro` — Hero Promo Banners, flagship ALP/NTPC launch posters, crisp editorial composition.
-   - `Nano Banana 2.1` (default) — Course/Notes thumbnails (`16:9`), feature cards, Telegram share backgrounds (`count: 1–4`, use `items` array to batch different prompts in one call!).
-   - `Nano Banana 2 Lite` — Rapid A/B thumbnail background exploration.
-3. **Important Prompting Rule (Clean Text-Free Canvas First!):**
-   - Instruct Nano Banana to generate **clean dark studio focal artwork on the right/center with rich dark-navy negative space on the left** and **ZERO unreadable AI gibberish text**.
+## 1. Primary AI Background Pipeline (Zero Google Flow Login Needed)
+1. **Do NOT rely on `google_flow_mcp`** if Flow browser login is blocked in AntiGem. Use free alternatives directly:
+   - **Priority #1 — `image-generator` Subagent:** Built into AntiGem (`gemini-3.1-flash-image`), requires zero Flow browser login, saves `.jpg` directly into the conversation artifact directory (`1–2` images per batch).
+   - **Priority #2 — `visual-studio` MCP (`generate_image_free`):** Supports free **Cloudflare Workers AI** (`@cf/black-forest-labs/flux-1-schnell` — 10,000 Neurons/day free if `~/.gemini/secrets/cf-ai-token.txt` is set), **Hugging Face** free inference (`~/.gemini/secrets/hf-token.txt`), or zero-key **Pollinations** fallback.
+   - **Priority #3 — Dependency-Free Studio Gradients:** Omit `--bg` / `bg_path` to render crisp dark-navy glowing gradient meshes + geometric subtle grid backgrounds locally in Pillow (`visual-studio` `compose_banner_poster` or `scripts/banner_thumbnail_studio.py`).
+2. **Important Prompting Rule (Clean Text-Free Canvas First!):**
+   - Instruct AI generators to create **clean dark studio focal artwork on the right/center with rich dark-navy negative space on the left** and **ZERO unreadable AI gibberish text**.
    - Example Hero/Promo prompt pattern:
      > `"Modern sleek 3D Vande Bharat express locomotive emerging from dark navy-emerald digital circuit grid on the right side, glowing teal & amber volumetric rim lighting, deep uncluttered dark navy-slate negative space on the left 45% for clean overlay typography, ultra sharp commercial EdTech key visual, 16:9, zero text, zero logos."`
-4. **Refinement & Upscaling:**
-   - Tweaks: `flow_edit_image` on `media_id`
-   - Print/retina crispness: `flow_upscale_image` (`2K` or `4K`)
-   - Video motion promos: `flow_generate_video` (`Omni 1.1 Flash` for speed/low cost or `Veo 3.1 - Lite/Fast`). Note video calls cost credits — confirm large video batches with user.
+3. **Charts & Diagrams (Free MCPs):**
+   - Data charts, mind maps & funnels -> `antv-chart` MCP (`generate_bar_chart`, `generate_mind_map`, `generate_radar_chart`, etc.) + `visual-studio` `download_and_save_asset`.
+   - Flowcharts & pipelines -> `visual-studio` `render_diagram_kroki` (`mermaid`, `d2`, `excalidraw`, `graphviz` -> crisp `.svg`/`.png`).
 
 ## 2. Typographic Compositing (`scripts/banner_thumbnail_studio.py`)
 Combine Nano Banana backgrounds (from `~/flow-media/...`) OR built-in studio gradients with crisp bilingual Hindi/English badges, bullets, and pricing pills:

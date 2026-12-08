@@ -11,10 +11,11 @@ description: >-
 Use this skill when building or refreshing visual assets in `public/images/`, `public/ncert-notes/`, or `public/maths-notes/`.
 
 ## Tool & MCP Priority
-1. **Primary Raster Generator (Always Available):** `image-generator` subagent (saves `.jpg` directly into the active conversation artifact directory — keep batches to `1–2` images per invocation to avoid `gemini-3.1-flash-image` 503 capacity contention).
-2. **Optional High-Art / Video Generator:** `google_flow_mcp` (`flow_generate_image` with `Nano Banana 2.1` or `Nano Banana Pro`) — first run `flow_status`; if `logged_in` is false or timed out, immediately use `image-generator` without blocking.
-3. **UI Wireframe & Layout Reference:** `stitch` MCP (`projects/10493510597281589593`).
-4. **Compression & Sizing:** Run `python3 scripts/optimize_edtech_images.py` (Python 3.14 + Pillow 13.0.0 WebP) to resize and compress raw images under `70 KB` in `public/images/`.
+1. **Primary Raster Generator (Always Available, Free):** `image-generator` subagent (`gemini-3.1-flash-image`, saves `.jpg` directly into the active conversation artifact directory — keep batches to `1–2` images per invocation).
+2. **Custom Free Visual Studio (`visual-studio` MCP):** Use `compose_banner_poster` for bilingual Hindi/English banners & thumbnails, `render_diagram_kroki` for Mermaid/D2/Excalidraw SVG/PNG diagrams, `optimize_webp` for `<= 70 KB` resizing, and `generate_image_free` for Cloudflare Workers AI (`@cf/black-forest-labs/flux-1-schnell`) / Hugging Face free tokens. *(Skip `google_flow_mcp` when Chrome extension login is unavailable.)*
+3. **Data Charts & Infographics (`antv-chart` MCP):** Use `antv-chart` (`@antv/mcp-server-chart`) for instant mind-maps, bar/pie/radar/funnel charts & comparison graphics, then save locally via `visual-studio` `download_and_save_asset`.
+4. **UI Wireframe & Design Intelligence:** `stitch` MCP (`projects/10493510597281589593`) + `.agents/skills/ui-ux-pro-max`, `banner-design`, and `canvas-design`.
+5. **Local Compression CLI:** Run `python3 scripts/optimize_edtech_images.py` (Python 3 + Pillow WebP) to resize and compress raw images under `70 KB` in `public/images/`.
 
 ## Art Direction Guidelines (Modern Indian EdTech Aesthetic)
 - **Palette:** Deep Navy/Slate (`#090E1A`, `#0F172A`), Electric Teal (`#14B8A6`), Sky Blue (`#38BDF8`), and Gold/Amber (`#F59E0B`) accents so cards pop cleanly in BOTH dark and light portal themes.
