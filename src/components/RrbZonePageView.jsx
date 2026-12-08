@@ -44,6 +44,7 @@ export default function RrbZonePageView({
   onNavigateTab,
 }) {
   const [notices, setNotices] = useState([]);
+  const [loadingNotices, setLoadingNotices] = useState(true);
   const [updatedAt, setUpdatedAt] = useState('');
   const [query, setQuery] = useState('');
   const [tierFilter, setTierFilter] = useState('All');
@@ -52,12 +53,16 @@ export default function RrbZonePageView({
 
   useEffect(() => {
     let mounted = true;
-    fetchLatestLiveNotices().then((data) => {
-      if (mounted && Array.isArray(data?.notices)) {
-        setNotices(data.notices);
-        setUpdatedAt(data.updated_at_ist || '');
-      }
-    });
+    fetchLatestLiveNotices()
+      .then((data) => {
+        if (mounted && Array.isArray(data?.notices)) {
+          setNotices(data.notices);
+          setUpdatedAt(data.updated_at_ist || '');
+        }
+      })
+      .finally(() => {
+        if (mounted) setLoadingNotices(false);
+      });
     return () => {
       mounted = false;
     };
@@ -151,6 +156,14 @@ export default function RrbZonePageView({
               <p className="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
                 {activeZone.name} आधिकारिक वेबसाइट ({activeZone.officialUrl}), सभी 5 प्रमुख रेलवे CBT परीक्षाओं के श्रेणी-वार Expected Safe Cutoff (UR / OBC / EWS / SC / ST) और लाइव एडमिट कार्ड / DV नोटिस अपडेट।
               </p>
+              <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
+                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 font-bold">
+                  ALP CBT-1 UR Target: ~{zoneCutoffRows[0]?.cutoffs?.UR ?? activeZone.expectedCutoff}/75
+                </span>
+                <span className="px-2.5 py-1 rounded-lg bg-cyan-500/12 border border-cyan-500/30 text-cyan-300 font-bold">
+                  Group D UR Target: ~{zoneCutoffRows[5]?.cutoffs?.UR ?? 62}/100
+                </span>
+              </div>
             </div>
 
             <a
@@ -283,7 +296,13 @@ export default function RrbZonePageView({
             </a>
           </div>
 
-          {matchedNotices.length > 0 ? (
+          {loadingNotices ? (
+            <div className="space-y-2.5 min-h-[340px]" aria-busy="true" aria-label="Loading RRB notices">
+              {[0, 1, 2, 3].map((i) => (
+                <div key={i} className="h-[78px] rounded-2xl rp-shimmer" />
+              ))}
+            </div>
+          ) : matchedNotices.length > 0 ? (
             <div className="space-y-2.5">
               {matchedNotices.map((n) => (
                 <div
@@ -358,6 +377,37 @@ export default function RrbZonePageView({
                 {item.label} →
               </a>
             ))}
+          </div>
+        </section>
+
+        {/* Zone FAQs (matches FAQPage JSON-LD) */}
+        <section className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 space-y-3">
+          <h3 className="text-base font-black text-white">
+            {activeZone.name} ({activeZone.code}) Frequently Asked Questions
+          </h3>
+          <div className="space-y-2.5 text-xs">
+            <details open className="rp-details-panel rounded-2xl bg-slate-950/75 border border-slate-800 p-4">
+              <summary className="font-bold text-white cursor-pointer">
+                What is the official website of {activeZone.name} ({activeZone.code})?
+              </summary>
+              <p className="text-slate-300 mt-2 leading-relaxed">
+                The verified official website of {activeZone.name} is{' '}
+                <a href={activeZone.officialUrl} target="_blank" rel="noopener noreferrer" className="text-teal-300 underline font-semibold">
+                  {activeZone.officialUrl}
+                </a>
+                , serving {activeZone.railwayZone} ({activeZone.states}).
+              </p>
+            </details>
+            <details className="rp-details-panel rounded-2xl bg-slate-950/75 border border-slate-800 p-4">
+              <summary className="font-bold text-white cursor-pointer">
+                What is the expected safe cutoff for {activeZone.name} in RRB ALP and Group D?
+              </summary>
+              <p className="text-slate-300 mt-2 leading-relaxed">
+                {activeZone.name} falls in the {activeZone.competition} competition tier. Expected UR safe benchmark is ~
+                {zoneCutoffRows[0]?.cutoffs?.UR ?? activeZone.expectedCutoff}/75 for ALP CBT-1 and ~
+                {zoneCutoffRows[5]?.cutoffs?.UR ?? 62}/100 for Group D Level-1 (plus 35% mandatory in ALP CBT-2 Part B Trade Test).
+              </p>
+            </details>
           </div>
         </section>
 

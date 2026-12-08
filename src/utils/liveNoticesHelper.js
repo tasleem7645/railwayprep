@@ -1,4 +1,4 @@
-import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/supabaseClient.js';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/supabaseConfig.js';
 
 const PROXY_NOTICES_URL = `${SUPABASE_URL}/functions/v1/rrb-proxy?mode=notices`;
 

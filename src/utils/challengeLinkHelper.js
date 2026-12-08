@@ -3,10 +3,9 @@
 // - Daily Quizzes: ?challenge=<quizId>:<qIdx>
 // - Repeated PYQs: ?challenge=repeat:<idx>
 // - Full / Mini CBT Mock Duel: ?challenge=cbt:<testId>:<score>:<maxMarks>:<accuracy>:<encodedTitle>:<encodedName>
-import { DAILY_QUIZZES } from '../data/dailyQuizzesData.js';
 
 export function buildChallengeUrl(quizId, qIndex = 0, origin = 'https://railwayprep.com') {
-  const safeQuizId = encodeURIComponent(String(quizId || DAILY_QUIZZES[0]?.id || 'daily-science-today'));
+  const safeQuizId = encodeURIComponent(String(quizId || 'daily-science-today'));
   const safeIdx = Math.max(0, Number(qIndex) || 0);
   const cleanOrigin = String(origin).replace(/\/$/, '');
   if (safeQuizId === 'repeat') {
@@ -67,10 +66,36 @@ export function resolveChallengePayload(paramObj) {
       cbtChallenge: paramObj,
     };
   }
-  if (paramObj.quizId === 'repeat') {
-    return { isAsync: true, quizId: 'repeat', qIndex: paramObj.qIndex };
+  return { isAsync: true, quizId: paramObj.quizId, qIndex: paramObj.qIndex };
+}
+
+export async function resolveChallengePayloadAsync(paramObj) {
+  if (!paramObj) return null;
+  if (paramObj.quizId === 'cbt') {
+    return resolveChallengePayload(paramObj);
   }
-  const quiz = DAILY_QUIZZES.find((q) => q.id === paramObj.quizId) || DAILY_QUIZZES[0];
+  if (paramObj.quizId === 'repeat') {
+    const mod = await import('../data/repeatedPyqsBankData.js');
+    const bank = mod.REPEATED_PYQS_BANK || [];
+    if (!bank.length) return null;
+    const safeIdx = Math.max(0, Number(paramObj.qIndex) || 0) % bank.length;
+    const qItem = bank[safeIdx];
+    return {
+      isAsync: false,
+      isRepeatedPyq: true,
+      quiz: {
+        id: 'repeat',
+        subject: qItem.chapter || qItem.subject || 'Top Repeated PYQ',
+        title: `Verified Repeated PYQ (${qItem.repeatCount}× Shifts)`,
+        questions: bank,
+      },
+      qIndex: safeIdx,
+      question: qItem,
+    };
+  }
+  const mod = await import('../data/dailyQuizzesData.js');
+  const quizzes = mod.DAILY_QUIZZES || [];
+  const quiz = quizzes.find((q) => q.id === paramObj.quizId) || quizzes[0];
   if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) return null;
   const safeIdx = paramObj.qIndex % quiz.questions.length;
   return {
@@ -78,29 +103,5 @@ export function resolveChallengePayload(paramObj) {
     quiz,
     qIndex: safeIdx,
     question: quiz.questions[safeIdx],
-  };
-}
-
-export async function resolveChallengePayloadAsync(paramObj) {
-  if (!paramObj) return null;
-  if (paramObj.quizId !== 'repeat') {
-    return resolveChallengePayload(paramObj);
-  }
-  const mod = await import('../data/repeatedPyqsBankData.js');
-  const bank = mod.REPEATED_PYQS_BANK || [];
-  if (!bank.length) return null;
-  const safeIdx = Math.max(0, Number(paramObj.qIndex) || 0) % bank.length;
-  const qItem = bank[safeIdx];
-  return {
-    isAsync: false,
-    isRepeatedPyq: true,
-    quiz: {
-      id: 'repeat',
-      subject: qItem.chapter || qItem.subject || 'Top Repeated PYQ',
-      title: `Verified Repeated PYQ (${qItem.repeatCount}× Shifts)`,
-      questions: bank,
-    },
-    qIndex: safeIdx,
-    question: qItem,
   };
 }

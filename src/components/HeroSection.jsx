@@ -144,9 +144,9 @@ export default function HeroSection({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           {/* Left Editorial Copy & Focused CTA Stack */}
-          <div className="lg:col-span-6 text-center lg:text-left">
+          <div className="lg:col-span-6 lg:pt-2 text-center lg:text-left">
             {/* Compact Breaking Alert Pill + Exam Scope (Eliminates mobile redundancy) */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3.5">
               {(onOpenParamedicalKey || onOpenAnswerKey) && (

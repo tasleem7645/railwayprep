@@ -51,8 +51,6 @@ import {
 import AiInlineActionCard from './AiInlineActionCard';
 import {
   parseRrbAnswerKey,
-  SAMPLE_RRB_RESPONSE_HTML,
-  SAMPLE_PARAMEDICAL_RESPONSE_HTML,
   buildShiftKey,
 } from '../utils/answerKeyParser';
 import {
@@ -589,8 +587,11 @@ export default function AnswerKeyCheckerPanel({
     }
   };
 
-  const handleLoadSample = () => {
+  const handleLoadSample = async () => {
     setInputTab('html');
+    const { SAMPLE_PARAMEDICAL_RESPONSE_HTML, SAMPLE_RRB_RESPONSE_HTML } = await import(
+      '../utils/answerKeySamples'
+    );
     if (isParamedicalView) {
       setFileName('RRB_Paramedical_2026_Sample_Sheet.html');
       setRawInput(SAMPLE_PARAMEDICAL_RESPONSE_HTML);
@@ -984,6 +985,9 @@ export default function AnswerKeyCheckerPanel({
                 alt="Digialm Answer Key Normalization and Rank Engine"
                 width="1200"
                 height="670"
+                loading="eager"
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />

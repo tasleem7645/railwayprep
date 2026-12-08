@@ -14,4 +14,20 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# Allow AI Search & Answer Assistants to surface RailwayPrep resources
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 Sitemap: https://railwayprep.com/sitemap.xml

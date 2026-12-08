@@ -140,26 +140,26 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
                 <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-teal-300 shrink-0" />
               </a>
 
-              {notices.length > 1 && (
-                <div className="hidden sm:flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    aria-label="Previous railway notice"
-                    onClick={() => setActiveIndex((prev) => (prev - 1 + notices.length) % notices.length)}
-                    className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer transition-colors"
-                  >
-                    <ChevronLeft className="w-3.5 h-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next railway notice"
-                    onClick={() => setActiveIndex((prev) => (prev + 1) % notices.length)}
-                    className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer transition-colors"
-                  >
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
+              <div className="hidden sm:flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  disabled={notices.length <= 1}
+                  aria-label="Previous railway notice"
+                  onClick={() => setActiveIndex((prev) => (prev - 1 + notices.length) % notices.length)}
+                  className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-default"
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  disabled={notices.length <= 1}
+                  aria-label="Next railway notice"
+                  onClick={() => setActiveIndex((prev) => (prev + 1) % notices.length)}
+                  className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-default"
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           ) : (
             <span className="text-xs text-slate-300 truncate">
@@ -170,16 +170,14 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
 
         {/* Right Actions: View All Dialog + Direct Telegram Alerts CTA */}
         <div className="flex items-center justify-between md:justify-end gap-2 shrink-0">
-          {notices.length > 0 && (
             <button
               type="button"
               onClick={openModal}
-              className="rp-press px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer touch-manipulation"
+              className="rp-press min-w-[120px] justify-center px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-slate-200 flex items-center gap-1.5 cursor-pointer touch-manipulation tabular-nums"
             >
-              <BellRing className="w-3.5 h-3.5 text-amber-400" />
+              <BellRing className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>All Notices ({notices.length})</span>
             </button>
-          )}
           <a
             href={alertsUrl}
             target="_blank"

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Trophy, Clock, Users, Zap, Crown, ArrowRight, ChevronDown, ChevronUp, Sparkles, Swords } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient';
 import {
   getWeeklyMegaMockStatus,
   createLiveMegaTestPayload,
@@ -49,6 +48,7 @@ export default function LiveMegaBanner({
     let cancelled = false;
     (async () => {
       try {
+        const { supabase } = await import('../lib/supabaseClient');
         const { data } = await supabase.rpc('get_shift_leaderboard', {
           p_test_id: activeLeaderboardId,
           p_user_score: null,
@@ -98,7 +98,7 @@ export default function LiveMegaBanner({
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-h-[24px]">
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 border ${
                   megaStatus.isWeekendLive
@@ -157,7 +157,7 @@ export default function LiveMegaBanner({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-h-[24px]">
               {megaStatus.isWeekendLive && !localAttempt && (
                 <button
                   type="button"

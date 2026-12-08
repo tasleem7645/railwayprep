@@ -23,13 +23,13 @@ const MedicalAndDvToolsPanel = lazyWithRetry(() => import('./MedicalAndDvToolsPa
 const PhotoDoubtSolverPanel = lazyWithRetry(() => import('./PhotoDoubtSolverPanel'), lazy);
 
 const ToolPanelSkeleton = (
-  <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[420px]">
+  <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[620px]">
     <div className="h-6 w-56 rounded-lg rp-shimmer" />
     <div className="h-4 w-72 rounded-lg rp-shimmer" />
-    <div className="h-44 rounded-xl rp-shimmer" />
+    <div className="h-52 rounded-xl rp-shimmer" />
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div className="h-20 rounded-xl rp-shimmer" />
-      <div className="h-20 rounded-xl rp-shimmer" />
+      <div className="h-24 rounded-xl rp-shimmer" />
+      <div className="h-24 rounded-xl rp-shimmer" />
     </div>
   </div>
 );
@@ -213,21 +213,17 @@ export default function AspirantToolsHub({
       ? TOOL_TABS
       : TOOL_TABS.filter((t) => t.cat === toolCat || t.key === activeTool);
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
-      {/* Header Banner */}
-      <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-          <span>RRB Aspirant Smart Utilities Hub • 100% Free Tools</span>
+  const isDirectToolRoute = Boolean(initialRouteKey && initialRouteKey !== 'tools');
+
+  const toolDiscoveryDirectory = (
+    <>
+      {isDirectToolRoute && (
+        <div className="pt-2 border-t border-slate-800/70">
+          <h2 className="text-sm sm:text-base font-extrabold text-white mb-3">
+            Explore More Free Railway Aspirant Tools
+          </h2>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          रेलवे अभ्यर्थी <span className="text-teal-400">स्मार्ट टूल्स एवं सुविधाएं</span>
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-2">
-          Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
-        </p>
-      </div>
+      )}
 
       {/* Featured Visual Flagship Tools Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -241,6 +237,7 @@ export default function AspirantToolsHub({
                 setActiveTool(card.key);
                 onSelectTool?.(card.key);
                 trackEvent('tool_use', { tool_name: card.key });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`text-left rounded-2xl border overflow-hidden transition-all cursor-pointer flex flex-col justify-between group ${
                 isSelected
@@ -255,6 +252,7 @@ export default function AspirantToolsHub({
                     alt={card.title}
                     width="768"
                     height="432"
+                    loading={isDirectToolRoute ? 'lazy' : 'eager'}
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -310,6 +308,7 @@ export default function AspirantToolsHub({
                   setActiveTool(t.key);
                   onSelectTool?.(t.key);
                   trackEvent('tool_use', { tool_name: t.key });
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   isActive
@@ -332,6 +331,48 @@ export default function AspirantToolsHub({
           })}
         </div>
       </div>
+    </>
+  );
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
+      {!isDirectToolRoute ? (
+        <>
+          {/* Header Banner */}
+          <div className="text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+              <span>RRB Aspirant Smart Utilities Hub • 100% Free Tools</span>
+            </div>
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              रेलवे अभ्यर्थी <span className="text-teal-400">स्मार्ट टूल्स एवं सुविधाएं</span>
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-400 mt-2">
+              Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
+            </p>
+          </div>
+          {toolDiscoveryDirectory}
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80 text-xs">
+          <div className="inline-flex items-center gap-2 text-slate-300 font-semibold">
+            <span className="px-2.5 py-0.5 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-[11px]">
+              Free RRB Utility
+            </span>
+            <span className="text-white font-bold">
+              {TOOL_TABS.find((t) => t.key === activeTool)?.label || 'RailwayPrep Tool'}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigateRoute?.('tools')}
+            className="text-xs font-bold text-teal-300 hover:underline cursor-pointer inline-flex items-center gap-1"
+          >
+            <span>All 19 Free RRB Tools</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {activeTool === 'answer-key' && (
@@ -1041,6 +1082,8 @@ export default function AspirantToolsHub({
           </div>
         </div>
       )}
+
+      {isDirectToolRoute && toolDiscoveryDirectory}
 
     </div>
   );

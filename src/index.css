@@ -38,9 +38,28 @@
   }
 }
 
+@font-face {
+  font-family: 'Cabinet Grotesk Fallback';
+  src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('DejaVu Sans');
+  size-adjust: 95%;
+  ascent-override: 93%;
+  descent-override: 23%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Satoshi Fallback';
+  src: local('Arial'), local('Roboto'), local('Liberation Sans'), local('DejaVu Sans');
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
-    font-family: 'Satoshi', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-size-adjust: from-font;
     accent-color: var(--rp-accent);
     scroll-padding-top: 4.5rem;
   }
@@ -48,18 +67,21 @@
   body {
     background-color: var(--rp-canvas);
     color: var(--rp-text);
-    font-family: 'Satoshi', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-size-adjust: from-font;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Cabinet Grotesk', 'Satoshi', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-size-adjust: from-font;
   }
 }
 
 .font-display {
-  font-family: 'Cabinet Grotesk', 'Satoshi', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-family: 'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-size-adjust: from-font;
 }
 
 .font-mono,

@@ -1,16 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import LiveNoticeTicker from './components/LiveNoticeTicker';
-import DailyQuizCard from './components/DailyQuizCard';
-import Footer from './components/Footer';
 import AdBanner from './components/AdBanner';
-import HomeShowcaseSections from './components/HomeShowcaseSections';
 import MobileBottomNav from './components/MobileBottomNav';
-import LiveMegaBanner from './components/LiveMegaBanner';
-import StudentRetentionHub from './components/StudentRetentionHub';
-import HomeFaqSection from './components/HomeFaqSection';
-import CookieConsentBanner from './components/CookieConsentBanner';
 import {
   ensureAdSenseScriptLoaded,
   ensureClarityLoaded,
@@ -20,25 +11,11 @@ import {
   trackPageView,
 } from './utils/googleServices';
 import { captureSentryException, ensureSentryLoaded } from './utils/sentryTracker';
-import { supabase } from './lib/supabaseClient';
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
-import { FEATURED_HOME_TESTS, HOME_CATALOG_COUNTS, loadFullRailwayTests } from './data/featuredHomeTests';
-import { hydrateTest } from './data/testQuestionLoader';
+import { FEATURED_HOME_TESTS, loadFullRailwayTests } from './data/featuredHomeTests';
 import { getStudyStreak, hasActiveStreakBonus, recordStudyActivity } from './utils/studyStreak';
 import { isEphemeralQuizId, normalizeMistakeCategory } from './utils/mistakeTestBuilder';
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
-import { recordMockTopicStats, analyzeWeakTopics, readTopicStats } from './utils/topicPerformance';
-import { syncStudyStateOnLogin, pushStudyStateToCloud } from './utils/cloudStudySync';
-import { saveTestSpeedProfile, getTestSpeedProfile, readAllSpeedProfiles } from './utils/speedAnalytics';
-import { buildWeakTopicMiniTest, buildAdaptivePersonalizedMock } from './utils/weakTopicQuizBuilder';
-import {
-  computeExamReadinessScore,
-  normalizeExamKey,
-  submitTestQuestionTelemetry,
-} from './utils/questionTelemetry';
-import { loadPyqProgress } from './utils/pyqProgress';
-import { applySrsBatchFromReTest } from './utils/mistakeSpacedRepetition';
-import { saveLiveMegaAttemptLocal } from './utils/liveMegaMock';
 import { mapTrackKeyToNestedState } from './utils/testSeriesHierarchy';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
 import {
@@ -67,9 +44,19 @@ import {
   getNcertSlugByChapterId,
 } from './data/seoExpansionData';
 import { lazyWithRetry, forceFreshReload, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
-import { Play, Zap } from 'lucide-react';
 
-// Lazy-loaded heavy views & modals with automatic stale-chunk retry
+let supabasePromise = null;
+function getSupabase() {
+  if (!supabasePromise) {
+    supabasePromise = import('./lib/supabaseClient').then((mod) => mod.supabase);
+  }
+  return supabasePromise;
+}
+
+// Lazy-loaded homepage, chrome & heavy views/modals with automatic stale-chunk retry
+const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
+const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
+const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
 const CBTMockTestModal = lazyWithRetry(() => import('./components/CBTMockTestModal'), lazy);
 const TestResultModal = lazyWithRetry(() => import('./components/TestResultModal'), lazy);
 const PassProModal = lazyWithRetry(() => import('./components/PassProModal'), lazy);
@@ -95,12 +82,38 @@ const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 function RouteLoadingFallback({ route }) {
+  if (route === 'home') {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-8 space-y-6 min-h-[85vh]" aria-busy="true" aria-label="Loading RailwayPrep PRO">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div className="lg:col-span-6 lg:pt-2 space-y-4">
+            <div className="h-7 w-56 rounded-full rp-shimmer mx-auto lg:mx-0" />
+            <div className="h-14 sm:h-20 rounded-2xl rp-shimmer" />
+            <div className="h-12 rounded-xl rp-shimmer" />
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="h-12 sm:w-52 rounded-xl rp-shimmer" />
+              <div className="h-12 sm:w-48 rounded-xl rp-shimmer" />
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-3.5 space-y-3">
+              <div className="h-10 w-52 rounded-xl rp-shimmer" />
+              <div className="aspect-[16/10] sm:aspect-video rounded-2xl rp-shimmer" />
+            </div>
+          </div>
+        </div>
+        <div className="h-[52px] rounded-2xl rp-shimmer" />
+        <div className="h-20 rounded-2xl rp-shimmer" />
+      </div>
+    );
+  }
+
   if (route === 'mock-tests') {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[80vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
-            <span>{(HOME_CATALOG_COUNTS?.total || 1077).toLocaleString()} Bilingual Railway CBT Tests</span>
+            <span>1,077 Bilingual Railway CBT Tests</span>
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Railway Online Test Series
@@ -126,8 +139,47 @@ function RouteLoadingFallback({ route }) {
     .trim();
   const description = String(meta?.description || '').trim();
 
+  if (isToolRoute(route) && route !== 'tools') {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6 min-h-[85vh]" aria-busy="true" aria-label="Loading Railway Utility">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+          <div className="h-5 w-48 rounded-full rp-shimmer" />
+          <div className="h-4 w-32 rounded rp-shimmer" />
+        </div>
+        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            {heading}
+          </h1>
+          {description && <p className="text-xs sm:text-sm text-slate-400 max-w-3xl">{description}</p>}
+          <div className="h-24 rounded-xl rp-shimmer" />
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <div className="lg:col-span-5 h-[360px] rounded-3xl rp-shimmer" />
+          <div className="lg:col-span-7 h-[360px] rounded-3xl rp-shimmer" />
+        </div>
+      </div>
+    );
+  }
+
+  if (isRrbZoneRoute(route)) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7 min-h-[85vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
+        <div className="h-5 w-48 rounded rp-shimmer" />
+        <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[220px]">
+          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{heading}</h1>
+          {description && <p className="text-xs sm:text-sm text-slate-400 max-w-3xl">{description}</p>}
+          <div className="flex flex-wrap gap-2.5 pt-2">
+            <div className="h-10 w-44 rounded-xl rp-shimmer" />
+            <div className="h-10 w-44 rounded-xl rp-shimmer" />
+          </div>
+        </div>
+        <div className="h-64 rounded-3xl rp-shimmer" />
+      </div>
+    );
+  }
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[80vh]" aria-busy="true" aria-label="Loading module">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[85vh]" aria-busy="true" aria-label="Loading module">
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
           <span>RailwayPrep PRO • Interactive Module</span>
@@ -153,10 +205,12 @@ function RouteLoadingFallback({ route }) {
 
 const QuickSearchModal = lazyWithRetry(() => import('./components/QuickSearchModal'), lazy);
 
-// Eagerly fetch active sub-route chunk in parallel on direct deep-link loads (zero impact on `/` homepage)
+// Eagerly fetch active route chunk in parallel on direct loads (keeps homepage & deep links decoupled)
 if (typeof window !== 'undefined') {
   const initialRoute = resolveRouteFromLocation(window.location.pathname, window.location.hash);
-  if (initialRoute === 'mock-tests') {
+  if (initialRoute === 'home') {
+    import('./components/HomePageView').catch(() => {});
+  } else if (initialRoute === 'mock-tests') {
     import('./components/TestSeriesExplorer').catch(() => {});
     loadFullRailwayTests().catch(() => {});
   } else if (isToolRoute(initialRoute)) {
@@ -170,6 +224,20 @@ if (typeof window !== 'undefined') {
     import('./components/PYQExplorerView').catch(() => {});
   } else if (initialRoute === 'super-coaching' || isNcertNotesRoute(initialRoute)) {
     import('./components/SuperCoachingView').catch(() => {});
+  } else if (isRrbZoneRoute(initialRoute)) {
+    import('./components/RrbZonePageView').catch(() => {});
+  } else if (isStudyGuideRoute(initialRoute)) {
+    import('./components/StudyGuidesView').catch(() => {});
+  } else if (initialRoute === 'syllabus') {
+    import('./components/SyllabusView').catch(() => {});
+  } else if (initialRoute === 'daily-quiz') {
+    import('./components/DailyQuizView').catch(() => {});
+  } else if (initialRoute === 'free-pdfs') {
+    import('./components/FreePdfHubView').catch(() => {});
+  } else if (initialRoute === 'current-affairs') {
+    import('./components/DailyAffairsView').catch(() => {});
+  } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
+    import('./components/LegalCompliancePage').catch(() => {});
   }
 }
 
@@ -575,12 +643,14 @@ export default function App() {
         const existingRef = localStorage.getItem('railwayprep_pending_ref');
         if (existingRef) setPendingRefCode(existingRef);
       }
-      // Fetch live First-500 referral seat counter
-      supabase.rpc('get_referral_campaign_status').then(({ data }) => {
-        if (data && typeof data.seats_left === 'number') {
-          setCampaignStatus(data);
-        }
-      });
+      // Fetch live First-500 referral seat counter (deferred so supabase stays off critical path)
+      getSupabase().then((sb) =>
+        sb.rpc('get_referral_campaign_status').then(({ data }) => {
+          if (data && typeof data.seats_left === 'number') {
+            setCampaignStatus(data);
+          }
+        })
+      ).catch(() => {});
 
       // Plug-and-play Google Search Console, GA4, Microsoft Clarity, Sentry & AdSense init (no-op unless configured via env)
       ensureSearchConsoleMeta(MONETIZATION_CONFIG.analytics?.gscVerification);
@@ -624,12 +694,13 @@ export default function App() {
       return;
     }
     try {
+      const sb = await getSupabase();
       const pendingRef = localStorage.getItem('railwayprep_pending_ref');
       let profileData = null;
 
       // Prefer atomic self-healing RPC (creates missing OAuth profile & syncs referral/admin flags)
       try {
-        const { data: ensured, error: rpcErr } = await supabase.rpc('ensure_my_profile', {
+        const { data: ensured, error: rpcErr } = await sb.rpc('ensure_my_profile', {
           p_ref_code: pendingRef || null,
         });
         if (!rpcErr && ensured && ensured.id) {
@@ -645,12 +716,12 @@ export default function App() {
       if (!profileData) {
         if (pendingRef) {
           try {
-            await supabase.rpc('claim_referral', { p_ref_code: pendingRef });
+            await sb.rpc('claim_referral', { p_ref_code: pendingRef });
             localStorage.removeItem('railwayprep_pending_ref');
             setPendingRefCode('');
           } catch (e) {}
         }
-        const { data } = await supabase
+        const { data } = await sb
           .from('profiles')
           .select('*')
           .eq('id', userId)
@@ -661,7 +732,7 @@ export default function App() {
       if (profileData) {
         if (!profileData.welcome_gift_claimed) {
           try {
-            const { data: giftRes } = await supabase.rpc('claim_welcome_wallet_gift', {
+            const { data: giftRes } = await sb.rpc('claim_welcome_wallet_gift', {
               p_source: 'portal_login',
             });
             if (giftRes && typeof giftRes.wallet_balance_inr !== 'undefined') {
@@ -680,12 +751,12 @@ export default function App() {
           const syncMarkerKey = `railwayprep_gsheet_prof_${userId}`;
           if (!sessionStorage.getItem(syncMarkerKey)) {
             sessionStorage.setItem(syncMarkerKey, '1');
-            supabase.functions.invoke('sheets-sync', { body: { mode: 'profile', user_id: userId } }).catch(() => {});
+            sb.functions.invoke('sheets-sync', { body: { mode: 'profile', user_id: userId } }).catch(() => {});
           }
         } catch {}
       }
       // Also restore cloud saved incomplete test session if none locally
-      const { data: cloudSess } = await supabase
+      const { data: cloudSess } = await sb
         .from('saved_sessions')
         .select('*')
         .eq('user_id', userId)
@@ -697,7 +768,7 @@ export default function App() {
 
       // Hydrate attempted test scores/accuracies for instant TestCard status pills
       try {
-        const { data: attemptRows } = await supabase
+        const { data: attemptRows } = await sb
           .from('test_attempts')
           .select('id, test_id, score, total_marks, correct_count, wrong_count, accuracy, time_taken_seconds, answers_json, created_at')
           .eq('user_id', userId)
@@ -712,6 +783,7 @@ export default function App() {
 
       // Bidirectional Cloud Sync for Mistakes, PYQ Progress, Streaks & Topic Stats
       setCloudSyncState((prev) => ({ ...prev, status: 'syncing' }));
+      const { syncStudyStateOnLogin } = await import('./utils/cloudStudySync');
       const synced = await syncStudyStateOnLogin(userId);
       if (synced) {
         setStudyStreak(getStudyStreak());
@@ -724,27 +796,39 @@ export default function App() {
     }
   };
 
-  // Listen to Supabase Auth State
+  // Listen to Supabase Auth State (deferred so vendor-supabase stays off initial critical bundle)
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session: curSession } }) => {
-      setSession(curSession);
-      if (curSession?.user?.id) {
-        fetchUserProfile(curSession.user.id);
-      }
-    });
+    let active = true;
+    let subscription = null;
+    getSupabase()
+      .then((sb) => {
+        if (!active) return;
+        sb.auth.getSession().then(({ data: { session: curSession } }) => {
+          if (!active) return;
+          setSession(curSession);
+          if (curSession?.user?.id) {
+            fetchUserProfile(curSession.user.id);
+          }
+        });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession);
-      if (newSession?.user?.id) {
-        fetchUserProfile(newSession.user.id);
-      } else {
-        setProfile(null);
-        setHasPassPro(false);
-        setCloudSyncState({ status: 'idle', syncedAt: null });
-      }
-    });
+        const { data } = sb.auth.onAuthStateChange((_event, newSession) => {
+          setSession(newSession);
+          if (newSession?.user?.id) {
+            fetchUserProfile(newSession.user.id);
+          } else {
+            setProfile(null);
+            setHasPassPro(false);
+            setCloudSyncState({ status: 'idle', syncedAt: null });
+          }
+        });
+        subscription = data?.subscription || null;
+      })
+      .catch(() => {});
 
-    return () => subscription.unsubscribe();
+    return () => {
+      active = false;
+      subscription?.unsubscribe?.();
+    };
   }, []);
 
   // Auto-push Mistake Notebook, PYQ Progress, Streaks & Topic Stats to Cloud on change
@@ -756,6 +840,7 @@ export default function App() {
       if (timer) clearTimeout(timer);
       timer = setTimeout(async () => {
         setCloudSyncState((prev) => ({ ...prev, status: 'syncing' }));
+        const { pushStudyStateToCloud } = await import('./utils/cloudStudySync');
         const ok = await pushStudyStateToCloud(userId);
         setCloudSyncState((prev) => ({
           status: ok ? 'synced' : 'error',
@@ -771,7 +856,8 @@ export default function App() {
   }, [session?.user?.id]);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    const sb = await getSupabase();
+    await sb.auth.signOut();
     setSession(null);
     setProfile(null);
     setHasPassPro(false);
@@ -804,7 +890,8 @@ export default function App() {
     setSavedSession(sessionData);
     if (session?.user?.id && sessionData?.testId) {
       try {
-        await supabase.from('saved_sessions').upsert({
+        const sb = await getSupabase();
+        await sb.from('saved_sessions').upsert({
           user_id: session.user.id,
           test_id: sessionData.testId,
           session_data: sessionData,
@@ -829,6 +916,7 @@ export default function App() {
       }
       setLoadingTestId(matchingTest.id);
       try {
+        const { hydrateTest } = await import('./data/testQuestionLoader');
         const hydrated = await hydrateTest(matchingTest);
         setActiveTest(hydrated);
       } catch (err) {
@@ -847,7 +935,8 @@ export default function App() {
     setSavedSession(null);
     if (session?.user?.id) {
       try {
-        await supabase.from('saved_sessions').delete().eq('user_id', session.user.id);
+        const sb = await getSupabase();
+        await sb.from('saved_sessions').delete().eq('user_id', session.user.id);
       } catch (e) {}
     }
   };
@@ -938,6 +1027,7 @@ export default function App() {
     }
     setLoadingTestId(test.id);
     try {
+      const { hydrateTest } = await import('./data/testQuestionLoader');
       const hydrated = await hydrateTest(test);
       try {
         localStorage.removeItem('railwayprep_active_test_session');
@@ -997,20 +1087,28 @@ export default function App() {
     trackEvent('submit_mock_test', { test_id: test.id, raw_score: rawScore, accuracy });
 
     // Record per-topic accuracy for Smart Weak-Topic Radar & Cloud Sync
-    recordMockTopicStats(test.questions, answers);
+    import('./utils/topicPerformance')
+      .then((m) => m.recordMockTopicStats(test.questions, answers))
+      .catch(() => {});
 
     // Save per-question time analytics profile for Speed Radar & historical review
     if (!test.isCustomTopicQuiz && resultData.questionTimes) {
-      saveTestSpeedProfile(test.id, resultData.questionTimes);
+      import('./utils/speedAnalytics')
+        .then((m) => m.saveTestSpeedProfile(test.id, resultData.questionTimes))
+        .catch(() => {});
     }
 
     // Aggregate anonymous crowd question trap telemetry (`question_telemetry`)
-    void submitTestQuestionTelemetry(
-      test,
-      answers,
-      resultData.questionTimes || {},
-      test.targetExam || test.exam || profile?.target_exam || 'all'
-    );
+    import('./utils/questionTelemetry')
+      .then((m) =>
+        m.submitTestQuestionTelemetry(
+          test,
+          answers,
+          resultData.questionTimes || {},
+          test.targetExam || test.exam || profile?.target_exam || 'all'
+        )
+      )
+      .catch(() => {});
 
     // Save attempted score & accuracy locally so TestCards update immediately
     if (!test.isCustomTopicQuiz && !test.isMistakeReTest) {
@@ -1030,12 +1128,16 @@ export default function App() {
 
     // Track All-India Live Weekend Mega Mock submission locally for instant rank review
     if (test.isLiveMegaMock) {
-      saveLiveMegaAttemptLocal(test.id, {
-        score: rawScore,
-        timeTakenSeconds: timeTakenSeconds || 0,
-        answers,
-        questionTimes: resultData.questionTimes || {},
-      });
+      import('./utils/liveMegaMock')
+        .then((m) =>
+          m.saveLiveMegaAttemptLocal(test.id, {
+            score: rawScore,
+            timeTakenSeconds: timeTakenSeconds || 0,
+            answers,
+            questionTimes: resultData.questionTimes || {},
+          })
+        )
+        .catch(() => {});
     }
 
     // Update SM-2 Spaced Repetition progress if finishing a Mistake Notebook CBT Re-Test
@@ -1043,6 +1145,7 @@ export default function App() {
       try {
         const parsed = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
         if (Array.isArray(parsed) && parsed.length > 0) {
+          const { applySrsBatchFromReTest } = await import('./utils/mistakeSpacedRepetition');
           const updatedSrs = applySrsBatchFromReTest(parsed, test.questions, answers);
           localStorage.setItem('railwayprep_mistake_notebook', JSON.stringify(updatedSrs));
           notifyStudyStateChanged();
@@ -1053,10 +1156,11 @@ export default function App() {
     // Sync test attempt to Supabase Cloud if logged in
     if (session?.user?.id) {
       try {
+        const sb = await getSupabase();
         if (!test.isCustomTopicQuiz) {
-          await supabase.from('saved_sessions').delete().eq('user_id', session.user.id);
+          await sb.from('saved_sessions').delete().eq('user_id', session.user.id);
         }
-        await supabase.from('test_attempts').insert({
+        await sb.from('test_attempts').insert({
           user_id: session.user.id,
           test_id: test.id,
           test_title: test.title,
@@ -1081,6 +1185,7 @@ export default function App() {
     const baseTest = testResult?.test || railwayTestsRef.current[0];
     setLoadingTestId(baseTest.id);
     try {
+      const { hydrateTest } = await import('./data/testQuestionLoader');
       const hydrated =
         baseTest.isCustomTopicQuiz && Array.isArray(baseTest.questions)
           ? baseTest
@@ -1115,6 +1220,10 @@ export default function App() {
       return;
     }
     try {
+      const [{ hydrateTest }, { getTestSpeedProfile }] = await Promise.all([
+        import('./data/testQuestionLoader'),
+        import('./utils/speedAnalytics'),
+      ]);
       const rawHydrated = await hydrateTest(baseTest);
       const hydrated = isMegaAttempt
         ? {
@@ -1157,7 +1266,8 @@ export default function App() {
     }
     if (session?.user?.id) {
       try {
-        const { data } = await supabase
+        const sb = await getSupabase();
+        const { data } = await sb
           .from('test_attempts')
           .select('*')
           .eq('user_id', session.user.id)
@@ -1201,7 +1311,10 @@ export default function App() {
     const topicKey = `${weakItem.subject}::${weakItem.topic}`;
     setLaunchingWeakTopicKey(topicKey);
     try {
-      const fullCatalog = await ensureFullCatalogLoaded();
+      const [fullCatalog, { buildWeakTopicMiniTest }] = await Promise.all([
+        ensureFullCatalogLoaded(),
+        import('./utils/weakTopicQuizBuilder'),
+      ]);
       const miniTest = await buildWeakTopicMiniTest({
         weakItem,
         railwayTests: fullCatalog,
@@ -1229,6 +1342,22 @@ export default function App() {
     try {
       const opts = typeof arg === 'object' && arg !== null ? arg : { maxQuestions: Number(arg) || 30 };
       const maxQuestions = Math.max(15, Math.min(75, Number(opts.maxQuestions) || 30));
+      const [
+        { computeExamReadinessScore, normalizeExamKey },
+        { buildAdaptivePersonalizedMock },
+        { analyzeWeakTopics, readTopicStats },
+        { readAllSpeedProfiles },
+        { loadPyqProgress },
+        fullCatalog,
+      ] = await Promise.all([
+        import('./utils/questionTelemetry'),
+        import('./utils/weakTopicQuizBuilder'),
+        import('./utils/topicPerformance'),
+        import('./utils/speedAnalytics'),
+        import('./utils/pyqProgress'),
+        ensureFullCatalogLoaded(),
+      ]);
+
       let savedExam = '';
       try {
         savedExam = localStorage.getItem('railwayprep_target_exam') || '';
@@ -1259,7 +1388,6 @@ export default function App() {
         ? opts.gear
         : readiness.recommendedGear || 'hybrid';
 
-      const fullCatalog = await ensureFullCatalogLoaded();
       const adaptiveTest = await buildAdaptivePersonalizedMock({
         weakTopics: report?.weakTopics || [],
         speedProfiles,
@@ -1303,6 +1431,7 @@ export default function App() {
     if (!megaPayload || reopeningAttemptId) return;
     setReopeningAttemptId(megaPayload.id);
     try {
+      const { hydrateTest } = await import('./data/testQuestionLoader');
       const hydrated = await hydrateTest(megaPayload);
       setTestResult({
         test: hydrated,
@@ -1379,156 +1508,37 @@ export default function App() {
             </div>
           </div>
         )}
-        {activeTab === 'home' && (
-          <>
-            <HeroSection
-              onStartMock={() => handleStartMock(railwayTests[0])}
-              onExploreNotes={() => {
-                setNotesInitialHubMode('maths');
-                setActiveTab('super-coaching');
-              }}
-              onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
-              onOpenAnswerKey={() => setActiveTab('tools/rrb-answer-key-calculator')}
-              onOpenParamedicalKey={() => setActiveTab('tools/rrb-paramedical-answer-key-calculator')}
-              onOpenTab={(tab) => setActiveTab(tab)}
-              onOpenSearch={() => setIsQuickSearchOpen(true)}
-              selectedLang={selectedLang}
-              publicStats={publicStats}
-            />
-
-            {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}
-            <LiveNoticeTicker onOpenRoute={(routeKey) => setActiveTab(routeKey)} />
-
-            {/* Daily Study Habit, Mistakes Due & Last Score Retention Bar */}
-            <StudentRetentionHub
+        <Suspense
+          fallback={<RouteLoadingFallback route={activeTab} />}
+        >
+          {activeTab === 'home' && (
+            <HomePageView
               selectedGoal={selectedGoal}
               onSelectGoal={setSelectedGoal}
               studyStreak={studyStreak}
               attemptSummaries={attemptSummaries}
               railwayTests={railwayTests}
-              onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
-              onOpenMistakes={() => setIsMistakeModalOpen(true)}
-              onOpenPyqBank={() => setActiveTab('pyq-explorer')}
-              onOpenTestCatalog={() => setActiveTab('mock-tests')}
-              onViewAttemptResult={handleViewAttemptResult}
-            />
-
-            {/* Ongoing / Incomplete Test Resume Banner (Testbook Style UX) */}
-            {savedSession && (
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/70 via-slate-900 to-amber-950/50 border border-amber-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5 text-center sm:text-left">
-                    <div className="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-xl font-black animate-pulse">
-                      ⏸
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 justify-center sm:justify-start">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
-                          Incomplete Test / प्रगति सुरक्षित
-                        </span>
-                        <span className="text-xs text-slate-400 hidden sm:inline">
-                          Q.{savedSession.currentIndex + 1} • हल किए: {Object.keys(savedSession.answers || {}).length} प्रश्न
-                        </span>
-                      </div>
-                      <h4 className="text-sm sm:text-base font-bold text-white mt-0.5">
-                        {railwayTests.find(t => t.id === savedSession.testId)?.title || 'Railway Mock Test'}
-                      </h4>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-                    <button
-                      onClick={handleDiscardSavedSession}
-                      className="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-all cursor-pointer"
-                    >
-                      रद्द करें (Discard)
-                    </button>
-                    <button
-                      onClick={() => handleResumeTest(savedSession.testId)}
-                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 text-xs font-black shadow-lg shadow-teal-950 transition-all flex items-center gap-2 cursor-pointer"
-                    >
-                      <Play className="w-4 h-4 fill-slate-950" />
-                      <span>Resume Test (रीज़्यूम करें)</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* All-India Weekend Live Mega Mock + Countdown & AIR Ranklist */}
-            <LiveMegaBanner
-              railwayTests={railwayTests}
-              onStartLiveMega={(payload) => handleStartMock(payload)}
-              onOpenMegaResult={handleOpenMegaResult}
+              savedSession={savedSession}
               loadingTestId={loadingTestId}
-            />
-
-            {/* High-Converting Ad & Study Material Banner */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <AdBanner 
-                slot="header" 
-                onOpenPassPro={() => setIsPassProOpen(true)} 
-                onOpenPdfModal={() => setIsPdfModalOpen(true)}
-                hideAds={isPaidPro}
-              />
-            </div>
-
-            {/* Compact Home Sections (Illustrated Carousel, Quick Dock, Free Shift-1 Demos, Visual Walkthrough) */}
-            <HomeShowcaseSections
-              railwayTests={railwayTests}
-              catalogCounts={HOME_CATALOG_COUNTS}
-              selectedGoal={selectedGoal}
-              onSelectExamTrack={(yearKey) => {
-                const nextSel = mapTrackKeyToNestedState(yearKey);
-                setNestedTestSelection(nextSel);
-                const sp = new URLSearchParams();
-                if (nextSel.examKey) sp.set('exam', nextSel.examKey);
-                if (nextSel.yearKey) sp.set('year', nextSel.yearKey);
-                if (nextSel.cbtKey) sp.set('cbt', nextSel.cbtKey);
-                if (nextSel.modeKey) sp.set('mode', nextSel.modeKey);
-                setActiveTab('mock-tests', sp.toString() ? `?${sp.toString()}` : '');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              onOpenTab={(tab, hubHint) => {
-                if (tab === 'mock-tests') {
-                  setNestedTestSelection(mapTrackKeyToNestedState(null));
-                }
-                if (tab === 'super-coaching') {
-                  setNotesInitialHubMode(hubHint || 'maths');
-                }
-                setActiveTab(tab, '');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
+              selectedLang={selectedLang}
+              publicStats={publicStats}
+              isPaidPro={isPaidPro}
               onStartMock={handleStartMock}
               onResumeTest={handleResumeTest}
               onDiscardSavedSession={handleDiscardSavedSession}
               onViewAttemptResult={handleViewAttemptResult}
-              onOpenPassPro={() => setIsPassProOpen(true)}
+              onOpenPassPro={openPassProModal}
               onOpenPdfModal={() => setIsPdfModalOpen(true)}
               onOpenMistakes={() => setIsMistakeModalOpen(true)}
+              onOpenMegaResult={handleOpenMegaResult}
+              onOpenSearch={() => setIsQuickSearchOpen(true)}
+              onSetNotesHubMode={setNotesInitialHubMode}
+              onSetActiveTab={setActiveTab}
+              onSetNestedSelection={setNestedTestSelection}
               getTestAccess={getTestAccess}
               isGuestDemoTest={isGuestDemoTest}
-              savedSession={savedSession}
-              attemptSummaries={attemptSummaries}
-              loadingTestId={loadingTestId}
             />
-
-            {/* Daily Quiz Streak Section */}
-            <DailyQuizCard onStartMock={() => setActiveTab('daily-quiz')} studyStreak={studyStreak} />
-
-            {/* Aspirant FAQ & Exam Preparation Guide */}
-            <HomeFaqSection
-              onOpenRoute={(routeKey) => {
-                setActiveTab(routeKey);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-          </>
-        )}
-
-        <Suspense
-          fallback={<RouteLoadingFallback route={activeTab} />}
-        >
+          )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
               railwayTests={railwayTests}
@@ -1756,12 +1766,14 @@ export default function App() {
       </main>
 
       {/* Footer with Legal & Compliance */}
-      <Footer 
-        onOpenPassPro={() => setIsPassProOpen(true)} 
-        onOpenLegalModal={(tab) => setLegalModalTab(tab)}
-        onOpenMistakes={() => setIsMistakeModalOpen(true)}
-        onNavigateTab={handleNavigateFromFooter}
-      />
+      <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
+        <Footer
+          onOpenPassPro={() => setIsPassProOpen(true)}
+          onOpenLegalModal={(tab) => setLegalModalTab(tab)}
+          onOpenMistakes={() => setIsMistakeModalOpen(true)}
+          onNavigateTab={handleNavigateFromFooter}
+        />
+      </Suspense>
 
       {/* Mobile Sticky Bottom Navigation */}
       <MobileBottomNav
@@ -1772,12 +1784,14 @@ export default function App() {
         }}
       />
 
-      <CookieConsentBanner
-        onOpenPrivacy={() => {
-          setActiveTab('privacy-policy');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      />
+      <Suspense fallback={null}>
+        <CookieConsentBanner
+          onOpenPrivacy={() => {
+            setActiveTab('privacy-policy');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      </Suspense>
 
       {/* Instant non-blocking CBT shift loader toast */}
       {loadingTestId && (

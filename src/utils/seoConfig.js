@@ -9,9 +9,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'answer-key',
     routeKey: 'tools/rrb-answer-key-calculator',
     path: '/tools/rrb-answer-key-calculator',
-    title: 'RRB Answer Key URL Score, Shift Rank & Percentile Predictor 2026 | RailwayPrep PRO',
+    title: 'RRB Answer Key Score & Shift Rank Calculator 2026 (URL/HTML)',
     description:
-      'Paste your official Digialm CDN / rrb.digialm.com Answer Key URL or upload .HTML to calculate exact raw marks (-1/3 negative), bonus questions, live shift rank, 21 RRB zone cutoffs & HD scorecard PNG.',
+      'Paste Digialm URL or upload .HTML to check RRB NTPC, ALP, Group D & Tech marks (-1/3 rule), live shift rank, 21-zone cutoffs & HD scorecard PNG.',
     keywords:
       'RRB answer key score calculator, Digialm URL rank predictor, RRB shift percentile calculator, NTPC Group D ALP Technician answer key checker',
     changefreq: 'daily',
@@ -99,9 +99,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'normalization',
     routeKey: 'tools/rrb-normalization-calculator',
     path: '/tools/rrb-normalization-calculator',
-    title: 'RRB Normalization Marks & Zone Cutoff Predictor 2026 | RailwayPrep PRO',
+    title: 'RRB Normalization Marks & Zone Cutoff Calculator 2026',
     description:
-      'Estimate shift difficulty normalization boost and check expected cutoff across all 21 Railway Recruitment Board zones (Prayagraj, Chandigarh, Patna, Ajmer, Secunderabad).',
+      'Calculate TCS shift difficulty normalization marks & compare expected UR/OBC/EWS/SC/ST cutoffs across all 21 RRB zones for ALP, NTPC, JE & Group D.',
     keywords: 'RRB normalization calculator 2026, Railway shift marks normalization formula, RRB zone cutoff predictor',
     changefreq: 'weekly',
     priority: '0.88',
@@ -231,9 +231,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'admit-links',
     routeKey: 'tools/rrb-admit-card-links',
     path: '/tools/rrb-admit-card-links',
-    title: 'Live RRB Admit Card, E-Call Letter, DV Links & 21 Official RRB Websites | RailwayPrep PRO',
+    title: 'RRB Admit Card 2026, E-Call Letter & 21 Official Links',
     description:
-      'Direct verified directory of all 21 official rrb.gov.in websites alongside live auto-synced e-call letter, city intimation, DV schedule & provisional result notice links.',
+      'Direct verified links to all 21 official rrb.gov.in websites with live admit card, city intimation, DV schedule & provisional result updates.',
     keywords: 'RRB admit card direct link, 21 RRB official website list, Railway e call letter city intimation portal',
     changefreq: 'daily',
     priority: '0.92',
@@ -318,9 +318,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'mock-tests',
     path: '/mock-tests',
-    title: 'Railway CBT Test Series (1,075+ Mocks) | ALP, NTPC, Group D & ITI Trades | RailwayPrep PRO',
+    title: 'Railway CBT Mock Tests (1,075+ Free): ALP, NTPC & Group D',
     description:
-      'Attempt 1,075+ bilingual full-length shift pattern papers, pure subject sectionals, chapter drills, and 15 ITI Trade CBT mock tests for RRB ALP, Technician, NTPC Grad/UG & Group D.',
+      'Attempt 1,075+ bilingual TCS iON pattern mock tests, shift papers, subject sectionals & 15 ITI Trades for RRB ALP, NTPC, Group D & Technician. Shift-1 free.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades',
     changefreq: 'daily',
     priority: '0.95',
@@ -418,7 +418,7 @@ export const SEO_ROUTES = [
   {
     routeKey: 'pricing',
     path: '/pricing',
-    title: 'Pass Pro Pricing & Plans (₹49/Year INR) | RailwayPrep PRO',
+    title: 'RailwayPrep Pass Pro Pricing — ₹49/Year Unlimited Mocks',
     description:
       'Compare Free Aspirant access vs RailwayPrep Pass Pro (₹49/year INR): unlock 1,075+ CBT mock tests, 21,483+ solved PYQs, 26 interactive NCERT Pro Science Labs, solved A4 PDFs & ad-free study.',
     keywords: 'RailwayPrep Pass Pro price, affordable RRB test series pass 49',
@@ -561,7 +561,7 @@ export const SEO_ROUTES = [
   {
     routeKey: 'guides/physics-chemistry-railway-formulas',
     path: '/guides/physics-chemistry-railway-formulas',
-    title: 'Railway CBT Physics & Chemistry Formula Handbook (Hindi & English) | RailwayPrep PRO',
+    title: 'Railway Physics & Chemistry Formula Sheet (Hindi + English)',
     description:
       'Complete last-minute revision formulas for Railway Physics (Motion, Work-Energy, Electricity, Mirror/Lens Optics) and Chemistry (Common Salts, pH Scale & Reactivity Series).',
     keywords: 'Railway Physics formulas Hindi English, Ohm law resistivity numericals RRB, Chemistry pH values washing soda POP',

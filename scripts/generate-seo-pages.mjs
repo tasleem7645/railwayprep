@@ -777,6 +777,17 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             </ul>
           </section>
           <section style="margin-top:22px;">
+            <h2>${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) Frequently Asked Questions</h2>
+            <details open>
+              <summary><strong>What is the official website of ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})?</strong></summary>
+              <p>The verified official website of ${escapeHtml(zone.name)} is <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="color:#5eead4;">${escapeHtml(zone.officialUrl)}</a>, serving ${escapeHtml(zone.railwayZone)} (${escapeHtml(zone.states)}).</p>
+            </details>
+            <details>
+              <summary><strong>What is the expected safe cutoff for ${escapeHtml(zone.name)} in RRB ALP and Group D?</strong></summary>
+              <p>${escapeHtml(zone.name)} falls in the ${escapeHtml(zone.competition)} competition tier. Expected UR safe benchmark is ~${cutoffRows[0]?.[2] ?? zone.expectedCutoff}/75 for ALP CBT-1 and ~${cutoffRows[5]?.[2] ?? 62}/100 for Group D Level-1.</p>
+            </details>
+          </section>
+          <section style="margin-top:22px;">
             <h2>All 21 RRB Regional Portals &amp; Cutoffs</h2>
             <ul>
               ${RRB_ZONE_SEO_ENTRIES.filter((z) => z.code !== zone.code)
@@ -1296,11 +1307,13 @@ function buildGoogleVerificationTags() {
 }
 
 function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
-  if (!route || route.path === '/' || !Array.isArray(assetFiles) || !assetFiles.length) return '';
+  if (!route || !Array.isArray(assetFiles) || !assetFiles.length) return '';
   const rk = String(route.routeKey || '');
   const prefixes = [];
 
-  if (rk === 'mock-tests') {
+  if (route.path === '/') {
+    prefixes.push('HomePageView-', 'Footer-');
+  } else if (rk === 'mock-tests') {
     prefixes.push('TestSeriesExplorer-');
   } else if (rk === 'tools' || rk.startsWith('tools/')) {
     prefixes.push('AspirantToolsHub-');
@@ -1313,7 +1326,7 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('SuperCoachingView-');
   } else if (rk.startsWith('guides')) {
     prefixes.push('StudyGuidesView-');
-  } else if (rk.startsWith('rrb/')) {
+  } else if (rk === 'rrb' || rk.startsWith('rrb/')) {
     prefixes.push('RrbZonePageView-');
   } else if (rk === 'syllabus') {
     prefixes.push('SyllabusView-');
@@ -1339,6 +1352,8 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     preloads.push('<link rel="preload" as="image" href="/images/track-alp.webp" fetchpriority="high" />');
   } else if (rk === 'pricing') {
     preloads.push('<link rel="preload" as="image" href="/images/promo-pass-pro.webp" fetchpriority="high" />');
+  } else if (rk.includes('answer-key')) {
+    preloads.push('<link rel="preload" as="image" href="/images/slide-answer-key.webp" fetchpriority="high" />');
   }
   return preloads.join('\n    ');
 }
