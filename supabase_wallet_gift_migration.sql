@@ -13,6 +13,7 @@ ALTER TABLE IF EXISTS public.profiles
   ADD COLUMN IF NOT EXISTS welcome_gift_claimed BOOLEAN NOT NULL DEFAULT false;
 
 ALTER TABLE IF EXISTS public.pass_pro_payments
+  ADD COLUMN IF NOT EXISTS plan_key TEXT NOT NULL DEFAULT 'pass_pro_annual',
   ADD COLUMN IF NOT EXISTS wallet_used_inr NUMERIC(8,2) NOT NULL DEFAULT 0;
 
 -- Protect sensitive wallet columns from direct client-side profile updates
@@ -410,7 +411,10 @@ BEGIN
     UPDATE public.profiles
     SET is_pass_pro = true,
         pass_pro_plan = 'paid',
-        pass_pro_expires_at = now() + INTERVAL '365 days',
+        pass_pro_expires_at = now() + CASE
+          WHEN COALESCE(v_payment.plan_key, 'pass_pro_annual') = 'cbat_express_15d' THEN INTERVAL '15 days'
+          ELSE INTERVAL '365 days'
+        END,
         updated_at = now()
     WHERE id = v_payment.user_id;
 

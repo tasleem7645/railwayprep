@@ -194,9 +194,12 @@ async function approvePaymentRecord(
   const nowIso = new Date().toISOString();
   const notesUpper = String(pRow.notes || '').toUpperCase();
   const amtNum = Number(pRow.amount || 49);
-  const validityDays = notesUpper.includes('15D') || notesUpper.includes('EXPRESS') || (amtNum > 0 && amtNum <= 25)
+  const explicitPlan = String(pRow.plan_key || '').trim();
+  const validityDays = explicitPlan === 'cbat_express_15d'
     ? 15
-    : 365;
+    : (explicitPlan === 'pass_pro_annual' || explicitPlan === 'maha_pack_vip')
+      ? 365
+      : (notesUpper.includes('15D') || notesUpper.includes('EXPRESS') || (amtNum > 0 && amtNum <= 25) ? 15 : 365);
   const expiresIso = new Date(Date.now() + validityDays * 86400 * 1000).toISOString();
 
   const { error: upPayErr } = await adminClient
@@ -215,6 +218,12 @@ async function approvePaymentRecord(
     })
     .eq('id', pRow.user_id);
   if (upProfErr) return { ok: false, error: upProfErr.message };
+
+  if (Number(pRow.wallet_used_inr || 0) > 0) {
+    try {
+      await adminClient.rpc('_deduct_wallet_for_payment', { p_payment_id: paymentId });
+    } catch {}
+  }
 
   const sheetSync = await syncSinglePaymentToGoogleSheets(adminClient, sheetsCfg, paymentId, {
     sendReceiptEmail: true,

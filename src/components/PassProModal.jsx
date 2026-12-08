@@ -376,21 +376,38 @@ export default function PassProModal({
         activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
           ? `${planNotePrefix}${walletTag}Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.couponApplied}) | Ref: ${orderCode}`
           : `${planNotePrefix}${walletTag}Ref: ${orderCode}`;
-      const { data, error } = await supabase
+      const basePaymentPayload = {
+        user_id: user.id,
+        user_email: user.email,
+        amount: effectivePrice,
+        payment_method: 'upi_utr',
+        utr_or_payment_id: cleanUTR,
+        notes: payNotes,
+        status: 'pending',
+      };
+      let { data, error } = await supabase
         .from('pass_pro_payments')
         .insert({
-          user_id: user.id,
-          user_email: user.email,
-          amount: effectivePrice,
+          ...basePaymentPayload,
           plan_key: activePlan.key,
           wallet_used_inr: checkoutQuote.walletApplied,
-          payment_method: 'upi_utr',
-          utr_or_payment_id: cleanUTR,
-          notes: payNotes,
-          status: 'pending',
         })
         .select()
         .single();
+
+      // Schema-lag fallback so Personal UPI UTR submission succeeds even if wallet columns are still propagating
+      if (
+        error &&
+        (error.code === '42703' ||
+          error.code === 'PGRST204' ||
+          /wallet_used_inr|plan_key|schema cache/i.test(String(error.message || '')))
+      ) {
+        ({ data, error } = await supabase
+          .from('pass_pro_payments')
+          .insert(basePaymentPayload)
+          .select()
+          .single());
+      }
 
       if (error) {
         if (error.code === '23505') {
