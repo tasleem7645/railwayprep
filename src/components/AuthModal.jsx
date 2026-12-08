@@ -224,6 +224,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           <p className="text-xs text-slate-400 mt-1">
             {initialMessage || 'Apne Test Scores, Progress aur Pass Pro ko Cloud par sync rakhein'}
           </p>
+          <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[11px] font-bold">
+            <Gift className="w-3.5 h-3.5 shrink-0" />
+            <span>Welcome Gift: ₹10 Study Wallet + Shifts 2 &amp; 3 Free!</span>
+          </div>
           {refCode && (
             <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
               <Gift className="w-3.5 h-3.5" />

@@ -20,6 +20,19 @@ export const TOOL_SUBROUTES = [
   },
   {
     subTab: 'answer-key',
+    routeKey: 'tools/rrb-paramedical-answer-key-calculator',
+    path: '/tools/rrb-paramedical-answer-key-calculator',
+    title: 'RRB Paramedical Categories 2026 Answer Key Out — Check Marks, Rank & Cutoff | RailwayPrep PRO',
+    description:
+      'RRB Paramedical Categories Exam 2026 (CEN 05/2026) Answer Key Out! Check Nursing Superintendent, Pharmacist, Health Inspector, Lab Assistant & Radiographer marks via Digialm URL or .HTML, view 21-RRB cutoffs & claim ₹10 Study Wallet Gift.',
+    keywords:
+      'RRB Paramedical answer key 2026, CEN 05/2026 answer key link, RRB Nursing Superintendent rank predictor, Pharmacist Lab Assistant cutoff marks checker, rrb digialm 103377 answer key',
+    changefreq: 'daily',
+    priority: '0.98',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
     routeKey: 'tools/rrb-ntpc-answer-key-calculator',
     path: '/tools/rrb-ntpc-answer-key-calculator',
     title: 'RRB NTPC CBT-1 & CBT-2 Answer Key Calculator 2026 | Rank & Cut-off Predictor',

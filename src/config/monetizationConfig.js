@@ -117,10 +117,22 @@ export const MONETIZATION_CONFIG = {
     },
     coupons: [
       { code: 'RAIL10', discountInr: 10, label: 'Launch Offer — Flat ₹10 OFF', active: true },
+      { code: 'PARA10', discountInr: 10, label: 'Paramedical Key Special — ₹10 OFF', active: true },
+      { code: 'GIFT10', discountInr: 10, label: 'Welcome Gift — ₹10 OFF', active: true },
       { code: 'ALP20', discountInr: 10, label: 'ALP Special — ₹10 OFF', active: true },
       { code: 'EXAM10', discountInr: 10, label: 'Exam Season — ₹10 OFF', active: true },
       { code: 'MAHA20', discountInr: 20, label: 'Maha Pack — Flat ₹20 OFF', active: true },
     ],
+    wallet: {
+      welcomeGiftInr: 10,
+      referralBonusInr: 5,
+      maxReferralWalletCapInr: 50,
+      planCaps: {
+        cbat_express_15d: { maxDiscountInr: 0, minPayableInr: 19 },
+        pass_pro_annual: { maxDiscountInr: 20, minPayableInr: 29 },
+        maha_pack_vip: { maxDiscountInr: 50, minPayableInr: 99 },
+      },
+    },
     whatsappSupportNumber: '', // Optional verified support WhatsApp number (digits with country code)
     enablePaywall: true, // Shift 1 Open; Shifts 2-3 Free w/ Login; Shifts 4+ Pass Pro OR 4 Referrals
     requireLoginForRemaining: true,

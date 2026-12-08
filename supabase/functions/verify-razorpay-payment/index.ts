@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
     const nowIso = new Date().toISOString();
     const expiryIso = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
 
-    await adminClient
+    const { data: payRow } = await adminClient
       .from('pass_pro_payments')
       .update({
         utr_or_payment_id: razorpay_payment_id,
@@ -101,7 +101,9 @@ Deno.serve(async (req) => {
         verified_at: nowIso,
       })
       .eq('razorpay_order_id', razorpay_order_id)
-      .eq('user_id', user.id);
+      .eq('user_id', user.id)
+      .select('id, wallet_used_inr')
+      .maybeSingle();
 
     await adminClient
       .from('profiles')
@@ -112,6 +114,12 @@ Deno.serve(async (req) => {
         updated_at: nowIso,
       })
       .eq('id', user.id);
+
+    if (payRow?.id && Number(payRow.wallet_used_inr || 0) > 0) {
+      try {
+        await adminClient.rpc('_deduct_wallet_for_payment', { p_payment_id: payRow.id });
+      } catch {}
+    }
 
     return new Response(
       JSON.stringify({ verified: true, expires_at: expiryIso }),

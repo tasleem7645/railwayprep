@@ -28,12 +28,12 @@ const HERO_CAMPAIGN_SLIDES = [
   {
     id: 'answer-key',
     image: '/images/slide-answer-key.webp',
-    badge: 'URL & HTML PARSER',
-    title: 'Digialm Answer Key & 8-Dim Rank Matrix',
-    subtitle: 'Paste official response sheet URL for normalized score, shift rank & zone cutoffs.',
-    ctaLabel: 'Check Answer Key',
-    actionKey: 'answer_key',
-    statPill: '21 RRB ZONES',
+    badge: 'PARAMEDICAL 2026 OUT',
+    title: 'Paramedical & Digialm Answer Key Rank',
+    subtitle: 'Check CEN 05/2026 Marks, 8-Dim Shift Rank, 21-RRB Cutoffs & Claim ₹10 Wallet Gift.',
+    ctaLabel: 'Check Paramedical Key',
+    actionKey: 'paramedical_key',
+    statPill: '₹10 GIFT + RANK',
   },
   {
     id: 'mega-mock',
@@ -110,6 +110,7 @@ export default function HeroSection({
   onExploreNotes,
   onOpenPassPro,
   onOpenAnswerKey,
+  onOpenParamedicalKey,
   onOpenTab,
   onOpenSearch,
   selectedLang = 'hi',
@@ -125,6 +126,7 @@ export default function HeroSection({
 
   const handleSlideAction = (actionKey) => {
     if (actionKey === 'start_mock') onStartMock?.();
+    else if (actionKey === 'paramedical_key') (onOpenParamedicalKey || onOpenAnswerKey)?.();
     else if (actionKey === 'answer_key') onOpenAnswerKey?.();
     else if (actionKey === 'explore_notes') onExploreNotes?.();
     else if (actionKey === 'mega_mock') onOpenTab?.('mock-tests');
@@ -142,6 +144,37 @@ export default function HeroSection({
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Live Breaking Answer Key Promo Strip (Mobile-First Above-the-Fold PR) */}
+        <a
+          href="/tools/rrb-paramedical-answer-key-calculator"
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && (onOpenParamedicalKey || onOpenAnswerKey)) {
+              e.preventDefault();
+              (onOpenParamedicalKey || onOpenAnswerKey)();
+            }
+          }}
+          className="mb-5 sm:mb-6 rounded-2xl bg-gradient-to-r from-rose-950/60 via-slate-900 to-teal-950/55 border border-rose-500/40 hover:border-teal-400/60 px-3.5 py-2.5 sm:px-4 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-lg transition-all group"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600 text-white rp-keep-white text-[10px] font-black uppercase tracking-wider shrink-0">
+              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+              <span>KEY OUT</span>
+            </span>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-extrabold text-white group-hover:text-teal-300 transition-colors truncate">
+                RRB Paramedical Categories 2026 Answer Key Out (CEN 05/2026)
+              </div>
+              <div className="text-[11px] text-slate-300 truncate">
+                Official Login Link + Instant Marks, Shift Rank, 21-RRB Cutoff &amp; ₹10 Welcome Wallet Gift
+              </div>
+            </div>
+          </div>
+          <span className="min-h-[40px] px-3.5 py-2 rounded-xl bg-teal-500 group-hover:bg-teal-400 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors">
+            <span>Check Marks &amp; Rank</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </a>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           {/* Left Editorial Copy & Action Stack */}
           <div className="lg:col-span-6 text-center lg:text-left">
@@ -187,8 +220,26 @@ export default function HeroSection({
               </button>
             </div>
 
-            {/* Quick Action Strip: Digialm Answer Key + Instant Search */}
+            {/* Quick Action Strip: Paramedical + Digialm Answer Key + Instant Search */}
             <div className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              {(onOpenParamedicalKey || onOpenAnswerKey) && (
+                <a
+                  href="/tools/rrb-paramedical-answer-key-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      (onOpenParamedicalKey || onOpenAnswerKey)();
+                    }
+                  }}
+                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-rose-500/45 hover:border-teal-500/60 text-slate-200 text-xs font-semibold transition-all cursor-pointer"
+                >
+                  <FileCheck2 className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                  <span>Paramedical 2026 Answer Key</span>
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-mono font-bold">
+                    OUT
+                  </span>
+                </a>
+              )}
               {onOpenAnswerKey && (
                 <a
                   href="/tools/rrb-answer-key-calculator"
@@ -201,7 +252,7 @@ export default function HeroSection({
                   className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/90 hover:border-teal-500/50 text-slate-200 text-xs font-semibold transition-all cursor-pointer"
                 >
                   <FileCheck2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                  <span>Digialm Answer Key &amp; Shift Rank</span>
+                  <span>All RRB Answer Keys</span>
                   <span className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 text-[10px] font-mono font-bold">
                     URL/HTML
                   </span>

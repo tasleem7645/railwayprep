@@ -19,6 +19,7 @@ export const HORIZONTAL_RESERVATIONS = [
 ];
 
 export const RANK_EXAM_PRESETS = [
+  { id: 'paramedical-2026', label: 'RRB Paramedical Categories (CEN 05/2026)', examYear: 'paramedical-2026', stage: 'CBT', exam: 'RRB Paramedical', maxMarks: 100 },
   { id: 'ntpc-grad-2025', label: 'RRB NTPC Graduate CBT-1 (CEN 05/2024 & 06/2025)', examYear: 'ntpc-grad-2025', stage: 'CBT-1', exam: 'RRB NTPC Graduate', maxMarks: 100 },
   { id: 'ntpc-ug-2025', label: 'RRB NTPC UG 12th Level CBT-1 (CEN 06/2024)', examYear: 'ntpc-ug-2025', stage: 'CBT-1', exam: 'RRB NTPC UG', maxMarks: 100 },
   { id: 'groupd-2025', label: 'RRB Group D Level-1 (CEN 09/2025)', examYear: 'groupd-2025', stage: 'CBT', exam: 'RRB Group D', maxMarks: 100 },
@@ -67,9 +68,12 @@ export function buildRankCompareUrl({
   examTitle = '',
   friendScore = null,
   friendAcc = null,
+  routePath = '/tools/rrb-answer-key-calculator',
+  refCode = '',
   origin = 'https://railwayprep.com',
 }) {
-  const base = `${String(origin).replace(/\/$/, '')}/tools/rrb-answer-key-calculator`;
+  const cleanPath = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  const base = `${String(origin).replace(/\/$/, '')}${cleanPath}`;
   const sp = new URLSearchParams();
   if (examPreset) sp.set('exam', examPreset);
   if (shiftKey) sp.set('shift', shiftKey);
@@ -79,6 +83,9 @@ export function buildRankCompareUrl({
   }
   if (friendAcc !== null && friendAcc !== undefined && Number.isFinite(Number(friendAcc))) {
     sp.set('fa', String(friendAcc));
+  }
+  if (refCode && String(refCode).trim().length >= 4) {
+    sp.set('ref', String(refCode).trim().toUpperCase());
   }
   return `${base}?${sp.toString()}`;
 }
@@ -468,6 +475,7 @@ export async function fetchShiftRankAndPrediction({
   category = 'UR',
   reservation = 'none',
   zoneCode = 'ALL',
+  postId = 'all',
   rawScore = 0,
   maxMarks = 100,
   accuracy = 0,
@@ -475,7 +483,7 @@ export async function fetchShiftRankAndPrediction({
   difficultyId = 'moderate',
 }) {
   const testDesc = getPresetMeta(examPreset, maxMarks);
-  const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode);
+  const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode, postId);
   const resMeta = HORIZONTAL_RESERVATIONS.find((r) => r.id === reservation) || HORIZONTAL_RESERVATIONS[0];
   const baseThreshold = cutoffBenchmark.cutoffs[category] ?? cutoffBenchmark.cutoffs.UR;
   const threshold = Number(
@@ -486,7 +494,7 @@ export async function fetchShiftRankAndPrediction({
   const normCutoffEval = evaluateCutoffStatus(normEst.normalizedScore, threshold, testDesc.maxMarks);
 
   const allZoneBenchmarks = RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => {
-    const zb = getCutoffBenchmark(testDesc, z.code);
+    const zb = getCutoffBenchmark(testDesc, z.code, postId);
     const zThreshBase = zb.cutoffs[category] ?? zb.cutoffs.UR;
     const zThresh = Number(
       Math.max(testDesc.maxMarks * 0.25, zThreshBase + testDesc.maxMarks * resMeta.offsetRatio).toFixed(2)

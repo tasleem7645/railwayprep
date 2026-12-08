@@ -258,6 +258,16 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/tools/rrb-paramedical-answer-key-calculator"
+                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-paramedical-answer-key-calculator')}
+                  className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5 font-semibold text-rose-300"
+                >
+                  <CheckSquare className="w-3.5 h-3.5 text-rose-400" />
+                  <span>Paramedical 2026 Answer Key</span>
+                </a>
+              </li>
+              <li>
+                <a
                   href="/tools/rrb-answer-key-calculator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-answer-key-calculator')}
                   className="hover:text-teal-300 text-left transition-colors flex items-center gap-1.5"

@@ -16,6 +16,7 @@ async function main() {
     `https://${HOST}/`,
     `https://${HOST}/mock-tests`,
     `https://${HOST}/tools/rrb-answer-key-calculator`,
+    `https://${HOST}/tools/rrb-paramedical-answer-key-calculator`,
     `https://${HOST}/tools/rrb-medical-eye-test-simulator`,
     `https://${HOST}/tools/rrb-document-verification-checker`,
     `https://${HOST}/pricing`,

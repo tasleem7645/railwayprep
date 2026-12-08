@@ -63,11 +63,11 @@ const FEATURE_WALKTHROUGH_SLIDES = [
   {
     id: 'answer-key-matrix',
     image: '/images/slide-answer-key.webp',
-    badge: 'MOST USED TOOL',
-    title: 'Digialm Answer Key + 8-Dim Shift Rank',
-    desc: 'Response sheet URL paste karte hi raw score, TCS normalization boost, aur galat prashno ka instant CBT ban jaata hai.',
-    cta: 'Open Answer Key Checker',
-    route: 'tools/rrb-answer-key-calculator',
+    badge: 'PARAMEDICAL 2026 OUT',
+    title: 'Paramedical & Digialm Answer Key + ₹10 Gift',
+    desc: 'CEN 05/2026 Paramedical ya kisi bhi RRB response sheet URL se raw score, TCS normalization aur shift rank dekhein + ₹10 Wallet Gift paayein.',
+    cta: 'Check Paramedical Answer Key',
+    route: 'tools/rrb-paramedical-answer-key-calculator',
     icon: FileCheck2,
   },
   {
@@ -228,7 +228,7 @@ export default function HomeShowcaseSections({
     { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-sky-400 bg-sky-500/12 border-sky-500/25', onClick: () => onOpenTab('pyq-explorer') },
     { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-emerald-400 bg-emerald-500/12 border-emerald-500/25', onClick: onOpenPdfModal },
     { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-rose-400 bg-rose-500/12 border-rose-500/25', onClick: onOpenMistakes },
-    { label: 'Answer Key', badge: 'RANK', icon: Calculator, color: 'text-teal-400 bg-teal-500/12 border-teal-500/25', onClick: () => onOpenTab('tools/rrb-answer-key-calculator') },
+    { label: 'Paramedical Key', badge: 'OUT', icon: Calculator, color: 'text-rose-400 bg-rose-500/12 border-rose-500/25', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
     {
       label: 'Telegram',
       badge: 'LIVE',

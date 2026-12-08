@@ -64,7 +64,7 @@ Deno.serve(async (req) => {
         verified_at: nowIso,
       })
       .eq('razorpay_order_id', orderId)
-      .select('user_id')
+      .select('id, user_id, wallet_used_inr')
       .maybeSingle();
 
     const targetUserId = orderRow?.user_id || userId;
@@ -78,6 +78,11 @@ Deno.serve(async (req) => {
           updated_at: nowIso,
         })
         .eq('id', targetUserId);
+      if (orderRow?.id && Number(orderRow.wallet_used_inr || 0) > 0) {
+        try {
+          await adminClient.rpc('_deduct_wallet_for_payment', { p_payment_id: orderRow.id });
+        } catch {}
+      }
     }
 
     return new Response(JSON.stringify({ ok: true, activated: Boolean(targetUserId) }), { status: 200 });

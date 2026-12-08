@@ -21,7 +21,7 @@ function isPointerOutsideRect(event, element) {
   );
 }
 
-export default function LiveNoticeTicker() {
+export default function LiveNoticeTicker({ onOpenRoute = null }) {
   const [feedData, setFeedData] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -47,7 +47,19 @@ export default function LiveNoticeTicker() {
     };
   }, []);
 
-  const notices = feedData?.notices || [];
+  const rawNotices = feedData?.notices || [];
+  const paramedicalPinnedNotice = {
+    uid: 'pinned_paramedical_2026_ak',
+    kind: 'official_rrb',
+    cen: '05/2026',
+    category: 'Answer Key Out',
+    headline: 'RRB Paramedical Categories 2026 Answer Key Out — Check Marks, Shift Rank & ₹10 Gift',
+    source: 'Paramedical 2026',
+    internalRoute: 'tools/rrb-paramedical-answer-key-calculator',
+    link: '/tools/rrb-paramedical-answer-key-calculator',
+    published: 'LIVE NOW',
+  };
+  const notices = [paramedicalPinnedNotice, ...rawNotices.filter((n) => n.uid !== paramedicalPinnedNotice.uid)];
 
   useEffect(() => {
     if (notices.length <= 1 || isPaused) return undefined;
@@ -107,8 +119,14 @@ export default function LiveNoticeTicker() {
             <div className="flex items-center gap-2 min-w-0 flex-1">
               <a
                 href={currentNotice.link || alertsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={currentNotice.internalRoute ? undefined : '_blank'}
+                rel={currentNotice.internalRoute ? undefined : 'noopener noreferrer'}
+                onClick={(e) => {
+                  if (currentNotice.internalRoute && onOpenRoute && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onOpenRoute(currentNotice.internalRoute);
+                  }
+                }}
                 className="min-w-0 flex-1 flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-100 hover:text-teal-300 transition-colors group"
                 title={currentNotice.headline}
               >

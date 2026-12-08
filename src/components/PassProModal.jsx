@@ -3,9 +3,10 @@ import {
   X, Crown, CheckCircle2, QrCode, Copy, Check, Smartphone,
   ArrowRight, Clock, AlertCircle, ShieldCheck, LogIn, Gift,
   Share2, Send, Users, Flame, Sparkles, ShieldOff, Lock,
-  Download, Printer, FileText
+  Download, Printer, FileText, Wallet
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, isPlaceholderValue, resolvePassProCoupon } from '../config/monetizationConfig';
+import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { supabase } from '../lib/supabaseClient';
 import { loadRazorpayCheckout } from '../utils/razorpayLoader';
 import { drawQrCodeOnCanvas } from '../utils/qrCanvas';
@@ -52,6 +53,7 @@ export default function PassProModal({
   const [couponInput, setCouponInput] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponMsg, setCouponMsg] = useState('');
+  const [useWallet, setUseWallet] = useState(true);
   const [abandonedCheckout, setAbandonedCheckout] = useState(() => {
     try {
       const ts = Number(localStorage.getItem('railwayprep_checkout_started_ts') || 0);
@@ -88,10 +90,19 @@ export default function PassProModal({
   const hasRealUpi = Boolean(
     payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId)
   );
-  const effectivePrice =
+  const walletBalance = getEffectiveWalletBalance(profile, user);
+  const couponRes =
     activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
-      ? resolvePassProCoupon(appliedCoupon.code, activePlan.price).finalPrice
-      : activePlan.price;
+      ? resolvePassProCoupon(appliedCoupon.code, activePlan.price)
+      : { valid: false, discountInr: 0 };
+  const checkoutQuote = computeWalletCheckoutQuote({
+    planKey: activePlan.key,
+    basePrice: activePlan.price,
+    walletBalance,
+    couponDiscountInr: couponRes.discountInr || 0,
+    useWallet: Boolean(user && useWallet),
+  });
+  const effectivePrice = checkoutQuote.finalPayable;
   const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP49');
   const upiIntentUrl = hasRealUpi
     ? buildUpiPaymentUri({
@@ -256,6 +267,7 @@ export default function PassProModal({
           body: {
             planKey: activePlan.key,
             couponCode: activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid ? appliedCoupon.code : '',
+            useWallet: checkoutQuote.walletApplied > 0,
           },
         });
         if (!fnErr && orderData?.order_id) {
@@ -298,16 +310,19 @@ export default function PassProModal({
 
           if (response?.razorpay_payment_id) {
             const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
+            const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
             const payNotes =
               activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
-                ? `${planNotePrefix}Coupon: ${appliedCoupon.code} (-₹${appliedCoupon.discountInr}) | Ref: ${orderCode}`
-                : `${planNotePrefix}Ref: ${orderCode}`;
+                ? `${planNotePrefix}${walletTag}Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.couponApplied}) | Ref: ${orderCode}`
+                : `${planNotePrefix}${walletTag}Ref: ${orderCode}`;
             const { data: insRow } = await supabase
               .from('pass_pro_payments')
               .insert({
                 user_id: user.id,
                 user_email: user.email,
                 amount: effectivePrice,
+                plan_key: activePlan.key,
+                wallet_used_inr: checkoutQuote.walletApplied,
                 payment_method: 'razorpay',
                 utr_or_payment_id: response.razorpay_payment_id,
                 notes: payNotes,
@@ -356,16 +371,19 @@ export default function PassProModal({
     setSubmitting(true);
     try {
       const planNotePrefix = activePlan.tagNote ? `${activePlan.tagNote} ` : '';
+      const walletTag = checkoutQuote.walletApplied > 0 ? `Wallet -₹${checkoutQuote.walletApplied} | ` : '';
       const payNotes =
         activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
-          ? `${planNotePrefix}Coupon: ${appliedCoupon.code} (-₹${appliedCoupon.discountInr}) | Ref: ${orderCode}`
-          : `${planNotePrefix}Ref: ${orderCode}`;
+          ? `${planNotePrefix}${walletTag}Coupon: ${appliedCoupon.code} (-₹${checkoutQuote.couponApplied}) | Ref: ${orderCode}`
+          : `${planNotePrefix}${walletTag}Ref: ${orderCode}`;
       const { data, error } = await supabase
         .from('pass_pro_payments')
         .insert({
           user_id: user.id,
           user_email: user.email,
           amount: effectivePrice,
+          plan_key: activePlan.key,
+          wallet_used_inr: checkoutQuote.walletApplied,
           payment_method: 'upi_utr',
           utr_or_payment_id: cleanUTR,
           notes: payNotes,
@@ -609,8 +627,8 @@ export default function PassProModal({
                   </div>
                   <p className="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
                     {campaignActive
-                      ? `Apne 4 doston ko invite karein (unke email verify hote hi count hoga) aur 3 Mahine (90 Days) ka Full Pass Pro bilkul FREE paayein!`
-                      : `Pehle ${maxSeats} Free Referral slots full ho chuke hain! Ab ₹${payments.passProPrice} VIP Pass Pro se instant sab unlock karein.`}
+                      ? `Har verified dost ke signup par aapko +₹5 Study Wallet milta hai + 4 friends poore hone par 90-Day Trial Pass FREE! (1-Yr Pass Pro ₹49 par max ₹20 wallet redeem, min ₹29 pay mandatory)`
+                      : `Har verified dost ke signup par +₹5 Study Wallet paayein aur 1-Year VIP Pass Pro par ₹20 tak instant discount use karein!`}
                   </p>
                 </div>
 
@@ -759,6 +777,34 @@ export default function PassProModal({
                   </div>
                 )}
 
+                {/* Study Wallet Partial Redemption Box */}
+                {user && (
+                  <div className="p-3 rounded-2xl bg-slate-900/80 border border-teal-500/35 flex items-center justify-between gap-2.5 text-xs">
+                    <div className="min-w-0">
+                      <div className="font-black text-teal-300 flex items-center gap-1.5">
+                        <Wallet className="w-3.5 h-3.5 shrink-0" />
+                        <span>Study Wallet: ₹{walletBalance}</span>
+                      </div>
+                      <div className="text-[10px] text-slate-400 mt-0.5">
+                        {checkoutQuote.walletAllowedOnPlan
+                          ? `Max ₹${checkoutQuote.maxDiscountInr} total discount allowed (Min ₹${checkoutQuote.minPayableInr} payment required)`
+                          : 'Wallet applies on 1-Yr Pass Pro (₹49) & Maha Pack (₹149) only'}
+                      </div>
+                    </div>
+                    {checkoutQuote.walletAllowedOnPlan && walletBalance > 0 && (
+                      <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-[11px] text-emerald-300 cursor-pointer shrink-0">
+                        <input
+                          type="checkbox"
+                          checked={useWallet}
+                          onChange={(e) => setUseWallet(e.target.checked)}
+                          className="accent-teal-400 rounded"
+                        />
+                        <span>Use -₹{checkoutQuote.maxWalletUsable}</span>
+                      </label>
+                    )}
+                  </div>
+                )}
+
                 {/* Transparent Pricing & Inclusions Card */}
                 <div className="p-4 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 text-center space-y-2">
                   <div className="text-xs font-bold text-slate-400 line-through">
@@ -766,13 +812,25 @@ export default function PassProModal({
                   </div>
                   <div className="text-3xl font-black text-white flex items-center justify-center gap-2">
                     <span className="text-amber-400">₹{effectivePrice}</span>
-                    {activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid && (
+                    {checkoutQuote.totalDiscount > 0 && (
                       <span className="text-sm text-slate-500 line-through font-bold">₹{activePlan.price}</span>
                     )}
                     <span className="text-xs text-slate-400 font-normal">
                       INR / {activePlan.validityDays} Days
                     </span>
                   </div>
+                  {checkoutQuote.totalDiscount > 0 && (
+                    <div className="text-[11px] font-bold text-emerald-300">
+                      Saved ₹{checkoutQuote.totalDiscount}
+                      {checkoutQuote.walletApplied > 0 ? ` (Wallet -₹${checkoutQuote.walletApplied}` : ''}
+                      {checkoutQuote.walletApplied > 0 && checkoutQuote.couponApplied > 0 ? ' + ' : ''}
+                      {checkoutQuote.couponApplied > 0
+                        ? `${checkoutQuote.walletApplied > 0 ? '' : ' ('}Coupon -₹${checkoutQuote.couponApplied}`
+                        : ''}
+                      {checkoutQuote.walletApplied > 0 || checkoutQuote.couponApplied > 0 ? ')' : ''}
+                      {checkoutQuote.walletApplied > 0 ? ` • ₹${checkoutQuote.remainingWallet} left in wallet` : ''}
+                    </div>
+                  )}
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
                     <ShieldOff className="w-3.5 h-3.5 shrink-0" />
                     <span>{activePlan.tagline}</span>

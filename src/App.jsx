@@ -514,6 +514,20 @@ export default function App() {
       }
 
       if (profileData) {
+        if (!profileData.welcome_gift_claimed) {
+          try {
+            const { data: giftRes } = await supabase.rpc('claim_welcome_wallet_gift', {
+              p_source: 'portal_login',
+            });
+            if (giftRes && typeof giftRes.wallet_balance_inr !== 'undefined') {
+              profileData = {
+                ...profileData,
+                wallet_balance_inr: giftRes.wallet_balance_inr,
+                welcome_gift_claimed: true,
+              };
+            }
+          } catch {}
+        }
         setProfile(profileData);
         const notExpired = !profileData.pass_pro_expires_at || new Date(profileData.pass_pro_expires_at) > new Date();
         setHasPassPro(Boolean(profileData.is_pass_pro && notExpired));
@@ -1218,6 +1232,7 @@ export default function App() {
               }}
               onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
               onOpenAnswerKey={() => setActiveTab('tools/rrb-answer-key-calculator')}
+              onOpenParamedicalKey={() => setActiveTab('tools/rrb-paramedical-answer-key-calculator')}
               onOpenTab={(tab) => setActiveTab(tab)}
               onOpenSearch={() => setIsQuickSearchOpen(true)}
               selectedLang={selectedLang}
@@ -1225,7 +1240,7 @@ export default function App() {
             />
 
             {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}
-            <LiveNoticeTicker />
+            <LiveNoticeTicker onOpenRoute={(routeKey) => setActiveTab(routeKey)} />
 
             {/* Daily Study Habit, Mistakes Due & Last Score Retention Bar */}
             <StudentRetentionHub
@@ -1521,6 +1536,7 @@ export default function App() {
                 initialTool={extractToolSubTab(activeTab)}
                 initialRouteKey={activeTab}
                 user={session?.user || null}
+                profile={profile}
                 hasPassPro={hasPassPro}
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}

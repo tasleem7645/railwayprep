@@ -581,9 +581,15 @@ async function handleStaticCommand(
       chat_id: chatId,
       reply_to_message_id: replyTo,
       parse_mode: 'HTML',
-      text: `🧮 <b>RRB Digialm Answer Key & Live Shift Rank Predictor</b>\nबस अपनी Official Digialm URL यहाँ Group में paste करें या नीचे click करें:`,
+      text:
+        `🧮 <b>RRB Paramedical 2026 &amp; All RRB Answer Key Rank Checker</b>\n` +
+        `🎁 नए यूज़र्स को ₹10 Study Wallet Surprise Gift + Free Live Rank Card मिलता है!\n\n` +
+        `बस अपनी Official Digialm Response Sheet URL यहाँ Group में paste करें या नीचे click करें:`,
       reply_markup: {
-        inline_keyboard: [[{ text: '📄 Open Answer Key Calculator', url: `${SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_cmd` }]],
+        inline_keyboard: [
+          [{ text: '🏥 Paramedical 2026 Answer Key (OUT)', url: `${SITE_URL}/tools/rrb-paramedical-answer-key-calculator?utm_source=tg_cmd` }],
+          [{ text: '📄 All RRB Answer Key (ALP / NTPC / Group D)', url: `${SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_cmd` }],
+        ],
       },
     });
     return true;
@@ -880,16 +886,30 @@ Deno.serve(async (req) => {
     const digialmMatch = !text.startsWith('/') ? text.match(DIGIALM_RE) : null;
     if (digialmMatch) {
       const rawUrl = digialmMatch[0].replace(/[.,;)]+$/, '');
-      const checkUrl = `${SITE_URL}/tools/rrb-answer-key-calculator?url=${encodeURIComponent(rawUrl)}&utm_source=tg_url_assist`;
+      const lowerUrl = rawUrl.toLowerCase();
+      const isParamedical = lowerUrl.includes('33244') || lowerUrl.includes('103377') || lowerUrl.includes('paramedical');
+      const isLoginPortal = /\/eforms\/configuredhtml\//i.test(rawUrl) && /login\.html/i.test(rawUrl);
+      const targetPath = isParamedical ? '/tools/rrb-paramedical-answer-key-calculator' : '/tools/rrb-answer-key-calculator';
+      const checkUrl = `${SITE_URL}${targetPath}?url=${encodeURIComponent(rawUrl)}&utm_source=tg_url_assist`;
+      const messageText = isLoginPortal
+        ? `🔐 <b>यह RRB Official Login Portal लिंक है (Response Sheet नहीं)</b>\n` +
+          `1️⃣ पहले ऊपर लिंक में Roll No. + DOB से Login करें\n` +
+          `2️⃣ Candidate Response tab खोलकर browser URL (या HTML) कॉपी करें\n` +
+          `3️⃣ नीचे खोलकर Paste करें — ₹10 Welcome Wallet + Post-Wise Cutoff Check पाएं:`
+        : `🧮 <b>1-क्लिक में अपना RRB स्कोर व लाइव Shift + Zone Rank देखें!</b>\n` +
+          `आपका Digialm लिंक सुरक्षित रूप से सीधे आपके ब्राउज़र में पार्स होगा (Roll No. निजी रहता है + ₹10 Welcome Gift):`;
       await tgApi(BOT_TOKEN, 'sendMessage', {
         chat_id: chatId,
         reply_to_message_id: msgId,
         parse_mode: 'HTML',
-        text:
-          `🧮 <b>1-क्लिक में अपना RRB स्कोर व लाइव Shift + Zone Rank देखें!</b>\n` +
-          `आपका Digialm लिंक सुरक्षित रूप से सीधे आपके ब्राउज़र में पार्स होगा (Roll No. पूर्णतः निजी रहता है):`,
+        text: messageText,
         reply_markup: {
-          inline_keyboard: [[{ text: '⚡ Check My Score & Normalized Rank', url: checkUrl }]],
+          inline_keyboard: [[{
+            text: isLoginPortal
+              ? (isParamedical ? '🏥 Open Paramedical Checker & Guide' : '🧮 Open Answer Key Checker & Guide')
+              : '⚡ Check My Score & Normalized Rank',
+            url: isLoginPortal ? `${SITE_URL}${targetPath}?utm_source=tg_url_assist` : checkUrl,
+          }]],
         },
       });
       return jsonRes({ ok: true, action: 'digialm_assist' });

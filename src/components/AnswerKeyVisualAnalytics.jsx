@@ -77,6 +77,17 @@ const NEXT_STAGE_GUIDES = {
     ctaLabel: 'Inspect 21 RRB Zone Cutoffs',
     ctaRoute: 'rrb',
   },
+  'paramedical-2026': {
+    badge: 'RRB Paramedical Categories (CEN 05/2026)',
+    stages: [
+      'Single-Stage CBT (100 Qs / 90 Mins: Professional Ability 70, GA 10, Arith & Reas 10, Science 10).',
+      'Minimum Qualifying Marks: UR/EWS 40% • OBC(NCL)/SC 30% • ST 25% (+2% PwBD relaxation if shortage).',
+      '1:1 Document Verification (DV) across Nursing Superintendent, Pharmacist, HMI, Lab Asst & Radiographer.',
+      'Final Railway Hospital Medical Fitness check (B-1 / C-1 / C-2 post-specific standards).',
+    ],
+    ctaLabel: 'Check DV & OBC/EWS Crucial Dates',
+    ctaRoute: 'tools/rrb-document-verification-checker',
+  },
 };
 
 export default function AnswerKeyVisualAnalytics({
@@ -96,14 +107,16 @@ export default function AnswerKeyVisualAnalytics({
   const negPerWrong = Number(result?.negativePerWrong ?? 1 / 3);
   const rawScore = Number(result?.meritSummary?.rawScore ?? result?.rawScore ?? 0);
 
-  // 1. Interactive "What-If Wrong Guess Eliminator" Slider
+  // 1. Interactive "What-If Wrong Guess Eliminator + Objection Bonus Gain" Simulator
   const [skipWrongPct, setSkipWrongPct] = useState(50);
+  const [objectionBonusQs, setObjectionBonusQs] = useState(0);
 
   const whatIf = useMemo(() => {
     const skippedWrong = Math.round((wrongCount * skipWrongPct) / 100);
     const remainingWrong = Math.max(0, wrongCount - skippedWrong);
     const savedMarks = Number((skippedWrong * negPerWrong).toFixed(2));
-    const projectedRaw = Number(Math.min(maxMarks, rawScore + savedMarks).toFixed(2));
+    const bonusGainMarks = Number((Math.min(wrongCount, objectionBonusQs) * (1 + negPerWrong) + Math.max(0, objectionBonusQs - wrongCount) * 1).toFixed(2));
+    const projectedRaw = Number(Math.min(maxMarks, rawScore + savedMarks + bonusGainMarks).toFixed(2));
     const evalAtt = correctCount + remainingWrong;
     const projectedAcc = evalAtt > 0 ? Number(((correctCount / evalAtt) * 100).toFixed(1)) : 0;
     const projectedNorm = estimateNormalizedScore(projectedRaw, maxMarks, difficultyId).normalizedScore;
@@ -117,13 +130,14 @@ export default function AnswerKeyVisualAnalytics({
       skippedWrong,
       remainingWrong,
       savedMarks,
+      bonusGainMarks,
       projectedRaw,
       projectedAcc,
       projectedNorm,
       currSafe,
       projSafe,
     };
-  }, [wrongCount, skipWrongPct, negPerWrong, maxMarks, rawScore, correctCount, difficultyId, rankReport]);
+  }, [wrongCount, skipWrongPct, objectionBonusQs, negPerWrong, maxMarks, rawScore, correctCount, difficultyId, rankReport]);
 
   // 2. Official RRB M_ij Normalization Formula Simulator (auto-seeded from live shift & global data)
   const seededShiftMean =
@@ -378,22 +392,42 @@ export default function AnswerKeyVisualAnalytics({
             </span>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-300">
-                Simulate Skipping Wrong Attempts: <strong className="text-teal-300">{skipWrongPct}%</strong> ({whatIf.skippedWrong} wrong skipped)
-              </span>
-              <span className="text-emerald-300 font-black">+{whatIf.savedMarks} Marks Saved</span>
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs font-bold">
+                <span className="text-slate-300">
+                  Simulate Skipping Wrong Attempts: <strong className="text-teal-300">{skipWrongPct}%</strong> ({whatIf.skippedWrong} wrong skipped)
+                </span>
+                <span className="text-emerald-300 font-black">+{whatIf.savedMarks} Marks Saved</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                step="10"
+                value={skipWrongPct}
+                onChange={(e) => setSkipWrongPct(Number(e.target.value))}
+                className="w-full accent-teal-400 cursor-pointer"
+              />
             </div>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              step="10"
-              value={skipWrongPct}
-              onChange={(e) => setSkipWrongPct(Number(e.target.value))}
-              className="w-full accent-teal-400 cursor-pointer"
-            />
+
+            <div className="space-y-1.5 pt-2 border-t border-slate-800/70">
+              <div className="flex items-center justify-between text-xs font-bold">
+                <span className="text-slate-300">
+                  Final Key Objection Bonus Gain: <strong className="text-amber-300">{objectionBonusQs} Disputed Qs</strong>
+                </span>
+                <span className="text-amber-300 font-black">+{whatIf.bonusGainMarks} Marks Boost</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                step="1"
+                value={objectionBonusQs}
+                onChange={(e) => setObjectionBonusQs(Number(e.target.value))}
+                className="w-full accent-amber-400 cursor-pointer"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 text-center text-xs">

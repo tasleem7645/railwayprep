@@ -43,10 +43,26 @@ import {
   ArrowUpRight,
   Crown,
   LogIn,
+  Gift,
+  Wallet,
+  Send,
+  Stethoscope,
 } from 'lucide-react';
 import AiInlineActionCard from './AiInlineActionCard';
-import { parseRrbAnswerKey, SAMPLE_RRB_RESPONSE_HTML, buildShiftKey } from '../utils/answerKeyParser';
-import { CUTOFF_CATEGORIES, RRB_ZONES, SHIFT_DIFFICULTY_LEVELS, evaluateCutoffStatus } from '../utils/cutoffCalculator';
+import {
+  parseRrbAnswerKey,
+  SAMPLE_RRB_RESPONSE_HTML,
+  SAMPLE_PARAMEDICAL_RESPONSE_HTML,
+  buildShiftKey,
+} from '../utils/answerKeyParser';
+import {
+  CUTOFF_CATEGORIES,
+  RRB_ZONES,
+  SHIFT_DIFFICULTY_LEVELS,
+  PARAMEDICAL_POSTS,
+  getParamedicalMinimumQualifying,
+  evaluateCutoffStatus,
+} from '../utils/cutoffCalculator';
 import {
   RANK_EXAM_PRESETS,
   HORIZONTAL_RESERVATIONS,
@@ -60,6 +76,8 @@ import {
   computeMultiDimRankMatrix,
 } from '../utils/shiftRankService';
 import {
+  RRB_PARAMEDICAL_LOGIN_URL,
+  isDigialmLoginPortalUrl,
   isLikelyAnswerKeyUrl,
   normalizeAnswerKeyUrl,
   fetchAnswerKeyHtmlFromUrl,
@@ -69,6 +87,12 @@ import {
   loadFullHistorySheet,
   DIGIALM_BOOKMARKLET_CODE,
 } from '../utils/answerKeyUrlFetcher';
+import {
+  computeWalletCheckoutQuote,
+  getEffectiveWalletBalance,
+  isSurpriseGiftScratched,
+  markSurpriseGiftScratched,
+} from '../utils/studyWallet';
 import { generateScoreCardImage } from '../utils/scoreCardGenerator';
 import { saveWrongAnswerKeyQuestionsToMistakes, buildAnswerKeyPracticeQuiz } from '../utils/answerKeyMistakeBridge';
 import { exportAnswerKeyCleanPdf } from '../utils/answerKeyPdfExport';
@@ -88,6 +112,7 @@ const MARKING_PRESETS = {
 };
 
 const ROUTE_TO_PRESET = {
+  'tools/rrb-paramedical-answer-key-calculator': 'paramedical-2026',
   'tools/rrb-ntpc-answer-key-calculator': 'ntpc-grad-2025',
   'tools/rrb-alp-answer-key-calculator': 'alp-cbt1',
   'tools/rrb-group-d-answer-key-calculator': 'groupd-2025',
@@ -95,6 +120,7 @@ const ROUTE_TO_PRESET = {
 };
 
 const QUICK_EXAM_SWITCHER = [
+  { route: 'tools/rrb-paramedical-answer-key-calculator', label: 'Paramedical 2026', preset: 'paramedical-2026', badge: 'OUT' },
   { route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC Grad / UG', preset: 'ntpc-grad-2025' },
   { route: 'tools/rrb-alp-answer-key-calculator', label: 'ALP CBT-1 / 2', preset: 'alp-cbt1' },
   { route: 'tools/rrb-group-d-answer-key-calculator', label: 'Group D L-1', preset: 'groupd-2025' },
@@ -133,6 +159,7 @@ export default function AnswerKeyCheckerPanel({
   onStartCustomQuiz = null,
   onNavigateRoute = null,
   user = null,
+  profile = null,
   hasPassPro = false,
   onOpenAuth = null,
   onOpenPassPro = null,
@@ -162,7 +189,10 @@ export default function AnswerKeyCheckerPanel({
   const [category, setCategory] = useState('UR');
   const [reservation, setReservation] = useState('none');
   const [zoneCode, setZoneCode] = useState('ALL');
+  const [paramedicalPostId, setParamedicalPostId] = useState('all');
   const [difficultyId, setDifficultyId] = useState('moderate');
+  const [giftScratched, setGiftScratched] = useState(() => isSurpriseGiftScratched());
+  const [copiedTelegramInvite, setCopiedTelegramInvite] = useState(false);
 
   // Telemetry + Addon Panels
   const [rankReport, setRankReport] = useState(null);
@@ -298,6 +328,13 @@ export default function AnswerKeyCheckerPanel({
     const rewritten = normalizeAnswerKeyUrl(val);
     setAnswerKeyUrl(rewritten);
     setParseError('');
+    if (isDigialmLoginPortalUrl(rewritten)) {
+      setUrlStatusMsg(
+        'Yeh Official Login URL hai — pehle Digialm mein Login karein, Candidate Response kholein, aur fir us Response Sheet page ka URL paste karein.'
+      );
+      return;
+    }
+    setUrlStatusMsg('');
     if (isLikelyAnswerKeyUrl(rewritten)) {
       prefetchAnswerKeyHtml(rewritten);
     }
@@ -313,6 +350,12 @@ export default function AnswerKeyCheckerPanel({
       }
       const rewritten = normalizeAnswerKeyUrl(clip);
       setAnswerKeyUrl(rewritten);
+      if (isDigialmLoginPortalUrl(rewritten)) {
+        setParseError(
+          'आपने Digialm Login Portal का लिंक पेस्ट किया है! पहले ऊपर "Step 1: Official Digialm Login" पर लॉग इन करें → "Candidate Response" खोलें → फिर नए खुले पेज का URL कॉपी करके यहाँ पेस्ट करें (या Chrome से Save Page .HTML अपलोड करें)।'
+        );
+        return;
+      }
       if (isLikelyAnswerKeyUrl(rewritten)) {
         prefetchAnswerKeyHtml(rewritten);
         setUrlStatusMsg('URL pasted & prefetched! Click Calculate.');
@@ -326,6 +369,12 @@ export default function AnswerKeyCheckerPanel({
     setParseError('');
     const norm = normalizeAnswerKeyUrl(answerKeyUrl);
     setAnswerKeyUrl(norm);
+    if (isDigialmLoginPortalUrl(norm)) {
+      setParseError(
+        'यह Login Portal URL है (login.html), आपकी निजी Response Sheet नहीं! कृपया पहले Digialm में लॉग इन करें → "Candidate Response" टैब खोलें → और उस खुले हुए Response Sheet पेज का URL कॉपी करके यहाँ पेस्ट करें (या .HTML सेव करके Upload करें)।'
+      );
+      return;
+    }
     if (!isLikelyAnswerKeyUrl(norm)) {
       setParseError(
         'कृपया आधिकारिक https://cdn.digialm.com/... या https://rrb.digialm.com/... Answer Key URL पेस्ट करें (या .HTML फ़ाइल अपलोड करें)।'
@@ -343,7 +392,9 @@ export default function AnswerKeyCheckerPanel({
     } catch (err) {
       setUrlStatusMsg('');
       const msg =
-        err?.kind === 'broken'
+        err?.kind === 'login_portal'
+          ? 'यह लिंक Login पेज पर जा रहा है। कृपया पहले ब्राउज़र में Login करके Candidate Response शीट खोलें, फिर उस शीट का URL पेस्ट करें या .HTML अपलोड करें।'
+          : err?.kind === 'broken'
           ? 'यह Answer Key लिंक या तो अमान्य है या आधिकारिक विंडो बंद हो चुकी है। यदि आपने पेज सेव किया था तो "Upload .HTML" का उपयोग करें, अन्यथा "Manual Score Rank" से तुरंत रैंक देखें।'
           : 'आधिकारिक Answer Key सर्वर अभी व्यस्त है। कृपया 10 सेकंड बाद पुनः प्रयास करें या "Upload .HTML" से चेक करें।';
       setParseError(msg);
@@ -397,6 +448,10 @@ export default function AnswerKeyCheckerPanel({
   const activeMeritScore = result?.meritSummary?.rawScore ?? result?.rawScore ?? 0;
   const activeMeritMax = result?.meritSummary?.maxMarks ?? result?.maxMarks ?? result?.totalQuestions ?? activePresetObj.maxMarks;
 
+  const activeExamPreset = result?.examPreset || examPreset;
+  const isParamedicalView =
+    initialRouteKey === 'tools/rrb-paramedical-answer-key-calculator' || activeExamPreset === 'paramedical-2026';
+
   // Refresh Rank, Horizontal Cutoff & 21 RRB Benchmarks cleanly on parameter change
   useEffect(() => {
     if (!result) {
@@ -412,6 +467,7 @@ export default function AnswerKeyCheckerPanel({
       category,
       reservation,
       zoneCode,
+      postId: (result.examPreset || examPreset) === 'paramedical-2026' ? paramedicalPostId : 'all',
       rawScore: activeMeritScore,
       maxMarks: activeMeritMax || activePresetObj.maxMarks,
       accuracy: result.meritSummary?.accuracy ?? result.accuracy,
@@ -427,7 +483,7 @@ export default function AnswerKeyCheckerPanel({
     return () => {
       alive = false;
     };
-  }, [result, examPreset, category, reservation, zoneCode, difficultyId, isSampleDemo, activePresetObj.maxMarks, activeMeritScore, activeMeritMax]);
+  }, [result, examPreset, category, reservation, zoneCode, paramedicalPostId, difficultyId, isSampleDemo, activePresetObj.maxMarks, activeMeritScore, activeMeritMax]);
 
   // Load Exam Multi-Shift Difficulty Leaderboard + Crowd Objection Consensus Counts
   useEffect(() => {
@@ -537,6 +593,12 @@ export default function AnswerKeyCheckerPanel({
 
   const handleLoadSample = () => {
     setInputTab('html');
+    if (isParamedicalView) {
+      setFileName('RRB_Paramedical_2026_Sample_Sheet.html');
+      setRawInput(SAMPLE_PARAMEDICAL_RESPONSE_HTML);
+      evaluateHtmlInput(SAMPLE_PARAMEDICAL_RESPONSE_HTML, markingMode, 'sample_demo');
+      return;
+    }
     setFileName('RRB_ALP_Sample_Response_Sheet.html');
     setRawInput(SAMPLE_RRB_RESPONSE_HTML);
     evaluateHtmlInput(SAMPLE_RRB_RESPONSE_HTML, markingMode, 'sample_demo');
@@ -570,8 +632,20 @@ export default function AnswerKeyCheckerPanel({
   const activeRouteSlug =
     initialRouteKey?.startsWith('tools/rrb-') && initialRouteKey.includes('answer-key')
       ? initialRouteKey
+      : examPreset === 'paramedical-2026'
+      ? 'tools/rrb-paramedical-answer-key-calculator'
       : 'tools/rrb-answer-key-calculator';
-  const directCheckerUrl = `https://railwayprep.com/${activeRouteSlug}`;
+  const baseCheckerUrl = `https://railwayprep.com/${activeRouteSlug}`;
+  const refSuffix = profile?.referral_code ? `?ref=${profile.referral_code}` : '';
+  const directCheckerUrl = `${baseCheckerUrl}${refSuffix}`;
+
+  const walletBalanceInr = getEffectiveWalletBalance(profile, user);
+  const passProQuote = computeWalletCheckoutQuote({
+    planKey: 'pass_pro_annual',
+    basePrice: 49,
+    walletBalance: user ? walletBalanceInr : 10,
+    useWallet: true,
+  });
 
   const shareUrl = result
     ? buildRankCompareUrl({
@@ -580,8 +654,27 @@ export default function AnswerKeyCheckerPanel({
         examTitle: result.shiftTime || result.examTitle,
         friendScore: activeMeritScore,
         friendAcc: result.meritSummary?.accuracy ?? result.accuracy,
+        routePath: `/${activeRouteSlug}`,
+        refCode: profile?.referral_code || '',
       })
     : directCheckerUrl;
+
+  const handleShareTelegramGroup = () => {
+    const shareTarget = result ? shareUrl : directCheckerUrl;
+    const scoreLine = result
+      ? `Exam: ${result.examTitle}\nRaw Score: ${result.rawScore}/${result.totalQuestions} (${result.accuracy}% Acc)\n`
+      : 'RRB Paramedical Categories Exam 2026 (CEN 05/2026) Answer Key Out!\n';
+    const text = `🩺 ${scoreLine}✅ Direct Marks, 8-Dim Shift Rank, 21-RRB Zone Cutoff & ₹10 Welcome Wallet Gift check karein:`;
+    trackEvent('tool_telegram_share', {
+      tool_name: activeRouteSlug,
+      has_result: Boolean(result),
+    });
+    window.open(
+      `https://t.me/share/url?url=${encodeURIComponent(shareTarget)}&text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
 
   const handleCopyCheckerUrl = async () => {
     try {
@@ -838,7 +931,11 @@ export default function AnswerKeyCheckerPanel({
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
               <FileCheck2 className="w-6 h-6 text-teal-400 shrink-0" />
-              <span>RRB Answer Key URL, Shift Rank &amp; Cutoff Analyzer</span>
+              <span>
+                {isParamedicalView
+                  ? 'RRB Paramedical 2026 Answer Key, Shift Rank & Cutoff Analyzer'
+                  : 'RRB Answer Key URL, Shift Rank & Cutoff Analyzer'}
+              </span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
               अपनी आधिकारिक Digialm Answer Key URL सीधे पेस्ट करें (या .HTML अपलोड करें) — तुरंत स्कोर, 21 RRB ज़ोन कट-ऑफ, नॉर्मलाइज्ड मार्क्स, HD स्कोरकार्ड व Objection Question ID पाएं।
@@ -914,17 +1011,62 @@ export default function AnswerKeyCheckerPanel({
                   setExamPreset(item.preset);
                   onNavigateRoute?.(item.route);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                   isCurr
                     ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/60'
                     : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {item.badge && (
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white rp-keep-white text-[9px] font-black leading-none">
+                    {item.badge}
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
+
+        {/* RRB Paramedical Categories Exam 2026 (CEN 05/2026) Official Login + 3-Step Guide */}
+        {isParamedicalView && (
+          <div className="rounded-2xl bg-gradient-to-r from-rose-950/55 via-slate-950 to-teal-950/55 border border-rose-500/40 p-4 space-y-3">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-black uppercase tracking-wider">
+                  <Stethoscope className="w-3 h-3" />
+                  <span>CEN 05/2026 • RRB Paramedical Answer Key Out (590 Posts)</span>
+                </div>
+                <h3 className="text-sm sm:text-base font-black text-white">
+                  Official Digialm Login → Instant Marks, Shift Rank &amp; ₹10 Study Wallet Gift
+                </h3>
+                <p className="text-[11px] text-slate-300 leading-relaxed">
+                  <strong>Step 1:</strong> Official Login portal kholein (Reg No + DOB) → <strong>Step 2:</strong> &ldquo;Candidate Response&rdquo; khol kar naya URL copy karein (ya Chrome se <em>Download .HTML</em>) → <strong>Step 3:</strong> Neeche paste karke Marks + ₹10 Welcome Gift claim karein!
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={RRB_PARAMEDICAL_LOGIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('paramedical_official_login_click', { portal: '33244_103377' })}
+                  className="min-h-[40px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 shadow-md transition-colors"
+                >
+                  <span>Step 1: Official Digialm Login</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={handleShareTelegramGroup}
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Share Telegram {profile?.referral_code ? '(+₹5)' : ''}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Recent Saved Scorecards Strip */}
         {savedHistory.length > 0 && (
@@ -1289,6 +1431,25 @@ export default function AnswerKeyCheckerPanel({
                 ))}
               </select>
             </div>
+
+            {activeExamPreset === 'paramedical-2026' && (
+              <div>
+                <label className="text-[10px] font-bold text-teal-300 block mb-1">
+                  Paramedical Post Category (Cutoff Calibration)
+                </label>
+                <select
+                  value={paramedicalPostId}
+                  onChange={(e) => setParamedicalPostId(e.target.value)}
+                  className="w-full rounded-xl bg-slate-900 border border-teal-500/40 px-2.5 py-2 text-xs font-bold text-white"
+                >
+                  {PARAMEDICAL_POSTS.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           {parseError && (
@@ -1452,6 +1613,30 @@ export default function AnswerKeyCheckerPanel({
                       </strong>
                     </div>
                   )}
+
+                  {activeExamPreset === 'paramedical-2026' && (() => {
+                    const minQ = getParamedicalMinimumQualifying(category, activeMeritMax || 100);
+                    const qualified = activeMeritScore >= minQ.minMarks;
+                    return (
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-[11px]">
+                        <div>
+                          <span className="text-slate-400">CEN 05/2026 Minimum Qualifying ({minQ.category} {minQ.minPct}%): </span>
+                          <strong className={qualified ? 'text-emerald-300' : 'text-rose-300'}>
+                            {qualified ? `QUALIFIED ✓ (${activeMeritScore} ≥ ${minQ.minMarks})` : `Needs ${minQ.minMarks} marks`}
+                          </strong>
+                        </div>
+                        {onNavigateRoute && (
+                          <button
+                            type="button"
+                            onClick={() => onNavigateRoute('tools/rrb-document-verification-checker')}
+                            className="text-teal-300 hover:text-teal-200 font-black underline underline-offset-2 cursor-pointer"
+                          >
+                            Check DV &amp; OBC/EWS Dates →
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Right / Wrong / Bonus / Skipped Grid */}
@@ -1896,7 +2081,7 @@ export default function AnswerKeyCheckerPanel({
                       <button
                         type="button"
                         onClick={handleShareWhatsApp}
-                        className="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="flex-1 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Share2 className="w-4 h-4 shrink-0" />
                         <span>Share Rank</span>
@@ -1972,7 +2157,7 @@ export default function AnswerKeyCheckerPanel({
                           <button
                             type="button"
                             onClick={handleNativeSharePng}
-                            className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
                           >
                             <Share2 className="w-3.5 h-3.5" />
                             <span>Share PNG</span>
@@ -2033,60 +2218,108 @@ export default function AnswerKeyCheckerPanel({
                     </button>
                   </div>
 
-                  {/* Answer Key -> Login & Pass Pro Conversion Bridge */}
+                  {/* Surprise ₹10 Study Wallet Gift Scratch Card & Login / Pass Pro Conversion Bridge */}
                   {!user && onOpenAuth ? (
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-teal-950/70 via-emerald-950/50 to-slate-900 border border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="space-y-0.5 text-left">
-                        <div className="text-xs font-black text-teal-300 flex items-center gap-1.5">
-                          <ShieldCheck className="w-4 h-4 shrink-0" />
-                          <span>Save Your Score, Shift Rank &amp; Wrong Questions FREE!</span>
+                    <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/55 via-teal-950/55 to-slate-900 border border-amber-400/50 space-y-3 shadow-lg">
+                      {!giftScratched ? (
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="space-y-0.5 text-left">
+                            <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
+                              <Gift className="w-4 h-4 shrink-0" />
+                              <span>Surprise Gift Unlocked for Checking Answer Key!</span>
+                            </div>
+                            <p className="text-[11px] text-slate-200">
+                              Apna welcome gift reveal karein — <strong>Study Wallet Bonus + Cloud Shift Rank + Free Mocks</strong> wait kar rahe hain!
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              markSurpriseGiftScratched();
+                              setGiftScratched(true);
+                              trackEvent('ak_surprise_gift_revealed', { exam_preset: activeExamPreset });
+                            }}
+                            className="min-h-[40px] px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer transition-all"
+                          >
+                            <Sparkles className="w-4 h-4" />
+                            <span>Tap to Reveal Surprise Gift 🎁</span>
+                          </button>
                         </div>
-                        <p className="text-[11px] text-slate-300">
-                          10-sec free account banayein aur sabhi exams ki Shifts 2–3 Live Mocks + Solved PDFs unlock karein.
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (result.questions?.length) {
-                            saveWrongAnswerKeyQuestionsToMistakes({
-                              questions: result.questions,
-                              examTitle: result.examTitle || 'RRB Digialm Response Sheet',
-                            });
-                          }
-                          trackEvent('ak_login_bridge_click', { exam_preset: result.examPreset || examPreset });
-                          onOpenAuth('Apna Answer Key Score save karne aur wrong questions Cloud Mistake Notebook mein sync karne ke liye free Login karein!');
-                        }}
-                        className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
-                      >
-                        <LogIn className="w-4 h-4" />
-                        <span>Save Result Free →</span>
-                      </button>
-                    </div>
-                  ) : !hasPassPro && onOpenPassPro ? (
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/60 via-yellow-950/35 to-slate-900 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="space-y-0.5 text-left">
-                        <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
-                          <Crown className="w-4 h-4 fill-amber-300 shrink-0" />
-                          <span>Is Shift ke Kamzor Topics ko 10x Strong Karein — Pass Pro ₹49/yr</span>
+                      ) : (
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="space-y-1 text-left">
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-black uppercase">
+                              <Wallet className="w-3 h-3" />
+                              <span>Gift Revealed: ₹10.00 Welcome Study Wallet + Cloud Rank Watch</span>
+                            </div>
+                            <div className="text-xs sm:text-sm font-black text-white">
+                              Claim ₹10 Wallet Balance + Save Score &amp; Wrong Questions FREE!
+                            </div>
+                            <p className="text-[11px] text-slate-300 leading-relaxed">
+                              10-sec free Google Login par <strong>₹10 Study Wallet</strong> turant milega (1-Yr Pass Pro ₹49 → <strong>₹39</strong>; refer par +₹5/friend, min ₹29 pay mandatory) + Shifts 2–3 Mocks Free!
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (result.questions?.length) {
+                                saveWrongAnswerKeyQuestionsToMistakes({
+                                  questions: result.questions,
+                                  examTitle: result.examTitle || 'RRB Digialm Response Sheet',
+                                });
+                              }
+                              trackEvent('ak_login_bridge_click', { exam_preset: activeExamPreset, gift: 'wallet_10' });
+                              onOpenAuth('🎁 ₹10 Study Wallet Gift claim karne aur apna Answer Key Score + Live Shift Rank save karne ke liye 10-sec Free Login karein!');
+                            }}
+                            className="min-h-[42px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
+                          >
+                            <LogIn className="w-4 h-4" />
+                            <span>Claim ₹10 Gift &amp; Save Rank →</span>
+                          </button>
                         </div>
-                        <p className="text-[11px] text-slate-300">
-                          All 1,075+ Official PYQ CBT Mocks, NCERT Visual Labs &amp; Bilingual PDFs (ya 4 Friends invite karke FREE).
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          trackEvent('ak_passpro_bridge_click', { exam_preset: result.examPreset || examPreset });
-                          onOpenPassPro('paid');
-                        }}
-                        className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
-                      >
-                        <Crown className="w-4 h-4" />
-                        <span>Unlock Pass Pro →</span>
-                      </button>
+                      )}
                     </div>
-                  ) : null}
+                  ) : (
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/55 via-slate-900 to-teal-950/45 border border-amber-500/40 space-y-2.5">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="space-y-0.5 text-left">
+                          <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
+                            <Wallet className="w-4 h-4 shrink-0" />
+                            <span>
+                              Study Wallet Balance: ₹{walletBalanceInr} Active •{' '}
+                              {hasPassPro ? 'Pass Pro VIP Active ✓' : `1-Yr Pass Pro sirf ₹${passProQuote.finalPayable}`}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-300">
+                            Telegram/WhatsApp groups mein apna Rank Link share karein — har verified dost par <strong>+₹5 Wallet</strong> (1-Yr Pass Pro par max ₹20 tak use, min ₹29 pay).
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={handleShareTelegramGroup}
+                            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <Send className="w-3.5 h-3.5" />
+                            <span>Invite (+₹5/Friend)</span>
+                          </button>
+                          {!hasPassPro && onOpenPassPro && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                trackEvent('ak_passpro_bridge_click', { exam_preset: activeExamPreset, wallet: walletBalanceInr });
+                                onOpenPassPro('paid');
+                              }}
+                              className="min-h-[40px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 shadow cursor-pointer"
+                            >
+                              <Crown className="w-3.5 h-3.5" />
+                              <span>Use ₹{passProQuote.walletApplied} → Pay ₹{passProQuote.finalPayable}</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -2509,10 +2742,12 @@ export default function AnswerKeyCheckerPanel({
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
             {[
+              { href: '/tools/rrb-paramedical-answer-key-calculator', route: 'tools/rrb-paramedical-answer-key-calculator', label: 'Paramedical 2026 Key Checker' },
               { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: 'ALP CBT-1 & 2 Checker' },
               { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC Grad & UG Checker' },
               { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: 'Group D Level-1 Checker' },
               { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: 'Technician & JE Checker' },
+              { href: '/tools/rrb-document-verification-checker', route: 'tools/rrb-document-verification-checker', label: 'OBC/EWS DV Crucial Date Check' },
               { href: '/rrb', route: 'rrb', label: 'All 21 RRB Zones & Cutoffs' },
               { href: '/guides/21-rrb-zones-expected-cutoff-guide', route: 'guides/21-rrb-zones-expected-cutoff-guide', label: 'Expected Cutoff Guide 2026' },
             ].map((lnk) => (

@@ -142,6 +142,7 @@ export default function QuickSearchModal({
 
   const curatedFeatured = useMemo(() => {
     const picks = [
+      searchIndex.find((x) => x.id === 'tool:tools/rrb-paramedical-answer-key-calculator'),
       searchIndex.find((x) => x.id === 'tool:tools/rrb-answer-key-calculator'),
       searchIndex.find((x) => x.id === 'tool:tools/ai-photo-doubt-solver'),
       searchIndex.find((x) => x.id === 'tool:tools/railway-pyq-weightage-repeated'),

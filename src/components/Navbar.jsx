@@ -120,7 +120,8 @@ export default function Navbar({
     {
       heading: 'TOOLS & COMMUNITY',
       items: [
-        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key')) },
+        { label: 'Paramedical 2026 Answer Key', badge: 'OUT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: FileText, onClick: () => handleNav('tools/rrb-paramedical-answer-key-calculator'), active: activeTab === 'tools/rrb-paramedical-answer-key-calculator' },
+        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key') && activeTab !== 'tools/rrb-paramedical-answer-key-calculator') },
         { label: 'AI Photo Doubt Solver', badge: 'AI', badgeColor: 'bg-indigo-500/20 text-indigo-300', icon: Sparkles, onClick: () => handleNav('tools/ai-photo-doubt-solver'), active: activeTab === 'tools/ai-photo-doubt-solver' },
         { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
         { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
@@ -297,6 +298,7 @@ export default function Navbar({
                       </div>
                       <div className="space-y-0.5">
                         {[
+                          { tab: 'tools/rrb-paramedical-answer-key-calculator', label: 'Paramedical 2026 Key (OUT)', sub: 'CEN 05/2026 Marks & ₹10 Gift', icon: FileText },
                           { tab: 'tools/ai-photo-doubt-solver', label: 'AI Photo Doubt Solver', sub: 'Snap Q → Instant Trick', icon: Sparkles },
                           { tab: 'tools/railway-pyq-weightage-repeated', label: 'PYQ Weightage Matrix', sub: '21,525+ Qs Trend Radar', icon: BarChart3 },
                           { tab: 'tools/alp-cbat-psycho-test', label: 'ALP CBAT Psycho Simulator', sub: '5 Batteries • T-Score 42+', icon: Zap },

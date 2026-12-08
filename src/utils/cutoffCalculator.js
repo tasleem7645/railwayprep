@@ -5,6 +5,26 @@
 
 export const CUTOFF_CATEGORIES = ['UR', 'OBC', 'EWS', 'SC', 'ST'];
 
+export const PARAMEDICAL_POSTS = [
+  { id: 'all', label: 'All Paramedical Categories (590 Posts Avg)', vacancies: 590, offsetRatio: 0 },
+  { id: 'nursing', label: 'Nursing Superintendent (Level-7 • 365 Posts)', vacancies: 365, offsetRatio: -0.02 },
+  { id: 'pharmacist', label: 'Pharmacist Entry Grade (Level-5 • 118 Posts)', vacancies: 118, offsetRatio: 0.02 },
+  { id: 'health_inspector', label: 'Health & Malaria Inspector Gr-II (Level-6 • 43 Posts)', vacancies: 43, offsetRatio: 0.03 },
+  { id: 'lab_assistant', label: 'Laboratory Assistant Gr-II (Level-3 • 31 Posts)', vacancies: 31, offsetRatio: 0.01 },
+  { id: 'radiographer', label: 'Radiographer / X-Ray Tech (Level-5 • 25 Posts)', vacancies: 25, offsetRatio: 0.015 },
+  { id: 'ecg_allied', label: 'ECG / Optometrist / Dialysis / Audiologist (8 Posts)', vacancies: 8, offsetRatio: 0.04 },
+];
+
+export function getParamedicalMinimumQualifying(category = 'UR', maxMarks = 100) {
+  const cat = String(category || 'UR').toUpperCase();
+  const minPct = cat === 'ST' ? 25 : cat === 'OBC' || cat === 'SC' ? 30 : 40;
+  return {
+    category: cat,
+    minPct,
+    minMarks: Number(((Number(maxMarks || 100) * minPct) / 100).toFixed(2)),
+  };
+}
+
 export const RRB_ZONES = [
   { code: 'ALL', name: 'All-India Average', competition: 'Standard', offsetRatio: 0, expectedCutoff: 48 },
   { code: 'PRYJ', name: 'Prayagraj (Allahabad)', competition: 'Very High', offsetRatio: 0.03, expectedCutoff: 54 },
@@ -79,14 +99,22 @@ const RATIO_SETS = {
     note: 'Safe CBT-2 shortlisting range (15x vacancies) calibrated across RRB zones.',
     ratios: { UR: 0.62, OBC: 0.57, EWS: 0.54, SC: 0.48, ST: 0.40 },
   },
+  paramedical: {
+    label: 'RRB Paramedical Categories (CEN 05/2026) DV Benchmark',
+    mode: 'merit',
+    note: 'Single-stage CBT merit calibrated for 1:1 DV shortlisting across Nursing, Pharmacist, HMI, Lab Asst & Radiographer posts.',
+    ratios: { UR: 0.64, OBC: 0.59, EWS: 0.56, SC: 0.51, ST: 0.44 },
+  },
 };
 
-export function getCutoffBenchmark(test, zoneCode = 'ALL') {
+export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
   const maxMarks = Number(test?.maxMarks || test?.questions?.length || 75);
   let preset = RATIO_SETS.alpCbt1;
 
   if (test?.stage === 'CBT-2 Part B' || test?.category === 'cbt2-part-b') {
     preset = RATIO_SETS.tradeQualifying;
+  } else if (test?.examYear === 'paramedical-2026' || test?.exam?.includes('Paramedical')) {
+    preset = RATIO_SETS.paramedical;
   } else if (test?.examYear === 'tech3-2024' || test?.exam?.includes('Technician')) {
     preset = RATIO_SETS.tech3;
   } else if (test?.examYear === 'ntpc-grad-2025' || test?.examYear === 'ntpc-grad-2024' || test?.exam?.includes('Graduate')) {
@@ -101,17 +129,23 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL') {
 
   const zone = RRB_ZONES.find((z) => z.code === zoneCode) || RRB_ZONES[0];
   const zoneOffset = preset.mode === 'qualifying' ? 0 : Number(zone.offsetRatio || 0);
+  const paraPost =
+    preset === RATIO_SETS.paramedical
+      ? PARAMEDICAL_POSTS.find((p) => p.id === postId) || PARAMEDICAL_POSTS[0]
+      : null;
+  const postOffset = paraPost ? Number(paraPost.offsetRatio || 0) : 0;
 
   const cutoffs = {};
   for (const cat of CUTOFF_CATEGORIES) {
-    const adjustedRatio = Math.max(0.28, Math.min(0.92, preset.ratios[cat] + zoneOffset));
+    const adjustedRatio = Math.max(0.28, Math.min(0.92, preset.ratios[cat] + zoneOffset + postOffset));
     cutoffs[cat] = Number((maxMarks * adjustedRatio).toFixed(2));
   }
 
   return {
     maxMarks,
     zone,
-    label: preset.label,
+    post: paraPost,
+    label: paraPost && paraPost.id !== 'all' ? `${paraPost.label} Benchmark` : preset.label,
     mode: preset.mode,
     note: preset.note,
     cutoffs,

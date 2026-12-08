@@ -898,6 +898,13 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     let specificHtml = '';
     if (subTab === 'answer-key') {
       const EXAM_FOCUS_COPY = {
+        'tools/rrb-paramedical-answer-key-calculator': {
+          heading: 'RRB Paramedical Categories 2026 (CEN 05/2026) Answer Key, Post-Wise Cutoff & DV Guide',
+          summary:
+            'Official single-stage CBT (100 Qs / 90 Mins: Professional Ability 70, General Awareness 10, Arithmetic & Reasoning 10, General Science 10) with +1 / -0.333 negative marking across Nursing Superintendent (365), Pharmacist (118), Health & Malaria Inspector (43), Lab Assistant (31), Radiographer (25), ECG, Optometrist, Dialysis & Audiologist posts. Minimum qualifying marks: UR/EWS 40%, OBC/SC 30%, ST 25%.',
+          guideHref: '/tools/rrb-document-verification-checker',
+          guideTitle: 'RRB Paramedical DV & OBC-NCL / EWS Crucial Date Checklist',
+        },
         'tools/rrb-alp-answer-key-calculator': {
           heading: 'RRB ALP CBT-1 & CBT-2 (Part A + 35% Trade Part B) Evaluation Guide',
           summary:
@@ -960,6 +967,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               ['RRB ALP CBT-1 / CBT-2 Pt-A', '75 Qs (60m) CBT-1 • 100 Qs (90m) Pt-A', '+1 Correct, -1/3 Wrong + 35% Trade Qualifying'],
               ['RRB Group D Level-1 (CEN 09/2025)', '100 Qs • 90 Mins (Sci 25, Maths 25, Reas 30, GA 20)', '+1 Correct, -1/3 Wrong • PET 3x Shortlist'],
               ['RRB Technician Grade-III &amp; JE', '100 Qs • 90 Mins (+1 / -0.333)', 'Zone + Category + PwBD/Ex-SM Merit Normalization'],
+              ['RRB Paramedical Categories (CEN 05/2026)', '100 Qs • 90 Mins (Prof Ability 70, GA 10, Math/Reas 10, Sci 10)', '+1 Correct, -1/3 Wrong • 1:1 DV &amp; Medical Shortlist'],
             ]
           )}
           <h2 style="margin-top:22px;">Related Exam Calculators, Zone Portals &amp; Syllabus Guides</h2>
@@ -967,6 +975,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="${escapeHtml(focused.guideHref)}" style="color:#5eead4;">${escapeHtml(focused.guideTitle)}</a></li>
             <li><a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">21 RRB Zones Expected Cutoff &amp; Vacancy Strategy Guide</a></li>
             <li><a href="/rrb" style="color:#5eead4;">Explore All 21 Official RRB Regional Websites &amp; Cutoffs</a></li>
+            <li><a href="/tools/rrb-paramedical-answer-key-calculator" style="color:#5eead4;">RRB Paramedical Categories 2026 Answer Key &amp; Rank Checker</a></li>
             <li><a href="/tools/rrb-alp-answer-key-calculator" style="color:#5eead4;">RRB ALP Answer Key Score &amp; Trade Cutoff Calculator</a></li>
             <li><a href="/tools/rrb-ntpc-answer-key-calculator" style="color:#5eead4;">RRB NTPC CBT-1 &amp; CBT-2 Answer Key Rank Predictor</a></li>
             <li><a href="/tools/rrb-group-d-answer-key-calculator" style="color:#5eead4;">RRB Group D Answer Key Marks &amp; PET Rank Calculator</a></li>

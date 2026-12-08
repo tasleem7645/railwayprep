@@ -4,9 +4,10 @@ import {
   ShieldCheck, RefreshCw, Sparkles, Calendar, AlertCircle,
   Copy, Check, Share2, Send, Gift, Users, Flame, Flag, Trash2,
   BarChart3, Target, Cloud, TrendingUp, Eye, Zap, Download, Printer,
-  Bell, WifiOff, AlertTriangle
+  Bell, WifiOff, AlertTriangle, Wallet
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
+import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
 import { RAILWAY_TESTS } from '../data/mockTestData';
 import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
@@ -764,13 +765,24 @@ export default function UserDashboardModal({
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
                   <div className="text-slate-400">Verified Referrals</div>
                   <div className="text-amber-300 font-black text-sm mt-1">
-                    {profile?.referral_count || 0} / 4 Friends
+                    {profile?.referral_count || 0} / 4 Friends (+₹5/friend)
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-                  <div className="text-slate-400">Ads Status</div>
-                  <div className={`font-bold mt-1 ${profile?.pass_pro_plan === 'paid' ? 'text-emerald-400' : 'text-slate-300'}`}>
-                    {profile?.pass_pro_plan === 'paid' ? '100% Ad-Free VIP ✓' : 'Ad-Supported (Upgrade ₹49)'}
+                  <div className="text-slate-400">Study Wallet Balance</div>
+                  <div className="font-black text-emerald-300 text-sm mt-1 flex items-center gap-1.5 tabular-nums">
+                    <Wallet className="w-3.5 h-3.5" />
+                    <span>₹{getEffectiveWalletBalance(profile, user)}</span>
+                  </div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">
+                    {hasPassPro
+                      ? '100% VIP Active'
+                      : `Pay ₹${computeWalletCheckoutQuote({
+                          planKey: 'pass_pro_annual',
+                          basePrice: 49,
+                          walletBalance: getEffectiveWalletBalance(profile, user),
+                          useWallet: true,
+                        }).finalPayable} for 1-Yr Pass Pro`}
                   </div>
                 </div>
               </div>

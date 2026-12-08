@@ -17,6 +17,15 @@ const HISTORY_KEY = 'railwayprep_ak_history_v1';
 const memCache = new Map();
 const inFlight = new Map();
 
+export const RRB_PARAMEDICAL_LOGIN_URL =
+  'https://rrb.digialm.com//EForms/configuredHtml/33244/103377/VCEkJmRHV2o6qDNSV4/login.html';
+
+export function isDigialmLoginPortalUrl(rawUrl = '') {
+  const s = String(rawUrl || '').trim();
+  if (!s) return false;
+  return /digialm\.com\/+EForms\/configuredHtml\/|\/login\.html(?:[?#]|$)/i.test(s);
+}
+
 export function isLikelyAnswerKeyUrl(str = '') {
   const s = String(str || '').trim();
   if (!/^https?:\/\//i.test(s)) return false;
@@ -92,6 +101,15 @@ function inspectHtmlProblem(html) {
   ) {
     return 'busy';
   }
+  const hasQuestionBlock = /(question-pnl|questionRowTbl|rightAns|wrngAns|Chosen\s*Option)/i.test(trimmed);
+  if (
+    !hasQuestionBlock &&
+    /(login\.html|EForms\/configuredHtml|Candidate\s*Login|User\s*ID.*Password|Registration\s*Number)/i.test(
+      trimmed.slice(0, 12000)
+    )
+  ) {
+    return 'login_portal';
+  }
   return null;
 }
 
@@ -117,7 +135,11 @@ async function fetchProxyOnce(normUrl) {
       return { html: body.html, finalUrl: body.finalUrl || normUrl };
     }
     const probErr = new Error(
-      htmlProb === 'broken' ? 'Response sheet page not found (404)' : 'Exam server temporarily busy'
+      htmlProb === 'broken'
+        ? 'Response sheet page not found (404)'
+        : htmlProb === 'login_portal'
+        ? 'Digialm Login Portal URL detected instead of personal Response Sheet URL'
+        : 'Exam server temporarily busy'
     );
     probErr.kind = htmlProb;
     throw probErr;
@@ -130,6 +152,13 @@ async function fetchProxyOnce(normUrl) {
 
 export async function fetchAnswerKeyHtmlFromUrl(rawUrl, onStatus = null) {
   const normUrl = normalizeAnswerKeyUrl(rawUrl);
+  if (isDigialmLoginPortalUrl(normUrl)) {
+    const err = new Error(
+      'This is the Digialm Login page URL. Please log in first, open your Candidate Response tab, and copy that new response sheet URL (or save the page as .html).'
+    );
+    err.kind = 'login_portal';
+    throw err;
+  }
   if (!isLikelyAnswerKeyUrl(normUrl)) {
     const err = new Error('Please paste a valid https://cdn.digialm.com or https://rrb.digialm.com response sheet URL.');
     err.kind = 'broken';
@@ -163,7 +192,7 @@ export async function fetchAnswerKeyHtmlFromUrl(rawUrl, onStatus = null) {
         return { ...res, fromCache: false };
       } catch (err) {
         lastErr = err;
-        if (err?.kind === 'broken') break;
+        if (err?.kind === 'broken' || err?.kind === 'login_portal') break;
       }
     }
     throw lastErr || new Error('Could not fetch answer key URL');
@@ -177,7 +206,7 @@ export async function fetchAnswerKeyHtmlFromUrl(rawUrl, onStatus = null) {
 
 export function prefetchAnswerKeyHtml(rawUrl) {
   const normUrl = normalizeAnswerKeyUrl(rawUrl);
-  if (!isLikelyAnswerKeyUrl(normUrl) || normUrl.length < 48) return;
+  if (!isLikelyAnswerKeyUrl(normUrl) || isDigialmLoginPortalUrl(normUrl) || normUrl.length < 48) return;
   if (!/(\.html?|\.aspx|viewcand|per\/)/i.test(normUrl)) return;
   if (getCachedHtml(normUrl) || inFlight.has(normUrl)) return;
   fetchAnswerKeyHtmlFromUrl(normUrl).catch(() => {});

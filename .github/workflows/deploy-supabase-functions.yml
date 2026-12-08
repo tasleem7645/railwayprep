@@ -10,10 +10,14 @@ on:
       - 'supabase/functions/telegram-notify/**'
       - 'supabase/functions/telegram-community/**'
       - 'supabase/functions/create-razorpay-order/**'
+      - 'supabase/functions/verify-razorpay-payment/**'
+      - 'supabase/functions/razorpay-webhook/**'
       - 'supabase/functions/ai-tutor/**'
       - 'supabase_admin_ledger_fix.sql'
       - 'supabase_ai_tutor_cache.sql'
       - 'supabase_ai_evolution.sql'
+      - 'supabase_razorpay_migration.sql'
+      - 'supabase_wallet_gift_migration.sql'
   workflow_dispatch:
 
 jobs:
@@ -49,6 +53,8 @@ jobs:
           npx -y supabase functions deploy telegram-notify --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy telegram-community --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy create-razorpay-order --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy verify-razorpay-payment --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
+          npx -y supabase functions deploy razorpay-webhook --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
           npx -y supabase functions deploy ai-tutor --project-ref xzzupkexiztaustarwff --no-verify-jwt --yes
 
       - name: Apply Admin Ledger & AI Cache SQL via Management API
@@ -58,7 +64,13 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request, urllib.error
-          for fname in ('supabase_admin_ledger_fix.sql', 'supabase_ai_tutor_cache.sql', 'supabase_ai_evolution.sql'):
+          for fname in (
+              'supabase_admin_ledger_fix.sql',
+              'supabase_ai_tutor_cache.sql',
+              'supabase_ai_evolution.sql',
+              'supabase_razorpay_migration.sql',
+              'supabase_wallet_gift_migration.sql',
+          ):
               if not os.path.exists(fname):
                   continue
               sql = open(fname, encoding='utf-8').read()

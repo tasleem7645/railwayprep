@@ -91,6 +91,7 @@ export default function AspirantToolsHub({
   onOpenPassPro,
   onOpenAuth = null,
   user = null,
+  profile = null,
   hasPassPro = false,
   initialTool = 'calculator',
   initialRouteKey = 'tools',
@@ -313,6 +314,7 @@ export default function AspirantToolsHub({
           onStartCustomQuiz={onStartCustomQuiz}
           onNavigateRoute={onNavigateRoute}
           user={user}
+          profile={profile}
           hasPassPro={hasPassPro}
           onOpenAuth={onOpenAuth}
           onOpenPassPro={onOpenPassPro}
