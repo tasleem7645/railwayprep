@@ -186,7 +186,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
             href={alertsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rp-cta-amber px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 touch-manipulation"
+            className="rp-cta-amber px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 whitespace-nowrap shrink-0 touch-manipulation"
           >
             <Send className="w-3.5 h-3.5" />
             <span>@RRB_Alerts_Official</span>

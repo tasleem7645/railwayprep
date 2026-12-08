@@ -1,7 +1,7 @@
 /* Network-First PWA Service Worker + Offline Train Travel Mode + Exam Alert Push (v2) */
 const CACHE_NAME = 'railwayprep-shell-v2';
 const TRAVEL_CACHE = 'railwayprep-travel-v1';
-const RUNTIME_MEDIA_PREFIXES = ['/images/', '/maths-notes/', '/ncert-notes/', '/icons/', '/logo.webp', '/banner.svg', '/hero-cbt-visual.webp'];
+const RUNTIME_MEDIA_PREFIXES = ['/fonts/', '/images/', '/maths-notes/', '/ncert-notes/', '/icons/', '/logo.webp', '/banner.svg', '/hero-cbt-visual.webp'];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

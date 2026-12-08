@@ -101,7 +101,7 @@ const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget
 function RouteLoadingFallback({ route }) {
   if (route === 'home') {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-8 space-y-6 min-h-[85vh]" aria-busy="true" aria-label="Loading RailwayPrep PRO">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 sm:pt-8 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading RailwayPrep PRO">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-6 lg:pt-2 space-y-4">
             <div className="h-7 w-56 rounded-full rp-shimmer mx-auto lg:mx-0" />
@@ -127,7 +127,7 @@ function RouteLoadingFallback({ route }) {
 
   if (route === 'mock-tests') {
     return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[80vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
             <span>1,077 Bilingual Railway CBT Tests</span>
@@ -158,7 +158,7 @@ function RouteLoadingFallback({ route }) {
 
   if (isToolRoute(route) && route !== 'tools') {
     return (
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6 min-h-[85vh]" aria-busy="true" aria-label="Loading Railway Utility">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Utility">
         <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
           <div className="h-5 w-48 rounded-full rp-shimmer" />
           <div className="h-4 w-32 rounded rp-shimmer" />
@@ -180,7 +180,7 @@ function RouteLoadingFallback({ route }) {
 
   if (isRrbZoneRoute(route)) {
     return (
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7 min-h-[85vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7 min-h-[115vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
         <div className="h-5 w-48 rounded rp-shimmer" />
         <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[220px]">
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{heading}</h1>
@@ -196,7 +196,7 @@ function RouteLoadingFallback({ route }) {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[85vh]" aria-busy="true" aria-label="Loading module">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading module">
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
           <span>RailwayPrep PRO • Interactive Module</span>
@@ -535,7 +535,7 @@ export default function App() {
       done = true;
       setIdleWidgetsReady(true);
     };
-    const timer = window.setTimeout(activate, 3200);
+    const timer = window.setTimeout(activate, 5000);
     window.addEventListener('pointerdown', activate, { once: true, passive: true });
     window.addEventListener('keydown', activate, { once: true, passive: true });
     window.addEventListener('scroll', activate, { once: true, passive: true });
@@ -629,33 +629,20 @@ export default function App() {
       isQuickSearchOpen ||
       isDashboardOpen ||
       isMistakeModalOpen ||
+      isPassProOpen ||
       Boolean(savedSession) ||
       hasChallengeParam
     ) {
       ensureFullCatalogLoaded();
-      return undefined;
     }
-
-    let triggered = false;
-    const triggerLoad = () => {
-      if (triggered) return;
-      triggered = true;
-      ensureFullCatalogLoaded();
-    };
-    const timerId = window.setTimeout(triggerLoad, 4000);
-    window.addEventListener('pointerdown', triggerLoad, { once: true, passive: true });
-    window.addEventListener('keydown', triggerLoad, { once: true });
-    return () => {
-      window.clearTimeout(timerId);
-      window.removeEventListener('pointerdown', triggerLoad);
-      window.removeEventListener('keydown', triggerLoad);
-    };
+    return undefined;
   }, [
     activeTab,
     isPdfModalOpen,
     isQuickSearchOpen,
     isDashboardOpen,
     isMistakeModalOpen,
+    isPassProOpen,
     savedSession,
     railwayTests.length,
     ensureFullCatalogLoaded,
@@ -699,37 +686,62 @@ export default function App() {
 
   // Defer third-party analytics, Sentry, AdSense & public stats until post-LCP idle/interaction
   useEffect(() => {
-    if (!idleWidgetsReady) return;
-    try {
-      ensureClarityLoaded(MONETIZATION_CONFIG.analytics?.clarityProjectId);
-      ensureSentryLoaded(MONETIZATION_CONFIG.analytics?.sentryDsn);
-      const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
-      if (ensureGtagLoaded(gaId)) {
-        trackPageView(window.location.pathname + window.location.search, document.title, gaId);
-      }
-      if (MONETIZATION_CONFIG.adsense?.enabled) {
-        ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
-      }
+    if (!idleWidgetsReady) return undefined;
+    let cancelled = false;
+    const runDeferredTelemetry = () => {
+      if (cancelled) return;
+      try {
+        ensureClarityLoaded(MONETIZATION_CONFIG.analytics?.clarityProjectId);
+        ensureSentryLoaded(MONETIZATION_CONFIG.analytics?.sentryDsn);
+        const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
+        if (ensureGtagLoaded(gaId)) {
+          trackPageView(window.location.pathname + window.location.search, document.title, gaId);
+        }
+        if (MONETIZATION_CONFIG.adsense?.enabled) {
+          ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
+        }
 
-      getSupabase()
-        .then((sb) =>
-          sb.rpc('get_referral_campaign_status').then(({ data }) => {
-            if (data && typeof data.seats_left === 'number') {
-              setCampaignStatus(data);
-            }
+        const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';
+        fetch(`${sbUrl}/functions/v1/telegram-notify?mode=public_stats`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (!cancelled && data && data.ok) setPublicStats(data);
           })
-        )
-        .catch(() => {});
+          .catch(() => {});
+      } catch {}
+    };
 
-      const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';
-      fetch(`${sbUrl}/functions/v1/telegram-notify?mode=public_stats`)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data && data.ok) setPublicStats(data);
-        })
-        .catch(() => {});
-    } catch {}
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(runDeferredTelemetry, { timeout: 1500 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback?.(idleId);
+      };
+    }
+    const tid = window.setTimeout(runDeferredTelemetry, 120);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(tid);
+    };
   }, [idleWidgetsReady]);
+
+  // Load referral campaign seats only when Pass Pro or Pricing view is open
+  useEffect(() => {
+    if (!isPassProOpen && activeTab !== 'pricing') return undefined;
+    let active = true;
+    getSupabase()
+      .then((sb) =>
+        sb.rpc('get_referral_campaign_status').then(({ data }) => {
+          if (active && data && typeof data.seats_left === 'number') {
+            setCampaignStatus(data);
+          }
+        })
+      )
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isPassProOpen, activeTab]);
 
   const fetchUserProfile = async (userId) => {
     if (!userId) {
@@ -840,9 +852,9 @@ export default function App() {
     }
   };
 
-  // Listen to Supabase Auth State: immediate for logged-in/OAuth sessions, deferred for anonymous first-paint
+  // Listen to Supabase Auth State only when Auth modal opens or session/OAuth state already exists
   useEffect(() => {
-    const shouldLoadAuthNow = idleWidgetsReady || isAuthModalOpen || hasStoredSupabaseAuth();
+    const shouldLoadAuthNow = isAuthModalOpen || hasStoredSupabaseAuth();
     if (!shouldLoadAuthNow) return undefined;
 
     let active = true;

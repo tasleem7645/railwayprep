@@ -66,7 +66,7 @@ export default function HomePageView({
         onViewAttemptResult={onViewAttemptResult}
       />
 
-      <Suspense fallback={<div className="min-h-[920px]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[115vh]" aria-hidden="true" />}>
         <HomeBelowFold
           selectedGoal={selectedGoal}
           studyStreak={studyStreak}

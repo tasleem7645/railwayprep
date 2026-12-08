@@ -479,15 +479,15 @@ export default function HeroSection({
           </div>
 
           <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
-            <div>
+            <div className="min-w-0">
               <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums tracking-tight">
                 {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
                   ? `${publicStats.test_attempts + publicStats.parsed_scorecards}+`
                   : '₹0 Free'}
               </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 min-h-[2rem] sm:min-h-0 leading-snug">
                 {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
-                  ? 'Mocks & Scorecards Analyzed'
+                  ? 'Mocks & Scorecards Check'
                   : 'Shift-1 Papers & Daily Quiz'}
               </div>
             </div>

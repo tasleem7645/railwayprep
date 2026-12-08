@@ -131,7 +131,7 @@ export const RRB_ZONE_SEO_ENTRIES = OFFICIAL_21_RRB_ZONES_LINKS.map((linkItem) =
     offsetRatio: cutoffZone.offsetRatio,
     expectedCutoff: cutoffZone.expectedCutoff,
     title: `${linkItem.name} (${linkItem.code}): Official Site, Notice & Cutoff 2026`,
-    description: `Direct ${linkItem.officialUrl} portal link, live admit card & DV notices, ${cutoffZone.competition} competition & ${cutoffZone.expectedCutoff}+ safe cutoff (UR/OBC/SC/ST) for ALP, NTPC & Group D.`,
+    description: `Direct ${linkItem.url} portal link, live admit card & DV notices, ${cutoffZone.competition} competition & ${cutoffZone.expectedCutoff}+ safe cutoff (UR/OBC/SC/ST) for ALP, NTPC & Group D.`,
     keywords: `${linkItem.name} official website, ${linkItem.name} cutoff 2026, ${linkItem.name} admit card result, RRB ${linkItem.code} ALP NTPC Group D safe score`,
     changefreq: 'daily',
     priority: '0.88',
