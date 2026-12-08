@@ -48,6 +48,7 @@ import {
 } from './utils/testAttemptTracker';
 import {
   applyDocumentSeo,
+  getSeoMetaForRoute,
   extractGuideSlug,
   extractNcertNoteSlug,
   extractRrbZoneSlug,
@@ -93,6 +94,62 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
+function RouteLoadingFallback({ route }) {
+  if (route === 'mock-tests') {
+    return (
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[75vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
+        <div className="text-center max-w-2xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
+            <span>{(HOME_CATALOG_COUNTS?.total || 1077).toLocaleString()}+ Bilingual Railway CBT Tests</span>
+          </div>
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Railway Online Test Series
+          </h1>
+          <p className="text-xs sm:text-sm text-slate-400">
+            Pick your official CEN exam track, filter by CBT stage or ITI trade, or search any shift date instantly.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="h-36 rounded-2xl rp-shimmer" />
+          <div className="h-36 rounded-2xl rp-shimmer" />
+          <div className="h-36 rounded-2xl rp-shimmer" />
+          <div className="h-36 rounded-2xl rp-shimmer" />
+        </div>
+      </div>
+    );
+  }
+
+  const meta = getSeoMetaForRoute(route);
+  const heading = String(meta?.title || 'RailwayPrep PRO')
+    .replace(/\s*\|\s*RailwayPrep PRO\s*$/i, '')
+    .trim();
+  const description = String(meta?.description || '').trim();
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[75vh]" aria-busy="true" aria-label="Loading module">
+      <div className="max-w-3xl space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
+          <span>RailwayPrep PRO • Interactive Module</span>
+        </div>
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          {heading}
+        </h1>
+        {description && (
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            {description}
+          </p>
+        )}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="h-40 rounded-2xl rp-shimmer" />
+        <div className="h-40 rounded-2xl rp-shimmer" />
+        <div className="h-40 rounded-2xl rp-shimmer" />
+      </div>
+      <div className="h-52 rounded-2xl rp-shimmer" />
+    </div>
+  );
+}
+
 const QuickSearchModal = lazyWithRetry(() => import('./components/QuickSearchModal'), lazy);
 
 // Eagerly fetch active sub-route chunk in parallel on direct deep-link loads (zero impact on `/` homepage)
@@ -1469,17 +1526,7 @@ export default function App() {
         )}
 
         <Suspense
-          fallback={
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-5 min-h-[75vh]" aria-busy="true" aria-label="Loading module">
-              <div className="h-8 w-64 rounded-xl rp-shimmer" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="h-44 rounded-2xl rp-shimmer" />
-                <div className="h-44 rounded-2xl rp-shimmer" />
-                <div className="h-44 rounded-2xl rp-shimmer" />
-              </div>
-              <div className="h-56 rounded-2xl rp-shimmer" />
-            </div>
-          }
+          fallback={<RouteLoadingFallback route={activeTab} />}
         >
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer

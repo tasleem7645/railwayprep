@@ -1295,9 +1295,64 @@ function buildGoogleVerificationTags() {
   return tags.join('\n    ');
 }
 
-function replaceOrInsertHeadMeta(html, route, structuredDataHtml, googleHeadTagsHtml = '') {
+function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
+  if (!route || route.path === '/' || !Array.isArray(assetFiles) || !assetFiles.length) return '';
+  const rk = String(route.routeKey || '');
+  const prefixes = [];
+
+  if (rk === 'mock-tests') {
+    prefixes.push('TestSeriesExplorer-');
+  } else if (rk === 'tools' || rk.startsWith('tools/')) {
+    prefixes.push('AspirantToolsHub-');
+    if (rk.includes('answer-key')) prefixes.push('AnswerKeyCheckerPanel-');
+  } else if (rk === 'pricing') {
+    prefixes.push('PricingPageView-');
+  } else if (rk === 'pyq-explorer') {
+    prefixes.push('PYQExplorerView-');
+  } else if (rk === 'super-coaching' || rk.startsWith('notes')) {
+    prefixes.push('SuperCoachingView-');
+  } else if (rk.startsWith('guides')) {
+    prefixes.push('StudyGuidesView-');
+  } else if (rk.startsWith('rrb/')) {
+    prefixes.push('RrbZonePageView-');
+  } else if (rk === 'syllabus') {
+    prefixes.push('SyllabusView-');
+  } else if (rk === 'daily-quiz') {
+    prefixes.push('DailyQuizView-');
+  } else if (rk === 'free-pdfs') {
+    prefixes.push('FreePdfHubView-');
+  } else if (rk === 'current-affairs') {
+    prefixes.push('DailyAffairsView-');
+  }
+
+  if (!prefixes.length) return '';
+  const matched = assetFiles.filter(
+    (f) =>
+      f.endsWith('.js') &&
+      prefixes.some((p) => f.startsWith(p)) &&
+      !baseHtml.includes(f)
+  );
+  return matched
+    .map((f) => `<link rel="modulepreload" crossorigin href="/assets/${escapeHtml(f)}" />`)
+    .join('\n    ');
+}
+
+function replaceOrInsertHeadMeta(
+  html,
+  route,
+  structuredDataHtml,
+  googleHeadTagsHtml = '',
+  routeModulePreloadHtml = ''
+) {
   const canonicalUrl = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
   let out = html;
+
+  if (route.path !== '/') {
+    out = out.replace(
+      /\s*<link\s+rel="preload"\s+as="image"\s+href="\/images\/slide-cbt-simulator\.webp"[^>]*\/?>/i,
+      ''
+    );
+  }
 
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
   out = out.replace(
@@ -1337,7 +1392,9 @@ function replaceOrInsertHeadMeta(html, route, structuredDataHtml, googleHeadTags
     `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
   );
 
-  const headInject = [structuredDataHtml, googleHeadTagsHtml].filter(Boolean).join('\n    ');
+  const headInject = [routeModulePreloadHtml, structuredDataHtml, googleHeadTagsHtml]
+    .filter(Boolean)
+    .join('\n    ');
   out = out.replace(/<\/head>/i, `    ${headInject}\n  </head>`);
   return out;
 }
@@ -1404,6 +1461,8 @@ async function main() {
   const ncertDataMap = await loadNcertDataMap();
   const liveNotices = loadLiveNoticesCache();
   const extra = { ncertDataMap, liveNotices };
+  const assetsDir = path.join(DIST_DIR, 'assets');
+  const assetFiles = fs.existsSync(assetsDir) ? fs.readdirSync(assetsDir) : [];
 
   const pubId = String(process.env.VITE_ADSENSE_PUB_ID || '').trim();
   if (/^ca-pub-\d{10,20}$/.test(pubId) && !pubId.includes('XXXX')) {
@@ -1419,7 +1478,14 @@ async function main() {
   for (const route of SEO_ROUTES) {
     const schemaHtml = buildStructuredData(route, meta, extra);
     const bodyFallback = buildStaticBodyHtml(route, policies, meta, extra);
-    let pageHtml = replaceOrInsertHeadMeta(baseHtml, route, schemaHtml, googleHeadTagsHtml);
+    const routeModulePreloadHtml = buildRouteModulePreloads(route, assetFiles, baseHtml);
+    let pageHtml = replaceOrInsertHeadMeta(
+      baseHtml,
+      route,
+      schemaHtml,
+      googleHeadTagsHtml,
+      routeModulePreloadHtml
+    );
     pageHtml = pageHtml.replace(
       /<div id="root"><\/div>/i,
       `<div id="root">${bodyFallback}</div>`

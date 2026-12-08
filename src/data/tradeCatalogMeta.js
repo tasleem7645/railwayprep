@@ -1,0 +1,17 @@
+export const CBT2_PART_B_TRADES = [
+  { key: 'electrician', name: 'Electrician', nameHi: 'इलेक्ट्रीशियन' },
+  { key: 'fitter', name: 'Fitter', nameHi: 'फ़िटर' },
+  { key: 'diesel', name: 'Mechanic Diesel', nameHi: 'डीजल मैकेनिक' },
+  { key: 'electronics', name: 'Electronics Mechanic', nameHi: 'इलेक्ट्रॉनिक्स मैकेनिक' },
+  { key: 'heat-engine', name: 'Heat Engine', nameHi: 'हीट इंजन' },
+  { key: 'rac', name: 'Refrigeration & AC Mechanic', nameHi: 'आरएसी मैकेनिक' },
+  { key: 'mmv', name: 'Mechanic Motor Vehicle', nameHi: 'मोटर वाहन मैकेनिक (MMV)' },
+  { key: 'machinist', name: 'Machinist', nameHi: 'मशीनिस्ट' },
+  { key: 'turner', name: 'Turner', nameHi: 'टर्नर' },
+  { key: 'tractor', name: 'Mechanic Tractor', nameHi: 'ट्रैक्टर मैकेनिक' },
+  { key: 'wireman', name: 'Wireman', nameHi: 'वायरमैन' },
+  { key: 'radio-tv', name: 'Mechanic Radio & TV', nameHi: 'रेडियो व टीवी मैकेनिक' },
+  { key: 'armature', name: 'Armature & Coil Winder', nameHi: 'आर्मेचर एवं कॉइल वाइंडर' },
+  { key: 'instrument', name: 'Instrument Mechanic', nameHi: 'इंस्ट्रूमेंट मैकेनिक' },
+  { key: 'millwright', name: 'Millwright Maintenance Mechanic', nameHi: 'मिलराइट मेंटेनेंस मैकेनिक' },
+];

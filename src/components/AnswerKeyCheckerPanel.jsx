@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect, useMemo, lazy, Suspense } from 'react';
 import {
   FileCheck2,
   Upload,
@@ -93,12 +93,10 @@ import {
   isSurpriseGiftScratched,
   markSurpriseGiftScratched,
 } from '../utils/studyWallet';
-import { generateScoreCardImage } from '../utils/scoreCardGenerator';
-import { saveWrongAnswerKeyQuestionsToMistakes, buildAnswerKeyPracticeQuiz } from '../utils/answerKeyMistakeBridge';
-import { exportAnswerKeyCleanPdf } from '../utils/answerKeyPdfExport';
-import { buildCustomTopicQuiz } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
-import AnswerKeyVisualAnalytics from './AnswerKeyVisualAnalytics';
+import { lazyWithRetry } from '../utils/chunkRecovery';
+
+const AnswerKeyVisualAnalytics = lazyWithRetry(() => import('./AnswerKeyVisualAnalytics'), lazy);
 
 const ZONES_LIST = RRB_ZONES;
 
@@ -757,6 +755,7 @@ export default function AnswerKeyCheckerPanel({
       ? `Part B Qualifying: ${result.meritSummary.qualifyingScore}/${result.meritSummary.qualifyingMaxMarks} (${result.meritSummary.qualifyingPct}% • ${result.meritSummary.qualifyingPassed ? 'PASS' : 'FAIL'})`
       : '';
 
+    const { generateScoreCardImage } = await import('../utils/scoreCardGenerator');
     const asset = await generateScoreCardImage({
       testTitle: result.examTitle,
       score: activeMeritScore,
@@ -835,8 +834,9 @@ export default function AnswerKeyCheckerPanel({
     handleShareWhatsApp();
   };
 
-  const handleLaunchOwnWrongCbt = () => {
+  const handleLaunchOwnWrongCbt = async () => {
     if (!result || !onStartCustomQuiz) return;
+    const { buildAnswerKeyPracticeQuiz } = await import('../utils/answerKeyMistakeBridge');
     const quiz = buildAnswerKeyPracticeQuiz({
       result,
       mode: result.wrong > 0 ? 'wrong' : 'unattempted',
@@ -879,6 +879,7 @@ export default function AnswerKeyCheckerPanel({
         return true;
       });
       if (matched.length < 10) matched = bank;
+      const { buildCustomTopicQuiz } = await import('../utils/pyqHelper');
       const customQuiz = buildCustomTopicQuiz({
         examLabel: 'Weak Section Booster Drill',
         subjectLabel: result.weakestSection || 'Mixed High-Yield',
@@ -2067,8 +2068,9 @@ export default function AnswerKeyCheckerPanel({
 
                     <button
                       type="button"
-                      onClick={() => {
+                      onClick={async () => {
                         trackEvent('answer_key_export_a4_pdf', { exam_preset: result.examPreset || examPreset });
+                        const { exportAnswerKeyCleanPdf } = await import('../utils/answerKeyPdfExport');
                         exportAnswerKeyCleanPdf({ result, rankReport, category });
                       }}
                       className="py-3 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-cyan-500/45 text-cyan-300 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
@@ -2261,8 +2263,9 @@ export default function AnswerKeyCheckerPanel({
                           </div>
                           <button
                             type="button"
-                            onClick={() => {
+                            onClick={async () => {
                               if (result.questions?.length) {
+                                const { saveWrongAnswerKeyQuestionsToMistakes } = await import('../utils/answerKeyMistakeBridge');
                                 saveWrongAnswerKeyQuestionsToMistakes({
                                   questions: result.questions,
                                   examTitle: result.examTitle || 'RRB Digialm Response Sheet',
@@ -2324,14 +2327,16 @@ export default function AnswerKeyCheckerPanel({
               </div>
 
               {/* VISUAL ANALYTICS, HISTOGRAM, SHIFT COMPARISON, WHAT-IF & M_ij NORMALIZATION */}
-              <AnswerKeyVisualAnalytics
-                result={result}
-                rankReport={rankReport}
-                examPreset={result.examPreset || examPreset}
-                difficultyId={difficultyId}
-                shiftComparison={shiftComparison}
-                onNavigateRoute={onNavigateRoute}
-              />
+              <Suspense fallback={<div className="h-64 rounded-3xl rp-shimmer" aria-busy="true" />}>
+                <AnswerKeyVisualAnalytics
+                  result={result}
+                  rankReport={rankReport}
+                  examPreset={result.examPreset || examPreset}
+                  difficultyId={difficultyId}
+                  shiftComparison={shiftComparison}
+                  onNavigateRoute={onNavigateRoute}
+                />
+              </Suspense>
 
               {/* QUESTION AUDIT, OPTIONS VIEWER, OBJECTION DRAFTER & Galti Diary IMPORT */}
               {result.questions?.length > 0 && (
@@ -2350,7 +2355,8 @@ export default function AnswerKeyCheckerPanel({
                     {result.wrong > 0 && (
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={async () => {
+                          const { saveWrongAnswerKeyQuestionsToMistakes } = await import('../utils/answerKeyMistakeBridge');
                           const res = saveWrongAnswerKeyQuestionsToMistakes({
                             questions: result.questions,
                             examTitle: result.examTitle,

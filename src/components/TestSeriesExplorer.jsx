@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
 import {
   Search,
   X,
@@ -17,8 +17,10 @@ import {
 } from 'lucide-react';
 import TestCard from './TestCard';
 import AdBanner from './AdBanner';
-import NestedSubjectDrillPanel from './NestedSubjectDrillPanel';
-import { CBT2_PART_B_TRADES } from '../data/tradeTestsData';
+import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
+import { lazyWithRetry } from '../utils/chunkRecovery';
+
+const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
 import {
   SECTION_LABELS,
   UPCOMING_SYLLABUS_EXAMS,
@@ -767,18 +769,20 @@ export default function TestSeriesExplorer({
         /* SUBJECT -> CHAPTER -> TOPIC VERTICAL DRILL */
         <div className="space-y-4">
           {renderStickyNavHeader()}
-          <NestedSubjectDrillPanel
-            cbtTests={cbtFullItems.map((i) => i.test)}
-            getTestAccess={getTestAccess}
-            examTitle={selectedExam.shortTitle}
-            yearLabel={selectedYear.shortLabel}
-            cbtLabel={selectedCbt.shortLabel}
-            onBackToCategories={handleBackOneStep}
-            onStartTopicQuiz={onStartTopicQuiz}
-            onOpenNcertNotes={onOpenNcertNotes}
-            onOpenPassPro={onOpenPassPro}
-            lang={lang}
-          />
+          <Suspense fallback={<div className="h-64 rounded-3xl rp-shimmer" aria-busy="true" />}>
+            <NestedSubjectDrillPanel
+              cbtTests={cbtFullItems.map((i) => i.test)}
+              getTestAccess={getTestAccess}
+              examTitle={selectedExam.shortTitle}
+              yearLabel={selectedYear.shortLabel}
+              cbtLabel={selectedCbt.shortLabel}
+              onBackToCategories={handleBackOneStep}
+              onStartTopicQuiz={onStartTopicQuiz}
+              onOpenNcertNotes={onOpenNcertNotes}
+              onOpenPassPro={onOpenPassPro}
+              lang={lang}
+            />
+          </Suspense>
         </div>
       ) : activeMode === 'notes' ? (
         /* STUDY NOTES & PDF STUDIO */
