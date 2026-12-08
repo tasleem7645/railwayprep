@@ -49,6 +49,11 @@ const envVapidPublicKey =
     ? import.meta.env.VITE_VAPID_PUBLIC_KEY
     : '';
 
+const envSentryDsn =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_SENTRY_DSN
+    ? import.meta.env.VITE_SENTRY_DSN
+    : '';
+
 export const RAILWAY_EXAM_GOALS = [
   'RRB ALP (Loco Pilot 2025–26)',
   'RRB NTPC Graduate & UG (CEN 06/2024)',
@@ -166,12 +171,13 @@ export const MONETIZATION_CONFIG = {
     },
   },
 
-  // 2B. GOOGLE ANALYTICS 4, CLARITY HEATMAPS, PUSH & SEARCH CONSOLE VERIFICATION
+  // 2B. GOOGLE ANALYTICS 4, CLARITY HEATMAPS, PUSH, SENTRY & SEARCH CONSOLE VERIFICATION
   analytics: {
     gaMeasurementId: envGaMeasurementId, // Set via VITE_GA_MEASUREMENT_ID (G-XXXXXXXXXX)
     gscVerification: envGscVerification, // Set via VITE_GSC_VERIFICATION
     clarityProjectId: envClarityProjectId, // Set via VITE_CLARITY_PROJECT_ID for Microsoft Clarity heatmaps
     vapidPublicKey: envVapidPublicKey, // Optional Web Push VAPID public key
+    sentryDsn: envSentryDsn, // Set via VITE_SENTRY_DSN for Sentry browser error tracking
   },
 
   // 3. AFFILIATE MARKETING (Amazon Associates — Disclosed in AffiliateBooksSection)

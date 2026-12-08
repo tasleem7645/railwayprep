@@ -19,6 +19,7 @@ import {
   trackEvent,
   trackPageView,
 } from './utils/googleServices';
+import { captureSentryException, ensureSentryLoaded } from './utils/sentryTracker';
 import { supabase } from './lib/supabaseClient';
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
 import { RAILWAY_TESTS } from './data/mockTestData';
@@ -104,7 +105,12 @@ class ErrorBoundary extends React.Component {
   }
   componentDidCatch(error, errorInfo) {
     console.error("Application Crash Caught:", error, errorInfo);
-    if (isChunkLoadError(error)) {
+    const isChunk = isChunkLoadError(error);
+    captureSentryException(error, {
+      tags: { boundary: 'root_error_boundary', chunk_error: String(isChunk) },
+      extra: { componentStack: String(errorInfo?.componentStack || '').slice(0, 1200) },
+    });
+    if (isChunk) {
       triggerOneTimeChunkReload();
     }
   }
@@ -438,9 +444,10 @@ export default function App() {
         }
       });
 
-      // Plug-and-play Google Search Console, GA4, Microsoft Clarity & AdSense init (no-op unless configured via env)
+      // Plug-and-play Google Search Console, GA4, Microsoft Clarity, Sentry & AdSense init (no-op unless configured via env)
       ensureSearchConsoleMeta(MONETIZATION_CONFIG.analytics?.gscVerification);
       ensureClarityLoaded(MONETIZATION_CONFIG.analytics?.clarityProjectId);
+      ensureSentryLoaded(MONETIZATION_CONFIG.analytics?.sentryDsn);
       const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
       if (ensureGtagLoaded(gaId)) {
         trackPageView(window.location.pathname + window.location.search, document.title, gaId);
