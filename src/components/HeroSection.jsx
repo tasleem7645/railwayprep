@@ -1,59 +1,76 @@
 import React, { useState } from 'react';
 import {
   CheckCircle2,
-  Sparkles,
   Play,
   ArrowRight,
   FileCheck2,
   Search,
   Trophy,
   BookOpen,
-  MonitorPlay,
   Zap,
   RotateCcw,
+  Train,
+  Award,
+  Layers,
+  Wrench,
+  ShieldCheck,
+  Cpu,
 } from 'lucide-react';
-import ProCarouselSlider from './ProCarouselSlider';
 
-const HERO_CAMPAIGN_SLIDES = [
+const TARGET_EXAM_CARDS = [
   {
-    id: 'cbt-engine',
-    image: '/images/slide-cbt-simulator.webp',
-    badge: 'TCS iON ENGINE v2.0',
-    title: '1,075+ Official Shift Mocks & Trades',
-    subtitle: 'Exact bilingual interface, -0.33 marking, and per-question speed radar.',
-    ctaLabel: 'Launch Shift-1 Free',
-    actionKey: 'start_mock',
-    statPill: 'NO LOGIN NEEDED',
+    id: 'alp',
+    title: 'RRB ALP 2026',
+    subtitle: '11,127 Posts • CBT-1 & 2',
+    badge: '100+ Free Mocks',
+    badgeColor: 'bg-orange-100 text-orange-700 border-orange-200',
+    icon: Train,
+    iconBg: 'bg-orange-50 text-orange-600',
   },
   {
-    id: 'answer-key',
-    image: '/images/slide-answer-key.webp',
-    badge: 'PARAMEDICAL 2026 OUT',
-    title: 'Paramedical & Digialm Answer Key Rank',
-    subtitle: 'Check CEN 05/2026 Marks, 8-Dim Shift Rank, 21-RRB Cutoffs & Claim ₹10 Wallet Gift.',
-    ctaLabel: 'Check Paramedical Key',
-    actionKey: 'paramedical_key',
-    statPill: '₹10 GIFT + RANK',
+    id: 'ntpc',
+    title: 'RRB NTPC',
+    subtitle: 'Grad & 12th Level',
+    badge: 'CEN 03/2024',
+    badgeColor: 'bg-blue-100 text-blue-700 border-blue-200',
+    icon: Award,
+    iconBg: 'bg-blue-50 text-blue-600',
   },
   {
-    id: 'mega-mock',
-    image: '/images/slide-mega-mock.webp',
-    badge: 'SAT–SUN LIVE EVENT',
-    title: 'All-India Weekend Live Mega Mock',
-    subtitle: 'Compete nationwide with live percentile, AIR leaderboard & 1v1 friend duels.',
-    ctaLabel: 'View Mega Mock',
-    actionKey: 'mega_mock',
-    statPill: '100% FREE AIR',
+    id: 'groupd',
+    title: 'Group D / Level 1',
+    subtitle: '250+ Bilingual Mocks',
+    badge: 'High Yield',
+    badgeColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+    icon: Layers,
+    iconBg: 'bg-emerald-50 text-emerald-600',
   },
   {
-    id: 'ncert-labs',
-    image: '/images/slide-ncert-labs.webp',
-    badge: '26 NCERT + 4 MATHS LABS',
-    title: 'Visual Science & 2-Sec Maths Studio',
-    subtitle: 'Interactive SVG physics/chemistry diagrams, bilingual notes & solved PYQ drills.',
-    ctaLabel: 'Explore Studio',
-    actionKey: 'explore_notes',
-    statPill: 'CLASS 9 & 10',
+    id: 'tech',
+    title: 'Technician Gr I/III',
+    subtitle: 'CBT-1 + Trade Part B',
+    badge: 'Updated 2026',
+    badgeColor: 'bg-purple-100 text-purple-700 border-purple-200',
+    icon: Wrench,
+    iconBg: 'bg-purple-50 text-purple-600',
+  },
+  {
+    id: 'je',
+    title: 'RRB JE (Engg)',
+    subtitle: '120+ Technical Tests',
+    badge: 'CBT-1 & 2',
+    badgeColor: 'bg-cyan-100 text-cyan-700 border-cyan-200',
+    icon: Cpu,
+    iconBg: 'bg-cyan-50 text-cyan-600',
+  },
+  {
+    id: 'rpf',
+    title: 'RPF SI & Constable',
+    subtitle: 'Daily Practice Sets',
+    badge: 'PYQ + Mock',
+    badgeColor: 'bg-amber-100 text-amber-700 border-amber-200',
+    icon: ShieldCheck,
+    iconBg: 'bg-amber-50 text-amber-600',
   },
 ];
 
@@ -116,7 +133,6 @@ export default function HeroSection({
   selectedLang = 'hi',
   publicStats = null,
 }) {
-  const [showcaseMode, setShowcaseMode] = useState('slides'); // 'slides' | 'live_q'
   const [sampleIdx, setSampleIdx] = useState(0);
   const [sampleLang, setSampleLang] = useState(selectedLang === 'en' ? 'en' : 'hi');
   const [pickedOption, setPickedOption] = useState(null);
@@ -124,78 +140,88 @@ export default function HeroSection({
   const activeSample = HERO_SAMPLE_QUESTIONS[sampleIdx];
   const sampleText = activeSample[sampleLang] || activeSample.en;
 
-  const handleSlideAction = (actionKey) => {
-    if (actionKey === 'start_mock') onStartMock?.();
-    else if (actionKey === 'paramedical_key') (onOpenParamedicalKey || onOpenAnswerKey)?.();
-    else if (actionKey === 'answer_key') onOpenAnswerKey?.();
-    else if (actionKey === 'explore_notes') onExploreNotes?.();
-    else if (actionKey === 'mega_mock') onOpenTab?.('mock-tests');
-  };
-
   return (
     <section
       aria-label="RailwayPrep PRO Hero Overview"
-      className="relative overflow-hidden pt-5 pb-8 sm:pt-8 sm:pb-11 border-b border-slate-800/70"
+      className="relative overflow-hidden bg-[#F8FAFC] pt-5 pb-9 sm:pt-8 sm:pb-12 border-b border-slate-200"
     >
-      {/* Subtle architectural ambient glow & hairline grid depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[920px] h-[360px] rounded-full bg-gradient-to-r from-teal-500/14 via-cyan-500/8 to-amber-500/10 blur-3xl -z-10"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[300px] rounded-full bg-gradient-to-r from-orange-500/10 via-blue-500/8 to-emerald-500/10 blur-3xl"
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-          {/* Left Editorial Copy & Focused CTA Stack */}
-          <div className="lg:col-span-6 lg:pt-2 text-center lg:text-left">
-            {/* Compact Breaking Alert Pill + Exam Scope (Eliminates mobile redundancy) */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3.5">
-              {(onOpenParamedicalKey || onOpenAnswerKey) && (
-                <a
-                  href="/tools/rrb-paramedical-answer-key-calculator"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      (onOpenParamedicalKey || onOpenAnswerKey)();
-                    }
-                  }}
-                  className="rp-press inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-slate-800 border border-rose-500/45 hover:border-teal-400/60 text-xs font-bold text-white shadow-sm transition-colors group"
-                >
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white rp-keep-white text-[9px] font-black uppercase tracking-wider shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                    <span>KEY OUT</span>
-                  </span>
-                  <span className="text-[11px] sm:text-xs font-bold group-hover:text-teal-300 transition-colors">
-                    Paramedical 2026 + ₹10 Gift
-                  </span>
-                  <ArrowRight className="w-3 h-3 text-teal-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
-                </a>
-              )}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2.5 mb-5">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {(onOpenParamedicalKey || onOpenAnswerKey) && (
+              <a
+                href="/tools/rrb-paramedical-answer-key-calculator"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    (onOpenParamedicalKey || onOpenAnswerKey)();
+                  }
+                }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white hover:bg-orange-50 border border-rose-200 hover:border-orange-300 text-xs font-bold text-slate-900 shadow-xs transition-all group"
+              >
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                  KEY OUT
+                </span>
+                <span className="text-[11px] sm:text-xs font-bold text-slate-800 group-hover:text-orange-600">
+                  Paramedical 2026 Answer Key + ₹10 Gift
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-orange-600 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+            )}
+          </div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 text-[11px] font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" />
-                <span>ALP • NTPC • Group D • Tech</span>
-              </div>
-            </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>
+              Live: {publicStats?.active_users ? `${publicStats.active_users}+` : '380+'} aspirants practicing CBT mocks right now
+            </span>
+          </div>
+        </div>
 
-            <h1 className="font-display text-[2.05rem] sm:text-[2.7rem] lg:text-[3.3rem] font-extrabold text-white tracking-[-0.025em] leading-[1.06]">
-              Train on India&apos;s Sharpest{' '}
-              <span className="text-teal-400">Railway CBT Simulator</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+          <div className="lg:col-span-6 text-center lg:text-left">
+            <h1 className="font-display text-[2rem] sm:text-[2.65rem] lg:text-[3.1rem] font-extrabold text-[#0F172A] tracking-[-0.025em] leading-[1.1]">
+              Crack Railway Exams 2026 on India&apos;s{' '}
+              <span className="text-[#EA580C]">Smartest CBT Portal</span>
             </h1>
 
-            <p className="mt-3 sm:mt-3.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              1,075+ bilingual exam-pattern mock tests, instant Digialm answer key rank checks, and NCERT science + 2-second maths labs — built for zero-lag mobile prep.
+            <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              TCS iON pattern bilingual mock tests, instant Digialm answer key rank checks, and 26 NCERT science + 2-second maths visual notes.
             </p>
 
-            {/* Focused Primary + Secondary CTA Pair (CTA.gallery hierarchy) */}
-            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-2xs">
+                1,075+ Bilingual Mocks
+              </span>
+              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-2xs">
+                21,483+ Solved PYQs
+              </span>
+              {onOpenPassPro && (
+                <button
+                  type="button"
+                  onClick={() => onOpenPassPro()}
+                  className="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold cursor-pointer transition-colors"
+                >
+                  Pass Pro @ ₹49/Yr →
+                </button>
+              )}
+            </div>
+
+            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
               <button
                 type="button"
                 onClick={onStartMock}
-                className="rp-cta-primary w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-orange-700 text-white font-extrabold text-sm sm:text-[15px] shadow-md shadow-orange-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
-                <Play className="w-4 h-4 fill-slate-950 text-slate-950 shrink-0" />
-                <span>Start Shift-1 Free Mock</span>
-                <span className="text-[10px] bg-slate-950/15 text-slate-950 font-black px-2 py-0.5 rounded-full">
+                <Play className="w-4 h-4 fill-white text-white shrink-0" />
+                <span>Start Free Shift-1 Mock</span>
+                <span className="text-[10px] bg-white/20 text-white font-black px-2 py-0.5 rounded-full">
                   NO LOGIN
                 </span>
               </button>
@@ -203,300 +229,17 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={onExploreNotes}
-                className="rp-press w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/60 text-slate-100 font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 hover:border-[#0F172A] text-[#0F172A] font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
-                <BookOpen className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>Maths &amp; NCERT Labs</span>
+                <BookOpen className="w-4 h-4 text-[#EA580C] shrink-0" />
+                <span>Smart Notes &amp; NCERT Labs</span>
                 <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
               </button>
             </div>
 
-            {/* Compact Single-Row Utility Pills */}
-            <div className="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <div className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-2">
               {onOpenAnswerKey && (
                 <a
                   href="/tools/rrb-answer-key-calculator"
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      onOpenAnswerKey();
-                    }
-                  }}
-                  className="rp-press inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/50 text-slate-200 text-xs font-semibold cursor-pointer touch-manipulation"
-                >
-                  <FileCheck2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                  <span>All RRB Answer Keys</span>
-                  <span className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 text-[10px] font-mono font-bold">
-                    URL/HTML
-                  </span>
-                </a>
-              )}
-
-              {onOpenSearch && (
-                <button
-                  type="button"
-                  onClick={onOpenSearch}
-                  className="rp-press inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-semibold cursor-pointer touch-manipulation"
-                >
-                  <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>Search Exams</span>
-                  <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400">
-                    ⌘K
-                  </kbd>
-                </button>
-              )}
-            </div>
-
-            {/* Micro Trust Signals */}
-            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-400">
-              <span className="flex items-center gap-1.5 font-medium text-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> Instant Free Demo
-              </span>
-              <span className="flex items-center gap-1.5 font-medium text-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> हिंदी + English Switch
-              </span>
-              <span className="flex items-center gap-1.5 font-medium text-slate-300">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> TCS Pattern (-0.33)
-              </span>
-            </div>
-          </div>
-
-          {/* Right Interactive Showcase: 4-Slide Visual Carousel OR Live 1-Click CBT Challenge */}
-          <div className="lg:col-span-6">
-            <div className="rp-card-editorial rounded-3xl border border-slate-800/90 bg-slate-900/80 p-2.5 sm:p-3.5">
-              {/* Interactive Segmented Mode Switcher */}
-              <div className="flex items-center justify-between gap-2 mb-2.5 px-0.5">
-                <div className="inline-flex p-1 rounded-xl bg-slate-950/90 border border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => setShowcaseMode('slides')}
-                    className={`rp-press min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
-                      showcaseMode === 'slides'
-                        ? 'bg-teal-500 text-slate-950 shadow-sm'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    <MonitorPlay className="w-3.5 h-3.5" />
-                    <span>Highlights</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowcaseMode('live_q')}
-                    className={`rp-press min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
-                      showcaseMode === 'live_q'
-                        ? 'bg-teal-500 text-slate-950 shadow-sm'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    <Zap className="w-3.5 h-3.5" />
-                    <span>Try 1 Live CBT Q</span>
-                  </button>
-                </div>
-
-                <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
-                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{showcaseMode === 'slides' ? '4 Core Modules' : 'Instant Trick Demo'}</span>
-                </span>
-              </div>
-
-              {showcaseMode === 'slides' ? (
-                <ProCarouselSlider
-                  variant="hero"
-                  items={HERO_CAMPAIGN_SLIDES}
-                  autoPlayMs={5500}
-                  ariaLabel="RailwayPrep PRO Key Features Slideshow"
-                  renderItem={(slide, idx) => (
-                    <div className="rp-keep-dark relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0B1120] aspect-[16/10] sm:aspect-video">
-                      <img
-                        src={slide.image}
-                        alt={slide.title}
-                        width="1200"
-                        height="670"
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        fetchPriority={idx === 0 ? 'high' : 'low'}
-                        decoding={idx === 0 ? 'sync' : 'async'}
-                        className="w-full h-full object-cover"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#070B18] via-[#070B18]/45 to-transparent pointer-events-none" />
-
-                      {/* Top Pill */}
-                      <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-teal-300 text-[10px] font-bold tracking-wider uppercase">
-                          {slide.badge}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-400/35 text-amber-300 text-[10px] font-bold">
-                          {slide.statPill}
-                        </span>
-                      </div>
-
-                      {/* Bottom Caption & CTA (no awkward mid-sentence 1-line clipping) */}
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-slate-950/88 backdrop-blur-md border border-white/12 p-2.5 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <h2 className="font-display text-sm sm:text-base font-bold text-white leading-tight truncate">
-                            {slide.title}
-                          </h2>
-                          <p className="text-[11px] text-slate-300 line-clamp-2 leading-snug mt-0.5">
-                            {slide.subtitle}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleSlideAction(slide.actionKey)}
-                          className="rp-press min-h-[38px] px-3.5 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer touch-manipulation"
-                        >
-                          <span>{slide.ctaLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                />
-              ) : (
-                /* Interactive Bilingual Micro-CBT Simulator */
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/85 p-4 sm:p-5 flex flex-col justify-between min-h-[275px] sm:min-h-[310px]">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-[11px] font-bold text-teal-300 bg-teal-500/10 border border-teal-500/25 px-2.5 py-0.5 rounded-full">
-                        {activeSample.tag}
-                      </span>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setSampleLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-                          className="rp-press min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200 hover:border-teal-500/50 cursor-pointer touch-manipulation"
-                        >
-                          {sampleLang === 'hi' ? 'EN में देखें' : 'हिं में देखें'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPickedOption(null);
-                            setSampleIdx((i) => (i + 1) % HERO_SAMPLE_QUESTIONS.length);
-                          }}
-                          className="rp-press min-w-[38px] min-h-[38px] p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-teal-300 flex items-center justify-center cursor-pointer touch-manipulation"
-                          title="Next sample question"
-                          aria-label="Next sample question"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <p className="text-xs sm:text-sm font-semibold text-white leading-relaxed mb-3.5">
-                      Q{sampleIdx + 1}. {sampleText.q}
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      {sampleText.options.map((opt, oIdx) => {
-                        const isPicked = pickedOption === oIdx;
-                        const isCorrect = oIdx === activeSample.correctIndex;
-                        const revealed = pickedOption !== null;
-                        let cls = 'bg-slate-900 border-slate-800 text-slate-200 hover:border-teal-500/50';
-                        if (revealed) {
-                          if (isCorrect) cls = 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300 font-bold';
-                          else if (isPicked) cls = 'bg-rose-500/15 border-rose-500/60 text-rose-300';
-                          else cls = 'bg-slate-900/50 border-slate-800/70 text-slate-400';
-                        }
-                        return (
-                          <button
-                            key={opt}
-                            type="button"
-                            onClick={() => setPickedOption(oIdx)}
-                            className={`rp-press min-h-[40px] px-3 py-2 rounded-xl border text-left text-xs flex items-center gap-2 cursor-pointer touch-manipulation ${cls}`}
-                          >
-                            <span className="w-5 h-5 rounded-md bg-slate-800/90 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
-                              {String.fromCharCode(65 + oIdx)}
-                            </span>
-                            <span className="truncate">{opt}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                    {pickedOption === null ? (
-                      <span className="text-[11px] text-slate-400">
-                        Tap an option to test instant +1 / -0.33 grading &amp; 2-sec trick.
-                      </span>
-                    ) : (
-                      <div className="text-[11px] leading-snug">
-                        <span
-                          className={`font-bold mr-1.5 ${
-                            pickedOption === activeSample.correctIndex ? 'text-emerald-400' : 'text-rose-400'
-                          }`}
-                        >
-                          {pickedOption === activeSample.correctIndex ? '+1.00 Correct!' : '-0.33 Wrong.'}
-                        </span>
-                        <span className="text-slate-300">{sampleText.trick}</span>
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      onClick={onStartMock}
-                      className="rp-cta-primary min-h-[40px] px-3.5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer flex items-center justify-center gap-1 touch-manipulation"
-                    >
-                      <span>Full 75-Q CBT</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Architectural Bento Metrics Strip (Tabular Numbers) */}
-        <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">1,075+</div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Official CBT Mocks &amp; Trades</div>
-            </div>
-            <span className="w-9 h-9 rounded-xl bg-teal-500/12 border border-teal-500/25 text-teal-400 flex items-center justify-center shrink-0">
-              <Play className="w-4 h-4" />
-            </span>
-          </div>
-
-          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-teal-400 tabular-nums tracking-tight">21,483+</div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Solved Bilingual PYQs</div>
-            </div>
-            <span className="w-9 h-9 rounded-xl bg-sky-500/12 border border-sky-500/25 text-sky-400 flex items-center justify-center shrink-0">
-              <Search className="w-4 h-4" />
-            </span>
-          </div>
-
-          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
-            <div>
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-amber-400 tabular-nums tracking-tight">26 + 4</div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">NCERT &amp; Maths Visual Labs</div>
-            </div>
-            <span className="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4" />
-            </span>
-          </div>
-
-          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums tracking-tight">
-                {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
-                  ? `${publicStats.test_attempts + publicStats.parsed_scorecards}+`
-                  : '₹0 Free'}
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 min-h-[2rem] sm:min-h-0 leading-snug">
-                {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
-                  ? 'Mocks & Scorecards Check'
-                  : 'Shift-1 Papers & Daily Quiz'}
-              </div>
-            </div>
-            <span className="w-9 h-9 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
-              <Trophy className="w-4 h-4" />
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
