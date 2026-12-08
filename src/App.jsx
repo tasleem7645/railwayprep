@@ -535,7 +535,7 @@ export default function App() {
       done = true;
       setIdleWidgetsReady(true);
     };
-    const timer = window.setTimeout(activate, 2200);
+    const timer = window.setTimeout(activate, 3200);
     window.addEventListener('pointerdown', activate, { once: true, passive: true });
     window.addEventListener('keydown', activate, { once: true, passive: true });
     window.addEventListener('scroll', activate, { once: true, passive: true });
@@ -1814,16 +1814,12 @@ export default function App() {
 
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
-        {(activeTab !== 'home' || idleWidgetsReady) ? (
-          <Footer
-            onOpenPassPro={() => setIsPassProOpen(true)}
-            onOpenLegalModal={(tab) => setLegalModalTab(tab)}
-            onOpenMistakes={() => setIsMistakeModalOpen(true)}
-            onNavigateTab={handleNavigateFromFooter}
-          />
-        ) : (
-          <div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />
-        )}
+        <Footer
+          onOpenPassPro={() => setIsPassProOpen(true)}
+          onOpenLegalModal={(tab) => setLegalModalTab(tab)}
+          onOpenMistakes={() => setIsMistakeModalOpen(true)}
+          onNavigateTab={handleNavigateFromFooter}
+        />
       </Suspense>
 
       {/* Mobile Sticky Bottom Navigation */}
