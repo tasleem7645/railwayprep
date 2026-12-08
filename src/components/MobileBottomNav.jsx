@@ -40,8 +40,8 @@ export default function MobileBottomNav({
               aria-current={active ? 'page' : undefined}
             >
               {item.hot && (
-                <span className="absolute -top-0.5 right-1 px-1 py-0 rounded-full bg-emerald-500 text-slate-950 text-[8px] font-black leading-tight">
-                  CH 1–4
+                <span className="absolute top-0.5 right-1.5 px-1 py-0 rounded-full bg-emerald-500 text-slate-950 text-[8px] font-black leading-tight shadow-xs">
+                  NEW
                 </span>
               )}
               <Icon className={`w-5 h-5 ${active ? 'stroke-[2.5]' : 'stroke-[1.9]'}`} />

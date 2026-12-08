@@ -12,15 +12,7 @@ import {
 import { summarizeMistakeSrs } from '../utils/mistakeSpacedRepetition';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { STUDY_SYNC_EVENT } from '../utils/studySyncEvents';
-
-const GOAL_OPTIONS = [
-  'RRB ALP (Loco Pilot 2025–26)',
-  'RRB NTPC Graduate & UG (CEN 06/2024)',
-  'RRB Technician Grade III (CEN 02/2024)',
-  'RRB Group D (Level-1)',
-  'RRB JE & DMS (CEN 04/2026)',
-  'RPF SI & Constable',
-];
+import { RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 
 function readLocalRetentionSnapshot() {
   try {
@@ -113,7 +105,7 @@ export default function StudentRetentionHub({
                   onChange={(e) => onSelectGoal(e.target.value)}
                   className="bg-transparent text-slate-200 font-semibold focus:outline-none cursor-pointer max-w-[180px] sm:max-w-xs truncate"
                 >
-                  {GOAL_OPTIONS.map((g) => (
+                  {RAILWAY_EXAM_GOALS.map((g) => (
                     <option key={g} value={g} className="bg-slate-900 text-white">
                       {g}
                     </option>

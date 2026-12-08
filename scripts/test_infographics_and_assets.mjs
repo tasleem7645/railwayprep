@@ -87,6 +87,7 @@ test('all referenced public/images/*.webp assets exist on disk and stay <= 70 KB
     'src/components/PricingPageView.jsx',
     'src/components/SuperCoachingView.jsx',
     'src/components/TestSeriesExplorer.jsx',
+    'src/config/monetizationConfig.js',
   ];
   const checked = new Set();
   for (const rel of componentFiles) {

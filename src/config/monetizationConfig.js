@@ -49,6 +49,16 @@ const envVapidPublicKey =
     ? import.meta.env.VITE_VAPID_PUBLIC_KEY
     : '';
 
+export const RAILWAY_EXAM_GOALS = [
+  'RRB ALP (Loco Pilot 2025–26)',
+  'RRB NTPC Graduate & UG (CEN 06/2024)',
+  'RRB Technician Grade III (CEN 02/2024)',
+  'RRB Group D (Level-1)',
+  'RRB JE & DMS (CEN 04/2026)',
+  'RRB Station Master (CEN 08/2026)',
+  'RPF SI & Constable',
+];
+
 export const MONETIZATION_CONFIG = {
   // 0. BRAND & COMPLIANCE PROFILE (Privacy-safe defaults until ready for KYC filing)
   business: {
@@ -166,7 +176,7 @@ export const MONETIZATION_CONFIG = {
         offerPrice: 295,
         discount: '40% OFF',
         badge: 'Bestseller for Maths',
-        coverUrl: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=400',
+        coverUrl: '/images/book-maths.webp',
         buyUrl: 'https://www.amazon.in/s?k=YCT+RRB+ALP+Maths&tag=railwayprep-21',
       },
       {
@@ -179,7 +189,7 @@ export const MONETIZATION_CONFIG = {
         offerPrice: 349,
         discount: '36% OFF',
         badge: 'Essential for Science',
-        coverUrl: 'https://images.unsplash.com/photo-1532012164546-f432f2e3edd4?auto=format&fit=crop&q=80&w=400',
+        coverUrl: '/images/book-science.webp',
         buyUrl: 'https://www.amazon.in/s?k=YCT+General+Science+Railway&tag=railwayprep-21',
       },
       {
@@ -192,7 +202,7 @@ export const MONETIZATION_CONFIG = {
         offerPrice: 199,
         discount: '38% OFF',
         badge: 'Top Practice Sets',
-        coverUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400',
+        coverUrl: '/images/book-practice.webp',
         buyUrl: 'https://www.amazon.in/s?k=Platform+Rukmini+ALP+CBT1&tag=railwayprep-21',
       },
       {
@@ -205,7 +215,7 @@ export const MONETIZATION_CONFIG = {
         offerPrice: 285,
         discount: '38% OFF',
         badge: 'Master Reasoning',
-        coverUrl: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&q=80&w=400',
+        coverUrl: '/images/book-reasoning.webp',
         buyUrl: 'https://www.amazon.in/s?k=Kiran+Railway+Reasoning&tag=railwayprep-21',
       },
     ],

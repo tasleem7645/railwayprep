@@ -289,8 +289,8 @@ export default function HeroSection({
                         width="1200"
                         height="670"
                         loading={idx === 0 ? 'eager' : 'lazy'}
-                        fetchPriority={idx === 0 ? 'high' : 'auto'}
-                        decoding="async"
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
+                        decoding={idx === 0 ? 'sync' : 'async'}
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#070B18] via-[#070B18]/45 to-transparent pointer-events-none" />

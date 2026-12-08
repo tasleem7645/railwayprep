@@ -75,18 +75,20 @@ export default function AffiliateBooksSection() {
                 </div>
 
                 {/* Book Image Cover Thumbnail */}
-                <div className="rp-keep-dark h-36 rounded-2xl overflow-hidden mb-4 relative group-hover:scale-[1.02] transition-transform bg-slate-950 flex items-center justify-center">
+                <div className="rp-keep-dark aspect-[16/9] rounded-2xl overflow-hidden mb-3.5 relative group-hover:scale-[1.02] transition-transform bg-slate-950 border border-slate-800/80 flex items-center justify-center">
                   <img 
                     src={book.coverUrl} 
                     alt={book.title} 
+                    width="768"
+                    height="432"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+                    className="w-full h-full object-cover group-hover:opacity-100 transition-opacity"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
-                  <div className="absolute bottom-2 left-2 right-2 text-[11px] font-bold text-white rp-keep-white truncate drop-shadow">
-                    {book.publisher}
-                  </div>
+                </div>
+
+                <div className="text-[11px] font-semibold text-teal-400 mb-1 truncate">
+                  {book.publisher}
                 </div>
 
                 <h3 className="text-sm font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2 mb-2">

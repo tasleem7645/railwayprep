@@ -5,7 +5,7 @@ import {
   Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone, BarChart3,
   Eye, Timer, Sun, Moon, MapPin, Compass
 } from 'lucide-react';
-import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import { MONETIZATION_CONFIG, RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
 
 export default function Navbar({
@@ -39,15 +39,7 @@ export default function Navbar({
   const exploreRef = useRef(null);
   const goalRef = useRef(null);
 
-  const GOALS = [
-    'RRB ALP (Loco Pilot 2025–26)',
-    'RRB NTPC Graduate & UG (CEN 06/2024)',
-    'RRB Technician Grade III (CEN 02/2024)',
-    'RRB Group D (Level-1)',
-    'RRB JE & DMS (CEN 04/2026)',
-    'RRB Station Master (CEN 08/2026)',
-    'RPF SI & Constable',
-  ];
+  const GOALS = RAILWAY_EXAM_GOALS;
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -200,6 +192,9 @@ export default function Navbar({
                   alt="RailwayPrep PRO"
                   width="36"
                   height="36"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="sync"
                   className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl object-cover border border-teal-500/40 shadow-sm shrink-0"
                 />
                 <div className="flex items-center gap-1 whitespace-nowrap">

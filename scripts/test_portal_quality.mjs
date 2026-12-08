@@ -52,6 +52,14 @@ test('dist/index.html avoids eager preload of lazy study/katex chunks and duplic
     false,
     'index.html favicon must use lightweight webp/png instead of 342 KB logo.jpg'
   );
+  assert.ok(
+    indexHtml.includes('rel="preload" as="image" href="/logo.webp"'),
+    'index.html should preload navbar logo.webp'
+  );
+  assert.ok(
+    indexHtml.includes('rel="preload" as="image" href="/images/slide-cbt-simulator.webp"'),
+    'index.html should preload primary LCP hero slide-cbt-simulator.webp'
+  );
 });
 
 test('public manifest and 404 page contain current catalog counts (no stale 651+ / 14,383+)', () => {

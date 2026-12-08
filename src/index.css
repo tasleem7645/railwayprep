@@ -185,6 +185,7 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .bg-\[\#0B1120\],
+:root[data-theme="light"] .bg-\[\#0B1120\]\/95,
 :root[data-theme="light"] .bg-\[\#0B1020\],
 :root[data-theme="light"] .bg-\[\#0B1020\]\/95,
 :root[data-theme="light"] .bg-slate-950,
