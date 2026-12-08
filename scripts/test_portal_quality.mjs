@@ -34,6 +34,7 @@ test('dist/index.html avoids eager preload of lazy study/katex chunks and duplic
     'ncert-reader-',
     'vendor-katex-',
     'math-renderer-',
+    'data-tests-',
   ];
   for (const prefix of forbiddenPreloads) {
     assert.equal(
@@ -88,7 +89,7 @@ test('Paper Light theme CSS and solid colored CTA buttons preserve contrast', ()
   );
 
   const buttonChecks = [
-    ['src/components/Footer.jsx', 'bg-sky-500 hover:bg-sky-400 text-white rp-keep-white'],
+    ['src/components/Footer.jsx', 'bg-sky-700 hover:bg-sky-600 text-white rp-keep-white'],
     ['src/components/CbatPsychoSimulator.jsx', 'bg-purple-500 hover:bg-purple-400 text-white rp-keep-white'],
     ['src/components/AspirantToolsHub.jsx', 'bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white'],
     ['src/components/PassProModal.jsx', 'bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white'],
@@ -115,6 +116,11 @@ test('specialist project skills are present in .agents/skills/', () => {
     'react-bundle-architecture',
     'wcag-bilingual-a11y',
     'edtech-cro-trust',
+    'supabase-security-rls',
+    'digialm-parser-qa',
+    'seo-gsc-schema-audit',
+    'telegram-bot-autopilot',
+    'payments-wallet-ledger',
   ];
   for (const skill of requiredSkills) {
     const p = path.join(rootDir, '.agents', 'skills', skill, 'SKILL.md');

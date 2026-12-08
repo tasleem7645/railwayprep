@@ -114,6 +114,7 @@ function isGoalMatch(packKey, selectedGoal = '') {
 
 export default function HomeShowcaseSections({
   railwayTests,
+  catalogCounts = null,
   selectedGoal = '',
   onSelectExamTrack,
   onOpenTab,
@@ -131,6 +132,10 @@ export default function HomeShowcaseSections({
   loadingTestId,
 }) {
   const countByYear = (fn) => railwayTests.filter(fn).length;
+  const totalCatalogCount =
+    railwayTests.length >= 100 ? railwayTests.length : (catalogCounts?.total || railwayTests.length);
+  const packCount = (key, fn) =>
+    railwayTests.length >= 100 ? countByYear(fn) : (catalogCounts?.[key] ?? countByYear(fn));
 
   const rawExamSeriesPacks = [
     {
@@ -138,7 +143,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-ntpc.webp',
       tag: 'LATEST • 24 SHIFTS',
       title: 'RRB NTPC Graduate (CEN 06/2025) CBT-1',
-      totalTests: countByYear((t) => t.examYear === 'ntpc-grad-2025' || t.exam?.includes('CEN 06/2025')),
+      totalTests: packCount('ntpc-grad-2025', (t) => t.examYear === 'ntpc-grad-2025' || t.exam?.includes('CEN 06/2025')),
       bullets: ['24 Official 100-Q Bilingual Shifts (Mar 2026)', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
     },
     {
@@ -146,7 +151,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-alp.webp',
       tag: 'TRENDING • SHIFT 1 FREE',
       title: 'RRB ALP 2026 CBT-1 Complete Series',
-      totalTests: countByYear((t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
+      totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
       bullets: ['9 Official Full Shifts (75 Qs)', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
     },
     {
@@ -154,7 +159,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-groupd.webp',
       tag: '48 OFFICIAL SHIFTS',
       title: 'RRB Group D Level-1 (CEN 09/2025) Series',
-      totalTests: countByYear((t) => t.examYear === 'groupd-2025' || t.exam?.includes('Group D')),
+      totalTests: packCount('groupd-2025', (t) => t.examYear === 'groupd-2025' || t.exam?.includes('Group D')),
       bullets: ['48 Official 100-Q Full Papers', '4 Subject Sectionals Free in Shift 1', 'Expected Cutoff + Live Rank'],
     },
     {
@@ -162,7 +167,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-tech.webp',
       tag: '23 OFFICIAL SHIFTS',
       title: 'RRB Technician Grade III (CEN 02/2024)',
-      totalTests: countByYear((t) => t.examYear === 'tech3-2024' || t.exam?.includes('Technician')),
+      totalTests: packCount('tech3-2024', (t) => t.examYear === 'tech3-2024' || t.exam?.includes('Technician')),
       bullets: ['23 Official 100-Q Bilingual Shifts', 'Science 40 • Maths 25 • Reas 25 • GA 10', 'Shift 1 + 4 Sectionals Free'],
     },
     {
@@ -170,7 +175,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-ntpc.webp',
       tag: '47 OFFICIAL SHIFTS',
       title: 'RRB NTPC Graduate (CEN 05/2024) CBT-1',
-      totalTests: countByYear((t) => t.examYear === 'ntpc-grad-2024' || t.exam?.includes('CEN 05/2024')),
+      totalTests: packCount('ntpc-grad-2024', (t) => t.examYear === 'ntpc-grad-2024' || t.exam?.includes('CEN 05/2024')),
       bullets: ['47 Official 100-Q Bilingual Shifts (Jun 2025)', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
     },
     {
@@ -178,7 +183,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-ntpc.webp',
       tag: '57 OFFICIAL SHIFTS',
       title: 'RRB NTPC UG 2024 CBT-1 (All 57 Shifts)',
-      totalTests: countByYear((t) => t.examYear === 'ntpc-ug-2025' || (t.exam?.includes('NTPC') && !t.exam?.includes('Graduate'))),
+      totalTests: packCount('ntpc-ug-2025', (t) => t.examYear === 'ntpc-ug-2025' || (t.exam?.includes('NTPC') && !t.exam?.includes('Graduate'))),
       bullets: ['57 Official 100-Q Bilingual Shifts', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 3 Sectionals Free'],
     },
     {
@@ -186,7 +191,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-alp.webp',
       tag: 'STAGE 2 • PART A',
       title: 'RRB ALP CBT-2 Part A Mock Series',
-      totalTests: countByYear((t) => (t.examYear === 'cbt2' || t.stage === 'CBT-2') && t.stage !== 'CBT-2 Part B'),
+      totalTests: packCount('cbt2', (t) => (t.examYear === 'cbt2' || t.stage === 'CBT-2') && t.stage !== 'CBT-2 Part B'),
       bullets: ['100 Qs • Basic Science & Engg Included', 'Merit Decider Full Mocks', 'Bilingual Explanations'],
     },
     {
@@ -194,7 +199,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-tech.webp',
       tag: '15 TRADES • QUALIFYING',
       title: 'ALP CBT-2 Part B Technical Trades',
-      totalTests: countByYear((t) => t.stage === 'CBT-2 Part B' || t.examYear === 'cbt2-part-b'),
+      totalTests: packCount('cbt2-part-b', (t) => t.stage === 'CBT-2 Part B' || t.examYear === 'cbt2-part-b'),
       bullets: ['Electrician, Fitter, Mech & 12 More', '75 Technical Qs • 35% Qualifying Gauge', 'Official ITI Syllabus Match'],
     },
     {
@@ -251,7 +256,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-slate-400">
-              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all {railwayTests.length} tests.
+              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all {totalCatalogCount} tests.
             </p>
           </div>
 
@@ -260,7 +265,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>View All ({railwayTests.length})</span>
+            <span>View All ({totalCatalogCount})</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -399,7 +404,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-slate-400">
-              Launch an authentic bilingual CBT paper in 1 click, or browse all {railwayTests.length} shifts &amp; sectionals.
+              Launch an authentic bilingual CBT paper in 1 click, or browse all {totalCatalogCount} shifts &amp; sectionals.
             </p>
           </div>
           <button
@@ -407,7 +412,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>All {railwayTests.length} Tests</span>
+            <span>All {totalCatalogCount} Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -443,7 +448,7 @@ export default function HomeShowcaseSections({
             </div>
             <div>
               <div className="font-display text-sm font-bold text-white">
-                Explore All {railwayTests.length} Official Shifts, Sectionals &amp; 15 ITI Trades
+                Explore All {totalCatalogCount} Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
               <div className="text-xs text-slate-400">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
@@ -500,6 +505,7 @@ export default function HomeShowcaseSections({
                     alt={n.subject}
                     width="768"
                     height="432"
+                    loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -576,6 +582,7 @@ export default function HomeShowcaseSections({
                     alt={feat.title}
                     width="640"
                     height="358"
+                    loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -622,6 +629,7 @@ export default function HomeShowcaseSections({
               alt="RailwayPrep Pass Pro All-Access Membership"
               width="960"
               height="540"
+              loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
             />

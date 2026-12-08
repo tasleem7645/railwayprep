@@ -20,7 +20,12 @@
    - **Visual Notes & Infographics:** Read `.agents/skills/infographic-notes-engine/SKILL.md` + use `InfographicTemplateSVG.jsx` (4 archetypes: `hub_wheel`, `petal_mindmap`, `layered_stack`, `spine_timeline`).
    - **AI Waterfall & Supabase Edge Functions:** Read `.agents/skills/ai-edge-ops/SKILL.md` + `gemini-api_gemini-api-docs` MCP.
    - **Syllabus, Maths & PYQ Content:** Read `.agents/skills/syllabus-content-architect/SKILL.md` + `youtube-transcript` + `web-browser`.
-   - **Growth, SEO & Analytics:** Use `google-analytics` MCP (`ga4_railwayprep_snapshot`, `ga4_run_report`), `google-suite` MCP, and `scripts/generate-seo-pages.mjs`.
+   - **Growth, SEO & Analytics:** Read `.agents/skills/seo-gsc-schema-audit/SKILL.md` + use `google-analytics` MCP (`ga4_railwayprep_snapshot`), `google-search-console` MCP (`gsc_railwayprep_snapshot`, `gsc_submit_sitemap`), `pagespeed-insights` MCP (`psi_railwayprep_audit`), `microsoft-clarity` MCP, and `scripts/generate-seo-pages.mjs`.
+   - **Supabase Security, RLS & Migrations:** Read `.agents/skills/supabase-security-rls/SKILL.md` + verify with `supabase` MCP (`get_advisors`).
+   - **Digialm Answer Key & Rank Matrix:** Read `.agents/skills/digialm-parser-qa/SKILL.md` + run `node --test scripts/test_paramedical_and_wallet.mjs`.
+   - **Telegram Bots & Channel Autopilot:** Read `.agents/skills/telegram-bot-autopilot/SKILL.md` + verify with `telegram` MCP & `--dry-run`.
+   - **Payments, Wallet & Ledger Sync:** Read `.agents/skills/payments-wallet-ledger/SKILL.md` + `google-suite` MCP (`gsheet_read`).
+   - **Live Error Monitoring:** Check `sentry` MCP (`find_issues`, `get_issue_details`) for `railwayprep-pro/railwayprep`.
 
 4. **Frontend Quality & Performance Ceilings:**
    - **75%+ Mobile Users:** Design mobile-first (`390×844` baseline), crisp typography, touch-friendly targets (`>=40px`), and zero horizontal overflow.

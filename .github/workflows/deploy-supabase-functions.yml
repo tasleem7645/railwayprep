@@ -19,6 +19,7 @@ on:
       - 'supabase_ai_evolution.sql'
       - 'supabase_razorpay_migration.sql'
       - 'supabase_wallet_gift_migration.sql'
+      - 'supabase_advisor_hardening.sql'
   workflow_dispatch:
 
 jobs:
@@ -72,6 +73,7 @@ jobs:
               'supabase_ai_evolution.sql',
               'supabase_razorpay_migration.sql',
               'supabase_wallet_gift_migration.sql',
+              'supabase_advisor_hardening.sql',
           ):
               if not os.path.exists(fname):
                   continue

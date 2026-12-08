@@ -280,7 +280,7 @@ export default function AiSaarthiWidget(props) {
             trackEvent('ai_saarthi_open');
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
-          aria-label="Open RailwayPrep AI Saarthi Mentor. Drag to slide anywhere or use arrow keys to reposition."
+          aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
           className={`fixed bottom-20 lg:bottom-5 right-4 z-40 print:hidden min-h-[42px] pl-2.5 pr-3.5 py-2.5 rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-teal-500 text-white rp-keep-white font-black text-xs shadow-2xl shadow-indigo-950/80 border border-indigo-300/40 flex items-center gap-1.5 select-none ${
             isDragging
               ? 'scale-105 cursor-grabbing ring-2 ring-teal-300/70 transition-none'

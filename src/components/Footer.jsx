@@ -67,7 +67,7 @@ export default function Footer({
 
           {/* Col 2: Exams Covered (Crawlable Anchor Links) */}
           <div>
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Exams Covered</h4>
+            <h3 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Exams Covered</h3>
             <ul className="space-y-2">
               <li>
                 <a
@@ -124,7 +124,7 @@ export default function Footer({
 
           {/* Col 3: Quick Links, Plans & Study Features */}
           <div>
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Study Features &amp; Plans</h4>
+            <h3 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Study Features &amp; Plans</h3>
             <ul className="space-y-2">
               <li>
                 <a
@@ -331,7 +331,7 @@ export default function Footer({
 
           {/* Col 4: Community & Support */}
           <div>
-            <h4 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Support &amp; Community</h4>
+            <h3 className="font-bold text-white text-xs uppercase tracking-wider mb-3">Support &amp; Community</h3>
             <p className="text-xs text-slate-400 mb-3">
               Join {community.membersCount} for daily revision quizzes, exam updates, and support at{' '}
               <a href={`mailto:${community.emailContact}`} className="text-teal-300 hover:underline font-mono">
@@ -352,7 +352,7 @@ export default function Footer({
                 href={community.telegramChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-sky-500 hover:bg-sky-400 text-white rp-keep-white font-bold text-xs shadow-md shadow-sky-950 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-xl bg-sky-700 hover:bg-sky-600 text-white rp-keep-white font-bold text-xs shadow-md shadow-sky-950 transition-colors"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Study ({community.telegramChannelName})</span>
@@ -388,81 +388,81 @@ export default function Footer({
         </div>
 
         {/* Crawlable Trust, Pricing & Compliance Footer Links */}
-        <div className="pt-6 border-t border-slate-900 flex flex-col lg:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div className="pt-6 border-t border-slate-900 flex flex-col lg:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
           <div>
             © {new Date().getFullYear()} RailwayPrep PRO. All Rights Reserved. Independent Educational Portal for Indian Railway Aspirants.
           </div>
-          <nav aria-label="Footer legal and support links" className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+          <nav aria-label="Footer legal and support links" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
             <a
               href="/about-us"
               onClick={(e) => handleAnchorNav(e, 'about-us')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               About Us
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/pricing"
               onClick={(e) => handleAnchorNav(e, 'pricing')}
-              className="hover:text-amber-300 transition-colors font-semibold text-slate-300"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-amber-300 transition-colors font-semibold text-slate-300"
             >
               Pricing (₹{payments.passProPrice})
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/privacy-policy"
               onClick={(e) => handleAnchorNav(e, 'privacy-policy')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               Privacy Policy
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/terms-and-conditions"
               onClick={(e) => handleAnchorNav(e, 'terms-and-conditions')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               Terms &amp; Conditions
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/refund-policy"
               onClick={(e) => handleAnchorNav(e, 'refund-policy')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               Refund Policy
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/shipping-policy"
               onClick={(e) => handleAnchorNav(e, 'shipping-policy')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               Digital Delivery
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/disclaimer"
               onClick={(e) => handleAnchorNav(e, 'disclaimer')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               Disclaimer
             </a>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <a
               href="/contact-us"
               onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
             >
               Contact Us
             </a>
             {onOpenLegalModal && (
               <>
-                <span>•</span>
+                <span aria-hidden="true">•</span>
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal('privacy')}
-                  className="hover:text-teal-300 transition-colors cursor-pointer text-slate-400"
+                  className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors cursor-pointer text-slate-300"
                 >
                   Quick Policy Viewer
                 </button>

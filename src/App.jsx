@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import LiveNoticeTicker from './components/LiveNoticeTicker';
@@ -22,7 +22,7 @@ import {
 import { captureSentryException, ensureSentryLoaded } from './utils/sentryTracker';
 import { supabase } from './lib/supabaseClient';
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
-import { RAILWAY_TESTS } from './data/mockTestData';
+import { FEATURED_HOME_TESTS, HOME_CATALOG_COUNTS, loadFullRailwayTests } from './data/featuredHomeTests';
 import { hydrateTest } from './data/testQuestionLoader';
 import { getStudyStreak, hasActiveStreakBonus, recordStudyActivity } from './utils/studyStreak';
 import { isEphemeralQuizId, normalizeMistakeCategory } from './utils/mistakeTestBuilder';
@@ -416,6 +416,66 @@ export default function App() {
   const [launchingWeakTopicKey, setLaunchingWeakTopicKey] = useState(null);
   const [launchingAdaptive, setLaunchingAdaptive] = useState(false);
   const [mistakeInitialSubject, setMistakeInitialSubject] = useState('all');
+  const [railwayTests, setRailwayTests] = useState(FEATURED_HOME_TESTS);
+  const railwayTestsRef = useRef(FEATURED_HOME_TESTS);
+
+  const ensureFullCatalogLoaded = useCallback(async () => {
+    if (railwayTestsRef.current.length > FEATURED_HOME_TESTS.length) {
+      return railwayTestsRef.current;
+    }
+    const fullTests = await loadFullRailwayTests();
+    if (Array.isArray(fullTests) && fullTests.length > 0) {
+      railwayTestsRef.current = fullTests;
+      setRailwayTests(fullTests);
+      return fullTests;
+    }
+    return railwayTestsRef.current;
+  }, []);
+
+  useEffect(() => {
+    if (railwayTests.length > FEATURED_HOME_TESTS.length) return undefined;
+    let hasChallengeParam = false;
+    try {
+      hasChallengeParam = new URLSearchParams(window.location.search).has('challenge');
+    } catch {}
+    if (
+      activeTab === 'mock-tests' ||
+      activeTab === 'pyq-explorer' ||
+      isPdfModalOpen ||
+      isQuickSearchOpen ||
+      isDashboardOpen ||
+      isMistakeModalOpen ||
+      Boolean(savedSession) ||
+      hasChallengeParam
+    ) {
+      ensureFullCatalogLoaded();
+      return undefined;
+    }
+
+    let triggered = false;
+    const triggerLoad = () => {
+      if (triggered) return;
+      triggered = true;
+      ensureFullCatalogLoaded();
+    };
+    const timerId = window.setTimeout(triggerLoad, 4000);
+    window.addEventListener('pointerdown', triggerLoad, { once: true, passive: true });
+    window.addEventListener('keydown', triggerLoad, { once: true });
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener('pointerdown', triggerLoad);
+      window.removeEventListener('keydown', triggerLoad);
+    };
+  }, [
+    activeTab,
+    isPdfModalOpen,
+    isQuickSearchOpen,
+    isDashboardOpen,
+    isMistakeModalOpen,
+    savedSession,
+    railwayTests.length,
+    ensureFullCatalogLoaded,
+  ]);
 
   const isPaidPro = Boolean(hasPassPro && profile?.pass_pro_plan === 'paid');
 
@@ -679,7 +739,11 @@ export default function App() {
   const handleResumeTest = async (testId) => {
     if (loadingTestId) return;
     const tId = testId || savedSession?.testId;
-    const matchingTest = RAILWAY_TESTS.find(t => t.id === tId);
+    let catalog = railwayTestsRef.current;
+    if (!catalog.some((t) => t.id === tId)) {
+      catalog = await ensureFullCatalogLoaded();
+    }
+    const matchingTest = catalog.find(t => t.id === tId);
     if (matchingTest) {
       if (!isTestFree(matchingTest)) {
         setIsPassProOpen(true);
@@ -782,7 +846,7 @@ export default function App() {
 
   const isTestFree = (test) => getTestAccess(test) === 'open';
 
-  const handleStartMock = async (test = RAILWAY_TESTS[0], lang = selectedLang) => {
+  const handleStartMock = async (test = railwayTestsRef.current[0], lang = selectedLang) => {
     if (loadingTestId) return;
     const access = getTestAccess(test);
     if (access === 'login_required') {
@@ -936,7 +1000,7 @@ export default function App() {
 
   const handleRetakeTest = async () => {
     if (loadingTestId) return;
-    const baseTest = testResult?.test || RAILWAY_TESTS[0];
+    const baseTest = testResult?.test || railwayTestsRef.current[0];
     setLoadingTestId(baseTest.id);
     try {
       const hydrated =
@@ -960,16 +1024,18 @@ export default function App() {
   const handleReopenAttempt = async (attempt) => {
     if (!attempt?.test_id || reopeningAttemptId) return;
     const isMegaAttempt = String(attempt.test_id).startsWith('live_mega_');
+    setReopeningAttemptId(attempt.id);
+    const catalog = await ensureFullCatalogLoaded();
     const baseTest =
-      RAILWAY_TESTS.find((t) => t.id === attempt.test_id) ||
+      catalog.find((t) => t.id === attempt.test_id) ||
       (isMegaAttempt
-        ? RAILWAY_TESTS.find((t) => attempt.test_title && attempt.test_title.includes(t.title))
+        ? catalog.find((t) => attempt.test_title && attempt.test_title.includes(t.title))
         : null);
     if (!baseTest) {
+      setReopeningAttemptId(null);
       alert('Is attempt ka question paper catalog mein available nahi hai.');
       return;
     }
-    setReopeningAttemptId(attempt.id);
     try {
       const rawHydrated = await hydrateTest(baseTest);
       const hydrated = isMegaAttempt
@@ -1057,9 +1123,10 @@ export default function App() {
     const topicKey = `${weakItem.subject}::${weakItem.topic}`;
     setLaunchingWeakTopicKey(topicKey);
     try {
+      const fullCatalog = await ensureFullCatalogLoaded();
       const miniTest = await buildWeakTopicMiniTest({
         weakItem,
-        railwayTests: RAILWAY_TESTS,
+        railwayTests: fullCatalog,
         getTestAccess,
         maxQuestions: 15,
       });
@@ -1114,10 +1181,11 @@ export default function App() {
         ? opts.gear
         : readiness.recommendedGear || 'hybrid';
 
+      const fullCatalog = await ensureFullCatalogLoaded();
       const adaptiveTest = await buildAdaptivePersonalizedMock({
         weakTopics: report?.weakTopics || [],
         speedProfiles,
-        railwayTests: RAILWAY_TESTS,
+        railwayTests: fullCatalog,
         getTestAccess,
         maxQuestions,
         targetExam,
@@ -1144,7 +1212,11 @@ export default function App() {
   };
 
   const handleStartChallengeTest = async (testId, challengerMeta) => {
-    const matched = RAILWAY_TESTS.find((t) => t.id === testId) || RAILWAY_TESTS[0];
+    let catalog = railwayTestsRef.current;
+    if (!catalog.some((t) => t.id === testId)) {
+      catalog = await ensureFullCatalogLoaded();
+    }
+    const matched = catalog.find((t) => t.id === testId) || catalog[0];
     if (!matched) return;
     await handleStartMock({ ...matched, challengedBy: challengerMeta });
   };
@@ -1188,7 +1260,7 @@ export default function App() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onOpenPassPro={() => setIsPassProOpen(true)}
-        onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+        onStartMock={() => handleStartMock(railwayTests[0])}
         onOpenMistakes={() => setIsMistakeModalOpen(true)}
         onOpenPdfModal={() => setIsPdfModalOpen(true)}
         selectedLang={selectedLang}
@@ -1232,7 +1304,7 @@ export default function App() {
         {activeTab === 'home' && (
           <>
             <HeroSection
-              onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+              onStartMock={() => handleStartMock(railwayTests[0])}
               onExploreNotes={() => {
                 setNotesInitialHubMode('maths');
                 setActiveTab('super-coaching');
@@ -1255,7 +1327,7 @@ export default function App() {
               onSelectGoal={setSelectedGoal}
               studyStreak={studyStreak}
               attemptSummaries={attemptSummaries}
-              railwayTests={RAILWAY_TESTS}
+              railwayTests={railwayTests}
               onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
               onOpenMistakes={() => setIsMistakeModalOpen(true)}
               onOpenPyqBank={() => setActiveTab('pyq-explorer')}
@@ -1281,7 +1353,7 @@ export default function App() {
                         </span>
                       </div>
                       <h4 className="text-sm sm:text-base font-bold text-white mt-0.5">
-                        {RAILWAY_TESTS.find(t => t.id === savedSession.testId)?.title || 'Railway Mock Test'}
+                        {railwayTests.find(t => t.id === savedSession.testId)?.title || 'Railway Mock Test'}
                       </h4>
                     </div>
                   </div>
@@ -1307,7 +1379,7 @@ export default function App() {
 
             {/* All-India Weekend Live Mega Mock + Countdown & AIR Ranklist */}
             <LiveMegaBanner
-              railwayTests={RAILWAY_TESTS}
+              railwayTests={railwayTests}
               onStartLiveMega={(payload) => handleStartMock(payload)}
               onOpenMegaResult={handleOpenMegaResult}
               loadingTestId={loadingTestId}
@@ -1325,7 +1397,8 @@ export default function App() {
 
             {/* Compact Home Sections (Illustrated Carousel, Quick Dock, Free Shift-1 Demos, Visual Walkthrough) */}
             <HomeShowcaseSections
-              railwayTests={RAILWAY_TESTS}
+              railwayTests={railwayTests}
+              catalogCounts={HOME_CATALOG_COUNTS}
               selectedGoal={selectedGoal}
               onSelectExamTrack={(yearKey) => {
                 const nextSel = mapTrackKeyToNestedState(yearKey);
@@ -1389,7 +1462,7 @@ export default function App() {
         >
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
-              railwayTests={RAILWAY_TESTS}
+              railwayTests={railwayTests}
               selection={nestedTestSelection}
               onChangeSelection={handleNestedSelectionChange}
               getTestAccess={getTestAccess}
@@ -1432,7 +1505,7 @@ export default function App() {
                 <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <PYQExplorerView
-                railwayTests={RAILWAY_TESTS}
+                railwayTests={railwayTests}
                 getTestAccess={getTestAccess}
                 session={session}
                 hasPassPro={hasPassPro}
@@ -1477,7 +1550,7 @@ export default function App() {
                 <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <SyllabusView
-                onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+                onStartMock={() => handleStartMock(railwayTests[0])}
                 onOpenPassPro={() => setIsPassProOpen(true)}
                 activeExamId={activeExamId}
               />
@@ -1520,7 +1593,7 @@ export default function App() {
                 setActiveTab(slug ? `notes/${slug}` : 'notes', '');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+              onStartMock={() => handleStartMock(railwayTests[0])}
             />
           )}
 
@@ -1530,7 +1603,7 @@ export default function App() {
               onOpenAuth={(msg) => openAuthPrompt(msg)}
               onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
               onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
-              onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+              onStartMock={() => handleStartMock(railwayTests[0])}
             />
           )}
 
@@ -1546,7 +1619,7 @@ export default function App() {
                 profile={profile}
                 hasPassPro={hasPassPro}
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
-                onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+                onStartMock={() => handleStartMock(railwayTests[0])}
                 onStartCustomQuiz={(customQuiz) => {
                   setSavedSession(null);
                   setActiveTest(customQuiz);
@@ -1565,7 +1638,7 @@ export default function App() {
             <PricingPageView
               hasPassPro={hasPassPro}
               onOpenPassPro={(tab, planKey) => openPassProModal(tab, planKey)}
-              onStartFreeTest={() => handleStartMock(RAILWAY_TESTS[0])}
+              onStartFreeTest={() => handleStartMock(railwayTests[0])}
               onNavigateRoute={setActiveTab}
             />
           )}
@@ -1594,7 +1667,7 @@ export default function App() {
               <RrbZonePageView
                 activeZoneSlug={extractRrbZoneSlug(activeTab)}
                 onSelectZoneSlug={(slug) => setActiveTab(slug ? `rrb/${slug}` : 'rrb', '')}
-                onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+                onStartMock={() => handleStartMock(railwayTests[0])}
                 onNavigateTab={(tab, customSearch) => {
                   setActiveTab(tab, customSearch || '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1763,7 +1836,7 @@ export default function App() {
         {/* Paid PDF Bundle Modal */}
         {isPdfModalOpen && (
           <PaidPdfBundleModal
-            railwayTests={RAILWAY_TESTS}
+            railwayTests={railwayTests}
             getTestAccess={getTestAccess}
             hasPassPro={hasPassPro}
             user={session?.user || null}
@@ -1803,7 +1876,7 @@ export default function App() {
             }}
             onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
             onOpenRepeatedPyqs={() => setActiveTab('tools/railway-pyq-weightage-repeated')}
-            onStartMock={() => handleStartMock(RAILWAY_TESTS[0])}
+            onStartMock={() => handleStartMock(railwayTests[0])}
             onStartChallengeTest={handleStartChallengeTest}
           />
         )}
@@ -1816,7 +1889,7 @@ export default function App() {
           <QuickSearchModal
             isOpen={isQuickSearchOpen}
             onClose={() => setIsQuickSearchOpen(false)}
-            railwayTests={RAILWAY_TESTS}
+            railwayTests={railwayTests}
             onSelectTab={(tab) => {
               setActiveTab(tab, '');
               window.scrollTo({ top: 0, behavior: 'smooth' });
