@@ -9,12 +9,6 @@ import {
   BookOpen,
   Zap,
   RotateCcw,
-  Train,
-  Award,
-  Layers,
-  Wrench,
-  ShieldCheck,
-  Cpu,
 } from 'lucide-react';
 
 const TARGET_EXAM_CARDS = [
@@ -24,8 +18,8 @@ const TARGET_EXAM_CARDS = [
     subtitle: '11,127 Posts • CBT-1 & 2',
     badge: '100+ Free Mocks',
     badgeColor: 'bg-orange-100 text-orange-700 border-orange-200',
-    icon: Train,
-    iconBg: 'bg-orange-50 text-orange-600',
+    emoji: '🚆',
+    iconBg: 'bg-orange-50',
   },
   {
     id: 'ntpc',
@@ -33,8 +27,8 @@ const TARGET_EXAM_CARDS = [
     subtitle: 'Grad & 12th Level',
     badge: 'CEN 03/2024',
     badgeColor: 'bg-blue-100 text-blue-700 border-blue-200',
-    icon: Award,
-    iconBg: 'bg-blue-50 text-blue-600',
+    emoji: '🎯',
+    iconBg: 'bg-blue-50',
   },
   {
     id: 'groupd',
@@ -42,8 +36,8 @@ const TARGET_EXAM_CARDS = [
     subtitle: '250+ Bilingual Mocks',
     badge: 'High Yield',
     badgeColor: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-    icon: Layers,
-    iconBg: 'bg-emerald-50 text-emerald-600',
+    emoji: '⚡',
+    iconBg: 'bg-emerald-50',
   },
   {
     id: 'tech',
@@ -51,8 +45,8 @@ const TARGET_EXAM_CARDS = [
     subtitle: 'CBT-1 + Trade Part B',
     badge: 'Updated 2026',
     badgeColor: 'bg-purple-100 text-purple-700 border-purple-200',
-    icon: Wrench,
-    iconBg: 'bg-purple-50 text-purple-600',
+    emoji: '🛠️',
+    iconBg: 'bg-purple-50',
   },
   {
     id: 'je',
@@ -60,8 +54,8 @@ const TARGET_EXAM_CARDS = [
     subtitle: '120+ Technical Tests',
     badge: 'CBT-1 & 2',
     badgeColor: 'bg-cyan-100 text-cyan-700 border-cyan-200',
-    icon: Cpu,
-    iconBg: 'bg-cyan-50 text-cyan-600',
+    emoji: '⚙️',
+    iconBg: 'bg-cyan-50',
   },
   {
     id: 'rpf',
@@ -69,8 +63,8 @@ const TARGET_EXAM_CARDS = [
     subtitle: 'Daily Practice Sets',
     badge: 'PYQ + Mock',
     badgeColor: 'bg-amber-100 text-amber-700 border-amber-200',
-    icon: ShieldCheck,
-    iconBg: 'bg-amber-50 text-amber-600',
+    emoji: '🛡️',
+    iconBg: 'bg-amber-50',
   },
 ];
 
@@ -147,7 +141,7 @@ export default function HeroSection({
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[300px] rounded-full bg-gradient-to-r from-orange-500/10 via-blue-500/8 to-emerald-500/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[300px] rounded-full bg-gradient-to-r from-orange-500/10 via-blue-500/10 to-emerald-500/10 blur-3xl"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
@@ -162,7 +156,7 @@ export default function HeroSection({
                     (onOpenParamedicalKey || onOpenAnswerKey)();
                   }
                 }}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white hover:bg-orange-50 border border-rose-200 hover:border-orange-300 text-xs font-bold text-slate-900 shadow-xs transition-all group"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white hover:bg-orange-50 border border-rose-200 hover:border-orange-300 text-xs font-bold text-slate-900 shadow-sm transition-all group"
               >
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
@@ -196,10 +190,10 @@ export default function HeroSection({
             </p>
 
             <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-2xs">
+              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-sm">
                 1,075+ Bilingual Mocks
               </span>
-              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-2xs">
+              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold shadow-sm">
                 21,483+ Solved PYQs
               </span>
               {onOpenPassPro && (
@@ -217,7 +211,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={onStartMock}
-                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-orange-700 text-white font-extrabold text-sm sm:text-[15px] shadow-md shadow-orange-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-orange-700 text-white font-extrabold text-sm sm:text-[15px] shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all"
               >
                 <Play className="w-4 h-4 fill-white text-white shrink-0" />
                 <span>Start Free Shift-1 Mock</span>
@@ -243,3 +237,7 @@ export default function HeroSection({
                   href="/tools/rrb-answer-key-calculator"
                   onClick={(e) => {
                     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onOpenAnswerKey();
+                    }
+                  }}
