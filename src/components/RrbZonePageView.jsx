@@ -45,6 +45,7 @@ export default function RrbZonePageView({
 }) {
   const [notices, setNotices] = useState([]);
   const [loadingNotices, setLoadingNotices] = useState(true);
+  const [showAllNotices, setShowAllNotices] = useState(false);
   const [updatedAt, setUpdatedAt] = useState('');
   const [query, setQuery] = useState('');
   const [tierFilter, setTierFilter] = useState('All');
@@ -53,7 +54,12 @@ export default function RrbZonePageView({
 
   useEffect(() => {
     let mounted = true;
-    fetchLatestLiveNotices()
+    fetchLatestLiveNotices((fresh) => {
+      if (mounted && Array.isArray(fresh?.notices)) {
+        setNotices(fresh.notices);
+        setUpdatedAt(fresh.updated_at_ist || '');
+      }
+    })
       .then((data) => {
         if (mounted && Array.isArray(data?.notices)) {
           setNotices(data.notices);
@@ -303,8 +309,8 @@ export default function RrbZonePageView({
               ))}
             </div>
           ) : matchedNotices.length > 0 ? (
-            <div className="space-y-2.5">
-              {matchedNotices.map((n) => (
+            <div className="space-y-2.5 min-h-[340px]">
+              {(showAllNotices ? matchedNotices : matchedNotices.slice(0, 4)).map((n) => (
                 <div
                   key={n.uid}
                   className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
@@ -337,6 +343,17 @@ export default function RrbZonePageView({
                   )}
                 </div>
               ))}
+              {matchedNotices.length > 4 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllNotices((v) => !v)}
+                  className="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-teal-300 cursor-pointer transition-colors"
+                >
+                  {showAllNotices
+                    ? 'Show Fewer Notices'
+                    : `Show All ${matchedNotices.length} Notices`}
+                </button>
+              )}
             </div>
           ) : (
             <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400">

@@ -111,7 +111,13 @@ export function ensureClarityLoaded(clarityId = '') {
 
 export function trackEvent(eventName, params = {}) {
   try {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    if (typeof window === 'undefined') return;
+    if (typeof window.gtag !== 'function') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+    }
     window.gtag('event', eventName, params);
   } catch {}
 }

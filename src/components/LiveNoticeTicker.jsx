@@ -36,7 +36,11 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
   useEffect(() => {
     let cancelled = false;
     async function loadNotices() {
-      const best = await fetchLatestLiveNotices();
+      const best = await fetchLatestLiveNotices((fresh) => {
+        if (!cancelled && fresh?.notices?.length) {
+          setFeedData(fresh);
+        }
+      });
       if (!cancelled && best?.notices?.length) {
         setFeedData(best);
       }

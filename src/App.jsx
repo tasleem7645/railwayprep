@@ -53,6 +53,23 @@ function getSupabase() {
   return supabasePromise;
 }
 
+function hasStoredSupabaseAuth() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const searchOrHash = `${window.location.search || ''}${window.location.hash || ''}`;
+    if (/(access_token|refresh_token|code=|type=recovery)/i.test(searchOrHash)) {
+      return true;
+    }
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) {
+        return true;
+      }
+    }
+  } catch {}
+  return false;
+}
+
 // Lazy-loaded homepage, chrome & heavy views/modals with automatic stale-chunk retry
 const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
@@ -508,6 +525,27 @@ export default function App() {
     });
   };
   const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
+  const [idleWidgetsReady, setIdleWidgetsReady] = useState(false);
+
+  useEffect(() => {
+    if (idleWidgetsReady) return undefined;
+    let done = false;
+    const activate = () => {
+      if (done) return;
+      done = true;
+      setIdleWidgetsReady(true);
+    };
+    const timer = window.setTimeout(activate, 2200);
+    window.addEventListener('pointerdown', activate, { once: true, passive: true });
+    window.addEventListener('keydown', activate, { once: true, passive: true });
+    window.addEventListener('scroll', activate, { once: true, passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('keydown', activate);
+      window.removeEventListener('scroll', activate);
+    };
+  }, [idleWidgetsReady]);
 
   useEffect(() => {
     const onGlobalSearchKey = (e) => {
@@ -630,7 +668,7 @@ export default function App() {
     setIsAuthModalOpen(true);
   };
 
-  // Capture ?ref=CODE referral links on initial visit
+  // Capture ?ref=CODE referral links & Search Console verification immediately
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -643,35 +681,7 @@ export default function App() {
         const existingRef = localStorage.getItem('railwayprep_pending_ref');
         if (existingRef) setPendingRefCode(existingRef);
       }
-      // Fetch live First-500 referral seat counter (deferred so supabase stays off critical path)
-      getSupabase().then((sb) =>
-        sb.rpc('get_referral_campaign_status').then(({ data }) => {
-          if (data && typeof data.seats_left === 'number') {
-            setCampaignStatus(data);
-          }
-        })
-      ).catch(() => {});
-
-      // Plug-and-play Google Search Console, GA4, Microsoft Clarity, Sentry & AdSense init (no-op unless configured via env)
       ensureSearchConsoleMeta(MONETIZATION_CONFIG.analytics?.gscVerification);
-      ensureClarityLoaded(MONETIZATION_CONFIG.analytics?.clarityProjectId);
-      ensureSentryLoaded(MONETIZATION_CONFIG.analytics?.sentryDsn);
-      const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
-      if (ensureGtagLoaded(gaId)) {
-        trackPageView(window.location.pathname + window.location.search, document.title, gaId);
-      }
-      if (MONETIZATION_CONFIG.adsense?.enabled) {
-        ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
-      }
-
-      // Non-blocking fetch of cached public counters for homepage social proof
-      const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';
-      fetch(`${sbUrl}/functions/v1/telegram-notify?mode=public_stats`)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data && data.ok) setPublicStats(data);
-        })
-        .catch(() => {});
     } catch (e) {}
 
     const onBeforeInstall = (e) => {
@@ -686,6 +696,40 @@ export default function App() {
       window.removeEventListener('appinstalled', onAppInstalled);
     };
   }, []);
+
+  // Defer third-party analytics, Sentry, AdSense & public stats until post-LCP idle/interaction
+  useEffect(() => {
+    if (!idleWidgetsReady) return;
+    try {
+      ensureClarityLoaded(MONETIZATION_CONFIG.analytics?.clarityProjectId);
+      ensureSentryLoaded(MONETIZATION_CONFIG.analytics?.sentryDsn);
+      const gaId = MONETIZATION_CONFIG.analytics?.gaMeasurementId;
+      if (ensureGtagLoaded(gaId)) {
+        trackPageView(window.location.pathname + window.location.search, document.title, gaId);
+      }
+      if (MONETIZATION_CONFIG.adsense?.enabled) {
+        ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
+      }
+
+      getSupabase()
+        .then((sb) =>
+          sb.rpc('get_referral_campaign_status').then(({ data }) => {
+            if (data && typeof data.seats_left === 'number') {
+              setCampaignStatus(data);
+            }
+          })
+        )
+        .catch(() => {});
+
+      const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';
+      fetch(`${sbUrl}/functions/v1/telegram-notify?mode=public_stats`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.ok) setPublicStats(data);
+        })
+        .catch(() => {});
+    } catch {}
+  }, [idleWidgetsReady]);
 
   const fetchUserProfile = async (userId) => {
     if (!userId) {
@@ -796,8 +840,11 @@ export default function App() {
     }
   };
 
-  // Listen to Supabase Auth State (deferred so vendor-supabase stays off initial critical bundle)
+  // Listen to Supabase Auth State: immediate for logged-in/OAuth sessions, deferred for anonymous first-paint
   useEffect(() => {
+    const shouldLoadAuthNow = idleWidgetsReady || isAuthModalOpen || hasStoredSupabaseAuth();
+    if (!shouldLoadAuthNow) return undefined;
+
     let active = true;
     let subscription = null;
     getSupabase()
@@ -829,7 +876,7 @@ export default function App() {
       active = false;
       subscription?.unsubscribe?.();
     };
-  }, []);
+  }, [idleWidgetsReady, isAuthModalOpen]);
 
   // Auto-push Mistake Notebook, PYQ Progress, Streaks & Topic Stats to Cloud on change
   useEffect(() => {
@@ -1767,12 +1814,16 @@ export default function App() {
 
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
-        <Footer
-          onOpenPassPro={() => setIsPassProOpen(true)}
-          onOpenLegalModal={(tab) => setLegalModalTab(tab)}
-          onOpenMistakes={() => setIsMistakeModalOpen(true)}
-          onNavigateTab={handleNavigateFromFooter}
-        />
+        {(activeTab !== 'home' || idleWidgetsReady) ? (
+          <Footer
+            onOpenPassPro={() => setIsPassProOpen(true)}
+            onOpenLegalModal={(tab) => setLegalModalTab(tab)}
+            onOpenMistakes={() => setIsMistakeModalOpen(true)}
+            onNavigateTab={handleNavigateFromFooter}
+          />
+        ) : (
+          <div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />
+        )}
       </Suspense>
 
       {/* Mobile Sticky Bottom Navigation */}
@@ -1784,14 +1835,16 @@ export default function App() {
         }}
       />
 
-      <Suspense fallback={null}>
-        <CookieConsentBanner
-          onOpenPrivacy={() => {
-            setActiveTab('privacy-policy');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        />
-      </Suspense>
+      {idleWidgetsReady && (
+        <Suspense fallback={null}>
+          <CookieConsentBanner
+            onOpenPrivacy={() => {
+              setActiveTab('privacy-policy');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Instant non-blocking CBT shift loader toast */}
       {loadingTestId && (
@@ -1982,20 +2035,22 @@ export default function App() {
           />
         )}
 
-        <AiSaarthiWidget
-          user={session?.user || null}
-          lang={selectedLang}
-          activeTab={_activeTab}
-          onOpenAuth={(msg) => openAuthPrompt(msg)}
-          onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
-          onNavigateRoute={(r) => setActiveTab(r, '')}
-          onLaunchWeakMiniMock={handleLaunchWeakMiniMock}
-          onLaunchAdaptiveMock={handleLaunchAdaptiveMock}
-          onOpenMistakes={(filter) => {
-            setMistakeInitialSubject(filter || 'due');
-            setIsMistakeModalOpen(true);
-          }}
-        />
+        {idleWidgetsReady && (
+          <AiSaarthiWidget
+            user={session?.user || null}
+            lang={selectedLang}
+            activeTab={_activeTab}
+            onOpenAuth={(msg) => openAuthPrompt(msg)}
+            onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
+            onNavigateRoute={(r) => setActiveTab(r, '')}
+            onLaunchWeakMiniMock={handleLaunchWeakMiniMock}
+            onLaunchAdaptiveMock={handleLaunchAdaptiveMock}
+            onOpenMistakes={(filter) => {
+              setMistakeInitialSubject(filter || 'due');
+              setIsMistakeModalOpen(true);
+            }}
+          />
+        )}
       </Suspense>
     </div>
     </ErrorBoundary>
