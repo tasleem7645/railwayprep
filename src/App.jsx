@@ -101,6 +101,7 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
+const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 function RouteLoadingFallback({ route }) {
@@ -1629,6 +1630,9 @@ export default function App() {
               isGuestDemoTest={isGuestDemoTest}
             />
           )}
+          {activeTab === 'hi' && (
+            <HindiHomeView onNavigateTab={handleNavigateFromFooter} />
+          )}
           {isExamLandingRoute(activeTab) && (
             <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
@@ -1732,12 +1736,14 @@ export default function App() {
             </>
           )}
 
-          {activeTab === 'daily-quiz' && (
+          {(activeTab === 'daily-quiz' || activeTab === 'hi/daily-quiz') && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
                 <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
-              <DailyQuizView 
+              <DailyQuizView
+                lang={activeTab === 'hi/daily-quiz' ? 'hi' : 'en'}
+                onNavigateTab={handleNavigateFromFooter}
                 user={session?.user || null}
                 hasPassPro={hasPassPro}
                 onOpenAuth={(msg) => openAuthPrompt(msg)}

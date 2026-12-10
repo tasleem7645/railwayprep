@@ -1,0 +1,99 @@
+import React from 'react';
+import { ArrowRight, BookOpen, Play, Zap } from 'lucide-react';
+
+// Hindi home landing (/hi) — entry point for Hindi Google searches.
+const CARDS = [
+  {
+    href: '/hi/rrb-ntpc', route: 'hi/rrb-ntpc', title: 'RRB NTPC',
+    desc: 'CBT-1 और CBT-2 पैटर्न, सिलेबस और हिंदी + English मॉक टेस्ट।',
+  },
+  {
+    href: '/hi/rrb-alp', route: 'hi/rrb-alp', title: 'RRB ALP (Assistant Loco Pilot)',
+    desc: 'CBT-1, CBT-2 Part A/B ट्रेड पैटर्न, सिलेबस और मॉक टेस्ट।',
+  },
+  {
+    href: '/hi/rrb-group-d', route: 'hi/rrb-group-d', title: 'RRB Group D (Level-1)',
+    desc: 'CBT पैटर्न, सिलेबस, PET चरण और मॉक टेस्ट।',
+  },
+  {
+    href: '/hi/daily-quiz', route: 'hi/daily-quiz', title: 'रोज़ का डेली क्विज़',
+    desc: 'रोज़ 10 प्रश्न हिंदी + English में, हल और स्टडी स्ट्रीक के साथ।',
+  },
+];
+
+export default function HindiHomeView({ onNavigateTab }) {
+  const nav = (tab) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!onNavigateTab) return;
+    e.preventDefault();
+    onNavigateTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="bg-white text-[#1C2733]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+        <p className="mb-2 text-[14px] text-[#68707A]">
+          <span className="font-semibold text-[#102A43]">हिंदी</span>
+          {' | '}
+          <a href="/" onClick={nav('home')} className="font-semibold text-[#1D6FB8] hover:underline">English</a>
+        </p>
+        <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
+          रेलवे परीक्षा की तैयारी हिंदी में — मॉक टेस्ट, PYQ और डेली क्विज़
+        </h1>
+        <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
+          RRB NTPC, ALP और Group D के लिए परीक्षा पैटर्न, सिलेबस सारांश और द्विभाषी (हिंदी + English)
+          मॉक टेस्ट एक ही जगह। प्रश्न हल करते समय आप हिंदी और English के बीच भाषा बदल सकते हैं।
+        </p>
+
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {CARDS.map((card) => (
+            <a
+              key={card.route}
+              href={card.href}
+              onClick={nav(card.route)}
+              className="block border border-[#DFE3E8] rounded-lg p-4 sm:p-5 hover:border-[#102A43] bg-white"
+            >
+              <span className="flex items-center gap-2 text-[16px] font-bold text-[#102A43]">
+                {card.route === 'hi/daily-quiz'
+                  ? <Zap className="w-4 h-4 text-[#F06414]" aria-hidden="true" />
+                  : <Play className="w-4 h-4 text-[#F06414]" aria-hidden="true" />}
+                {card.title}
+              </span>
+              <span className="mt-1.5 block text-[15px] text-[#3D4A57] leading-relaxed">{card.desc}</span>
+              <span className="mt-2.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#1D6FB8]">
+                खोलें <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <section className="mt-8 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
+          <h2 className="text-[18px] font-bold text-[#102A43]">अभ्यास शुरू करें</h2>
+          <ul className="mt-3 space-y-2.5 text-[15px]">
+            <li>
+              <a href="/mock-tests" onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                सभी रेलवे मॉक टेस्ट <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+                विषयवार पिछले वर्षों के प्रश्न (PYQ) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href="/syllabus" onClick={nav('syllabus')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                पूरा सिलेबस और चयन चरण <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+          <p className="mt-4 text-[13px] text-[#68707A] leading-relaxed">
+            RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है।
+            नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

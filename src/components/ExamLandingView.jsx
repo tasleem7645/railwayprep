@@ -238,8 +238,139 @@ const ALL_EXAM_LINKS = [
   { href: '/rrb-rpf', route: 'rrb-rpf', label: 'RPF SI & Constable' },
 ];
 
+
+// Hindi (Devanagari) overrides for /hi/* landing pages. Numbers/pattern facts
+// mirror the English FAQs above, which come from railwaySyllabusData.js.
+const HINDI_PAGES = {
+  'rrb-ntpc': {
+    heading: 'RRB NTPC — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट',
+    intro:
+      'RRB NTPC Graduate स्तर और NTPC Undergraduate (12वीं स्तर) की तैयारी एक ही जगह करें: CBT-1 और CBT-2 का परीक्षा पैटर्न, विषयवार सिलेबस सारांश, NTPC के लिए चुने गए द्विभाषी (हिंदी + English) मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    mockLinks: [
+      { label: 'NTPC Graduate मॉक टेस्ट', href: '/mock-tests?exam=ntpc-grad', track: 'ntpc-grad' },
+      { label: 'NTPC UG (12वीं) मॉक टेस्ट', href: '/mock-tests?exam=ntpc-ug', track: 'ntpc-ug' },
+    ],
+    guide: { href: '/guides/rrb-ntpc-ug-graduate-exam-guide', route: 'guides/rrb-ntpc-ug-graduate-exam-guide', label: 'NTPC UG और Graduate परीक्षा गाइड पढ़ें' },
+    answerKey: { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC आंसर की स्कोर चेकर' },
+    cutoff: { href: '/rrb-ntpc-cutoff', route: 'rrb-ntpc-cutoff', label: 'NTPC अपेक्षित कटऑफ बेंचमार्क' },
+    stagesHi: [
+      ['1st Stage CBT (स्क्रीनिंग)', '100 प्रश्न / 90 मिनट। Graduate और UG दोनों के लिए पहला चरण।'],
+      ['2nd Stage CBT (मेरिट निर्णायक)', '120 प्रश्न / 90 मिनट। इसी चरण का स्कोर अंतिम मेरिट तय करता है।'],
+      ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार बुलाए गए अभ्यर्थियों के दस्तावेज़ जाँचे जाते हैं।'],
+      ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+    ],
+    faqs: [
+      { q: 'RRB NTPC CBT-1 का परीक्षा पैटर्न क्या है?', a: 'CBT-1 में 90 मिनट में 100 प्रश्न होते हैं: सामान्य जागरूकता 40, गणित 30 और सामान्य बुद्धिमत्ता व रीज़निंग 30। हर सही उत्तर पर +1 अंक मिलता है और हर गलत उत्तर पर 0.33 अंक कटता है।' },
+      { q: 'NTPC CBT-2, CBT-1 से कैसे अलग है?', a: 'CBT-2 में 90 मिनट में 120 प्रश्न होते हैं: सामान्य जागरूकता 50, गणित 35 और सामान्य बुद्धिमत्ता व रीज़निंग 35। इस पेज के सिलेबस डेटा के अनुसार 2nd Stage CBT का स्कोर ही अंतिम मेरिट तय करता है।' },
+      { q: 'क्या NTPC मॉक टेस्ट हिंदी और English दोनों में हैं?', a: 'हाँ। RailwayPrep पर NTPC मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।' },
+      { q: 'पूरा NTPC सिलेबस और चयन चरण कहाँ देखें?', a: 'विषयवार सारांश इसी पेज पर है, और पूरा सिलेबस पेज NTPC Graduate व UG की योग्यता, मेडिकल मानक और पूरी चयन प्रक्रिया बताता है।' },
+    ],
+  },
+  'rrb-alp': {
+    heading: 'RRB ALP — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट',
+    intro:
+      'RRB ALP (Assistant Loco Pilot) की तैयारी एक ही जगह करें: CBT-1 स्क्रीनिंग पैटर्न, CBT-2 Part A और Part B ट्रेड पैटर्न, विषयवार सिलेबस सारांश, CBAT चरण की जानकारी, ALP के लिए चुने गए द्विभाषी (हिंदी + English) मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    mockLinks: [{ label: 'ALP मॉक टेस्ट', href: '/mock-tests?exam=alp', track: 'alp' }],
+    guide: { href: '/guides/rrb-alp-syllabus-medical-cbat', route: 'guides/rrb-alp-syllabus-medical-cbat', label: 'ALP सिलेबस, मेडिकल और CBAT गाइड पढ़ें' },
+    answerKey: { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: 'ALP आंसर की स्कोर चेकर' },
+    cutoff: { href: '/rrb-alp-cutoff', route: 'rrb-alp-cutoff', label: 'ALP अपेक्षित कटऑफ बेंचमार्क' },
+    stagesHi: [
+      ['1st Stage CBT (स्क्रीनिंग)', '75 प्रश्न / 60 मिनट का स्क्रीनिंग टेस्ट।'],
+      ['2nd Stage CBT — Part A', '100 प्रश्न / 90 मिनट: बेसिक साइंस व इंजीनियरिंग, गणित, रीज़निंग और सामान्य जागरूकता।'],
+      ['2nd Stage CBT — Part B (ट्रेड)', '75 प्रश्न / 60 मिनट का ट्रेड टेस्ट, जिसमें 35% अंक लाना अनिवार्य है।'],
+      ['CBAT (योग्यता परीक्षण)', 'पाँच टेस्ट बैटरियों वाला कंप्यूटर आधारित योग्यता परीक्षण।'],
+      ['दस्तावेज़ सत्यापन और मेडिकल', 'CBAT के बाद दस्तावेज़ सत्यापन और A-1 मेडिकल परीक्षा होती है।'],
+    ],
+    faqs: [
+      { q: 'RRB ALP CBT-1 का परीक्षा पैटर्न क्या है?', a: 'CBT-1, 60 मिनट में 75 प्रश्नों का स्क्रीनिंग टेस्ट है: मानसिक योग्यता (रीज़निंग) 25, गणित 20, सामान्य विज्ञान 20 और सामान्य जागरूकता 10। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।' },
+      { q: 'RRB ALP में CBT-2 Part A और Part B क्या हैं?', a: 'CBT-2 Part A में 90 मिनट में 100 प्रश्न होते हैं (बेसिक साइंस व इंजीनियरिंग, गणित, रीज़निंग और सामान्य जागरूकता)। Part B, 60 मिनट में 75 प्रश्नों का ट्रेड टेस्ट है जिसमें 35% अंक लाना अनिवार्य है।' },
+      { q: 'ALP CBT-2 के बाद क्या होता है?', a: 'चुने गए अभ्यर्थी CBAT (कंप्यूटर आधारित योग्यता परीक्षण) देते हैं, जिसमें पाँच टेस्ट बैटरियाँ होती हैं। इसके बाद दस्तावेज़ सत्यापन और A-1 मेडिकल परीक्षा होती है, जैसा इस पेज के चयन चरणों में बताया गया है।' },
+      { q: 'क्या ALP मॉक टेस्ट हिंदी और English दोनों में हैं?', a: 'हाँ। RailwayPrep पर ALP मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।' },
+    ],
+  },
+  'rrb-group-d': {
+    heading: 'RRB Group D (Level-1) — CBT पैटर्न, सिलेबस और मॉक टेस्ट',
+    intro:
+      'RRB Group D Level-1 की तैयारी एक ही जगह करें: एकल चरण CBT का पैटर्न, विषयवार सिलेबस सारांश, PET चरण की जानकारी, Group D के लिए चुने गए द्विभाषी (हिंदी + English) मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    mockLinks: [{ label: 'Group D मॉक टेस्ट', href: '/mock-tests?exam=groupd', track: 'groupd' }],
+    guide: { href: '/guides/rrb-group-d-level1-rpf-guide', route: 'guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 और RPF गाइड पढ़ें' },
+    answerKey: { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: 'Group D आंसर की स्कोर चेकर' },
+    cutoff: { href: '/rrb-group-d-cutoff', route: 'rrb-group-d-cutoff', label: 'Group D अपेक्षित कटऑफ बेंचमार्क' },
+    stagesHi: [
+      ['CBT (कंप्यूटर आधारित परीक्षा)', '100 प्रश्न / 90 मिनट का एकल चरण CBT।'],
+      ['PET (शारीरिक दक्षता परीक्षण)', 'CBT से चुने गए अभ्यर्थी शारीरिक दक्षता परीक्षण देते हैं।'],
+      ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार दस्तावेज़ों की जाँच होती है।'],
+      ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+    ],
+    faqs: [
+      { q: 'RRB Group D CBT का परीक्षा पैटर्न क्या है?', a: 'Group D CBT में 90 मिनट में 100 प्रश्न होते हैं: सामान्य बुद्धिमत्ता व रीज़निंग 30, गणित 25, सामान्य विज्ञान 25 और सामान्य जागरूकता 20। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।' },
+      { q: 'Group D CBT के बाद क्या होता है?', a: 'CBT से चुने गए अभ्यर्थी शारीरिक दक्षता परीक्षण (PET) देते हैं, इसके बाद दस्तावेज़ सत्यापन और मेडिकल परीक्षा होती है, जैसा इस पेज के चयन चरणों में बताया गया है।' },
+      { q: 'RRB Group D Level-1 के लिए कौन आवेदन कर सकता है?', a: 'इस पेज के सिलेबस डेटा के अनुसार योग्यता 10वीं पास, या ITI (NCVT/SCVT), या NCVT द्वारा दिया गया National Apprenticeship Certificate (NAC) है। पदवार योग्यता हमेशा नवीनतम आधिकारिक अधिसूचना में ज़रूर जाँचें।' },
+      { q: 'क्या Group D मॉक टेस्ट हिंदी और English दोनों में हैं?', a: 'हाँ। RailwayPrep पर Group D मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।' },
+    ],
+  },
+};
+
+const LABELS = {
+  en: {
+    home: 'Home', exams: 'Railway Exams', qualification: 'Qualification: ', pattern: 'Exam pattern',
+    subject: 'Subject', questions: 'Questions', marks: 'Marks', syllabus: 'Syllabus summary',
+    stages: 'Selection stages', start: 'Start practising', pyq: 'Previous-year questions',
+    pyqTopic: 'Topic-wise previous-year questions (PYQs)',
+    fullSyllabus: 'Full syllabus, eligibility & medical standards',
+    dailyQuiz: "Today's daily quiz (10 questions)", dailyQuizHref: '/daily-quiz', dailyQuizRoute: 'daily-quiz',
+    tools: 'Free aspirant tools — score, cutoff & answer key checkers',
+    other: 'Other railway exams', faq: 'Frequently asked questions',
+    disclaimer: 'RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.',
+  },
+  hi: {
+    home: 'होम', exams: 'रेलवे परीक्षाएँ', qualification: 'योग्यता: ', pattern: 'परीक्षा पैटर्न',
+    subject: 'विषय', questions: 'प्रश्न', marks: 'अंक', syllabus: 'सिलेबस सारांश',
+    stages: 'चयन चरण', start: 'अभ्यास शुरू करें', pyq: 'पिछले वर्षों के प्रश्न',
+    pyqTopic: 'विषयवार पिछले वर्षों के प्रश्न (PYQ)',
+    fullSyllabus: 'पूरा सिलेबस, योग्यता और मेडिकल मानक',
+    dailyQuiz: 'आज का डेली क्विज़ (10 प्रश्न)', dailyQuizHref: '/hi/daily-quiz', dailyQuizRoute: 'hi/daily-quiz',
+    tools: 'मुफ़्त टूल — स्कोर, कटऑफ और आंसर की चेकर',
+    other: 'अन्य रेलवे परीक्षाएँ', faq: 'अक्सर पूछे जाने वाले प्रश्न',
+    disclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।',
+  },
+};
+
+const SUBJECT_HI = {
+  'General Awareness': 'सामान्य जागरूकता',
+  'General Intelligence & Reasoning': 'सामान्य बुद्धिमत्ता व रीज़निंग',
+  'General Intelligence and Reasoning': 'सामान्य बुद्धिमत्ता व रीज़निंग',
+  'Mathematics': 'गणित',
+  'Arithmetic': 'अंकगणित',
+  'General Science': 'सामान्य विज्ञान',
+  'Mental Ability (Reasoning)': 'मानसिक योग्यता (रीज़निंग)',
+  'Mental Ability': 'मानसिक योग्यता',
+  'Basic Science & Engineering': 'बेसिक साइंस व इंजीनियरिंग',
+  'Reasoning': 'रीज़निंग',
+  'Trade (Relevant Trade)': 'ट्रेड (संबंधित ट्रेड)',
+  'Relevant Trade': 'संबंधित ट्रेड',
+};
+
+const EXAM_NAME_HI = {
+  'rrb-ntpc-grad': 'RRB NTPC Graduate स्तर',
+  'rrb-ntpc-ug': 'RRB NTPC Undergraduate (12वीं स्तर)',
+  'rrb-alp': 'RRB ALP (Assistant Loco Pilot)',
+  'rrb-group-d': 'RRB Group D (Level-1)',
+};
+
+function trSubject(name, lang) {
+  if (lang !== 'hi') return name;
+  return SUBJECT_HI[name] || name;
+}
+
 export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }) {
-  const page = EXAM_PAGES[routeKey] || EXAM_PAGES['rrb-ntpc'];
+  const lang = String(routeKey).startsWith('hi/') ? 'hi' : 'en';
+  const baseKey = lang === 'hi' ? String(routeKey).slice(3) : routeKey;
+  const page = { ...(EXAM_PAGES[baseKey] || EXAM_PAGES['rrb-ntpc']), ...(lang === 'hi' ? HINDI_PAGES[baseKey] || {} : {}) };
+  const L = LABELS[lang];
+  const counterpart = lang === 'hi'
+    ? { href: `/${baseKey}`, route: baseKey, label: 'English' }
+    : (HINDI_PAGES[baseKey] ? { href: `/hi/${baseKey}`, route: `hi/${baseKey}`, label: 'हिंदी' } : null);
   const exams = page.syllabusIds
     .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
     .filter(Boolean);
@@ -257,13 +388,20 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
     <div className="bg-white text-[#1C2733]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#68707A] mb-3">
-          <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
+          <a href={lang === 'hi' ? '/hi' : '/'} onClick={nav(lang === 'hi' ? 'hi' : 'home')} className="hover:underline">{L.home}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href="/syllabus" onClick={nav('syllabus')} className="hover:underline">Railway Exams</a>
+          <a href="/syllabus" onClick={nav('syllabus')} className="hover:underline">{L.exams}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#1C2733] font-medium">{page.crumb}</span>
         </nav>
 
+        {counterpart && (
+          <p className="mb-2 text-[14px] text-[#68707A]">
+            <span className="font-semibold text-[#102A43]">{lang === 'hi' ? 'हिंदी' : 'English'}</span>
+            {' | '}
+            <a href={counterpart.href} onClick={nav(counterpart.route)} className="font-semibold text-[#1D6FB8] hover:underline">{counterpart.label}</a>
+          </p>
+        )}
         <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">{page.heading}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">{page.intro}</p>
 
@@ -289,21 +427,21 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-white border border-[#C3CCD4] text-[#102A43] text-[15px] font-semibold hover:border-[#102A43]"
           >
             <BookOpen className="w-4 h-4" aria-hidden="true" />
-            Previous-year questions
+            {L.pyq}
           </a>
         </div>
 
         {exams.map((exam) => (
           <section key={exam.id} className="mt-9">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{exam.name}</h2>
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{lang === 'hi' ? (EXAM_NAME_HI[exam.id] || exam.name) : exam.name}</h2>
             {exam.qualification && (
               <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
-                <span className="font-semibold text-[#1C2733]">Qualification: </span>
+                <span className="font-semibold text-[#1C2733]">{L.qualification}</span>
                 {exam.qualification}
               </p>
             )}
 
-            <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Exam pattern</h3>
+            <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">{L.pattern}</h3>
             <div className="mt-3 space-y-4">
               {(exam.stages || []).map((stage) => (
                 <div key={stage.stageName} className="border border-[#DFE3E8] rounded-lg overflow-hidden">
@@ -317,15 +455,15 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                     <table className="w-full text-[15px]">
                       <thead>
                         <tr className="border-b border-[#DFE3E8] text-left">
-                          <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Subject</th>
-                          <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">Questions</th>
-                          <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">Marks</th>
+                          <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">{L.subject}</th>
+                          <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">{L.questions}</th>
+                          <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">{L.marks}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {(stage.table || []).map((row) => (
                           <tr key={row.subject} className="border-b border-[#EEF1F4] last:border-0">
-                            <td className="px-4 py-2.5">{row.subject}</td>
+                            <td className="px-4 py-2.5">{trSubject(row.subject, lang)}</td>
                             <td className="px-4 py-2.5 text-right tabular-nums">{row.questions}</td>
                             <td className="px-4 py-2.5 text-right tabular-nums">{row.marks}</td>
                           </tr>
@@ -337,11 +475,11 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               ))}
             </div>
 
-            <h3 className="mt-7 text-[17px] font-bold text-[#102A43]">Syllabus summary</h3>
+            <h3 className="mt-7 text-[17px] font-bold text-[#102A43]">{L.syllabus}</h3>
             <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
               {(exam.subjectBreakdown || []).map((subject) => (
                 <div key={subject.subject} className="border border-[#DFE3E8] rounded-lg p-4">
-                  <h4 className="text-[15px] font-semibold text-[#102A43]">{subject.subject}</h4>
+                  <h4 className="text-[15px] font-semibold text-[#102A43]">{trSubject(subject.subject, lang)}</h4>
                   <ul className="mt-2 space-y-1.5 text-[15px] text-[#3D4A57] leading-relaxed list-disc pl-5">
                     {(subject.topics || []).map((topic) => (
                       <li key={topic}>{topic}</li>
@@ -351,16 +489,23 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               ))}
             </div>
 
-            {(exam.pipeline || []).length > 0 && (
+            {((lang === 'hi' && page.stagesHi) || (exam.pipeline || []).length > 0) && (
               <>
-                <h3 className="mt-7 text-[17px] font-bold text-[#102A43]">Selection stages</h3>
+                <h3 className="mt-7 text-[17px] font-bold text-[#102A43]">{L.stages}</h3>
                 <ol className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
-                  {exam.pipeline.map((step) => (
-                    <li key={step.step} className="px-4 py-3 text-[15px] leading-relaxed">
-                      <span className="font-semibold text-[#102A43]">{step.step}. {step.title}</span>
-                      <span className="text-[#3D4A57]"> — {step.desc}</span>
-                    </li>
-                  ))}
+                  {lang === 'hi' && page.stagesHi
+                    ? page.stagesHi.map(([title, desc], i) => (
+                        <li key={title} className="px-4 py-3 text-[15px] leading-relaxed">
+                          <span className="font-semibold text-[#102A43]">{i + 1}. {title}</span>
+                          <span className="text-[#3D4A57]"> — {desc}</span>
+                        </li>
+                      ))
+                    : exam.pipeline.map((step) => (
+                        <li key={step.step} className="px-4 py-3 text-[15px] leading-relaxed">
+                          <span className="font-semibold text-[#102A43]">{step.step}. {step.title}</span>
+                          <span className="text-[#3D4A57]"> — {step.desc}</span>
+                        </li>
+                      ))}
                 </ol>
               </>
             )}
@@ -368,7 +513,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
         ))}
 
         <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
-          <h2 className="text-[18px] font-bold text-[#102A43]">Start practising</h2>
+          <h2 className="text-[18px] font-bold text-[#102A43]">{L.start}</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             {page.mockLinks.map((link) => (
               <li key={link.track}>
@@ -379,12 +524,12 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             ))}
             <li>
               <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {L.pyqTopic} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
               <a href="/syllabus" onClick={nav('syllabus', { examId: exams[0]?.id })} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Full syllabus, eligibility &amp; medical standards <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {L.fullSyllabus} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -405,28 +550,33 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               </li>
             )}
             <li>
-              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Today&apos;s daily quiz (10 questions) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <a href={L.dailyQuizHref} onClick={nav(L.dailyQuizRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                {L.dailyQuiz} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
               <a href="/tools" onClick={nav('tools')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Free aspirant tools — score, cutoff &amp; answer key checkers <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {L.tools} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
           </ul>
-          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">Other railway exams</h3>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{L.other}</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
-            {ALL_EXAM_LINKS.filter((l) => l.route !== routeKey).map((l) => (
-              <li key={l.route}>
-                <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#1D6FB8] hover:underline">{l.label}</a>
-              </li>
-            ))}
+            {ALL_EXAM_LINKS.filter((l) => l.route !== baseKey).map((l) => {
+              const hiLink = lang === 'hi' && HINDI_PAGES[l.route]
+                ? { href: `/hi/${l.route}`, route: `hi/${l.route}` }
+                : l;
+              return (
+                <li key={l.route}>
+                  <a href={hiLink.href} onClick={nav(hiLink.route)} className="font-semibold text-[#1D6FB8] hover:underline">{l.label}</a>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
         <section className="mt-9">
-          <h2 className="text-[20px] font-bold text-[#102A43]">Frequently asked questions</h2>
+          <h2 className="text-[20px] font-bold text-[#102A43]">{L.faq}</h2>
           <div className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
             {page.faqs.map((faq) => (
               <details key={faq.q} className="px-4 py-3">
@@ -436,9 +586,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             ))}
           </div>
           <p className="mt-4 text-[13px] text-[#68707A] leading-relaxed">
-            RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
-            Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the
-            official RRB website for your zone.
+{L.disclaimer}
           </p>
         </section>
       </div>
