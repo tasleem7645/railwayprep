@@ -10,6 +10,7 @@ import {
   isRrbZoneRoute,
   isStudyGuideRoute,
   isToolRoute,
+  isExamLandingRoute,
   SEO_ROUTES,
   SITE_ORIGIN,
   LEGAL_PAGE_KEYS,
@@ -71,6 +72,40 @@ const ZONE_SEO_CUTOFF_TRACKS = [
   { id: 'tech3', label: 'RRB Technician Gr-III', test: { title: 'RRB Technician Grade III', exam: 'Technician', maxMarks: 100 } },
   { id: 'groupd', label: 'RRB Group D Level-1', test: { title: 'RRB Group D Level-1', exam: 'Group D', maxMarks: 100 } },
 ];
+
+const EXAM_LANDING_STATIC = {
+  'rrb-ntpc': {
+    heading: 'RRB NTPC — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
+    syllabusIds: ['rrb-ntpc-grad', 'rrb-ntpc-ug'],
+    mockLinks: [
+      { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC Graduate mock tests' },
+      { href: '/mock-tests?exam=ntpc-ug', label: 'NTPC UG (12th) mock tests' },
+    ],
+    guide: { href: '/guides/rrb-ntpc-ug-graduate-exam-guide', label: 'NTPC UG & Graduate exam guide' },
+    answerKey: { href: '/tools/rrb-ntpc-answer-key-calculator', label: 'NTPC answer key score checker' },
+    otherExam: { href: '/rrb-alp', label: 'RRB ALP (Assistant Loco Pilot)' },
+    faqs: [
+      ['What is the RRB NTPC CBT-1 exam pattern?', 'CBT-1 has 100 questions in 90 minutes: General Awareness 40, Mathematics 30 and General Intelligence & Reasoning 30. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
+      ['How is NTPC CBT-2 different from CBT-1?', 'CBT-2 has 120 questions in 90 minutes: General Awareness 50, Mathematics 35 and General Intelligence & Reasoning 35. As per the syllabus data on this page, the 2nd Stage CBT score decides the final merit.'],
+      ['Are NTPC mock tests available in Hindi and English?', 'Yes. The NTPC mock tests and previous-year questions on RailwayPrep are bilingual, so you can practise in Hindi or English and switch language while solving.'],
+      ['Where can I see the full NTPC syllabus and selection stages?', 'The subject-wise summary is on this page, and the complete syllabus page covers eligibility, medical standards and the full selection pipeline for NTPC Graduate and UG.'],
+    ],
+  },
+  'rrb-alp': {
+    heading: 'RRB ALP — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
+    syllabusIds: ['rrb-alp'],
+    mockLinks: [{ href: '/mock-tests?exam=alp', label: 'ALP mock tests' }],
+    guide: { href: '/guides/rrb-alp-syllabus-medical-cbat', label: 'ALP syllabus, medical & CBAT guide' },
+    answerKey: { href: '/tools/rrb-alp-answer-key-calculator', label: 'ALP answer key score checker' },
+    otherExam: { href: '/rrb-ntpc', label: 'RRB NTPC (Graduate & UG)' },
+    faqs: [
+      ['What is the RRB ALP CBT-1 exam pattern?', 'CBT-1 is a screening test of 75 questions in 60 minutes: Mental Ability (Reasoning) 25, Mathematics 20, General Science 20 and General Awareness 10. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
+      ['What are CBT-2 Part A and Part B in RRB ALP?', 'CBT-2 Part A has 100 questions in 90 minutes (Basic Science & Engineering, Mathematics, Reasoning and General Awareness). Part B is a 75-question trade test in 60 minutes with a mandatory 35% qualifying mark.'],
+      ['What happens after ALP CBT-2?', 'Shortlisted candidates appear for the CBAT (computer-based aptitude test) with five test batteries, followed by document verification and the A-1 medical examination, as summarised in the selection stages on this page.'],
+      ['Are ALP mock tests available in Hindi and English?', 'Yes. The ALP mock tests and previous-year questions on RailwayPrep are bilingual, so you can practise in Hindi or English and switch language while solving.'],
+    ],
+  },
+};
 
 function cleanReadableText(raw = '') {
   return cleanMathMarkupToReadable(String(raw || ''))
@@ -202,6 +237,28 @@ function buildStructuredData(route, meta, extra = {}) {
             text: 'Verified duplicate or unactivated failed debits receive a 100% refund within 5 to 7 business days.',
           },
         },
+      ],
+    });
+  }
+
+  if (isExamLandingRoute(route.routeKey)) {
+    const landing = EXAM_LANDING_STATIC[route.routeKey];
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: landing.faqs.map(([q, a]) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    });
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Railway Exams Syllabus', item: `${SITE_ORIGIN}/syllabus` },
+        { '@type': 'ListItem', position: 3, name: landing.heading, item: fullUrl },
       ],
     });
   }
@@ -431,6 +488,8 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/notes', label: 'NCERT Science Notes' },
     { href: '/guides', label: 'Study Guides' },
     { href: '/rrb', label: '21 RRB Zones' },
+    { href: '/rrb-ntpc', label: 'RRB NTPC' },
+    { href: '/rrb-alp', label: 'RRB ALP' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
     { href: '/pricing', label: `Pricing (₹${meta.passProPrice})` },
@@ -450,13 +509,13 @@ function buildStaticNavAndFooterHtml(meta) {
   ];
 
   return {
-    header: `<header style="padding:16px 20px;border-bottom:1px solid #1e293b;background:#070B18;">
+    header: `<header style="padding:16px 20px;border-bottom:1px solid #1e293b;background:#102A43;">
       <a href="/" style="color:#fff;font-weight:800;text-decoration:none;font-size:18px;">${escapeHtml(meta.brandName)}</a>
       <nav aria-label="Main navigation" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;">
         ${navLinks.map((l) => `<a href="${l.href}" style="color:#5eead4;font-size:13px;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}
       </nav>
     </header>`,
-    footer: `<footer style="padding:24px 20px;border-top:1px solid #1e293b;background:#050811;color:#94a3b8;font-size:12px;">
+    footer: `<footer style="padding:24px 20px;border-top:1px solid #1e293b;background:#102A43;color:#C3CCD4;font-size:12px;">
       <p>${escapeHtml(meta.brandName)} is an independent educational portal not affiliated with Ministry of Railways, RRBs, RDSO, or TCS iON.</p>
       <p>Support: <a href="mailto:${escapeHtml(meta.supportEmail)}" style="color:#5eead4;">${escapeHtml(meta.supportEmail)}</a></p>
       <nav aria-label="Legal &amp; Support Links" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;">
@@ -487,6 +546,95 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </section>`
           )
           .join('\n')}
+      </article>`;
+  } else if (isExamLandingRoute(route.routeKey)) {
+    const landing = EXAM_LANDING_STATIC[route.routeKey];
+    const exams = landing.syllabusIds
+      .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
+      .filter(Boolean);
+    const lightTable = (headers, rows) =>
+      `<div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><thead><tr style="background:#F7F8FA;color:#102A43;">${headers
+        .map((h) => `<th style="padding:8px 10px;border:1px solid #DFE3E8;text-align:left;">${escapeHtml(h)}</th>`)
+        .join('')}</tr></thead><tbody>${rows
+        .map(
+          (r) =>
+            `<tr>${r
+              .map((c) => `<td style="padding:8px 10px;border:1px solid #DFE3E8;vertical-align:top;">${escapeHtml(String(c ?? ''))}</td>`)
+              .join('')}</tr>`
+        )
+        .join('')}</tbody></table></div>`;
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/syllabus" style="color:#1D6FB8;">Railway Exams</a> › ${escapeHtml(route.routeKey === 'rrb-alp' ? 'RRB ALP' : 'RRB NTPC')}</p>
+        <h1 style="color:#102A43;">${escapeHtml(landing.heading)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p>
+          ${landing.mockLinks
+            .map(
+              (l, i) =>
+                `<a href="${escapeHtml(l.href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;${i === 0 ? 'background:#F06414;color:#ffffff;' : 'background:#ffffff;color:#102A43;border:1px solid #C3CCD4;'}">${escapeHtml(l.label)}</a>`
+            )
+            .join('')}
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Previous-year questions</a>
+        </p>
+        ${exams
+          .map(
+            (exam) => `
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">${escapeHtml(exam.name)}</h2>
+          ${exam.qualification ? `<p><strong>Qualification:</strong> ${escapeHtml(exam.qualification)}</p>` : ''}
+          <h3 style="color:#102A43;">Exam pattern</h3>
+          ${(exam.stages || [])
+            .map(
+              (stage) => `
+          <h4 style="color:#102A43;margin-bottom:4px;">${escapeHtml(stage.stageName)}</h4>
+          <p style="margin-top:0;color:#3D4A57;">${escapeHtml(stage.duration)} · ${escapeHtml(String(stage.totalQuestions))} questions · ${escapeHtml(stage.marking)}</p>
+          ${lightTable(
+            ['Subject', 'Questions', 'Marks'],
+            (stage.table || []).map((row) => [row.subject, row.questions, row.marks])
+          )}`
+            )
+            .join('\n')}
+          <h3 style="color:#102A43;">Syllabus summary</h3>
+          ${(exam.subjectBreakdown || [])
+            .map(
+              (subject) => `
+          <h4 style="color:#102A43;margin-bottom:4px;">${escapeHtml(subject.subject)}</h4>
+          <ul>${(subject.topics || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('\n')}</ul>`
+            )
+            .join('\n')}
+          ${
+            (exam.pipeline || []).length
+              ? `<h3 style="color:#102A43;">Selection stages</h3>
+          <ol>${exam.pipeline.map((step) => `<li><strong>${escapeHtml(step.title)}</strong> — ${escapeHtml(step.desc)}</li>`).join('\n')}</ol>`
+              : ''
+          }
+        </section>`
+          )
+          .join('\n')}
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Start practising</h2>
+          <ul>
+            ${landing.mockLinks.map((l) => `<li><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;">${escapeHtml(l.label)}</a></li>`).join('\n')}
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise previous-year questions (PYQs)</a></li>
+            <li><a href="/syllabus" style="color:#1D6FB8;">Full syllabus, eligibility &amp; medical standards</a></li>
+            <li><a href="${escapeHtml(landing.guide.href)}" style="color:#1D6FB8;">${escapeHtml(landing.guide.label)}</a></li>
+            <li><a href="${escapeHtml(landing.answerKey.href)}" style="color:#1D6FB8;">${escapeHtml(landing.answerKey.label)}</a></li>
+            <li><a href="${escapeHtml(landing.otherExam.href)}" style="color:#1D6FB8;">Also preparing for ${escapeHtml(landing.otherExam.label)}?</a></li>
+          </ul>
+        </section>
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Frequently asked questions</h2>
+          ${landing.faqs
+            .map(
+              ([q, a]) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;">
+            <summary><strong>${escapeHtml(q)}</strong></summary>
+            <p>${escapeHtml(a)}</p>
+          </details>`
+            )
+            .join('\n')}
+          <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.</p>
+        </section>
       </article>`;
   } else if (route.routeKey === 'pricing') {
     mainInner = `
@@ -572,6 +720,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:20px;">
           <h2>Detailed Exam Blueprints &amp; Medical Rules</h2>
           <ul>
+            <li><a href="/rrb-ntpc" style="color:#5eead4;">RRB NTPC CBT-1 &amp; CBT-2 Pattern, Syllabus &amp; Mock Tests</a></li>
+            <li><a href="/rrb-alp" style="color:#5eead4;">RRB ALP CBT-1 &amp; CBT-2 Pattern, Syllabus &amp; Mock Tests</a></li>
             <li><a href="/guides/rrb-alp-syllabus-medical-cbat" style="color:#5eead4;">RRB ALP CEN 01/2026 Complete Guide: 11,127 Vacancies, A-1 Vision &amp; 5 CBAT Batteries</a></li>
             <li><a href="/guides/rrb-ntpc-ug-graduate-exam-guide" style="color:#5eead4;">RRB NTPC UG &amp; Graduate Level Complete Pattern &amp; Post-Wise Breakup</a></li>
             <li><a href="/guides/rrb-group-d-level1-rpf-guide" style="color:#5eead4;">RRB Group D (22,195 Vacancies) &amp; RPF Syllabus Guide</a></li>
@@ -1121,7 +1271,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         .map((t) => [t.subject, t.chapter, `${t.prevAvg} Q/sh`, `${t.currAvg} Q/sh`, `${t.delta > 0 ? '+' : ''}${t.delta}`]);
       specificHtml = `
         <section style="margin-top:20px;">
-          <h2>Official Railway CBT Chapter-Wise Weightage Matrix (${PYQ_WEIGHTAGE_STATS.summary?.totalUniqueQuestions?.toLocaleString('en-IN') || '21,525'} PYQs Across ${PYQ_WEIGHTAGE_STATS.summary?.totalShifts || 220} Shifts)</h2>
+          <h2>Official Railway CBT Chapter-Wise Weightage Matrix (21,483+ PYQs Across ${PYQ_WEIGHTAGE_STATS.summary?.totalShifts || 220} Shifts)</h2>
           ${renderHtmlTable(
             ['Subject', 'Chapter', 'Total Official PYQs', 'Avg Qs / Shift', 'Subject Share'],
             topChapters
@@ -1312,6 +1462,8 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('StudyGuidesView-');
   } else if (rk === 'rrb' || rk.startsWith('rrb/')) {
     prefixes.push('RrbZonePageView-');
+  } else if (isExamLandingRoute(rk)) {
+    prefixes.push('ExamLandingView-');
   } else if (rk === 'syllabus') {
     prefixes.push('SyllabusView-');
   } else if (rk === 'daily-quiz') {
@@ -1360,42 +1512,35 @@ function replaceOrInsertHeadMeta(
   }
 
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(route.title)}</title>`);
-  out = out.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="description" content="${escapeHtml(route.description)}" />`
-  );
-  out = out.replace(
-    /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="keywords" content="${escapeHtml(route.keywords)}" />`
-  );
-  out = out.replace(
-    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
-    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
-  );
-  out = out.replace(
-    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
-  );
-  out = out.replace(
-    /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:type" content="${escapeHtml(route.ogType || 'website')}" />`
-  );
-  out = out.replace(
-    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:title" content="${escapeHtml(route.title)}" />`
-  );
-  out = out.replace(
-    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:description" content="${escapeHtml(route.description)}" />`
-  );
-  out = out.replace(
-    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:title" content="${escapeHtml(route.title)}" />`
-  );
-  out = out.replace(
-    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
-  );
+
+  // Upsert: replace the tag when the base template has it, insert it before
+  // </head> when it does not.
+  const upsertMeta = (attr, key, value) => {
+    const tag = `<meta ${attr}="${key}" content="${escapeHtml(value)}" />`;
+    const re = new RegExp(`<meta\\b[^>]*\\b${attr}="${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`, 'i');
+    out = re.test(out) ? out.replace(re, tag) : out.replace(/<\/head>/i, `    ${tag}\n  </head>`);
+  };
+
+  upsertMeta('name', 'description', route.description);
+  upsertMeta('name', 'keywords', route.keywords);
+  upsertMeta('name', 'robots', 'index, follow');
+  upsertMeta('property', 'og:title', route.title);
+  upsertMeta('property', 'og:description', route.description);
+  upsertMeta('property', 'og:url', canonicalUrl);
+  upsertMeta('property', 'og:type', route.ogType || 'website');
+  upsertMeta('property', 'og:site_name', 'RailwayPrep PRO');
+  upsertMeta('property', 'og:locale', 'en_IN');
+  upsertMeta('property', 'og:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  upsertMeta('name', 'twitter:card', 'summary_large_image');
+  upsertMeta('name', 'twitter:title', route.title);
+  upsertMeta('name', 'twitter:description', route.description);
+  upsertMeta('name', 'twitter:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+
+  const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`;
+  const canonicalRe = /<link\b[^>]*\brel="canonical"[^>]*>/i;
+  out = canonicalRe.test(out)
+    ? out.replace(canonicalRe, canonicalTag)
+    : out.replace(/<\/head>/i, `    ${canonicalTag}\n  </head>`);
 
   const headInject = [routeModulePreloadHtml, structuredDataHtml, googleHeadTagsHtml]
     .filter(Boolean)

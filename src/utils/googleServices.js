@@ -1,5 +1,22 @@
 // Google AdSense, Google Analytics 4 (gtag.js) & Search Console plug-and-play loaders
 
+// Cookie-consent storage written by CookieConsentBanner.jsx:
+// JSON { status: 'accepted' | 'essential_only', ts }. Analytics (GA4) may
+// load only when status is 'accepted'; no choice yet or 'essential_only'
+// means no gtag script and no analytics events.
+export const CONSENT_STORAGE_KEY = 'railwayprep_cookie_consent_v1';
+
+export function hasAnalyticsConsent() {
+  try {
+    if (typeof window === 'undefined') return false;
+    const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
+    if (!raw) return false;
+    return JSON.parse(raw)?.status === 'accepted';
+  } catch {
+    return false;
+  }
+}
+
 export function isValidAdSensePublisherId(pubId = '') {
   const clean = String(pubId || '').trim();
   return /^ca-pub-\d{10,20}$/.test(clean) && !clean.includes('XXXX');
@@ -51,6 +68,9 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
 export function ensureGtagLoaded(gaId = '') {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   if (!isValidGaMeasurementId(gaId)) return false;
+  // Central consent gate: every caller (src/analytics.js, App.jsx deferred
+  // telemetry) is blocked until the user accepts non-essential cookies.
+  if (!hasAnalyticsConsent()) return false;
 
   if (!window.dataLayer) window.dataLayer = [];
   if (typeof window.gtag !== 'function') {
@@ -82,6 +102,7 @@ export function ensureGtagLoaded(gaId = '') {
 export function trackPageView(pagePath, pageTitle, gaId = '') {
   try {
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    if (!hasAnalyticsConsent()) return;
     if (gaId && !isValidGaMeasurementId(gaId)) return;
     window.gtag('event', 'page_view', {
       page_path: pagePath || window.location.pathname,
@@ -112,6 +133,9 @@ export function ensureClarityLoaded(clarityId = '') {
 export function trackEvent(eventName, params = {}) {
   try {
     if (typeof window === 'undefined') return;
+    // Don't queue events in dataLayer before consent — they would otherwise
+    // be sent retroactively if the user accepts later in the session.
+    if (!hasAnalyticsConsent()) return;
     if (typeof window.gtag !== 'function') {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() {

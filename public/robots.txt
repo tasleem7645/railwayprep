@@ -1,33 +1,39 @@
+# RailwayPrep robots.txt
+# Policy: search engines and AI search/answer assistants may crawl and
+# surface public pages (organic discovery). AI training-only scrapers may
+# not. /api/ is private for every crawler. CSS/JS/assets stay crawlable so
+# pages render correctly for indexing.
+
 User-agent: *
 Allow: /
 Disallow: /api/
 
+# Search engines
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
 User-agent: DuckDuckBot
-Allow: /
-
 User-agent: Applebot
 Allow: /
+Disallow: /api/
 
-# Allow AI Search & Answer Assistants to surface RailwayPrep resources
+# AI search & answer assistants (surface RailwayPrep with citations/links)
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Perplexity-User
-Allow: /
-
 User-agent: Claude-User
 Allow: /
+Disallow: /api/
+
+# AI training-only crawlers (no search/answer traffic in return)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
 
 Sitemap: https://railwayprep.com/sitemap.xml

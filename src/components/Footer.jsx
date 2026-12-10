@@ -114,8 +114,8 @@ export default function Footer({
               </li>
               <li>
                 <a
-                  href="/mock-tests"
-                  onClick={(e) => handleAnchorNav(e, 'mock-tests', { year: 'alp' })}
+                  href="/rrb-alp"
+                  onClick={(e) => handleAnchorNav(e, 'rrb-alp')}
                   className="hover:text-white transition-colors block"
                 >
                   RRB ALP (2026 / 2025)
@@ -124,7 +124,7 @@ export default function Footer({
               <li>
                 <a
                   href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'tech_02_2026' })}
+                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rrb-technician' })}
                   className="hover:text-white transition-colors block"
                 >
                   Technician Gr I &amp; III
@@ -132,8 +132,8 @@ export default function Footer({
               </li>
               <li>
                 <a
-                  href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'ntpc_grad_06_2026' })}
+                  href="/rrb-ntpc"
+                  onClick={(e) => handleAnchorNav(e, 'rrb-ntpc')}
                   className="hover:text-white transition-colors block"
                 >
                   RRB NTPC (Grad &amp; UG)
@@ -142,7 +142,7 @@ export default function Footer({
               <li>
                 <a
                   href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'groupd_09_2025' })}
+                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rrb-group-d' })}
                   className="hover:text-white transition-colors block"
                 >
                   RRB Group D (Level-1)
@@ -151,7 +151,7 @@ export default function Footer({
               <li>
                 <a
                   href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rpf_si_constable' })}
+                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rpf-si-constable' })}
                   className="hover:text-white transition-colors block"
                 >
                   RPF SI &amp; Constable

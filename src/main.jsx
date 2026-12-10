@@ -3,6 +3,11 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 import { triggerOneTimeChunkReload } from './utils/chunkRecovery';
+import { initAnalytics } from './analytics';
+
+// GA4: no-op unless VITE_GA_MEASUREMENT_ID is set at build time AND the
+// user has accepted non-essential cookies (see src/analytics.js).
+initAnalytics();
 
 // Defense-in-depth HTTPS redirect for production domain
 if (

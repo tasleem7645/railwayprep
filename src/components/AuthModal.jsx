@@ -10,6 +10,9 @@ import {
   CheckCircle2,
   Gift,
   ShieldCheck,
+  Eye,
+  EyeOff,
+  KeyRound,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import {
@@ -20,8 +23,19 @@ import {
   shouldUseGoogleIdentityServices,
 } from '../utils/googleIdentityAuth';
 
+const isPasswordRecoveryUrl = () => {
+  try {
+    return /type=recovery/i.test(`${window.location.search || ''}${window.location.hash || ''}`);
+  } catch {
+    return false;
+  }
+};
+
 export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' }) {
-  const [mode, setMode] = useState('login'); // 'login' | 'signup'
+  // 'login' | 'signup' | 'forgot' | 'reset' (reset = set new password after
+  // opening the Supabase recovery email link, which lands with type=recovery)
+  const [mode, setMode] = useState(() => (isPasswordRecoveryUrl() ? 'reset' : 'login'));
+  const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -47,9 +61,16 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const pendingRef = localStorage.getItem('railwayprep_pending_ref');
       if (pendingRef) {
         setRefCode(pendingRef);
-        setMode('signup');
+        setMode((prev) => (prev === 'reset' ? prev : 'signup'));
       }
     } catch (e) {}
+  }, []);
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') setMode('reset');
+    });
+    return () => data?.subscription?.unsubscribe();
   }, []);
 
   const handleGisCredential = useCallback(async (response) => {
@@ -196,6 +217,62 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     }
   };
 
+  const handleForgotPassword = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setSuccessMsg('');
+    if (!email.trim()) {
+      setErrorMsg('Pehle apna registered email likhein, phir reset link bhejein.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: window.location.origin,
+      });
+      if (error) throw error;
+      setSuccessMsg(
+        'Password reset link bhej diya gaya hai. Apne email inbox (aur spam folder) mein link kholkar naya password set karein.'
+      );
+    } catch (err) {
+      setErrorMsg(err.message || 'Reset link nahi bheja ja saka. Email check karke dobara try karein.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResetPassword = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    setSuccessMsg('');
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      setPassword('');
+      setSuccessMsg('Password update ho gaya hai. Ab aap naye password se login kar sakte hain.');
+      setMode('login');
+      if (onAuthSuccess && data?.user) {
+        const { data: sessionData } = await supabase.auth.getSession();
+        if (sessionData?.session) onAuthSuccess(sessionData.session);
+      }
+    } catch (err) {
+      setErrorMsg(
+        err.message ||
+          'Password update nahi ho paya. Reset link expire ho sakta hai — naya link mangwayein.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const switchMode = (next) => {
+    setMode(next);
+    setErrorMsg('');
+    setSuccessMsg('');
+    setShowPassword(false);
+  };
+
   return (
     <div className="fixed inset-0 z-50 bg-[#0D2238]/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
       <div className="max-w-md w-full bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-6 sm:p-8 shadow-xl relative overflow-hidden my-auto">
@@ -219,14 +296,20 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             className="w-14 h-14 rounded-md object-cover mx-auto mb-3 border border-[var(--rp-border)]"
           />
           <h2 className="text-xl font-bold text-[var(--rp-text)]">
-            {mode === 'login' ? 'Welcome Back, Aspirant!' : 'Create Free Student Account'}
+            {mode === 'login'
+              ? 'Welcome Back, Aspirant!'
+              : mode === 'signup'
+              ? 'Create Free Student Account'
+              : mode === 'forgot'
+              ? 'Password Reset Karein'
+              : 'Naya Password Set Karein'}
           </h2>
           <p className="text-xs text-[var(--rp-text-muted)] mt-1">
             {initialMessage || 'Apne Test Scores, Progress aur Pass Pro ko Cloud par sync rakhein'}
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-[11px] font-bold">
             <Gift className="w-3.5 h-3.5 shrink-0" />
-            <span>Welcome Gift: ₹10 Study Wallet + Shifts 2 &amp; 3 Free!</span>
+            <span>Welcome Gift: ₹10 Study Wallet credit (Pass Pro checkout par discount) + Shifts 2 &amp; 3 Free!</span>
           </div>
           {refCode && (
             <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#1E7A46] border border-[var(--rp-border)] text-[11px] font-bold">
@@ -237,7 +320,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         </div>
 
         {/* Google Sign-In Section (Branded GIS on railwayprep.com + OAuth Fallback) */}
-        <div className="w-full space-y-2">
+        <div className={(mode === 'login' || mode === 'signup') ? 'w-full space-y-2' : 'hidden'}>
           <div
             ref={googleBtnContainerRef}
             className={
@@ -278,29 +361,33 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           )}
         </div>
 
+        {(mode === 'login' || mode === 'signup') && (
         <div className="flex items-center gap-3 my-5">
           <div className="flex-1 h-px bg-[var(--rp-border)]" />
           <span className="text-[11px] font-semibold text-[var(--rp-text-muted)] uppercase">or via Email</span>
           <div className="flex-1 h-px bg-[var(--rp-border)]" />
         </div>
+        )}
 
         {/* Mode Toggle */}
+        {(mode === 'login' || mode === 'signup') && (
         <div className="grid grid-cols-2 gap-1.5 p-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] mb-4 text-xs font-bold">
           <button
             type="button"
-            onClick={() => { setMode('login'); setErrorMsg(''); setSuccessMsg(''); }}
+            onClick={() => switchMode('login')}
             className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'login' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
           >
             Login (Sign In)
           </button>
           <button
             type="button"
-            onClick={() => { setMode('signup'); setErrorMsg(''); setSuccessMsg(''); }}
+            onClick={() => switchMode('signup')}
             className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'signup' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
           >
             New Account
           </button>
         </div>
+        )}
 
         {errorMsg && (
           <div className="mb-4 p-3 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-rose-600 text-xs flex items-start gap-2">
@@ -317,7 +404,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         )}
 
         {/* Email Form */}
-        <form onSubmit={handleEmailAuth} className="space-y-3.5">
+        <form onSubmit={mode === 'forgot' ? handleForgotPassword : mode === 'reset' ? handleResetPassword : handleEmailAuth} className="space-y-3.5">
           {mode === 'signup' && (
             <>
               <div>
@@ -328,9 +415,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Rahul Kumar"
+                    placeholder="Apna pura naam likhein"
+                    autoComplete="name"
                     required
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
                   />
                 </div>
               </div>
@@ -342,14 +430,15 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                     type="text"
                     value={refCode}
                     onChange={(e) => setRefCode(e.target.value.toUpperCase())}
-                    placeholder="Friend's Referral Code (e.g. A1B2C3)"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] font-mono uppercase focus:outline-none focus:border-[#1D6FB8]"
+                    placeholder="Referral code likhein (optional)"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal font-mono uppercase focus:outline-none focus:border-[#1D6FB8]"
                   />
                 </div>
               </div>
             </>
           )}
 
+          {mode !== 'reset' && (
           <div>
             <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Email Address</label>
             <div className="relative">
@@ -358,44 +447,94 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="student@gmail.com"
+                placeholder="Apna email likhein"
+                autoComplete="email"
                 required
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
               />
             </div>
           </div>
 
+          )}
+          {mode !== 'forgot' && (
           <div>
-            <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Password</label>
+            <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">
+              {mode === 'reset' ? 'New Password' : 'Password'}
+            </label>
             <div className="relative">
               <Lock className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Min 6 characters"
+                placeholder="Password likhein (kam se kam 6 characters)"
+                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 minLength={6}
                 required
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
+                className="w-full pl-10 pr-11 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface)] transition-colors cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
           </div>
+          )}
+
+          {mode === 'login' && (
+            <div className="text-right">
+              <button
+                type="button"
+                onClick={() => switchMode('forgot')}
+                className="text-[11px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer"
+              >
+                Forgot password?
+              </button>
+            </div>
+          )}
 
           <button
             type="submit"
             disabled={loading}
             className="w-full py-3 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
           >
-            {mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
+            {mode === 'login' ? (
+              <LogIn className="w-4 h-4" />
+            ) : mode === 'signup' ? (
+              <UserPlus className="w-4 h-4" />
+            ) : (
+              <KeyRound className="w-4 h-4" />
+            )}
             <span>
               {loading
                 ? 'Processing...'
                 : mode === 'login'
                 ? 'Login to Dashboard'
-                : 'Create Free Account'}
+                : mode === 'signup'
+                ? 'Create Free Account'
+                : mode === 'forgot'
+                ? 'Send Password Reset Link'
+                : 'Set New Password'}
             </span>
           </button>
         </form>
+
+        {(mode === 'forgot' || mode === 'reset') && (
+          <div className="mt-3 text-center">
+            <button
+              type="button"
+              onClick={() => switchMode('login')}
+              className="text-[11px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer"
+            >
+              Back to Login
+            </button>
+          </div>
+        )}
 
         {/* Official HTTPS Domain & Policy Trust Footer */}
         <div className="mt-5 pt-4 border-t border-[var(--rp-border)] flex flex-col items-center gap-1.5 text-[11px] text-[var(--rp-text-muted)] text-center">

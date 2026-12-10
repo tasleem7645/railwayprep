@@ -27,6 +27,7 @@ import { MathText } from './QuestionContentRenderer';
 import { buildCustomTopicQuiz } from '../utils/pyqHelper';
 import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import { trackEvent } from '../utils/googleServices';
+import { PYQ_COUNT_LABEL } from '../constants';
 
 const SUB_TABS = [
   { id: 'weightage', label: 'Chapter Weightage Matrix', icon: BarChart3 },
@@ -227,7 +228,7 @@ export default function PyqWeightageAnalyzerPanel({
               RRB Exam Weightage, Trend Radar &amp; Top Repeated PYQs Analyzer
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
-              {summary.totalUniqueQuestions.toLocaleString('en-IN')} आधिकारिक रेलवे CBT प्रश्नों (NTPC Grad 2025/2026, NTPC UG, Group D, Technician Gr-III &amp; ALP) का चैप्टर-वाइज वेटेज और बार-बार दोहराए गए प्रश्न।
+              {PYQ_COUNT_LABEL} आधिकारिक रेलवे CBT प्रश्नों (NTPC Grad 2025/2026, NTPC UG, Group D, Technician Gr-III &amp; ALP) का चैप्टर-वाइज वेटेज और बार-बार दोहराए गए प्रश्न।
             </p>
           </div>
 
@@ -258,7 +259,7 @@ export default function PyqWeightageAnalyzerPanel({
           <div className="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-3.5">
             <div className="text-[11px] font-bold text-slate-400">Official PYQs Audited</div>
             <div className="text-lg sm:text-xl font-black text-white mt-0.5">
-              {summary.totalUniqueQuestions.toLocaleString('en-IN')}
+              {PYQ_COUNT_LABEL}
             </div>
             <div className="text-[10px] text-teal-400 font-bold">100% Bilingual Official Keys</div>
           </div>
@@ -314,7 +315,9 @@ export default function PyqWeightageAnalyzerPanel({
                 <span>Select Exam Track ({examProfiles.length} Datasets)</span>
               </div>
               <span className="text-[11px] font-bold text-teal-300">
-                {activeProfile.subtitle}
+                {activeProfile.key === 'all'
+                  ? `${activeProfile.shiftsCount} Shifts • ${PYQ_COUNT_LABEL} Official PYQs`
+                  : activeProfile.subtitle}
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -354,7 +357,9 @@ export default function PyqWeightageAnalyzerPanel({
                 <Layers className="w-4 h-4" />
               </div>
               <div className="text-xl font-black text-white mt-1">
-                {activeProfile.totalQuestions.toLocaleString('en-IN')} Qs
+                {activeProfile.key === 'all'
+                  ? `${PYQ_COUNT_LABEL} Qs`
+                  : `${activeProfile.totalQuestions.toLocaleString('en-IN')} Qs`}
               </div>
               <div className="text-[11px] text-slate-400 mt-0.5">
                 {activeProfile.shiftsCount} Official Shifts • 100% Weightage
