@@ -123,8 +123,8 @@ export default function Footer({
               </li>
               <li>
                 <a
-                  href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rrb-technician' })}
+                  href="/rrb-technician"
+                  onClick={(e) => handleAnchorNav(e, 'rrb-technician')}
                   className="hover:text-white transition-colors block"
                 >
                   Technician Gr I &amp; III
@@ -141,8 +141,8 @@ export default function Footer({
               </li>
               <li>
                 <a
-                  href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rrb-group-d' })}
+                  href="/rrb-group-d"
+                  onClick={(e) => handleAnchorNav(e, 'rrb-group-d')}
                   className="hover:text-white transition-colors block"
                 >
                   RRB Group D (Level-1)
@@ -150,11 +150,29 @@ export default function Footer({
               </li>
               <li>
                 <a
-                  href="/syllabus"
-                  onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rpf-si-constable' })}
+                  href="/rrb-rpf"
+                  onClick={(e) => handleAnchorNav(e, 'rrb-rpf')}
                   className="hover:text-white transition-colors block"
                 >
                   RPF SI &amp; Constable
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/rrb-je"
+                  onClick={(e) => handleAnchorNav(e, 'rrb-je')}
+                  className="hover:text-white transition-colors block"
+                >
+                  RRB JE (Junior Engineer)
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/daily-quiz"
+                  onClick={(e) => handleAnchorNav(e, 'daily-quiz')}
+                  className="hover:text-white transition-colors block"
+                >
+                  Daily Quiz (10 Questions)
                 </a>
               </li>
               <li>

@@ -13,6 +13,7 @@ import { getQuestionImage } from '../utils/pyqHelper';
 import { trackEvent } from '../utils/googleServices';
 import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import AiTrickTutorBox from './AiTrickTutorBox';
+import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
 export default function DailyQuizView({
   user = null,
@@ -38,8 +39,14 @@ export default function DailyQuizView({
   const saveStats = (newCorrect, total) => {
     try {
       const today = new Date().toDateString();
-      const isNewDay = streakData.lastAttemptDate !== today;
-      const updatedStreak = isNewDay ? streakData.streak + 1 : Math.max(1, streakData.streak);
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      // Streak only continues on consecutive calendar days; a gap resets to Day 1.
+      const updatedStreak =
+        streakData.lastAttemptDate === today
+          ? Math.max(1, streakData.streak)
+          : streakData.lastAttemptDate === yesterday
+          ? streakData.streak + 1
+          : 1;
       const updatedTotal = streakData.totalSolved + total;
       const sessionAcc = total > 0 ? (newCorrect / total) * 100 : 0;
       const newAcc = updatedTotal > 0
@@ -83,11 +90,11 @@ export default function DailyQuizView({
               <span>Free Daily Practice Streak</span>
             </div>
 
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Daily Rapid Speed Quizzes
-            </h2>
+            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Daily Railway Quiz — {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+            </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak and check your All-India percentile rank.
+              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-4 tabular-nums">
@@ -98,7 +105,7 @@ export default function DailyQuizView({
                 <Award className="w-4 h-4 text-amber-400" /> 10 Marks (+1.0, -0.33)
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Users className="w-4 h-4 text-emerald-400" /> Bilingual Instant Rank
+                <Users className="w-4 h-4 text-emerald-400" /> Bilingual (हिंदी + English)
               </span>
             </div>
           </div>
@@ -114,7 +121,9 @@ export default function DailyQuizView({
                 {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
               </div>
               <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
-                {streakData.totalSolved} Questions Solved • {streakData.accuracy}% Acc.
+                {streakData.totalSolved > 0
+                  ? `${streakData.totalSolved} Questions Solved \u2022 ${streakData.accuracy}% Acc.`
+                  : 'Aaj ka quiz karke Day 1 streak shuru karo'}
               </div>
             </div>
           </div>
@@ -147,18 +156,18 @@ export default function DailyQuizView({
           <span>Previous Days Archive ({archiveQuizzes.length})</span>
         </button>
 
-        <button
-          onClick={() => setActiveTab('leaderboard')}
-          className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
-            activeTab === 'leaderboard'
-              ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black shadow-lg shadow-teal-950'
-              : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
-          }`}
-        >
-          <Trophy className="w-4 h-4" />
-          <span>Daily Hall of Fame</span>
-        </button>
       </div>
+
+      <nav aria-label="More practice" className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-7">
+        <a href="/mock-tests" className="font-semibold text-[#1D6FB8] hover:underline">Full CBT mock tests</a>
+        <a href="/pyq-explorer" className="font-semibold text-[#1D6FB8] hover:underline">Topic-wise PYQs</a>
+        <a href="/rrb-alp" className="font-semibold text-[#1D6FB8] hover:underline">RRB ALP</a>
+        <a href="/rrb-ntpc" className="font-semibold text-[#1D6FB8] hover:underline">RRB NTPC</a>
+        <a href="/rrb-group-d" className="font-semibold text-[#1D6FB8] hover:underline">RRB Group D</a>
+        <a href={MONETIZATION_CONFIG.community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D6FB8] hover:underline">
+          Daily quiz on Telegram ({MONETIZATION_CONFIG.community.telegramChannelName})
+        </a>
+      </nav>
 
       {/* Tab 1: Today's Quizzes */}
       {activeTab === 'today' && (
@@ -180,9 +189,6 @@ export default function DailyQuizView({
                       : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                   }`}>
                     {quiz.tag}
-                  </span>
-                  <span className="text-xs text-slate-400 font-semibold">
-                    {quiz.attemptsCount} attempts
                   </span>
                 </div>
 
@@ -245,9 +251,6 @@ export default function DailyQuizView({
                   <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
                     {quiz.tag}
                   </span>
-                  <span className="text-xs text-slate-400">
-                    {quiz.attemptsCount} attempts
-                  </span>
                 </div>
 
                 <h3 className="text-lg font-bold text-white mb-1">
@@ -285,81 +288,6 @@ export default function DailyQuizView({
         </div>
       )}
 
-      {/* Tab 3: Daily Hall of Fame Leaderboard */}
-      {activeTab === 'leaderboard' && (
-        <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-3xl mx-auto">
-          <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-800">
-            <div>
-              <h3 className="text-xl font-black text-white flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-amber-400" />
-                <span>Today's All-India Daily Rapid Quiz Leaderboard</span>
-              </h3>
-              <p className="text-xs text-slate-400 mt-1">Real-time toppers based on accuracy and speed</p>
-            </div>
-            <span className="text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full border border-emerald-500/40">
-              LIVE TODAY
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {[
-              { rank: 1, name: 'Ankit Sharma', city: 'Patna, Bihar', score: '10.0 / 10', time: '4m 12s', streak: '14 Days' },
-              { rank: 2, name: 'Pooja Verma', city: 'Prayagraj, UP', score: '10.0 / 10', time: '4m 45s', streak: '19 Days' },
-              { rank: 3, name: 'Rahul Meena', city: 'Jaipur, Rajasthan', score: '9.67 / 10', time: '5m 02s', streak: '11 Days' },
-              { rank: 4, name: 'Deepak Kumar', city: 'Kolkata, WB', score: '9.67 / 10', time: '5m 20s', streak: '8 Days' },
-              { rank: 5, name: 'Vikram Yadav', city: 'Bhopal, MP', score: '9.33 / 10', time: '5m 35s', streak: '6 Days' }
-            ].map((topper) => (
-              <div 
-                key={topper.rank} 
-                className={`p-4 rounded-2xl flex items-center justify-between gap-4 border transition-all ${
-                  topper.rank === 1 
-                    ? 'bg-amber-500/10 border-amber-500/40 text-amber-300' 
-                    : topper.rank === 2 
-                    ? 'bg-slate-800/80 border-slate-700 text-slate-200' 
-                    : 'bg-slate-950/60 border-slate-800 text-slate-300'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs ${
-                    topper.rank === 1 ? 'bg-amber-400 text-slate-950' : topper.rank === 2 ? 'bg-slate-300 text-slate-950' : 'bg-slate-800 text-slate-300'
-                  }`}>
-                    #{topper.rank}
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-white">{topper.name}</div>
-                    <div className="text-[11px] text-slate-400">{topper.city} • 🔥 {topper.streak}</div>
-                  </div>
-                </div>
-
-                <div className="text-right">
-                  <div className="text-sm font-black text-teal-400">{topper.score}</div>
-                  <div className="text-[10px] text-slate-400">{topper.time}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 text-center text-xs text-slate-400 bg-slate-950 p-3 rounded-xl border border-slate-800">
-            💡 Attempt today's rapid quizzes with high accuracy to rank in the Top 10!
-          </div>
-        </div>
-      )}
-
-      {/* Interactive Rapid Quiz Engine Modal */}
-      {activeQuiz && (
-        <RapidQuizRunnerModal
-          quiz={activeQuiz}
-          user={user}
-          hasPassPro={hasPassPro}
-          onOpenAuth={onOpenAuth}
-          onOpenPassPro={onOpenPassPro}
-          onClose={() => setActiveQuiz(null)}
-          onFinishQuiz={(correctCount, total) => {
-            saveStats(correctCount, total);
-          }}
-          onOpenMistakes={onOpenMistakes}
-        />
-      )}
 
     </div>
   );

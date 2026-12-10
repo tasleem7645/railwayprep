@@ -35,6 +35,7 @@ import {
   isStudyGuideRoute,
   isToolRoute,
   isExamLandingRoute,
+  isCutoffRoute,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
@@ -99,6 +100,7 @@ const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsVi
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
+const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 function RouteLoadingFallback({ route }) {
@@ -250,6 +252,8 @@ if (typeof window !== 'undefined') {
     import('./components/StudyGuidesView').catch(() => {});
   } else if (isExamLandingRoute(initialRoute)) {
     import('./components/ExamLandingView').catch(() => {});
+  } else if (isCutoffRoute(initialRoute)) {
+    import('./components/CutoffPageView').catch(() => {});
   } else if (initialRoute === 'syllabus') {
     import('./components/SyllabusView').catch(() => {});
   } else if (initialRoute === 'daily-quiz') {
@@ -497,22 +501,21 @@ export default function App() {
     setActiveTab(tab);
   };
 
-  // Homepage exam cards: ALP/NTPC open their landing pages; the other exams
-  // open the mock-test catalogue pre-filtered (or the syllabus where no
-  // dedicated test track exists yet).
+  // Homepage exam cards: every exam opens its landing page (pattern,
+  // syllabus, filtered mock/PYQ links).
   const handleOpenExamCard = (examId) => {
     if (examId === 'alp') {
       setActiveTab('rrb-alp', '');
     } else if (examId === 'ntpc') {
       setActiveTab('rrb-ntpc', '');
     } else if (examId === 'groupd') {
-      handleNavigateFromFooter('mock-tests', { year: 'groupd' });
+      setActiveTab('rrb-group-d', '');
     } else if (examId === 'tech') {
-      handleNavigateFromFooter('mock-tests', { year: 'tech3' });
+      setActiveTab('rrb-technician', '');
     } else if (examId === 'je') {
-      handleNavigateFromFooter('syllabus', { examId: 'rrb-je' });
+      setActiveTab('rrb-je', '');
     } else if (examId === 'rpf') {
-      handleNavigateFromFooter('syllabus', { examId: 'rpf-si-constable' });
+      setActiveTab('rrb-rpf', '');
     } else {
       setActiveTab('mock-tests', '');
     }
@@ -580,6 +583,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onGlobalSearchKey);
   }, []);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
+  const [showInstallBanner, setShowInstallBanner] = useState(false);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
   const [passProInitialTab, setPassProInitialTab] = useState(null);
@@ -1534,6 +1538,17 @@ export default function App() {
     } catch {}
   };
 
+  // Gentle PWA install prompt: only after 40s engagement, dismissed for 14 days.
+  useEffect(() => {
+    if (!deferredInstallPrompt) return undefined;
+    try {
+      const dismissedAt = Number(localStorage.getItem('railwayprep_install_dismissed_at') || 0);
+      if (Date.now() - dismissedAt < 14 * 24 * 3600 * 1000) return undefined;
+    } catch {}
+    const t = window.setTimeout(() => setShowInstallBanner(true), 40000);
+    return () => window.clearTimeout(t);
+  }, [deferredInstallPrompt]);
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[#1C2733]">
@@ -1616,6 +1631,9 @@ export default function App() {
           )}
           {isExamLandingRoute(activeTab) && (
             <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {isCutoffRoute(activeTab) && (
+            <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
@@ -1871,6 +1889,34 @@ export default function App() {
             }}
           />
         </Suspense>
+      )}
+
+      {showInstallBanner && deferredInstallPrompt && !activeTest && (
+        <div className="fixed left-3 right-3 sm:left-auto sm:right-5 bottom-20 sm:bottom-5 z-40 sm:max-w-sm rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4">
+          <div className="text-[15px] font-bold text-[#102A43]">RailwayPrep app install karo</div>
+          <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">
+            Home screen se ek tap mein daily quiz aur mock test khulega. Koi extra download nahi.
+          </p>
+          <div className="flex gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => { setShowInstallBanner(false); handleInstallPwa(); }}
+              className="h-[42px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-sm font-semibold cursor-pointer"
+            >
+              Install
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setShowInstallBanner(false);
+                try { localStorage.setItem('railwayprep_install_dismissed_at', String(Date.now())); } catch {}
+              }}
+              className="h-[42px] px-4 rounded-md bg-white border border-[#C9D1D9] text-[#1C2733] text-sm font-semibold cursor-pointer"
+            >
+              Baad mein
+            </button>
+          </div>
+        </div>
       )}
 
       {/* Instant non-blocking CBT shift loader toast */}

@@ -24,10 +24,10 @@ import {
 const TARGET_EXAMS = [
   { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train, href: '/rrb-alp', cta: 'Pattern, syllabus & tests' },
   { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target, href: '/rrb-ntpc', cta: 'Pattern, syllabus & tests' },
-  { id: 'groupd', title: 'Group D / Level-1', sub: 'Bilingual mock tests', icon: Zap, href: '/mock-tests?exam=groupd', cta: 'View tests' },
-  { id: 'tech', title: 'Technician I / III', sub: 'CBT-1 + Trade Part B', icon: Wrench, href: '/mock-tests?exam=tech3', cta: 'View tests' },
-  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/syllabus', cta: 'View syllabus' },
-  { id: 'rpf', title: 'RPF SI & Constable', sub: 'Practice sets & PYQs', icon: Shield, href: '/syllabus', cta: 'View syllabus' },
+  { id: 'groupd', title: 'Group D / Level-1', sub: 'CBT pattern & mocks', icon: Zap, href: '/rrb-group-d', cta: 'Pattern, syllabus & tests' },
+  { id: 'tech', title: 'Technician I / III', sub: 'Grade I Signal & III', icon: Wrench, href: '/rrb-technician', cta: 'Pattern, syllabus & tests' },
+  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/rrb-je', cta: 'Pattern, syllabus & tests' },
+  { id: 'rpf', title: 'RPF SI & Constable', sub: 'CBT pattern & practice', icon: Shield, href: '/rrb-rpf', cta: 'Pattern, syllabus & tests' },
 ];
 
 const SAMPLE_QS = [
@@ -63,7 +63,6 @@ export default function HeroSection({
 
   const item = SAMPLE_QS[idx];
   const content = item[lang] || item.en;
-  const activeUsers = publicStats?.active_users;
 
   const openExam = (exam) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -94,9 +93,6 @@ export default function HeroSection({
             >
               Check now <ArrowRight className="w-3.5 h-3.5" />
             </button>
-            {activeUsers ? (
-              <span className="ml-auto text-[#68707A]">{activeUsers}+ students practicing now</span>
-            ) : null}
           </div>
         </div>
       )}
@@ -106,9 +102,6 @@ export default function HeroSection({
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
           <span className="text-[#1C2733] font-medium">Railway Exams 2026</span>
-          {!onOpenParamedicalKey && !onOpenAnswerKey && activeUsers ? (
-            <span className="ml-auto">{activeUsers}+ students practicing now</span>
-          ) : null}
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">

@@ -11,6 +11,7 @@ import {
   isStudyGuideRoute,
   isToolRoute,
   isExamLandingRoute,
+  isCutoffRoute,
   SEO_ROUTES,
   SITE_ORIGIN,
   LEGAL_PAGE_KEYS,
@@ -75,6 +76,7 @@ const ZONE_SEO_CUTOFF_TRACKS = [
 
 const EXAM_LANDING_STATIC = {
   'rrb-ntpc': {
+    crumb: 'RRB NTPC', cutoff: { href: '/rrb-ntpc-cutoff', label: 'NTPC expected cutoff benchmarks' },
     heading: 'RRB NTPC — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-ntpc-grad', 'rrb-ntpc-ug'],
     mockLinks: [
@@ -92,6 +94,7 @@ const EXAM_LANDING_STATIC = {
     ],
   },
   'rrb-alp': {
+    crumb: 'RRB ALP', cutoff: { href: '/rrb-alp-cutoff', label: 'ALP expected cutoff benchmarks' },
     heading: 'RRB ALP — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-alp'],
     mockLinks: [{ href: '/mock-tests?exam=alp', label: 'ALP mock tests' }],
@@ -103,6 +106,61 @@ const EXAM_LANDING_STATIC = {
       ['What are CBT-2 Part A and Part B in RRB ALP?', 'CBT-2 Part A has 100 questions in 90 minutes (Basic Science & Engineering, Mathematics, Reasoning and General Awareness). Part B is a 75-question trade test in 60 minutes with a mandatory 35% qualifying mark.'],
       ['What happens after ALP CBT-2?', 'Shortlisted candidates appear for the CBAT (computer-based aptitude test) with five test batteries, followed by document verification and the A-1 medical examination, as summarised in the selection stages on this page.'],
       ['Are ALP mock tests available in Hindi and English?', 'Yes. The ALP mock tests and previous-year questions on RailwayPrep are bilingual, so you can practise in Hindi or English and switch language while solving.'],
+    ],
+  },
+
+  'rrb-group-d': {
+    crumb: 'RRB Group D', cutoff: { href: '/rrb-group-d-cutoff', label: 'Group D expected cutoff benchmarks' },
+    heading: 'RRB Group D (Level-1) — CBT Pattern, Syllabus and Mock Tests',
+    syllabusIds: ['rrb-group-d'],
+    mockLinks: [{ href: '/mock-tests?exam=groupd', label: 'Group D mock tests' }],
+    guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 & RPF guide' },
+    answerKey: { href: '/tools/rrb-group-d-answer-key-calculator', label: 'Group D answer key score checker' },
+    otherExam: { href: '/rrb-alp', label: 'RRB ALP (Assistant Loco Pilot)' },
+    faqs: [
+      ['What is the RRB Group D CBT exam pattern?', 'The Group D CBT has 100 questions in 90 minutes: General Intelligence & Reasoning 30, Mathematics 25, General Science 25 and General Awareness 20. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
+      ['What happens after the Group D CBT?', 'Candidates shortlisted from the CBT appear for the Physical Efficiency Test (PET), followed by document verification and the medical examination.'],
+      ['Are Group D mock tests available in Hindi and English?', 'Yes. The Group D mock tests and previous-year questions on RailwayPrep are bilingual.'],
+    ],
+  },
+  'rrb-rpf': {
+    crumb: 'RPF SI & Constable',
+    heading: 'RPF SI & Constable — CBT Pattern, Syllabus and Practice',
+    syllabusIds: ['rpf-si-constable'],
+    mockLinks: [{ href: '/mock-tests', label: 'All railway mock tests' }],
+    guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 & RPF guide' },
+    answerKey: { href: '/tools/rrb-answer-key-calculator', label: 'Answer key score checker' },
+    otherExam: { href: '/rrb-group-d', label: 'RRB Group D (Level-1)' },
+    faqs: [
+      ['What is the RPF CBT exam pattern?', 'The RPF CBT has 120 questions in 90 minutes: General Awareness 50, Arithmetic 35 and General Intelligence & Reasoning 35. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
+      ['What happens after the RPF CBT?', 'Shortlisted candidates go through Physical Measurement (PMT) and the Physical Efficiency Test (PET), followed by document verification and the medical examination.'],
+    ],
+  },
+  'rrb-technician': {
+    crumb: 'RRB Technician', cutoff: { href: '/rrb-technician-cutoff', label: 'Technician expected cutoff benchmarks' },
+    heading: 'RRB Technician Grade I & III — CBT Pattern, Syllabus and Mock Tests',
+    syllabusIds: ['rrb-technician'],
+    mockLinks: [{ href: '/mock-tests?exam=tech3', label: 'Technician mock tests' }],
+    guide: { href: '/guides/rrb-technician-je-exam-guide', label: 'Technician & JE exam guide' },
+    answerKey: { href: '/tools/rrb-technician-je-answer-key-calculator', label: 'Technician & JE answer key score checker' },
+    otherExam: { href: '/rrb-je', label: 'RRB JE (Junior Engineer)' },
+    faqs: [
+      ['What is the RRB Technician Grade-III CBT pattern?', 'Grade-III has a single CBT of 100 questions in 90 minutes, with General Science carrying the highest weightage (40 questions) alongside Mathematics, Reasoning and General Awareness. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
+      ['How is Technician Grade-I Signal different?', 'Grade-I Signal also has a single CBT of 100 questions in 90 minutes, but includes Basic Science & Engineering and Basics of Computers & Applications along with Mathematics, Reasoning and General Awareness.'],
+      ['Are Technician mock tests available in Hindi and English?', 'Yes. The Technician mock tests and previous-year questions on RailwayPrep are bilingual.'],
+    ],
+  },
+  'rrb-je': {
+    crumb: 'RRB JE',
+    heading: 'RRB JE (Junior Engineer) — CBT-1 & CBT-2 Pattern, Syllabus and Practice',
+    syllabusIds: ['rrb-je'],
+    mockLinks: [{ href: '/mock-tests', label: 'All railway mock tests' }],
+    guide: { href: '/guides/rrb-technician-je-exam-guide', label: 'Technician & JE exam guide' },
+    answerKey: { href: '/tools/rrb-technician-je-answer-key-calculator', label: 'Technician & JE answer key score checker' },
+    otherExam: { href: '/rrb-technician', label: 'RRB Technician Grade I & III' },
+    faqs: [
+      ['What is the RRB JE CBT-1 exam pattern?', 'CBT-1 is a screening test of 100 questions in 90 minutes: Mathematics 30, General Science 30, General Intelligence & Reasoning 25 and General Awareness 15. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
+      ['What is the RRB JE CBT-2 pattern?', 'CBT-2 has 150 questions in 120 minutes, dominated by Technical Abilities (100 questions) from your core engineering branch, plus General Awareness, Physics & Chemistry, Basics of Computers and Environment & Pollution Control.'],
     ],
   },
 };
@@ -490,6 +548,10 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/rrb', label: '21 RRB Zones' },
     { href: '/rrb-ntpc', label: 'RRB NTPC' },
     { href: '/rrb-alp', label: 'RRB ALP' },
+    { href: '/rrb-group-d', label: 'RRB Group D' },
+    { href: '/rrb-technician', label: 'RRB Technician' },
+    { href: '/rrb-je', label: 'RRB JE' },
+    { href: '/rrb-rpf', label: 'RPF SI & Constable' },
     { href: '/syllabus', label: 'Syllabus' },
     { href: '/daily-quiz', label: 'Daily Quiz' },
     { href: '/pricing', label: `Pricing (₹${meta.passProPrice})` },
@@ -565,7 +627,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         .join('')}</tbody></table></div>`;
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/syllabus" style="color:#1D6FB8;">Railway Exams</a> › ${escapeHtml(route.routeKey === 'rrb-alp' ? 'RRB ALP' : 'RRB NTPC')}</p>
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/syllabus" style="color:#1D6FB8;">Railway Exams</a> › ${escapeHtml(landing.crumb)}</p>
         <h1 style="color:#102A43;">${escapeHtml(landing.heading)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <p>
@@ -620,6 +682,9 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/syllabus" style="color:#1D6FB8;">Full syllabus, eligibility &amp; medical standards</a></li>
             <li><a href="${escapeHtml(landing.guide.href)}" style="color:#1D6FB8;">${escapeHtml(landing.guide.label)}</a></li>
             <li><a href="${escapeHtml(landing.answerKey.href)}" style="color:#1D6FB8;">${escapeHtml(landing.answerKey.label)}</a></li>
+            ${landing.cutoff ? `<li><a href="${escapeHtml(landing.cutoff.href)}" style="color:#1D6FB8;">${escapeHtml(landing.cutoff.label)}</a></li>` : ''}
+            <li><a href="/daily-quiz" style="color:#1D6FB8;">Today's daily quiz (10 questions)</a></li>
+            <li><a href="/tools" style="color:#1D6FB8;">Free aspirant tools — score, cutoff &amp; answer key checkers</a></li>
             <li><a href="${escapeHtml(landing.otherExam.href)}" style="color:#1D6FB8;">Also preparing for ${escapeHtml(landing.otherExam.label)}?</a></li>
           </ul>
         </section>
@@ -634,6 +699,58 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             )
             .join('\n')}
           <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.</p>
+        </section>
+      </article>`;
+  } else if (isCutoffRoute(route.routeKey)) {
+    const CUTOFF_STATIC = {
+      'rrb-ntpc-cutoff': { crumb: 'RRB NTPC', examHref: '/rrb-ntpc', tracks: [
+        { label: 'NTPC Graduate CBT-1 (100 marks)', test: { exam: 'RRB NTPC Graduate', examYear: 'ntpc-grad-2025', maxMarks: 100 } },
+        { label: 'NTPC UG (12th) CBT-1 (100 marks)', test: { exam: 'RRB NTPC', maxMarks: 100 } },
+      ]},
+      'rrb-alp-cutoff': { crumb: 'RRB ALP', examHref: '/rrb-alp', tracks: [
+        { label: 'ALP CBT-1 (75 marks)', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
+        { label: 'ALP CBT-2 Part A (100 marks)', test: { stage: 'CBT-2', examYear: 'cbt2', maxMarks: 100 } },
+      ]},
+      'rrb-group-d-cutoff': { crumb: 'RRB Group D', examHref: '/rrb-group-d', tracks: [
+        { label: 'Group D Level-1 CBT (100 marks)', test: { exam: 'Group D', examYear: 'groupd-2025', maxMarks: 100 } },
+      ]},
+      'rrb-technician-cutoff': { crumb: 'RRB Technician', examHref: '/rrb-technician', tracks: [
+        { label: 'Technician Grade-III CBT (100 marks)', test: { exam: 'Technician', examYear: 'tech3-2024', maxMarks: 100 } },
+      ]},
+    };
+    const cp = CUTOFF_STATIC[route.routeKey];
+    const tbl = (headers, rows) =>
+      `<div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><thead><tr style="background:#F7F8FA;color:#102A43;">${headers.map((h) => `<th style="padding:8px 10px;border:1px solid #DFE3E8;text-align:left;">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td style="padding:8px 10px;border:1px solid #DFE3E8;vertical-align:top;">${escapeHtml(String(c ?? ''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="${cp.examHref}" style="color:#1D6FB8;">${escapeHtml(cp.crumb)}</a> › Expected Cutoff</p>
+        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:12px 16px;color:#7A3E0A;">These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB notice for the real cutoff.</p>
+        ${cp.tracks.map((track) => {
+          const allIndia = getCutoffBenchmark(track.test, 'ALL');
+          return `<section style="margin-top:26px;">
+          <h2 style="color:#102A43;">${escapeHtml(track.label)}</h2>
+          <p style="color:#3D4A57;">${escapeHtml(allIndia.label)}. ${escapeHtml(allIndia.note)}</p>
+          <h3 style="color:#102A43;">All-India expected benchmark by category</h3>
+          ${tbl(['Category', ...CUTOFF_CATEGORIES], [[`Expected safe score / ${allIndia.maxMarks}`, ...CUTOFF_CATEGORIES.map((c) => allIndia.cutoffs[c])]])}
+          <h3 style="color:#102A43;">Zone-wise expected benchmark</h3>
+          ${tbl(['RRB zone', 'Competition', ...CUTOFF_CATEGORIES], RRB_ZONES.filter((z) => z.code !== 'ALL').map((zone) => {
+            const bench = getCutoffBenchmark(track.test, zone.code);
+            return [zone.name, zone.competition, ...CUTOFF_CATEGORIES.map((c) => bench.cutoffs[c])];
+          }))}
+        </section>`;
+        }).join('\n')}
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Reach the safe score</h2>
+          <ul>
+            <li><a href="${cp.examHref}" style="color:#1D6FB8;">${escapeHtml(cp.crumb)} pattern, syllabus &amp; mock tests</a></li>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">Full CBT mock tests</a></li>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise previous-year questions (PYQs)</a></li>
+            <li><a href="/daily-quiz" style="color:#1D6FB8;">Today's daily quiz (10 questions)</a></li>
+            <li><a href="/tools/rrb-cutoff-competition-archive" style="color:#1D6FB8;">Zone cutoff &amp; competition explorer tool</a></li>
+          </ul>
+          <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Official cutoffs are published only by your zone RRB with the result.</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'pricing') {
@@ -1017,8 +1134,16 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   } else if (route.routeKey === 'daily-quiz') {
     mainInner = `
       <article>
-        <h1>${escapeHtml(route.title)}</h1>
+        <h1>Daily Railway Quiz — ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</h1>
         <p>${escapeHtml(route.description)}</p>
+        <p>
+          <a href="/mock-tests" style="color:#1D6FB8;">Full CBT mock tests</a> ·
+          <a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise PYQs</a> ·
+          <a href="/rrb-alp" style="color:#1D6FB8;">RRB ALP</a> ·
+          <a href="/rrb-ntpc" style="color:#1D6FB8;">RRB NTPC</a> ·
+          <a href="/rrb-group-d" style="color:#1D6FB8;">RRB Group D</a> ·
+          <a href="https://t.me/RailwayPrep_Official" style="color:#1D6FB8;">Daily quiz on Telegram (@RailwayPrep_Official)</a>
+        </p>
         <section style="margin-top:20px;">
           <h2>Daily Bilingual Speed Quiz &amp; Consistency Streak System</h2>
           <p>Consistent 10-minute daily revision builds calculation speed and reduces silly negative-marking errors across RRB ALP, Technician, NTPC, and Group D examinations. Completing even one daily rapid quiz or mock paper preserves your active daily streak across guest browsers and cloud-synced student accounts.</p>
@@ -1040,7 +1165,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               .map((item) => `<li><strong>${escapeHtml(item.topic)}:</strong> ${escapeHtml(item.examTip)}</li>`)
               .join('\n')}
           </ul>
-          <p>Also join daily scheduled bilingual PYQ polls (10:00 AM, 06:00 PM &amp; 09:00 PM IST Super-3 Rapid Fire) on Telegram via <a href="https://t.me/RailwayPrep_Official" style="color:#5eead4;">@RailwayPrep_Official</a>.</p>
+          <p>Also join the daily bilingual quiz on Telegram via <a href="https://t.me/RailwayPrep_Official" style="color:#1D6FB8;">@RailwayPrep_Official</a>.</p>
         </section>
       </article>`;
   } else if (route.routeKey === 'tools' || isToolRoute(route.routeKey)) {
