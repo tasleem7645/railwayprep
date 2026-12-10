@@ -76,10 +76,10 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
 
         <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">{paper.title}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-          {paper.examLabel} ({paper.cen}) ka ye previous year paper free mein padho: kul{' '}
-          {paper.totalQuestions} sawal, {paper.durationMinutes} minute ka paper. Neeche pehle 10 sawal
-          jawab ke saath diye hain. Poora paper timer ke saath dena hai to timed mock shuru karo — bina
-          login free mock se shuruaat ho jayegi.
+          Read this {paper.examLabel} ({paper.cen}) previous-year paper free of charge: {paper.totalQuestions}{' '}
+          questions in a {paper.durationMinutes}-minute paper. The first 10 questions, with answers, are
+          given below. To attempt the complete paper with a timer, start the timed mock test — you can
+          begin with a free mock test without logging in.
         </p>
 
         <div className="mt-4 border border-[#DFE3E8] rounded-lg overflow-x-auto">
@@ -111,27 +111,27 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
             onClick={nav('mock-tests')}
             className="inline-flex items-center gap-1.5 bg-[#F06414] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
           >
-            <Play className="w-4 h-4" aria-hidden="true" /> Timed mock do — bina login free
+            <Play className="w-4 h-4" aria-hidden="true" /> Take the timed mock test — free, no login required
           </a>
           <button
             type="button"
             onClick={() => window.print()}
             className="inline-flex items-center gap-1.5 bg-white text-[#102A43] border border-[#C3CCD4] font-semibold text-[15px] px-4 py-2.5 rounded-lg"
           >
-            <Printer className="w-4 h-4" aria-hidden="true" /> Print / PDF save karo
+            <Printer className="w-4 h-4" aria-hidden="true" /> Print / save as PDF
           </button>
         </div>
 
         <section className="mt-9">
           <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
-            Paper ke pehle 10 sawal — jawab ke saath
+            First 10 questions of the paper — with answers
           </h2>
           {questions === null && !loadError && (
-            <p className="mt-3 text-[15px] text-[#68707A]">Sawal load ho rahe hain…</p>
+            <p className="mt-3 text-[15px] text-[#68707A]">Loading questions…</p>
           )}
           {loadError && (
             <p className="mt-3 text-[15px] text-[#3D4A57]">
-              Sawal yahan load nahi ho paaye. Poora paper timed mock mein milega — upar wale button se shuru karo.
+              The questions could not be loaded here. The complete paper is available in the timed mock test — please start it using the button above.
             </p>
           )}
           <ol className="mt-4 space-y-4 list-none">
@@ -160,10 +160,10 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
                   {correct !== null && (
                     <details className="mt-2.5">
                       <summary className="text-[14px] font-semibold text-[#1D6FB8] cursor-pointer">
-                        Sahi jawab dekho
+                        View the correct answer
                       </summary>
                       <p className="mt-1.5 text-[14px] text-[#3D4A57] leading-relaxed">
-                        Sahi jawab: {OPTION_LETTERS[correct]}. {questionText(q?.solution, 'en') || q?.solution?.approach || ''}
+                        Correct answer: {OPTION_LETTERS[correct]}. {questionText(q?.solution, 'en') || q?.solution?.approach || ''}
                       </p>
                     </details>
                   )}
@@ -173,18 +173,18 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           </ol>
           {questions && questions.length > preview.length && (
             <p className="mt-4 text-[15px] text-[#3D4A57]">
-              Baaki {questions.length - preview.length} sawal poore paper ke timed mock mein hain, wahi asal
-              exam jaisa mahaul milega — timer, negative marking aur result analysis ke saath.
+              The remaining {questions.length - preview.length} questions are in the complete timed mock test,
+              which provides a realistic exam experience with a timer, negative marking and result analysis.
             </p>
           )}
         </section>
 
         <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
-          <h2 className="text-[18px] font-bold text-[#102A43]">Aur practice karo</h2>
+          <h2 className="text-[18px] font-bold text-[#102A43]">Continue practising</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
               <a href={paper.mockHref} onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                {paper.examLabel} ke saare timed mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                All {paper.examLabel} timed mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -203,7 +203,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
               </a>
             </li>
           </ul>
-          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{paper.examLabel} ke baaki papers</h3>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">More {paper.examLabel} papers</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {sameExamPapers.map((p) => (
               <li key={p.slug}>

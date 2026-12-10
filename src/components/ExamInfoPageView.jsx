@@ -129,7 +129,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
             onClick={nav('mock-tests')}
             className="inline-flex items-center gap-1.5 bg-[#F06414] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
           >
-            <Play className="w-4 h-4" aria-hidden="true" /> Bina login free mock shuru karo
+            <Play className="w-4 h-4" aria-hidden="true" /> Start a free mock test without logging in
           </a>
           <a
             href={OFFICIAL_RRB_HOME}
@@ -287,7 +287,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
         )}
 
         <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
-          <h2 className="text-[18px] font-bold text-[#102A43]">Taiyaari yahin se shuru karo</h2>
+          <h2 className="text-[18px] font-bold text-[#102A43]">Start your preparation here</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
               <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
@@ -296,7 +296,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
             </li>
             <li>
               <a href={exam.mockHref} onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                {exam.mockLabel} — bina login free mock <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                {exam.mockLabel} — free mock test, no login required <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
@@ -318,7 +318,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
             )}
           </ul>
 
-          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{exam.name} ke baaki page</h3>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">More {exam.name} pages</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {EXAM_INFO_KINDS.filter((k) => k.kind !== kind).map((k) => (
               <li key={k.kind}>
@@ -329,7 +329,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
             ))}
           </ul>
 
-          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">Baaki exams ke {label.toLowerCase()} page</h3>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{label} pages for other exams</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {EXAM_INFO_EXAMS.filter((e) => e.key !== exam.key).map((e) => (
               <li key={e.key}>
@@ -344,7 +344,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
         <p className="mt-6 text-[13px] text-[#68707A] leading-relaxed">
           RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
           Railway Recruitment Boards. Vacancy, dates, admit card and result are final only as published on
-          your zone RRB website. Hamesha official notification check karke hi apply karo.
+          your zone RRB website. Always check the official notification before applying.
         </p>
       </div>
     </div>

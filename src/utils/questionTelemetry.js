@@ -124,14 +124,14 @@ export function computeExamReadinessScore({
 
   let diagnosis = '';
   if (recommendedGear === 'foundation') {
-    diagnosis = `${examLabel} accuracy (${avgAccuracy}%) ko pehle Gear-1 PYQs + Weak Topics se 65%+ par le jayein, phir Hybrid New Pattern lagayein.`;
+    diagnosis = `First raise your ${examLabel} accuracy (${avgAccuracy}%) to 65%+ with Gear-1 PYQs and weak-topic practice, then move on to the Hybrid New Pattern.`;
   } else if (recommendedGear === 'topper') {
-    diagnosis = `PYQ base (${avgAccuracy}%) strong hai! Exam hall mein naye sawalon ka jhatka na lage isliye Gear-3 (100% Unseen Tough) solve karein.`;
+    diagnosis = `Your PYQ base (${avgAccuracy}%) is strong. Practise Gear-3 (100% Unseen Tough) so that unfamiliar questions in the examination hall do not catch you off guard.`;
   } else {
     diagnosis =
       speedTrapRate >= 25
-        ? `Speed Traps (${speedTrapRate}%) marks kaat rahe hain — Gear-2 (60% PYQ + 40% Unseen Pattern) practice sabse best rahega.`
-        : `Gear-2 Hybrid (60% PYQ + 40% New Twists) se ${examLabel} ke upcoming exam pattern aur negative marking par pakad banayein.`;
+        ? `Speed traps (${speedTrapRate}%) are costing you marks — Gear-2 practice (60% PYQ + 40% Unseen Pattern) will help you most.`
+        : `Use Gear-2 Hybrid (60% PYQ + 40% New Twists) to master the upcoming ${examLabel} exam pattern and negative marking.`;
   }
 
   return {

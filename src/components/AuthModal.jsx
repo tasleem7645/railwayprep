@@ -97,7 +97,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (err) {
       setErrorMsg(
         err?.message ||
-          'Google sign-in failed. Aap niche diye alternate Google login se bhi try kar sakte hain.'
+          'Google sign-in failed. Please try the alternative Google sign-in option below.'
       );
       setLoading(false);
       try {
@@ -169,7 +169,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       });
       if (error) throw error;
     } catch (err) {
-      setErrorMsg(err.message || 'Google login failed. Check Supabase Google Auth settings.');
+      setErrorMsg(err.message || 'Google sign-in failed. Please try again.');
       setLoading(false);
     }
   };
@@ -178,9 +178,9 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   // check on signup/reset (min 8 chars, letter + number, common list).
   const validatePassword = (pw) => {
     const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
-    if (!pw || pw.length < 8) return 'Password kam se kam 8 akshar ka rakhein.';
-    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password mein akshar aur number dono rakhein, jaise Ram2026@rail.';
-    if (common.includes(pw.toLowerCase())) return 'Ye password bahut aam hai, kuch alag rakhein.';
+    if (!pw || pw.length < 8) return 'Your password must be at least 8 characters long.';
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Your password must contain both letters and numbers.';
+    if (common.includes(pw.toLowerCase())) return 'This password is too common. Please choose a different password.';
     return '';
   };
 
@@ -193,7 +193,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     try {
       if (mode === 'signup') {
         if (!fullName.trim()) {
-          throw new Error('कृपया अपना पूरा नाम लिखें (Please enter your full name)');
+          throw new Error('Please enter your full name.');
         }
         const pwError = validatePassword(password);
         if (pwError) throw new Error(pwError);
@@ -215,7 +215,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           onClose();
         } else {
           setSuccessMsg(
-            '✅ Account ban gaya hai! Apne Gmail inbox mein verification link check karke click karein, ya sidha login karein.'
+            'Your account has been created. Please open the verification link sent to your email inbox, or log in directly.'
           );
         }
       } else {
@@ -229,7 +229,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         onClose();
       }
     } catch (err) {
-      setErrorMsg(err.message || 'Authentication failed. Please check email & password.');
+      setErrorMsg(err.message || 'Authentication failed. Please check your email address and password.');
     } finally {
       setLoading(false);
     }
@@ -240,7 +240,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setErrorMsg('');
     setSuccessMsg('');
     if (!email.trim()) {
-      setErrorMsg('Pehle apna registered email likhein, phir reset link bhejein.');
+      setErrorMsg('Please enter your registered email address first.');
       return;
     }
     setLoading(true);
@@ -250,10 +250,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       });
       if (error) throw error;
       setSuccessMsg(
-        'Password reset link bhej diya gaya hai. Apne email inbox (aur spam folder) mein link kholkar naya password set karein.'
+        'A password reset link has been sent. Please open the link in your email inbox (including the spam folder) to set a new password.'
       );
     } catch (err) {
-      setErrorMsg(err.message || 'Reset link nahi bheja ja saka. Email check karke dobara try karein.');
+      setErrorMsg(err.message || 'The reset link could not be sent. Please check your email address and try again.');
     } finally {
       setLoading(false);
     }
@@ -273,7 +273,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const { data, error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setPassword('');
-      setSuccessMsg('Password update ho gaya hai. Ab aap naye password se login kar sakte hain.');
+      setSuccessMsg('Your password has been updated. You can now log in with your new password.');
       setMode('login');
       if (onAuthSuccess && data?.user) {
         const { data: sessionData } = await supabase.auth.getSession();
@@ -282,7 +282,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (err) {
       setErrorMsg(
         err.message ||
-          'Password update nahi ho paya. Reset link expire ho sakta hai — naya link mangwayein.'
+          'Your password could not be updated. The reset link may have expired; please request a new link.'
       );
     } finally {
       setLoading(false);
@@ -304,7 +304,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 rounded-md text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface-elevated)] transition-colors cursor-pointer"
-          aria-label="Close login modal"
+          aria-label="Close log-in dialog"
         >
           <X className="w-5 h-5" />
         </button>
@@ -320,24 +320,24 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           />
           <h2 className="text-xl font-bold text-[var(--rp-text)]">
             {mode === 'login'
-              ? 'Welcome Back, Aspirant!'
+              ? 'Welcome back'
               : mode === 'signup'
-              ? 'Create Free Student Account'
+              ? 'Create a Free Student Account'
               : mode === 'forgot'
-              ? 'Password Reset Karein'
-              : 'Naya Password Set Karein'}
+              ? 'Reset Your Password'
+              : 'Set a New Password'}
           </h2>
           <p className="text-xs text-[var(--rp-text-muted)] mt-1">
-            {initialMessage || 'Apne Test Scores, Progress aur Pass Pro ko Cloud par sync rakhein'}
+            {initialMessage || 'Sync your test scores, progress and Pass Pro across devices.'}
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-[11px] font-bold">
             <Gift className="w-3.5 h-3.5 shrink-0" />
-            <span>Welcome Gift: ₹10 Study Wallet credit (Pass Pro checkout par discount) + Shifts 2 &amp; 3 Free!</span>
+            <span>Welcome offer: ₹10 Study Wallet credit towards Pass Pro, plus free access to Shifts 2 and 3.</span>
           </div>
           {refCode && (
             <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#1E7A46] border border-[var(--rp-border)] text-[11px] font-bold">
               <Gift className="w-3.5 h-3.5" />
-              <span>Invite Code {refCode} Applied • Signup ke baad Shifts 2 & 3 Unlock!</span>
+              <span>Invite code {refCode} applied. Shifts 2 and 3 will be unlocked after sign-up.</span>
             </div>
           )}
         </div>
@@ -378,7 +378,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                 disabled={loading}
                 className="text-[11px] text-[#1D6FB8] hover:underline underline underline-offset-2 transition-colors cursor-pointer disabled:opacity-50"
               >
-                Popup blocked or in-app browser? Use alternate Google sign-in
+                If the pop-up is blocked or you are using an in-app browser, use the alternative Google sign-in.
               </button>
             </div>
           )}
@@ -387,7 +387,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         {(mode === 'login' || mode === 'signup') && (
         <div className="flex items-center gap-3 my-5">
           <div className="flex-1 h-px bg-[var(--rp-border)]" />
-          <span className="text-[11px] font-semibold text-[var(--rp-text-muted)] uppercase">or via Email</span>
+          <span className="text-[11px] font-semibold text-[var(--rp-text-muted)] uppercase">or with email</span>
           <div className="flex-1 h-px bg-[var(--rp-border)]" />
         </div>
         )}
@@ -400,7 +400,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             onClick={() => switchMode('login')}
             className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'login' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
           >
-            Login (Sign In)
+            Log In
           </button>
           <button
             type="button"
@@ -438,7 +438,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Apna pura naam likhein"
+                    placeholder="Enter your full name"
                     autoComplete="name"
                     required
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
@@ -453,7 +453,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                     type="text"
                     value={refCode}
                     onChange={(e) => setRefCode(e.target.value.toUpperCase())}
-                    placeholder="Referral code likhein (optional)"
+                    placeholder="Enter referral code (optional)"
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal font-mono uppercase focus:outline-none focus:border-[#1D6FB8]"
                   />
                 </div>
@@ -470,7 +470,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Apna email likhein"
+                placeholder="Enter your email address"
                 autoComplete="email"
                 required
                 className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
@@ -490,7 +490,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password likhein (kam se kam 6 characters)"
+                placeholder="Enter your password"
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 minLength={6}
                 required
@@ -537,7 +537,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
               {loading
                 ? 'Processing...'
                 : mode === 'login'
-                ? 'Login to Dashboard'
+                ? 'Log In to Dashboard'
                 : mode === 'signup'
                 ? 'Create Free Account'
                 : mode === 'forgot'
@@ -554,7 +554,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
               onClick={() => switchMode('login')}
               className="text-[11px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer"
             >
-              Back to Login
+              Back to Log In
             </button>
           </div>
         )}
@@ -563,7 +563,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         <div className="mt-5 pt-4 border-t border-[var(--rp-border)] flex flex-col items-center gap-1.5 text-[11px] text-[var(--rp-text-muted)] text-center">
           <div className="inline-flex items-center gap-1.5 text-[#1E7A46] font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Verified HTTPS Portal • railwayprep.com</span>
+            <span>Secure connection (HTTPS) • railwayprep.com</span>
           </div>
           <div>
             By continuing, you agree to our{' '}

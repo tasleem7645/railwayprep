@@ -291,17 +291,17 @@ CARDS = [
     ("notes-reasoning.webp", 768, 432, "VISUAL NOTES", ["Reasoning"], ["Mind maps + shortcuts", "Coding • Syllogism • Clock"], "CBT Pattern", "puzzle", ["Reasoning"], False),
     ("notes-gk.webp", 768, 432, "VISUAL NOTES", ["Static GK"], ["Railway GK + current affairs", "Zones • History • Articles"], "High Yield Topics", "globe", ["GK"], False),
     ("pdf-gk.webp", 768, 432, "PDF PACK", ["GK PDF Pack"], ["Railway zones + static GK", "Print-ready revision notes"], "Free Download", "book", ["PDF"], False),
-    ("promo-pass-pro.webp", 960, 540, "RAILWAYPREP PRO", ["PRO Pass ₹49"], ["Poora saal • Saare exams", "Koi auto-debit nahi"], "Bina login free mock pehle", "trophy", ["₹49 / saal"], True),
-    ("slide-answer-key.webp", 1200, 670, "ANSWER KEY TOOL", ["Answer Key", "Checker"], ["Raw score + shift rank", "Response sheet se turant result"], "Free Tool", "filecheck", ["Score", "Rank"], False),
+    ("promo-pass-pro.webp", 960, 540, "RAILWAYPREP PRO", ["PRO Pass ₹49"], ["Full Year • All Exams", "No Auto-Debit"], "Free Mock First, No Login Needed", "trophy", ["₹49 / Year"], True),
+    ("slide-answer-key.webp", 1200, 670, "ANSWER KEY TOOL", ["Answer Key", "Checker"], ["Raw Score + Shift Rank", "Instant Result from Your Response Sheet"], "Free Tool", "filecheck", ["Score", "Rank"], False),
     ("slide-cbt-simulator.webp", 1200, 670, "CBT SIMULATOR", ["Speed Radar"], ["Per-question time analysis", "Negative marking control"], "Try Free Mock", "gauge", ["Speed", "Accuracy"], False),
     ("slide-mega-mock.webp", 1200, 670, "LIVE MEGA MOCK", ["All-India", "Mega Mock"], ["Live test + detailed analysis", "Subject-wise performance"], "Weekend Live Test", "trophy", ["Live", "Analysis"], True),
     ("slide-ncert-labs.webp", 1200, 670, "NCERT LABS", ["NCERT Visual", "Labs"], ["Science + Maths visual notes", "Mistake Notebook revision"], "Day 1 → 3 → 7 → 21", "flask", ["Science", "Maths"], False),
     ("tool-cbat-medical.webp", 768, 432, "ALP TOOL", ["CBAT + Medical"], ["Psycho test practice", "Vision self-check"], "ALP Stage 3", "eye", ["CBAT"], False),
     ("tool-pyq-radar.webp", 768, 432, "PYQ TOOL", ["PYQ Weightage", "Radar"], ["Chapter trend analysis", "21,483+ previous questions"], "Topic-Wise Drill", "radar", ["PYQ"], False),
-    ("track-ntpc.webp", 640, 358, "MOCK TESTS", ["RRB NTPC"], ["Graduate + UG CBT"], "Bina login free mock", "train", ["NTPC"], False),
-    ("track-alp.webp", 640, 358, "MOCK TESTS", ["RRB ALP"], ["CBT-1 + CBT-2 series"], "Bina login free mock", "train", ["ALP"], False),
-    ("track-groupd.webp", 640, 358, "MOCK TESTS", ["RRB Group D"], ["Level-1 CBT series"], "Bina login free mock", "train", ["Group D"], False),
-    ("track-tech.webp", 640, 358, "MOCK TESTS", ["Technician"], ["Grade I & III CBT"], "Bina login free mock", "wrench", ["Tech"], False),
+    ("track-ntpc.webp", 640, 358, "MOCK TESTS", ["RRB NTPC"], ["Graduate + UG CBT"], "Free Mock, No Login Needed", "train", ["NTPC"], False),
+    ("track-alp.webp", 640, 358, "MOCK TESTS", ["RRB ALP"], ["CBT-1 + CBT-2 series"], "Free Mock, No Login Needed", "train", ["ALP"], False),
+    ("track-groupd.webp", 640, 358, "MOCK TESTS", ["RRB Group D"], ["Level-1 CBT series"], "Free Mock, No Login Needed", "train", ["Group D"], False),
+    ("track-tech.webp", 640, 358, "MOCK TESTS", ["Technician"], ["Grade I & III CBT"], "Free Mock, No Login Needed", "wrench", ["Tech"], False),
     ("track-pyq.webp", 640, 358, "PYQ BANK", ["PYQ Bank"], ["Topic-wise PYQ drill"], "21,483+ Questions", "target", ["PYQ"], False),
 ]
 
@@ -344,19 +344,19 @@ def og_card(title, subtitle, pill_text, chips, big=None):
 
 OG = [
     ("rrb-ntpc.jpg", "RRB NTPC", "CBT-1 & CBT-2 • Syllabus • Mocks",
-     "Bina login free mock • Hindi + English", ["GA 40", "Maths 30", "Reasoning 30"], ["RRB NTPC"]),
+     "Free Mock, No Login Needed • Hindi + English", ["GA 40", "Maths 30", "Reasoning 30"], ["RRB NTPC"]),
     ("rrb-alp.jpg", "RRB ALP", "CBT-1 & CBT-2 • Syllabus • Mocks",
-     "Bina login free mock • Hindi + English", ["Science", "Maths", "Reasoning"], ["RRB ALP"]),
+     "Free Mock, No Login Needed • Hindi + English", ["Science", "Maths", "Reasoning"], ["RRB ALP"]),
     ("rrb-group-d.jpg", "RRB Group D", "Level-1 CBT • Syllabus • Mocks",
-     "Bina login free mock • Hindi + English", ["GA + Science", "Maths", "Reasoning"], ["RRB", "Group D"]),
+     "Free Mock, No Login Needed • Hindi + English", ["GA + Science", "Maths", "Reasoning"], ["RRB", "Group D"]),
     ("rrb-rpf.jpg", "RRB RPF", "SI & Constable • Syllabus • Practice",
-     "Bina login free mock • Hindi + English", ["GA", "Arithmetic", "Reasoning"], ["RRB RPF"]),
+     "Free Mock, No Login Needed • Hindi + English", ["GA", "Arithmetic", "Reasoning"], ["RRB RPF"]),
     ("rrb-technician.jpg", "RRB Technician", "Grade I & III • Syllabus • Mocks",
-     "Bina login free mock • Hindi + English", ["Science 40", "Maths 25", "Reasoning 25"], ["RRB", "Technician"]),
+     "Free Mock, No Login Needed • Hindi + English", ["Science 40", "Maths 25", "Reasoning 25"], ["RRB", "Technician"]),
     ("rrb-je.jpg", "RRB JE", "CBT-1 & CBT-2 • Syllabus • Practice",
-     "Bina login free mock • Hindi + English", ["CBT-1", "CBT-2", "Technical"], ["RRB JE"]),
-    ("pro-offer.jpg", "PRO Pass", "₹49 / poora saal • Saare exams",
-     "Koi auto-debit nahi", ["1,075+ Mocks", "21,483+ PYQs", "Hindi + English"], ["PRO Pass", "₹49 / saal"]),
+     "Free Mock, No Login Needed • Hindi + English", ["CBT-1", "CBT-2", "Technical"], ["RRB JE"]),
+    ("pro-offer.jpg", "PRO Pass", "₹49 / Full Year • All Exams",
+     "No Auto-Debit", ["1,075+ Mocks", "21,483+ PYQs", "Hindi + English"], ["PRO Pass", "₹49 / Year"]),
 ]
 
 
@@ -377,8 +377,8 @@ def hero(w, h):
     rr(d, [64 * u, 132 * u, w - 330 * u, h - 64 * u], 20 * u, fill=WHITE, outline=LINE, width=int(2 * SS))
     pill(d, 88 * u, 156 * u, "Question 24 / 100", fill=(255, 232, 217), fg=ORANGE_D, size=16 * u)
     pill(d, w - 560 * u, 156 * u, "Maths", fill=BG, fg=NAVY, size=16 * u)
-    text(d, (88 * u, 216 * u), "Ek train 60 km/h ki speed se", "semi", 30 * u, INK)
-    text(d, (88 * u, 258 * u), "3 ghante mein kitni doori tay karegi?", "semi", 30 * u, INK)
+    text(d, (88 * u, 216 * u), "A train travels at 60 km/h.", "semi", 30 * u, INK)
+    text(d, (88 * u, 258 * u), "How far will it travel in 3 hours?", "semi", 30 * u, INK)
     opts = [("A", "120 km", False), ("B", "180 km", True), ("C", "200 km", False), ("D", "240 km", False)]
     oy = 330 * u
     for letter, val, sel in opts:
@@ -426,7 +426,7 @@ def banner_svg():
     <polygon points="101,110 136,110 176,176 136,176" fill="#F06414"/>
   </g>
   <text x="360" y="185" font-family="Arial, Helvetica, sans-serif" font-size="92" font-weight="800" fill="#FFFFFF">RailwayPrep <tspan fill="#F06414">PRO</tspan></text>
-  <text x="364" y="248" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#DCE6F2">Bina login free mock tests • Hindi + English</text>
+  <text x="364" y="248" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#DCE6F2">Free Mock Tests, No Login Needed • Hindi + English</text>
   <rect x="364" y="282" width="150" height="12" rx="6" fill="#F06414"/>
   <text x="540" y="296" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#9FB3C8">railwayprep.com</text>
 </svg>

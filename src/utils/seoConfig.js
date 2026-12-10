@@ -357,6 +357,26 @@ export const STUDY_PLAN_SEO_ROUTES = STUDY_PLANS.flatMap((plan) => [
   },
 ]);
 
+// Free tools + student contribution routes (EN/HI pairs)
+export const FREE_TOOLS_SEO_ROUTES = [
+  { routeKey: 'tools/free-railway-tools', path: '/tools/free-railway-tools', title: 'Free Railway Tools — Eligibility, Salary, Marks, Zone & Typing | RailwayPrep PRO', description: 'Free railway exam tools without login: eligibility checker, salary calculator, marks and normalisation calculator, RRB zone finder and typing test.', keywords: 'railway free tools, tools/free-railway-tools', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/tools/free-railway-tools', path: '/hi/tools/free-railway-tools', lang: 'hi', title: 'मुफ़्त रेलवे टूल्स — योग्यता, सैलरी, मार्क्स, ज़ोन व टाइपिंग | RailwayPrep PRO', description: 'बिना लॉगिन मुफ़्त रेलवे टूल्स: योग्यता जाँच, सैलरी कैलकुलेटर, मार्क्स व नॉर्मलाइज़ेशन, RRB ज़ोन खोज और टाइपिंग टेस्ट।', keywords: 'railway free tools hindi, tools/free-railway-tools', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'tools/railway-eligibility-checker', path: '/tools/railway-eligibility-checker', title: 'Railway Eligibility Checker — Age, Education & Category | RailwayPrep PRO', description: 'Enter date of birth, education and category to see which RRB NTPC, ALP, Group D, Technician and RPF posts you may be eligible for. Confirm with official notification.', keywords: 'railway free tools, tools/railway-eligibility-checker', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/tools/railway-eligibility-checker', path: '/hi/tools/railway-eligibility-checker', lang: 'hi', title: 'रेलवे योग्यता जाँच — उम्र, पढ़ाई व श्रेणी | RailwayPrep PRO', description: 'जन्म तिथि, पढ़ाई और श्रेणी डालकर देखें कि RRB NTPC, ALP, Group D, Technician व RPF की किन नौकरियों के लिए आप योग्य हो सकते हैं।', keywords: 'railway free tools hindi, tools/railway-eligibility-checker', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'tools/railway-salary-calculator', path: '/tools/railway-salary-calculator', title: 'Railway Salary Calculator — In-Hand Pay by Post & Pay Level | RailwayPrep PRO', description: 'Estimate railway in-hand salary by post, pay level and city class with basic pay, DA, HRA and deductions breakup. Estimate only, not official.', keywords: 'railway free tools, tools/railway-salary-calculator', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/tools/railway-salary-calculator', path: '/hi/tools/railway-salary-calculator', lang: 'hi', title: 'रेलवे सैलरी कैलकुलेटर — पोस्ट अनुसार हाथ में वेतन | RailwayPrep PRO', description: 'पोस्ट, पे लेवल और शहर के अनुसार रेलवे की अनुमानित इन-हैंड सैलरी, बेसिक, DA, HRA व कटौती के साथ।', keywords: 'railway free tools hindi, tools/railway-salary-calculator', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'tools/railway-marks-normalisation-calculator', path: '/tools/railway-marks-normalisation-calculator', title: 'Railway Marks & Normalisation Calculator — Raw Score Range | RailwayPrep PRO', description: 'Calculate railway raw score with -1/3 negative marking and an honest normalisation estimate range. No fake rank.', keywords: 'railway free tools, tools/railway-marks-normalisation-calculator', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/tools/railway-marks-normalisation-calculator', path: '/hi/tools/railway-marks-normalisation-calculator', lang: 'hi', title: 'रेलवे मार्क्स व नॉर्मलाइज़ेशन कैलकुलेटर | RailwayPrep PRO', description: '-1/3 नेगेटिव मार्किंग के साथ रेलवे रॉ स्कोर और नॉर्मलाइज़ेशन का ईमानदार अनुमान। कोई झूठी रैंक नहीं।', keywords: 'railway free tools hindi, tools/railway-marks-normalisation-calculator', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'tools/rrb-zone-finder', path: '/tools/rrb-zone-finder', title: 'RRB Zone Finder — Find Your Railway Recruitment Board | RailwayPrep PRO', description: 'Select your state to find the nearest RRB zone, its official website and zone page with cutoff and mock links.', keywords: 'railway free tools, tools/rrb-zone-finder', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/tools/rrb-zone-finder', path: '/hi/tools/rrb-zone-finder', lang: 'hi', title: 'RRB ज़ोन खोजो — अपना रेलवे भर्ती बोर्ड पाओ | RailwayPrep PRO', description: 'अपना राज्य चुनकर पास वाला RRB ज़ोन, उसकी आधिकारिक वेबसाइट और ज़ोन पेज देखें।', keywords: 'railway free tools hindi, tools/rrb-zone-finder', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'tools/railway-typing-test', path: '/tools/railway-typing-test', title: 'Railway Typing Test — WPM & Accuracy + ALP CBAT Practice | RailwayPrep PRO', description: 'Free 60-second typing speed test with WPM and accuracy, plus ALP CBAT psycho practice link. No login needed.', keywords: 'railway free tools, tools/railway-typing-test', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/tools/railway-typing-test', path: '/hi/tools/railway-typing-test', lang: 'hi', title: 'रेलवे टाइपिंग टेस्ट — WPM व सटीकता + ALP CBAT | RailwayPrep PRO', description: 'मुफ़्त 60-सेकंड टाइपिंग टेस्ट, WPM व सटीकता के साथ, और ALP CBAT अभ्यास का लिंक।', keywords: 'railway free tools hindi, tools/railway-typing-test', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'contribute', path: '/contribute', title: 'Fix Questions, Earn Points — Student Contribution | RailwayPrep PRO', description: 'Correct questions, fix Hindi translation, send new questions or notes and earn points towards free PRO days after review.', keywords: 'railway free tools, contribute', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/contribute', path: '/hi/contribute', lang: 'hi', title: 'सवाल सुधारो, पॉइंट पाओ — छात्र योगदान | RailwayPrep PRO', description: 'सवाल सुधारो, हिंदी अनुवाद ठीक करो, नए सवाल या नोट्स भेजो और समीक्षा के बाद पॉइंट से PRO के दिन पाओ।', keywords: 'railway free tools hindi, contribute', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'open-question-bank', path: '/open-question-bank', title: 'Open Railway Question Bank for Teachers & Blogs | RailwayPrep PRO', description: 'Use open railway PYQ pages with RailwayPrep PRO name and link attribution. For teachers, blogs and Telegram channels.', keywords: 'railway free tools, open-question-bank', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+  { routeKey: 'hi/open-question-bank', path: '/hi/open-question-bank', lang: 'hi', title: 'शिक्षकों व ब्लॉग के लिए खुला रेलवे सवाल बैंक | RailwayPrep PRO', description: 'RailwayPrep PRO के नाम और लिंक के साथ खुले रेलवे PYQ पेज इस्तेमाल करें। शिक्षकों, ब्लॉग व Telegram चैनलों के लिए।', keywords: 'railway free tools hindi, open-question-bank', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
+];
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -890,6 +910,7 @@ export const SEO_ROUTES = [
   ...PYQ_TOPIC_SEO_ROUTES,
   ...NOTES_CATEGORY_SEO_ROUTES,
   ...STUDY_PLAN_SEO_ROUTES,
+  ...FREE_TOOLS_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -906,6 +927,22 @@ export const EXAM_LANDING_ROUTE_KEYS = [
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
 export const HREFLANG_PAIRS = {
+  'tools/free-railway-tools': { en: '/tools/free-railway-tools', hi: '/hi/tools/free-railway-tools' },
+  'hi/tools/free-railway-tools': { en: '/tools/free-railway-tools', hi: '/hi/tools/free-railway-tools' },
+  'tools/railway-eligibility-checker': { en: '/tools/railway-eligibility-checker', hi: '/hi/tools/railway-eligibility-checker' },
+  'hi/tools/railway-eligibility-checker': { en: '/tools/railway-eligibility-checker', hi: '/hi/tools/railway-eligibility-checker' },
+  'tools/railway-salary-calculator': { en: '/tools/railway-salary-calculator', hi: '/hi/tools/railway-salary-calculator' },
+  'hi/tools/railway-salary-calculator': { en: '/tools/railway-salary-calculator', hi: '/hi/tools/railway-salary-calculator' },
+  'tools/railway-marks-normalisation-calculator': { en: '/tools/railway-marks-normalisation-calculator', hi: '/hi/tools/railway-marks-normalisation-calculator' },
+  'hi/tools/railway-marks-normalisation-calculator': { en: '/tools/railway-marks-normalisation-calculator', hi: '/hi/tools/railway-marks-normalisation-calculator' },
+  'tools/rrb-zone-finder': { en: '/tools/rrb-zone-finder', hi: '/hi/tools/rrb-zone-finder' },
+  'hi/tools/rrb-zone-finder': { en: '/tools/rrb-zone-finder', hi: '/hi/tools/rrb-zone-finder' },
+  'tools/railway-typing-test': { en: '/tools/railway-typing-test', hi: '/hi/tools/railway-typing-test' },
+  'hi/tools/railway-typing-test': { en: '/tools/railway-typing-test', hi: '/hi/tools/railway-typing-test' },
+  'contribute': { en: '/contribute', hi: '/hi/contribute' },
+  'hi/contribute': { en: '/contribute', hi: '/hi/contribute' },
+  'open-question-bank': { en: '/open-question-bank', hi: '/hi/open-question-bank' },
+  'hi/open-question-bank': { en: '/open-question-bank', hi: '/hi/open-question-bank' },
   home: { en: '/', hi: '/hi' },
   hi: { en: '/', hi: '/hi' },
   'rrb-ntpc': { en: '/rrb-ntpc', hi: '/hi/rrb-ntpc' },

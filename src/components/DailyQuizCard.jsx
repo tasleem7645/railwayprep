@@ -21,7 +21,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-xs font-semibold text-[var(--rp-text)] tabular-nums">
                 <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'text-[#1E7A46]' : 'text-[var(--rp-text-muted)]'}`} />
-                <span>{activeStreak > 0 ? `${activeStreak} Day Streak \u2022 ${totalSessions} Tests Done` : 'Streak abhi shuru nahi \u2014 aaj ka quiz karke Day 1 banao'}</span>
+                <span>{activeStreak > 0 ? `${activeStreak} Day Streak \u2022 ${totalSessions} Tests Done` : 'No streak yet \u2014 take today\'s quiz to start Day 1'}</span>
               </div>
             </div>
 
@@ -29,7 +29,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
               Today&apos;s RRB ALP CBT-1 Daily Rapid Quiz
             </h3>
             <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2 leading-relaxed">
-              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to build your daily study streak, with instant solutions after you submit.
+              10 handpicked questions covering Science numerical questions, arithmetic shortcuts and railway general knowledge. Solve in 10 minutes to build your daily study streak, with instant solutions after you submit.
             </p>
 
             {/* Compact Consistency Progress Bar */}
@@ -48,7 +48,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--rp-text-muted)] mt-4 tabular-nums">
               <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#102A43]" /> 10 Mins Duration
+                <Clock className="w-4 h-4 text-[#102A43]" /> 10-Minute Duration
               </span>
               <span className="flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-[#102A43]" /> 10 Marks (+1, -0.33)
@@ -65,7 +65,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
               onClick={onStartMock}
               className="rp-cta-primary w-full lg:w-auto px-8 py-3.5 sm:py-4 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
             >
-              <span>Attempt Daily Quiz Free</span>
+              <span>Take the Free Daily Quiz</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

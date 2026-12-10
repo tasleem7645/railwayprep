@@ -32,9 +32,9 @@ import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
 
 const QUICK_FOLLOWUPS = [
-  'Step 2 aur simple samjhao',
-  'Option elimination trick batao',
-  'Isi pattern ka 1 aur practice MCQ do',
+  'Explain Step 2 in simpler terms.',
+  'Show me the option-elimination shortcut.',
+  'Give me one more practice MCQ based on the same pattern.',
 ];
 
 export default function AiTrickTutorBox({
@@ -104,7 +104,7 @@ export default function AiTrickTutorBox({
     setSpeaking(false);
 
     if (!user) {
-      if (onOpenAuth) onOpenAuth('✨ AI Hindi Trick Tutor use karne ke liye free account login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in with a free account to use the AI Trick Tutor.');
       return;
     }
 
@@ -133,8 +133,8 @@ export default function AiTrickTutorBox({
 
       if (data?.configured === false) {
         const fallbackText = fallbackHint
-          ? `💡 **Quick Hint (Built-in):**\n${fallbackHint}\n\n(Note: Live custom AI explanations ke liye admin Supabase Secrets mein Free GEMINI_API_KEY add karein.)`
-          : 'ℹ️ Admin Supabase Secrets mein Free GEMINI_API_KEY set hote hi live AI Hindi shortcuts yahan load honge.';
+          ? `💡 **Quick Hint (Built-in):**\n${fallbackHint}\n\n(This feature is being set up. Please try again shortly for a personalised AI explanation.)`
+          : 'This feature is being set up. Please try again shortly.';
         setResponsesByMode((prev) => ({
           ...prev,
           [cacheKeyLocal]: { text: fallbackText, cached: false, model: 'built-in', remainingFresh: null, cacheKey: '' },
@@ -167,7 +167,7 @@ export default function AiTrickTutorBox({
       });
     } catch (err) {
       if (err?.limitReached) setLimitHit(true);
-      setErrorMsg(err?.message || 'AI Tutor load karne mein problem aayi.');
+      setErrorMsg(err?.message || 'We could not load the AI Tutor. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -177,7 +177,7 @@ export default function AiTrickTutorBox({
     const fq = String(overrideQ ?? followupInput).trim();
     if (!fq || followupLoading || !activeEntry?.text) return;
     if (!user) {
-      if (onOpenAuth) onOpenAuth('✨ Follow-up doubt puchhne ke liye login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in to ask a follow-up question.');
       return;
     }
     if (!overrideQ) setFollowupInput('');
@@ -199,7 +199,7 @@ export default function AiTrickTutorBox({
         ]),
       });
       if (!data?.ok || !data?.explanation) {
-        throw new Error(data?.error || 'Follow-up answer nahi mil paaya.');
+        throw new Error(data?.error || 'We could not obtain a follow-up answer. Please try again.');
       }
       setFollowupReplies((prev) => [...prev, { q: fq, a: data.explanation, model: data.model }]);
     } catch (err) {
@@ -242,7 +242,7 @@ export default function AiTrickTutorBox({
   const handleTwinCheck = async () => {
     if (twinLoading) return;
     if (!user) {
-      if (onOpenAuth) onOpenAuth('🧪 15-Sec Twin Verification ke liye free login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in with a free account to use the 15-second Twin Verification.');
       return;
     }
     setErrorMsg('');
@@ -291,7 +291,7 @@ export default function AiTrickTutorBox({
   const handleGenerateNextVariant = async (forceFresh = false) => {
     if (variantLoading) return;
     if (!user) {
-      if (onOpenAuth) onOpenAuth('⚡ Harder 2026 Variant solve karne ke liye free login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in with a free account to solve the harder 2026 variant.');
       return;
     }
     setErrorMsg('');
@@ -458,7 +458,7 @@ export default function AiTrickTutorBox({
                 }`}
               >
                 {speaking ? <Square className="w-3 h-3 fill-amber-200" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
-                <span>{speaking ? 'Stop Audio' : 'सुनें (AI Voice)'}</span>
+                <span>{speaking ? 'Stop Audio' : lang === 'en' ? 'Listen' : 'सुनें'}</span>
               </button>
               <button
                 type="button"
@@ -663,7 +663,7 @@ export default function AiTrickTutorBox({
                 type="text"
                 value={followupInput}
                 onChange={(e) => setFollowupInput(e.target.value)}
-                placeholder="Is step par koi follow-up doubt puchhein..."
+                placeholder="Ask a follow-up question about this step..."
                 className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
               />
               <button

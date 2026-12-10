@@ -144,11 +144,11 @@ export default function PhotoDoubtSolverPanel({
     setSpeaking(false);
 
     if (!user) {
-      if (onOpenAuth) onOpenAuth('📸 AI Camera Doubt Solver use karne ke liye free account login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in with a free account to use the AI Camera Doubt Solver.');
       return;
     }
     if (!imageB64) {
-      setErrorMsg('Pehle kisi Maths, Science ya PYQ question ki clear photo upload / capture karein.');
+      setErrorMsg('Please first upload or capture a clear photograph of a Mathematics, Science or PYQ question.');
       return;
     }
 
@@ -163,7 +163,7 @@ export default function PhotoDoubtSolverPanel({
       });
 
       if (data?.configured === false) {
-        setAnswer('ℹ️ Camera Photo Doubt Solver abhi setup pending hai — Supabase Secrets mein Free GEMINI_API_KEY add hote hi live kaam karega.');
+        setAnswer('This feature is being set up. Please try again shortly.');
         return;
       }
       if (!data?.ok || !data?.explanation) {
@@ -183,7 +183,7 @@ export default function PhotoDoubtSolverPanel({
       });
     } catch (err) {
       if (err?.limitReached) setLimitHit(true);
-      setErrorMsg(err?.message || 'Photo solve karne mein samasya aayi.');
+      setErrorMsg(err?.message || 'We could not solve this photograph. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -194,7 +194,7 @@ export default function PhotoDoubtSolverPanel({
     const fq = followupInput.trim();
     if (!fq || followupLoading || !answer) return;
     if (!user) {
-      if (onOpenAuth) onOpenAuth('✨ Follow-up puchhne ke liye login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in to ask a follow-up question.');
       return;
     }
     setFollowupInput('');
@@ -214,12 +214,12 @@ export default function PhotoDoubtSolverPanel({
         ]),
       });
       if (!data?.ok || !data?.explanation) {
-        throw new Error(data?.error || 'Follow-up response nahi mil paaya.');
+        throw new Error(data?.error || 'We could not obtain a follow-up response. Please try again.');
       }
       setFollowupReplies((prev) => [...prev, { q: fq, a: data.explanation }]);
     } catch (err) {
       if (err?.limitReached) setLimitHit(true);
-      setErrorMsg(err?.message || 'Follow-up solve karne mein samasya aayi.');
+      setErrorMsg(err?.message || 'We could not answer the follow-up question. Please try again.');
     } finally {
       setFollowupLoading(false);
     }
@@ -258,7 +258,7 @@ export default function PhotoDoubtSolverPanel({
     const qText = structuredMcq?.question || caption.trim() || answer.slice(0, 260);
     if (!qText || twinLoading) return;
     if (!user) {
-      if (onOpenAuth) onOpenAuth('🧪 Twin Verification ke liye free login karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in with a free account to use Twin Verification.');
       return;
     }
     setTwinLoading(true);
@@ -318,7 +318,9 @@ export default function PhotoDoubtSolverPanel({
             <span>AI Photo / Book Screenshot Doubt Solver</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            YCT / Rukmini किताब, नोटबुक या PDF के किसी भी कठिन सवाल की फ़ोटो अपलोड, Rotate व Crop करें — 5 सेकंड में स्टेप-बाय-स्टेप समाधान व Playable MCQ पाएं।
+            {lang === 'hi'
+              ? 'YCT / Rukmini पुस्तक, नोटबुक या PDF के किसी भी कठिन प्रश्न की फ़ोटो अपलोड करें, उसे घुमाएँ या काटें, और 5 सेकंड में चरणबद्ध समाधान तथा अभ्यास योग्य बहुविकल्पीय प्रश्न प्राप्त करें।'
+              : 'Upload a photograph of any difficult question from a YCT / Rukmini book, notebook or PDF, rotate or crop it, and receive a step-by-step solution and a playable MCQ within 5 seconds.'}
           </p>
         </div>
 
@@ -328,7 +330,7 @@ export default function PhotoDoubtSolverPanel({
           className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-black text-teal-300 inline-flex items-center gap-1.5 cursor-pointer self-start"
         >
           <Globe className="w-3.5 h-3.5" />
-          <span>{lang === 'hi' ? 'Hinglish / हिंदी' : 'English'}</span>
+          <span>{lang === 'hi' ? 'हिंदी' : 'English'}</span>
         </button>
       </div>
 
@@ -420,7 +422,7 @@ export default function PhotoDoubtSolverPanel({
               type="text"
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              placeholder={listeningHint ? 'Sun raha hoon... apna hint boliye' : 'Optional hint: e.g., Find x, or explain C9 method...'}
+              placeholder={listeningHint ? (lang === 'hi' ? 'सुन रहा हूँ... अपना संकेत बोलिए' : 'Listening... please speak your hint') : 'Optional hint: e.g., Find x, or explain the C9 method...'}
               className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
             />
             {isSpeechRecognitionSupported() && (
@@ -491,12 +493,12 @@ export default function PhotoDoubtSolverPanel({
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-300 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5">
                 <LogIn className="w-3.5 h-3.5 text-teal-400" />
-                <span>Login karke roz 2 Free AI doubts + Camera Solver payein.</span>
+                <span>Sign in to receive 2 free AI doubt solutions every day, plus access to the Camera Solver.</span>
               </span>
               {onOpenAuth && (
                 <button
                   type="button"
-                  onClick={() => onOpenAuth('📸 AI Photo Doubt Solver ke liye 1-Click Login karein!')}
+                  onClick={() => onOpenAuth('Please sign in to use the AI Photo Doubt Solver.')}
                   className="px-2.5 py-1 rounded-lg bg-teal-500 text-slate-950 font-black text-[11px] cursor-pointer shrink-0"
                 >
                   Login
@@ -558,7 +560,7 @@ export default function PhotoDoubtSolverPanel({
                     className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     {speaking ? <Square className="w-3 h-3 fill-amber-300 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
-                    <span>{speaking ? 'Stop Audio' : 'सुनें (AI Voice)'}</span>
+                    <span>{speaking ? 'Stop Audio' : lang === 'hi' ? 'सुनें' : 'Listen'}</span>
                   </button>
                   <button
                     type="button"
@@ -655,7 +657,7 @@ export default function PhotoDoubtSolverPanel({
                     type="text"
                     value={followupInput}
                     onChange={(e) => setFollowupInput(e.target.value)}
-                    placeholder="Is solution par koi follow-up doubt puchhein (e.g., Step 2 kaise aaya?)"
+                    placeholder="Ask a follow-up question about this solution (e.g., How was Step 2 derived?)"
                     className="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
                   />
                   <button
@@ -670,14 +672,28 @@ export default function PhotoDoubtSolverPanel({
             </div>
           ) : (
             <div className="p-6 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3 text-xs text-slate-300">
-              <div className="font-black text-white text-sm">कैसे काम करता है AI Camera Solver 2.0?</div>
-              <ul className="space-y-1.5 text-slate-400">
-                <li>1️⃣ किसी भी Maths, Reasoning, General Science या PYQ प्रश्न की फ़ोटो अपलोड करें (चाहें तो Rotate / Crop करें)।</li>
-                <li>2️⃣ हमारा Gemini Vision + Python Engine सवाल को Auto-Zoom व Verify करके सटीक स्टेप्स व 5-सेकंड शॉर्ट ट्रिक देगा।</li>
-                <li>3️⃣ Subject/Options ऑटो-एक्सट्रैक्ट होकर आपकी Mistake Notebook में playable MCQ के रूप में सेव हो जाएंगे।</li>
-              </ul>
+              <div className="font-black text-white text-sm">
+                {lang === 'hi' ? 'AI Camera Solver 2.0 कैसे कार्य करता है?' : 'How does AI Camera Solver 2.0 work?'}
+              </div>
+              {lang === 'hi' ? (
+                <ul className="space-y-1.5 text-slate-400">
+                  <li>1️⃣ गणित, तर्कशक्ति, सामान्य विज्ञान या किसी PYQ प्रश्न की फ़ोटो अपलोड करें; आवश्यकता हो तो उसे घुमाएँ या काटें।</li>
+                  <li>2️⃣ हमारा Gemini Vision और Python इंजन प्रश्न को स्वतः बड़ा करके सत्यापित करेगा तथा सटीक चरण और 5-सेकंड की संक्षिप्त युक्ति प्रदान करेगा।</li>
+                  <li>3️⃣ विषय और विकल्प स्वतः निकालकर आपकी त्रुटि-पुस्तिका में अभ्यास योग्य बहुविकल्पीय प्रश्न के रूप में सहेज लिए जाएँगे।</li>
+                </ul>
+              ) : (
+                <ul className="space-y-1.5 text-slate-400">
+                  <li>1️⃣ Upload a photograph of any Mathematics, Reasoning, General Science or PYQ question; rotate or crop it if needed.</li>
+                  <li>2️⃣ Our Gemini Vision and Python engine will auto-zoom and verify the question, then provide accurate steps and a 5-second shortcut.</li>
+                  <li>3️⃣ The subject and options will be extracted automatically and saved to your Mistake Notebook as a playable MCQ.</li>
+                </ul>
+              )}
               <div className="p-3 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-300 text-[11px] font-semibold">
-                💡 Telegram Tip: आप हमारे ग्रुप @RailwayPrepDiscuss में भी सीधे फ़ोटो + <code>/ask</code> भेज सकते हैं!
+                {lang === 'hi' ? (
+                  <>💡 Telegram सुझाव: आप हमारे समूह @RailwayPrepDiscuss में भी सीधे फ़ोटो के साथ <code>/ask</code> भेज सकते हैं।</>
+                ) : (
+                  <>💡 Telegram tip: You can also send a photograph with <code>/ask</code> directly in our group @RailwayPrepDiscuss.</>
+                )}
               </div>
             </div>
           )}

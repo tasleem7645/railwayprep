@@ -301,7 +301,7 @@ export default function CbatPsychoSimulator({
               Full 5-Battery ALP Psycho (CBAT) Simulator
             </h3>
             <p className="text-xs text-slate-400 mt-1">
-              Har ek battery me kam se kam <b className="text-amber-300">T-Score 42.0</b> laana compulsory hai • Merit me 30% weightage judta hai.
+              A minimum <b className="text-amber-300">T-score of 42.0</b> is compulsory in every battery, and the result carries 30% weightage in the merit list.
             </p>
           </div>
           <button
@@ -483,7 +483,7 @@ export default function CbatPsychoSimulator({
 
         <AiInlineActionCard
           title="🧠 AI CBAT Psycho Coach (T >= 42 Strategy)"
-          subtitle="Aapke 5-battery T-scores ke hisaab se speed, visual scanning aur memory drill tips"
+          subtitle="Speed, visual-scanning and memory-drill guidance based on your five battery T-scores"
           buttonLabel="Get AI CBAT Coaching"
           payloadBuilder={() => ({
             mode: 'cbat_coach',
@@ -569,7 +569,7 @@ export default function CbatPsychoSimulator({
             <>
               <div className="text-center text-xs text-amber-300 font-bold flex items-center justify-center gap-1.5">
                 <Eye className="w-4 h-4" />
-                <span>In 6 Railway Symbols ki position yaad karein — grid thodi der me empty ho jayegi!</span>
+                <span>Memorise the positions of these six railway symbols; the grid will be cleared shortly.</span>
               </div>
               <div className="grid grid-cols-3 gap-3 p-4 bg-slate-950 rounded-2xl border border-slate-800 max-w-sm mx-auto">
                 {Array.from({ length: 9 }, (_, idx) => {
@@ -604,7 +604,7 @@ export default function CbatPsychoSimulator({
           ) : (
             <>
               <div className="text-center text-xs text-teal-300 font-bold">
-                Har box par tap karke yaad kiye huye symbols select karein:
+                Tap each box and select the symbol you memorised for that position:
               </div>
               <div className="grid grid-cols-3 gap-3 p-4 bg-slate-950 rounded-2xl border border-slate-800 max-w-sm mx-auto">
                 {Array.from({ length: 9 }, (_, idx) => {
@@ -649,7 +649,7 @@ export default function CbatPsychoSimulator({
               <IsometricBrickCluster blocks={p.blocks} highlightLabel={p.askLabel} />
               <div className="flex-1 space-y-3 text-center sm:text-left">
                 <div className="text-xs font-black text-white">
-                  Q.{p.qNo}: Highlighted Brick <span className="px-2 py-0.5 rounded bg-teal-500 text-slate-950">{p.askLabel}</span> kul kitne dusre bricks ko touch kar rahi hai?
+                  Q.{p.qNo}: How many other bricks does the highlighted brick <span className="px-2 py-0.5 rounded bg-teal-500 text-slate-950">{p.askLabel}</span> touch in total?
                 </div>
                 <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                   {p.options.map((cnt) => (

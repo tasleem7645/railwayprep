@@ -189,7 +189,7 @@ export async function invokeAiMentor(bodyPayload) {
       }
     } catch {}
     if (/Failed to send a request to the Edge Function/i.test(msg)) {
-      msg = 'AI Server network timeout ya connection drop — kripya 5 sec baad dubara Send dabaye!';
+      msg = 'The AI server connection timed out. Please wait a few seconds and try sending again.';
     }
     const err = new Error(msg);
     err.limitReached = limitReached;
@@ -197,7 +197,7 @@ export async function invokeAiMentor(bodyPayload) {
   }
 
   if (data?.limit_reached) {
-    const err = new Error(data.error || 'Daily free limit reached. Upgrade to Maha Pack VIP!');
+    const err = new Error(data.error || 'You have reached the daily free limit. Please upgrade to Pass Pro to continue.');
     err.limitReached = true;
     throw err;
   }

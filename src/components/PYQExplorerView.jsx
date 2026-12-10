@@ -465,7 +465,7 @@ export default function PYQExplorerView({
               Topic-Wise Railway PYQ Explorer &amp; Quiz Engine
             </h1>
             <p className="text-xs sm:text-sm text-[var(--rp-text)] mt-2 leading-relaxed">
-              Apne target <b>Exam</b> aur <b>Year</b> ke andar kisi bhi <b>Subject → Chapter → Specific Topic</b> par click karke practice karein, chapter mastery track karein, bookmark karein aur instant CBT Mock test lagayein.
+              Within your target <b>examination</b> and <b>year</b>, select any <b>subject → chapter → specific topic</b> to practise, track chapter mastery, bookmark questions and start an instant CBT mock test.
             </p>
           </div>
 
@@ -618,7 +618,7 @@ export default function PYQExplorerView({
               {!session?.user ? (
                 <button
                   type="button"
-                  onClick={() => onOpenAuth('Login karke Shifts 2–3 ke PYQs free mein unlock karein!')}
+                  onClick={() => onOpenAuth('Please sign in to unlock the Shift 2–3 PYQs free of charge.')}
                   className="px-2.5 py-1 rounded-lg bg-[var(--rp-surface)] border border-[#1D6FB8] text-[var(--rp-link)] font-bold cursor-pointer"
                 >
                   Free Login
@@ -925,9 +925,9 @@ export default function PYQExplorerView({
       ) : pagedQuestions.length === 0 ? (
         <div className="py-14 px-4 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
           <BookOpen className="w-8 h-8 text-[var(--rp-text-muted)] mx-auto" />
-          <div className="text-sm font-bold text-[var(--rp-text)]">Is filter ke liye koi PYQ nahi mila</div>
+          <div className="text-sm font-bold text-[var(--rp-text)]">No PYQs were found for this filter.</div>
           <p className="text-xs text-[var(--rp-text-muted)]">
-            Koi aur Chapter/Topic ya Status filter select karein.
+            Please select a different chapter, topic or status filter.
           </p>
           <button
             type="button"

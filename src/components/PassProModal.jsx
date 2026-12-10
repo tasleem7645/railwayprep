@@ -78,7 +78,7 @@ export default function PassProModal({
     regularPrice: payments.passProRegularPrice,
     validityDays: payments.passProValidityDays,
     tagNote: '',
-    tagline: `Zero Ads VIP + All ${TEST_COUNT_LABEL} Mocks + NCERT Labs + PDFs`,
+    tagline: `Ad-free access, all ${TEST_COUNT_LABEL} mock tests, NCERT labs and PDFs`,
   };
 
   const markCheckoutIntentStarted = () => {
@@ -147,7 +147,7 @@ export default function PassProModal({
   const handleApplyCoupon = (rawCode) => {
     if (activePlan.key === 'cbat_express_15d') {
       setAppliedCoupon(null);
-      setCouponMsg('Coupons apply on ₹49 Pass Pro & ₹149 Maha Pack plans.');
+      setCouponMsg('Coupons apply to the ₹49 Pass Pro and ₹149 Premium Pack plans.');
       return;
     }
     const codeToCheck = typeof rawCode === 'string' ? rawCode : couponInput;
@@ -156,11 +156,11 @@ export default function PassProModal({
     if (res.valid) {
       setAppliedCoupon(res);
       setAbandonedCheckout(false);
-      setCouponMsg(`✅ ${res.message}`);
+      setCouponMsg(String(res.message || '').replace(/Maha Pack VIP|Maha Pack/gi, 'Premium Pack').replace(/\bVIP\b/g, 'Premium'));
       trackEvent('promo_coupon_applied', { code: res.code, final_price: res.finalPrice, plan: activePlan.key });
     } else {
       setAppliedCoupon(null);
-      setCouponMsg(res.message || 'Invalid coupon code.');
+      setCouponMsg(String(res.message || 'Invalid coupon code.').replace(/Maha Pack VIP|Maha Pack/gi, 'Premium Pack').replace(/\bVIP\b/g, 'Premium'));
     }
   };
 
@@ -241,19 +241,20 @@ export default function PassProModal({
     setTimeout(() => setCopiedRef(false), 2500);
   };
 
-  const shareText = `🚂 Bhai Railway ALP / Group D / NTPC ke ${TEST_COUNT_LABEL} Bilingual CBT Mock Tests & NCERT Science Notes FREE practice karne ke liye mere link se join karo 👇\n${refLink}`;
+  const shareText = `Join RailwayPrep using my link to practise ${TEST_COUNT_LABEL} bilingual CBT mock tests and NCERT science notes for Railway ALP, Group D and NTPC free of charge:
+${refLink}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(`🚂 Railway ALP / Group D / NTPC ${TEST_COUNT_LABEL} CBT Mock Tests Free Practice 👇`)}`;
+  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(`Practise ${TEST_COUNT_LABEL} bilingual CBT mock tests for Railway ALP, Group D and NTPC free of charge on RailwayPrep.`)}`;
 
   const handleRazorpayCheckout = async () => {
     setErrorMsg('');
     setSuccessMsg('');
     if (!user) {
-      if (onOpenAuth) onOpenAuth('Pass Pro unlock karne ke liye pehle apna free account login karein.');
+      if (onOpenAuth) onOpenAuth('Please log in to your free account to unlock Pass Pro.');
       return;
     }
     if (!hasRazorpayKey) {
-      setErrorMsg('Online payment gateway verification abhi progress mein hai. Tab tak Refer 4 Friends offer se 90 Days Pass Pro FREE unlock kar sakte hain!');
+      setErrorMsg('Online payment gateway verification is still in progress. In the meantime, you can unlock 90 days of Pass Pro free through the Refer 4 Friends offer.');
       return;
     }
 
@@ -289,7 +290,7 @@ export default function PassProModal({
       // pending. Fail closed and point the student at the UPI/UTR path.
       if (!orderPayload?.order_id) {
         setErrorMsg(
-          'Online checkout abhi available nahi hai. Kripya neeche Direct UPI se pay karke UTR submit karein — manual verification ke baad Pass Pro activate ho jayega.'
+          'Online checkout is not available yet. Please pay by direct UPI below and submit the UTR; Pass Pro will be activated after manual verification.'
         );
         return;
       }
@@ -300,7 +301,7 @@ export default function PassProModal({
         currency: orderPayload?.currency || 'INR',
         ...(orderPayload?.order_id ? { order_id: orderPayload.order_id } : {}),
         name: payments.payeeName || 'RailwayPrep PRO',
-        description: orderPayload?.description || '1 Year Ad-Free VIP Pass Pro',
+        description: orderPayload?.description || 'Pass Pro: one year of ad-free access',
         prefill: {
           name: profile?.full_name || '',
           email: user.email || '',
@@ -319,7 +320,7 @@ export default function PassProModal({
               }
             );
             if (!verifyErr && verifyData?.verified) {
-              setSuccessMsg('🎉 Payment verified! Pass Pro 1-Year VIP unlocked.');
+              setSuccessMsg('Payment verified. Your one-year Pass Pro access is now active.');
               if (onUnlockSuccess) onUnlockSuccess();
               return;
             }
@@ -359,11 +360,11 @@ export default function PassProModal({
 
       const rzp = new RazorpaySDK(options);
       rzp.on('payment.failed', (resp) => {
-        setErrorMsg(resp?.error?.description || 'Payment failed or cancelled. No amount deducted.');
+        setErrorMsg(resp?.error?.description || 'The payment failed or was cancelled. No amount has been deducted.');
       });
       rzp.open();
     } catch (err) {
-      setErrorMsg(err?.message || 'Razorpay Checkout open karne mein problem aayi.');
+      setErrorMsg(err?.message || 'Razorpay Checkout could not be opened. Please try again.');
     } finally {
       setCheckoutBusy(false);
     }
@@ -374,13 +375,13 @@ export default function PassProModal({
     setErrorMsg('');
 
     if (!user) {
-      if (onOpenAuth) onOpenAuth('Payment verify karne se pehle apna free account login karein.');
+      if (onOpenAuth) onOpenAuth('Please log in to your free account before verifying a payment.');
       return;
     }
 
     const cleanUTR = utrInput.replace(/\s+/g, '').trim();
     if (cleanUTR.length < 10 || !/^[A-Za-z0-9]{10,24}$/.test(cleanUTR)) {
-      setErrorMsg('Kripya sahi 12-digit UPI UTR / Transaction Reference Number daalein (sirf letters/digits, kam se kam 10 characters).');
+      setErrorMsg('Please enter the correct 12-digit UPI UTR or transaction reference number (letters and digits only, at least 10 characters).');
       utrInputRef.current?.focus();
       return;
     }
@@ -428,7 +429,7 @@ export default function PassProModal({
 
       if (error) {
         if (error.code === '23505') {
-          throw new Error('Yeh UTR number pehle hi submit ho chuka hai.');
+          throw new Error('This UTR number has already been submitted.');
         }
         throw error;
       }
@@ -455,7 +456,7 @@ export default function PassProModal({
       setPendingPayment(data);
       setUtrInput('');
     } catch (err) {
-      setErrorMsg(err.message || 'UTR submit karne mein samasya aayi. Dobara try karein.');
+      setErrorMsg(err.message || 'The UTR could not be submitted. Please try again.');
       utrInputRef.current?.focus();
     } finally {
       setSubmitting(false);
@@ -496,9 +497,9 @@ export default function PassProModal({
             <div className="w-16 h-16 rounded-full bg-[#1E7A46]/10 text-[var(--rp-green)] border border-[#1E7A46]/40 flex items-center justify-center mx-auto">
               <Crown className="w-8 h-8 fill-[#1E7A46]" />
             </div>
-            <h2 id="passpro-modal-title" className="text-2xl font-bold text-[var(--rp-text)]">Ad-Free VIP Pass Pro Active!</h2>
+            <h2 id="passpro-modal-title" className="text-2xl font-bold text-[var(--rp-text)]">Your Ad-Free Pass Pro Is Active</h2>
             <p className="text-xs text-[var(--rp-text)] max-w-sm mx-auto">
-              Aapke account ({user?.email}) par sabhi {TEST_COUNT_LABEL} CBT mock tests, NCERT Science Labs &amp; PDFs unlocked hain — aur 100% Ad-Free VIP mode chalu hai!
+              All {TEST_COUNT_LABEL} CBT mock tests, NCERT Science labs and PDFs are unlocked on your account ({user?.email}), with ad-free access enabled.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <button
@@ -529,7 +530,7 @@ export default function PassProModal({
               onClick={onClose}
               className="px-6 py-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer"
             >
-              Start Practicing Now →
+              Start Practising
             </button>
           </div>
         ) : pendingPayment?.status === 'pending' ? (
@@ -539,7 +540,7 @@ export default function PassProModal({
             </div>
             <h2 id="passpro-modal-title" className="font-display text-xl font-bold text-[var(--rp-text)]">Payment Verification Pending</h2>
             <p className="text-xs text-[var(--rp-text)] leading-relaxed max-w-sm mx-auto">
-              Aapka Payment Ref <b className="text-[var(--rp-amber)] font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}) receive ho gaya hai. Manual verification complete hote hi aapka Pass Pro activate ho jayega — status yahin se check kar sakte hain.
+              We have received your payment reference <b className="text-[var(--rp-amber)] font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}). Pass Pro will be activated once manual verification is complete. You can check the status here.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
@@ -551,7 +552,7 @@ export default function PassProModal({
                 className="px-3.5 py-2 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-amber)] font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Acknowledgement Slip (PNG)</span>
+                <span>Acknowledgement (PNG)</span>
               </button>
               <button
                 type="button"
@@ -562,7 +563,7 @@ export default function PassProModal({
                 className="px-3.5 py-2 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-link)] font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span>Print / PDF Slip</span>
+                <span>Print / PDF Acknowledgement</span>
               </button>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -581,7 +582,7 @@ export default function PassProModal({
                 className="px-4 py-2.5 rounded-lg bg-[#1D6FB8]/10 hover:bg-[#1D6FB8]/15 border border-[var(--rp-border)] text-[var(--rp-link)] font-bold text-xs inline-flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Fast Verify on Telegram</span>
+                <span>Contact Us on Telegram</span>
               </a>
               <button
                 type="button"
@@ -598,7 +599,7 @@ export default function PassProModal({
             <div className="text-center pb-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F06414]/10 text-[var(--rp-amber)] border border-[#F06414]/40 text-xs font-bold uppercase mb-2.5">
                 <Crown className="w-3.5 h-3.5 fill-[#F06414]" />
-                <span>Unlock All {TEST_COUNT_LABEL} Tests &amp; Pro Notes</span>
+                <span>Access All {TEST_COUNT_LABEL} Tests and Study Notes</span>
               </div>
               <h2 id="passpro-modal-title" className="font-display text-2xl font-bold text-[var(--rp-text)] tracking-tight">
                 RailwayPrep <span className="text-[var(--rp-amber)]">PASS PRO</span>
@@ -606,7 +607,7 @@ export default function PassProModal({
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
                 <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E7A46]/10 text-[var(--rp-green)] border border-[#1E7A46]/40 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>90-Day Referral Pass Active • Upgrade to ₹{payments.passProPrice} for Ad-Free 1 Year!</span>
+                  <span>90-day referral pass active. Upgrade for ₹{payments.passProPrice} for one year of ad-free access.</span>
                 </div>
               )}
             </div>
@@ -624,10 +625,10 @@ export default function PassProModal({
               >
                 <span className="flex items-center gap-1">
                   <Gift className="w-3.5 h-3.5" />
-                  <span>Refer 4 = FREE</span>
+                  <span>Refer 4 Friends: Free Pass</span>
                 </span>
                 <span className={`text-[10px] font-bold ${activeTab === 'referral' ? 'text-[var(--rp-amber)]' : 'text-[var(--rp-link)]'}`}>
-                  3 Months (First {maxSeats})
+                  90 days (first {maxSeats} participants)
                 </span>
               </button>
 
@@ -642,10 +643,10 @@ export default function PassProModal({
               >
                 <span className="flex items-center gap-1">
                   <Crown className="w-3.5 h-3.5" />
-                  <span>{hasRazorpayKey ? 'Instant VIP' : 'Pass Pro'} ₹{payments.passProPrice}</span>
+                  <span>Pass Pro ₹{payments.passProPrice}</span>
                 </span>
                 <span className={`text-[10px] font-bold ${activeTab === 'paid' ? 'text-[var(--rp-amber)]' : 'text-[var(--rp-amber)]'}`}>
-                  1 Year • 100% Ad-Free
+                  One year • Ad-free
                 </span>
               </button>
             </div>
@@ -657,30 +658,30 @@ export default function PassProModal({
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[var(--rp-amber)] flex items-center gap-1.5">
                       <Flame className="w-4 h-4 text-[#F06414]" />
-                      <span>First-Come-First-Serve Launch Offer</span>
+                      <span>Introductory Referral Offer</span>
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-[#D92D20]/10 text-[#D92D20] font-bold text-[10px] border border-[#D92D20]/40">
-                      {campaignActive ? `${seatsLeft} / ${maxSeats} Seats Left` : 'SLOTS FULL'}
+                      {campaignActive ? `${seatsLeft} of ${maxSeats} places remaining` : 'Offer fully subscribed'}
                     </span>
                   </div>
                   <p className="text-[11px] text-[var(--rp-text)] mt-1.5 leading-relaxed">
                     {campaignActive
-                      ? `Har verified dost ke signup par aapko +₹5 Study Wallet milta hai + 4 friends poore hone par 90-Day Trial Pass FREE! (1-Yr Pass Pro ₹49 par max ₹20 wallet redeem, min ₹29 pay mandatory)`
-                      : `Har verified dost ke signup par +₹5 Study Wallet paayein aur 1-Year VIP Pass Pro par ₹20 tak instant discount use karein!`}
+                      ? `Receive ₹5 in your Study Wallet for each verified referral. After four verified referrals, you will receive a free 90-day trial pass. (On the one-year ₹49 Pass Pro plan, up to ₹20 of wallet balance may be redeemed; a minimum payment of ₹29 applies.)`
+                      : `Receive ₹5 in your Study Wallet for each verified referral and use up to ₹20 as a discount on the one-year Pass Pro plan.`}
                   </p>
                 </div>
 
                 {!user ? (
                   <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-center space-y-3">
                     <p className="text-xs text-[var(--rp-text)]">
-                      Apna unique Referral Link paane ke liye pehle 10 second mein apna free Student Account banayein:
+                      Create a free student account to receive your unique referral link:
                     </p>
                     <button
-                      onClick={() => onOpenAuth && onOpenAuth('Apna Referral Link pane ke liye Login / Sign Up karein!')}
+                      onClick={() => onOpenAuth && onOpenAuth('Please log in or sign up to receive your referral link.')}
                       className="w-full py-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <LogIn className="w-4 h-4" />
-                      <span>Login &amp; Get My Referral Link</span>
+                      <span>Log In to Get My Referral Link</span>
                     </button>
                   </div>
                 ) : (
@@ -691,7 +692,7 @@ export default function PassProModal({
                           <Users className="w-4 h-4 text-[var(--rp-link)]" />
                           <span>Your Verified Referrals</span>
                         </span>
-                        <span className="font-bold text-[var(--rp-link)]">{Math.min(4, refCount)} / 4 Completed</span>
+                        <span className="font-bold text-[var(--rp-link)]">{Math.min(4, refCount)} of 4 completed</span>
                       </div>
 
                       <div className="grid grid-cols-4 gap-2 mb-2">
@@ -706,19 +707,19 @@ export default function PassProModal({
                                   : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] text-[var(--rp-text-muted)]'
                               }`}
                             >
-                              {done ? '✓ Done' : `Friend ${step}`}
+                              {done ? '✓ Completed' : `Referral ${step}`}
                             </div>
                           );
                         })}
                       </div>
                       <p className="text-[10px] text-[var(--rp-text-muted)] text-center">
-                        Note: Sirf verified email wale naye signups count honge. {refCount >= 4 ? 'Target Complete!' : `${4 - refCount} aur invite baki hain!`}
+                        Note: Only new sign-ups with a verified email address count. {refCount >= 4 ? 'Referral target completed.' : `${4 - refCount} more verified referral${4 - refCount === 1 ? '' : 's'} required.`}
                       </p>
                     </div>
 
                     <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-xs">
                       <div className="min-w-0 pr-2">
-                        <div className="text-[10px] text-[var(--rp-text-muted)]">Your Personal Invite Link (Code: <b className="text-[var(--rp-link)]">{refCode}</b>):</div>
+                        <div className="text-[10px] text-[var(--rp-text-muted)]">Your personal invite link (code: <b className="text-[var(--rp-link)]">{refCode}</b>):</div>
                         <div className="font-mono text-[var(--rp-link)] font-bold truncate">{refLink}</div>
                       </div>
                       <button
@@ -795,7 +796,7 @@ export default function PassProModal({
                             }`}
                           >
                             <div className="text-[10px] font-bold leading-tight">
-                              {pl.key === 'cbat_express_15d' ? '15-Day Express' : pl.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro 1-Yr'}
+                              {pl.key === 'cbat_express_15d' ? '15-Day Plan' : pl.key === 'maha_pack_vip' ? 'Premium Pack' : 'Pass Pro (1 Year)'}
                             </div>
                             <div className={`text-xs font-bold mt-0.5 ${active ? 'text-[var(--rp-amber)]' : 'text-[var(--rp-text-muted)]'}`}>
                               ₹{pl.price}
@@ -809,7 +810,7 @@ export default function PassProModal({
                 {/* Abandoned Checkout Nudge */}
                 {abandonedCheckout && !appliedCoupon?.valid && activePlan.key !== 'cbat_express_15d' && (
                   <div className="p-2.5 rounded-lg bg-[#F06414]/10 border border-[#F06414] flex items-center justify-between gap-2 text-[11px] text-[var(--rp-amber)]">
-                    <span>Adhura checkout poora karein — ₹10 OFF instant!</span>
+                    <span>Complete your checkout with ₹10 off.</span>
                     <button
                       type="button"
                       onClick={() => handleApplyCoupon('RAIL10')}
@@ -830,8 +831,8 @@ export default function PassProModal({
                       </div>
                       <div className="text-[10px] text-[var(--rp-text-muted)] mt-0.5">
                         {checkoutQuote.walletAllowedOnPlan
-                          ? `Max ₹${checkoutQuote.maxDiscountInr} total discount allowed (Min ₹${checkoutQuote.minPayableInr} payment required)`
-                          : 'Wallet applies on 1-Yr Pass Pro (₹49) & Maha Pack (₹149) only'}
+                          ? `Maximum total discount: ₹${checkoutQuote.maxDiscountInr} (minimum payment: ₹${checkoutQuote.minPayableInr})`
+                          : 'Wallet balance can be used only on the one-year Pass Pro (₹49) and Premium Pack (₹149) plans.'}
                       </div>
                     </div>
                     {checkoutQuote.walletAllowedOnPlan && walletBalance > 0 && (
@@ -851,7 +852,7 @@ export default function PassProModal({
                 {/* Transparent Pricing & Inclusions Card */}
                 <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#F06414]/40 text-center space-y-2">
                   <div className="text-xs font-bold text-[var(--rp-text-muted)] line-through">
-                    Standard Plan: ₹{activePlan.regularPrice}
+                    Regular price: ₹{activePlan.regularPrice}
                   </div>
                   <div className="text-[28px] font-bold text-[var(--rp-text)] tabular-nums flex items-center justify-center gap-2">
                     <span className="text-[var(--rp-amber)]">₹{effectivePrice}</span>
@@ -859,12 +860,12 @@ export default function PassProModal({
                       <span className="text-sm text-[var(--rp-text-muted)] line-through font-bold">₹{activePlan.price}</span>
                     )}
                     <span className="text-xs text-[var(--rp-text-muted)] font-normal">
-                      INR / {activePlan.validityDays} Days
+                      for {activePlan.validityDays} days
                     </span>
                   </div>
                   {checkoutQuote.totalDiscount > 0 && (
                     <div className="text-[11px] font-bold text-[var(--rp-green)]">
-                      Saved ₹{checkoutQuote.totalDiscount}
+                      You save ₹{checkoutQuote.totalDiscount}
                       {checkoutQuote.walletApplied > 0 ? ` (Wallet -₹${checkoutQuote.walletApplied}` : ''}
                       {checkoutQuote.walletApplied > 0 && checkoutQuote.couponApplied > 0 ? ' + ' : ''}
                       {checkoutQuote.couponApplied > 0
@@ -876,7 +877,7 @@ export default function PassProModal({
                   )}
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E7A46]/10 text-[var(--rp-green)] border border-[#1E7A46]/40 text-[11px] font-bold">
                     <ShieldOff className="w-3.5 h-3.5 shrink-0" />
-                    <span>{activePlan.tagline}</span>
+                    <span>{String(activePlan.tagline || '').replace(/Maha Pack VIP|Maha Pack/gi, 'Premium Pack').replace(/\bVIP\b/g, 'Premium')}</span>
                   </div>
                 </div>
 
@@ -890,7 +891,7 @@ export default function PassProModal({
                         setCouponInput(e.target.value.toUpperCase());
                         if (couponMsg) setCouponMsg('');
                       }}
-                      placeholder="Promo Code (e.g. RAIL10)"
+                      placeholder="Enter promo code (e.g. RAIL10)"
                       className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] text-xs font-mono text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
                     />
                     {appliedCoupon?.valid ? (
@@ -921,7 +922,7 @@ export default function PassProModal({
                         {couponMsg}
                       </span>
                     ) : (
-                      <span className="text-[var(--rp-text-muted)]">Exam Special Offer available:</span>
+                      <span className="text-[var(--rp-text-muted)]">Available offer:</span>
                     )}
                     {!appliedCoupon?.valid && (
                       <button
@@ -929,7 +930,7 @@ export default function PassProModal({
                         onClick={() => handleApplyCoupon('RAIL10')}
                         className="px-2 py-0.5 rounded-md bg-[#F06414]/10 hover:bg-[#F06414]/15 border border-[#F06414]/40 text-[var(--rp-amber)] font-mono font-bold cursor-pointer"
                       >
-                        Tap RAIL10 (₹39)
+                        Use RAIL10 (₹39)
                       </button>
                     )}
                   </div>
@@ -957,7 +958,7 @@ export default function PassProModal({
                   <div className="p-2.5 rounded-lg bg-[#F06414]/10 border border-[#F06414]/40 text-[var(--rp-amber)] text-[11px] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--rp-amber)]" />
                     <span>
-                      Pichhla UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) verify nahi ho paya. Kripya sahi amount pay karke sahi 12-digit UTR dobara submit karein.
+                      Your previous UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) could not be verified. Please pay the correct amount and submit the correct 12-digit UTR again.
                     </span>
                   </div>
                 )}
@@ -967,19 +968,19 @@ export default function PassProModal({
                     <p className="text-xs text-[var(--rp-text)] leading-relaxed">
                       {hasRealUpi ? (
                         <>
-                          <b className="text-[var(--rp-amber)] font-mono">{payments.upiId}</b> (PayZapp / GPay / PhonePe) se ₹{payments.passProPrice} pay karne aur apna VIP Pass activate karne ke liye pehle 10-second mein login karein:
+                          Please log in before paying ₹{payments.passProPrice} to <b className="text-[var(--rp-amber)] font-mono">{payments.upiId}</b> (PayZapp, Google Pay or PhonePe) and activating your Pass Pro:
                         </>
                       ) : (
-                        <>Pass Pro buy karne aur apne account par 1 Year VIP unlock karne ke liye pehle login karein:</>
+                        <>Please log in before purchasing Pass Pro and activating one year of access on your account:</>
                       )}
                     </p>
                     <button
                       type="button"
-                      onClick={() => onOpenAuth && onOpenAuth('Pass Pro buy karne ke liye pehle Login karein')}
+                      onClick={() => onOpenAuth && onOpenAuth('Please log in before purchasing Pass Pro.')}
                       className="w-full py-3.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <LogIn className="w-4 h-4" />
-                      <span>Login / Create Free Account to Pay ₹{payments.passProPrice}</span>
+                      <span>Log In or Create a Free Account to Pay ₹{payments.passProPrice}</span>
                     </button>
                   </div>
                 ) : (
@@ -994,7 +995,7 @@ export default function PassProModal({
                         <Lock className="w-4 h-4" />
                         <span>
                           {checkoutBusy
-                            ? 'Opening Secure Checkout...'
+                            ? 'Opening secure checkout...'
                             : `Pay ₹${effectivePrice} Securely (UPI / Card / NetBanking)`}
                         </span>
                         <ArrowRight className="w-4 h-4" />
@@ -1005,9 +1006,9 @@ export default function PassProModal({
                       <div className="p-3.5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#F06414]/40 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <span className="font-bold text-[var(--rp-amber)]">
-                            Step 1: Pay Fixed ₹{effectivePrice} via UPI QR / App
+                            Step 1: Pay ₹{effectivePrice} by UPI QR code or app
                             <span className="block text-[10px] font-semibold text-[var(--rp-text-muted)]">
-                              Direct UPI payment hai — Step 2 mein UTR submit karne ke baad manual verification par activation hoga.
+                              This is a direct UPI payment. Activation follows manual verification after you submit the UTR in Step 2.
                             </span>
                           </span>
                           <span className="px-2 py-0.5 rounded-md bg-[#1E7A46]/10 text-[var(--rp-green)] border border-[#1E7A46]/40 text-[10px] font-mono font-bold">
@@ -1015,7 +1016,7 @@ export default function PassProModal({
                           </span>
                         </div>
 
-                        {/* Dual QR Mode Switcher: Dynamic Fixed ₹ QR vs Official PayZapp QR */}
+                        {/* Dual QR Mode Switcher: Dynamic Fixed ₹ QR vs PayZapp QR Code */}
                         <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[11px]">
                           <button
                             type="button"
@@ -1026,7 +1027,7 @@ export default function PassProModal({
                                 : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'
                             }`}
                           >
-                            Dynamic ₹{effectivePrice} QR
+                            Amount-specific QR (₹{effectivePrice})
                           </button>
                           <button
                             type="button"
@@ -1037,7 +1038,7 @@ export default function PassProModal({
                                 : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'
                             }`}
                           >
-                            Official PayZapp QR
+                            PayZapp QR Code
                           </button>
                         </div>
 
@@ -1061,8 +1062,8 @@ export default function PassProModal({
                             )}
                             <div className="text-xs font-bold mt-1.5 text-slate-900">
                               {qrMode === 'dynamic'
-                                ? `Fixed Amount: ₹${effectivePrice} • Ref ${orderCode}`
-                                : `Scan & Pay ₹${effectivePrice} • MD`}
+                                ? `Amount: ₹${effectivePrice} • Reference ${orderCode}`
+                                : `Scan to pay ₹${effectivePrice}`}
                             </div>
                             <div className="text-[10px] font-mono text-slate-600">{payments.upiId}</div>
                             <button
@@ -1071,14 +1072,14 @@ export default function PassProModal({
                               className="mt-2 inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#102A43] text-white rp-keep-white text-[10px] font-bold hover:bg-[#1B3A5C] cursor-pointer"
                             >
                               <Download className="w-3 h-3" />
-                              <span>Save QR (Gallery Scan)</span>
+                              <span>Save QR Code</span>
                             </button>
                           </div>
                         )}
 
                         <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-xs">
                           <div>
-                            <div className="text-[10px] text-[var(--rp-text-muted)]">Official UPI ID (PayZapp / GPay / PhonePe):</div>
+                            <div className="text-[10px] text-[var(--rp-text-muted)]">UPI ID (PayZapp, Google Pay or PhonePe):</div>
                             <div className="font-mono text-[var(--rp-amber)] font-bold text-sm">{payments.upiId}</div>
                           </div>
                           <button
@@ -1094,7 +1095,7 @@ export default function PassProModal({
                         {/* Quick-Pay Fixed-Amount UPI App Launcher Strip */}
                         <div className="space-y-1.5">
                           <div className="text-[10px] font-bold text-[var(--rp-text-muted)] uppercase tracking-wide">
-                            1-Tap Pay Fixed ₹{effectivePrice} Direct App Launcher:
+                            Pay ₹{effectivePrice} using a UPI app:
                           </div>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                             {[
@@ -1137,7 +1138,7 @@ export default function PassProModal({
                         </div>
 
                         <p className="text-[10px] text-[var(--rp-text-muted)] leading-relaxed">
-                          Tip: Agar aapke UPI app mein Dynamic intent ya Personal UPI warning aaye, to <b className="text-[var(--rp-link)]">Official PayZapp QR</b> tab chunein aur Save QR / <b className="text-[var(--rp-amber)]">{payments.upiId}</b> copy karke ₹{effectivePrice} pay karein.
+                          Tip: If your UPI app shows a warning for the amount-specific or personal UPI option, select the <b className="text-[var(--rp-link)]">PayZapp QR code</b> tab, save the QR code or copy <b className="text-[var(--rp-amber)]">{payments.upiId}</b>, and pay ₹{effectivePrice}.
                         </p>
 
                         <form
@@ -1149,7 +1150,7 @@ export default function PassProModal({
                             htmlFor="passpro-utr-input"
                             className="block text-[11px] font-bold text-[var(--rp-text)]"
                           >
-                            Step 2: 12-Digit UPI UTR / Ref No. daalein <span aria-hidden="true" className="text-[var(--rp-amber)]">*</span>
+                            Step 2: Enter the 12-digit UPI UTR / reference number <span aria-hidden="true" className="text-[var(--rp-amber)]">*</span>
                           </label>
                           <div className="flex flex-col sm:flex-row gap-2">
                             <input
@@ -1180,11 +1181,11 @@ export default function PassProModal({
                               disabled={submitting}
                               className="px-4 py-2.5 rounded-lg bg-[#102A43] hover:bg-[#1B3A5C] text-white rp-keep-white font-bold text-xs shrink-0 cursor-pointer disabled:opacity-60"
                             >
-                              {submitting ? 'Verifying...' : 'Submit UTR ✓'}
+                              {submitting ? 'Submitting...' : 'Submit UTR'}
                             </button>
                           </div>
                           <p id="passpro-utr-help" className="text-[10px] text-[var(--rp-text-muted)]">
-                            Payment receipt mein likha 12-digit UTR / UPI Reference ID submit karein. UTR manually verify hone ke baad hi Pass Pro activate hoga — yeh instant activation nahi hai.
+                            Enter the 12-digit UTR or UPI reference ID shown on your payment receipt. Pass Pro will be activated after manual verification; activation is not immediate.
                           </p>
                         </form>
                       </div>
@@ -1194,12 +1195,12 @@ export default function PassProModal({
                       <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#1D6FB8]/40 space-y-3 text-center">
                         <div className="text-xs font-bold text-[var(--rp-link)] flex items-center justify-center gap-1.5">
                           <ShieldCheck className="w-4 h-4" />
-                          <span>Online Payment Gateway Integration Under Verification</span>
+                          <span>Online Payment Gateway Verification in Progress</span>
                         </div>
                         <p className="text-[11px] text-[var(--rp-text)] leading-relaxed">
-                          Direct UPI / Card checkout via Razorpay soon enable hoga. Tab tak aap{' '}
-                          <strong className="text-[var(--rp-green)]">Refer 4 = FREE Pass Pro</strong> se 90 days VIP unlock kar sakte hain, ya{' '}
-                          <span className="font-mono text-[var(--rp-link)]">{community.emailContact}</span> par contact karein.
+                          Direct UPI and card checkout through Razorpay will be enabled soon. In the meantime, you can unlock 90 days of Pass Pro through the{' '}
+                          <strong className="text-[var(--rp-green)]">Refer 4 Friends offer</strong>, or contact us at{' '}
+                          <span className="font-mono text-[var(--rp-link)]">{community.emailContact}</span>.
                         </p>
                         {campaignActive && (
                           <button
@@ -1207,7 +1208,7 @@ export default function PassProModal({
                             onClick={() => setActiveTab('referral')}
                             className="w-full py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer"
                           >
-                            Unlock Free Now via 4 Referrals →
+                            View the Four-Referral Offer
                           </button>
                         )}
                       </div>

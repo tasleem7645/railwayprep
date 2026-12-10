@@ -371,7 +371,7 @@ export function buildPrintableShiftHtml(test, options = {}) {
   <div class="toolbar no-print">
     <div>
       <div class="toolbar-title">RailwayPrep PRO • A4 Solved Paper Studio</div>
-      <div class="toolbar-sub">Chrome menu / Button se "Save as PDF" select karke phone me save karein!</div>
+      <div class="toolbar-sub">${langMode === 'hi' ? 'Chrome मेनू / बटन से "Save as PDF" चुनकर अपने फ़ोन में सहेजें!' : 'Select "Save as PDF" from the Chrome menu, or use the button, to save this sheet on your phone.'}</div>
     </div>
     <button class="btn-print" onclick="window.print()">🖨️ Save as PDF / Print</button>
   </div>

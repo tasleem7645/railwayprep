@@ -271,11 +271,11 @@ export default function UserDashboardModal({
               ? list.filter((m) => m && !m.srsMastered && Number(m.srsNextReviewAt || 0) <= now).length
               : 0;
           } catch {}
-          await reg.showNotification('RailwayPrep Exam & SM-2 Alerts Enabled ✓', {
+          await reg.showNotification('RailwayPrep examination and revision alerts enabled', {
             body:
               dueCount > 0
-                ? `21-RRB Notices live milenge + Aaj ke ${dueCount} Due Mistakes revision ke liye ready hain!`
-                : '21-RRB Official Notices, Answer Keys aur Daily Quiz updates live milenge.',
+                ? `You will receive notices from all 21 RRBs. ${dueCount} saved mistake${dueCount === 1 ? ' is' : 's are'} due for revision today.`
+                : 'You will receive official notices from all 21 RRBs, answer-key updates and daily quiz updates.',
             icon: '/icons/icon-192.png',
           });
         }
@@ -419,7 +419,7 @@ export default function UserDashboardModal({
             if (Array.isArray(snapData.profiles)) setAllProfiles(snapData.profiles);
           } else if (profErr || payErr) {
             const detail = snapErr ? await extractFnError(snapErr) : (profErr?.message || payErr?.message);
-            setAdminMsg(`ℹ️ Admin fetch notice: ${detail}`);
+            setAdminMsg(`Admin data notice: ${detail}`);
           }
         }
       }
@@ -443,15 +443,15 @@ export default function UserDashboardModal({
         throw new Error(detail);
       }
       if (data?.configured === false) {
-        setAdminMsg('ℹ️ Supabase me GSHEETS_WEBHOOK_URL secret abhi set nahi hai. Tab tak niche Export CSV / ITR Statement PDF 1-click me download karein!');
+        setAdminMsg('The GSHEETS_WEBHOOK_URL secret is not set in Supabase yet. In the meantime, download the CSV export or ITR statement PDF below.');
       } else if (data?.ok) {
         const sr = data.sheet_response || {};
-        setAdminMsg(`✅ Google Sheet synced! (${sr.payments_synced ?? payments.length} payments + ${sr.users_synced ?? allProfiles.length} users updated)`);
+        setAdminMsg(`Google Sheet synchronised: ${sr.payments_synced ?? payments.length} payments and ${sr.users_synced ?? allProfiles.length} users updated.`);
       } else {
-        setAdminMsg(`⚠️ Google Sheet sync error: ${data?.error || 'Check GSHEETS_WEBHOOK_URL secret'}`);
+        setAdminMsg(`Google Sheet synchronisation error: ${data?.error || 'Please check the GSHEETS_WEBHOOK_URL secret.'}`);
       }
     } catch (err) {
-      setAdminMsg(`⚠️ Google Sheet sync failed (${err.message}).`);
+      setAdminMsg(`Google Sheet synchronisation failed: ${err.message}`);
     } finally {
       setSyncingSheets(false);
     }
@@ -470,14 +470,14 @@ export default function UserDashboardModal({
         throw new Error(detail);
       }
       if (data?.setup_needed === 'TELEGRAM_ADMIN_BOT_TOKEN') {
-        setAdminMsg('ℹ️ Supabase Secrets mein TELEGRAM_ADMIN_BOT_TOKEN (naya private Admin Bot token) aur TELEGRAM_ADMIN_CHAT_ID add karein, phir dobara dabayein.');
+        setAdminMsg('Add TELEGRAM_ADMIN_BOT_TOKEN (the new private admin bot token) and TELEGRAM_ADMIN_CHAT_ID to Supabase Secrets, then try again.');
       } else if (data?.ok) {
-        setAdminMsg(`🤖 Telegram Admin Bot @${data.bot_username || 'AdminBot'} 24x7 Webhook Activated! Ab Telegram mein /pending ya /stats bhejein.`);
+        setAdminMsg(`Telegram admin bot @${data.bot_username || 'AdminBot'} webhook activated. Send /pending or /stats in Telegram.`);
       } else {
-        setAdminMsg(`⚠️ Bot webhook setup error: ${data?.error || data?.telegram_response?.description || 'Check secrets'}`);
+        setAdminMsg(`Bot webhook setup error: ${data?.error || data?.telegram_response?.description || 'Please check the configured secrets.'}`);
       }
     } catch (err) {
-      setAdminMsg(`⚠️ Bot webhook setup failed (${err.message}).`);
+      setAdminMsg(`Bot webhook setup failed: ${err.message}`);
     } finally {
       setConnectingBot(false);
     }
@@ -492,7 +492,7 @@ export default function UserDashboardModal({
         p_approve: approve,
       });
       if (error) throw error;
-      setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 1 Year!' : '❌ Payment Marked Rejected.');
+      setAdminMsg(approve ? 'Pass Pro approved and activated for one year.' : 'Payment marked as rejected.');
       // Non-blocking sync of approved/rejected row to Google Sheets Ledger + Email Receipt
       supabase.functions
         .invoke('sheets-sync', {
@@ -540,7 +540,7 @@ export default function UserDashboardModal({
       if (error) throw error;
       setAdminMsg(
         nextStatus === 'resolved'
-          ? '✅ Question report marked Resolved.'
+          ? 'Question report marked as resolved.'
           : nextStatus === 'dismissed'
           ? 'Report dismissed.'
           : 'Report reopened.'
@@ -560,7 +560,7 @@ export default function UserDashboardModal({
       const { error } = await supabase.from('question_reports').delete().eq('id', reportId);
       if (error) throw error;
       setQuestionReports((prev) => prev.filter((r) => r.id !== reportId));
-      setAdminMsg('🗑️ Report deleted from queue.');
+      setAdminMsg('Report deleted from the queue.');
     } catch (err) {
       setAdminMsg(`Delete Error: ${err.message}`);
     } finally {
@@ -625,7 +625,7 @@ export default function UserDashboardModal({
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
-            <span>Weak Topic Radar</span>
+            <span>Weak-Topic Analysis</span>
           </button>
           <button
             onClick={() => setActiveTab('history')}
@@ -669,12 +669,12 @@ export default function UserDashboardModal({
                           <Crown className="w-5 h-5 text-amber-400 fill-amber-400" />
                           <span>
                             {profile?.pass_pro_plan === 'paid'
-                              ? 'Ad-Free VIP Pass Pro Active (1 Year)'
-                              : 'Launch Referral Pro Active (90 Days)'}
+                              ? 'Ad-Free Pass Pro Active (1 Year)'
+                              : 'Referral Pass Pro Active (90 Days)'}
                           </span>
                         </>
                       ) : (
-                        <span>Free Plan (Shifts 1–3 Unlocked)</span>
+                        <span>Free Plan (Shifts 1–3 Available)</span>
                       )}
                     </div>
                     {hasPassPro && profile?.pass_pro_expires_at && (
@@ -725,10 +725,10 @@ export default function UserDashboardModal({
                     <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <div>
                       <div className="font-black text-amber-300">
-                        Pass Expiring in {daysUntilExpiry === 0 ? 'Less than 24h' : `${daysUntilExpiry} Day${daysUntilExpiry > 1 ? 's' : ''}`}!
+                        Your pass expires in {daysUntilExpiry === 0 ? 'less than 24 hours' : `${daysUntilExpiry} day${daysUntilExpiry > 1 ? 's' : ''}`}.
                       </div>
                       <p className="text-slate-300 mt-0.5">
-                        Apna access aur Mistake Notebook unbroken rakhne ke liye <span className="font-mono font-bold text-emerald-300">RAIL10</span> (10% OFF) ke saath renew karein.
+                        Renew with <span className="font-mono font-bold text-emerald-300">RAIL10</span> for 10% off to maintain uninterrupted access and keep your Mistake Notebook.
                       </p>
                     </div>
                   </div>
@@ -740,7 +740,7 @@ export default function UserDashboardModal({
                     }}
                     className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition-all"
                   >
-                    Renew With RAIL10 →
+                    Renew with RAIL10
                   </button>
                 </div>
               )}
@@ -760,13 +760,13 @@ export default function UserDashboardModal({
                     )}
                   </div>
                   <div className="text-teal-300 font-mono font-black text-sm mt-1">
-                    {profile?.referral_code || 'SYNC PENDING'}
+                    {profile?.referral_code || 'Synchronisation pending'}
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
                   <div className="text-slate-400">Verified Referrals</div>
                   <div className="text-amber-300 font-black text-sm mt-1">
-                    {profile?.referral_count || 0} / 4 Friends (+₹5/friend)
+                    {profile?.referral_count || 0} of 4 referrals (₹5 per verified referral)
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
@@ -777,13 +777,13 @@ export default function UserDashboardModal({
                   </div>
                   <div className="text-[10px] text-slate-400 mt-0.5">
                     {hasPassPro
-                      ? '100% VIP Active'
+                      ? 'Pass Pro active'
                       : `Pay ₹${computeWalletCheckoutQuote({
                           planKey: 'pass_pro_annual',
                           basePrice: 49,
                           walletBalance: getEffectiveWalletBalance(profile, user),
                           useWallet: true,
-                        }).finalPayable} for 1-Yr Pass Pro`}
+                        }).finalPayable} for one-year Pass Pro`}
                   </div>
                 </div>
               </div>
@@ -796,16 +796,16 @@ export default function UserDashboardModal({
                     <span className="text-xs font-black text-white uppercase tracking-wide">Daily Study Streak & Badges</span>
                   </div>
                   <div className="flex items-center gap-3 text-[11px] font-bold flex-wrap">
-                    <span className="text-amber-300">🔥 Current: {streakInfo.activeStreak}d</span>
-                    <span className="text-slate-400">Best: {streakInfo.bestStreak}d</span>
-                    <span className="text-teal-300">Sets: {streakInfo.totalSessions}</span>
+                    <span className="text-amber-300">Current streak: {streakInfo.activeStreak} days</span>
+                    <span className="text-slate-400">Best: {streakInfo.bestStreak} days</span>
+                    <span className="text-teal-300">Sessions: {streakInfo.totalSessions}</span>
                     {streakInfo.streakBonusActive ? (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-black">
-                        🎁 48h Streak Bonus Pro Active ✓
+                        48-hour streak bonus Pass Pro active
                       </span>
                     ) : (
                       <span className="text-[10px] text-amber-300/80 font-semibold">
-                        (7d Streak = 48h Free Pro)
+                        (7-day streak earns 48 hours of free Pass Pro)
                       </span>
                     )}
                   </div>
@@ -825,7 +825,7 @@ export default function UserDashboardModal({
                       >
                         <div className="text-lg">{b.icon}</div>
                         <div className="text-[10px] font-black mt-0.5 truncate">{b.title}</div>
-                        <div className="text-[9px] leading-tight mt-0.5">{earned ? 'Unlocked ✓' : b.desc}</div>
+                        <div className="text-[9px] leading-tight mt-0.5">{earned ? 'Unlocked' : b.desc}</div>
                       </div>
                     );
                   })}
@@ -838,10 +838,10 @@ export default function UserDashboardModal({
                   <div>
                     <div className="flex items-center gap-2 text-xs font-black text-cyan-300">
                       <WifiOff className="w-4 h-4 shrink-0" />
-                      <span>Offline Train Travel Mode</span>
+                      <span>Offline Access for Travel</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                      Low-network ya train safar ke liye Notes, Daily Quiz &amp; Notices ko offline cache karein.
+                      Save notes, the daily quiz and notices for offline use during travel or when network coverage is limited.
                     </p>
                   </div>
                   <button
@@ -857,12 +857,12 @@ export default function UserDashboardModal({
                     <Download className="w-3.5 h-3.5" />
                     <span>
                       {travelPackStatus === 'caching'
-                        ? 'Caching Offline Pack...'
+                        ? 'Saving offline content...'
                         : travelPackStatus === 'ready'
-                        ? `Offline Pack Ready (${travelPackCount} files ✓)`
+                        ? `Offline content ready (${travelPackCount} files)`
                         : travelPackStatus === 'unsupported'
-                        ? 'PWA Cache HTTPS Build Par Active Hota Hai'
-                        : 'Save Offline Travel Pack'}
+                        ? 'Offline caching requires the secure (HTTPS) version of the site'
+                        : 'Save Content for Offline Use'}
                     </span>
                   </button>
                 </div>
@@ -874,7 +874,7 @@ export default function UserDashboardModal({
                       <span>RRB Exam &amp; Answer Key Alerts</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                      21-RRB official notices, admit card aur answer key release hote hi browser notification paayein.
+                      Receive a browser notification when official notices, admit cards or answer keys are released by any of the 21 RRBs.
                     </p>
                   </div>
                   <button
@@ -889,12 +889,12 @@ export default function UserDashboardModal({
                     <Bell className="w-3.5 h-3.5" />
                     <span>
                       {pushPerm === 'granted'
-                        ? 'Exam Alerts Enabled ✓'
+                        ? 'Examination alerts enabled'
                         : pushPerm === 'denied'
-                        ? 'Blocked in Browser Settings'
+                        ? 'Notifications blocked in browser settings'
                         : pushPerm === 'unsupported'
-                        ? 'Alerts Unsupported on This Browser'
-                        : 'Enable Exam Alert Notifications'}
+                        ? 'Notifications are not supported in this browser'
+                        : 'Enable Examination Alerts'}
                     </span>
                   </button>
                 </div>
@@ -906,10 +906,10 @@ export default function UserDashboardModal({
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-black text-teal-300 uppercase tracking-wide">
                       <Gift className="w-4 h-4 text-teal-400" />
-                      <span>Direct Referral Invite Link (Refer 4 Friends = 90 Days Free Pro)</span>
+                      <span>Referral Invite Link (4 Verified Referrals Earn 90 Days of Free Pass Pro)</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1">
-                      Is direct link ko friends ke saath share karein — link se signup + verify hote hi automatically count judega!
+                      Share this link with friends. A referral is counted automatically once they sign up and verify their account.
                     </p>
                   </div>
                   <button
@@ -940,13 +940,14 @@ export default function UserDashboardModal({
                         className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-all"
                       >
                         {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                        <span>{copiedLink ? 'Link Copied!' : 'Copy Invite Link'}</span>
+                        <span>{copiedLink ? 'Link copied' : 'Copy Invite Link'}</span>
                       </button>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`🚂 Bhai Railway ALP / NTPC / Group D ke 1,075+ mock tests real TCS iON CBT interface mein FREE practice karne ke liye mere invite link se join karo 👇\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`Join RailwayPrep using my invite link to practise 1,075+ mock tests for Railway ALP, NTPC and Group D in a CBT-style interface free of charge:
+${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
@@ -956,7 +957,7 @@ export default function UserDashboardModal({
                         <span>Share on WhatsApp</span>
                       </a>
                       <a
-                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 1,075+ CBT Mock Tests Free Practice 👇')}`}
+                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('Practise 1,075+ CBT mock tests for Railway ALP, NTPC and Group D free of charge on RailwayPrep.')}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
@@ -971,7 +972,7 @@ export default function UserDashboardModal({
                       <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
                         <div className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
                           <Users className="w-3.5 h-3.5 text-teal-400" />
-                          <span>Friends Joined via Your Link ({referralsList.length})</span>
+                          <span>Referrals Through Your Link ({referralsList.length})</span>
                         </div>
                         <div className="max-h-28 overflow-y-auto space-y-1.5 pr-1">
                           {referralsList.map((r) => (
@@ -987,7 +988,7 @@ export default function UserDashboardModal({
                                     : 'bg-amber-500/20 text-amber-300'
                                 }`}
                               >
-                                {r.status === 'verified' ? 'Verified ✓' : 'Pending Verify'}
+                                {r.status === 'verified' ? 'Verified' : 'Verification pending'}
                               </span>
                             </div>
                           ))}
@@ -997,12 +998,12 @@ export default function UserDashboardModal({
                   </>
                 ) : (
                   <div className="text-xs text-slate-400">
-                    Referral link generate ho raha hai — upar refresh icon dabakar reload karein.
+                    Your referral link is being generated. Please use the refresh icon above to reload it.
                   </div>
                 )}
               </div>
 
-              {/* Multi-Device Cloud Study Sync Card */}
+              {/* Cloud Synchronisation Across Devices Card */}
               {(() => {
                 const payload = getLocalCloudPayload();
                 const realMistakesCount = (payload.mistakes_json || []).filter(
@@ -1022,7 +1023,7 @@ export default function UserDashboardModal({
                       <div className="flex flex-wrap items-center gap-2">
                         <Cloud className="w-4 h-4 text-sky-400" />
                         <span className="text-xs font-black text-white uppercase tracking-wide">
-                          Multi-Device Cloud Study Sync
+                          Cloud Synchronisation Across Devices
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -1036,14 +1037,14 @@ export default function UserDashboardModal({
                           {syncStatus === 'syncing'
                             ? 'Syncing...'
                             : syncStatus === 'error'
-                            ? 'Offline / Pending'
+                            ? 'Offline or pending'
                             : syncedTimeText
-                            ? `Synced ✓ ${syncedTimeText}`
+                            ? `Synchronised at ${syncedTimeText}`
                             : 'Cloud Ready'}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-400">
-                        Mistakes ({realMistakesCount}) • PYQs ({pyqSolvedCount} solved, {pyqSavedCount} ★) • Topics ({topicsCount}) • Streak ({streakInfo.activeStreak}d) kisi bhi phone/laptop par login karte hi auto-sync honge.
+                        Mistakes ({realMistakesCount}), PYQs ({pyqSolvedCount} completed, {pyqSavedCount} saved), topics ({topicsCount}) and your {streakInfo.activeStreak}-day streak synchronise automatically when you log in on any phone or computer.
                       </p>
                     </div>
                     <button
@@ -1053,7 +1054,7 @@ export default function UserDashboardModal({
                       className="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${syncingCloudNow ? 'animate-spin' : ''}`} />
-                      <span>{syncingCloudNow ? 'Syncing...' : 'Sync Now'}</span>
+                      <span>{syncingCloudNow ? 'Synchronising...' : 'Synchronise Now'}</span>
                     </button>
                   </div>
                 );
@@ -1065,16 +1066,16 @@ export default function UserDashboardModal({
                   <div className="flex flex-wrap items-center gap-2">
                     <Send className="w-4 h-4 text-sky-400" />
                     <span className="text-xs font-black text-white uppercase tracking-wide">
-                      Telegram AI Bot Sync (@RailwayPrepOfficialBot)
+                      Telegram AI Bot (@RailwayPrepOfficialBot)
                     </span>
                     {tgLink && (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
-                        Linked ✓ {tgLink.tg_username ? `@${tgLink.tg_username}` : `ID ${tgLink.tg_user_id}`}
+                        Linked: {tgLink.tg_username ? `@${tgLink.tg_username}` : `ID ${tgLink.tg_user_id}`}
                       </span>
                     )}
                   </div>
                   <p className="text-[11px] text-slate-400">
-                    Link karne par aapka Website Pass Pro / Maha VIP AI quota (15–50/day) Telegram Bot par bhi unlock hoga aur Telegram doubts 1 click mein Mistake Diary mein save honge!
+                    After linking, your website Pass Pro or Premium Pack AI allowance (15–50 responses per day) will also be available in the Telegram bot, and questions asked there can be saved to your Mistake Notebook.
                   </p>
                   {tgLinkCode && !tgLink && (
                     <div className="pt-1 flex flex-wrap items-center gap-2">
@@ -1085,7 +1086,7 @@ export default function UserDashboardModal({
                         className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5"
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>Open Telegram &amp; Tap Start (15m valid)</span>
+                        <span>Open Telegram and Select Start (valid for 15 minutes)</span>
                       </a>
                       <span className="text-[10px] font-mono text-slate-400">Code: {tgLinkCode}</span>
                     </div>
@@ -1099,7 +1100,7 @@ export default function UserDashboardModal({
                     onClick={handleUnlinkTelegram}
                     className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700 text-slate-300 hover:text-rose-300 text-xs font-bold shrink-0 cursor-pointer"
                   >
-                    Unlink Bot
+                    Unlink Telegram Bot
                   </button>
                 ) : (
                   <button
@@ -1108,7 +1109,7 @@ export default function UserDashboardModal({
                     onClick={handleGenerateTelegramLink}
                     className="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
                   >
-                    {tgLinking ? 'Generating...' : tgLinkCode ? 'Regenerate Link' : 'Connect Telegram Bot'}
+                    {tgLinking ? 'Generating link...' : tgLinkCode ? 'Generate a New Link' : 'Connect Telegram Bot'}
                   </button>
                 )}
               </div>
@@ -1119,7 +1120,7 @@ export default function UserDashboardModal({
                   className="px-4 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-2 cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Logout</span>
+                  <span>Log Out</span>
                 </button>
               </div>
             </div>
@@ -1132,10 +1133,10 @@ export default function UserDashboardModal({
                 <div>
                   <h3 className="text-sm font-black text-white flex items-center gap-2">
                     <Target className="w-4 h-4 text-teal-400" />
-                    <span>Smart Weak-Topic Radar & Performance Analytics</span>
+                    <span>Weak-Topic Analysis and Performance</span>
                   </h3>
                   <p className="text-[11px] text-slate-400 mt-0.5">
-                    Mock Tests + PYQ Explorer + गलती डायरी se automatic kamzor topics ki pehchan
+                    Weak topics identified automatically from mock tests, the PYQ Explorer and your Mistake Notebook
                   </p>
                 </div>
                 <button
@@ -1144,18 +1145,18 @@ export default function UserDashboardModal({
                   className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-300 hover:text-white flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className={`w-3 h-3 ${loadingHistory ? 'animate-spin' : ''}`} />
-                  <span>Refresh Radar</span>
+                  <span>Refresh Analysis</span>
                 </button>
               </div>
 
               {/* Top KPI Summary Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
-                  <div className="text-[11px] text-slate-400 font-semibold">Mocks Attempted</div>
+                  <div className="text-[11px] text-slate-400 font-semibold">Mock Tests Attempted</div>
                   <div className="text-lg font-black text-white mt-0.5">{analyticsReport.summary.totalMocks}</div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
-                  <div className="text-[11px] text-slate-400 font-semibold">Avg Accuracy</div>
+                  <div className="text-[11px] text-slate-400 font-semibold">Average Accuracy</div>
                   <div className="text-lg font-black text-teal-300 mt-0.5">{analyticsReport.summary.avgAccuracy}%</div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
@@ -1172,9 +1173,9 @@ export default function UserDashboardModal({
               </div>
 
               <AiInlineActionCard
-                title="🎯 Today's 25-Min Smart Study Plan (AI)"
-                subtitle="Aapki Weak-Topic Radar, Mistake Diary aur Streak ke hisaab se roz ka target"
-                buttonLabel="Get Today's 25-Min Target"
+                title="Today's 25-Minute Study Plan (AI)"
+                subtitle="A daily target based on your weak topics, Mistake Notebook and study streak."
+                buttonLabel="Generate Today's 25-Minute Plan"
                 cacheStorageKey={`rp_daily_ai_plan_${user?.id || 'u'}_${new Date().toISOString().slice(0, 10)}`}
                 cacheTtlMs={18 * 60 * 60 * 1000}
                 payloadBuilder={() => ({
@@ -1203,7 +1204,7 @@ export default function UserDashboardModal({
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-black text-white flex items-center gap-1.5">
                       <TrendingUp className="w-4 h-4 text-emerald-400" />
-                      <span>Recent Mock Tests Accuracy Trend</span>
+                      <span>Recent Mock-Test Accuracy</span>
                     </div>
                     <span className="text-[10px] text-slate-400">Last {analyticsReport.recentTrend.length} attempts</span>
                   </div>
@@ -1231,10 +1232,10 @@ export default function UserDashboardModal({
                 </div>
               )}
 
-              {/* Subject-Wise Mastery Breakdown */}
+              {/* Subject-wise Performance */}
               {analyticsReport.subjectStats.length > 0 && (
                 <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
-                  <div className="text-xs font-black text-white">Subject-Wise Mastery Breakdown</div>
+                  <div className="text-xs font-black text-white">Subject-wise Performance</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {analyticsReport.subjectStats.map((s) => {
                       const badgeCls =
@@ -1254,7 +1255,7 @@ export default function UserDashboardModal({
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-white truncate">{s.subject}</span>
                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border uppercase ${badgeCls}`}>
-                              {s.total > 0 ? `${s.accuracy}% (${s.status})` : `${s.mistakeBacklog} Mistakes`}
+                              {s.total > 0 ? `${s.accuracy}% (${s.status})` : `${s.mistakeBacklog} saved mistakes`}
                             </span>
                           </div>
                           <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
@@ -1264,9 +1265,9 @@ export default function UserDashboardModal({
                             />
                           </div>
                           <div className="flex items-center justify-between text-[10px] text-slate-400">
-                            <span>✓ {s.correct} Right • ✗ {s.wrong} Wrong</span>
+                            <span>✓ {s.correct} correct • ✗ {s.wrong} incorrect</span>
                             {s.mistakeBacklog > 0 && (
-                              <span className="text-rose-300 font-semibold">{s.mistakeBacklog} in डायरी</span>
+                              <span className="text-rose-300 font-semibold">{s.mistakeBacklog} in Mistake Notebook</span>
                             )}
                           </div>
                         </div>
@@ -1282,7 +1283,7 @@ export default function UserDashboardModal({
                   <div className="space-y-1">
                     <div className="text-xs sm:text-sm font-black text-white flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-300" />
-                      <span>🧬 Selection Readiness &amp; 2026/27 Exam Pattern Simulator</span>
+                      <span>Examination Readiness and 2026/27 Pattern Practice</span>
                     </div>
                     <p className="text-[11px] text-slate-300 leading-relaxed">{readinessReport.diagnosis}</p>
                   </div>
@@ -1297,7 +1298,7 @@ export default function UserDashboardModal({
                   <div className="space-y-3">
                     <div className="space-y-1.5">
                       <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        1. Target Exam Track
+                        1. Target Examination
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {EXAM_TRACK_OPTIONS.map((ex) => (
@@ -1319,7 +1320,7 @@ export default function UserDashboardModal({
 
                     <div className="space-y-1.5">
                       <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        2. Difficulty &amp; New-Question Mix (Sirf PYQ Nahi, Upcoming Pattern Bhi!)
+                        2. Difficulty and Question Mix (PYQs and New-Pattern Questions)
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {GEAR_LEVEL_OPTIONS.map((g) => {
@@ -1343,7 +1344,7 @@ export default function UserDashboardModal({
                                 <span>{g.shortLabel}</span>
                                 {isRec && (
                                   <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px]">
-                                    AI Pick
+                                    Recommended
                                   </span>
                                 )}
                               </div>
@@ -1357,10 +1358,10 @@ export default function UserDashboardModal({
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <span className="text-[11px] text-slate-400">
                         {adaptiveGear === 'topper'
-                          ? '🚀 100% Unseen 2026/27 Multi-Concept & Tough Level'
+                          ? 'New 2026/27 multi-concept questions at a higher difficulty level'
                           : adaptiveGear === 'hybrid'
-                          ? '⚡ 60% Weak/Speed PYQs + 40% Unseen New-Pattern Qs'
-                          : '📚 100% Target-Exam Weak & Speed-Trap PYQs'}
+                          ? '60% weak-topic and speed-focused PYQs, 40% new-pattern questions'
+                          : 'PYQs focused on weak topics and time-consuming questions for your target examination'}
                       </span>
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <button
@@ -1376,7 +1377,7 @@ export default function UserDashboardModal({
                           className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
                         >
                           {launchingAdaptive ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 fill-slate-950" />}
-                          <span>{launchingAdaptive ? 'Building CBT...' : 'Launch 30-Q CBT'}</span>
+                          <span>{launchingAdaptive ? 'Preparing test...' : 'Start 30-Question Test'}</span>
                         </button>
                         <button
                           type="button"
@@ -1390,7 +1391,7 @@ export default function UserDashboardModal({
                           }
                           className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer disabled:opacity-60"
                         >
-                          50-Q Full
+                          50-Question Test
                         </button>
                       </div>
                     </div>
@@ -1405,7 +1406,7 @@ export default function UserDashboardModal({
                     <div className="flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-rose-400" />
                       <span className="text-xs font-black text-white uppercase tracking-wide">
-                        Priority Weak Topics ({analyticsReport.weakTopics.length}) — Turant Sudharein
+                        Priority Weak Topics ({analyticsReport.weakTopics.length})
                       </span>
                     </div>
                   </div>
@@ -1424,7 +1425,7 @@ export default function UserDashboardModal({
                           </div>
                           <div className="text-[11px] text-slate-400">
                             Accuracy: <b className="text-rose-300">{w.accuracy}%</b>
-                            {w.total > 0 && ` (${w.correct}/${w.total} right)`}
+                            {w.total > 0 && ` (${w.correct}/${w.total} correct)`}
                             {w.mistakeCount > 0 && ` • ${w.mistakeCount} saved mistakes`}
                           </div>
                         </div>
@@ -1443,8 +1444,8 @@ export default function UserDashboardModal({
                               )}
                               <span>
                                 {launchingWeakTopicKey === `${w.subject}::${w.topic}`
-                                  ? 'Preparing 15 Qs...'
-                                  : '15-Q Mini CBT'}
+                                  ? 'Preparing 15 questions...'
+                                  : '15-Question Practice Test'}
                               </span>
                             </button>
                           )}
@@ -1455,7 +1456,7 @@ export default function UserDashboardModal({
                               className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-teal-500/35 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
-                              <span>Mistakes / PYQ</span>
+                              <span>Review Mistakes and PYQs</span>
                             </button>
                           )}
                         </div>
@@ -1466,9 +1467,9 @@ export default function UserDashboardModal({
               ) : (
                 <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 text-center space-y-2">
                   <Target className="w-7 h-7 text-teal-400 mx-auto opacity-80" />
-                  <div className="text-xs font-bold text-white">Weak-Topic Radar Taiyar Ho Raha Hai</div>
+                  <div className="text-xs font-bold text-white">Weak-Topic Analysis Is Being Prepared</div>
                   <p className="text-[11px] text-slate-400 max-w-md mx-auto">
-                    Jaise hi aap 1 Mock Test ya 5-10 PYQs solve karenge, aapke kamzor chapters aur subject accuracy bars yahan automatically dikhne lagenge.
+                    After you complete one mock test or 5–10 PYQs, your weaker chapters and subject-wise accuracy will appear here automatically.
                   </p>
                 </div>
               )}
@@ -1478,7 +1479,7 @@ export default function UserDashboardModal({
                 <div className="p-4 rounded-2xl bg-slate-900/70 border border-emerald-500/25 space-y-2.5">
                   <div className="text-xs font-black text-emerald-300 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Strong Topics Mastery (75%+ Accuracy)</span>
+                    <span>Strong Topics (75% or Higher Accuracy)</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {analyticsReport.strongTopics.map((st) => (
@@ -1512,7 +1513,7 @@ export default function UserDashboardModal({
                 <div className="py-10 text-center text-xs text-slate-400">Loading your test history...</div>
               ) : attempts.length === 0 ? (
                 <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
-                  Abhi tak aapne koi mock test submit nahi kiya hai. Pehla mock test attempt karein!
+                  You have not submitted a mock test yet. Complete your first mock test to see it here.
                 </div>
               ) : (
                 <div className="space-y-2.5">
@@ -1549,7 +1550,7 @@ export default function UserDashboardModal({
                               ) : (
                                 <Eye className="w-3.5 h-3.5" />
                               )}
-                              <span>{isOpeningThis ? 'Loading...' : 'View Solutions & Rank'}</span>
+                              <span>{isOpeningThis ? 'Loading...' : 'View Solutions and Rank'}</span>
                             </button>
                           )}
                         </div>
@@ -1588,7 +1589,7 @@ export default function UserDashboardModal({
                     }`}
                   >
                     <Users className="w-3.5 h-3.5" />
-                    <span>Users CRM ({allProfiles.length})</span>
+                    <span>Registered Users ({allProfiles.length})</span>
                   </button>
                   <button
                     type="button"
@@ -1601,7 +1602,7 @@ export default function UserDashboardModal({
                   >
                     <Flag className="w-3.5 h-3.5" />
                     <span>
-                      Question Error Queue ({questionReports.filter((r) => r.status === 'open').length} Open)
+                      Question Reports ({questionReports.filter((r) => r.status === 'open').length} open)
                     </span>
                   </button>
                 </div>
@@ -1635,7 +1636,7 @@ export default function UserDashboardModal({
                       </div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-                      <div className="text-[10px] text-slate-400">Approved Txns</div>
+                      <div className="text-[10px] text-slate-400">Approved Transactions</div>
                       <div className="font-black text-white text-sm">
                         {payments.filter((p) => p.status === 'approved').length}
                       </div>
@@ -1645,7 +1646,7 @@ export default function UserDashboardModal({
                       <div className="font-black text-teal-300 text-sm">{allProfiles.length}</div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-                      <div className="text-[10px] text-slate-400">VIP Paid Users</div>
+                      <div className="text-[10px] text-slate-400">Paid Pass Pro Users</div>
                       <div className="font-black text-amber-300 text-sm">
                         {allProfiles.filter((u) => u.pass_pro_plan === 'paid').length}
                       </div>
@@ -1659,7 +1660,7 @@ export default function UserDashboardModal({
                       className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${syncingSheets ? 'animate-spin' : ''}`} />
-                      <span>{syncingSheets ? 'Syncing Sheet...' : 'Sync to Google Sheet'}</span>
+                      <span>{syncingSheets ? 'Synchronising...' : 'Synchronise with Google Sheet'}</span>
                     </button>
                     <button
                       type="button"
@@ -1675,7 +1676,7 @@ export default function UserDashboardModal({
                       className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-teal-500/40 text-teal-300 font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>Users CRM CSV</span>
+                      <span>Registered Users CSV</span>
                     </button>
                     <button
                       type="button"
@@ -1684,7 +1685,7 @@ export default function UserDashboardModal({
                       className="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>{connectingBot ? 'Activating Bot...' : 'Activate Telegram Bot'}</span>
+                      <span>{connectingBot ? 'Activating bot...' : 'Activate Telegram Bot'}</span>
                     </button>
                     <button
                       type="button"
@@ -1707,16 +1708,16 @@ export default function UserDashboardModal({
               {adminSubTab === 'users' ? (
                 <div className="space-y-2.5">
                   <div>
-                    <h3 className="text-sm font-bold text-white">Registered Aspirants CRM ({allProfiles.length})</h3>
+                    <h3 className="text-sm font-bold text-white">Registered Aspirants ({allProfiles.length})</h3>
                     <p className="text-[11px] text-slate-400">
-                      Sabhi registered students ki email, exam target, plan tier aur referral summary yahan dekhein ya Google Sheet mein sync karein.
+                      View each registered student’s email address, target examination, plan and referral summary here, or synchronise the data with Google Sheets.
                     </p>
                   </div>
                   {loadingPayments ? (
-                    <div className="py-10 text-center text-xs text-slate-400">Loading users CRM...</div>
+                    <div className="py-10 text-center text-xs text-slate-400">Loading registered users...</div>
                   ) : allProfiles.length === 0 ? (
                     <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
-                      Abhi koi user record nahi mila.
+                      No user records found.
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -1737,7 +1738,7 @@ export default function UserDashboardModal({
                               </span>
                             </div>
                             <div className="text-[11px] text-slate-400">
-                              Exam: {u.target_exam || 'RRB ALP'} • Ref: <b className="font-mono text-teal-300">{u.referral_code || '-'}</b> ({u.referral_count || 0} invites) • Joined: {formatIstDateTime(u.created_at)}
+                              Examination: {u.target_exam || 'RRB ALP'} • Referral code: <b className="font-mono text-teal-300">{u.referral_code || '-'}</b> ({u.referral_count || 0} referrals) • Joined: {formatIstDateTime(u.created_at)}
                             </div>
                           </div>
                         </div>
@@ -1750,7 +1751,7 @@ export default function UserDashboardModal({
                   <div>
                     <h3 className="text-sm font-bold text-white">UPI / Payment Requests</h3>
                     <p className="text-[11px] text-slate-400">
-                      Verify 12-digit UTR in your bank/UPI app and click Approve to unlock Pass Pro for that user.
+                      Verify the 12-digit UTR in your bank or UPI app, then select Approve to activate Pass Pro for that user.
                     </p>
                   </div>
 
@@ -1797,7 +1798,7 @@ export default function UserDashboardModal({
                                 onClick={() => handleVerifyPayment(p.id, true)}
                                 className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer disabled:opacity-50"
                               >
-                                Approve ✓
+                                Approve
                               </button>
                               <button
                                 disabled={actionLoadingId === p.id}
@@ -1817,9 +1818,9 @@ export default function UserDashboardModal({
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-white">Reported Question Error Queue</h3>
+                      <h3 className="text-sm font-bold text-white">Reported Question Errors</h3>
                       <p className="text-[11px] text-slate-400">
-                        Students dwara report ki gayi answer key, Hindi translation, aur diagram errors verify karein.
+                        Review reported answer-key, Hindi translation and diagram errors.
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -1847,7 +1848,7 @@ export default function UserDashboardModal({
                     <div className="py-10 text-center text-xs text-slate-400">Loading question reports...</div>
                   ) : questionReports.filter((r) => reportFilter === 'all' || r.status === 'open').length === 0 ? (
                     <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
-                      Koi {reportFilter === 'open' ? 'open ' : ''}question error report nahi hai. Sab clean hai!
+                      There are no {reportFilter === 'open' ? 'open ' : ''}question error reports.
                     </div>
                   ) : (
                     <div className="space-y-2.5">
@@ -1915,7 +1916,7 @@ export default function UserDashboardModal({
                                       onClick={() => handleUpdateReportStatus(r.id, 'resolved')}
                                       className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer disabled:opacity-50"
                                     >
-                                      Resolve ✓
+                                      Resolve
                                     </button>
                                     <button
                                       type="button"
