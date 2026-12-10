@@ -13,6 +13,7 @@ import { summarizeMistakeSrs } from '../utils/mistakeSpacedRepetition';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import { STUDY_SYNC_EVENT } from '../utils/studySyncEvents';
 import { RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
+import { aggregateMistakeWeakTopics } from '../utils/weakTopicInsight';
 
 function readLocalRetentionSnapshot() {
   try {
@@ -26,9 +27,10 @@ function readLocalRetentionSnapshot() {
       totalMistakes: srs.total,
       bookmarksCount,
       pyqSolvedCount,
+      weakTopics: aggregateMistakeWeakTopics(rawMistakes, 2),
     };
   } catch {
-    return { dueMistakes: 0, totalMistakes: 0, bookmarksCount: 0, pyqSolvedCount: 0 };
+    return { dueMistakes: 0, totalMistakes: 0, bookmarksCount: 0, pyqSolvedCount: 0, weakTopics: [] };
   }
 }
 
@@ -162,6 +164,18 @@ export default function StudentRetentionHub({
                 <span>गलती डायरी (0) — गलत सवाल यहाँ जमा होंगे</span>
               </button>
             )}
+
+            {(snapshot.weakTopics || []).map((w) => (
+              <a
+                key={`${w.subject}::${w.chapter}`}
+                href={w.pyqLink.href}
+                className="px-3 py-1.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] font-semibold text-xs flex items-center gap-1.5 transition-colors max-w-[260px]"
+                title={`Galti diary mein is chapter ke ${w.wrong} galat sawal hain — PYQ practice karein`}
+              >
+                <Target className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">कमज़ोर: {w.chapter} ({w.wrong})</span>
+              </a>
+            ))}
 
             {snapshot.bookmarksCount > 0 && (
               <button

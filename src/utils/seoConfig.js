@@ -4,6 +4,7 @@ import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
 import { PYQ_COUNT_LABEL } from '../constants.js';
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
 import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
+import { STUDY_PLANS } from '../data/studyPlansData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -329,6 +330,32 @@ export const NOTES_CATEGORY_SEO_ROUTES = NOTES_CATEGORIES.map((c) => ({
   priority: '0.84',
   ogType: 'website',
 }));
+
+
+// 30-day suggested study plan routes (EN + Hindi), days from studyPlansData.
+export const STUDY_PLAN_SEO_ROUTES = STUDY_PLANS.flatMap((plan) => [
+  {
+    routeKey: plan.routeKey,
+    path: plan.path,
+    title: `${plan.nameEn} 30-Day Study Plan — Day-by-Day Syllabus, Notes & PYQ Revision | RailwayPrep PRO`,
+    description: `Suggested 30-day ${plan.nameEn} revision plan ordered by previous-year chapter weightage: daily topics with linked notes, topic PYQs, mock tests and daily quiz. Checklist progress is saved in your browser.`,
+    keywords: `${plan.nameEn.toLowerCase()} 30 day study plan, ${plan.nameEn.toLowerCase()} preparation plan, railway exam 30 days revision timetable`,
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'website',
+  },
+  {
+    routeKey: plan.hiRouteKey,
+    path: plan.hiPath,
+    lang: 'hi',
+    title: `${plan.nameHi} 30-दिन अध्ययन योजना — दिन-वार सिलेबस, नोट्स व PYQ दोहराव | RailwayPrep PRO`,
+    description: `${plan.nameHi} के लिए सुझाई गई 30-दिन दोहराव योजना: पिछले वर्षों के अध्याय-भार के क्रम में रोज़ के विषय, जुड़े नोट्स, टॉपिक PYQ, मॉक टेस्ट और डेली क्विज़। प्रगति ब्राउज़र में सेव होती है।`,
+    keywords: `${plan.nameEn.toLowerCase()} study plan hindi, 30 din railway taiyari plan, ${plan.nameHi} अध्ययन योजना`,
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'website',
+  },
+]);
 
 export const SEO_ROUTES = [
   {
@@ -862,6 +889,7 @@ export const SEO_ROUTES = [
   },
   ...PYQ_TOPIC_SEO_ROUTES,
   ...NOTES_CATEGORY_SEO_ROUTES,
+  ...STUDY_PLAN_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -896,6 +924,10 @@ export const HREFLANG_PAIRS = {
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
   'hi/current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
+  'study-plan/rrb-ntpc': { en: '/study-plan/rrb-ntpc', hi: '/hi/study-plan/rrb-ntpc' },
+  'hi/study-plan/rrb-ntpc': { en: '/study-plan/rrb-ntpc', hi: '/hi/study-plan/rrb-ntpc' },
+  'study-plan/rrb-alp': { en: '/study-plan/rrb-alp', hi: '/hi/study-plan/rrb-alp' },
+  'hi/study-plan/rrb-alp': { en: '/study-plan/rrb-alp', hi: '/hi/study-plan/rrb-alp' },
 };
 
 export function getHreflangAlternates(routeKey = '') {
@@ -980,6 +1012,12 @@ export const ROUTE_ALIASES = {
   'hi/je': 'hi/rrb-je',
   'hi/rrb-junior-engineer': 'hi/rrb-je',
   'hindi': 'hi',
+  'ntpc-study-plan': 'study-plan/rrb-ntpc',
+  'rrb-ntpc-study-plan': 'study-plan/rrb-ntpc',
+  'alp-study-plan': 'study-plan/rrb-alp',
+  'rrb-alp-study-plan': 'study-plan/rrb-alp',
+  'hi/ntpc-study-plan': 'hi/study-plan/rrb-ntpc',
+  'hi/alp-study-plan': 'hi/study-plan/rrb-alp',
 };
 
 export function isExamLandingRoute(routeKey = '') {
@@ -996,6 +1034,18 @@ export function extractNotesCategorySlug(routeKey = '') {
   const k = String(routeKey || '').toLowerCase();
   if (!isNotesCategoryRoute(k)) return null;
   return k.slice('notes/'.length) || null;
+}
+
+export const STUDY_PLAN_ROUTE_KEYS = STUDY_PLANS.flatMap((p) => [p.routeKey, p.hiRouteKey]);
+
+export function isStudyPlanRoute(routeKey = '') {
+  return STUDY_PLAN_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+export function extractStudyPlanSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!isStudyPlanRoute(k)) return null;
+  return k.replace(/^hi\//, '').replace(/^study-plan\//, '') || null;
 }
 
 export function isNcertNotesRoute(routeKey = '') {

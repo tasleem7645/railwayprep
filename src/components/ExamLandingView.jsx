@@ -818,6 +818,17 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                 </a>
               </li>
             )}
+            {(baseKey === 'rrb-ntpc' || baseKey === 'rrb-alp') && (
+              <li>
+                <a
+                  href={lang === 'hi' ? `/hi/study-plan/${baseKey}` : `/study-plan/${baseKey}`}
+                  onClick={nav(lang === 'hi' ? `hi/study-plan/${baseKey}` : `study-plan/${baseKey}`)}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline"
+                >
+                  {lang === 'hi' ? '30-दिन अध्ययन योजना (दिन-वार)' : '30-day study plan (day-by-day)'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </li>
+            )}
             <li>
               <a href={L.dailyQuizHref} onClick={nav(L.dailyQuizRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
                 {L.dailyQuiz} <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -16,6 +16,8 @@ import {
   extractPyqTopicSlug,
   isNotesCategoryRoute,
   extractNotesCategorySlug,
+  isStudyPlanRoute,
+  extractStudyPlanSlug,
   getHreflangAlternates,
   isHindiRoute,
   SEO_ROUTES,
@@ -68,6 +70,7 @@ import {
 } from '../src/data/pyqTopicsData.js';
 import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
 import { NOTES_CATEGORIES, getNotesCategoryBySlug, notesCategoryFaqs } from '../src/data/notesCategoriesData.js';
+import { getStudyPlanBySlug, studyPlanFaqs } from '../src/data/studyPlansData.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
 import { PYQ_WEIGHTAGE_STATS } from '../src/data/pyqWeightageStatsData.js';
 import {
@@ -726,6 +729,19 @@ function buildStructuredData(route, meta, extra = {}) {
     }
   }
 
+  if (isStudyPlanRoute(route.routeKey)) {
+    const plan = getStudyPlanBySlug(extractStudyPlanSlug(route.routeKey));
+    if (plan) {
+      const hi = route.routeKey.startsWith('hi/');
+      schemas.push(buildFaqPageSchema(studyPlanFaqs(plan, hi ? 'hi' : 'en')));
+      schemas.push(buildBreadcrumbListSchema([
+        { name: hi ? 'होम' : 'Home', path: hi ? '/hi' : '/' },
+        { name: plan.nameEn, path: hi ? `/hi/${plan.examRoute}` : plan.examHref },
+        { name: hi ? '30-दिन अध्ययन योजना' : '30-Day Study Plan', path: route.path },
+      ]));
+    }
+  }
+
   if (isNotesCategoryRoute(route.routeKey)) {
     const cat = getNotesCategoryBySlug(extractNotesCategorySlug(route.routeKey));
     if (cat) {
@@ -1288,6 +1304,27 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           )
           .join('\n')}
         <p style="margin-top:20px;">Also explore <a href="/tools/ncert-chapter-quiz" style="color:#5eead4;">NCERT 26-Chapter PYQ Quizzer</a> and <a href="/free-pdfs" style="color:#5eead4;">Free Printable Science PDFs</a>.</p>
+      </article>`;
+  } else if (isStudyPlanRoute(route.routeKey)) {
+    const plan = getStudyPlanBySlug(extractStudyPlanSlug(route.routeKey));
+    const hi = route.routeKey.startsWith('hi/');
+    const faqs = studyPlanFaqs(plan, hi ? 'hi' : 'en');
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › <a href="${hi ? `/hi/${plan.examRoute}` : plan.examHref}" style="color:#1D6FB8;">${escapeHtml(plan.nameEn)}</a> › ${hi ? '30-दिन अध्ययन योजना' : '30-Day Study Plan'}</p>
+        <h1 style="color:#102A43;">${hi ? `${escapeHtml(plan.nameHi)} 30-दिन अध्ययन योजना` : `${escapeHtml(plan.nameEn)} 30-Day Study Plan`}</h1>
+        <p>${hi ? 'यह सुझाई गई दोहराव योजना सिलेबस और पिछले वर्षों के प्रश्नों के अध्याय-भार पर आधारित है — सबसे ज़्यादा पूछे जाने वाले अध्याय पहले। यह आधिकारिक कार्यक्रम नहीं है; परीक्षा तारीख़ के लिए RRB नोटिफिकेशन देखें।' : 'A suggested day-by-day revision plan built from the syllabus and previous-year chapter weightage — highest-volume chapters first. This is not an official schedule; check the RRB notification for exam dates.'}</p>
+        <p>${escapeHtml(hi ? plan.patternHi : plan.patternEn)}</p>
+        ${plan.days.map((d) => `
+        <section style="margin-top:18px;border-top:1px solid #EEF1F4;padding-top:12px;">
+          <h2 style="color:#102A43;font-size:17px;">${hi ? `दिन ${d.day}` : `Day ${d.day}`}: ${escapeHtml(hi ? d.focusHi : d.focusEn)}</h2>
+          <ul>${(hi ? d.tasksHi : d.tasksEn).map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+          <p>${d.links.map((l) => `<a href="${escapeHtml(l.href)}" style="color:#1D6FB8;font-weight:600;margin-right:14px;">${escapeHtml(hi ? l.labelHi || l.label : l.label)}</a>`).join('')}</p>
+        </section>`).join('\n')}
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">${hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently asked questions'}</h2>
+          ${faqs.map((f) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;"><summary><strong>${escapeHtml(f.q)}</strong></summary><p>${escapeHtml(f.a)}</p></details>`).join('\n')}
+        </section>
       </article>`;
   } else if (isNotesCategoryRoute(route.routeKey)) {
     const cat = getNotesCategoryBySlug(extractNotesCategorySlug(route.routeKey));
@@ -2166,6 +2203,8 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('DailyAffairsView-');
   } else if (rk.startsWith('pyq/')) {
     prefixes.push('PyqTopicView-');
+  } else if (rk.includes('study-plan/')) {
+    prefixes.push('StudyPlanView-');
   }
 
   if (!prefixes.length) return '';

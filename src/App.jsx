@@ -38,6 +38,8 @@ import {
   isPyqTopicRoute,
   extractPyqTopicSlug,
   isNotesCategoryRoute,
+  isStudyPlanRoute,
+  extractStudyPlanSlug,
   extractNotesCategorySlug,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
@@ -108,6 +110,7 @@ const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView')
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
+const StudyPlanView = lazyWithRetry(() => import('./components/StudyPlanView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 // Ad slot suspends in its own boundary so its chunk never blocks route paint.
@@ -282,6 +285,8 @@ if (typeof window !== 'undefined') {
     import('./components/PyqTopicView').catch(() => {});
   } else if (isNotesCategoryRoute(initialRoute)) {
     import('./components/NotesCategoryView').catch(() => {});
+  } else if (isStudyPlanRoute(initialRoute)) {
+    import('./components/StudyPlanView').catch(() => {});
   } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
     import('./components/LegalCompliancePage').catch(() => {});
   }
@@ -1820,6 +1825,14 @@ export default function App() {
 
           {isNotesCategoryRoute(activeTab) && (
             <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isStudyPlanRoute(activeTab) && (
+            <StudyPlanView
+              slug={extractStudyPlanSlug(activeTab)}
+              lang={activeTab.startsWith('hi/') ? 'hi' : 'en'}
+              onNavigateTab={handleNavigateFromFooter}
+            />
           )}
 
           {isToolRoute(activeTab) && (

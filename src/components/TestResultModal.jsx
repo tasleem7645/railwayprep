@@ -23,6 +23,7 @@ import { getQuestionImage } from '../utils/pyqHelper';
 import { fetchCrowdTrapMap, normalizeExamKey } from '../utils/questionTelemetry';
 import { supabase } from '../lib/supabaseClient';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
+import { computeWeakTopics } from '../utils/weakTopicInsight';
 import {
   computeTestSpeedReport,
   classifyQuestionSpeed,
@@ -173,6 +174,7 @@ export default function TestResultModal({
     ? Math.round((correctCount / (correctCount + wrongCount)) * 100) 
     : 0;
   const speedReport = computeTestSpeedReport(test.questions, answers, questionTimes);
+  const weakInsight = computeWeakTopics(test.questions, answers);
 
   const jumpToQuestionInSolutions = (questionId) => {
     setSolutionFilter('all');
@@ -536,6 +538,44 @@ export default function TestResultModal({
                   </tbody>
                 </table>
               </div>
+            </div>
+
+            {/* Weak-topic insight from this attempt's actual answers */}
+            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+              <h3 className="text-sm font-bold text-[#1C2733] mb-1 flex items-center gap-2">
+                <Target className="w-4 h-4 text-[#B42318]" />
+                <span>कमज़ोर विषय (Weak Topics) — इस टेस्ट से</span>
+              </h3>
+              {weakInsight.insufficient ? (
+                <p className="text-xs text-[#68707A] leading-relaxed">
+                  {weakInsight.attemptedTotal < 10
+                    ? `Sirf ${weakInsight.attemptedTotal} sawal attempt hue — kamzor topic pakadne ke liye kam se kam 10 sawal attempt karein. Ek full mock ke baad yahan sabse kam accuracy wale chapters dikhenge.`
+                    : 'Is test mein koi chapter aisa nahi jisme 2+ sawal galat hue hon — ya to accuracy achhi hai, ya galtiyan alag-alag chapters mein bikhri hain. Galti diary mein wrong sawal dohra lein.'}
+                </p>
+              ) : (
+                <>
+                  <p className="text-[11px] text-[#68707A] mb-3">
+                    Sabse kam accuracy wale chapters pehle — notes padhein, phir usi topic ke PYQ solve karein.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {weakInsight.weakest.map((w) => (
+                      <div key={`${w.subject}::${w.chapter}`} className="p-3 rounded-md bg-[#FBEDEB] border border-[#EFC4C0]">
+                        <div className="text-[11px] font-semibold text-[#68707A]">{w.subject}</div>
+                        <div className="text-[13px] font-bold text-[#1C2733] leading-snug mt-0.5">{w.chapter}</div>
+                        <div className="text-[11px] text-[#B42318] font-semibold mt-1 tabular-nums">
+                          {w.accuracy}% accuracy · {w.correct} sahi / {w.wrong} galat ({w.attempted} attempt)
+                        </div>
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[12px]">
+                          {w.notesLink && (
+                            <a href={w.notesLink.href} className="font-semibold text-[#1D6FB8] hover:underline">{w.notesLink.label}</a>
+                          )}
+                          <a href={w.pyqLink.href} className="font-semibold text-[#1D6FB8] hover:underline">{w.pyqLink.label}</a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
             {/* Speed & Silly-Mistake Analytics ("You vs Ideal Benchmark") */}
@@ -959,7 +999,7 @@ export default function TestResultModal({
                         title="Report answer key / diagram / typo issue"
                       >
                         <Flag className="w-3 h-3" />
-                        <span>Report</span>
+                        <span>Report galti</span>
                       </button>
                     </div>
                   </div>
