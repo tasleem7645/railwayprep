@@ -6,6 +6,7 @@ import {
   buildFaqPageSchema,
   injectPageJsonLd,
 } from '../utils/seoConfig';
+import { PYQ_TOPICS } from '../data/pyqTopicsData';
 
 // Canonical exam landing pages (/rrb-ntpc, /rrb-alp). All pattern / syllabus
 // facts come from railwaySyllabusData.js — nothing is invented here.
@@ -579,6 +580,21 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             <li>
               <a href="/tools" onClick={nav('tools')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
                 {L.tools} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{lang === 'hi' ? 'टॉपिक-वार PYQ पेज' : 'Topic-wise PYQ pages'}</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+            {PYQ_TOPICS.slice(0, 6).map((t) => (
+              <li key={t.slug}>
+                <a href={t.path} onClick={nav(t.routeKey)} className="font-semibold text-[#1D6FB8] hover:underline">
+                  {lang === 'hi' ? t.nameHi : t.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={lang === 'hi' ? '/hi/current-affairs' : '/current-affairs'} onClick={nav(lang === 'hi' ? 'hi/current-affairs' : 'current-affairs')} className="font-semibold text-[#1D6FB8] hover:underline">
+                {lang === 'hi' ? 'करंट अफेयर्स व GK' : 'Current affairs & GK'}
               </a>
             </li>
           </ul>

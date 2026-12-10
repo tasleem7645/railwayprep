@@ -12,6 +12,8 @@ import {
   isToolRoute,
   isExamLandingRoute,
   isCutoffRoute,
+  isPyqTopicRoute,
+  extractPyqTopicSlug,
   getHreflangAlternates,
   isHindiRoute,
   SEO_ROUTES,
@@ -48,11 +50,20 @@ import {
 import { CHEATSHEETS_DATA } from '../src/data/cheatsheetsData.js';
 import { RAILWAY_FLASHCARDS } from '../src/data/railwayFlashcardsData.js';
 import {
-  CURRENT_AFFAIRS_CAPSULES,
   FORM_REJECTION_CHECKS,
   OFFICIAL_21_RRB_ZONES_LINKS,
   SYLLABUS_TRACKER_EXAMS,
 } from '../src/data/trafficToolsData.js';
+import {
+  getCurrentAffairsEntries,
+  formatEntryDate,
+} from '../src/data/currentAffairsData.js';
+import {
+  PYQ_TOPICS,
+  PYQ_ANALYSED_SHIFTS,
+  getPyqTopicBySlug,
+  getRelatedPyqTopics,
+} from '../src/data/pyqTopicsData.js';
 import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
 import { PYQ_WEIGHTAGE_STATS } from '../src/data/pyqWeightageStatsData.js';
@@ -498,6 +509,31 @@ function buildStructuredData(route, meta, extra = {}) {
           { name: 'Expected Cutoff', path: route.path },
         ])
       );
+    }
+  }
+
+  if (isPyqTopicRoute(route.routeKey)) {
+    const topic = getPyqTopicBySlug(extractPyqTopicSlug(route.routeKey));
+    if (topic) {
+      schemas.push(buildFaqPageSchema([
+        {
+          q: `How many ${topic.name} questions came in recent RRB papers?`,
+          a: `In our analysis of ${PYQ_ANALYSED_SHIFTS} official RRB shift papers, ${topic.count.toLocaleString('en-IN')} questions were from ${topic.name} — an average of about ${topic.avgPerShift} questions per shift.`,
+        },
+        {
+          q: `Which RRB exams ask ${topic.name} questions?`,
+          a: `${topic.subject} is part of the CBT syllabus for RRB NTPC, ALP, Group D, Technician and RPF, so this topic is relevant across railway exams. Check your exam's pattern page for the exact subject weightage.`,
+        },
+        {
+          q: 'Are the solutions available in Hindi and English?',
+          a: 'Yes. Previous-year questions in the PYQ Explorer have Hindi and English toggle support with step-by-step solutions.',
+        },
+      ]));
+      schemas.push(buildBreadcrumbListSchema([
+        { name: 'Home', path: '/' },
+        { name: 'PYQ Explorer', path: '/pyq-explorer' },
+        { name: topic.name, path: topic.path },
+      ]));
     }
   }
 
@@ -1702,18 +1738,95 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </ul>
         </section>
       </article>`;
-  } else if (route.routeKey === 'current-affairs') {
+  } else if (route.routeKey === 'current-affairs' || route.routeKey === 'hi/current-affairs') {
+    const hi = route.routeKey.startsWith('hi/');
+    const entries = getCurrentAffairsEntries();
+    const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const hasToday = entries.some((e) => e.date === todayIso);
+    const todayLabel = new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+    });
     mainInner = `
-      <article>
-        <h1>${escapeHtml(route.title)}</h1>
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;">${hi
+          ? `<strong>हिंदी</strong> | <a href="/current-affairs" style="color:#1D6FB8;">English</a>`
+          : `<strong>English</strong> | <a href="/hi/current-affairs" style="color:#1D6FB8;">हिंदी</a>`}</p>
+        <h1 style="color:#102A43;">${hi ? `रेलवे करंट अफेयर्स — ${escapeHtml(todayLabel)}` : `Railway Current Affairs — ${escapeHtml(todayLabel)}`}</h1>
         <p>${escapeHtml(route.description)}</p>
-        ${CURRENT_AFFAIRS_CAPSULES.map(
-          (cap) => `<section style="margin-top:20px;">
-            <h2>${escapeHtml(cap.titleEn)} (${escapeHtml(cap.tag)})</h2>
-            <p>${escapeHtml(cap.titleHi)}</p>
-            <ul>${cap.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('\n')}</ul>
+        ${hasToday ? '' : `<p style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:12px 16px;color:#7A3E0A;">${hi
+          ? 'आज का नया कैप्सूल अभी जोड़ा नहीं गया है — नीचे हाई-यील्ड रिवीज़न कैप्सूल हैं जो RRB पेपरों में बार-बार आते हैं। रोज़ के अपडेट Telegram चैनल पर मिलते हैं।'
+          : "Today's new capsule has not been added yet — below are the high-yield revision capsules that repeat in RRB papers. Daily updates are posted on our Telegram channel."}</p>`}
+        <p>
+          <a href="/daily-quiz" style="color:#1D6FB8;font-weight:600;">${hi ? 'डेली क्विज़' : 'Daily quiz'}</a> ·
+          <a href="/mock-tests" style="color:#1D6FB8;font-weight:600;">${hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a> ·
+          <a href="/pyq/indian-polity" style="color:#1D6FB8;font-weight:600;">${hi ? 'राजव्यवस्था PYQ' : 'Indian Polity PYQs'}</a> ·
+          <a href="/pyq/awards-sports-books" style="color:#1D6FB8;font-weight:600;">${hi ? 'पुरस्कार-खेल PYQ' : 'Awards &amp; Sports PYQs'}</a>
+        </p>
+        ${entries.map(
+          (cap) => `<section style="margin-top:24px;">
+            <h2 style="color:#102A43;">${escapeHtml(hi ? cap.titleHi : cap.titleEn)}</h2>
+            <p style="color:#68707A;font-size:13px;margin-top:0;">${escapeHtml(cap.tag)} · ${escapeHtml(cap.date ? formatEntryDate(cap, hi ? 'hi' : 'en') : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`))}</p>
+            <ul>${(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('\n')}</ul>
           </section>`
         ).join('\n')}
+      </article>`;
+  } else if (isPyqTopicRoute(route.routeKey)) {
+    const topic = getPyqTopicBySlug(extractPyqTopicSlug(route.routeKey));
+    const related = getRelatedPyqTopics(topic);
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/pyq-explorer" style="color:#1D6FB8;">PYQ Explorer</a> › ${escapeHtml(topic.name)}</p>
+        <h1 style="color:#102A43;">${escapeHtml(topic.name)} — Railway PYQs</h1>
+        <p style="color:#68707A;margin-top:0;">${escapeHtml(topic.nameHi)} · ${escapeHtml(topic.subject)}</p>
+        <p>${escapeHtml(topic.blurb)}</p>
+        <p>
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Practice PYQs</a>
+          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free mock tests</a>
+          <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
+        </p>
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Topic weightage in RRB papers</h2>
+          <ul>
+            <li><strong>${topic.count.toLocaleString('en-IN')}</strong> questions from this topic in ${PYQ_ANALYSED_SHIFTS} analysed official RRB shift papers</li>
+            <li>About <strong>${topic.avgPerShift}</strong> questions per shift on average</li>
+            <li><strong>${topic.pctInSubject}%</strong> share of all ${escapeHtml(topic.subject)} questions in the analysed papers</li>
+          </ul>
+        </section>
+        ${topic.subtopics.length ? `<section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Most repeated subtopics</h2>
+          <ul>${topic.subtopics.map((st) => `<li>${escapeHtml(st)}</li>`).join('\n')}</ul>
+        </section>` : ''}
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Exam relevance</h2>
+          <p>${escapeHtml(topic.subject)} is asked in RRB NTPC, ALP, Group D, Technician and RPF CBT papers.</p>
+          <ul>
+            <li><a href="/rrb-ntpc" style="color:#1D6FB8;">RRB NTPC pattern, syllabus &amp; mocks</a></li>
+            <li><a href="/rrb-alp" style="color:#1D6FB8;">RRB ALP pattern, syllabus &amp; mocks</a></li>
+            <li><a href="/rrb-group-d" style="color:#1D6FB8;">RRB Group D pattern, syllabus &amp; mocks</a></li>
+            <li><a href="/current-affairs" style="color:#1D6FB8;">Current affairs &amp; GK capsules</a></li>
+          </ul>
+        </section>
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Related PYQ topics</h2>
+          <ul>
+            ${related.map((t) => `<li><a href="${t.path}" style="color:#1D6FB8;">${escapeHtml(t.name)}</a> — ${t.count.toLocaleString('en-IN')} PYQs, about ${t.avgPerShift} per shift</li>`).join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Frequently asked questions</h2>
+          <details style="border-top:1px solid #EEF1F4;padding:10px 0;">
+            <summary><strong>How many ${escapeHtml(topic.name)} questions came in recent RRB papers?</strong></summary>
+            <p>In our analysis of ${PYQ_ANALYSED_SHIFTS} official RRB shift papers, ${topic.count.toLocaleString('en-IN')} questions were from ${escapeHtml(topic.name)} — an average of about ${topic.avgPerShift} questions per shift.</p>
+          </details>
+          <details style="border-top:1px solid #EEF1F4;padding:10px 0;">
+            <summary><strong>Which RRB exams ask ${escapeHtml(topic.name)} questions?</strong></summary>
+            <p>${escapeHtml(topic.subject)} is part of the CBT syllabus for RRB NTPC, ALP, Group D, Technician and RPF, so this topic is relevant across railway exams. Check your exam's pattern page for the exact subject weightage.</p>
+          </details>
+          <details style="border-top:1px solid #EEF1F4;padding:10px 0;">
+            <summary><strong>Are the solutions available in Hindi and English?</strong></summary>
+            <p>Yes. Previous-year questions in the PYQ Explorer have Hindi and English toggle support with step-by-step solutions.</p>
+          </details>
+        </section>
       </article>`;
   } else if (route.routeKey === 'books') {
     mainInner = `
@@ -1828,8 +1941,10 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('HindiHomeView-');
   } else if (rk === 'free-pdfs') {
     prefixes.push('FreePdfHubView-');
-  } else if (rk === 'current-affairs') {
+  } else if (rk === 'current-affairs' || rk === 'hi/current-affairs') {
     prefixes.push('DailyAffairsView-');
+  } else if (rk.startsWith('pyq/')) {
+    prefixes.push('PyqTopicView-');
   }
 
   if (!prefixes.length) return '';
