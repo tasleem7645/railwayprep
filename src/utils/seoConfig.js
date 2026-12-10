@@ -3,6 +3,7 @@
 import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
 import { PYQ_COUNT_LABEL } from '../constants.js';
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
+import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -314,6 +315,18 @@ export const PYQ_TOPIC_SEO_ROUTES = PYQ_TOPICS.map((t) => ({
   keywords: `${t.name} PYQ, railway ${t.name.toLowerCase()} previous year questions, RRB ${t.subject.toLowerCase()} chapter weightage`,
   changefreq: 'weekly',
   priority: '0.82',
+  ogType: 'website',
+}));
+
+// Subject notes landing routes (/notes/<slug>), counts from real content.
+export const NOTES_CATEGORY_SEO_ROUTES = NOTES_CATEGORIES.map((c) => ({
+  routeKey: c.routeKey,
+  path: c.path,
+  title: `${c.name} Notes for Railway Exams — ${c.count} Study Items, Hindi + English | RailwayPrep PRO`,
+  description: `${c.blurb} ${c.count} ${c.name} study items listed with bilingual notes, formula sheets and PYQ practice for RRB NTPC, ALP, Group D, Technician and RPF.`,
+  keywords: `railway ${c.name.toLowerCase()} notes, RRB ${c.slug} notes hindi english, ${c.nameHi} नोट्स रेलवे परीक्षा`,
+  changefreq: 'weekly',
+  priority: '0.84',
   ogType: 'website',
 }));
 
@@ -818,6 +831,7 @@ export const SEO_ROUTES = [
     ogType: 'article',
   },
   ...PYQ_TOPIC_SEO_ROUTES,
+  ...NOTES_CATEGORY_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -927,6 +941,18 @@ export const ROUTE_ALIASES = {
 
 export function isExamLandingRoute(routeKey = '') {
   return EXAM_LANDING_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+export const NOTES_CATEGORY_ROUTE_KEYS = NOTES_CATEGORIES.map((c) => c.routeKey);
+
+export function isNotesCategoryRoute(routeKey = '') {
+  return NOTES_CATEGORY_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+export function extractNotesCategorySlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!isNotesCategoryRoute(k)) return null;
+  return k.slice('notes/'.length) || null;
 }
 
 export function isNcertNotesRoute(routeKey = '') {

@@ -51,10 +51,10 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
   const related = getRelatedPyqTopics(topic);
   const faqs = pyqTopicFaqs(topic);
 
-  const nav = (e, route) => {
+  const nav = (e, route, opts) => {
     if (!onNavigateTab) return;
     e.preventDefault();
-    onNavigateTab(route);
+    onNavigateTab(route, opts);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -76,8 +76,8 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
         <p className="text-[15px] leading-relaxed text-[var(--rp-text)] mt-3">{topic.blurb}</p>
         <div className="flex flex-wrap gap-2.5 mt-5">
           <a
-            href="/pyq-explorer"
-            onClick={(e) => nav(e, 'pyq-explorer')}
+            href={`/pyq-explorer?topic=${topic.slug}`}
+            onClick={(e) => nav(e, 'pyq-explorer', { search: `?topic=${topic.slug}` })}
             className="px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[15px] inline-flex items-center gap-1.5"
           >
             Practice PYQs <ArrowRight className="w-4 h-4" />
@@ -130,8 +130,8 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
             ))}
           </ul>
           <p className="text-[13px] text-[var(--rp-text-muted)] mt-4">
-            Subtopics are taken from the same shift-paper analysis. Open the PYQ Explorer and filter by{' '}
-            {topic.subject} to practise them with Hindi/English solutions.
+            Subtopics are taken from the same shift-paper analysis. The Practice PYQs button above opens
+            the PYQ Explorer already filtered to this topic, with Hindi/English solutions.
           </p>
         </section>
       )}

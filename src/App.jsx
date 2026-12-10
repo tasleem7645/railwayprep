@@ -37,6 +37,8 @@ import {
   isCutoffRoute,
   isPyqTopicRoute,
   extractPyqTopicSlug,
+  isNotesCategoryRoute,
+  extractNotesCategorySlug,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
@@ -104,6 +106,7 @@ const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
+const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
@@ -277,6 +280,8 @@ if (typeof window !== 'undefined') {
     import('./components/DailyAffairsView').catch(() => {});
   } else if (isPyqTopicRoute(initialRoute)) {
     import('./components/PyqTopicView').catch(() => {});
+  } else if (isNotesCategoryRoute(initialRoute)) {
+    import('./components/NotesCategoryView').catch(() => {});
   } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
     import('./components/LegalCompliancePage').catch(() => {});
   }
@@ -498,6 +503,11 @@ export default function App() {
     const safeOpts = opts && typeof opts === 'object' ? opts : {};
     if (safeOpts.examId) {
       setActiveExamId(safeOpts.examId);
+    }
+    if (tab === 'pyq-explorer' && safeOpts.search) {
+      setActiveTab('pyq-explorer', safeOpts.search);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      return;
     }
     if (tab === 'mock-tests') {
       const nextSel = safeOpts.year ? mapTrackKeyToNestedState(safeOpts.year) : mapTrackKeyToNestedState(null);
@@ -1712,7 +1722,7 @@ export default function App() {
             </>
           )}
 
-          {(activeTab === 'super-coaching' || isNcertNotesRoute(activeTab)) && (
+          {(activeTab === 'super-coaching' || (isNcertNotesRoute(activeTab) && !isNotesCategoryRoute(activeTab))) && (
             <SuperCoachingView 
               user={session?.user || null}
               onOpenAuth={(msg) => openAuthPrompt(msg)}
@@ -1806,6 +1816,10 @@ export default function App() {
 
           {isPyqTopicRoute(activeTab) && (
             <PyqTopicView slug={extractPyqTopicSlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isNotesCategoryRoute(activeTab) && (
+            <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
           )}
 
           {isToolRoute(activeTab) && (
@@ -2125,8 +2139,8 @@ export default function App() {
             isOpen={isQuickSearchOpen}
             onClose={() => setIsQuickSearchOpen(false)}
             railwayTests={railwayTests}
-            onSelectTab={(tab) => {
-              setActiveTab(tab, '');
+            onSelectTab={(tab, opts) => {
+              handleNavigateFromFooter(tab, opts || {});
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onStartMock={(test) => handleStartMock(test)}

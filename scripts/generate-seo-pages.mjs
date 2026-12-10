@@ -14,6 +14,8 @@ import {
   isCutoffRoute,
   isPyqTopicRoute,
   extractPyqTopicSlug,
+  isNotesCategoryRoute,
+  extractNotesCategorySlug,
   getHreflangAlternates,
   isHindiRoute,
   SEO_ROUTES,
@@ -65,6 +67,7 @@ import {
   getRelatedPyqTopics,
 } from '../src/data/pyqTopicsData.js';
 import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
+import { NOTES_CATEGORIES, getNotesCategoryBySlug, notesCategoryFaqs } from '../src/data/notesCategoriesData.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
 import { PYQ_WEIGHTAGE_STATS } from '../src/data/pyqWeightageStatsData.js';
 import {
@@ -143,7 +146,18 @@ const EXAM_LANDING_STATIC = {
     crumb: 'RPF SI & Constable',
     heading: 'RPF SI & Constable — CBT Pattern, Syllabus and Practice',
     syllabusIds: ['rpf-si-constable'],
-    mockLinks: [{ href: '/mock-tests', label: 'All railway mock tests' }],
+    mockLinks: [
+      { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC practice sets (GA + Arithmetic + Reasoning)' },
+      { href: '/mock-tests?exam=groupd', label: 'Group D practice sets' },
+    ],
+    practiceNote: 'RailwayPrep does not have a dedicated RPF mock-test track yet, so we will not label other exams papers as RPF tests. The RPF CBT covers General Awareness (50), Arithmetic (35) and General Intelligence & Reasoning (35) — the NTPC and Group D practice sets cover the same three subjects.',
+    practiceLinks: [
+      { href: '/pyq/indian-polity', label: 'Indian Polity PYQs (General Awareness)' },
+      { href: '/pyq/awards-sports-books', label: 'Awards, Sports & Books PYQs' },
+      { href: '/pyq/analogy-classification', label: 'Analogy & Classification PYQs (Reasoning)' },
+      { href: '/current-affairs', label: 'Current affairs & GK capsules' },
+      { href: '/notes/general-awareness', label: 'General Awareness notes' },
+    ],
     guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 & RPF guide' },
     answerKey: { href: '/tools/rrb-answer-key-calculator', label: 'Answer key score checker' },
     otherExam: { href: '/rrb-group-d', label: 'RRB Group D (Level-1)' },
@@ -172,7 +186,17 @@ const EXAM_LANDING_STATIC = {
     crumb: 'RRB JE',
     heading: 'RRB JE (Junior Engineer) — CBT-1 & CBT-2 Pattern, Syllabus and Practice',
     syllabusIds: ['rrb-je'],
-    mockLinks: [{ href: '/mock-tests', label: 'All railway mock tests' }],
+    mockLinks: [
+      { href: '/mock-tests?exam=tech3', label: 'Technician practice sets (Science + Maths)' },
+      { href: '/mock-tests?exam=alp', label: 'ALP practice sets' },
+    ],
+    practiceNote: 'RailwayPrep does not have a dedicated JE mock-test track yet, so we will not label other exams papers as JE tests. JE CBT-1 covers Mathematics, General Science, Reasoning and General Awareness — the Technician and ALP practice sets cover the same CBT-1 subjects.',
+    practiceLinks: [
+      { href: '/notes/maths', label: 'Maths notes & formula sheets' },
+      { href: '/notes/science', label: 'Science notes (Physics, Chemistry, Biology)' },
+      { href: '/pyq/trigonometry', label: 'Trigonometry PYQs' },
+      { href: '/pyq/science-tech-computers', label: 'Science, Tech & Computers PYQs' },
+    ],
     guide: { href: '/guides/rrb-technician-je-exam-guide', label: 'Technician & JE exam guide' },
     answerKey: { href: '/tools/rrb-technician-je-answer-key-calculator', label: 'Technician & JE answer key score checker' },
     otherExam: { href: '/rrb-technician', label: 'RRB Technician Grade I & III' },
@@ -574,7 +598,19 @@ function buildStructuredData(route, meta, extra = {}) {
     }
   }
 
-  if (route.routeKey.startsWith('notes/')) {
+  if (isNotesCategoryRoute(route.routeKey)) {
+    const cat = getNotesCategoryBySlug(extractNotesCategorySlug(route.routeKey));
+    if (cat) {
+      schemas.push(buildFaqPageSchema(notesCategoryFaqs(cat)));
+      schemas.push(buildBreadcrumbListSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Notes', path: '/notes' },
+        { name: `${cat.name} Notes`, path: cat.path },
+      ]));
+    }
+  }
+
+  if (route.routeKey.startsWith('notes/') && !isNotesCategoryRoute(route.routeKey)) {
     const noteMeta = getNcertSeoBySlug(extractNcertNoteSlug(route.routeKey));
     const chapterData = noteMeta ? extra.ncertDataMap?.get(noteMeta.chapterId) : null;
     if (noteMeta) {
@@ -849,6 +885,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             .join('')}
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${L.pyq}</a>
         </p>
+        ${landing.practiceNote ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
+          <h2 style="color:#102A43;margin-top:0;">Practice sets from relevant subjects</h2>
+          <p>${escapeHtml(landing.practiceNote)}</p>
+          <ul>${(landing.practiceLinks || []).map((l) => `<li><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;">${escapeHtml(l.label)}</a></li>`).join('\n')}</ul>
+        </section>` : ''}
         ${exams
           .map(
             (exam) => `
@@ -898,6 +939,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             ${landing.cutoff ? `<li><a href="${escapeHtml(landing.cutoff.href)}" style="color:#1D6FB8;">${escapeHtml(landing.cutoff.label)}</a></li>` : ''}
             <li><a href="${L.dailyQuizHref}" style="color:#1D6FB8;">${L.dailyQuiz}</a></li>
             <li><a href="/tools" style="color:#1D6FB8;">${L.tools}</a></li>
+            <li><a href="/notes/maths" style="color:#1D6FB8;">Maths notes</a> · <a href="/notes/science" style="color:#1D6FB8;">Science notes</a> · <a href="/notes/reasoning" style="color:#1D6FB8;">Reasoning notes</a> · <a href="/notes/general-awareness" style="color:#1D6FB8;">General Awareness notes</a></li>
             <li><a href="${escapeHtml(landing.otherExam.href)}" style="color:#1D6FB8;">${escapeHtml(landing.otherExam.label)}</a></li>
           </ul>
         </section>
@@ -1105,6 +1147,41 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           )
           .join('\n')}
         <p style="margin-top:20px;">Also explore <a href="/tools/ncert-chapter-quiz" style="color:#5eead4;">NCERT 26-Chapter PYQ Quizzer</a> and <a href="/free-pdfs" style="color:#5eead4;">Free Printable Science PDFs</a>.</p>
+      </article>`;
+  } else if (isNotesCategoryRoute(route.routeKey)) {
+    const cat = getNotesCategoryBySlug(extractNotesCategorySlug(route.routeKey));
+    const others = NOTES_CATEGORIES.filter((c) => c.slug !== cat.slug);
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/notes" style="color:#1D6FB8;">Notes</a> › ${escapeHtml(cat.name)} Notes</p>
+        <h1 style="color:#102A43;">${escapeHtml(cat.name)} Notes for Railway Exams</h1>
+        <p>${escapeHtml(cat.nameHi)} · ${cat.count} study items</p>
+        <p>${escapeHtml(cat.blurb)}</p>
+        <p>
+          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Free mock tests</a>
+          <a href="/free-pdfs" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free formula PDF sheets</a>
+          <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
+        </p>
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">All ${escapeHtml(cat.name)} notes &amp; guides (${cat.count})</h2>
+          <ul>
+            ${cat.items.map((item) => `<li style="margin-bottom:8px;"><a href="${escapeHtml(item.href)}" style="color:#1D6FB8;font-weight:600;">${escapeHtml(item.title)}</a> — ${escapeHtml(item.subtitle)}</li>`).join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Practise ${escapeHtml(cat.name)} PYQs</h2>
+          <ul>
+            ${cat.pyqLinks.map((l) => `<li><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;">${escapeHtml(l.label)}</a></li>`).join('\n')}
+          </ul>
+          <h3 style="color:#102A43;">Other subject notes</h3>
+          <ul>
+            ${others.map((c) => `<li><a href="${c.path}" style="color:#1D6FB8;">${escapeHtml(c.name)} notes (${c.count})</a></li>`).join('\n')}
+          </ul>
+        </section>
+        <section style="margin-top:24px;">
+          <h2 style="color:#102A43;">Frequently asked questions</h2>
+          ${notesCategoryFaqs(cat).map((f) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;"><summary><strong>${escapeHtml(f.q)}</strong></summary><p>${escapeHtml(f.a)}</p></details>`).join('\n')}
+        </section>
       </article>`;
   } else if (isNcertNotesRoute(route.routeKey)) {
     const noteMeta = getNcertSeoBySlug(extractNcertNoteSlug(route.routeKey));
@@ -1780,7 +1857,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="color:#68707A;margin-top:0;">${escapeHtml(topic.nameHi)} · ${escapeHtml(topic.subject)}</p>
         <p>${escapeHtml(topic.blurb)}</p>
         <p>
-          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Practice PYQs</a>
+          <a href="/pyq-explorer?topic=${topic.slug}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Practice PYQs</a>
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free mock tests</a>
           <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
         </p>
