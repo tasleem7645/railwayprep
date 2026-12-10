@@ -16,6 +16,8 @@ import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
 export default function DailyQuizView({
+  lang = 'en',
+  onNavigateTab = null,
   user = null,
   hasPassPro = false,
   onOpenAuth = null,
@@ -75,6 +77,7 @@ export default function DailyQuizView({
     }
   };
 
+  const hi = lang === 'hi';
   const todayQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
   const archiveQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'ARCHIVE');
 
@@ -87,22 +90,35 @@ export default function DailyQuizView({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase mb-3">
               <Zap className="w-3.5 h-3.5 fill-amber-300" />
-              <span>Free Daily Practice Streak</span>
+              <span>{hi ? 'मुफ़्त रोज़ अभ्यास स्ट्रीक' : 'Free Daily Practice Streak'}</span>
             </div>
 
+            <p className="mb-2 text-sm">
+              <span className="font-semibold text-white">{hi ? 'हिंदी' : 'English'}</span>
+              <span className="text-slate-400">{' | '}</span>
+              <a
+                href={hi ? '/daily-quiz' : '/hi/daily-quiz'}
+                onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'daily-quiz' : 'hi/daily-quiz'); } }}
+                className="font-semibold text-teal-300 hover:underline"
+              >
+                {hi ? 'English' : 'हिंदी'}
+              </a>
+            </p>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Daily Railway Quiz — {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {hi ? 'रोज़ का रेलवे डेली क्विज़' : 'Daily Railway Quiz'} — {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.
+{hi
+                ? 'विज्ञान के न्यूमेरिकल, अंकगणित के शॉर्टकट और रेलवे GK के 10 चुने हुए प्रश्न। अपनी रोज़ की स्टडी स्ट्रीक बनाए रखने के लिए 10 मिनट में हल करें। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
+                : '10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-4 tabular-nums">
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Clock className="w-4 h-4 text-teal-400" /> 10 Mins Duration
+                <Clock className="w-4 h-4 text-teal-400" /> {hi ? '10 मिनट का समय' : '10 Mins Duration'}
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Award className="w-4 h-4 text-amber-400" /> 10 Marks (+1.0, -0.33)
+                <Award className="w-4 h-4 text-amber-400" /> {hi ? '10 अंक (+1.0, -0.33)' : '10 Marks (+1.0, -0.33)'}
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
                 <Users className="w-4 h-4 text-emerald-400" /> Bilingual (हिंदी + English)

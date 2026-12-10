@@ -468,6 +468,56 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'hi',
+    path: '/hi',
+    lang: 'hi',
+    title: 'RailwayPrep PRO हिंदी | रेलवे परीक्षा मॉक टेस्ट, PYQ और डेली क्विज़',
+    description:
+      'हिंदी में RRB NTPC, ALP और Group D की तैयारी: परीक्षा पैटर्न, सिलेबस, द्विभाषी (हिंदी + English) मॉक टेस्ट, पिछले वर्षों के प्रश्न और रोज़ का डेली क्विज़।',
+    keywords: 'रेलवे परीक्षा तैयारी हिंदी, RRB NTPC मॉक टेस्ट हिंदी, RRB ALP सिलेबस हिंदी, Group D मॉक टेस्ट हिंदी',
+    changefreq: 'daily', priority: '0.95', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/rrb-ntpc',
+    path: '/hi/rrb-ntpc',
+    lang: 'hi',
+    title: 'RRB NTPC CBT-1 और CBT-2: परीक्षा पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
+    description:
+      'RRB NTPC Graduate और Undergraduate (12वीं स्तर) CBT-1 पैटर्न (100 प्रश्न: सामान्य जागरूकता 40, गणित 30, रीज़निंग 30), CBT-2 पैटर्न, सिलेबस सारांश, हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    keywords: 'RRB NTPC सिलेबस हिंदी, NTPC CBT 1 पैटर्न हिंदी, NTPC मॉक टेस्ट हिंदी, NTPC पिछले वर्ष प्रश्न',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/rrb-alp',
+    path: '/hi/rrb-alp',
+    lang: 'hi',
+    title: 'RRB ALP CBT-1 और CBT-2: परीक्षा पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
+    description:
+      'RRB ALP (Assistant Loco Pilot) CBT-1 पैटर्न (75 प्रश्न, 60 मिनट), CBT-2 Part A और Part B ट्रेड पैटर्न, सिलेबस सारांश, CBAT जानकारी, हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    keywords: 'RRB ALP सिलेबस हिंदी, ALP CBT 1 पैटर्न हिंदी, ALP मॉक टेस्ट हिंदी, ALP CBT 2 Part B ट्रेड',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/rrb-group-d',
+    path: '/hi/rrb-group-d',
+    lang: 'hi',
+    title: 'RRB Group D (Level-1): CBT पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
+    description:
+      'RRB Group D Level-1 CBT पैटर्न (100 प्रश्न, 90 मिनट: रीज़निंग 30, गणित 25, सामान्य विज्ञान 25, सामान्य जागरूकता 20), सिलेबस सारांश, PET चरण, हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    keywords: 'RRB Group D सिलेबस हिंदी, Group D CBT पैटर्न हिंदी, Group D मॉक टेस्ट हिंदी, Group D PET',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/daily-quiz',
+    path: '/hi/daily-quiz',
+    lang: 'hi',
+    title: 'रोज़ का रेलवे डेली क्विज़ — 10 प्रश्न हिंदी + English, मुफ़्त | RailwayPrep PRO',
+    description:
+      'आज का मुफ़्त रेलवे डेली क्विज़ दें: विज्ञान, गणित, रीज़निंग और GK के 10 द्विभाषी (हिंदी + English) प्रश्न 10 मिनट में, हल और स्टडी स्ट्रीक के साथ।',
+    keywords: 'रेलवे डेली क्विज़ हिंदी, RRB डेली क्विज़, रोज़ का क्विज़ रेलवे परीक्षा',
+    changefreq: 'daily', priority: '0.8', ogType: 'website',
+  },
+  {
     routeKey: 'tools',
     path: '/tools',
     title: 'RRB Score Calculator, Answer Key Checker & ALP CBAT Psycho Tools | RailwayPrep PRO',
@@ -754,7 +804,37 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
   'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d',
 ];
+
+// English <-> Hindi counterpart pairs for hreflang. x-default points at English.
+export const HREFLANG_PAIRS = {
+  home: { en: '/', hi: '/hi' },
+  hi: { en: '/', hi: '/hi' },
+  'rrb-ntpc': { en: '/rrb-ntpc', hi: '/hi/rrb-ntpc' },
+  'hi/rrb-ntpc': { en: '/rrb-ntpc', hi: '/hi/rrb-ntpc' },
+  'rrb-alp': { en: '/rrb-alp', hi: '/hi/rrb-alp' },
+  'hi/rrb-alp': { en: '/rrb-alp', hi: '/hi/rrb-alp' },
+  'rrb-group-d': { en: '/rrb-group-d', hi: '/hi/rrb-group-d' },
+  'hi/rrb-group-d': { en: '/rrb-group-d', hi: '/hi/rrb-group-d' },
+  'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
+  'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
+};
+
+export function getHreflangAlternates(routeKey = '') {
+  const pair = HREFLANG_PAIRS[String(routeKey || '').toLowerCase()];
+  if (!pair) return [];
+  return [
+    { hreflang: 'en', href: `${SITE_ORIGIN}${pair.en === '/' ? '/' : pair.en}` },
+    { hreflang: 'hi', href: `${SITE_ORIGIN}${pair.hi}` },
+    { hreflang: 'x-default', href: `${SITE_ORIGIN}${pair.en === '/' ? '/' : pair.en}` },
+  ];
+}
+
+export function isHindiRoute(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  return k === 'hi' || k.startsWith('hi/');
+}
 
 export const CUTOFF_ROUTE_KEYS = [
   'rrb-ntpc-cutoff', 'rrb-alp-cutoff', 'rrb-group-d-cutoff', 'rrb-technician-cutoff',
@@ -798,6 +878,13 @@ export const ROUTE_ALIASES = {
   'alp-cutoff': 'rrb-alp-cutoff',
   'group-d-cutoff': 'rrb-group-d-cutoff',
   'technician-cutoff': 'rrb-technician-cutoff',
+  'hi/ntpc': 'hi/rrb-ntpc',
+  'hi/ntpc-cbt-1': 'hi/rrb-ntpc',
+  'hi/alp': 'hi/rrb-alp',
+  'hi/alp-cbt-1': 'hi/rrb-alp',
+  'hi/group-d': 'hi/rrb-group-d',
+  'hi/groupd': 'hi/rrb-group-d',
+  'hindi': 'hi',
 };
 
 export function isExamLandingRoute(routeKey = '') {
@@ -949,7 +1036,7 @@ export function applyDocumentSeo(routeKey) {
   setMeta('meta[property="og:url"]', 'content', fullUrl);
   setMeta('meta[property="og:type"]', 'content', meta.ogType || 'website');
   setMeta('meta[property="og:site_name"]', 'content', 'RailwayPrep PRO');
-  setMeta('meta[property="og:locale"]', 'content', 'en_IN');
+  setMeta('meta[property="og:locale"]', 'content', meta.lang === 'hi' ? 'hi_IN' : 'en_IN');
   setMeta('meta[property="og:image"]', 'content', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'content', meta.title);
@@ -963,4 +1050,14 @@ export function applyDocumentSeo(routeKey) {
     document.head.appendChild(canonical);
   }
   canonical.setAttribute('href', fullUrl);
+
+  document.documentElement.lang = meta.lang === 'hi' ? 'hi' : 'en';
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  getHreflangAlternates(meta.routeKey).forEach((alt) => {
+    const link = document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('hreflang', alt.hreflang);
+    link.setAttribute('href', alt.href);
+    document.head.appendChild(link);
+  });
 }

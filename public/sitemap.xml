@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://railwayprep.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/"/>
     <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -32,18 +35,27 @@
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-ntpc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-ntpc"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-ntpc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-ntpc"/>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-alp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-alp"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-alp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-alp"/>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://railwayprep.com/rrb-group-d</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-group-d"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-group-d"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-group-d"/>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.92</priority>
@@ -92,6 +104,54 @@
   </url>
   <url>
     <loc>https://railwayprep.com/daily-quiz</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/daily-quiz"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/daily-quiz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/daily-quiz"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/rrb-ntpc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-ntpc"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-ntpc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-ntpc"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/rrb-alp</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-alp"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-alp"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-alp"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/rrb-group-d</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/rrb-group-d"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/rrb-group-d"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/rrb-group-d"/>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://railwayprep.com/hi/daily-quiz</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://railwayprep.com/daily-quiz"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://railwayprep.com/hi/daily-quiz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://railwayprep.com/daily-quiz"/>
     <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>

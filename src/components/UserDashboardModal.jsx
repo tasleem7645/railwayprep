@@ -944,7 +944,7 @@ export default function UserDashboardModal({
 
                     <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`🚂 Bhai Railway ALP / Group D / CBT-2 ke 86+ Official Shifts bilkul real TCS iON CBT interface mein FREE practice karne ke liye mere invite link se join karo 👇\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`🚂 Bhai Railway ALP / NTPC / Group D ke 1,075+ mock tests real TCS iON CBT interface mein FREE practice karne ke liye mere invite link se join karo 👇\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
@@ -953,7 +953,7 @@ export default function UserDashboardModal({
                         <span>Share on WhatsApp</span>
                       </a>
                       <a
-                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / Group D 86+ Official CBT Mock Tests Free Practice 👇')}`}
+                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 1,075+ CBT Mock Tests Free Practice 👇')}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-2.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"

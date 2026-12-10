@@ -12,6 +12,8 @@ import {
   isToolRoute,
   isExamLandingRoute,
   isCutoffRoute,
+  getHreflangAlternates,
+  isHindiRoute,
   SEO_ROUTES,
   SITE_ORIGIN,
   LEGAL_PAGE_KEYS,
@@ -165,6 +167,105 @@ const EXAM_LANDING_STATIC = {
   },
 };
 
+
+// Hindi landing static copy (/hi/*). Pattern numbers mirror English entries.
+const HI_LABELS = {
+  home: 'होम', exams: 'रेलवे परीक्षाएँ', qualification: 'योग्यता', pattern: 'परीक्षा पैटर्न',
+  subject: 'विषय', questions: 'प्रश्न', marks: 'अंक', syllabus: 'सिलेबस सारांश',
+  stages: 'चयन चरण', start: 'अभ्यास शुरू करें', pyq: 'पिछले वर्षों के प्रश्न',
+  pyqTopic: 'विषयवार पिछले वर्षों के प्रश्न (PYQ)',
+  fullSyllabus: 'पूरा सिलेबस, योग्यता और मेडिकल मानक',
+  dailyQuiz: 'आज का डेली क्विज़ (10 प्रश्न)', dailyQuizHref: '/hi/daily-quiz',
+  tools: 'मुफ़्त टूल — स्कोर, कटऑफ और आंसर की चेकर',
+  faq: 'अक्सर पूछे जाने वाले प्रश्न',
+  disclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।',
+};
+const EN_LABELS = {
+  home: 'Home', exams: 'Railway Exams', qualification: 'Qualification', pattern: 'Exam pattern',
+  subject: 'Subject', questions: 'Questions', marks: 'Marks', syllabus: 'Syllabus summary',
+  stages: 'Selection stages', start: 'Start practising', pyq: 'Previous-year questions',
+  pyqTopic: 'Topic-wise previous-year questions (PYQs)',
+  fullSyllabus: 'Full syllabus, eligibility & medical standards',
+  dailyQuiz: "Today's daily quiz (10 questions)", dailyQuizHref: '/daily-quiz',
+  tools: 'Free aspirant tools — score, cutoff & answer key checkers',
+  faq: 'Frequently asked questions',
+  disclaimer: 'RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.',
+};
+const SUBJECT_HI_STATIC = {
+  'General Awareness': 'सामान्य जागरूकता',
+  'General Intelligence & Reasoning': 'सामान्य बुद्धिमत्ता व रीज़निंग',
+  'General Intelligence and Reasoning': 'सामान्य बुद्धिमत्ता व रीज़निंग',
+  'Mathematics': 'गणित', 'Arithmetic': 'अंकगणित', 'General Science': 'सामान्य विज्ञान',
+  'Mental Ability (Reasoning)': 'मानसिक योग्यता (रीज़निंग)', 'Mental Ability': 'मानसिक योग्यता',
+  'Basic Science & Engineering': 'बेसिक साइंस व इंजीनियरिंग', 'Reasoning': 'रीज़निंग',
+  'Trade (Relevant Trade)': 'ट्रेड (संबंधित ट्रेड)', 'Relevant Trade': 'संबंधित ट्रेड',
+};
+EXAM_LANDING_STATIC['hi/rrb-ntpc'] = {
+  ...EXAM_LANDING_STATIC['rrb-ntpc'], lang: 'hi',
+  heading: 'RRB NTPC — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट',
+  mockLinks: [
+    { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC Graduate मॉक टेस्ट' },
+    { href: '/mock-tests?exam=ntpc-ug', label: 'NTPC UG (12वीं) मॉक टेस्ट' },
+  ],
+  guide: { href: '/guides/rrb-ntpc-ug-graduate-exam-guide', label: 'NTPC UG और Graduate परीक्षा गाइड' },
+  answerKey: { href: '/tools/rrb-ntpc-answer-key-calculator', label: 'NTPC आंसर की स्कोर चेकर' },
+  cutoff: { href: '/rrb-ntpc-cutoff', label: 'NTPC अपेक्षित कटऑफ बेंचमार्क' },
+  otherExam: { href: '/hi/rrb-alp', label: 'RRB ALP (Assistant Loco Pilot)' },
+  stagesHi: [
+    ['1st Stage CBT (स्क्रीनिंग)', '100 प्रश्न / 90 मिनट। Graduate और UG दोनों के लिए पहला चरण।'],
+    ['2nd Stage CBT (मेरिट निर्णायक)', '120 प्रश्न / 90 मिनट। इसी चरण का स्कोर अंतिम मेरिट तय करता है।'],
+    ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार बुलाए गए अभ्यर्थियों के दस्तावेज़ जाँचे जाते हैं।'],
+    ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+  ],
+  faqs: [
+    ['RRB NTPC CBT-1 का परीक्षा पैटर्न क्या है?', 'CBT-1 में 90 मिनट में 100 प्रश्न होते हैं: सामान्य जागरूकता 40, गणित 30 और सामान्य बुद्धिमत्ता व रीज़निंग 30। हर सही उत्तर पर +1 अंक मिलता है और हर गलत उत्तर पर 0.33 अंक कटता है।'],
+    ['NTPC CBT-2, CBT-1 से कैसे अलग है?', 'CBT-2 में 90 मिनट में 120 प्रश्न होते हैं: सामान्य जागरूकता 50, गणित 35 और सामान्य बुद्धिमत्ता व रीज़निंग 35। इस पेज के सिलेबस डेटा के अनुसार 2nd Stage CBT का स्कोर ही अंतिम मेरिट तय करता है।'],
+    ['क्या NTPC मॉक टेस्ट हिंदी और English दोनों में हैं?', 'हाँ। RailwayPrep पर NTPC मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/rrb-alp'] = {
+  ...EXAM_LANDING_STATIC['rrb-alp'], lang: 'hi',
+  heading: 'RRB ALP — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट',
+  mockLinks: [{ href: '/mock-tests?exam=alp', label: 'ALP मॉक टेस्ट' }],
+  guide: { href: '/guides/rrb-alp-syllabus-medical-cbat', label: 'ALP सिलेबस, मेडिकल और CBAT गाइड' },
+  answerKey: { href: '/tools/rrb-alp-answer-key-calculator', label: 'ALP आंसर की स्कोर चेकर' },
+  cutoff: { href: '/rrb-alp-cutoff', label: 'ALP अपेक्षित कटऑफ बेंचमार्क' },
+  otherExam: { href: '/hi/rrb-ntpc', label: 'RRB NTPC (Graduate और UG)' },
+  stagesHi: [
+    ['1st Stage CBT (स्क्रीनिंग)', '75 प्रश्न / 60 मिनट का स्क्रीनिंग टेस्ट।'],
+    ['2nd Stage CBT — Part A', '100 प्रश्न / 90 मिनट: बेसिक साइंस व इंजीनियरिंग, गणित, रीज़निंग और सामान्य जागरूकता।'],
+    ['2nd Stage CBT — Part B (ट्रेड)', '75 प्रश्न / 60 मिनट का ट्रेड टेस्ट, जिसमें 35% अंक लाना अनिवार्य है।'],
+    ['CBAT (योग्यता परीक्षण)', 'पाँच टेस्ट बैटरियों वाला कंप्यूटर आधारित योग्यता परीक्षण।'],
+    ['दस्तावेज़ सत्यापन और मेडिकल', 'CBAT के बाद दस्तावेज़ सत्यापन और A-1 मेडिकल परीक्षा होती है।'],
+  ],
+  faqs: [
+    ['RRB ALP CBT-1 का परीक्षा पैटर्न क्या है?', 'CBT-1, 60 मिनट में 75 प्रश्नों का स्क्रीनिंग टेस्ट है: मानसिक योग्यता (रीज़निंग) 25, गणित 20, सामान्य विज्ञान 20 और सामान्य जागरूकता 10। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।'],
+    ['RRB ALP में CBT-2 Part A और Part B क्या हैं?', 'CBT-2 Part A में 90 मिनट में 100 प्रश्न होते हैं (बेसिक साइंस व इंजीनियरिंग, गणित, रीज़निंग और सामान्य जागरूकता)। Part B, 60 मिनट में 75 प्रश्नों का ट्रेड टेस्ट है जिसमें 35% अंक लाना अनिवार्य है।'],
+    ['ALP CBT-2 के बाद क्या होता है?', 'चुने गए अभ्यर्थी CBAT देते हैं, जिसमें पाँच टेस्ट बैटरियाँ होती हैं। इसके बाद दस्तावेज़ सत्यापन और A-1 मेडिकल परीक्षा होती है।'],
+    ['क्या ALP मॉक टेस्ट हिंदी और English दोनों में हैं?', 'हाँ। RailwayPrep पर ALP मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं।'],
+  ],
+};
+EXAM_LANDING_STATIC['hi/rrb-group-d'] = {
+  ...EXAM_LANDING_STATIC['rrb-group-d'], lang: 'hi',
+  heading: 'RRB Group D (Level-1) — CBT पैटर्न, सिलेबस और मॉक टेस्ट',
+  mockLinks: [{ href: '/mock-tests?exam=groupd', label: 'Group D मॉक टेस्ट' }],
+  guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 और RPF गाइड' },
+  answerKey: { href: '/tools/rrb-group-d-answer-key-calculator', label: 'Group D आंसर की स्कोर चेकर' },
+  cutoff: { href: '/rrb-group-d-cutoff', label: 'Group D अपेक्षित कटऑफ बेंचमार्क' },
+  otherExam: { href: '/hi/rrb-alp', label: 'RRB ALP (Assistant Loco Pilot)' },
+  stagesHi: [
+    ['CBT (कंप्यूटर आधारित परीक्षा)', '100 प्रश्न / 90 मिनट का एकल चरण CBT।'],
+    ['PET (शारीरिक दक्षता परीक्षण)', 'CBT से चुने गए अभ्यर्थी शारीरिक दक्षता परीक्षण देते हैं।'],
+    ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार दस्तावेज़ों की जाँच होती है।'],
+    ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+  ],
+  faqs: [
+    ['RRB Group D CBT का परीक्षा पैटर्न क्या है?', 'Group D CBT में 90 मिनट में 100 प्रश्न होते हैं: सामान्य बुद्धिमत्ता व रीज़निंग 30, गणित 25, सामान्य विज्ञान 25 और सामान्य जागरूकता 20। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।'],
+    ['Group D CBT के बाद क्या होता है?', 'CBT से चुने गए अभ्यर्थी शारीरिक दक्षता परीक्षण (PET) देते हैं, इसके बाद दस्तावेज़ सत्यापन और मेडिकल परीक्षा होती है।'],
+    ['क्या Group D मॉक टेस्ट हिंदी और English दोनों में हैं?', 'हाँ। RailwayPrep पर Group D मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं।'],
+  ],
+};
+
 function cleanReadableText(raw = '') {
   return cleanMathMarkupToReadable(String(raw || ''))
     .replace(/\*\*/g, '')
@@ -211,6 +312,7 @@ function buildStructuredData(route, meta, extra = {}) {
       name: route.title,
       description: route.description,
       url: fullUrl,
+      inLanguage: route.lang === 'hi' ? 'hi-IN' : 'en-IN',
     },
   ];
 
@@ -611,6 +713,13 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       </article>`;
   } else if (isExamLandingRoute(route.routeKey)) {
     const landing = EXAM_LANDING_STATIC[route.routeKey];
+    const L = landing.lang === 'hi' ? HI_LABELS : EN_LABELS;
+    const trSub = (name) => (landing.lang === 'hi' ? SUBJECT_HI_STATIC[name] || name : name);
+    const counterpartHtml = landing.lang === 'hi'
+      ? `<p><strong>हिंदी</strong> | <a href="/${route.routeKey.slice(3)}" style="color:#1D6FB8;">English</a></p>`
+      : (EXAM_LANDING_STATIC[`hi/${route.routeKey}`]
+          ? `<p><strong>English</strong> | <a href="/hi/${route.routeKey}" style="color:#1D6FB8;">हिंदी</a></p>`
+          : '');
     const exams = landing.syllabusIds
       .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
       .filter(Boolean);
@@ -627,7 +736,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         .join('')}</tbody></table></div>`;
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/syllabus" style="color:#1D6FB8;">Railway Exams</a> › ${escapeHtml(landing.crumb)}</p>
+        <p style="margin-top:0;"><a href="${landing.lang === 'hi' ? '/hi' : '/'}" style="color:#1D6FB8;">${L.home}</a> › <a href="/syllabus" style="color:#1D6FB8;">${L.exams}</a> › ${escapeHtml(landing.crumb)}</p>
+        ${counterpartHtml}
         <h1 style="color:#102A43;">${escapeHtml(landing.heading)}</h1>
         <p>${escapeHtml(route.description)}</p>
         <p>
@@ -637,59 +747,62 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
                 `<a href="${escapeHtml(l.href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;${i === 0 ? 'background:#F06414;color:#ffffff;' : 'background:#ffffff;color:#102A43;border:1px solid #C3CCD4;'}">${escapeHtml(l.label)}</a>`
             )
             .join('')}
-          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Previous-year questions</a>
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${L.pyq}</a>
         </p>
         ${exams
           .map(
             (exam) => `
         <section style="margin-top:26px;">
           <h2 style="color:#102A43;">${escapeHtml(exam.name)}</h2>
-          ${exam.qualification ? `<p><strong>Qualification:</strong> ${escapeHtml(exam.qualification)}</p>` : ''}
-          <h3 style="color:#102A43;">Exam pattern</h3>
+          ${exam.qualification ? `<p><strong>${L.qualification}:</strong> ${escapeHtml(exam.qualification)}</p>` : ''}
+          <h3 style="color:#102A43;">${L.pattern}</h3>
           ${(exam.stages || [])
             .map(
               (stage) => `
           <h4 style="color:#102A43;margin-bottom:4px;">${escapeHtml(stage.stageName)}</h4>
-          <p style="margin-top:0;color:#3D4A57;">${escapeHtml(stage.duration)} · ${escapeHtml(String(stage.totalQuestions))} questions · ${escapeHtml(stage.marking)}</p>
+          <p style="margin-top:0;color:#3D4A57;">${escapeHtml(stage.duration)} · ${escapeHtml(String(stage.totalQuestions))} ${L.questions} · ${escapeHtml(stage.marking)}</p>
           ${lightTable(
-            ['Subject', 'Questions', 'Marks'],
-            (stage.table || []).map((row) => [row.subject, row.questions, row.marks])
+            [L.subject, L.questions, L.marks],
+            (stage.table || []).map((row) => [trSub(row.subject), row.questions, row.marks])
           )}`
             )
             .join('\n')}
-          <h3 style="color:#102A43;">Syllabus summary</h3>
+          <h3 style="color:#102A43;">${L.syllabus}</h3>
           ${(exam.subjectBreakdown || [])
             .map(
               (subject) => `
-          <h4 style="color:#102A43;margin-bottom:4px;">${escapeHtml(subject.subject)}</h4>
+          <h4 style="color:#102A43;margin-bottom:4px;">${escapeHtml(trSub(subject.subject))}</h4>
           <ul>${(subject.topics || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('\n')}</ul>`
             )
             .join('\n')}
           ${
-            (exam.pipeline || []).length
-              ? `<h3 style="color:#102A43;">Selection stages</h3>
+            landing.lang === 'hi' && landing.stagesHi
+              ? `<h3 style="color:#102A43;">${L.stages}</h3>
+          <ol>${landing.stagesHi.map(([title, desc]) => `<li><strong>${escapeHtml(title)}</strong> — ${escapeHtml(desc)}</li>`).join('\n')}</ol>`
+              : (exam.pipeline || []).length
+                ? `<h3 style="color:#102A43;">${L.stages}</h3>
           <ol>${exam.pipeline.map((step) => `<li><strong>${escapeHtml(step.title)}</strong> — ${escapeHtml(step.desc)}</li>`).join('\n')}</ol>`
-              : ''
+                : ''
           }
         </section>`
           )
           .join('\n')}
         <section style="margin-top:26px;">
-          <h2 style="color:#102A43;">Start practising</h2>
+          <h2 style="color:#102A43;">${L.start}</h2>
           <ul>
             ${landing.mockLinks.map((l) => `<li><a href="${escapeHtml(l.href)}" style="color:#1D6FB8;">${escapeHtml(l.label)}</a></li>`).join('\n')}
-            <li><a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise previous-year questions (PYQs)</a></li>
-            <li><a href="/syllabus" style="color:#1D6FB8;">Full syllabus, eligibility &amp; medical standards</a></li>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">${L.pyqTopic}</a></li>
+            <li><a href="/syllabus" style="color:#1D6FB8;">${L.fullSyllabus}</a></li>
             <li><a href="${escapeHtml(landing.guide.href)}" style="color:#1D6FB8;">${escapeHtml(landing.guide.label)}</a></li>
             <li><a href="${escapeHtml(landing.answerKey.href)}" style="color:#1D6FB8;">${escapeHtml(landing.answerKey.label)}</a></li>
             ${landing.cutoff ? `<li><a href="${escapeHtml(landing.cutoff.href)}" style="color:#1D6FB8;">${escapeHtml(landing.cutoff.label)}</a></li>` : ''}
-            <li><a href="/daily-quiz" style="color:#1D6FB8;">Today's daily quiz (10 questions)</a></li>
-            <li><a href="/tools" style="color:#1D6FB8;">Free aspirant tools — score, cutoff &amp; answer key checkers</a></li>
-            <li><a href="${escapeHtml(landing.otherExam.href)}" style="color:#1D6FB8;">Also preparing for ${escapeHtml(landing.otherExam.label)}?</a></li>
+            <li><a href="${L.dailyQuizHref}" style="color:#1D6FB8;">${L.dailyQuiz}</a></li>
+            <li><a href="/tools" style="color:#1D6FB8;">${L.tools}</a></li>
+            <li><a href="${escapeHtml(landing.otherExam.href)}" style="color:#1D6FB8;">${escapeHtml(landing.otherExam.label)}</a></li>
           </ul>
         </section>
         <section style="margin-top:26px;">
-          <h2 style="color:#102A43;">Frequently asked questions</h2>
+          <h2 style="color:#102A43;">${L.faq}</h2>
           ${landing.faqs
             .map(
               ([q, a]) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;">
@@ -698,7 +811,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </details>`
             )
             .join('\n')}
-          <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.</p>
+          <p style="color:#68707A;font-size:13px;">${L.disclaimer}</p>
         </section>
       </article>`;
   } else if (isCutoffRoute(route.routeKey)) {
@@ -1131,9 +1244,54 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           )}
         </section>
       </article>`;
+  } else if (route.routeKey === 'hi') {
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><strong>हिंदी</strong> | <a href="/" style="color:#1D6FB8;">English</a></p>
+        <h1 style="color:#102A43;">रेलवे परीक्षा की तैयारी हिंदी में — मॉक टेस्ट, PYQ और डेली क्विज़</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <section style="margin-top:22px;">
+          <h2 style="color:#102A43;">परीक्षा चुनें</h2>
+          <ul>
+            <li><a href="/hi/rrb-ntpc" style="color:#1D6FB8;">RRB NTPC — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट</a></li>
+            <li><a href="/hi/rrb-alp" style="color:#1D6FB8;">RRB ALP — CBT-1 और CBT-2 पैटर्न, सिलेबस और मॉक टेस्ट</a></li>
+            <li><a href="/hi/rrb-group-d" style="color:#1D6FB8;">RRB Group D (Level-1) — CBT पैटर्न, सिलेबस और मॉक टेस्ट</a></li>
+            <li><a href="/hi/daily-quiz" style="color:#1D6FB8;">रोज़ का डेली क्विज़ (10 प्रश्न)</a></li>
+          </ul>
+        </section>
+        <section style="margin-top:22px;">
+          <h2 style="color:#102A43;">अभ्यास शुरू करें</h2>
+          <ul>
+            <li><a href="/mock-tests" style="color:#1D6FB8;">सभी रेलवे मॉक टेस्ट</a></li>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">विषयवार पिछले वर्षों के प्रश्न (PYQ)</a></li>
+            <li><a href="/syllabus" style="color:#1D6FB8;">पूरा सिलेबस और चयन चरण</a></li>
+          </ul>
+          <p style="color:#68707A;font-size:13px;">RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।</p>
+        </section>
+      </article>`;
+  } else if (route.routeKey === 'hi/daily-quiz') {
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><strong>हिंदी</strong> | <a href="/daily-quiz" style="color:#1D6FB8;">English</a></p>
+        <h1 style="color:#102A43;">रोज़ का रेलवे डेली क्विज़ — ${new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p>
+          <a href="/mock-tests" style="color:#1D6FB8;">पूरे CBT मॉक टेस्ट</a> ·
+          <a href="/pyq-explorer" style="color:#1D6FB8;">विषयवार PYQ</a> ·
+          <a href="/hi/rrb-alp" style="color:#1D6FB8;">RRB ALP</a> ·
+          <a href="/hi/rrb-ntpc" style="color:#1D6FB8;">RRB NTPC</a> ·
+          <a href="/hi/rrb-group-d" style="color:#1D6FB8;">RRB Group D</a> ·
+          <a href="https://t.me/RailwayPrep_Official" style="color:#1D6FB8;">Telegram पर डेली क्विज़ (@RailwayPrep_Official)</a>
+        </p>
+        <section style="margin-top:20px;">
+          <h2 style="color:#102A43;">रोज़ 10 मिनट का अभ्यास क्यों ज़रूरी है?</h2>
+          <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
+        </section>
+      </article>`;
   } else if (route.routeKey === 'daily-quiz') {
     mainInner = `
       <article>
+        <p><strong>English</strong> | <a href="/hi/daily-quiz" style="color:#1D6FB8;">हिंदी</a></p>
         <h1>Daily Railway Quiz — ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</h1>
         <p>${escapeHtml(route.description)}</p>
         <p>
@@ -1591,8 +1749,10 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('ExamLandingView-');
   } else if (rk === 'syllabus') {
     prefixes.push('SyllabusView-');
-  } else if (rk === 'daily-quiz') {
+  } else if (rk === 'daily-quiz' || rk === 'hi/daily-quiz') {
     prefixes.push('DailyQuizView-');
+  } else if (rk === 'hi') {
+    prefixes.push('HindiHomeView-');
   } else if (rk === 'free-pdfs') {
     prefixes.push('FreePdfHubView-');
   } else if (rk === 'current-affairs') {
@@ -1654,7 +1814,7 @@ function replaceOrInsertHeadMeta(
   upsertMeta('property', 'og:url', canonicalUrl);
   upsertMeta('property', 'og:type', route.ogType || 'website');
   upsertMeta('property', 'og:site_name', 'RailwayPrep PRO');
-  upsertMeta('property', 'og:locale', 'en_IN');
+  upsertMeta('property', 'og:locale', route.lang === 'hi' ? 'hi_IN' : 'en_IN');
   upsertMeta('property', 'og:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', route.title);
@@ -1667,7 +1827,11 @@ function replaceOrInsertHeadMeta(
     ? out.replace(canonicalRe, canonicalTag)
     : out.replace(/<\/head>/i, `    ${canonicalTag}\n  </head>`);
 
-  const headInject = [routeModulePreloadHtml, structuredDataHtml, googleHeadTagsHtml]
+  out = out.replace(/<html\b[^>]*\blang="[^"]*"/i, `<html lang="${route.lang === 'hi' ? 'hi' : 'en'}"`);
+  const hreflangTags = getHreflangAlternates(route.routeKey)
+    .map((alt) => `<link rel="alternate" hreflang="${alt.hreflang}" href="${escapeHtml(alt.href)}" />`)
+    .join('\n    ');
+  const headInject = [routeModulePreloadHtml, hreflangTags, structuredDataHtml, googleHeadTagsHtml]
     .filter(Boolean)
     .join('\n    ');
   out = out.replace(/<\/head>/i, `    ${headInject}\n  </head>`);
@@ -1678,8 +1842,11 @@ function generateSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
   const items = SEO_ROUTES.map((r) => {
     const loc = r.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${r.path}`;
+    const alternates = getHreflangAlternates(r.routeKey)
+      .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)
+      .join('');
     return `  <url>
-    <loc>${loc}</loc>
+    <loc>${loc}</loc>${alternates}
     <lastmod>${today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
@@ -1687,7 +1854,7 @@ function generateSitemapXml() {
   }).join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${items}
 </urlset>
 `;
