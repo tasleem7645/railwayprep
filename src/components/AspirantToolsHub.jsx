@@ -2,7 +2,7 @@ import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { 
   Calculator, Scale, GraduationCap, BookOpen, Brain, 
   Calendar, CheckCircle2, AlertCircle, ArrowRight, Share2, 
-  Sparkles, RefreshCw, Trophy, Zap, Download, Copy, Check, Clock, Eye, FileCheck2
+  RefreshCw, Trophy, Zap, Download, Copy, Check, Clock, Eye, FileCheck2, Wrench as WrenchIcon
 } from 'lucide-react';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
@@ -23,13 +23,13 @@ const MedicalAndDvToolsPanel = lazyWithRetry(() => import('./MedicalAndDvToolsPa
 const PhotoDoubtSolverPanel = lazyWithRetry(() => import('./PhotoDoubtSolverPanel'), lazy);
 
 const ToolPanelSkeleton = (
-  <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[620px]">
+  <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 space-y-4 min-h-[620px]">
     <div className="h-6 w-56 rounded-lg rp-shimmer" />
     <div className="h-4 w-72 rounded-lg rp-shimmer" />
-    <div className="h-52 rounded-xl rp-shimmer" />
+    <div className="h-52 rounded-md rp-shimmer" />
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div className="h-24 rounded-xl rp-shimmer" />
-      <div className="h-24 rounded-xl rp-shimmer" />
+      <div className="h-24 rounded-md rp-shimmer" />
+      <div className="h-24 rounded-md rp-shimmer" />
     </div>
   </div>
 );
@@ -65,6 +65,8 @@ const TOOL_TABS = [
   { key: 'eligibility', cat: 'forms', label: 'ALP / टेक एलिजिबिलिटी' },
   { key: 'calendar', cat: 'forms', label: 'रेलवे परीक्षा कैलेंडर' },
 ];
+
+const FEATURED_TOOL_ICONS = { 'answer-key': FileCheck2, 'pyq-weightage': BookOpen, psycho: Brain, 'photo-doubt': Eye };
 
 const FEATURED_TOOL_CARDS = [
   {
@@ -150,9 +152,9 @@ export default function AspirantToolsHub({
   const getSafeScoreStatus = () => {
     const numScore = parseFloat(rawScore);
     const benchmark = examPreset === 'alp' ? 48 : 68;
-    if (numScore >= benchmark) return { label: 'Safe Zone (CBT-2 की तैयारी शुरू करें)', color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30' };
-    if (numScore >= benchmark - 8) return { label: 'Borderline Zone (नॉर्मलाइजेशन पर निर्भर)', color: 'text-amber-400 bg-amber-500/10 border-amber-500/30' };
-    return { label: 'Need Improvement (मॉक टेस्ट प्रैक्टिस बढ़ाएं)', color: 'text-rose-400 bg-rose-500/10 border-rose-500/30' };
+    if (numScore >= benchmark) return { label: 'Safe Zone (CBT-2 की तैयारी शुरू करें)', color: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]' };
+    if (numScore >= benchmark - 8) return { label: 'Borderline Zone (नॉर्मलाइजेशन पर निर्भर)', color: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]' };
+    return { label: 'Need Improvement (मॉक टेस्ट प्रैक्टिस बढ़ाएं)', color: 'text-[#B42318] bg-[#FBEDEB] border-[#EFC4C0]' };
   };
 
   // Tool 2: Normalization State
@@ -218,8 +220,8 @@ export default function AspirantToolsHub({
   const toolDiscoveryDirectory = (
     <>
       {isDirectToolRoute && (
-        <div className="pt-2 border-t border-slate-800/70">
-          <h2 className="text-sm sm:text-base font-extrabold text-white mb-3">
+        <div className="pt-2 border-t border-[#DFE3E8]">
+          <h2 className="text-[17px] font-bold text-[#102A43] mb-3">
             Explore More Free Railway Aspirant Tools
           </h2>
         </div>
@@ -239,34 +241,31 @@ export default function AspirantToolsHub({
                 trackEvent('tool_use', { tool_name: card.key });
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`text-left rounded-2xl border overflow-hidden transition-all cursor-pointer flex flex-col justify-between group ${
+              className={`text-left bg-white border rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 transition-colors cursor-pointer flex flex-col justify-between group ${
                 isSelected
-                  ? 'bg-slate-900 border-teal-400 ring-1 ring-teal-400/50 shadow-lg'
-                  : 'bg-slate-900/75 border-slate-800 hover:border-teal-500/50 hover:-translate-y-0.5'
+                  ? 'border-[#102A43] ring-1 ring-[#102A43]'
+                  : 'border-[#DFE3E8] hover:border-[#C9D1D9]'
               }`}
             >
               <div>
-                <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    width="768"
-                    height="432"
-                    loading={isDirectToolRoute ? 'lazy' : 'eager'}
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-slate-950/85 border border-white/15 text-[9.5px] font-extrabold text-teal-300">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="w-9 h-9 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
+                    {React.createElement(FEATURED_TOOL_ICONS[card.key] || WrenchIcon, { className: 'w-4.5 h-4.5' })}
+                  </span>
+                  <span className="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[10px] font-semibold text-[#102A43]">
                     {card.badge}
                   </span>
                 </div>
-                <div className="p-3.5">
-                  <div className="text-xs sm:text-sm font-extrabold text-white group-hover:text-teal-300 transition-colors line-clamp-1">
-                    {card.title}
-                  </div>
-                  <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">{card.desc}</p>
+                <div className="text-sm font-semibold text-[#1C2733] mt-3 line-clamp-2">
+                  {card.title}
                 </div>
+                <p className="text-xs text-[#68707A] mt-1 line-clamp-2 leading-relaxed">{card.desc}</p>
+              </div>
+              <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#EEF2F6]">
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">FREE</span>
+                <span className="text-xs font-semibold text-[#F06414] inline-flex items-center gap-1">
+                  Open Tool <ArrowRight className="w-3.5 h-3.5" />
+                </span>
               </div>
             </button>
           );
@@ -274,30 +273,30 @@ export default function AspirantToolsHub({
       </div>
 
       {/* Categorized Tool Directory Picker */}
-      <div className="rounded-2xl bg-slate-900/75 border border-slate-800 p-3.5 sm:p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800/80">
+      <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFE3E8]">
           <div className="flex flex-wrap items-center gap-1.5">
             {TOOL_CATEGORIES.map((c) => (
               <button
                 key={c.id}
                 type="button"
                 onClick={() => setToolCat(c.id)}
-                className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                className={`px-3 py-2 -mb-px border-b-2 text-[13px] transition-colors cursor-pointer ${
                   toolCat === c.id
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'bg-slate-950/70 text-slate-400 hover:text-white border border-slate-800'
+                    ? 'border-[#F06414] text-[#102A43] font-semibold'
+                    : 'border-transparent text-[#68707A] hover:text-[#102A43]'
                 }`}
               >
                 {c.label}
               </button>
             ))}
           </div>
-          <span className="text-[11px] text-slate-400 hidden sm:inline">
-            Active: <b className="text-teal-300">{TOOL_TABS.find((t) => t.key === activeTool)?.label}</b>
+          <span className="text-[11px] text-[#68707A] hidden sm:inline">
+            Active: <b className="text-[#1D6FB8]">{TOOL_TABS.find((t) => t.key === activeTool)?.label}</b>
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {visibleToolTabs.map((t) => {
             const isActive = activeTool === t.key;
             return (
@@ -310,17 +309,17 @@ export default function AspirantToolsHub({
                   trackEvent('tool_use', { tool_name: t.key });
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer border ${
+                className={`px-3 py-2.5 rounded-md text-[13px] text-left transition-colors flex items-center justify-between gap-2 cursor-pointer border ${
                   isActive
-                    ? 'bg-teal-500 text-slate-950 border-teal-400 font-bold shadow-sm'
-                    : 'bg-slate-950/75 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+                    ? 'bg-[#102A43] text-white border-[#102A43] font-semibold'
+                    : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#C9D1D9] hover:bg-[#F7F9FB]'
                 }`}
               >
                 <span>{t.label}</span>
                 {t.badge && (
                   <span
-                    className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
-                      isActive ? 'bg-slate-950/15 text-slate-950' : 'bg-teal-500/15 text-teal-300'
+                    className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-[4px] shrink-0 ${
+                      isActive ? 'bg-white/15 text-white' : 'bg-[#EAF2F8] text-[#1D6FB8]'
                     }`}
                   >
                     {t.badge}
@@ -335,38 +334,41 @@ export default function AspirantToolsHub({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
+    <div className="bg-[#F2F4F7] text-[#1C2733]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
       {!isDirectToolRoute ? (
         <>
-          {/* Header Banner */}
-          <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-              <span>RRB Aspirant Smart Utilities Hub • 100% Free Tools</span>
-            </div>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              रेलवे अभ्यर्थी <span className="text-teal-400">स्मार्ट टूल्स एवं सुविधाएं</span>
+          {/* Breadcrumb-style header */}
+          <div>
+            <nav aria-label="Breadcrumb" className="text-xs text-[#68707A] flex items-center gap-1.5">
+              <span>RailwayPrep</span>
+              <span aria-hidden="true">/</span>
+              <span className="text-[#102A43] font-semibold">Aspirant Tools</span>
+              <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">FREE</span>
+            </nav>
+            <h1 className="text-xl font-bold text-[#102A43] mt-2">
+              रेलवे अभ्यर्थी स्मार्ट टूल्स एवं सुविधाएं
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-2">
+            <p className="text-[13px] text-[#68707A] mt-1">
               Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
             </p>
           </div>
           {toolDiscoveryDirectory}
         </>
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80 text-xs">
-          <div className="inline-flex items-center gap-2 text-slate-300 font-semibold">
-            <span className="px-2.5 py-0.5 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8] text-xs">
+          <div className="inline-flex items-center gap-2 text-[#1C2733] font-semibold">
+            <span className="px-2.5 py-0.5 rounded-[4px] bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-[11px]">
               Free RRB Utility
             </span>
-            <span className="text-white font-bold">
+            <span className="text-[#1C2733] font-bold">
               {TOOL_TABS.find((t) => t.key === activeTool)?.label || 'RailwayPrep Tool'}
             </span>
           </div>
           <button
             type="button"
             onClick={() => onNavigateRoute?.('tools')}
-            className="text-xs font-bold text-teal-300 hover:underline cursor-pointer inline-flex items-center gap-1"
+            className="text-xs font-bold text-[#1D6FB8] hover:underline cursor-pointer inline-flex items-center gap-1"
           >
             <span>All 19 Free RRB Tools</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -466,9 +468,9 @@ export default function AspirantToolsHub({
       {activeTool === 'pyq-weightage' && (
         <Suspense
           fallback={
-            <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 space-y-4">
+            <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
               <div className="h-6 w-56 rounded-lg rp-shimmer" />
-              <div className="h-36 rounded-xl rp-shimmer" />
+              <div className="h-36 rounded-md rp-shimmer" />
             </div>
           }
         >
@@ -484,9 +486,9 @@ export default function AspirantToolsHub({
       {(activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
         <Suspense
           fallback={
-            <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 space-y-4">
+            <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
               <div className="h-6 w-48 rounded-lg rp-shimmer" />
-              <div className="h-36 rounded-xl rp-shimmer" />
+              <div className="h-36 rounded-md rp-shimmer" />
             </div>
           }
         >
@@ -501,9 +503,9 @@ export default function AspirantToolsHub({
       {activeTool === 'photo-doubt' && (
         <Suspense
           fallback={
-            <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-8 space-y-4">
+            <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
               <div className="h-6 w-48 rounded-lg rp-shimmer" />
-              <div className="h-36 rounded-xl rp-shimmer" />
+              <div className="h-36 rounded-md rp-shimmer" />
             </div>
           }
         >
@@ -518,24 +520,24 @@ export default function AspirantToolsHub({
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}
       {activeTool === 'calculator' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Controls */}
-          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div className="lg:col-span-7 bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h3 className="text-lg font-black text-white flex items-center gap-2">
-                  <Calculator className="w-5 h-5 text-teal-400" />
+                <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2">
+                  <Calculator className="w-5 h-5 text-[#1D6FB8]" />
                   <span>Railway Raw Score Calculator</span>
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">रेलवे भर्ती बोर्ड (-0.33) निगेटिव मार्किंग के साथ शुद्ध अंक निकालें</p>
+                <p className="text-xs text-[#68707A] mt-0.5">रेलवे भर्ती बोर्ड (-0.33) निगेटिव मार्किंग के साथ शुद्ध अंक निकालें</p>
               </div>
-              <div className="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+              <div className="flex gap-1.5 bg-white p-1 rounded-md border border-[#DFE3E8] text-xs">
                 {['alp', 'tech', 'ntpc'].map((p) => (
                   <button
                     key={p}
                     onClick={() => handlePresetChange(p)}
                     className={`px-2.5 py-1 rounded-lg font-bold uppercase transition-all ${
-                      examPreset === p ? 'bg-teal-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                      examPreset === p ? 'bg-[#102A43] text-white font-bold' : 'text-[#68707A] hover:text-[#102A43]'
                     }`}
                   >
                     {p}
@@ -547,8 +549,8 @@ export default function AspirantToolsHub({
             <div className="space-y-5">
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1.5">
-                  <span className="text-slate-300">कुल प्रश्न (Total Questions)</span>
-                  <span className="text-teal-400">{totalQuestions} Qs</span>
+                  <span className="text-[#1C2733]">कुल प्रश्न (Total Questions)</span>
+                  <span className="text-[#1D6FB8]">{totalQuestions} Qs</span>
                 </div>
                 <input
                   type="range"
@@ -556,14 +558,14 @@ export default function AspirantToolsHub({
                   max="120"
                   value={totalQuestions}
                   onChange={(e) => setTotalQuestions(Number(e.target.value))}
-                  className="w-full accent-teal-500 cursor-pointer"
+                  className="w-full accent-[#102A43] cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1.5">
-                  <span className="text-slate-300">हल किए गए सवाल (Attempted)</span>
-                  <span className="text-sky-400">{attempted} / {totalQuestions}</span>
+                  <span className="text-[#1C2733]">हल किए गए सवाल (Attempted)</span>
+                  <span className="text-[#1D6FB8]">{attempted} / {totalQuestions}</span>
                 </div>
                 <input
                   type="range"
@@ -575,14 +577,14 @@ export default function AspirantToolsHub({
                     setAttempted(val);
                     if (correct > val) setCorrect(val);
                   }}
-                  className="w-full accent-sky-500 cursor-pointer"
+                  className="w-full accent-[#102A43] cursor-pointer"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1.5">
-                  <span className="text-slate-300">सही उत्तर (Correct Answers - +1.00 Marks)</span>
-                  <span className="text-emerald-400 font-extrabold">{correct}</span>
+                  <span className="text-[#1C2733]">सही उत्तर (Correct Answers - +1.00 Marks)</span>
+                  <span className="text-[#1E7A46] font-semibold">{correct}</span>
                 </div>
                 <input
                   type="range"
@@ -590,14 +592,14 @@ export default function AspirantToolsHub({
                   max={attempted}
                   value={correct}
                   onChange={(e) => setCorrect(Number(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer"
+                  className="w-full accent-[#102A43] cursor-pointer"
                 />
               </div>
 
               {/* Number Inputs for Quick Type */}
               <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 text-center">
-                  <span className="text-[11px] text-slate-400 block mb-1">Attempted</span>
+                <div className="bg-white p-3 rounded-lg border border-[#DFE3E8] text-center">
+                  <span className="text-[11px] text-[#68707A] block mb-1">Attempted</span>
                   <input
                     type="number"
                     min="0"
@@ -608,11 +610,11 @@ export default function AspirantToolsHub({
                       setAttempted(v);
                       if (correct > v) setCorrect(v);
                     }}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg py-1 text-center font-bold text-white text-sm focus:border-teal-400 focus:outline-none"
+                    className="w-full h-[38px] bg-white border border-[#C9D1D9] rounded-md text-center font-semibold text-[#1C2733] text-sm focus:border-[#1D6FB8] focus:outline-none"
                   />
                 </div>
-                <div className="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 text-center">
-                  <span className="text-[11px] text-emerald-400 block mb-1">Correct</span>
+                <div className="bg-white p-3 rounded-lg border border-[#DFE3E8] text-center">
+                  <span className="text-[11px] text-[#1E7A46] block mb-1">Correct</span>
                   <input
                     type="number"
                     min="0"
@@ -622,25 +624,25 @@ export default function AspirantToolsHub({
                       const v = Math.min(attempted, Math.max(0, Number(e.target.value) || 0));
                       setCorrect(v);
                     }}
-                    className="w-full bg-slate-900 border border-emerald-500/40 rounded-lg py-1 text-center font-bold text-emerald-300 text-sm focus:border-emerald-400 focus:outline-none"
+                    className="w-full h-[38px] bg-white border border-[#C9D1D9] rounded-md text-center font-semibold text-[#1E7A46] text-sm focus:border-[#1D6FB8] focus:outline-none"
                   />
                 </div>
-                <div className="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 text-center">
-                  <span className="text-[11px] text-rose-400 block mb-1">Wrong (-0.33)</span>
-                  <div className="py-1 font-bold text-rose-400 text-sm">{incorrect}</div>
+                <div className="bg-white p-3 rounded-lg border border-[#DFE3E8] text-center">
+                  <span className="text-[11px] text-[#B42318] block mb-1">Wrong (-0.33)</span>
+                  <div className="py-1 font-bold text-[#B42318] text-sm">{incorrect}</div>
                 </div>
               </div>
 
               {/* Category Selection */}
               <div>
-                <span className="text-xs text-slate-400 block mb-2 font-medium">आपकी श्रेणी (Category):</span>
+                <span className="text-xs text-[#68707A] block mb-2 font-medium">आपकी श्रेणी (Category):</span>
                 <div className="grid grid-cols-5 gap-2">
                   {['UR', 'OBC', 'EWS', 'SC', 'ST'].map(cat => (
                     <button
                       key={cat}
                       onClick={() => setCategory(cat)}
-                      className={`py-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
-                        category === cat ? 'bg-amber-400 text-slate-950 font-black shadow-md shadow-amber-400/20' : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-white'
+                      className={`py-2 rounded-md text-xs font-bold cursor-pointer transition-all ${
+                        category === cat ? 'bg-[#102A43] text-white font-bold shadow-[0_1px_2px_rgba(16,42,67,0.06)] ' : 'bg-white border border-[#DFE3E8] text-[#68707A] hover:text-[#102A43]'
                       }`}
                     >
                       {cat}
@@ -652,17 +654,17 @@ export default function AspirantToolsHub({
           </div>
 
           {/* Results Card */}
-          <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-teal-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+          <div className="lg:col-span-5 border border-[#C9DCEC] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col justify-between">
             <div>
-              <div className="text-center pb-6 border-b border-slate-800">
-                <span className="text-xs text-slate-400 uppercase tracking-widest font-extrabold">Final Calculated Raw Score</span>
-                <div className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-emerald-400 to-teal-200 mt-2">
+              <div className="text-center pb-6 border-b border-[#DFE3E8]">
+                <span className="text-xs text-[#68707A] uppercase tracking-widest font-semibold">Final Calculated Raw Score</span>
+                <div className="text-[32px] leading-tight font-bold text-[#102A43] mt-2 tabular-nums">
                   {rawScore}
                 </div>
-                <span className="text-xs text-slate-400 mt-1 block">out of {totalQuestions} Marks ({percentage}%)</span>
+                <span className="text-xs text-[#68707A] mt-1 block">out of {totalQuestions} Marks ({percentage}%)</span>
                 
                 {/* Safe Status Badge */}
-                <div className={`mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border ${getSafeScoreStatus().color}`}>
+                <div className={`mt-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-bold border ${getSafeScoreStatus().color}`}>
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{getSafeScoreStatus().label}</span>
                 </div>
@@ -670,38 +672,38 @@ export default function AspirantToolsHub({
 
               {/* Breakdown Grid */}
               <div className="grid grid-cols-2 gap-3 my-6">
-                <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
-                  <span className="text-[11px] text-slate-400 block">Accuracy %</span>
-                  <div className="text-xl font-bold text-teal-400 mt-1">{accuracy}%</div>
+                <div className="bg-white p-3.5 rounded-lg border border-[#DFE3E8]">
+                  <span className="text-[11px] text-[#68707A] block">Accuracy %</span>
+                  <div className="text-xl font-bold text-[#1D6FB8] mt-1">{accuracy}%</div>
                 </div>
-                <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
-                  <span className="text-[11px] text-slate-400 block">Negative Penalty</span>
-                  <div className="text-xl font-bold text-rose-400 mt-1">-{negativePenalty.toFixed(2)}</div>
+                <div className="bg-white p-3.5 rounded-lg border border-[#DFE3E8]">
+                  <span className="text-[11px] text-[#68707A] block">Negative Penalty</span>
+                  <div className="text-xl font-bold text-[#B42318] mt-1">-{negativePenalty.toFixed(2)}</div>
                 </div>
-                <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
-                  <span className="text-[11px] text-slate-400 block">Correct Marks</span>
-                  <div className="text-xl font-bold text-emerald-400 mt-1">+{positiveMarks}</div>
+                <div className="bg-white p-3.5 rounded-lg border border-[#DFE3E8]">
+                  <span className="text-[11px] text-[#68707A] block">Correct Marks</span>
+                  <div className="text-xl font-bold text-[#1E7A46] mt-1">+{positiveMarks}</div>
                 </div>
-                <div className="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800">
-                  <span className="text-[11px] text-slate-400 block">Unattempted</span>
-                  <div className="text-xl font-bold text-slate-400 mt-1">{unattempted} Qs</div>
+                <div className="bg-white p-3.5 rounded-lg border border-[#DFE3E8]">
+                  <span className="text-[11px] text-[#68707A] block">Unattempted</span>
+                  <div className="text-xl font-bold text-[#68707A] mt-1">{unattempted} Qs</div>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-3 pt-4 border-t border-slate-800/80">
+            <div className="space-y-3 pt-4 border-t border-[#DFE3E8]">
               <button
                 onClick={handleShareOnWhatsApp}
-                className="w-full min-h-[42px] py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer transition-all"
+                className="w-full h-[38px] rounded-md bg-white border border-[#C9D1D9] hover:bg-[#F7F9FB] text-[#1C2733] font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Share2 className="w-4 h-4" />
                 <span>Share Score Card on WhatsApp</span>
               </button>
               <button
                 onClick={() => onStartMock()}
-                className="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full h-[38px] rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <span>Take Live Official CBT Mock Test Now</span>
+                <span>Take a CBT Mock Test</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -711,30 +713,30 @@ export default function AspirantToolsHub({
 
       {/* TOOL 2: NORMALIZATION PREDICTOR */}
       {activeTool === 'normalization' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
-            <h3 className="text-lg font-black text-white flex items-center gap-2 mb-2">
-              <Scale className="w-5 h-5 text-teal-400" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="lg:col-span-7 bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+            <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
+              <Scale className="w-5 h-5 text-[#1D6FB8]" />
               <span>RRB Percentile Normalization Predictor</span>
             </h3>
-            <p className="text-xs text-slate-400 mb-6">
+            <p className="text-xs text-[#68707A] mb-6">
               रेलवे के आधिकारिक पर्सेंटाइल फॉर्मूले के आधार पर अपनी शिफ्ट की डिफ़िकल्टी के अनुसार अनुमानित नॉर्मलाइज्ड स्कोर जानें।
             </p>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-2">आपका रॉ स्कोर (Raw Marks):</label>
+                <label className="text-xs font-bold text-[#1C2733] block mb-2">आपका रॉ स्कोर (Raw Marks):</label>
                 <input
                   type="number"
                   step="0.1"
                   value={normRaw}
                   onChange={(e) => setNormRaw(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 font-bold text-teal-400 text-lg focus:border-teal-400 focus:outline-none"
+                  className="w-full h-[38px] bg-white border border-[#C9D1D9] rounded-md px-3 font-semibold text-[#102A43] text-sm focus:border-[#1D6FB8] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-2">आपकी शिफ्ट का स्तर (Shift Difficulty):</label>
+                <label className="text-xs font-bold text-[#1C2733] block mb-2">आपकी शिफ्ट का स्तर (Shift Difficulty):</label>
                 <div className="grid grid-cols-3 gap-3">
                   {[
                     { id: 'tough', label: 'कठिन (Tough)', boost: '+5 से +8 अंक' },
@@ -744,25 +746,25 @@ export default function AspirantToolsHub({
                     <button
                       key={lvl.id}
                       onClick={() => setShiftDiff(lvl.id)}
-                      className={`p-3 rounded-2xl border text-center cursor-pointer transition-all ${
+                      className={`p-3 rounded-lg border text-center cursor-pointer transition-all ${
                         shiftDiff === lvl.id
-                          ? 'bg-teal-500/10 border-teal-500 text-white font-bold'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                          ? 'bg-[#EAF2F8] border-[#102A43] text-[#1C2733] font-bold'
+                          : 'bg-white border-[#DFE3E8] text-[#68707A] hover:text-[#102A43]'
                       }`}
                     >
                       <div className="text-xs font-bold">{lvl.label}</div>
-                      <div className="text-[10px] text-teal-400/80 mt-1">{lvl.boost}</div>
+                      <div className="text-[10px] text-[#1D6FB8] mt-1">{lvl.boost}</div>
                     </button>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-300 block mb-2">चयनित रेलवे ज़ोन (Selected RRB Zone):</label>
+                <label className="text-xs font-bold text-[#1C2733] block mb-2">चयनित रेलवे ज़ोन (Selected RRB Zone):</label>
                 <select
                   value={selectedZone}
                   onChange={(e) => setSelectedZone(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-teal-400 focus:outline-none cursor-pointer"
+                  className="w-full h-[38px] bg-white border border-[#C9D1D9] rounded-md px-3 text-sm text-[#1C2733] focus:border-[#1D6FB8] focus:outline-none cursor-pointer"
                 >
                   {ZONES.map(z => (
                     <option key={z.name} value={z.name}>
@@ -774,28 +776,28 @@ export default function AspirantToolsHub({
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl text-center">
-            <span className="text-xs text-slate-400 uppercase tracking-widest font-extrabold">Estimated Normalized Score</span>
-            <div className="text-5xl font-black text-amber-400 my-4">
+          <div className="lg:col-span-5 border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-center">
+            <span className="text-xs text-[#68707A] uppercase tracking-widest font-semibold">Estimated Normalized Score</span>
+            <div className="text-[32px] leading-tight font-bold text-[#102A43] my-3 tabular-nums">
               {calculateNormalizedScore()}
             </div>
-            <p className="text-xs text-slate-400 mb-6">
+            <p className="text-xs text-[#68707A] mb-6">
               आपके रॉ स्कोर ({normRaw}) में शिफ्ट डिफ़िकल्टी के अनुसार ~{(calculateNormalizedScore() - normRaw).toFixed(1)} अंक की सामान्य वृद्धि अनुमानित है।
             </p>
 
-            <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-left space-y-2.5 text-xs">
+            <div className="p-4 rounded-lg bg-white border border-[#DFE3E8] text-left space-y-2.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-400">Target Zone:</span>
-                <span className="font-bold text-white">RRB {selectedZone}</span>
+                <span className="text-[#68707A]">Target Zone:</span>
+                <span className="font-bold text-[#1C2733]">RRB {selectedZone}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Zone Safe Cutoff:</span>
-                <span className="font-bold text-teal-400">~{ZONES.find(z => z.name === selectedZone)?.expectedCutoff} Marks</span>
+                <span className="text-[#68707A]">Zone Safe Cutoff:</span>
+                <span className="font-bold text-[#1D6FB8]">~{ZONES.find(z => z.name === selectedZone)?.expectedCutoff} Marks</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">CBT-2 Selection Probability:</span>
-                <span className={`font-bold ${calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'text-emerald-400' : 'text-amber-400'}`}>
-                  {calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? '🟢 High Chance (सुरक्षित)' : '🟡 Borderline (मेहनत जारी रखें)'}
+                <span className="text-[#68707A]">CBT-2 Selection Probability:</span>
+                <span className={`font-bold ${calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'text-[#1E7A46]' : 'text-[#B34A08]'}`}>
+                  {calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'High Chance (सुरक्षित)' : 'Borderline (मेहनत जारी रखें)'}
                 </span>
               </div>
             </div>
@@ -805,18 +807,18 @@ export default function AspirantToolsHub({
 
       {/* TOOL 3: ELIGIBILITY & TRADE CHECKER */}
       {activeTool === 'eligibility' && (
-        <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-4xl mx-auto">
-          <h3 className="text-lg font-black text-white flex items-center gap-2 mb-2">
-            <GraduationCap className="w-5 h-5 text-teal-400" />
+        <div className="bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
+          <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
+            <GraduationCap className="w-5 h-5 text-[#1D6FB8]" />
             <span>ALP एवं Technician पोस्ट व ट्रेड एलिजिबिलिटी विज़ार्ड</span>
           </h3>
-          <p className="text-xs text-slate-400 mb-6">
+          <p className="text-xs text-[#68707A] mb-6">
             अपनी शैक्षणिक योग्यता और ट्रेड का चयन करें — जानें आप किन-किन रेलवे पदों और मेडिकल स्टैंडर्ड के लिए पात्र हैं।
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div>
-              <label className="text-xs font-bold text-slate-300 block mb-2">आपकी उच्चतम योग्यता (Highest Qualification):</label>
+              <label className="text-xs font-bold text-[#1C2733] block mb-2">आपकी उच्चतम योग्यता (Highest Qualification):</label>
               <div className="space-y-2">
                 {[
                   { id: 'iti', label: '10th + ITI (NCVT / SCVT Recognized)' },
@@ -828,10 +830,10 @@ export default function AspirantToolsHub({
                   <button
                     key={edu.id}
                     onClick={() => setUserEdu(edu.id)}
-                    className={`w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
+                    className={`w-full text-left px-4 py-3 rounded-md border text-xs font-semibold cursor-pointer transition-all ${
                       userEdu === edu.id
-                        ? 'bg-teal-500/15 border-teal-500 text-teal-300 font-bold'
-                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800'
+                        ? 'bg-[#EAF2F8] border-[#102A43] text-[#1D6FB8] font-bold'
+                        : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:bg-[#F7F9FB]'
                     }`}
                   >
                     {edu.label}
@@ -841,7 +843,7 @@ export default function AspirantToolsHub({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-300 block mb-2">ट्रेड / इंजीनियरिंग शाखा (Trade / Branch):</label>
+              <label className="text-xs font-bold text-[#1C2733] block mb-2">ट्रेड / इंजीनियरिंग शाखा (Trade / Branch):</label>
               <div className="space-y-2">
                 {[
                   { id: 'electrician', label: 'Electrician / Wireman / Electronics' },
@@ -854,10 +856,10 @@ export default function AspirantToolsHub({
                   <button
                     key={tr.id}
                     onClick={() => setUserTrade(tr.id)}
-                    className={`w-full text-left px-4 py-3 rounded-xl border text-xs font-semibold cursor-pointer transition-all ${
+                    className={`w-full text-left px-4 py-3 rounded-md border text-xs font-semibold cursor-pointer transition-all ${
                       userTrade === tr.id
-                        ? 'bg-amber-500/15 border-amber-500 text-amber-300 font-bold'
-                        : 'bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800'
+                        ? 'bg-[#FFF3E8] border-[#102A43] text-[#B34A08] font-bold'
+                        : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:bg-[#F7F9FB]'
                     }`}
                   >
                     {tr.label}
@@ -868,38 +870,38 @@ export default function AspirantToolsHub({
           </div>
 
           {/* Results Output */}
-          <div className="p-6 rounded-2xl bg-gradient-to-r from-teal-950/40 via-slate-950 to-slate-900 border border-teal-500/30">
-            <h4 className="text-sm font-black text-white mb-3 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+          <div className="p-6 rounded-lg border border-[#C9DCEC]">
+            <h4 className="text-sm font-bold text-[#1C2733] mb-3 flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#1E7A46]" />
               <span>आपके लिए पात्र रेलवे पद (Eligible Railway Positions):</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="font-bold text-teal-300 block">🎯 Assistant Loco Pilot (RRB ALP)</span>
-                <span className="text-slate-400 text-[11px] mt-1 block">
-                  पात्रता: {userEdu !== '12pcm' && userEdu !== 'graduate' ? '✅ 100% Eligible' : '❌ Not Eligible (ITI/Diploma/B.Tech required)'}
+              <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
+                <span className="font-semibold text-[#102A43] block">Assistant Loco Pilot (RRB ALP)</span>
+                <span className="text-[#68707A] text-[11px] mt-1 block">
+                  पात्रता: {userEdu !== '12pcm' && userEdu !== 'graduate' ? '✓ 100% Eligible' : '✕ Not Eligible (ITI/Diploma/B.Tech required)'}
                 </span>
-                <span className="text-[10px] text-amber-400 block mt-1">Medical Standard: A-1 (6/6 Distance Vision without glasses)</span>
+                <span className="text-[10px] text-[#B34A08] block mt-1">Medical Standard: A-1 (6/6 Distance Vision without glasses)</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="font-bold text-teal-300 block">⚡ Technician Grade-III (CEN 02/2026)</span>
-                <span className="text-slate-400 text-[11px] mt-1 block">
-                  {userEdu === '12pcm' ? '✅ Eligible for Signal & Telecom (S&T)' : '✅ Eligible for Trade-Specific Workshop/Diesel/Electrical Posts'}
+              <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
+                <span className="font-semibold text-[#102A43] block">Technician Grade-III (CEN 02/2026)</span>
+                <span className="text-[#68707A] text-[11px] mt-1 block">
+                  {userEdu === '12pcm' ? '✓ Eligible for Signal & Telecom (S&T)' : '✓ Eligible for Trade-Specific Workshop/Diesel/Electrical Posts'}
                 </span>
-                <span className="text-[10px] text-amber-400 block mt-1">Medical Standard: B-1 / B-2</span>
+                <span className="text-[10px] text-[#B34A08] block mt-1">Medical Standard: B-1 / B-2</span>
               </div>
             </div>
 
-            <div className="mt-4 pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-              <div className="text-slate-300">
-                <span className="font-bold text-amber-300">CBT-2 Part-B Qualifying Trade: </span>
+            <div className="mt-4 pt-4 border-t border-[#DFE3E8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div className="text-[#1C2733]">
+                <span className="font-bold text-[#B34A08]">CBT-2 Part-B Qualifying Trade: </span>
                 {userTrade === 'electrician' ? 'Electrician (75 Qs, 35% Qualifying)' : 'Fitter / Relevant Trade'}
               </div>
               <button
                 onClick={() => onStartMock()}
-                className="px-4 py-2 rounded-xl bg-teal-500 text-slate-950 font-bold text-xs cursor-pointer"
+                className="px-4 py-2 rounded-md bg-[#102A43] text-white font-bold text-xs cursor-pointer"
               >
                 Start ALP Mock Test →
               </button>
@@ -910,7 +912,7 @@ export default function AspirantToolsHub({
 
       {/* TOOL 4: CHEATSHEETS & FORMULAS */}
       {activeTool === 'cheatsheets' && (
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex gap-2 overflow-x-auto pb-1">
               {[
@@ -922,10 +924,10 @@ export default function AspirantToolsHub({
                 <button
                   key={sub.id}
                   onClick={() => setCheatSubject(sub.id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-md text-xs font-bold transition-all cursor-pointer ${
                     cheatSubject === sub.id
-                      ? 'bg-amber-400 text-slate-950 font-black shadow-md shadow-amber-400/20'
-                      : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white'
+                      ? 'bg-[#102A43] text-white font-bold shadow-[0_1px_2px_rgba(16,42,67,0.06)] '
+                      : 'bg-white border border-[#DFE3E8] text-[#1C2733] hover:text-[#102A43]'
                   }`}
                 >
                   {sub.label}
@@ -938,7 +940,7 @@ export default function AspirantToolsHub({
               placeholder="Search formula, e.g. 'Ohm', 'Speed', 'Soda'..."
               value={cheatSearch}
               onChange={(e) => setCheatSearch(e.target.value)}
-              className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-xs text-slate-200 placeholder-slate-500 focus:border-teal-400 focus:outline-none w-full sm:w-64"
+              className="h-[38px] bg-white border border-[#C9D1D9] rounded-md px-3 text-sm text-[#1C2733] placeholder-[#68707A] focus:border-[#1D6FB8] focus:outline-none w-full sm:w-64"
             />
           </div>
 
@@ -950,28 +952,28 @@ export default function AspirantToolsHub({
                 item.formulas.some(f => f.name.toLowerCase().includes(cheatSearch.toLowerCase()) || f.formula.toLowerCase().includes(cheatSearch.toLowerCase()))
               )
               .map(item => (
-                <div key={item.id} className="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 shadow-xl flex flex-col justify-between">
+                <div key={item.id} className="p-6 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-teal-500/10 text-teal-300 border border-teal-500/30">
+                      <span className="text-[10px] font-semibold uppercase px-2.5 py-1 rounded-[4px] bg-[#EAF2F8] text-[#1D6FB8] border border-[#C9DCEC]">
                         {item.category}
                       </span>
                     </div>
-                    <h4 className="text-base font-black text-white mb-4">{item.topic}</h4>
+                    <h4 className="text-base font-bold text-[#1C2733] mb-4">{item.topic}</h4>
 
                     <div className="space-y-3">
                       {item.formulas.map((f, i) => (
-                        <div key={i} className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80">
+                        <div key={i} className="p-3 rounded-lg bg-white border border-[#DFE3E8]">
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-slate-200">{f.name}</span>
+                            <span className="text-xs font-bold text-[#1C2733]">{f.name}</span>
                             <button
                               onClick={() => handleCopyFormula(f.formula, `${item.id}-${i}`)}
-                              className="text-[11px] text-slate-400 hover:text-teal-300 flex items-center gap-1 cursor-pointer"
+                              className="text-[11px] text-[#68707A] hover:text-[#1D6FB8] flex items-center gap-1 cursor-pointer"
                             >
                               {copiedId === `${item.id}-${i}` ? (
                                 <>
-                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                  <span className="text-emerald-400">Copied</span>
+                                  <Check className="w-3.5 h-3.5 text-[#1E7A46]" />
+                                  <span className="text-[#1E7A46]">Copied</span>
                                 </>
                               ) : (
                                 <>
@@ -981,16 +983,16 @@ export default function AspirantToolsHub({
                               )}
                             </button>
                           </div>
-                          <div className="font-mono text-sm font-bold text-teal-300 mt-1.5">{f.formula}</div>
-                          <div className="text-[11px] text-slate-400 mt-1">{f.desc}</div>
+                          <div className="font-mono text-sm font-bold text-[#1D6FB8] mt-1.5">{f.formula}</div>
+                          <div className="text-[11px] text-[#68707A] mt-1">{f.desc}</div>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {item.examTip && (
-                    <div className="mt-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-300 flex items-start gap-2">
-                      <Zap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <div className="mt-4 p-3 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] text-[11px] text-[#B34A08] flex items-start gap-2">
+                      <Zap className="w-4 h-4 text-[#B34A08] shrink-0 mt-0.5" />
                       <div>
                         <span className="font-bold">Exam Pro-Tip: </span>
                         <span>{item.examTip}</span>
@@ -1017,12 +1019,12 @@ export default function AspirantToolsHub({
 
       {/* TOOL 6: EXAM CALENDAR */}
       {activeTool === 'calendar' && (
-        <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-4xl mx-auto">
-          <h3 className="text-lg font-black text-white flex items-center gap-2 mb-2">
-            <Calendar className="w-5 h-5 text-teal-400" />
+        <div className="bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
+          <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
+            <Calendar className="w-5 h-5 text-[#1D6FB8]" />
             <span>Railway Recruitment Board (RRB) 2025–2026 Exam Calendar</span>
           </h3>
-          <p className="text-xs text-slate-400 mb-6">
+          <p className="text-xs text-[#68707A] mb-6">
             रेलवे भर्ती बोर्ड द्वारा जारी नवीनतम परीक्षा समय-सारणी, आवेदन तिथियां एवं आगामी शिफ्ट्स।
           </p>
 
@@ -1033,46 +1035,46 @@ export default function AspirantToolsHub({
                 stages: 'CBT-1 (Active Now) → CBT-2 → CBAT (Psycho) → DV',
                 dates: 'CBT-1: Nov-Feb Live | CBT-2: June 2026',
                 status: 'LIVE ALL-INDIA MOCK TESTS',
-                statusColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
+                statusColor: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]'
               },
               {
                 exam: 'RRB Technician Grade-I & III (CEN 02/2026)',
                 stages: 'Single Stage CBT → Document Verification & Medical',
                 dates: 'Exam Date: Nov/Dec 2026 | Posts: 9,144',
                 status: 'PREPARATION STAGE',
-                statusColor: 'text-amber-400 bg-amber-500/10 border-amber-500/30'
+                statusColor: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]'
               },
               {
                 exam: 'RRB Non-Technical Popular Categories (NTPC Graduate & UG)',
                 stages: 'CBT-1 (100 Qs) → CBT-2 (120 Qs) → Typing/CBAT',
                 dates: 'Notification Active | CBT-1: Late 2026',
                 status: 'NOTIFICATION OUT',
-                statusColor: 'text-sky-400 bg-sky-500/10 border-sky-500/30'
+                statusColor: 'text-[#1D6FB8] bg-[#EAF2F8] border-[#C9DCEC]'
               },
               {
                 exam: 'RRB Level-1 (Group D Trackman / Pointsman)',
                 stages: 'Computer Based Test (100 Qs) → PET (Physical Test)',
                 dates: 'Upcoming CEN 08/2026 | Expected Posts: 30,000+',
                 status: 'UPCOMING EXAM',
-                statusColor: 'text-purple-400 bg-purple-500/10 border-purple-500/30'
+                statusColor: 'text-[#1D6FB8] bg-[#EAF2F8] border-[#C9DCEC]'
               }
             ].map((ev, i) => (
-              <div key={i} className="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div key={i} className="p-4 rounded-lg bg-white border border-[#DFE3E8] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-white">{ev.exam}</span>
+                    <span className="font-bold text-sm text-[#1C2733]">{ev.exam}</span>
                   </div>
-                  <div className="text-xs text-slate-400 mt-1">चयन प्रक्रिया: {ev.stages}</div>
-                  <div className="text-xs text-teal-300 font-mono mt-0.5">{ev.dates}</div>
+                  <div className="text-xs text-[#68707A] mt-1">चयन प्रक्रिया: {ev.stages}</div>
+                  <div className="text-xs text-[#1D6FB8] font-mono mt-0.5">{ev.dates}</div>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase border ${ev.statusColor}`}>
+                  <span className={`px-2.5 py-1 rounded-[4px] text-[10px] font-semibold uppercase border ${ev.statusColor}`}>
                     {ev.status}
                   </span>
                   <button
                     onClick={() => onStartMock()}
-                    className="px-3 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs cursor-pointer"
+                    className="text-[13px] font-semibold text-[#1D6FB8] hover:underline cursor-pointer shrink-0"
                   >
                     Mocks →
                   </button>
@@ -1085,6 +1087,7 @@ export default function AspirantToolsHub({
 
       {isDirectToolRoute && toolDiscoveryDirectory}
 
+    </div>
     </div>
   );
 }

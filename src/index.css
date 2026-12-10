@@ -1,35 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-  --rp-canvas: #090e1a;
-  --rp-surface: #0f172a;
-  --rp-surface-elevated: #162033;
-  --rp-border: rgba(148, 163, 184, 0.14);
-  --rp-border-highlight: rgba(255, 255, 255, 0.08);
-  --rp-text: #f1f5f9;
-  --rp-text-muted: #94a3b8;
-  --rp-accent: #14b8a6;
-  --rp-accent-strong: #0d9488;
-  --rp-amber: #f59e0b;
-  --rp-scrollbar-track: #090e1a;
-  --rp-scrollbar-thumb: #1e293b;
-}
-
+/* Design tokens: established exam-prep look (flat, dense, bordered).
+   Light is the default; dark only when explicitly stored/chosen. */
+:root,
 :root[data-theme="light"] {
   color-scheme: light;
-  --rp-canvas: #f8fafc;
+  --rp-navy: #102a43;
+  --rp-navy-deep: #0d2238;
+  --rp-orange: #f06414;
+  --rp-orange-hover: #d3540e;
+  --rp-orange-soft: #fff3ec;
+  --rp-link: #1d6fb8;
+  --rp-green: #1e7a46;
+  --rp-canvas: #f2f4f7;
   --rp-surface: #ffffff;
-  --rp-surface-elevated: #f1f5f9;
-  --rp-border: rgba(15, 23, 42, 0.1);
-  --rp-border-highlight: rgba(15, 23, 42, 0.04);
-  --rp-text: #0f172a;
-  --rp-text-muted: #475569;
-  --rp-accent: #0d9488;
-  --rp-accent-strong: #0f766e;
-  --rp-amber: #d97706;
-  --rp-scrollbar-track: #f1f5f9;
-  --rp-scrollbar-thumb: #cbd5e1;
+  --rp-surface-elevated: #f7f8fa;
+  --rp-border: #dfe3e8;
+  --rp-border-highlight: rgba(16, 42, 67, 0.04);
+  --rp-text: #1c2733;
+  --rp-text-muted: #68707a;
+  --rp-accent: #f06414;
+  --rp-accent-strong: #d3540e;
+  --rp-amber: #c24e0a;
+  --rp-card-shadow: 0 1px 2px rgba(16, 42, 67, 0.06);
+  --rp-scrollbar-track: #eef1f4;
+  --rp-scrollbar-thumb: #c3ccd4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --rp-canvas: #0d2238;
+  --rp-surface: #102a43;
+  --rp-surface-elevated: #16324f;
+  --rp-border: rgba(217, 226, 236, 0.16);
+  --rp-border-highlight: rgba(255, 255, 255, 0.06);
+  --rp-text: #eef2f6;
+  --rp-text-muted: #a8b4c0;
+  --rp-accent: #f06414;
+  --rp-accent-strong: #ff7d33;
+  --rp-amber: #ff9e5e;
+  --rp-link: #7fb3e0;
+  --rp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --rp-scrollbar-track: #0d2238;
+  --rp-scrollbar-thumb: #2c4a68;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -104,7 +117,7 @@
   html {
     font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     font-size-adjust: from-font;
-    accent-color: var(--rp-accent);
+    accent-color: var(--rp-orange);
     scroll-padding-top: 4.5rem;
   }
 
@@ -113,6 +126,8 @@
     color: var(--rp-text);
     font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     font-size-adjust: from-font;
+    font-size: 14px;
+    line-height: 1.5;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -146,92 +161,68 @@
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--rp-accent-strong);
+  background: var(--rp-orange-hover);
 }
 
 /* Refined Editorial Surfaces, Tactile Micro-Interactions & Glows */
 .rp-surface-card {
   background-color: var(--rp-surface);
   border: 1px solid var(--rp-border);
-  box-shadow: inset 0 1px 0 var(--rp-border-highlight);
+  border-radius: 8px;
+  box-shadow: var(--rp-card-shadow);
 }
 
+/* Flat bordered card: no lift, no glow. */
 .rp-card-editorial {
-  box-shadow:
-    inset 0 1px 0 var(--rp-border-highlight),
-    0 10px 28px -14px rgba(2, 6, 23, 0.55);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 200ms ease,
-              box-shadow 220ms ease;
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-border);
+  border-radius: 8px;
+  box-shadow: var(--rp-card-shadow);
+  transition: border-color 160ms ease;
+}
+.rp-card-editorial:hover {
+  border-color: #c3ccd4;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .rp-card-editorial:hover {
-    transform: translateY(-2px);
-    box-shadow:
-      inset 0 1px 0 rgba(20, 184, 166, 0.16),
-      0 18px 36px -16px rgba(20, 184, 166, 0.22);
-  }
+/* Shared dense primitives */
+.rp-card {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-border);
+  border-radius: 8px;
+  box-shadow: var(--rp-card-shadow);
 }
-
-:root[data-theme="light"] .rp-card-editorial {
-  box-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.05),
-    0 10px 24px -16px rgba(15, 23, 42, 0.12);
+.rp-btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  min-height: 40px; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--rp-orange);
+  background-color: var(--rp-orange); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
 }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :root[data-theme="light"] .rp-card-editorial:hover {
-    box-shadow:
-      0 10px 28px -12px rgba(13, 148, 136, 0.18),
-      0 2px 6px rgba(15, 23, 42, 0.06);
-  }
+.rp-btn-primary:hover { background-color: var(--rp-orange-hover); border-color: var(--rp-orange-hover); }
+.rp-btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+  min-height: 40px; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--rp-border);
+  background-color: var(--rp-surface); color: var(--rp-text); font-size: 13.5px; font-weight: 600; cursor: pointer;
 }
+.rp-btn-secondary:hover { border-color: #c3ccd4; background-color: var(--rp-surface-elevated); }
+.rp-meta { font-size: 12px; color: var(--rp-text-muted); }
+.rp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.rp-table th, .rp-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--rp-border); text-align: left; }
+.rp-table th { font-size: 12px; font-weight: 600; color: var(--rp-text-muted); }
 
-.rp-cta-primary {
-  position: relative;
-  overflow: hidden;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    0 12px 28px -10px rgba(20, 184, 166, 0.45);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 160ms ease,
-              box-shadow 200ms ease;
-}
-
-.rp-cta-primary:active {
-  transform: scale(0.975);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .rp-cta-primary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-110%) skewX(-18deg);
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-    pointer-events: none;
-    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .rp-cta-primary:hover::after {
-    transform: translateX(110%) skewX(-18deg);
-  }
-}
-
+/* Flat orange CTAs: no gradient, no shine sweep, no glow.
+   Unlayered rules intentionally override teal/amber utility backgrounds. */
+.rp-cta-primary,
 .rp-cta-amber {
-  position: relative;
-  overflow: hidden;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    0 12px 28px -10px rgba(245, 158, 11, 0.42);
-  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 160ms ease,
-              box-shadow 200ms ease;
+  background-image: none;
+  background-color: var(--rp-orange);
+  border-radius: 6px;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(16, 42, 67, 0.18);
+  transition: background-color 160ms ease;
 }
-
-.rp-cta-amber:active {
-  transform: scale(0.975);
-}
+.rp-cta-primary:hover,
+.rp-cta-amber:hover { background-color: var(--rp-orange-hover); }
+.rp-cta-primary:active,
+.rp-cta-amber:active { background-color: var(--rp-orange-hover); }
 
 .rp-press {
   transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -252,7 +243,7 @@
         box-shadow: 0 1px 0 rgba(148, 163, 184, 0.08);
       }
       to {
-        box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.65);
+        box-shadow: 0 1px 3px rgba(16, 42, 67, 0.25);
       }
     }
 
@@ -298,11 +289,9 @@
   }
 }
 
-.glow-teal {
-  box-shadow: 0 12px 32px -10px rgba(20, 184, 166, 0.36);
-}
+.glow-teal,
 .glow-gold {
-  box-shadow: 0 12px 32px -10px rgba(245, 158, 11, 0.34);
+  box-shadow: var(--rp-card-shadow);
 }
 
 /* Hide scrollbars cleanly inside horizontal carousels & filter strips */
@@ -435,11 +424,7 @@ dialog::backdrop {
 :root[data-theme="light"] .bg-\[\#090E1A\],
 :root[data-theme="light"] .bg-\[\#090E1A\]\/90,
 :root[data-theme="light"] .bg-\[\#050811\] {
-  background-color: #f8fafc;
-}
-
-:root[data-theme="light"] header.bg-\[\#090E1A\]\/90 {
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: #f2f4f7;
 }
 
 :root[data-theme="light"] .bg-\[\#0B1120\],
@@ -472,14 +457,15 @@ dialog::backdrop {
 :root[data-theme="light"] .bg-gradient-to-b[class*="950"],
 :root[data-theme="light"] .bg-gradient-to-r[class*="slate-900"],
 :root[data-theme="light"] .bg-gradient-to-b[class*="slate-900"] {
-  background-image: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  background-image: none;
+  background-color: #ffffff;
 }
 
 :root[data-theme="light"] .bg-slate-900\/50,
 :root[data-theme="light"] .bg-slate-800,
 :root[data-theme="light"] .bg-slate-800\/80,
 :root[data-theme="light"] .bg-slate-800\/60 {
-  background-color: #f1f5f9;
+  background-color: #eef1f4;
 }
 
 :root[data-theme="light"] .border-slate-800,
@@ -489,41 +475,41 @@ dialog::backdrop {
 :root[data-theme="light"] .border-slate-800\/60,
 :root[data-theme="light"] .border-slate-700,
 :root[data-theme="light"] .border-slate-700\/80 {
-  border-color: rgba(15, 23, 42, 0.12);
+  border-color: #dfe3e8;
 }
 
 :root[data-theme="light"] .text-white:not(.rp-keep-white),
 :root[data-theme="light"] .text-slate-100:not(.rp-keep-white) {
-  color: #0f172a;
+  color: #1c2733;
 }
 
 :root[data-theme="light"] .text-slate-200:not(.rp-keep-white) {
-  color: #1e293b;
+  color: #243444;
 }
 
 :root[data-theme="light"] .text-slate-300:not(.rp-keep-white),
 :root[data-theme="light"] .text-slate-300\/90:not(.rp-keep-white) {
-  color: #334155;
+  color: #3d4a57;
 }
 
 :root[data-theme="light"] .text-slate-400:not(.rp-keep-white) {
-  color: #475569;
+  color: #68707a;
 }
 
 :root[data-theme="light"] .text-teal-300:not(.rp-keep-white),
 :root[data-theme="light"] .text-teal-400:not(.rp-keep-white) {
-  color: #0f766e;
+  color: #1d6fb8;
 }
 
 :root[data-theme="light"] .text-emerald-300:not(.rp-keep-white),
 :root[data-theme="light"] .text-emerald-400:not(.rp-keep-white),
 :root[data-theme="light"] .text-emerald-200:not(.rp-keep-white) {
-  color: #047857;
+  color: #1e7a46;
 }
 
 :root[data-theme="light"] .text-amber-300:not(.rp-keep-white),
 :root[data-theme="light"] .text-amber-400:not(.rp-keep-white) {
-  color: #b45309;
+  color: #c24e0a;
 }
 
 :root[data-theme="light"] .text-cyan-200:not(.rp-keep-white),
@@ -542,9 +528,9 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .rp-keep-dark {
-  background-color: #0b1120 !important;
+  background-color: #102a43 !important;
   color: #f8fafc !important;
-  border-color: rgba(20, 184, 166, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
 }
 :root[data-theme="light"] .rp-keep-dark .text-white,
 :root[data-theme="light"] .rp-keep-dark .text-slate-100,
@@ -562,15 +548,28 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .rp-shimmer {
-  background-color: rgba(15, 23, 42, 0.08);
+  background-color: rgba(16, 42, 67, 0.08);
 }
 
 .rp-footer-wordmark {
-  color: rgba(148, 163, 184, 0.14);
+  color: rgba(217, 226, 236, 0.10);
 }
 :root[data-theme="light"] .rp-footer-wordmark {
-  color: rgba(15, 23, 42, 0.08);
+  color: rgba(16, 42, 67, 0.08);
 }
+
+/* Navy header/footer chrome stays navy with light text in light theme
+   (the light adaptation above would otherwise recolour slate text). */
+.rp-navy-chrome { background-color: var(--rp-navy); color: #e6edf4; }
+.rp-navy-chrome.rp-footer-navy { background-color: var(--rp-navy-deep); }
+:root[data-theme="light"] .rp-navy-chrome .text-white,
+:root[data-theme="light"] .rp-navy-chrome .text-slate-100 { color: #ffffff; }
+:root[data-theme="light"] .rp-navy-chrome .text-slate-200 { color: #d9e2ec; }
+:root[data-theme="light"] .rp-navy-chrome .text-slate-300 { color: #bcccdc; }
+:root[data-theme="light"] .rp-navy-chrome .text-slate-400 { color: #9fb3c8; }
+:root[data-theme="light"] .rp-navy-chrome .text-slate-500 { color: #829ab1; }
+:root[data-theme="light"] .rp-navy-chrome .border-slate-800,
+:root[data-theme="light"] .rp-navy-chrome .border-slate-700 { border-color: rgba(255, 255, 255, 0.14); }
 
 @media print {
   body {

@@ -505,9 +505,9 @@ export default function App() {
   };
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('railwayprep_theme_v1') === 'light' ? 'light' : 'dark';
+      return localStorage.getItem('railwayprep_theme_v1') === 'dark' ? 'dark' : 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const toggleTheme = () => {
@@ -519,7 +519,7 @@ export default function App() {
         const m = document.querySelector('meta[name="color-scheme"]');
         if (m) m.content = next;
         const tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.content = next === 'light' ? '#F8FAFC' : '#090E1A';
+        if (tc) tc.content = '#102A43';
       } catch {}
       return next;
     });

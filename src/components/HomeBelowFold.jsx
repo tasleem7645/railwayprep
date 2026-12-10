@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play } from 'lucide-react';
+import { PauseCircle, Play } from 'lucide-react';
 import LiveMegaBanner from './LiveMegaBanner';
 import AdBanner from './AdBanner';
 import HomeShowcaseSections from './HomeShowcaseSections';
@@ -33,22 +33,22 @@ export default function HomeBelowFold({
   return (
     <>
       {savedSession && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-950/70 via-slate-900 to-amber-950/50 border border-amber-500/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+          <div className="p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3.5 text-center sm:text-left">
-              <div className="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 text-xl font-black animate-pulse">
-                ⏸
+              <div className="w-10 h-10 rounded-md bg-[#FFF3EC] text-[#F06414] flex items-center justify-center shrink-0">
+                <PauseCircle className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2 justify-center sm:justify-start">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 uppercase tracking-wider">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#FFF3EC] text-[#102A43] border border-[#DFE3E8] uppercase tracking-wider">
                     Incomplete Test / प्रगति सुरक्षित
                   </span>
-                  <span className="text-xs text-slate-400 hidden sm:inline">
+                  <span className="text-xs text-[#68707A] hidden sm:inline">
                     Q.{savedSession.currentIndex + 1} • हल किए: {Object.keys(savedSession.answers || {}).length} प्रश्न
                   </span>
                 </div>
-                <h4 className="text-sm sm:text-base font-bold text-white mt-0.5">
+                <h4 className="text-sm font-semibold text-[#102A43] mt-0.5">
                   {railwayTests.find((t) => t.id === savedSession.testId)?.title || 'Railway Mock Test'}
                 </h4>
               </div>
@@ -57,15 +57,15 @@ export default function HomeBelowFold({
             <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
               <button
                 onClick={onDiscardSavedSession}
-                className="px-3.5 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition-all cursor-pointer"
+                className="px-3.5 py-2 rounded-md bg-white hover:bg-[#E8ECF0] text-[#3D4A57] text-xs font-semibold border border-[#DFE3E8] transition-all cursor-pointer"
               >
                 रद्द करें (Discard)
               </button>
               <button
                 onClick={() => onResumeTest(savedSession.testId)}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:from-teal-300 hover:to-emerald-300 text-slate-950 text-xs font-black shadow-lg shadow-teal-950 transition-all flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-xs font-semibold  transition-all flex items-center gap-2 cursor-pointer"
               >
-                <Play className="w-4 h-4 fill-slate-950" />
+                <Play className="w-4 h-4 fill-current" />
                 <span>Resume Test (रीज़्यूम करें)</span>
               </button>
             </div>

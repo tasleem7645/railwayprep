@@ -36,8 +36,8 @@ export default function Footer({
   };
 
   return (
-    <footer className="print:hidden bg-[#050811] border-t border-slate-800/80 text-slate-400 text-xs relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 lg:py-12">
+    <footer className="rp-navy-chrome rp-footer-navy print:hidden border-t border-[#0D2238] text-slate-300 text-[13px] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24 lg:py-9">
         {/* Top Architectural 4-Column Directory (Balanced Heights per Footer.design) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Col 1: Brand Identity & Status */}
@@ -53,13 +53,13 @@ export default function Footer({
                 width="36"
                 height="36"
                 loading="lazy"
-                className="w-9 h-9 rounded-lg object-cover border border-teal-500/40 shadow-md group-hover:scale-105 transition-transform"
+                className="w-9 h-9 rounded-lg object-cover border border-white/25 shadow-md "
               />
               <div>
-                <span className="font-display text-base font-extrabold text-white group-hover:text-teal-400 transition-colors block leading-none">
+                <span className="font-display text-base font-extrabold text-white group-hover:text-white transition-colors block leading-none">
                   RailwayPrep PRO
                 </span>
-                <span className="text-[10px] font-mono text-teal-400/90 mt-1 block">
+                <span className="text-[10px] font-mono text-slate-400 mt-1 block">
                   railwayprep.com
                 </span>
               </div>
@@ -70,27 +70,27 @@ export default function Footer({
             </p>
 
             {/* Live Portal Status Indicator */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-semibold text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <span>21 RRBs Live • 1,075+ CBT Shifts Ready</span>
+            <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-[12px] text-slate-300">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
+              <span>21 RRB zones · 1,075+ CBT mock tests</span>
             </div>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <a
                 href="/about-us"
                 onClick={(e) => handleAnchorNav(e, 'about-us')}
-                className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-teal-300 font-bold transition-colors"
+                className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white font-bold transition-colors"
               >
-                <Info className="w-3.5 h-3.5 text-teal-400" />
+                <Info className="w-3.5 h-3.5 text-slate-400" />
                 <span>About Us</span>
               </a>
-              <span aria-hidden="true" className="text-slate-700">•</span>
+              <span aria-hidden="true" className="text-slate-500">•</span>
               <a
                 href="/pricing"
                 onClick={(e) => handleAnchorNav(e, 'pricing')}
-                className="inline-flex items-center gap-1 text-[11px] text-amber-400 font-bold hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] text-[#FF9E5E] font-bold hover:underline"
               >
-                <Crown className="w-3.5 h-3.5 fill-amber-400" />
+                <Crown className="w-3.5 h-3.5 text-[#FF9E5E]" />
                 <span>Pass Pro ₹{payments.passProPrice}/Yr</span>
               </a>
             </div>
@@ -98,17 +98,17 @@ export default function Footer({
 
           {/* Col 2: Exams & Mock Series */}
           <div className="lg:col-span-2">
-            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-3.5">
+            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-2.5">
               Exams &amp; Mocks
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               <li>
                 <a
                   href="/mock-tests"
                   onClick={(e) => handleAnchorNav(e, 'mock-tests', { year: 'all' })}
-                  className="hover:text-teal-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
-                  <CheckSquare className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                  <CheckSquare className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                   <span>1,075+ CBT Mocks</span>
                 </a>
               </li>
@@ -116,7 +116,7 @@ export default function Footer({
                 <a
                   href="/mock-tests"
                   onClick={(e) => handleAnchorNav(e, 'mock-tests', { year: 'alp' })}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   RRB ALP (2026 / 2025)
                 </a>
@@ -125,7 +125,7 @@ export default function Footer({
                 <a
                   href="/syllabus"
                   onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'tech_02_2026' })}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   Technician Gr I &amp; III
                 </a>
@@ -134,7 +134,7 @@ export default function Footer({
                 <a
                   href="/syllabus"
                   onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'ntpc_grad_06_2026' })}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   RRB NTPC (Grad &amp; UG)
                 </a>
@@ -143,7 +143,7 @@ export default function Footer({
                 <a
                   href="/syllabus"
                   onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'groupd_09_2025' })}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   RRB Group D (Level-1)
                 </a>
@@ -152,7 +152,7 @@ export default function Footer({
                 <a
                   href="/syllabus"
                   onClick={(e) => handleAnchorNav(e, 'syllabus', { examId: 'rpf_si_constable' })}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   RPF SI &amp; Constable
                 </a>
@@ -161,7 +161,7 @@ export default function Footer({
                 <a
                   href="/pyq-explorer"
                   onClick={(e) => handleAnchorNav(e, 'pyq-explorer')}
-                  className="hover:text-teal-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <span>21,483+ PYQ Bank</span>
                 </a>
@@ -171,17 +171,17 @@ export default function Footer({
 
           {/* Col 3: Visual Notes & Guides */}
           <div className="lg:col-span-3">
-            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-3.5">
+            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-2.5">
               Study Labs &amp; Guides
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               <li>
                 <a
                   href="/super-coaching"
                   onClick={(e) => handleAnchorNav(e, 'super-coaching')}
-                  className="hover:text-teal-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
-                  <FileText className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <FileText className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                   <span>Maths &amp; Science Pro Studio</span>
                 </a>
               </li>
@@ -189,7 +189,7 @@ export default function Footer({
                 <a
                   href="/notes"
                   onClick={(e) => handleAnchorNav(e, 'notes')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   All 26 NCERT Chapter Notes
                 </a>
@@ -198,7 +198,7 @@ export default function Footer({
                 <a
                   href="/tools/ncert-chapter-quiz"
                   onClick={(e) => handleAnchorNav(e, 'tools/ncert-chapter-quiz')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   NCERT 26 Chapter PYQ Quizzer
                 </a>
@@ -207,7 +207,7 @@ export default function Footer({
                 <a
                   href="/guides"
                   onClick={(e) => handleAnchorNav(e, 'guides')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   Exam &amp; Formula Study Guides
                 </a>
@@ -216,7 +216,7 @@ export default function Footer({
                 <a
                   href="/free-pdfs"
                   onClick={(e) => handleAnchorNav(e, 'free-pdfs')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   Free Notes &amp; Formula PDF Hub
                 </a>
@@ -225,7 +225,7 @@ export default function Footer({
                 <a
                   href="/current-affairs"
                   onClick={(e) => handleAnchorNav(e, 'current-affairs')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   Daily Current Affairs &amp; GK
                 </a>
@@ -234,9 +234,9 @@ export default function Footer({
                 <button
                   type="button"
                   onClick={() => onOpenMistakes && onOpenMistakes()}
-                  className="hover:text-rose-300 text-left transition-colors cursor-pointer flex items-center gap-1.5 font-semibold text-rose-400"
+                  className="hover:text-slate-200 text-left transition-colors cursor-pointer flex items-center gap-1.5 font-semibold text-slate-300"
                 >
-                  <Bookmark className="w-3.5 h-3.5 fill-rose-500/20 shrink-0" />
+                  <Bookmark className="w-3.5 h-3.5  shrink-0" />
                   <span>गलती डायरी (Mistake Notebook)</span>
                 </button>
               </li>
@@ -245,17 +245,17 @@ export default function Footer({
 
           {/* Col 4: Smart Aspirant Tools & 21 RRBs */}
           <div className="lg:col-span-3">
-            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-3.5">
+            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-2.5">
               Smart Tools &amp; 21 RRBs
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               <li>
                 <a
                   href="/tools/rrb-paramedical-answer-key-calculator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-paramedical-answer-key-calculator')}
-                  className="hover:text-teal-300 transition-colors flex items-center gap-1.5 font-semibold text-rose-300"
+                  className="hover:text-white transition-colors flex items-center gap-1.5 font-semibold text-slate-200"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
                   <span>Paramedical 2026 Answer Key</span>
                 </a>
               </li>
@@ -263,7 +263,7 @@ export default function Footer({
                 <a
                   href="/tools/rrb-answer-key-calculator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-answer-key-calculator')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   RRB Answer Key Score Checker
                 </a>
@@ -272,9 +272,9 @@ export default function Footer({
                 <a
                   href="/tools/railway-pyq-weightage-repeated"
                   onClick={(e) => handleAnchorNav(e, 'tools/railway-pyq-weightage-repeated')}
-                  className="hover:text-teal-300 transition-colors flex items-center gap-1.5"
+                  className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
-                  <BarChart3 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <BarChart3 className="w-3.5 h-3.5 text-[#FF9E5E] shrink-0" />
                   <span>PYQ Weightage &amp; Top Repeats</span>
                 </a>
               </li>
@@ -282,7 +282,7 @@ export default function Footer({
                 <a
                   href="/rrb"
                   onClick={(e) => handleAnchorNav(e, 'rrb')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   All 21 RRB Zone Portals &amp; Cutoffs
                 </a>
@@ -291,7 +291,7 @@ export default function Footer({
                 <a
                   href="/tools/rrb-admit-card-links"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-admit-card-links')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   Live Admit Card &amp; 21 RRB Links
                 </a>
@@ -300,7 +300,7 @@ export default function Footer({
                 <a
                   href="/tools/rrb-medical-eye-test-simulator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-medical-eye-test-simulator')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   A-1/A-2 Medical Eye &amp; DV Check
                 </a>
@@ -309,7 +309,7 @@ export default function Footer({
                 <a
                   href="/tools/alp-cbat-psycho-test"
                   onClick={(e) => handleAnchorNav(e, 'tools/alp-cbat-psycho-test')}
-                  className="hover:text-teal-300 transition-colors block"
+                  className="hover:text-white transition-colors block"
                 >
                   ALP CBAT Psycho Simulator
                 </a>
@@ -318,7 +318,7 @@ export default function Footer({
                 <a
                   href="/tools/rrb-photo-signature-resizer"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-photo-signature-resizer')}
-                  className="hover:text-teal-300 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Photo Resizer
                 </a>
@@ -326,7 +326,7 @@ export default function Footer({
                 <a
                   href="/tools/rrb-age-salary-calculator"
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-age-salary-calculator')}
-                  className="hover:text-teal-300 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Age &amp; Salary
                 </a>
@@ -334,7 +334,7 @@ export default function Footer({
                 <a
                   href="/tools/railway-flashcards"
                   onClick={(e) => handleAnchorNav(e, 'tools/railway-flashcards')}
-                  className="hover:text-teal-300 transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Flashcards
                 </a>
@@ -344,14 +344,14 @@ export default function Footer({
         </div>
 
         {/* Community & Support Architectural Action Strip */}
-        <div className="mt-9 p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="mt-7 p-4 rounded-lg bg-white/5 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="font-display text-sm font-bold text-white">
               Official Community &amp; Aspirant Support Desk
             </div>
             <p className="text-xs text-slate-400">
               Join {community.membersCount} for daily revision quizzes, 21-RRB PDF alerts &amp; direct support at{' '}
-              <a href={`mailto:${community.emailContact}`} className="text-teal-300 hover:underline font-mono">
+              <a href={`mailto:${community.emailContact}`} className="text-[#7FB3E0] hover:underline font-mono">
                 {community.emailContact}
               </a>
             </p>
@@ -362,7 +362,7 @@ export default function Footer({
               href={community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official'}
               target="_blank"
               rel="noopener noreferrer"
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow-sm"
+              className="rp-cta-primary inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 font-bold text-xs"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Alerts ({community.telegramAlertsChannelName || '@RRB_Alerts_Official'})</span>
@@ -371,7 +371,7 @@ export default function Footer({
               href={community.telegramChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white rp-keep-white font-bold text-xs shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold text-xs transition-colors"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Study ({community.telegramChannelName})</span>
@@ -380,7 +380,7 @@ export default function Footer({
               href={community.telegramBotUrl || 'https://t.me/RailwayPrepOfficialBot'}
               target="_blank"
               rel="noopener noreferrer"
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-teal-500/35 text-teal-300 font-bold text-xs transition-colors"
+              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Notes Bot</span>
@@ -389,17 +389,17 @@ export default function Footer({
             <a
               href="/contact-us"
               onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs transition-colors"
+              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-teal-400" />
+              <Mail className="w-3.5 h-3.5 text-slate-400" />
               <span>Contact</span>
             </a>
           </div>
         </div>
 
         {/* Disclaimer Banner */}
-        <div className="my-6 p-3.5 rounded-2xl bg-slate-900/50 border border-slate-800/80 text-[11px] text-slate-400 flex items-start gap-3">
-          <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="my-6 p-3.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-400 flex items-start gap-3">
+          <AlertCircle className="w-4 h-4 text-[#FF9E5E] shrink-0 mt-0.5" />
           <p className="leading-relaxed">
             <strong>Disclaimer:</strong> RailwayPrep PRO is an independent private educational portal. We are{' '}
             <strong>not affiliated with, associated with, or endorsed by</strong> the Ministry of Railways, Railway Recruitment Boards (RRBs), RDSO, any government organization, or Tata Consultancy Services (TCS / TCS iON). Official notices and recruitment forms should always be verified on government websites (indianrailways.gov.in).
@@ -407,7 +407,7 @@ export default function Footer({
         </div>
 
         {/* Bottom Copyright & Legal Bar */}
-        <div className="pt-5 border-t border-slate-800/70 flex flex-col lg:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div className="pt-5 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
           <div>
             © {new Date().getFullYear()} RailwayPrep PRO. All Rights Reserved. Independent Educational Portal for Indian Railway Aspirants.
           </div>
@@ -415,7 +415,7 @@ export default function Footer({
             <a
               href="/about-us"
               onClick={(e) => handleAnchorNav(e, 'about-us')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               About Us
             </a>
@@ -423,7 +423,7 @@ export default function Footer({
             <a
               href="/pricing"
               onClick={(e) => handleAnchorNav(e, 'pricing')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-amber-300 transition-colors font-semibold text-slate-300"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors font-semibold text-slate-300"
             >
               Pricing (₹{payments.passProPrice})
             </a>
@@ -431,7 +431,7 @@ export default function Footer({
             <a
               href="/privacy-policy"
               onClick={(e) => handleAnchorNav(e, 'privacy-policy')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               Privacy Policy
             </a>
@@ -439,7 +439,7 @@ export default function Footer({
             <a
               href="/terms-and-conditions"
               onClick={(e) => handleAnchorNav(e, 'terms-and-conditions')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               Terms &amp; Conditions
             </a>
@@ -447,7 +447,7 @@ export default function Footer({
             <a
               href="/refund-policy"
               onClick={(e) => handleAnchorNav(e, 'refund-policy')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               Refund Policy
             </a>
@@ -455,7 +455,7 @@ export default function Footer({
             <a
               href="/shipping-policy"
               onClick={(e) => handleAnchorNav(e, 'shipping-policy')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               Digital Delivery
             </a>
@@ -463,7 +463,7 @@ export default function Footer({
             <a
               href="/disclaimer"
               onClick={(e) => handleAnchorNav(e, 'disclaimer')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               Disclaimer
             </a>
@@ -471,7 +471,7 @@ export default function Footer({
             <a
               href="/contact-us"
               onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors"
+              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
             >
               Contact Us
             </a>
@@ -481,7 +481,7 @@ export default function Footer({
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal('privacy')}
-                  className="inline-flex items-center min-h-[28px] px-1 hover:text-teal-300 transition-colors cursor-pointer text-slate-300"
+                  className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors cursor-pointer text-slate-300"
                 >
                   Quick Policy Viewer
                 </button>
@@ -490,13 +490,6 @@ export default function Footer({
           </nav>
         </div>
 
-        {/* Restrained Architectural Wordmark Anchor (Footer.design signature craft) */}
-        <div
-          aria-hidden="true"
-          className="rp-footer-wordmark mt-6 select-none text-center font-display font-black tracking-[-0.04em] text-[clamp(2.2rem,8.5vw,6.2rem)] leading-none pointer-events-none"
-        >
-          RAILWAYPREP PRO
-        </div>
       </div>
     </footer>
   );

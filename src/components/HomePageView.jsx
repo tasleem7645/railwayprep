@@ -33,7 +33,7 @@ export default function HomePageView({
   isGuestDemoTest,
 }) {
   return (
-    <>
+    <div className="bg-[#F2F4F7] text-[#1C2733]">
       <HeroSection
         onStartMock={() => onStartMock(railwayTests[0])}
         onExploreNotes={() => {
@@ -90,6 +90,6 @@ export default function HomePageView({
           isGuestDemoTest={isGuestDemoTest}
         />
       </Suspense>
-    </>
+    </div>
   );
 }
