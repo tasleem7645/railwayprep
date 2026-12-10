@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { Newspaper, CheckCircle2, XCircle, Send, Sparkles, ArrowRight } from 'lucide-react';
+import { Newspaper, CheckCircle2, XCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
 import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
 import AiInlineActionCard from './AiInlineActionCard';
+import TelegramCta from './TelegramCta';
 
 export default function DailyAffairsView({
   user = null,
@@ -225,30 +226,20 @@ export default function DailyAffairsView({
       </div>
 
       {/* Telegram + Mock Footer CTA */}
-      <div className="p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h3 className="text-base font-black text-[var(--rp-text)]">रोज़ सुबह Telegram पर सीधे GK कैप्सूल व क्विज़ पाएँ</h3>
-          <p className="text-xs text-[var(--rp-text-muted)] mt-0.5">
-            {community.telegramChannelName} व {community.telegramAlertsChannelName} से मुफ़्त जुड़ें।
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2.5">
-          <a
-            href={community.telegramChannelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-lg bg-[#102A43] hover:bg-[#0D2238] text-white font-black text-xs inline-flex items-center gap-1.5"
-          >
-            <Send className="w-3.5 h-3.5" /> Join Study Channel
-          </a>
-          <button
-            type="button"
-            onClick={() => onStartMock?.()}
-            className="px-4 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-xs cursor-pointer"
-          >
-            Free CBT Mock →
-          </button>
-        </div>
+      <div className="space-y-3">
+        <TelegramCta
+          placement="current-affairs"
+          lang={lang}
+          title={hi ? 'रोज़ सुबह Telegram पर GK कैप्सूल व क्विज़ पाएँ' : 'Get the GK capsule & quiz on Telegram every morning'}
+          subtitle={`${community.telegramChannelName} · ${community.telegramAlertsChannelName}`}
+        />
+        <button
+          type="button"
+          onClick={() => onStartMock?.()}
+          className="px-4 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-xs cursor-pointer"
+        >
+          Free CBT Mock →
+        </button>
       </div>
     </div>
   );

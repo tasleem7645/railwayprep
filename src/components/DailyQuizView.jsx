@@ -14,6 +14,7 @@ import { trackEvent } from '../analytics';
 import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
+import TelegramCta from './TelegramCta';
 
 export default function DailyQuizView({
   lang = 'en',
@@ -403,7 +404,7 @@ function RapidQuizRunnerModal({
         } else {
           wrong++;
           wrongList.push({
-            id: `quiz_${q.id}_${Date.now()}`,
+            id: `quiz_${quiz.id}_${q.id}`,
             shiftQuestionNo: q.shiftQuestionNo || q.id,
             subject: q.subject || quiz.subject,
             topic: q.topic || quiz.title || 'Daily Rapid Quiz',
@@ -447,8 +448,8 @@ function RapidQuizRunnerModal({
       try {
         const parsed = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
         const stored = Array.isArray(parsed) ? parsed : [];
-        const existingIds = new Set(stored.map(m => m.shiftQuestionNo));
-        const toAdd = wrongList.filter(w => !existingIds.has(w.shiftQuestionNo));
+        const existingIds = new Set(stored.map(m => m.id));
+        const toAdd = wrongList.filter(w => !existingIds.has(w.id));
         if (toAdd.length > 0) {
           localStorage.setItem('railwayprep_mistake_notebook', JSON.stringify([...stored, ...toAdd]));
         }
@@ -578,6 +579,18 @@ function RapidQuizRunnerModal({
                   📌 {wrongCount} गलत सवाल आपकी <strong>'गलती डायरी (Mistake Notebook)'</strong> में ऑटो-सेव हो चुके हैं!
                 </div>
               )}
+
+              {wrongCount > 0 && onOpenMistakes && (
+                <button
+                  type="button"
+                  onClick={() => { onClose?.(); onOpenMistakes(); }}
+                  className="w-full py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 font-bold text-xs cursor-pointer"
+                >
+                  📌 गलतियाँ दोहराएँ — गलती डायरी खोलें ({wrongCount})
+                </button>
+              )}
+
+              <TelegramCta placement="daily-quiz-complete" variant="dark" className="text-left" />
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">

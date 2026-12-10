@@ -7,6 +7,7 @@ import {
   injectPageJsonLd,
 } from '../utils/seoConfig';
 import { PYQ_TOPICS } from '../data/pyqTopicsData';
+import TelegramCta from './TelegramCta';
 
 // Canonical exam landing pages (/rrb-ntpc, /rrb-alp). All pattern / syllabus
 // facts come from railwaySyllabusData.js — nothing is invented here.
@@ -661,6 +662,8 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             })}
           </ul>
         </section>
+
+        <TelegramCta placement={`exam-landing-${baseKey}`} lang={lang} className="mt-9" />
 
         <section className="mt-9">
           <h2 className="text-[20px] font-bold text-[#102A43]">{L.faq}</h2>

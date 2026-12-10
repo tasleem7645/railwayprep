@@ -151,7 +151,17 @@ export default function StudentRetentionHub({
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" />
                 <span>Mistake Notebook ({snapshot.totalMistakes})</span>
               </button>
-            ) : null}
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenMistakes}
+                className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#3D4A57] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                title="Galat sawal yahan auto-save hote hain, phir revision ke liye milte hain"
+              >
+                <Bookmark className="w-3.5 h-3.5" />
+                <span>गलती डायरी (0) — गलत सवाल यहाँ जमा होंगे</span>
+              </button>
+            )}
 
             {snapshot.bookmarksCount > 0 && (
               <button
