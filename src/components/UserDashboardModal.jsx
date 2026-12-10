@@ -64,6 +64,30 @@ export default function UserDashboardModal({
   const [attempts, setAttempts] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [syncingCloudNow, setSyncingCloudNow] = useState(false);
+  // Leaderboard is automatic for everyone; this is only an opt-out.
+  const [leaderboardVisible, setLeaderboardVisible] = useState(profile?.leaderboard_opt_in !== false);
+  const [leaderboardSaving, setLeaderboardSaving] = useState(false);
+
+  useEffect(() => {
+    setLeaderboardVisible(profile?.leaderboard_opt_in !== false);
+  }, [profile?.leaderboard_opt_in]);
+
+  const handleToggleLeaderboard = async () => {
+    if (!user?.id || leaderboardSaving) return;
+    const next = !leaderboardVisible;
+    setLeaderboardSaving(true);
+    setLeaderboardVisible(next);
+    const { error } = await supabase
+      .from('profiles')
+      .update({ leaderboard_opt_in: next })
+      .eq('id', user.id);
+    if (error) {
+      setLeaderboardVisible(!next);
+    } else if (onRefreshProfile) {
+      onRefreshProfile();
+    }
+    setLeaderboardSaving(false);
+  };
 
   const analyticsReport = useMemo(() => {
     let mistakes = [];
@@ -717,6 +741,32 @@ export default function UserDashboardModal({
                     )}
                   </div>
                 </div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-white border border-[#DFE3E8] flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm font-bold text-[#102A43]">Show my name on the leaderboard</div>
+                  <p className="text-xs text-[#5B6570] mt-0.5">
+                    Every student is included automatically with first name and score only. Turn this off to hide your name.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={leaderboardVisible}
+                  aria-label="Show my name on the leaderboard"
+                  disabled={leaderboardSaving}
+                  onClick={handleToggleLeaderboard}
+                  className={`relative shrink-0 w-12 h-7 rounded-full transition-colors cursor-pointer disabled:opacity-60 ${
+                    leaderboardVisible ? 'bg-[#F06414]' : 'bg-[#B9C4CE]'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all ${
+                      leaderboardVisible ? 'left-6' : 'left-1'
+                    }`}
+                  />
+                </button>
               </div>
 
               {showExpiryWarning && (

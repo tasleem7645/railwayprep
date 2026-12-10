@@ -14,6 +14,7 @@ import { loadPyqProgress } from '../utils/pyqProgress';
 import { STUDY_SYNC_EVENT } from '../utils/studySyncEvents';
 import { RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { aggregateMistakeWeakTopics } from '../utils/weakTopicInsight';
+import LeaderboardCard from './LeaderboardCard';
 
 function readLocalRetentionSnapshot() {
   try {
@@ -212,6 +213,7 @@ export default function StudentRetentionHub({
           </div>
         </div>
       </div>
+      <LeaderboardCard limit={10} />
     </section>
   );
 }
