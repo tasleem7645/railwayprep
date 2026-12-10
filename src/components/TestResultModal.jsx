@@ -334,14 +334,14 @@ export default function TestResultModal({
               <Printer className="w-3.5 h-3.5" />
               <span>Solved Paper PDF</span>
             </button>
-            {onOpenMistakes && (
+            {onOpenMistakes && wrongCount > 0 && (
               <button
                 onClick={onOpenMistakes}
                 className="px-3 py-2 rounded-md bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
                 title="Open Saved Mistake Notebook"
               >
                 <Bookmark className="w-3.5 h-3.5 fill-[#FBEDEB]" />
-                <span>गलती डायरी ({wrongCount})</span>
+                <span>गलतियाँ दोहराएँ ({wrongCount})</span>
               </button>
             )}
             <a
