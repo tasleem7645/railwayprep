@@ -9,6 +9,7 @@ import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
 import { trackEvent } from '../utils/googleServices';
+import { PYQ_TOPICS } from '../data/pyqTopicsData';
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { fetchCrowdTrapMap } from '../utils/questionTelemetry';
 import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
@@ -375,6 +376,15 @@ export default function PYQExplorerView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      {/* Topic-wise PYQ landing pages (real chapter weightage) */}
+      <nav aria-label="Topic-wise PYQ pages" className="flex flex-wrap items-center gap-2 text-[13px]">
+        <span className="font-bold text-[var(--rp-text)]">Topic PYQs:</span>
+        {PYQ_TOPICS.map((t) => (
+          <a key={t.slug} href={t.path} className="px-2.5 py-1 rounded-md border border-[var(--rp-border)] bg-white text-[var(--rp-link)] font-semibold hover:border-[#F06414]">
+            {t.name} ({t.count.toLocaleString('en-IN')})
+          </a>
+        ))}
+      </nav>
       {/* Top Hero & Instant Quiz Box */}
       <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-5 sm:p-7 relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

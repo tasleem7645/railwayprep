@@ -2,6 +2,7 @@
 
 import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
 import { PYQ_COUNT_LABEL } from '../constants.js';
+import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -303,6 +304,19 @@ export const TOOL_SUBROUTES = [
   },
 ];
 
+
+// Topic-wise PYQ landing routes, generated from real chapter counts.
+export const PYQ_TOPIC_SEO_ROUTES = PYQ_TOPICS.map((t) => ({
+  routeKey: t.routeKey,
+  path: t.path,
+  title: `${t.name} Railway PYQs — ${t.count.toLocaleString('en-IN')} Questions, Weightage & Practice | RailwayPrep PRO`,
+  description: `${t.count.toLocaleString('en-IN')} ${t.name} previous-year questions found across ${PYQ_ANALYSED_SHIFTS} analysed official RRB shift papers (about ${t.avgPerShift} per shift). See most-repeated subtopics and practise with Hindi/English solutions.`,
+  keywords: `${t.name} PYQ, railway ${t.name.toLowerCase()} previous year questions, RRB ${t.subject.toLowerCase()} chapter weightage`,
+  changefreq: 'weekly',
+  priority: '0.82',
+  ogType: 'website',
+}));
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -516,6 +530,16 @@ export const SEO_ROUTES = [
       'आज का मुफ़्त रेलवे डेली क्विज़ दें: विज्ञान, गणित, रीज़निंग और GK के 10 द्विभाषी (हिंदी + English) प्रश्न 10 मिनट में, हल और स्टडी स्ट्रीक के साथ।',
     keywords: 'रेलवे डेली क्विज़ हिंदी, RRB डेली क्विज़, रोज़ का क्विज़ रेलवे परीक्षा',
     changefreq: 'daily', priority: '0.8', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/current-affairs',
+    path: '/hi/current-affairs',
+    lang: 'hi',
+    title: 'रेलवे करंट अफेयर्स और GK कैप्सूल हिंदी में — वंदे भारत, कवच, ISRO | RailwayPrep PRO',
+    description:
+      'RRB NTPC, ALP और Group D के लिए हिंदी में रेलवे करंट अफेयर्स व हाई-यील्ड GK कैप्सूल: कवच ATP, फ्रेट कॉरिडोर, ISRO मिशन, संवैधानिक अनुच्छेद, साथ में 5 MCQ अभ्यास।',
+    keywords: 'रेलवे करंट अफेयर्स हिंदी, RRB GK कैप्सूल हिंदी, NTPC करंट अफेयर्स, कवच वंदे भारत GK',
+    changefreq: 'daily', priority: '0.88', ogType: 'article',
   },
   {
     routeKey: 'tools',
@@ -793,6 +817,7 @@ export const SEO_ROUTES = [
     priority: '0.88',
     ogType: 'article',
   },
+  ...PYQ_TOPIC_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -819,6 +844,8 @@ export const HREFLANG_PAIRS = {
   'hi/rrb-group-d': { en: '/rrb-group-d', hi: '/hi/rrb-group-d' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
+  'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
+  'hi/current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
 };
 
 export function getHreflangAlternates(routeKey = '') {
@@ -842,6 +869,17 @@ export const CUTOFF_ROUTE_KEYS = [
 
 export function isCutoffRoute(routeKey = '') {
   return CUTOFF_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+
+export function isPyqTopicRoute(routeKey = '') {
+  return String(routeKey || '').toLowerCase().startsWith('pyq/');
+}
+
+export function extractPyqTopicSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!k.startsWith('pyq/')) return null;
+  return k.slice('pyq/'.length) || null;
 }
 
 export const ROUTE_ALIASES = {

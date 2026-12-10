@@ -35,6 +35,8 @@ import {
   isToolRoute,
   isExamLandingRoute,
   isCutoffRoute,
+  isPyqTopicRoute,
+  extractPyqTopicSlug,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
@@ -101,6 +103,7 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
+const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
@@ -270,8 +273,10 @@ if (typeof window !== 'undefined') {
     import('./components/DailyQuizView').catch(() => {});
   } else if (initialRoute === 'free-pdfs') {
     import('./components/FreePdfHubView').catch(() => {});
-  } else if (initialRoute === 'current-affairs') {
+  } else if (initialRoute === 'current-affairs' || initialRoute === 'hi/current-affairs') {
     import('./components/DailyAffairsView').catch(() => {});
+  } else if (isPyqTopicRoute(initialRoute)) {
+    import('./components/PyqTopicView').catch(() => {});
   } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
     import('./components/LegalCompliancePage').catch(() => {});
   }
@@ -1787,14 +1792,20 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'current-affairs' && (
+          {(activeTab === 'current-affairs' || activeTab === 'hi/current-affairs') && (
             <DailyAffairsView
               user={session?.user || null}
               onOpenAuth={(msg) => openAuthPrompt(msg)}
               onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
               onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
               onStartMock={() => handleStartMock(railwayTests[0])}
+              onNavigateTab={handleNavigateFromFooter}
+              lang={activeTab === 'hi/current-affairs' ? 'hi' : 'en'}
             />
+          )}
+
+          {isPyqTopicRoute(activeTab) && (
+            <PyqTopicView slug={extractPyqTopicSlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
           )}
 
           {isToolRoute(activeTab) && (

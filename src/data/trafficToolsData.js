@@ -199,57 +199,5 @@ export const OFFICIAL_21_RRB_ZONES_LINKS = [
   { code: 'TVC', name: 'RRB Thiruvananthapuram', url: 'https://www.rrbthiruvananthapuram.gov.in' },
 ];
 
-export const CURRENT_AFFAIRS_CAPSULES = [
-  {
-    id: 'ca-railway-infra',
-    tag: 'Indian Railways GK',
-    dateLabel: 'High-Yield Capsule #1',
-    titleEn: 'Vande Bharat, Kavach ATP & Dedicated Freight Corridors (EDFC / WDFC)',
-    titleHi: 'वंदे भारत, कवच (Kavach) सुरक्षा प्रणाली एवं डेडिकेटेड फ्रेट कॉरिडोर',
-    points: [
-      'Kavach is India\'s indigenously developed Automatic Train Protection (ATP) system designed by RDSO (Lucknow) to prevent SPAD and train collisions.',
-      'Eastern Dedicated Freight Corridor (EDFC) stretches ~1,337 km from Sahnewal (Ludhiana) to Sonnagar (Bihar); WDFC runs ~1,506 km from Dadri (UP) to JNPT (Navi Mumbai).',
-      'Indian Railways targets 100% Broad Gauge network electrification and Net Zero Carbon Emissions by 2030.',
-      'First Vande Bharat Express (Train-18) started commercial service on 15 Feb 2019 between New Delhi and Varanasi.',
-    ],
-  },
-  {
-    id: 'ca-science-space',
-    tag: 'Space, Defence & Science',
-    dateLabel: 'High-Yield Capsule #2',
-    titleEn: 'ISRO Missions (Chandrayaan-3, Aditya-L1, Gaganyaan) & Nuclear Basics',
-    titleHi: 'ISRO प्रमुख मिशन (चंद्रयान-3, आदित्य-L1, गगनयान) एवं विज्ञान तथ्य',
-    points: [
-      'Chandrayaan-3 Vikram lander touched down near the lunar South Pole on 23 August 2023 (celebrated as National Space Day in India; landing site named Shiv Shakti Point).',
-      'Aditya-L1 is India\'s first solar observatory placed in a halo orbit around Sun-Earth Lagrange Point L1 (~1.5 million km from Earth).',
-      'Heavy Water (D₂O) is used as both moderator and coolant in pressurized heavy water nuclear reactors; Cadmium/Boron rods act as control rods to absorb excess neutrons.',
-      'Vitamin D (Calciferol) synthesizes in human skin using UV-B sunlight; Vitamin K aids blood clotting (Prothrombin synthesis).',
-    ],
-  },
-  {
-    id: 'ca-polity-economy',
-    tag: 'Polity & Constitution',
-    dateLabel: 'High-Yield Capsule #3',
-    titleEn: 'Railway-Favorite Constitutional Articles, Schedules & Finance Commissions',
-    titleHi: 'रेलवे परीक्षा के पसंदीदा संवैधानिक अनुच्छेद, अनुसूचियाँ और संशोधन',
-    points: [
-      'Article 110 defines Money Bill (Speaker of Lok Sabha certifies whether a bill is a Money Bill); Article 112 covers the Annual Financial Statement (Union Budget).',
-      'Railway Budget (separated in 1924 on Acworth Committee recommendation) was merged back into the Union General Budget from FY 2017–18 (Bibek Debroy Committee).',
-      'Article 280 provides for the Finance Commission; 16th Finance Commission was constituted under Dr. Arvind Panagariya.',
-      'Article 324 establishes the Election Commission of India; 61st Amendment Act (1988) reduced voting age from 21 to 18 years.',
-    ],
-  },
-  {
-    id: 'ca-units-geography',
-    tag: 'Geography & Railway History',
-    dateLabel: 'High-Yield Capsule #4',
-    titleEn: 'UNESCO Mountain Railways of India, Production Units & Rivers',
-    titleHi: 'भारत की UNESCO पर्वतीय रेलें, उत्पादन इकाइयाँ एवं भूगोल',
-    points: [
-      'UNESCO Mountain Railways of India: Darjeeling Himalayan Railway (1999), Nilgiri Mountain Railway (2005), and Kalka–Shimla Railway (2008).',
-      'Major Locomotive/Coach Units: CLW Chittaranjan (Electric Locos), BLW Varanasi (Locomotives), ICF Chennai (Vande Bharat / Coaches), RCF Kapurthala, RWF Yelahanka (Bengaluru).',
-      'Chenab Rail Bridge (Jammu & Kashmir, Udhampur–Srinagar–Baramulla link) is the world\'s highest railway arch bridge standing 359 metres above the Chenab river.',
-      '18th Railway Zone announced: South Coast Railway (SCoR) with headquarters at Visakhapatnam (Andhra Pradesh).',
-    ],
-  },
-];
+// Current-affairs capsules live in ./currentAffairsData.js (dated-entry structure).
+export { CURRENT_AFFAIRS_CAPSULES } from './currentAffairsData.js';

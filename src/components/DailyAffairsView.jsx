@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Newspaper, CheckCircle2, XCircle, Send, Sparkles, ArrowRight } from 'lucide-react';
-import { CURRENT_AFFAIRS_CAPSULES } from '../data/trafficToolsData';
+import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
 import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
@@ -12,12 +12,27 @@ export default function DailyAffairsView({
   onOpenPassPro = null,
   onOpenDailyQuiz,
   onStartMock,
+  onNavigateTab = null,
+  lang = 'en',
 }) {
+  const hi = lang === 'hi';
+  const entries = getCurrentAffairsEntries();
+  const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const hasTodayEntry = entries.some((e) => e.date === todayIso);
+  const todayLabel = new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+  });
+  const nav = (e, route) => {
+    if (!onNavigateTab) return;
+    e.preventDefault();
+    onNavigateTab(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const [selectedTag, setSelectedTag] = useState('All');
   const [quizAnswers, setQuizAnswers] = useState({});
 
-  const tags = ['All', ...CURRENT_AFFAIRS_CAPSULES.map((c) => c.tag)];
-  const visibleCapsules = CURRENT_AFFAIRS_CAPSULES.filter((c) =>
+  const tags = ['All', ...new Set(entries.map((c) => c.tag))];
+  const visibleCapsules = entries.filter((c) =>
     selectedTag === 'All' ? true : c.tag === selectedTag
   );
 
@@ -50,15 +65,36 @@ export default function DailyAffairsView({
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
           <Sparkles className="w-3.5 h-3.5 text-[var(--rp-amber)]" />
-          <span>Synced with @RailwayPrep_Official Daily GK Capsules</span>
+          <span>{hi ? '@RailwayPrep_Official GK कैप्सूल' : '@RailwayPrep_Official GK Capsules'}</span>
         </div>
+        <p className="text-[13px] mb-2">
+          {hi ? (
+            <><strong>हिंदी</strong> | <a href="/current-affairs" onClick={(e) => nav(e, 'current-affairs')} className="text-[var(--rp-link)] hover:underline">English</a></>
+          ) : (
+            <><strong>English</strong> | <a href="/hi/current-affairs" onClick={(e) => nav(e, 'hi/current-affairs')} className="text-[var(--rp-link)] hover:underline">हिंदी</a></>
+          )}
+        </p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--rp-text)] tracking-tight">
-          Railway Current Affairs &amp;{' '}
-          <span className="text-[var(--rp-link)]">High-Yield GK Digest</span>
+          {hi ? `रेलवे करंट अफेयर्स — ${todayLabel}` : `Railway Current Affairs — ${todayLabel}`}
         </h1>
         <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2">
-          RRB NTPC, ALP, Group D व Technician के लिए रेल, विज्ञान, ISRO और संविधान के सबसे ज़रूरी रिवीज़न बुलेट्स + तुरंत 5 MCQ अभ्यास।
+          {hi
+            ? 'RRB NTPC, ALP, Group D व Technician के लिए रेल, विज्ञान, ISRO और संविधान के सबसे ज़रूरी रिवीज़न बुलेट्स + तुरंत 5 MCQ अभ्यास।'
+            : 'High-yield GK revision bullets on railways, science, ISRO and the Constitution for RRB NTPC, ALP, Group D & Technician, plus instant 5-MCQ practice.'}
         </p>
+        {!hasTodayEntry && (
+          <p className="text-xs sm:text-sm mt-3 inline-block px-3 py-2 rounded-lg border border-[#F0C9A8] bg-[#FFF7EF] text-[#7A3E0A]">
+            {hi
+              ? 'आज का नया कैप्सूल अभी जोड़ा नहीं गया है — नीचे हाई-यील्ड रिवीज़न कैप्सूल हैं जो RRB पेपरों में बार-बार आते हैं। रोज़ के अपडेट Telegram चैनल पर मिलते हैं।'
+              : "Today's new capsule has not been added yet — below are the high-yield revision capsules that repeat in RRB papers. Daily updates are posted on our Telegram channel."}
+          </p>
+        )}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-4 text-sm font-semibold">
+          <a href="/daily-quiz" onClick={(e) => nav(e, 'daily-quiz')} className="text-[var(--rp-link)] hover:underline">{hi ? 'डेली क्विज़' : 'Daily quiz'}</a>
+          <a href="/mock-tests" onClick={(e) => nav(e, 'mock-tests')} className="text-[var(--rp-link)] hover:underline">{hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a>
+          <a href="/pyq/indian-polity" onClick={(e) => nav(e, 'pyq/indian-polity')} className="text-[var(--rp-link)] hover:underline">{hi ? 'राजव्यवस्था PYQ' : 'Indian Polity PYQs'}</a>
+          <a href="/pyq/awards-sports-books" onClick={(e) => nav(e, 'pyq/awards-sports-books')} className="text-[var(--rp-link)] hover:underline">{hi ? 'पुरस्कार-खेल PYQ' : 'Awards & Sports PYQs'}</a>
+        </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
           {tags.map((t) => (
@@ -89,14 +125,14 @@ export default function DailyAffairsView({
               <span className="px-2.5 py-0.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-link)] text-[10px] font-black uppercase">
                 {cap.tag}
               </span>
-              <span className="text-[11px] font-bold text-[var(--rp-text-muted)]">{cap.dateLabel}</span>
+              <span className="text-[11px] font-bold text-[var(--rp-text-muted)]">{cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}</span>
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-[var(--rp-text)] leading-snug">{cap.titleEn}</h2>
-              <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-1">{cap.titleHi}</p>
+              <h2 className="text-base sm:text-lg font-black text-[var(--rp-text)] leading-snug">{hi ? cap.titleHi : cap.titleEn}</h2>
+              <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-1">{hi ? cap.titleEn : cap.titleHi}</p>
             </div>
             <ul className="space-y-2.5 text-xs text-[var(--rp-text)] leading-relaxed">
-              {cap.points.map((pt, i) => (
+              {(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points).map((pt, i) => (
                 <li key={i} className="flex items-start gap-2 bg-[var(--rp-surface-elevated)] p-3 rounded-lg border border-[var(--rp-border)]">
                   <span className="text-[var(--rp-text-muted)] font-black">•</span>
                   <span>{pt}</span>
