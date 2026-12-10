@@ -500,8 +500,8 @@ export const SEO_ROUTES = [
     lang: 'hi',
     title: 'RailwayPrep PRO हिंदी | रेलवे परीक्षा मॉक टेस्ट, PYQ और डेली क्विज़',
     description:
-      'हिंदी में RRB NTPC, ALP और Group D की तैयारी: परीक्षा पैटर्न, सिलेबस, द्विभाषी (हिंदी + English) मॉक टेस्ट, पिछले वर्षों के प्रश्न और रोज़ का डेली क्विज़।',
-    keywords: 'रेलवे परीक्षा तैयारी हिंदी, RRB NTPC मॉक टेस्ट हिंदी, RRB ALP सिलेबस हिंदी, Group D मॉक टेस्ट हिंदी',
+      'हिंदी में RRB NTPC, ALP, Group D, RPF, Technician और JE की तैयारी: परीक्षा पैटर्न, सिलेबस, द्विभाषी (हिंदी + English) मॉक टेस्ट, पिछले वर्षों के प्रश्न और रोज़ का डेली क्विज़।',
+    keywords: 'रेलवे परीक्षा तैयारी हिंदी, RRB NTPC मॉक टेस्ट हिंदी, RRB ALP सिलेबस हिंदी, Group D मॉक टेस्ट हिंदी, RPF सिलेबस हिंदी, Technician JE सिलेबस हिंदी',
     changefreq: 'daily', priority: '0.95', ogType: 'website',
   },
   {
@@ -533,6 +533,36 @@ export const SEO_ROUTES = [
       'RRB Group D Level-1 CBT पैटर्न (100 प्रश्न, 90 मिनट: रीज़निंग 30, गणित 25, सामान्य विज्ञान 25, सामान्य जागरूकता 20), सिलेबस सारांश, PET चरण, हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
     keywords: 'RRB Group D सिलेबस हिंदी, Group D CBT पैटर्न हिंदी, Group D मॉक टेस्ट हिंदी, Group D PET',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/rrb-rpf',
+    path: '/hi/rrb-rpf',
+    lang: 'hi',
+    title: 'RPF SI और Constable: CBT पैटर्न, सिलेबस और अभ्यास हिंदी में | RailwayPrep PRO',
+    description:
+      'RPF Sub-Inspector और Constable CBT पैटर्न (120 प्रश्न, 90 मिनट: सामान्य जागरूकता 50, अंकगणित 35, रीज़निंग 35), सिलेबस सारांश, PMT/PET चरण, हिंदी + English प्रैक्टिस सेट और पिछले वर्षों के प्रश्न।',
+    keywords: 'RPF SI सिलेबस हिंदी, RPF Constable CBT पैटर्न हिंदी, RPF प्रैक्टिस सेट, RPF पिछले वर्ष प्रश्न',
+    changefreq: 'weekly', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/rrb-technician',
+    path: '/hi/rrb-technician',
+    lang: 'hi',
+    title: 'RRB Technician Grade I और III: CBT पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
+    description:
+      'RRB Technician Grade-III और Grade-I Signal CBT पैटर्न (100 प्रश्न, 90 मिनट), सिलेबस सारांश, हिंदी + English मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    keywords: 'RRB Technician सिलेबस हिंदी, Technician Grade 3 CBT पैटर्न हिंदी, Technician मॉक टेस्ट हिंदी, Grade I Signal सिलेबस',
+    changefreq: 'weekly', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'hi/rrb-je',
+    path: '/hi/rrb-je',
+    lang: 'hi',
+    title: 'RRB JE: CBT-1 और CBT-2 पैटर्न, सिलेबस और अभ्यास हिंदी में | RailwayPrep PRO',
+    description:
+      'RRB Junior Engineer CBT-1 पैटर्न (100 प्रश्न, 90 मिनट) और CBT-2 पैटर्न (150 प्रश्न, 120 मिनट), सिलेबस सारांश, हिंदी + English प्रैक्टिस सेट और पिछले वर्षों के प्रश्न।',
+    keywords: 'RRB JE सिलेबस हिंदी, JE CBT 1 पैटर्न हिंदी, JE CBT 2 सिलेबस, Junior Engineer पिछले वर्ष प्रश्न',
+    changefreq: 'weekly', priority: '0.9', ogType: 'website',
   },
   {
     routeKey: 'hi/daily-quiz',
@@ -843,7 +873,7 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
   'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je',
-  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d',
+  'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je',
 ];
 
 // English <-> Hindi counterpart pairs for hreflang. x-default points at English.
@@ -856,6 +886,12 @@ export const HREFLANG_PAIRS = {
   'hi/rrb-alp': { en: '/rrb-alp', hi: '/hi/rrb-alp' },
   'rrb-group-d': { en: '/rrb-group-d', hi: '/hi/rrb-group-d' },
   'hi/rrb-group-d': { en: '/rrb-group-d', hi: '/hi/rrb-group-d' },
+  'rrb-rpf': { en: '/rrb-rpf', hi: '/hi/rrb-rpf' },
+  'hi/rrb-rpf': { en: '/rrb-rpf', hi: '/hi/rrb-rpf' },
+  'rrb-technician': { en: '/rrb-technician', hi: '/hi/rrb-technician' },
+  'hi/rrb-technician': { en: '/rrb-technician', hi: '/hi/rrb-technician' },
+  'rrb-je': { en: '/rrb-je', hi: '/hi/rrb-je' },
+  'hi/rrb-je': { en: '/rrb-je', hi: '/hi/rrb-je' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
@@ -936,6 +972,13 @@ export const ROUTE_ALIASES = {
   'hi/alp-cbt-1': 'hi/rrb-alp',
   'hi/group-d': 'hi/rrb-group-d',
   'hi/groupd': 'hi/rrb-group-d',
+  'hi/rpf': 'hi/rrb-rpf',
+  'hi/rpf-si': 'hi/rrb-rpf',
+  'hi/rpf-constable': 'hi/rrb-rpf',
+  'hi/technician': 'hi/rrb-technician',
+  'hi/rrb-tech': 'hi/rrb-technician',
+  'hi/je': 'hi/rrb-je',
+  'hi/rrb-junior-engineer': 'hi/rrb-je',
   'hindi': 'hi',
 };
 

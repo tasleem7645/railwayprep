@@ -6,7 +6,8 @@ import {
   buildFaqPageSchema,
   injectPageJsonLd,
 } from '../utils/seoConfig';
-import { PYQ_TOPICS } from '../data/pyqTopicsData';
+import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS, getPyqTopicBySlug } from '../data/pyqTopicsData';
+import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import TelegramCta from './TelegramCta';
 
 // Canonical exam landing pages (/rrb-ntpc, /rrb-alp). All pattern / syllabus
@@ -141,7 +142,15 @@ const EXAM_PAGES = {
       { label: 'Group D practice sets', href: '/mock-tests?exam=groupd', track: 'groupd' },
     ],
     practiceNote:
-      'RailwayPrep does not have a dedicated RPF mock-test track yet, so we will not label other exams\' papers as RPF tests. The RPF CBT covers General Awareness (50), Arithmetic (35) and General Intelligence & Reasoning (35) — the NTPC and Group D practice sets below cover the same three subjects, and the topic PYQs match the RPF syllabus areas.',
+      'RailwayPrep does not have a dedicated RPF mock-test track yet, so we will not label other exams\' papers as RPF tests. Instead, the practice sets below are built from previous-year questions in the three RPF CBT subjects — General Awareness (50 questions in the exam), Arithmetic (35) and General Intelligence & Reasoning (35). Each set opens the PYQ Explorer pre-filtered to that subject or topic, where you can start a timed 10/15/25/50-question CBT quiz from the filtered questions.',
+    // Subject-grouped PYQ practice sets. Counts shown are real analysed
+    // counts from PYQ_WEIGHTAGE_STATS / pyqTopicsData (220 official RRB
+    // shift papers), not a claim of a dedicated RPF test.
+    practiceSets: [
+      { subject: 'General Awareness', examQuestions: 50, param: 'general-awareness', statsSubject: 'General Awareness & GK', topics: ['awards-sports-books', 'indian-polity', 'science-tech-computers', 'economy-banking-schemes'] },
+      { subject: 'Arithmetic (Mathematics)', examQuestions: 35, param: 'mathematics', statsSubject: 'Mathematics', topics: ['number-system', 'ratio-proportion-mixture'] },
+      { subject: 'General Intelligence & Reasoning', examQuestions: 35, param: 'reasoning', statsSubject: 'Reasoning & Intelligence', topics: ['analogy-classification', 'series-missing-numbers', 'coding-decoding', 'blood-relations-direction'] },
+    ],
     practiceLinks: [
       { href: '/pyq/indian-polity', route: 'pyq/indian-polity', label: 'Indian Polity PYQs (General Awareness)' },
       { href: '/pyq/awards-sports-books', route: 'pyq/awards-sports-books', label: 'Awards, Sports & Books PYQs' },
@@ -226,7 +235,13 @@ const EXAM_PAGES = {
       { label: 'ALP practice sets', href: '/mock-tests?exam=alp', track: 'alp' },
     ],
     practiceNote:
-      'RailwayPrep does not have a dedicated JE mock-test track yet, so we will not label other exams\' papers as JE tests. JE CBT-1 covers Mathematics, General Science, Reasoning and General Awareness — the Technician and ALP practice sets below cover the same CBT-1 subjects. For CBT-2 Technical Abilities, revise your core engineering branch from the syllabus summary above.',
+      'RailwayPrep does not have a dedicated JE mock-test track yet, so we will not label other exams\' papers as JE tests. Instead, the practice sets below are built from previous-year questions in the four JE CBT-1 subjects — Mathematics (30 questions in the exam), General Science (30), General Intelligence & Reasoning (25) and General Awareness (15). Each set opens the PYQ Explorer pre-filtered to that subject or topic, where you can start a timed 10/15/25/50-question CBT quiz from the filtered questions. For CBT-2 Technical Abilities there is no PYQ bank here yet, so revise your core engineering branch from the syllabus summary above.',
+    practiceSets: [
+      { subject: 'Mathematics', examQuestions: 30, param: 'mathematics', statsSubject: 'Mathematics', topics: ['number-system', 'trigonometry', 'ratio-proportion-mixture'] },
+      { subject: 'General Science', examQuestions: 30, param: 'general-science', statsSubject: 'General Science', topics: [] },
+      { subject: 'General Intelligence & Reasoning', examQuestions: 25, param: 'reasoning', statsSubject: 'Reasoning & Intelligence', topics: ['analogy-classification', 'series-missing-numbers', 'mathematical-operations'] },
+      { subject: 'General Awareness', examQuestions: 15, param: 'general-awareness', statsSubject: 'General Awareness & GK', topics: ['science-tech-computers', 'indian-polity', 'awards-sports-books'] },
+    ],
     practiceLinks: [
       { href: '/notes/maths', route: 'notes/maths', label: 'Maths notes & formula sheets' },
       { href: '/notes/science', route: 'notes/science', label: 'Science notes (Physics, Chemistry, Biology)' },
@@ -343,6 +358,95 @@ const HINDI_PAGES = {
       { q: 'क्या Group D मॉक टेस्ट हिंदी और English दोनों में हैं?', a: 'हाँ। RailwayPrep पर Group D मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।' },
     ],
   },
+  'rrb-rpf': {
+    heading: 'RPF SI और Constable — CBT पैटर्न, सिलेबस और अभ्यास',
+    intro:
+      'RPF Sub-Inspector और Constable की तैयारी एक ही जगह करें: एकल चरण CBT का पैटर्न, विषयवार सिलेबस सारांश, PMT और PET चरणों की जानकारी, और द्विभाषी (हिंदी + English) पिछले वर्षों के प्रश्न व प्रैक्टिस सेट।',
+    mockLinks: [
+      { label: 'NTPC प्रैक्टिस सेट (सामान्य जागरूकता + अंकगणित + रीज़निंग)', href: '/mock-tests?exam=ntpc-grad', track: 'ntpc-grad' },
+      { label: 'Group D प्रैक्टिस सेट', href: '/mock-tests?exam=groupd', track: 'groupd' },
+    ],
+    practiceNote:
+      'RailwayPrep पर अभी RPF का अलग मॉक-टेस्ट ट्रैक नहीं है, इसलिए हम अन्य परीक्षाओं के पेपर को RPF टेस्ट नहीं कहेंगे। नीचे के प्रैक्टिस सेट RPF CBT के तीनों विषयों — सामान्य जागरूकता (परीक्षा में 50 प्रश्न), अंकगणित (35) और सामान्य बुद्धिमत्ता व रीज़निंग (35) — के पिछले वर्षों के प्रश्नों से बने हैं। हर सेट PYQ Explorer को उसी विषय या टॉपिक पर पहले से फ़िल्टर करके खोलता है, जहाँ आप फ़िल्टर किए गए प्रश्नों से 10/15/25/50 प्रश्नों का समयबद्ध CBT क्विज़ शुरू कर सकते हैं।',
+    practiceLinks: [
+      { href: '/pyq/indian-polity', route: 'pyq/indian-polity', label: 'भारतीय राजव्यवस्था PYQ (सामान्य जागरूकता)' },
+      { href: '/pyq/awards-sports-books', route: 'pyq/awards-sports-books', label: 'पुरस्कार, खेल व पुस्तकें PYQ' },
+      { href: '/pyq/analogy-classification', route: 'pyq/analogy-classification', label: 'सादृश्यता व वर्गीकरण PYQ (रीज़निंग)' },
+      { href: '/pyq/series-missing-numbers', route: 'pyq/series-missing-numbers', label: 'श्रृंखला व लुप्त संख्या PYQ (रीज़निंग)' },
+      { href: '/pyq/ratio-proportion-mixture', route: 'pyq/ratio-proportion-mixture', label: 'अनुपात व मिश्रण PYQ (अंकगणित)' },
+      { href: '/hi/current-affairs', route: 'hi/current-affairs', label: 'करंट अफेयर्स व GK कैप्सूल' },
+      { href: '/notes/general-awareness', route: 'notes/general-awareness', label: 'सामान्य जागरूकता नोट्स' },
+    ],
+    guide: { href: '/guides/rrb-group-d-level1-rpf-guide', route: 'guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 और RPF गाइड पढ़ें' },
+    answerKey: { href: '/tools/rrb-answer-key-calculator', route: 'tools/rrb-answer-key-calculator', label: 'आंसर की स्कोर चेकर' },
+    otherExam: { href: '/hi/rrb-group-d', route: 'hi/rrb-group-d', label: 'RRB Group D (Level-1)' },
+    stagesHi: [
+      ['CBT (कंप्यूटर आधारित परीक्षा)', '120 प्रश्न / 90 मिनट। शारीरिक चरण (PET/PMT) के लिए अभ्यर्थी चुने जाते हैं।'],
+      ['PMT (शारीरिक माप परीक्षण)', 'ऊँचाई और छाती का माप निर्धारित मानक के अनुसार जाँचा जाता है।'],
+      ['PET (शारीरिक दक्षता परीक्षण)', 'दौड़, ऊँची कूद और लंबी कूद जैसे शारीरिक परीक्षण होते हैं।'],
+      ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार दस्तावेज़ों की जाँच होती है।'],
+      ['चिकित्सा परीक्षा (Medical)', 'B-1 मेडिकल मानक पर जाँच होती है।'],
+    ],
+    faqs: [
+      { q: 'RPF CBT का परीक्षा पैटर्न क्या है?', a: 'RPF CBT में 90 मिनट में 120 प्रश्न होते हैं: सामान्य जागरूकता 50, अंकगणित 35 और सामान्य बुद्धिमत्ता व रीज़निंग 35। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।' },
+      { q: 'RPF CBT के बाद क्या होता है?', a: 'चुने गए अभ्यर्थी शारीरिक माप (PMT) और शारीरिक दक्षता परीक्षण (PET) से गुज़रते हैं, इसके बाद दस्तावेज़ सत्यापन और मेडिकल परीक्षा होती है, जैसा इस पेज के चयन चरणों में बताया गया है।' },
+      { q: 'RPF के प्रश्न हिंदी और English में कहाँ अभ्यास करें?', a: 'RailwayPrep पर पिछले वर्षों का प्रश्न बैंक और प्रैक्टिस सेट द्विभाषी हैं, आप सामान्य जागरूकता, अंकगणित और रीज़निंग का अभ्यास हिंदी या English में कर सकते हैं।' },
+    ],
+  },
+  'rrb-technician': {
+    heading: 'RRB Technician Grade I और III — CBT पैटर्न, सिलेबस और मॉक टेस्ट',
+    intro:
+      'RRB Technician Grade-III और Grade-I Signal की तैयारी एक ही जगह करें: दोनों ग्रेड के एकल चरण CBT का पैटर्न, विषयवार सिलेबस सारांश, Technician के लिए चुने गए द्विभाषी (हिंदी + English) मॉक टेस्ट और पिछले वर्षों के प्रश्न।',
+    mockLinks: [{ label: 'Technician मॉक टेस्ट', href: '/mock-tests?exam=tech3', track: 'tech3' }],
+    guide: { href: '/guides/rrb-technician-je-exam-guide', route: 'guides/rrb-technician-je-exam-guide', label: 'Technician और JE परीक्षा गाइड पढ़ें' },
+    answerKey: { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: 'Technician और JE आंसर की स्कोर चेकर' },
+    cutoff: { href: '/rrb-technician-cutoff', route: 'rrb-technician-cutoff', label: 'Technician अपेक्षित कटऑफ बेंचमार्क' },
+    otherExam: { href: '/hi/rrb-je', route: 'hi/rrb-je', label: 'RRB JE (Junior Engineer)' },
+    stagesHi: [
+      ['CBT (एकल चरण)', '100 प्रश्न / 90 मिनट का एकल CBT; यही स्कोर मेरिट तय करता है।'],
+      ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार दस्तावेज़ों की जाँच होती है।'],
+      ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+    ],
+    faqs: [
+      { q: 'RRB Technician Grade-III CBT का पैटर्न क्या है?', a: 'Grade-III में 90 मिनट में 100 प्रश्नों का एकल CBT होता है, जिसमें सामान्य विज्ञान का वेटेज सबसे ज़्यादा (40 प्रश्न) है, साथ में गणित, रीज़निंग और सामान्य जागरूकता भी होते हैं। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।' },
+      { q: 'Technician Grade-I Signal कैसे अलग है?', a: 'Grade-I Signal में भी 90 मिनट में 100 प्रश्नों का एकल CBT होता है, लेकिन पेपर में गणित, रीज़निंग और सामान्य जागरूकता के साथ बेसिक साइंस व इंजीनियरिंग और कंप्यूटर व एप्लिकेशन की मूल बातें भी शामिल हैं, जैसा इस पेज की पैटर्न तालिका में दिखाया गया है।' },
+      { q: 'Technician CBT के बाद क्या होता है?', a: 'CBT का स्कोर ही मेरिट तय करता है; चुने गए अभ्यर्थी फिर दस्तावेज़ सत्यापन और मेडिकल परीक्षा पूरी करते हैं, जैसा इस पेज के चयन चरणों में बताया गया है।' },
+      { q: 'क्या Technician मॉक टेस्ट हिंदी और English दोनों में हैं?', a: 'हाँ। RailwayPrep पर Technician मॉक टेस्ट और पिछले वर्षों के प्रश्न द्विभाषी हैं, आप हिंदी या English में अभ्यास कर सकते हैं और हल करते समय भाषा बदल भी सकते हैं।' },
+    ],
+  },
+  'rrb-je': {
+    heading: 'RRB JE (Junior Engineer) — CBT-1 और CBT-2 पैटर्न, सिलेबस और अभ्यास',
+    intro:
+      'RRB JE (Junior Engineer) की तैयारी एक ही जगह करें: CBT-1 स्क्रीनिंग पैटर्न, CBT-2 तकनीकी पैटर्न, विषयवार सिलेबस सारांश, और द्विभाषी (हिंदी + English) पिछले वर्षों के प्रश्न व प्रैक्टिस सेट।',
+    mockLinks: [
+      { label: 'Technician प्रैक्टिस सेट (विज्ञान + गणित)', href: '/mock-tests?exam=tech3', track: 'tech3' },
+      { label: 'ALP प्रैक्टिस सेट', href: '/mock-tests?exam=alp', track: 'alp' },
+    ],
+    practiceNote:
+      'RailwayPrep पर अभी JE का अलग मॉक-टेस्ट ट्रैक नहीं है, इसलिए हम अन्य परीक्षाओं के पेपर को JE टेस्ट नहीं कहेंगे। नीचे के प्रैक्टिस सेट JE CBT-1 के चारों विषयों — गणित (परीक्षा में 30 प्रश्न), सामान्य विज्ञान (30), सामान्य बुद्धिमत्ता व रीज़निंग (25) और सामान्य जागरूकता (15) — के पिछले वर्षों के प्रश्नों से बने हैं। हर सेट PYQ Explorer को उसी विषय या टॉपिक पर पहले से फ़िल्टर करके खोलता है, जहाँ आप फ़िल्टर किए गए प्रश्नों से 10/15/25/50 प्रश्नों का समयबद्ध CBT क्विज़ शुरू कर सकते हैं। CBT-2 की तकनीकी योग्यता के लिए यहाँ अभी PYQ बैंक नहीं है, इसलिए अपनी मुख्य इंजीनियरिंग शाखा का अभ्यास ऊपर दिए सिलेबस सारांश से करें।',
+    practiceLinks: [
+      { href: '/notes/maths', route: 'notes/maths', label: 'गणित नोट्स व फ़ॉर्मूला शीट' },
+      { href: '/notes/science', route: 'notes/science', label: 'विज्ञान नोट्स (भौतिकी, रसायन, जीव विज्ञान)' },
+      { href: '/pyq/trigonometry', route: 'pyq/trigonometry', label: 'त्रिकोणमिति PYQ' },
+      { href: '/pyq/number-system', route: 'pyq/number-system', label: 'संख्या पद्धति PYQ' },
+      { href: '/pyq/science-tech-computers', route: 'pyq/science-tech-computers', label: 'विज्ञान, तकनीक व कंप्यूटर PYQ' },
+      { href: '/hi/rrb-technician', route: 'hi/rrb-technician', label: 'RRB Technician पैटर्न व मॉक टेस्ट' },
+    ],
+    guide: { href: '/guides/rrb-technician-je-exam-guide', route: 'guides/rrb-technician-je-exam-guide', label: 'Technician और JE परीक्षा गाइड पढ़ें' },
+    answerKey: { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: 'Technician और JE आंसर की स्कोर चेकर' },
+    otherExam: { href: '/hi/rrb-technician', route: 'hi/rrb-technician', label: 'RRB Technician Grade I और III' },
+    stagesHi: [
+      ['1st Stage CBT (स्क्रीनिंग)', '100 प्रश्न / 90 मिनट: गणित 30, सामान्य विज्ञान 30, रीज़निंग 25 और सामान्य जागरूकता 15।'],
+      ['2nd Stage CBT (मेरिट निर्णायक)', '150 प्रश्न / 120 मिनट, जिसमें आपकी मुख्य इंजीनियरिंग शाखा से तकनीकी योग्यता के 100 प्रश्न होते हैं।'],
+      ['दस्तावेज़ सत्यापन (DV)', 'मेरिट के अनुसार दस्तावेज़ों की जाँच होती है।'],
+      ['चिकित्सा परीक्षा (Medical)', 'पद के अनुसार निर्धारित मेडिकल मानक पर जाँच होती है।'],
+    ],
+    faqs: [
+      { q: 'RRB JE CBT-1 का परीक्षा पैटर्न क्या है?', a: 'CBT-1, 90 मिनट में 100 प्रश्नों का स्क्रीनिंग टेस्ट है: गणित 30, सामान्य विज्ञान 30, सामान्य बुद्धिमत्ता व रीज़निंग 25 और सामान्य जागरूकता 15। हर सही उत्तर पर +1 अंक और हर गलत उत्तर पर 0.33 अंक कटता है।' },
+      { q: 'RRB JE CBT-2 का पैटर्न क्या है?', a: 'CBT-2 में 120 मिनट में 150 प्रश्न होते हैं, जिनमें आपकी मुख्य इंजीनियरिंग शाखा से तकनीकी योग्यता के 100 प्रश्न सबसे ज़्यादा होते हैं, साथ में सामान्य जागरूकता, भौतिकी व रसायन, कंप्यूटर की मूल बातें और पर्यावरण व प्रदूषण नियंत्रण भी होते हैं। इस पेज की पैटर्न तालिका के अनुसार वर्चुअल कैलकुलेटर उपलब्ध रहता है।' },
+      { q: 'RRB JE के लिए कौन आवेदन कर सकता है?', a: 'इस पेज के सिलेबस डेटा के अनुसार योग्यता इंजीनियरिंग में तीन वर्षीय डिप्लोमा या संबंधित इंजीनियरिंग शाखा में स्नातक डिग्री है। पदवार योग्यता हमेशा नवीनतम आधिकारिक अधिसूचना में ज़रूर जाँचें।' },
+    ],
+  },
 };
 
 const LABELS = {
@@ -355,6 +459,12 @@ const LABELS = {
     dailyQuiz: "Today's daily quiz (10 questions)", dailyQuizHref: '/daily-quiz', dailyQuizRoute: 'daily-quiz',
     tools: 'Free aspirant tools — score, cutoff & answer key checkers',
     other: 'Other railway exams', faq: 'Frequently asked questions',
+    practiceTitle: 'Practice sets from previous-year questions',
+    practiceInExam: (n) => `${n} questions in the exam`,
+    practiceAnalysed: (count, shifts) => `${count} questions from this subject in ${shifts} analysed official RRB shift papers`,
+    practiceTopicAnalysed: (count, avg) => `${count} PYQs analysed · ~${avg}/shift`,
+    practiceStart: 'Open subject practice set',
+    practiceMore: 'More practice resources',
     disclaimer: 'RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.',
   },
   hi: {
@@ -366,6 +476,12 @@ const LABELS = {
     dailyQuiz: 'आज का डेली क्विज़ (10 प्रश्न)', dailyQuizHref: '/hi/daily-quiz', dailyQuizRoute: 'hi/daily-quiz',
     tools: 'मुफ़्त टूल — स्कोर, कटऑफ और आंसर की चेकर',
     other: 'अन्य रेलवे परीक्षाएँ', faq: 'अक्सर पूछे जाने वाले प्रश्न',
+    practiceTitle: 'पिछले वर्षों के प्रश्नों से प्रैक्टिस सेट',
+    practiceInExam: (n) => `परीक्षा में ${n} प्रश्न`,
+    practiceAnalysed: (count, shifts) => `${shifts} विश्लेषित आधिकारिक RRB शिफ्ट पेपरों में इस विषय के ${count} प्रश्न`,
+    practiceTopicAnalysed: (count, avg) => `${count} PYQ विश्लेषित · ~${avg}/शिफ्ट`,
+    practiceStart: 'विषय प्रैक्टिस सेट खोलें',
+    practiceMore: 'और अभ्यास संसाधन',
     disclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।',
   },
 };
@@ -383,6 +499,34 @@ const SUBJECT_HI = {
   'Reasoning': 'रीज़निंग',
   'Trade (Relevant Trade)': 'ट्रेड (संबंधित ट्रेड)',
   'Relevant Trade': 'संबंधित ट्रेड',
+  'General Awareness (GK, Science & Current Affairs)': 'सामान्य जागरूकता (GK, विज्ञान व करंट अफेयर्स)',
+  'Arithmetic (Mathematics)': 'अंकगणित (गणित)',
+  'General Science (10th CBSE Physics, Chemistry, Biology - 40% Weightage!)': 'सामान्य विज्ञान (10वीं CBSE भौतिकी, रसायन, जीव विज्ञान — 40% वेटेज)',
+  'Mathematics (Arithmetic, Algebra, Geometry, Trigonometry, Statistics)': 'गणित (अंकगणित, बीजगणित, ज्यामिति, त्रिकोणमिति, सांख्यिकी)',
+  'General Intelligence & Reasoning (Puzzles, Series, Syllogism, Direction)': 'सामान्य बुद्धिमत्ता व रीज़निंग (पज़ल, श्रृंखला, न्यायवाक्य, दिशा)',
+  'General Awareness (Current Affairs, Science & Tech, Sports, Polity)': 'सामान्य जागरूकता (करंट अफेयर्स, विज्ञान व तकनीक, खेल, राजव्यवस्था)',
+  'Basic Science & Engineering (Physics, Electricity & Magnetism, Electronics & Measurements)': 'बेसिक साइंस व इंजीनियरिंग (भौतिकी, विद्युत व चुंबकत्व, इलेक्ट्रॉनिक्स व मापन)',
+  'Basics of Computers and Applications (Architecture, OS, Networking, MS Office, Viruses)': 'कंप्यूटर व एप्लिकेशन की मूल बातें (आर्किटेक्चर, OS, नेटवर्किंग, MS Office, वायरस)',
+  'Mathematics (Sets, Coordinate Geometry, Trigonometry, Quadratic Eq, Statistics)': 'गणित (समुच्चय, निर्देशांक ज्यामिति, त्रिकोणमिति, द्विघात समीकरण, सांख्यिकी)',
+  'General Intelligence and Reasoning (Analogies, Venn, Decision Making, Syllogisms)': 'सामान्य बुद्धिमत्ता व रीज़निंग (सादृश्यता, वेन आरेख, निर्णय क्षमता, न्यायवाक्य)',
+  'General Awareness (Current Events, Geography, Culture, Freedom Struggle, Economy)': 'सामान्य जागरूकता (समसामयिक घटनाएँ, भूगोल, संस्कृति, स्वतंत्रता संग्राम, अर्थव्यवस्था)',
+  'Mathematics (Arithmetic & Advanced)': 'गणित (अंकगणित व उन्नत गणित)',
+  'General Science (10th CBSE Physics, Chemistry, Life Sciences)': 'सामान्य विज्ञान (10वीं CBSE भौतिकी, रसायन, जीवन विज्ञान)',
+  'General Awareness & Current Affairs': 'सामान्य जागरूकता व करंट अफेयर्स',
+  'Technical Abilities (Core Engineering Syllabus: Civil / Mech / Elect / Electronics)': 'तकनीकी योग्यता (मुख्य इंजीनियरिंग सिलेबस: सिविल / मैकेनिकल / इलेक्ट्रिकल / इलेक्ट्रॉनिक्स)',
+  'General Awareness (Current Affairs, History, Polity, Geography, Economy)': 'सामान्य जागरूकता (करंट अफेयर्स, इतिहास, राजव्यवस्था, भूगोल, अर्थव्यवस्था)',
+  'Physics & Chemistry (10th Standard CBSE Level)': 'भौतिकी व रसायन (10वीं CBSE स्तर)',
+  'Basics of Computers and Applications (OS, Networks, MS Office, Viruses)': 'कंप्यूटर व एप्लिकेशन की मूल बातें (OS, नेटवर्क, MS Office, वायरस)',
+  'Basics of Environment and Pollution Control (Pollution, Waste, Ozone, Acid Rain)': 'पर्यावरण व प्रदूषण नियंत्रण की मूल बातें (प्रदूषण, कचरा, ओज़ोन, अम्ल वर्षा)',
+  'General Awareness (Massive 50 Marks out of 120!)': 'सामान्य जागरूकता (120 में से 50 अंक)',
+  'Arithmetic & Reasoning (70 Marks Combined)': 'अंकगणित व रीज़निंग (कुल 70 अंक)',
+  'Technician Grade-III: General Science Dominance (40 Questions / 40 Marks!)': 'Technician Grade-III: सामान्य विज्ञान का दबदबा (40 प्रश्न / 40 अंक)',
+  'Technician Grade-III: Mathematics & Reasoning (25 + 25 = 50 Marks)': 'Technician Grade-III: गणित व रीज़निंग (25 + 25 = 50 अंक)',
+  'Technician Grade-I Signal: Basic Science & Engineering (35 Marks)': 'Technician Grade-I Signal: बेसिक साइंस व इंजीनियरिंग (35 अंक)',
+  'Technician Grade-I Signal: Computers & Higher Mathematics (20 + 20 = 40 Marks)': 'Technician Grade-I Signal: कंप्यूटर व उच्च गणित (20 + 20 = 40 अंक)',
+  'Technical Abilities (100 Marks in CBT-2 - Core Merit Decider!)': 'तकनीकी योग्यता (CBT-2 में 100 अंक — मेरिट निर्णायक)',
+  'Basics of Computers & Environment (20 Marks in CBT-2)': 'कंप्यूटर व पर्यावरण की मूल बातें (CBT-2 में 20 अंक)',
+  '1st Stage CBT Subjects (Maths: 30 | Science: 30 | Reasoning: 25 | GA: 15)': '1st Stage CBT विषय (गणित: 30 | विज्ञान: 30 | रीज़निंग: 25 | सामान्य जागरूकता: 15)',
 };
 
 const EXAM_NAME_HI = {
@@ -390,7 +534,17 @@ const EXAM_NAME_HI = {
   'rrb-ntpc-ug': 'RRB NTPC Undergraduate (12वीं स्तर)',
   'rrb-alp': 'RRB ALP (Assistant Loco Pilot)',
   'rrb-group-d': 'RRB Group D (Level-1)',
+  'rpf-si-constable': 'RPF SI और Constable',
+  'rrb-technician': 'RRB Technician Grade I और Grade III',
+  'rrb-je': 'RRB JE (Junior Engineer)',
 };
+
+// Real analysed subject totals (all-exams profile) for practice-set counts.
+const PYQ_SUBJECT_TOTALS = Object.fromEntries(
+  ((PYQ_WEIGHTAGE_STATS.examProfiles.find((p) => p.key === 'all') || {}).subjects || []).map(
+    (s) => [s.subject, s.totalCount]
+  )
+);
 
 function trSubject(name, lang) {
   if (lang !== 'hi') return name;
@@ -483,16 +637,66 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
         </div>
 
         {page.practiceNote && (
-          <section className="mt-7 border border-[#F0C9A8] bg-[#FFF7EF] rounded-lg p-4 sm:p-5" aria-label="Practice sets from relevant subjects">
-            <h2 className="text-[18px] font-bold text-[#102A43]">Practice sets from relevant subjects</h2>
+          <section className="mt-7 border border-[#F0C9A8] bg-[#FFF7EF] rounded-lg p-4 sm:p-5" aria-label={L.practiceTitle}>
+            <h2 className="text-[18px] font-bold text-[#102A43]">{L.practiceTitle}</h2>
             <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{page.practiceNote}</p>
-            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
-              {(page.practiceLinks || []).map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#1D6FB8] hover:underline">{l.label}</a>
-                </li>
-              ))}
-            </ul>
+            {(page.practiceSets || []).length > 0 && (
+              <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                {page.practiceSets.map((set) => {
+                  const subjectTotal = PYQ_SUBJECT_TOTALS[set.statsSubject];
+                  const topics = (set.topics || []).map((slug) => getPyqTopicBySlug(slug)).filter(Boolean);
+                  return (
+                    <div key={set.param + set.subject} className="border border-[#F0C9A8] bg-white rounded-lg p-4">
+                      <h3 className="text-[15px] font-bold text-[#102A43]">
+                        {trSubject(set.subject, lang)}
+                        <span className="font-semibold text-[#68707A]"> · {L.practiceInExam(set.examQuestions)}</span>
+                      </h3>
+                      {subjectTotal ? (
+                        <p className="mt-1 text-[13px] text-[#68707A]">
+                          {L.practiceAnalysed(subjectTotal.toLocaleString('en-IN'), PYQ_ANALYSED_SHIFTS)}
+                        </p>
+                      ) : null}
+                      <a
+                        href={`/pyq-explorer?subject=${set.param}`}
+                        onClick={nav('pyq-explorer', { search: `?subject=${set.param}` })}
+                        className="mt-2.5 inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-lg bg-[#F06414] text-white text-[15px] font-semibold hover:bg-[#D9550D]"
+                      >
+                        <Play className="w-4 h-4" aria-hidden="true" />
+                        {L.practiceStart}
+                      </a>
+                      {topics.length > 0 && (
+                        <ul className="mt-3 space-y-2 text-[15px]">
+                          {topics.map((t) => (
+                            <li key={t.slug}>
+                              <a
+                                href={`/pyq-explorer?topic=${t.slug}`}
+                                onClick={nav('pyq-explorer', { search: `?topic=${t.slug}` })}
+                                className="font-semibold text-[#1D6FB8] hover:underline"
+                              >
+                                {lang === 'hi' ? t.nameHi : t.name}
+                              </a>
+                              <span className="text-[#68707A]"> — {L.practiceTopicAnalysed(t.count.toLocaleString('en-IN'), t.avgPerShift)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            {(page.practiceLinks || []).length > 0 && (
+              <>
+                <h3 className="mt-4 text-[15px] font-bold text-[#102A43]">{L.practiceMore}</h3>
+                <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+                  {page.practiceLinks.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#1D6FB8] hover:underline">{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         )}
 

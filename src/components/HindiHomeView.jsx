@@ -16,6 +16,18 @@ const CARDS = [
     desc: 'CBT पैटर्न, सिलेबस, PET चरण और मॉक टेस्ट।',
   },
   {
+    href: '/hi/rrb-rpf', route: 'hi/rrb-rpf', title: 'RPF SI और Constable',
+    desc: 'CBT पैटर्न, सिलेबस, PMT/PET चरण और पिछले वर्षों के प्रश्नों से प्रैक्टिस सेट।',
+  },
+  {
+    href: '/hi/rrb-technician', route: 'hi/rrb-technician', title: 'RRB Technician Grade I और III',
+    desc: 'Grade-III और Grade-I Signal CBT पैटर्न, सिलेबस और मॉक टेस्ट।',
+  },
+  {
+    href: '/hi/rrb-je', route: 'hi/rrb-je', title: 'RRB JE (Junior Engineer)',
+    desc: 'CBT-1 और CBT-2 पैटर्न, सिलेबस और पिछले वर्षों के प्रश्नों से प्रैक्टिस सेट।',
+  },
+  {
     href: '/hi/daily-quiz', route: 'hi/daily-quiz', title: 'रोज़ का डेली क्विज़',
     desc: 'रोज़ 10 प्रश्न हिंदी + English में, हल और स्टडी स्ट्रीक के साथ।',
   },
@@ -42,7 +54,7 @@ export default function HindiHomeView({ onNavigateTab }) {
           रेलवे परीक्षा की तैयारी हिंदी में — मॉक टेस्ट, PYQ और डेली क्विज़
         </h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-          RRB NTPC, ALP और Group D के लिए परीक्षा पैटर्न, सिलेबस सारांश और द्विभाषी (हिंदी + English)
+          RRB NTPC, ALP, Group D, RPF, Technician और JE के लिए परीक्षा पैटर्न, सिलेबस सारांश और द्विभाषी (हिंदी + English)
           मॉक टेस्ट एक ही जगह। प्रश्न हल करते समय आप हिंदी और English के बीच भाषा बदल सकते हैं।
         </p>
 
