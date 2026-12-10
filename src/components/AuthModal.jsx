@@ -197,13 +197,13 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="max-w-md w-full bg-[#090D1A] border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden my-auto">
-        <div className="absolute -top-12 -right-12 w-40 h-40 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
+    <div className="fixed inset-0 z-50 bg-[#0D2238]/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="max-w-md w-full bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-6 sm:p-8 shadow-xl relative overflow-hidden my-auto">
+        <div className="hidden" />
 
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-md text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface-elevated)] transition-colors cursor-pointer"
           aria-label="Close login modal"
         >
           <X className="w-5 h-5" />
@@ -216,20 +216,20 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             alt="RailwayPrep PRO"
             width="56"
             height="56"
-            className="w-14 h-14 rounded-2xl object-cover mx-auto mb-3 border border-teal-500/40 shadow-lg shadow-teal-500/20"
+            className="w-14 h-14 rounded-md object-cover mx-auto mb-3 border border-[var(--rp-border)]"
           />
-          <h2 className="text-xl font-black text-white">
+          <h2 className="text-xl font-bold text-[var(--rp-text)]">
             {mode === 'login' ? 'Welcome Back, Aspirant!' : 'Create Free Student Account'}
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[var(--rp-text-muted)] mt-1">
             {initialMessage || 'Apne Test Scores, Progress aur Pass Pro ko Cloud par sync rakhein'}
           </p>
-          <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[11px] font-bold">
+          <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-[11px] font-bold">
             <Gift className="w-3.5 h-3.5 shrink-0" />
             <span>Welcome Gift: ₹10 Study Wallet + Shifts 2 &amp; 3 Free!</span>
           </div>
           {refCode && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#1E7A46] border border-[var(--rp-border)] text-[11px] font-bold">
               <Gift className="w-3.5 h-3.5" />
               <span>Invite Code {refCode} Applied • Signup ke baad Shifts 2 & 3 Unlock!</span>
             </div>
@@ -252,7 +252,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
               type="button"
               onClick={handleGoogleOAuthFallback}
               disabled={loading}
-              className="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-md transition-all cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-md bg-[var(--rp-surface)] hover:bg-[var(--rp-surface-elevated)] text-[var(--rp-text)] border border-[var(--rp-border)] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-60"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
@@ -270,7 +270,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                 type="button"
                 onClick={handleGoogleOAuthFallback}
                 disabled={loading}
-                className="text-[11px] text-slate-400 hover:text-teal-300 underline underline-offset-2 transition-colors cursor-pointer disabled:opacity-50"
+                className="text-[11px] text-[#1D6FB8] hover:underline underline underline-offset-2 transition-colors cursor-pointer disabled:opacity-50"
               >
                 Popup blocked or in-app browser? Use alternate Google sign-in
               </button>
@@ -279,38 +279,38 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         </div>
 
         <div className="flex items-center gap-3 my-5">
-          <div className="flex-1 h-px bg-slate-800" />
-          <span className="text-[11px] font-semibold text-slate-500 uppercase">or via Email</span>
-          <div className="flex-1 h-px bg-slate-800" />
+          <div className="flex-1 h-px bg-[var(--rp-border)]" />
+          <span className="text-[11px] font-semibold text-[var(--rp-text-muted)] uppercase">or via Email</span>
+          <div className="flex-1 h-px bg-[var(--rp-border)]" />
         </div>
 
         {/* Mode Toggle */}
-        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800 mb-4 text-xs font-bold">
+        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] mb-4 text-xs font-bold">
           <button
             type="button"
             onClick={() => { setMode('login'); setErrorMsg(''); setSuccessMsg(''); }}
-            className={`py-2 rounded-lg transition-all cursor-pointer ${mode === 'login' ? 'bg-teal-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`}
+            className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'login' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
           >
             Login (Sign In)
           </button>
           <button
             type="button"
             onClick={() => { setMode('signup'); setErrorMsg(''); setSuccessMsg(''); }}
-            className={`py-2 rounded-lg transition-all cursor-pointer ${mode === 'signup' ? 'bg-teal-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'}`}
+            className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'signup' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
           >
             New Account
           </button>
         </div>
 
         {errorMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs flex items-start gap-2">
+          <div className="mb-4 p-3 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-rose-600 text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="mb-4 p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 text-xs flex items-start gap-2">
+          <div className="mb-4 p-3 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[#1E7A46] text-xs flex items-start gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
@@ -321,29 +321,29 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           {mode === 'signup' && (
             <>
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 mb-1">Full Name</label>
+                <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Full Name</label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Rahul Kumar"
                     required
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-teal-500"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 mb-1">Referral Code (Optional)</label>
+                <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Referral Code (Optional)</label>
                 <div className="relative">
-                  <Gift className="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Gift className="w-4 h-4 text-[#102A43] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={refCode}
                     onChange={(e) => setRefCode(e.target.value.toUpperCase())}
                     placeholder="Friend's Referral Code (e.g. A1B2C3)"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-amber-300 font-mono uppercase focus:outline-none focus:border-amber-500"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] font-mono uppercase focus:outline-none focus:border-[#1D6FB8]"
                   />
                 </div>
               </div>
@@ -351,24 +351,24 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           )}
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 mb-1">Email Address</label>
+            <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Email Address</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="student@gmail.com"
                 required
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-teal-500"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 mb-1">Password</label>
+            <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Password</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 value={password}
@@ -376,7 +376,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                 placeholder="Min 6 characters"
                 minLength={6}
                 required
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-teal-500"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none focus:border-[#1D6FB8]"
               />
             </div>
           </div>
@@ -384,7 +384,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-teal-950 transition-all cursor-pointer disabled:opacity-60"
+            className="w-full py-3 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
           >
             {mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
             <span>
@@ -398,8 +398,8 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         </form>
 
         {/* Official HTTPS Domain & Policy Trust Footer */}
-        <div className="mt-5 pt-4 border-t border-slate-800/80 flex flex-col items-center gap-1.5 text-[11px] text-slate-400 text-center">
-          <div className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+        <div className="mt-5 pt-4 border-t border-[var(--rp-border)] flex flex-col items-center gap-1.5 text-[11px] text-[var(--rp-text-muted)] text-center">
+          <div className="inline-flex items-center gap-1.5 text-[#1E7A46] font-semibold">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Verified HTTPS Portal • railwayprep.com</span>
           </div>
@@ -409,7 +409,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
               href="/privacy-policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-300 hover:text-teal-300 underline"
+              className="text-[#1D6FB8] hover:underline underline"
             >
               Privacy Policy
             </a>{' '}
@@ -418,7 +418,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
               href="/terms-and-conditions"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-300 hover:text-teal-300 underline"
+              className="text-[#1D6FB8] hover:underline underline"
             >
               Terms
             </a>

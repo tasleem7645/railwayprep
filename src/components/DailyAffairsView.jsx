@@ -48,15 +48,15 @@ export default function DailyAffairsView({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Hero Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/12 border border-amber-500/30 text-amber-300 font-bold text-xs mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
+          <Sparkles className="w-3.5 h-3.5 text-[var(--rp-amber)]" />
           <span>Synced with @RailwayPrep_Official Daily GK Capsules</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--rp-text)] tracking-tight">
           Railway Current Affairs &amp;{' '}
-          <span className="text-teal-400">High-Yield GK Digest</span>
+          <span className="text-[var(--rp-link)]">High-Yield GK Digest</span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-2">
+        <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2">
           RRB NTPC, ALP, Group D व Technician के लिए रेल, विज्ञान, ISRO और संविधान के सबसे ज़रूरी रिवीज़न बुलेट्स + तुरंत 5 MCQ अभ्यास।
         </p>
 
@@ -66,10 +66,10 @@ export default function DailyAffairsView({
               key={t}
               type="button"
               onClick={() => setSelectedTag(t)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-all ${
                 selectedTag === t
-                  ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
-                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white'
+                  ? 'bg-[#102A43] text-white border-[#102A43] font-black'
+                  : 'bg-[var(--rp-surface)] border-[var(--rp-border)] text-[var(--rp-text)] hover:text-[var(--rp-text)]'
               }`}
             >
               {t}
@@ -83,28 +83,28 @@ export default function DailyAffairsView({
         {visibleCapsules.map((cap) => (
           <article
             key={cap.id}
-            className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-xl space-y-4"
+            className="p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-4"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[10px] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-link)] text-[10px] font-black uppercase">
                 {cap.tag}
               </span>
-              <span className="text-[11px] font-bold text-slate-400">{cap.dateLabel}</span>
+              <span className="text-[11px] font-bold text-[var(--rp-text-muted)]">{cap.dateLabel}</span>
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-white leading-snug">{cap.titleEn}</h2>
-              <p className="text-xs text-amber-300/90 font-semibold mt-1">{cap.titleHi}</p>
+              <h2 className="text-base sm:text-lg font-black text-[var(--rp-text)] leading-snug">{cap.titleEn}</h2>
+              <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-1">{cap.titleHi}</p>
             </div>
-            <ul className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+            <ul className="space-y-2.5 text-xs text-[var(--rp-text)] leading-relaxed">
               {cap.points.map((pt, i) => (
-                <li key={i} className="flex items-start gap-2 bg-slate-950/80 p-3 rounded-xl border border-slate-800/80">
-                  <span className="text-teal-400 font-black">•</span>
+                <li key={i} className="flex items-start gap-2 bg-[var(--rp-surface-elevated)] p-3 rounded-lg border border-[var(--rp-border)]">
+                  <span className="text-[var(--rp-text-muted)] font-black">•</span>
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
             <AiInlineActionCard
-              title="🎯 AI Expected Exam Angle"
+              title="AI Expected Exam Angle"
               buttonLabel="Expected 1-Mark MCQ"
               payloadBuilder={() => ({
                 mode: 'concept_help',
@@ -122,21 +122,21 @@ export default function DailyAffairsView({
       </div>
 
       {/* Quick 5 MCQ Practice */}
-      <div className="rounded-3xl bg-slate-900/70 border border-teal-500/30 p-6 sm:p-8 space-y-5">
+      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <Newspaper className="w-5 h-5 text-teal-400" />
+            <h2 className="text-lg sm:text-xl font-black text-[var(--rp-text)] flex items-center gap-2">
+              <Newspaper className="w-5 h-5 text-[var(--rp-link)]" />
               <span>Instant 5-Question Digest Practice</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--rp-text-muted)] mt-0.5">
               विकल्प चुनते ही सही उत्तर व व्याख्या तुरंत देखें:
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenDailyQuiz?.()}
-            className="px-4 py-2 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-300 text-xs font-extrabold cursor-pointer flex items-center gap-1"
+            className="px-4 py-2 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-link)] text-xs font-extrabold cursor-pointer flex items-center gap-1"
           >
             Full Daily Quizzes <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -147,39 +147,39 @@ export default function DailyAffairsView({
             const picked = quizAnswers[qIdx];
             const answered = picked !== undefined;
             return (
-              <div key={q.id || qIdx} className="p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
-                <div className="text-xs sm:text-sm font-bold text-white">
-                  <span className="text-teal-400 mr-1.5">Q.{qIdx + 1}</span>
+              <div key={q.id || qIdx} className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] space-y-3">
+                <div className="text-xs sm:text-sm font-bold text-[var(--rp-text)]">
+                  <span className="text-[var(--rp-link)] mr-1.5">Q.{qIdx + 1}</span>
                   {q.question?.en || q.question?.hi}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {(q.options?.en || []).map((opt, optIdx) => {
                     const isCorrect = optIdx === q.correctIndex;
                     const isPicked = picked === optIdx;
-                    let cls = 'bg-slate-900 border-slate-800 text-slate-300 hover:border-teal-500/40';
+                    let cls = 'bg-[var(--rp-surface)] border-[var(--rp-border)] text-[var(--rp-text)] hover:border-[var(--rp-link)]';
                     if (answered) {
-                      if (isCorrect) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-300 font-bold';
-                      else if (isPicked) cls = 'bg-rose-500/15 border-rose-500 text-rose-300';
+                      if (isCorrect) cls = 'bg-emerald-500/15 border-[#1E7A46] text-[#1E7A46] font-bold';
+                      else if (isPicked) cls = 'bg-rose-500/15 border-[#B42318] text-[#B42318]';
                     }
                     return (
                       <button
                         key={optIdx}
                         type="button"
                         onClick={() => handlePickMcq(qIdx, optIdx, q.correctIndex)}
-                        className={`p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition-all ${cls}`}
+                        className={`p-2.5 rounded-lg border text-left flex items-center justify-between gap-2 cursor-pointer transition-all ${cls}`}
                       >
                         <span>
                           {String.fromCharCode(65 + optIdx)}. {opt}
                         </span>
-                        {answered && isCorrect && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                        {answered && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
+                        {answered && isCorrect && <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" />}
+                        {answered && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-[#B42318] shrink-0" />}
                       </button>
                     );
                   })}
                 </div>
                 {answered && q.solution?.hi && (
-                  <div className="text-[11px] text-teal-300 bg-teal-500/10 border border-teal-500/25 p-2.5 rounded-xl">
-                    💡 {q.solution.hi}
+                  <div className="text-[11px] text-[var(--rp-text)] bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] p-2.5 rounded-lg">
+                    {q.solution.hi}
                   </div>
                 )}
               </div>
@@ -189,10 +189,10 @@ export default function DailyAffairsView({
       </div>
 
       {/* Telegram + Mock Footer CTA */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-sky-950/60 via-slate-900 to-teal-950/60 border border-sky-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-black text-white">रोज़ सुबह Telegram पर सीधे GK कैप्सूल व क्विज़ पाएँ</h3>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <h3 className="text-base font-black text-[var(--rp-text)]">रोज़ सुबह Telegram पर सीधे GK कैप्सूल व क्विज़ पाएँ</h3>
+          <p className="text-xs text-[var(--rp-text-muted)] mt-0.5">
             {community.telegramChannelName} व {community.telegramAlertsChannelName} से मुफ़्त जुड़ें।
           </p>
         </div>
@@ -201,14 +201,14 @@ export default function DailyAffairsView({
             href={community.telegramChannelUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs inline-flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-lg bg-[#102A43] hover:bg-[#0D2238] text-white font-black text-xs inline-flex items-center gap-1.5"
           >
             <Send className="w-3.5 h-3.5" /> Join Study Channel
           </a>
           <button
             type="button"
             onClick={() => onStartMock?.()}
-            className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs cursor-pointer"
+            className="px-4 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-xs cursor-pointer"
           >
             Free CBT Mock →
           </button>

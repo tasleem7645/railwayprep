@@ -57,17 +57,17 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 font-bold text-xs mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
+          <Sparkles className="w-3.5 h-3.5 text-[var(--rp-link)]" />
           <span>100% Free Printable Study Notes &amp; Formula Sheets</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--rp-text)] tracking-tight">
           Free Railway Formula &amp;{' '}
-          <span className="text-teal-400">
+          <span className="text-[var(--rp-link)]">
             NCERT Revision PDFs
           </span>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-2">
+        <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2">
           Physics सूत्र, Chemistry अभिक्रियाएँ, Maths शॉर्टकट्स, 18 Railway Zones और NCERT Class 9–10 प्रैक्टिस बुकलेट 1 क्लिक में प्रिंट/सेव करें।
         </p>
       </div>
@@ -77,10 +77,10 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
         {FREE_PDF_PACKS.map((pack) => (
           <div
             key={pack.id}
-            className="rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/45 transition-all shadow-xl flex flex-col justify-between overflow-hidden group"
+            className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] hover:border-[var(--rp-link)] transition-colors flex flex-col justify-between overflow-hidden group"
           >
             <div>
-              <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+              <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-[var(--rp-border)]">
                 <img
                   src={PACK_COVERS[pack.id] || '/images/pdf-gk.webp'}
                   alt={pack.title}
@@ -89,20 +89,20 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/20 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 pointer-events-none" />
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-teal-300 text-[10px] font-black uppercase">
+                  <span className="px-2.5 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/15 text-[#7FB3E0] text-[10px] font-black uppercase">
                     {pack.badge}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-lg bg-slate-950/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-slate-200">
+                  <span className="px-2.5 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
                     {pack.topicCount} Topics / Cards
                   </span>
                 </div>
               </div>
               <div className="p-6 pb-4">
-                <h2 className="text-lg font-black text-white">{pack.title}</h2>
-                <p className="text-xs text-teal-300 font-semibold mt-0.5">{pack.titleHi}</p>
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">{pack.description}</p>
+                <h2 className="text-lg font-black text-[var(--rp-text)]">{pack.title}</h2>
+                <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-0.5">{pack.titleHi}</p>
+                <p className="text-xs text-[var(--rp-text-muted)] mt-2 leading-relaxed">{pack.description}</p>
               </div>
             </div>
 
@@ -110,7 +110,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               <button
                 type="button"
                 onClick={() => handlePrintSheet(pack.id)}
-                className="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 min-w-[160px] py-2.5 px-4 rounded-lg bg-[#F06414] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print / Save A4 PDF</span>
@@ -118,12 +118,12 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               <button
                 type="button"
                 onClick={() => handleDownloadHtml(pack.id)}
-                className="py-2.5 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="py-2.5 px-4 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 {downloadedId === pack.id ? (
                   <>
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-300">Saved!</span>
+                    <CheckCircle2 className="w-4 h-4 text-[#1E7A46]" />
+                    <span className="text-[#1E7A46]">Saved!</span>
                   </>
                 ) : (
                   <>
@@ -138,14 +138,14 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* NCERT 26 Chapter Revision Index */}
-      <div className="rounded-3xl bg-slate-900/70 border border-slate-800 p-6 sm:p-8 space-y-5">
+      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-black text-white flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-teal-400" />
+            <h2 className="text-xl font-black text-[var(--rp-text)] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[var(--rp-link)]" />
               <span>26 NCERT Class 9 &amp; 10 Chapter Notes &amp; Printable A4 Readers</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[var(--rp-text-muted)] mt-1">
               किसी भी अध्याय को चुनकर Visual Studio व Printable Revision नोट्स खोलें।
             </p>
           </div>
@@ -155,10 +155,10 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                 key={s}
                 type="button"
                 onClick={() => setSubjectFilter(s)}
-                className={`px-3 py-1.5 rounded-xl font-bold capitalize cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-lg font-bold capitalize cursor-pointer border ${
                   subjectFilter === s
-                    ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
-                    : 'bg-slate-950 border-slate-800 text-slate-300'
+                    ? 'bg-[#102A43] text-white border-[#102A43] font-black'
+                    : 'bg-[var(--rp-surface-elevated)] border-[var(--rp-border)] text-[var(--rp-text)]'
                 }`}
               >
                 {s}
@@ -184,19 +184,19 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                     onOpenSuperCoaching?.();
                   }
                 }}
-                className="p-4 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/40 text-left transition-all cursor-pointer flex flex-col justify-between gap-2"
+                className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[var(--rp-border)] hover:border-[var(--rp-link)] text-left transition-colors cursor-pointer flex flex-col justify-between gap-2"
               >
                 <div>
-                  <div className="flex items-center justify-between text-[10px] font-bold text-teal-300 uppercase">
+                  <div className="flex items-center justify-between text-[10px] font-bold text-[var(--rp-text-muted)] uppercase">
                     <span>{ch.classId === 'class9' ? 'Class 9' : 'Class 10'} • {ch.subjectId}</span>
-                    <span className="text-amber-300">{ch.pyqHits} PYQs Mapped</span>
+                    <span className="text-[var(--rp-amber)]">{ch.pyqHits} PYQs Mapped</span>
                   </div>
-                  <div className="font-bold text-xs sm:text-sm text-white mt-1 line-clamp-2">
+                  <div className="font-bold text-xs sm:text-sm text-[var(--rp-text)] mt-1 line-clamp-2">
                     {ch.title.en}
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{ch.title.hi}</div>
+                  <div className="text-[11px] text-[var(--rp-text-muted)] mt-0.5 line-clamp-1">{ch.title.hi}</div>
                 </div>
-                <div className="text-[11px] font-bold text-emerald-400 flex items-center gap-1 pt-1">
+                <div className="text-[11px] font-bold text-[var(--rp-link)] flex items-center gap-1 pt-1">
                   <FileText className="w-3.5 h-3.5" /> Open Interactive Notes &amp; PDF <ArrowRight className="w-3 h-3" />
                 </div>
               </a>
@@ -206,15 +206,15 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* Bottom CTA */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-teal-950/70 via-slate-900 to-emerald-950/70 border border-teal-500/35 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="text-base sm:text-lg font-black text-white">नोट्स पढ़ लिए? अब असली CBT शिफ्ट मॉक में खुद को परखें!</h3>
-          <p className="text-xs text-slate-300 mt-0.5">1,075+ द्विभाषी मॉक टेस्ट व 21,483+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
+          <h3 className="text-base sm:text-lg font-black text-[var(--rp-text)]">नोट्स पढ़ लिए? अब असली CBT शिफ्ट मॉक में खुद को परखें!</h3>
+          <p className="text-xs text-[var(--rp-text)] mt-0.5">1,075+ द्विभाषी मॉक टेस्ट व 21,483+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
         </div>
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg"
+          className="px-5 py-3 rounded-lg bg-[#F06414] text-white font-black text-xs sm:text-sm cursor-pointer"
         >
           Attempt Free CBT Mock →
         </button>

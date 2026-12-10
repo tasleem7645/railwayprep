@@ -29,33 +29,33 @@ export default function HomeFaqSection({ onOpenRoute }) {
   return (
     <section
       aria-labelledby="home-faq-heading"
-      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
     >
-      <div className="text-center max-w-2xl mx-auto mb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[11px] font-bold mb-2">
+      <div className="mb-4">
+        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] text-[11px] font-bold mb-2">
           <HelpCircle className="w-3.5 h-3.5" />
           <span>Aspirant Guide &amp; Platform FAQs</span>
         </div>
-        <h2 id="home-faq-heading" className="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        <h2 id="home-faq-heading" className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
           Frequently Asked Questions (रेलवे परीक्षा तैयारी गाइड)
         </h2>
-        <p className="text-xs text-slate-400 mt-1.5">
+        <p className="text-[13px] text-[#68707A] mt-1">
           Everything you need to know about our bilingual CBT engine, free shifts, Mistake Notebook, and Telegram alerts.
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] divide-y divide-[#DFE3E8] overflow-hidden">
         {HOME_FAQS.map((item, idx) => (
           <details
             key={item.q}
             open={idx === 0}
-            className="rp-details-panel rp-card-editorial group rounded-2xl bg-slate-900/75 border border-slate-800 open:border-teal-500/45 transition-colors"
+            className="group bg-white"
           >
-            <summary className="list-none flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 cursor-pointer text-xs sm:text-sm font-bold text-slate-100 select-none">
+            <summary className="list-none flex items-center justify-between gap-3 px-4 py-3 cursor-pointer text-sm font-semibold text-[#1C2733] select-none">
               <span>{item.q}</span>
-              <ChevronDown className="w-4 h-4 text-teal-400 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+              <ChevronDown className="w-4 h-4 text-[#1D6FB8] shrink-0 transition-transform duration-200 group-open:rotate-180" />
             </summary>
-            <div className="px-4 sm:px-5 pb-4 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            <div className="px-4 pb-3.5 text-[13.5px] text-[#3D4A57] leading-6">
               {item.a}
             </div>
           </details>
@@ -63,32 +63,32 @@ export default function HomeFaqSection({ onOpenRoute }) {
       </div>
 
       {onOpenRoute && (
-        <div className="mt-8 space-y-5">
-          <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-4 sm:p-5">
+        <div className="mt-4 space-y-4">
+          <div className="rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-black uppercase tracking-wider text-teal-300">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1D6FB8]">
                 Featured Exam &amp; Formula Study Guides
               </span>
               <a
                 href="/guides"
                 onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }}
-                className="text-xs font-bold text-teal-400 hover:text-teal-300 underline"
+                className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] underline"
               >
-                View All 9 Guides →
+                View All 9 Guides
               </a>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               {[
-                { key: 'guides/rrb-alp-syllabus-medical-cbat', label: '🚆 RRB ALP 2026 Syllabus, A-1 Medical & CBAT Guide' },
-                { key: 'guides/physics-chemistry-railway-formulas', label: '⚗️ Physics & Chemistry Bilingual Formula Handbook' },
-                { key: 'guides/maths-mastery-ch1-ch4-shortcuts', label: '📐 Maths Mastery (Ch 1–4): Divisibility, % & SI-CI Tricks' },
-                { key: 'guides/ncert-class-9-10-science-blueprint', label: '🧬 NCERT Class 9 & 10 Complete 26-Chapter Blueprint' },
+                { key: 'guides/rrb-alp-syllabus-medical-cbat', label: 'RRB ALP 2026 Syllabus, A-1 Medical & CBAT Guide' },
+                { key: 'guides/physics-chemistry-railway-formulas', label: 'Physics & Chemistry Bilingual Formula Handbook' },
+                { key: 'guides/maths-mastery-ch1-ch4-shortcuts', label: 'Maths Mastery (Ch 1–4): Divisibility, % & SI-CI Tricks' },
+                { key: 'guides/ncert-class-9-10-science-blueprint', label: 'NCERT Class 9 & 10 Complete 26-Chapter Blueprint' },
               ].map((g) => (
                 <a
                   key={g.key}
                   href={`/${g.key}`}
                   onClick={(e) => { e.preventDefault(); onOpenRoute(g.key); }}
-                  className="px-3.5 py-2.5 rounded-xl bg-slate-950/70 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/40 text-slate-200 hover:text-teal-300 font-semibold transition-colors truncate"
+                  className="px-3 py-2 rounded-md text-[13px] bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] hover:border-[#B9C4CE] text-[#1C2733] hover:text-[#1D6FB8] font-semibold transition-colors truncate"
                 >
                   {g.label}
                 </a>
@@ -96,15 +96,15 @@ export default function HomeFaqSection({ onOpenRoute }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-400">
-            <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#68707A]">
+            <span className="inline-flex items-center gap-1 text-[#1E7A46] font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" /> Transparent Independent Portal
             </span>
             <span>•</span>
             <a
               href="/guides"
               onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }}
-              className="text-teal-300 hover:text-teal-200 underline font-bold"
+              className="text-[#1D6FB8] hover:text-[#1D6FB8] underline font-bold"
             >
               Exam &amp; Formula Study Guides
             </a>
@@ -112,7 +112,7 @@ export default function HomeFaqSection({ onOpenRoute }) {
             <a
               href="/about-us"
               onClick={(e) => { e.preventDefault(); onOpenRoute('about-us'); }}
-              className="hover:text-teal-300 underline"
+              className="hover:text-[#1D6FB8] underline"
             >
               About Us
             </a>
@@ -120,7 +120,7 @@ export default function HomeFaqSection({ onOpenRoute }) {
             <a
               href="/privacy-policy"
               onClick={(e) => { e.preventDefault(); onOpenRoute('privacy-policy'); }}
-              className="hover:text-teal-300 underline"
+              className="hover:text-[#1D6FB8] underline"
             >
               Privacy Policy
             </a>
@@ -128,7 +128,7 @@ export default function HomeFaqSection({ onOpenRoute }) {
             <a
               href="/contact-us"
               onClick={(e) => { e.preventDefault(); onOpenRoute('contact-us'); }}
-              className="hover:text-teal-300 underline"
+              className="hover:text-[#1D6FB8] underline"
             >
               Contact Support
             </a>

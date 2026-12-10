@@ -15,6 +15,7 @@ import {
   Gauge,
   FileCheck2,
   BrainCircuit,
+  Check,
 } from 'lucide-react';
 import TestCard from './TestCard';
 import ProCarouselSlider from './ProCarouselSlider';
@@ -28,7 +29,7 @@ const SUPER_NOTES_PREVIEW = [
     subject: 'General Science (NCERT)',
     badge: '26 Visual Chapters',
     desc: "Ohm's Law, Optics, Periodic Table, Vitamins & Human Systems with interactive SVG diagrams.",
-    accentIcon: 'text-teal-400 bg-teal-500/12 border-teal-500/25',
+    accentIcon: 'text-[#1D6FB8] bg-[#F2F4F7] border-[#DFE3E8]',
   },
   {
     id: 'maths',
@@ -37,7 +38,7 @@ const SUPER_NOTES_PREVIEW = [
     subject: 'Maths Mastery Pro',
     badge: 'Smart Board + Labs',
     desc: 'Number System, Percentage, Profit/Loss & SI/CI interactive masterclasses + 2-sec ratio tricks.',
-    accentIcon: 'text-emerald-400 bg-emerald-500/12 border-emerald-500/25',
+    accentIcon: 'text-[#1D6FB8] bg-[#F2F4F7] border-[#DFE3E8]',
   },
   {
     id: 'reasoning',
@@ -46,7 +47,7 @@ const SUPER_NOTES_PREVIEW = [
     subject: 'Reasoning Mind Maps',
     badge: 'CBT Pattern',
     desc: 'Syllogism 100-50 rules, Coding-Decoding, Mirror & Clock shortcuts with visual infographics.',
-    accentIcon: 'text-sky-400 bg-sky-500/12 border-sky-500/25',
+    accentIcon: 'text-[#1D6FB8] bg-[#F2F4F7] border-[#DFE3E8]',
   },
   {
     id: 'gk',
@@ -55,7 +56,7 @@ const SUPER_NOTES_PREVIEW = [
     subject: 'Railway Static GK & CA',
     badge: 'High Yield',
     desc: '21 RRB Zones Hub Wheel, Railway History 1853→Kavach timeline, Articles & Vande Bharat updates.',
-    accentIcon: 'text-amber-400 bg-amber-500/12 border-amber-500/25',
+    accentIcon: 'text-[#D3540E] bg-[#FFE8D9] border-[#F5C6A5]',
   },
 ];
 
@@ -149,7 +150,7 @@ export default function HomeShowcaseSections({
     {
       key: '2026',
       image: '/images/track-alp.webp',
-      tag: 'TRENDING • SHIFT 1 FREE',
+      tag: 'SHIFT 1 FREE',
       title: 'RRB ALP 2026 CBT-1 Complete Series',
       totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
       bullets: ['9 Official Full Shifts (75 Qs)', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
@@ -229,43 +230,43 @@ export default function HomeShowcaseSections({
   ].filter(Boolean);
 
   const quickActions = [
-    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-amber-400 bg-amber-500/12 border-amber-500/25', onClick: () => onOpenTab('daily-quiz') },
-    { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-sky-400 bg-sky-500/12 border-sky-500/25', onClick: () => onOpenTab('pyq-explorer') },
-    { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-emerald-400 bg-emerald-500/12 border-emerald-500/25', onClick: onOpenPdfModal },
-    { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-rose-400 bg-rose-500/12 border-rose-500/25', onClick: onOpenMistakes },
-    { label: 'Paramedical Key', badge: 'OUT', icon: Calculator, color: 'text-rose-400 bg-rose-500/12 border-rose-500/25', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
+    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-[#D3540E] bg-[#FFE8D9] border-[#F5C6A5]', onClick: () => onOpenTab('daily-quiz') },
+    { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-[#1D6FB8] bg-[#E3EEF9] border-[#B9D2EA]', onClick: () => onOpenTab('pyq-explorer') },
+    { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-[#1E7A46] bg-[#E2F2E8] border-[#A9D6BC]', onClick: onOpenPdfModal },
+    { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-[#9A6200] bg-[#FFF1D6] border-[#F0D29A]', onClick: onOpenMistakes },
+    { label: 'Paramedical Key', badge: 'OUT', icon: Calculator, color: 'text-[#6D4FC2] bg-[#ECE7FA] border-[#CFC3F2]', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
     {
       label: 'Telegram',
-      badge: 'LIVE',
+      badge: 'JOIN',
       icon: Send,
-      color: 'text-sky-400 bg-sky-500/12 border-sky-500/25',
+      color: 'text-[#0E7C9B] bg-[#E0F2F7] border-[#A8D8E8]',
       href: MONETIZATION_CONFIG.community.telegramChannelUrl,
     },
   ];
 
   return (
-    <div className="space-y-10 sm:space-y-14 py-6 sm:py-9">
+    <div className="space-y-6 sm:space-y-8 py-6 sm:py-8">
       {/* 1. Illustrated Horizontal Exam Series Carousel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-3 mb-4 sm:mb-6">
+        <div className="flex items-end justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-1 h-4 rounded-full bg-teal-400" />
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+              <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
+              <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
                 Popular Railway Test Series
               </h2>
             </div>
-            <p className="text-xs text-slate-400">
-              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all {totalCatalogCount} tests.
+            <p className="text-xs text-[#68707A] mt-0.5">
+              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 1,075+ tests.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1 shrink-0 cursor-pointer"
+            className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>View All ({totalCatalogCount})</span>
+            <span>View All (1,075+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -279,13 +280,13 @@ export default function HomeShowcaseSections({
             const matchedGoal = isGoalMatch(pack.key, selectedGoal);
             return (
               <div
-                className={`rp-card-editorial h-full rounded-2xl bg-slate-900/80 border overflow-hidden flex flex-col justify-between group ${
-                  matchedGoal ? 'border-teal-500/50' : 'border-slate-800/90 hover:border-teal-500/60'
+                className={`h-full rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden flex flex-col justify-between group ${
+                  matchedGoal ? 'border-[#F06414]' : 'border-[#DFE3E8] hover:border-[#B9C4CE]'
                 }`}
               >
                 <div>
                   {/* Bespoke Illustrated Card Header */}
-                  <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+                  <div className="relative aspect-[16/8] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
                     <img
                       src={pack.image}
                       alt={pack.title}
@@ -293,33 +294,32 @@ export default function HomeShowcaseSections({
                       height="358"
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover "
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/30 to-transparent pointer-events-none" />
 
                     <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-teal-300">
-                        {matchedGoal ? '★ YOUR GOAL' : pack.tag}
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white  border border-[#DFE3E8] text-[#1D6FB8]">
+                        {matchedGoal ? 'YOUR GOAL' : pack.tag}
                       </span>
-                      <span className="text-[11px] font-mono font-bold text-white bg-slate-950/85 backdrop-blur-md px-2.5 py-0.5 rounded-lg border border-white/15 tabular-nums">
+                      <span className="text-[11px] font-mono font-semibold text-[#102A43] bg-white  px-2.5 py-0.5 rounded-lg border border-[#DFE3E8] tabular-nums">
                         {typeof pack.totalTests === 'number' ? `${pack.totalTests} Tests` : pack.totalTests}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-4 sm:p-5">
-                    <h3 className="font-display text-base sm:text-lg font-bold text-white leading-snug mb-2">
+                  <div className="p-4">
+                    <h3 className="text-sm font-semibold text-[#102A43] leading-snug mb-2">
                       {pack.title}
                     </h3>
 
-                    <div className="inline-block text-[10px] font-semibold text-teal-300 bg-teal-500/10 border border-teal-500/20 px-2 py-0.5 rounded mb-3">
+                    <div className="inline-block text-[10px] font-semibold text-[#1D6FB8] bg-[#F2F4F7] border border-[#DFE3E8] px-2 py-0.5 rounded mb-3">
                       English + हिंदी • Bilingual CBT Engine
                     </div>
 
-                    <ul className="space-y-1.5 text-[11px] text-slate-300">
+                    <ul className="space-y-1.5 text-xs text-[#3D4A57]">
                       {pack.bullets.map((b) => (
                         <li key={b} className="flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -327,11 +327,11 @@ export default function HomeShowcaseSections({
                   </div>
                 </div>
 
-                <div className="px-4 sm:px-5 pb-4 sm:pb-5">
+                <div className="px-4 pb-4">
                   <button
                     type="button"
                     onClick={() => (pack.isTabNav ? onOpenTab('pyq-explorer') : onSelectExamTrack(pack.key))}
-                    className="rp-press w-full py-2.5 rounded-xl bg-slate-950/80 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-teal-500/35 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+                    className="rp-press w-full py-2.5 rounded-md bg-white hover:bg-[#F2F4F7] text-[#1D6FB8] border border-[#DFE3E8] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
                   >
                     <span>{pack.isTabNav ? 'Explore Topic PYQs' : 'Open Test Series'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -345,21 +345,19 @@ export default function HomeShowcaseSections({
 
       {/* 2. Quick Utility Launchpad */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-slate-900/65 border border-slate-800/90 p-3 sm:p-4">
+        <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3">
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
             {quickActions.map((act) => {
               const Icon = act.icon;
               const inner = (
                 <>
-                  <span className="relative inline-flex items-center justify-center w-11 h-11 rounded-2xl border transition-transform group-hover:scale-105 mb-1.5 bg-slate-950/80 border-slate-800">
-                    <span className={`w-8 h-8 rounded-xl border flex items-center justify-center ${act.color}`}>
-                      <Icon className="w-4 h-4" />
-                    </span>
-                    <span className="absolute -top-1.5 -right-2 px-1.5 py-0.2 rounded bg-teal-500 text-slate-950 text-[8px] font-extrabold tracking-wide">
+                  <span className={`relative inline-flex items-center justify-center w-12 h-12 rounded-lg border mb-1.5 ${act.color}`}>
+                      <Icon className="w-5 h-5" />
+                    <span className="absolute -top-1.5 -right-2 px-1.5 py-0.2 rounded bg-[#102A43] text-white text-[8px] font-semibold tracking-wide">
                       {act.badge}
                     </span>
                   </span>
-                  <span className="text-[11px] font-semibold text-slate-200 group-hover:text-teal-300 text-center leading-tight">
+                  <span className="text-[11px] font-semibold text-[#1C2733] group-hover:text-[#1D6FB8] text-center leading-tight">
                     {act.label}
                   </span>
                 </>
@@ -372,7 +370,7 @@ export default function HomeShowcaseSections({
                     href={act.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rp-press group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-800/50 touch-manipulation"
+                    className="rp-press group flex flex-col items-center justify-center p-2 rounded-md hover:bg-[#F2F4F7] touch-manipulation"
                   >
                     {inner}
                   </a>
@@ -383,7 +381,7 @@ export default function HomeShowcaseSections({
                   key={act.label}
                   type="button"
                   onClick={act.onClick}
-                  className="rp-press group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer touch-manipulation"
+                  className="rp-press group flex flex-col items-center justify-center p-2 rounded-md hover:bg-[#F2F4F7] cursor-pointer touch-manipulation"
                 >
                   {inner}
                 </button>
@@ -395,24 +393,24 @@ export default function HomeShowcaseSections({
 
       {/* 3. Free Shift-1 Quick Launch Carousel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-3 mb-4 sm:mb-6">
+        <div className="flex items-end justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-1 h-4 rounded-full bg-emerald-400" />
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+              <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
+              <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
                 Try Shift-1 Free Without Login
               </h2>
             </div>
-            <p className="text-xs text-slate-400">
-              Launch an authentic bilingual CBT paper in 1 click, or browse all {totalCatalogCount} shifts &amp; sectionals.
+            <p className="text-xs text-[#68707A] mt-0.5">
+              Launch an authentic bilingual CBT paper in 1 click, or browse all 1,075+ shifts &amp; sectionals.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1 shrink-0 cursor-pointer"
+            className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>All {totalCatalogCount} Tests</span>
+            <span>All 1,075+ Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -441,16 +439,16 @@ export default function HomeShowcaseSections({
         />
 
         {/* Catalog Action Bar */}
-        <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/75 border border-slate-800/90">
+        <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8]">
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <div className="w-10 h-10 rounded-xl bg-teal-500/12 border border-teal-500/25 flex items-center justify-center shrink-0 hidden sm:flex">
-              <Layers className="w-5 h-5 text-teal-400" />
+            <div className="w-10 h-10 rounded-md bg-[#F2F4F7] border border-[#DFE3E8] flex items-center justify-center shrink-0 hidden sm:flex">
+              <Layers className="w-5 h-5 text-[#1D6FB8]" />
             </div>
             <div>
-              <div className="font-display text-sm font-bold text-white">
-                Explore All {totalCatalogCount} Official Shifts, Sectionals &amp; 15 ITI Trades
+              <div className="text-sm font-semibold text-[#102A43]">
+                Explore All 1,075+ Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-[#68707A] mt-0.5">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
               </div>
             </div>
@@ -458,9 +456,9 @@ export default function HomeShowcaseSections({
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="rp-cta-primary w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 touch-manipulation"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 touch-manipulation"
           >
-            <Play className="w-3.5 h-3.5 fill-slate-950" />
+            <Play className="w-3.5 h-3.5 fill-current" />
             <span>Open Full Test Catalog →</span>
           </button>
         </div>
@@ -468,22 +466,22 @@ export default function HomeShowcaseSections({
 
       {/* 4. High-Yield Study Notes & Visual Labs */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-3 mb-4 sm:mb-5">
+        <div className="flex items-end justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-1 h-4 rounded-full bg-amber-400" />
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+              <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
+              <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
                 High-Yield Study Notes &amp; Formula Studio
               </h2>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#68707A] mt-0.5">
               Concise NCERT visual science chapters, 2-second maths shortcuts, and Reasoning mind maps.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenTab('super-coaching')}
-            className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0 cursor-pointer"
+            className="text-xs font-bold text-[#F06414] hover:text-[#102A43] flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <span>Open Studio</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -496,10 +494,10 @@ export default function HomeShowcaseSections({
               key={n.id}
               type="button"
               onClick={() => onOpenTab('super-coaching', n.hubRoute)}
-              className="rp-card-editorial rp-press rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/50 text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
+              className="rp-press rounded-lg bg-white hover:bg-white border border-[#DFE3E8] hover:border-[#B9C4CE] text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
             >
               <div>
-                <div className="rp-keep-dark relative aspect-[16/9] overflow-hidden bg-[#0B1120] border-b border-slate-800/80">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
                   <img
                     src={n.image}
                     alt={n.subject}
@@ -507,26 +505,25 @@ export default function HomeShowcaseSections({
                     height="432"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover "
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/25 to-transparent pointer-events-none" />
                   <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                    <span className={`w-7 h-7 rounded-lg border flex items-center justify-center backdrop-blur-md bg-slate-950/80 ${n.accentIcon}`}>
+                    <span className={`w-7 h-7 rounded-lg border flex items-center justify-center  bg-[#F2F4F7] ${n.accentIcon}`}>
                       <BookOpen className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-950/85 backdrop-blur-md text-teal-300 border border-white/15">
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white  text-[#1D6FB8] border border-[#DFE3E8]">
                       {n.badge}
                     </span>
                   </div>
                 </div>
                 <div className="p-4">
-                  <div className="font-display text-sm sm:text-base font-bold text-white group-hover:text-teal-300 transition-colors mb-1">
+                  <div className="text-sm font-semibold text-[#102A43] group-hover:text-[#1D6FB8] transition-colors mb-1">
                     {n.subject}
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">{n.desc}</p>
+                  <p className="text-[13px] text-[#68707A] leading-5 line-clamp-2">{n.desc}</p>
                 </div>
               </div>
-              <div className="px-4 pb-4 text-[11px] font-bold text-teal-400 flex items-center gap-1">
+              <div className="px-4 pb-4 text-[11px] font-bold text-[#1D6FB8] flex items-center gap-1">
                 <span>Read Visual Notes</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </div>
@@ -537,15 +534,15 @@ export default function HomeShowcaseSections({
 
       {/* 5. Visual Feature Walkthrough Slider (Real EdTech Product Capabilities) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-4 sm:mb-5">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-1 h-4 rounded-full bg-sky-400" />
-              <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+              <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
+              <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
                 Built Around Real Railway CBT Workflows
               </h2>
             </div>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#68707A] mt-0.5">
               End-to-end preparation utilities — from Answer Key normalization &amp; AI Photo Doubt to A-1 Eye &amp; DV checks.
             </p>
           </div>
@@ -553,14 +550,14 @@ export default function HomeShowcaseSections({
             <button
               type="button"
               onClick={() => onOpenTab('tools/rrb-medical-eye-test-simulator')}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 text-teal-300 text-xs font-semibold cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] hover:border-[#B9C4CE] text-[#1D6FB8] text-xs font-semibold cursor-pointer transition-colors"
             >
               A-1 Eye Test
             </button>
             <button
               type="button"
               onClick={() => onOpenTab('tools/rrb-document-verification-checker')}
-              className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 text-emerald-300 text-xs font-semibold cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] hover:border-[#B9C4CE] text-[#1D6FB8] text-xs font-semibold cursor-pointer transition-colors"
             >
               OBC/EWS DV Checker
             </button>
@@ -575,8 +572,8 @@ export default function HomeShowcaseSections({
           renderItem={(feat) => {
             const Icon = feat.icon;
             return (
-              <div className="rp-card-editorial h-full rounded-2xl bg-slate-900/75 border border-slate-800/90 overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-teal-500/45 group">
-                <div className="rp-keep-dark sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#0B1120] overflow-hidden">
+              <div className="h-full rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-[#B9C4CE] group">
+                <div className="sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#F2F4F7] overflow-hidden">
                   <img
                     src={feat.image}
                     alt={feat.title}
@@ -584,23 +581,22 @@ export default function HomeShowcaseSections({
                     height="358"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover "
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-transparent to-[#0B1120]/40 pointer-events-none" />
                 </div>
 
-                <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-between">
+                <div className="sm:col-span-7 p-4 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <Icon className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-teal-300">
+                      <Icon className="w-3.5 h-3.5 text-[#1D6FB8] shrink-0" />
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D6FB8]">
                         {feat.badge}
                       </span>
                     </div>
-                    <h3 className="font-display text-sm sm:text-base font-bold text-white leading-snug mb-1.5">
+                    <h3 className="text-sm font-semibold text-[#102A43] leading-snug mb-1.5">
                       {feat.title}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+                    <p className="text-[13px] text-[#68707A] leading-5">
                       {feat.desc}
                     </p>
                   </div>
@@ -608,7 +604,7 @@ export default function HomeShowcaseSections({
                   <button
                     type="button"
                     onClick={() => onOpenTab(feat.route)}
-                    className="mt-4 w-fit text-xs font-bold text-teal-400 hover:text-teal-300 flex items-center gap-1 cursor-pointer"
+                    className="mt-4 w-fit text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 cursor-pointer"
                   >
                     <span>{feat.cta}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -622,8 +618,8 @@ export default function HomeShowcaseSections({
 
       {/* 6. Pass Pro VIP EdTech Promo Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
-        <div className="rp-card-editorial rounded-3xl bg-slate-900/85 border border-amber-500/35 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div className="rp-keep-dark lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#090E1A] overflow-hidden">
+        <div className="rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
             <img
               src="/images/promo-pass-pro.webp"
               alt="RailwayPrep Pass Pro All-Access Membership"
@@ -633,38 +629,37 @@ export default function HomeShowcaseSections({
               decoding="async"
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-transparent to-[#0F172A]/80 pointer-events-none" />
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
-              <span className="px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+              <span className="px-2 py-0.5 rounded bg-[#102A43] text-white text-[10px] font-semibold uppercase tracking-wider">
                 PASS PRO • ₹{MONETIZATION_CONFIG.payments.passProPrice}/YR
               </span>
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F06414]">
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
               </div>
-              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-tight">
+              <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] leading-tight">
                 Unlock 1,075+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">RAIL10</code> or invite 4 friends for a free 90-day unlock.
+              <p className="text-[13.5px] text-[#3D4A57] leading-6">
+                Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or invite 4 friends for a free 90-day unlock.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-200">
-              <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800">✓ 15 ITI Trade Tests</span>
-              <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800">✓ 21,483+ PYQ Drills</span>
-              <span className="px-2.5 py-1 rounded-lg bg-slate-950/80 border border-slate-800">✓ 100% Ad-Free Mode</span>
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#1C2733]">
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#F2F4F7] border border-[#DFE3E8]"><Check className="w-3.5 h-3.5 text-[#1E7A46]" />15 ITI Trade Tests</span>
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#F2F4F7] border border-[#DFE3E8]"><Check className="w-3.5 h-3.5 text-[#1E7A46]" />21,483+ PYQ Drills</span>
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#F2F4F7] border border-[#DFE3E8]"><Check className="w-3.5 h-3.5 text-[#1E7A46]" />100% Ad-Free Mode</span>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="rp-cta-amber px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation"
+                className="px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <span>Unlock Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -672,7 +667,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={() => onOpenTab('pricing')}
-                className="rp-press px-4 py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer touch-manipulation"
+                className="rp-press px-4 py-2.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1C2733] font-bold text-xs cursor-pointer touch-manipulation"
               >
                 Compare All 3 Plans
               </button>

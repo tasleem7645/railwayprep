@@ -1,36 +1,43 @@
 import React, { useState } from 'react';
 import {
-  CheckCircle2,
-  Play,
   ArrowRight,
-  FileCheck2,
-  Search,
-  Trophy,
   BookOpen,
-  Zap,
+  CheckCircle2,
+  ChevronRight,
+  Cog,
+  FileCheck2,
+  Play,
   RotateCcw,
+  Search,
+  Shield,
+  Target,
+  Train,
+  Wrench,
+  Zap,
 } from 'lucide-react';
 
+// Exam cards open the existing test-series tab (onOpenTab from HomePageView
+// only carries a tab id, no per-exam filter), falling back to a free mock.
 const TARGET_EXAMS = [
-  { id: 'alp', title: 'RRB ALP 2026', sub: '11,127 Posts • CBT 1 & 2', tag: '100+ Free', emoji: '🚆', bg: 'bg-orange-50 text-orange-700 border-orange-200' },
-  { id: 'ntpc', title: 'RRB NTPC', sub: 'Grad & 12th Level', tag: 'CEN 03/24', emoji: '🎯', bg: 'bg-blue-50 text-blue-700 border-blue-200' },
-  { id: 'groupd', title: 'Group D / L-1', sub: '250+ Bilingual Mocks', tag: 'High Yield', emoji: '⚡', bg: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  { id: 'tech', title: 'Technician I/III', sub: 'CBT-1 + Trade Part B', tag: '2026 New', emoji: '🛠️', bg: 'bg-purple-50 text-purple-700 border-purple-200' },
-  { id: 'je', title: 'RRB JE (Engg)', sub: '120+ Tech Tests', tag: 'CBT 1 & 2', emoji: '⚙️', bg: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
-  { id: 'rpf', title: 'RPF SI & Const.', sub: 'Daily Practice Sets', tag: 'PYQ + Mock', emoji: '🛡️', bg: 'bg-amber-50 text-amber-700 border-amber-200' },
+  { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train },
+  { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target },
+  { id: 'groupd', title: 'Group D / Level-1', sub: 'Bilingual mock tests', icon: Zap },
+  { id: 'tech', title: 'Technician I / III', sub: 'CBT-1 + Trade Part B', icon: Wrench },
+  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog },
+  { id: 'rpf', title: 'RPF SI & Constable', sub: 'Practice sets & PYQs', icon: Shield },
 ];
 
 const SAMPLE_QS = [
   {
-    tag: 'RRB ALP Science • Physics',
+    tag: 'RRB ALP Science · Physics',
     correct: 2,
-    en: { q: 'Resistance = 20 Ω and current = 2.5 A. Find potential difference (V)?', opts: ['8 V', '22.5 V', '50 V', '40 V'], trick: 'Ohm’s Law: V = I × R = 2.5 × 20 = 50 V (2-sec mental math).' },
-    hi: { q: 'यदि किसी चालक का प्रतिरोध 20 Ω और धारा 2.5 A है, तो विभवांतर (V) क्या होगा?', opts: ['8 V', '22.5 V', '50 V', '40 V'], trick: 'ओम का नियम (V = I × R): 2.5 × 20 = 50 V — सीधे 25 × 2 करें!' },
+    en: { q: 'Resistance = 20 Ω and current = 2.5 A. Find potential difference (V)?', opts: ['8 V', '22.5 V', '50 V', '40 V'], trick: 'Ohm’s Law: V = I × R = 2.5 × 20 = 50 V.' },
+    hi: { q: 'यदि किसी चालक का प्रतिरोध 20 Ω और धारा 2.5 A है, तो विभवांतर (V) क्या होगा?', opts: ['8 V', '22.5 V', '50 V', '40 V'], trick: 'ओम का नियम (V = I × R): 2.5 × 20 = 50 V।' },
   },
   {
-    tag: 'RRB NTPC Maths • Train',
+    tag: 'RRB NTPC Maths · Train',
     correct: 1,
-    en: { q: 'A 150 m long train passes a pole in 10 sec. Speed in km/h?', opts: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'], trick: 'Speed = 150/10 = 15 m/s. Multiply by 18/5 → 15 × 18/5 = 54 km/h.' },
+    en: { q: 'A 150 m long train passes a pole in 10 sec. Speed in km/h?', opts: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'], trick: 'Speed = 150/10 = 15 m/s. Multiply by 18/5 → 54 km/h.' },
     hi: { q: '150 मीटर लंबी ट्रेन एक खंभे को 10 सेकंड में पार करती है। चाल km/h में क्या है?', opts: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'], trick: 'चाल = 150/10 = 15 m/s। km/h के लिए 18/5 से गुणा करें = 54 km/h।' },
   },
 ];
@@ -52,105 +59,238 @@ export default function HeroSection({
 
   const item = SAMPLE_QS[idx];
   const content = item[lang] || item.en;
+  const activeUsers = publicStats?.active_users;
+
+  const openExam = () => {
+    if (onOpenTab) onOpenTab('mock-tests');
+    else if (onStartMock) onStartMock();
+  };
 
   return (
-    <section className="relative overflow-hidden bg-[#F8FAFC] pt-5 pb-9 sm:pt-8 sm:pb-12 border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center lg:justify-between gap-2.5 mb-5">
-          {(onOpenParamedicalKey || onOpenAnswerKey) && (
+    <section className="bg-white border-b border-[#DFE3E8]">
+      {/* Thin answer-key strip (no invented counts) */}
+      {(onOpenParamedicalKey || onOpenAnswerKey) && (
+        <div className="bg-white border-b border-[#DFE3E8]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
+            <span className="px-1.5 py-px rounded-sm bg-[#F06414] text-white text-[10px] font-bold uppercase tracking-wide">
+              Answer key
+            </span>
+            <span className="text-[#1C2733]">Paramedical 2026 answer key is out — check your score and rank.</span>
             <button
               type="button"
               onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white hover:bg-orange-50 border border-rose-200 text-xs font-bold text-slate-900 shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
             >
-              <span className="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">KEY OUT</span>
-              <span>Paramedical 2026 Answer Key + ₹10 Gift</span>
-              <ArrowRight className="w-3.5 h-3.5 text-orange-600" />
+              Check now <ArrowRight className="w-3.5 h-3.5" />
             </button>
-          )}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Live: {publicStats?.active_users ? `${publicStats.active_users}+` : '380+'} students practicing CBT mocks</span>
+            {activeUsers ? (
+              <span className="ml-auto text-[#68707A]">{activeUsers}+ students practicing now</span>
+            ) : null}
           </div>
         </div>
+      )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-          <div className="lg:col-span-6 text-center lg:text-left">
-            <h1 className="font-display text-[2rem] sm:text-[2.6rem] lg:text-[3rem] font-extrabold text-[#0F172A] leading-[1.12]">
-              Crack Railway Exams 2026 on India&apos;s <span className="text-[#EA580C]">Smartest CBT Portal</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[12px] text-[#68707A] mb-3">
+          <span>Home</span>
+          <ChevronRight className="w-3 h-3" aria-hidden="true" />
+          <span className="text-[#1C2733] font-medium">Railway Exams 2026</span>
+          {!onOpenParamedicalKey && !onOpenAnswerKey && activeUsers ? (
+            <span className="ml-auto">{activeUsers}+ students practicing now</span>
+          ) : null}
+        </nav>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+          <div className="lg:col-span-7">
+            <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
+              Crack Railway Exams 2026
             </h1>
-            <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
-              TCS iON pattern bilingual mock tests, instant Digialm answer key rank checks, and 26 NCERT science + 2-second maths visual notes.
+            <p className="mt-2.5 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-xl">
+              Bilingual (हिंदी + English) CBT mock tests in the TCS iON pattern, previous-year
+              questions with solutions, answer-key score checking, and NCERT-based revision notes
+              for ALP, NTPC, Group D, Technician, JE and RPF.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold">1,075+ Bilingual Mocks</span>
-              <span className="px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-bold">21,483+ Solved PYQs</span>
-              {onOpenPassPro && (
-                <button type="button" onClick={() => onOpenPassPro()} className="px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold cursor-pointer">
-                  Pass Pro @ ₹49/Yr →
-                </button>
-              )}
+            {/* Stats as a divided row, not pills */}
+            <dl className="mt-4 flex flex-wrap divide-x divide-[#DFE3E8] border-y border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
+              <div className="px-4 py-2.5">
+                <dt className="text-[12px] text-[#68707A]">Mock tests</dt>
+                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">1,075+</dd>
+              </div>
+              <div className="px-4 py-2.5">
+                <dt className="text-[12px] text-[#68707A]">Solved PYQs</dt>
+                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">21,483+</dd>
+              </div>
+              <div className="px-4 py-2.5">
+                <dt className="text-[12px] text-[#68707A]">Pass Pro</dt>
+                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">
+                  ₹49<span className="text-[12px] font-medium text-[#68707A]">/year</span>
+                </dd>
+              </div>
+              <div className="px-4 py-2.5">
+                <dt className="text-[12px] text-[#68707A]">Negative marking</dt>
+                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">−0.33</dd>
+              </div>
+            </dl>
+
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onStartMock}
+                className="rp-btn-primary min-h-[44px] px-5 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-white" aria-hidden="true" />
+                Start Free Mock
+                <span className="text-[11px] font-medium text-white/85">No login needed</span>
+              </button>
+              <button
+                type="button"
+                onClick={onExploreNotes}
+                className="rp-btn-secondary min-h-[44px] px-5 cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
+                Notes &amp; NCERT Revision
+              </button>
             </div>
 
-            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-              <button type="button" onClick={onStartMock} className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-orange-700 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
-                <Play className="w-4 h-4 fill-white text-white" />
-                <span>Start Free Shift-1 Mock</span>
-                <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">NO LOGIN</span>
-              </button>
-              <button type="button" onClick={onExploreNotes} className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
-                <BookOpen className="w-4 h-4 text-[#EA580C]" />
-                <span>Smart Notes &amp; NCERT Labs</span>
-              </button>
-            </div>
-
-            <div className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
               {onOpenAnswerKey && (
-                <button type="button" onClick={onOpenAnswerKey} className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
-                  <FileCheck2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Digialm Answer Key Checker</span>
+                <button
+                  type="button"
+                  onClick={onOpenAnswerKey}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
+                >
+                  <FileCheck2 className="w-4 h-4" aria-hidden="true" />
+                  Answer Key Checker
                 </button>
               )}
               {onOpenSearch && (
-                <button type="button" onClick={onOpenSearch} className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-semibold cursor-pointer">
-                  <Search className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Search Exams</span>
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
+                >
+                  <Search className="w-4 h-4" aria-hidden="true" />
+                  Search exams &amp; tests
+                </button>
+              )}
+              {onOpenPassPro && (
+                <button
+                  type="button"
+                  onClick={() => onOpenPassPro()}
+                  className="inline-flex items-center gap-1 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
+                >
+                  Pass Pro @ ₹49/year <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-slate-600 font-semibold">
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Exact TCS iON UI</span>
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> हिंदी + English</span>
-              <span className="flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> -0.33 Marking</span>
-            </div>
+            <ul className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-[#3D4A57]">
+              <li className="flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" aria-hidden="true" /> TCS iON exam pattern
+              </li>
+              <li className="flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" aria-hidden="true" /> हिंदी + English
+              </li>
+              <li className="flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" aria-hidden="true" /> Instant result &amp; solutions
+              </li>
+            </ul>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-md">
-              <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#EA580C] text-[11px] font-extrabold">
-                  <Zap className="w-3.5 h-3.5" /> TRY 1 LIVE CBT Q
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <button type="button" onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))} className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-800 cursor-pointer">
-                    {lang === 'hi' ? 'EN में देखें' : 'हिं में देखें'}
-                  </button>
-                  <button type="button" onClick={() => { setPicked(null); setIdx((i) => (i + 1) % SAMPLE_QS.length); }} className="p-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 cursor-pointer" aria-label="Next Question">
-                    <RotateCcw className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+          {/* Live sample question */}
+          <div className="lg:col-span-5 rp-card p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#DFE3E8]">
+              <div>
+                <h2 className="text-[16px] font-semibold text-[#1C2733]">Try a sample question</h2>
+                <p className="text-[12px] text-[#68707A]">{item.tag}</p>
               </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
+                  className="px-2 py-1 rounded-md bg-white border border-[#DFE3E8] text-[12px] font-semibold text-[#1C2733] hover:border-[#C3CCD4] cursor-pointer"
+                >
+                  {lang === 'hi' ? 'EN' : 'हिंदी'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setPicked(null); setIdx((i) => (i + 1) % SAMPLE_QS.length); }}
+                  className="p-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#3D4A57] hover:border-[#C3CCD4] cursor-pointer"
+                  aria-label="Next question"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
 
-              <p className="text-xs sm:text-sm font-bold text-[#0F172A] leading-relaxed mb-3.5">Q{idx + 1}. {content.q}</p>
+            <p className="text-[15px] font-medium text-[#1C2733] leading-relaxed mb-3">
+              Q{idx + 1}. {content.q}
+            </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {content.opts.map((opt, oIdx) => {
-                  const isCorrect = oIdx === item.correct;
-                  let cls = 'bg-slate-50 hover:bg-orange-50 border-slate-200 text-slate-800';
-                  if (picked !== null) {
-                    if (isCorrect) cls = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-extrabold';
-                    else if (picked === oIdx) cls = 'bg-rose-50 border-rose-500 text-rose-900 font-bold';
-                    else cls = 'bg-slate-50 border-slate-200 text-slate-400';
-                  }
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {content.opts.map((opt, oIdx) => {
+                const isCorrect = oIdx === item.correct;
+                let cls = 'bg-white hover:bg-[#F7F8FA] border-[#DFE3E8] text-[#1C2733]';
+                if (picked !== null) {
+                  if (isCorrect) cls = 'bg-[#EEF6F1] border-[#1E7A46] text-[#14532D] font-semibold';
+                  else if (picked === oIdx) cls = 'bg-[#FDF0EE] border-[#C0392B] text-[#7B241C]';
+                  else cls = 'bg-white border-[#DFE3E8] text-[#68707A]';
+                }
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => setPicked(oIdx)}
+                    aria-pressed={picked === oIdx}
+                    className={`flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-md border text-[15px] text-left cursor-pointer ${cls}`}
+                  >
+                    <span className="text-[12px] font-semibold text-[#68707A]">{'ABCD'[oIdx]}.</span>
+                    <span className="flex-1">{opt}</span>
+                    {picked !== null && isCorrect && (
+                      <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" aria-hidden="true" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {picked !== null && (
+              <p className="mt-3 px-3 py-2 rounded-md bg-[#F7F8FA] border border-[#DFE3E8] text-[12.5px] text-[#3D4A57] leading-relaxed">
+                <span className="font-semibold text-[#1C2733]">
+                  {picked === item.correct ? 'Correct. ' : 'Not quite. '}
+                </span>
+                {content.trick}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Exam cards */}
+        <h2 className="mt-7 mb-3 text-[20px] font-bold text-[#102A43]">Choose your exam</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
+          {TARGET_EXAMS.map((exam) => {
+            const Icon = exam.icon;
+            return (
+              <button
+                key={exam.id}
+                type="button"
+                onClick={openExam}
+                className="rp-card p-3.5 sm:p-4 text-left cursor-pointer hover:border-[#C3CCD4]"
+              >
+                <Icon className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
+                <span className="mt-2 block text-[15px] font-semibold text-[#1C2733] leading-snug">
+                  {exam.title}
+                </span>
+                <span className="mt-0.5 block text-[12px] text-[#68707A] leading-snug">{exam.sub}</span>
+                <span className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1D6FB8]">
+                  View tests <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

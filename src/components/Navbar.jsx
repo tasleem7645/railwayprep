@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Sparkles, Crown, Search, Globe, ChevronDown,
+  Sparkles, Crown, Search, ChevronDown,
   Menu, X, BookOpen, CheckSquare, Zap, Flame, FileText, ShoppingBag,
   Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone, BarChart3,
   Eye, Timer, Sun, Moon, MapPin, Compass
@@ -97,12 +97,12 @@ export default function Navbar({
       heading: 'LEARN',
       items: [
         { label: 'Home', icon: Home, onClick: () => handleNav('home'), active: activeTab === 'home' },
-        { label: 'Maths & Science Pro Studio', badge: 'PRO STUDIO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: BookOpen, onClick: () => handleNav('super-coaching'), active: activeTab === 'super-coaching' },
-        { label: 'Free Formula & Notes PDFs', badge: 'FREE A4', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: FileText, onClick: () => handleNav('free-pdfs'), active: activeTab === 'free-pdfs' },
-        { label: 'Daily Current Affairs & GK', badge: 'DAILY', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Flame, onClick: () => handleNav('current-affairs'), active: activeTab === 'current-affairs' },
-        { label: 'Exam & Formula Study Guides', badge: 'GUIDES', badgeColor: 'bg-sky-500/20 text-sky-300', icon: FileText, onClick: () => handleNav('guides'), active: activeTab === 'guides' || String(activeTab).startsWith('guides/') },
-        { label: '26 NCERT Chapter PYQ Quiz', badge: '624 PYQs', badgeColor: 'bg-teal-500/20 text-teal-300', icon: Zap, onClick: () => handleNav('tools/ncert-chapter-quiz'), active: activeTab === 'tools/ncert-chapter-quiz' },
-        { label: 'All 21 RRB Regional Portals', badge: 'ZONES', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: MapPin, onClick: () => handleNav('rrb'), active: activeTab === 'rrb' || String(activeTab).startsWith('rrb/') },
+        { label: 'Maths & Science Pro Studio', badge: 'PRO STUDIO', badgeColor: 'bg-white/10 text-slate-200', icon: BookOpen, onClick: () => handleNav('super-coaching'), active: activeTab === 'super-coaching' },
+        { label: 'Free Formula & Notes PDFs', badge: 'FREE A4', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('free-pdfs'), active: activeTab === 'free-pdfs' },
+        { label: 'Daily Current Affairs & GK', badge: 'DAILY', badgeColor: 'bg-white/10 text-slate-200', icon: Flame, onClick: () => handleNav('current-affairs'), active: activeTab === 'current-affairs' },
+        { label: 'Exam & Formula Study Guides', badge: 'GUIDES', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('guides'), active: activeTab === 'guides' || String(activeTab).startsWith('guides/') },
+        { label: '26 NCERT Chapter PYQ Quiz', badge: '624 PYQs', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/ncert-chapter-quiz'), active: activeTab === 'tools/ncert-chapter-quiz' },
+        { label: 'All 21 RRB Regional Portals', badge: 'ZONES', badgeColor: 'bg-white/10 text-slate-200', icon: MapPin, onClick: () => handleNav('rrb'), active: activeTab === 'rrb' || String(activeTab).startsWith('rrb/') },
         { label: 'Syllabus & Vacancies', icon: FileText, onClick: () => handleNav('syllabus'), active: activeTab === 'syllabus' },
         { label: 'Recommended Books', icon: ShoppingBag, onClick: () => handleNav('books'), active: activeTab === 'books' },
       ],
@@ -110,9 +110,9 @@ export default function Navbar({
     {
       heading: 'TESTS & PRACTICE',
       items: [
-        { label: 'Test Series (1,075+ Mocks)', badge: 'LIVE', badgeColor: 'bg-teal-500/20 text-teal-300', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
-        { label: 'Topic-Wise PYQ Bank', badge: 'NEW', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: Search, onClick: () => handleNav('pyq-explorer'), active: activeTab === 'pyq-explorer' },
-        { label: 'Daily Rapid Quiz', badge: 'STREAK', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Zap, onClick: () => handleNav('daily-quiz'), active: activeTab === 'daily-quiz' },
+        { label: 'Test Series (1,075+ Mocks)', badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
+        { label: 'Topic-Wise PYQ Bank', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Search, onClick: () => handleNav('pyq-explorer'), active: activeTab === 'pyq-explorer' },
+        { label: 'Daily Rapid Quiz', badge: 'STREAK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('daily-quiz'), active: activeTab === 'daily-quiz' },
         { label: 'गलती डायरी (Mistake CBT)', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
         { label: 'Solved Shift PDFs', icon: FileText, onClick: () => { setDrawerOpen(false); onOpenPdfModal?.(); } },
       ],
@@ -120,23 +120,23 @@ export default function Navbar({
     {
       heading: 'TOOLS & COMMUNITY',
       items: [
-        { label: 'Paramedical 2026 Answer Key', badge: 'OUT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: FileText, onClick: () => handleNav('tools/rrb-paramedical-answer-key-calculator'), active: activeTab === 'tools/rrb-paramedical-answer-key-calculator' },
-        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-teal-500/20 text-teal-300', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key') && activeTab !== 'tools/rrb-paramedical-answer-key-calculator') },
-        { label: 'AI Photo Doubt Solver', badge: 'AI', badgeColor: 'bg-indigo-500/20 text-indigo-300', icon: Sparkles, onClick: () => handleNav('tools/ai-photo-doubt-solver'), active: activeTab === 'tools/ai-photo-doubt-solver' },
-        { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
-        { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
-        { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
-        { label: 'Form Rejection Pre-Check', badge: 'AUDIT', badgeColor: 'bg-amber-500/20 text-amber-300', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-form-rejection-checker'), active: activeTab === 'tools/rrb-form-rejection-checker' },
-        { label: 'Syllabus & Weightage Tracker', badge: 'TRACK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: CheckSquare, onClick: () => handleNav('tools/syllabus-tracker'), active: activeTab === 'tools/syllabus-tracker' },
-        { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-amber-500/20 text-amber-300', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
-        { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-sky-500/20 text-sky-300', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
-        { label: 'A-1/A-2 Medical Eye Test', badge: 'EYE', badgeColor: 'bg-cyan-500/20 text-cyan-300', icon: Eye, onClick: () => handleNav('tools/rrb-medical-eye-test-simulator'), active: activeTab === 'tools/rrb-medical-eye-test-simulator' },
-        { label: 'DV & Caste Date Checker', badge: 'DV', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-document-verification-checker'), active: activeTab === 'tools/rrb-document-verification-checker' },
-        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
-        { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-amber-500/20 text-amber-300', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
-        { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-emerald-500/20 text-emerald-300', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
+        { label: 'Paramedical 2026 Answer Key', badge: 'OUT', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('tools/rrb-paramedical-answer-key-calculator'), active: activeTab === 'tools/rrb-paramedical-answer-key-calculator' },
+        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key') && activeTab !== 'tools/rrb-paramedical-answer-key-calculator') },
+        { label: 'AI Photo Doubt Solver', badge: 'AI', badgeColor: 'bg-white/10 text-slate-200', icon: Sparkles, onClick: () => handleNav('tools/ai-photo-doubt-solver'), active: activeTab === 'tools/ai-photo-doubt-solver' },
+        { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
+        { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
+        { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-white/10 text-slate-200', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
+        { label: 'Form Rejection Pre-Check', badge: 'AUDIT', badgeColor: 'bg-white/10 text-slate-200', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-form-rejection-checker'), active: activeTab === 'tools/rrb-form-rejection-checker' },
+        { label: 'Syllabus & Weightage Tracker', badge: 'TRACK', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('tools/syllabus-tracker'), active: activeTab === 'tools/syllabus-tracker' },
+        { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
+        { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
+        { label: 'A-1/A-2 Medical Eye Test', badge: 'EYE', badgeColor: 'bg-white/10 text-slate-200', icon: Eye, onClick: () => handleNav('tools/rrb-medical-eye-test-simulator'), active: activeTab === 'tools/rrb-medical-eye-test-simulator' },
+        { label: 'DV & Caste Date Checker', badge: 'DV', badgeColor: 'bg-white/10 text-slate-200', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-document-verification-checker'), active: activeTab === 'tools/rrb-document-verification-checker' },
+        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-white/10 text-slate-200', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
+        { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-white/10 text-slate-200', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
+        { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-white/10 text-slate-200', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
         { label: 'About, Privacy & Policies', icon: ShieldCheck, onClick: () => handleNav('privacy-policy'), active: LEGAL_PAGE_KEYS.includes(activeTab) },
-        { label: `RRB Alerts (${MONETIZATION_CONFIG.community.telegramAlertsChannelName || '@RRB_Alerts_Official'})`, badge: 'LIVE', badgeColor: 'bg-rose-500/20 text-rose-300', icon: Send, href: MONETIZATION_CONFIG.community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official' },
+        { label: `RRB Alerts (${MONETIZATION_CONFIG.community.telegramAlertsChannelName || '@RRB_Alerts_Official'})`, badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: Send, href: MONETIZATION_CONFIG.community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official' },
         { label: `Study Hub (${MONETIZATION_CONFIG.community.telegramChannelName})`, icon: Send, href: MONETIZATION_CONFIG.community.telegramChannelUrl },
         { label: `Doubt Group (${MONETIZATION_CONFIG.community.telegramGroupName})`, icon: Sparkles, href: MONETIZATION_CONFIG.community.telegramGroupUrl },
       ],
@@ -167,13 +167,13 @@ export default function Navbar({
   return (
     <>
       {/* Clean Single-Row Sticky Header with Scroll Elevation & Reading Hairline */}
-      <header className="rp-sticky-header sticky top-0 z-40 print:hidden bg-[#090E1A]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-sm relative">
+      <header className="rp-sticky-header rp-navy-chrome sticky top-0 z-40 print:hidden border-b border-[#0D2238] relative">
         <div
           aria-hidden="true"
-          className="rp-scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-teal-400 via-cyan-300 to-amber-400 opacity-85"
+          className="rp-scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#F06414]"
         />
         <div className="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6 xl:px-8">
-          <div className="flex items-center justify-between gap-1.5 sm:gap-2 h-14 sm:h-16 min-w-0">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 h-16 min-w-0">
             {/* Left: Mobile Drawer Trigger + Brand Identity + Exam Goal Switcher */}
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
@@ -182,7 +182,7 @@ export default function Navbar({
                 aria-label="Open navigation menu"
                 aria-expanded={drawerOpen}
                 aria-controls="railwayprep-drawer"
-                className="lg:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-xl text-slate-200 hover:text-white hover:bg-slate-800/80 transition-colors cursor-pointer touch-manipulation shrink-0"
+                className="lg:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -200,13 +200,13 @@ export default function Navbar({
                   loading="eager"
                   fetchPriority="high"
                   decoding="sync"
-                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl object-cover border border-teal-500/40 shadow-sm shrink-0"
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-md object-cover border border-white/25 shadow-sm shrink-0"
                 />
                 <div className="flex items-center gap-1 whitespace-nowrap">
-                  <span className="font-display text-[13px] sm:text-base font-extrabold tracking-tight text-white">
+                  <span className="font-display text-[15px] sm:text-[17px] font-extrabold tracking-tight text-white">
                     RailwayPrep
                   </span>
-                  <span className="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35 leading-none shrink-0">
+                  <span className="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border border-white/30 text-slate-200 leading-none shrink-0">
                     PRO
                   </span>
                 </div>
@@ -217,15 +217,15 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => setGoalDropdownOpen((prev) => !prev)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500/50 text-xs text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/15 hover:border-white/40 text-xs text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <span className="w-2 h-2 rounded-full bg-teal-400 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
                   <span className="font-semibold text-white truncate max-w-[125px]">{selectedGoal}</span>
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </button>
 
                 {goalDropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-64 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl py-1.5 z-50">
+                  <div className="absolute left-0 mt-2 w-64 rounded-lg bg-[#16324F] border border-white/20 shadow-lg py-1.5 z-50">
                     <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                       Select Target Railway Exam
                     </div>
@@ -234,12 +234,12 @@ export default function Navbar({
                         key={goal}
                         type="button"
                         onClick={() => handleGoalSelect(goal)}
-                        className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-slate-800 transition-colors cursor-pointer ${
-                          selectedGoal === goal ? 'text-teal-400 font-bold bg-slate-800/60' : 'text-slate-300'
+                        className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer ${
+                          selectedGoal === goal ? 'text-[#FF9E5E] font-bold bg-white/10' : 'text-slate-300'
                         }`}
                       >
                         <span>{goal}</span>
-                        {selectedGoal === goal && <span className="text-teal-400">✓</span>}
+                        {selectedGoal === goal && <span className="text-[#FF9E5E]" aria-hidden="true">✓</span>}
                       </button>
                     ))}
                   </div>
@@ -267,17 +267,17 @@ export default function Navbar({
                       }
                     }}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`rp-press relative min-h-[40px] px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
+                    className={`rp-press relative min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
                       isActive
-                        ? 'text-teal-300 bg-teal-500/12 font-bold'
-                        : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                        ? 'text-white bg-white/10 font-bold'
+                        : 'text-slate-300 hover:text-white hover:bg-white/10'
                     }`}
                   >
                     {lnk.label}
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-teal-400"
+                        className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#F06414]"
                       />
                     )}
                   </a>
@@ -290,10 +290,10 @@ export default function Navbar({
                   type="button"
                   onClick={() => setExploreMenuOpen((prev) => !prev)}
                   aria-expanded={exploreMenuOpen}
-                  className={`min-h-[40px] px-2.5 xl:px-3 py-2 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                  className={`min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1 ${
                     isExploreActive || exploreMenuOpen
-                      ? 'text-teal-300 bg-teal-500/12 font-bold'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                      ? 'text-white bg-white/10 font-bold'
+                      : 'text-slate-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   <span>Tools</span>
@@ -301,7 +301,7 @@ export default function Navbar({
                 </button>
 
                 {exploreMenuOpen && (
-                  <div className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[520px] rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl p-4 z-50 grid grid-cols-2 gap-4">
+                  <div className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[520px] rounded-lg bg-[#16324F] border border-white/15 shadow-lg p-4 z-50 grid grid-cols-2 gap-4">
                     <div>
                       <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                         Smart Aspirant Tools
@@ -322,9 +322,9 @@ export default function Navbar({
                               key={item.tab}
                               type="button"
                               onClick={() => handleNav(item.tab)}
-                              className="w-full text-left px-2.5 py-2 rounded-xl hover:bg-slate-800/80 transition-colors flex items-center gap-2.5 cursor-pointer"
+                              className="w-full text-left px-2.5 py-2 rounded-md hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
                             >
-                              <span className="w-7 h-7 rounded-lg bg-teal-500/12 border border-teal-500/25 text-teal-400 flex items-center justify-center shrink-0">
+                              <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-[#FF9E5E] flex items-center justify-center shrink-0">
                                 <Icon className="w-3.5 h-3.5" />
                               </span>
                               <div className="min-w-0">
@@ -356,9 +356,9 @@ export default function Navbar({
                               key={item.tab}
                               type="button"
                               onClick={() => handleNav(item.tab)}
-                              className="w-full text-left px-2.5 py-2 rounded-xl hover:bg-slate-800/80 transition-colors flex items-center gap-2.5 cursor-pointer"
+                              className="w-full text-left px-2.5 py-2 rounded-md hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
                             >
-                              <span className="w-7 h-7 rounded-lg bg-amber-500/12 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
+                              <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-[#FF9E5E] flex items-center justify-center shrink-0">
                                 <Icon className="w-3.5 h-3.5" />
                               </span>
                               <div className="min-w-0">
@@ -381,7 +381,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onInstallApp}
-                  className="hidden 2xl:flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 hover:bg-emerald-500/25 text-[11px] font-bold text-emerald-300 transition-colors cursor-pointer shrink-0"
+                  className="hidden 2xl:flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-white/10 border border-white/25 hover:bg-white/15 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer shrink-0"
                   title="Install RailwayPrep App"
                 >
                   <Smartphone className="w-3.5 h-3.5" />
@@ -396,11 +396,11 @@ export default function Navbar({
                   onClick={onOpenSearch}
                   aria-label="Search tests, tools, NCERT chapters, and RRB zones"
                   title="Search (⌘K or /)"
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-teal-500/50 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
                 >
-                  <Search className="w-4 h-4 text-teal-400" />
+                  <Search className="w-4 h-4 text-[#FF9E5E]" />
                   <span className="hidden 2xl:inline text-[11px] font-medium text-slate-400">Search</span>
-                  <kbd className="hidden 2xl:inline px-1.5 py-0.2 rounded bg-slate-800 text-[10px] font-mono text-slate-400">
+                  <kbd className="hidden 2xl:inline px-1.5 py-0.2 rounded-sm bg-white/10 text-[10px] font-mono text-slate-300">
                     ⌘K
                   </kbd>
                 </button>
@@ -413,12 +413,12 @@ export default function Navbar({
                   onClick={onToggleTheme}
                   aria-label={theme === 'light' ? 'Switch to Dark Night Study Theme' : 'Switch to Light Paper Theme'}
                   title={theme === 'light' ? 'Night Study (Dark Mode)' : 'Paper Mode (Light Theme)'}
-                  className="hidden min-[430px]:flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-teal-500/50 text-slate-200 transition-colors cursor-pointer touch-manipulation"
+                  className="hidden min-[430px]:flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
                 >
                   {theme === 'light' ? (
-                    <Moon className="w-4 h-4 text-indigo-400" />
+                    <Moon className="w-4 h-4 text-slate-200" />
                   ) : (
-                    <Sun className="w-4 h-4 text-amber-400" />
+                    <Sun className="w-4 h-4 text-[#FF9E5E]" />
                   )}
                 </button>
               )}
@@ -427,11 +427,12 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
-                className="min-w-[42px] min-h-[40px] flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-[11px] font-bold text-slate-200 hover:border-teal-500/50 transition-colors cursor-pointer touch-manipulation"
+                className="min-w-[42px] min-h-[40px] flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
                 title="Switch Language (हिंदी / English)"
               >
-                <Globe className="w-3.5 h-3.5 text-teal-400" />
-                <span>{selectedLang === 'hi' ? 'हिं' : 'EN'}</span>
+                <span className={selectedLang === 'en' ? 'text-white font-bold' : 'text-slate-400'}>EN</span>
+                <span aria-hidden="true" className="text-slate-500">|</span>
+                <span className={selectedLang === 'hi' ? 'text-white font-bold' : 'text-slate-400'}>हिं<span className="hidden min-[430px]:inline">दी</span></span>
               </button>
 
               {/* Focus Pomodoro Toggle */}
@@ -439,7 +440,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onToggleFocusTimer}
-                  className="hidden sm:flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-teal-500/50 text-teal-300 transition-colors cursor-pointer touch-manipulation"
+                  className="hidden sm:flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-white transition-colors cursor-pointer touch-manipulation"
                   title="Library Focus Pomodoro Timer"
                   aria-label="Open Library Focus Timer"
                 >
@@ -451,12 +452,12 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => (user ? onOpenDashboard() : handleNav('daily-quiz'))}
-                className="hidden sm:flex items-center justify-center gap-1 min-h-[40px] px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 hover:border-amber-400 text-[11px] font-bold text-amber-300 transition-colors cursor-pointer tabular-nums"
+                className="hidden sm:flex items-center justify-center gap-1 min-h-[40px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer tabular-nums"
                 title={`Daily Study Streak: ${studyStreak?.activeStreak || 0} Days`}
               >
                 <Flame
                   className={`w-3.5 h-3.5 ${
-                    (studyStreak?.activeStreak || 0) > 0 ? 'fill-amber-400 text-amber-400' : 'text-slate-400'
+                    (studyStreak?.activeStreak || 0) > 0 ? 'fill-[#F06414] text-[#F06414]' : 'text-slate-400'
                   }`}
                 />
                 <span>{studyStreak?.activeStreak || 0}d</span>
@@ -466,9 +467,9 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="rp-cta-amber min-h-[40px] flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 text-[11px] sm:text-xs font-extrabold hover:brightness-105 cursor-pointer shrink-0 touch-manipulation"
+                className="min-h-[42px] flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
               >
-                <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-slate-950" />
+                <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C24E0A]" />
                 <span className="hidden md:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
                 <span className="md:hidden">PRO</span>
               </button>
@@ -478,10 +479,10 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenDashboard}
-                  className="rp-press min-h-[40px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-teal-400/50 hover:border-teal-300 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-press min-h-[40px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
-                  <span className="w-5 h-5 rounded-full bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
+                  <span className="w-5 h-5 rounded-full bg-white text-[#102A43] font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
                     {(profile?.full_name || user?.email || 'U').charAt(0)}
                   </span>
                   <span className="hidden sm:inline max-w-[80px] truncate">
@@ -492,7 +493,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="rp-cta-primary min-h-[40px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-[11px] sm:text-xs font-extrabold cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-cta-primary min-h-[42px] flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
                 >
                   <LogIn className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Login</span>
@@ -513,17 +514,17 @@ export default function Navbar({
           id="railwayprep-drawer"
         >
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/60"
             onClick={() => setDrawerOpen(false)}
           />
 
-          <aside className="relative z-10 w-[82vw] max-w-[310px] h-[100svh] bg-[#0B1020] border-r border-slate-800 shadow-2xl flex flex-col overflow-y-auto overscroll-contain no-scrollbar">
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-800/80 sticky top-0 bg-[#0B1020]/95 backdrop-blur-md z-10">
+          <aside className="rp-navy-chrome relative z-10 w-[82vw] max-w-[310px] h-[100svh] border-r border-white/15 shadow-lg flex flex-col overflow-y-auto overscroll-contain no-scrollbar">
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/15 sticky top-0 bg-[#102A43] z-10">
               <div className="flex items-center gap-2.5">
                 <img
                   src="/logo.webp"
                   alt="RailwayPrep PRO"
-                  className="w-8 h-8 rounded-lg object-cover border border-teal-500/40"
+                  className="w-8 h-8 rounded-lg object-cover border border-white/25"
                 />
                 <span className="font-display text-base font-extrabold text-white">RailwayPrep PRO</span>
               </div>
@@ -533,9 +534,9 @@ export default function Navbar({
                     type="button"
                     onClick={onToggleTheme}
                     aria-label="Toggle Light or Dark theme"
-                    className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-md bg-[#16324F] text-slate-300 border border-white/15 cursor-pointer"
                   >
-                    {theme === 'light' ? <Moon className="w-4 h-4 text-indigo-400" /> : <Sun className="w-4 h-4 text-amber-400" />}
+                    {theme === 'light' ? <Moon className="w-4 h-4 text-slate-200" /> : <Sun className="w-4 h-4 text-[#FF9E5E]" />}
                   </button>
                 )}
                 <button
@@ -543,29 +544,29 @@ export default function Navbar({
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close navigation menu"
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-xl bg-slate-900 text-slate-300 hover:text-white border border-slate-800 cursor-pointer"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-md bg-[#16324F] text-slate-300 hover:text-white border border-white/15 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="p-4 border-b border-slate-800/80 space-y-3 bg-slate-950/40">
+            <div className="p-4 border-b border-white/15 space-y-3 bg-white/5">
               {user ? (
                 <button
                   type="button"
                   onClick={() => { setDrawerOpen(false); onOpenDashboard(); }}
-                  className="w-full p-3 rounded-2xl bg-slate-900 border border-teal-500/40 flex items-center justify-between gap-2 text-left cursor-pointer"
+                  className="w-full p-3 rounded-lg bg-[#16324F] border border-white/25 flex items-center justify-between gap-2 text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-xl bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center uppercase shrink-0">
+                    <div className="w-9 h-9 rounded-md bg-white text-[#102A43] font-extrabold flex items-center justify-center uppercase shrink-0">
                       {(profile?.full_name || user?.email || 'U').charAt(0)}
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-white truncate">
                         {profile?.full_name || user?.email?.split('@')[0]}
                       </div>
-                      <div className="text-[10px] text-teal-300 font-semibold">
+                      <div className="text-[10px] text-white font-semibold">
                         {hasPassPro ? 'Pass Pro Active ✓' : 'Free Member'} • {studyStreak?.activeStreak || 0}d Streak
                       </div>
                     </div>
@@ -576,7 +577,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => { setDrawerOpen(false); onOpenAuth(); }}
-                  className="w-full p-3 rounded-2xl bg-teal-500 text-slate-950 font-extrabold text-xs flex items-center justify-between shadow-lg cursor-pointer"
+                  className="rp-cta-primary w-full p-3 font-bold text-xs flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-2">
                     <LogIn className="w-4 h-4 stroke-[2.5]" />
@@ -593,10 +594,10 @@ export default function Navbar({
                 <select
                   value={selectedGoal}
                   onChange={(e) => handleGoalSelect(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-teal-400 text-xs text-white font-semibold focus:outline-none cursor-pointer"
+                  className="w-full px-3 py-2 rounded-md bg-[#16324F] border border-white/15 focus:border-white/50 text-xs text-white font-semibold focus:outline-none cursor-pointer"
                 >
                   {GOALS.map((goal) => (
-                    <option key={goal} value={goal} className="bg-slate-900 text-white">
+                    <option key={goal} value={goal} className="bg-[#102A43] text-white">
                       {goal}
                     </option>
                   ))}
@@ -612,10 +613,10 @@ export default function Navbar({
                     setDrawerOpen(false);
                     onInstallApp();
                   }}
-                  className="w-full p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-bold text-xs flex items-center justify-between gap-2 cursor-pointer"
+                  className="w-full p-3 rounded-lg bg-white/10 border border-white/25 text-slate-200 font-bold text-xs flex items-center justify-between gap-2 cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <Smartphone className="w-4 h-4 text-emerald-400" />
+                    <Smartphone className="w-4 h-4 text-[#FF9E5E]" />
                     <span>Install Mobile App (Fast Access)</span>
                   </span>
                   <ChevronRight className="w-4 h-4 shrink-0" />
@@ -629,10 +630,10 @@ export default function Navbar({
                   <div className="space-y-0.5">
                     {section.items.map((item) => {
                       const Icon = item.icon;
-                      const baseCls = `w-full px-3 py-2.5 rounded-xl text-xs font-semibold flex items-center justify-between gap-2 transition-colors ${
+                      const baseCls = `w-full px-3 py-2.5 rounded-md text-xs font-semibold flex items-center justify-between gap-2 transition-colors ${
                         item.active
-                          ? 'bg-teal-500/15 text-teal-300 font-bold border border-teal-500/30'
-                          : 'text-slate-200 hover:bg-slate-800/70'
+                          ? 'bg-white/10 text-white font-bold border border-white/25'
+                          : 'text-slate-200 hover:bg-white/10'
                       }`;
                       if (item.href) {
                         return (
@@ -645,7 +646,7 @@ export default function Navbar({
                             className={baseCls}
                           >
                             <span className="flex items-center gap-2.5">
-                              <Icon className="w-4 h-4 text-sky-400 shrink-0" />
+                              <Icon className="w-4 h-4 text-slate-300 shrink-0" />
                               <span>{item.label}</span>
                             </span>
                             <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
@@ -660,7 +661,7 @@ export default function Navbar({
                           className={`${baseCls} cursor-pointer text-left`}
                         >
                           <span className="flex items-center gap-2.5">
-                            <Icon className={`w-4 h-4 shrink-0 ${item.active ? 'text-teal-400' : 'text-slate-400'}`} />
+                            <Icon className={`w-4 h-4 shrink-0 ${item.active ? 'text-[#FF9E5E]' : 'text-slate-400'}`} />
                             <span>{item.label}</span>
                           </span>
                           {item.badge && (

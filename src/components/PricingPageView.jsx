@@ -54,6 +54,10 @@ export default function PricingPageView({
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasDirectUpi = Boolean(payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId));
   const [openFaq, setOpenFaq] = useState(0);
+  const expressPlan = payments.plans?.cbat_express_15d || { price: 19, regularPrice: 99, validityDays: 15 };
+  const annualPlan = payments.plans?.pass_pro_annual || { price: payments.passProPrice, regularPrice: payments.passProRegularPrice, validityDays: payments.passProValidityDays };
+  const mahaPlan = payments.plans?.maha_pack_vip || { price: 149, regularPrice: 999, validityDays: 365 };
+  const offPct = (plan) => Math.round((1 - plan.price / plan.regularPrice) * 100);
 
   const handleLink = (e, routeKey) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateRoute) {
@@ -64,26 +68,26 @@ export default function PricingPageView({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 text-[#1C2733]">
       {/* Header */}
-      <header className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 border border-amber-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider">
+      <header className="max-w-3xl space-y-2">
+        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white border border-[#DFE3E8] text-[#102A43] text-xs font-bold uppercase tracking-wider">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Transparent INR Pricing • No Auto-Renewal</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="text-[22px] sm:text-[26px] font-semibold text-[#102A43] tracking-tight">
           Affordable Access Built for{' '}
-          <span className="text-teal-400">Indian Railway Aspirants</span>
+          Indian Railway Aspirants
         </h1>
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <p className="text-[13.5px] text-[#3D4A57] leading-6">
           Start free without credit cards. Upgrade to Pass Pro anytime for{' '}
-          <strong className="text-white tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 1,075+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
+          <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 1,075+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
       </header>
 
       {/* Visual All-Access Showcase Card */}
-      <div className="rounded-3xl bg-slate-900/80 border border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-xl">
-        <div className="rp-keep-dark md:col-span-5 relative aspect-[16/9] md:aspect-auto bg-[#090E1A] overflow-hidden">
+      <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div className="md:col-span-5 relative aspect-[16/9] md:aspect-auto bg-[#F2F4F7] overflow-hidden">
           <img
             src="/images/promo-pass-pro.webp"
             alt="RailwayPrep Pass Pro All-Access Benefits"
@@ -94,48 +98,47 @@ export default function PricingPageView({
             decoding="async"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent to-[#0F172A]/70 pointer-events-none" />
         </div>
-        <div className="md:col-span-7 p-5 sm:p-6 flex flex-col justify-center gap-3">
-          <div className="text-[11px] font-extrabold uppercase tracking-wider text-teal-400">
+        <div className="md:col-span-7 p-4 flex flex-col justify-center gap-3">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FB8]">
             All-in-One CBT + NCERT Labs + AI Vault
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
-            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div className="text-base font-black text-white">1,075+</div>
-              <div className="text-[10px] text-slate-400 font-semibold">Official Shifts</div>
+            <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
+              <div className="text-[15px] font-semibold text-[#102A43]">1,075+</div>
+              <div className="text-xs text-[#68707A] leading-5">Official Shifts</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div className="text-base font-black text-teal-300">26 + 13</div>
-              <div className="text-[10px] text-slate-400 font-semibold">NCERT &amp; Maths</div>
+            <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
+              <div className="text-[15px] font-semibold text-[#102A43]">26 + 13</div>
+              <div className="text-xs text-[#68707A] leading-5">NCERT &amp; Maths</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div className="text-base font-black text-amber-300">21,483+</div>
-              <div className="text-[10px] text-slate-400 font-semibold">Solved PYQs</div>
+            <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
+              <div className="text-[15px] font-semibold text-[#102A43]">21,483+</div>
+              <div className="text-xs text-[#68707A] leading-5">Solved PYQs</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
-              <div className="text-base font-black text-emerald-300">₹0 Auto</div>
-              <div className="text-[10px] text-slate-400 font-semibold">No Renewal Trap</div>
+            <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
+              <div className="text-[15px] font-semibold text-[#102A43]">₹0 Auto</div>
+              <div className="text-xs text-[#68707A] leading-5">No Renewal Trap</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* 3 Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
         {/* Plan 1: Free Forever */}
-        <div className="rp-card-editorial rounded-2xl bg-slate-900/80 border border-slate-800 p-6 flex flex-col justify-between">
+        <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-teal-400">Starter Plan</div>
-            <h2 className="font-display text-xl font-bold text-white mt-1">Free Aspirant Access</h2>
-            <div className="mt-4 flex items-baseline gap-1.5 tabular-nums">
-              <span className="font-display text-3xl font-extrabold text-white">₹0</span>
-              <span className="text-xs text-slate-400">/ Forever Free</span>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#1D6FB8]">Starter Plan</div>
+            <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">Free Aspirant Access</h2>
+            <div className="mt-3 flex items-baseline gap-1.5 tabular-nums">
+              <span className="text-[26px] font-semibold text-[#102A43]">₹0</span>
+              <span className="text-xs text-[#68707A]">/ Forever Free</span>
             </div>
-            <p className="text-xs text-slate-400 mt-2">
+            <p className="text-[13px] text-[#68707A] leading-5 mt-2">
               Ideal for trying our bilingual CBT engine, daily rapid quizzes, and full NCERT Class 9–10 science text notes.
             </p>
-            <ul className="mt-5 space-y-2.5 text-xs text-slate-200">
+            <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
               {[
                 'Shift 1 Full Paper of every exam (No Login Needed)',
                 'Shifts 2 & 3 unlocked free after Google/Email Login',
@@ -143,7 +146,7 @@ export default function PricingPageView({
                 'Daily Rapid Quizzes, Syllabus & Score Calculators',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -152,40 +155,36 @@ export default function PricingPageView({
           <button
             type="button"
             onClick={onStartFreeTest}
-            className="rp-press mt-6 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs cursor-pointer touch-manipulation"
+            className="rp-press mt-5 w-full py-2.5 rounded-md bg-[#F2F4F7] hover:bg-[#E8ECF0] border border-[#DFE3E8] text-[#102A43] font-semibold text-xs cursor-pointer touch-manipulation"
           >
-            Start Free Mock Test →
+            Start Free Mock Test
           </button>
         </div>
 
         {/* Plan 2: Pass Pro VIP (Featured) */}
-        <div className="rp-card-editorial rounded-2xl bg-slate-900 border-2 border-amber-400/75 p-6 flex flex-col justify-between shadow-2xl relative glow-gold">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] uppercase tracking-wider shadow whitespace-nowrap">
+        <div className="rounded-lg bg-white border border-[#F06414] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between relative">
+          <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded bg-[#102A43] text-white font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">
             Most Popular • Launch Price
           </div>
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-              <Crown className="w-3.5 h-3.5 fill-amber-400" />
+            <div className="text-xs font-bold uppercase tracking-wider text-[#F06414] flex items-center gap-1.5">
+              <Crown className="w-3.5 h-3.5 fill-[#F06414]" />
               <span>Annual All-Access + Maha Pack</span>
             </div>
-            <h2 className="font-display text-xl font-bold text-white mt-1">RailwayPrep Pass Pro</h2>
-            <div className="mt-4 flex items-baseline gap-2 tabular-nums">
-              <span className="font-display text-4xl font-extrabold text-amber-300">₹{payments.passProPrice}</span>
-              <span className="text-sm text-slate-500 line-through">₹{payments.passProRegularPrice}</span>
-              <span className="text-xs text-slate-300 font-semibold">/ {payments.passProValidityDays} Days</span>
+            <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">RailwayPrep Pass Pro</h2>
+            <div className="mt-3 flex items-baseline gap-2 tabular-nums">
+              <span className="text-[28px] font-semibold text-[#102A43]">₹{payments.passProPrice}</span>
+              <span className="text-sm text-[#68707A] line-through">₹{payments.passProRegularPrice}</span>
+              <span className="text-xs text-[#3D4A57] font-semibold">/ {payments.passProValidityDays} Days</span>
             </div>
-            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold tabular-nums">
-              <span className="px-2 py-0.5 rounded bg-emerald-500/12 border border-emerald-500/30 text-emerald-300">
-                15-Day Express: ₹19
-              </span>
-              <span className="px-2 py-0.5 rounded bg-amber-500/12 border border-amber-500/30 text-amber-300">
-                Maha Pack VIP (Unlimited AI): ₹149
-              </span>
+            <div className="mt-1 text-xs tabular-nums">
+              <span className="font-semibold text-[#F06414]">{offPct(annualPlan)}% OFF</span>
+              <span className="text-[#68707A]"> • Validity {annualPlan.validityDays} days • One-time payment, no auto-renewal</span>
             </div>
-            <p className="text-xs text-slate-300 mt-2">
+            <p className="text-[13px] text-[#3D4A57] leading-5 mt-2">
               Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
             </p>
-            <ul className="mt-5 space-y-2.5 text-xs text-slate-100">
+            <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
               {[
                 'All 1,075+ Full-Length Mocks, Pure Sectionals & 15 ITI Trades',
                 '21,483+ Topic-Wise PYQs + Unlimited Custom Mini CBTs',
@@ -194,57 +193,84 @@ export default function PricingPageView({
                 '100% Ad-Free VIP Reading & Test Mode',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="mt-6 space-y-2">
+          <div className="mt-5 space-y-2.5">
             <button
               type="button"
               onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="rp-cta-amber w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+              className="w-full py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
             >
-              <Crown className="w-4 h-4 fill-slate-950" />
-              <span>{hasPassPro ? 'Pass Pro Active ✓ Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
+              <Crown className="w-4 h-4 fill-current" />
+              <span>{hasPassPro ? 'Pass Pro Active — Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
-            <div className="grid grid-cols-2 gap-1.5 tabular-nums">
+            <div className="divide-y divide-[#DFE3E8] border border-[#DFE3E8] rounded-lg overflow-hidden tabular-nums">
               <button
                 type="button"
                 onClick={() => onOpenPassPro?.('paid', 'cbat_express_15d')}
-                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-teal-300 font-bold text-[11px] cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 bg-white hover:bg-[#F2F4F7] text-left cursor-pointer"
               >
-                ₹19 • 15-Day Express
+                <span className="w-4 h-4 rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[13px] font-semibold text-[#102A43]">15-Day Express</span>
+                  <span className="block text-xs text-[#68707A]">Validity {expressPlan.validityDays} days</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block text-sm font-semibold text-[#102A43]">₹{expressPlan.price} <span className="text-xs font-normal text-[#68707A] line-through">₹{expressPlan.regularPrice}</span></span>
+                  <span className="block text-[11px] font-semibold text-[#F06414]">{offPct(expressPlan)}% OFF</span>
+                </span>
               </button>
+              <div className="flex items-center gap-2.5 px-3 py-2.5 bg-[#FFF3EC]" aria-current="true">
+                <span className="w-4 h-4 rounded-full border-[5px] border-[#F06414] bg-white shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[13px] font-semibold text-[#102A43]">Pass Pro Annual</span>
+                  <span className="block text-xs text-[#68707A]">Validity {annualPlan.validityDays} days</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block text-sm font-semibold text-[#102A43]">₹{annualPlan.price} <span className="text-xs font-normal text-[#68707A] line-through">₹{annualPlan.regularPrice}</span></span>
+                  <span className="block text-[11px] font-semibold text-[#F06414]">{offPct(annualPlan)}% OFF</span>
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
-                className="py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-amber-500/35 text-amber-300 font-bold text-[11px] cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 bg-white hover:bg-[#F2F4F7] text-left cursor-pointer"
               >
-                ₹149 • Maha Pack VIP
+                <span className="w-4 h-4 rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[13px] font-semibold text-[#102A43]">Maha Pack Bundle (Unlimited AI)</span>
+                  <span className="block text-xs text-[#68707A]">Validity {mahaPlan.validityDays} days</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block text-sm font-semibold text-[#102A43]">₹{mahaPlan.price} <span className="text-xs font-normal text-[#68707A] line-through">₹{mahaPlan.regularPrice}</span></span>
+                  <span className="block text-[11px] font-semibold text-[#F06414]">{offPct(mahaPlan)}% OFF</span>
+                </span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Plan 3: Free Referral Trial */}
-        <div className="rp-card-editorial rounded-2xl bg-slate-900/80 border border-teal-500/35 p-6 flex flex-col justify-between">
+        <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FB8] flex items-center gap-1.5">
               <Gift className="w-3.5 h-3.5" />
               <span>Community Reward</span>
             </div>
-            <h2 className="font-display text-xl font-bold text-white mt-1">Earn Free Pass Pro</h2>
-            <div className="mt-4 flex items-baseline gap-1.5 tabular-nums">
-              <span className="font-display text-3xl font-extrabold text-emerald-300">₹0</span>
-              <span className="text-xs text-slate-400">/ 90 Days (4 Invites)</span>
+            <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">Earn Free Pass Pro</h2>
+            <div className="mt-3 flex items-baseline gap-1.5 tabular-nums">
+              <span className="text-[26px] font-semibold text-[#102A43]">₹0</span>
+              <span className="text-xs text-[#68707A]">/ 90 Days (4 Invites)</span>
             </div>
-            <p className="text-xs text-slate-400 mt-2">
+            <p className="text-[13px] text-[#68707A] leading-5 mt-2">
               Invite {referral.requiredCount} aspirants using your referral link (limited to first {referral.maxSeats} claimers) to unlock full test series & science labs free for 3 months.
             </p>
-            <ul className="mt-5 space-y-2.5 text-xs text-slate-200">
+            <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
               {[
                 'Unlocks All 1,075+ Mock Shifts & Trades',
                 'Unlocks All NCERT Interactive Pro Labs',
@@ -252,7 +278,7 @@ export default function PricingPageView({
                 'Instant auto-activation on 4th verified signup',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -261,26 +287,30 @@ export default function PricingPageView({
           <button
             type="button"
             onClick={() => onOpenPassPro?.('referral')}
-            className="mt-6 w-full py-3 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-black text-xs cursor-pointer transition-colors"
+            className="mt-5 w-full py-2.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] font-semibold text-xs cursor-pointer transition-colors"
           >
-            Open Referral Tracker →
+            Open Referral Tracker
           </button>
         </div>
       </div>
 
+      <p className="text-xs text-[#68707A] tabular-nums">
+        For comparison: Testbook Pass ₹799/yr • PracticeMock ₹699–1,299 (checked 11 Dec 2026). RailwayPrep Pass Pro is ₹{payments.passProPrice}/yr, one-time — no auto-renewal, no card mandate.
+      </p>
+
       {/* Trust & Billing Compliance Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-xs">
         <div className="flex items-start gap-2.5">
-          <Lock className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+          <Lock className="w-4 h-4 text-[#102A43] shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold text-white">
+            <div className="font-semibold text-[#102A43]">
               {hasRazorpayKey
                 ? 'Secure Online Checkout'
                 : hasDirectUpi
                 ? `Direct UPI & PayZapp QR (${payments.upiId})`
                 : 'Secure Online Checkout'}
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-[#68707A] leading-5">
               {hasRazorpayKey && hasDirectUpi
                 ? `Pay via Razorpay (Cards/NetBanking) or directly via UPI/QR (${payments.upiId}) with 12-digit UTR verification.`
                 : hasRazorpayKey
@@ -292,52 +322,61 @@ export default function PricingPageView({
           </div>
         </div>
         <div className="flex items-start gap-2.5">
-          <Zap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <Zap className="w-4 h-4 text-[#1D6FB8] shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold text-white">Instant Digital Delivery</div>
-            <div className="text-[11px] text-slate-400">
+            <div className="font-semibold text-[#102A43]">Instant Digital Delivery</div>
+            <div className="text-xs text-[#68707A] leading-5">
               100% online service; zero shipping charges. Read{' '}
-              <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-teal-300 underline">
+              <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#1D6FB8] underline">
                 Digital Delivery Policy
               </a>.
             </div>
           </div>
         </div>
         <div className="flex items-start gap-2.5">
-          <ShieldCheck className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+          <ShieldCheck className="w-4 h-4 text-[#1D6FB8] shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold text-white">Clear Refund Protection</div>
-            <div className="text-[11px] text-slate-400">
+            <div className="font-semibold text-[#102A43]">Clear Refund Protection</div>
+            <div className="text-xs text-[#68707A] leading-5">
               Duplicate or failed debits refunded within 5–7 business days.{' '}
-              <a href="/refund-policy" onClick={(e) => handleLink(e, 'refund-policy')} className="text-teal-300 underline">
+              <a href="/refund-policy" onClick={(e) => handleLink(e, 'refund-policy')} className="text-[#1D6FB8] underline">
                 Refund Policy
               </a>.
+            </div>
+          </div>
+        </div>
+        <div className="flex items-start gap-2.5">
+          <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
+          <div>
+            <div className="font-semibold text-[#102A43]">No Auto-Renewal</div>
+            <div className="text-xs text-[#68707A] leading-5">
+              One-time payment only. Your plan simply expires at the end of its validity — nothing is charged again.
             </div>
           </div>
         </div>
       </div>
 
       {/* Feature Comparison Table */}
-      <section className="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-          <h2 className="font-display text-base sm:text-lg font-bold text-white">Free vs Pass Pro Feature Breakdown</h2>
-          <span className="text-[11px] font-semibold text-slate-400">Currency: INR (₹)</span>
+      <section className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden">
+        <div className="px-4 py-3 border-b border-[#DFE3E8] flex items-center justify-between">
+          <h2 className="text-[17px] font-semibold text-[#102A43]">Free vs Pass Pro Feature Breakdown</h2>
+          <span className="text-[11px] font-semibold text-[#68707A]">Currency: INR (₹)</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-[13px]">
             <thead>
-              <tr className="bg-slate-900/90 text-slate-300 border-b border-slate-800">
-                <th className="py-3 px-5 font-bold">Portal Capability</th>
-                <th className="py-3 px-5 font-bold">Free Account (₹0)</th>
-                <th className="py-3 px-5 font-black text-amber-300">Pass Pro (₹{payments.passProPrice}/Yr)</th>
+              <tr className="bg-[#F2F4F7] text-[#102A43]">
+                <th className="py-2.5 px-4 font-semibold border border-[#DFE3E8]">Portal Capability</th>
+                <th className="py-2.5 px-4 font-semibold border border-[#DFE3E8]">Free Account (₹0)</th>
+                <th className="py-2.5 px-4 font-semibold text-[#102A43] border border-[#DFE3E8]">Pass Pro (₹{payments.passProPrice}/Yr)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70">
+            <tbody>
               {FEATURE_MATRIX.map((row) => (
-                <tr key={row.name} className="hover:bg-slate-900/40">
-                  <td className="py-3 px-5 font-semibold text-white">{row.name}</td>
-                  <td className="py-3 px-5 text-slate-400">{row.free}</td>
-                  <td className="py-3 px-5 font-bold text-emerald-300">{row.pro}</td>
+                <tr key={row.name} className="hover:bg-[#F2F4F7]">
+                  <td className="py-2.5 px-4 font-semibold text-[#102A43] border border-[#DFE3E8]">{row.name}</td>
+                  <td className="py-2.5 px-4 text-[#68707A] border border-[#DFE3E8]">{row.free}</td>
+                  <td className="py-2.5 px-4 font-semibold text-[#102A43] border border-[#DFE3E8]"><span className="inline-flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0 mt-0.5" />{row.pro}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -346,23 +385,23 @@ export default function PricingPageView({
       </section>
 
       {/* FAQs */}
-      <section className="space-y-3">
-        <h2 className="text-lg sm:text-xl font-black text-white">Billing & Subscription FAQs</h2>
-        <div className="space-y-2.5">
+      <section>
+        <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] mb-3">Billing &amp; Subscription FAQs</h2>
+        <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] divide-y divide-[#DFE3E8] overflow-hidden">
           {PRICING_FAQS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div key={item.q} className="rounded-2xl bg-slate-900/70 border border-slate-800 overflow-hidden">
+              <div key={item.q} className="bg-white">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-white cursor-pointer"
+                  className="w-full px-4 py-3 text-left flex items-center justify-between gap-3 text-sm font-semibold text-[#102A43] cursor-pointer"
                 >
                   <span>{item.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#68707A] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs text-slate-300 leading-relaxed border-t border-slate-800/60 pt-2.5">
+                  <div className="px-4 pb-3.5 text-[13.5px] text-[#3D4A57] leading-6">
                     {item.a}
                   </div>
                 )}
