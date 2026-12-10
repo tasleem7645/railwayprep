@@ -1061,3 +1061,66 @@ export function applyDocumentSeo(routeKey) {
     document.head.appendChild(link);
   });
 }
+
+// --- Structured data (JSON-LD) builders, shared by SPA views and the static
+// generator (scripts/generate-seo-pages.mjs) so both emit identical schema
+// for the same visible content. ---
+
+// faqs: [{ q, a }] (SPA shape) or [[q, a]] (static generator shape).
+export function buildFaqPageSchema(faqs = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => {
+      const [q, a] = Array.isArray(faq) ? faq : [faq.q, faq.a];
+      return {
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      };
+    }),
+  };
+}
+
+// items: [{ name, path }] with site-relative paths ('/' for home), or
+// [{ name, url }] with absolute URLs. Order = breadcrumb order.
+export function buildBreadcrumbListSchema(items = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url || (item.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${item.path}`),
+    })),
+  };
+}
+
+// Inject JSON-LD <script> tags into <head> for the current SPA view and
+// return a cleanup function that removes exactly what was added. A schema
+// that is already present verbatim (e.g. baked into the static HTML for a
+// direct page load) is not duplicated.
+export function injectPageJsonLd(schemas = []) {
+  if (typeof document === 'undefined') return () => {};
+  const existing = new Set();
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+    try {
+      existing.add(JSON.stringify(JSON.parse(el.textContent || '')));
+    } catch {
+      // Ignore malformed third-party JSON-LD; it is not ours to manage.
+    }
+  });
+  const added = [];
+  schemas.filter(Boolean).forEach((schema) => {
+    const json = JSON.stringify(schema);
+    if (existing.has(json)) return;
+    const el = document.createElement('script');
+    el.setAttribute('type', 'application/ld+json');
+    el.setAttribute('data-rp-jsonld', schema['@type'] || 'schema');
+    el.textContent = json;
+    document.head.appendChild(el);
+    added.push(el);
+  });
+  return () => added.forEach((el) => el.remove());
+}

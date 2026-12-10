@@ -16,7 +16,7 @@ import {
   downloadPaymentReceiptPng,
   printPaymentReceiptPdf,
 } from '../utils/paymentReceiptGenerator';
-import { trackEvent } from '../utils/googleServices';
+import { trackEvent } from '../analytics';
 import { TEST_COUNT_LABEL } from '../constants';
 
 export default function PassProModal({
@@ -235,7 +235,7 @@ export default function PassProModal({
   };
 
   const handleCopyRef = () => {
-    trackEvent('referral_share', { channel: 'copy_link' });
+    trackEvent('referral_share', { channel: 'copy' });
     navigator.clipboard?.writeText(refLink);
     setCopiedRef(true);
     setTimeout(() => setCopiedRef(false), 2500);
@@ -257,6 +257,12 @@ export default function PassProModal({
       return;
     }
 
+    trackEvent('pass_pro_click', {
+      plan: activePlan.key,
+      action: 'checkout_start',
+      method: 'razorpay',
+      amount: effectivePrice,
+    });
     setCheckoutBusy(true);
     try {
       const RazorpaySDK = await loadRazorpayCheckout();
@@ -432,6 +438,11 @@ export default function PassProModal({
       } catch {}
       setAbandonedCheckout(false);
 
+      // Funnel key event — plan/amount only, NEVER the UTR value.
+      trackEvent('payment_utr_submit', {
+        plan: activePlan.key,
+        amount: effectivePrice,
+      });
       trackEvent('upi_utr_submitted', {
         amount: effectivePrice,
         upi_id: payments.upiId,
@@ -766,6 +777,11 @@ export default function PassProModal({
                             key={pl.key}
                             type="button"
                             onClick={() => {
+                              trackEvent('pass_pro_click', {
+                                plan: pl.key,
+                                action: 'plan_select',
+                                amount: pl.price,
+                              });
                               setSelectedPlanKey(pl.key);
                               if (pl.key === 'cbat_express_15d') {
                                 setAppliedCoupon(null);
@@ -1098,6 +1114,12 @@ export default function PassProModal({
                                 })}
                                 onClick={() => {
                                   markCheckoutIntentStarted();
+                                  trackEvent('pass_pro_click', {
+                                    plan: activePlan.key,
+                                    action: 'checkout_start',
+                                    method: 'upi_app',
+                                    amount: effectivePrice,
+                                  });
                                   trackEvent('upi_intent_click', {
                                     app: app.id,
                                     upi_id: payments.upiId,

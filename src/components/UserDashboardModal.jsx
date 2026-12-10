@@ -22,6 +22,7 @@ import {
 } from '../utils/questionTelemetry';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
 import AiInlineActionCard from './AiInlineActionCard';
+import { trackEvent } from '../analytics';
 import {
   exportIncomeProofCsv,
   exportUsersCrmCsv,
@@ -930,6 +931,7 @@ export default function UserDashboardModal({
                       <button
                         type="button"
                         onClick={() => {
+                          trackEvent('referral_share', { channel: 'copy' });
                           const url = `${window.location.origin}/?ref=${profile.referral_code}`;
                           navigator.clipboard?.writeText(url);
                           setCopiedLink(true);
@@ -947,6 +949,7 @@ export default function UserDashboardModal({
                         href={`https://wa.me/?text=${encodeURIComponent(`🚂 Bhai Railway ALP / NTPC / Group D ke 1,075+ mock tests real TCS iON CBT interface mein FREE practice karne ke liye mere invite link se join karo 👇\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
                         className="py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                       >
                         <Share2 className="w-3.5 h-3.5" />
@@ -956,6 +959,7 @@ export default function UserDashboardModal({
                         href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 1,075+ CBT Mock Tests Free Practice 👇')}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
                         className="py-2.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
                       >
                         <Send className="w-3.5 h-3.5" />

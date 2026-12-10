@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { PauseCircle, Play } from 'lucide-react';
 import LiveMegaBanner from './LiveMegaBanner';
 import AdBanner from './AdBanner';
 import HomeShowcaseSections from './HomeShowcaseSections';
-import DailyQuizCard from './DailyQuizCard';
-import HomeFaqSection from './HomeFaqSection';
+import { lazyWithRetry } from '../utils/chunkRecovery';
+
+// Bottom-most home sections: split out of the below-fold chunk, each in its
+// own boundary so neither blocks the showcase content above it.
+const DailyQuizCard = lazyWithRetry(() => import('./DailyQuizCard'), lazy);
+const HomeFaqSection = lazyWithRetry(() => import('./HomeFaqSection'), lazy);
 import { HOME_CATALOG_COUNTS } from '../data/featuredHomeTests';
 import { mapTrackKeyToNestedState } from '../utils/testSeriesHierarchy';
 
@@ -128,14 +132,30 @@ export default function HomeBelowFold({
         loadingTestId={loadingTestId}
       />
 
-      <DailyQuizCard onStartMock={() => onSetActiveTab('daily-quiz')} studyStreak={studyStreak} />
+      <Suspense
+        fallback={
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10" aria-hidden="true">
+            <div className="min-h-[280px] rounded-lg rp-shimmer" />
+          </div>
+        }
+      >
+        <DailyQuizCard onStartMock={() => onSetActiveTab('daily-quiz')} studyStreak={studyStreak} />
+      </Suspense>
 
-      <HomeFaqSection
-        onOpenRoute={(routeKey) => {
-          onSetActiveTab(routeKey);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
-      />
+      <Suspense
+        fallback={
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8" aria-hidden="true">
+            <div className="min-h-[420px] rounded-lg rp-shimmer" />
+          </div>
+        }
+      >
+        <HomeFaqSection
+          onOpenRoute={(routeKey) => {
+            onSetActiveTab(routeKey);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      </Suspense>
     </>
   );
 }

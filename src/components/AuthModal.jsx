@@ -22,6 +22,7 @@ import {
   loadGoogleIdentityScript,
   shouldUseGoogleIdentityServices,
 } from '../utils/googleIdentityAuth';
+import { trackEvent } from '../analytics';
 
 const isPasswordRecoveryUrl = () => {
   try {
@@ -86,6 +87,9 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const payload = buildSupabaseIdTokenPayload(response.credential, rawNonceRef.current);
       const { data, error } = await supabase.auth.signInWithIdToken(payload);
       if (error) throw error;
+      // Google sign-in covers both new and returning users; GA4 'login'
+      // with method=google (sign_up is only distinguishable for email).
+      if (data?.session) trackEvent('login', { method: 'google' });
       if (onAuthSuccessRef.current && data?.session) {
         onAuthSuccessRef.current(data.session);
       }
@@ -193,6 +197,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           },
         });
         if (error) throw error;
+        trackEvent('sign_up', { method: 'email' });
         if (data?.session) {
           if (onAuthSuccess) onAuthSuccess(data.session);
           onClose();
@@ -207,6 +212,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           password,
         });
         if (error) throw error;
+        trackEvent('login', { method: 'email' });
         if (onAuthSuccess) onAuthSuccess(data.session);
         onClose();
       }
