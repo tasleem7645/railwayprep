@@ -1,0 +1,352 @@
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, ChevronRight, ExternalLink, Play } from 'lucide-react';
+import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
+import {
+  EXAM_INFO_EXAMS,
+  EXAM_INFO_KINDS,
+  EXAM_INFO_LAST_UPDATED,
+  OFFICIAL_RRB_HOME,
+  cenNumbersForExam,
+  examInfoRouteKey,
+  getExamInfoPage,
+} from '../data/examInfoData';
+
+// Exam info pages: vacancy / notification / admit card / result for the
+// 6 exams. Facts come from railwaySyllabusData.js and the official-notice
+// cache (public/live_notices_cache.json). Nothing is invented: where the
+// current-cycle detail is not in repo data, the page says so and links to
+// the official RRB websites.
+
+const KIND_GUIDANCE = {
+  vacancy: {
+    intro: (exam) =>
+      `${exam.fullName} vacancy details from the official notification data we track: total posts, post-wise breakup where available, eligibility, age limit and pay level. Vacancy counts can change through corrigenda, so always confirm the final figure in the official notification PDF on your zone RRB website.`,
+    stepsTitle: 'How to check the official vacancy breakup',
+    steps: [
+      'Open your zone RRB website from the official links hub below.',
+      'Find the CEN notification PDF for this exam and open the vacancy annexure (zone-wise and category-wise tables).',
+      'Check post-wise eligibility and medical standard before choosing your RRB zone and post preferences.',
+    ],
+  },
+  notification: {
+    intro: (exam) =>
+      `${exam.fullName} notification details we track: CEN number, application dates from the notification data, eligibility and the selection stages. If a date below has passed or a new corrigendum has been issued, the official RRB notice is the final word.`,
+    stepsTitle: 'How to apply (official process)',
+    steps: [
+      'Apply only on the official RRB application portal linked from your zone RRB website. RailwayPrep never collects application forms or fees.',
+      'Keep a recent photograph and signature ready in the exact size the notification specifies.',
+      'After submitting, save the registration number and payment receipt for admit card and result stages.',
+    ],
+  },
+  'admit-card': {
+    intro: (exam) =>
+      `How to download the ${exam.fullName} e-call letter (admit card) and check exam city intimation. Admit cards are released only on the official RRB websites, usually a few days before the exam. RailwayPrep does not issue admit cards.`,
+    stepsTitle: 'How to download your admit card',
+    steps: [
+      'Open your zone RRB website from the official links hub below when the e-call letter link is active.',
+      'Log in with your registration number and date of birth / password as given in the official notice.',
+      'Download and print the e-call letter, and carry a valid original photo ID to the exam centre.',
+      'Exam city intimation is usually released before the admit card; check the same official link for your city and date.',
+    ],
+  },
+  result: {
+    intro: (exam) =>
+      `How to check the ${exam.fullName} result, scorecard and category-wise cutoff. Results and panels are published only by the zone RRBs. The expected cutoff benchmarks on RailwayPrep are preparation estimates, not official cutoffs.`,
+    stepsTitle: 'How to check your result and scorecard',
+    steps: [
+      'Open your zone RRB website from the official links hub below when the result notice is published.',
+      'Check the provisional panel / shortlist PDF for your roll number, then log in to view your scorecard.',
+      'Compare your normalized score with the official category-wise cutoff published with the result.',
+    ],
+  },
+};
+
+function formatDateKey(key) {
+  return key
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, (c) => c.toUpperCase())
+    .trim();
+}
+
+export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
+  const page = getExamInfoPage(routeKey);
+  const [notices, setNotices] = useState([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/live_notices_cache.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!cancelled && Array.isArray(data?.notices)) setNotices(data.notices);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!page) return null;
+  const { exam, kind, label, heading } = page;
+  const guidance = KIND_GUIDANCE[kind];
+  const entries = exam.syllabusIds
+    .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
+    .filter(Boolean);
+  const cens = cenNumbersForExam(exam, RAILWAY_SYLLABUS);
+  const matchedNotices = notices
+    .filter((n) => cens.includes(n.cen))
+    .slice(0, 6);
+
+  const nav = (tab, opts) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!onNavigateTab) return;
+    e.preventDefault();
+    onNavigateTab(tab, opts);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="bg-white text-[#1C2733]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#68707A] mb-3 flex-wrap">
+          <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="hover:underline">{exam.name}</a>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="text-[#1C2733] font-medium">{label}</span>
+        </nav>
+
+        <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
+          {exam.name} {heading}
+        </h1>
+        <p className="mt-2 text-[13px] text-[#68707A]">Last updated: {EXAM_INFO_LAST_UPDATED}</p>
+        <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
+          {guidance.intro(exam)}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <a
+            href={exam.mockHref}
+            onClick={nav('mock-tests')}
+            className="inline-flex items-center gap-1.5 bg-[#F06414] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
+          >
+            <Play className="w-4 h-4" aria-hidden="true" /> Bina login free mock shuru karo
+          </a>
+          <a
+            href={OFFICIAL_RRB_HOME}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 bg-white text-[#102A43] border border-[#C3CCD4] font-semibold text-[15px] px-4 py-2.5 rounded-lg"
+          >
+            Official RRB website <ExternalLink className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        {entries.map((entry) => (
+          <section key={entry.id} className="mt-9">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{entry.name}</h2>
+            <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
+              <table className="w-full text-[15px]">
+                <tbody>
+                  {entry.notificationNo && (
+                    <tr className="border-b border-[#EEF1F4]">
+                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top w-44">Notification</th>
+                      <td className="px-4 py-2.5">{entry.notificationNo}</td>
+                    </tr>
+                  )}
+                  {entry.totalVacancies && (
+                    <tr className="border-b border-[#EEF1F4]">
+                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Vacancies</th>
+                      <td className="px-4 py-2.5">{entry.totalVacancies}</td>
+                    </tr>
+                  )}
+                  {entry.payScale && (
+                    <tr className="border-b border-[#EEF1F4]">
+                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Pay level</th>
+                      <td className="px-4 py-2.5">{entry.payScale}</td>
+                    </tr>
+                  )}
+                  {entry.ageLimit && (
+                    <tr className="border-b border-[#EEF1F4]">
+                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Age limit</th>
+                      <td className="px-4 py-2.5">{entry.ageLimit}</td>
+                    </tr>
+                  )}
+                  {entry.qualification && (
+                    <tr className="border-b border-[#EEF1F4]">
+                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Eligibility</th>
+                      <td className="px-4 py-2.5">{entry.qualification}</td>
+                    </tr>
+                  )}
+                  {entry.medicalStandard && (
+                    <tr>
+                      <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top">Medical standard</th>
+                      <td className="px-4 py-2.5">{entry.medicalStandard}</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+
+            {kind === 'vacancy' && Array.isArray(entry.postsList) && entry.postsList.length > 0 && (
+              <>
+                <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Post-wise vacancies (as tracked)</h3>
+                <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
+                  <table className="w-full text-[15px] min-w-[560px]">
+                    <thead>
+                      <tr className="border-b border-[#DFE3E8] bg-[#F7F8FA] text-left">
+                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Post</th>
+                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Department</th>
+                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Level</th>
+                        <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">Vacancies</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {entry.postsList.map((row) => (
+                        <tr key={row.post} className="border-b border-[#EEF1F4] last:border-0">
+                          <td className="px-4 py-2.5">{row.post}</td>
+                          <td className="px-4 py-2.5 text-[#3D4A57]">{row.dept}</td>
+                          <td className="px-4 py-2.5 text-[#3D4A57]">{row.level}</td>
+                          <td className="px-4 py-2.5 text-right tabular-nums font-semibold">{row.vacancies}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+
+            {kind === 'notification' && entry.dates && (
+              <>
+                <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Important dates (from notification data)</h3>
+                <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
+                  <table className="w-full text-[15px]">
+                    <tbody>
+                      {Object.entries(entry.dates).map(([key, value]) => (
+                        <tr key={key} className="border-b border-[#EEF1F4] last:border-0">
+                          <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] align-top w-44">
+                            {formatDateKey(key)}
+                          </th>
+                          <td className="px-4 py-2.5">{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-2 text-[13px] text-[#68707A]">
+                  Dates can change through corrigenda. Confirm the latest schedule on your zone RRB website before applying.
+                </p>
+              </>
+            )}
+
+            {Array.isArray(entry.pipeline) && entry.pipeline.length > 0 && (
+              <>
+                <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Selection stages</h3>
+                <ol className="mt-3 space-y-2.5 text-[15px] list-none">
+                  {entry.pipeline.map((step) => (
+                    <li key={step.step} className="border border-[#EEF1F4] rounded-lg px-4 py-3">
+                      <strong className="text-[#102A43]">{step.step}. {step.title}</strong>
+                      <span className="text-[#3D4A57]"> — {step.desc}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </section>
+        ))}
+
+        <section className="mt-9">
+          <h2 className="text-[20px] font-bold text-[#102A43]">{guidance.stepsTitle}</h2>
+          <ol className="mt-3 space-y-2.5 text-[15px] text-[#3D4A57] list-decimal pl-5">
+            {guidance.steps.map((step) => (
+              <li key={step} className="leading-relaxed">{step}</li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[15px]">
+            <a href="/tools/rrb-admit-card-links" onClick={nav('tools/rrb-admit-card-links')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              All 21 official RRB website links <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </p>
+        </section>
+
+        {matchedNotices.length > 0 && (
+          <section className="mt-9">
+            <h2 className="text-[20px] font-bold text-[#102A43]">Latest official notices we tracked</h2>
+            <ul className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
+              {matchedNotices.map((notice) => (
+                <li key={notice.uid} className="px-4 py-3 text-[15px]">
+                  <a href={notice.link} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D6FB8] hover:underline">
+                    {notice.headline}
+                  </a>
+                  <span className="block text-[13px] text-[#68707A] mt-0.5">
+                    {notice.source} · {notice.published}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
+          <h2 className="text-[18px] font-bold text-[#102A43]">Taiyaari yahin se shuru karo</h2>
+          <ul className="mt-3 space-y-2.5 text-[15px]">
+            <li>
+              <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                {exam.name} pattern, syllabus &amp; mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href={exam.mockHref} onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                {exam.mockLabel} — bina login free mock <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                Today&apos;s daily quiz (10 questions) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            {exam.cutoffRoute && (
+              <li>
+                <a href={`/${exam.cutoffRoute}`} onClick={nav(exam.cutoffRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                  {exam.name} expected cutoff benchmarks <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </li>
+            )}
+          </ul>
+
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{exam.name} ke baaki page</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+            {EXAM_INFO_KINDS.filter((k) => k.kind !== kind).map((k) => (
+              <li key={k.kind}>
+                <a href={`/${examInfoRouteKey(exam, k.kind)}`} onClick={nav(examInfoRouteKey(exam, k.kind))} className="font-semibold text-[#1D6FB8] hover:underline">
+                  {exam.name} {k.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">Baaki exams ke {label.toLowerCase()} page</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+            {EXAM_INFO_EXAMS.filter((e) => e.key !== exam.key).map((e) => (
+              <li key={e.key}>
+                <a href={`/${examInfoRouteKey(e, kind)}`} onClick={nav(examInfoRouteKey(e, kind))} className="font-semibold text-[#1D6FB8] hover:underline">
+                  {e.name} {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p className="mt-6 text-[13px] text-[#68707A] leading-relaxed">
+          RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
+          Railway Recruitment Boards. Vacancy, dates, admit card and result are final only as published on
+          your zone RRB website. Hamesha official notification check karke hi apply karo.
+        </p>
+      </div>
+    </div>
+  );
+}

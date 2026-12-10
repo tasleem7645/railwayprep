@@ -35,6 +35,8 @@ import {
   isToolRoute,
   isExamLandingRoute,
   isCutoffRoute,
+  isExamInfoRoute,
+  isPyqPaperRoute,
   isPyqTopicRoute,
   extractPyqTopicSlug,
   isNotesCategoryRoute,
@@ -105,6 +107,8 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
+const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
+const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -270,6 +274,10 @@ if (typeof window !== 'undefined') {
     import('./components/ExamLandingView').catch(() => {});
   } else if (isCutoffRoute(initialRoute)) {
     import('./components/CutoffPageView').catch(() => {});
+  } else if (isExamInfoRoute(initialRoute)) {
+    import('./components/ExamInfoPageView').catch(() => {});
+  } else if (isPyqPaperRoute(initialRoute)) {
+    import('./components/PyqPaperPageView').catch(() => {});
   } else if (initialRoute === 'syllabus') {
     import('./components/SyllabusView').catch(() => {});
   } else if (initialRoute === 'daily-quiz') {
@@ -1662,6 +1670,12 @@ export default function App() {
           )}
           {isCutoffRoute(activeTab) && (
             <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {isExamInfoRoute(activeTab) && (
+            <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {isPyqPaperRoute(activeTab) && (
+            <PyqPaperPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer

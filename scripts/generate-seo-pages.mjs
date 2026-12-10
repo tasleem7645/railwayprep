@@ -77,6 +77,20 @@ import {
   SHIFT_DIFFICULTY_LEVELS,
 } from '../src/utils/cutoffCalculator.js';
 import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
+import {
+  EXAM_INFO_EXAMS,
+  EXAM_INFO_KINDS,
+  EXAM_INFO_LAST_UPDATED,
+  OFFICIAL_RRB_HOME,
+  PYQ_PAPERS,
+  cenNumbersForExam,
+  examInfoRouteKey,
+  getExamInfoPage,
+  getPyqPaper,
+  isExamInfoRoute,
+  isPyqPaperRoute,
+  pyqPaperRouteKey,
+} from '../src/data/examInfoData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -1144,18 +1158,136 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Official cutoffs are published only by your zone RRB with the result.</p>
         </section>
       </article>`;
+
+  } else if (isExamInfoRoute(route.routeKey)) {
+    const info = getExamInfoPage(route.routeKey);
+    const { exam, kind, label, heading } = info;
+    const entries = exam.syllabusIds
+      .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
+      .filter(Boolean);
+    const cens = cenNumbersForExam(exam, RAILWAY_SYLLABUS);
+    const matchedNotices = (extra.liveNotices || []).filter((n) => cens.includes(n.cen)).slice(0, 6);
+    const tbl = (headers, rows) =>
+      `<div style="overflow-x:auto;margin:12px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><thead><tr style="background:#F7F8FA;color:#102A43;">${headers.map((h) => `<th style="padding:8px 10px;border:1px solid #DFE3E8;text-align:left;">${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td style="padding:8px 10px;border:1px solid #DFE3E8;vertical-align:top;">${escapeHtml(String(c ?? ''))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const factRows = (entry) => [
+      entry.notificationNo ? ['Notification', entry.notificationNo] : null,
+      entry.totalVacancies ? ['Vacancies', entry.totalVacancies] : null,
+      entry.payScale ? ['Pay level', entry.payScale] : null,
+      entry.ageLimit ? ['Age limit', entry.ageLimit] : null,
+      entry.qualification ? ['Eligibility', entry.qualification] : null,
+      entry.medicalStandard ? ['Medical standard', entry.medicalStandard] : null,
+    ].filter(Boolean);
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(label)}</p>
+        <h1 style="color:#102A43;">${escapeHtml(exam.name)} ${escapeHtml(heading)}</h1>
+        <p style="color:#68707A;font-size:13px;">Last updated: ${escapeHtml(EXAM_INFO_LAST_UPDATED)}</p>
+        <p>${escapeHtml(route.description)}</p>
+        <p>
+          <a href="${escapeHtml(exam.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Bina login free mock shuru karo</a>
+          <a href="${OFFICIAL_RRB_HOME}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Official RRB website</a>
+        </p>
+        ${entries.map((entry) => `
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">${escapeHtml(entry.name)}</h2>
+          ${tbl(['Detail', 'Information'], factRows(entry))}
+          ${kind === 'vacancy' && Array.isArray(entry.postsList) && entry.postsList.length
+            ? `<h3 style="color:#102A43;">Post-wise vacancies (as tracked)</h3>${tbl(['Post', 'Department', 'Level', 'Vacancies'], entry.postsList.map((r) => [r.post, r.dept, r.level, r.vacancies]))}`
+            : ''}
+          ${kind === 'notification' && entry.dates
+            ? `<h3 style="color:#102A43;">Important dates (from notification data)</h3>${tbl(['Event', 'Date'], Object.entries(entry.dates).map(([k, v]) => [k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()), v]))}<p style="color:#68707A;font-size:13px;">Dates can change through corrigenda. Confirm the latest schedule on your zone RRB website before applying.</p>`
+            : ''}
+          ${(entry.pipeline || []).length
+            ? `<h3 style="color:#102A43;">Selection stages</h3><ol>${entry.pipeline.map((step) => `<li><strong>${escapeHtml(step.title)}</strong> — ${escapeHtml(step.desc)}</li>`).join('')}</ol>`
+            : ''}
+        </section>`).join('')}
+        ${matchedNotices.length ? `
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Latest official notices we tracked</h2>
+          <ul>${matchedNotices.map((n) => `<li><a href="${escapeHtml(n.link)}" rel="noopener noreferrer" style="color:#1D6FB8;">${escapeHtml(n.headline)}</a> <span style="color:#68707A;">(${escapeHtml(n.source)} · ${escapeHtml(n.published)})</span></li>`).join('')}</ul>
+        </section>` : ''}
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Taiyaari yahin se shuru karo</h2>
+          <ul>
+            <li><a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)} pattern, syllabus &amp; mock tests</a></li>
+            <li><a href="${escapeHtml(exam.mockHref)}" style="color:#1D6FB8;">${escapeHtml(exam.mockLabel)} — bina login free mock</a></li>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise previous-year questions (PYQs)</a></li>
+            <li><a href="/daily-quiz" style="color:#1D6FB8;">Today's daily quiz (10 questions)</a></li>
+            <li><a href="/tools/rrb-admit-card-links" style="color:#1D6FB8;">All 21 official RRB website links</a></li>
+            ${EXAM_INFO_KINDS.filter((k) => k.kind !== kind).map((k) => `<li><a href="/${examInfoRouteKey(exam, k.kind)}" style="color:#1D6FB8;">${escapeHtml(exam.name)} ${escapeHtml(k.label)}</a></li>`).join('')}
+            ${EXAM_INFO_EXAMS.filter((e) => e.key !== exam.key).map((e) => `<li><a href="/${examInfoRouteKey(e, kind)}" style="color:#1D6FB8;">${escapeHtml(e.name)} ${escapeHtml(label)}</a></li>`).join('')}
+          </ul>
+          <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Vacancy, dates, admit card and result are final only as published on your zone RRB website.</p>
+        </section>
+      </article>`;
+  } else if (isPyqPaperRoute(route.routeKey)) {
+    const paper = getPyqPaper(route.routeKey);
+    let previewQuestions = [];
+    try {
+      const raw = fs.readFileSync(path.join(ROOT_DIR, 'src', 'data', paper.file), 'utf8');
+      const data = JSON.parse(raw);
+      previewQuestions = Array.isArray(data) ? data.slice(0, 10) : [];
+    } catch {
+      previewQuestions = [];
+    }
+    const qText = (q, lang) => (!q ? '' : typeof q === 'string' ? q : q[lang] || q.en || q.hi || '');
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${paper.landingRoute}" style="color:#1D6FB8;">${escapeHtml(paper.examLabel)}</a> › Previous Year Paper</p>
+        <h1 style="color:#102A43;">${escapeHtml(paper.title)}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p>
+          <a href="${escapeHtml(paper.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Timed mock do — bina login free</a>
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Topic-wise PYQs</a>
+        </p>
+        <p><strong>Exam:</strong> ${escapeHtml(paper.examLabel)} (${escapeHtml(paper.cen)}) · <strong>Shift:</strong> ${escapeHtml(paper.shiftLabel)} · <strong>${paper.totalQuestions} questions</strong> · ${paper.durationMinutes} minutes · +1 / −0.33 marking<br/><strong>Sections:</strong> ${escapeHtml(paper.sectionSummary)}</p>
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Paper ke pehle 10 sawal — jawab ke saath</h2>
+          ${previewQuestions.map((q, i) => {
+            const opts = q?.options?.en || q?.options || [];
+            const correct = typeof q?.correctIndex === 'number' ? q.correctIndex : null;
+            return `<div style="border:1px solid #DFE3E8;border-radius:8px;padding:16px;margin:12px 0;">
+              <p style="color:#68707A;font-size:13px;font-weight:600;margin:0;">Q${i + 1}${q?.section ? ` · ${escapeHtml(q.section)}` : ''}</p>
+              <p style="font-weight:500;">${escapeHtml(qText(q?.question, 'en'))}</p>
+              ${qText(q?.question, 'hi') && qText(q?.question, 'hi') !== qText(q?.question, 'en') ? `<p style="color:#3D4A57;">${escapeHtml(qText(q?.question, 'hi'))}</p>` : ''}
+              <ol style="list-style:none;padding-left:0;">${opts.map((opt, oi) => `<li${oi === correct ? ' style="font-weight:600;color:#137333;"' : ''}>${letters[oi] || oi + 1}. ${escapeHtml(typeof opt === 'string' ? opt : qText(opt, 'en'))}${oi === correct ? ' ✓' : ''}</li>`).join('')}</ol>
+              ${correct !== null ? `<p style="color:#3D4A57;"><strong>Sahi jawab: ${letters[correct]}.</strong> ${escapeHtml(qText(q?.solution, 'en') || q?.solution?.approach || '')}</p>` : ''}
+            </div>`;
+          }).join('')}
+          <p>Baaki sawal poore paper ke timed mock mein hain — timer, negative marking aur result analysis ke saath.</p>
+        </section>
+        <section style="margin-top:26px;">
+          <h2 style="color:#102A43;">Aur practice karo</h2>
+          <ul>
+            <li><a href="${escapeHtml(paper.mockHref)}" style="color:#1D6FB8;">${escapeHtml(paper.examLabel)} ke saare timed mock tests</a></li>
+            <li><a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise previous-year questions (PYQs)</a></li>
+            <li><a href="/${paper.landingRoute}" style="color:#1D6FB8;">${escapeHtml(paper.examLabel)} pattern &amp; syllabus</a></li>
+            <li><a href="/daily-quiz" style="color:#1D6FB8;">Today's daily quiz (10 questions)</a></li>
+            ${PYQ_PAPERS.filter((p) => p.examKey === paper.examKey && p.slug !== paper.slug).map((p) => `<li><a href="/${pyqPaperRouteKey(p)}" style="color:#1D6FB8;">${escapeHtml(p.shiftLabel)} paper</a></li>`).join('')}
+          </ul>
+          <p style="color:#68707A;font-size:13px;">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Official answer keys are published by the zone RRBs.</p>
+        </section>
+      </article>`;
   } else if (route.routeKey === 'pricing') {
     mainInner = `
       <section>
         <h1>RailwayPrep PRO Pricing &amp; Plans (INR)</h1>
         <p>${escapeHtml(route.description)}</p>
-        <h2>Free Plan — ₹0 Forever</h2>
+        <h2>Free Plan — ₹0</h2>
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
-        <h2>Pass Pro Annual VIP — ₹${meta.passProPrice} INR / ${meta.passProValidityDays} Days (Regular ₹${meta.passProRegularPrice})</h2>
-        <p>Instant digital access to 1,075+ bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode.</p>
+        <h2>Pass Pro — ₹${meta.passProPrice} poora saal, saare exams, koi auto-debit nahi</h2>
+        <p>Ek baar ka payment, ${meta.passProValidityDays} din ki validity. 1,075+ bilingual CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, and 100% ad-free study mode. Koi auto-renewal ya card mandate nahi hai.</p>
+        <h2>Payment kaise hota hai (manual UPI)</h2>
+        <ol>
+          <li>Pass Pro dialog mein diye gaye UPI ID / QR par ₹${meta.passProPrice} pay karo.</li>
+          <li>Payment ke baad apna 12-digit UTR usi dialog mein submit karo.</li>
+          <li>UTR ki manual verification ke baad PRO tumhare logged-in account par chalu ho jata hai. Ye turant (instant) nahi hota, thoda samay lag sakta hai.</li>
+          <li>Agar activation mein dikkat aaye to support@railwayprep.com par apna UTR bhej kar sampark karo.</li>
+        </ol>
         <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
-        <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
-        <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a> and <a href="/refund-policy">Refund Policy</a>.</p>
+        <p>Invite 4 verified friends for a 90-day Pass Pro pass, as per the referral terms shown in the app.</p>
+        <p>Digital delivery on your logged-in account after verification, zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a> and <a href="/refund-policy">Refund Policy</a>.</p>
       </section>`;
   } else if (route.routeKey === 'guides') {
     const guides = getAllStudyGuides();
@@ -2154,6 +2286,10 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     prefixes.push('RrbZonePageView-');
   } else if (isExamLandingRoute(rk)) {
     prefixes.push('ExamLandingView-');
+  } else if (isExamInfoRoute(rk)) {
+    prefixes.push('ExamInfoPageView-');
+  } else if (isPyqPaperRoute(rk)) {
+    prefixes.push('PyqPaperPageView-');
   } else if (rk === 'syllabus') {
     prefixes.push('SyllabusView-');
   } else if (rk === 'daily-quiz' || rk === 'hi/daily-quiz') {
@@ -2224,11 +2360,11 @@ function replaceOrInsertHeadMeta(
   upsertMeta('property', 'og:type', route.ogType || 'website');
   upsertMeta('property', 'og:site_name', 'RailwayPrep PRO');
   upsertMeta('property', 'og:locale', route.lang === 'hi' ? 'hi_IN' : 'en_IN');
-  upsertMeta('property', 'og:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  upsertMeta('property', 'og:image', `${SITE_ORIGIN}${route.ogImage || '/hero-cbt-visual.jpg'}`);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', route.title);
   upsertMeta('name', 'twitter:description', route.description);
-  upsertMeta('name', 'twitter:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  upsertMeta('name', 'twitter:image', `${SITE_ORIGIN}${route.ogImage || '/hero-cbt-visual.jpg'}`);
 
   const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`;
   const canonicalRe = /<link\b[^>]*\brel="canonical"[^>]*>/i;
