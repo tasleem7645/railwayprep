@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen, CalendarCheck2, Crown, LogIn, Send, Share2, ShieldCheck, Target, X } from 'lucide-react';
+import { ArrowRight, BarChart3, BookOpen, CalendarCheck2, Crown, LogIn, Send, Share2, ShieldCheck, Target, X } from 'lucide-react';
 import { trackEvent } from '../analytics';
 
 const NOTES_BY_SECTION = [
@@ -121,6 +121,9 @@ export default function AnswerKeyFunnel({
         </button>
         <a href="/notes/maths" onClick={go('notes/maths')} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB]">
           <BookOpen className="h-4 w-4" /> Explore free notes
+        </a>
+        <a href="#ak-distribution" className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#F06414]/50 bg-[#FFF7F2] px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#FFEFE5]">
+          <BarChart3 className="h-4 w-4 text-[#F06414]" /> See marks distribution, top 10 &amp; free PDF report
         </a>
       </div>
 

@@ -169,3 +169,127 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
   w.document.close();
   return true;
 }
+
+/**
+ * Public marks-distribution report for students, teachers, bloggers and
+ * YouTubers analysing expected cutoff / merit. Aggregates only — no names,
+ * roll numbers or any personal data.
+ */
+export function exportAnswerKeyDistributionPdf({
+  examLabel = 'RRB Exam',
+  scopeLabel = 'All India',
+  distribution = null,
+  top10 = [],
+  cutoffEstimate = null,
+  category = 'UR',
+} = {}) {
+  if (typeof window === 'undefined' || !distribution) return false;
+  const participants = Number(distribution.total_participants || 0);
+  const maxMarks = distribution.max_marks ?? '';
+  const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const buckets = Array.isArray(distribution.buckets) ? distribution.buckets : [];
+  const maxCount = Math.max(1, ...buckets.map((b) => Number(b.count || 0)));
+
+  const bucketRows = buckets
+    .map(
+      (b) => `<tr>
+        <td><strong>${esc(b.label)}</strong></td>
+        <td style="text-align:center">${Number(b.count || 0).toLocaleString('en-IN')}</td>
+        <td style="text-align:center">${b.share_pct != null ? `${b.share_pct}%` : '—'}</td>
+        <td style="width:38%"><div style="background:#F06414;height:10px;border-radius:3px;width:${Math.max(2, (Number(b.count || 0) / maxCount) * 100)}%"></div></td>
+      </tr>`
+    )
+    .join('');
+
+  const topRows = (Array.isArray(top10) ? top10 : [])
+    .map(
+      (t) => `<tr>
+        <td style="text-align:center"><strong>${esc(t.rank)}</strong></td>
+        <td>${esc(t.display_name || `Student #${t.rank}`)}</td>
+        <td style="text-align:center">${esc(t.category || '—')}</td>
+        <td style="text-align:center">${esc(t.zone_code || '—')}</td>
+        <td style="text-align:center">${t.accuracy != null ? `${t.accuracy}%` : '—'}</td>
+        <td style="text-align:right"><strong>${esc(t.raw_score)}</strong>${t.max_marks ? ` / ${esc(t.max_marks)}` : ''}</td>
+      </tr>`
+    )
+    .join('');
+
+  const smallSample =
+    participants < 100
+      ? `<p style="background:#FFF7F2;border:1px solid #F06414;border-radius:8px;padding:10px 12px;">
+           <strong>Small sample:</strong> only ${participants.toLocaleString('en-IN')} student(s) have checked here so far.
+           Treat this distribution and any cutoff estimate as early and indicative — figures will change as more students check.
+         </p>`
+      : '';
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>${esc(examLabel)} — Marks Distribution Report | RailwayPrep</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1C2733; line-height: 1.5; font-size: 12.5px; }
+  .hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #F06414; padding-bottom:10px; margin-bottom:14px; }
+  .brand { font-size:19px; font-weight:900; color:#102A43; }
+  .brand span { color:#F06414; }
+  h2 { color:#102A43; font-size:15px; margin:18px 0 8px; }
+  table { width:100%; border-collapse:collapse; margin-bottom:14px; }
+  th, td { border:1px solid #DFE3E8; padding:6px 8px; }
+  th { background:#102A43; color:#fff; font-size:11px; text-align:left; }
+  .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  .kpi { border:1px solid #DFE3E8; border-radius:8px; padding:10px; text-align:center; }
+  .kpi .v { font-size:20px; font-weight:900; color:#102A43; }
+  .kpi .l { font-size:10px; text-transform:uppercase; color:#5B6570; font-weight:700; }
+  .ftr { margin-top:18px; border-top:1px solid #DFE3E8; padding-top:8px; font-size:10.5px; color:#5B6570; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <div class="brand">Railway<span>Prep</span> — Answer Key Marks Report</div>
+      <div style="color:#5B6570;">${esc(examLabel)} · ${esc(scopeLabel)}</div>
+    </div>
+    <div style="text-align:right;">
+      <strong>railwayprep.com</strong><br/>${esc(today)}
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">Students checked here</div><div class="v">${participants.toLocaleString('en-IN')}</div></div>
+    <div class="kpi"><div class="l">Maximum marks</div><div class="v">${esc(maxMarks)}</div></div>
+    <div class="kpi"><div class="l">Expected ${esc(category)} cutoff (estimate)</div><div class="v">${cutoffEstimate != null ? esc(cutoffEstimate) : '—'}</div></div>
+  </div>
+
+  ${smallSample}
+
+  <h2>How many students scored in each marks range (${esc(scopeLabel)})</h2>
+  <table>
+    <thead><tr><th>Marks range</th><th style="text-align:center">Students</th><th style="text-align:center">Share</th><th></th></tr></thead>
+    <tbody>${bucketRows || '<tr><td colspan="4">No data yet.</td></tr>'}</tbody>
+  </table>
+
+  <h2>Top 10 scores (${esc(scopeLabel)})</h2>
+  <table>
+    <thead><tr><th style="text-align:center">Rank</th><th>Student</th><th style="text-align:center">Category</th><th style="text-align:center">Zone</th><th style="text-align:center">Accuracy</th><th style="text-align:right">Marks</th></tr></thead>
+    <tbody>${topRows || '<tr><td colspan="6">No scores yet.</td></tr>'}</tbody>
+  </table>
+
+  <p>Teachers, bloggers and YouTubers may use this report for cutoff and merit analysis with credit to RailwayPrep.</p>
+
+  <div class="ftr">
+    Source: students who checked their answer key at https://railwayprep.com/tools/rrb-answer-key-calculator (generated ${esc(today)}).
+    RailwayPrep is an independent preparation platform and is not affiliated with the Railway Recruitment Boards.
+    Ranks, distribution and cutoff figures are estimates from this sample, not official RRB figures. Official result and cutoff are published by RRB.
+  </div>
+  <script>window.onload = function() { setTimeout(function(){ window.print(); }, 250); };</script>
+</body>
+</html>`;
+
+  const w = window.open('', '_blank', 'width=900,height=750');
+  if (!w) return false;
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+  return true;
+}
