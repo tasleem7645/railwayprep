@@ -835,6 +835,11 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               </a>
             </li>
             <li>
+              <a href={lang === 'hi' ? '/hi/tools/free-railway-tools' : '/tools/free-railway-tools'} onClick={nav(lang === 'hi' ? 'hi/tools/free-railway-tools' : 'tools/free-railway-tools')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                {lang === 'hi' ? 'मुफ़्त रेलवे टूल्स' : 'Free Railway Tools'} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
               <a href="/tools" onClick={nav('tools')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
                 {L.tools} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
