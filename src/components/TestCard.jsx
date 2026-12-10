@@ -128,7 +128,20 @@ export default function TestCard({
       </div>
 
       {/* Action Buttons */}
-      {accessStatus === 'login_required' ? (
+      {isResumable ? (
+        <div className="space-y-1 pt-2 border-t border-[#EEF2F6]">
+          <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest(test.id)} className="inline-flex items-center gap-1.5 min-h-[36px] text-[13px] font-semibold cursor-pointer disabled:opacity-60 text-[#F06414] hover:underline">
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>{loadingTestId === test.id ? 'Loading Questions...' : `Resume Test — Question ${(savedSession.currentIndex || 0) + 1}`}</span>
+          </button>
+          {onDiscardSavedSession && (
+            <div className="flex items-center justify-between text-[10px] px-1 text-[#68707A]">
+              <span>Progress saved • {Object.keys(savedSession.answers || {}).length} answered</span>
+              <button type="button" onClick={() => onDiscardSavedSession(test.id)} className="text-[#B42318] hover:underline cursor-pointer">Discard &amp; restart</button>
+            </div>
+          )}
+        </div>
+      ) : accessStatus === 'login_required' ? (
         <div className="pt-2 border-t border-[#EEF2F6]">
           <button
             type="button"
@@ -149,30 +162,6 @@ export default function TestCard({
             <Lock className="w-3.5 h-3.5" />
             <span>Unlock with Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
           </button>
-        </div>
-      ) : isResumable ? (
-        <div className="space-y-1 pt-2 border-t border-[#EEF2F6]">
-          <button
-            type="button"
-            disabled={Boolean(loadingTestId)}
-            onClick={() => onResumeTest(test.id)}
-            className="inline-flex items-center gap-1.5 min-h-[36px] text-[13px] font-semibold cursor-pointer disabled:opacity-60 text-[#F06414] hover:underline"
-          >
-            <Play className="w-3.5 h-3.5 fill-current" />
-            <span>
-              {loadingTestId === test.id
-                ? 'Loading Questions...'
-                : `Resume Test (Q.${(savedSession.currentIndex || 0) + 1} से जारी रखें)`}
-            </span>
-          </button>
-          {onDiscardSavedSession && (
-            <div className="flex items-center justify-between text-[10px] px-1 text-[#68707A]">
-              <span>प्रगति सुरक्षित • {Object.keys(savedSession.answers || {}).length} हल</span>
-              <button type="button" onClick={onDiscardSavedSession} className="text-[#B42318] hover:underline cursor-pointer">
-                Restart (शुरू से)
-              </button>
-            </div>
-          )}
         </div>
       ) : hasAttempt ? (
         <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#EEF2F6]">

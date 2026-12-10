@@ -8,15 +8,18 @@ import {
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
 import { trackEvent } from '../analytics';
+import { saveSavedSession, removeSavedSession } from '../utils/savedTestSessions';
 
-export default function CBTMockTestModal({ 
-  test, 
-  onClose, 
-  onSubmitTest, 
+export default function CBTMockTestModal({
+  test,
+  onClose,
+  onSubmitTest,
   onPauseAndExit,
-  defaultLang = 'hi', 
-  savedSession = null 
+  defaultLang = 'hi',
+  savedSession: savedSessionProp = null
 }) {
+  // Ignore a saved session belonging to a different test.
+  const savedSession = savedSessionProp?.testId === test.id ? savedSessionProp : null;
   // Global language default (can be toggled for the whole test)
   const [globalLang, setGlobalLang] = useState(() => savedSession?.globalLang ?? defaultLang);
   
@@ -72,8 +75,24 @@ export default function CBTMockTestModal({
   const currentQ = test.questions[currentIndex] || test.questions[0];
 
   // Helper to construct current session object
+  const sessionKind = test.isMistakeReTest
+    ? 'mistake_retest'
+    : String(test.id || '').startsWith('adaptive_')
+      ? 'adaptive'
+      : test.isCustomTopicQuiz
+        ? 'pyq_topic'
+        : 'mock';
+  // Custom/ephemeral quizzes are not in the catalog, so their questions
+  // must travel with the saved session for resume to work at all.
+  const needsSnapshot = sessionKind !== 'mock';
+
   const getSessionPayload = () => ({
     testId: test.id,
+    testTitle: test.title,
+    exam: test.exam || null,
+    kind: sessionKind,
+    totalQuestions: test.questions?.length || null,
+    durationMinutes: test.durationMinutes || null,
     hasStarted: true,
     globalLang,
     questionLangOverrides,
@@ -84,14 +103,15 @@ export default function CBTMockTestModal({
     visitedStatus,
     timeLeft,
     questionTimes,
-    savedAt: Date.now()
+    savedAt: Date.now(),
+    ...(needsSnapshot ? { testSnapshot: test } : {}),
   });
 
   // Auto-save test session to localStorage on any state change
   useEffect(() => {
     if (!test?.id || !hasStarted) return;
     try {
-      localStorage.setItem('railwayprep_active_test_session', JSON.stringify(getSessionPayload()));
+      saveSavedSession(getSessionPayload());
     } catch (e) {
       console.warn('Failed to save test session:', e);
     }
@@ -156,9 +176,7 @@ export default function CBTMockTestModal({
 
   const handleConfirmSaveAndExit = () => {
     const session = getSessionPayload();
-    try {
-      localStorage.setItem('railwayprep_active_test_session', JSON.stringify(session));
-    } catch (e) {}
+    saveSavedSession(session);
     if (onPauseAndExit) {
       onPauseAndExit(session);
     } else {
@@ -233,6 +251,57 @@ export default function CBTMockTestModal({
     }
   };
 
+  // Swipe left/right to move between questions (touch only).
+  // Horizontal-dominant swipes past a threshold navigate; vertical
+  // scrolling of long questions and taps on options are untouched
+  // because we only act on touchend with a large horizontal delta.
+  const touchStartRef = useRef(null);
+  const [showSwipeHint, setShowSwipeHint] = useState(() => {
+    try { return !localStorage.getItem('railwayprep_swipe_hint_seen'); } catch { return false; }
+  });
+  const dismissSwipeHint = () => {
+    setShowSwipeHint(false);
+    try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {}
+  };
+  const handleTouchStart = (e) => {
+    const t = e.touches?.[0];
+    if (!t) return;
+    // Don't hijack swipes starting on horizontally scrollable areas,
+    // form controls, or the palette drawer.
+    if (e.target.closest('select, input, textarea, [data-no-swipe]')) {
+      touchStartRef.current = null;
+      return;
+    }
+    touchStartRef.current = { x: t.clientX, y: t.clientY, time: Date.now() };
+  };
+  const handleTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || showPauseModal || showConfirmSubmit) return;
+    const t = e.changedTouches?.[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    dismissSwipeHint();
+    if (dx < 0) handleNext();
+    else handlePrev();
+  };
+
+  // Arrow-key navigation (desktop), ignored while typing/selecting.
+  useEffect(() => {
+    if (!hasStarted) return undefined;
+    const onKey = (e) => {
+      if (showPauseModal || showConfirmSubmit || showQuestionPaper || showInstructions) return;
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); handleNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); handlePrev(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   const handleJumpToQuestion = (targetIdx) => {
     setCurrentIndex(targetIdx);
     setVisitedStatus(prev => ({ ...prev, [test.questions[targetIdx].id]: true }));
@@ -292,9 +361,7 @@ export default function CBTMockTestModal({
         time_taken_seconds: (test.durationMinutes * 60) - timeLeft,
       });
     }
-    try {
-      localStorage.removeItem('railwayprep_active_test_session');
-    } catch (e) {}
+    removeSavedSession(test.id);
     setIsPaletteOpen(false);
     onSubmitTest({
       test,
@@ -715,7 +782,11 @@ export default function CBTMockTestModal({
       <div className="flex-1 flex overflow-hidden relative">
         
         {/* LEFT: QUESTION WORKSPACE (Auto-expands to 100% when palette is collapsed) */}
-        <main className="flex-1 flex flex-col justify-between overflow-y-auto p-3 sm:p-5 bg-[#F2F4F7] text-[#1C2733]">
+        <main
+          className="flex-1 flex flex-col justify-between overflow-y-auto p-3 sm:p-5 bg-[#F2F4F7] text-[#1C2733] touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <div className="{CARD} p-4 sm:p-5">
             {/* SUBHEADER (Exact Testbook Screenshot 2: [1] | ⏱ 00:06  +1.0  -0.33  ⚠  Bookmark) */}
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EEF2F6] mb-4 text-xs">
@@ -817,6 +888,15 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
             </div>
           </div>
 
+          {showSwipeHint && (
+            <div className="mt-3 flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-[#EAF2F8] border border-[#C9DCEC] text-xs text-[#102A43]">
+              <span>Swipe left or right to move between questions.</span>
+              <button type="button" onClick={dismissSwipeHint} className="font-semibold text-[#1D6FB8] hover:underline cursor-pointer shrink-0">
+                Got it
+              </button>
+            </div>
+          )}
+
           {/* FIXED BOTTOM ACTION BAR (Exact Testbook Screenshot 2: Mark & Next | Clear | Save & Next) */}
           <footer className="mt-3 px-3 py-2.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex items-center justify-between gap-2 shrink-0">
             {/* 1. Mark & Next Button (Outlined) */}
@@ -832,7 +912,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
               <button
                 onClick={handlePrev}
                 disabled={currentIndex === 0}
-                className="hidden sm:flex h-[38px] px-3 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] disabled:opacity-40 text-[13px] font-semibold text-[#102A43] items-center gap-1 cursor-pointer"
+                className="flex h-[38px] px-3 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] disabled:opacity-40 text-[13px] font-semibold text-[#102A43] items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
@@ -901,18 +981,18 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
             <div className="w-10 h-10 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center mx-auto mb-3">
               <Pause className="w-5 h-5 fill-current" />
             </div>
-            <h3 className="text-lg font-bold text-[#1C2733]">Test Paused / प्रगति सुरक्षित</h3>
+            <h3 className="text-lg font-bold text-[#1C2733]">Test Paused — Progress Saved</h3>
             <p className="text-xs text-[#1C2733] mt-2 leading-relaxed">
-              आपकी परीक्षा प्रगति और बचा हुआ समय सुरक्षित कर लिया गया है। आप पोर्टल पर वापस आकर कभी भी प्रश्न {currentIndex + 1} से इस टेस्ट को रीज़्यूम कर सकते हैं।
+              Your answers and remaining time have been saved. You can resume this test from question {currentIndex + 1} at any time from the homepage or the test series section.
             </p>
 
             <div className="grid grid-cols-2 gap-3 my-4 p-3 rounded-md bg-white border border-[#DFE3E8] text-xs text-center">
               <div>
-                <div className="text-[#68707A] text-[11px]">हल किए गए सवाल</div>
+                <div className="text-[#68707A] text-[11px]">Questions answered</div>
                 <div className="text-[#1E7A46] font-bold mt-0.5">{answeredCount} / {test.questions.length}</div>
               </div>
               <div>
-                <div className="text-[#68707A] text-[11px]">शेष समय</div>
+                <div className="text-[#68707A] text-[11px]">Time remaining</div>
                 <div className="text-[#B34A08] font-bold font-mono mt-0.5">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>

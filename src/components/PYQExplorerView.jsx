@@ -8,6 +8,7 @@ import QuestionContentRenderer, { OptionContentRenderer, MathText } from './Ques
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
+import ContinueTestsSection from './ContinueTestsSection';
 import { trackEvent } from '../utils/googleServices';
 import { PYQ_TOPICS, getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopicsData';
 import { loadTestQuestions } from '../data/testQuestionLoader';
@@ -61,6 +62,10 @@ export default function PYQExplorerView({
   onOpenAuth,
   onOpenPassPro,
   onStartTopicQuiz,
+  savedSessions = [],
+  onResumeTest,
+  onDiscardSavedSession,
+  loadingTestId,
 }) {
   // Level 1: Exam ('alp' | 'groupd') & Level 2: Year / Stage
   const [selectedExamKey, setSelectedExamKey] = useState('alp');
@@ -444,6 +449,15 @@ export default function PYQExplorerView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      <ContinueTestsSection
+        savedSessions={savedSessions}
+        railwayTests={railwayTests}
+        loadingTestId={loadingTestId}
+        onResumeTest={onResumeTest}
+        onDiscardSavedSession={onDiscardSavedSession}
+        filterKinds={['pyq_topic', 'custom', 'adaptive', 'mistake_retest']}
+        heading="Continue your PYQ practice"
+      />
       {/* Topic-wise PYQ landing pages (real chapter weightage) */}
       <nav aria-label="Topic-wise PYQ pages" className="flex flex-wrap items-center gap-2 text-[13px]">
         <span className="font-bold text-[var(--rp-text)]">Topic PYQs:</span>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Zap, Clock, Users, ArrowRight, Award, Trophy, Sparkles,
   CheckCircle2, XCircle, RotateCcw, ChevronRight, Bookmark,
@@ -15,6 +15,14 @@ import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import TelegramCta from './TelegramCta';
+import ContinueTestsSection from './ContinueTestsSection';
+import {
+  getSavedSession,
+  saveSavedSession,
+  removeSavedSession,
+} from '../utils/savedTestSessions';
+
+export const dailyQuizSessionId = (quizId) => `daily_quiz_${quizId}`;
 
 export default function DailyQuizView({
   lang = 'en',
@@ -26,6 +34,11 @@ export default function DailyQuizView({
   onOpenMistakes,
   onRecordStudy,
   studyStreak = null,
+  savedSessions = [],
+  resumeQuizId = null,
+  onResumeConsumed = null,
+  onDiscardSavedSession = null,
+  onSavedSessionsChanged = null,
 }) {
   const [activeTab, setActiveTab] = useState('today'); // 'today' | 'archive' | 'leaderboard'
   const [activeQuiz, setActiveQuiz] = useState(null);
@@ -78,12 +91,42 @@ export default function DailyQuizView({
     }
   };
 
+  const [runnerSavedSession, setRunnerSavedSession] = useState(null);
+  const openQuiz = (quiz) => {
+    setRunnerSavedSession(getSavedSession(dailyQuizSessionId(quiz.id)));
+    setActiveQuiz(quiz);
+  };
+  const resumeSavedQuiz = (sessionId) => {
+    const saved = getSavedSession(sessionId);
+    const quiz =
+      saved?.testSnapshot ||
+      DAILY_QUIZZES.find((q) => dailyQuizSessionId(q.id) === sessionId);
+    if (!quiz) return;
+    setRunnerSavedSession(saved);
+    setActiveQuiz(quiz);
+  };
+  useEffect(() => {
+    if (!resumeQuizId) return;
+    resumeSavedQuiz(resumeQuizId);
+    onResumeConsumed?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeQuizId]);
+
   const hi = lang === 'hi';
   const todayQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
   const archiveQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'ARCHIVE');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="mb-7 [&_h2]:text-white">
+        <ContinueTestsSection
+          savedSessions={savedSessions}
+          onResumeTest={resumeSavedQuiz}
+          onDiscardSavedSession={onDiscardSavedSession}
+          filterKinds={['daily_quiz']}
+          heading="Continue your daily quiz"
+        />
+      </div>
       
       {/* Top Header Banner with Streak Counter */}
       <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 shadow-lg relative overflow-hidden mb-7">
@@ -244,11 +287,11 @@ export default function DailyQuizView({
               </div>
 
               <button
-                onClick={() => setActiveQuiz(quiz)}
+                onClick={() => openQuiz(quiz)}
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-950 hover:scale-[1.01] active:scale-98 transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-slate-950" />
-                <span>Start Rapid Quiz (Free)</span>
+                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Start Rapid Quiz (Free)'}</span>
               </button>
             </div>
           ))}
@@ -294,11 +337,11 @@ export default function DailyQuizView({
               </div>
 
               <button
-                onClick={() => setActiveQuiz(quiz)}
+                onClick={() => openQuiz(quiz)}
                 className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs flex items-center justify-center gap-2 border border-slate-700 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Re-attempt Past Quiz</span>
+                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Re-attempt Past Quiz'}</span>
               </button>
             </div>
           ))}
@@ -308,11 +351,13 @@ export default function DailyQuizView({
       {activeQuiz && (
         <RapidQuizRunnerModal
           quiz={activeQuiz}
+          savedSession={runnerSavedSession}
+          onSavedSessionsChanged={onSavedSessionsChanged}
           user={user}
           hasPassPro={hasPassPro}
           onOpenAuth={onOpenAuth}
           onOpenPassPro={onOpenPassPro}
-          onClose={() => setActiveQuiz(null)}
+          onClose={() => { setActiveQuiz(null); setRunnerSavedSession(null); onSavedSessionsChanged?.(); }}
           onFinishQuiz={saveStats}
           onOpenMistakes={onOpenMistakes}
         />
@@ -324,6 +369,8 @@ export default function DailyQuizView({
 // Subcomponent: Dedicated In-built 10-Question Quiz Runner Modal
 function RapidQuizRunnerModal({
   quiz,
+  savedSession = null,
+  onSavedSessionsChanged = null,
   user = null,
   hasPassPro = false,
   onOpenAuth = null,
@@ -332,11 +379,11 @@ function RapidQuizRunnerModal({
   onFinishQuiz,
   onOpenMistakes,
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState({});
-  const [timeLeft, setTimeLeft] = useState(quiz.durationMins * 60);
+  const [currentIndex, setCurrentIndex] = useState(() => savedSession?.currentIndex ?? 0);
+  const [answers, setAnswers] = useState(() => savedSession?.answers ?? {});
+  const [timeLeft, setTimeLeft] = useState(() => savedSession?.timeLeft ?? quiz.durationMins * 60);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [lang, setLang] = useState('hi');
+  const [lang, setLang] = useState(() => savedSession?.globalLang ?? 'hi');
   const [showReview, setShowReview] = useState(false);
   const [challengeCopied, setChallengeCopied] = useState(false);
 
@@ -352,6 +399,74 @@ function RapidQuizRunnerModal({
       navigator.share({ title: 'RailwayPrep MCQ Challenge', text: waText, url: shareUrl }).catch(() => {});
     }
   };
+
+  const sessionId = dailyQuizSessionId(quiz.id);
+  const buildSession = () => ({
+    testId: sessionId,
+    testTitle: quiz.title,
+    kind: 'daily_quiz',
+    totalQuestions: quiz.questions?.length || quiz.questionsCount || null,
+    durationMinutes: quiz.durationMins,
+    hasStarted: true,
+    globalLang: lang,
+    currentIndex,
+    answers,
+    timeLeft,
+    savedAt: Date.now(),
+    testSnapshot: quiz,
+  });
+  // Autosave progress so closing the quiz keeps it resumable everywhere.
+  useEffect(() => {
+    if (isSubmitted) return;
+    saveSavedSession(buildSession());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, answers, timeLeft, lang, isSubmitted]);
+
+  const handleSaveAndExit = () => {
+    if (!isSubmitted) saveSavedSession(buildSession());
+    onSavedSessionsChanged?.();
+    onClose?.();
+  };
+
+  // Swipe left/right between questions; vertical scroll untouched.
+  const touchStartRef = useRef(null);
+  const [showSwipeHint, setShowSwipeHint] = useState(() => {
+    try { return !localStorage.getItem('railwayprep_swipe_hint_seen'); } catch { return false; }
+  });
+  const goNext = () => setCurrentIndex((i) => Math.min((quiz.questions?.length || 1) - 1, i + 1));
+  const goPrev = () => setCurrentIndex((i) => Math.max(0, i - 1));
+  const handleTouchStart = (e) => {
+    const t = e.touches?.[0];
+    if (!t || e.target.closest('select, input, textarea, [data-no-swipe]')) {
+      touchStartRef.current = null;
+      return;
+    }
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+  const handleTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const t = e.changedTouches?.[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    setShowSwipeHint(false);
+    try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {}
+    if (dx < 0) goNext(); else goPrev();
+  };
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quiz.questions?.length]);
 
   // Timer
   useEffect(() => {
@@ -389,6 +504,8 @@ function RapidQuizRunnerModal({
   const handleSubmit = () => {
     if (isSubmitted) return;
     setIsSubmitted(true);
+    removeSavedSession(sessionId);
+    onSavedSessionsChanged?.();
     
     // Calculate stats
     let correct = 0;
@@ -528,7 +645,9 @@ function RapidQuizRunnerModal({
             )}
 
             <button
-              onClick={onClose}
+              onClick={handleSaveAndExit}
+              title="Save & exit — resume anytime"
+              aria-label="Save and exit quiz"
               className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -537,7 +656,17 @@ function RapidQuizRunnerModal({
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar py-4 space-y-4">
+        <div
+          className="flex-1 overflow-y-auto custom-scrollbar py-4 space-y-4 touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {showSwipeHint && !isSubmitted && (
+            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-teal-500/10 border border-teal-500/30 text-xs text-teal-200">
+              <span>Swipe left or right to move between questions. Closing the quiz saves your progress.</span>
+              <button type="button" onClick={() => { setShowSwipeHint(false); try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {} }} className="font-bold text-teal-300 hover:underline cursor-pointer shrink-0">Got it</button>
+            </div>
+          )}
           
           {/* Result view if submitted */}
           {isSubmitted && !showReview ? (

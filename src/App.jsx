@@ -13,7 +13,15 @@ import { captureSentryException, ensureSentryLoaded } from './utils/sentryTracke
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
 import { FEATURED_HOME_TESTS, loadFullRailwayTests } from './data/featuredHomeTests';
 import { getStudyStreak, hasActiveStreakBonus, recordStudyActivity } from './utils/studyStreak';
-import { isEphemeralQuizId, normalizeMistakeCategory } from './utils/mistakeTestBuilder';
+import { normalizeMistakeCategory } from './utils/mistakeTestBuilder';
+import {
+  loadSavedSessions,
+  saveSavedSession,
+  removeSavedSession,
+  mergeCloudSessions,
+  getSavedSession,
+  SAVED_SESSIONS_EVENT,
+} from './utils/savedTestSessions';
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
 import { mapTrackKeyToNestedState } from './utils/testSeriesHierarchy';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
@@ -638,7 +646,10 @@ export default function App() {
   const [activeTest, setActiveTest] = useState(null);
   const [loadingTestId, setLoadingTestId] = useState(null);
   const [testResult, setTestResult] = useState(null);
-  const [savedSession, setSavedSession] = useState(null);
+  const [savedSessions, setSavedSessions] = useState(() => loadSavedSessions());
+  const [activeSavedSession, setActiveSavedSession] = useState(null);
+  const [resumeDailyQuizId, setResumeDailyQuizId] = useState(null);
+  const savedSession = savedSessions[0] || null;
   const [pendingRefCode, setPendingRefCode] = useState('');
   const [studyStreak, setStudyStreak] = useState(() => getStudyStreak());
   const [cloudSyncState, setCloudSyncState] = useState({ status: 'idle', syncedAt: null });
@@ -676,7 +687,7 @@ export default function App() {
       isDashboardOpen ||
       isMistakeModalOpen ||
       isPassProOpen ||
-      Boolean(savedSession) ||
+      savedSessions.length > 0 ||
       hasChallengeParam
     ) {
       ensureFullCatalogLoaded();
@@ -689,7 +700,7 @@ export default function App() {
     isDashboardOpen,
     isMistakeModalOpen,
     isPassProOpen,
-    savedSession,
+    savedSessions.length,
     railwayTests.length,
     ensureFullCatalogLoaded,
   ]);
@@ -857,15 +868,27 @@ export default function App() {
           }
         } catch {}
       }
-      // Also restore cloud saved incomplete test session if none locally
-      const { data: cloudSess } = await sb
+      // Restore ALL cloud saved incomplete tests, merged with local ones
+      // (newer savedAt wins per test).
+      const { data: cloudRows } = await sb
         .from('saved_sessions')
         .select('*')
         .eq('user_id', userId)
-        .single();
-      if (cloudSess?.session_data && !isEphemeralQuizId(cloudSess.session_data.testId) && !localStorage.getItem('railwayprep_active_test_session')) {
-        localStorage.setItem('railwayprep_active_test_session', JSON.stringify(cloudSess.session_data));
-        setSavedSession(cloudSess.session_data);
+        .order('updated_at', { ascending: false });
+      if (Array.isArray(cloudRows) && cloudRows.length > 0) {
+        setSavedSessions(mergeCloudSessions(cloudRows));
+      }
+      // Push any local-only saved tests up to the cloud.
+      const localOnly = loadSavedSessions().filter(
+        (ls) => !(cloudRows || []).some((r) => r.test_id === ls.testId)
+      );
+      for (const ls of localOnly) {
+        sb.from('saved_sessions')
+          .upsert(
+            { user_id: userId, test_id: ls.testId, session_data: ls, updated_at: new Date(ls.savedAt || Date.now()).toISOString() },
+            { onConflict: 'user_id,test_id' }
+          )
+          .then(() => {}, () => {});
       }
 
       // Hydrate attempted test scores/accuracies for instant TestCard status pills
@@ -973,46 +996,53 @@ export default function App() {
     setIsDashboardOpen(false);
   };
 
-  // Restore test session if user refreshes or returns
+  // Restore saved test sessions if user refreshes or returns, and stay
+  // in sync when the CBT modal / daily quiz autosaves.
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('railwayprep_active_test_session');
-      if (saved) {
-        const parsedSession = JSON.parse(saved);
-        if (parsedSession && parsedSession.testId && !isEphemeralQuizId(parsedSession.testId)) {
-          setSavedSession(parsedSession);
-        }
-      }
-    } catch (e) {
-      console.warn('Failed to restore active test session:', e);
-    }
+    setSavedSessions(loadSavedSessions());
+    const onChange = () => setSavedSessions(loadSavedSessions());
+    window.addEventListener(SAVED_SESSIONS_EVENT, onChange);
+    return () => window.removeEventListener(SAVED_SESSIONS_EVENT, onChange);
   }, []);
 
   const handlePauseAndExit = async (sessionData) => {
     setActiveTest(null);
-    if (!sessionData?.testId || isEphemeralQuizId(sessionData.testId)) {
-      try {
-        localStorage.removeItem('railwayprep_active_test_session');
-      } catch (e) {}
-      return;
-    }
-    setSavedSession(sessionData);
-    if (session?.user?.id && sessionData?.testId) {
+    setActiveSavedSession(null);
+    if (!sessionData?.testId) return;
+    setSavedSessions(saveSavedSession(sessionData));
+    if (session?.user?.id) {
       try {
         const sb = await getSupabase();
-        await sb.from('saved_sessions').upsert({
-          user_id: session.user.id,
-          test_id: sessionData.testId,
-          session_data: sessionData,
-          updated_at: new Date().toISOString(),
-        });
+        await sb.from('saved_sessions').upsert(
+          {
+            user_id: session.user.id,
+            test_id: sessionData.testId,
+            session_data: sessionData,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id,test_id' }
+        );
       } catch (e) {}
     }
   };
 
   const handleResumeTest = async (testId) => {
     if (loadingTestId) return;
-    const tId = testId || savedSession?.testId;
+    const tId = testId || savedSessions[0]?.testId;
+    const saved = getSavedSession(tId) || savedSessions.find((x) => x.testId === tId);
+    if (!saved) return;
+    if (saved.kind === 'daily_quiz') {
+      setResumeDailyQuizId(tId);
+      setActiveTab('daily-quiz', '');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    // Custom/ephemeral quizzes resume from their stored snapshot.
+    if (saved.testSnapshot?.questions?.length) {
+      setActiveSavedSession(saved);
+      setActiveTest(saved.testSnapshot);
+      return;
+    }
     let catalog = railwayTestsRef.current;
     if (!catalog.some((t) => t.id === tId)) {
       catalog = await ensureFullCatalogLoaded();
@@ -1027,6 +1057,7 @@ export default function App() {
       try {
         const { hydrateTest } = await import('./data/testQuestionLoader');
         const hydrated = await hydrateTest(matchingTest);
+        setActiveSavedSession(saved);
         setActiveTest(hydrated);
       } catch (err) {
         console.error('Failed to load test questions:', err);
@@ -1037,15 +1068,14 @@ export default function App() {
     }
   };
 
-  const handleDiscardSavedSession = async () => {
-    try {
-      localStorage.removeItem('railwayprep_active_test_session');
-    } catch (e) {}
-    setSavedSession(null);
+  const handleDiscardSavedSession = async (testId) => {
+    const tId = testId || savedSessions[0]?.testId;
+    if (!tId) return;
+    setSavedSessions(removeSavedSession(tId));
     if (session?.user?.id) {
       try {
         const sb = await getSupabase();
-        await sb.from('saved_sessions').delete().eq('user_id', session.user.id);
+        await sb.from('saved_sessions').delete().eq('user_id', session.user.id).eq('test_id', tId);
       } catch (e) {}
     }
   };
@@ -1124,6 +1154,12 @@ export default function App() {
 
   const handleStartMock = async (test = railwayTestsRef.current[0], lang = selectedLang) => {
     if (loadingTestId) return;
+    // A saved session for this exact test resumes instead of restarting.
+    const existingSaved = test?.id ? getSavedSession(test.id) : null;
+    if (existingSaved && !test?.forceRestart) {
+      handleResumeTest(test.id);
+      return;
+    }
     const access = getTestAccess(test);
     if (access === 'login_required') {
       openAuthPrompt('🎁 Free Account Offer: 10 sec mein Student Login karke sabhi Shifts 2 & 3 FREE unlock karein!');
@@ -1138,10 +1174,8 @@ export default function App() {
     try {
       const { hydrateTest } = await import('./data/testQuestionLoader');
       const hydrated = await hydrateTest(test);
-      try {
-        localStorage.removeItem('railwayprep_active_test_session');
-      } catch (e) {}
-      setSavedSession(null);
+      if (test?.forceRestart) setSavedSessions(removeSavedSession(test.id));
+      setActiveSavedSession(null);
       setSelectedLang(lang);
       setActiveTest(hydrated);
       trackEvent('start_mock_test', { test_id: test.id, exam: test.exam || 'RRB' });
@@ -1154,18 +1188,15 @@ export default function App() {
   };
 
   const handleCloseActiveTest = () => {
-    try {
-      localStorage.removeItem('railwayprep_active_test_session');
-    } catch (e) {}
-    setSavedSession(null);
+    // Closing keeps any autosaved progress resumable.
+    setActiveSavedSession(null);
     setActiveTest(null);
+    setSavedSessions(loadSavedSessions());
   };
 
   const handleSubmitTest = async (resultData) => {
-    try {
-      localStorage.removeItem('railwayprep_active_test_session');
-    } catch (e) {}
-    setSavedSession(null);
+    if (resultData?.test?.id) setSavedSessions(removeSavedSession(resultData.test.id));
+    setActiveSavedSession(null);
     setActiveTest(null);
     setTestResult(resultData);
 
@@ -1278,9 +1309,7 @@ export default function App() {
     if (session?.user?.id) {
       try {
         const sb = await getSupabase();
-        if (!test.isCustomTopicQuiz) {
-          await sb.from('saved_sessions').delete().eq('user_id', session.user.id);
-        }
+        await sb.from('saved_sessions').delete().eq('user_id', session.user.id).eq('test_id', test.id);
         if (!isEphemeralQuiz) {
           const { error: attemptInsertError } = await sb.from('test_attempts').insert({
             user_id: session.user.id,
@@ -1317,10 +1346,8 @@ export default function App() {
         baseTest.isCustomTopicQuiz && Array.isArray(baseTest.questions)
           ? baseTest
           : await hydrateTest(baseTest);
-      try {
-        localStorage.removeItem('railwayprep_active_test_session');
-      } catch (e) {}
-      setSavedSession(null);
+      setSavedSessions(removeSavedSession(baseTest.id));
+      setActiveSavedSession(null);
       setTestResult(null);
       setActiveTest(hydrated);
     } catch (err) {
@@ -1453,7 +1480,7 @@ export default function App() {
         return;
       }
       setIsDashboardOpen(false);
-      setSavedSession(null);
+      setActiveSavedSession(getSavedSession(miniTest.id));
       setActiveTest(miniTest);
     } catch (err) {
       console.error('Failed to build weak-topic mini mock:', err);
@@ -1529,7 +1556,7 @@ export default function App() {
         return;
       }
       setIsDashboardOpen(false);
-      setSavedSession(null);
+      setActiveSavedSession(getSavedSession(adaptiveTest.id));
       setActiveTest(adaptiveTest);
       trackEvent('launch_adaptive_mock', {
         max_q: adaptiveTest.totalQuestions,
@@ -1656,6 +1683,7 @@ export default function App() {
               attemptSummaries={attemptSummaries}
               railwayTests={railwayTests}
               savedSession={savedSession}
+              savedSessions={savedSessions}
               loadingTestId={loadingTestId}
               selectedLang={selectedLang}
               publicStats={publicStats}
@@ -1694,6 +1722,7 @@ export default function App() {
               getTestAccess={getTestAccess}
               isGuestDemoTest={isGuestDemoTest}
               savedSession={savedSession}
+              savedSessions={savedSessions}
               attemptSummaries={attemptSummaries}
               loadingTestId={loadingTestId}
               onStartMock={handleStartMock}
@@ -1731,6 +1760,10 @@ export default function App() {
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <PYQExplorerView
+                savedSessions={savedSessions}
+                onResumeTest={handleResumeTest}
+                onDiscardSavedSession={handleDiscardSavedSession}
+                loadingTestId={loadingTestId}
                 railwayTests={railwayTests}
                 getTestAccess={getTestAccess}
                 session={session}
@@ -1738,8 +1771,9 @@ export default function App() {
                 onOpenAuth={openAuthPrompt}
                 onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
                 onStartTopicQuiz={(customQuiz) => {
-                  setSavedSession(null);
-                  setActiveTest(customQuiz);
+                  const existing = getSavedSession(customQuiz.id);
+                  setActiveSavedSession(existing);
+                  setActiveTest(existing?.testSnapshot || customQuiz);
                 }}
               />
             </>
@@ -1789,6 +1823,25 @@ export default function App() {
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <DailyQuizView
+                savedSessions={savedSessions}
+                resumeQuizId={resumeDailyQuizId}
+                onResumeConsumed={() => setResumeDailyQuizId(null)}
+                onDiscardSavedSession={handleDiscardSavedSession}
+                onSavedSessionsChanged={async () => {
+                  const list = loadSavedSessions();
+                  setSavedSessions(list);
+                  if (session?.user?.id) {
+                    try {
+                      const sb = await getSupabase();
+                      for (const ls of list) {
+                        await sb.from('saved_sessions').upsert(
+                          { user_id: session.user.id, test_id: ls.testId, session_data: ls, updated_at: new Date(ls.savedAt || Date.now()).toISOString() },
+                          { onConflict: 'user_id,test_id' }
+                        );
+                      }
+                    } catch (e) {}
+                  }
+                }}
                 lang={activeTab === 'hi/daily-quiz' ? 'hi' : 'en'}
                 onNavigateTab={handleNavigateFromFooter}
                 user={session?.user || null}
@@ -1867,8 +1920,9 @@ export default function App() {
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(railwayTests[0])}
                 onStartCustomQuiz={(customQuiz) => {
-                  setSavedSession(null);
-                  setActiveTest(customQuiz);
+                  const existing = getSavedSession(customQuiz.id);
+                  setActiveSavedSession(existing);
+                  setActiveTest(existing?.testSnapshot || customQuiz);
                 }}
                 onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onOpenPassPro={(tab) => openPassProModal(tab)}
@@ -2006,7 +2060,7 @@ export default function App() {
           <CBTMockTestModal
             test={activeTest}
             defaultLang={selectedLang}
-            savedSession={savedSession}
+            savedSession={activeSavedSession}
             onClose={handleCloseActiveTest}
             onSubmitTest={handleSubmitTest}
             onPauseAndExit={handlePauseAndExit}
@@ -2044,8 +2098,9 @@ export default function App() {
             onStartCustomTest={(customQuiz) => {
               setIsMistakeModalOpen(false);
               setMistakeInitialSubject('all');
-              setSavedSession(null);
-              setActiveTest(customQuiz);
+              const existing = getSavedSession(customQuiz.id);
+              setActiveSavedSession(existing);
+              setActiveTest(existing?.testSnapshot || customQuiz);
             }}
           />
         )}

@@ -129,6 +129,7 @@ export default function HomeShowcaseSections({
   getTestAccess,
   isGuestDemoTest,
   savedSession,
+  savedSessions = [],
   attemptSummaries = {},
   loadingTestId,
 }) {
@@ -427,7 +428,7 @@ export default function HomeShowcaseSections({
               compact
               accessStatus={getTestAccess(test)}
               isGuestDemo={isGuestDemoTest(test)}
-              savedSession={savedSession}
+              savedSession={savedSessions.find((x) => x.testId === test.id) || null}
               attemptSummary={attemptSummaries[test.id]}
               loadingTestId={loadingTestId}
               onStartMock={onStartMock}
