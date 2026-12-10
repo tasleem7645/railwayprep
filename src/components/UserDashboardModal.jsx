@@ -64,6 +64,30 @@ export default function UserDashboardModal({
   const [attempts, setAttempts] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [syncingCloudNow, setSyncingCloudNow] = useState(false);
+  // Leaderboard is automatic for everyone; this is only an opt-out.
+  const [leaderboardVisible, setLeaderboardVisible] = useState(profile?.leaderboard_opt_in !== false);
+  const [leaderboardSaving, setLeaderboardSaving] = useState(false);
+
+  useEffect(() => {
+    setLeaderboardVisible(profile?.leaderboard_opt_in !== false);
+  }, [profile?.leaderboard_opt_in]);
+
+  const handleToggleLeaderboard = async () => {
+    if (!user?.id || leaderboardSaving) return;
+    const next = !leaderboardVisible;
+    setLeaderboardSaving(true);
+    setLeaderboardVisible(next);
+    const { error } = await supabase
+      .from('profiles')
+      .update({ leaderboard_opt_in: next })
+      .eq('id', user.id);
+    if (error) {
+      setLeaderboardVisible(!next);
+    } else if (onRefreshProfile) {
+      onRefreshProfile();
+    }
+    setLeaderboardSaving(false);
+  };
 
   const analyticsReport = useMemo(() => {
     let mistakes = [];
@@ -271,11 +295,11 @@ export default function UserDashboardModal({
               ? list.filter((m) => m && !m.srsMastered && Number(m.srsNextReviewAt || 0) <= now).length
               : 0;
           } catch {}
-          await reg.showNotification('RailwayPrep examination and revision alerts enabled', {
+          await reg.showNotification('RailwayPrep Exam & SM-2 Alerts Enabled ✓', {
             body:
               dueCount > 0
-                ? `You will receive notices from all 21 RRBs. ${dueCount} saved mistake${dueCount === 1 ? ' is' : 's are'} due for revision today.`
-                : 'You will receive official notices from all 21 RRBs, answer-key updates and daily quiz updates.',
+                ? `21-RRB Notices live milenge + Aaj ke ${dueCount} Due Mistakes revision ke liye ready hain!`
+                : '21-RRB Official Notices, Answer Keys aur Daily Quiz updates live milenge.',
             icon: '/icons/icon-192.png',
           });
         }
@@ -419,7 +443,7 @@ export default function UserDashboardModal({
             if (Array.isArray(snapData.profiles)) setAllProfiles(snapData.profiles);
           } else if (profErr || payErr) {
             const detail = snapErr ? await extractFnError(snapErr) : (profErr?.message || payErr?.message);
-            setAdminMsg(`Admin data notice: ${detail}`);
+            setAdminMsg(`ℹ️ Admin fetch notice: ${detail}`);
           }
         }
       }
@@ -443,15 +467,15 @@ export default function UserDashboardModal({
         throw new Error(detail);
       }
       if (data?.configured === false) {
-        setAdminMsg('The GSHEETS_WEBHOOK_URL secret is not set in Supabase yet. In the meantime, download the CSV export or ITR statement PDF below.');
+        setAdminMsg('ℹ️ Supabase me GSHEETS_WEBHOOK_URL secret abhi set nahi hai. Tab tak niche Export CSV / ITR Statement PDF 1-click me download karein!');
       } else if (data?.ok) {
         const sr = data.sheet_response || {};
-        setAdminMsg(`Google Sheet synchronised: ${sr.payments_synced ?? payments.length} payments and ${sr.users_synced ?? allProfiles.length} users updated.`);
+        setAdminMsg(`✅ Google Sheet synced! (${sr.payments_synced ?? payments.length} payments + ${sr.users_synced ?? allProfiles.length} users updated)`);
       } else {
-        setAdminMsg(`Google Sheet synchronisation error: ${data?.error || 'Please check the GSHEETS_WEBHOOK_URL secret.'}`);
+        setAdminMsg(`⚠️ Google Sheet sync error: ${data?.error || 'Check GSHEETS_WEBHOOK_URL secret'}`);
       }
     } catch (err) {
-      setAdminMsg(`Google Sheet synchronisation failed: ${err.message}`);
+      setAdminMsg(`⚠️ Google Sheet sync failed (${err.message}).`);
     } finally {
       setSyncingSheets(false);
     }
@@ -470,14 +494,14 @@ export default function UserDashboardModal({
         throw new Error(detail);
       }
       if (data?.setup_needed === 'TELEGRAM_ADMIN_BOT_TOKEN') {
-        setAdminMsg('Add TELEGRAM_ADMIN_BOT_TOKEN (the new private admin bot token) and TELEGRAM_ADMIN_CHAT_ID to Supabase Secrets, then try again.');
+        setAdminMsg('ℹ️ Supabase Secrets mein TELEGRAM_ADMIN_BOT_TOKEN (naya private Admin Bot token) aur TELEGRAM_ADMIN_CHAT_ID add karein, phir dobara dabayein.');
       } else if (data?.ok) {
-        setAdminMsg(`Telegram admin bot @${data.bot_username || 'AdminBot'} webhook activated. Send /pending or /stats in Telegram.`);
+        setAdminMsg(`🤖 Telegram Admin Bot @${data.bot_username || 'AdminBot'} 24x7 Webhook Activated! Ab Telegram mein /pending ya /stats bhejein.`);
       } else {
-        setAdminMsg(`Bot webhook setup error: ${data?.error || data?.telegram_response?.description || 'Please check the configured secrets.'}`);
+        setAdminMsg(`⚠️ Bot webhook setup error: ${data?.error || data?.telegram_response?.description || 'Check secrets'}`);
       }
     } catch (err) {
-      setAdminMsg(`Bot webhook setup failed: ${err.message}`);
+      setAdminMsg(`⚠️ Bot webhook setup failed (${err.message}).`);
     } finally {
       setConnectingBot(false);
     }
@@ -492,7 +516,7 @@ export default function UserDashboardModal({
         p_approve: approve,
       });
       if (error) throw error;
-      setAdminMsg(approve ? 'Pass Pro approved and activated for one year.' : 'Payment marked as rejected.');
+      setAdminMsg(approve ? '✅ Pass Pro Approved & Activated for 1 Year!' : '❌ Payment Marked Rejected.');
       // Non-blocking sync of approved/rejected row to Google Sheets Ledger + Email Receipt
       supabase.functions
         .invoke('sheets-sync', {
@@ -540,7 +564,7 @@ export default function UserDashboardModal({
       if (error) throw error;
       setAdminMsg(
         nextStatus === 'resolved'
-          ? 'Question report marked as resolved.'
+          ? '✅ Question report marked Resolved.'
           : nextStatus === 'dismissed'
           ? 'Report dismissed.'
           : 'Report reopened.'
@@ -560,7 +584,7 @@ export default function UserDashboardModal({
       const { error } = await supabase.from('question_reports').delete().eq('id', reportId);
       if (error) throw error;
       setQuestionReports((prev) => prev.filter((r) => r.id !== reportId));
-      setAdminMsg('Report deleted from the queue.');
+      setAdminMsg('🗑️ Report deleted from queue.');
     } catch (err) {
       setAdminMsg(`Delete Error: ${err.message}`);
     } finally {
@@ -625,7 +649,7 @@ export default function UserDashboardModal({
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5" />
-            <span>Weak-Topic Analysis</span>
+            <span>Weak Topic Radar</span>
           </button>
           <button
             onClick={() => setActiveTab('history')}
@@ -669,12 +693,12 @@ export default function UserDashboardModal({
                           <Crown className="w-5 h-5 text-amber-400 fill-amber-400" />
                           <span>
                             {profile?.pass_pro_plan === 'paid'
-                              ? 'Ad-Free Pass Pro Active (1 Year)'
-                              : 'Referral Pass Pro Active (90 Days)'}
+                              ? 'Ad-Free VIP Pass Pro Active (1 Year)'
+                              : 'Launch Referral Pro Active (90 Days)'}
                           </span>
                         </>
                       ) : (
-                        <span>Free Plan (Shifts 1–3 Available)</span>
+                        <span>Free Plan (Shifts 1–3 Unlocked)</span>
                       )}
                     </div>
                     {hasPassPro && profile?.pass_pro_expires_at && (
@@ -719,16 +743,42 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              <div className="p-4 rounded-lg bg-white border border-[#DFE3E8] flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-sm font-bold text-[#102A43]">Show my name on the leaderboard</div>
+                  <p className="text-xs text-[#5B6570] mt-0.5">
+                    Every student is included automatically with first name and score only. Turn this off to hide your name.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={leaderboardVisible}
+                  aria-label="Show my name on the leaderboard"
+                  disabled={leaderboardSaving}
+                  onClick={handleToggleLeaderboard}
+                  className={`relative shrink-0 w-12 h-7 rounded-full transition-colors cursor-pointer disabled:opacity-60 ${
+                    leaderboardVisible ? 'bg-[#F06414]' : 'bg-[#B9C4CE]'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all ${
+                      leaderboardVisible ? 'left-6' : 'left-1'
+                    }`}
+                  />
+                </button>
+              </div>
+
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-rose-500/10 to-slate-900 border border-amber-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">
                     <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                     <div>
                       <div className="font-black text-amber-300">
-                        Your pass expires in {daysUntilExpiry === 0 ? 'less than 24 hours' : `${daysUntilExpiry} day${daysUntilExpiry > 1 ? 's' : ''}`}.
+                        Pass Expiring in {daysUntilExpiry === 0 ? 'Less than 24h' : `${daysUntilExpiry} Day${daysUntilExpiry > 1 ? 's' : ''}`}!
                       </div>
                       <p className="text-slate-300 mt-0.5">
-                        Renew with <span className="font-mono font-bold text-emerald-300">RAIL10</span> for 10% off to maintain uninterrupted access and keep your Mistake Notebook.
+                        Apna access aur Mistake Notebook unbroken rakhne ke liye <span className="font-mono font-bold text-emerald-300">RAIL10</span> (10% OFF) ke saath renew karein.
                       </p>
                     </div>
                   </div>
@@ -740,7 +790,7 @@ export default function UserDashboardModal({
                     }}
                     className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition-all"
                   >
-                    Renew with RAIL10
+                    Renew With RAIL10 →
                   </button>
                 </div>
               )}
@@ -760,13 +810,13 @@ export default function UserDashboardModal({
                     )}
                   </div>
                   <div className="text-teal-300 font-mono font-black text-sm mt-1">
-                    {profile?.referral_code || 'Synchronisation pending'}
+                    {profile?.referral_code || 'SYNC PENDING'}
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
                   <div className="text-slate-400">Verified Referrals</div>
                   <div className="text-amber-300 font-black text-sm mt-1">
-                    {profile?.referral_count || 0} of 4 referrals (₹5 per verified referral)
+                    {profile?.referral_count || 0} / 4 Friends (+₹5/friend)
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
@@ -777,13 +827,13 @@ export default function UserDashboardModal({
                   </div>
                   <div className="text-[10px] text-slate-400 mt-0.5">
                     {hasPassPro
-                      ? 'Pass Pro active'
+                      ? '100% VIP Active'
                       : `Pay ₹${computeWalletCheckoutQuote({
                           planKey: 'pass_pro_annual',
                           basePrice: 49,
                           walletBalance: getEffectiveWalletBalance(profile, user),
                           useWallet: true,
-                        }).finalPayable} for one-year Pass Pro`}
+                        }).finalPayable} for 1-Yr Pass Pro`}
                   </div>
                 </div>
               </div>
@@ -796,16 +846,16 @@ export default function UserDashboardModal({
                     <span className="text-xs font-black text-white uppercase tracking-wide">Daily Study Streak & Badges</span>
                   </div>
                   <div className="flex items-center gap-3 text-[11px] font-bold flex-wrap">
-                    <span className="text-amber-300">Current streak: {streakInfo.activeStreak} days</span>
-                    <span className="text-slate-400">Best: {streakInfo.bestStreak} days</span>
-                    <span className="text-teal-300">Sessions: {streakInfo.totalSessions}</span>
+                    <span className="text-amber-300">🔥 Current: {streakInfo.activeStreak}d</span>
+                    <span className="text-slate-400">Best: {streakInfo.bestStreak}d</span>
+                    <span className="text-teal-300">Sets: {streakInfo.totalSessions}</span>
                     {streakInfo.streakBonusActive ? (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-black">
-                        48-hour streak bonus Pass Pro active
+                        🎁 48h Streak Bonus Pro Active ✓
                       </span>
                     ) : (
                       <span className="text-[10px] text-amber-300/80 font-semibold">
-                        (7-day streak earns 48 hours of free Pass Pro)
+                        (7d Streak = 48h Free Pro)
                       </span>
                     )}
                   </div>
@@ -825,7 +875,7 @@ export default function UserDashboardModal({
                       >
                         <div className="text-lg">{b.icon}</div>
                         <div className="text-[10px] font-black mt-0.5 truncate">{b.title}</div>
-                        <div className="text-[9px] leading-tight mt-0.5">{earned ? 'Unlocked' : b.desc}</div>
+                        <div className="text-[9px] leading-tight mt-0.5">{earned ? 'Unlocked ✓' : b.desc}</div>
                       </div>
                     );
                   })}
@@ -838,10 +888,10 @@ export default function UserDashboardModal({
                   <div>
                     <div className="flex items-center gap-2 text-xs font-black text-cyan-300">
                       <WifiOff className="w-4 h-4 shrink-0" />
-                      <span>Offline Access for Travel</span>
+                      <span>Offline Train Travel Mode</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                      Save notes, the daily quiz and notices for offline use during travel or when network coverage is limited.
+                      Low-network ya train safar ke liye Notes, Daily Quiz &amp; Notices ko offline cache karein.
                     </p>
                   </div>
                   <button
@@ -857,12 +907,12 @@ export default function UserDashboardModal({
                     <Download className="w-3.5 h-3.5" />
                     <span>
                       {travelPackStatus === 'caching'
-                        ? 'Saving offline content...'
+                        ? 'Caching Offline Pack...'
                         : travelPackStatus === 'ready'
-                        ? `Offline content ready (${travelPackCount} files)`
+                        ? `Offline Pack Ready (${travelPackCount} files ✓)`
                         : travelPackStatus === 'unsupported'
-                        ? 'Offline caching requires the secure (HTTPS) version of the site'
-                        : 'Save Content for Offline Use'}
+                        ? 'PWA Cache HTTPS Build Par Active Hota Hai'
+                        : 'Save Offline Travel Pack'}
                     </span>
                   </button>
                 </div>
@@ -874,7 +924,7 @@ export default function UserDashboardModal({
                       <span>RRB Exam &amp; Answer Key Alerts</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                      Receive a browser notification when official notices, admit cards or answer keys are released by any of the 21 RRBs.
+                      21-RRB official notices, admit card aur answer key release hote hi browser notification paayein.
                     </p>
                   </div>
                   <button
@@ -889,12 +939,12 @@ export default function UserDashboardModal({
                     <Bell className="w-3.5 h-3.5" />
                     <span>
                       {pushPerm === 'granted'
-                        ? 'Examination alerts enabled'
+                        ? 'Exam Alerts Enabled ✓'
                         : pushPerm === 'denied'
-                        ? 'Notifications blocked in browser settings'
+                        ? 'Blocked in Browser Settings'
                         : pushPerm === 'unsupported'
-                        ? 'Notifications are not supported in this browser'
-                        : 'Enable Examination Alerts'}
+                        ? 'Alerts Unsupported on This Browser'
+                        : 'Enable Exam Alert Notifications'}
                     </span>
                   </button>
                 </div>
@@ -906,10 +956,10 @@ export default function UserDashboardModal({
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-black text-teal-300 uppercase tracking-wide">
                       <Gift className="w-4 h-4 text-teal-400" />
-                      <span>Referral Invite Link (4 Verified Referrals Earn 90 Days of Free Pass Pro)</span>
+                      <span>Direct Referral Invite Link (Refer 4 Friends = 90 Days Free Pro)</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-1">
-                      Share this link with friends. A referral is counted automatically once they sign up and verify their account.
+                      Is direct link ko friends ke saath share karein — link se signup + verify hote hi automatically count judega!
                     </p>
                   </div>
                   <button
@@ -940,14 +990,13 @@ export default function UserDashboardModal({
                         className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-all"
                       >
                         {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                        <span>{copiedLink ? 'Link copied' : 'Copy Invite Link'}</span>
+                        <span>{copiedLink ? 'Link Copied!' : 'Copy Invite Link'}</span>
                       </button>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`Join RailwayPrep using my invite link to practise 1,075+ mock tests for Railway ALP, NTPC and Group D in a CBT-style interface free of charge:
-${window.location.origin}/?ref=${profile.referral_code}`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`🚂 Bhai Railway ALP / NTPC / Group D ke 1,075+ mock tests real TCS iON CBT interface mein FREE practice karne ke liye mere invite link se join karo 👇\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
@@ -957,7 +1006,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         <span>Share on WhatsApp</span>
                       </a>
                       <a
-                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('Practise 1,075+ CBT mock tests for Railway ALP, NTPC and Group D free of charge on RailwayPrep.')}`}
+                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 1,075+ CBT Mock Tests Free Practice 👇')}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
@@ -972,7 +1021,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
                         <div className="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
                           <Users className="w-3.5 h-3.5 text-teal-400" />
-                          <span>Referrals Through Your Link ({referralsList.length})</span>
+                          <span>Friends Joined via Your Link ({referralsList.length})</span>
                         </div>
                         <div className="max-h-28 overflow-y-auto space-y-1.5 pr-1">
                           {referralsList.map((r) => (
@@ -988,7 +1037,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                                     : 'bg-amber-500/20 text-amber-300'
                                 }`}
                               >
-                                {r.status === 'verified' ? 'Verified' : 'Verification pending'}
+                                {r.status === 'verified' ? 'Verified ✓' : 'Pending Verify'}
                               </span>
                             </div>
                           ))}
@@ -998,12 +1047,12 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   </>
                 ) : (
                   <div className="text-xs text-slate-400">
-                    Your referral link is being generated. Please use the refresh icon above to reload it.
+                    Referral link generate ho raha hai — upar refresh icon dabakar reload karein.
                   </div>
                 )}
               </div>
 
-              {/* Cloud Synchronisation Across Devices Card */}
+              {/* Multi-Device Cloud Study Sync Card */}
               {(() => {
                 const payload = getLocalCloudPayload();
                 const realMistakesCount = (payload.mistakes_json || []).filter(
@@ -1023,7 +1072,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       <div className="flex flex-wrap items-center gap-2">
                         <Cloud className="w-4 h-4 text-sky-400" />
                         <span className="text-xs font-black text-white uppercase tracking-wide">
-                          Cloud Synchronisation Across Devices
+                          Multi-Device Cloud Study Sync
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -1037,14 +1086,14 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                           {syncStatus === 'syncing'
                             ? 'Syncing...'
                             : syncStatus === 'error'
-                            ? 'Offline or pending'
+                            ? 'Offline / Pending'
                             : syncedTimeText
-                            ? `Synchronised at ${syncedTimeText}`
+                            ? `Synced ✓ ${syncedTimeText}`
                             : 'Cloud Ready'}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-400">
-                        Mistakes ({realMistakesCount}), PYQs ({pyqSolvedCount} completed, {pyqSavedCount} saved), topics ({topicsCount}) and your {streakInfo.activeStreak}-day streak synchronise automatically when you log in on any phone or computer.
+                        Mistakes ({realMistakesCount}) • PYQs ({pyqSolvedCount} solved, {pyqSavedCount} ★) • Topics ({topicsCount}) • Streak ({streakInfo.activeStreak}d) kisi bhi phone/laptop par login karte hi auto-sync honge.
                       </p>
                     </div>
                     <button
@@ -1054,7 +1103,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       className="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${syncingCloudNow ? 'animate-spin' : ''}`} />
-                      <span>{syncingCloudNow ? 'Synchronising...' : 'Synchronise Now'}</span>
+                      <span>{syncingCloudNow ? 'Syncing...' : 'Sync Now'}</span>
                     </button>
                   </div>
                 );
@@ -1066,16 +1115,16 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   <div className="flex flex-wrap items-center gap-2">
                     <Send className="w-4 h-4 text-sky-400" />
                     <span className="text-xs font-black text-white uppercase tracking-wide">
-                      Telegram AI Bot (@RailwayPrepOfficialBot)
+                      Telegram AI Bot Sync (@RailwayPrepOfficialBot)
                     </span>
                     {tgLink && (
                       <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
-                        Linked: {tgLink.tg_username ? `@${tgLink.tg_username}` : `ID ${tgLink.tg_user_id}`}
+                        Linked ✓ {tgLink.tg_username ? `@${tgLink.tg_username}` : `ID ${tgLink.tg_user_id}`}
                       </span>
                     )}
                   </div>
                   <p className="text-[11px] text-slate-400">
-                    After linking, your website Pass Pro or Premium Pack AI allowance (15–50 responses per day) will also be available in the Telegram bot, and questions asked there can be saved to your Mistake Notebook.
+                    Link karne par aapka Website Pass Pro / Maha VIP AI quota (15–50/day) Telegram Bot par bhi unlock hoga aur Telegram doubts 1 click mein Mistake Diary mein save honge!
                   </p>
                   {tgLinkCode && !tgLink && (
                     <div className="pt-1 flex flex-wrap items-center gap-2">
@@ -1086,7 +1135,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5"
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>Open Telegram and Select Start (valid for 15 minutes)</span>
+                        <span>Open Telegram &amp; Tap Start (15m valid)</span>
                       </a>
                       <span className="text-[10px] font-mono text-slate-400">Code: {tgLinkCode}</span>
                     </div>
@@ -1100,7 +1149,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                     onClick={handleUnlinkTelegram}
                     className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700 text-slate-300 hover:text-rose-300 text-xs font-bold shrink-0 cursor-pointer"
                   >
-                    Unlink Telegram Bot
+                    Unlink Bot
                   </button>
                 ) : (
                   <button
@@ -1109,7 +1158,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                     onClick={handleGenerateTelegramLink}
                     className="px-3.5 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
                   >
-                    {tgLinking ? 'Generating link...' : tgLinkCode ? 'Generate a New Link' : 'Connect Telegram Bot'}
+                    {tgLinking ? 'Generating...' : tgLinkCode ? 'Regenerate Link' : 'Connect Telegram Bot'}
                   </button>
                 )}
               </div>
@@ -1120,7 +1169,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   className="px-4 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 text-xs font-bold flex items-center gap-2 cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Log Out</span>
+                  <span>Logout</span>
                 </button>
               </div>
             </div>
@@ -1133,10 +1182,10 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                 <div>
                   <h3 className="text-sm font-black text-white flex items-center gap-2">
                     <Target className="w-4 h-4 text-teal-400" />
-                    <span>Weak-Topic Analysis and Performance</span>
+                    <span>Smart Weak-Topic Radar & Performance Analytics</span>
                   </h3>
                   <p className="text-[11px] text-slate-400 mt-0.5">
-                    Weak topics identified automatically from mock tests, the PYQ Explorer and your Mistake Notebook
+                    Mock Tests + PYQ Explorer + गलती डायरी se automatic kamzor topics ki pehchan
                   </p>
                 </div>
                 <button
@@ -1145,18 +1194,18 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-bold text-slate-300 hover:text-white flex items-center gap-1.5 cursor-pointer"
                 >
                   <RefreshCw className={`w-3 h-3 ${loadingHistory ? 'animate-spin' : ''}`} />
-                  <span>Refresh Analysis</span>
+                  <span>Refresh Radar</span>
                 </button>
               </div>
 
               {/* Top KPI Summary Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
-                  <div className="text-[11px] text-slate-400 font-semibold">Mock Tests Attempted</div>
+                  <div className="text-[11px] text-slate-400 font-semibold">Mocks Attempted</div>
                   <div className="text-lg font-black text-white mt-0.5">{analyticsReport.summary.totalMocks}</div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
-                  <div className="text-[11px] text-slate-400 font-semibold">Average Accuracy</div>
+                  <div className="text-[11px] text-slate-400 font-semibold">Avg Accuracy</div>
                   <div className="text-lg font-black text-teal-300 mt-0.5">{analyticsReport.summary.avgAccuracy}%</div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800">
@@ -1173,9 +1222,9 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
               </div>
 
               <AiInlineActionCard
-                title="Today's 25-Minute Study Plan (AI)"
-                subtitle="A daily target based on your weak topics, Mistake Notebook and study streak."
-                buttonLabel="Generate Today's 25-Minute Plan"
+                title="🎯 Today's 25-Min Smart Study Plan (AI)"
+                subtitle="Aapki Weak-Topic Radar, Mistake Diary aur Streak ke hisaab se roz ka target"
+                buttonLabel="Get Today's 25-Min Target"
                 cacheStorageKey={`rp_daily_ai_plan_${user?.id || 'u'}_${new Date().toISOString().slice(0, 10)}`}
                 cacheTtlMs={18 * 60 * 60 * 1000}
                 payloadBuilder={() => ({
@@ -1204,7 +1253,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   <div className="flex items-center justify-between">
                     <div className="text-xs font-black text-white flex items-center gap-1.5">
                       <TrendingUp className="w-4 h-4 text-emerald-400" />
-                      <span>Recent Mock-Test Accuracy</span>
+                      <span>Recent Mock Tests Accuracy Trend</span>
                     </div>
                     <span className="text-[10px] text-slate-400">Last {analyticsReport.recentTrend.length} attempts</span>
                   </div>
@@ -1232,10 +1281,10 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                 </div>
               )}
 
-              {/* Subject-wise Performance */}
+              {/* Subject-Wise Mastery Breakdown */}
               {analyticsReport.subjectStats.length > 0 && (
                 <div className="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
-                  <div className="text-xs font-black text-white">Subject-wise Performance</div>
+                  <div className="text-xs font-black text-white">Subject-Wise Mastery Breakdown</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {analyticsReport.subjectStats.map((s) => {
                       const badgeCls =
@@ -1255,7 +1304,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-white truncate">{s.subject}</span>
                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border uppercase ${badgeCls}`}>
-                              {s.total > 0 ? `${s.accuracy}% (${s.status})` : `${s.mistakeBacklog} saved mistakes`}
+                              {s.total > 0 ? `${s.accuracy}% (${s.status})` : `${s.mistakeBacklog} Mistakes`}
                             </span>
                           </div>
                           <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
@@ -1265,9 +1314,9 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                             />
                           </div>
                           <div className="flex items-center justify-between text-[10px] text-slate-400">
-                            <span>✓ {s.correct} correct • ✗ {s.wrong} incorrect</span>
+                            <span>✓ {s.correct} Right • ✗ {s.wrong} Wrong</span>
                             {s.mistakeBacklog > 0 && (
-                              <span className="text-rose-300 font-semibold">{s.mistakeBacklog} in Mistake Notebook</span>
+                              <span className="text-rose-300 font-semibold">{s.mistakeBacklog} in डायरी</span>
                             )}
                           </div>
                         </div>
@@ -1283,7 +1332,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   <div className="space-y-1">
                     <div className="text-xs sm:text-sm font-black text-white flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-amber-300" />
-                      <span>Examination Readiness and 2026/27 Pattern Practice</span>
+                      <span>🧬 Selection Readiness &amp; 2026/27 Exam Pattern Simulator</span>
                     </div>
                     <p className="text-[11px] text-slate-300 leading-relaxed">{readinessReport.diagnosis}</p>
                   </div>
@@ -1298,7 +1347,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   <div className="space-y-3">
                     <div className="space-y-1.5">
                       <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        1. Target Examination
+                        1. Target Exam Track
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {EXAM_TRACK_OPTIONS.map((ex) => (
@@ -1320,7 +1369,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
 
                     <div className="space-y-1.5">
                       <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        2. Difficulty and Question Mix (PYQs and New-Pattern Questions)
+                        2. Difficulty &amp; New-Question Mix (Sirf PYQ Nahi, Upcoming Pattern Bhi!)
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         {GEAR_LEVEL_OPTIONS.map((g) => {
@@ -1344,7 +1393,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                                 <span>{g.shortLabel}</span>
                                 {isRec && (
                                   <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px]">
-                                    Recommended
+                                    AI Pick
                                   </span>
                                 )}
                               </div>
@@ -1358,10 +1407,10 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <span className="text-[11px] text-slate-400">
                         {adaptiveGear === 'topper'
-                          ? 'New 2026/27 multi-concept questions at a higher difficulty level'
+                          ? '🚀 100% Unseen 2026/27 Multi-Concept & Tough Level'
                           : adaptiveGear === 'hybrid'
-                          ? '60% weak-topic and speed-focused PYQs, 40% new-pattern questions'
-                          : 'PYQs focused on weak topics and time-consuming questions for your target examination'}
+                          ? '⚡ 60% Weak/Speed PYQs + 40% Unseen New-Pattern Qs'
+                          : '📚 100% Target-Exam Weak & Speed-Trap PYQs'}
                       </span>
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <button
@@ -1377,7 +1426,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                           className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
                         >
                           {launchingAdaptive ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 fill-slate-950" />}
-                          <span>{launchingAdaptive ? 'Preparing test...' : 'Start 30-Question Test'}</span>
+                          <span>{launchingAdaptive ? 'Building CBT...' : 'Launch 30-Q CBT'}</span>
                         </button>
                         <button
                           type="button"
@@ -1391,7 +1440,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                           }
                           className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-xs cursor-pointer disabled:opacity-60"
                         >
-                          50-Question Test
+                          50-Q Full
                         </button>
                       </div>
                     </div>
@@ -1406,7 +1455,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                     <div className="flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-rose-400" />
                       <span className="text-xs font-black text-white uppercase tracking-wide">
-                        Priority Weak Topics ({analyticsReport.weakTopics.length})
+                        Priority Weak Topics ({analyticsReport.weakTopics.length}) — Turant Sudharein
                       </span>
                     </div>
                   </div>
@@ -1425,7 +1474,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                           </div>
                           <div className="text-[11px] text-slate-400">
                             Accuracy: <b className="text-rose-300">{w.accuracy}%</b>
-                            {w.total > 0 && ` (${w.correct}/${w.total} correct)`}
+                            {w.total > 0 && ` (${w.correct}/${w.total} right)`}
                             {w.mistakeCount > 0 && ` • ${w.mistakeCount} saved mistakes`}
                           </div>
                         </div>
@@ -1444,8 +1493,8 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                               )}
                               <span>
                                 {launchingWeakTopicKey === `${w.subject}::${w.topic}`
-                                  ? 'Preparing 15 questions...'
-                                  : '15-Question Practice Test'}
+                                  ? 'Preparing 15 Qs...'
+                                  : '15-Q Mini CBT'}
                               </span>
                             </button>
                           )}
@@ -1456,7 +1505,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                               className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-teal-500/35 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
-                              <span>Review Mistakes and PYQs</span>
+                              <span>Mistakes / PYQ</span>
                             </button>
                           )}
                         </div>
@@ -1467,9 +1516,9 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
               ) : (
                 <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 text-center space-y-2">
                   <Target className="w-7 h-7 text-teal-400 mx-auto opacity-80" />
-                  <div className="text-xs font-bold text-white">Weak-Topic Analysis Is Being Prepared</div>
+                  <div className="text-xs font-bold text-white">Weak-Topic Radar Taiyar Ho Raha Hai</div>
                   <p className="text-[11px] text-slate-400 max-w-md mx-auto">
-                    After you complete one mock test or 5–10 PYQs, your weaker chapters and subject-wise accuracy will appear here automatically.
+                    Jaise hi aap 1 Mock Test ya 5-10 PYQs solve karenge, aapke kamzor chapters aur subject accuracy bars yahan automatically dikhne lagenge.
                   </p>
                 </div>
               )}
@@ -1479,7 +1528,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                 <div className="p-4 rounded-2xl bg-slate-900/70 border border-emerald-500/25 space-y-2.5">
                   <div className="text-xs font-black text-emerald-300 flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Strong Topics (75% or Higher Accuracy)</span>
+                    <span>Strong Topics Mastery (75%+ Accuracy)</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {analyticsReport.strongTopics.map((st) => (
@@ -1513,7 +1562,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                 <div className="py-10 text-center text-xs text-slate-400">Loading your test history...</div>
               ) : attempts.length === 0 ? (
                 <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
-                  You have not submitted a mock test yet. Complete your first mock test to see it here.
+                  Abhi tak aapne koi mock test submit nahi kiya hai. Pehla mock test attempt karein!
                 </div>
               ) : (
                 <div className="space-y-2.5">
@@ -1550,7 +1599,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                               ) : (
                                 <Eye className="w-3.5 h-3.5" />
                               )}
-                              <span>{isOpeningThis ? 'Loading...' : 'View Solutions and Rank'}</span>
+                              <span>{isOpeningThis ? 'Loading...' : 'View Solutions & Rank'}</span>
                             </button>
                           )}
                         </div>
@@ -1589,7 +1638,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                     }`}
                   >
                     <Users className="w-3.5 h-3.5" />
-                    <span>Registered Users ({allProfiles.length})</span>
+                    <span>Users CRM ({allProfiles.length})</span>
                   </button>
                   <button
                     type="button"
@@ -1602,7 +1651,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   >
                     <Flag className="w-3.5 h-3.5" />
                     <span>
-                      Question Reports ({questionReports.filter((r) => r.status === 'open').length} open)
+                      Question Error Queue ({questionReports.filter((r) => r.status === 'open').length} Open)
                     </span>
                   </button>
                 </div>
@@ -1636,7 +1685,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       </div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-                      <div className="text-[10px] text-slate-400">Approved Transactions</div>
+                      <div className="text-[10px] text-slate-400">Approved Txns</div>
                       <div className="font-black text-white text-sm">
                         {payments.filter((p) => p.status === 'approved').length}
                       </div>
@@ -1646,7 +1695,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       <div className="font-black text-teal-300 text-sm">{allProfiles.length}</div>
                     </div>
                     <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800">
-                      <div className="text-[10px] text-slate-400">Paid Pass Pro Users</div>
+                      <div className="text-[10px] text-slate-400">VIP Paid Users</div>
                       <div className="font-black text-amber-300 text-sm">
                         {allProfiles.filter((u) => u.pass_pro_plan === 'paid').length}
                       </div>
@@ -1660,7 +1709,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${syncingSheets ? 'animate-spin' : ''}`} />
-                      <span>{syncingSheets ? 'Synchronising...' : 'Synchronise with Google Sheet'}</span>
+                      <span>{syncingSheets ? 'Syncing Sheet...' : 'Sync to Google Sheet'}</span>
                     </button>
                     <button
                       type="button"
@@ -1676,7 +1725,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-teal-500/40 text-teal-300 font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
-                      <span>Registered Users CSV</span>
+                      <span>Users CRM CSV</span>
                     </button>
                     <button
                       type="button"
@@ -1685,7 +1734,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                       className="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 font-black inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>{connectingBot ? 'Activating bot...' : 'Activate Telegram Bot'}</span>
+                      <span>{connectingBot ? 'Activating Bot...' : 'Activate Telegram Bot'}</span>
                     </button>
                     <button
                       type="button"
@@ -1708,16 +1757,16 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
               {adminSubTab === 'users' ? (
                 <div className="space-y-2.5">
                   <div>
-                    <h3 className="text-sm font-bold text-white">Registered Aspirants ({allProfiles.length})</h3>
+                    <h3 className="text-sm font-bold text-white">Registered Aspirants CRM ({allProfiles.length})</h3>
                     <p className="text-[11px] text-slate-400">
-                      View each registered student’s email address, target examination, plan and referral summary here, or synchronise the data with Google Sheets.
+                      Sabhi registered students ki email, exam target, plan tier aur referral summary yahan dekhein ya Google Sheet mein sync karein.
                     </p>
                   </div>
                   {loadingPayments ? (
-                    <div className="py-10 text-center text-xs text-slate-400">Loading registered users...</div>
+                    <div className="py-10 text-center text-xs text-slate-400">Loading users CRM...</div>
                   ) : allProfiles.length === 0 ? (
                     <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
-                      No user records found.
+                      Abhi koi user record nahi mila.
                     </div>
                   ) : (
                     <div className="space-y-2">
@@ -1738,7 +1787,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                               </span>
                             </div>
                             <div className="text-[11px] text-slate-400">
-                              Examination: {u.target_exam || 'RRB ALP'} • Referral code: <b className="font-mono text-teal-300">{u.referral_code || '-'}</b> ({u.referral_count || 0} referrals) • Joined: {formatIstDateTime(u.created_at)}
+                              Exam: {u.target_exam || 'RRB ALP'} • Ref: <b className="font-mono text-teal-300">{u.referral_code || '-'}</b> ({u.referral_count || 0} invites) • Joined: {formatIstDateTime(u.created_at)}
                             </div>
                           </div>
                         </div>
@@ -1751,7 +1800,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                   <div>
                     <h3 className="text-sm font-bold text-white">UPI / Payment Requests</h3>
                     <p className="text-[11px] text-slate-400">
-                      Verify the 12-digit UTR in your bank or UPI app, then select Approve to activate Pass Pro for that user.
+                      Verify 12-digit UTR in your bank/UPI app and click Approve to unlock Pass Pro for that user.
                     </p>
                   </div>
 
@@ -1798,7 +1847,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                                 onClick={() => handleVerifyPayment(p.id, true)}
                                 className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer disabled:opacity-50"
                               >
-                                Approve
+                                Approve ✓
                               </button>
                               <button
                                 disabled={actionLoadingId === p.id}
@@ -1818,9 +1867,9 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-sm font-bold text-white">Reported Question Errors</h3>
+                      <h3 className="text-sm font-bold text-white">Reported Question Error Queue</h3>
                       <p className="text-[11px] text-slate-400">
-                        Review reported answer-key, Hindi translation and diagram errors.
+                        Students dwara report ki gayi answer key, Hindi translation, aur diagram errors verify karein.
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -1848,7 +1897,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                     <div className="py-10 text-center text-xs text-slate-400">Loading question reports...</div>
                   ) : questionReports.filter((r) => reportFilter === 'all' || r.status === 'open').length === 0 ? (
                     <div className="py-10 text-center rounded-2xl bg-slate-900/40 border border-slate-800 text-xs text-slate-400">
-                      There are no {reportFilter === 'open' ? 'open ' : ''}question error reports.
+                      Koi {reportFilter === 'open' ? 'open ' : ''}question error report nahi hai. Sab clean hai!
                     </div>
                   ) : (
                     <div className="space-y-2.5">
@@ -1916,7 +1965,7 @@ ${window.location.origin}/?ref=${profile.referral_code}`)}`}
                                       onClick={() => handleUpdateReportStatus(r.id, 'resolved')}
                                       className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer disabled:opacity-50"
                                     >
-                                      Resolve
+                                      Resolve ✓
                                     </button>
                                     <button
                                       type="button"

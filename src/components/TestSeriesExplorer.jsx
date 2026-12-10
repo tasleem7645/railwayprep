@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
 import {
   Search,
   X,
@@ -53,7 +53,12 @@ export default function TestSeriesExplorer({
 }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'free' | 'unattempted' | 'attempted'
+  const [sortBy, setSortBy] = useState('default'); // 'default' | 'attempted' | 'duration' | 'questions'
   const [visibleCount, setVisibleCount] = useState(12);
+  // Real participant counts per test ID from get_test_attempt_counts.
+  // Empty until the RPC succeeds; cards simply omit the count if unavailable.
+  const [participantsCounts, setParticipantsCounts] = useState({});
+  const fetchedCountIdsRef = useRef(new Set());
 
   const annotatedCatalog = useMemo(() => buildAnnotatedCatalog(railwayTests), [railwayTests]);
   const examStats = useMemo(
@@ -139,7 +144,18 @@ export default function TestSeriesExplorer({
     return annotatedCatalog
       .filter((item) => {
         const t = item.test;
-        return [t.title, t.subTitle, t.shiftName, t.trade, t.exam, t.badge]
+        return [
+          t.title,
+          t.subTitle,
+          t.shiftName,
+          t.trade,
+          t.exam,
+          t.badge,
+          t.subject,
+          t.sectionSummary,
+          t.stage,
+          t.category,
+        ]
           .filter(Boolean)
           .some((v) => String(v).toLowerCase().includes(q));
       })
@@ -179,6 +195,79 @@ export default function TestSeriesExplorer({
     getTestAccess,
     attemptSummaries,
   ]);
+
+  const hasParticipantsData = useMemo(
+    () => displayedTests.some((t) => Number(participantsCounts[t.id] || 0) > 0),
+    [displayedTests, participantsCounts]
+  );
+
+  const sortedDisplayedTests = useMemo(() => {
+    if (sortBy === 'default') return displayedTests;
+    const list = [...displayedTests];
+    if (sortBy === 'attempted') {
+      list.sort(
+        (a, b) => Number(participantsCounts[b.id] || 0) - Number(participantsCounts[a.id] || 0)
+      );
+    } else if (sortBy === 'duration') {
+      list.sort((a, b) => Number(a.durationMinutes || 0) - Number(b.durationMinutes || 0));
+    } else if (sortBy === 'questions') {
+      list.sort((a, b) => Number(b.totalQuestions || 0) - Number(a.totalQuestions || 0));
+    }
+    return list;
+  }, [displayedTests, sortBy, participantsCounts]);
+
+  // Batch-fetch participant counts for the tests on screen (leaf list, or
+  // the visible slice of search results). Graceful fallback: if the RPC is
+  // unavailable, counts stay empty and cards omit them.
+  const countFetchIds = useMemo(() => {
+    const source = searchQuery.trim()
+      ? globalSearchMatches.slice(0, visibleCount)
+      : displayedTests;
+    return source.map((t) => t.id).filter(Boolean);
+  }, [searchQuery, globalSearchMatches, visibleCount, displayedTests]);
+
+  useEffect(() => {
+    const missing = countFetchIds.filter((id) => !fetchedCountIdsRef.current.has(id));
+    if (missing.length === 0) return undefined;
+    missing.forEach((id) => fetchedCountIdsRef.current.add(id));
+    (async () => {
+      try {
+        const { supabase } = await import('../lib/supabaseClient');
+        const chunks = [];
+        for (let i = 0; i < missing.length; i += 200) {
+          chunks.push(missing.slice(i, i + 200));
+        }
+        const results = await Promise.all(
+          chunks.map(async (chunk) => ({
+            chunk,
+            ...(await supabase.rpc('get_test_attempt_counts', { p_test_ids: chunk })),
+          }))
+        );
+        const next = {};
+        for (const { chunk, data, error } of results) {
+          if (error || !Array.isArray(data)) {
+            // RPC unavailable for this chunk: allow a later retry.
+            chunk.forEach((id) => fetchedCountIdsRef.current.delete(id));
+            continue;
+          }
+          // Tests with no recorded attempts return no row; record 0 so we
+          // do not refetch them, while cards only display counts above 0.
+          for (const id of chunk) next[id] = 0;
+          for (const row of data) {
+            if (row?.test_id != null) {
+              next[row.test_id] = Number(row.participants || 0);
+            }
+          }
+        }
+        if (Object.keys(next).length > 0) {
+          setParticipantsCounts((prev) => ({ ...prev, ...next }));
+        }
+      } catch {
+        missing.forEach((id) => fetchedCountIdsRef.current.delete(id));
+      }
+    })();
+    return undefined;
+  }, [countFetchIds]);
 
   const suggestedTest = useMemo(() => {
     if (savedSession?.testId) {
@@ -374,6 +463,7 @@ export default function TestSeriesExplorer({
                 isGuestDemo={isGuestDemoTest(test)}
                 savedSession={savedSession}
                 attemptSummary={attemptSummaries[test.id]}
+                participantsCount={participantsCounts[test.id] ?? null}
                 loadingTestId={loadingTestId}
                 onStartMock={onStartMock}
                 onResumeTest={onResumeTest}
@@ -912,12 +1002,30 @@ export default function TestSeriesExplorer({
                 </button>
               ))}
             </div>
-            <span className="text-[11px] text-[#68707A] font-semibold">
-              Showing {Math.min(visibleCount, displayedTests.length)} of {displayedTests.length} Tests
-            </span>
+            <div className="flex items-center gap-3 pb-1.5">
+              <label className="flex items-center gap-1.5 text-[11px] text-[#68707A] font-semibold">
+                <span>Sort</span>
+                <select
+                  value={sortBy === 'attempted' && !hasParticipantsData ? 'default' : sortBy}
+                  onChange={(e) => {
+                    setSortBy(e.target.value);
+                    setVisibleCount(12);
+                  }}
+                  className="h-[30px] rounded-md bg-white border border-[#C9D1D9] text-xs font-semibold text-[#102A43] px-1.5 focus:outline-none focus:border-[#1D6FB8] cursor-pointer"
+                >
+                  <option value="default">Default</option>
+                  {hasParticipantsData && <option value="attempted">Most attempted</option>}
+                  <option value="duration">Shortest duration</option>
+                  <option value="questions">Most questions</option>
+                </select>
+              </label>
+              <span className="text-[11px] text-[#68707A] font-semibold tabular-nums">
+                Showing {Math.min(visibleCount, sortedDisplayedTests.length)} of {sortedDisplayedTests.length} Tests
+              </span>
+            </div>
           </div>
 
-          {displayedTests.length === 0 ? (
+          {sortedDisplayedTests.length === 0 ? (
             <div className="py-12 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3">
               <CheckCircle2 className="w-7 h-7 text-[#68707A] mx-auto" />
               <div className="text-sm font-bold text-[#1C2733]">No tests match this filter yet.</div>
@@ -932,7 +1040,7 @@ export default function TestSeriesExplorer({
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {displayedTests.slice(0, visibleCount).map((test) => (
+                {sortedDisplayedTests.slice(0, visibleCount).map((test) => (
                   <TestCard
                     key={test.id}
                     test={test}
@@ -940,6 +1048,7 @@ export default function TestSeriesExplorer({
                     isGuestDemo={isGuestDemoTest(test)}
                     savedSession={savedSession}
                     attemptSummary={attemptSummaries[test.id]}
+                    participantsCount={participantsCounts[test.id] ?? null}
                     loadingTestId={loadingTestId}
                     onStartMock={onStartMock}
                     onResumeTest={onResumeTest}
@@ -950,14 +1059,14 @@ export default function TestSeriesExplorer({
                 ))}
               </div>
 
-              {visibleCount < displayedTests.length && (
+              {visibleCount < sortedDisplayedTests.length && (
                 <div className="mt-4 text-center">
                   <button
                     type="button"
                     onClick={() => setVisibleCount((c) => c + 12)}
                     className="h-[38px] px-5 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#1D6FB8] font-semibold text-[13px] cursor-pointer transition-colors"
                   >
-                    Show More Tests ({displayedTests.length - visibleCount} Remaining)
+                    Show More Tests ({sortedDisplayedTests.length - visibleCount} Remaining)
                   </button>
                 </div>
               )}

@@ -17,70 +17,138 @@ export default function ShiftLeaderboardTab({
     return `${m}m ${s}s`;
   };
 
-  const toppers = leaderboard?.toppers || [];
-  const totalParticipants = leaderboard?.total_participants ?? 0;
+  const toppers = Array.isArray(leaderboard?.toppers) ? leaderboard.toppers : [];
+  const totalParticipants =
+    leaderboard && leaderboard.total_participants != null
+      ? Number(leaderboard.total_participants)
+      : null;
+  const topScore = leaderboard?.top_score ?? null;
+  const avgScore = leaderboard?.avg_score ?? null;
+  const myRow = leaderboard?.my_row || null;
+  const userRank = leaderboard?.user_rank ?? myRow?.rank ?? null;
 
-  const challengeText = `I scored ${finalScore}/${test.maxMarks} in "${test.title}" on RailwayPrep. Try the test and compare your score:\n${window.location.origin}/`;
+  // Pinned "Your rank" row when the user is outside the visible top 10.
+  const userInToppers = toppers.some((entry) => entry.is_me);
+  const showPinnedMyRow = Boolean(myRow && !userInToppers);
+  const showPinnedRankSummary = Boolean(
+    !myRow && !userInToppers && userRank && userRank > toppers.length && toppers.length > 0
+  );
+
+  const challengeText = `I scored ${finalScore}/${test.maxMarks} on "${test.title}" on RailwayPrep. Try the same test and compare your score:\n${window.location.origin}/`;
+
+  const statCards = [
+    {
+      icon: Users,
+      label: 'Students Attempted',
+      value: loading && !leaderboard ? '…' : totalParticipants !== null ? totalParticipants : '—',
+    },
+    {
+      icon: Crown,
+      label: 'Top Score',
+      value: topScore !== null ? topScore : '—',
+    },
+    {
+      icon: TrendingUp,
+      label: 'Average Score',
+      value: avgScore !== null ? avgScore : '—',
+    },
+    {
+      icon: Award,
+      label: 'Your Rank',
+      value: userRank ? `#${userRank}` : '—',
+    },
+  ];
+
+  const renderEntryRow = (entry, { pinned = false } = {}) => {
+    const rankBadge =
+      entry.rank === 1
+        ? 'bg-[#FFF3E8] text-[#B34A08] border-[#F3C9A8]'
+        : entry.rank === 2 || entry.rank === 3
+        ? 'bg-[#EAF2F8] text-[#102A43] border-[#C9DCEC]'
+        : 'bg-[#EEF2F6] text-[#68707A] border-[#DFE3E8]';
+
+    return (
+      <div
+        key={`${pinned ? 'pinned-' : ''}${entry.rank}-${entry.display_name}-${entry.score}`}
+        className={`p-3 rounded-md border flex items-center justify-between gap-3 text-xs ${
+          entry.is_me || pinned
+            ? 'bg-[#FFF3E8] border-[#F3C9A8]'
+            : 'bg-white border-[#DFE3E8]'
+        }`}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            className={`w-9 h-8 rounded-md border font-bold flex items-center justify-center shrink-0 tabular-nums ${rankBadge}`}
+          >
+            {entry.rank}
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-semibold text-[#1C2733] truncate">
+                {pinned ? 'Your rank' : entry.display_name}
+              </span>
+              {(entry.is_me || pinned) && (
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F06414] text-white text-[10px] font-bold uppercase">
+                  You
+                </span>
+              )}
+            </div>
+            <div className="text-[11px] text-[#68707A] tabular-nums">
+              {entry.accuracy != null && (
+                <>
+                  Accuracy: <b className="text-[#1E7A46]">{entry.accuracy}%</b>
+                  {' • '}
+                </>
+              )}
+              Time: {formatTime(entry.time_taken_seconds)}
+            </div>
+          </div>
+        </div>
+
+        <div className="text-right shrink-0">
+          <div className="text-sm font-bold text-[#102A43] tabular-nums">{entry.score}</div>
+          <div className="text-[10px] text-[#68707A] tabular-nums">
+            / {entry.total_marks || test.maxMarks}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
-    <div className="space-y-5">
-      {/* Header Summary Strip */}
+    <div className="space-y-4">
+      {/* Header Summary Strip — real recorded data only */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
-          <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
-            <Users className="w-3.5 h-3.5 text-teal-400" />
-            <span>Total Aspirants</span>
+        {statCards.map(({ icon: Icon, label, value }) => (
+          <div
+            key={label}
+            className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-center"
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center justify-center gap-1">
+              <Icon className="w-3.5 h-3.5 text-[#F06414]" />
+              <span>{label}</span>
+            </div>
+            <div className="text-xl font-bold text-[#102A43] mt-1 tabular-nums">{value}</div>
           </div>
-          <div className="text-xl font-black text-white mt-1">
-            {loading && !leaderboard ? '...' : totalParticipants}
-          </div>
-        </div>
-
-        <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
-          <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
-            <Crown className="w-3.5 h-3.5 text-amber-400" />
-            <span>Highest Score in This Shift</span>
-          </div>
-          <div className="text-xl font-black text-amber-400 mt-1">
-            {leaderboard?.top_score !== null && leaderboard?.top_score !== undefined
-              ? `${leaderboard.top_score}`
-              : `${finalScore}`}
-          </div>
-        </div>
-
-        <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
-          <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
-            <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Average Score</span>
-          </div>
-          <div className="text-xl font-black text-emerald-400 mt-1">
-            {leaderboard?.avg_score !== null && leaderboard?.avg_score !== undefined
-              ? `${leaderboard.avg_score}`
-              : '—'}
-          </div>
-        </div>
-
-        <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
-          <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
-            <Award className="w-3.5 h-3.5 text-purple-400" />
-            <span>Your Current Rank</span>
-          </div>
-          <div className="text-xl font-black text-teal-300 mt-1">
-            {leaderboard?.user_rank ? `#${leaderboard.user_rank}` : '#1'}
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Guest Save Prompt */}
       {!user && onOpenAuth && (
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-teal-950/60 via-slate-900 to-emerald-950/40 border border-teal-500/40 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-slate-200 text-center sm:text-left">
-            <strong className="text-teal-300">Guest mode:</strong> Your score of <b className="text-white">{finalScore}/{test.maxMarks}</b> has not been saved to the leaderboard. Log in free to appear in the rankings.
+        <div className="p-4 rounded-lg bg-[#EAF2F8] border border-[#C9DCEC] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-[#1C2733] text-center sm:text-left">
+            <strong className="text-[#102A43]">Guest mode:</strong> your score of{' '}
+            <b>
+              {finalScore}/{test.maxMarks}
+            </b>{' '}
+            is not saved on the leaderboard yet. Log in free to record your score and rank.
           </div>
           <button
             type="button"
-            onClick={() => onOpenAuth('Log in with Google to save your test score and rank on the all-India leaderboard.')}
-            className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
+            onClick={() =>
+              onOpenAuth('Log in to save your test score and rank on the leaderboard:')
+            }
+            className="h-[36px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Save Score on Leaderboard</span>
@@ -89,16 +157,16 @@ export default function ShiftLeaderboardTab({
       )}
 
       {/* Leaderboard List Card */}
-      <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
+      <div className="p-4 sm:p-5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <h3 className="text-sm font-black text-white">Shift Leaderboard (Top 10)</h3>
+            <Trophy className="w-4 h-4 text-[#F06414]" />
+            <h3 className="text-sm font-bold text-[#102A43]">Live Leaderboard (Top 10)</h3>
           </div>
           <button
             type="button"
             onClick={onRefresh}
-            className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-300 hover:text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            className="h-[32px] px-3 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -106,83 +174,59 @@ export default function ShiftLeaderboardTab({
         </div>
 
         {error ? (
-          <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200">
-            The live leaderboard will be available after the database syncs. In the meantime, you can review your score, cutoff estimate and solutions.
+          <div className="p-4 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] text-xs text-[#B34A08]">
+            The live leaderboard could not be loaded right now. Your score, section analysis and
+            solutions are unaffected — please try Refresh in a moment.
           </div>
         ) : loading && toppers.length === 0 ? (
-          <div className="py-10 text-center text-xs text-slate-400">Loading the shift leaderboard...</div>
+          <div className="py-10 text-center text-xs text-[#68707A]">Loading leaderboard…</div>
         ) : toppers.length === 0 ? (
-          <div className="py-8 px-4 text-center rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3">
-            <div className="text-sm font-bold text-white">
-              You are among the first participants in this shift.
+          <div className="py-8 px-4 text-center rounded-md bg-[#F7F9FB] border border-[#DFE3E8] space-y-2">
+            <div className="text-sm font-bold text-[#102A43]">
+              {totalParticipants !== null && totalParticipants > 0
+                ? 'No public leaderboard entries yet'
+                : 'No recorded attempts on this test yet'}
             </div>
-            <p className="text-xs text-slate-400 max-w-md mx-auto">
-              Share this test with your Telegram or WhatsApp study group to build the all-India leaderboard for this shift.
+            <p className="text-xs text-[#68707A] max-w-md mx-auto">
+              {totalParticipants !== null && totalParticipants > 0
+                ? 'Students have attempted this test, but none are listed publicly yet.'
+                : 'You are among the first students to attempt this test. Challenge your study group so the competition builds up.'}
             </p>
           </div>
         ) : (
           <div className="space-y-2">
-            {toppers.map((entry) => {
-              const rankBadge =
-                entry.rank === 1
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
-                  : entry.rank === 2
-                  ? 'bg-slate-300/15 text-slate-200 border-slate-400/40'
-                  : entry.rank === 3
-                  ? 'bg-orange-500/20 text-orange-300 border-orange-500/40'
-                  : 'bg-slate-800/80 text-slate-400 border-slate-700';
-
-              const medal =
-                entry.rank === 1 ? '🥇' : entry.rank === 2 ? '🥈' : entry.rank === 3 ? '🥉' : `#${entry.rank}`;
-
-              return (
-                <div
-                  key={`${entry.rank}-${entry.display_name}-${entry.score}`}
-                  className={`p-3 rounded-xl border flex items-center justify-between gap-3 text-xs ${
-                    entry.is_me
-                      ? 'bg-teal-950/50 border-teal-500/60 shadow-md shadow-teal-950/40'
-                      : 'bg-slate-950/60 border-slate-800/80'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`w-9 h-8 rounded-lg border font-black flex items-center justify-center shrink-0 ${rankBadge}`}>
-                      {medal}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-white truncate">{entry.display_name}</span>
-                        {entry.is_me && (
-                          <span className="px-1.5 py-0.5 rounded bg-teal-500 text-slate-950 text-[10px] font-black uppercase">
-                            YOU
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-[11px] text-slate-400">
-                        Accuracy: <b className="text-emerald-400">{entry.accuracy}%</b> • Time: {formatTime(entry.time_taken_seconds)}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="text-right shrink-0">
-                    <div className="text-sm font-black text-teal-300">{entry.score}</div>
-                    <div className="text-[10px] text-slate-500">/ {entry.total_marks || test.maxMarks}</div>
-                  </div>
+            {toppers.map((entry) => renderEntryRow(entry))}
+            {showPinnedMyRow && (
+              <>
+                <div className="flex items-center gap-3 py-1" aria-hidden="true">
+                  <span className="flex-1 border-t border-dashed border-[#C9D1D9]" />
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-[#68707A]">
+                    Your position
+                  </span>
+                  <span className="flex-1 border-t border-dashed border-[#C9D1D9]" />
                 </div>
-              );
-            })}
+                {renderEntryRow(myRow, { pinned: true })}
+              </>
+            )}
+            {showPinnedRankSummary && (
+              <div className="p-3 rounded-md border border-[#F3C9A8] bg-[#FFF3E8] text-xs font-semibold text-[#102A43] tabular-nums">
+                Your rank: #{userRank}
+                {totalParticipants !== null ? ` of ${totalParticipants} students` : ''}
+              </div>
+            )}
           </div>
         )}
 
         {/* WhatsApp Challenge Friends CTA */}
-        <div className="pt-2 flex justify-end">
+        <div className="pt-1 flex justify-end">
           <a
             href={`https://wa.me/?text=${encodeURIComponent(challengeText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
+            className="h-[36px] px-4 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-[13px] font-semibold flex items-center gap-1.5 transition-colors"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>Share on WhatsApp</span>
+            <span>Challenge Friends on WhatsApp</span>
           </a>
         </div>
       </div>

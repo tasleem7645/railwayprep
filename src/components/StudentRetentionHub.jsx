@@ -14,6 +14,7 @@ import { loadPyqProgress } from '../utils/pyqProgress';
 import { STUDY_SYNC_EVENT } from '../utils/studySyncEvents';
 import { RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { aggregateMistakeWeakTopics } from '../utils/weakTopicInsight';
+import LeaderboardCard from './LeaderboardCard';
 
 function readLocalRetentionSnapshot() {
   try {
@@ -91,10 +92,10 @@ export default function StudentRetentionHub({
               <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'fill-[#F06414] text-[#F06414]' : ''}`} />
               <span>
                 {practicedToday
-                  ? `Today's goal completed (${activeStreak}-day streak)`
+                  ? `आज का लक्ष्य सक्रिय (${activeStreak}d Streak)`
                   : activeStreak > 0
-                  ? `Maintain your ${activeStreak}-day streak — take one quiz`
-                  : 'Start your daily study target'}
+                  ? `${activeStreak}d Streak बचाएँ — 1 Quiz हल करें`
+                  : 'Daily Study Target शुरू करें'}
               </span>
             </span>
 
@@ -142,7 +143,7 @@ export default function StudentRetentionHub({
                 className="px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#B42318] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Bookmark className="w-3.5 h-3.5" />
-                <span>{snapshot.dueMistakes} mistakes due for revision</span>
+                <span>{snapshot.dueMistakes} गलतियाँ Revision बाकी</span>
               </button>
             ) : snapshot.totalMistakes > 0 ? (
               <button
@@ -158,10 +159,10 @@ export default function StudentRetentionHub({
                 type="button"
                 onClick={onOpenMistakes}
                 className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#3D4A57] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
-                title="Incorrect questions are saved here automatically for later revision"
+                title="Galat sawal yahan auto-save hote hain, phir revision ke liye milte hain"
               >
                 <Bookmark className="w-3.5 h-3.5" />
-                <span>Mistake Notebook (0) — incorrect questions will be saved here</span>
+                <span>गलती डायरी (0) — गलत सवाल यहाँ जमा होंगे</span>
               </button>
             )}
 
@@ -170,10 +171,10 @@ export default function StudentRetentionHub({
                 key={`${w.subject}::${w.chapter}`}
                 href={w.pyqLink.href}
                 className="px-3 py-1.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] font-semibold text-xs flex items-center gap-1.5 transition-colors max-w-[260px]"
-                title={`You have ${w.wrong} saved mistakes from this chapter. Practise related PYQs.`}
+                title={`Galti diary mein is chapter ke ${w.wrong} galat sawal hain — PYQ practice karein`}
               >
                 <Target className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">Weak topic: {w.chapter} ({w.wrong})</span>
+                <span className="truncate">कमज़ोर: {w.chapter} ({w.wrong})</span>
               </a>
             ))}
 
@@ -205,13 +206,14 @@ export default function StudentRetentionHub({
                 onClick={onOpenTestCatalog}
                 className="px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#E8ECF0] border border-[#DFE3E8] text-[#1D6FB8] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <span>Step 1: Try the Free Shift 1 CBT Test</span>
+                <span>Step 1: Try Free Shift-1 CBT</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
           </div>
         </div>
       </div>
+      <LeaderboardCard limit={10} />
     </section>
   );
 }

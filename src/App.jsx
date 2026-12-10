@@ -92,9 +92,6 @@ const SyllabusView = lazyWithRetry(() => import('./components/SyllabusView'), la
 const AffiliateBooksSection = lazyWithRetry(() => import('./components/AffiliateBooksSection'), lazy);
 const PaidPdfBundleModal = lazyWithRetry(() => import('./components/PaidPdfBundleModal'), lazy);
 const AspirantToolsHub = lazyWithRetry(() => import('./components/AspirantToolsHub'), lazy);
-const FreeToolsContributionView = lazyWithRetry(() => import('./components/FreeToolsContributionView'), lazy);
-const FREE_TOOL_ROUTE_KEYS = ['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','contribute','open-question-bank'];
-const isFreeToolsRouteKey = (k='') => FREE_TOOL_ROUTE_KEYS.includes(String(k).replace(/^hi\//,''));
 const MistakeNotebookModal = lazyWithRetry(() => import('./components/MistakeNotebookModal'), lazy);
 const AuthModal = lazyWithRetry(() => import('./components/AuthModal'), lazy);
 const UserDashboardModal = lazyWithRetry(() => import('./components/UserDashboardModal'), lazy);
@@ -921,7 +918,7 @@ export default function App() {
 
         const { data } = sb.auth.onAuthStateChange((event, newSession) => {
           if (event === 'PASSWORD_RECOVERY') {
-            setAuthModalMessage(selectedLang === 'hi' ? 'नया पासवर्ड सेट करें।' : 'Please set a new password.');
+            setAuthModalMessage('Naya password set karein.');
             setIsAuthModalOpen(true);
           }
           setSession(newSession);
@@ -1033,7 +1030,7 @@ export default function App() {
         setActiveTest(hydrated);
       } catch (err) {
         console.error('Failed to load test questions:', err);
-        alert(selectedLang === 'hi' ? 'टेस्ट लोड नहीं हो सका। कृपया अपना इंटरनेट कनेक्शन जाँचकर पुनः प्रयास करें।' : 'We could not load the test. Please check your internet connection and try again.');
+        alert('Test load karne mein problem aayi. Please internet check karke dobara try karein.');
       } finally {
         setLoadingTestId(null);
       }
@@ -1129,7 +1126,7 @@ export default function App() {
     if (loadingTestId) return;
     const access = getTestAccess(test);
     if (access === 'login_required') {
-      openAuthPrompt(lang === 'hi' ? '🎁 मुफ़्त खाता ऑफ़र: सभी शिफ्ट 2 और 3 मुफ़्त अनलॉक करने के लिए 10 सेकंड में छात्र लॉगिन करें!' : '🎁 Free Account Offer: Log in as a student in 10 seconds to unlock all Shifts 2 & 3 FREE!');
+      openAuthPrompt('🎁 Free Account Offer: 10 sec mein Student Login karke sabhi Shifts 2 & 3 FREE unlock karein!');
       return;
     }
     if (access === 'pass_pro_required') {
@@ -1150,7 +1147,7 @@ export default function App() {
       trackEvent('start_mock_test', { test_id: test.id, exam: test.exam || 'RRB' });
     } catch (err) {
       console.error('Failed to load test questions:', err);
-      alert(selectedLang === 'hi' ? 'टेस्ट लोड नहीं हो सका। कृपया अपना इंटरनेट कनेक्शन जाँचकर पुनः प्रयास करें।' : 'We could not load the test. Please check your internet connection and try again.');
+      alert('Test load karne mein problem aayi. Please internet check karke dobara try karein.');
     } finally {
       setLoadingTestId(null);
     }
@@ -1265,27 +1262,45 @@ export default function App() {
       } catch (e) {}
     }
 
-    // Sync test attempt to Supabase Cloud if logged in
+    // Sync test attempt to Supabase Cloud if logged in.
+    // Ephemeral quizzes (custom topic drills, mistake re-tests, adaptive
+    // mocks) are not recorded, except stable topic quizzes whose fixed ID
+    // lets attempts aggregate into a per-quiz leaderboard.
+    const testIdStr = String(test.id || '');
+    const isStableTopicQuiz = testIdStr.startsWith('pyq_topic_stable_');
+    const isEphemeralQuiz =
+      !isStableTopicQuiz &&
+      (test.isCustomTopicQuiz ||
+        test.isMistakeReTest ||
+        testIdStr.startsWith('pyq_topic_') ||
+        testIdStr.startsWith('mistake_retest_') ||
+        testIdStr.startsWith('adaptive_'));
     if (session?.user?.id) {
       try {
         const sb = await getSupabase();
         if (!test.isCustomTopicQuiz) {
           await sb.from('saved_sessions').delete().eq('user_id', session.user.id);
         }
-        await sb.from('test_attempts').insert({
-          user_id: session.user.id,
-          test_id: test.id,
-          test_title: test.title,
-          score: rawScore,
-          total_marks: test.totalMarks || test.questions.length * pos,
-          correct_count: correctCount,
-          wrong_count: wrongCount,
-          unattempted_count: unattemptedCount,
-          accuracy,
-          time_taken_seconds: timeTakenSeconds || 0,
-          answers_json: answers,
-        });
-        setTestResult((prev) => (prev ? { ...prev, attemptSyncedAt: Date.now() } : prev));
+        if (!isEphemeralQuiz) {
+          const { error: attemptInsertError } = await sb.from('test_attempts').insert({
+            user_id: session.user.id,
+            test_id: test.id,
+            test_title: test.title,
+            score: rawScore,
+            total_marks: test.maxMarks || test.questions.length * pos,
+            correct_count: correctCount,
+            wrong_count: wrongCount,
+            unattempted_count: unattemptedCount,
+            accuracy,
+            time_taken_seconds: timeTakenSeconds || 0,
+            answers_json: answers,
+          });
+          if (attemptInsertError) {
+            console.warn('Cloud test attempt sync notice:', attemptInsertError);
+          } else {
+            setTestResult((prev) => (prev ? { ...prev, attemptSyncedAt: Date.now() } : prev));
+          }
+        }
       } catch (e) {
         console.warn('Cloud test attempt sync notice:', e);
       }
@@ -1310,7 +1325,7 @@ export default function App() {
       setActiveTest(hydrated);
     } catch (err) {
       console.error('Failed to reload test:', err);
-      alert(selectedLang === 'hi' ? 'टेस्ट पुनः लोड करने में समस्या आई।' : 'There was a problem reloading the test.');
+      alert('Test reload karne mein problem aayi.');
     } finally {
       setLoadingTestId(null);
     }
@@ -1328,7 +1343,7 @@ export default function App() {
         : null);
     if (!baseTest) {
       setReopeningAttemptId(null);
-      alert(selectedLang === 'hi' ? 'इस प्रयास का प्रश्नपत्र कैटलॉग में उपलब्ध नहीं है।' : 'The question paper for this attempt is not available in the catalog.');
+      alert('Is attempt ka question paper catalog mein available nahi hai.');
       return;
     }
     try {
@@ -1357,7 +1372,7 @@ export default function App() {
       });
     } catch (err) {
       console.error('Failed to reopen historical attempt:', err);
-      alert(selectedLang === 'hi' ? 'पिछले टेस्ट का समाधान लोड करने में समस्या आई। कृपया पुनः प्रयास करें।' : 'We could not load the solution for this previous test. Please try again.');
+      alert('Purane test ka solution load karne mein samasya aayi. Dobara try karein.');
     } finally {
       setReopeningAttemptId(null);
     }
@@ -1434,7 +1449,7 @@ export default function App() {
         maxQuestions: 15,
       });
       if (!miniTest) {
-        alert(selectedLang === 'hi' ? 'इस कमज़ोर विषय के लिए अभी प्रश्न लोड नहीं हो सके। कृपया पुनः प्रयास करें।' : 'Questions for this weak topic could not be loaded yet. Please try again.');
+        alert('Is weak topic ke liye abhi questions load nahi ho paaye. Dobara try karein.');
         return;
       }
       setIsDashboardOpen(false);
@@ -1442,7 +1457,7 @@ export default function App() {
       setActiveTest(miniTest);
     } catch (err) {
       console.error('Failed to build weak-topic mini mock:', err);
-      alert(selectedLang === 'hi' ? '15-प्रश्न Mini CBT बनाने में समस्या आई।' : 'There was a problem generating the 15-question Mini CBT.');
+      alert('15-Q Mini CBT generate karne mein samasya aayi.');
     } finally {
       setLaunchingWeakTopicKey(null);
     }
@@ -1510,7 +1525,7 @@ export default function App() {
         gear,
       });
       if (!adaptiveTest) {
-        alert(selectedLang === 'hi' ? 'एडैप्टिव मॉक बनाने के लिए प्रश्न लोड नहीं हो सके। कृपया पुनः प्रयास करें।' : 'Questions could not be loaded to generate the adaptive mock. Please try again.');
+        alert('Adaptive mock generate karne ke liye questions load nahi ho paaye. Dobara try karein.');
         return;
       }
       setIsDashboardOpen(false);
@@ -1523,7 +1538,7 @@ export default function App() {
       });
     } catch (err) {
       console.error('Failed to build adaptive mock:', err);
-      alert(selectedLang === 'hi' ? 'एडैप्टिव AI मॉक बनाने में समस्या आई।' : 'There was a problem generating the Adaptive AI Mock.');
+      alert('Adaptive AI Mock generate karne mein samasya aayi.');
     } finally {
       setLaunchingAdaptive(false);
     }
@@ -1555,7 +1570,7 @@ export default function App() {
       });
     } catch (err) {
       console.error('Failed to open live mega result:', err);
-      alert(selectedLang === 'hi' ? 'वीकेंड मेगा टेस्ट स्कोरकार्ड लोड करने में समस्या आई।' : 'There was a problem loading the Weekend Mega Test scorecard.');
+      alert('Weekend Mega Test scorecard load karne mein problem aayi.');
     } finally {
       setReopeningAttemptId(null);
     }
@@ -1619,10 +1634,10 @@ export default function App() {
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono font-black">
                   REF: {pendingRefCode}
                 </span>
-                <span>{selectedLang === 'hi' ? '🎁 मित्र आमंत्रण लागू हो गया है! मुफ़्त खाते से लॉगिन करते ही शिफ्ट 2 और 3 तुरंत अनलॉक हो जाएँगी।' : '🎁 Friend Invite Applied! Shifts 2 & 3 will unlock immediately when you log in with your free account.'}</span>
+                <span>🎁 Friend Invite Applied! Free Account Login par Shifts 2 & 3 turant unlock honge.</span>
               </div>
               <button
-                onClick={() => openAuthPrompt(selectedLang === 'hi' ? `🎁 आमंत्रण कोड ${pendingRefCode} लागू हो गया है! एक-क्लिक Google लॉगिन से शिफ्ट 2 और 3 मुफ़्त अनलॉक करें:` : `🎁 Invite Code ${pendingRefCode} Applied! Unlock Shifts 2 & 3 free with one-click Google login:`)}
+                onClick={() => openAuthPrompt(`🎁 Invite Code ${pendingRefCode} Applied! 1-Click Google Login se Shifts 2 & 3 Free Unlock karein:`)}
                 className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition-all"
               >
                 Claim Free Account →
@@ -1838,11 +1853,7 @@ export default function App() {
             />
           )}
 
-          {isFreeToolsRouteKey(activeTab) && (
-            <FreeToolsContributionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
-          )}
-
-          {isToolRoute(activeTab) && !isFreeToolsRouteKey(activeTab) && (
+          {isToolRoute(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
@@ -1953,9 +1964,9 @@ export default function App() {
 
       {showInstallBanner && deferredInstallPrompt && !activeTest && (
         <div className="fixed left-3 right-3 sm:left-auto sm:right-5 bottom-20 sm:bottom-5 z-40 sm:max-w-sm rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4">
-          <div className="text-[15px] font-bold text-[#102A43]">{selectedLang === 'hi' ? 'RailwayPrep ऐप इंस्टॉल करें' : 'Install the RailwayPrep app'}</div>
+          <div className="text-[15px] font-bold text-[#102A43]">RailwayPrep app install karo</div>
           <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">
-            {selectedLang === 'hi' ? 'होम स्क्रीन से एक टैप में डेली क्विज़ और मॉक टेस्ट खोलें। किसी अतिरिक्त डाउनलोड की आवश्यकता नहीं है।' : 'Open the daily quiz and mock tests from your home screen with one tap. No extra download required.'}
+            Home screen se ek tap mein daily quiz aur mock test khulega. Koi extra download nahi.
           </p>
           <div className="flex gap-2 mt-3">
             <button
@@ -1973,7 +1984,7 @@ export default function App() {
               }}
               className="h-[42px] px-4 rounded-md bg-white border border-[#C9D1D9] text-[#1C2733] text-sm font-semibold cursor-pointer"
             >
-              {selectedLang === 'hi' ? 'बाद में' : 'Later'}
+              Baad mein
             </button>
           </div>
         </div>

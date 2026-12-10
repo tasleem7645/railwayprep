@@ -8,6 +8,7 @@ export default function TestCard({
   isGuestDemo,
   savedSession,
   attemptSummary = null,
+  participantsCount = null,
   loadingTestId,
   onStartMock,
   onResumeTest,
@@ -21,6 +22,9 @@ export default function TestCard({
   const accuracyPct = hasAttempt
     ? Math.max(0, Math.min(100, Number(attemptSummary.accuracy || 0)))
     : 0;
+  const attemptCount = Number(attemptSummary?.attemptCount || 0);
+  const resolvedParticipantsCount =
+    participantsCount != null ? Number(participantsCount) : Number(test.participantsCount || 0);
 
   return (
     <div
@@ -63,8 +67,20 @@ export default function TestCard({
           <p className="text-xs text-[#68707A] mb-2 line-clamp-2">{test.subTitle}</p>
         )}
 
-        {/* Stats Grid or Attempted Score Strip */}
-        {hasAttempt ? (
+        {/* Test facts — always shown, attempted or not */}
+        <div className="text-xs text-[#68707A] my-2.5 tabular-nums">
+          {test.totalQuestions} Questions • {test.maxMarks} Marks • {test.durationMinutes} Mins • Hindi, English
+          {resolvedParticipantsCount > 0 && (
+            <>
+              {' • '}
+              {resolvedParticipantsCount.toLocaleString('en-IN')}{' '}
+              {resolvedParticipantsCount === 1 ? 'student' : 'students'} attempted
+            </>
+          )}
+        </div>
+
+        {/* Attempted Score Strip (in addition to the facts above) */}
+        {hasAttempt && (
           <div className="p-3 rounded-md bg-[#F7F9FB] border border-[#DFE3E8] my-3 space-y-2">
             <div className="flex items-center justify-between text-xs tabular-nums">
               <span className="font-semibold text-[#102A43]">
@@ -83,6 +99,7 @@ export default function TestCard({
             <div className="flex items-center justify-between text-[11px] text-[#68707A]">
               <span className="tabular-nums">
                 ✓ {attemptSummary.correctCount} • ✕ {attemptSummary.wrongCount}
+                {attemptCount > 1 && <> • Attempted {attemptCount} times</>}
               </span>
               {attemptSummary.timestamp && (
                 <span>
@@ -90,10 +107,6 @@ export default function TestCard({
                 </span>
               )}
             </div>
-          </div>
-        ) : (
-          <div className="text-xs text-[#68707A] my-2.5 tabular-nums">
-            {test.totalQuestions} Questions • {test.maxMarks} Marks • {test.durationMinutes} Mins • Hindi, English
           </div>
         )}
 
