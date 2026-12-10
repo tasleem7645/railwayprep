@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import AdBanner from './components/AdBanner';
 import MobileBottomNav from './components/MobileBottomNav';
 import {
   ensureAdSenseScriptLoaded,
@@ -38,6 +37,10 @@ import {
   isCutoffRoute,
   isExamInfoRoute,
   isPyqPaperRoute,
+  isPyqTopicRoute,
+  extractPyqTopicSlug,
+  isNotesCategoryRoute,
+  extractNotesCategorySlug,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
@@ -79,6 +82,7 @@ function hasStoredSupabaseAuth() {
 const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
 const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
+const AdBanner = lazyWithRetry(() => import('./components/AdBanner'), lazy);
 const CBTMockTestModal = lazyWithRetry(() => import('./components/CBTMockTestModal'), lazy);
 const TestResultModal = lazyWithRetry(() => import('./components/TestResultModal'), lazy);
 const PassProModal = lazyWithRetry(() => import('./components/PassProModal'), lazy);
@@ -105,9 +109,20 @@ const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
 const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
+const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
+const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
+// Ad slot suspends in its own boundary so its chunk never blocks route paint.
+function AdBannerSlot(props) {
+  return (
+    <Suspense fallback={null}>
+      <AdBanner {...props} />
+    </Suspense>
+  );
+}
+
 function RouteLoadingFallback({ route }) {
   if (route === 'home') {
     return (
@@ -269,8 +284,12 @@ if (typeof window !== 'undefined') {
     import('./components/DailyQuizView').catch(() => {});
   } else if (initialRoute === 'free-pdfs') {
     import('./components/FreePdfHubView').catch(() => {});
-  } else if (initialRoute === 'current-affairs') {
+  } else if (initialRoute === 'current-affairs' || initialRoute === 'hi/current-affairs') {
     import('./components/DailyAffairsView').catch(() => {});
+  } else if (isPyqTopicRoute(initialRoute)) {
+    import('./components/PyqTopicView').catch(() => {});
+  } else if (isNotesCategoryRoute(initialRoute)) {
+    import('./components/NotesCategoryView').catch(() => {});
   } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
     import('./components/LegalCompliancePage').catch(() => {});
   }
@@ -492,6 +511,11 @@ export default function App() {
     const safeOpts = opts && typeof opts === 'object' ? opts : {};
     if (safeOpts.examId) {
       setActiveExamId(safeOpts.examId);
+    }
+    if (tab === 'pyq-explorer' && safeOpts.search) {
+      setActiveTab('pyq-explorer', safeOpts.search);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      return;
     }
     if (tab === 'mock-tests') {
       const nextSel = safeOpts.year ? mapTrackKeyToNestedState(safeOpts.year) : mapTrackKeyToNestedState(null);
@@ -1695,7 +1719,7 @@ export default function App() {
           {activeTab === 'pyq-explorer' && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <PYQExplorerView
                 railwayTests={railwayTests}
@@ -1712,7 +1736,7 @@ export default function App() {
             </>
           )}
 
-          {(activeTab === 'super-coaching' || isNcertNotesRoute(activeTab)) && (
+          {(activeTab === 'super-coaching' || (isNcertNotesRoute(activeTab) && !isNotesCategoryRoute(activeTab))) && (
             <SuperCoachingView 
               user={session?.user || null}
               onOpenAuth={(msg) => openAuthPrompt(msg)}
@@ -1740,7 +1764,7 @@ export default function App() {
           {activeTab === 'syllabus' && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <SyllabusView
                 onStartMock={() => handleStartMock(railwayTests[0])}
@@ -1753,7 +1777,7 @@ export default function App() {
           {(activeTab === 'daily-quiz' || activeTab === 'hi/daily-quiz') && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <DailyQuizView
                 lang={activeTab === 'hi/daily-quiz' ? 'hi' : 'en'}
@@ -1772,7 +1796,7 @@ export default function App() {
           {activeTab === 'books' && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <AffiliateBooksSection />
             </>
@@ -1792,20 +1816,30 @@ export default function App() {
             />
           )}
 
-          {activeTab === 'current-affairs' && (
+          {(activeTab === 'current-affairs' || activeTab === 'hi/current-affairs') && (
             <DailyAffairsView
               user={session?.user || null}
               onOpenAuth={(msg) => openAuthPrompt(msg)}
               onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)}
               onOpenDailyQuiz={() => setActiveTab('daily-quiz')}
               onStartMock={() => handleStartMock(railwayTests[0])}
+              onNavigateTab={handleNavigateFromFooter}
+              lang={activeTab === 'hi/current-affairs' ? 'hi' : 'en'}
             />
+          )}
+
+          {isPyqTopicRoute(activeTab) && (
+            <PyqTopicView slug={extractPyqTopicSlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isNotesCategoryRoute(activeTab) && (
+            <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
           )}
 
           {isToolRoute(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <AspirantToolsHub
                 initialTool={extractToolSubTab(activeTab)}
@@ -1841,7 +1875,7 @@ export default function App() {
           {isStudyGuideRoute(activeTab) && (
             <>
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <StudyGuidesView
                 activeGuideSlug={extractGuideSlug(activeTab)}
@@ -1857,7 +1891,7 @@ export default function App() {
           {isRrbZoneRoute(activeTab) && (
             <>
               <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBanner slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <RrbZonePageView
                 activeZoneSlug={extractRrbZoneSlug(activeTab)}
@@ -2119,8 +2153,8 @@ export default function App() {
             isOpen={isQuickSearchOpen}
             onClose={() => setIsQuickSearchOpen(false)}
             railwayTests={railwayTests}
-            onSelectTab={(tab) => {
-              setActiveTab(tab, '');
+            onSelectTab={(tab, opts) => {
+              handleNavigateFromFooter(tab, opts || {});
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             onStartMock={(test) => handleStartMock(test)}

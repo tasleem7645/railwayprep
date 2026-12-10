@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Crown,
   CheckCircle2,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
+import { trackEvent } from '../analytics';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included' },
@@ -57,6 +58,10 @@ export default function PricingPageView({
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasDirectUpi = Boolean(payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId));
   const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    trackEvent('pricing_view', { has_pass_pro: hasPassPro });
+  }, []);
   const expressPlan = payments.plans?.cbat_express_15d || { price: 19, regularPrice: 99, validityDays: 15 };
   const annualPlan = payments.plans?.pass_pro_annual || { price: payments.passProPrice, regularPrice: payments.passProRegularPrice, validityDays: payments.passProValidityDays };
   const mahaPlan = payments.plans?.maha_pack_vip || { price: 149, regularPrice: 999, validityDays: 365 };

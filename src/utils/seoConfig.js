@@ -11,6 +11,8 @@ import {
 } from '../data/examInfoData.js';
 
 export { isExamInfoRoute, isPyqPaperRoute } from '../data/examInfoData.js';
+import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
+import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -341,6 +343,30 @@ const PYQ_PAPER_SEO_ROUTES = PYQ_PAPERS.map((paper) => ({
   ogImage: paper.ogImage,
 }));
 
+// Topic-wise PYQ landing routes, generated from real chapter counts.
+export const PYQ_TOPIC_SEO_ROUTES = PYQ_TOPICS.map((t) => ({
+  routeKey: t.routeKey,
+  path: t.path,
+  title: `${t.name} Railway PYQs — ${t.count.toLocaleString('en-IN')} Questions, Weightage & Practice | RailwayPrep PRO`,
+  description: `${t.count.toLocaleString('en-IN')} ${t.name} previous-year questions found across ${PYQ_ANALYSED_SHIFTS} analysed official RRB shift papers (about ${t.avgPerShift} per shift). See most-repeated subtopics and practise with Hindi/English solutions.`,
+  keywords: `${t.name} PYQ, railway ${t.name.toLowerCase()} previous year questions, RRB ${t.subject.toLowerCase()} chapter weightage`,
+  changefreq: 'weekly',
+  priority: '0.82',
+  ogType: 'website',
+}));
+
+// Subject notes landing routes (/notes/<slug>), counts from real content.
+export const NOTES_CATEGORY_SEO_ROUTES = NOTES_CATEGORIES.map((c) => ({
+  routeKey: c.routeKey,
+  path: c.path,
+  title: `${c.name} Notes for Railway Exams — ${c.count} Study Items, Hindi + English | RailwayPrep PRO`,
+  description: `${c.blurb} ${c.count} ${c.name} study items listed with bilingual notes, formula sheets and PYQ practice for RRB NTPC, ALP, Group D, Technician and RPF.`,
+  keywords: `railway ${c.name.toLowerCase()} notes, RRB ${c.slug} notes hindi english, ${c.nameHi} नोट्स रेलवे परीक्षा`,
+  changefreq: 'weekly',
+  priority: '0.84',
+  ogType: 'website',
+}));
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -566,6 +592,16 @@ export const SEO_ROUTES = [
   },
   ...EXAM_INFO_SEO_ROUTES,
   ...PYQ_PAPER_SEO_ROUTES,
+  {
+    routeKey: 'hi/current-affairs',
+    path: '/hi/current-affairs',
+    lang: 'hi',
+    title: 'रेलवे करंट अफेयर्स और GK कैप्सूल हिंदी में — वंदे भारत, कवच, ISRO | RailwayPrep PRO',
+    description:
+      'RRB NTPC, ALP और Group D के लिए हिंदी में रेलवे करंट अफेयर्स व हाई-यील्ड GK कैप्सूल: कवच ATP, फ्रेट कॉरिडोर, ISRO मिशन, संवैधानिक अनुच्छेद, साथ में 5 MCQ अभ्यास।',
+    keywords: 'रेलवे करंट अफेयर्स हिंदी, RRB GK कैप्सूल हिंदी, NTPC करंट अफेयर्स, कवच वंदे भारत GK',
+    changefreq: 'daily', priority: '0.88', ogType: 'article',
+  },
   {
     routeKey: 'tools',
     path: '/tools',
@@ -843,6 +879,8 @@ export const SEO_ROUTES = [
     priority: '0.88',
     ogType: 'article',
   },
+  ...PYQ_TOPIC_SEO_ROUTES,
+  ...NOTES_CATEGORY_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -869,6 +907,8 @@ export const HREFLANG_PAIRS = {
   'hi/rrb-group-d': { en: '/rrb-group-d', hi: '/hi/rrb-group-d' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
+  'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
+  'hi/current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
 };
 
 export function getHreflangAlternates(routeKey = '') {
@@ -892,6 +932,17 @@ export const CUTOFF_ROUTE_KEYS = [
 
 export function isCutoffRoute(routeKey = '') {
   return CUTOFF_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+
+export function isPyqTopicRoute(routeKey = '') {
+  return String(routeKey || '').toLowerCase().startsWith('pyq/');
+}
+
+export function extractPyqTopicSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!k.startsWith('pyq/')) return null;
+  return k.slice('pyq/'.length) || null;
 }
 
 export const ROUTE_ALIASES = {
@@ -963,6 +1014,18 @@ export const ROUTE_ALIASES = {
 
 export function isExamLandingRoute(routeKey = '') {
   return EXAM_LANDING_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+export const NOTES_CATEGORY_ROUTE_KEYS = NOTES_CATEGORIES.map((c) => c.routeKey);
+
+export function isNotesCategoryRoute(routeKey = '') {
+  return NOTES_CATEGORY_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+export function extractNotesCategorySlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!isNotesCategoryRoute(k)) return null;
+  return k.slice('notes/'.length) || null;
 }
 
 export function isNcertNotesRoute(routeKey = '') {
@@ -1134,4 +1197,67 @@ export function applyDocumentSeo(routeKey) {
     link.setAttribute('href', alt.href);
     document.head.appendChild(link);
   });
+}
+
+// --- Structured data (JSON-LD) builders, shared by SPA views and the static
+// generator (scripts/generate-seo-pages.mjs) so both emit identical schema
+// for the same visible content. ---
+
+// faqs: [{ q, a }] (SPA shape) or [[q, a]] (static generator shape).
+export function buildFaqPageSchema(faqs = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => {
+      const [q, a] = Array.isArray(faq) ? faq : [faq.q, faq.a];
+      return {
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      };
+    }),
+  };
+}
+
+// items: [{ name, path }] with site-relative paths ('/' for home), or
+// [{ name, url }] with absolute URLs. Order = breadcrumb order.
+export function buildBreadcrumbListSchema(items = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url || (item.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${item.path}`),
+    })),
+  };
+}
+
+// Inject JSON-LD <script> tags into <head> for the current SPA view and
+// return a cleanup function that removes exactly what was added. A schema
+// that is already present verbatim (e.g. baked into the static HTML for a
+// direct page load) is not duplicated.
+export function injectPageJsonLd(schemas = []) {
+  if (typeof document === 'undefined') return () => {};
+  const existing = new Set();
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+    try {
+      existing.add(JSON.stringify(JSON.parse(el.textContent || '')));
+    } catch {
+      // Ignore malformed third-party JSON-LD; it is not ours to manage.
+    }
+  });
+  const added = [];
+  schemas.filter(Boolean).forEach((schema) => {
+    const json = JSON.stringify(schema);
+    if (existing.has(json)) return;
+    const el = document.createElement('script');
+    el.setAttribute('type', 'application/ld+json');
+    el.setAttribute('data-rp-jsonld', schema['@type'] || 'schema');
+    el.textContent = json;
+    document.head.appendChild(el);
+    added.push(el);
+  });
+  return () => added.forEach((el) => el.remove());
 }

@@ -289,7 +289,8 @@ export default function HomeShowcaseSections({
                   <div className="relative aspect-[16/8] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
                     <img
                       src={pack.image}
-                      alt={pack.title}
+                      alt=""
+                      aria-hidden="true"
                       width="640"
                       height="358"
                       loading="lazy"
@@ -500,7 +501,8 @@ export default function HomeShowcaseSections({
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
                   <img
                     src={n.image}
-                    alt={n.subject}
+                    alt=""
+                    aria-hidden="true"
                     width="768"
                     height="432"
                     loading="lazy"
@@ -576,7 +578,8 @@ export default function HomeShowcaseSections({
                 <div className="sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#F2F4F7] overflow-hidden">
                   <img
                     src={feat.image}
-                    alt={feat.title}
+                    alt=""
+                    aria-hidden="true"
                     width="640"
                     height="358"
                     loading="lazy"
@@ -622,7 +625,7 @@ export default function HomeShowcaseSections({
           <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
             <img
               src="/images/promo-pass-pro.webp"
-              alt="RailwayPrep Pass Pro All-Access Membership"
+              alt="RailwayPrep Pass Pro all-access membership for railway exam preparation"
               width="960"
               height="540"
               loading="lazy"

@@ -1,6 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, BookOpen, ChevronRight, FileCheck2, Play } from 'lucide-react';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
+import {
+  buildBreadcrumbListSchema,
+  buildFaqPageSchema,
+  injectPageJsonLd,
+} from '../utils/seoConfig';
+import { PYQ_TOPICS } from '../data/pyqTopicsData';
 
 // Canonical exam landing pages (/rrb-ntpc, /rrb-alp). All pattern / syllabus
 // facts come from railwaySyllabusData.js — nothing is invented here.
@@ -129,7 +135,21 @@ const EXAM_PAGES = {
     intro:
       'Prepare for RPF Sub-Inspector and Constable in one place: the single-stage CBT pattern, a subject-wise syllabus summary, the PMT and PET stage overview, and bilingual (हिंदी + English) previous-year questions and practice sets.',
     syllabusIds: ['rpf-si-constable'],
-    mockLinks: [{ label: 'All railway mock tests', href: '/mock-tests', track: 'all' }],
+    mockLinks: [
+      { label: 'NTPC practice sets (GA + Arithmetic + Reasoning)', href: '/mock-tests?exam=ntpc-grad', track: 'ntpc-grad' },
+      { label: 'Group D practice sets', href: '/mock-tests?exam=groupd', track: 'groupd' },
+    ],
+    practiceNote:
+      'RailwayPrep does not have a dedicated RPF mock-test track yet, so we will not label other exams\' papers as RPF tests. The RPF CBT covers General Awareness (50), Arithmetic (35) and General Intelligence & Reasoning (35) — the NTPC and Group D practice sets below cover the same three subjects, and the topic PYQs match the RPF syllabus areas.',
+    practiceLinks: [
+      { href: '/pyq/indian-polity', route: 'pyq/indian-polity', label: 'Indian Polity PYQs (General Awareness)' },
+      { href: '/pyq/awards-sports-books', route: 'pyq/awards-sports-books', label: 'Awards, Sports & Books PYQs' },
+      { href: '/pyq/analogy-classification', route: 'pyq/analogy-classification', label: 'Analogy & Classification PYQs (Reasoning)' },
+      { href: '/pyq/series-missing-numbers', route: 'pyq/series-missing-numbers', label: 'Series & Missing Numbers PYQs (Reasoning)' },
+      { href: '/pyq/ratio-proportion-mixture', route: 'pyq/ratio-proportion-mixture', label: 'Ratio & Mixture PYQs (Arithmetic)' },
+      { href: '/current-affairs', route: 'current-affairs', label: 'Current affairs & GK capsules' },
+      { href: '/notes/general-awareness', route: 'notes/general-awareness', label: 'General Awareness notes' },
+    ],
     guide: {
       href: '/guides/rrb-group-d-level1-rpf-guide',
       route: 'guides/rrb-group-d-level1-rpf-guide',
@@ -200,7 +220,20 @@ const EXAM_PAGES = {
     intro:
       'Prepare for RRB JE (Junior Engineer) in one place: the CBT-1 screening pattern, the CBT-2 technical pattern, a subject-wise syllabus summary, and bilingual (हिंदी + English) previous-year questions and practice sets.',
     syllabusIds: ['rrb-je'],
-    mockLinks: [{ label: 'All railway mock tests', href: '/mock-tests', track: 'all' }],
+    mockLinks: [
+      { label: 'Technician practice sets (Science + Maths)', href: '/mock-tests?exam=tech3', track: 'tech3' },
+      { label: 'ALP practice sets', href: '/mock-tests?exam=alp', track: 'alp' },
+    ],
+    practiceNote:
+      'RailwayPrep does not have a dedicated JE mock-test track yet, so we will not label other exams\' papers as JE tests. JE CBT-1 covers Mathematics, General Science, Reasoning and General Awareness — the Technician and ALP practice sets below cover the same CBT-1 subjects. For CBT-2 Technical Abilities, revise your core engineering branch from the syllabus summary above.',
+    practiceLinks: [
+      { href: '/notes/maths', route: 'notes/maths', label: 'Maths notes & formula sheets' },
+      { href: '/notes/science', route: 'notes/science', label: 'Science notes (Physics, Chemistry, Biology)' },
+      { href: '/pyq/trigonometry', route: 'pyq/trigonometry', label: 'Trigonometry PYQs' },
+      { href: '/pyq/number-system', route: 'pyq/number-system', label: 'Number System PYQs' },
+      { href: '/pyq/science-tech-computers', route: 'pyq/science-tech-computers', label: 'Science, Tech & Computers PYQs' },
+      { href: '/rrb-technician', route: 'rrb-technician', label: 'RRB Technician pattern & mocks' },
+    ],
     guide: {
       href: '/guides/rrb-technician-je-exam-guide',
       route: 'guides/rrb-technician-je-exam-guide',
@@ -375,6 +408,23 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
     .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
     .filter(Boolean);
 
+  // FAQPage + BreadcrumbList JSON-LD matching the visible FAQ section and
+  // breadcrumb below (the static generator emits the same schema).
+  useEffect(
+    () =>
+      injectPageJsonLd([
+        buildFaqPageSchema(page.faqs),
+        buildBreadcrumbListSchema([
+          { name: L.home, path: lang === 'hi' ? '/hi' : '/' },
+          { name: L.exams, path: '/syllabus' },
+          { name: page.crumb, path: `/${routeKey}` },
+        ]),
+      ]),
+    // page/L are derived from routeKey alone.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [routeKey]
+  );
+
   // Real hrefs for crawlers / open-in-new-tab; SPA navigation on plain click.
   const nav = (tab, opts) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -430,6 +480,20 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             {L.pyq}
           </a>
         </div>
+
+        {page.practiceNote && (
+          <section className="mt-7 border border-[#F0C9A8] bg-[#FFF7EF] rounded-lg p-4 sm:p-5" aria-label="Practice sets from relevant subjects">
+            <h2 className="text-[18px] font-bold text-[#102A43]">Practice sets from relevant subjects</h2>
+            <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{page.practiceNote}</p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+              {(page.practiceLinks || []).map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#1D6FB8] hover:underline">{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {exams.map((exam) => (
           <section key={exam.id} className="mt-9">
@@ -566,6 +630,29 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                 {L.tools} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
+          </ul>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{lang === 'hi' ? 'टॉपिक-वार PYQ पेज' : 'Topic-wise PYQ pages'}</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+            {PYQ_TOPICS.slice(0, 6).map((t) => (
+              <li key={t.slug}>
+                <a href={t.path} onClick={nav(t.routeKey)} className="font-semibold text-[#1D6FB8] hover:underline">
+                  {lang === 'hi' ? t.nameHi : t.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={lang === 'hi' ? '/hi/current-affairs' : '/current-affairs'} onClick={nav(lang === 'hi' ? 'hi/current-affairs' : 'current-affairs')} className="font-semibold text-[#1D6FB8] hover:underline">
+                {lang === 'hi' ? 'करंट अफेयर्स व GK' : 'Current affairs & GK'}
+              </a>
+            </li>
+          </ul>
+          <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{lang === 'hi' ? 'विषय नोट्स' : 'Subject notes'}</h3>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+            {[['maths', lang === 'hi' ? 'गणित नोट्स' : 'Maths notes'], ['science', lang === 'hi' ? 'विज्ञान नोट्स' : 'Science notes'], ['reasoning', lang === 'hi' ? 'रीज़निंग नोट्स' : 'Reasoning notes'], ['general-awareness', lang === 'hi' ? 'सामान्य जागरूकता नोट्स' : 'General Awareness notes']].map(([slug, label]) => (
+              <li key={slug}>
+                <a href={`/notes/${slug}`} onClick={nav(`notes/${slug}`)} className="font-semibold text-[#1D6FB8] hover:underline">{label}</a>
+              </li>
+            ))}
           </ul>
           <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{L.other}</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">

@@ -15,6 +15,41 @@ import {
 import { TOOL_SUBROUTES, SEO_ROUTES } from '../utils/seoConfig';
 import { NCERT_SEO_CHAPTERS, RRB_ZONE_SEO_ENTRIES } from '../data/seoExpansionData';
 import { getAllStudyGuides } from '../data/studyGuidesData';
+import { PYQ_TOPICS } from '../data/pyqTopicsData';
+import { NOTES_CATEGORIES } from '../data/notesCategoriesData';
+
+// Hindi / Hinglish aliases so queries like "ntpc syllabus hindi",
+// "alp cutoff", "ganit notes" or "roz ka quiz" find the right page.
+const ROUTE_ALIASES = [
+  [/^hi\//, 'hindi hindi mein hindi me'],
+  [/^rrb-/, 'railway bharti exam syllabus pattern mock test'],
+  [/cutoff$/, 'cutoff katof safe score marks'],
+  [/^daily-quiz$/, 'daily quiz roz ka quiz aaj ka quiz'],
+  [/^hi\/daily-quiz$/, 'daily quiz hindi roz ka quiz aaj ka quiz hindi'],
+  [/current-affairs$/, 'current affairs karant afeyars gk samanya gyan'],
+  [/^notes\//, 'notes nots pdf formula sheet'],
+  [/^pyq\//, 'pyq previous year questions purane sawal topic wise'],
+  [/^pyq-explorer$/, 'pyq previous year questions purane sawal'],
+  [/^mock-tests$/, 'mock test practice set cbt test series'],
+  [/^free-pdfs$/, 'free pdf notes formula sheet download'],
+  [/^pricing$/, 'price pass pro plan fees kitne ka'],
+];
+function aliasesFor(routeKey) {
+  return ROUTE_ALIASES.filter(([re]) => re.test(routeKey)).map(([, a]) => a).join(' ');
+}
+const QUERY_SYNONYMS = {
+  ganit: 'mathematics maths',
+  vigyan: 'science',
+  reasoning: 'reasoning tark',
+  tark: 'reasoning',
+  samanya: 'general awareness gk',
+  gyan: 'general awareness gk',
+  katof: 'cutoff',
+  nots: 'notes',
+  bharti: 'railway exam',
+  roz: 'daily',
+  aaj: 'daily today',
+};
 
 export default function QuickSearchModal({
   isOpen,
@@ -109,17 +144,43 @@ export default function QuickSearchModal({
     });
 
     // 5. Core Routes
-    SEO_ROUTES.filter((r) => !r.routeKey.startsWith('legal')).forEach((r) => {
+    SEO_ROUTES.filter((r) => !r.routeKey.startsWith('legal') && !r.routeKey.startsWith('pyq/') && !NOTES_CATEGORIES.some((c) => c.routeKey === r.routeKey)).forEach((r) => {
       if (items.some((x) => x.id.endsWith(r.routeKey))) return;
       items.push({
         id: `route:${r.routeKey}`,
         category: 'Section',
         title: r.title.replace(/\s*\|\s*RailwayPrep PRO$/i, ''),
         subtitle: r.description.slice(0, 95) + '...',
-        keywords: `${r.keywords || ''} ${r.path}`,
+        keywords: `${r.keywords || ''} ${r.path} ${aliasesFor(r.routeKey)}`,
         icon: CheckSquare,
         accent: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30',
         action: () => onSelectTab(r.routeKey),
+      });
+    });
+
+    // 5b. Topic PYQ pages (deep-link into pre-filtered explorer) + notes categories
+    PYQ_TOPICS.forEach((t) => {
+      items.push({
+        id: `pyq-topic:${t.slug}`,
+        category: 'Topic PYQs',
+        title: `${t.name} PYQs (${t.count.toLocaleString('en-IN')})`,
+        subtitle: `${t.nameHi} · about ${t.avgPerShift} questions per shift`,
+        keywords: `${t.name} ${t.nameHi} ${t.subject} pyq previous year questions purane sawal ${t.slug}`,
+        icon: BookOpen,
+        accent: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
+        action: () => onSelectTab('pyq-explorer', { search: `?topic=${t.slug}` }),
+      });
+    });
+    NOTES_CATEGORIES.forEach((c) => {
+      items.push({
+        id: `notes-cat:${c.slug}`,
+        category: 'Subject Notes',
+        title: `${c.name} Notes (${c.count} items)`,
+        subtitle: `${c.nameHi} notes · Hindi + English`,
+        keywords: `${c.name} ${c.nameHi} notes nots pdf ${c.slug}`,
+        icon: BookOpen,
+        accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        action: () => onSelectTab(c.routeKey),
       });
     });
 
@@ -166,16 +227,26 @@ export default function QuickSearchModal({
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return curatedFeatured;
-    const tokens = q.split(/\s+/).filter(Boolean);
+    const rawTokens = q.split(/\s+/).filter(Boolean);
+    const tokens = [...new Set(rawTokens.flatMap((tok) => [tok, ...(QUERY_SYNONYMS[tok] || '').split(/\s+/).filter(Boolean)]))];
+    const wantsHindi = rawTokens.includes('hindi');
     const scored = [];
     for (const item of searchIndex) {
       const titleLow = item.title.toLowerCase();
       const hay = `${titleLow} ${item.category.toLowerCase()} ${item.subtitle.toLowerCase()} ${(item.keywords || '').toLowerCase()}`;
-      if (!tokens.every((tok) => hay.includes(tok))) continue;
+      // Every raw token (or one of its synonyms) must match somewhere.
+      const tokenOk = rawTokens.every((tok) => {
+        if (hay.includes(tok)) return true;
+        return (QUERY_SYNONYMS[tok] || '').split(/\s+/).filter(Boolean).some((syn) => hay.includes(syn));
+      });
+      if (!tokenOk) continue;
       let score = 0;
       if (titleLow.startsWith(q)) score += 100;
       else if (titleLow.includes(q)) score += 60;
       if (item.category === 'Tool' || item.category === 'Guide') score += 20;
+      if (item.category === 'Topic PYQs' || item.category === 'Subject Notes') score += 25;
+      if (wantsHindi && (item.id.includes('hi/') || item.id === 'route:hi')) score += 40;
+      if (tokens.some((tok) => titleLow.includes(tok))) score += 10;
       scored.push({ item, score });
     }
     scored.sort((a, b) => b.score - a.score);
@@ -231,8 +302,13 @@ export default function QuickSearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search 1,075+ Mock Tests, Answer Key, NCERT Chapters, 21 RRB Zones..."
+            placeholder="Search mocks, NTPC syllabus Hindi, cutoff, notes, PYQ topics..."
             className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="quick-search-results"
+            aria-activedescendant={results[selectedIndex] ? `quick-search-${results[selectedIndex].id}` : undefined}
+            aria-label="Search RailwayPrep"
           />
           <button
             type="button"
@@ -246,7 +322,7 @@ export default function QuickSearchModal({
         </div>
 
         {/* Results List */}
-        <div className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
+        <div id="quick-search-results" role="listbox" aria-label="Search results" className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
           <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             {query.trim() ? `Matches (${results.length})` : 'Quick Jump Destinations'}
           </div>
