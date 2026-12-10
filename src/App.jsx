@@ -130,7 +130,7 @@ function RouteLoadingFallback({ route }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
-            <span>1,077 Bilingual Railway CBT Tests</span>
+            <span>1,075+ Bilingual Railway CBT Tests</span>
           </div>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Railway Online Test Series
@@ -503,27 +503,8 @@ export default function App() {
       localStorage.setItem('railwayprep_lang_pref_v1', cleanLang);
     } catch {}
   };
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem('railwayprep_theme_v1') === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
-  const toggleTheme = () => {
-    setTheme((prev) => {
-      const next = prev === 'light' ? 'dark' : 'light';
-      try {
-        localStorage.setItem('railwayprep_theme_v1', next);
-        document.documentElement.dataset.theme = next;
-        const m = document.querySelector('meta[name="color-scheme"]');
-        if (m) m.content = next;
-        const tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.content = '#102A43';
-      } catch {}
-      return next;
-    });
-  };
+  const [theme] = useState('light');
+  const toggleTheme = () => {}; // Light-only design (dark toggle removed for consistent new look)
   const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
   const [idleWidgetsReady, setIdleWidgetsReady] = useState(false);
 
@@ -1543,7 +1524,6 @@ export default function App() {
         onInstallApp={handleInstallPwa}
         onToggleFocusTimer={() => setFocusTimerOpen((prev) => !prev)}
         theme={theme}
-        onToggleTheme={toggleTheme}
         onOpenSearch={() => setIsQuickSearchOpen(true)}
       />
 

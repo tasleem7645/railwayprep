@@ -56,7 +56,7 @@ const SUPER_NOTES_PREVIEW = [
     subject: 'Railway Static GK & CA',
     badge: 'High Yield',
     desc: '21 RRB Zones Hub Wheel, Railway History 1853→Kavach timeline, Articles & Vande Bharat updates.',
-    accentIcon: 'text-[#F06414] bg-[#FFF3EC] border-[#DFE3E8]',
+    accentIcon: 'text-[#D3540E] bg-[#FFE8D9] border-[#F5C6A5]',
   },
 ];
 
@@ -230,16 +230,16 @@ export default function HomeShowcaseSections({
   ].filter(Boolean);
 
   const quickActions = [
-    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-[#F06414] bg-[#FFF3EC] border-[#DFE3E8]', onClick: () => onOpenTab('daily-quiz') },
-    { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-[#1D6FB8] bg-[#F2F4F7] border-[#DFE3E8]', onClick: () => onOpenTab('pyq-explorer') },
-    { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-[#1D6FB8] bg-[#F2F4F7] border-[#DFE3E8]', onClick: onOpenPdfModal },
-    { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-[#102A43] bg-[#F2F4F7] border-[#DFE3E8]', onClick: onOpenMistakes },
-    { label: 'Paramedical Key', badge: 'OUT', icon: Calculator, color: 'text-[#102A43] bg-[#F2F4F7] border-[#DFE3E8]', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
+    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-[#D3540E] bg-[#FFE8D9] border-[#F5C6A5]', onClick: () => onOpenTab('daily-quiz') },
+    { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-[#1D6FB8] bg-[#E3EEF9] border-[#B9D2EA]', onClick: () => onOpenTab('pyq-explorer') },
+    { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-[#1E7A46] bg-[#E2F2E8] border-[#A9D6BC]', onClick: onOpenPdfModal },
+    { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-[#9A6200] bg-[#FFF1D6] border-[#F0D29A]', onClick: onOpenMistakes },
+    { label: 'Paramedical Key', badge: 'OUT', icon: Calculator, color: 'text-[#6D4FC2] bg-[#ECE7FA] border-[#CFC3F2]', onClick: () => onOpenTab('tools/rrb-paramedical-answer-key-calculator') },
     {
       label: 'Telegram',
       badge: 'JOIN',
       icon: Send,
-      color: 'text-[#1D6FB8] bg-[#F2F4F7] border-[#DFE3E8]',
+      color: 'text-[#0E7C9B] bg-[#E0F2F7] border-[#A8D8E8]',
       href: MONETIZATION_CONFIG.community.telegramChannelUrl,
     },
   ];
@@ -257,7 +257,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#68707A] mt-0.5">
-              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all {totalCatalogCount} tests.
+              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 1,075+ tests.
             </p>
           </div>
 
@@ -266,7 +266,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>View All ({totalCatalogCount})</span>
+            <span>View All (1,075+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -351,10 +351,8 @@ export default function HomeShowcaseSections({
               const Icon = act.icon;
               const inner = (
                 <>
-                  <span className="relative inline-flex items-center justify-center w-10 h-10 rounded-md border mb-1.5 bg-[#F2F4F7] border-[#DFE3E8]">
-                    <span className={`w-7 h-7 rounded border flex items-center justify-center ${act.color}`}>
-                      <Icon className="w-4 h-4" />
-                    </span>
+                  <span className={`relative inline-flex items-center justify-center w-12 h-12 rounded-lg border mb-1.5 ${act.color}`}>
+                      <Icon className="w-5 h-5" />
                     <span className="absolute -top-1.5 -right-2 px-1.5 py-0.2 rounded bg-[#102A43] text-white text-[8px] font-semibold tracking-wide">
                       {act.badge}
                     </span>
@@ -404,7 +402,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#68707A] mt-0.5">
-              Launch an authentic bilingual CBT paper in 1 click, or browse all {totalCatalogCount} shifts &amp; sectionals.
+              Launch an authentic bilingual CBT paper in 1 click, or browse all 1,075+ shifts &amp; sectionals.
             </p>
           </div>
           <button
@@ -412,7 +410,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer"
           >
-            <span>All {totalCatalogCount} Tests</span>
+            <span>All 1,075+ Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -448,7 +446,7 @@ export default function HomeShowcaseSections({
             </div>
             <div>
               <div className="text-sm font-semibold text-[#102A43]">
-                Explore All {totalCatalogCount} Official Shifts, Sectionals &amp; 15 ITI Trades
+                Explore All 1,075+ Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
               <div className="text-xs text-[#68707A] mt-0.5">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.

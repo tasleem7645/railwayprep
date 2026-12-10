@@ -28,21 +28,27 @@
 }
 
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --rp-canvas: #0d2238;
-  --rp-surface: #102a43;
-  --rp-surface-elevated: #16324f;
-  --rp-border: rgba(217, 226, 236, 0.16);
-  --rp-border-highlight: rgba(255, 255, 255, 0.06);
-  --rp-text: #eef2f6;
-  --rp-text-muted: #a8b4c0;
+  color-scheme: light;
+  --rp-navy: #102a43;
+  --rp-navy-deep: #0d2238;
+  --rp-orange: #f06414;
+  --rp-orange-hover: #d3540e;
+  --rp-orange-soft: #fff3ec;
+  --rp-link: #1d6fb8;
+  --rp-green: #1e7a46;
+  --rp-canvas: #f2f4f7;
+  --rp-surface: #ffffff;
+  --rp-surface-elevated: #f7f8fa;
+  --rp-border: #dfe3e8;
+  --rp-border-highlight: rgba(16, 42, 67, 0.04);
+  --rp-text: #1c2733;
+  --rp-text-muted: #68707a;
   --rp-accent: #f06414;
-  --rp-accent-strong: #ff7d33;
-  --rp-amber: #ff9e5e;
-  --rp-link: #7fb3e0;
-  --rp-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --rp-scrollbar-track: #0d2238;
-  --rp-scrollbar-thumb: #2c4a68;
+  --rp-accent-strong: #d3540e;
+  --rp-amber: #c24e0a;
+  --rp-card-shadow: 0 1px 2px rgba(16, 42, 67, 0.06);
+  --rp-scrollbar-track: #eef1f4;
+  --rp-scrollbar-thumb: #c3ccd4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
