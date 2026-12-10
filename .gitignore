@@ -5,4 +5,5 @@ dist/
 .env
 __pycache__/
 *.pyc
-public/og/*.jpg
+
+backups/
