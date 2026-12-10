@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search, Zap, Filter, Globe, BookOpen, Lock, Check, X,
   ChevronLeft, ChevronRight, Sparkles, Layers, Eye, EyeOff, RotateCcw,
@@ -9,7 +9,7 @@ import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
 import { trackEvent } from '../utils/googleServices';
-import { PYQ_TOPICS } from '../data/pyqTopicsData';
+import { PYQ_TOPICS, getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopicsData';
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { fetchCrowdTrapMap } from '../utils/questionTelemetry';
 import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
@@ -31,6 +31,28 @@ import {
 const QUESTIONS_PER_PAGE = 15;
 const DEFAULT_BATCH_LIMIT = 5;
 
+// Deep links from topic landing pages: /pyq-explorer?topic=<slug>
+// (also accepts ?subject=mathematics|reasoning|general-awareness|general-science).
+const SUBJECT_PARAM_MAP = {
+  mathematics: 'Mathematics',
+  maths: 'Mathematics',
+  reasoning: 'Reasoning & Intelligence',
+  'general-awareness': 'General Awareness & GK',
+  'general-science': 'General Science',
+};
+const SUBJECT_TO_PARAM = Object.fromEntries(
+  Object.entries(SUBJECT_PARAM_MAP).filter(([k]) => k !== 'maths').map(([k, v]) => [v, k])
+);
+function readDeepLinkFilter() {
+  if (typeof window === 'undefined') return null;
+  const sp = new URLSearchParams(window.location.search);
+  const topic = getPyqTopicBySlug(sp.get('topic') || '');
+  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug };
+  const subject = SUBJECT_PARAM_MAP[String(sp.get('subject') || '').toLowerCase()];
+  if (subject) return { subject, chapter: 'All', topicSlug: null };
+  return null;
+}
+
 export default function PYQExplorerView({
   railwayTests,
   getTestAccess,
@@ -51,8 +73,10 @@ export default function PYQExplorerView({
   const [loadedShiftCount, setLoadedShiftCount] = useState(0);
 
   // Level 3: Subject -> Level 4: Chapter -> Level 5: Specific Topic + Status + Search
-  const [selectedSubject, setSelectedSubject] = useState('All');
-  const [selectedChapter, setSelectedChapter] = useState('All');
+  const [deepLink] = useState(readDeepLinkFilter);
+  const pendingDeepLinkRef = useRef(deepLink);
+  const [selectedSubject, setSelectedSubject] = useState(deepLink?.subject || 'All');
+  const [selectedChapter, setSelectedChapter] = useState(deepLink?.chapter || 'All');
   const [selectedTopic, setSelectedTopic] = useState('All');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'unattempted' | 'wrong' | 'solved' | 'starred'
   const [searchQuery, setSearchQuery] = useState('');
@@ -114,8 +138,16 @@ export default function PYQExplorerView({
       : unlockedTests.slice(0, DEFAULT_BATCH_LIMIT);
 
     setLoadingPack(true);
-    setSelectedSubject('All');
-    setSelectedChapter('All');
+    if (pendingDeepLinkRef.current) {
+      // First load after a topic deep link: keep the pre-filter instead of
+      // resetting it away; later exam/year changes reset normally.
+      setSelectedSubject(pendingDeepLinkRef.current.subject);
+      setSelectedChapter(pendingDeepLinkRef.current.chapter);
+      pendingDeepLinkRef.current = null;
+    } else {
+      setSelectedSubject('All');
+      setSelectedChapter('All');
+    }
     setSelectedTopic('All');
     setPage(1);
 
@@ -283,6 +315,42 @@ export default function PYQExplorerView({
   useEffect(() => {
     setPage(1);
   }, [selectedSubject, selectedChapter, selectedTopic, searchQuery, statusFilter]);
+
+  // Re-apply deep link if navigation happens while already mounted
+  // (e.g. site search selecting a topic page CTA).
+  useEffect(() => {
+    const onPop = () => {
+      const dl = readDeepLinkFilter();
+      if (dl) {
+        setSelectedSubject(dl.subject);
+        setSelectedChapter(dl.chapter);
+        setSelectedTopic('All');
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  // Keep the URL shareable: reflect subject/chapter selection as
+  // ?topic=<slug> (known topic chapter) or ?subject=<slug>.
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.location.pathname !== '/pyq-explorer') return;
+    const sp = new URLSearchParams(window.location.search);
+    sp.delete('topic');
+    sp.delete('subject');
+    const topic = selectedChapter !== 'All'
+      ? getPyqTopicByExplorerChapter(selectedSubject, selectedChapter)
+      : null;
+    if (topic) sp.set('topic', topic.slug);
+    else if (selectedSubject !== 'All' && SUBJECT_TO_PARAM[selectedSubject]) {
+      sp.set('subject', SUBJECT_TO_PARAM[selectedSubject]);
+    }
+    const qs = sp.toString();
+    const next = qs ? `/pyq-explorer?${qs}` : '/pyq-explorer';
+    if (`${window.location.pathname}${window.location.search}` !== next) {
+      window.history.replaceState({ tab: 'pyq-explorer' }, '', next);
+    }
+  }, [selectedSubject, selectedChapter]);
 
   useEffect(() => {
     const cleanQ = searchQuery.trim();

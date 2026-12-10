@@ -212,6 +212,17 @@ export default function Footer({
                   All 26 NCERT Chapter Notes
                 </a>
               </li>
+              {[['maths', 'Maths Notes'], ['science', 'Science Notes'], ['reasoning', 'Reasoning Notes'], ['general-awareness', 'General Awareness Notes']].map(([slug, label]) => (
+                <li key={slug}>
+                  <a
+                    href={`/notes/${slug}`}
+                    onClick={(e) => handleAnchorNav(e, `notes/${slug}`)}
+                    className="hover:text-white transition-colors block"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href="/tools/ncert-chapter-quiz"
