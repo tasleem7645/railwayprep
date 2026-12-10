@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, BookOpen, ChevronRight, FileCheck2, Play } from 'lucide-react';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
+import {
+  buildBreadcrumbListSchema,
+  buildFaqPageSchema,
+  injectPageJsonLd,
+} from '../utils/seoConfig';
 
 // Canonical exam landing pages (/rrb-ntpc, /rrb-alp). All pattern / syllabus
 // facts come from railwaySyllabusData.js — nothing is invented here.
@@ -374,6 +379,23 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   const exams = page.syllabusIds
     .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
     .filter(Boolean);
+
+  // FAQPage + BreadcrumbList JSON-LD matching the visible FAQ section and
+  // breadcrumb below (the static generator emits the same schema).
+  useEffect(
+    () =>
+      injectPageJsonLd([
+        buildFaqPageSchema(page.faqs),
+        buildBreadcrumbListSchema([
+          { name: L.home, path: lang === 'hi' ? '/hi' : '/' },
+          { name: L.exams, path: '/syllabus' },
+          { name: page.crumb, path: `/${routeKey}` },
+        ]),
+      ]),
+    // page/L are derived from routeKey alone.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [routeKey]
+  );
 
   // Real hrefs for crawlers / open-in-new-tab; SPA navigation on plain click.
   const nav = (tab, opts) => (e) => {

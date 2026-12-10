@@ -191,11 +191,14 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => handleNav('home')}
+                aria-label="RailwayPrep PRO home"
+                aria-current={activeTab === 'home' ? 'page' : undefined}
                 className="min-h-[40px] flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 text-left"
               >
                 <img
                   src="/logo.webp"
-                  alt="RailwayPrep PRO"
+                  alt=""
+                  aria-hidden="true"
                   width="36"
                   height="36"
                   loading="eager"
@@ -218,6 +221,9 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => setGoalDropdownOpen((prev) => !prev)}
+                  aria-haspopup="true"
+                  aria-expanded={goalDropdownOpen}
+                  aria-label={`Target exam: ${selectedGoal}. Change target exam`}
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/15 hover:border-white/40 text-xs text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
@@ -235,6 +241,7 @@ export default function Navbar({
                         key={goal}
                         type="button"
                         onClick={() => handleGoalSelect(goal)}
+                        aria-pressed={selectedGoal === goal}
                         className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer ${
                           selectedGoal === goal ? 'text-[#FF9E5E] font-bold bg-white/10' : 'text-slate-300'
                         }`}
@@ -290,6 +297,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={() => setExploreMenuOpen((prev) => !prev)}
+                  aria-haspopup="true"
                   aria-expanded={exploreMenuOpen}
                   className={`min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1 ${
                     isExploreActive || exploreMenuOpen
@@ -323,6 +331,7 @@ export default function Navbar({
                               key={item.tab}
                               type="button"
                               onClick={() => handleNav(item.tab)}
+                              aria-current={activeTab === item.tab ? 'page' : undefined}
                               className="w-full text-left px-2.5 py-2 rounded-md hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
                             >
                               <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-[#FF9E5E] flex items-center justify-center shrink-0">
@@ -357,6 +366,7 @@ export default function Navbar({
                               key={item.tab}
                               type="button"
                               onClick={() => handleNav(item.tab)}
+                              aria-current={activeTab === item.tab ? 'page' : undefined}
                               className="w-full text-left px-2.5 py-2 rounded-md hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
                             >
                               <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-[#FF9E5E] flex items-center justify-center shrink-0">
@@ -428,6 +438,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
+                aria-label={selectedLang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें (Switch language to Hindi)'}
                 className="min-w-[42px] min-h-[40px] flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
                 title="Switch Language (हिंदी / English)"
               >
@@ -453,6 +464,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => (user ? onOpenDashboard() : handleNav('daily-quiz'))}
+                aria-label={`Daily study streak: ${studyStreak?.activeStreak || 0} days. ${user ? 'Open student dashboard' : 'Open daily quiz'}`}
                 className="hidden sm:flex items-center justify-center gap-1 min-h-[40px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer tabular-nums"
                 title={`Daily Study Streak: ${studyStreak?.activeStreak || 0} Days`}
               >
@@ -480,6 +492,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenDashboard}
+                  aria-label="Open student dashboard"
                   className="rp-press min-h-[40px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
@@ -524,7 +537,8 @@ export default function Navbar({
               <div className="flex items-center gap-2.5">
                 <img
                   src="/logo.webp"
-                  alt="RailwayPrep PRO"
+                  alt=""
+                  aria-hidden="true"
                   className="w-8 h-8 rounded-lg object-cover border border-white/25"
                 />
                 <span className="font-display text-base font-extrabold text-white">RailwayPrep PRO</span>
@@ -589,10 +603,11 @@ export default function Navbar({
               )}
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                <label htmlFor="railwayprep-target-exam" className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
                   Target Railway Exam
                 </label>
                 <select
+                  id="railwayprep-target-exam"
                   value={selectedGoal}
                   onChange={(e) => handleGoalSelect(e.target.value)}
                   className="w-full px-3 py-2 rounded-md bg-[#16324F] border border-white/15 focus:border-white/50 text-xs text-white font-semibold focus:outline-none cursor-pointer"
@@ -659,6 +674,7 @@ export default function Navbar({
                           key={item.label}
                           type="button"
                           onClick={item.onClick}
+                          aria-current={item.active ? 'page' : undefined}
                           className={`${baseCls} cursor-pointer text-left`}
                         >
                           <span className="flex items-center gap-2.5">

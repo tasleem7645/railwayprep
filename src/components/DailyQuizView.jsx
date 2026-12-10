@@ -10,7 +10,7 @@ import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { recordMockTopicStats } from '../utils/topicPerformance';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
-import { trackEvent } from '../utils/googleServices';
+import { trackEvent } from '../analytics';
 import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
@@ -304,7 +304,18 @@ export default function DailyQuizView({
         </div>
       )}
 
-
+      {activeQuiz && (
+        <RapidQuizRunnerModal
+          quiz={activeQuiz}
+          user={user}
+          hasPassPro={hasPassPro}
+          onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro}
+          onClose={() => setActiveQuiz(null)}
+          onFinishQuiz={saveStats}
+          onOpenMistakes={onOpenMistakes}
+        />
+      )}
     </div>
   );
 }
@@ -375,6 +386,7 @@ function RapidQuizRunnerModal({
   };
 
   const handleSubmit = () => {
+    if (isSubmitted) return;
     setIsSubmitted(true);
     
     // Calculate stats
@@ -405,6 +417,15 @@ function RapidQuizRunnerModal({
           });
         }
       }
+    });
+
+    trackEvent('daily_quiz_attempt', {
+      quiz_id: quiz.id,
+      subject: quiz.subject,
+      questions_count: questions.length,
+      attempted_count: correct + wrong,
+      correct_count: correct,
+      accuracy: (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 1000) / 10 : 0,
     });
 
     if (onFinishQuiz) {

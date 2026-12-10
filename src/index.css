@@ -149,6 +149,16 @@
   font-size-adjust: from-font;
 }
 
+/* Visible keyboard focus everywhere (navy outline + orange ring reads on
+   white, navy chrome and orange CTAs alike). Unlayered on purpose: it must
+   win over Tailwind's layered focus:outline-none utilities, but only for
+   :focus-visible, so mouse/touch interaction is unchanged. */
+:focus-visible {
+  outline: 2px solid var(--rp-navy);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(240, 100, 20, 0.55);
+}
+
 .font-mono,
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -580,7 +590,7 @@ dialog::backdrop {
 
 /* ============================================================================
    Phase 2: systematic light-theme remap of legacy dark utilities.
-   Generated from the class inventory in src/**/*.jsx. Scoped to light theme
+   Generated from the class inventory in src components. Scoped to light theme
    only, so the dark theme keeps its original colours. Surfaces become
    white/elevated, light text becomes dark, dark borders become hairlines.
    ============================================================================ */

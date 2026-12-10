@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   X, Clock, ChevronLeft, ChevronRight, ChevronDown, CheckCircle, AlertCircle, 
   RotateCcw, Bookmark, Send, Globe, HelpCircle, Shield, Award,
@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
+import { trackEvent } from '../analytics';
 
 export default function CBTMockTestModal({ 
   test, 
@@ -31,6 +32,7 @@ export default function CBTMockTestModal({
   const [hasStarted, setHasStarted] = useState(() => savedSession?.hasStarted ?? false);
   const [timeLeft, setTimeLeft] = useState(() => savedSession?.timeLeft ?? (test.durationMinutes * 60));
   const [isPaused, setIsPaused] = useState(false);
+  const mockCompleteFiredRef = useRef(false);
   const [showPauseModal, setShowPauseModal] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   
@@ -264,6 +266,32 @@ export default function CBTMockTestModal({
   }, [currentIndex, currentQ?.section]);
 
   const handleFinalSubmit = () => {
+    if (!mockCompleteFiredRef.current) {
+      mockCompleteFiredRef.current = true;
+      let correctCount = 0;
+      let wrongCount = 0;
+      (test.questions || []).forEach((q) => {
+        const userAns = answers[q.id];
+        if (userAns === undefined) return;
+        if (userAns === q.correctIndex) correctCount += 1;
+        else wrongCount += 1;
+      });
+      const attemptedCount = correctCount + wrongCount;
+      const score =
+        correctCount * (test.positiveMarks || 1) -
+        wrongCount * (test.negativeMarks || 0.33);
+      trackEvent('mock_complete', {
+        exam: test.exam,
+        test_id: test.id,
+        test_title: test.title,
+        questions_count: test.questions?.length,
+        attempted_count: attemptedCount,
+        correct_count: correctCount,
+        score: Math.round(score * 100) / 100,
+        accuracy: attemptedCount > 0 ? Math.round((correctCount / attemptedCount) * 1000) / 10 : 0,
+        time_taken_seconds: (test.durationMinutes * 60) - timeLeft,
+      });
+    }
     try {
       localStorage.removeItem('railwayprep_active_test_session');
     } catch (e) {}
@@ -511,7 +539,16 @@ export default function CBTMockTestModal({
             </div>
 
             <button
-              onClick={() => setHasStarted(true)}
+              onClick={() => {
+                trackEvent('mock_start', {
+                  exam: test.exam,
+                  test_id: test.id,
+                  test_title: test.title,
+                  questions_count: test.questions?.length,
+                  duration_minutes: test.durationMinutes,
+                });
+                setHasStarted(true);
+              }}
               className="w-full sm:w-auto h-[38px] px-6 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
             >
               <span>Agree and Continue</span>

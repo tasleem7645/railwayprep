@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   BellRing,
   Building2,
+  ChevronRight,
   ExternalLink,
   FileCheck2,
   Globe,
@@ -20,6 +20,11 @@ import {
 import { CUTOFF_CATEGORIES, getCutoffBenchmark } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
 import { fetchLatestLiveNotices } from '../utils/liveNoticesHelper';
+import {
+  buildBreadcrumbListSchema,
+  buildFaqPageSchema,
+  injectPageJsonLd,
+} from '../utils/seoConfig';
 
 const ZONE_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
@@ -30,11 +35,61 @@ const ZONE_CUTOFF_TRACKS = [
   { id: 'groupd', label: 'RRB Group D Level-1', test: { title: 'RRB Group D Level-1', exam: 'Group D', maxMarks: 100 } },
 ];
 
+// Exam preparation links shown on every zone page. Landing/cutoff links use
+// SPA navigation; mock links are plain anchors so the ?exam= filter is read
+// on load (the zone view's onNavigateTab does not carry mock-filter state).
+const ZONE_EXAM_LINKS = [
+  {
+    title: 'RRB NTPC',
+    landing: { href: '/rrb-ntpc', route: 'rrb-ntpc', label: 'NTPC pattern & syllabus' },
+    mocks: [
+      { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC Graduate mock tests' },
+      { href: '/mock-tests?exam=ntpc-ug', label: 'NTPC UG (12th) mock tests' },
+    ],
+    cutoff: { href: '/rrb-ntpc-cutoff', route: 'rrb-ntpc-cutoff', label: 'NTPC expected cutoff' },
+  },
+  {
+    title: 'RRB ALP',
+    landing: { href: '/rrb-alp', route: 'rrb-alp', label: 'ALP pattern & syllabus' },
+    mocks: [{ href: '/mock-tests?exam=alp', label: 'ALP mock tests' }],
+    cutoff: { href: '/rrb-alp-cutoff', route: 'rrb-alp-cutoff', label: 'ALP expected cutoff' },
+  },
+  {
+    title: 'RRB Group D',
+    landing: { href: '/rrb-group-d', route: 'rrb-group-d', label: 'Group D pattern & syllabus' },
+    mocks: [{ href: '/mock-tests?exam=groupd', label: 'Group D mock tests' }],
+    cutoff: { href: '/rrb-group-d-cutoff', route: 'rrb-group-d-cutoff', label: 'Group D expected cutoff' },
+  },
+];
+
 function tierBadgeClass(tier) {
-  if (tier === 'Very High') return 'bg-rose-500/15 text-rose-300 border-rose-500/35';
-  if (tier === 'High') return 'bg-amber-500/15 text-amber-300 border-amber-500/35';
-  if (tier === 'Low') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35';
-  return 'bg-sky-500/15 text-sky-300 border-sky-500/35';
+  if (tier === 'Very High') return 'bg-[#FDECEC] text-[#9B2226] border-[#F3C2C2]';
+  if (tier === 'High') return 'bg-[#FFF3E0] text-[#8A4B00] border-[#F0D3A8]';
+  if (tier === 'Low') return 'bg-[#E6F4EA] text-[#1E7A46] border-[#BFE3CC]';
+  return 'bg-[#EAF2F8] text-[#1D6FB8] border-[#C7DCEC]';
+}
+
+// Generic, truthful zone FAQs built only from the existing zone data.
+// The static generator emits the identical Q&A (visible + FAQPage JSON-LD).
+function buildZoneFaqs(zone, alpUr, groupDUr) {
+  return [
+    {
+      q: `What is the official website of ${zone.name} (${zone.code})?`,
+      a: `The official website of ${zone.name} is ${zone.officialUrl}, serving ${zone.railwayZone} (${zone.states}). Check it for the latest notification, admit card, result and document verification updates for this zone.`,
+    },
+    {
+      q: `Which railway exams are recruited through ${zone.name}?`,
+      a: `Railway Recruitment Boards such as ${zone.name} recruit for exams including RRB NTPC, RRB ALP (Assistant Loco Pilot), RRB Group D Level-1 and RRB Technician. Always confirm the posts, eligibility and dates in the latest official notification on the zone website above.`,
+    },
+    {
+      q: `Where can I practise for ${zone.name} exams?`,
+      a: 'On RailwayPrep you can attempt bilingual (Hindi + English) NTPC, ALP and Group D mock tests, topic-wise previous-year questions and the free daily quiz linked on this page.',
+    },
+    {
+      q: `What is the expected safe cutoff for ${zone.name} in RRB ALP and Group D?`,
+      a: `${zone.name} falls in the ${zone.competition} competition tier. The expected UR safe-score benchmark on this page is about ${alpUr}/75 for ALP CBT-1 and about ${groupDUr}/100 for Group D Level-1. These are estimates for setting a preparation target, not official cutoffs; the official cutoff is published by ${zone.name} along with the result.`,
+    },
+  ];
 }
 
 export default function RrbZonePageView({
@@ -95,6 +150,36 @@ export default function RrbZonePageView({
     });
   }, [activeZone]);
 
+  const zoneFaqs = useMemo(() => {
+    if (!activeZone) return [];
+    return buildZoneFaqs(
+      activeZone,
+      zoneCutoffRows[0]?.cutoffs?.UR ?? activeZone.expectedCutoff,
+      zoneCutoffRows[5]?.cutoffs?.UR ?? 62
+    );
+  }, [activeZone, zoneCutoffRows]);
+
+  // BreadcrumbList (+ FAQPage on a zone page) JSON-LD matching the visible
+  // breadcrumb and FAQ section; the static generator emits the same schema.
+  useEffect(() => {
+    if (!activeZone) {
+      return injectPageJsonLd([
+        buildBreadcrumbListSchema([
+          { name: 'Home', path: '/' },
+          { name: 'RRB Zones', path: '/rrb' },
+        ]),
+      ]);
+    }
+    return injectPageJsonLd([
+      buildBreadcrumbListSchema([
+        { name: 'Home', path: '/' },
+        { name: 'RRB Zones', path: '/rrb' },
+        { name: `${activeZone.name} (${activeZone.code})`, path: activeZone.path },
+      ]),
+      buildFaqPageSchema(zoneFaqs),
+    ]);
+  }, [activeZone, zoneFaqs]);
+
   const { matchedNotices, showingGeneralFallback } = useMemo(() => {
     if (!activeZone) return { matchedNotices: [], showingGeneralFallback: false };
     const direct = matchNoticesForZone(notices, activeZone);
@@ -113,7 +198,17 @@ export default function RrbZonePageView({
     });
   }, [query, tierFilter]);
 
+  // Real hrefs for crawlers / open-in-new-tab; SPA navigation on plain click.
+  const nav = (tab) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (!onNavigateTab) return;
+    e.preventDefault();
+    onNavigateTab(tab, '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenZone = (e, slug) => {
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
     if (e) e.preventDefault();
     onSelectZoneSlug?.(slug);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -121,424 +216,455 @@ export default function RrbZonePageView({
 
   if (activeZone) {
     return (
-      <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
-        {/* Top Breadcrumb */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <a
-            href="/rrb"
-            onClick={(e) => handleOpenZone(e, null)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-teal-300 transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>All 21 Official RRB Zones Directory</span>
-          </a>
-          <div className="flex items-center gap-2 text-[11px] font-bold">
-            <span className="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 font-mono">
-              Code: {activeZone.code}
-            </span>
-            <span className={`px-2.5 py-0.5 rounded-full border ${tierBadgeClass(activeZone.competition)}`}>
-              {activeZone.competition} Competition
-            </span>
-          </div>
-        </div>
-
-        {/* Zone Header Card */}
-        <header className="rounded-3xl bg-gradient-to-br from-[#0D1528] via-[#0B1120] to-slate-950 border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
-            <div className="space-y-2.5">
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {activeZone.name} ({activeZone.code}) — Admit Card, Live Notices &amp; Safe Cutoff 2026
-              </h1>
-              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-teal-400" />
-                  <span>{activeZone.railwayZone}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{activeZone.states}</span>
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
-                {activeZone.name} आधिकारिक वेबसाइट ({activeZone.officialUrl}), सभी 5 प्रमुख रेलवे CBT परीक्षाओं के श्रेणी-वार Expected Safe Cutoff (UR / OBC / EWS / SC / ST) और लाइव एडमिट कार्ड / DV नोटिस अपडेट।
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px]">
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/12 border border-emerald-500/30 text-emerald-300 font-bold">
-                  ALP CBT-1 UR Target: ~{zoneCutoffRows[0]?.cutoffs?.UR ?? activeZone.expectedCutoff}/75
-                </span>
-                <span className="px-2.5 py-1 rounded-lg bg-cyan-500/12 border border-cyan-500/30 text-cyan-300 font-bold">
-                  Group D UR Target: ~{zoneCutoffRows[5]?.cutoffs?.UR ?? 62}/100
-                </span>
-              </div>
+      <div className="bg-white text-[#1C2733]">
+        <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#68707A]">
+              <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <a href="/rrb" onClick={(e) => handleOpenZone(e, null)} className="hover:underline">RRB Zones</a>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="text-[#1C2733] font-medium">{activeZone.name} ({activeZone.code})</span>
+            </nav>
+            <div className="flex items-center gap-2 text-[12px] font-semibold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F7F8FA] border border-[#DFE3E8] text-[#102A43] font-mono">
+                Code: {activeZone.code}
+              </span>
+              <span className={`px-2.5 py-0.5 rounded-full border ${tierBadgeClass(activeZone.competition)}`}>
+                {activeZone.competition} Competition
+              </span>
             </div>
-
-            <a
-              href={activeZone.officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('official_rrb_site_click', { rrb_code: activeZone.code })}
-              className="px-4 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-2 shrink-0 shadow-lg"
-            >
-              <Globe className="w-4 h-4" />
-              <span>Open Official {activeZone.code} Website</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
           </div>
 
-          <div className="pt-2 flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => onStartMock?.()}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Play className="w-3.5 h-3.5 fill-slate-950" />
-              <span>Attempt Free CBT Shift Mock</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigateTab?.('tools/rrb-answer-key-calculator', '');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <FileCheck2 className="w-3.5 h-3.5" />
-              <span>Answer Key Score Checker</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onNavigateTab?.('tools/rrb-cutoff-competition-archive', '');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Target className="w-3.5 h-3.5 text-amber-400" />
-              <span>Compare All Zones Cutoff</span>
-            </button>
-          </div>
-        </header>
-
-        {/* Category-wise Expected Safe Cutoff Table */}
-        <section className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 sm:p-8 space-y-4">
-          <div>
-            <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <Target className="w-5 h-5 text-teal-400" />
-              <span>{activeZone.name} Category-Wise Expected Safe Cutoff Benchmarks</span>
-            </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              ALP, NTPC, Technician Grade-III व Group D के लिए {activeZone.competition} प्रतिस्पर्धा स्तर के अनुसार सुरक्षित लक्ष्य स्कोर (Normalized / Raw Target):
+          <header className="mt-3">
+            <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
+              {activeZone.name} ({activeZone.code}) — Official Website, Notices &amp; Expected Cutoff
+            </h1>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#3D4A57]">
+              <span className="inline-flex items-center gap-1.5">
+                <Building2 className="w-4 h-4 text-[#68707A]" aria-hidden="true" />
+                {activeZone.railwayZone}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-[#68707A]" aria-hidden="true" />
+                {activeZone.states}
+              </span>
+            </div>
+            <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
+              {activeZone.name} is the Railway Recruitment Board for {activeZone.railwayZone} covering{' '}
+              {activeZone.states}. This page links to its official website, lists the latest notices matched to
+              this zone, and shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and
+              Group D so you can set a preparation target. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
+              और अपेक्षित कटऑफ बेंचमार्क नीचे दिए गए हैं।
             </p>
-          </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-slate-800">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950 text-slate-400 uppercase text-[10px]">
-                <tr>
-                  <th className="py-3 px-4">Exam Stage</th>
-                  <th className="py-3 px-4">Max Marks</th>
-                  {CUTOFF_CATEGORIES.map((cat) => (
-                    <th key={cat} className="py-3 px-4">{cat}</th>
-                  ))}
-                  <th className="py-3 px-4">vs All-India</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80 bg-slate-950/50">
-                {zoneCutoffRows.map((row) => (
-                  <tr key={row.id} className="hover:bg-slate-900/60">
-                    <td className="py-3 px-4 font-bold text-white">{row.label}</td>
-                    <td className="py-3 px-4 text-slate-400">{row.maxMarks}</td>
-                    {CUTOFF_CATEGORIES.map((cat) => (
-                      <td key={cat} className="py-3 px-4 font-black text-emerald-300">
-                        {row.cutoffs?.[cat]}
-                      </td>
+            <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
+              <a
+                href={activeZone.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('official_rrb_site_click', { rrb_code: activeZone.code })}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#102A43] text-white text-[15px] font-semibold hover:bg-[#1B3A5C]"
+              >
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                Open Official {activeZone.code} Website
+                <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={() => onStartMock?.()}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#F06414] text-white text-[15px] font-semibold hover:bg-[#D9550D] cursor-pointer"
+              >
+                <Play className="w-4 h-4" aria-hidden="true" />
+                Attempt a Free CBT Mock
+              </button>
+              <a
+                href="/daily-quiz"
+                onClick={nav('daily-quiz')}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-white border border-[#C3CCD4] text-[#102A43] text-[15px] font-semibold hover:border-[#102A43]"
+              >
+                Today&apos;s Daily Quiz
+              </a>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-[#E6F4EA] border border-[#BFE3CC] text-[#1E7A46]">
+                ALP CBT-1 UR target: ~{zoneCutoffRows[0]?.cutoffs?.UR ?? activeZone.expectedCutoff}/75
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-[#EAF2F8] border border-[#C7DCEC] text-[#1D6FB8]">
+                Group D UR target: ~{zoneCutoffRows[5]?.cutoffs?.UR ?? 62}/100
+              </span>
+            </div>
+          </header>
+
+          {/* Exam preparation links */}
+          <section className="mt-9">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
+              Prepare for exams recruited through {activeZone.name}
+            </h2>
+            <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+              {ZONE_EXAM_LINKS.map((exam) => (
+                <div key={exam.title} className="border border-[#DFE3E8] rounded-lg p-4">
+                  <h3 className="text-[16px] font-bold text-[#102A43]">{exam.title}</h3>
+                  <ul className="mt-2.5 space-y-2 text-[15px]">
+                    <li>
+                      <a href={exam.landing.href} onClick={nav(exam.landing.route)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                        {exam.landing.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    </li>
+                    {exam.mocks.map((mock) => (
+                      <li key={mock.href}>
+                        <a href={mock.href} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                          {mock.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </a>
+                      </li>
                     ))}
-                    <td className="py-3 px-4 font-bold">
-                      {row.deltaUr === 0 ? (
-                        <span className="text-slate-400">Baseline</span>
-                      ) : row.deltaUr > 0 ? (
-                        <span className="text-rose-300">+{row.deltaUr} higher</span>
-                      ) : (
-                        <span className="text-emerald-300">{row.deltaUr} easier</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p className="text-[11px] text-slate-500">
-            *ALP CBT-2 Part B (ITI Trade Test) के लिए सभी ज़ोन व श्रेणियों में न्यूनतम 35% (Qualifying) अनिवार्य है।
-          </p>
-        </section>
-
-        {/* Live Notices Section */}
-        <section className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 sm:p-8 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-                <BellRing className="w-5 h-5 text-rose-400" />
-                <span>
-                  {showingGeneralFallback
-                    ? `Latest RRB Official Notices (Check ${activeZone.code} Portal Above)`
-                    : `${activeZone.name} Live Official Notices & PDFs`}
-                </span>
-              </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                {updatedAt ? `Auto-synced ${updatedAt.slice(0, 10)}` : 'Live RRB Notice Radar Feed'}
-              </p>
-            </div>
-            <a
-              href="/tools/rrb-admit-card-links"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigateTab?.('tools/rrb-admit-card-links', '');
-              }}
-              className="text-xs font-bold text-teal-300 hover:underline inline-flex items-center gap-1"
-            >
-              <span>Full Admit Card &amp; Notice Hub</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          {loadingNotices ? (
-            <div className="space-y-2.5 min-h-[340px]" aria-busy="true" aria-label="Loading RRB notices">
-              {[0, 1, 2, 3].map((i) => (
-                <div key={i} className="h-[78px] rounded-2xl rp-shimmer" />
-              ))}
-            </div>
-          ) : matchedNotices.length > 0 ? (
-            <div className="space-y-2.5 min-h-[340px]">
-              {(showAllNotices ? matchedNotices : matchedNotices.slice(0, 4)).map((n) => (
-                <div
-                  key={n.uid}
-                  className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-black">
-                      <span className="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
-                        {n.source}
-                      </span>
-                      {n.cen && (
-                        <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                          CEN {n.cen}
-                        </span>
-                      )}
-                      <span className="text-slate-400">{n.published}</span>
-                    </div>
-                    <div className="text-xs sm:text-sm font-bold text-white">{n.headline}</div>
-                  </div>
-                  {n.link && (
-                    <a
-                      href={n.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackEvent('official_notice_link_click', { source: n.source, cen: n.cen || 'na' })}
-                      className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs inline-flex items-center gap-1.5 shrink-0"
-                    >
-                      <span>Open Notice</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
+                    <li>
+                      <a href={exam.cutoff.href} onClick={nav(exam.cutoff.route)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                        {exam.cutoff.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    </li>
+                  </ul>
                 </div>
               ))}
-              {matchedNotices.length > 4 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllNotices((v) => !v)}
-                  className="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-bold text-teal-300 cursor-pointer transition-colors"
-                >
-                  {showAllNotices
-                    ? 'Show Fewer Notices'
-                    : `Show All ${matchedNotices.length} Notices`}
-                </button>
-              )}
             </div>
-          ) : (
-            <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400">
-              {activeZone.name} के ताज़ा अपडेट्स देखने के लिए ऊपर दिए आधिकारिक पोर्टल बटन पर क्लिक करें।
-            </div>
-          )}
-        </section>
-
-        {/* Exam-Wise Answer Key Checkers for This RRB Zone */}
-        <section className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0C1324] to-teal-950/30 border border-teal-500/30 p-6 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-base font-black text-white">
-              Check {activeZone.name} ({activeZone.code}) Live Shift Rank &amp; Answer Key
-            </h3>
-            <span className="text-[11px] text-teal-300 font-bold">Instant Digialm URL &amp; .HTML Parser</span>
-          </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            {activeZone.name} ज़ोन से परीक्षा देने के बाद अपनी Digialm Answer Key URL पेस्ट करके सीधे {activeZone.code} Zone Rank, Shift Category Zone Rank और 35% Trade Eligibility जांचें:
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: `ALP CBT-1/2 (${activeZone.code})` },
-              { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: `NTPC Grad/UG (${activeZone.code})` },
-              { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: `Group D Level-1 (${activeZone.code})` },
-              { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: `Technician / JE (${activeZone.code})` },
-              { href: '/tools/rrb-answer-key-calculator', route: 'tools/rrb-answer-key-calculator', label: 'All-in-One Answer Key Checker' },
-            ].map((item) => (
-              <a
-                key={item.route}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateTab?.(item.route, '');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/50 text-xs font-bold text-teal-300 transition-colors"
-              >
-                {item.label} →
+            <p className="mt-3 text-[15px]">
+              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="font-semibold text-[#1D6FB8] hover:underline">
+                Topic-wise previous-year questions (PYQs)
               </a>
-            ))}
-          </div>
-        </section>
+              {' · '}
+              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="font-semibold text-[#1D6FB8] hover:underline">
+                Today&apos;s daily quiz (10 questions)
+              </a>
+            </p>
+          </section>
 
-        {/* Zone FAQs (matches FAQPage JSON-LD) */}
-        <section className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 space-y-3">
-          <h3 className="text-base font-black text-white">
-            {activeZone.name} ({activeZone.code}) Frequently Asked Questions
-          </h3>
-          <div className="space-y-2.5 text-xs">
-            <details open className="rp-details-panel rounded-2xl bg-slate-950/75 border border-slate-800 p-4">
-              <summary className="font-bold text-white cursor-pointer">
-                What is the official website of {activeZone.name} ({activeZone.code})?
-              </summary>
-              <p className="text-slate-300 mt-2 leading-relaxed">
-                The verified official website of {activeZone.name} is{' '}
-                <a href={activeZone.officialUrl} target="_blank" rel="noopener noreferrer" className="text-teal-300 underline font-semibold">
-                  {activeZone.officialUrl}
-                </a>
-                , serving {activeZone.railwayZone} ({activeZone.states}).
-              </p>
-            </details>
-            <details className="rp-details-panel rounded-2xl bg-slate-950/75 border border-slate-800 p-4">
-              <summary className="font-bold text-white cursor-pointer">
-                What is the expected safe cutoff for {activeZone.name} in RRB ALP and Group D?
-              </summary>
-              <p className="text-slate-300 mt-2 leading-relaxed">
-                {activeZone.name} falls in the {activeZone.competition} competition tier. Expected UR safe benchmark is ~
-                {zoneCutoffRows[0]?.cutoffs?.UR ?? activeZone.expectedCutoff}/75 for ALP CBT-1 and ~
-                {zoneCutoffRows[5]?.cutoffs?.UR ?? 62}/100 for Group D Level-1 (plus 35% mandatory in ALP CBT-2 Part B Trade Test).
-              </p>
-            </details>
-          </div>
-        </section>
+          {/* Category-wise expected safe cutoff table */}
+          <section className="mt-9">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43] flex items-center gap-2">
+              <Target className="w-5 h-5 text-[#F06414]" aria-hidden="true" />
+              {activeZone.name} Expected Safe Cutoff Benchmarks
+            </h2>
+            <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
+              Category-wise (UR / OBC / EWS / SC / ST) safe-score targets for ALP, NTPC, Technician Grade-III
+              and Group D at this zone&apos;s {activeZone.competition} competition level. These are{' '}
+              <strong>expected benchmarks (estimates)</strong> for preparation, not official RRB cutoffs.
+            </p>
+            <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
+              <table className="w-full text-[15px] min-w-[640px]">
+                <thead>
+                  <tr className="border-b border-[#DFE3E8] bg-[#F7F8FA] text-left">
+                    <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Exam stage</th>
+                    <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">Max marks</th>
+                    {CUTOFF_CATEGORIES.map((cat) => (
+                      <th key={cat} scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
+                    ))}
+                    <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">vs All-India</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {zoneCutoffRows.map((row) => (
+                    <tr key={row.id} className="border-b border-[#EEF1F4] last:border-0">
+                      <td className="px-4 py-2.5 font-semibold text-[#102A43]">{row.label}</td>
+                      <td className="px-4 py-2.5 text-right tabular-nums text-[#3D4A57]">{row.maxMarks}</td>
+                      {CUTOFF_CATEGORIES.map((cat) => (
+                        <td key={cat} className="px-4 py-2.5 text-right tabular-nums font-semibold">
+                          {row.cutoffs?.[cat]}
+                        </td>
+                      ))}
+                      <td className="px-4 py-2.5 text-right font-semibold">
+                        {row.deltaUr === 0 ? (
+                          <span className="text-[#68707A]">Baseline</span>
+                        ) : row.deltaUr > 0 ? (
+                          <span className="text-[#9B2226]">+{row.deltaUr} higher</span>
+                        ) : (
+                          <span className="text-[#1E7A46]">{row.deltaUr} easier</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[13px] text-[#68707A] leading-relaxed">
+              ALP CBT-2 Part B (ITI trade test) has a fixed official qualifying rule of 35% for all zones and
+              categories.
+            </p>
+            <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+              <a href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} className="font-semibold text-[#1D6FB8] hover:underline">
+                Compare all zones&apos; cutoffs
+              </a>
+              <a href="/rrb-technician-cutoff" onClick={nav('rrb-technician-cutoff')} className="font-semibold text-[#1D6FB8] hover:underline">
+                Technician expected cutoff
+              </a>
+            </p>
+          </section>
 
-        {/* All 21 RRB Zones Internal Links */}
-        <section className="rounded-3xl bg-slate-900/50 border border-slate-800/80 p-6 space-y-4">
-          <h3 className="text-base font-black text-white">Explore Other Official RRB Zones</h3>
-          <div className="flex flex-wrap gap-2">
-            {RRB_ZONE_SEO_ENTRIES.map((z) => {
-              const isCurrent = z.slug === activeZone.slug;
-              return (
-                <a
-                  key={z.code}
-                  href={z.path}
-                  onClick={(e) => handleOpenZone(e, z.slug)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                    isCurrent
-                      ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
-                      : 'bg-slate-950 border-slate-800 text-slate-300 hover:text-teal-300 hover:border-teal-500/40'
-                  }`}
-                >
-                  {z.name} ({z.code})
-                </a>
-              );
-            })}
-          </div>
-        </section>
-      </article>
+          {/* Live notices */}
+          <section className="mt-9">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43] flex items-center gap-2">
+                  <BellRing className="w-5 h-5 text-[#F06414]" aria-hidden="true" />
+                  {showingGeneralFallback
+                    ? `Latest RRB Notices (check the ${activeZone.code} portal above)`
+                    : `${activeZone.name} Latest Notices`}
+                </h2>
+                <p className="mt-1 text-[14px] text-[#68707A]">
+                  {updatedAt ? `Auto-synced ${updatedAt.slice(0, 10)}` : 'Live RRB notice feed'}
+                </p>
+              </div>
+              <a
+                href="/tools/rrb-admit-card-links"
+                onClick={nav('tools/rrb-admit-card-links')}
+                className="text-[15px] font-semibold text-[#1D6FB8] hover:underline inline-flex items-center gap-1"
+              >
+                Admit card &amp; notice hub <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            {loadingNotices ? (
+              <div className="mt-3 space-y-2.5 min-h-[340px]" aria-busy="true" aria-label="Loading RRB notices">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="h-[78px] rounded-lg rp-shimmer" />
+                ))}
+              </div>
+            ) : matchedNotices.length > 0 ? (
+              <div className="mt-3 space-y-2.5 min-h-[340px]">
+                {(showAllNotices ? matchedNotices : matchedNotices.slice(0, 4)).map((n) => (
+                  <div
+                    key={n.uid}
+                    className="p-4 rounded-lg border border-[#DFE3E8] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold">
+                        <span className="px-2 py-0.5 rounded bg-[#EAF2F8] text-[#1D6FB8] border border-[#C7DCEC]">
+                          {n.source}
+                        </span>
+                        {n.cen && (
+                          <span className="px-2 py-0.5 rounded bg-[#FFF3E0] text-[#8A4B00] border border-[#F0D3A8]">
+                            CEN {n.cen}
+                          </span>
+                        )}
+                        <span className="text-[#68707A]">{n.published}</span>
+                      </div>
+                      <div className="text-[15px] font-semibold text-[#1C2733]">{n.headline}</div>
+                    </div>
+                    {n.link && (
+                      <a
+                        href={n.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent('official_notice_link_click', { source: n.source, cen: n.cen || 'na' })}
+                        className="px-3.5 py-2 rounded-lg bg-white border border-[#C3CCD4] text-[#102A43] font-semibold text-[14px] inline-flex items-center gap-1.5 shrink-0 hover:border-[#102A43]"
+                      >
+                        Open notice <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                ))}
+                {matchedNotices.length > 4 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllNotices((v) => !v)}
+                    className="w-full py-2.5 rounded-lg bg-white border border-[#DFE3E8] text-[14px] font-semibold text-[#1D6FB8] cursor-pointer hover:border-[#102A43]"
+                  >
+                    {showAllNotices ? 'Show fewer notices' : `Show all ${matchedNotices.length} notices`}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <p className="mt-3 p-4 rounded-lg border border-[#DFE3E8] text-[15px] text-[#3D4A57]">
+                {activeZone.name} के ताज़ा अपडेट्स देखने के लिए ऊपर दिए गए आधिकारिक पोर्टल बटन पर क्लिक करें।
+              </p>
+            )}
+          </section>
+
+          {/* Answer key checkers */}
+          <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
+            <h2 className="text-[18px] font-bold text-[#102A43] flex items-center gap-2">
+              <FileCheck2 className="w-5 h-5 text-[#F06414]" aria-hidden="true" />
+              Check your {activeZone.name} ({activeZone.code}) answer key score
+            </h2>
+            <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
+              After your exam, paste your Digialm answer key URL to check your score and zone rank for{' '}
+              {activeZone.code}:
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-2 text-[14px]">
+              {[
+                { href: '/tools/rrb-alp-answer-key-calculator', route: 'tools/rrb-alp-answer-key-calculator', label: `ALP CBT-1/2 (${activeZone.code})` },
+                { href: '/tools/rrb-ntpc-answer-key-calculator', route: 'tools/rrb-ntpc-answer-key-calculator', label: `NTPC Grad/UG (${activeZone.code})` },
+                { href: '/tools/rrb-group-d-answer-key-calculator', route: 'tools/rrb-group-d-answer-key-calculator', label: `Group D Level-1 (${activeZone.code})` },
+                { href: '/tools/rrb-technician-je-answer-key-calculator', route: 'tools/rrb-technician-je-answer-key-calculator', label: `Technician / JE (${activeZone.code})` },
+                { href: '/tools/rrb-answer-key-calculator', route: 'tools/rrb-answer-key-calculator', label: 'All-in-one answer key checker' },
+              ].map((item) => (
+                <li key={item.route}>
+                  <a
+                    href={item.href}
+                    onClick={nav(item.route)}
+                    className="inline-block px-3 py-1.5 rounded-lg bg-white border border-[#C3CCD4] font-semibold text-[#1D6FB8] hover:border-[#102A43]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* FAQs (matches FAQPage JSON-LD) */}
+          <section className="mt-9">
+            <h2 className="text-[20px] font-bold text-[#102A43]">
+              {activeZone.name} ({activeZone.code}) Frequently Asked Questions
+            </h2>
+            <div className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
+              {zoneFaqs.map((faq, i) => (
+                <details key={faq.q} open={i === 0} className="px-4 py-3">
+                  <summary className="text-[15px] font-semibold text-[#1C2733] cursor-pointer">{faq.q}</summary>
+                  <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
+                    {faq.a.split(activeZone.officialUrl).map((part, j, arr) => (
+                      <React.Fragment key={j}>
+                        {part}
+                        {j < arr.length - 1 && (
+                          <a
+                            href={activeZone.officialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-[#1D6FB8] hover:underline break-all"
+                          >
+                            {activeZone.officialUrl}
+                          </a>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </p>
+                </details>
+              ))}
+            </div>
+            <p className="mt-4 text-[13px] text-[#68707A] leading-relaxed">
+              RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
+              Railway Recruitment Boards. Always verify notifications, dates and eligibility on the official{' '}
+              {activeZone.name} website linked above.
+            </p>
+          </section>
+
+          {/* Other zones */}
+          <section className="mt-9">
+            <h2 className="text-[18px] font-bold text-[#102A43]">Explore other RRB zones</h2>
+            <ul className="mt-3 flex flex-wrap gap-2 text-[14px]">
+              {RRB_ZONE_SEO_ENTRIES.map((z) => {
+                const isCurrent = z.slug === activeZone.slug;
+                return (
+                  <li key={z.code}>
+                    <a
+                      href={z.path}
+                      onClick={(e) => handleOpenZone(e, z.slug)}
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={`inline-block px-3 py-1.5 rounded-lg font-semibold border ${
+                        isCurrent
+                          ? 'bg-[#102A43] text-white border-[#102A43]'
+                          : 'bg-white border-[#C3CCD4] text-[#102A43] hover:border-[#102A43]'
+                      }`}
+                    >
+                      {z.name} ({z.code})
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </article>
+      </div>
     );
   }
 
-  // /rrb Index Directory View
+  // /rrb index directory view
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="text-center max-w-3xl mx-auto space-y-2.5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
-          <Globe className="w-3.5 h-3.5 text-teal-400" />
-          <span>21 Regional Railway Recruitment Boards Directory</span>
-        </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-          All 21 RRB Zones:{' '}
-          <span className="text-teal-400">Official Portals, Cutoffs &amp; Notices</span>
+    <div className="bg-white text-[#1C2733]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#68707A]">
+          <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
+          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="text-[#1C2733] font-medium">RRB Zones</span>
+        </nav>
+
+        <h1 className="mt-3 text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
+          All 21 RRB Zones — Official Websites, Cutoffs &amp; Notices
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400">
-          अपने RRB ज़ोन का चयन करें — आधिकारिक वेबसाइट लिंक, प्रतिस्पर्धा स्तर (Very High / High / Moderate / Low), और ALP/NTPC/Group D Safe Cutoff देखें।
+        <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
+          Choose your Railway Recruitment Board to open its official website link, see its competition level,
+          and check expected safe-score benchmarks for ALP, NTPC and Group D. अपने RRB ज़ोन का चयन करें —
+          आधिकारिक वेबसाइट लिंक और अपेक्षित कटऑफ देखें।
         </p>
-      </div>
 
-      {/* Filters */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2 text-xs">
-          {['All', 'Very High', 'High', 'Moderate', 'Low'].map((tier) => (
-            <button
-              key={tier}
-              type="button"
-              onClick={() => setTierFilter(tier)}
-              className={`px-3.5 py-1.5 rounded-xl font-bold border cursor-pointer ${
-                tierFilter === tier
-                  ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
-                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white'
-              }`}
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2 text-[14px]">
+            {['All', 'Very High', 'High', 'Moderate', 'Low'].map((tier) => (
+              <button
+                key={tier}
+                type="button"
+                onClick={() => setTierFilter(tier)}
+                className={`px-3.5 py-1.5 rounded-lg font-semibold border cursor-pointer ${
+                  tierFilter === tier
+                    ? 'bg-[#102A43] text-white border-[#102A43]'
+                    : 'bg-white border-[#C3CCD4] text-[#102A43] hover:border-[#102A43]'
+                }`}
+              >
+                {tier}
+              </button>
+            ))}
+          </div>
+
+          <div className="relative w-full sm:w-72">
+            <Search className="w-4 h-4 text-[#68707A] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search Patna, Prayagraj, PRYJ..."
+              aria-label="Search RRB zones"
+              className="w-full pl-9 pr-4 py-2.5 rounded-lg bg-white border border-[#C3CCD4] text-[15px] text-[#1C2733] placeholder:text-[#68707A] focus:outline-none focus:border-[#102A43]"
+            />
+          </div>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {filteredDirectory.map((z) => (
+            <a
+              key={z.code}
+              href={z.path}
+              onClick={(e) => handleOpenZone(e, z.slug)}
+              className="p-4 rounded-lg border border-[#DFE3E8] hover:border-[#102A43] flex flex-col justify-between gap-4"
             >
-              {tier}
-            </button>
-          ))}
-        </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-[#F7F8FA] border border-[#DFE3E8] text-[#102A43] font-mono text-[12px] font-bold">
+                    {z.code}
+                  </span>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold border ${tierBadgeClass(z.competition)}`}>
+                    {z.competition}
+                  </span>
+                </div>
+                <h2 className="text-[17px] font-bold text-[#102A43]">{z.name}</h2>
+                <p className="text-[14px] text-[#3D4A57] leading-relaxed">
+                  {z.railwayZone} • {z.states}
+                </p>
+                <div className="text-[13px] font-mono text-[#1D6FB8] truncate">{z.officialUrl}</div>
+              </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search Patna, Prayagraj, PRYJ..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-teal-500"
-          />
-        </div>
-      </div>
-
-      {/* 21 RRB Zone Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredDirectory.map((z) => (
-          <a
-            key={z.code}
-            href={z.path}
-            onClick={(e) => handleOpenZone(e, z.slug)}
-            className="p-5 rounded-3xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/45 transition-all shadow-lg flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-0.5 rounded-lg bg-slate-800 text-teal-300 font-mono text-[11px] font-black">
-                  {z.code}
+              <div className="pt-3 border-t border-[#EEF1F4] flex items-center justify-between text-[14px]">
+                <span className="text-[#3D4A57]">
+                  Safe baseline: <strong className="text-[#1E7A46]">{z.expectedCutoff}+</strong>
                 </span>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black border ${tierBadgeClass(z.competition)}`}>
-                  {z.competition}
+                <span className="font-semibold text-[#1D6FB8] inline-flex items-center gap-1">
+                  View zone <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-black text-white">{z.name}</h2>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                {z.railwayZone} • {z.states}
-              </p>
-              <div className="text-[11px] font-mono text-teal-400/90 truncate">{z.officialUrl}</div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span className="text-slate-300 font-semibold">
-                Safe Baseline: <strong className="text-emerald-300">{z.expectedCutoff}+</strong>
-              </span>
-              <span className="font-black text-teal-300 inline-flex items-center gap-1">
-                <span>View Zone Hub</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </a>
-        ))}
+            </a>
+          ))}
+        </div>
+        {filteredDirectory.length === 0 && (
+          <p className="mt-5 text-[15px] text-[#3D4A57]">No RRB zone matches your search. Try a city name or zone code.</p>
+        )}
       </div>
     </div>
   );

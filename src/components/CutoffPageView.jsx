@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { CUTOFF_CATEGORIES, RRB_ZONES, getCutoffBenchmark } from '../utils/cutoffCalculator';
+import {
+  buildBreadcrumbListSchema,
+  buildFaqPageSchema,
+  injectPageJsonLd,
+} from '../utils/seoConfig';
 
 // Expected-cutoff benchmark pages. Every number here comes from
 // src/utils/cutoffCalculator.js, which stores calibrated *estimates*
@@ -115,6 +120,23 @@ const OTHER_CUTOFF_LINKS = [
 
 export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigateTab }) {
   const page = CUTOFF_PAGES[routeKey] || CUTOFF_PAGES['rrb-ntpc-cutoff'];
+
+  // FAQPage + BreadcrumbList JSON-LD matching the visible FAQ section and
+  // breadcrumb below (the static generator emits the same schema).
+  useEffect(
+    () =>
+      injectPageJsonLd([
+        buildFaqPageSchema(page.faqs),
+        buildBreadcrumbListSchema([
+          { name: 'Home', path: '/' },
+          { name: page.crumb.replace(' Cutoff', ''), path: page.examLink.href },
+          { name: 'Expected Cutoff', path: `/${routeKey}` },
+        ]),
+      ]),
+    // page is derived from routeKey alone.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [routeKey]
+  );
 
   const nav = (tab, opts) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

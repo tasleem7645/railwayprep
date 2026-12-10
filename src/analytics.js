@@ -13,13 +13,62 @@ import {
   ensureGtagLoaded,
   hasAnalyticsConsent,
   isValidGaMeasurementId,
+  trackEvent as trackEventRaw,
   trackPageView,
 } from './utils/googleServices';
 
-const gaMeasurementId = String(import.meta.env?.VITE_GA_MEASUREMENT_ID || '').trim();
+const gaMeasurementId = String(import.meta.env?.VITE_GA_MEASUREMENT_ID || 'G-QZ0E3GB70N').trim();
 
 let initialized = false;
 let initialPageViewSent = false;
+let telegramClickListenerInstalled = false;
+
+// Param keys that must never reach GA4 (PII / secrets), dropped defensively
+// even if a caller passes them by mistake.
+const BLOCKED_PARAM_KEYS = new Set([
+  'email', 'user_email', 'phone', 'mobile', 'password', 'name', 'full_name',
+  'utr', 'utr_or_payment_id', 'payment_id', 'razorpay_payment_id',
+  'token', 'access_token', 'referral_code', 'ref_code', 'user_id',
+]);
+
+/**
+ * Consent-gated GA4 event helper (see googleServices.trackEvent).
+ * Strips undefined/null params and any PII-looking keys before sending.
+ * Callers must still only pass non-PII values (no emails, UTRs, names).
+ */
+export function trackEvent(eventName, params = {}) {
+  if (!eventName) return;
+  const clean = {};
+  for (const [key, value] of Object.entries(params || {})) {
+    if (value === undefined || value === null) continue;
+    if (BLOCKED_PARAM_KEYS.has(String(key).toLowerCase())) continue;
+    clean[key] = value;
+  }
+  trackEventRaw(eventName, clean);
+}
+
+// One delegated listener covers every Telegram CTA site-wide (footer,
+// banners, modals, result screens) without wiring each link by hand.
+// Only the URL path is sent — query strings (share text, referral links,
+// link codes) never leave the browser.
+function installTelegramClickListener() {
+  if (telegramClickListenerInstalled || typeof document === 'undefined') return;
+  telegramClickListenerInstalled = true;
+  document.addEventListener(
+    'click',
+    (event) => {
+      try {
+        const anchor = event.target?.closest?.('a[href]');
+        if (!anchor) return;
+        const url = new URL(anchor.href, window.location.href);
+        const host = url.hostname.toLowerCase().replace(/^www\./, '');
+        if (host !== 't.me' && host !== 'telegram.me') return;
+        trackEvent('telegram_click', { link_url: url.pathname });
+      } catch {}
+    },
+    { passive: true }
+  );
+}
 
 function maybeLoadGa() {
   if (!isValidGaMeasurementId(gaMeasurementId)) return false;
@@ -38,6 +87,7 @@ function maybeLoadGa() {
 export function initAnalytics() {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
+  installTelegramClickListener();
   if (!isValidGaMeasurementId(gaMeasurementId)) return;
 
   maybeLoadGa();

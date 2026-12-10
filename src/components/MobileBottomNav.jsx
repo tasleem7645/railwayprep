@@ -35,6 +35,7 @@ export default function MobileBottomNav({
                   ? 'text-[#F06414] font-bold bg-[#FFF3EC]'
                   : 'text-[#5B6570] hover:text-[#1C2733] font-medium'
               }`}
+              aria-label={item.label}
               aria-current={active ? 'page' : undefined}
             >
               {active && (
@@ -44,11 +45,11 @@ export default function MobileBottomNav({
                 />
               )}
               {item.hot && (
-                <span className="absolute top-0.5 right-1.5 px-1 py-0 rounded-sm bg-[#F06414] text-white text-[8px] font-bold leading-tight">
+                <span aria-hidden="true" className="absolute top-0.5 right-1.5 px-1 py-0 rounded-sm bg-[#F06414] text-white text-[8px] font-bold leading-tight">
                   NEW
                 </span>
               )}
-              <Icon className={`w-5 h-5 transition-transform duration-200 ${active ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
+              <Icon aria-hidden="true" className={`w-5 h-5 transition-transform duration-200 ${active ? 'stroke-[2.4]' : 'stroke-[1.9]'}`} />
               <span className="text-[11.5px] mt-0.5 leading-none truncate max-w-full">{item.label}</span>
             </button>
           );
