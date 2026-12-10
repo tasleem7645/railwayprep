@@ -3,6 +3,7 @@
  * Supports both CBT Mock Test results and Official Digialm Answer Key reports with Dark/Light themes & Scannable QR.
  */
 import { drawQrCodeOnCanvas } from './qrCanvas.js';
+import { PYQ_COUNT_LABEL } from '../constants.js';
 
 const THEMES = {
   dark: {
@@ -486,7 +487,7 @@ export async function generateScoreCardImage({
   ctx.fillStyle = T.subText;
   drawFittedText(
     ctx,
-    'Digialm URL • 21 RRB Zones • 21,525+ Bilingual PYQs',
+    `Digialm URL • 21 RRB Zones • ${PYQ_COUNT_LABEL} Bilingual PYQs`,
     textCenter,
     footY + 82,
     textMaxW,

@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
+import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 
 export default function Navbar({
   activeTab,
@@ -110,7 +111,7 @@ export default function Navbar({
     {
       heading: 'TESTS & PRACTICE',
       items: [
-        { label: 'Test Series (1,075+ Mocks)', badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
+        { label: `Test Series (${TEST_COUNT_LABEL} Mocks)`, badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
         { label: 'Topic-Wise PYQ Bank', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Search, onClick: () => handleNav('pyq-explorer'), active: activeTab === 'pyq-explorer' },
         { label: 'Daily Rapid Quiz', badge: 'STREAK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('daily-quiz'), active: activeTab === 'daily-quiz' },
         { label: 'गलती डायरी (Mistake CBT)', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
@@ -310,7 +311,7 @@ export default function Navbar({
                         {[
                           { tab: 'tools/rrb-paramedical-answer-key-calculator', label: 'Paramedical 2026 Key (OUT)', sub: 'CEN 05/2026 Marks & ₹10 Gift', icon: FileText },
                           { tab: 'tools/ai-photo-doubt-solver', label: 'AI Photo Doubt Solver', sub: 'Snap Q → Instant Trick', icon: Sparkles },
-                          { tab: 'tools/railway-pyq-weightage-repeated', label: 'PYQ Weightage Matrix', sub: '21,525+ Qs Trend Radar', icon: BarChart3 },
+                          { tab: 'tools/railway-pyq-weightage-repeated', label: 'PYQ Weightage Matrix', sub: `${PYQ_COUNT_LABEL} Qs Trend Radar`, icon: BarChart3 },
                           { tab: 'tools/alp-cbat-psycho-test', label: 'ALP CBAT Psycho Simulator', sub: '5 Batteries • T-Score 42+', icon: Zap },
                           { tab: 'tools/rrb-medical-eye-test-simulator', label: 'A-1 / A-2 Medical Eye Test', sub: 'Ishihara & 6/6 Acuity', icon: Eye },
                           { tab: 'tools/rrb-document-verification-checker', label: 'DV & Caste Date Checker', sub: 'OBC-NCL & EWS Rules', icon: ShieldCheck },

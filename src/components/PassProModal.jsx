@@ -17,6 +17,7 @@ import {
   printPaymentReceiptPdf,
 } from '../utils/paymentReceiptGenerator';
 import { trackEvent } from '../utils/googleServices';
+import { TEST_COUNT_LABEL } from '../constants';
 
 export default function PassProModal({
   user,
@@ -77,7 +78,7 @@ export default function PassProModal({
     regularPrice: payments.passProRegularPrice,
     validityDays: payments.passProValidityDays,
     tagNote: '',
-    tagline: 'Zero Ads VIP + All 1,075+ Mocks + NCERT Labs + PDFs',
+    tagline: `Zero Ads VIP + All ${TEST_COUNT_LABEL} Mocks + NCERT Labs + PDFs`,
   };
 
   const markCheckoutIntentStarted = () => {
@@ -240,9 +241,9 @@ export default function PassProModal({
     setTimeout(() => setCopiedRef(false), 2500);
   };
 
-  const shareText = `🚂 Bhai Railway ALP / Group D / NTPC ke 1,075+ Bilingual CBT Mock Tests & NCERT Science Notes FREE practice karne ke liye mere link se join karo 👇\n${refLink}`;
+  const shareText = `🚂 Bhai Railway ALP / Group D / NTPC ke ${TEST_COUNT_LABEL} Bilingual CBT Mock Tests & NCERT Science Notes FREE practice karne ke liye mere link se join karo 👇\n${refLink}`;
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent('🚂 Railway ALP / Group D / NTPC 1,075+ CBT Mock Tests Free Practice 👇')}`;
+  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(`🚂 Railway ALP / Group D / NTPC ${TEST_COUNT_LABEL} CBT Mock Tests Free Practice 👇`)}`;
 
   const handleRazorpayCheckout = async () => {
     setErrorMsg('');
@@ -275,6 +276,16 @@ export default function PassProModal({
         }
       } catch (edgeErr) {
         console.warn('Edge function create-razorpay-order unavailable, using standard checkout:', edgeErr);
+      }
+
+      // Never open an unverifiable checkout: without a server-created order
+      // there is no signature to verify, so payment would strand in manual
+      // pending. Fail closed and point the student at the UPI/UTR path.
+      if (!orderPayload?.order_id) {
+        setErrorMsg(
+          'Online checkout abhi available nahi hai. Kripya neeche Direct UPI se pay karke UTR submit karein — manual verification ke baad Pass Pro activate ho jayega.'
+        );
+        return;
       }
 
       const options = {
@@ -476,7 +487,7 @@ export default function PassProModal({
             </div>
             <h2 id="passpro-modal-title" className="text-2xl font-bold text-[var(--rp-text)]">Ad-Free VIP Pass Pro Active!</h2>
             <p className="text-xs text-[var(--rp-text)] max-w-sm mx-auto">
-              Aapke account ({user?.email}) par sabhi 1,075+ CBT mock tests, NCERT Science Labs &amp; PDFs unlocked hain — aur 100% Ad-Free VIP mode chalu hai!
+              Aapke account ({user?.email}) par sabhi {TEST_COUNT_LABEL} CBT mock tests, NCERT Science Labs &amp; PDFs unlocked hain — aur 100% Ad-Free VIP mode chalu hai!
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <button
@@ -517,7 +528,7 @@ export default function PassProModal({
             </div>
             <h2 id="passpro-modal-title" className="font-display text-xl font-bold text-[var(--rp-text)]">Payment Verification Pending</h2>
             <p className="text-xs text-[var(--rp-text)] leading-relaxed max-w-sm mx-auto">
-              Aapka Payment Ref <b className="text-[var(--rp-amber)] font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}) receive ho gaya hai. Verify hote hi 5–15 min mein aapka 1-Year Ad-Free VIP Pass activate ho jayega!
+              Aapka Payment Ref <b className="text-[var(--rp-amber)] font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}) receive ho gaya hai. Manual verification complete hote hi aapka Pass Pro activate ho jayega — status yahin se check kar sakte hain.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
@@ -576,7 +587,7 @@ export default function PassProModal({
             <div className="text-center pb-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F06414]/10 text-[var(--rp-amber)] border border-[#F06414]/40 text-xs font-bold uppercase mb-2.5">
                 <Crown className="w-3.5 h-3.5 fill-[#F06414]" />
-                <span>Unlock All 1,075+ Tests &amp; Pro Notes</span>
+                <span>Unlock All {TEST_COUNT_LABEL} Tests &amp; Pro Notes</span>
               </div>
               <h2 id="passpro-modal-title" className="font-display text-2xl font-bold text-[var(--rp-text)] tracking-tight">
                 RailwayPrep <span className="text-[var(--rp-amber)]">PASS PRO</span>
@@ -620,7 +631,7 @@ export default function PassProModal({
               >
                 <span className="flex items-center gap-1">
                   <Crown className="w-3.5 h-3.5" />
-                  <span>Instant VIP ₹{payments.passProPrice}</span>
+                  <span>{hasRazorpayKey ? 'Instant VIP' : 'Pass Pro'} ₹{payments.passProPrice}</span>
                 </span>
                 <span className={`text-[10px] font-bold ${activeTab === 'paid' ? 'text-[var(--rp-amber)]' : 'text-[var(--rp-amber)]'}`}>
                   1 Year • 100% Ad-Free
@@ -930,7 +941,7 @@ export default function PassProModal({
                   <div className="p-2.5 rounded-lg bg-[#F06414]/10 border border-[#F06414]/40 text-[var(--rp-amber)] text-[11px] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--rp-amber)]" />
                     <span>
-                      Pichhla UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) verify nahi ho paya. Kripya ₹{payments.passProPrice} pay karke sahi 12-digit UTR dobara submit karein.
+                      Pichhla UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) verify nahi ho paya. Kripya sahi amount pay karke sahi 12-digit UTR dobara submit karein.
                     </span>
                   </div>
                 )}
@@ -979,6 +990,9 @@ export default function PassProModal({
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <span className="font-bold text-[var(--rp-amber)]">
                             Step 1: Pay Fixed ₹{effectivePrice} via UPI QR / App
+                            <span className="block text-[10px] font-semibold text-[var(--rp-text-muted)]">
+                              Direct UPI payment hai — Step 2 mein UTR submit karne ke baad manual verification par activation hoga.
+                            </span>
                           </span>
                           <span className="px-2 py-0.5 rounded-md bg-[#1E7A46]/10 text-[var(--rp-green)] border border-[#1E7A46]/40 text-[10px] font-mono font-bold">
                             Ref: {orderCode} • Payee: MD
@@ -1148,7 +1162,7 @@ export default function PassProModal({
                             </button>
                           </div>
                           <p id="passpro-utr-help" className="text-[10px] text-[var(--rp-text-muted)]">
-                            Payment receipt mein likha 12-digit UTR / UPI Reference ID daalte hi 5–15 min mein VIP Pass activate ho jayega.
+                            Payment receipt mein likha 12-digit UTR / UPI Reference ID submit karein. UTR manually verify hone ke baad hi Pass Pro activate hoga — yeh instant activation nahi hai.
                           </p>
                         </form>
                       </div>

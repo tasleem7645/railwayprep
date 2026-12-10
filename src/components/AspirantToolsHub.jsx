@@ -7,6 +7,7 @@ import {
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
+import { PYQ_COUNT_LABEL } from '../constants';
 
 const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
 const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
@@ -78,7 +79,7 @@ const FEATURED_TOOL_CARDS = [
   },
   {
     key: 'pyq-weightage',
-    badge: '21,525+ PYQs',
+    badge: `${PYQ_COUNT_LABEL} PYQs`,
     title: 'PYQ Weightage & Trend Radar',
     desc: 'Spot highest-weightage Physics, Chemistry, Maths & GK chapters across shifts.',
     image: '/images/tool-pyq-radar.webp',

@@ -1,6 +1,7 @@
 // Shared SEO metadata & route definitions (used by BOTH App.jsx runtime and scripts/generate-seo-pages.mjs)
 
 import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
+import { PYQ_COUNT_LABEL } from '../constants.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -255,9 +256,9 @@ export const TOOL_SUBROUTES = [
     subTab: 'pyq-weightage',
     routeKey: 'tools/railway-pyq-weightage-repeated',
     path: '/tools/railway-pyq-weightage-repeated',
-    title: 'RRB Exam Weightage Matrix, Trend Radar & Top Repeated PYQs (21,525+ Qs) | RailwayPrep PRO',
+    title: `RRB Exam Weightage Matrix, Trend Radar & Top Repeated PYQs (${PYQ_COUNT_LABEL} Qs) | RailwayPrep PRO`,
     description:
-      'Analyze chapter-wise weightage across 21,525 official Railway CBT questions (220 shifts), compare NTPC Graduate 2025 vs 2026 shift trends, and practice 120 top repeated PYQs in a live TCS mini CBT.',
+      `Analyze chapter-wise weightage across ${PYQ_COUNT_LABEL} official Railway CBT questions (220 shifts), compare NTPC Graduate 2025 vs 2026 shift trends, and practice 120 top repeated PYQs in a live TCS mini CBT.`,
     keywords:
       'RRB NTPC chapter wise weightage, railway most repeated PYQs, RRB Group D science weightage, NTPC graduate 2025 vs 2026 trend, TCS railway repeated questions',
     changefreq: 'weekly',
@@ -360,6 +361,30 @@ export const SEO_ROUTES = [
     ogType: 'article',
   },
   {
+    routeKey: 'rrb-ntpc',
+    path: '/rrb-ntpc',
+    title: 'RRB NTPC CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
+    description:
+      'RRB NTPC Graduate & Undergraduate (12th level) CBT-1 pattern (100 questions: GA 40, Maths 30, Reasoning 30), CBT-2 pattern, syllabus summary, bilingual mock tests and previous-year questions.',
+    keywords:
+      'RRB NTPC CBT 1 pattern, RRB NTPC syllabus, NTPC Graduate mock test, NTPC UG mock test, RRB NTPC previous year questions',
+    changefreq: 'weekly',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-alp',
+    path: '/rrb-alp',
+    title: 'RRB ALP CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
+    description:
+      'RRB ALP (Assistant Loco Pilot) CBT-1 pattern (75 questions in 60 minutes), CBT-2 Part A & Part B trade pattern, syllabus summary, CBAT overview, bilingual mock tests and previous-year questions.',
+    keywords:
+      'RRB ALP CBT 1 pattern, RRB ALP syllabus, ALP mock test, ALP CBT 2 Part B trade, RRB ALP previous year questions',
+    changefreq: 'weekly',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
     routeKey: 'daily-quiz',
     path: '/daily-quiz',
     title: 'Daily Rapid Railway CBT Quiz & Study Streak | RailwayPrep PRO',
@@ -453,7 +478,7 @@ export const SEO_ROUTES = [
     path: '/privacy-policy',
     title: 'Privacy Policy | RailwayPrep PRO',
     description:
-      'Privacy Policy detailing how RailwayPrep PRO protects student data, Supabase account syncing, browser cookies, and PCI-DSS Razorpay checkout processing.',
+      'Privacy Policy detailing how RailwayPrep PRO protects student data, Supabase account syncing, browser cookies, and secure payment processing.',
     keywords: 'RailwayPrep privacy policy',
     changefreq: 'monthly',
     priority: '0.5',
@@ -486,7 +511,7 @@ export const SEO_ROUTES = [
     path: '/shipping-policy',
     title: 'Shipping & Digital Delivery Policy | RailwayPrep PRO',
     description:
-      'Digital access delivery policy for RailwayPrep PRO: 100% online mock tests & printable PDFs with instant portal activation and zero physical courier fees.',
+      'Digital access delivery policy for RailwayPrep PRO: 100% online mock tests & printable PDFs, activated on your account after payment verification, with zero physical courier fees.',
     keywords: 'RailwayPrep shipping digital delivery policy',
     changefreq: 'monthly',
     priority: '0.5',
@@ -651,6 +676,31 @@ export const SEO_ROUTES = [
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 
+// Canonical exam landing routes. Legacy / guessed URLs for these exams used to
+// 404 (no static page was generated and the SPA resolver fell back to home);
+// they now alias to the canonical landing. Keep in sync with public/_redirects,
+// which issues the matching 301s on the static host.
+export const EXAM_LANDING_ROUTE_KEYS = ['rrb-ntpc', 'rrb-alp'];
+
+export const ROUTE_ALIASES = {
+  'ntpc-cbt-1': 'rrb-ntpc',
+  'ntpc-cbt1': 'rrb-ntpc',
+  'ntpc': 'rrb-ntpc',
+  'syllabus/ntpc-cbt-1': 'rrb-ntpc',
+  'syllabus/rrb-ntpc': 'rrb-ntpc',
+  'tools/rrb-ntpc': 'rrb-ntpc',
+  'alp-cbt-1': 'rrb-alp',
+  'alp-cbt1': 'rrb-alp',
+  'alp': 'rrb-alp',
+  'syllabus/rrb-alp': 'rrb-alp',
+  'syllabus/alp-cbt-1': 'rrb-alp',
+  'tools/rrb-alp': 'rrb-alp',
+};
+
+export function isExamLandingRoute(routeKey = '') {
+  return EXAM_LANDING_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
 export function isNcertNotesRoute(routeKey = '') {
   const k = String(routeKey || '').toLowerCase();
   return k === 'notes' || k.startsWith('notes/');
@@ -745,6 +795,9 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
   if (cleanPath && VALID_ROUTE_KEYS.includes(cleanPath)) {
     return cleanPath;
   }
+  if (cleanPath && ROUTE_ALIASES[cleanPath]) {
+    return ROUTE_ALIASES[cleanPath];
+  }
 
   const cleanHash = String(hash || '')
     .replace(/^#\/?/, '')
@@ -753,6 +806,9 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
 
   if (cleanHash && VALID_ROUTE_KEYS.includes(cleanHash)) {
     return cleanHash;
+  }
+  if (cleanHash && ROUTE_ALIASES[cleanHash]) {
+    return ROUTE_ALIASES[cleanHash];
   }
 
   return 'home';
@@ -789,8 +845,13 @@ export function applyDocumentSeo(routeKey) {
   setMeta('meta[property="og:description"]', 'content', meta.description);
   setMeta('meta[property="og:url"]', 'content', fullUrl);
   setMeta('meta[property="og:type"]', 'content', meta.ogType || 'website');
+  setMeta('meta[property="og:site_name"]', 'content', 'RailwayPrep PRO');
+  setMeta('meta[property="og:locale"]', 'content', 'en_IN');
+  setMeta('meta[property="og:image"]', 'content', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'content', meta.title);
   setMeta('meta[name="twitter:description"]', 'content', meta.description);
+  setMeta('meta[name="twitter:image"]', 'content', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
 
   let canonical = document.head.querySelector('link[rel="canonical"]');
   if (!canonical) {

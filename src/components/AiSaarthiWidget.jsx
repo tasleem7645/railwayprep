@@ -281,7 +281,7 @@ export default function AiSaarthiWidget(props) {
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
-          className={`fixed bottom-[76px] lg:bottom-5 right-4 z-40 print:hidden min-h-[40px] pl-2 pr-3 py-2 rounded-md bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[13px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-1.5 select-none ${
+          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-5 right-4 z-40 print:hidden min-h-[40px] pl-2 pr-3 py-2 rounded-md bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[13px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-1.5 select-none ${
             isDragging ? 'cursor-grabbing ring-2 ring-[#F06414]/50 transition-none' : 'cursor-grab'
           }`}
         >
@@ -301,7 +301,7 @@ export default function AiSaarthiWidget(props) {
       </div>
       <Suspense
         fallback={
-          <div className="fixed bottom-[76px] lg:bottom-5 right-3 sm:right-5 z-40 print:hidden w-[calc(100vw-24px)] max-w-sm rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.14)] p-4 flex items-center gap-3 text-[13px] font-semibold text-[var(--rp-text)]">
+          <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-5 right-3 sm:right-5 z-40 print:hidden w-[calc(100vw-24px)] max-w-sm rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.14)] p-4 flex items-center gap-3 text-[13px] font-semibold text-[var(--rp-text)]">
             <span className="w-4 h-4 rounded-full border-2 border-[#F06414] border-t-transparent animate-spin" />
             <span>Loading RailwayPrep AI Saarthi...</span>
           </div>

@@ -16,15 +16,18 @@ import {
   Zap,
 } from 'lucide-react';
 
-// Exam cards open the existing test-series tab (onOpenTab from HomePageView
-// only carries a tab id, no per-exam filter), falling back to a free mock.
+// Each exam card is a real link: ALP/NTPC go to their landing pages, Group D
+// and Technician open the mock catalogue pre-filtered to that exam, and JE/RPF
+// (no dedicated test track yet) open the syllabus. onOpenExam performs the
+// same navigation inside the SPA; the href keeps crawlers, middle-click and
+// no-JS working.
 const TARGET_EXAMS = [
-  { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train },
-  { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target },
-  { id: 'groupd', title: 'Group D / Level-1', sub: 'Bilingual mock tests', icon: Zap },
-  { id: 'tech', title: 'Technician I / III', sub: 'CBT-1 + Trade Part B', icon: Wrench },
-  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog },
-  { id: 'rpf', title: 'RPF SI & Constable', sub: 'Practice sets & PYQs', icon: Shield },
+  { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train, href: '/rrb-alp', cta: 'Pattern, syllabus & tests' },
+  { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target, href: '/rrb-ntpc', cta: 'Pattern, syllabus & tests' },
+  { id: 'groupd', title: 'Group D / Level-1', sub: 'Bilingual mock tests', icon: Zap, href: '/mock-tests?exam=groupd', cta: 'View tests' },
+  { id: 'tech', title: 'Technician I / III', sub: 'CBT-1 + Trade Part B', icon: Wrench, href: '/mock-tests?exam=tech3', cta: 'View tests' },
+  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/syllabus', cta: 'View syllabus' },
+  { id: 'rpf', title: 'RPF SI & Constable', sub: 'Practice sets & PYQs', icon: Shield, href: '/syllabus', cta: 'View syllabus' },
 ];
 
 const SAMPLE_QS = [
@@ -49,6 +52,7 @@ export default function HeroSection({
   onOpenAnswerKey,
   onOpenParamedicalKey,
   onOpenTab,
+  onOpenExam,
   onOpenSearch,
   selectedLang = 'hi',
   publicStats = null,
@@ -61,9 +65,16 @@ export default function HeroSection({
   const content = item[lang] || item.en;
   const activeUsers = publicStats?.active_users;
 
-  const openExam = () => {
-    if (onOpenTab) onOpenTab('mock-tests');
-    else if (onStartMock) onStartMock();
+  const openExam = (exam) => (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    if (onOpenExam) {
+      e.preventDefault();
+      onOpenExam(exam.id);
+    } else if (onOpenTab) {
+      e.preventDefault();
+      onOpenTab('mock-tests');
+    }
+    // No handler: let the href navigate normally.
   };
 
   return (
@@ -272,11 +283,11 @@ export default function HeroSection({
           {TARGET_EXAMS.map((exam) => {
             const Icon = exam.icon;
             return (
-              <button
+              <a
                 key={exam.id}
-                type="button"
-                onClick={openExam}
-                className="rp-card p-3.5 sm:p-4 text-left cursor-pointer hover:border-[#C3CCD4]"
+                href={exam.href}
+                onClick={openExam(exam)}
+                className="rp-card block p-3.5 sm:p-4 text-left cursor-pointer hover:border-[#C3CCD4]"
               >
                 <Icon className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
                 <span className="mt-2 block text-[15px] font-semibold text-[#1C2733] leading-snug">
@@ -284,9 +295,9 @@ export default function HeroSection({
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#68707A] leading-snug">{exam.sub}</span>
                 <span className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1D6FB8]">
-                  View tests <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  {exam.cta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-              </button>
+              </a>
             );
           })}
         </div>

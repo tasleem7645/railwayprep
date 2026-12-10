@@ -29,6 +29,7 @@ export default function HomePageView({
   onSetNotesHubMode,
   onSetActiveTab,
   onSetNestedSelection,
+  onOpenExam,
   getTestAccess,
   isGuestDemoTest,
 }) {
@@ -44,6 +45,7 @@ export default function HomePageView({
         onOpenAnswerKey={() => onSetActiveTab('tools/rrb-answer-key-calculator')}
         onOpenParamedicalKey={() => onSetActiveTab('tools/rrb-paramedical-answer-key-calculator')}
         onOpenTab={(tab) => onSetActiveTab(tab)}
+        onOpenExam={onOpenExam}
         onOpenSearch={onOpenSearch}
         selectedLang={selectedLang}
         publicStats={publicStats}

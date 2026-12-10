@@ -1,4 +1,5 @@
 // Generates a clean, clutter-free printable A4 Response Sheet Scorecard & Wrong-Questions Audit PDF
+import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants.js';
 
 function esc(str = '') {
   return String(str ?? '')
@@ -156,7 +157,7 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
       : ''
   }
 
-  <div class="ftr">Generated on https://railwayprep.com/tools/rrb-answer-key-calculator • Practice 21,525+ Official Railway PYQs &amp; 1,075+ CBT Mock Tests Free</div>
+  <div class="ftr">Generated on https://railwayprep.com/tools/rrb-answer-key-calculator • Practice ${PYQ_COUNT_LABEL} Official Railway PYQs &amp; ${TEST_COUNT_LABEL} CBT Mock Tests Free</div>
   <script>window.onload = function() { setTimeout(function(){ window.print(); }, 250); };</script>
 </body>
 </html>`;

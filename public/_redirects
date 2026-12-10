@@ -1,0 +1,14 @@
+# Legacy / guessed exam URLs -> canonical exam landing pages (see ROUTE_ALIASES
+# in src/utils/seoConfig.js, which mirrors these for SPA navigation).
+/ntpc-cbt-1 /rrb-ntpc 301
+/ntpc-cbt1 /rrb-ntpc 301
+/ntpc /rrb-ntpc 301
+/syllabus/ntpc-cbt-1 /rrb-ntpc 301
+/syllabus/rrb-ntpc /rrb-ntpc 301
+/tools/rrb-ntpc /rrb-ntpc 301
+/alp-cbt-1 /rrb-alp 301
+/alp-cbt1 /rrb-alp 301
+/alp /rrb-alp 301
+/syllabus/alp-cbt-1 /rrb-alp 301
+/syllabus/rrb-alp /rrb-alp 301
+/tools/rrb-alp /rrb-alp 301

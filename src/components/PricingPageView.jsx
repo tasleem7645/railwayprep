@@ -13,12 +13,13 @@ import {
   Zap,
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
+import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
   { name: 'Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly' },
-  { name: '1,075+ Full Shifts, Sectionals & 15 ITI Trades', free: 'Shift 1–3 Only', pro: 'All 1,075+ Tests Unlocked' },
-  { name: '21,483+ Topic-Wise PYQ Bank & Mini CBTs', free: 'Demo Access', pro: 'Unlimited Custom Drills' },
+  { name: `${TEST_COUNT_LABEL} Full Shifts, Sectionals & 15 ITI Trades`, free: 'Shift 1–3 Only', pro: `All ${TEST_COUNT_LABEL} Tests Unlocked` },
+  { name: `${PYQ_COUNT_LABEL} Topic-Wise PYQ Bank & Mini CBTs`, free: 'Demo Access', pro: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs + Visuals' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads' },
   { name: 'Mistake Notebook SRS & Speed Radar Analytics', free: 'Basic Track', pro: 'Full SRS + Priority Support' },
@@ -32,7 +33,9 @@ const PRICING_FAQS = [
   },
   {
     q: 'How is Pass Pro delivered after payment?',
-    a: 'All RailwayPrep products are 100% digital. Access to mock tests, interactive science labs, and printable solved PDFs unlocks directly on your logged-in portal account immediately upon payment confirmation (within seconds to max 15 minutes).',
+    a: !isPlaceholderValue(MONETIZATION_CONFIG.payments.razorpayKeyId)
+      ? 'All RailwayPrep products are 100% digital. After successful online checkout and payment verification, access unlocks directly on your logged-in portal account. If you pay by direct UPI instead, submit your 12-digit UTR in the Pass Pro dialog — activation happens after manual UTR verification, not instantly.'
+      : `All RailwayPrep products are 100% digital. Pay by direct UPI (${MONETIZATION_CONFIG.payments.upiId}) and submit your 12-digit UTR in the Pass Pro dialog; access unlocks on your logged-in account after manual UTR verification. Direct UPI activation is not instant.`,
   },
   {
     q: 'Can I unlock Pass Pro without paying?',
@@ -40,7 +43,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'What happens if money is deducted and Pass Pro is not activated?',
-    a: 'If a duplicate or failed transaction occurs without account activation within 24 hours, email support@railwayprep.com with your Payment ID / Order ID for a 100% refund processed within 5–7 business days.',
+    a: 'If a duplicate or failed transaction occurs without account activation within 24 hours of reporting, email support@railwayprep.com with your UTR / Payment ID for a 100% refund processed within 5–7 business days.',
   },
 ];
 
@@ -81,7 +84,7 @@ export default function PricingPageView({
         </h1>
         <p className="text-[13.5px] text-[#3D4A57] leading-6">
           Start free without credit cards. Upgrade to Pass Pro anytime for{' '}
-          <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all 1,075+ bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
+          <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all {TEST_COUNT_LABEL} bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
       </header>
 
@@ -105,7 +108,7 @@ export default function PricingPageView({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
             <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
-              <div className="text-[15px] font-semibold text-[#102A43]">1,075+</div>
+              <div className="text-[15px] font-semibold text-[#102A43]">{TEST_COUNT_LABEL}</div>
               <div className="text-xs text-[#68707A] leading-5">Official Shifts</div>
             </div>
             <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
@@ -113,7 +116,7 @@ export default function PricingPageView({
               <div className="text-xs text-[#68707A] leading-5">NCERT &amp; Maths</div>
             </div>
             <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
-              <div className="text-[15px] font-semibold text-[#102A43]">21,483+</div>
+              <div className="text-[15px] font-semibold text-[#102A43]">{PYQ_COUNT_LABEL}</div>
               <div className="text-xs text-[#68707A] leading-5">Solved PYQs</div>
             </div>
             <div className="p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
@@ -186,8 +189,8 @@ export default function PricingPageView({
             </p>
             <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
               {[
-                'All 1,075+ Full-Length Mocks, Pure Sectionals & 15 ITI Trades',
-                '21,483+ Topic-Wise PYQs + Unlimited Custom Mini CBTs',
+                `All ${TEST_COUNT_LABEL} Full-Length Mocks, Pure Sectionals & 15 ITI Trades`,
+                `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Custom Mini CBTs`,
                 'All 26 NCERT Class 9–10 Animated SVG Science Labs',
                 'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor (Maha Pack)',
                 '100% Ad-Free VIP Reading & Test Mode',
@@ -272,7 +275,7 @@ export default function PricingPageView({
             </p>
             <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
               {[
-                'Unlocks All 1,075+ Mock Shifts & Trades',
+                `Unlocks All ${TEST_COUNT_LABEL} Mock Shifts & Trades`,
                 'Unlocks All NCERT Interactive Pro Labs',
                 'Unlocks Solved Shift & Chapter PDF Exports',
                 'Instant auto-activation on 4th verified signup',
@@ -316,7 +319,7 @@ export default function PricingPageView({
                 : hasRazorpayKey
                 ? 'UPI, Debit/Credit Cards & NetBanking processed via PCI-DSS compliant Razorpay gateway.'
                 : hasDirectUpi
-                ? `Pay ₹${payments.passProPrice} directly using PayZapp QR, GPay, PhonePe or Paytm (${payments.upiId}) and submit 12-digit UTR.`
+                ? `Pay ₹${payments.passProPrice} directly using PayZapp QR, GPay, PhonePe or Paytm (${payments.upiId}), then submit your 12-digit UTR for manual verification and activation.`
                 : 'UPI, Debit/Credit Cards & NetBanking processed securely.'}
             </div>
           </div>
@@ -324,9 +327,12 @@ export default function PricingPageView({
         <div className="flex items-start gap-2.5">
           <Zap className="w-4 h-4 text-[#1D6FB8] shrink-0 mt-0.5" />
           <div>
-            <div className="font-semibold text-[#102A43]">Instant Digital Delivery</div>
+            <div className="font-semibold text-[#102A43]">Digital Delivery</div>
             <div className="text-xs text-[#68707A] leading-5">
-              100% online service; zero shipping charges. Read{' '}
+              {hasRazorpayKey
+                ? '100% online service; zero shipping charges. '
+                : '100% online service; zero shipping charges. Direct UPI payments activate after manual UTR verification. '}
+              Read{' '}
               <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#1D6FB8] underline">
                 Digital Delivery Policy
               </a>.

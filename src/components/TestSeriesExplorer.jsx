@@ -17,7 +17,7 @@ import {
 import TestCard from './TestCard';
 import AdBanner from './AdBanner';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
-import { HOME_CATALOG_COUNTS } from '../data/featuredHomeTests';
+import { TEST_COUNT_LABEL } from '../constants';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
@@ -326,7 +326,7 @@ export default function TestSeriesExplorer({
           Railway Online Test Series
         </h1>
         <p className="text-[13px] text-[#68707A] tabular-nums">
-          {(railwayTests.length >= 100 ? railwayTests.length : HOME_CATALOG_COUNTS.total).toLocaleString()} bilingual CBT tests. Pick your CEN exam track, filter by CBT stage or ITI trade, or search any shift date.
+          {TEST_COUNT_LABEL} bilingual CBT tests. Pick your CEN exam track, filter by CBT stage or ITI trade, or search any shift date.
         </p>
         <div className="relative max-w-xl pt-1">
           <Search className="w-4 h-4 text-[#68707A] absolute left-3 top-1/2 -translate-y-1/2" />

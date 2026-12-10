@@ -34,6 +34,8 @@ import {
   isRrbZoneRoute,
   isStudyGuideRoute,
   isToolRoute,
+  isExamLandingRoute,
+  ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
   routeKeyToLegalTab,
@@ -96,6 +98,7 @@ const FreePdfHubView = lazyWithRetry(() => import('./components/FreePdfHubView')
 const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsView'), lazy);
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
+const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 function RouteLoadingFallback({ route }) {
@@ -245,6 +248,8 @@ if (typeof window !== 'undefined') {
     import('./components/RrbZonePageView').catch(() => {});
   } else if (isStudyGuideRoute(initialRoute)) {
     import('./components/StudyGuidesView').catch(() => {});
+  } else if (isExamLandingRoute(initialRoute)) {
+    import('./components/ExamLandingView').catch(() => {});
   } else if (initialRoute === 'syllabus') {
     import('./components/SyllabusView').catch(() => {});
   } else if (initialRoute === 'daily-quiz') {
@@ -402,6 +407,10 @@ export default function App() {
   useEffect(() => {
     const syncFromBrowserLocation = () => {
       const resolved = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+      const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (ROUTE_ALIASES[cleanPath]) {
+        window.history.replaceState({ tab: resolved }, '', `/${resolved}${window.location.search || ''}`);
+      }
       _setActiveTab(resolved);
       applyDocumentSeo(resolved);
       const nextChallenge = parseChallengeParam(window.location.search);
@@ -486,6 +495,28 @@ export default function App() {
       return;
     }
     setActiveTab(tab);
+  };
+
+  // Homepage exam cards: ALP/NTPC open their landing pages; the other exams
+  // open the mock-test catalogue pre-filtered (or the syllabus where no
+  // dedicated test track exists yet).
+  const handleOpenExamCard = (examId) => {
+    if (examId === 'alp') {
+      setActiveTab('rrb-alp', '');
+    } else if (examId === 'ntpc') {
+      setActiveTab('rrb-ntpc', '');
+    } else if (examId === 'groupd') {
+      handleNavigateFromFooter('mock-tests', { year: 'groupd' });
+    } else if (examId === 'tech') {
+      handleNavigateFromFooter('mock-tests', { year: 'tech3' });
+    } else if (examId === 'je') {
+      handleNavigateFromFooter('syllabus', { examId: 'rrb-je' });
+    } else if (examId === 'rpf') {
+      handleNavigateFromFooter('syllabus', { examId: 'rpf-si-constable' });
+    } else {
+      setActiveTab('mock-tests', '');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const [selectedLang, _setSelectedLang] = useState(() => {
@@ -851,7 +882,11 @@ export default function App() {
           }
         });
 
-        const { data } = sb.auth.onAuthStateChange((_event, newSession) => {
+        const { data } = sb.auth.onAuthStateChange((event, newSession) => {
+          if (event === 'PASSWORD_RECOVERY') {
+            setAuthModalMessage('Naya password set karein.');
+            setIsAuthModalOpen(true);
+          }
           setSession(newSession);
           if (newSession?.user?.id) {
             fetchUserProfile(newSession.user.id);
@@ -1574,9 +1609,13 @@ export default function App() {
               onSetNotesHubMode={setNotesInitialHubMode}
               onSetActiveTab={setActiveTab}
               onSetNestedSelection={setNestedTestSelection}
+              onOpenExam={handleOpenExamCard}
               getTestAccess={getTestAccess}
               isGuestDemoTest={isGuestDemoTest}
             />
+          )}
+          {isExamLandingRoute(activeTab) && (
+            <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
