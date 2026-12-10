@@ -24,10 +24,10 @@ import {
 const TARGET_EXAMS = [
   { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train, href: '/rrb-alp', cta: 'Pattern, syllabus & tests' },
   { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target, href: '/rrb-ntpc', cta: 'Pattern, syllabus & tests' },
-  { id: 'groupd', title: 'Group D / Level-1', sub: 'Bilingual mock tests', icon: Zap, href: '/mock-tests?exam=groupd', cta: 'View tests' },
-  { id: 'tech', title: 'Technician I / III', sub: 'CBT-1 + Trade Part B', icon: Wrench, href: '/mock-tests?exam=tech3', cta: 'View tests' },
-  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/syllabus', cta: 'View syllabus' },
-  { id: 'rpf', title: 'RPF SI & Constable', sub: 'Practice sets & PYQs', icon: Shield, href: '/syllabus', cta: 'View syllabus' },
+  { id: 'groupd', title: 'Group D / Level-1', sub: 'CBT pattern & mocks', icon: Zap, href: '/rrb-group-d', cta: 'Pattern, syllabus & tests' },
+  { id: 'tech', title: 'Technician I / III', sub: 'Grade I Signal & III', icon: Wrench, href: '/rrb-technician', cta: 'Pattern, syllabus & tests' },
+  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/rrb-je', cta: 'Pattern, syllabus & tests' },
+  { id: 'rpf', title: 'RPF SI & Constable', sub: 'CBT pattern & practice', icon: Shield, href: '/rrb-rpf', cta: 'Pattern, syllabus & tests' },
 ];
 
 const SAMPLE_QS = [

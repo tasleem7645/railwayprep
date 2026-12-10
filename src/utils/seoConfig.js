@@ -385,11 +385,83 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'rrb-group-d',
+    path: '/rrb-group-d',
+    title: 'RRB Group D (Level-1): CBT Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
+    description:
+      'RRB Group D Level-1 CBT pattern (100 questions in 90 minutes: Reasoning 30, Maths 25, General Science 25, GA 20), syllabus summary, PET stage, bilingual mock tests and previous-year questions.',
+    keywords: 'RRB Group D CBT pattern, RRB Group D syllabus, Group D mock test, Level-1 previous year questions, Group D PET',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-rpf',
+    path: '/rrb-rpf',
+    title: 'RPF SI & Constable: CBT Pattern, Syllabus & Practice | RailwayPrep PRO',
+    description:
+      'RPF Sub-Inspector and Constable CBT pattern (120 questions in 90 minutes), syllabus summary, PMT/PET stages, bilingual practice sets and previous-year questions.',
+    keywords: 'RPF SI CBT pattern, RPF Constable syllabus, RPF mock test, RPF previous year questions',
+    changefreq: 'weekly', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-technician',
+    path: '/rrb-technician',
+    title: 'RRB Technician Grade I & III: CBT Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
+    description:
+      'RRB Technician Grade-III and Grade-I Signal CBT pattern (100 questions in 90 minutes), syllabus summary, bilingual mock tests and previous-year questions.',
+    keywords: 'RRB Technician CBT pattern, Technician Grade 3 syllabus, Technician mock test, Grade I Signal syllabus',
+    changefreq: 'weekly', priority: '0.92', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-je',
+    path: '/rrb-je',
+    title: 'RRB JE: CBT-1 & CBT-2 Pattern, Syllabus & Practice | RailwayPrep PRO',
+    description:
+      'RRB Junior Engineer CBT-1 pattern (100 questions in 90 minutes) and CBT-2 pattern (150 questions in 120 minutes), syllabus summary and bilingual previous-year questions.',
+    keywords: 'RRB JE CBT 1 pattern, RRB JE CBT 2 syllabus, Junior Engineer previous year questions',
+    changefreq: 'weekly', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-ntpc-cutoff',
+    path: '/rrb-ntpc-cutoff',
+    title: 'RRB NTPC Expected Cutoff Benchmarks (Zone & Category Wise) | RailwayPrep PRO',
+    description:
+      'Category-wise (UR/OBC/EWS/SC/ST) and zone-wise expected safe-score benchmarks for RRB NTPC Graduate and UG CBT-1 shortlisting. Estimates for preparation targets, not official cutoffs.',
+    keywords: 'RRB NTPC expected cutoff, NTPC CBT 1 safe score, NTPC zone wise cutoff benchmark',
+    changefreq: 'weekly', priority: '0.88', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-alp-cutoff',
+    path: '/rrb-alp-cutoff',
+    title: 'RRB ALP Expected Cutoff Benchmarks (Zone & Category Wise) | RailwayPrep PRO',
+    description:
+      'Category-wise and zone-wise expected safe-score benchmarks for RRB ALP CBT-1 shortlisting and CBT-2 Part A merit, plus the official 35% Part B qualifying rule. Estimates, not official cutoffs.',
+    keywords: 'RRB ALP expected cutoff, ALP CBT 1 safe score, ALP CBT 2 Part A cutoff benchmark',
+    changefreq: 'weekly', priority: '0.88', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-group-d-cutoff',
+    path: '/rrb-group-d-cutoff',
+    title: 'RRB Group D Expected Cutoff Benchmarks (Zone & Category Wise) | RailwayPrep PRO',
+    description:
+      'Category-wise (UR/OBC/EWS/SC/ST) and zone-wise expected safe-score benchmarks for RRB Group D Level-1 CBT PET shortlisting. Estimates for preparation targets, not official cutoffs.',
+    keywords: 'RRB Group D expected cutoff, Group D safe score, Level-1 zone wise cutoff benchmark',
+    changefreq: 'weekly', priority: '0.88', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-technician-cutoff',
+    path: '/rrb-technician-cutoff',
+    title: 'RRB Technician Expected Cutoff Benchmarks (Zone & Category Wise) | RailwayPrep PRO',
+    description:
+      'Category-wise and zone-wise expected safe-score benchmarks for RRB Technician Grade-III CBT merit. Estimates for preparation targets, not official cutoffs.',
+    keywords: 'RRB Technician expected cutoff, Technician Grade 3 safe score, zone wise cutoff benchmark',
+    changefreq: 'weekly', priority: '0.86', ogType: 'website',
+  },
+  {
     routeKey: 'daily-quiz',
     path: '/daily-quiz',
-    title: 'Daily Rapid Railway CBT Quiz & Study Streak | RailwayPrep PRO',
+    title: 'Daily Railway Quiz — 10 Bilingual Questions, Free | RailwayPrep PRO',
     description:
-      'Build your daily revision habit with quick high-yield bilingual Science, Mathematics, Reasoning & Static GK quizzes designed for RRB aspirants.',
+      'Attempt today\'s free daily railway quiz: 10 bilingual (Hindi + English) Science, Maths, Reasoning and GK questions in 10 minutes, with solutions and a study streak.',
     keywords: 'Daily railway quiz Hindi English, RRB ALP daily rapid quiz',
     changefreq: 'daily',
     priority: '0.8',
@@ -680,7 +752,17 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // 404 (no static page was generated and the SPA resolver fell back to home);
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
-export const EXAM_LANDING_ROUTE_KEYS = ['rrb-ntpc', 'rrb-alp'];
+export const EXAM_LANDING_ROUTE_KEYS = [
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je',
+];
+
+export const CUTOFF_ROUTE_KEYS = [
+  'rrb-ntpc-cutoff', 'rrb-alp-cutoff', 'rrb-group-d-cutoff', 'rrb-technician-cutoff',
+];
+
+export function isCutoffRoute(routeKey = '') {
+  return CUTOFF_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
 
 export const ROUTE_ALIASES = {
   'ntpc-cbt-1': 'rrb-ntpc',
@@ -695,6 +777,27 @@ export const ROUTE_ALIASES = {
   'syllabus/rrb-alp': 'rrb-alp',
   'syllabus/alp-cbt-1': 'rrb-alp',
   'tools/rrb-alp': 'rrb-alp',
+  'group-d': 'rrb-group-d',
+  'rrb-groupd': 'rrb-group-d',
+  'groupd': 'rrb-group-d',
+  'syllabus/rrb-group-d': 'rrb-group-d',
+  'tools/rrb-group-d': 'rrb-group-d',
+  'rpf': 'rrb-rpf',
+  'rpf-si': 'rrb-rpf',
+  'rpf-constable': 'rrb-rpf',
+  'syllabus/rrb-rpf': 'rrb-rpf',
+  'technician': 'rrb-technician',
+  'rrb-tech': 'rrb-technician',
+  'syllabus/rrb-technician': 'rrb-technician',
+  'tools/rrb-technician': 'rrb-technician',
+  'je': 'rrb-je',
+  'rrb-junior-engineer': 'rrb-je',
+  'syllabus/rrb-je': 'rrb-je',
+  'tools/rrb-je': 'rrb-je',
+  'ntpc-cutoff': 'rrb-ntpc-cutoff',
+  'alp-cutoff': 'rrb-alp-cutoff',
+  'group-d-cutoff': 'rrb-group-d-cutoff',
+  'technician-cutoff': 'rrb-technician-cutoff',
 };
 
 export function isExamLandingRoute(routeKey = '') {

@@ -35,6 +35,7 @@ import {
   isStudyGuideRoute,
   isToolRoute,
   isExamLandingRoute,
+  isCutoffRoute,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
@@ -99,6 +100,7 @@ const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsVi
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
+const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 function RouteLoadingFallback({ route }) {
@@ -250,6 +252,8 @@ if (typeof window !== 'undefined') {
     import('./components/StudyGuidesView').catch(() => {});
   } else if (isExamLandingRoute(initialRoute)) {
     import('./components/ExamLandingView').catch(() => {});
+  } else if (isCutoffRoute(initialRoute)) {
+    import('./components/CutoffPageView').catch(() => {});
   } else if (initialRoute === 'syllabus') {
     import('./components/SyllabusView').catch(() => {});
   } else if (initialRoute === 'daily-quiz') {
@@ -497,22 +501,21 @@ export default function App() {
     setActiveTab(tab);
   };
 
-  // Homepage exam cards: ALP/NTPC open their landing pages; the other exams
-  // open the mock-test catalogue pre-filtered (or the syllabus where no
-  // dedicated test track exists yet).
+  // Homepage exam cards: every exam opens its landing page (pattern,
+  // syllabus, filtered mock/PYQ links).
   const handleOpenExamCard = (examId) => {
     if (examId === 'alp') {
       setActiveTab('rrb-alp', '');
     } else if (examId === 'ntpc') {
       setActiveTab('rrb-ntpc', '');
     } else if (examId === 'groupd') {
-      handleNavigateFromFooter('mock-tests', { year: 'groupd' });
+      setActiveTab('rrb-group-d', '');
     } else if (examId === 'tech') {
-      handleNavigateFromFooter('mock-tests', { year: 'tech3' });
+      setActiveTab('rrb-technician', '');
     } else if (examId === 'je') {
-      handleNavigateFromFooter('syllabus', { examId: 'rrb-je' });
+      setActiveTab('rrb-je', '');
     } else if (examId === 'rpf') {
-      handleNavigateFromFooter('syllabus', { examId: 'rpf-si-constable' });
+      setActiveTab('rrb-rpf', '');
     } else {
       setActiveTab('mock-tests', '');
     }
@@ -1616,6 +1619,9 @@ export default function App() {
           )}
           {isExamLandingRoute(activeTab) && (
             <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {isCutoffRoute(activeTab) && (
+            <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
