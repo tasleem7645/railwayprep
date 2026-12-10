@@ -46,6 +46,8 @@ import {
   resolveRouteFromLocation,
   routeKeyToLegalTab,
   toolSubTabToRouteKey,
+  isReachRoute,
+  isEmbedRoute,
 } from './utils/seoConfig';
 import {
   getNcertSeoBySlug,
@@ -92,6 +94,11 @@ const SyllabusView = lazyWithRetry(() => import('./components/SyllabusView'), la
 const AffiliateBooksSection = lazyWithRetry(() => import('./components/AffiliateBooksSection'), lazy);
 const PaidPdfBundleModal = lazyWithRetry(() => import('./components/PaidPdfBundleModal'), lazy);
 const AspirantToolsHub = lazyWithRetry(() => import('./components/AspirantToolsHub'), lazy);
+const FreeToolsContributionView = lazyWithRetry(() => import('./components/FreeToolsContributionView'), lazy);
+const ReachExpansionView = lazyWithRetry(() => import('./components/ReachExpansionView'), lazy);
+const EmbedDailyQuiz = lazyWithRetry(() => import('./components/EmbedDailyQuiz'), lazy);
+const FREE_TOOL_ROUTE_KEYS = ['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','contribute','open-question-bank'];
+const isFreeToolsRouteKey = (k='') => FREE_TOOL_ROUTE_KEYS.includes(String(k).replace(/^hi\//,''));
 const MistakeNotebookModal = lazyWithRetry(() => import('./components/MistakeNotebookModal'), lazy);
 const AuthModal = lazyWithRetry(() => import('./components/AuthModal'), lazy);
 const UserDashboardModal = lazyWithRetry(() => import('./components/UserDashboardModal'), lazy);
@@ -1597,6 +1604,18 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [deferredInstallPrompt]);
 
+  if (isEmbedRoute(activeTab)) {
+    return (
+      <ErrorBoundary>
+        <div className="min-h-screen bg-transparent p-2 sm:p-3">
+          <Suspense fallback={null}>
+            <EmbedDailyQuiz />
+          </Suspense>
+        </div>
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[#1C2733]">
@@ -1853,7 +1872,15 @@ export default function App() {
             />
           )}
 
-          {isToolRoute(activeTab) && (
+          {isFreeToolsRouteKey(activeTab) && (
+            <FreeToolsContributionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isReachRoute(activeTab) && (
+            <ReachExpansionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isToolRoute(activeTab) && !isFreeToolsRouteKey(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />

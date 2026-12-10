@@ -23,9 +23,11 @@ export default function ShareScoreCardModal({
   const [copiedCaption, setCopiedCaption] = useState(false);
 
   const refCode = profile?.referral_code || '';
+  // Always print the canonical production URL on the card, even when the
+  // attempt was made on a preview deployment.
   const inviteUrl = refCode
-    ? `${window.location.origin}/?ref=${refCode}`
-    : `${window.location.origin}/`;
+    ? `https://railwayprep.com/?ref=${refCode}`
+    : 'https://railwayprep.com/';
 
   const studentName =
     profile?.full_name ||
@@ -54,6 +56,7 @@ export default function ShareScoreCardModal({
       studentName,
       streakDays: studyStreak?.activeStreak || 0,
       inviteUrl,
+      resultDate: new Date(),
     })
       .then((res) => {
         if (active) {
@@ -162,7 +165,7 @@ export default function ShareScoreCardModal({
             <span>Share Image on WhatsApp Status / Apps</span>
           </button>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={handleDownload}
@@ -170,8 +173,19 @@ export default function ShareScoreCardModal({
               className="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-300 border border-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Save PNG Card</span>
+              <span>Save PNG</span>
             </button>
+
+            <a
+              href={`https://wa.me/?text=${encodeURIComponent(shareCaption)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('scorecard_share', { channel: 'whatsapp_link', test_id: test?.id || 'unknown', accuracy })}
+              className="py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>WhatsApp</span>
+            </a>
 
             <a
               href={`https://t.me/share/url?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(shareCaption)}`}
@@ -181,7 +195,7 @@ export default function ShareScoreCardModal({
               className="py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Share on Telegram</span>
+              <span>Telegram</span>
             </a>
           </div>
 

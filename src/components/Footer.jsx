@@ -291,6 +291,8 @@ export default function Footer({
               <li><a href="/tools/free-railway-tools" onClick={(e) => handleAnchorNav(e, 'tools/free-railway-tools')} className="hover:text-white transition-colors block font-semibold text-slate-200">Free Railway Tools</a></li>
               <li><a href="/contribute" onClick={(e) => handleAnchorNav(e, 'contribute')} className="hover:text-white transition-colors block">Fix Questions, Earn Points</a></li>
               <li><a href="/open-question-bank" onClick={(e) => handleAnchorNav(e, 'open-question-bank')} className="hover:text-white transition-colors block">Open Question Bank</a></li>
+              <li><a href="/daily-quiz-widget" onClick={(e) => handleAnchorNav(e, 'daily-quiz-widget')} className="hover:text-white transition-colors block">Daily Quiz Widget for Websites</a></li>
+              <li><a href="/telegram-daily-question" onClick={(e) => handleAnchorNav(e, 'telegram-daily-question')} className="hover:text-white transition-colors block">Daily Question on Telegram</a></li>
               <li>
                 <a
                   href="/tools/rrb-answer-key-calculator"

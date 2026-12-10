@@ -216,7 +216,8 @@ def run(dry_run=False):
         if ai_tip:
             payload['explanation'] = ai_tip
     cta_rows = [
-        [{'text': '⚡ Free CBT Mock & Smart-Board Solution • railwayprep.com', 'url': f'{SITE_URL}/?utm_source=tg_pyq#pyq-explorer'}]
+        [{'text': '⚡ Free CBT Mock & Smart-Board Solution • railwayprep.com', 'url': f'{SITE_URL}/?utm_source=tg_pyq#pyq-explorer'}],
+        [{'text': "📝 Today's Daily Quiz — 10 Questions, Free", 'url': f'{SITE_URL}/daily-quiz?utm_source=tg_pyq&utm_medium=telegram_poll'}],
     ]
     cta_markup = {'inline_keyboard': cta_rows}
 
