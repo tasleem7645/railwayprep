@@ -16,7 +16,7 @@ import {
   trackPageView,
 } from './utils/googleServices';
 
-const gaMeasurementId = String(import.meta.env?.VITE_GA_MEASUREMENT_ID || '').trim();
+const gaMeasurementId = String(import.meta.env?.VITE_GA_MEASUREMENT_ID || 'G-QZ0E3GB70N').trim();
 
 let initialized = false;
 let initialPageViewSent = false;
