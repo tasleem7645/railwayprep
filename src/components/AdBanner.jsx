@@ -67,7 +67,7 @@ export default function AdBanner({
                 Targeting Higher CBT Score? Unlock RailwayPrep <span className="text-[#102A43]">PASS PRO</span>
               </h4>
               <p className="text-xs text-[var(--rp-text-muted)]">
-                Access all 1,075+ official shift mocks, subject sectionals &amp; all-India rank for ₹{payments.passProPrice}/Year.
+                Access all 1,075+ official shift mocks, subject sectionals &amp; detailed analytics for ₹{payments.passProPrice}/Year.
               </p>
             </div>
           </div>

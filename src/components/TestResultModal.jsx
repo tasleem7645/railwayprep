@@ -306,6 +306,22 @@ export default function TestResultModal({
               <span>Beat My Score</span>
             </button>
             <button
+              type="button"
+              onClick={() => {
+                const msg = `Maine RailwayPrep par *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya! Free CBT mock try karo:`;
+                window.open(
+                  `https://t.me/share/url?url=${encodeURIComponent('https://railwayprep.com/mock-tests')}&text=${encodeURIComponent(msg)}`,
+                  '_blank',
+                  'noopener,noreferrer'
+                );
+              }}
+              className="px-3 py-2 rounded-md bg-[#EAF2F8] hover:bg-[#DCEBF6] border border-[#C9DCEC] text-[#1D6FB8] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Share your score on Telegram"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>Share on Telegram</span>
+            </button>
+            <button
               onClick={() =>
                 renderPrintableShiftWindow(test, {
                   langMode: reviewLang === 'hi' ? 'bilingual' : 'en',

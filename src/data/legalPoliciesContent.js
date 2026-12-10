@@ -315,6 +315,12 @@ export function getLegalPolicySections() {
             'All formal payment, consumer, and content takedown grievances are acknowledged within 48 business hours and resolved within applicable statutory timelines.',
           ],
         },
+        {
+          heading: '4. Independent Status',
+          paragraphs: [
+            `${meta.brandName} is an independent educational practice portal. It is NOT affiliated with the Ministry of Railways, any Railway Recruitment Board (RRB/RRC), RDSO, or TCS / TCS iON. For official notifications, admit cards and results, always check the official RRB website for your zone.`,
+          ],
+        },
       ],
     },
   };

@@ -39,8 +39,14 @@ export default function DailyQuizView({
   const saveStats = (newCorrect, total) => {
     try {
       const today = new Date().toDateString();
-      const isNewDay = streakData.lastAttemptDate !== today;
-      const updatedStreak = isNewDay ? streakData.streak + 1 : Math.max(1, streakData.streak);
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      // Streak only continues on consecutive calendar days; a gap resets to Day 1.
+      const updatedStreak =
+        streakData.lastAttemptDate === today
+          ? Math.max(1, streakData.streak)
+          : streakData.lastAttemptDate === yesterday
+          ? streakData.streak + 1
+          : 1;
       const updatedTotal = streakData.totalSolved + total;
       const sessionAcc = total > 0 ? (newCorrect / total) * 100 : 0;
       const newAcc = updatedTotal > 0
@@ -115,7 +121,9 @@ export default function DailyQuizView({
                 {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
               </div>
               <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
-                {streakData.totalSolved} Questions Solved • {streakData.accuracy}% Acc.
+                {streakData.totalSolved > 0
+                  ? `${streakData.totalSolved} Questions Solved \u2022 ${streakData.accuracy}% Acc.`
+                  : 'Aaj ka quiz karke Day 1 streak shuru karo'}
               </div>
             </div>
           </div>

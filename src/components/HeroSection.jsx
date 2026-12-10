@@ -63,7 +63,6 @@ export default function HeroSection({
 
   const item = SAMPLE_QS[idx];
   const content = item[lang] || item.en;
-  const activeUsers = publicStats?.active_users;
 
   const openExam = (exam) => (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -94,9 +93,6 @@ export default function HeroSection({
             >
               Check now <ArrowRight className="w-3.5 h-3.5" />
             </button>
-            {activeUsers ? (
-              <span className="ml-auto text-[#68707A]">{activeUsers}+ students practicing now</span>
-            ) : null}
           </div>
         </div>
       )}
@@ -106,9 +102,6 @@ export default function HeroSection({
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
           <span className="text-[#1C2733] font-medium">Railway Exams 2026</span>
-          {!onOpenParamedicalKey && !onOpenAnswerKey && activeUsers ? (
-            <span className="ml-auto">{activeUsers}+ students practicing now</span>
-          ) : null}
         </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">

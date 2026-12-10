@@ -21,7 +21,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-xs font-semibold text-[var(--rp-text)] tabular-nums">
                 <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'text-[#1E7A46]' : 'text-[var(--rp-text-muted)]'}`} />
-                <span>{activeStreak} Day Streak • {totalSessions} Tests Done</span>
+                <span>{activeStreak > 0 ? `${activeStreak} Day Streak \u2022 ${totalSessions} Tests Done` : 'Streak abhi shuru nahi \u2014 aaj ka quiz karke Day 1 banao'}</span>
               </div>
             </div>
 
@@ -29,13 +29,13 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
               Today&apos;s RRB ALP CBT-1 Daily Rapid Quiz
             </h3>
             <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2 leading-relaxed">
-              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak and see your All-India percentile rank.
+              10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to build your daily study streak, with instant solutions after you submit.
             </p>
 
             {/* Compact Consistency Progress Bar */}
             <div className="mt-4 p-3 rounded-lg bg-[var(--rp-canvas)] border border-[var(--rp-border)] max-w-md">
               <div className="flex items-center justify-between text-[11px] font-semibold mb-1.5 tabular-nums">
-                <span className="text-[#102A43]">Toppers Consistency Progress</span>
+                <span className="text-[#102A43]">Weekly Consistency Goal (3 sessions)</span>
                 <span className="text-[var(--rp-text-muted)]">{totalSessions} / {Math.max(3, totalSessions + 1)} Sessions</span>
               </div>
               <div className="h-2 rounded-md bg-[var(--rp-border)] overflow-hidden">
@@ -54,7 +54,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
                 <Award className="w-4 h-4 text-[#102A43]" /> 10 Marks (+1, -0.33)
               </span>
               <span className="flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-[#102A43]" /> Bilingual Instant Rank
+                <Users className="w-4 h-4 text-[#102A43]" /> Hindi + English
               </span>
             </div>
           </div>
