@@ -4,6 +4,7 @@
  */
 
 import { notifyStudyStateChanged } from './studySyncEvents.js';
+import { classifyQuestionTaxonomy } from './pyqTaxonomy.js';
 
 export const TOPIC_STATS_KEY = 'railwayprep_topic_stats_v1';
 
@@ -34,8 +35,11 @@ export function recordMockTopicStats(questions = [], answers = {}) {
     if (userAns === undefined) return;
     const isCorrect = userAns === q.correctIndex;
 
-    const subject = String(q.subject || q.section || 'General Science').trim();
-    const topic = String(q.topic || 'Mixed Practice').trim();
+    // Shift-data `topic` fields are generic ("Mathematics (18 Feb…)"), so use
+    // the taxonomy chapter — that is what weak-topic analysis can act on.
+    const tax = classifyQuestionTaxonomy(q);
+    const subject = tax.subject || String(q.subject || q.section || 'General Science').trim();
+    const topic = tax.chapter || String(q.topic || 'Mixed Practice').trim();
     const key = `${subject}::${topic}`;
     const prev = next[key] || { subject, topic, correct: 0, wrong: 0, updatedAt: now };
 

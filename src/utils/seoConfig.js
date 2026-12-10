@@ -2,17 +2,9 @@
 
 import { EXPANSION_SEO_ROUTES } from '../data/seoExpansionData.js';
 import { PYQ_COUNT_LABEL } from '../constants.js';
-import {
-  EXAM_INFO_EXAMS,
-  EXAM_INFO_KINDS,
-  PYQ_PAPERS,
-  examInfoRouteKey,
-  pyqPaperRouteKey,
-} from '../data/examInfoData.js';
-
-export { isExamInfoRoute, isPyqPaperRoute } from '../data/examInfoData.js';
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
 import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
+import { STUDY_PLANS } from '../data/studyPlansData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -315,34 +307,6 @@ export const TOOL_SUBROUTES = [
 ];
 
 
-// Batch 1: exam info pages (vacancy/notification/admit-card/result for the
-// 6 exams) and individual PYQ paper pages, generated from examInfoData.js.
-const EXAM_INFO_SEO_ROUTES = EXAM_INFO_EXAMS.flatMap((exam) =>
-  EXAM_INFO_KINDS.map(({ kind, label }) => ({
-    routeKey: examInfoRouteKey(exam, kind),
-    path: `/${examInfoRouteKey(exam, kind)}`,
-    title: `${exam.name} ${label} — Official Updates, Eligibility & Free Mock Tests | RailwayPrep PRO`,
-    description: `${exam.fullName} ${label.toLowerCase()} page: posts, eligibility, pay, important dates from the official notification data, official RRB links, and bilingual mock tests you can start free without login. Always confirm the latest detail on your zone RRB website.`,
-    keywords: `${exam.name} ${label.toLowerCase()}, ${exam.name} ${kind} 2026, ${exam.name} official notification, ${exam.name} mock test Hindi English`,
-    changefreq: 'daily',
-    priority: '0.9',
-    ogType: 'website',
-    ogImage: exam.ogImage,
-  }))
-);
-
-const PYQ_PAPER_SEO_ROUTES = PYQ_PAPERS.map((paper) => ({
-  routeKey: pyqPaperRouteKey(paper),
-  path: `/${pyqPaperRouteKey(paper)}`,
-  title: `${paper.title} — 100 Questions with Answers | RailwayPrep PRO`,
-  description: `Read the ${paper.examLabel} previous year question paper (${paper.shiftLabel}, ${paper.cen}) free: ${paper.totalQuestions} bilingual questions with answers and solutions, section-wise breakup, and a timed CBT mock of the same paper. Start free, bina login.`,
-  keywords: `${paper.examLabel} previous year paper, ${paper.examLabel} PYQ ${paper.shiftLabel}, railway previous year question paper PDF Hindi English`,
-  changefreq: 'weekly',
-  priority: '0.88',
-  ogType: 'article',
-  ogImage: paper.ogImage,
-}));
-
 // Topic-wise PYQ landing routes, generated from real chapter counts.
 export const PYQ_TOPIC_SEO_ROUTES = PYQ_TOPICS.map((t) => ({
   routeKey: t.routeKey,
@@ -366,6 +330,32 @@ export const NOTES_CATEGORY_SEO_ROUTES = NOTES_CATEGORIES.map((c) => ({
   priority: '0.84',
   ogType: 'website',
 }));
+
+
+// 30-day suggested study plan routes (EN + Hindi), days from studyPlansData.
+export const STUDY_PLAN_SEO_ROUTES = STUDY_PLANS.flatMap((plan) => [
+  {
+    routeKey: plan.routeKey,
+    path: plan.path,
+    title: `${plan.nameEn} 30-Day Study Plan — Day-by-Day Syllabus, Notes & PYQ Revision | RailwayPrep PRO`,
+    description: `Suggested 30-day ${plan.nameEn} revision plan ordered by previous-year chapter weightage: daily topics with linked notes, topic PYQs, mock tests and daily quiz. Checklist progress is saved in your browser.`,
+    keywords: `${plan.nameEn.toLowerCase()} 30 day study plan, ${plan.nameEn.toLowerCase()} preparation plan, railway exam 30 days revision timetable`,
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'website',
+  },
+  {
+    routeKey: plan.hiRouteKey,
+    path: plan.hiPath,
+    lang: 'hi',
+    title: `${plan.nameHi} 30-दिन अध्ययन योजना — दिन-वार सिलेबस, नोट्स व PYQ दोहराव | RailwayPrep PRO`,
+    description: `${plan.nameHi} के लिए सुझाई गई 30-दिन दोहराव योजना: पिछले वर्षों के अध्याय-भार के क्रम में रोज़ के विषय, जुड़े नोट्स, टॉपिक PYQ, मॉक टेस्ट और डेली क्विज़। प्रगति ब्राउज़र में सेव होती है।`,
+    keywords: `${plan.nameEn.toLowerCase()} study plan hindi, 30 din railway taiyari plan, ${plan.nameHi} अध्ययन योजना`,
+    changefreq: 'weekly',
+    priority: '0.85',
+    ogType: 'website',
+  },
+]);
 
 export const SEO_ROUTES = [
   {
@@ -426,7 +416,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'rrb-ntpc',
-    ogImage: '/og/rrb-ntpc.jpg',
     path: '/rrb-ntpc',
     title: 'RRB NTPC CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
@@ -439,7 +428,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'rrb-alp',
-    ogImage: '/og/rrb-alp.jpg',
     path: '/rrb-alp',
     title: 'RRB ALP CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
@@ -452,7 +440,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'rrb-group-d',
-    ogImage: '/og/rrb-group-d.jpg',
     path: '/rrb-group-d',
     title: 'RRB Group D (Level-1): CBT Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
@@ -462,7 +449,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'rrb-rpf',
-    ogImage: '/og/rrb-rpf.jpg',
     path: '/rrb-rpf',
     title: 'RPF SI & Constable: CBT Pattern, Syllabus & Practice | RailwayPrep PRO',
     description:
@@ -472,7 +458,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'rrb-technician',
-    ogImage: '/og/rrb-technician.jpg',
     path: '/rrb-technician',
     title: 'RRB Technician Grade I & III: CBT Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
@@ -482,7 +467,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'rrb-je',
-    ogImage: '/og/rrb-je.jpg',
     path: '/rrb-je',
     title: 'RRB JE: CBT-1 & CBT-2 Pattern, Syllabus & Practice | RailwayPrep PRO',
     description:
@@ -549,7 +533,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'hi/rrb-ntpc',
-    ogImage: '/og/rrb-ntpc.jpg',
     path: '/hi/rrb-ntpc',
     lang: 'hi',
     title: 'RRB NTPC CBT-1 और CBT-2: परीक्षा पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
@@ -560,7 +543,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'hi/rrb-alp',
-    ogImage: '/og/rrb-alp.jpg',
     path: '/hi/rrb-alp',
     lang: 'hi',
     title: 'RRB ALP CBT-1 और CBT-2: परीक्षा पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
@@ -571,7 +553,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'hi/rrb-group-d',
-    ogImage: '/og/rrb-group-d.jpg',
     path: '/hi/rrb-group-d',
     lang: 'hi',
     title: 'RRB Group D (Level-1): CBT पैटर्न, सिलेबस और मॉक टेस्ट हिंदी में | RailwayPrep PRO',
@@ -620,8 +601,6 @@ export const SEO_ROUTES = [
     keywords: 'रेलवे डेली क्विज़ हिंदी, RRB डेली क्विज़, रोज़ का क्विज़ रेलवे परीक्षा',
     changefreq: 'daily', priority: '0.8', ogType: 'website',
   },
-  ...EXAM_INFO_SEO_ROUTES,
-  ...PYQ_PAPER_SEO_ROUTES,
   {
     routeKey: 'hi/current-affairs',
     path: '/hi/current-affairs',
@@ -679,7 +658,6 @@ export const SEO_ROUTES = [
   },
   {
     routeKey: 'pricing',
-    ogImage: '/og/pro-offer.jpg',
     path: '/pricing',
     title: 'RailwayPrep Pass Pro Pricing — ₹49/Year Unlimited Mocks',
     description:
@@ -911,6 +889,7 @@ export const SEO_ROUTES = [
   },
   ...PYQ_TOPIC_SEO_ROUTES,
   ...NOTES_CATEGORY_SEO_ROUTES,
+  ...STUDY_PLAN_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -945,6 +924,10 @@ export const HREFLANG_PAIRS = {
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
   'hi/current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
+  'study-plan/rrb-ntpc': { en: '/study-plan/rrb-ntpc', hi: '/hi/study-plan/rrb-ntpc' },
+  'hi/study-plan/rrb-ntpc': { en: '/study-plan/rrb-ntpc', hi: '/hi/study-plan/rrb-ntpc' },
+  'study-plan/rrb-alp': { en: '/study-plan/rrb-alp', hi: '/hi/study-plan/rrb-alp' },
+  'hi/study-plan/rrb-alp': { en: '/study-plan/rrb-alp', hi: '/hi/study-plan/rrb-alp' },
 };
 
 export function getHreflangAlternates(routeKey = '') {
@@ -1015,30 +998,6 @@ export const ROUTE_ALIASES = {
   'alp-cutoff': 'rrb-alp-cutoff',
   'group-d-cutoff': 'rrb-group-d-cutoff',
   'technician-cutoff': 'rrb-technician-cutoff',
-  'ntpc-vacancy': 'rrb-ntpc-vacancy',
-  'ntpc-notification': 'rrb-ntpc-notification',
-  'ntpc-admit-card': 'rrb-ntpc-admit-card',
-  'ntpc-result': 'rrb-ntpc-result',
-  'alp-vacancy': 'rrb-alp-vacancy',
-  'alp-notification': 'rrb-alp-notification',
-  'alp-admit-card': 'rrb-alp-admit-card',
-  'alp-result': 'rrb-alp-result',
-  'group-d-vacancy': 'rrb-group-d-vacancy',
-  'group-d-notification': 'rrb-group-d-notification',
-  'group-d-admit-card': 'rrb-group-d-admit-card',
-  'group-d-result': 'rrb-group-d-result',
-  'rpf-vacancy': 'rrb-rpf-vacancy',
-  'rpf-notification': 'rrb-rpf-notification',
-  'rpf-admit-card': 'rrb-rpf-admit-card',
-  'rpf-result': 'rrb-rpf-result',
-  'technician-vacancy': 'rrb-technician-vacancy',
-  'technician-notification': 'rrb-technician-notification',
-  'technician-admit-card': 'rrb-technician-admit-card',
-  'technician-result': 'rrb-technician-result',
-  'je-vacancy': 'rrb-je-vacancy',
-  'je-notification': 'rrb-je-notification',
-  'je-admit-card': 'rrb-je-admit-card',
-  'je-result': 'rrb-je-result',
   'hi/ntpc': 'hi/rrb-ntpc',
   'hi/ntpc-cbt-1': 'hi/rrb-ntpc',
   'hi/alp': 'hi/rrb-alp',
@@ -1053,6 +1012,12 @@ export const ROUTE_ALIASES = {
   'hi/je': 'hi/rrb-je',
   'hi/rrb-junior-engineer': 'hi/rrb-je',
   'hindi': 'hi',
+  'ntpc-study-plan': 'study-plan/rrb-ntpc',
+  'rrb-ntpc-study-plan': 'study-plan/rrb-ntpc',
+  'alp-study-plan': 'study-plan/rrb-alp',
+  'rrb-alp-study-plan': 'study-plan/rrb-alp',
+  'hi/ntpc-study-plan': 'hi/study-plan/rrb-ntpc',
+  'hi/alp-study-plan': 'hi/study-plan/rrb-alp',
 };
 
 export function isExamLandingRoute(routeKey = '') {
@@ -1069,6 +1034,18 @@ export function extractNotesCategorySlug(routeKey = '') {
   const k = String(routeKey || '').toLowerCase();
   if (!isNotesCategoryRoute(k)) return null;
   return k.slice('notes/'.length) || null;
+}
+
+export const STUDY_PLAN_ROUTE_KEYS = STUDY_PLANS.flatMap((p) => [p.routeKey, p.hiRouteKey]);
+
+export function isStudyPlanRoute(routeKey = '') {
+  return STUDY_PLAN_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase());
+}
+
+export function extractStudyPlanSlug(routeKey = '') {
+  const k = String(routeKey || '').toLowerCase();
+  if (!isStudyPlanRoute(k)) return null;
+  return k.replace(/^hi\//, '').replace(/^study-plan\//, '') || null;
 }
 
 export function isNcertNotesRoute(routeKey = '') {
@@ -1217,11 +1194,11 @@ export function applyDocumentSeo(routeKey) {
   setMeta('meta[property="og:type"]', 'content', meta.ogType || 'website');
   setMeta('meta[property="og:site_name"]', 'content', 'RailwayPrep PRO');
   setMeta('meta[property="og:locale"]', 'content', meta.lang === 'hi' ? 'hi_IN' : 'en_IN');
-  setMeta('meta[property="og:image"]', 'content', `${SITE_ORIGIN}${meta.ogImage || '/hero-cbt-visual.jpg'}`);
+  setMeta('meta[property="og:image"]', 'content', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'content', meta.title);
   setMeta('meta[name="twitter:description"]', 'content', meta.description);
-  setMeta('meta[name="twitter:image"]', 'content', `${SITE_ORIGIN}${meta.ogImage || '/hero-cbt-visual.jpg'}`);
+  setMeta('meta[name="twitter:image"]', 'content', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
 
   let canonical = document.head.querySelector('link[rel="canonical"]');
   if (!canonical) {

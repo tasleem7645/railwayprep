@@ -177,9 +177,17 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
               </div>
 
               {errorMsg && (
-                <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
+                <div className="p-2.5 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300 text-xs space-y-2">
+                  <div className="flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
+                  </div>
+                  <a
+                    href={`mailto:support@railwayprep.com?subject=${encodeURIComponent(`Question report: ${targetQuestion.shiftTitle || 'RailwayPrep'} Q.${targetQuestion.questionNo ?? ''}`)}&body=${encodeURIComponent(`Issue: ${issueType}\nDetails: ${issueNote}\nQuestion: ${String(targetQuestion.previewText || '').slice(0, 300)}`)}`}
+                    className="inline-block font-bold underline"
+                  >
+                    Email se report bhejein (support@railwayprep.com)
+                  </a>
                 </div>
               )}
 

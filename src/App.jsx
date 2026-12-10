@@ -35,11 +35,11 @@ import {
   isToolRoute,
   isExamLandingRoute,
   isCutoffRoute,
-  isExamInfoRoute,
-  isPyqPaperRoute,
   isPyqTopicRoute,
   extractPyqTopicSlug,
   isNotesCategoryRoute,
+  isStudyPlanRoute,
+  extractStudyPlanSlug,
   extractNotesCategorySlug,
   ROUTE_ALIASES,
   LEGAL_PAGE_KEYS,
@@ -107,11 +107,10 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
-const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
-const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
+const StudyPlanView = lazyWithRetry(() => import('./components/StudyPlanView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
 // Ad slot suspends in its own boundary so its chunk never blocks route paint.
@@ -274,10 +273,6 @@ if (typeof window !== 'undefined') {
     import('./components/ExamLandingView').catch(() => {});
   } else if (isCutoffRoute(initialRoute)) {
     import('./components/CutoffPageView').catch(() => {});
-  } else if (isExamInfoRoute(initialRoute)) {
-    import('./components/ExamInfoPageView').catch(() => {});
-  } else if (isPyqPaperRoute(initialRoute)) {
-    import('./components/PyqPaperPageView').catch(() => {});
   } else if (initialRoute === 'syllabus') {
     import('./components/SyllabusView').catch(() => {});
   } else if (initialRoute === 'daily-quiz') {
@@ -290,6 +285,8 @@ if (typeof window !== 'undefined') {
     import('./components/PyqTopicView').catch(() => {});
   } else if (isNotesCategoryRoute(initialRoute)) {
     import('./components/NotesCategoryView').catch(() => {});
+  } else if (isStudyPlanRoute(initialRoute)) {
+    import('./components/StudyPlanView').catch(() => {});
   } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
     import('./components/LegalCompliancePage').catch(() => {});
   }
@@ -1671,12 +1668,6 @@ export default function App() {
           {isCutoffRoute(activeTab) && (
             <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
-          {isExamInfoRoute(activeTab) && (
-            <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
-          )}
-          {isPyqPaperRoute(activeTab) && (
-            <PyqPaperPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
-          )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
               railwayTests={railwayTests}
@@ -1834,6 +1825,14 @@ export default function App() {
 
           {isNotesCategoryRoute(activeTab) && (
             <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isStudyPlanRoute(activeTab) && (
+            <StudyPlanView
+              slug={extractStudyPlanSlug(activeTab)}
+              lang={activeTab.startsWith('hi/') ? 'hi' : 'en'}
+              onNavigateTab={handleNavigateFromFooter}
+            />
           )}
 
           {isToolRoute(activeTab) && (
