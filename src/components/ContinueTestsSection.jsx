@@ -1,0 +1,113 @@
+import React from 'react';
+import { PauseCircle, Play, Trash2 } from 'lucide-react';
+import { sessionProgress, formatTimeLeft } from '../utils/savedTestSessions';
+
+const KIND_LABELS = {
+  mock: 'Mock Test',
+  pyq_topic: 'PYQ Topic Quiz',
+  daily_quiz: 'Daily Quiz',
+  mistake_retest: 'Mistake Re-test',
+  adaptive: 'Personalised Mock',
+  custom: 'Practice Quiz',
+};
+
+/**
+ * "Continue where you left off" — every saved-and-exited test with
+ * progress, Resume and Discard. Rendered at the top of the homepage,
+ * test series and PYQ/daily-quiz sections. Renders nothing when empty.
+ */
+export default function ContinueTestsSection({
+  savedSessions = [],
+  railwayTests = [],
+  loadingTestId = null,
+  onResumeTest,
+  onDiscardSavedSession,
+  filterKinds = null,
+  heading = 'Continue where you left off',
+}) {
+  const sessions = (savedSessions || []).filter(
+    (s) => s?.testId && (!filterKinds || filterKinds.includes(s.kind || 'mock'))
+  );
+  if (sessions.length === 0) return null;
+
+  const titleFor = (s) =>
+    s.testTitle ||
+    s.testSnapshot?.title ||
+    railwayTests.find((t) => t.id === s.testId)?.title ||
+    'Railway Mock Test';
+
+  return (
+    <section aria-label={heading} className="space-y-3">
+      <div className="flex items-center gap-2">
+        <PauseCircle className="w-5 h-5 text-[#F06414]" />
+        <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
+          {heading}
+        </h2>
+        <span className="text-xs font-semibold px-1.5 py-0.5 rounded-[4px] bg-[#FFF3EC] text-[#B34A08] border border-[#F3D9C8] tabular-nums">
+          {sessions.length} saved
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {sessions.map((s) => {
+          const { answered, total } = sessionProgress(s);
+          const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : null;
+          const timeLeft = formatTimeLeft(s.timeLeft);
+          const loading = loadingTestId === s.testId;
+          return (
+            <div
+              key={s.testId}
+              className="p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col gap-3"
+            >
+              <div className="min-w-0">
+                <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase tracking-wide">
+                  {KIND_LABELS[s.kind] || 'Mock Test'}
+                </span>
+                <h3 className="text-sm font-semibold text-[#1C2733] mt-1.5 line-clamp-2">
+                  {titleFor(s)}
+                </h3>
+                <p className="text-xs text-[#68707A] mt-1 tabular-nums">
+                  Question {(s.currentIndex || 0) + 1}
+                  {total ? ` of ${total}` : ''} • {answered} answered
+                  {timeLeft ? ` • ${timeLeft}` : ''}
+                </p>
+                {pct != null && (
+                  <div
+                    className="w-full h-1.5 rounded-full bg-[#E4E9EF] overflow-hidden mt-2"
+                    role="progressbar"
+                    aria-valuenow={pct}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label={`${pct}% answered`}
+                  >
+                    <div className="h-full rounded-full bg-[#F06414]" style={{ width: `${Math.max(3, pct)}%` }} />
+                  </div>
+                )}
+              </div>
+              <div className="flex items-center gap-2 mt-auto">
+                <button
+                  type="button"
+                  disabled={Boolean(loadingTestId)}
+                  onClick={() => onResumeTest?.(s.testId)}
+                  className="h-[38px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] disabled:opacity-60 text-white font-semibold text-[13px] flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>{loading ? 'Loading…' : 'Resume Test'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDiscardSavedSession?.(s.testId)}
+                  className="h-[38px] px-3 rounded-md bg-white hover:bg-[#FBEDEB] border border-[#DFE3E8] text-[#B42318] font-semibold text-[13px] flex items-center gap-1.5 cursor-pointer"
+                  aria-label={`Discard saved progress for ${titleFor(s)}`}
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Discard</span>
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

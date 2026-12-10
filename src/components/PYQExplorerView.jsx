@@ -8,6 +8,7 @@ import QuestionContentRenderer, { OptionContentRenderer, MathText } from './Ques
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
+import ContinueTestsSection from './ContinueTestsSection';
 import { trackEvent } from '../utils/googleServices';
 import { PYQ_TOPICS, getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopicsData';
 import { loadTestQuestions } from '../data/testQuestionLoader';
@@ -61,6 +62,10 @@ export default function PYQExplorerView({
   onOpenAuth,
   onOpenPassPro,
   onStartTopicQuiz,
+  savedSessions = [],
+  onResumeTest,
+  onDiscardSavedSession,
+  loadingTestId,
 }) {
   // Level 1: Exam ('alp' | 'groupd') & Level 2: Year / Stage
   const [selectedExamKey, setSelectedExamKey] = useState('alp');
@@ -444,6 +449,15 @@ export default function PYQExplorerView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      <ContinueTestsSection
+        savedSessions={savedSessions}
+        railwayTests={railwayTests}
+        loadingTestId={loadingTestId}
+        onResumeTest={onResumeTest}
+        onDiscardSavedSession={onDiscardSavedSession}
+        filterKinds={['pyq_topic', 'custom', 'adaptive', 'mistake_retest']}
+        heading="Continue your PYQ practice"
+      />
       {/* Topic-wise PYQ landing pages (real chapter weightage) */}
       <nav aria-label="Topic-wise PYQ pages" className="flex flex-wrap items-center gap-2 text-[13px]">
         <span className="font-bold text-[var(--rp-text)]">Topic PYQs:</span>
@@ -465,7 +479,7 @@ export default function PYQExplorerView({
               Topic-Wise Railway PYQ Explorer &amp; Quiz Engine
             </h1>
             <p className="text-xs sm:text-sm text-[var(--rp-text)] mt-2 leading-relaxed">
-              Within your target <b>examination</b> and <b>year</b>, select any <b>subject → chapter → specific topic</b> to practise, track chapter mastery, bookmark questions and start an instant CBT mock test.
+              Apne target <b>Exam</b> aur <b>Year</b> ke andar kisi bhi <b>Subject → Chapter → Specific Topic</b> par click karke practice karein, chapter mastery track karein, bookmark karein aur instant CBT Mock test lagayein.
             </p>
           </div>
 
@@ -618,7 +632,7 @@ export default function PYQExplorerView({
               {!session?.user ? (
                 <button
                   type="button"
-                  onClick={() => onOpenAuth('Please sign in to unlock the Shift 2–3 PYQs free of charge.')}
+                  onClick={() => onOpenAuth('Login karke Shifts 2–3 ke PYQs free mein unlock karein!')}
                   className="px-2.5 py-1 rounded-lg bg-[var(--rp-surface)] border border-[#1D6FB8] text-[var(--rp-link)] font-bold cursor-pointer"
                 >
                   Free Login
@@ -925,9 +939,9 @@ export default function PYQExplorerView({
       ) : pagedQuestions.length === 0 ? (
         <div className="py-14 px-4 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
           <BookOpen className="w-8 h-8 text-[var(--rp-text-muted)] mx-auto" />
-          <div className="text-sm font-bold text-[var(--rp-text)]">No PYQs were found for this filter.</div>
+          <div className="text-sm font-bold text-[var(--rp-text)]">Is filter ke liye koi PYQ nahi mila</div>
           <p className="text-xs text-[var(--rp-text-muted)]">
-            Please select a different chapter, topic or status filter.
+            Koi aur Chapter/Topic ya Status filter select karein.
           </p>
           <button
             type="button"

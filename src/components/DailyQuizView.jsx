@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Zap, Clock, Users, ArrowRight, Award, Trophy, Sparkles,
   CheckCircle2, XCircle, RotateCcw, ChevronRight, Bookmark,
@@ -15,6 +15,14 @@ import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import TelegramCta from './TelegramCta';
+import ContinueTestsSection from './ContinueTestsSection';
+import {
+  getSavedSession,
+  saveSavedSession,
+  removeSavedSession,
+} from '../utils/savedTestSessions';
+
+export const dailyQuizSessionId = (quizId) => `daily_quiz_${quizId}`;
 
 export default function DailyQuizView({
   lang = 'en',
@@ -26,6 +34,11 @@ export default function DailyQuizView({
   onOpenMistakes,
   onRecordStudy,
   studyStreak = null,
+  savedSessions = [],
+  resumeQuizId = null,
+  onResumeConsumed = null,
+  onDiscardSavedSession = null,
+  onSavedSessionsChanged = null,
 }) {
   const [activeTab, setActiveTab] = useState('today'); // 'today' | 'archive' | 'leaderboard'
   const [activeQuiz, setActiveQuiz] = useState(null);
@@ -78,12 +91,42 @@ export default function DailyQuizView({
     }
   };
 
+  const [runnerSavedSession, setRunnerSavedSession] = useState(null);
+  const openQuiz = (quiz) => {
+    setRunnerSavedSession(getSavedSession(dailyQuizSessionId(quiz.id)));
+    setActiveQuiz(quiz);
+  };
+  const resumeSavedQuiz = (sessionId) => {
+    const saved = getSavedSession(sessionId);
+    const quiz =
+      saved?.testSnapshot ||
+      DAILY_QUIZZES.find((q) => dailyQuizSessionId(q.id) === sessionId);
+    if (!quiz) return;
+    setRunnerSavedSession(saved);
+    setActiveQuiz(quiz);
+  };
+  useEffect(() => {
+    if (!resumeQuizId) return;
+    resumeSavedQuiz(resumeQuizId);
+    onResumeConsumed?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeQuizId]);
+
   const hi = lang === 'hi';
   const todayQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
   const archiveQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'ARCHIVE');
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="mb-7 [&_h2]:text-white">
+        <ContinueTestsSection
+          savedSessions={savedSessions}
+          onResumeTest={resumeSavedQuiz}
+          onDiscardSavedSession={onDiscardSavedSession}
+          filterKinds={['daily_quiz']}
+          heading="Continue your daily quiz"
+        />
+      </div>
       
       {/* Top Header Banner with Streak Counter */}
       <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 shadow-lg relative overflow-hidden mb-7">
@@ -91,7 +134,7 @@ export default function DailyQuizView({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase mb-3">
               <Zap className="w-3.5 h-3.5 fill-amber-300" />
-              <span>{hi ? 'निःशुल्क दैनिक अभ्यास' : 'Free Daily Practice'}</span>
+              <span>{hi ? 'मुफ़्त रोज़ अभ्यास स्ट्रीक' : 'Free Daily Practice Streak'}</span>
             </div>
 
             <p className="mb-2 text-sm">
@@ -106,23 +149,23 @@ export default function DailyQuizView({
               </a>
             </p>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              {hi ? 'दैनिक रेलवे प्रश्नोत्तरी' : 'Daily Railway Quiz'} — {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {hi ? 'रोज़ का रेलवे डेली क्विज़' : 'Daily Railway Quiz'} — {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
 {hi
-                ? 'विज्ञान के संख्यात्मक प्रश्नों, अंकगणित की संक्षिप्त विधियों और रेलवे सामान्य ज्ञान पर आधारित 10 चयनित प्रश्न। दैनिक अध्ययन क्रम बनाए रखने के लिए इन्हें 10 मिनट में हल करें। यह प्रश्नोत्तरी निःशुल्क और द्विभाषी (हिंदी तथा अंग्रेज़ी) है तथा इसमें तत्काल समाधान उपलब्ध हैं।'
-                : 'Ten selected questions covering science numerical problems, arithmetic shortcuts and railway general knowledge. Complete them in 10 minutes to maintain your daily study streak. This quiz is free and bilingual (Hindi and English), with solutions available immediately.'}
+                ? 'विज्ञान के न्यूमेरिकल, अंकगणित के शॉर्टकट और रेलवे GK के 10 चुने हुए प्रश्न। अपनी रोज़ की स्टडी स्ट्रीक बनाए रखने के लिए 10 मिनट में हल करें। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
+                : '10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-4 tabular-nums">
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Clock className="w-4 h-4 text-teal-400" /> {hi ? 'समय: 10 मिनट' : 'Duration: 10 minutes'}
+                <Clock className="w-4 h-4 text-teal-400" /> {hi ? '10 मिनट का समय' : '10 Mins Duration'}
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
                 <Award className="w-4 h-4 text-amber-400" /> {hi ? '10 अंक (+1.0, -0.33)' : '10 Marks (+1.0, -0.33)'}
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Users className="w-4 h-4 text-emerald-400" /> {hi ? 'द्विभाषी (हिंदी तथा अंग्रेज़ी)' : 'Bilingual (Hindi and English)'}
+                <Users className="w-4 h-4 text-emerald-400" /> Bilingual (हिंदी + English)
               </span>
             </div>
           </div>
@@ -133,14 +176,14 @@ export default function DailyQuizView({
               <Flame className="w-6 h-6 fill-amber-400" />
             </div>
             <div>
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{hi ? 'आपका दैनिक अध्ययन क्रम' : 'Your Daily Streak'}</div>
+              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Your Daily Streak</div>
               <div className="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">
-                {studyStreak ? studyStreak.activeStreak : streakData.streak} {hi ? 'दिन' : 'days'}
+                {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
               </div>
               <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
                 {streakData.totalSolved > 0
-                  ? hi ? `${streakData.totalSolved} प्रश्न हल किए गए \u2022 शुद्धता ${streakData.accuracy}%` : `${streakData.totalSolved} questions completed \u2022 ${streakData.accuracy}% accuracy`
-                  : hi ? 'आज की प्रश्नोत्तरी हल करके पहला दिन आरंभ करें।' : 'Take today\'s quiz to start Day 1 of your streak.'}
+                  ? `${streakData.totalSolved} Questions Solved \u2022 ${streakData.accuracy}% Acc.`
+                  : 'Aaj ka quiz karke Day 1 streak shuru karo'}
               </div>
             </div>
           </div>
@@ -158,7 +201,7 @@ export default function DailyQuizView({
           }`}
         >
           <Zap className="w-4 h-4" />
-          <span>{hi ? 'आज की प्रश्नोत्तरी' : "Today's Quizzes"} ({todayQuizzes.length})</span>
+          <span>Today&apos;s Live Quizzes ({todayQuizzes.length})</span>
         </button>
 
         <button
@@ -170,19 +213,19 @@ export default function DailyQuizView({
           }`}
         >
           <Calendar className="w-4 h-4" />
-          <span>{hi ? 'पिछले दिनों की प्रश्नोत्तरी' : 'Previous Quizzes'} ({archiveQuizzes.length})</span>
+          <span>Previous Days Archive ({archiveQuizzes.length})</span>
         </button>
 
       </div>
 
-      <nav aria-label={hi ? 'अतिरिक्त अभ्यास' : 'More practice'} className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-7">
-        <a href="/mock-tests" className="font-semibold text-[#1D6FB8] hover:underline">{hi ? 'पूर्ण मॉक टेस्ट' : 'Full CBT mock tests'}</a>
-        <a href="/pyq-explorer" className="font-semibold text-[#1D6FB8] hover:underline">{hi ? 'विषयवार पिछले वर्षों के प्रश्न' : 'Topic-wise PYQs'}</a>
+      <nav aria-label="More practice" className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-7">
+        <a href="/mock-tests" className="font-semibold text-[#1D6FB8] hover:underline">Full CBT mock tests</a>
+        <a href="/pyq-explorer" className="font-semibold text-[#1D6FB8] hover:underline">Topic-wise PYQs</a>
         <a href="/rrb-alp" className="font-semibold text-[#1D6FB8] hover:underline">RRB ALP</a>
         <a href="/rrb-ntpc" className="font-semibold text-[#1D6FB8] hover:underline">RRB NTPC</a>
         <a href="/rrb-group-d" className="font-semibold text-[#1D6FB8] hover:underline">RRB Group D</a>
         <a href={MONETIZATION_CONFIG.community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D6FB8] hover:underline">
-          {hi ? 'टेलीग्राम पर दैनिक प्रश्नोत्तरी' : 'Daily quiz on Telegram'} ({MONETIZATION_CONFIG.community.telegramChannelName})
+          Daily quiz on Telegram ({MONETIZATION_CONFIG.community.telegramChannelName})
         </a>
       </nav>
 
@@ -218,37 +261,37 @@ export default function DailyQuizView({
 
                 <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center text-xs mb-4">
                   <div>
-                    <div className="text-slate-400 text-[10px]">{hi ? 'प्रश्न' : 'Questions'}</div>
-                    <div className="font-extrabold text-white mt-0.5">{quiz.questionsCount}</div>
+                    <div className="text-slate-400 text-[10px]">Questions</div>
+                    <div className="font-extrabold text-white mt-0.5">{quiz.questionsCount} Qs</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">{hi ? 'अंक' : 'Marks'}</div>
-                    <div className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks}</div>
+                    <div className="text-slate-400 text-[10px]">Marks</div>
+                    <div className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">{hi ? 'समय' : 'Time'}</div>
-                    <div className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} {hi ? 'मिनट' : 'minutes'}</div>
+                    <div className="text-slate-400 text-[10px]">Time</div>
+                    <div className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
                   </div>
                 </div>
 
                 <div className="text-[11px] text-slate-400 space-y-1 mb-5">
                   <div className="flex items-center gap-1.5 text-teal-300">
                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                    <span>{hi ? 'द्विभाषी (हिंदी तथा अंग्रेज़ी)' : 'Bilingual (Hindi and English)'}</span>
+                    <span>Bilingual (English & हिन्दी)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                    <span>{hi ? 'तत्काल परिणाम और समाधान समीक्षा' : 'Immediate score and solution review'}</span>
+                    <span>Instant Scorecard + Solution Review</span>
                   </div>
                 </div>
               </div>
 
               <button
-                onClick={() => setActiveQuiz(quiz)}
+                onClick={() => openQuiz(quiz)}
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-950 hover:scale-[1.01] active:scale-98 transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-slate-950" />
-                <span>{hi ? 'निःशुल्क प्रश्नोत्तरी आरंभ करें' : 'Start the Free Quiz'}</span>
+                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Start Rapid Quiz (Free)'}</span>
               </button>
             </div>
           ))}
@@ -279,26 +322,26 @@ export default function DailyQuizView({
 
                 <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950/60 border border-slate-800 text-center text-xs mb-4">
                   <div>
-                    <div className="text-slate-400 text-[10px]">{hi ? 'प्रश्न' : 'Questions'}</div>
-                    <div className="font-bold text-white mt-0.5">{quiz.questionsCount}</div>
+                    <div className="text-slate-400 text-[10px]">Questions</div>
+                    <div className="font-bold text-white mt-0.5">{quiz.questionsCount} Qs</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">{hi ? 'अंक' : 'Marks'}</div>
-                    <div className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks}</div>
+                    <div className="text-slate-400 text-[10px]">Marks</div>
+                    <div className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">{hi ? 'समय' : 'Time'}</div>
-                    <div className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} {hi ? 'मिनट' : 'minutes'}</div>
+                    <div className="text-slate-400 text-[10px]">Time</div>
+                    <div className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
                   </div>
                 </div>
               </div>
 
               <button
-                onClick={() => setActiveQuiz(quiz)}
+                onClick={() => openQuiz(quiz)}
                 className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs flex items-center justify-center gap-2 border border-slate-700 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>{hi ? 'पिछली प्रश्नोत्तरी पुनः हल करें' : 'Retake This Quiz'}</span>
+                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Re-attempt Past Quiz'}</span>
               </button>
             </div>
           ))}
@@ -308,11 +351,13 @@ export default function DailyQuizView({
       {activeQuiz && (
         <RapidQuizRunnerModal
           quiz={activeQuiz}
+          savedSession={runnerSavedSession}
+          onSavedSessionsChanged={onSavedSessionsChanged}
           user={user}
           hasPassPro={hasPassPro}
           onOpenAuth={onOpenAuth}
           onOpenPassPro={onOpenPassPro}
-          onClose={() => setActiveQuiz(null)}
+          onClose={() => { setActiveQuiz(null); setRunnerSavedSession(null); onSavedSessionsChanged?.(); }}
           onFinishQuiz={saveStats}
           onOpenMistakes={onOpenMistakes}
         />
@@ -324,6 +369,8 @@ export default function DailyQuizView({
 // Subcomponent: Dedicated In-built 10-Question Quiz Runner Modal
 function RapidQuizRunnerModal({
   quiz,
+  savedSession = null,
+  onSavedSessionsChanged = null,
   user = null,
   hasPassPro = false,
   onOpenAuth = null,
@@ -332,11 +379,11 @@ function RapidQuizRunnerModal({
   onFinishQuiz,
   onOpenMistakes,
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState({});
-  const [timeLeft, setTimeLeft] = useState(quiz.durationMins * 60);
+  const [currentIndex, setCurrentIndex] = useState(() => savedSession?.currentIndex ?? 0);
+  const [answers, setAnswers] = useState(() => savedSession?.answers ?? {});
+  const [timeLeft, setTimeLeft] = useState(() => savedSession?.timeLeft ?? quiz.durationMins * 60);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [lang, setLang] = useState('hi');
+  const [lang, setLang] = useState(() => savedSession?.globalLang ?? 'hi');
   const [showReview, setShowReview] = useState(false);
   const [challengeCopied, setChallengeCopied] = useState(false);
 
@@ -347,15 +394,79 @@ function RapidQuizRunnerModal({
     setChallengeCopied(true);
     setTimeout(() => setChallengeCopied(false), 2000);
     const qPreview = String(currentQ?.question?.hi || currentQ?.question?.en || 'Railway CBT PYQ').slice(0, 100);
-    const waText = `*RailwayPrep MCQ Challenge*
-Can you answer this question correctly?
-"${qPreview}"
-Answer here:
-${shareUrl}`;
+    const waText = `⚔️ *RailwayPrep MCQ Challenge!*\nक्या तुम इस सवाल का सही जवाब दे सकते हो?\n"${qPreview}"\n👇 अभी जवाब दो:\n${shareUrl}`;
     if (typeof window !== 'undefined' && navigator.share) {
       navigator.share({ title: 'RailwayPrep MCQ Challenge', text: waText, url: shareUrl }).catch(() => {});
     }
   };
+
+  const sessionId = dailyQuizSessionId(quiz.id);
+  const buildSession = () => ({
+    testId: sessionId,
+    testTitle: quiz.title,
+    kind: 'daily_quiz',
+    totalQuestions: quiz.questions?.length || quiz.questionsCount || null,
+    durationMinutes: quiz.durationMins,
+    hasStarted: true,
+    globalLang: lang,
+    currentIndex,
+    answers,
+    timeLeft,
+    savedAt: Date.now(),
+    testSnapshot: quiz,
+  });
+  // Autosave progress so closing the quiz keeps it resumable everywhere.
+  useEffect(() => {
+    if (isSubmitted) return;
+    saveSavedSession(buildSession());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentIndex, answers, timeLeft, lang, isSubmitted]);
+
+  const handleSaveAndExit = () => {
+    if (!isSubmitted) saveSavedSession(buildSession());
+    onSavedSessionsChanged?.();
+    onClose?.();
+  };
+
+  // Swipe left/right between questions; vertical scroll untouched.
+  const touchStartRef = useRef(null);
+  const [showSwipeHint, setShowSwipeHint] = useState(() => {
+    try { return !localStorage.getItem('railwayprep_swipe_hint_seen'); } catch { return false; }
+  });
+  const goNext = () => setCurrentIndex((i) => Math.min((quiz.questions?.length || 1) - 1, i + 1));
+  const goPrev = () => setCurrentIndex((i) => Math.max(0, i - 1));
+  const handleTouchStart = (e) => {
+    const t = e.touches?.[0];
+    if (!t || e.target.closest('select, input, textarea, [data-no-swipe]')) {
+      touchStartRef.current = null;
+      return;
+    }
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+  const handleTouchEnd = (e) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const t = e.changedTouches?.[0];
+    if (!t) return;
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    setShowSwipeHint(false);
+    try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {}
+    if (dx < 0) goNext(); else goPrev();
+  };
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [quiz.questions?.length]);
 
   // Timer
   useEffect(() => {
@@ -393,6 +504,8 @@ ${shareUrl}`;
   const handleSubmit = () => {
     if (isSubmitted) return;
     setIsSubmitted(true);
+    removeSavedSession(sessionId);
+    onSavedSessionsChanged?.();
     
     // Calculate stats
     let correct = 0;
@@ -507,11 +620,11 @@ ${shareUrl}`;
             <button
               type="button"
               onClick={handleShareChallenge}
-              title={lang === 'hi' ? 'प्रश्न का लिंक साझा करें' : 'Copy or share the question link'}
+              title="Copy or Share 1-Question Challenge Link"
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-xs font-bold text-amber-300 hover:bg-amber-500/25 cursor-pointer"
             >
               {challengeCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Swords className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{challengeCopied ? (lang === 'hi' ? 'लिंक प्रतिलिपि किया गया' : 'Link copied') : lang === 'hi' ? 'साझा करें' : 'Share'}</span>
+              <span className="hidden sm:inline">{challengeCopied ? 'Link Copied!' : 'Challenge'}</span>
             </button>
 
             {/* Lang switcher */}
@@ -532,7 +645,9 @@ ${shareUrl}`;
             )}
 
             <button
-              onClick={onClose}
+              onClick={handleSaveAndExit}
+              title="Save & exit — resume anytime"
+              aria-label="Save and exit quiz"
               className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
             >
               <X className="w-5 h-5" />
@@ -541,7 +656,17 @@ ${shareUrl}`;
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar py-4 space-y-4">
+        <div
+          className="flex-1 overflow-y-auto custom-scrollbar py-4 space-y-4 touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {showSwipeHint && !isSubmitted && (
+            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-teal-500/10 border border-teal-500/30 text-xs text-teal-200">
+              <span>Swipe left or right to move between questions. Closing the quiz saves your progress.</span>
+              <button type="button" onClick={() => { setShowSwipeHint(false); try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {} }} className="font-bold text-teal-300 hover:underline cursor-pointer shrink-0">Got it</button>
+            </div>
+          )}
           
           {/* Result view if submitted */}
           {isSubmitted && !showReview ? (
@@ -551,36 +676,36 @@ ${shareUrl}`;
               </div>
 
               <div>
-                <h4 className="text-xl sm:text-2xl font-black text-white">{lang === 'hi' ? 'प्रश्नोत्तरी पूर्ण हुई' : 'Quiz Completed'}</h4>
-                <p className="text-xs text-slate-400 mt-1">{lang === 'hi' ? 'आपके उत्तरों का मूल्यांकन +1.00 / −0.33 अंकन के अनुसार किया गया है।' : 'Your answers have been evaluated using +1.00 / −0.33 marking.'}</p>
+                <h4 className="text-xl sm:text-2xl font-black text-white">Quiz Completed! 🎉</h4>
+                <p className="text-xs text-slate-400 mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
               </div>
 
               {/* Scorecard */}
               <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center">
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'hi' ? 'प्राप्तांक' : 'Score'}</div>
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">Score</div>
                   <div className="text-xl font-black text-teal-400 mt-0.5">{score} <span className="text-xs text-slate-500">/ 10</span></div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'hi' ? 'शुद्धता' : 'Accuracy'}</div>
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">Accuracy</div>
                   <div className="text-xl font-black text-amber-400 mt-0.5">{accuracy}%</div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'hi' ? 'लिया गया समय' : 'Time Taken'}</div>
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">Time Taken</div>
                   <div className="text-xl font-black text-emerald-400 mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
                 </div>
               </div>
 
               {/* Breakdown */}
               <div className="flex items-center justify-center gap-6 text-xs font-semibold">
-                <span className="text-emerald-400">✓ {correctCount} {lang === 'hi' ? 'सही' : 'correct'}</span>
-                <span className="text-rose-400">✗ {wrongCount} {lang === 'hi' ? 'गलत' : 'incorrect'}</span>
-                <span className="text-slate-400">○ {unattemptedCount} {lang === 'hi' ? 'छोड़े गए' : 'skipped'}</span>
+                <span className="text-emerald-400">✓ {correctCount} Correct</span>
+                <span className="text-rose-400">✗ {wrongCount} Incorrect</span>
+                <span className="text-slate-400">○ {unattemptedCount} Skipped</span>
               </div>
 
               {wrongCount > 0 && (
                 <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300">
-                  {lang === 'hi' ? <>{wrongCount} गलत प्रश्न आपकी <strong>गलती नोटबुक</strong> में स्वतः सहेज लिए गए हैं।</> : <>{wrongCount} incorrect questions have been saved automatically to your <strong>Mistake Notebook</strong>.</>}
+                  📌 {wrongCount} गलत सवाल आपकी <strong>'गलती डायरी (Mistake Notebook)'</strong> में ऑटो-सेव हो चुके हैं!
                 </div>
               )}
 
@@ -590,7 +715,7 @@ ${shareUrl}`;
                   onClick={() => { onClose?.(); onOpenMistakes(); }}
                   className="w-full py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 font-bold text-xs cursor-pointer"
                 >
-                  {lang === 'hi' ? 'गलत प्रश्न दोहराएँ — गलती नोटबुक खोलें' : 'Review Incorrect Questions — Open Mistake Notebook'} ({wrongCount})
+                  📌 गलतियाँ दोहराएँ — गलती डायरी खोलें ({wrongCount})
                 </button>
               )}
 
@@ -602,13 +727,13 @@ ${shareUrl}`;
                   onClick={() => setShowReview(true)}
                   className="flex-1 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg"
                 >
-                  {lang === 'hi' ? 'सभी प्रश्न और समाधान देखें' : 'Review All Questions and Solutions'}
+                  Review All Questions & Solutions
                 </button>
                 <button
                   onClick={onClose}
                   className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer border border-slate-700"
                 >
-                  {lang === 'hi' ? 'समाप्त' : 'Done'}
+                  Done
                 </button>
               </div>
             </div>
@@ -643,7 +768,7 @@ ${shareUrl}`;
               {/* Question Text */}
               <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
                 <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                  <span className="font-bold text-teal-400">{lang === 'hi' ? `प्रश्न ${currentIndex + 1} / ${questions.length}` : `Question ${currentIndex + 1} of ${questions.length}`}</span>
+                  <span className="font-bold text-teal-400">Question {currentIndex + 1} of {questions.length}</span>
                   <span>+1.00 / -0.33</span>
                 </div>
                 <QuestionContentRenderer
@@ -691,7 +816,7 @@ ${shareUrl}`;
               {/* Solution box in review mode */}
               {isSubmitted && currentQ.solution && (
                 <div className="p-4 rounded-xl bg-slate-950 border border-teal-500/30 text-xs space-y-2">
-                  <div className="font-bold text-teal-400">{lang === 'hi' ? 'विस्तृत समाधान:' : 'Detailed Solution:'}</div>
+                  <div className="font-bold text-teal-400">💡 विस्तृत समाधान (Solution):</div>
                   <div className="text-slate-300 leading-relaxed">
                     <MathText text={lang === 'hi' ? (currentQ.solution?.hi || currentQ.solution?.en) : (currentQ.solution?.en || currentQ.solution?.hi)} />
                   </div>
@@ -746,7 +871,7 @@ ${shareUrl}`;
                 onClick={handleClear}
                 className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white text-xs cursor-pointer border border-slate-800"
               >
-                {lang === 'hi' ? 'चयन हटाएँ' : 'Clear'}
+                Clear
               </button>
 
               <div className="flex items-center gap-2">
@@ -755,21 +880,21 @@ ${shareUrl}`;
                   onClick={() => setCurrentIndex(prev => prev - 1)}
                   className="px-3 py-2 rounded-xl bg-slate-900 disabled:opacity-40 text-slate-300 text-xs font-bold cursor-pointer border border-slate-800"
                 >
-                  {lang === 'hi' ? 'पिछला' : 'Previous'}
+                  Prev
                 </button>
                 {currentIndex < questions.length - 1 ? (
                   <button
                     onClick={() => setCurrentIndex(prev => prev + 1)}
                     className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-black cursor-pointer shadow"
                   >
-                    {lang === 'hi' ? 'अगला' : 'Next'}
+                    Next
                   </button>
                 ) : (
                   <button
                     onClick={handleSubmit}
                     className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-black cursor-pointer shadow-lg"
                   >
-                    {lang === 'hi' ? 'प्रश्नोत्तरी जमा करें' : 'Submit Quiz'}
+                    Submit Quiz
                   </button>
                 )}
               </div>
@@ -782,14 +907,14 @@ ${shareUrl}`;
                   onClick={() => setCurrentIndex(prev => prev - 1)}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 disabled:opacity-40 text-xs font-bold text-slate-300 border border-slate-800 cursor-pointer"
                 >
-                  ← {lang === 'hi' ? 'पिछला' : 'Previous'}
+                  ← Previous
                 </button>
                 <button
                   disabled={currentIndex === questions.length - 1}
                   onClick={() => setCurrentIndex(prev => prev + 1)}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 disabled:opacity-40 text-xs font-bold text-slate-300 border border-slate-800 cursor-pointer"
                 >
-                  {lang === 'hi' ? 'अगला' : 'Next'} →
+                  Next →
                 </button>
               </div>
 
@@ -797,7 +922,7 @@ ${shareUrl}`;
                 onClick={onClose}
                 className="px-4 py-1.5 rounded-lg bg-teal-500 text-slate-950 font-bold text-xs cursor-pointer"
               >
-                {lang === 'hi' ? 'समीक्षा बंद करें' : 'Close Review'}
+                Close Review
               </button>
             </div>
           )}

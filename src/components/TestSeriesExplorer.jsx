@@ -15,6 +15,7 @@ import {
   Play,
 } from 'lucide-react';
 import TestCard from './TestCard';
+import ContinueTestsSection from './ContinueTestsSection';
 import AdBanner from './AdBanner';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
 import { TEST_COUNT_LABEL } from '../constants';
@@ -36,6 +37,7 @@ export default function TestSeriesExplorer({
   getTestAccess,
   isGuestDemoTest,
   savedSession,
+  savedSessions = [],
   attemptSummaries = {},
   loadingTestId,
   onStartMock,
@@ -270,9 +272,9 @@ export default function TestSeriesExplorer({
   }, [countFetchIds]);
 
   const suggestedTest = useMemo(() => {
-    if (savedSession?.testId) {
-      const found = railwayTests.find((t) => t.id === savedSession.testId);
-      if (found) return { kind: 'resume', test: found };
+    const latestSaved = savedSessions.find((x) => railwayTests.some((t) => t.id === x.testId));
+    if (latestSaved) {
+      return { kind: 'resume', test: railwayTests.find((t) => t.id === latestSaved.testId) };
     }
     const pool = railwayTests;
     const unattemptedFree =
@@ -280,7 +282,7 @@ export default function TestSeriesExplorer({
       pool.find((t) => getTestAccess(t) === 'open') ||
       railwayTests[0];
     return unattemptedFree ? { kind: 'suggested', test: unattemptedFree } : null;
-  }, [savedSession, railwayTests, getTestAccess, attemptSummaries]);
+  }, [savedSessions, railwayTests, getTestAccess, attemptSummaries]);
 
   // Step Up (One Folder Level Back)
   const handleBackOneStep = () => {
@@ -439,6 +441,14 @@ export default function TestSeriesExplorer({
         </div>
       </div>
 
+      <ContinueTestsSection
+        savedSessions={savedSessions}
+        railwayTests={railwayTests}
+        loadingTestId={loadingTestId}
+        onResumeTest={onResumeTest}
+        onDiscardSavedSession={onDiscardSavedSession}
+      />
+
       {/* SEARCH OVERRIDE */}
       {searchQuery.trim() ? (
         <div className="space-y-4">
@@ -461,7 +471,7 @@ export default function TestSeriesExplorer({
                 test={test}
                 accessStatus={getTestAccess(test)}
                 isGuestDemo={isGuestDemoTest(test)}
-                savedSession={savedSession}
+                savedSession={savedSessions.find((x) => x.testId === test.id) || null}
                 attemptSummary={attemptSummaries[test.id]}
                 participantsCount={participantsCounts[test.id] ?? null}
                 loadingTestId={loadingTestId}
@@ -1046,7 +1056,7 @@ export default function TestSeriesExplorer({
                     test={test}
                     accessStatus={getTestAccess(test)}
                     isGuestDemo={isGuestDemoTest(test)}
-                    savedSession={savedSession}
+                    savedSession={savedSessions.find((x) => x.testId === test.id) || null}
                     attemptSummary={attemptSummaries[test.id]}
                     participantsCount={participantsCounts[test.id] ?? null}
                     loadingTestId={loadingTestId}

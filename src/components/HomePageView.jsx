@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import HeroSection from './HeroSection';
 import LiveNoticeTicker from './LiveNoticeTicker';
 import StudentRetentionHub from './StudentRetentionHub';
+import ContinueTestsSection from './ContinueTestsSection';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const HomeBelowFold = lazyWithRetry(() => import('./HomeBelowFold'), lazy);
@@ -13,6 +14,7 @@ export default function HomePageView({
   attemptSummaries,
   railwayTests,
   savedSession,
+  savedSessions = [],
   loadingTestId,
   selectedLang,
   publicStats,
@@ -35,6 +37,17 @@ export default function HomePageView({
 }) {
   return (
     <div className="bg-white text-[#1C2733]">
+      {savedSessions.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+          <ContinueTestsSection
+            savedSessions={savedSessions}
+            railwayTests={railwayTests}
+            loadingTestId={loadingTestId}
+            onResumeTest={onResumeTest}
+            onDiscardSavedSession={onDiscardSavedSession}
+          />
+        </div>
+      )}
       <HeroSection
         onStartMock={() => onStartMock(railwayTests[0])}
         onExploreNotes={() => {
@@ -75,6 +88,7 @@ export default function HomePageView({
           attemptSummaries={attemptSummaries}
           railwayTests={railwayTests}
           savedSession={savedSession}
+          savedSessions={savedSessions}
           loadingTestId={loadingTestId}
           isPaidPro={isPaidPro}
           onStartMock={onStartMock}
