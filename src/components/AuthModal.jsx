@@ -174,6 +174,16 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     }
   };
 
+  // Free-tier substitute for leaked-password protection: basic strength
+  // check on signup/reset (min 8 chars, letter + number, common list).
+  const validatePassword = (pw) => {
+    const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
+    if (!pw || pw.length < 8) return 'Password kam se kam 8 akshar ka rakhein.';
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password mein akshar aur number dono rakhein, jaise Ram2026@rail.';
+    if (common.includes(pw.toLowerCase())) return 'Ye password bahut aam hai, kuch alag rakhein.';
+    return '';
+  };
+
   const handleEmailAuth = async (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -185,6 +195,8 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
         if (!fullName.trim()) {
           throw new Error('कृपया अपना पूरा नाम लिखें (Please enter your full name)');
         }
+        const pwError = validatePassword(password);
+        if (pwError) throw new Error(pwError);
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -251,6 +263,11 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
+    const pwError = validatePassword(password);
+    if (pwError) {
+      setErrorMsg(pwError);
+      return;
+    }
     setLoading(true);
     try {
       const { data, error } = await supabase.auth.updateUser({ password });
