@@ -1244,7 +1244,7 @@ export default function TestResultModal({
             wrongCount={wrongCount}
             timeTakenText={formatTime(timeTakenSeconds)}
             percentile={displayPercentile}
-            rankLabel={rankLabel}
+            rankLabel={displayPercentile ? rankLabel : null}
             cutoffInfo={{
               badge: cutoffBadge,
               shortText: cutoffShort,

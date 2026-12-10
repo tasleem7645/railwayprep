@@ -15,6 +15,7 @@ import { buildChallengeUrl } from '../utils/challengeLinkHelper';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import TelegramCta from './TelegramCta';
+import ShareScoreCardModal from './ShareScoreCardModal';
 import ContinueTestsSection from './ContinueTestsSection';
 import {
   getSavedSession,
@@ -386,6 +387,7 @@ function RapidQuizRunnerModal({
   const [lang, setLang] = useState(() => savedSession?.globalLang ?? 'hi');
   const [showReview, setShowReview] = useState(false);
   const [challengeCopied, setChallengeCopied] = useState(false);
+  const [showShareCard, setShowShareCard] = useState(false);
 
   const handleShareChallenge = () => {
     const shareUrl = buildChallengeUrl(quiz.id, currentIndex);
@@ -721,6 +723,15 @@ function RapidQuizRunnerModal({
 
               <TelegramCta placement="daily-quiz-complete" variant="dark" className="text-left" />
 
+              <button
+                type="button"
+                onClick={() => setShowShareCard(true)}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs cursor-pointer flex items-center justify-center gap-2"
+              >
+                <Share2 className="w-4 h-4" />
+                {lang === 'hi' ? 'स्कोर कार्ड साझा करें (WhatsApp / Telegram)' : 'Share Score Card (WhatsApp / Telegram)'}
+              </button>
+
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
@@ -929,6 +940,23 @@ function RapidQuizRunnerModal({
         </div>
 
       </div>
+      {showShareCard && (
+        <ShareScoreCardModal
+          test={{ id: quiz.id, title: quiz.title, maxMarks: quiz.maxMarks || questions.length }}
+          score={score}
+          accuracy={accuracy}
+          correctCount={correctCount}
+          wrongCount={wrongCount}
+          timeTakenText={formatTimer(quiz.durationMins * 60 - timeLeft)}
+          percentile={null}
+          rankLabel={null}
+          cutoffInfo={null}
+          user={null}
+          profile={null}
+          studyStreak={null}
+          onClose={() => setShowShareCard(false)}
+        />
+      )}
     </div>
   );
 }

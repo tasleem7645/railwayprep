@@ -20,6 +20,8 @@ const TOOLS = [
   ['tools/railway-typing-test','Typing Test + CBAT','टाइपिंग टेस्ट + CBAT','Check your 60-second typing speed and accuracy. No login required.','60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
   ['contribute','Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें','Correct an error, or submit a new question or notes, and earn points after review.','कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें।'],
   ['open-question-bank','Open Question Bank','खुला प्रश्न बैंक','Teachers, blogs and channels may use our open PYQ pages with credit and a link.','शिक्षक, ब्लॉग और चैनल हमारे खुले PYQ पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
+  ['daily-quiz-widget','Daily Quiz Widget for Your Website','अपनी वेबसाइट के लिए दैनिक प्रश्नोत्तरी विजेट','Add today\u2019s railway daily quiz to your website or blog with one line of embed code. Free, with attribution.','एक पंक्ति के एम्बेड कोड से आज की रेलवे दैनिक प्रश्नोत्तरी अपनी वेबसाइट या ब्लॉग पर लगाएँ। निःशुल्क, श्रेय सहित।'],
+  ['telegram-daily-question','Daily Question on Telegram','Telegram पर प्रतिदिन प्रश्न','Free bilingual PYQ quiz polls on Telegram every day at 10 AM and 6 PM IST, with instant answers.','प्रतिदिन प्रातः 10 बजे व सायं 6 बजे Telegram पर द्विभाषी PYQ क्विज़ पोल, तत्काल उत्तर सहित।'],
 ];
 
 function Share({text,path}) {
@@ -214,6 +216,7 @@ function OpenBank({lang,nav}) {
     <div className="flex flex-wrap gap-2">
       <button onClick={()=>nav('pyq-explorer')} className="px-4 py-2.5 rounded-xl bg-[#F06414] text-white font-black">{hi?'PYQ बैंक खोलें':'Open PYQ Bank'}</button>
       <button onClick={()=>nav('contribute')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'प्रश्न का योगदान दें':'Contribute a Question'}</button>
+      <button onClick={()=>nav(hi?'hi/daily-quiz-widget':'daily-quiz-widget')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'दैनिक प्रश्नोत्तरी विजेट लगाएँ':'Embed the Daily Quiz Widget'}</button>
     </div>
     <label className="text-sm text-slate-300 block">{hi?'अपनी वेबसाइट पर लगाने के लिए लिंक कोड':'Link code to add to your website'}<textarea readOnly rows={2} className={inp} value={snippet} onFocus={e=>e.target.select()} /></label>
     <p className="text-xs text-slate-400">{hi?'विद्यार्थियों द्वारा भेजे गए नोट्स और प्रश्न समीक्षा के बाद ही खुले बैंक में योगदानकर्ता के नाम सहित शामिल किए जाएँगे।':'Notes and questions submitted by students will be added to the open bank only after review, with the contributor’s name.'}</p>

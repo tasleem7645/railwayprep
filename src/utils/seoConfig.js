@@ -377,6 +377,26 @@ export const FREE_TOOLS_SEO_ROUTES = [
   { routeKey: 'hi/open-question-bank', path: '/hi/open-question-bank', lang: 'hi', title: 'शिक्षकों व ब्लॉग के लिए खुला रेलवे सवाल बैंक | RailwayPrep PRO', description: 'RailwayPrep PRO के नाम और लिंक के साथ खुले रेलवे PYQ पेज इस्तेमाल करें। शिक्षकों, ब्लॉग व Telegram चैनलों के लिए।', keywords: 'railway free tools hindi, open-question-bank', changefreq: 'weekly', priority: '0.9', ogType: 'website' },
 ];
 
+
+// Reach-expansion routes: embeddable daily-quiz widget + Telegram daily question.
+// The embed route itself is noindex (it exists to be framed by other sites);
+// the landing pages are indexable EN/HI pairs.
+export const REACH_SEO_ROUTES = [
+  { routeKey: 'daily-quiz-widget', path: '/daily-quiz-widget', title: 'Free Daily Quiz Widget for Your Website | RailwayPrep PRO', description: 'Add a free embeddable railway daily quiz widget to your website or blog. Five fresh bilingual questions every day with instant feedback, no login and no advertisements.', keywords: 'railway daily quiz widget, embed quiz widget, free quiz widget for website, rrb daily quiz embed', changefreq: 'weekly', priority: '0.85', ogType: 'website' },
+  { routeKey: 'hi/daily-quiz-widget', path: '/hi/daily-quiz-widget', lang: 'hi', title: 'अपनी वेबसाइट के लिए मुफ़्त दैनिक प्रश्नोत्तरी विजेट | RailwayPrep PRO', description: 'अपनी वेबसाइट या ब्लॉग पर मुफ़्त रेलवे दैनिक प्रश्नोत्तरी विजेट लगाएँ। प्रतिदिन पाँच नए द्विभाषी प्रश्न, तत्काल परिणाम, बिना लॉगिन और बिना विज्ञापन।', keywords: 'railway daily quiz widget hindi, quiz widget website hindi, rrb daily quiz embed', changefreq: 'weekly', priority: '0.85', ogType: 'website' },
+  { routeKey: 'telegram-daily-question', path: '/telegram-daily-question', title: 'Daily Railway Question on Telegram — Free Quiz Polls | RailwayPrep PRO', description: 'Join the RailwayPrep Telegram channel for free bilingual PYQ quiz polls every day at 10 AM and 6 PM IST, with instant answers, GK capsules and formula cards.', keywords: 'railway telegram channel, rrb daily question telegram, railway quiz poll telegram, railwayprep telegram', changefreq: 'weekly', priority: '0.85', ogType: 'website' },
+  { routeKey: 'hi/telegram-daily-question', path: '/hi/telegram-daily-question', lang: 'hi', title: 'Telegram पर प्रतिदिन रेलवे प्रश्न — मुफ़्त क्विज़ पोल | RailwayPrep PRO', description: 'RailwayPrep Telegram चैनल से जुड़ें और प्रतिदिन प्रातः 10 बजे व सायं 6 बजे द्विभाषी PYQ क्विज़ पोल, तत्काल उत्तर, GK कैप्सूल और सूत्र कार्ड मुफ़्त पाएँ।', keywords: 'railway telegram channel hindi, rrb daily question telegram, railway quiz poll', changefreq: 'weekly', priority: '0.85', ogType: 'website' },
+  { routeKey: 'embed/daily-quiz', path: '/embed/daily-quiz', title: 'Railway Daily Quiz | RailwayPrep PRO', description: 'Embeddable railway daily quiz widget by RailwayPrep PRO. Five questions with instant feedback, no login required.', keywords: 'railway daily quiz embed', changefreq: 'daily', priority: '0.1', ogType: 'website', noindex: true },
+];
+
+export const REACH_ROUTE_KEYS = ['daily-quiz-widget', 'telegram-daily-question'];
+export function isReachRoute(routeKey = '') {
+  return REACH_ROUTE_KEYS.includes(String(routeKey || '').toLowerCase().replace(/^hi\//, ''));
+}
+export function isEmbedRoute(routeKey = '') {
+  return String(routeKey || '').toLowerCase() === 'embed/daily-quiz';
+}
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -911,6 +931,7 @@ export const SEO_ROUTES = [
   ...NOTES_CATEGORY_SEO_ROUTES,
   ...STUDY_PLAN_SEO_ROUTES,
   ...FREE_TOOLS_SEO_ROUTES,
+  ...REACH_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
 ];
 
@@ -957,6 +978,10 @@ export const HREFLANG_PAIRS = {
   'hi/rrb-technician': { en: '/rrb-technician', hi: '/hi/rrb-technician' },
   'rrb-je': { en: '/rrb-je', hi: '/hi/rrb-je' },
   'hi/rrb-je': { en: '/rrb-je', hi: '/hi/rrb-je' },
+  'daily-quiz-widget': { en: '/daily-quiz-widget', hi: '/hi/daily-quiz-widget' },
+  'hi/daily-quiz-widget': { en: '/daily-quiz-widget', hi: '/hi/daily-quiz-widget' },
+  'telegram-daily-question': { en: '/telegram-daily-question', hi: '/hi/telegram-daily-question' },
+  'hi/telegram-daily-question': { en: '/telegram-daily-question', hi: '/hi/telegram-daily-question' },
   'daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'hi/daily-quiz': { en: '/daily-quiz', hi: '/hi/daily-quiz' },
   'current-affairs': { en: '/current-affairs', hi: '/hi/current-affairs' },
@@ -1225,6 +1250,7 @@ export function applyDocumentSeo(routeKey) {
 
   setMeta('meta[name="description"]', 'content', meta.description);
   setMeta('meta[name="keywords"]', 'content', meta.keywords);
+  setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow');
   setMeta('meta[property="og:title"]', 'content', meta.title);
   setMeta('meta[property="og:description"]', 'content', meta.description);
   setMeta('meta[property="og:url"]', 'content', fullUrl);
