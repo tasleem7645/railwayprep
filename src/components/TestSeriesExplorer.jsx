@@ -313,7 +313,7 @@ export default function TestSeriesExplorer({
   );
 
   return (
-    <div className="bg-[#F2F4F7] text-[#1C2733]">
+    <div className="bg-white text-[#1C2733]">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
       {/* Catalog Hero Header + Search */}
       <div className="space-y-2">

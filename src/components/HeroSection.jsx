@@ -67,7 +67,7 @@ export default function HeroSection({
   };
 
   return (
-    <section className="bg-[#F2F4F7] border-b border-[#DFE3E8]">
+    <section className="bg-white border-b border-[#DFE3E8]">
       {/* Thin answer-key strip (no invented counts) */}
       {(onOpenParamedicalKey || onOpenAnswerKey) && (
         <div className="bg-white border-b border-[#DFE3E8]">
@@ -102,10 +102,10 @@ export default function HeroSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-7">
-            <h1 className="text-[24px] sm:text-[28px] font-bold text-[#102A43] leading-tight">
+            <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
               Crack Railway Exams 2026
             </h1>
-            <p className="mt-2 text-[13.5px] sm:text-sm text-[#3D4A57] leading-relaxed max-w-xl">
+            <p className="mt-2.5 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-xl">
               Bilingual (हिंदी + English) CBT mock tests in the TCS iON pattern, previous-year
               questions with solutions, answer-key score checking, and NCERT-based revision notes
               for ALP, NTPC, Group D, Technician, JE and RPF.
@@ -137,7 +137,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={onStartMock}
-                className="rp-btn-primary min-h-[42px] px-5 cursor-pointer"
+                className="rp-btn-primary min-h-[44px] px-5 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-white" aria-hidden="true" />
                 Start Free Mock
@@ -146,7 +146,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={onExploreNotes}
-                className="rp-btn-secondary min-h-[42px] px-5 cursor-pointer"
+                className="rp-btn-secondary min-h-[44px] px-5 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
                 Notes &amp; NCERT Revision
@@ -199,10 +199,10 @@ export default function HeroSection({
           </div>
 
           {/* Live sample question */}
-          <div className="lg:col-span-5 rp-card p-4">
+          <div className="lg:col-span-5 rp-card p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#DFE3E8]">
               <div>
-                <h2 className="text-[14px] font-semibold text-[#1C2733]">Try a sample question</h2>
+                <h2 className="text-[16px] font-semibold text-[#1C2733]">Try a sample question</h2>
                 <p className="text-[12px] text-[#68707A]">{item.tag}</p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -224,7 +224,7 @@ export default function HeroSection({
               </div>
             </div>
 
-            <p className="text-[13.5px] font-medium text-[#1C2733] leading-relaxed mb-3">
+            <p className="text-[15px] font-medium text-[#1C2733] leading-relaxed mb-3">
               Q{idx + 1}. {content.q}
             </p>
 
@@ -243,7 +243,7 @@ export default function HeroSection({
                     type="button"
                     onClick={() => setPicked(oIdx)}
                     aria-pressed={picked === oIdx}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-md border text-[13.5px] text-left cursor-pointer ${cls}`}
+                    className={`flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-md border text-[15px] text-left cursor-pointer ${cls}`}
                   >
                     <span className="text-[12px] font-semibold text-[#68707A]">{'ABCD'[oIdx]}.</span>
                     <span className="flex-1">{opt}</span>
@@ -267,7 +267,7 @@ export default function HeroSection({
         </div>
 
         {/* Exam cards */}
-        <h2 className="mt-6 mb-2.5 text-[17px] font-bold text-[#102A43]">Choose your exam</h2>
+        <h2 className="mt-7 mb-3 text-[20px] font-bold text-[#102A43]">Choose your exam</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
           {TARGET_EXAMS.map((exam) => {
             const Icon = exam.icon;
@@ -276,10 +276,10 @@ export default function HeroSection({
                 key={exam.id}
                 type="button"
                 onClick={openExam}
-                className="rp-card p-3 text-left cursor-pointer hover:border-[#C3CCD4]"
+                className="rp-card p-3.5 sm:p-4 text-left cursor-pointer hover:border-[#C3CCD4]"
               >
                 <Icon className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
-                <span className="mt-2 block text-[14px] font-semibold text-[#1C2733] leading-snug">
+                <span className="mt-2 block text-[15px] font-semibold text-[#1C2733] leading-snug">
                   {exam.title}
                 </span>
                 <span className="mt-0.5 block text-[12px] text-[#68707A] leading-snug">{exam.sub}</span>

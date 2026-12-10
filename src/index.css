@@ -12,18 +12,18 @@
   --rp-orange-soft: #fff3ec;
   --rp-link: #1d6fb8;
   --rp-green: #1e7a46;
-  --rp-canvas: #f2f4f7;
+  --rp-canvas: #ffffff;
   --rp-surface: #ffffff;
-  --rp-surface-elevated: #f7f8fa;
+  --rp-surface-elevated: #f7f9fb;
   --rp-border: #dfe3e8;
   --rp-border-highlight: rgba(16, 42, 67, 0.04);
   --rp-text: #1c2733;
-  --rp-text-muted: #68707a;
+  --rp-text-muted: #5b6570;
   --rp-accent: #f06414;
   --rp-accent-strong: #d3540e;
   --rp-amber: #c24e0a;
-  --rp-card-shadow: 0 1px 2px rgba(16, 42, 67, 0.06);
-  --rp-scrollbar-track: #eef1f4;
+  --rp-card-shadow: 0 1px 3px rgba(16, 42, 67, 0.07), 0 4px 14px rgba(16, 42, 67, 0.04);
+  --rp-scrollbar-track: #f1f4f7;
   --rp-scrollbar-thumb: #c3ccd4;
 }
 
@@ -36,18 +36,18 @@
   --rp-orange-soft: #fff3ec;
   --rp-link: #1d6fb8;
   --rp-green: #1e7a46;
-  --rp-canvas: #f2f4f7;
+  --rp-canvas: #ffffff;
   --rp-surface: #ffffff;
-  --rp-surface-elevated: #f7f8fa;
+  --rp-surface-elevated: #f7f9fb;
   --rp-border: #dfe3e8;
   --rp-border-highlight: rgba(16, 42, 67, 0.04);
   --rp-text: #1c2733;
-  --rp-text-muted: #68707a;
+  --rp-text-muted: #5b6570;
   --rp-accent: #f06414;
   --rp-accent-strong: #d3540e;
   --rp-amber: #c24e0a;
-  --rp-card-shadow: 0 1px 2px rgba(16, 42, 67, 0.06);
-  --rp-scrollbar-track: #eef1f4;
+  --rp-card-shadow: 0 1px 3px rgba(16, 42, 67, 0.07), 0 4px 14px rgba(16, 42, 67, 0.04);
+  --rp-scrollbar-track: #f1f4f7;
   --rp-scrollbar-thumb: #c3ccd4;
 }
 
@@ -132,8 +132,8 @@
     color: var(--rp-text);
     font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     font-size-adjust: from-font;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 15.5px;
+    line-height: 1.55;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -199,20 +199,20 @@
 }
 .rp-btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-  min-height: 40px; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--rp-orange);
-  background-color: var(--rp-orange); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  min-height: 44px; padding: 0.625rem 1.25rem; border-radius: 6px; border: 1px solid var(--rp-orange);
+  background-color: var(--rp-orange); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
 }
 .rp-btn-primary:hover { background-color: var(--rp-orange-hover); border-color: var(--rp-orange-hover); }
 .rp-btn-secondary {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-  min-height: 40px; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--rp-border);
-  background-color: var(--rp-surface); color: var(--rp-text); font-size: 13.5px; font-weight: 600; cursor: pointer;
+  min-height: 44px; padding: 0.625rem 1.25rem; border-radius: 6px; border: 1px solid var(--rp-border);
+  background-color: var(--rp-surface); color: var(--rp-text); font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .rp-btn-secondary:hover { border-color: #c3ccd4; background-color: var(--rp-surface-elevated); }
-.rp-meta { font-size: 12px; color: var(--rp-text-muted); }
-.rp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-.rp-table th, .rp-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--rp-border); text-align: left; }
-.rp-table th { font-size: 12px; font-weight: 600; color: var(--rp-text-muted); }
+.rp-meta { font-size: 13px; color: var(--rp-text-muted); }
+.rp-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.rp-table th, .rp-table td { padding: 0.625rem 0.875rem; border-bottom: 1px solid var(--rp-border); text-align: left; }
+.rp-table th { font-size: 13px; font-weight: 600; color: var(--rp-text-muted); }
 
 /* Flat orange CTAs: no gradient, no shine sweep, no glow.
    Unlayered rules intentionally override teal/amber utility backgrounds. */
@@ -430,7 +430,7 @@ dialog::backdrop {
 :root[data-theme="light"] .bg-\[\#090E1A\],
 :root[data-theme="light"] .bg-\[\#090E1A\]\/90,
 :root[data-theme="light"] .bg-\[\#050811\] {
-  background-color: #f2f4f7;
+  background-color: #ffffff;
 }
 
 :root[data-theme="light"] .bg-\[\#0B1120\],
@@ -471,7 +471,7 @@ dialog::backdrop {
 :root[data-theme="light"] .bg-slate-800,
 :root[data-theme="light"] .bg-slate-800\/80,
 :root[data-theme="light"] .bg-slate-800\/60 {
-  background-color: #eef1f4;
+  background-color: #f7f9fb;
 }
 
 :root[data-theme="light"] .border-slate-800,
@@ -499,7 +499,7 @@ dialog::backdrop {
 }
 
 :root[data-theme="light"] .text-slate-400:not(.rp-keep-white) {
-  color: #68707a;
+  color: #5b6570;
 }
 
 :root[data-theme="light"] .text-teal-300:not(.rp-keep-white),
@@ -586,7 +586,7 @@ dialog::backdrop {
    ============================================================================ */
 :root[data-theme="light"] [class~="bg-slate-700"],
 :root[data-theme="light"] [class~="hover:bg-slate-700"]:hover {
-  background-color: #e2e8f0;
+  background-color: #f1f4f7;
 }
 :root[data-theme="light"] [class~="bg-emerald-950/15"],
 :root[data-theme="light"] [class~="bg-emerald-950/20"],
@@ -615,12 +615,12 @@ dialog::backdrop {
 :root[data-theme="light"] [class~="bg-slate-800/90"],
 :root[data-theme="light"] [class~="hover:bg-slate-800"]:hover,
 :root[data-theme="light"] [class~="hover:bg-slate-800/30"]:hover {
-  background-color: #eef1f4;
+  background-color: #f7f9fb;
 }
 :root[data-theme="light"] [class~="hover:bg-slate-800/50"]:hover,
 :root[data-theme="light"] [class~="hover:bg-slate-800/60"]:hover,
 :root[data-theme="light"] [class~="hover:bg-slate-800/70"]:hover {
-  background-color: #eef1f4;
+  background-color: #f7f9fb;
 }
 :root[data-theme="light"] [class~="bg-indigo-950/20"],
 :root[data-theme="light"] [class~="bg-indigo-950/35"],
@@ -656,7 +656,7 @@ dialog::backdrop {
 :root[data-theme="light"] [class~="bg-[#070B18]/95"],
 :root[data-theme="light"] [class~="bg-[#070D1B]"],
 :root[data-theme="light"] [class~="bg-[#070D1C]"] {
-  background-color: #f2f4f7;
+  background-color: #ffffff;
 }
 :root[data-theme="light"] [class~="bg-[#070E1C]"],
 :root[data-theme="light"] [class~="bg-[#070E1D]"],
@@ -664,13 +664,13 @@ dialog::backdrop {
 :root[data-theme="light"] [class~="bg-[#080D1B]"],
 :root[data-theme="light"] [class~="bg-[#080E1D]"],
 :root[data-theme="light"] [class~="bg-[#080E1E]"] {
-  background-color: #f2f4f7;
+  background-color: #ffffff;
 }
 :root[data-theme="light"] [class~="bg-[#080F1D]"],
 :root[data-theme="light"] [class~="bg-[#090D1A]"],
 :root[data-theme="light"] [class~="bg-[#090D1F]"],
 :root[data-theme="light"] [class~="bg-[#090E1E]"] {
-  background-color: #f2f4f7;
+  background-color: #ffffff;
 }
 :root[data-theme="light"] [class~="bg-violet-950/25"],
 :root[data-theme="light"] [class~="bg-violet-950/35"],
@@ -836,7 +836,7 @@ dialog::backdrop {
   color: #5b6774;
 }
 :root[data-theme="light"] [class~="text-slate-400"] {
-  color: #68707a;
+  color: #5b6570;
 }
 :root[data-theme="light"] [class~="text-violet-100"],
 :root[data-theme="light"] [class~="text-violet-300"],
@@ -956,10 +956,99 @@ dialog::backdrop {
 :root[data-theme="light"] input[class*="bg-slate-8"],
 :root[data-theme="light"] select[class*="bg-slate-8"],
 :root[data-theme="light"] textarea[class*="bg-slate-8"] {
-  background-color: #f7f8fa;
+  background-color: #f7f9fb;
   color: #1c2733;
   border-color: #c9d1d9;
 }
+
+/* ============================================================================
+   Phase 4: white page background + larger overall scale (owner feedback:
+   grey canvas read as "not white", dense 12-14px type read as too small on
+   desktop and mobile). Utility-size overrides are scoped to the light theme
+   (the site is light-only since phase 3) and sit after the phase-2 remap.
+   ============================================================================ */
+/* Page/section backgrounds read white; bands/hover use #f7f9fb sparingly. */
+:root[data-theme="light"] [class~="bg-[#F2F4F7]"],
+:root[data-theme="light"] [class~="bg-[#f2f4f7]"],
+:root[data-theme="light"] [class~="bg-slate-50"],
+:root[data-theme="light"] [class~="bg-gray-50"] {
+  background-color: #ffffff;
+}
+:root[data-theme="light"] [class~="hover:bg-[#F2F4F7]"]:hover,
+:root[data-theme="light"] [class~="bg-[#F7F8FA]"],
+:root[data-theme="light"] [class~="bg-[#f7f8fa]"],
+:root[data-theme="light"] [class~="bg-slate-100"],
+:root[data-theme="light"] [class~="bg-gray-100"],
+:root[data-theme="light"] [class~="hover:bg-slate-50"]:hover,
+:root[data-theme="light"] [class~="hover:bg-slate-100"]:hover {
+  background-color: #f7f9fb;
+}
+:root[data-theme="light"] [class~="hover:bg-[#E8ECF0]"]:hover,
+:root[data-theme="light"] [class~="hover:bg-[#F7F8FA]"]:hover {
+  background-color: #eef2f6;
+}
+/* Meta text stays readable on white (no lighter than #5b6570). */
+:root[data-theme="light"] [class~="text-[#68707A]"],
+:root[data-theme="light"] [class~="text-[#68707a]"] {
+  color: #5b6570;
+}
+/* Type scale: body 15.5px (base layer), meta 13px, card titles 15-16px,
+   H2 20-22px, H1 26px mobile / 32px desktop via component classes. */
+:root[data-theme="light"] .text-xs { font-size: 13px; line-height: 1.45; }
+:root[data-theme="light"] .text-sm { font-size: 15px; line-height: 1.55; }
+:root[data-theme="light"] .text-base { font-size: 16px; line-height: 1.55; }
+:root[data-theme="light"] .text-lg { font-size: 18px; line-height: 1.5; }
+:root[data-theme="light"] .text-xl { font-size: 21px; line-height: 1.4; }
+:root[data-theme="light"] .text-2xl { font-size: 26px; line-height: 1.3; }
+:root[data-theme="light"] [class~="text-[10px]"] { font-size: 11.5px; }
+:root[data-theme="light"] [class~="text-[11px]"] { font-size: 12.5px; }
+:root[data-theme="light"] [class~="text-[12px]"] { font-size: 13px; }
+:root[data-theme="light"] [class~="text-[12.5px]"] { font-size: 13.5px; }
+:root[data-theme="light"] [class~="text-[13px]"] { font-size: 14px; }
+:root[data-theme="light"] [class~="text-[13.5px]"] { font-size: 15px; }
+:root[data-theme="light"] [class~="text-[14px]"] { font-size: 15.5px; }
+:root[data-theme="light"] [class~="text-[15px]"] { font-size: 16px; }
+:root[data-theme="light"] [class~="text-[17px]"] { font-size: 19px; }
+:root[data-theme="light"] [class~="text-[20px]"] { font-size: 21px; }
+:root[data-theme="light"] [class~="text-[24px]"] { font-size: 26px; }
+:root[data-theme="light"] [class~="text-[26px]"] { font-size: 28px; }
+:root[data-theme="light"] [class~="text-[28px]"] { font-size: 32px; }
+:root[data-theme="light"] [class~="text-[32px]"] { font-size: 34px; }
+@media (min-width: 640px) {
+  :root[data-theme="light"] [class~="sm:text-xs"] { font-size: 13px; line-height: 1.45; }
+  :root[data-theme="light"] [class~="sm:text-sm"] { font-size: 15px; line-height: 1.55; }
+  :root[data-theme="light"] [class~="sm:text-base"] { font-size: 16px; line-height: 1.55; }
+  :root[data-theme="light"] [class~="sm:text-lg"] { font-size: 18px; line-height: 1.5; }
+  :root[data-theme="light"] [class~="sm:text-xl"] { font-size: 21px; line-height: 1.4; }
+  :root[data-theme="light"] [class~="sm:text-2xl"] { font-size: 26px; line-height: 1.3; }
+  :root[data-theme="light"] [class~="sm:text-[13px]"] { font-size: 14px; }
+  :root[data-theme="light"] [class~="sm:text-[15px]"] { font-size: 16px; }
+  :root[data-theme="light"] [class~="sm:text-[20px]"] { font-size: 21px; }
+  :root[data-theme="light"] [class~="sm:text-[26px]"] { font-size: 28px; }
+  :root[data-theme="light"] [class~="sm:text-[28px]"] { font-size: 32px; }
+  :root[data-theme="light"] [class~="sm:text-[32px]"] { font-size: 34px; }
+  /* Responsive card padding keeps stepping up (base p-* overrides above
+     would otherwise win over Tailwind's layered sm:p-* utilities). */
+  :root[data-theme="light"] [class~="sm:p-3.5"] { padding: 1rem; }
+  :root[data-theme="light"] [class~="sm:p-4"] { padding: 1.125rem; }
+  :root[data-theme="light"] [class~="sm:p-5"] { padding: 1.375rem; }
+  :root[data-theme="light"] [class~="sm:p-6"] { padding: 1.625rem; }
+  :root[data-theme="light"] [class~="sm:p-7"] { padding: 1.875rem; }
+  :root[data-theme="light"] [class~="sm:p-8"] { padding: 2.125rem; }
+}
+@media (min-width: 1280px) {
+  :root[data-theme="light"] [class~="xl:text-[13px]"] { font-size: 15px; }
+}
+/* Wider desktop container: content pages capped at 6xl now use 7xl (1280px). */
+:root[data-theme="light"] .max-w-6xl { max-width: 80rem; }
+/* Slightly more generous card padding (icon tiles using p-2 are untouched). */
+:root[data-theme="light"] .p-3 { padding: 0.875rem; }
+:root[data-theme="light"] [class~="p-3.5"] { padding: 1rem; }
+:root[data-theme="light"] .p-4 { padding: 1.125rem; }
+:root[data-theme="light"] .p-5 { padding: 1.375rem; }
+/* Primary/secondary action buttons: comfortable 42-44px touch height. */
+:root[data-theme="light"] button[class*="py-2.5"],
+:root[data-theme="light"] a[class*="py-2.5"] { min-height: 42px; }
 
 @media print {
   body {

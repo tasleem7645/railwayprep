@@ -1501,7 +1501,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col overflow-x-clip">
+      <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[#1C2733]">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
