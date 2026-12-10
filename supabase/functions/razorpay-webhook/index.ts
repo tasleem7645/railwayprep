@@ -33,7 +33,11 @@ Deno.serve(async (req) => {
     const signature = req.headers.get('X-Razorpay-Signature') || '';
     const expected = await computeHmacHex(WEBHOOK_SECRET, rawBody);
 
-    if (!signature || expected !== signature) {
+    let sigDiff = expected.length ^ signature.length;
+    for (let i = 0; i < Math.min(expected.length, signature.length); i++) {
+      sigDiff |= expected.charCodeAt(i) ^ signature.charCodeAt(i);
+    }
+    if (!signature || sigDiff !== 0) {
       return new Response('Invalid webhook signature', { status: 400 });
     }
 
@@ -54,7 +58,27 @@ Deno.serve(async (req) => {
 
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const nowIso = new Date().toISOString();
-    const expiryIso = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+
+    // Replay/upgrade guard: only a pending row activates, plan length from
+    // plan_key, and no activation from notes.user_id alone.
+    const { data: existing } = await adminClient
+      .from('pass_pro_payments')
+      .select('id, user_id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+      .eq('razorpay_order_id', orderId)
+      .maybeSingle();
+
+    if (!existing) {
+      return new Response(JSON.stringify({ ok: true, skipped: 'No matching payment row' }), { status: 200 });
+    }
+    if (existing.status === 'approved') {
+      return new Response(JSON.stringify({ ok: true, already_approved: true }), { status: 200 });
+    }
+    if (existing.status !== 'pending') {
+      return new Response(JSON.stringify({ ok: true, skipped: 'Payment not pending' }), { status: 200 });
+    }
+
+    const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 365;
+    const expiryIso = new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: orderRow } = await adminClient
       .from('pass_pro_payments')
@@ -63,11 +87,15 @@ Deno.serve(async (req) => {
         status: 'approved',
         verified_at: nowIso,
       })
-      .eq('razorpay_order_id', orderId)
+      .eq('id', existing.id)
+      .eq('status', 'pending')
       .select('id, user_id, wallet_used_inr')
       .maybeSingle();
 
-    const targetUserId = orderRow?.user_id || userId;
+    if (!orderRow) {
+      return new Response(JSON.stringify({ ok: true, already_approved: true }), { status: 200 });
+    }
+    const targetUserId = orderRow.user_id;
     if (targetUserId) {
       await adminClient
         .from('profiles')

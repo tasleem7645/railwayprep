@@ -90,7 +90,39 @@ Deno.serve(async (req) => {
 
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
     const nowIso = new Date().toISOString();
-    const expiryIso = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString();
+
+    // Replay/upgrade guard: only a pending payment row owned by this user can
+    // activate a plan, and the plan length comes from that row's plan_key.
+    const { data: existing } = await adminClient
+      .from('pass_pro_payments')
+      .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+      .eq('razorpay_order_id', razorpay_order_id)
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if (!existing) {
+      return new Response(JSON.stringify({ error: 'Payment order not found for this account' }), {
+        status: 404,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    if (existing.status === 'approved') {
+      // Idempotent retry of the same payment: do not extend expiry again.
+      const samePayment = existing.utr_or_payment_id === razorpay_payment_id;
+      return new Response(
+        JSON.stringify({ verified: samePayment, already_approved: true }),
+        { status: samePayment ? 200 : 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+    if (existing.status !== 'pending') {
+      return new Response(JSON.stringify({ error: 'Payment is not pending' }), {
+        status: 409,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 365;
+    const expiryIso = new Date(Date.now() + planDays * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: payRow } = await adminClient
       .from('pass_pro_payments')
@@ -100,10 +132,17 @@ Deno.serve(async (req) => {
         status: 'approved',
         verified_at: nowIso,
       })
-      .eq('razorpay_order_id', razorpay_order_id)
-      .eq('user_id', user.id)
+      .eq('id', existing.id)
+      .eq('status', 'pending')
       .select('id, wallet_used_inr')
       .maybeSingle();
+
+    if (!payRow) {
+      return new Response(JSON.stringify({ error: 'Payment already processed' }), {
+        status: 409,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     await adminClient
       .from('profiles')
