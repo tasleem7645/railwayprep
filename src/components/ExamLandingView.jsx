@@ -549,6 +549,13 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                 </a>
               </li>
             )}
+            {['vacancy', 'notification', 'admit-card', 'result'].map((kind) => (
+              <li key={kind}>
+                <a href={`/${baseKey}-${kind}`} onClick={nav(`${baseKey}-${kind}`)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+                  {page.crumb} {kind.replace('-', ' ')} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
             <li>
               <a href={L.dailyQuizHref} onClick={nav(L.dailyQuizRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
                 {L.dailyQuiz} <ArrowRight className="w-4 h-4" aria-hidden="true" />

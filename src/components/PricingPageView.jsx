@@ -16,8 +16,8 @@ import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationC
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 
 const FEATURE_MATRIX = [
-  { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
-  { name: 'Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly' },
+  { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included' },
+  { name: 'Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Included' },
   { name: `${TEST_COUNT_LABEL} Full Shifts, Sectionals & 15 ITI Trades`, free: 'Shift 1–3 Only', pro: `All ${TEST_COUNT_LABEL} Tests Unlocked` },
   { name: `${PYQ_COUNT_LABEL} Topic-Wise PYQ Bank & Mini CBTs`, free: 'Demo Access', pro: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs + Visuals' },
@@ -29,13 +29,13 @@ const FEATURE_MATRIX = [
 const PRICING_FAQS = [
   {
     q: 'What is the total cost and validity of RailwayPrep Pass Pro?',
-    a: `Pass Pro costs a transparent one-time fee of ₹${MONETIZATION_CONFIG.payments.passProPrice} (INR) for ${MONETIZATION_CONFIG.payments.passProValidityDays} days (1 full year). There are zero hidden charges or auto-recurring mandates.`,
+    a: `₹${MONETIZATION_CONFIG.payments.passProPrice} poora saal, saare exams, koi auto-debit nahi. Pass Pro is a one-time payment of ₹${MONETIZATION_CONFIG.payments.passProPrice} (INR) for ${MONETIZATION_CONFIG.payments.passProValidityDays} days (1 full year), covering all exams. There are no hidden charges, no auto-renewal and no auto-debit mandate — the plan simply expires at the end of its validity.`,
   },
   {
     q: 'How is Pass Pro delivered after payment?',
     a: !isPlaceholderValue(MONETIZATION_CONFIG.payments.razorpayKeyId)
       ? 'All RailwayPrep products are 100% digital. After successful online checkout and payment verification, access unlocks directly on your logged-in portal account. If you pay by direct UPI instead, submit your 12-digit UTR in the Pass Pro dialog — activation happens after manual UTR verification, not instantly.'
-      : `All RailwayPrep products are 100% digital. Pay by direct UPI (${MONETIZATION_CONFIG.payments.upiId}) and submit your 12-digit UTR in the Pass Pro dialog; access unlocks on your logged-in account after manual UTR verification. Direct UPI activation is not instant.`,
+      : `All RailwayPrep products are 100% digital. Card/Razorpay checkout is not live yet, so payment is by manual UPI only: pay to ${MONETIZATION_CONFIG.payments.upiId}, then submit your 12-digit UTR in the Pass Pro dialog. We verify the UTR manually and then activate Pass Pro on your logged-in account, so activation is not instant and we do not promise a fixed activation time. If activation does not happen, report it with your UTR to support@railwayprep.com — see the refund question below for the 24-hour reporting rule.`,
   },
   {
     q: 'Can I unlock Pass Pro without paying?',
@@ -60,7 +60,6 @@ export default function PricingPageView({
   const expressPlan = payments.plans?.cbat_express_15d || { price: 19, regularPrice: 99, validityDays: 15 };
   const annualPlan = payments.plans?.pass_pro_annual || { price: payments.passProPrice, regularPrice: payments.passProRegularPrice, validityDays: payments.passProValidityDays };
   const mahaPlan = payments.plans?.maha_pack_vip || { price: 149, regularPrice: 999, validityDays: 365 };
-  const offPct = (plan) => Math.round((1 - plan.price / plan.regularPrice) * 100);
 
   const handleLink = (e, routeKey) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateRoute) {
@@ -85,6 +84,12 @@ export default function PricingPageView({
         <p className="text-[13.5px] text-[#3D4A57] leading-6">
           Start free without credit cards. Upgrade to Pass Pro anytime for{' '}
           <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all {TEST_COUNT_LABEL} bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
+        </p>
+        <p className="rounded-md border border-[#F06414] bg-[#FFF3EC] px-3 py-2.5 text-[15px] sm:text-base font-semibold leading-6 text-[#102A43] tabular-nums">
+          ₹{payments.passProPrice} poora saal, saare exams, koi auto-debit nahi
+          <span className="block text-[13px] font-normal text-[#3D4A57]">
+            One-time payment for {payments.passProValidityDays} days. No auto-renewal — plan khatm hone par apne aap paisa nahi katega.
+          </span>
         </p>
       </header>
 
@@ -167,7 +172,7 @@ export default function PricingPageView({
         {/* Plan 2: Pass Pro VIP (Featured) */}
         <div className="rounded-lg bg-white border border-[#F06414] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between relative">
           <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded bg-[#102A43] text-white font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">
-            Most Popular • Launch Price
+            Most Popular
           </div>
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-[#F06414] flex items-center gap-1.5">
@@ -175,17 +180,15 @@ export default function PricingPageView({
               <span>Annual All-Access + Maha Pack</span>
             </div>
             <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">RailwayPrep Pass Pro</h2>
-            <div className="mt-3 flex items-baseline gap-2 tabular-nums">
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
               <span className="text-[28px] font-semibold text-[#102A43]">₹{payments.passProPrice}</span>
-              <span className="text-sm text-[#68707A] line-through">₹{payments.passProRegularPrice}</span>
-              <span className="text-xs text-[#3D4A57] font-semibold">/ {payments.passProValidityDays} Days</span>
+              <span className="text-xs text-[#3D4A57] font-semibold">/ {payments.passProValidityDays} Days (poora saal)</span>
             </div>
-            <div className="mt-1 text-xs tabular-nums">
-              <span className="font-semibold text-[#F06414]">{offPct(annualPlan)}% OFF</span>
-              <span className="text-[#68707A]"> • Validity {annualPlan.validityDays} days • One-time payment, no auto-renewal</span>
+            <div className="mt-1 text-xs tabular-nums text-[#68707A]">
+              Saare exams included • One-time payment • No auto-renewal, koi auto-debit nahi
             </div>
             <p className="text-[13px] text-[#3D4A57] leading-5 mt-2">
-              Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
+              Complete bilingual CBT &amp; NCERT Science Vault with zero ads and unlimited A4 PDF downloads.
             </p>
             <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
               {[
@@ -224,8 +227,8 @@ export default function PricingPageView({
                   <span className="block text-xs text-[#68707A]">Validity {expressPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#102A43]">₹{expressPlan.price} <span className="text-xs font-normal text-[#68707A] line-through">₹{expressPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-semibold text-[#F06414]">{offPct(expressPlan)}% OFF</span>
+                  <span className="block text-sm font-semibold text-[#102A43]">₹{expressPlan.price}</span>
+                  <span className="block text-[11px] text-[#68707A]">One-time</span>
                 </span>
               </button>
               <div className="flex items-center gap-2.5 px-3 py-2.5 bg-[#FFF3EC]" aria-current="true">
@@ -235,8 +238,8 @@ export default function PricingPageView({
                   <span className="block text-xs text-[#68707A]">Validity {annualPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#102A43]">₹{annualPlan.price} <span className="text-xs font-normal text-[#68707A] line-through">₹{annualPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-semibold text-[#F06414]">{offPct(annualPlan)}% OFF</span>
+                  <span className="block text-sm font-semibold text-[#102A43]">₹{annualPlan.price}</span>
+                  <span className="block text-[11px] text-[#68707A]">One-time</span>
                 </span>
               </div>
               <button
@@ -250,8 +253,8 @@ export default function PricingPageView({
                   <span className="block text-xs text-[#68707A]">Validity {mahaPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#102A43]">₹{mahaPlan.price} <span className="text-xs font-normal text-[#68707A] line-through">₹{mahaPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-semibold text-[#F06414]">{offPct(mahaPlan)}% OFF</span>
+                  <span className="block text-sm font-semibold text-[#102A43]">₹{mahaPlan.price}</span>
+                  <span className="block text-[11px] text-[#68707A]">One-time</span>
                 </span>
               </button>
             </div>
@@ -278,7 +281,7 @@ export default function PricingPageView({
                 `Unlocks All ${TEST_COUNT_LABEL} Mock Shifts & Trades`,
                 'Unlocks All NCERT Interactive Pro Labs',
                 'Unlocks Solved Shift & Chapter PDF Exports',
-                'Instant auto-activation on 4th verified signup',
+                'Activation on 4th verified signup',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
@@ -301,6 +304,54 @@ export default function PricingPageView({
         For comparison: Testbook Pass ₹799/yr • PracticeMock ₹699–1,299 (checked 11 Dec 2026). RailwayPrep Pass Pro is ₹{payments.passProPrice}/yr, one-time — no auto-renewal, no card mandate.
       </p>
 
+      {/* Manual UPI payment steps */}
+      <section className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5">
+        <h2 className="text-[17px] font-semibold text-[#102A43]">
+          Payment kaise hota hai? Manual UPI, step by step
+        </h2>
+        {!hasRazorpayKey && (
+          <p className="mt-1.5 text-[13px] leading-5 text-[#3D4A57]">
+            Card / Razorpay checkout abhi live nahi hai. Abhi payment sirf manual UPI se hota hai,
+            isliye activation instant nahi hota — pehle hum aapka UTR manually verify karte hain.
+          </p>
+        )}
+        <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            {
+              title: '1. UPI se pay karo',
+              body: hasDirectUpi
+                ? `Login karke Pass Pro dialog kholo aur wahan diye QR / UPI ID (${payments.upiId}) par Pass Pro ke liye ₹${payments.passProPrice} pay karo (dusra plan chuna ho to dialog me dikha amount) — GPay, PhonePe, Paytm ya kisi bhi UPI app se.`
+                : `Login karke Pass Pro dialog kholo aur wahan diye QR / UPI ID par Pass Pro ke liye ₹${payments.passProPrice} pay karo (dusra plan chuna ho to dialog me dikha amount) — GPay, PhonePe, Paytm ya kisi bhi UPI app se.`,
+            },
+            {
+              title: '2. 12-digit UTR submit karo',
+              body: 'Payment ke baad UPI app me mila 12-digit UTR (transaction reference number) usi Pass Pro dialog me submit karo. Wahi logged-in account use karo jisme Pass Pro chahiye.',
+            },
+            {
+              title: '3. Manual verification',
+              body: 'Hum aapka UTR manually check karte hain. Is step me thoda time lag sakta hai, isliye hum koi instant ya fixed activation time guarantee nahi karte.',
+            },
+            {
+              title: '4. Account par activation',
+              body: `Verification complete hote hi Pass Pro aapke logged-in account par ${payments.passProValidityDays} days ke liye activate ho jayega — saare exams, koi auto-debit nahi.`,
+            },
+          ].map((step) => (
+            <li key={step.title} className="rounded-md bg-[#F2F4F7] border border-[#DFE3E8] p-3">
+              <div className="text-[13px] font-semibold text-[#102A43]">{step.title}</div>
+              <p className="mt-1 text-[13px] leading-5 text-[#3D4A57] break-words">{step.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-[13px] leading-5 text-[#3D4A57]">
+          Agar payment ho gaya lekin Pass Pro activate nahi dikh raha, to apne 12-digit UTR ke saath{' '}
+          <a href="mailto:support@railwayprep.com" className="text-[#1D6FB8] underline break-all">
+            support@railwayprep.com
+          </a>{' '}
+          par report karo. Duplicate/failed payment me reporting ke 24 ghante ke andar activation na ho
+          to refund ka rule neeche FAQ me diya hai.
+        </p>
+      </section>
+
       {/* Trust & Billing Compliance Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-xs">
         <div className="flex items-start gap-2.5">
@@ -311,7 +362,7 @@ export default function PricingPageView({
                 ? 'Secure Online Checkout'
                 : hasDirectUpi
                 ? `Direct UPI & PayZapp QR (${payments.upiId})`
-                : 'Secure Online Checkout'}
+                : 'Manual UPI Payment'}
             </div>
             <div className="text-xs text-[#68707A] leading-5">
               {hasRazorpayKey && hasDirectUpi
@@ -320,7 +371,7 @@ export default function PricingPageView({
                 ? 'UPI, Debit/Credit Cards & NetBanking processed via PCI-DSS compliant Razorpay gateway.'
                 : hasDirectUpi
                 ? `Pay ₹${payments.passProPrice} directly using PayZapp QR, GPay, PhonePe or Paytm (${payments.upiId}), then submit your 12-digit UTR for manual verification and activation.`
-                : 'UPI, Debit/Credit Cards & NetBanking processed securely.'}
+                : 'Payment details are shown in the Pass Pro dialog. Activation happens after manual UTR verification, not instantly.'}
             </div>
           </div>
         </div>
