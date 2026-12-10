@@ -41,14 +41,11 @@ import {
   Tag,
   LayoutGrid,
   ArrowUpRight,
-  Crown,
-  LogIn,
-  Gift,
-  Wallet,
   Send,
   Stethoscope,
 } from 'lucide-react';
 import AiInlineActionCard from './AiInlineActionCard';
+import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
 import {
   parseRrbAnswerKey,
   buildShiftKey,
@@ -88,8 +85,6 @@ import {
 import {
   computeWalletCheckoutQuote,
   getEffectiveWalletBalance,
-  isSurpriseGiftScratched,
-  markSurpriseGiftScratched,
 } from '../utils/studyWallet';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -187,7 +182,6 @@ export default function AnswerKeyCheckerPanel({
   const [zoneCode, setZoneCode] = useState('ALL');
   const [paramedicalPostId, setParamedicalPostId] = useState('all');
   const [difficultyId, setDifficultyId] = useState('moderate');
-  const [giftScratched, setGiftScratched] = useState(() => isSurpriseGiftScratched());
   const [copiedTelegramInvite, setCopiedTelegramInvite] = useState(false);
 
   // Telemetry + Addon Panels
@@ -286,6 +280,7 @@ export default function AnswerKeyCheckerPanel({
       const updatedHist = saveAnswerKeyHistoryEntry(parsed);
       setSavedHistory(updatedHist);
     }
+    trackEvent('answer_key_check', { exam_preset: parsed.examPreset || examPreset, source_kind: sourceKind });
     trackEvent('answer_key_parsed', {
       source_kind: sourceKind,
       format: parsed.format,
@@ -435,6 +430,7 @@ export default function AnswerKeyCheckerPanel({
       questions: [],
       warnings: [],
     });
+    trackEvent('answer_key_check', { exam_preset: activePresetObj.id, source_kind: 'manual' });
     trackEvent('answer_key_manual_rank', {
       exam_preset: activePresetObj.id,
       raw_score: Number(parsedNum.toFixed(2)),
@@ -1043,10 +1039,10 @@ export default function AnswerKeyCheckerPanel({
                   <span>CEN 05/2026 • RRB Paramedical Answer Key Out (590 Posts)</span>
                 </div>
                 <h3 className="text-sm sm:text-base font-black text-white">
-                  Official Digialm Login → Instant Marks, Shift Rank &amp; ₹10 Study Wallet Gift
+                  Official Digialm login, then check marks and shift rank
                 </h3>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
-                  <strong>Step 1:</strong> Official Login portal kholein (Reg No + DOB) → <strong>Step 2:</strong> &ldquo;Candidate Response&rdquo; khol kar naya URL copy karein (ya Chrome se <em>Download .HTML</em>) → <strong>Step 3:</strong> Neeche paste karke Marks + ₹10 Welcome Gift claim karein!
+                  <strong>Step 1:</strong> Log in on the official portal with your registration number and date of birth. <strong>Step 2:</strong> Open Candidate Response and copy the new URL, or save the page as .HTML. <strong>Step 3:</strong> Paste it below to see your marks and rank. No login is needed on RailwayPrep to check.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1092,6 +1088,8 @@ export default function AnswerKeyCheckerPanel({
           </div>
         )}
       </div>
+
+      <AnswerKeyHowItWorks />
 
       {/* FRIEND VS-BATTLE CHALLENGE BANNER (When opened via ?fs= friend rank share URL) */}
       {friendBenchmark && (
@@ -2224,109 +2222,20 @@ export default function AnswerKeyCheckerPanel({
                     </button>
                   </div>
 
-                  {/* Surprise ₹10 Study Wallet Gift Scratch Card & Login / Pass Pro Conversion Bridge */}
-                  {!user && onOpenAuth ? (
-                    <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/55 via-teal-950/55 to-slate-900 border border-amber-400/50 space-y-3 shadow-lg">
-                      {!giftScratched ? (
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="space-y-0.5 text-left">
-                            <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
-                              <Gift className="w-4 h-4 shrink-0" />
-                              <span>Surprise Gift Unlocked for Checking Answer Key!</span>
-                            </div>
-                            <p className="text-[11px] text-slate-200">
-                              Apna welcome gift reveal karein — <strong>Study Wallet Bonus + Cloud Shift Rank + Free Mocks</strong> wait kar rahe hain!
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              markSurpriseGiftScratched();
-                              setGiftScratched(true);
-                              trackEvent('ak_surprise_gift_revealed', { exam_preset: activeExamPreset });
-                            }}
-                            className="min-h-[40px] px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer transition-all"
-                          >
-                            <Sparkles className="w-4 h-4" />
-                            <span>Tap to Reveal Surprise Gift 🎁</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="space-y-1 text-left">
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-black uppercase">
-                              <Wallet className="w-3 h-3" />
-                              <span>Gift Revealed: ₹10.00 Welcome Study Wallet + Cloud Rank Watch</span>
-                            </div>
-                            <div className="text-xs sm:text-sm font-black text-white">
-                              Claim ₹10 Wallet Balance + Save Score &amp; Wrong Questions FREE!
-                            </div>
-                            <p className="text-[11px] text-slate-300 leading-relaxed">
-                              10-sec free Google Login par <strong>₹10 Study Wallet</strong> turant milega (1-Yr Pass Pro ₹49 → <strong>₹39</strong>; refer par +₹5/friend, min ₹29 pay mandatory) + Shifts 2–3 Mocks Free!
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              if (result.questions?.length) {
-                                const { saveWrongAnswerKeyQuestionsToMistakes } = await import('../utils/answerKeyMistakeBridge');
-                                saveWrongAnswerKeyQuestionsToMistakes({
-                                  questions: result.questions,
-                                  examTitle: result.examTitle || 'RRB Digialm Response Sheet',
-                                });
-                              }
-                              trackEvent('ak_login_bridge_click', { exam_preset: activeExamPreset, gift: 'wallet_10' });
-                              onOpenAuth('🎁 ₹10 Study Wallet Gift claim karne aur apna Answer Key Score + Live Shift Rank save karne ke liye 10-sec Free Login karein!');
-                            }}
-                            className="min-h-[42px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
-                          >
-                            <LogIn className="w-4 h-4" />
-                            <span>Claim ₹10 Gift &amp; Save Rank →</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/55 via-slate-900 to-teal-950/45 border border-amber-500/40 space-y-2.5">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div className="space-y-0.5 text-left">
-                          <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
-                            <Wallet className="w-4 h-4 shrink-0" />
-                            <span>
-                              Study Wallet Balance: ₹{walletBalanceInr} Active •{' '}
-                              {hasPassPro ? 'Pass Pro VIP Active ✓' : `1-Yr Pass Pro sirf ₹${passProQuote.finalPayable}`}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-300">
-                            Telegram/WhatsApp groups mein apna Rank Link share karein — har verified dost par <strong>+₹5 Wallet</strong> (1-Yr Pass Pro par max ₹20 tak use, min ₹29 pay).
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
-                          <button
-                            type="button"
-                            onClick={handleShareTelegramGroup}
-                            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                          >
-                            <Send className="w-3.5 h-3.5" />
-                            <span>Invite (+₹5/Friend)</span>
-                          </button>
-                          {!hasPassPro && onOpenPassPro && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                trackEvent('ak_passpro_bridge_click', { exam_preset: activeExamPreset, wallet: walletBalanceInr });
-                                onOpenPassPro('paid');
-                              }}
-                              className="min-h-[40px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 shadow cursor-pointer"
-                            >
-                              <Crown className="w-3.5 h-3.5" />
-                              <span>Use ₹{passProQuote.walletApplied} → Pay ₹{passProQuote.finalPayable}</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                  <AnswerKeyFunnel
+                    result={result}
+                    rankReport={rankReport}
+                    category={category}
+                    user={user}
+                    hasPassPro={hasPassPro}
+                    passProQuote={passProQuote}
+                    examPreset={activeExamPreset}
+                    onOpenAuth={onOpenAuth}
+                    onOpenPassPro={onOpenPassPro}
+                    onNavigateRoute={onNavigateRoute}
+                    onShareWhatsApp={handleShareWhatsApp}
+                    onShareTelegram={handleShareTelegramGroup}
+                  />
                 </div>
               </div>
 
