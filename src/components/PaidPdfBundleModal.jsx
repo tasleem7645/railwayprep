@@ -63,7 +63,7 @@ export default function PaidPdfBundleModal({
   const handleExportPdf = async (mode = 'print') => {
     if (!selectedTest || generating) return;
     if (accessStatus === 'login_required') {
-      if (onOpenAuth) onOpenAuth('Login karke Shifts 2–3 ke Solved PDFs free download karein!');
+      if (onOpenAuth) onOpenAuth('Please sign in to download the solved PDFs for Shifts 2–3 free of charge.');
       return;
     }
     if (accessStatus === 'pass_pro_required') {
@@ -90,7 +90,7 @@ export default function PaidPdfBundleModal({
     } catch (err) {
       console.error('PDF generation failed:', err);
       if (preWin) preWin.close();
-      alert('PDF generate karne mein problem aayi. Please dobara try karein.');
+      alert('We could not generate the PDF. Please try again.');
     } finally {
       setGenerating(false);
     }
@@ -118,7 +118,7 @@ export default function PaidPdfBundleModal({
             Download Printable <span className="text-teal-400">Solved Question PDFs</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Apni pasand ki shift chunein, Hindi/English mode select karein aur A4 Print-Ready Solved PDF turant save karein!
+            Select your preferred shift and Hindi/English mode, then save a print-ready A4 solved PDF instantly.
           </p>
         </div>
 
@@ -194,8 +194,8 @@ export default function PaidPdfBundleModal({
               </div>
               <div className="grid grid-cols-3 gap-1.5">
                 {[
-                  { key: 'bilingual', label: 'EN + हिंदी' },
-                  { key: 'hi', label: 'हिंदी Only' },
+                  { key: 'bilingual', label: 'English + हिंदी' },
+                  { key: 'hi', label: 'हिंदी' },
                   { key: 'en', label: 'English' },
                 ].map((l) => (
                   <button
@@ -292,7 +292,7 @@ export default function PaidPdfBundleModal({
               ) : (
                 <div className="space-y-2.5 pt-1">
                   <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200">
-                    Shift 1 har exam ka PDF <strong>100% Free</strong> hai! Is Shift ka Solved PDF (aur sabhi 1,075+ Mock Tests + Shift PDFs) unlock karne ke liye <strong>Pass Pro (₹49)</strong> ya <strong>4 Verified Referrals</strong> complete karein.
+                    The Shift 1 PDF for every examination is <strong>100% free</strong>. To unlock this shift's solved PDF, along with all 1,075+ mock tests and shift PDFs, please purchase <strong>Pass Pro (₹49)</strong> or complete <strong>4 verified referrals</strong>.
                   </div>
                   <button
                     type="button"
@@ -309,8 +309,8 @@ export default function PaidPdfBundleModal({
 
           {!hasPassPro && (
             <div className="text-[11px] text-slate-400 text-center">
-              Tip: Free demo check karne ke liye kisi bhi exam ka <b className="text-emerald-400">Shift 1</b> select karke PDF download karke dekhein!
-              {!user && ' (Login par Shifts 2 & 3 bhi free milte hain)'}
+              Tip: To try the free demonstration, select <b className="text-emerald-400">Shift 1</b> for any examination and download the PDF.
+              {!user && ' (Shifts 2 and 3 are also free after sign-in.)'}
             </div>
           )}
         </div>

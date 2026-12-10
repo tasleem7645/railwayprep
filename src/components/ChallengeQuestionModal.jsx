@@ -60,7 +60,7 @@ export default function ChallengeQuestionModal({
     return (
       <div className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-[#090D1A] border border-amber-500/45 rounded-3xl p-6 text-center text-xs text-slate-300 font-bold">
-          Loading Official Challenge Question...
+          Loading challenge question...
         </div>
       </div>
     );
@@ -82,15 +82,15 @@ export default function ChallengeQuestionModal({
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-black uppercase">
             <Swords className="w-3.5 h-3.5" />
-            <span>1-vs-1 CBT Score Duel</span>
+            <span>Head-to-Head CBT Score Challenge</span>
           </div>
 
           <div className="space-y-1.5">
             <h3 className="text-xl font-black text-white">
-              Beat {ch.challengerName}&apos;s Score! ⚔️
+              Can You Beat {ch.challengerName}&apos;s Score?
             </h3>
             <p className="text-xs text-slate-400">
-              {ch.challengerName} ne <b className="text-teal-300">{ch.testTitle}</b> complete kiya aur aapko challenge bheja hai:
+              {ch.challengerName} completed <b className="text-teal-300">{ch.testTitle}</b> and has invited you to attempt the same test:
             </p>
           </div>
 
@@ -121,7 +121,7 @@ export default function ChallengeQuestionModal({
               className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
             >
               <Play className="w-4 h-4 fill-slate-950" />
-              <span>Accept Challenge &amp; Start Same CBT</span>
+              <span>Accept the Challenge and Start the Same Test</span>
             </button>
             <button
               type="button"
@@ -178,9 +178,15 @@ export default function ChallengeQuestionModal({
     const url = buildChallengeUrl(quiz.id, qIndex);
     trackEvent('challenge_share', { quiz_id: quiz.id, q_index: qIndex, channel: 'whatsapp_modal' });
     const header = isRepeatedPyq
-      ? `🔁 *Railway Repeated PYQ Challenge (${question.repeatCount}× Shifts)!*`
-      : '⚔️ *RailwayPrep MCQ Challenge!*';
-    const msg = `${header}\nक्या तुम इस Railway सवाल का सही जवाब दे सकते हो? 🚂\n\n"${String(qText).slice(0, 120)}..."\n\nयहाँ क्लिक करके अभी जवाब दो 👇\n${url}`;
+      ? `*Railway Repeated PYQ Challenge (asked in ${question.repeatCount} shifts)*`
+      : '*RailwayPrep MCQ Challenge*';
+    const msg = `${header}
+Can you answer this railway examination question correctly?
+
+"${String(qText).slice(0, 120)}..."
+
+Answer here:
+${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -200,7 +206,7 @@ export default function ChallengeQuestionModal({
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-black uppercase">
             {isRepeatedPyq ? <Repeat className="w-3.5 h-3.5" /> : <Swords className="w-3.5 h-3.5" />}
             <span>
-              {isRepeatedPyq ? `Repeated PYQ (${question.repeatCount}× Shifts)` : `Friend Challenge • ${quiz.subject}`}
+              {isRepeatedPyq ? `Repeated PYQ (${question.repeatCount} shifts)` : `Challenge Question • ${quiz.subject}`}
             </span>
           </div>
           <button
@@ -264,7 +270,7 @@ export default function ChallengeQuestionModal({
             }`}
           >
             <div className="font-black">
-              {isCorrect ? '🎉 बिल्कुल सही जवाब! (+1.00)' : '❌ गलत जवाब! (-0.33 Negative)'}
+              {isCorrect ? (lang === 'hi' ? 'सही उत्तर (+1.00)' : 'Correct answer (+1.00)') : lang === 'hi' ? 'गलत उत्तर (−0.33)' : 'Incorrect answer (−0.33)'}
             </div>
             {solText && (
               <div className="text-slate-200 leading-relaxed">
@@ -281,14 +287,14 @@ export default function ChallengeQuestionModal({
             className="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>Challenge Friends</span>
+            <span>Share Challenge</span>
           </button>
           <button
             type="button"
             onClick={handleNextChallenge}
             className="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
           >
-            Next Q <ArrowRight className="w-3.5 h-3.5" />
+            Next Question <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -302,7 +308,7 @@ export default function ChallengeQuestionModal({
             }}
             className="py-2.5 rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 text-slate-200 font-bold text-xs cursor-pointer"
           >
-            {isRepeatedPyq ? 'All 120 Top Repeats' : 'More Daily Quizzes'}
+            {isRepeatedPyq ? 'View All 120 Repeated Questions' : 'More Daily Quizzes'}
           </button>
           <button
             type="button"
@@ -312,7 +318,7 @@ export default function ChallengeQuestionModal({
             }}
             className="py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
           >
-            <Play className="w-3.5 h-3.5 fill-slate-950" /> Free CBT Mocks
+            <Play className="w-3.5 h-3.5 fill-slate-950" /> Free CBT Mock Tests
           </button>
         </div>
       </div>

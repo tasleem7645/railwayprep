@@ -91,7 +91,7 @@ export default function DailyQuizView({
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase mb-3">
               <Zap className="w-3.5 h-3.5 fill-amber-300" />
-              <span>{hi ? 'मुफ़्त रोज़ अभ्यास स्ट्रीक' : 'Free Daily Practice Streak'}</span>
+              <span>{hi ? 'निःशुल्क दैनिक अभ्यास' : 'Free Daily Practice'}</span>
             </div>
 
             <p className="mb-2 text-sm">
@@ -106,23 +106,23 @@ export default function DailyQuizView({
               </a>
             </p>
             <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              {hi ? 'रोज़ का रेलवे डेली क्विज़' : 'Daily Railway Quiz'} — {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {hi ? 'दैनिक रेलवे प्रश्नोत्तरी' : 'Daily Railway Quiz'} — {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
 {hi
-                ? 'विज्ञान के न्यूमेरिकल, अंकगणित के शॉर्टकट और रेलवे GK के 10 चुने हुए प्रश्न। अपनी रोज़ की स्टडी स्ट्रीक बनाए रखने के लिए 10 मिनट में हल करें। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
-                : '10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.'}
+                ? 'विज्ञान के संख्यात्मक प्रश्नों, अंकगणित की संक्षिप्त विधियों और रेलवे सामान्य ज्ञान पर आधारित 10 चयनित प्रश्न। दैनिक अध्ययन क्रम बनाए रखने के लिए इन्हें 10 मिनट में हल करें। यह प्रश्नोत्तरी निःशुल्क और द्विभाषी (हिंदी तथा अंग्रेज़ी) है तथा इसमें तत्काल समाधान उपलब्ध हैं।'
+                : 'Ten selected questions covering science numerical problems, arithmetic shortcuts and railway general knowledge. Complete them in 10 minutes to maintain your daily study streak. This quiz is free and bilingual (Hindi and English), with solutions available immediately.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-4 tabular-nums">
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Clock className="w-4 h-4 text-teal-400" /> {hi ? '10 मिनट का समय' : '10 Mins Duration'}
+                <Clock className="w-4 h-4 text-teal-400" /> {hi ? 'समय: 10 मिनट' : 'Duration: 10 minutes'}
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
                 <Award className="w-4 h-4 text-amber-400" /> {hi ? '10 अंक (+1.0, -0.33)' : '10 Marks (+1.0, -0.33)'}
               </span>
               <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
-                <Users className="w-4 h-4 text-emerald-400" /> Bilingual (हिंदी + English)
+                <Users className="w-4 h-4 text-emerald-400" /> {hi ? 'द्विभाषी (हिंदी तथा अंग्रेज़ी)' : 'Bilingual (Hindi and English)'}
               </span>
             </div>
           </div>
@@ -133,14 +133,14 @@ export default function DailyQuizView({
               <Flame className="w-6 h-6 fill-amber-400" />
             </div>
             <div>
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Your Daily Streak</div>
+              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{hi ? 'आपका दैनिक अध्ययन क्रम' : 'Your Daily Streak'}</div>
               <div className="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">
-                {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
+                {studyStreak ? studyStreak.activeStreak : streakData.streak} {hi ? 'दिन' : 'days'}
               </div>
               <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
                 {streakData.totalSolved > 0
-                  ? `${streakData.totalSolved} Questions Solved \u2022 ${streakData.accuracy}% Acc.`
-                  : 'Aaj ka quiz karke Day 1 streak shuru karo'}
+                  ? hi ? `${streakData.totalSolved} प्रश्न हल किए गए \u2022 शुद्धता ${streakData.accuracy}%` : `${streakData.totalSolved} questions completed \u2022 ${streakData.accuracy}% accuracy`
+                  : hi ? 'आज की प्रश्नोत्तरी हल करके पहला दिन आरंभ करें।' : 'Take today\'s quiz to start Day 1 of your streak.'}
               </div>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function DailyQuizView({
           }`}
         >
           <Zap className="w-4 h-4" />
-          <span>Today&apos;s Live Quizzes ({todayQuizzes.length})</span>
+          <span>{hi ? 'आज की प्रश्नोत्तरी' : "Today's Quizzes"} ({todayQuizzes.length})</span>
         </button>
 
         <button
@@ -170,19 +170,19 @@ export default function DailyQuizView({
           }`}
         >
           <Calendar className="w-4 h-4" />
-          <span>Previous Days Archive ({archiveQuizzes.length})</span>
+          <span>{hi ? 'पिछले दिनों की प्रश्नोत्तरी' : 'Previous Quizzes'} ({archiveQuizzes.length})</span>
         </button>
 
       </div>
 
-      <nav aria-label="More practice" className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-7">
-        <a href="/mock-tests" className="font-semibold text-[#1D6FB8] hover:underline">Full CBT mock tests</a>
-        <a href="/pyq-explorer" className="font-semibold text-[#1D6FB8] hover:underline">Topic-wise PYQs</a>
+      <nav aria-label={hi ? 'अतिरिक्त अभ्यास' : 'More practice'} className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-7">
+        <a href="/mock-tests" className="font-semibold text-[#1D6FB8] hover:underline">{hi ? 'पूर्ण मॉक टेस्ट' : 'Full CBT mock tests'}</a>
+        <a href="/pyq-explorer" className="font-semibold text-[#1D6FB8] hover:underline">{hi ? 'विषयवार पिछले वर्षों के प्रश्न' : 'Topic-wise PYQs'}</a>
         <a href="/rrb-alp" className="font-semibold text-[#1D6FB8] hover:underline">RRB ALP</a>
         <a href="/rrb-ntpc" className="font-semibold text-[#1D6FB8] hover:underline">RRB NTPC</a>
         <a href="/rrb-group-d" className="font-semibold text-[#1D6FB8] hover:underline">RRB Group D</a>
         <a href={MONETIZATION_CONFIG.community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D6FB8] hover:underline">
-          Daily quiz on Telegram ({MONETIZATION_CONFIG.community.telegramChannelName})
+          {hi ? 'टेलीग्राम पर दैनिक प्रश्नोत्तरी' : 'Daily quiz on Telegram'} ({MONETIZATION_CONFIG.community.telegramChannelName})
         </a>
       </nav>
 
@@ -218,27 +218,27 @@ export default function DailyQuizView({
 
                 <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center text-xs mb-4">
                   <div>
-                    <div className="text-slate-400 text-[10px]">Questions</div>
-                    <div className="font-extrabold text-white mt-0.5">{quiz.questionsCount} Qs</div>
+                    <div className="text-slate-400 text-[10px]">{hi ? 'प्रश्न' : 'Questions'}</div>
+                    <div className="font-extrabold text-white mt-0.5">{quiz.questionsCount}</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Marks</div>
-                    <div className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
+                    <div className="text-slate-400 text-[10px]">{hi ? 'अंक' : 'Marks'}</div>
+                    <div className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks}</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Time</div>
-                    <div className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
+                    <div className="text-slate-400 text-[10px]">{hi ? 'समय' : 'Time'}</div>
+                    <div className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} {hi ? 'मिनट' : 'minutes'}</div>
                   </div>
                 </div>
 
                 <div className="text-[11px] text-slate-400 space-y-1 mb-5">
                   <div className="flex items-center gap-1.5 text-teal-300">
                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                    <span>Bilingual (English & हिन्दी)</span>
+                    <span>{hi ? 'द्विभाषी (हिंदी तथा अंग्रेज़ी)' : 'Bilingual (Hindi and English)'}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                    <span>Instant Scorecard + Solution Review</span>
+                    <span>{hi ? 'तत्काल परिणाम और समाधान समीक्षा' : 'Immediate score and solution review'}</span>
                   </div>
                 </div>
               </div>
@@ -248,7 +248,7 @@ export default function DailyQuizView({
                 className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-950 hover:scale-[1.01] active:scale-98 transition-all cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-slate-950" />
-                <span>Start Rapid Quiz (Free)</span>
+                <span>{hi ? 'निःशुल्क प्रश्नोत्तरी आरंभ करें' : 'Start the Free Quiz'}</span>
               </button>
             </div>
           ))}
@@ -279,16 +279,16 @@ export default function DailyQuizView({
 
                 <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950/60 border border-slate-800 text-center text-xs mb-4">
                   <div>
-                    <div className="text-slate-400 text-[10px]">Questions</div>
-                    <div className="font-bold text-white mt-0.5">{quiz.questionsCount} Qs</div>
+                    <div className="text-slate-400 text-[10px]">{hi ? 'प्रश्न' : 'Questions'}</div>
+                    <div className="font-bold text-white mt-0.5">{quiz.questionsCount}</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Marks</div>
-                    <div className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
+                    <div className="text-slate-400 text-[10px]">{hi ? 'अंक' : 'Marks'}</div>
+                    <div className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks}</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Time</div>
-                    <div className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
+                    <div className="text-slate-400 text-[10px]">{hi ? 'समय' : 'Time'}</div>
+                    <div className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} {hi ? 'मिनट' : 'minutes'}</div>
                   </div>
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function DailyQuizView({
                 className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs flex items-center justify-center gap-2 border border-slate-700 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Re-attempt Past Quiz</span>
+                <span>{hi ? 'पिछली प्रश्नोत्तरी पुनः हल करें' : 'Retake This Quiz'}</span>
               </button>
             </div>
           ))}
@@ -347,7 +347,11 @@ function RapidQuizRunnerModal({
     setChallengeCopied(true);
     setTimeout(() => setChallengeCopied(false), 2000);
     const qPreview = String(currentQ?.question?.hi || currentQ?.question?.en || 'Railway CBT PYQ').slice(0, 100);
-    const waText = `⚔️ *RailwayPrep MCQ Challenge!*\nक्या तुम इस सवाल का सही जवाब दे सकते हो?\n"${qPreview}"\n👇 अभी जवाब दो:\n${shareUrl}`;
+    const waText = `*RailwayPrep MCQ Challenge*
+Can you answer this question correctly?
+"${qPreview}"
+Answer here:
+${shareUrl}`;
     if (typeof window !== 'undefined' && navigator.share) {
       navigator.share({ title: 'RailwayPrep MCQ Challenge', text: waText, url: shareUrl }).catch(() => {});
     }
@@ -503,11 +507,11 @@ function RapidQuizRunnerModal({
             <button
               type="button"
               onClick={handleShareChallenge}
-              title="Copy or Share 1-Question Challenge Link"
+              title={lang === 'hi' ? 'प्रश्न का लिंक साझा करें' : 'Copy or share the question link'}
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-xs font-bold text-amber-300 hover:bg-amber-500/25 cursor-pointer"
             >
               {challengeCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Swords className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{challengeCopied ? 'Link Copied!' : 'Challenge'}</span>
+              <span className="hidden sm:inline">{challengeCopied ? (lang === 'hi' ? 'लिंक प्रतिलिपि किया गया' : 'Link copied') : lang === 'hi' ? 'साझा करें' : 'Share'}</span>
             </button>
 
             {/* Lang switcher */}
@@ -547,36 +551,36 @@ function RapidQuizRunnerModal({
               </div>
 
               <div>
-                <h4 className="text-xl sm:text-2xl font-black text-white">Quiz Completed! 🎉</h4>
-                <p className="text-xs text-slate-400 mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
+                <h4 className="text-xl sm:text-2xl font-black text-white">{lang === 'hi' ? 'प्रश्नोत्तरी पूर्ण हुई' : 'Quiz Completed'}</h4>
+                <p className="text-xs text-slate-400 mt-1">{lang === 'hi' ? 'आपके उत्तरों का मूल्यांकन +1.00 / −0.33 अंकन के अनुसार किया गया है।' : 'Your answers have been evaluated using +1.00 / −0.33 marking.'}</p>
               </div>
 
               {/* Scorecard */}
               <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center">
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Score</div>
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'hi' ? 'प्राप्तांक' : 'Score'}</div>
                   <div className="text-xl font-black text-teal-400 mt-0.5">{score} <span className="text-xs text-slate-500">/ 10</span></div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Accuracy</div>
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'hi' ? 'शुद्धता' : 'Accuracy'}</div>
                   <div className="text-xl font-black text-amber-400 mt-0.5">{accuracy}%</div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Time Taken</div>
+                  <div className="text-[10px] text-slate-400 uppercase font-bold">{lang === 'hi' ? 'लिया गया समय' : 'Time Taken'}</div>
                   <div className="text-xl font-black text-emerald-400 mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
                 </div>
               </div>
 
               {/* Breakdown */}
               <div className="flex items-center justify-center gap-6 text-xs font-semibold">
-                <span className="text-emerald-400">✓ {correctCount} Correct</span>
-                <span className="text-rose-400">✗ {wrongCount} Incorrect</span>
-                <span className="text-slate-400">○ {unattemptedCount} Skipped</span>
+                <span className="text-emerald-400">✓ {correctCount} {lang === 'hi' ? 'सही' : 'correct'}</span>
+                <span className="text-rose-400">✗ {wrongCount} {lang === 'hi' ? 'गलत' : 'incorrect'}</span>
+                <span className="text-slate-400">○ {unattemptedCount} {lang === 'hi' ? 'छोड़े गए' : 'skipped'}</span>
               </div>
 
               {wrongCount > 0 && (
                 <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300">
-                  📌 {wrongCount} गलत सवाल आपकी <strong>'गलती डायरी (Mistake Notebook)'</strong> में ऑटो-सेव हो चुके हैं!
+                  {lang === 'hi' ? <>{wrongCount} गलत प्रश्न आपकी <strong>गलती नोटबुक</strong> में स्वतः सहेज लिए गए हैं।</> : <>{wrongCount} incorrect questions have been saved automatically to your <strong>Mistake Notebook</strong>.</>}
                 </div>
               )}
 
@@ -586,7 +590,7 @@ function RapidQuizRunnerModal({
                   onClick={() => { onClose?.(); onOpenMistakes(); }}
                   className="w-full py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 font-bold text-xs cursor-pointer"
                 >
-                  📌 गलतियाँ दोहराएँ — गलती डायरी खोलें ({wrongCount})
+                  {lang === 'hi' ? 'गलत प्रश्न दोहराएँ — गलती नोटबुक खोलें' : 'Review Incorrect Questions — Open Mistake Notebook'} ({wrongCount})
                 </button>
               )}
 
@@ -598,13 +602,13 @@ function RapidQuizRunnerModal({
                   onClick={() => setShowReview(true)}
                   className="flex-1 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg"
                 >
-                  Review All Questions & Solutions
+                  {lang === 'hi' ? 'सभी प्रश्न और समाधान देखें' : 'Review All Questions and Solutions'}
                 </button>
                 <button
                   onClick={onClose}
                   className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer border border-slate-700"
                 >
-                  Done
+                  {lang === 'hi' ? 'समाप्त' : 'Done'}
                 </button>
               </div>
             </div>
@@ -639,7 +643,7 @@ function RapidQuizRunnerModal({
               {/* Question Text */}
               <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
                 <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                  <span className="font-bold text-teal-400">Question {currentIndex + 1} of {questions.length}</span>
+                  <span className="font-bold text-teal-400">{lang === 'hi' ? `प्रश्न ${currentIndex + 1} / ${questions.length}` : `Question ${currentIndex + 1} of ${questions.length}`}</span>
                   <span>+1.00 / -0.33</span>
                 </div>
                 <QuestionContentRenderer
@@ -687,7 +691,7 @@ function RapidQuizRunnerModal({
               {/* Solution box in review mode */}
               {isSubmitted && currentQ.solution && (
                 <div className="p-4 rounded-xl bg-slate-950 border border-teal-500/30 text-xs space-y-2">
-                  <div className="font-bold text-teal-400">💡 विस्तृत समाधान (Solution):</div>
+                  <div className="font-bold text-teal-400">{lang === 'hi' ? 'विस्तृत समाधान:' : 'Detailed Solution:'}</div>
                   <div className="text-slate-300 leading-relaxed">
                     <MathText text={lang === 'hi' ? (currentQ.solution?.hi || currentQ.solution?.en) : (currentQ.solution?.en || currentQ.solution?.hi)} />
                   </div>
@@ -742,7 +746,7 @@ function RapidQuizRunnerModal({
                 onClick={handleClear}
                 className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white text-xs cursor-pointer border border-slate-800"
               >
-                Clear
+                {lang === 'hi' ? 'चयन हटाएँ' : 'Clear'}
               </button>
 
               <div className="flex items-center gap-2">
@@ -751,21 +755,21 @@ function RapidQuizRunnerModal({
                   onClick={() => setCurrentIndex(prev => prev - 1)}
                   className="px-3 py-2 rounded-xl bg-slate-900 disabled:opacity-40 text-slate-300 text-xs font-bold cursor-pointer border border-slate-800"
                 >
-                  Prev
+                  {lang === 'hi' ? 'पिछला' : 'Previous'}
                 </button>
                 {currentIndex < questions.length - 1 ? (
                   <button
                     onClick={() => setCurrentIndex(prev => prev + 1)}
                     className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-black cursor-pointer shadow"
                   >
-                    Next
+                    {lang === 'hi' ? 'अगला' : 'Next'}
                   </button>
                 ) : (
                   <button
                     onClick={handleSubmit}
                     className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-black cursor-pointer shadow-lg"
                   >
-                    Submit Quiz
+                    {lang === 'hi' ? 'प्रश्नोत्तरी जमा करें' : 'Submit Quiz'}
                   </button>
                 )}
               </div>
@@ -778,14 +782,14 @@ function RapidQuizRunnerModal({
                   onClick={() => setCurrentIndex(prev => prev - 1)}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 disabled:opacity-40 text-xs font-bold text-slate-300 border border-slate-800 cursor-pointer"
                 >
-                  ← Previous
+                  ← {lang === 'hi' ? 'पिछला' : 'Previous'}
                 </button>
                 <button
                   disabled={currentIndex === questions.length - 1}
                   onClick={() => setCurrentIndex(prev => prev + 1)}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 disabled:opacity-40 text-xs font-bold text-slate-300 border border-slate-800 cursor-pointer"
                 >
-                  Next →
+                  {lang === 'hi' ? 'अगला' : 'Next'} →
                 </button>
               </div>
 
@@ -793,7 +797,7 @@ function RapidQuizRunnerModal({
                 onClick={onClose}
                 className="px-4 py-1.5 rounded-lg bg-teal-500 text-slate-950 font-bold text-xs cursor-pointer"
               >
-                Close Review
+                {lang === 'hi' ? 'समीक्षा बंद करें' : 'Close Review'}
               </button>
             </div>
           )}

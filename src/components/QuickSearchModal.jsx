@@ -106,7 +106,7 @@ export default function QuickSearchModal({
           id: `guide:${g.slug}`,
           category: 'Guide',
           title: g.title,
-          subtitle: g.description?.slice(0, 95) || 'Official Railway Study Guide',
+          subtitle: g.description?.slice(0, 95) || 'Railway study guide',
           keywords: `${g.keywords || ''} ${g.slug}`,
           icon: Compass,
           accent: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
@@ -120,8 +120,8 @@ export default function QuickSearchModal({
       items.push({
         id: `ncert:${ch.slug}`,
         category: `${ch.classLabel} ${ch.subjectLabel}`,
-        title: `Ch ${ch.chapterNumber}: ${ch.titleEn} (${ch.titleHi})`,
-        subtitle: `${ch.pyqHits}+ RRB PYQs • Bilingual Visual Notes & Quiz`,
+        title: `Chapter ${ch.chapterNumber}: ${ch.titleEn}`,
+        subtitle: `${ch.pyqHits}+ RRB PYQs • Bilingual notes and quiz`,
         keywords: `${ch.keywords} ${ch.slug} ncert science`,
         icon: BookOpen,
         accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
@@ -134,7 +134,7 @@ export default function QuickSearchModal({
       items.push({
         id: `rrb:${z.slug}`,
         category: `RRB ${z.code}`,
-        title: `${z.name} (${z.code}) — Cutoff & Notices`,
+        title: `${z.name} (${z.code}) — Cutoffs and Notices`,
         subtitle: `${z.railwayZone} • ${z.states} • Competition: ${z.competition}`,
         keywords: `${z.keywords} ${z.states} ${z.slug}`,
         icon: MapPin,
@@ -162,9 +162,9 @@ export default function QuickSearchModal({
     PYQ_TOPICS.forEach((t) => {
       items.push({
         id: `pyq-topic:${t.slug}`,
-        category: 'Topic PYQs',
+        category: 'Topic-wise PYQs',
         title: `${t.name} PYQs (${t.count.toLocaleString('en-IN')})`,
-        subtitle: `${t.nameHi} · about ${t.avgPerShift} questions per shift`,
+        subtitle: `About ${t.avgPerShift} questions per shift`,
         keywords: `${t.name} ${t.nameHi} ${t.subject} pyq previous year questions purane sawal ${t.slug}`,
         icon: BookOpen,
         accent: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
@@ -176,7 +176,7 @@ export default function QuickSearchModal({
         id: `notes-cat:${c.slug}`,
         category: 'Subject Notes',
         title: `${c.name} Notes (${c.count} items)`,
-        subtitle: `${c.nameHi} notes · Hindi + English`,
+        subtitle: 'Notes in Hindi and English',
         keywords: `${c.name} ${c.nameHi} notes nots pdf ${c.slug}`,
         icon: BookOpen,
         accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
@@ -188,9 +188,9 @@ export default function QuickSearchModal({
     railwayTests.forEach((test) => {
       items.push({
         id: `test:${test.id}`,
-        category: test.stage || test.exam || 'CBT Mock',
+        category: test.stage || test.exam || 'CBT Mock Test',
         title: test.title,
-        subtitle: `${test.totalQuestions} Qs • ${test.durationMinutes} Min • ${test.shiftTime || 'Official Pattern'}`,
+        subtitle: `${test.totalQuestions} questions • ${test.durationMinutes} minutes • ${test.shiftTime || 'Exam pattern'}`,
         keywords: `${test.exam || ''} ${test.subTitle || ''} ${test.badge || ''} ${test.trade || ''}`,
         icon: CheckSquare,
         accent: 'text-teal-400 bg-teal-500/15 border-teal-500/30',
@@ -213,8 +213,8 @@ export default function QuickSearchModal({
       {
         id: 'action:mistakes',
         category: 'Revision',
-        title: 'गलती डायरी (Mistake Notebook & Spaced Repetition)',
-        subtitle: 'Revise wrong mock questions via Day 1 → 3 → 7 → 21 CBT Re-Test',
+        title: 'Mistake Notebook and Spaced Repetition',
+        subtitle: 'Revise incorrect mock-test questions on Days 1, 3, 7 and 21',
         icon: Bookmark,
         accent: 'text-rose-400 bg-rose-500/15 border-rose-500/30',
         action: () => onOpenMistakes?.(),
@@ -302,7 +302,7 @@ export default function QuickSearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search mocks, NTPC syllabus Hindi, cutoff, notes, PYQ topics..."
+            placeholder="Search mock tests, NTPC syllabus in Hindi, cutoffs, notes or PYQ topics"
             className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
             role="combobox"
             aria-expanded="true"
@@ -324,13 +324,13 @@ export default function QuickSearchModal({
         {/* Results List */}
         <div id="quick-search-results" role="listbox" aria-label="Search results" className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
           <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            {query.trim() ? `Matches (${results.length})` : 'Quick Jump Destinations'}
+            {query.trim() ? `Results (${results.length})` : 'Suggested Destinations'}
           </div>
 
           {results.length === 0 ? (
             <div className="py-10 px-4 text-center">
               <p className="text-sm font-semibold text-slate-300">
-                No direct matches for &ldquo;{query}&rdquo;
+                No results for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-slate-400 mt-1">
                 Try searching &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;Answer Key&rdquo;, &ldquo;Cell&rdquo;, &ldquo;Prayagraj&rdquo;, or &ldquo;CBAT&rdquo;.
@@ -383,7 +383,7 @@ export default function QuickSearchModal({
             <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↑↓</kbd> Navigate</span>
             <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↵</kbd> Open</span>
           </div>
-          <span>RailwayPrep Instant Spotlight</span>
+          <span>RailwayPrep Search</span>
         </div>
       </div>
     </div>

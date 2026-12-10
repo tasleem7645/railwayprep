@@ -111,7 +111,7 @@ export default function TestResultModal({
           id: q.mistakeId || `${test.id}_${q.id}`,
           shiftQuestionNo: q.shiftQuestionNo || q.id,
           subject: q.subject || q.section || 'General Science',
-          topic: q.topic || 'Official Question',
+          topic: q.topic || 'Examination Question',
           question: q.question,
           options: q.options,
           correctIndex: q.correctIndex,
@@ -268,7 +268,7 @@ export default function TestResultModal({
                 }`}>
                   {isHistoricalReview ? 'SAVED ATTEMPT REVIEW' : 'TEST COMPLETED'}
                 </span>
-                <span className="text-xs text-[#68707A]">{test.shiftDate || 'Official Paper'}</span>
+                <span className="text-xs text-[#68707A]">{test.shiftDate || 'Examination Paper'}</span>
               </div>
               <h2 className="text-lg font-bold text-[#102A43] mt-0.5">{test.title}</h2>
             </div>
@@ -278,7 +278,7 @@ export default function TestResultModal({
             <button
               onClick={() => setIsShareCardOpen(true)}
               className="h-[36px] px-3 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Create Score Card for WhatsApp Status"
+              title="Create a score card to share"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Share Score Card</span>
@@ -298,19 +298,20 @@ export default function TestResultModal({
                   accuracy,
                   challengerName: name,
                 });
-                const msg = `⚔️ *Beat My RailwayPrep Score Challenge!*\n\nMaine *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya!\nKya tum mujhe hara sakte ho? 👇\n${url}`;
+                const msg = `I scored *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) in *${test.title}* on RailwayPrep. Try the same test and compare your score:
+${url}`;
                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
               }}
               className="px-3 py-2 rounded-md bg-[#FFF3E8] hover:bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Send 1-vs-1 Beat My Score WhatsApp Challenge Link"
+              title="Share a head-to-head score challenge on WhatsApp"
             >
               <Swords className="w-3.5 h-3.5" />
-              <span>Beat My Score</span>
+              <span>Share Score Challenge</span>
             </button>
             <button
               type="button"
               onClick={() => {
-                const msg = `Maine RailwayPrep par *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya! Free CBT mock try karo:`;
+                const msg = `I scored *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) in *${test.title}* on RailwayPrep. Try a free CBT mock test:`;
                 window.open(
                   `https://t.me/share/url?url=${encodeURIComponent('https://railwayprep.com/mock-tests')}&text=${encodeURIComponent(msg)}`,
                   '_blank',
@@ -331,7 +332,7 @@ export default function TestResultModal({
                 })
               }
               className="px-3 py-2 rounded-md bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
-              title="Generate A4 Bilingual Solved Paper PDF"
+              title="Generate an A4 bilingual solved-paper PDF"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Solved Paper PDF</span>
@@ -340,10 +341,10 @@ export default function TestResultModal({
               <button
                 onClick={onOpenMistakes}
                 className="px-3 py-2 rounded-md bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
-                title="Open Saved Mistake Notebook"
+                title="Open your saved Mistake Notebook"
               >
                 <Bookmark className="w-3.5 h-3.5 fill-[#FBEDEB]" />
-                <span>गलतियाँ दोहराएँ ({wrongCount})</span>
+                <span>Review Mistakes ({wrongCount})</span>
               </button>
             )}
             <a
@@ -351,7 +352,7 @@ export default function TestResultModal({
               target="_blank"
               rel="noopener noreferrer"
               className="px-3 py-2 rounded-md bg-[#EAF2F8] hover:bg-[#EAF2F8] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors border border-[#C9DCEC]"
-              title="Join Official Telegram for Daily PYQ Polls & Shift PDFs"
+              title="Join the RailwayPrep Telegram channel for daily PYQ polls and shift PDFs"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Telegram</span>
@@ -367,7 +368,7 @@ export default function TestResultModal({
               onClick={onClose}
               className="h-[36px] px-4 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white text-[13px] font-semibold transition-colors cursor-pointer"
             >
-              Exit to Tests
+              Back to Tests
             </button>
           </div>
         </div>
@@ -388,13 +389,13 @@ export default function TestResultModal({
               <div className="text-xs sm:text-sm">
                 <div className="font-bold">
                   {Number(finalScore) > Number(test.challengedBy.score || 0)
-                    ? `Duel Won! You beat ${test.challengedBy.challengerName}!`
+                    ? `You scored higher than ${test.challengedBy.challengerName}.`
                     : Number(finalScore) === Number(test.challengedBy.score || 0)
-                    ? `Tie Match with ${test.challengedBy.challengerName}!`
-                    : `Close Duel! ${test.challengedBy.challengerName} leads by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks`}
+                    ? `Your score is tied with ${test.challengedBy.challengerName}.`
+                    : `${test.challengedBy.challengerName} leads by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks.`}
                 </div>
                 <div className="text-[11px] opacity-85">
-                  You: <b>{finalScore}/{test.maxMarks} ({accuracy}%)</b> vs {test.challengedBy.challengerName}:{' '}
+                  Your score: <b>{finalScore}/{test.maxMarks} ({accuracy}%)</b> • {test.challengedBy.challengerName}:{' '}
                   <b>{test.challengedBy.score}/{test.challengedBy.maxMarks} ({test.challengedBy.accuracy}%)</b>
                 </div>
               </div>
@@ -409,36 +410,36 @@ export default function TestResultModal({
             <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">
               {finalScore} <span className="text-xs text-[#68707A] font-normal">/ {test.maxMarks}</span>
             </div>
-            <div className="text-[10px] text-[#1D6FB8] font-medium mt-0.5">With -0.33 negative marking</div>
+            <div className="text-[10px] text-[#1D6FB8] font-medium mt-0.5">After −0.33 negative marking</div>
           </div>
 
           <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">Accuracy</div>
             <div className="text-[22px] leading-tight font-bold text-[#1E7A46] mt-1 tabular-nums">{accuracy}%</div>
-            <div className="text-[10px] text-[#1E7A46] font-medium mt-0.5">{correctCount} Correct • {wrongCount} Wrong</div>
+            <div className="text-[10px] text-[#1E7A46] font-medium mt-0.5">{correctCount} correct • {wrongCount} incorrect</div>
           </div>
 
           <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center gap-1.5">
-              <span>{hasLiveLeaderboard ? 'Live Percentile' : 'All-India Percentile'}</span>
+              <span>{hasLiveLeaderboard ? 'Current Percentile' : 'Estimated All-India Percentile'}</span>
               {hasLiveLeaderboard && (
                 <span className="px-1.5 py-0.2 rounded bg-[#E7F3EC] text-[#1E7A46] text-[9px] font-bold uppercase">
                   LIVE
                 </span>
               )}
             </div>
-            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">{displayPercentile}%ile</div>
+            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">{displayPercentile}th percentile</div>
             <div className="text-[10px] text-[#68707A] font-medium mt-0.5">
               {hasLiveLeaderboard && leaderboard.user_rank
-                ? `Live Rank #${leaderboard.user_rank} of ${leaderboard.total_participants}`
-                : `Est. Rank ~${estRank}`}
+                ? `Current rank #${leaderboard.user_rank} of ${leaderboard.total_participants}`
+                : `Estimated rank: approximately ${estRank}`}
             </div>
           </div>
 
           <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">Time Taken</div>
             <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">{formatTime(timeTakenSeconds)}</div>
-            <div className="text-[10px] text-[#68707A] font-medium mt-0.5">Avg ~{Math.round(timeTakenSeconds / test.questions.length)}s / question</div>
+            <div className="text-[10px] text-[#68707A] font-medium mt-0.5">Average: approximately {Math.round(timeTakenSeconds / test.questions.length)} seconds per question</div>
           </div>
         </div>
 
@@ -456,7 +457,7 @@ export default function TestResultModal({
             }`}
           >
             <BarChart3 className="w-4 h-4" />
-            <span>Scorecard & Cutoff</span>
+            <span>Score and Cutoff</span>
           </button>
           {!test.isCustomTopicQuiz && (
             <button
@@ -485,7 +486,7 @@ export default function TestResultModal({
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            <span>Detailed Solutions & Review ({test.questions.length})</span>
+            <span>Detailed Solutions and Review ({test.questions.length})</span>
           </button>
         </div>
 
@@ -499,7 +500,7 @@ export default function TestResultModal({
             <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
               <h3 className="text-sm font-bold text-[#1C2733] mb-3 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#1D6FB8]" />
-                <span>Section-Wise Performance Breakdown</span>
+                <span>Section-wise Performance</span>
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
@@ -544,18 +545,18 @@ export default function TestResultModal({
             <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
               <h3 className="text-sm font-bold text-[#1C2733] mb-1 flex items-center gap-2">
                 <Target className="w-4 h-4 text-[#B42318]" />
-                <span>कमज़ोर विषय (Weak Topics) — इस टेस्ट से</span>
+                <span>Weak Topics from This Test</span>
               </h3>
               {weakInsight.insufficient ? (
                 <p className="text-xs text-[#68707A] leading-relaxed">
                   {weakInsight.attemptedTotal < 10
-                    ? `Sirf ${weakInsight.attemptedTotal} sawal attempt hue — kamzor topic pakadne ke liye kam se kam 10 sawal attempt karein. Ek full mock ke baad yahan sabse kam accuracy wale chapters dikhenge.`
-                    : 'Is test mein koi chapter aisa nahi jisme 2+ sawal galat hue hon — ya to accuracy achhi hai, ya galtiyan alag-alag chapters mein bikhri hain. Galti diary mein wrong sawal dohra lein.'}
+                    ? `You attempted only ${weakInsight.attemptedTotal} questions. Attempt at least 10 questions to identify weak topics reliably. After a full mock test, the chapters with the lowest accuracy will be shown here.`
+                    : 'No chapter in this test had two or more incorrect answers. Your accuracy may be strong, or the errors may be spread across chapters. Please review the incorrect questions in your Mistake Notebook.'}
                 </p>
               ) : (
                 <>
                   <p className="text-[11px] text-[#68707A] mb-3">
-                    Sabse kam accuracy wale chapters pehle — notes padhein, phir usi topic ke PYQ solve karein.
+                    Start with the chapters where your accuracy was lowest: read the notes, then practise PYQs on the same topic.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {weakInsight.weakest.map((w) => (
@@ -563,7 +564,7 @@ export default function TestResultModal({
                         <div className="text-[11px] font-semibold text-[#68707A]">{w.subject}</div>
                         <div className="text-[13px] font-bold text-[#1C2733] leading-snug mt-0.5">{w.chapter}</div>
                         <div className="text-[11px] text-[#B42318] font-semibold mt-1 tabular-nums">
-                          {w.accuracy}% accuracy · {w.correct} sahi / {w.wrong} galat ({w.attempted} attempt)
+                          {w.accuracy}% accuracy · {w.correct} correct / {w.wrong} incorrect ({w.attempted} attempted)
                         </div>
                         <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[12px]">
                           {w.notesLink && (
@@ -584,41 +585,41 @@ export default function TestResultModal({
                 <div>
                   <h3 className="text-sm font-bold text-[#1C2733] flex items-center gap-2">
                     <Clock className="w-4 h-4 text-[#1D6FB8]" />
-                    <span>Per-Question Speed & Silly-Mistake Radar (You vs Ideal Pace)</span>
+                    <span>Question-wise Speed and Avoidable Errors</span>
                   </h3>
                   <p className="text-[11px] text-[#68707A] mt-0.5">
-                    Target benchmark: Math/Reasoning ~54s • Science/GA/Trade ~36s
+                    Target pace: Mathematics and Reasoning, approximately 54 seconds • Science, General Awareness and Trade, approximately 36 seconds
                   </p>
                 </div>
                 {speedReport.hasRealTiming && (
                   <div className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-[#DFE3E8] text-[#1C2733]">
-                    Tracked: <span className="text-[#1D6FB8]">{formatShortSec(speedReport.totalTrackedSec)}</span>
+                    Recorded time: <span className="text-[#1D6FB8]">{formatShortSec(speedReport.totalTrackedSec)}</span>
                   </div>
                 )}
               </div>
 
               {!speedReport.hasRealTiming ? (
                 <div className="p-3.5 rounded-md bg-white border border-[#DFE3E8] text-xs text-[#68707A]">
-                  Is purane saved attempt mein per-question timing record nahi thi — naye CBT mocks submit karne par har sawal ka speed aur silly-mistake breakdown yahan automatic dikhega.
+                  Question-wise timing was not recorded for this saved attempt. When you submit a new CBT mock test, your speed and avoidable-error breakdown for each question will appear here automatically.
                 </div>
               ) : (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
-                      <div className="text-[11px] text-[#68707A] font-semibold">Avg Speed (Right Qs)</div>
+                      <div className="text-[11px] text-[#68707A] font-semibold">Average Time (Correct)</div>
                       <div className="text-lg font-bold text-[#1E7A46] mt-0.5">{formatShortSec(speedReport.avgCorrectSec)}</div>
                     </div>
                     <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
-                      <div className="text-[11px] text-[#68707A] font-semibold">Avg Speed (Wrong Qs)</div>
+                      <div className="text-[11px] text-[#68707A] font-semibold">Average Time (Incorrect)</div>
                       <div className="text-lg font-bold text-[#B42318] mt-0.5">{formatShortSec(speedReport.avgWrongSec)}</div>
                     </div>
                     <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
-                      <div className="text-[11px] text-[#68707A] font-semibold">Time Wasted (Wrong/Skip)</div>
+                      <div className="text-[11px] text-[#68707A] font-semibold">Time on Incorrect or Skipped Questions</div>
                       <div className="text-lg font-bold text-[#B34A08] mt-0.5">{formatShortSec(speedReport.wastedTimeSec)}</div>
                     </div>
                     <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
-                      <div className="text-[11px] text-[#68707A] font-semibold">Superfast Right</div>
-                      <div className="text-lg font-bold text-[#1D6FB8] mt-0.5">{speedReport.buckets.superfastRight.length} Qs</div>
+                      <div className="text-[11px] text-[#68707A] font-semibold">Fast Correct Answers</div>
+                      <div className="text-lg font-bold text-[#1D6FB8] mt-0.5">{speedReport.buckets.superfastRight.length} questions</div>
                     </div>
                   </div>
 
@@ -631,8 +632,8 @@ export default function TestResultModal({
                       {speedReport.buckets.rushMistakes.length > 0 && (
                         <div className="p-3.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] space-y-2">
                           <div className="font-bold text-[#B42318] flex items-center justify-between">
-                            <span>Speed / Silly Mistakes (&le;12s Wrong)</span>
-                            <span>{speedReport.buckets.rushMistakes.length} Qs</span>
+                            <span>Fast Incorrect Answers (12 seconds or less)</span>
+                            <span>{speedReport.buckets.rushMistakes.length} questions</span>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {speedReport.buckets.rushMistakes.slice(0, 8).map((item) => (
@@ -642,7 +643,7 @@ export default function TestResultModal({
                                 onClick={() => jumpToQuestionInSolutions(item.id)}
                                 className="px-2 py-1 rounded-lg bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] border border-[#EFC4C0] text-[11px] font-bold cursor-pointer"
                               >
-                                Q.{item.qNo} ({item.seconds}s)
+                                Q.{item.qNo} ({item.seconds} sec)
                               </button>
                             ))}
                           </div>
@@ -652,8 +653,8 @@ export default function TestResultModal({
                       {speedReport.buckets.overtimeTraps.length > 0 && (
                         <div className="p-3.5 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] space-y-2">
                           <div className="font-bold text-[#B34A08] flex items-center justify-between">
-                            <span>Time-Waster Traps (Slow Wrong)</span>
-                            <span>{speedReport.buckets.overtimeTraps.length} Qs</span>
+                            <span>Slow Incorrect Answers</span>
+                            <span>{speedReport.buckets.overtimeTraps.length} questions</span>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {speedReport.buckets.overtimeTraps.slice(0, 8).map((item) => (
@@ -673,8 +674,8 @@ export default function TestResultModal({
                       {speedReport.buckets.sunkCostSkips.length > 0 && (
                         <div className="p-3.5 rounded-md bg-white border border-[#DFE3E8] space-y-2">
                           <div className="font-bold text-[#1C2733] flex items-center justify-between">
-                            <span>Sunk-Cost Skips (&ge;45s Skipped)</span>
-                            <span>{speedReport.buckets.sunkCostSkips.length} Qs</span>
+                            <span>Skipped After 45 Seconds or More</span>
+                            <span>{speedReport.buckets.sunkCostSkips.length} questions</span>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {speedReport.buckets.sunkCostSkips.slice(0, 8).map((item) => (
@@ -694,8 +695,8 @@ export default function TestResultModal({
                       {speedReport.buckets.superfastRight.length > 0 && (
                         <div className="p-3.5 rounded-md bg-[#E7F3EC] border border-[#BFDCCB] space-y-2">
                           <div className="font-bold text-[#1E7A46] flex items-center justify-between">
-                            <span>Superfast Accuracy Wins</span>
-                            <span>{speedReport.buckets.superfastRight.length} Qs</span>
+                            <span>Fast and Accurate Answers</span>
+                            <span>{speedReport.buckets.superfastRight.length} questions</span>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {speedReport.buckets.superfastRight.slice(0, 8).map((item) => (
@@ -705,7 +706,7 @@ export default function TestResultModal({
                                 onClick={() => jumpToQuestionInSolutions(item.id)}
                                 className="px-2 py-1 rounded-lg bg-[#E7F3EC] hover:bg-[#E7F3EC] text-[#1E7A46] border border-[#BFDCCB] text-[11px] font-bold cursor-pointer"
                               >
-                                Q.{item.qNo} ({item.seconds}s)
+                                Q.{item.qNo} ({item.seconds} sec)
                               </button>
                             ))}
                           </div>
@@ -718,7 +719,7 @@ export default function TestResultModal({
                   {speedReport.sectionSpeed.length > 0 && (
                     <div className="space-y-2 pt-1">
                       <div className="text-[11px] font-bold text-[#1C2733] uppercase tracking-wide">
-                        Section-Wise Time Spent vs Ideal Pace
+                        Section-wise Time Compared with Target Pace
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {speedReport.sectionSpeed.map((s) => {
@@ -733,7 +734,7 @@ export default function TestResultModal({
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-bold text-[#1C2733] truncate">{s.section}</span>
                                 <span className="text-[#1C2733] font-semibold shrink-0">
-                                  {formatShortSec(s.totalSec)} ({s.sharePct}%) • ~{s.avgSec}s/Q
+                                  {formatShortSec(s.totalSec)} ({s.sharePct}%) • approximately {s.avgSec} seconds per question
                                 </span>
                               </div>
                               <div className="h-1.5 w-full rounded-[4px] bg-[#EEF2F6] overflow-hidden">
@@ -753,9 +754,9 @@ export default function TestResultModal({
             </div>
 
             <AiInlineActionCard
-              title="AI Weakness Coach & 7-Day Recovery Plan"
-              subtitle="Aapke score, -0.33 errors aur speed timing ke basis par personalized strategy"
-              buttonLabel="Generate 7-Day AI Plan"
+              title="AI Weak-Topic Coach and 7-Day Recovery Plan"
+              subtitle="A personalised strategy based on your score, errors and question-wise timing."
+              buttonLabel="Generate My 7-Day Plan"
               payloadBuilder={() => ({
                 mode: 'test_recovery',
                 testSummary: {
@@ -791,7 +792,7 @@ export default function TestResultModal({
               <div>
                 <h4 className="text-sm font-bold text-[#1C2733]">Review All Questions with Step-by-Step Solutions</h4>
                 <p className="text-xs text-[#68707A] mt-0.5">
-                  Check the answer key, your chosen answers, and bilingual explanations for all {test.questions.length} questions.
+                  Review the answer key, your selected answers and bilingual explanations for all {test.questions.length} questions.
                 </p>
               </div>
               <button
@@ -855,7 +856,7 @@ export default function TestResultModal({
 
               {/* Review Language Switcher (Bilingual on the fly) */}
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#68707A]">View Solution in:</span>
+                <span className="text-xs text-[#68707A]">View solutions in:</span>
                 <button
                   onClick={() => setReviewLang(reviewLang === 'hi' ? 'en' : 'hi')}
                   className="px-3 py-1.5 rounded-lg bg-[#EEF2F6] hover:bg-[#E2E9F0] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-xs flex items-center gap-1.5 transition-colors"
@@ -922,7 +923,7 @@ export default function TestResultModal({
                       )}
                       {activeReviewQ.isPredictedNew && (
                         <span className="px-2 py-0.5 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-[10px] font-bold">
-                          2026 Unseen Pattern
+                          2026 New-Pattern Question
                         </span>
                       )}
                       {(() => {
@@ -974,7 +975,7 @@ export default function TestResultModal({
                         </span>
                       ) : (
                         <span className="px-3 py-1 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[#68707A] text-xs font-medium flex items-center gap-1.5">
-                          <span>Not Attempted (0.0 Marks)</span>
+                          <span>Not Attempted (0 marks)</span>
                         </span>
                       )}
 
@@ -999,7 +1000,7 @@ export default function TestResultModal({
                         title="Report answer key / diagram / typo issue"
                       >
                         <Flag className="w-3 h-3" />
-                        <span>Report galti</span>
+                        <span>Report an Error</span>
                       </button>
                     </div>
                   </div>
@@ -1053,7 +1054,7 @@ export default function TestResultModal({
                             {isOfficialCorrect && (
                               <span className="px-2.5 py-0.5 rounded bg-[#E7F3EC] text-[#1E7A46] font-bold flex items-center gap-1">
                                 <Check className="w-3 h-3" />
-                                <span>Official Answer</span>
+                                <span>Correct Answer</span>
                               </span>
                             )}
                             {isUserSelected && (
@@ -1062,7 +1063,7 @@ export default function TestResultModal({
                                   ? 'bg-[#E7F3EC] text-[#1E7A46]' 
                                   : 'bg-[#FBEDEB] text-[#B42318]'
                               }`}>
-                                Your Choice
+                                Your Answer
                               </span>
                             )}
                           </div>
@@ -1076,7 +1077,7 @@ export default function TestResultModal({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-[#1D6FB8] font-bold text-sm">
                         <Zap className="w-4 h-4" />
-                        <span>Detailed Solution & Explanation</span>
+                        <span>Detailed Solution and Explanation</span>
                       </div>
                       <a
                         href={MONETIZATION_CONFIG.community.telegramGroupUrl}
@@ -1085,7 +1086,7 @@ export default function TestResultModal({
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAF2F8] hover:bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] text-[11px] font-bold transition-colors"
                       >
                         <Send className="w-3 h-3" />
-                        <span>Discuss Doubt in Group</span>
+                        <span>Discuss This Question</span>
                       </a>
                     </div>
 
@@ -1188,11 +1189,11 @@ export default function TestResultModal({
         const cutoffBadge =
           evalRes.status === 'safe'
             ? bench.mode === 'qualifying'
-              ? 'QUALIFIED (35%+) ✓'
-              : `${savedCat} SAFE ZONE ✓`
+              ? 'Above the 35% qualifying mark'
+              : `${savedCat}: above the estimated cutoff`
             : evalRes.status === 'borderline'
-            ? `${savedCat} BORDERLINE`
-            : `${savedCat} NEEDS BOOST`;
+            ? `${savedCat}: near the estimated cutoff`
+            : `${savedCat}: below the estimated cutoff`;
         const cutoffShort =
           evalRes.status === 'safe'
             ? `+${evalRes.delta} above ${catTarget}`
@@ -1209,8 +1210,8 @@ export default function TestResultModal({
             percentile={displayPercentile}
             rankLabel={
               hasLiveLeaderboard && leaderboard.user_rank
-                ? `Live Rank #${leaderboard.user_rank} / ${leaderboard.total_participants}`
-                : `Est. Rank ~${estRank}`
+                ? `Current rank #${leaderboard.user_rank} of ${leaderboard.total_participants}`
+                : `Estimated rank: approximately ${estRank}`
             }
             cutoffInfo={{
               badge: cutoffBadge,

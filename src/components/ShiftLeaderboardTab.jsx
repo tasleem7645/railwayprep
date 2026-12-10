@@ -20,7 +20,7 @@ export default function ShiftLeaderboardTab({
   const toppers = leaderboard?.toppers || [];
   const totalParticipants = leaderboard?.total_participants ?? 0;
 
-  const challengeText = `🚂 Maine abhi RailwayPrep par "${test.title}" mein ${finalScore}/${test.maxMarks} score kiya! Tumhara kitna score aata hai check karo 👇\n${window.location.origin}/`;
+  const challengeText = `I scored ${finalScore}/${test.maxMarks} in "${test.title}" on RailwayPrep. Try the test and compare your score:\n${window.location.origin}/`;
 
   return (
     <div className="space-y-5">
@@ -39,7 +39,7 @@ export default function ShiftLeaderboardTab({
         <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
           <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
             <Crown className="w-3.5 h-3.5 text-amber-400" />
-            <span>Shift Topper</span>
+            <span>Highest Score in This Shift</span>
           </div>
           <div className="text-xl font-black text-amber-400 mt-1">
             {leaderboard?.top_score !== null && leaderboard?.top_score !== undefined
@@ -63,7 +63,7 @@ export default function ShiftLeaderboardTab({
         <div className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 text-center">
           <div className="text-[11px] text-slate-400 flex items-center justify-center gap-1">
             <Award className="w-3.5 h-3.5 text-purple-400" />
-            <span>Your Live Rank</span>
+            <span>Your Current Rank</span>
           </div>
           <div className="text-xl font-black text-teal-300 mt-1">
             {leaderboard?.user_rank ? `#${leaderboard.user_rank}` : '#1'}
@@ -75,11 +75,11 @@ export default function ShiftLeaderboardTab({
       {!user && onOpenAuth && (
         <div className="p-4 rounded-2xl bg-gradient-to-r from-teal-950/60 via-slate-900 to-emerald-950/40 border border-teal-500/40 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs text-slate-200 text-center sm:text-left">
-            <strong className="text-teal-300">Guest Mode:</strong> Aapka score <b className="text-white">{finalScore}/{test.maxMarks}</b> abhi Leaderboard par save nahi hua hai. Apna naam Toppers list me laane ke liye free Login karein!
+            <strong className="text-teal-300">Guest mode:</strong> Your score of <b className="text-white">{finalScore}/{test.maxMarks}</b> has not been saved to the leaderboard. Log in free to appear in the rankings.
           </div>
           <button
             type="button"
-            onClick={() => onOpenAuth('Apna Test Score & Rank All-India Leaderboard par save karne ke liye 1-Click Google Login karein:')}
+            onClick={() => onOpenAuth('Log in with Google to save your test score and rank on the all-India leaderboard.')}
             className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -93,7 +93,7 @@ export default function ShiftLeaderboardTab({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Trophy className="w-4 h-4 text-amber-400" />
-            <h3 className="text-sm font-black text-white">Live Shift Toppers (Top 10)</h3>
+            <h3 className="text-sm font-black text-white">Shift Leaderboard (Top 10)</h3>
           </div>
           <button
             type="button"
@@ -107,17 +107,17 @@ export default function ShiftLeaderboardTab({
 
         {error ? (
           <div className="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 text-xs text-amber-200">
-            Live leaderboard abhi database sync hone ke baad active hoga. Tab tak apna Score, Cutoff Meter aur Solutions review karein!
+            The live leaderboard will be available after the database syncs. In the meantime, you can review your score, cutoff estimate and solutions.
           </div>
         ) : loading && toppers.length === 0 ? (
-          <div className="py-10 text-center text-xs text-slate-400">Loading live shift toppers...</div>
+          <div className="py-10 text-center text-xs text-slate-400">Loading the shift leaderboard...</div>
         ) : toppers.length === 0 ? (
           <div className="py-8 px-4 text-center rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3">
             <div className="text-sm font-bold text-white">
-              Is shift par aap pehle toppers me se ek hain! 🏆
+              You are among the first participants in this shift.
             </div>
             <p className="text-xs text-slate-400 max-w-md mx-auto">
-              Apne Telegram/WhatsApp study group me doston ko challenge karein taaki is shift ka Live All-India competition aur tez ho!
+              Share this test with your Telegram or WhatsApp study group to build the all-India leaderboard for this shift.
             </p>
           </div>
         ) : (
@@ -182,7 +182,7 @@ export default function ShiftLeaderboardTab({
             className="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition-all"
           >
             <Share2 className="w-3.5 h-3.5" />
-            <span>Challenge Friends on WhatsApp</span>
+            <span>Share on WhatsApp</span>
           </a>
         </div>
       </div>

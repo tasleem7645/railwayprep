@@ -33,7 +33,7 @@ export default function ShareScoreCardModal({
     user?.email?.split('@')[0] ||
     'Railway Aspirant';
 
-  const shareCaption = `🚂 Maine abhi RailwayPrep par "${test.title}" mein ${score}/${test.maxMarks} (${accuracy}% Accuracy${rankLabel ? `, ${rankLabel}` : ''}) score kiya! 🔥\n\nKya tum mujhe beat kar sakte ho? Free Official Railway CBT Mock Test try karo 👇\n${inviteUrl}`;
+  const shareCaption = `I scored ${score}/${test.maxMarks} (${accuracy}% accuracy${rankLabel ? `, ${rankLabel}` : ''}) in "${test.title}" on RailwayPrep.\n\nTry the free railway CBT mock test and compare your score:\n${inviteUrl}`;
 
   useEffect(() => {
     let active = true;
@@ -122,13 +122,13 @@ export default function ShareScoreCardModal({
         <div className="mb-4 pr-8">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-black uppercase mb-1.5">
             <Sparkles className="w-3 h-3" />
-            <span>WhatsApp Status & Telegram Ready</span>
+            <span>Ready to Share on WhatsApp and Telegram</span>
           </div>
-          <h3 className="text-lg font-black text-white">Share Your Official Score Card</h3>
+          <h3 className="text-lg font-black text-white">Share Your Score Card</h3>
           <p className="text-xs text-slate-400 mt-0.5">
             {refCode
-              ? `Aapka Invite Link (?ref=${refCode}) card me auto-attached hai — friends join karenge toh 4 Referrals count badhega!`
-              : 'Apne WhatsApp Status ya Telegram group me image share karke doston ko challenge karein!'}
+              ? `Your invite link (?ref=${refCode}) is included in the card. Verified sign-ups through it count towards your four referrals.`
+              : 'Share this image on WhatsApp or Telegram to invite others to compare scores.'}
           </p>
         </div>
 
@@ -137,7 +137,7 @@ export default function ShareScoreCardModal({
           {generating ? (
             <div className="py-24 text-xs text-slate-400 flex flex-col items-center gap-2">
               <span className="w-5 h-5 border-2 border-teal-400 border-t-transparent rounded-full animate-spin" />
-              <span>Designing HD Score Card...</span>
+              <span>Preparing your score card...</span>
             </div>
           ) : cardAsset?.dataUrl ? (
             <img
@@ -146,7 +146,7 @@ export default function ShareScoreCardModal({
               className="max-h-[46vh] w-auto rounded-xl shadow-xl object-contain"
             />
           ) : (
-            <div className="py-12 text-xs text-slate-400">Preview unavailable — use WhatsApp Share below!</div>
+            <div className="py-12 text-xs text-slate-400">Preview unavailable. Please use the WhatsApp share option below.</div>
           )}
         </div>
 
@@ -191,14 +191,14 @@ export default function ShareScoreCardModal({
             className="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             {copiedCaption ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedCaption ? 'Result Caption & Link Copied!' : 'Copy Result Message & Invite Link'}</span>
+            <span>{copiedCaption ? 'Result message and link copied.' : 'Copy Result Message and Invite Link'}</span>
           </button>
         </div>
 
         {studyStreak?.activeStreak >= 1 && (
           <div className="mt-3 text-center text-[11px] text-amber-300 font-bold flex items-center justify-center gap-1">
             <Flame className="w-3.5 h-3.5 fill-amber-400" />
-            <span>{studyStreak.activeStreak}-Day Study Streak Saved Today!</span>
+            <span>{studyStreak.activeStreak}-Day Study Streak Maintained Today</span>
           </div>
         )}
       </div>

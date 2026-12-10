@@ -57,7 +57,7 @@ export default function AiInlineActionCard({
     setSpeaking(false);
 
     if (!user) {
-      if (onOpenAuth) onOpenAuth(`✨ ${title} dekhne ke liye 10-sec free login karein!`);
+      if (onOpenAuth) onOpenAuth(`Please log in free to view: ${title}`);
       return;
     }
 
@@ -67,14 +67,14 @@ export default function AiInlineActionCard({
       const data = await invokeAiMentor({ ...payload, lang });
 
       if (data?.configured === false) {
-        setResultText(data?.message || 'Admin Supabase Secrets mein Free GEMINI_API_KEY add hote hi live AI guidance yahan dikhegi.');
+        setResultText(data?.message || 'AI guidance is not configured yet. Please try again later.');
         return;
       }
       if (!data?.ok || !data?.explanation) {
-        throw new Error(data?.error || 'Could not generate AI insight');
+        throw new Error(data?.error || 'The AI response could not be generated.');
       }
 
-      const nextTag = data.cached ? '⚡ Instant Cached' : `✨ ${data.model || 'AI'}`;
+      const nextTag = data.cached ? 'Cached response' : `✨ ${data.model || 'AI'}`;
       setResultText(data.explanation);
       setCacheKey(data.cacheKey || '');
       setModelTag(nextTag);
@@ -97,7 +97,7 @@ export default function AiInlineActionCard({
       }
     } catch (err) {
       if (err?.limitReached) setLimitHit(true);
-      setErrorMsg(err?.message || 'AI response load karne mein problem aayi.');
+      setErrorMsg(err?.message || 'The AI response could not be loaded. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -117,7 +117,7 @@ export default function AiInlineActionCard({
             )}
             {remainingFresh !== null && (
               <span className="text-[10px] font-semibold text-slate-400">
-                • Fresh left: {remainingFresh}
+                • New responses remaining: {remainingFresh}
               </span>
             )}
           </div>
@@ -137,7 +137,7 @@ export default function AiInlineActionCard({
           ) : (
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
           )}
-          <span>{loading ? 'Analyzing...' : resultText ? 'Regenerate AI Insight' : buttonLabel}</span>
+          <span>{loading ? 'Analysing...' : resultText ? 'Regenerate AI Response' : buttonLabel}</span>
         </button>
       </div>
 
@@ -151,7 +151,7 @@ export default function AiInlineActionCard({
               className="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] inline-flex items-center gap-1 shrink-0 cursor-pointer"
             >
               <Crown className="w-3 h-3" />
-              <span>Maha VIP ₹129 (MAHA20)</span>
+              <span>Premium Pack ₹129 (MAHA20)</span>
             </button>
           )}
         </div>
@@ -181,20 +181,20 @@ export default function AiInlineActionCard({
                 ) : (
                   <Volume2 className="w-3.5 h-3.5 text-teal-300" />
                 )}
-                <span>{speaking ? 'Stop Audio' : 'सुनें (AI Voice)'}</span>
+                <span>{speaking ? (lang === 'hi' ? 'ऑडियो रोकें' : 'Stop Audio') : lang === 'hi' ? 'सुनें' : 'Listen (AI Voice)'}</span>
               </button>
               <AiFeedbackBar cacheKey={cacheKey} />
             </div>
 
             {allowWhatsApp && (
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`🚂 My RailwayPrep AI Mentor Report:\n${resultText.slice(0, 600)}\n\nPractice Free: https://railwayprep.com`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`My RailwayPrep AI study report:\n${resultText.slice(0, 600)}\n\nPractise free: https://railwayprep.com`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 inline-flex items-center gap-1"
               >
                 <Share2 className="w-3 h-3" />
-                <span>Share Plan on WhatsApp</span>
+                <span>Share on WhatsApp</span>
               </a>
             )}
           </div>

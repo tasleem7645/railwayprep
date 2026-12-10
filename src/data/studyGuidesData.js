@@ -418,7 +418,7 @@ export function getAllStudyGuides() {
         {
           heading: 'All 18 Indian Railway Zone Headquarters (100% Exam Favorite)',
           paragraphs: [
-            'RRB NTPC, ALP aur Group D mein lagbhag har shift mein 1–2 marks Zone Headquarters, Metro Railway, ya Newest Zone (SCoR Visakhapatnam) se pooche jate hain.',
+            'In RRB NTPC, ALP and Group D, almost every shift carries 1–2 marks from Zone Headquarters, Metro Railway, or the newest zone (SCoR, Visakhapatnam).',
           ],
           table: {
             headers: ['Railway Zone', 'Headquarters', 'Key Exam Highlight'],
@@ -438,7 +438,7 @@ export function getAllStudyGuides() {
         },
         {
           heading: 'Must-Know Constitutional Articles, Classical Dances & UNESCO Facts',
-          paragraphs: ['TCS shifts mein baar-baar repeat hone wale high-probability Static GK topics:'],
+          paragraphs: ['High-probability Static GK topics that recur across TCS shifts:'],
           bullets: [
             'Polity Articles: Art 14 (Equality), Art 17 (Untouchability), Art 21A (Right to Education), Art 32 (Constitutional Remedies), Art 40 (Panchayat), Art 51A (Fundamental Duties), Art 61 (President Impeachment), Art 110 (Money Bill), Art 324 (Election Commission), Art 352/356/360 (Emergencies).',
             '8 Classical Dances: Bharatanatyam (Tamil Nadu), Kathak (North India/UP), Kathakali & Mohiniyattam (Kerala), Kuchipudi (Andhra Pradesh), Odissi (Odisha), Manipuri (Manipur), Sattriya (Assam).',
@@ -482,7 +482,7 @@ export function getAllStudyGuides() {
         },
         {
           heading: 'Human Blood, Cell Organelles & Plant Kingdom Shortcuts',
-          paragraphs: ['NCERT Class 9 & 10 Biology ke sabse zyada repeat hone wale 1-mark facts:'],
+          paragraphs: ['The most frequently repeated one-mark facts from NCERT Class 9 and 10 Biology:'],
           bullets: [
             'Blood Groups (Karl Landsteiner): O-negative = Universal Donor; AB-positive = Universal Recipient; Normal Human Blood pH = 7.35–7.45 (Slightly alkaline); RBC lifespan = 120 days (Spleen = Graveyard of RBC).',
             'Cell Powerhouse & Traps: Mitochondria (ATP powerhouse, has own DNA), Lysosome (Suicidal bag), Ribosome (Protein factory), Xylem (Water transport unidirectional), Phloem (Food transport bidirectional).',
@@ -509,7 +509,7 @@ export function getAllStudyGuides() {
         {
           heading: 'Top 5 High-Frequency Reasoning Formulas & Traps',
           paragraphs: [
-            'Reasoning RRB ALP (25 Qs), NTPC (30–35 Qs) aur Group D (30 Qs) mein 95%+ accuracy ke saath time bachane wala section hai.',
+            'Reasoning is the time-saving section in RRB ALP (25 questions), NTPC (30–35 questions) and Group D (30 questions), where 95%+ accuracy is achievable.',
           ],
           table: {
             headers: ['Topic', '5-Sec Formula / Rule', 'Common CBT Trap'],
@@ -524,7 +524,7 @@ export function getAllStudyGuides() {
         },
         {
           heading: 'Number Series & Seating Arrangement 10-Second Checklist',
-          paragraphs: ['Time-waster series questions mein 30 sec se zyada atakne se bachne ka order:'],
+          paragraphs: ['Use this order on time-consuming series questions so that you do not spend more than 30 seconds on any one of them:'],
           bullets: [
             'Number Series Order: (1) Difference of differences → (2) ×n ± k → (3) Square/Cube ± n (e.g., n²+n or n³-n) → (4) Alternate series.',
             'Direction & Shadow: Morning (Sun East → Shadow West); Evening (Sun West → Shadow East). Facing North + Left shadow = Morning.',

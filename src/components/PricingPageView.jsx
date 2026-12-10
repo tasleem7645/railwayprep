@@ -24,13 +24,13 @@ const FEATURE_MATRIX = [
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs + Visuals' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads' },
   { name: 'Mistake Notebook SRS & Speed Radar Analytics', free: 'Basic Track', pro: 'Full SRS + Priority Support' },
-  { name: 'Ad-Free Distraction-Free Interface', free: 'Ad-Supported', pro: '100% Ad-Free (Paid VIP)' },
+  { name: 'Ad-Free Distraction-Free Interface', free: 'Ad-Supported', pro: '100% Ad-Free' },
 ];
 
 const PRICING_FAQS = [
   {
     q: 'What is the total cost and validity of RailwayPrep Pass Pro?',
-    a: `₹${MONETIZATION_CONFIG.payments.passProPrice} poora saal, saare exams, koi auto-debit nahi. Pass Pro is a one-time payment of ₹${MONETIZATION_CONFIG.payments.passProPrice} (INR) for ${MONETIZATION_CONFIG.payments.passProValidityDays} days (1 full year), covering all exams. There are no hidden charges, no auto-renewal and no auto-debit mandate — the plan simply expires at the end of its validity.`,
+    a: `Pass Pro is a one-time payment of ₹${MONETIZATION_CONFIG.payments.passProPrice} (INR) for ${MONETIZATION_CONFIG.payments.passProValidityDays} days (1 full year), covering all exams. There are no hidden charges, no auto-renewal and no auto-debit mandate — the plan simply expires at the end of its validity.`,
   },
   {
     q: 'How is Pass Pro delivered after payment?',
@@ -40,7 +40,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Can I unlock Pass Pro without paying?',
-    a: `Yes! Shift 1 of every exam and complete NCERT Science chapter text notes are permanently free. During our launch campaign, inviting ${MONETIZATION_CONFIG.referral.requiredCount} verified friends unlocks a 90-day Pass Pro trial free (first ${MONETIZATION_CONFIG.referral.maxSeats} aspirants).`,
+    a: `Yes. Shift 1 of every exam and complete NCERT Science chapter text notes are permanently free. During our launch campaign, inviting ${MONETIZATION_CONFIG.referral.requiredCount} verified friends unlocks a 90-day Pass Pro trial free (first ${MONETIZATION_CONFIG.referral.maxSeats} aspirants).`,
   },
   {
     q: 'What happens if money is deducted and Pass Pro is not activated?',
@@ -91,9 +91,9 @@ export default function PricingPageView({
           <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all {TEST_COUNT_LABEL} bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
         <p className="rounded-md border border-[#F06414] bg-[#FFF3EC] px-3 py-2.5 text-[15px] sm:text-base font-semibold leading-6 text-[#102A43] tabular-nums">
-          ₹{payments.passProPrice} poora saal, saare exams, koi auto-debit nahi
+          ₹{payments.passProPrice} for a full year, all exams included, with no auto-debit
           <span className="block text-[13px] font-normal text-[#3D4A57]">
-            One-time payment for {payments.passProValidityDays} days. No auto-renewal — plan khatm hone par apne aap paisa nahi katega.
+            One-time payment for {payments.passProValidityDays} days. No auto-renewal — you will not be charged again when the plan ends.
           </span>
         </p>
       </header>
@@ -174,7 +174,7 @@ export default function PricingPageView({
           </button>
         </div>
 
-        {/* Plan 2: Pass Pro VIP (Featured) */}
+        {/* Plan 2: Pass Pro (Featured) */}
         <div className="rounded-lg bg-white border border-[#F06414] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between relative">
           <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded bg-[#102A43] text-white font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">
             Most Popular
@@ -182,15 +182,15 @@ export default function PricingPageView({
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-[#F06414] flex items-center gap-1.5">
               <Crown className="w-3.5 h-3.5 fill-[#F06414]" />
-              <span>Annual All-Access + Maha Pack</span>
+              <span>Annual All-Access</span>
             </div>
             <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">RailwayPrep Pass Pro</h2>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
               <span className="text-[28px] font-semibold text-[#102A43]">₹{payments.passProPrice}</span>
-              <span className="text-xs text-[#3D4A57] font-semibold">/ {payments.passProValidityDays} Days (poora saal)</span>
+              <span className="text-xs text-[#3D4A57] font-semibold">/ {payments.passProValidityDays} days (full year)</span>
             </div>
             <div className="mt-1 text-xs tabular-nums text-[#68707A]">
-              Saare exams included • One-time payment • No auto-renewal, koi auto-debit nahi
+              All exams included • One-time payment • No auto-renewal and no auto-debit
             </div>
             <p className="text-[13px] text-[#3D4A57] leading-5 mt-2">
               Complete bilingual CBT &amp; NCERT Science Vault with zero ads and unlimited A4 PDF downloads.
@@ -200,8 +200,8 @@ export default function PricingPageView({
                 `All ${TEST_COUNT_LABEL} Full-Length Mocks, Pure Sectionals & 15 ITI Trades`,
                 `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Custom Mini CBTs`,
                 'All 26 NCERT Class 9–10 Animated SVG Science Labs',
-                'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor (Maha Pack)',
-                '100% Ad-Free VIP Reading & Test Mode',
+                'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor',
+                '100% Ad-Free Reading & Test Mode',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
@@ -254,7 +254,7 @@ export default function PricingPageView({
               >
                 <span className="w-4 h-4 rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[13px] font-semibold text-[#102A43]">Maha Pack Bundle (Unlimited AI)</span>
+                  <span className="block text-[13px] font-semibold text-[#102A43]">Complete Bundle (Unlimited AI)</span>
                   <span className="block text-xs text-[#68707A]">Validity {mahaPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
@@ -312,33 +312,33 @@ export default function PricingPageView({
       {/* Manual UPI payment steps */}
       <section className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5">
         <h2 className="text-[17px] font-semibold text-[#102A43]">
-          Payment kaise hota hai? Manual UPI, step by step
+          How payment works: manual UPI, step by step
         </h2>
         {!hasRazorpayKey && (
           <p className="mt-1.5 text-[13px] leading-5 text-[#3D4A57]">
-            Card / Razorpay checkout abhi live nahi hai. Abhi payment sirf manual UPI se hota hai,
-            isliye activation instant nahi hota — pehle hum aapka UTR manually verify karte hain.
+            Card / Razorpay checkout is not live yet. Payment is currently accepted by manual UPI
+            only, so activation is not instant — we first verify your UTR manually.
           </p>
         )}
         <ol className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {[
             {
-              title: '1. UPI se pay karo',
+              title: '1. Pay by UPI',
               body: hasDirectUpi
-                ? `Login karke Pass Pro dialog kholo aur wahan diye QR / UPI ID (${payments.upiId}) par Pass Pro ke liye ₹${payments.passProPrice} pay karo (dusra plan chuna ho to dialog me dikha amount) — GPay, PhonePe, Paytm ya kisi bhi UPI app se.`
-                : `Login karke Pass Pro dialog kholo aur wahan diye QR / UPI ID par Pass Pro ke liye ₹${payments.passProPrice} pay karo (dusra plan chuna ho to dialog me dikha amount) — GPay, PhonePe, Paytm ya kisi bhi UPI app se.`,
+                ? `Log in, open the Pass Pro dialog, and pay ₹${payments.passProPrice} for Pass Pro to the QR / UPI ID shown there (${payments.upiId}) — or the amount shown in the dialog if you selected a different plan — using GPay, PhonePe, Paytm or any other UPI app.`
+                : `Log in, open the Pass Pro dialog, and pay ₹${payments.passProPrice} for Pass Pro to the QR / UPI ID shown there — or the amount shown in the dialog if you selected a different plan — using GPay, PhonePe, Paytm or any other UPI app.`,
             },
             {
-              title: '2. 12-digit UTR submit karo',
-              body: 'Payment ke baad UPI app me mila 12-digit UTR (transaction reference number) usi Pass Pro dialog me submit karo. Wahi logged-in account use karo jisme Pass Pro chahiye.',
+              title: '2. Submit your 12-digit UTR',
+              body: 'After paying, submit the 12-digit UTR (transaction reference number) from your UPI app in the same Pass Pro dialog. Use the logged-in account on which you want Pass Pro activated.',
             },
             {
               title: '3. Manual verification',
-              body: 'Hum aapka UTR manually check karte hain. Is step me thoda time lag sakta hai, isliye hum koi instant ya fixed activation time guarantee nahi karte.',
+              body: 'We check your UTR manually. This step may take some time, so we do not guarantee instant activation or a fixed activation time.',
             },
             {
-              title: '4. Account par activation',
-              body: `Verification complete hote hi Pass Pro aapke logged-in account par ${payments.passProValidityDays} days ke liye activate ho jayega — saare exams, koi auto-debit nahi.`,
+              title: '4. Activation on your account',
+              body: `Once verification is complete, Pass Pro will be activated on your logged-in account for ${payments.passProValidityDays} days, covering all exams, with no auto-debit.`,
             },
           ].map((step) => (
             <li key={step.title} className="rounded-md bg-[#F2F4F7] border border-[#DFE3E8] p-3">
@@ -348,12 +348,13 @@ export default function PricingPageView({
           ))}
         </ol>
         <p className="mt-3 text-[13px] leading-5 text-[#3D4A57]">
-          Agar payment ho gaya lekin Pass Pro activate nahi dikh raha, to apne 12-digit UTR ke saath{' '}
+          If you have paid but Pass Pro is not showing as activated, please report it with your 12-digit UTR to{' '}
           <a href="mailto:support@railwayprep.com" className="text-[#1D6FB8] underline break-all">
             support@railwayprep.com
-          </a>{' '}
-          par report karo. Duplicate/failed payment me reporting ke 24 ghante ke andar activation na ho
-          to refund ka rule neeche FAQ me diya hai.
+          </a>.
+
+          For duplicate or failed payments, the refund rule that applies if activation does not
+          happen within 24 hours of reporting is explained in the FAQs below.
         </p>
       </section>
 
