@@ -42,7 +42,15 @@ export function normalizeMistakeCategory(subject = '') {
 export function isEphemeralQuizId(testId) {
   if (!testId) return false;
   const id = String(testId);
-  return id.startsWith('pyq_topic_') || id.startsWith('mistake_retest_');
+  // Note: stable topic quizzes (pyq_topic_stable_*) are still ephemeral for
+  // saved-session purposes — they are not in the test catalog, so a saved
+  // session could not be resumed. Their attempts are recorded separately.
+  return (
+    id.startsWith('pyq_topic_') ||
+    id.startsWith('mistake_retest_') ||
+    id.startsWith('adaptive_') ||
+    id.startsWith('ak_reattempt_')
+  );
 }
 
 function normalizeBilingualField(val) {

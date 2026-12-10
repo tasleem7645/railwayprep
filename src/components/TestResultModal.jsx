@@ -184,9 +184,10 @@ export default function TestResultModal({
     setActiveTab('solutions');
   };
 
-  // Deterministic fallback estimate when leaderboard has < 1 recorded attempt
-  const estPercentile = Math.min(99.6, Math.max(15, (finalScore / Math.max(1, test.maxMarks)) * 98)).toFixed(1);
-  const estRank = Math.max(1, Math.round((1 - (parseFloat(estPercentile) / 100)) * 15400));
+  // Stable topic quizzes have a fixed ID, so their attempts aggregate into
+  // a per-quiz leaderboard. Other custom quizzes are one-off drills.
+  const isStableTopicQuiz = String(test.id || '').startsWith('pyq_topic_stable_');
+  const showLeaderboard = !test.isCustomTopicQuiz || isStableTopicQuiz;
 
   const fetchLeaderboard = async () => {
     setLoadingLeaderboard(true);
@@ -207,15 +208,31 @@ export default function TestResultModal({
   };
 
   useEffect(() => {
-    if (!test.isCustomTopicQuiz) {
+    if (showLeaderboard) {
       fetchLeaderboard();
     }
-  }, [test.id, finalScore, attemptSyncedAt, test.isCustomTopicQuiz]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [test.id, finalScore, attemptSyncedAt, showLeaderboard]);
 
-  const hasLiveLeaderboard = Boolean(leaderboard && leaderboard.total_participants >= 1);
-  const displayPercentile = hasLiveLeaderboard && leaderboard.user_percentile !== null
-    ? Number(leaderboard.user_percentile).toFixed(1)
-    : estPercentile;
+  // Rank/percentile come only from recorded attempts. A percentile needs a
+  // meaningful sample, so below 10 participants we say so plainly instead.
+  const totalParticipants =
+    leaderboard && leaderboard.total_participants != null
+      ? Number(leaderboard.total_participants)
+      : null;
+  const hasLiveLeaderboard = Boolean(totalParticipants !== null && totalParticipants >= 1);
+  const liveRank = leaderboard?.user_rank ?? leaderboard?.my_row?.rank ?? null;
+  const displayPercentile =
+    hasLiveLeaderboard && totalParticipants >= 10 && leaderboard.user_percentile != null
+      ? Number(leaderboard.user_percentile).toFixed(1)
+      : null;
+  const rankLabel = displayPercentile
+    ? liveRank
+      ? `Rank #${liveRank} of ${totalParticipants}`
+      : `${totalParticipants} students attempted`
+    : hasLiveLeaderboard && totalParticipants < 10
+    ? `Among the first ${totalParticipants} students on this test`
+    : 'Leaderboard rank unavailable';
 
   const getOptionsList = (q, lang) => {
     if (!q || !q.options) return [];
@@ -420,18 +437,38 @@ export default function TestResultModal({
 
           <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center gap-1.5">
-              <span>{hasLiveLeaderboard ? 'Live Percentile' : 'All-India Percentile'}</span>
+              <span>{displayPercentile ? 'Live Percentile' : 'Leaderboard'}</span>
               {hasLiveLeaderboard && (
                 <span className="px-1.5 py-0.2 rounded bg-[#E7F3EC] text-[#1E7A46] text-[9px] font-bold uppercase">
                   LIVE
                 </span>
               )}
             </div>
-            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">{displayPercentile}%ile</div>
+            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">
+              {displayPercentile
+                ? `${displayPercentile}%ile`
+                : hasLiveLeaderboard && liveRank
+                ? `#${liveRank}`
+                : showLeaderboard && loadingLeaderboard
+                ? '…'
+                : '—'}
+            </div>
             <div className="text-[10px] text-[#68707A] font-medium mt-0.5">
-              {hasLiveLeaderboard && leaderboard.user_rank
-                ? `Live Rank #${leaderboard.user_rank} of ${leaderboard.total_participants}`
-                : `Est. Rank ~${estRank}`}
+              {!showLeaderboard
+                ? 'Practice quiz — no leaderboard'
+                : displayPercentile
+                ? liveRank
+                  ? `Rank #${liveRank} of ${totalParticipants} students`
+                  : `${totalParticipants} students attempted`
+                : hasLiveLeaderboard && totalParticipants < 10
+                ? `You are among the first ${totalParticipants} students to attempt this test`
+                : hasLiveLeaderboard && liveRank
+                ? `Rank #${liveRank} of ${totalParticipants} students`
+                : loadingLeaderboard
+                ? 'Loading live leaderboard…'
+                : totalParticipants === 0
+                ? 'No recorded attempts on this test yet'
+                : 'Leaderboard unavailable right now'}
             </div>
           </div>
 
@@ -458,7 +495,7 @@ export default function TestResultModal({
             <BarChart3 className="w-4 h-4" />
             <span>Scorecard & Cutoff</span>
           </button>
-          {!test.isCustomTopicQuiz && (
+          {showLeaderboard && (
             <button
               onClick={() => setActiveTab('leaderboard')}
               className={`px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
@@ -471,7 +508,7 @@ export default function TestResultModal({
               <span>Live Leaderboard</span>
               {hasLiveLeaderboard && (
                 <span className="px-1.5 py-0.5 rounded-[4px] bg-[#FFF3E8] text-[#B34A08] text-[10px] font-bold">
-                  {leaderboard.total_participants}
+                  {totalParticipants}
                 </span>
               )}
             </button>
@@ -1207,11 +1244,7 @@ export default function TestResultModal({
             wrongCount={wrongCount}
             timeTakenText={formatTime(timeTakenSeconds)}
             percentile={displayPercentile}
-            rankLabel={
-              hasLiveLeaderboard && leaderboard.user_rank
-                ? `Live Rank #${leaderboard.user_rank} / ${leaderboard.total_participants}`
-                : `Est. Rank ~${estRank}`
-            }
+            rankLabel={rankLabel}
             cutoffInfo={{
               badge: cutoffBadge,
               shortText: cutoffShort,

@@ -1262,27 +1262,45 @@ export default function App() {
       } catch (e) {}
     }
 
-    // Sync test attempt to Supabase Cloud if logged in
+    // Sync test attempt to Supabase Cloud if logged in.
+    // Ephemeral quizzes (custom topic drills, mistake re-tests, adaptive
+    // mocks) are not recorded, except stable topic quizzes whose fixed ID
+    // lets attempts aggregate into a per-quiz leaderboard.
+    const testIdStr = String(test.id || '');
+    const isStableTopicQuiz = testIdStr.startsWith('pyq_topic_stable_');
+    const isEphemeralQuiz =
+      !isStableTopicQuiz &&
+      (test.isCustomTopicQuiz ||
+        test.isMistakeReTest ||
+        testIdStr.startsWith('pyq_topic_') ||
+        testIdStr.startsWith('mistake_retest_') ||
+        testIdStr.startsWith('adaptive_'));
     if (session?.user?.id) {
       try {
         const sb = await getSupabase();
         if (!test.isCustomTopicQuiz) {
           await sb.from('saved_sessions').delete().eq('user_id', session.user.id);
         }
-        await sb.from('test_attempts').insert({
-          user_id: session.user.id,
-          test_id: test.id,
-          test_title: test.title,
-          score: rawScore,
-          total_marks: test.totalMarks || test.questions.length * pos,
-          correct_count: correctCount,
-          wrong_count: wrongCount,
-          unattempted_count: unattemptedCount,
-          accuracy,
-          time_taken_seconds: timeTakenSeconds || 0,
-          answers_json: answers,
-        });
-        setTestResult((prev) => (prev ? { ...prev, attemptSyncedAt: Date.now() } : prev));
+        if (!isEphemeralQuiz) {
+          const { error: attemptInsertError } = await sb.from('test_attempts').insert({
+            user_id: session.user.id,
+            test_id: test.id,
+            test_title: test.title,
+            score: rawScore,
+            total_marks: test.maxMarks || test.questions.length * pos,
+            correct_count: correctCount,
+            wrong_count: wrongCount,
+            unattempted_count: unattemptedCount,
+            accuracy,
+            time_taken_seconds: timeTakenSeconds || 0,
+            answers_json: answers,
+          });
+          if (attemptInsertError) {
+            console.warn('Cloud test attempt sync notice:', attemptInsertError);
+          } else {
+            setTestResult((prev) => (prev ? { ...prev, attemptSyncedAt: Date.now() } : prev));
+          }
+        }
       } catch (e) {
         console.warn('Cloud test attempt sync notice:', e);
       }
