@@ -215,7 +215,9 @@ export default function StudentRetentionHub({
           </div>
         </div>
       </div>
-      <LeaderboardCard limit={10} />
+      <div id="rp-leaderboard" className="scroll-mt-24">
+        <LeaderboardCard limit={10} />
+      </div>
     </section>
   );
 }

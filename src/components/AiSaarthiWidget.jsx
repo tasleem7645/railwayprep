@@ -47,6 +47,13 @@ export default function AiSaarthiWidget(props) {
 
   // Re-clamp a saved/dragged pill when cookie/PWA prompts appear or leave.
   const [stackTick, setStackTick] = useState(0);
+  // Side panel "Ask a Doubt" opens AI Saarthi through this event.
+  useEffect(() => {
+    const onOpenRequest = () => setOpen(true);
+    window.addEventListener('railwayprep:open-ai-saarthi', onOpenRequest);
+    return () => window.removeEventListener('railwayprep:open-ai-saarthi', onOpenRequest);
+  }, []);
+
   useEffect(() => {
     const onStackChange = () => setStackTick((t) => t + 1);
     window.addEventListener('railwayprep:floating-stack-change', onStackChange);

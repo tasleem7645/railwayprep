@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Crown, Search, ChevronDown, ChevronRight, Check,
-  Flame, LogIn, Smartphone, Timer, Sun, Moon,
+  Flame, LogIn, Smartphone, Timer, Sun, Moon, Menu,
 } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { buildNavMenus, examFromGoal } from './navigation/navData';
 import ExamSelector from './navigation/ExamSelector';
+import SidePanel from './SidePanel';
 
 export default function Navbar({
   activeTab,
@@ -34,6 +35,7 @@ export default function Navbar({
   onOpenExplore = null,
 }) {
   const [openMenuId, setOpenMenuId] = useState(null);
+  const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
   const [activeRailId, setActiveRailId] = useState(null);
   const navRef = useRef(null);
   const menuTriggerRefs = useRef({});
@@ -129,6 +131,16 @@ export default function Navbar({
           <div className="flex items-center justify-between gap-1 sm:gap-2 h-14 sm:h-16 min-w-0">
             {/* Left: Mobile Drawer Trigger + Brand Identity + Exam Goal Switcher */}
             <div className="flex items-center gap-1 sm:gap-2.5 shrink-0 min-w-0">
+
+              <button
+                type="button"
+                onClick={() => setIsSidePanelOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={isSidePanelOpen}
+                className="min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px] flex items-center justify-center rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-white transition-colors cursor-pointer touch-manipulation shrink-0"
+              >
+                <Menu className="w-5 h-5" aria-hidden="true" />
+              </button>
 
               <button
                 type="button"
@@ -467,6 +479,20 @@ export default function Navbar({
         </div>
       </header>
 
+      <SidePanel
+        open={isSidePanelOpen}
+        onClose={() => setIsSidePanelOpen(false)}
+        user={user}
+        profile={profile}
+        hasPassPro={hasPassPro}
+        selectedLang={selectedLang}
+        setSelectedLang={setSelectedLang}
+        onNavigate={onNavigate || ((action) => handleNav(action.tab))}
+        onOpenAuth={onOpenAuth}
+        onOpenDashboard={onOpenDashboard}
+        onOpenPassPro={onOpenPassPro}
+        onOpenMistakes={onOpenMistakes}
+      />
     </>
   );
 }
