@@ -135,7 +135,7 @@
   --rp-z-cookie: 45;
   --rp-z-drawer: 50;
   --rp-bottomnav-h: calc(59px + var(--rp-safe-bottom));
-  --rp-ai-pill-h: 44px;
+  --rp-ai-pill-h: 48px;
   --rp-float-gap: 8px;
   --rp-cookie-h: 0px;
   --rp-pwa-h: 0px;
@@ -1133,12 +1133,9 @@ html.rp-ai-open .rp-pwa-banner {
   opacity: 0; pointer-events: none; visibility: hidden;
 }
 .rp-cookie-banner, .rp-pwa-banner { transition: opacity 160ms ease, visibility 160ms; }
-/* On narrow phones the AI pill shrinks to an icon while the cookie banner is
-   up, so the stacked prompts cover as little content as possible. */
-@media (max-width: 639.98px) {
-  html.rp-cookie-visible .rp-ai-pill .rp-ai-pill-label { display: none; }
-  html.rp-cookie-visible .rp-ai-pill { min-width: 44px; justify-content: center; }
-}
+/* The AI Saarthi pill always stays full-size (icon + label) even while the
+   cookie banner is up; the banner stacks above it via --rp-cookie-bottom,
+   which derives from --rp-ai-pill-h, so the two never overlap. */
 /* Wrapper for wide data tables: scrolls horizontally inside its card
    instead of widening the page. */
 .rp-table-scroll {
