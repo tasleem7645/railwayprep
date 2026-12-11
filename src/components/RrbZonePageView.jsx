@@ -62,6 +62,21 @@ const ZONE_EXAM_LINKS = [
   },
 ];
 
+const HUB_FAQS = [
+  {
+    q: 'How many RRB zones are there in India?',
+    a: 'There are 21 Railway Recruitment Boards (RRBs) in India, including RRB Chennai, RRB Ranchi, RRB Prayagraj, RRB Patna, RRB Chandigarh, RRB Mumbai and RRB Secunderabad. Each board publishes its own vacancy, admit card and result updates on its official website.',
+  },
+  {
+    q: 'Where can I find the official website of my RRB zone?',
+    a: 'Select your zone from the directory on this page. Each zone page links directly to that board\'s official website and lists its latest notices, competition level and expected cutoff benchmarks.',
+  },
+  {
+    q: 'Does the cutoff differ from one RRB zone to another?',
+    a: 'Yes. Competition and vacancy counts differ across zones, so the expected safe score for the same exam is usually higher in high-competition zones. Zone pages on RailwayPrep show category-wise expected benchmarks for NTPC, ALP, Technician and Group D. These are estimates for preparation, not official cutoffs.',
+  },
+];
+
 function tierBadgeClass(tier) {
   if (tier === 'Very High') return 'bg-[#FDECEC] text-[#9B2226] border-[#F3C2C2]';
   if (tier === 'High') return 'bg-[#FFF3E0] text-[#8A4B00] border-[#F0D3A8]';
@@ -168,6 +183,7 @@ export default function RrbZonePageView({
           { name: 'Home', path: '/' },
           { name: 'RRB Zones', path: '/rrb' },
         ]),
+        buildFaqPageSchema(HUB_FAQS),
       ]);
     }
     return injectPageJsonLd([
@@ -238,7 +254,7 @@ export default function RrbZonePageView({
 
           <header className="mt-3">
             <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
-              {activeZone.name} ({activeZone.code}) — Official Website, Notices &amp; Expected Cutoff
+              {activeZone.name} ({activeZone.code}) — Official Website, Vacancy, Admit Card, Result &amp; Cutoff
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#3D4A57]">
               <span className="inline-flex items-center gap-1.5">
@@ -251,10 +267,11 @@ export default function RrbZonePageView({
               </span>
             </div>
             <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-              {activeZone.name} is the Railway Recruitment Board for {activeZone.railwayZone} covering{' '}
-              {activeZone.states}. This page links to its official website, lists the latest notices matched to
-              this zone, and shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and
-              Group D so you can set a preparation target. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
+              The official website of {activeZone.name} is {activeZone.officialUrl}. {activeZone.name} is the
+              Railway Recruitment Board for {activeZone.railwayZone} covering {activeZone.states}. This page
+              links to its official website, vacancy, notification, admit card and result updates, lists the
+              latest notices matched to this zone, and shows category-wise expected safe-score benchmarks for
+              NTPC, ALP, Technician and Group D so you can set a preparation target. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
               और अपेक्षित कटऑफ बेंचमार्क नीचे दिए गए हैं।
             </p>
 
@@ -337,6 +354,45 @@ export default function RrbZonePageView({
                 Today&apos;s daily quiz (10 questions)
               </a>
             </p>
+          </section>
+
+          {/* Vacancy / notification / admit card / result updates */}
+          <section className="mt-9">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
+              {activeZone.name} vacancy, admit card and result updates
+            </h2>
+            <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
+              Track the latest {activeZone.name} recruitment updates exam-wise. Vacancy, notification, admit
+              card and result information is summarised from official RRB notifications; always confirm dates
+              and eligibility on the official {activeZone.name} website linked at the top of this page.
+            </p>
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                { base: 'rrb-ntpc', name: 'RRB NTPC' },
+                { base: 'rrb-alp', name: 'RRB ALP' },
+                { base: 'rrb-group-d', name: 'RRB Group D' },
+                { base: 'rrb-rpf', name: 'RPF SI & Constable' },
+                { base: 'rrb-technician', name: 'RRB Technician' },
+                { base: 'rrb-je', name: 'RRB JE' },
+              ].map((exam) => (
+                <div key={exam.base} className="border border-[#DFE3E8] rounded-lg p-4">
+                  <h3 className="text-[16px] font-bold text-[#102A43]">{exam.name}</h3>
+                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+                    {['vacancy', 'notification', 'admit-card', 'result'].map((kind) => (
+                      <li key={kind}>
+                        <a
+                          href={`/${exam.base}-${kind}`}
+                          onClick={nav(`${exam.base}-${kind}`)}
+                          className="font-semibold text-[#1D6FB8] hover:underline capitalize"
+                        >
+                          {kind.replace('-', ' ')}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </section>
 
           {/* Category-wise expected safe cutoff table */}
@@ -588,11 +644,13 @@ export default function RrbZonePageView({
         </nav>
 
         <h1 className="mt-3 text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
-          All 21 RRB Zones — Official Websites, Cutoffs &amp; Notices
+          All 21 RRB Zones (RRB All Zone) — Official Websites, Vacancy, Admit Card, Result &amp; Cutoff
         </h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-          Choose your Railway Recruitment Board to open its official website link, see its competition level,
-          and check expected safe-score benchmarks for ALP, NTPC and Group D. अपने RRB ज़ोन का चयन करें —
+          There are 21 Railway Recruitment Boards (RRBs) in India, including RRB Chennai, RRB Ranchi and RRB
+          Prayagraj. Choose your zone to open its official website link, vacancy, admit card and result
+          updates, see its competition level, and check expected safe-score benchmarks for NTPC, ALP and
+          Group D. अपने RRB ज़ोन का चयन करें —
           आधिकारिक वेबसाइट लिंक और अपेक्षित कटऑफ देखें।
         </p>
 
@@ -665,6 +723,23 @@ export default function RrbZonePageView({
         {filteredDirectory.length === 0 && (
           <p className="mt-5 text-[15px] text-[#3D4A57]">No RRB zone matches your search. Try a city name or zone code.</p>
         )}
+
+        <section className="mt-10">
+          <h2 className="text-[20px] font-bold text-[#102A43]">RRB Zones — Frequently Asked Questions</h2>
+          <div className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
+            {HUB_FAQS.map((faq, i) => (
+              <details key={faq.q} open={i === 0} className="px-4 py-3">
+                <summary className="text-[15px] font-semibold text-[#1C2733] cursor-pointer">{faq.q}</summary>
+                <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+          <p className="mt-4 text-[13px] text-[#5B6570] leading-relaxed">
+            RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
+            Railway Recruitment Boards. Always verify notifications, dates and eligibility on the official
+            zone website.
+          </p>
+        </section>
       </div>
     </div>
   );

@@ -64,6 +64,7 @@ import {
   getNcertSlugByChapterId,
 } from './data/seoExpansionData';
 import { lazyWithRetry, forceFreshReload, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
+import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
 
 let supabasePromise = null;
 function getSupabase() {
@@ -119,6 +120,10 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
+const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
+const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
+const FreeToolsContributionView = lazyWithRetry(() => import('./components/FreeToolsContributionView'), lazy);
+const ReachExpansionView = lazyWithRetry(() => import('./components/ReachExpansionView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -1767,6 +1772,18 @@ export default function App() {
           )}
           {isCutoffRoute(activeTab) && (
             <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {isExamInfoRoute(activeTab) && (
+            <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {isPyqPaperRoute(activeTab) && (
+            <PyqPaperPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {['tools/free-railway-tools', 'tools/railway-eligibility-checker', 'tools/railway-salary-calculator', 'tools/railway-marks-normalisation-calculator', 'tools/rrb-zone-finder', 'tools/railway-typing-test', 'contribute', 'open-question-bank'].includes(String(activeTab).replace(/^hi\//, '')) && (
+            <FreeToolsContributionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+          {['daily-quiz-widget', 'telegram-daily-question'].includes(String(activeTab).replace(/^hi\//, '')) && (
+            <ReachExpansionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
