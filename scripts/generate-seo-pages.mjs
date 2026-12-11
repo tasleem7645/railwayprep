@@ -927,12 +927,40 @@ function buildStructuredData(route, meta, extra = {}) {
           },
           {
             '@type': 'Question',
+            name: 'Can I check my RRB answer key score without joining the shift rank?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Untick the anonymous shift-rank option before checking. Your marks, accuracy and section analysis are still calculated, and rank is estimated from existing student data only. Gender, state and branch fields are optional.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I raise an objection against a wrong RRB official answer?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Check the objection window, fee and portal link in the official notice for your CEN, flag the question and copy its Question ID from the checker, keep a textbook or official source ready, submit one objection per question on the official RRB portal, save the payment receipt, and track the final answer key on your RRB zone website.',
+            },
+          },
+          {
+            '@type': 'Question',
             name: 'Can I also inspect wrong Question IDs to raise RRB Objections?',
             acceptedAnswer: {
               '@type': 'Answer',
               text: 'Yes. After parsing your Answer Key, scroll to the Question Audit & Objection ID Tracker, filter by Wrong Only or Bonus, and copy exact Question IDs with one click.',
             },
           },
+        ],
+      });
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: 'How to check your RRB answer key score and shift rank',
+        description: route.description,
+        step: [
+          { '@type': 'HowToStep', position: 1, name: 'Select your exam', text: 'Choose your RRB exam and stage, for example NTPC CBT-1 or ALP CBT-2.' },
+          { '@type': 'HowToStep', position: 2, name: 'Add your response sheet', text: 'Paste your official Digialm answer key URL, upload the saved .HTML file, or enter your score manually.' },
+          { '@type': 'HowToStep', position: 3, name: 'Select category and zone', text: 'Choose your category, reservation and RRB zone so rank and expected cutoff match your profile.' },
+          { '@type': 'HowToStep', position: 4, name: 'View score and analysis', text: 'See raw and normalised marks, shift rank, section accuracy, marks lost to negative marking, and download your scorecard PDF.' },
         ],
       });
     }

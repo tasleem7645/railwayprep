@@ -10,7 +10,7 @@ function esc(str = '') {
     .replace(/'/g, '&#39;');
 }
 
-export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' }) {
+export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR', profile = {} }) {
   if (typeof window === 'undefined' || !result) return false;
 
   const sectionsHtml = (result.sections || [])
@@ -69,6 +69,13 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
     .join('');
 
   const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
+  const profileBits = [
+    profile.gender ? `Gender: ${esc(profile.gender)}` : '',
+    profile.stateName && profile.stateName !== 'All States' ? `State: ${esc(profile.stateName)}` : '',
+    profile.branch && !profile.branch.startsWith('All ') ? `Branch: ${esc(profile.branch)}` : '',
+    profile.ccaaPct ? `CCAA: ${esc(profile.ccaaPct)}%` : '',
+  ].filter(Boolean);
+  const profileLine = profileBits.length ? profileBits.join(' · ') : '';
   const zoneLine = rankReport
     ? `${esc(rankReport.cutoffBenchmark?.zone?.name || 'All-India')} (${esc(category)} Cutoff Benchmark: ${rankReport.threshold})`
     : '';
@@ -130,6 +137,7 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
   </div>
 
   ${zoneLine ? `<p style="margin:0 0 12px;font-size:11px;"><strong>Zone Calibration:</strong> ${zoneLine}</p>` : ''}
+  ${profileLine ? `<p style="margin:0 0 12px;font-size:11px;"><strong>Candidate profile:</strong> ${profileLine}</p>` : ''}
 
   ${
     sectionsHtml

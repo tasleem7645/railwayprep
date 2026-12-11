@@ -16,6 +16,7 @@ export const HORIZONTAL_RESERVATIONS = [
   { id: 'oh', label: 'PwBD - OH (Orthopaedic)', offsetRatio: -0.10 },
   { id: 'hh', label: 'PwBD - HH (Hearing)', offsetRatio: -0.15 },
   { id: 'vh', label: 'PwBD - VH (Visual)', offsetRatio: -0.12 },
+  { id: 'ccaa', label: 'CCAA (Railway Apprentice)', offsetRatio: 0 },
 ];
 
 export const RANK_EXAM_PRESETS = [
@@ -481,6 +482,7 @@ export async function fetchShiftRankAndPrediction({
   accuracy = 0,
   isSampleDemo = false,
   difficultyId = 'moderate',
+  submitScore = true,
 }) {
   const testDesc = getPresetMeta(examPreset, maxMarks);
   const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode, postId);
@@ -517,7 +519,7 @@ export async function fetchShiftRankAndPrediction({
 
   if (!rpcUnavailable && shiftKey) {
     try {
-      if (!isSampleDemo && !v4MultiUnavailable) {
+      if (!isSampleDemo && submitScore && !v4MultiUnavailable) {
         const { data: v4Data, error: v4Err } = await supabase.rpc('submit_answer_key_rank_v2', {
           p_shift_key: shiftKey,
           p_exam_title: examTitle || testDesc.label,
@@ -540,8 +542,8 @@ export async function fetchShiftRankAndPrediction({
       }
 
       if (!multidimStats) {
-        const rpcName = isSampleDemo ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
-        const rpcPayload = isSampleDemo
+        const rpcName = isSampleDemo || !submitScore ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
+        const rpcPayload = isSampleDemo || !submitScore
           ? {
               p_shift_key: shiftKey,
               p_raw_score: Number(rawScore),
@@ -583,7 +585,7 @@ export async function fetchShiftRankAndPrediction({
         }
       }
 
-      if (isSampleDemo && !v4MultiUnavailable && !multidimStats) {
+      if ((isSampleDemo || !submitScore) && !v4MultiUnavailable && !multidimStats) {
         const { data: v4Read, error: v4ReadErr } = await supabase.rpc('get_answer_key_multidim_ranks', {
           p_shift_key: shiftKey,
           p_exam_preset: testDesc.id,
@@ -605,7 +607,7 @@ export async function fetchShiftRankAndPrediction({
   }
 
   if (!shiftStats) {
-    const entries = isSampleDemo
+    const entries = isSampleDemo || !submitScore
       ? readLocalShiftScores(shiftKey)
       : writeLocalShiftScore(shiftKey, deviceHash, rawScore, category, zoneCode);
     shiftStats = computeLocalShiftStats(entries, rawScore, category, zoneCode, testDesc.maxMarks);

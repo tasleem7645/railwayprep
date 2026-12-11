@@ -48,6 +48,11 @@ import AiInlineActionCard from './AiInlineActionCard';
 import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
 import AnswerKeyDistribution from './AnswerKeyDistribution';
 import {
+  GuidedSteps, CascadingExamSelector, ExtraProfileFields,
+  PrivacyConsent, InsightsCard, ObjectionGuide,
+} from './AnswerKeyProGuide';
+import { computeAnswerKeyInsights } from '../utils/answerKeyInsights';
+import {
   parseRrbAnswerKey,
   buildShiftKey,
 } from '../utils/answerKeyParser';
@@ -141,6 +146,18 @@ const CHECKER_FAQS = [
     a: 'If you saved your response sheet page (.html) before the window closed, switch to "Upload .HTML / Paste" above or restore from your "Recent Saved Checks" history, or use "Manual Score Rank Check" anytime.',
   },
   {
+    q: 'Do I have to share my gender, state or branch?',
+    a: 'No. Category and zone are enough for marks, rank and cutoff. Gender, state and branch are optional and appear only on your own result summary and PDF report.',
+  },
+  {
+    q: 'Can I check my score without joining the shift rank?',
+    a: 'Yes. Untick "Include my score anonymously in shift rank" before checking. Your marks are still calculated, and rank is estimated from existing student data only.',
+  },
+  {
+    q: 'What does the "Where your marks went" analysis show?',
+    a: 'It breaks down accuracy, marks lost to negative marking, the value of skipped questions at your own accuracy, and your weakest section — all calculated only from your own response sheet.',
+  },
+  {
     q: 'How do I challenge a wrong official answer?',
     a: 'Open Review your questions in your result, filter by Wrong, copy the question ID, and use it with your proof on the official RRB objection portal.',
   },
@@ -211,6 +228,11 @@ export default function AnswerKeyCheckerPanel({
   const [shiftComparison, setShiftComparison] = useState(null);
   const [objectionData, setObjectionData] = useState({ counts: {}, userFlagged: [], isLive: false });
   const [showBookmarklet, setShowBookmarklet] = useState(false);
+  const [gender, setGender] = useState('');
+  const [stateName, setStateName] = useState('All States');
+  const [branch, setBranch] = useState('All Branches / Trades');
+  const [ccaaPct, setCcaaPct] = useState('');
+  const [shareAnon, setShareAnon] = useState(true);
   const [copiedBookmarklet, setCopiedBookmarklet] = useState(false);
 
   const fileRef = useRef(null);
@@ -302,14 +324,14 @@ export default function AnswerKeyCheckerPanel({
     const trimmed = String(text || '').trim();
     if (!trimmed) {
       setResult(null);
-      setParseError('कृपया पहले RRB Answer Key की .html फ़ाइल अपलोड करें या टेक्स्ट पेस्ट करें।');
+      setParseError('Please upload your RRB answer key .html file or paste the text first.');
       return;
     }
     const parsed = parseRrbAnswerKey(trimmed, getParserOptions(mode, mr, bonus));
     if (!parsed || parsed.totalQuestions === 0) {
       setResult(null);
       setParseError(
-        'इस इनपुट में Digialm Answer Key पैटर्न (Question ID / Chosen Option / rightAns) नहीं मिला। कृपया डायरेक्ट URL पेस्ट करें, Chrome से सेव की गई .html फ़ाइल चुनें या "Try Sample Shift" आज़माएँ।'
+        'No Digialm answer key pattern (Question ID / Chosen Option / rightAns) was found in this input. Paste the direct URL, choose the .html file saved from Chrome, or try "Try Sample Shift".'
       );
       return;
     }
@@ -337,14 +359,14 @@ export default function AnswerKeyCheckerPanel({
     try {
       const clip = (await navigator.clipboard.readText()).trim();
       if (!clip) {
-        setParseError('क्लिपबोर्ड खाली है। कृपया पहले अपने ब्राउज़र से Digialm Answer Key URL कॉपी करें।');
+        setParseError('Your clipboard is empty. Copy the Digialm answer key URL from your browser first.');
         return;
       }
       const rewritten = normalizeAnswerKeyUrl(clip);
       setAnswerKeyUrl(rewritten);
       if (isDigialmLoginPortalUrl(rewritten)) {
         setParseError(
-          'आपने Digialm Login Portal का लिंक पेस्ट किया है! पहले ऊपर "Step 1: Official Digialm Login" पर लॉग इन करें → "Candidate Response" खोलें → फिर नए खुले पेज का URL कॉपी करके यहाँ पेस्ट करें (या Chrome से Save Page .HTML अपलोड करें)।'
+          'You pasted the Digialm login portal link. Log in using "Step 1: Official Digialm Login" above, open "Candidate Response", then copy the new page URL and paste it here (or upload the saved .HTML page).'
         );
         return;
       }
@@ -353,7 +375,7 @@ export default function AnswerKeyCheckerPanel({
         setUrlStatusMsg('URL pasted & prefetched! Click Calculate.');
       }
     } catch {
-      setParseError('ब्राउज़र ने क्लिपबोर्ड अनुमति नहीं दी — कृपया URL बॉक्स में सीधे पेस्ट (Ctrl+V / Long-Press Paste) करें।');
+      setParseError('The browser did not allow clipboard access. Paste directly into the URL box (Ctrl+V, or long-press and tap Paste).');
     }
   };
 
@@ -363,13 +385,13 @@ export default function AnswerKeyCheckerPanel({
     setAnswerKeyUrl(norm);
     if (isDigialmLoginPortalUrl(norm)) {
       setParseError(
-        'यह Login Portal URL है (login.html), आपकी निजी Response Sheet नहीं! कृपया पहले Digialm में लॉग इन करें → "Candidate Response" टैब खोलें → और उस खुले हुए Response Sheet पेज का URL कॉपी करके यहाँ पेस्ट करें (या .HTML सेव करके Upload करें)।'
+        'This is the login portal URL (login.html), not your personal response sheet. Log in on Digialm, open the "Candidate Response" tab, then copy that page URL and paste it here (or save and upload the .HTML file).'
       );
       return;
     }
     if (!isLikelyAnswerKeyUrl(norm)) {
       setParseError(
-        'कृपया आधिकारिक https://cdn.digialm.com/... या https://rrb.digialm.com/... Answer Key URL पेस्ट करें (या .HTML फ़ाइल अपलोड करें)।'
+        'Paste your official https://cdn.digialm.com/... or https://rrb.digialm.com/... answer key URL, or upload the .HTML file.'
       );
       return;
     }
@@ -385,10 +407,10 @@ export default function AnswerKeyCheckerPanel({
       setUrlStatusMsg('');
       const msg =
         err?.kind === 'login_portal'
-          ? 'यह लिंक Login पेज पर जा रहा है। कृपया पहले ब्राउज़र में Login करके Candidate Response शीट खोलें, फिर उस शीट का URL पेस्ट करें या .HTML अपलोड करें।'
+          ? 'This link leads to the login page. Log in in your browser, open your Candidate Response sheet, then paste that sheet URL or upload the .HTML file.'
           : err?.kind === 'broken'
-          ? 'यह Answer Key लिंक या तो अमान्य है या आधिकारिक विंडो बंद हो चुकी है। यदि आपने पेज सेव किया था तो "Upload .HTML" का उपयोग करें, अन्यथा "Manual Score Rank" से तुरंत रैंक देखें।'
-          : 'आधिकारिक Answer Key सर्वर अभी व्यस्त है। कृपया 10 सेकंड बाद पुनः प्रयास करें या "Upload .HTML" से चेक करें।';
+          ? 'This answer key link is invalid or the official window has closed. If you saved the page, use "Upload .HTML"; otherwise check your rank instantly with "Manual Score Rank".'
+          : 'The official answer key server is busy right now. Try again in 10 seconds, or check with "Upload .HTML".';
       setParseError(msg);
     } finally {
       setFetchingUrl(false);
@@ -399,7 +421,7 @@ export default function AnswerKeyCheckerPanel({
     const maxMarks = activePresetObj.maxMarks || 100;
     const parsedNum = Number.parseFloat(manualScoreInput);
     if (!Number.isFinite(parsedNum) || parsedNum < 0 || parsedNum > maxMarks) {
-      setParseError(`कृपया 0 से ${maxMarks} के बीच मान्य स्कोर दर्ज करें।`);
+      setParseError(`Enter a valid score between 0 and ${maxMarks}.`);
       return;
     }
     setParseError('');
@@ -466,6 +488,7 @@ export default function AnswerKeyCheckerPanel({
       accuracy: result.meritSummary?.accuracy ?? result.accuracy,
       isSampleDemo,
       difficultyId,
+      submitScore: shareAnon,
     })
       .then((rep) => {
         if (alive) setRankReport(rep);
@@ -476,7 +499,7 @@ export default function AnswerKeyCheckerPanel({
     return () => {
       alive = false;
     };
-  }, [result, examPreset, category, reservation, zoneCode, paramedicalPostId, difficultyId, isSampleDemo, activePresetObj.maxMarks, activeMeritScore, activeMeritMax]);
+  }, [result, examPreset, category, reservation, zoneCode, paramedicalPostId, difficultyId, isSampleDemo, shareAnon, activePresetObj.maxMarks, activeMeritScore, activeMeritMax]);
 
   // Load Exam Multi-Shift Difficulty Leaderboard + Crowd Objection Consensus Counts
   useEffect(() => {
@@ -562,7 +585,7 @@ export default function AnswerKeyCheckerPanel({
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 15 * 1024 * 1024) {
-      setParseError('फ़ाइल का आकार 15 MB से कम होना चाहिए।');
+      setParseError('The file must be smaller than 15 MB.');
       return;
     }
     setFileName(file.name);
@@ -700,7 +723,7 @@ export default function AnswerKeyCheckerPanel({
         ? `⚡ Borderline (${category} Target Zone)`
         : `📊 Target Benchmark Check`;
 
-    const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\n👇 इसी Shift पर अपनी रैंक व पर्सेंटाइल चेक करो (Direct Answer Key URL या Score डालकर):\n${shareUrl}`;
+    const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\n👇 Check your rank and percentile for this shift (paste your answer key URL or enter your score):\n${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -918,6 +941,12 @@ export default function AnswerKeyCheckerPanel({
     return (rankReport?.allZoneBenchmarks || []).filter((z) => z.status === 'safe').length;
   }, [rankReport]);
 
+  const proInsights = useMemo(
+    () => computeAnswerKeyInsights(result, MARKING_PRESETS[markingMode] || MARKING_PRESETS.rrb_standard),
+    [result, markingMode]
+  );
+  const showBranchField = ['tech3-2024', 'alp-cbt1', 'cbt2'].includes(activeExamPreset);
+
   return (
     <div className="space-y-8">
       {/* TOP EXAM TRACK SWITCHER + VISUAL STEP WORKFLOW */}
@@ -1103,7 +1132,7 @@ export default function AnswerKeyCheckerPanel({
                 {friendBenchmark.acc ? `(${friendBenchmark.acc}% Accuracy)` : ''}
               </div>
               <div className="text-[11px] text-slate-300">
-                नीचे अपनी Digialm URL या स्कोर डालें और देखें आप अपने शिफ्टमेट से कितने अंक आगे या पीछे हैं!
+                Enter your Digialm URL or score below and see how many marks ahead or behind your shiftmate you are.
               </div>
             </div>
           </div>
@@ -1127,6 +1156,9 @@ export default function AnswerKeyCheckerPanel({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* LEFT COLUMN: INPUTS, MARKING RULES & PROFILE */}
         <div className="lg:col-span-5 bg-slate-900/75 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+          <GuidedSteps hasSheet={Boolean(answerKeyUrl || rawInput || fileName)} hasResult={Boolean(result)} />
+          <CascadingExamSelector presets={RANK_EXAM_PRESETS} examPreset={examPreset} onSelectPreset={setExamPreset} />
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">Step 2 · Add your response sheet</div>
           {/* 3 Input Modes */}
           <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-950 border border-slate-800 text-[11px] font-black">
             <button
@@ -1190,7 +1222,7 @@ export default function AnswerKeyCheckerPanel({
                 type="url"
                 value={answerKeyUrl}
                 onChange={(e) => handleUrlChange(e.target.value)}
-                placeholder="https://cdn.digialm.com/... या https://rrb.digialm.com/..."
+                placeholder="https://cdn.digialm.com/... or https://rrb.digialm.com/..."
                 className="w-full rounded-2xl bg-slate-950 border border-slate-700 focus:border-teal-400 focus:outline-none px-3.5 py-3 text-xs font-mono text-white placeholder-slate-500"
               />
               {answerKeyUrl.includes('cdn.digialm.com') && (
@@ -1268,7 +1300,7 @@ export default function AnswerKeyCheckerPanel({
                 rows={4}
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
-                placeholder="या Chrome से कॉपी किया Response Sheet HTML / टेक्स्ट यहाँ पेस्ट करें..."
+                placeholder="Or paste the response sheet HTML / text copied from Chrome here..."
                 className="w-full rounded-2xl bg-slate-950 border border-slate-800 focus:border-teal-500 focus:outline-none p-3 text-xs font-mono text-slate-200"
               />
             </div>
@@ -1436,6 +1468,13 @@ export default function AnswerKeyCheckerPanel({
               </select>
             </div>
 
+            <ExtraProfileFields
+              gender={gender} setGender={setGender}
+              stateName={stateName} setStateName={setStateName}
+              branch={branch} setBranch={setBranch}
+              reservation={reservation} ccaaPct={ccaaPct} setCcaaPct={setCcaaPct}
+              showBranch={showBranchField}
+            />
             {activeExamPreset === 'paramedical-2026' && (
               <div>
                 <label className="text-[10px] font-bold text-teal-300 block mb-1">
@@ -1462,6 +1501,8 @@ export default function AnswerKeyCheckerPanel({
               <span>{parseError}</span>
             </div>
           )}
+
+          <PrivacyConsent shareAnon={shareAnon} setShareAnon={setShareAnon} />
 
           {/* SUBMIT & RESET */}
           <div className="flex gap-2.5">
@@ -1933,7 +1974,7 @@ export default function AnswerKeyCheckerPanel({
                   </div>
                 )}
 
-                {/* SECTION-WISE TABLE (RankGuruJi Clean Tabular Summary + Bonus) */}
+                {/* SECTION-WISE TABLE */}
                 {result.sections?.length > 0 && (
                   <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
                     <table className="w-full min-w-[580px] text-left text-xs">
@@ -2074,7 +2115,7 @@ export default function AnswerKeyCheckerPanel({
                       onClick={async () => {
                         trackEvent('answer_key_export_a4_pdf', { exam_preset: result.examPreset || examPreset });
                         const { exportAnswerKeyCleanPdf } = await import('../utils/answerKeyPdfExport');
-                        exportAnswerKeyCleanPdf({ result, rankReport, category });
+                        exportAnswerKeyCleanPdf({ result, rankReport, category, profile: { gender, stateName, branch: showBranchField ? branch : '', ccaaPct: reservation === 'ccaa' ? ccaaPct : '' } });
                       }}
                       className="py-3 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-cyan-500/45 text-cyan-300 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
@@ -2281,7 +2322,7 @@ export default function AnswerKeyCheckerPanel({
                         className="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                       >
                         <Bookmark className="w-3.5 h-3.5 text-rose-400" />
-                        <span>Save {result.wrong} Wrong Qs to गलती डायरी</span>
+                        <span>Save {result.wrong} wrong questions to Mistake Diary</span>
                       </button>
                     )}
                   </div>
@@ -2290,10 +2331,10 @@ export default function AnswerKeyCheckerPanel({
                     <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
                       <span>
                         ✓ {mistakeSaveFeedback.added > 0
-                          ? `Added ${mistakeSaveFeedback.added} new wrong questions to मेरी गलती डायरी (Total: ${mistakeSaveFeedback.total})!`
-                          : `All wrong questions are already synced in मेरी गलती डायरी (Total: ${mistakeSaveFeedback.total}).`}
+                          ? `Added ${mistakeSaveFeedback.added} new wrong questions to your Mistake Diary (Total: ${mistakeSaveFeedback.total})!`
+                          : `All wrong questions are already synced in your Mistake Diary (Total: ${mistakeSaveFeedback.total}).`}
                       </span>
-                      <span className="text-[11px] font-bold text-emerald-300">Open गलती डायरी anytime to practice SRS revision!</span>
+                      <span className="text-[11px] font-bold text-emerald-300">Open your Mistake Diary anytime to practise SRS revision.</span>
                     </div>
                   )}
 
@@ -2362,7 +2403,7 @@ export default function AnswerKeyCheckerPanel({
                   <div className="space-y-2.5 max-h-96 overflow-y-auto pr-1">
                     {filteredQuestionsAudit.length === 0 ? (
                       <div className="py-6 text-center text-xs text-slate-400">
-                        इस फ़िल्टर में कोई प्रश्न नहीं मिला।
+                        No questions match this filter.
                       </div>
                     ) : (
                       filteredQuestionsAudit.slice(0, 120).map((q) => {
@@ -2632,6 +2673,10 @@ export default function AnswerKeyCheckerPanel({
         cutoffEstimate={rankReport?.threshold ?? null}
         category={category}
       />
+
+      {result && <InsightsCard insights={proInsights} onNavigateRoute={onNavigateRoute} />}
+
+      <ObjectionGuide result={result} flaggedIds={objectionData.userFlagged || []} />
 
       {/* Marking rule and normalisation, in student language */}
 
