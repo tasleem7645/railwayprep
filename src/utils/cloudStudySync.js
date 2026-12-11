@@ -8,6 +8,7 @@ import { TOPIC_STATS_KEY, readTopicStats, writeTopicStats } from './topicPerform
 import { readAllSpeedProfiles, writeAllSpeedProfiles } from './speedAnalytics';
 import { mergeMistakes, mergePyqProgress, mergeStreakState } from './studyStateMerge';
 import { loadReadingProgressMap, writeReadingProgressMap } from './readingProgress';
+import { loadImportantPointsMap, writeImportantPointsMap } from './importantPoints';
 
 const MISTAKE_STORAGE_KEY = 'railwayprep_mistake_notebook';
 const STREAK_STORAGE_KEY = 'railwayprep_study_streak_v1';
@@ -46,6 +47,7 @@ export function getLocalCloudPayload() {
       topicStats,
       speedProfiles,
       readingProgress: loadReadingProgressMap(),
+      importantPoints: loadImportantPointsMap(),
     },
   };
 }
@@ -95,6 +97,7 @@ export async function syncStudyStateOnLogin(userId) {
       topicStats: mergedTopicStats,
       speedProfiles: mergedSpeedProfiles,
       readingProgress: mergedReadingProgress,
+      importantPoints: mergedImportantPoints,
       ...mergedStreakOnly
     } = mergedStreakAll;
 
@@ -108,6 +111,7 @@ export async function syncStudyStateOnLogin(userId) {
       }
       writeTopicStats(mergedTopicStats || {});
       writeReadingProgressMap(mergedReadingProgress || {});
+      writeImportantPointsMap(mergedImportantPoints || {});
       writeAllSpeedProfiles(mergedSpeedProfiles || {});
     } catch (e) {}
 

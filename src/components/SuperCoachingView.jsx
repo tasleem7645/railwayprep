@@ -14,7 +14,9 @@ import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
 import ContinueReadingCard from './ContinueReadingCard';
-import { getLatestReadingProgress } from '../utils/readingProgress';
+import { getLatestReadingProgress, loadReadingProgressMap } from '../utils/readingProgress';
+import ImportantPointsView from './ImportantPointsView';
+import { countImportantPoints } from '../utils/importantPoints';
 import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
 import { FORMULA_VAULT_INFOGRAPHICS } from '../data/infographics/portalInfographicsData';
 import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
@@ -24,7 +26,7 @@ const MathsProReader = lazyWithRetry(() => import('./maths/MathsProReader'), laz
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
   CheckCircle2, Printer, Copy, Check, Crown, X, Lock,
-  Atom, FlaskConical, Dna, ChevronRight, Layers, Globe, Calculator
+  Atom, FlaskConical, Dna, ChevronRight, Layers, Globe, Calculator, Star
 } from 'lucide-react';
 
 const SUBJECT_ICONS = {
@@ -75,6 +77,16 @@ export default function SuperCoachingView({
   const [activeMathsData, setActiveMathsData] = useState(null);
   const [loadingChapterId, setLoadingChapterId] = useState(null);
   const [chapterLoadError, setChapterLoadError] = useState('');
+  const [progressMap, setProgressMap] = useState(() => loadReadingProgressMap());
+  const [importantCount, setImportantCount] = useState(() => countImportantPoints());
+
+  // Refresh real reading progress whenever the hub (re)appears.
+  useEffect(() => {
+    if (!activeChapterData && !activeMathsData) {
+      setProgressMap(loadReadingProgressMap());
+      setImportantCount(countImportantPoints());
+    }
+  }, [activeChapterData, activeMathsData, hubMode]);
 
   // Classic Formula / Shortcut Notes State
   const [selectedSubject, setSelectedSubject] = useState(() => {
@@ -200,6 +212,76 @@ export default function SuperCoachingView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const chapterProgress = (hub, chapterId) => progressMap[`${hub}:${chapterId}`] || null;
+
+  const renderChapterProgress = (hub, ch) => {
+    if (ch.status !== 'live') return null;
+    const entry = chapterProgress(hub, ch.id);
+    const pct = entry?.completed ? 100 : Math.min(100, Math.max(0, entry?.progressPct || 0));
+    const started = Boolean(entry && (pct > 0 || entry.sectionId));
+    return (
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-[11px] font-bold">
+          <span className={entry?.completed ? 'text-emerald-300' : started ? 'text-teal-300' : 'text-slate-400'}>
+            {entry?.completed
+              ? catalogLang === 'hi' ? '✓ पूर्ण हो गया' : '✓ Completed'
+              : started
+              ? catalogLang === 'hi' ? `${pct}% पढ़ा` : `${pct}% read`
+              : catalogLang === 'hi' ? 'शुरू करें' : 'Start'}
+          </span>
+          {started && !entry?.completed && entry.sectionTitle && (
+            <span className="text-slate-400 truncate max-w-[55%]">{entry.sectionTitle}</span>
+          )}
+        </div>
+        <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" aria-hidden="true">
+          <div
+            className={`h-full rounded-full ${entry?.completed ? 'bg-emerald-400' : 'bg-teal-400'}`}
+            style={{ width: `${pct}%` }}
+          />
+        </div>
+      </div>
+    );
+  };
+
+  // Next / related live chapter for the chapter-end card.
+  const neighbourChapters = (hub, currentId) => {
+    const catalog = hub === 'maths' ? MATHS_CHAPTER_CATALOG : NCERT_CHAPTER_CATALOG;
+    const live = catalog.filter((c) => c.status === 'live' && c.loader);
+    const idx = live.findIndex((c) => c.id === currentId);
+    if (idx < 0) return {};
+    const current = live[idx];
+    const next = live[idx + 1] || null;
+    const related =
+      live.find(
+        (c) =>
+          c.id !== currentId &&
+          c.id !== next?.id &&
+          (hub === 'maths' ? c.trackId === current.trackId : c.subjectId === current.subjectId && c.classId === current.classId)
+      ) || live.find((c) => c.id !== currentId && c.id !== next?.id) || null;
+    const open = (ch) => () => {
+      if (!ch) return;
+      if (hub === 'maths') handleOpenMathsChapter(ch);
+      else { setSelectedClass(ch.classId); handleOpenNcertChapter(ch); }
+    };
+    return {
+      nextChapterTitle: next?.title?.[catalogLang] || '',
+      onNextChapter: next ? open(next) : null,
+      relatedTitle: related?.title?.[catalogLang] || '',
+      onRelated: related ? open(related) : null,
+    };
+  };
+
+  const jumpToImportantPoint = (item) => {
+    if (!item) return;
+    try {
+      sessionStorage.setItem(
+        'rp_jump_section',
+        JSON.stringify({ key: `${item.hub}:${item.chapterId}`, sectionId: item.sectionId })
+      );
+    } catch {}
+    openChapterFromProgress({ hub: item.hub, chapterId: item.chapterId });
+  };
+
   const handleDownloadClick = () => {
     if (isPdfUnlocked) {
       setShowExportModal(true);
@@ -250,6 +332,7 @@ export default function SuperCoachingView({
             hasPassPro={hasPassPro}
             onOpenPassPro={onOpenPassPro}
             onStartChapterQuiz={onStartChapterQuiz}
+            {...neighbourChapters('maths', activeMathsData.id)}
           />
         </Suspense>
         <AiInlineActionCard
@@ -292,6 +375,7 @@ export default function SuperCoachingView({
             hasPassPro={hasPassPro}
             onOpenPassPro={onOpenPassPro}
             onStartChapterQuiz={onStartChapterQuiz}
+            {...neighbourChapters('ncert', activeChapterData.id)}
           />
         </Suspense>
         <AiInlineActionCard
@@ -462,6 +546,21 @@ export default function SuperCoachingView({
                 : 'Formula & Shortcut Vault'}
             </span>
           </button>
+
+          <button
+            onClick={() => setHubMode('important')}
+            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all min-h-[40px] ${
+              hubMode === 'important'
+                ? 'bg-amber-400 text-slate-950 font-extrabold shadow-sm'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+            }`}
+          >
+            <Star className="w-4 h-4" />
+            <span>
+              {catalogLang === 'hi' ? 'मेरे Important Points' : 'My Important Points'}
+              {importantCount > 0 ? ` (${importantCount})` : ''}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -587,6 +686,7 @@ export default function SuperCoachingView({
 
                             <h4 className="text-sm sm:text-base font-black text-white">{ch.title[catalogLang]}</h4>
                             <p className="text-xs text-slate-400 leading-relaxed">{ch.tagline[catalogLang]}</p>
+                            {renderChapterProgress('maths', ch)}
                           </div>
 
                           {isLive ? (
@@ -797,6 +897,7 @@ export default function SuperCoachingView({
                               <p className="text-xs text-slate-400 leading-relaxed">
                                 {ch.tagline[catalogLang]}
                               </p>
+                              {renderChapterProgress('ncert', ch)}
                             </div>
 
                             {isLive ? (
@@ -844,6 +945,26 @@ export default function SuperCoachingView({
               }
             )}
           </div>
+        </div>
+      )}
+
+      {/* ================= MODE: MY IMPORTANT POINTS ================= */}
+      {hubMode === 'important' && (
+        <div className="mt-5">
+          <h3 className="text-base sm:text-lg font-black text-white mb-1 flex items-center gap-2">
+            <Star className="w-5 h-5 text-amber-300 fill-amber-300" />
+            {catalogLang === 'hi' ? 'मेरे Important Points' : 'My Important Points'}
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-400 mb-4">
+            {catalogLang === 'hi'
+              ? 'सभी अध्यायों से चुने हुए ज़रूरी point, परीक्षा से पहले के revision के लिए एक ही जगह।'
+              : 'Your chosen key points from every chapter, in one place for pre-exam revision.'}
+          </p>
+          <ImportantPointsView
+            lang={catalogLang}
+            onJump={jumpToImportantPoint}
+            onBrowseNotes={() => setHubMode('ncert')}
+          />
         </div>
       )}
 

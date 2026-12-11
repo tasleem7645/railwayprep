@@ -6,6 +6,7 @@ import {
   loadReaderFontScale,
   saveReaderFontScale,
   isDesktopModeOnPhone,
+  markChapterCompleted,
 } from '../utils/readingProgress';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 
@@ -48,7 +49,21 @@ export function useReaderEnhancements({ rootRef, progressKey, hub, chapterId, ti
   useEffect(() => {
     restoredRef.current = false;
     setResumedSectionTitle(null);
-    const saved = getReadingProgress(progressKey);
+    // Deep jump (e.g. from Important Points) wins over resume position.
+    let jumpSectionId = null;
+    try {
+      const raw = sessionStorage.getItem('rp_jump_section');
+      if (raw) {
+        const jump = JSON.parse(raw);
+        if (jump && jump.key === progressKey && jump.sectionId) {
+          jumpSectionId = jump.sectionId;
+          sessionStorage.removeItem('rp_jump_section');
+        }
+      }
+    } catch {}
+    const saved = jumpSectionId
+      ? { sectionId: jumpSectionId, sectionTitle: null, scrollY: 0 }
+      : getReadingProgress(progressKey);
     if (!saved || !(saved.scrollY > 500 || saved.sectionId)) return undefined;
 
     let cancelled = false;
@@ -112,6 +127,7 @@ export function useReaderEnhancements({ rootRef, progressKey, hub, chapterId, ti
         sectionTitle,
         scrollY: Math.round(scrollY),
         progressPct: Math.min(100, Math.round((scrollY / max) * 100)),
+        completed: scrollY / max >= 0.92,
       });
       // Debounced cloud sync for logged-in users (no-op for guests).
       if (syncTimer) clearTimeout(syncTimer);
@@ -139,7 +155,13 @@ export function useReaderEnhancements({ rootRef, progressKey, hub, chapterId, ti
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [progressKey]);
 
+  const markCompleted = () => {
+    markChapterCompleted(progressKey);
+    notifyStudyStateChanged();
+  };
+
   return {
+    markCompleted,
     fontScale,
     changeFontScale,
     desktopMode,

@@ -2,10 +2,13 @@ import React, { useState, useMemo, useRef } from 'react';
 import {
   ArrowLeft, Crown, Sparkles, BookOpen, Table2,
   Zap, CheckCircle2, Printer, Layers, Globe, AlertTriangle, Play,
-  RotateCcw, ChevronDown, ChevronUp, Compass, Filter, Target, Download, ExternalLink, ArrowUpRight
+  RotateCcw, ChevronDown, ChevronUp, Compass, Filter, Target, Download, ExternalLink, ArrowUpRight, Bookmark
 } from 'lucide-react';
 import { MathText, RichFormatText } from '../QuestionContentRenderer';
 import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
+import ChapterNextSteps from '../ChapterNextSteps';
+import { setImportantPoint, isImportantPoint, cleanSnippet } from '../../utils/importantPoints';
+import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
 import MultiMethodSolutionBox from '../MultiMethodSolutionBox';
 import NumberSystemLabSVG from './NumberSystemLabSVG';
 import PercentageLabSVG from './PercentageLabSVG';
@@ -48,6 +51,10 @@ export default function MathsProReader({
   hasPassPro = false,
   onOpenPassPro,
   onStartChapterQuiz,
+  nextChapterTitle = '',
+  onNextChapter = null,
+  relatedTitle = '',
+  onRelated = null,
 }) {
   const [lang, setLang] = useState('hi'); // 'hi' = Smart Board Hinglish (Eng terms + Hindi logic) | 'en' = Pure English
   const [studentMode, setStudentMode] = useState('all'); // 'all' | 'basic' | 'topper' | 'traps'
@@ -61,6 +68,35 @@ export default function MathsProReader({
   const [showPdfModal, setShowPdfModal] = useState(false);
   const [pdfLangChoice, setPdfLangChoice] = useState('hi');
   const [revisedMap, setRevisedMap] = useState(loadRevisedMap);
+  const [pinnedSections, setPinnedSections] = useState(() => {
+    const init = {};
+    (chapterData.sections || []).forEach((sec) => {
+      init[sec.id] = isImportantPoint('maths', chapterData.id, sec.id);
+    });
+    return init;
+  });
+
+  const toggleSectionPin = (sec) => {
+    const nowPinned = !pinnedSections[sec.id];
+    setPinnedSections((prev) => ({ ...prev, [sec.id]: nowPinned }));
+    setImportantPoint(
+      {
+        hub: 'maths',
+        chapterId: chapterData.id,
+        chapterTitle: chapterData.title?.[lang] || chapterData.title?.hi || '',
+        sectionId: sec.id,
+        sectionTitle: sec.title?.[lang] || '',
+        blockId: sec.id,
+        title: sec.title?.[lang] || '',
+        snippet: cleanSnippet(
+          sec.summaryTag?.[lang] || sec.boardCards?.[0]?.points?.[0]?.[lang] || ''
+        ),
+        lang,
+      },
+      nowPinned
+    );
+    notifyStudyStateChanged();
+  };
   const containerRef = useRef(null);
   const reader = useReaderEnhancements({
     rootRef: containerRef,
@@ -490,6 +526,19 @@ export default function MathsProReader({
                     <p className="text-xs sm:text-[13px] text-slate-400 mt-1">{sec.summaryTag[lang]}</p>
                   </div>
 
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => toggleSectionPin(sec)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[40px] ${
+                        pinnedSections[sec.id]
+                          ? 'bg-amber-500/20 border-amber-400 text-amber-300'
+                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-amber-300'
+                      }`}
+                    >
+                      <Bookmark className="w-3.5 h-3.5" />
+                      <span>{pinnedSections[sec.id] ? (isHi ? 'महत्वपूर्ण ★' : 'Pinned ★') : 'Imp'}</span>
+                    </button>
                   {matchingPill && (
                     <button
                       type="button"
@@ -505,6 +554,7 @@ export default function MathsProReader({
                       <span>{isHi ? 'PYQs हल करें →' : 'Solve PYQs →'}</span>
                     </button>
                   )}
+                  </div>
                 </div>
 
                 {plateHtml && (
@@ -915,6 +965,21 @@ export default function MathsProReader({
             </div>
           </div>
         </div>
+      )}
+
+      {activeSubTab === 'all' && (
+        <ChapterNextSteps
+          lang={lang}
+          chapterTitle={chapterData.title?.[lang] || ''}
+          pyqCount={(chapterData.pyqBank || []).length}
+          onStartPyq={handleLaunchChapterPyqCbt}
+          nextChapterTitle={nextChapterTitle}
+          onNextChapter={onNextChapter}
+          relatedTitle={relatedTitle}
+          onRelated={onRelated}
+          onBackToHub={onBack}
+          onReachedEnd={reader.markCompleted}
+        />
       )}
 
       {/* FIXED 3-WAY ANDROID & DESKTOP PDF DOWNLOAD MODAL */}

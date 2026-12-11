@@ -75,6 +75,7 @@ export function mergeStreakState(localRaw = {}, cloudRaw = {}) {
     topicStats: mergeTopicStats(loc.topicStats || {}, cld.topicStats || {}),
     speedProfiles: mergeSpeedProfiles(loc.speedProfiles || {}, cld.speedProfiles || {}),
     readingProgress: mergeReadingProgressMaps(loc.readingProgress || {}, cld.readingProgress || {}),
+    importantPoints: mergeReadingProgressMaps(loc.importantPoints || {}, cld.importantPoints || {}),
   };
 }
 
