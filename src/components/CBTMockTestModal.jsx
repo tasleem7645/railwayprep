@@ -30,6 +30,12 @@ export default function CBTMockTestModal({
   const [activeSectionFilter, setActiveSectionFilter] = useState(() => savedSession?.activeSectionFilter ?? 'All Sections');
   const [showSectionMenu, setShowSectionMenu] = useState(false);
   const [answers, setAnswers] = useState(() => savedSession?.answers ?? {}); // { [qId]: selectedOptionIndex }
+  // Confidence marks for advanced result analysis: { [qId]: 'sure' | 'guess' }
+  // Unset means unmarked; analysis never assumes a mark the student did not make.
+  const [confidence, setConfidence] = useState(() => savedSession?.confidence ?? {});
+  const [showConfidenceHint, setShowConfidenceHint] = useState(() => {
+    try { return !localStorage.getItem('railwayprep_confidence_hint_seen'); } catch { return false; }
+  });
   const [reviewStatus, setReviewStatus] = useState(() => savedSession?.reviewStatus ?? {}); // { [qId]: boolean }
   const [visitedStatus, setVisitedStatus] = useState(() => savedSession?.visitedStatus ?? { [test.questions[0]?.id || 1]: true });
   const [hasStarted, setHasStarted] = useState(() => savedSession?.hasStarted ?? false);
@@ -99,6 +105,7 @@ export default function CBTMockTestModal({
     currentIndex,
     activeSectionFilter,
     answers,
+    confidence,
     reviewStatus,
     visitedStatus,
     timeLeft,
@@ -115,7 +122,7 @@ export default function CBTMockTestModal({
     } catch (e) {
       console.warn('Failed to save test session:', e);
     }
-  }, [test.id, hasStarted, globalLang, questionLangOverrides, currentIndex, activeSectionFilter, answers, reviewStatus, visitedStatus, timeLeft, questionTimes]);
+  }, [test.id, hasStarted, globalLang, questionLangOverrides, currentIndex, activeSectionFilter, answers, confidence, reviewStatus, visitedStatus, timeLeft, questionTimes]);
 
   // Timer countdown
   useEffect(() => {
@@ -210,6 +217,18 @@ export default function CBTMockTestModal({
       ...prev,
       [currentQ.id]: optIndex
     }));
+  };
+
+  const handleSetConfidence = (value) => {
+    setShowConfidenceHint(false);
+    try { localStorage.setItem('railwayprep_confidence_hint_seen', '1'); } catch {}
+    setConfidence(prev => {
+      const updated = { ...prev };
+      // Tapping the active mark again clears it back to unmarked.
+      if (updated[currentQ.id] === value) delete updated[currentQ.id];
+      else updated[currentQ.id] = value;
+      return updated;
+    });
   };
 
   const handleClearResponse = () => {
@@ -366,6 +385,7 @@ export default function CBTMockTestModal({
     onSubmitTest({
       test,
       answers,
+      confidence,
       reviewStatus,
       questionTimes,
       timeTakenSeconds: (test.durationMinutes * 60) - timeLeft
@@ -885,6 +905,43 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
                   </div>
                 );
               })}
+            </div>
+
+            {/* Confidence marking: feeds guess analysis in the result.
+                Optional and unobtrusive; unset stays unmarked. */}
+            <div data-no-swipe className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="text-xs font-semibold text-[#68707A]">How confident are you?</span>
+              <div className="inline-flex rounded-md border border-[#C9D1D9] overflow-hidden" role="group" aria-label="Mark confidence for this question">
+                <button
+                  type="button"
+                  onClick={() => handleSetConfidence('sure')}
+                  aria-pressed={confidence[currentQ.id] === 'sure'}
+                  className={`min-h-[40px] px-4 text-xs font-bold transition-colors cursor-pointer ${
+                    confidence[currentQ.id] === 'sure'
+                      ? 'bg-[#1E7A46] text-white'
+                      : 'bg-white text-[#102A43] hover:bg-[#F7F9FB]'
+                  }`}
+                >
+                  Sure
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSetConfidence('guess')}
+                  aria-pressed={confidence[currentQ.id] === 'guess'}
+                  className={`min-h-[40px] px-4 text-xs font-bold border-l border-[#C9D1D9] transition-colors cursor-pointer ${
+                    confidence[currentQ.id] === 'guess'
+                      ? 'bg-[#F06414] text-white'
+                      : 'bg-white text-[#102A43] hover:bg-[#F7F9FB]'
+                  }`}
+                >
+                  Guess
+                </button>
+              </div>
+              {showConfidenceHint && (
+                <span className="text-[11px] leading-4 text-[#68707A]">
+                  Optional — your result will show whether guessing helps or hurts your score.
+                </span>
+              )}
             </div>
           </div>
 

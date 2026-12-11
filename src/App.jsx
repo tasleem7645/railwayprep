@@ -1312,6 +1312,7 @@ export default function App() {
           accuracy,
           timeTakenSeconds: timeTakenSeconds || 0,
           answers,
+          confidence: resultData.confidence || null,
         })
       );
     }
@@ -1444,6 +1445,7 @@ export default function App() {
         answers: attempt.answers_json || {},
         timeTakenSeconds: attempt.time_taken_seconds || 0,
         questionTimes: speedProfile?.questionTimes || {},
+        confidence: attempt.confidence || {},
         attemptSyncedAt: attempt.created_at ? new Date(attempt.created_at).getTime() : Date.now(),
         isHistoricalReview: true,
       });
@@ -1463,6 +1465,7 @@ export default function App() {
         test_id: test.id,
         test_title: test.title,
         answers_json: summary.answers,
+        confidence: summary.confidence || {},
         time_taken_seconds: summary.timeTakenSeconds || 0,
         created_at: summary.timestamp || Date.now(),
       });
