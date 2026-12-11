@@ -37,9 +37,25 @@ export function isLikelyAnswerKeyUrl(str = '') {
   }
 }
 
+// Accept messy pasted text: a link surrounded by other words (e.g. a WhatsApp
+// forward), missing https://, quotes or trailing punctuation. Extracts the
+// first official-looking URL so the student never has to clean it up.
+export function extractAnswerKeyUrl(text = '') {
+  const raw = String(text || '');
+  if (!raw.trim()) return '';
+  const withScheme = raw.match(/https?:\/\/[^\s"'<>]+/i);
+  const bare = raw.match(/(?:[a-z0-9-]+\.)*(?:digialm\.com|tcsion\.com|cbexams\.com)[^\s"'<>]*/i);
+  let candidate = withScheme ? withScheme[0] : bare ? `https://${bare[0]}` : '';
+  if (!candidate) return '';
+  candidate = candidate.replace(/[),.;!?\]]+$/, '');
+  return candidate.replace(/^(https?:\/\/)rrb\.digialm\.com/i, '$1cdn.digialm.com');
+}
+
 export function normalizeAnswerKeyUrl(rawUrl = '') {
   const trimmed = String(rawUrl || '').trim();
   if (!trimmed) return '';
+  const extracted = extractAnswerKeyUrl(trimmed);
+  if (extracted) return extracted;
   return trimmed.replace(/^(https?:\/\/)rrb\.digialm\.com/i, '$1cdn.digialm.com');
 }
 

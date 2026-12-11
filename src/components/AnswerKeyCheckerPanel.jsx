@@ -81,6 +81,7 @@ import {
   isDigialmLoginPortalUrl,
   isLikelyAnswerKeyUrl,
   normalizeAnswerKeyUrl,
+  extractAnswerKeyUrl,
   fetchAnswerKeyHtmlFromUrl,
   prefetchAnswerKeyHtml,
   loadAnswerKeyHistory,
@@ -163,6 +164,20 @@ const CHECKER_FAQS = [
   },
 ];
 
+// Remember the student's category/zone/details on this device so repeat
+// checks need zero re-selection. Local only, never uploaded.
+const AK_PREFS_KEY = 'railwayprep_ak_prefs_v1';
+function loadAkPrefs() {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(AK_PREFS_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return obj && typeof obj === 'object' ? obj : {};
+  } catch {
+    return {};
+  }
+}
+
 export default function AnswerKeyCheckerPanel({
   onStartMock,
   onStartCustomQuiz = null,
@@ -195,11 +210,11 @@ export default function AnswerKeyCheckerPanel({
   );
   const [manualShiftLabel, setManualShiftLabel] = useState('16 Mar 2026 Shift 1');
   const [manualScoreInput, setManualScoreInput] = useState('68.67');
-  const [category, setCategory] = useState('UR');
-  const [reservation, setReservation] = useState('none');
-  const [zoneCode, setZoneCode] = useState('ALL');
+  const [category, setCategory] = useState(() => loadAkPrefs().category || 'UR');
+  const [reservation, setReservation] = useState(() => loadAkPrefs().reservation || 'none');
+  const [zoneCode, setZoneCode] = useState(() => loadAkPrefs().zoneCode || 'ALL');
   const [paramedicalPostId, setParamedicalPostId] = useState('all');
-  const [difficultyId, setDifficultyId] = useState('moderate');
+  const [difficultyId, setDifficultyId] = useState(() => loadAkPrefs().difficultyId || 'moderate');
   const [copiedTelegramInvite, setCopiedTelegramInvite] = useState(false);
 
   // Telemetry + Addon Panels
@@ -228,11 +243,11 @@ export default function AnswerKeyCheckerPanel({
   const [shiftComparison, setShiftComparison] = useState(null);
   const [objectionData, setObjectionData] = useState({ counts: {}, userFlagged: [], isLive: false });
   const [showBookmarklet, setShowBookmarklet] = useState(false);
-  const [gender, setGender] = useState('');
-  const [stateName, setStateName] = useState('All States');
-  const [branch, setBranch] = useState('All Branches / Trades');
+  const [gender, setGender] = useState(() => loadAkPrefs().gender || '');
+  const [stateName, setStateName] = useState(() => loadAkPrefs().stateName || 'All States');
+  const [branch, setBranch] = useState(() => loadAkPrefs().branch || 'All Branches / Trades');
   const [ccaaPct, setCcaaPct] = useState('');
-  const [shareAnon, setShareAnon] = useState(true);
+  const [shareAnon, setShareAnon] = useState(() => loadAkPrefs().shareAnon !== false);
   const [copiedBookmarklet, setCopiedBookmarklet] = useState(false);
   const [showOptional, setShowOptional] = useState(false);
   const resultRef = useRef(null);
@@ -245,6 +260,18 @@ export default function AnswerKeyCheckerPanel({
       setExamPreset(ROUTE_TO_PRESET[initialRouteKey]);
     }
   }, [initialRouteKey]);
+
+  // Persist details silently for the next visit.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        AK_PREFS_KEY,
+        JSON.stringify({ category, zoneCode, reservation, difficultyId, gender, stateName, branch, shareAnon })
+      );
+    } catch {
+      // Storage unavailable — checker still works.
+    }
+  }, [category, zoneCode, reservation, difficultyId, gender, stateName, branch, shareAnon]);
 
   // Hydrate shared friend rank URLs OR ?url= Digialm links
   useEffect(() => {
@@ -342,7 +369,13 @@ export default function AnswerKeyCheckerPanel({
   };
 
   const handleUrlChange = (val) => {
-    const rewritten = normalizeAnswerKeyUrl(val);
+    // While typing, keep the text as-is; only clean up messy pasted text
+    // (extra words around the link) or a complete official link.
+    const rewritten = /\s/.test(val.trim())
+      ? extractAnswerKeyUrl(val) || val
+      : /^https?:\/\//i.test(val.trim())
+        ? normalizeAnswerKeyUrl(val)
+        : val;
     setAnswerKeyUrl(rewritten);
     setParseError('');
     if (isDigialmLoginPortalUrl(rewritten)) {
@@ -371,7 +404,7 @@ export default function AnswerKeyCheckerPanel({
         evaluateHtmlInput(clip, markingMode, 'clipboard_html');
         return;
       }
-      const rewritten = normalizeAnswerKeyUrl(clip);
+      const rewritten = extractAnswerKeyUrl(clip) || normalizeAnswerKeyUrl(clip);
       setAnswerKeyUrl(rewritten);
       if (isDigialmLoginPortalUrl(rewritten)) {
         setParseError(
@@ -383,7 +416,7 @@ export default function AnswerKeyCheckerPanel({
         setUrlStatusMsg('Link pasted — checking your score…');
         handleFetchAndCalculateUrl(rewritten);
       } else {
-        setParseError('That does not look like an official answer key link. Paste the full Digialm response-sheet link, or upload the saved .HTML file.');
+        setParseError('No official answer key link was found in your clipboard. Copy the full response-sheet link from your browser address bar (it looks like https://cdn.digialm.com/…), then tap Paste again — or use Upload .HTML.');
       }
     } catch {
       setParseError('The browser did not allow clipboard access. Paste directly into the URL box (Ctrl+V, or long-press and tap Paste).');
@@ -401,12 +434,14 @@ export default function AnswerKeyCheckerPanel({
       evaluateHtmlInput(text, markingMode, 'clipboard_html');
       return;
     }
-    const rewritten = normalizeAnswerKeyUrl(text);
+    const rewritten = extractAnswerKeyUrl(text) || normalizeAnswerKeyUrl(text);
     if (isLikelyAnswerKeyUrl(rewritten) && !isDigialmLoginPortalUrl(rewritten)) {
       e.preventDefault();
       setAnswerKeyUrl(rewritten);
       setUrlStatusMsg('Link pasted — checking your score…');
       handleFetchAndCalculateUrl(rewritten);
+    } else if (text.length > 12 && !/^https?:\/\//i.test(text)) {
+      setParseError('That paste did not contain an answer key link. Paste the full response-sheet link (it looks like https://cdn.digialm.com/…), or use Upload .HTML.');
     }
   };
 
@@ -422,7 +457,7 @@ export default function AnswerKeyCheckerPanel({
     }
     if (!isLikelyAnswerKeyUrl(norm)) {
       setParseError(
-        'Paste your official https://cdn.digialm.com/... or https://rrb.digialm.com/... answer key URL, or upload the .HTML file.'
+        'Paste your official response-sheet link first — it looks like https://cdn.digialm.com/… (copy it from the browser address bar on your Candidate Response page), or tap Upload .HTML.'
       );
       return;
     }
@@ -447,6 +482,24 @@ export default function AnswerKeyCheckerPanel({
       setFetchingUrl(false);
     }
   };
+
+  // Zero-tap check: once a complete official link sits in the box (typed,
+  // autofilled or restored), start checking automatically after a short pause.
+  const lastAutoCheckedRef = useRef('');
+  useEffect(() => {
+    const url = normalizeAnswerKeyUrl(answerKeyUrl);
+    if (!url || fetchingUrl || lastAutoCheckedRef.current === url) return undefined;
+    if (!isLikelyAnswerKeyUrl(url) || isDigialmLoginPortalUrl(url)) return undefined;
+    let pathLen = 0;
+    try { pathLen = new URL(url).pathname.length; } catch { pathLen = 0; }
+    if (url.length < 50 || pathLen < 12) return undefined;
+    const t = setTimeout(() => {
+      lastAutoCheckedRef.current = url;
+      handleFetchAndCalculateUrl(url);
+    }, 900);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answerKeyUrl, fetchingUrl]);
 
   const computeManualResult = () => {
     const maxMarks = activePresetObj.maxMarks || 100;
@@ -1008,7 +1061,24 @@ export default function AnswerKeyCheckerPanel({
           </div>
 
           {/* INSTANT ACTION ZONE: paste link -> auto check */}
-          <div className="space-y-2.5">
+          <div
+            className="space-y-2.5"
+            onDragOver={(e) => e.preventDefault()}
+            onDrop={(e) => {
+              e.preventDefault();
+              const file = e.dataTransfer?.files?.[0];
+              if (file) {
+                handleFileUpload({ target: { files: [file] } });
+                return;
+              }
+              const text = (e.dataTransfer?.getData('text') || '').trim();
+              const link = extractAnswerKeyUrl(text);
+              if (link && !isDigialmLoginPortalUrl(link)) {
+                setAnswerKeyUrl(link);
+                handleFetchAndCalculateUrl(link);
+              }
+            }}
+          >
             <div className="flex gap-2">
               <input
                 type="url"
@@ -1051,9 +1121,25 @@ export default function AnswerKeyCheckerPanel({
               </button>
             </div>
             {fetchingUrl && (
-              <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-label="Checking answer key">
-                <div className="h-full w-1/2 rounded-full bg-teal-400 animate-pulse" />
+              <div className="space-y-1.5">
+                <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-label="Checking answer key">
+                  <div className="h-full w-1/2 rounded-full bg-teal-400 animate-pulse" />
+                </div>
+                <p className="text-[11px] font-bold text-teal-300" aria-live="polite">
+                  {urlStatusMsg && !/success/i.test(urlStatusMsg) ? urlStatusMsg : 'Reading your response sheet… calculating marks… checking rank…'}
+                </p>
               </div>
+            )}
+            {!fetchingUrl && answerKeyUrl && isLikelyAnswerKeyUrl(normalizeAnswerKeyUrl(answerKeyUrl)) && !isDigialmLoginPortalUrl(answerKeyUrl) && !result && (
+              <p className="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5" aria-live="polite">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> Link looks correct — checking starts automatically.
+              </p>
+            )}
+            {!fetchingUrl && answerKeyUrl.trim().length > 8 && !isLikelyAnswerKeyUrl(normalizeAnswerKeyUrl(answerKeyUrl)) && (
+              <p className="text-[11px] font-bold text-amber-300 flex items-start gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                <span>This does not look like an official response-sheet link yet. It should look like https://cdn.digialm.com/… — or tap Upload .HTML if you saved the page.</span>
+              </p>
             )}
             {urlStatusMsg && !fetchingUrl && (
               <div className="text-[11px] text-cyan-300 font-bold bg-cyan-500/10 border border-cyan-500/30 rounded-xl px-3 py-2">
@@ -1163,12 +1249,17 @@ export default function AnswerKeyCheckerPanel({
         )}
 
         {/* Recent Saved Scorecards Strip */}
-        {savedHistory.length > 0 && (
+        {savedHistory.length > 0 && !result && (
           <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/70">
-            <span className="text-[11px] font-bold text-slate-400 inline-flex items-center gap-1">
-              <History className="w-3.5 h-3.5 text-teal-400" /> Saved Checks:
-            </span>
-            {savedHistory.map((h) => (
+            <button
+              type="button"
+              onClick={() => handleRestoreHistory(savedHistory[0])}
+              className="min-h-[44px] px-3.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/50 text-teal-100 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <History className="w-4 h-4 shrink-0" />
+              <span>Open my last result — {savedHistory[0].rawScore}/{savedHistory[0].totalQuestions} ({String(savedHistory[0].examTitle).slice(0, 26)})</span>
+            </button>
+            {savedHistory.slice(1).map((h) => (
               <button
                 key={h.shiftKey}
                 type="button"
@@ -1440,7 +1531,7 @@ export default function AnswerKeyCheckerPanel({
           <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
             <div className="text-[11px] font-black uppercase text-cyan-300 tracking-wider flex items-center gap-1.5">
               <Trophy className="w-3.5 h-3.5" />
-              <span>Your category and zone (for rank and cutoff)</span>
+              <span>Your category and zone — saved for next time, result updates instantly</span>
             </div>
 
             <div>
@@ -1607,11 +1698,96 @@ export default function AnswerKeyCheckerPanel({
                 <div className="h-20 rounded-2xl bg-slate-800/80" />
               </div>
               <div className="h-4 w-1/2 rounded bg-slate-800" />
-              <p className="text-xs font-bold text-teal-300">Reading your response sheet…</p>
+              <p className="text-xs font-bold text-teal-300">Reading your response sheet… calculating marks… checking rank…</p>
             </div>
           )}
           {result ? (
             <>
+              {/* RESULT AT A GLANCE: score, rank, cutoff verdict, share — one screen */}
+              <div className="rounded-3xl border border-orange-500/40 bg-gradient-to-br from-slate-900 via-[#141021] to-slate-900 p-4 sm:p-5 shadow-2xl space-y-3">
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-black uppercase tracking-wider text-emerald-300">Your score</div>
+                    <div className="text-2xl sm:text-3xl font-black text-white tabular-nums truncate">
+                      {activeMeritScore}<span className="text-sm text-slate-400 font-semibold">/{activeMeritMax}</span>
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-black uppercase tracking-wider text-teal-300">Shift rank</div>
+                    <div className="text-2xl sm:text-3xl font-black text-white tabular-nums truncate">
+                      {rankReport?.shiftStats?.overall_rank ? `#${rankReport.shiftStats.overall_rank}` : rankLoading ? '…' : '—'}
+                    </div>
+                    <div className="text-[10px] leading-tight text-slate-400">
+                      {rankReport?.shiftStats?.total_in_shift > 0
+                        ? `of ${rankReport.shiftStats.total_in_shift.toLocaleString('en-IN')} checked here`
+                        : rankLoading ? 'checking rank…' : 'students checked here'}
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-black uppercase tracking-wider text-amber-300">Cutoff</div>
+                    {(() => {
+                      const ev = liveNormCutoffEval || rankReport?.normCutoffEval;
+                      if (!rankReport?.threshold || !ev) {
+                        return <div className="text-2xl sm:text-3xl font-black text-slate-400">{rankLoading ? '…' : '—'}</div>;
+                      }
+                      return (
+                        <>
+                          <div className={`text-lg sm:text-2xl font-black leading-tight ${ev.status === 'safe' ? 'text-emerald-300' : ev.status === 'borderline' ? 'text-amber-300' : 'text-rose-300'}`}>
+                            {ev.status === 'safe' ? 'Above ✓' : ev.status === 'borderline' ? 'Borderline' : 'Below'}
+                          </div>
+                          <div className="text-[10px] leading-tight text-slate-400">
+                            {category} target {rankReport.threshold} ({ev.delta >= 0 ? '+' : ''}{ev.delta})
+                          </div>
+                        </>
+                      );
+                    })()}
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[10px] font-black uppercase text-slate-400 mr-0.5">Cutoff for:</span>
+                  {CUTOFF_CATEGORIES.map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCategory(c)}
+                      className={`min-h-[36px] px-2.5 rounded-lg text-[11px] font-black border cursor-pointer ${category === c ? 'bg-teal-500 text-slate-950 border-teal-400' : 'bg-slate-950 text-slate-300 border-slate-800'}`}
+                    >
+                      {c}
+                    </button>
+                  ))}
+                  <select
+                    aria-label="Your RRB zone"
+                    value={zoneCode}
+                    onChange={(e) => setZoneCode(e.target.value)}
+                    className="flex-1 min-w-[130px] min-h-[36px] rounded-lg bg-slate-950 border border-slate-800 px-2 text-[11px] font-bold text-white"
+                  >
+                    {ZONES_LIST.map((z) => (
+                      <option key={z.code} value={z.code}>
+                        {z.code === 'ALL' ? 'All-India Average' : z.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleShareWhatsApp}
+                    className="flex-1 min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Share2 className="w-4 h-4 shrink-0" /> Share on WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    disabled={downloadingPng}
+                    onClick={() => handleDownloadScorecardPng(false)}
+                    className="flex-1 min-h-[48px] rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <Download className="w-4 h-4 shrink-0" /> {downloadingPng ? 'Preparing…' : 'Download scorecard'}
+                  </button>
+                </div>
+                <p className="text-[10px] text-slate-500 text-center">Rank and cutoff are estimates from students who checked here, not official RRB figures. Full analysis below.</p>
+              </div>
+
               {/* TOP SCORECARD CARD */}
               <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/35 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
                 {/* Official RRB / Digialm Board Header Banner (extracted directly from sheet) */}
