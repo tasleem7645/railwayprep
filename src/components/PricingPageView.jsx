@@ -15,7 +15,7 @@ import {
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
-import PriceComparisonSection from './PriceComparisonSection';
+import PassProValueSection from './PriceComparisonSection';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
@@ -303,8 +303,8 @@ export default function PricingPageView({
         </div>
       </div>
 
-      {/* Honest Pass Pro price comparison vs competitor annual plans */}
-      <PriceComparisonSection
+      {/* Pass Pro value: Free plan vs Pass Pro */}
+      <PassProValueSection
         placement="pricing"
         onGetPassPro={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
         onStartFreeMock={onStartFreeTest}
