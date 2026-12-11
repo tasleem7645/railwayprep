@@ -67,7 +67,9 @@ export default function PYQExplorerView({
   onDiscardSavedSession,
   loadingTestId,
 }) {
-  // Level 1: Exam ('alp' | 'groupd') & Level 2: Year / Stage
+  // Level 1: Exam (a hierarchy key, or 'all' for All Exams) &
+  // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
+  // Trade is likewise a trade key or 'all' for All Trades.
   const [selectedExamKey, setSelectedExamKey] = useState('alp');
   const [selectedYearKey, setSelectedYearKey] = useState('alp-2026');
   const [selectedTradeKey, setSelectedTradeKey] = useState('electrician');
@@ -96,15 +98,67 @@ export default function PYQExplorerView({
   const [reportTarget, setReportTarget] = useState(null);
   const [crowdMap, setCrowdMap] = useState({});
 
+  const isAllExams = selectedExamKey === 'all';
+  const isAllYears = selectedYearKey === 'all';
+
+  // Every Year / Stage descriptor across the hierarchy, tagged with its exam
+  // so combined (All Exams) options and question rows stay labelled.
+  const allYearDescriptors = useMemo(
+    () =>
+      EXAM_HIERARCHY.flatMap((ex) =>
+        ex.years.map((yr) => ({ ...yr, examKey: ex.key, examShortLabel: ex.shortLabel }))
+      ),
+    []
+  );
+
   const activeExam = useMemo(
-    () => EXAM_HIERARCHY.find((e) => e.key === selectedExamKey) || EXAM_HIERARCHY[0],
-    [selectedExamKey]
+    () =>
+      isAllExams
+        ? { key: 'all', label: 'All Exams', shortLabel: 'All Exams', years: allYearDescriptors }
+        : EXAM_HIERARCHY.find((e) => e.key === selectedExamKey) || EXAM_HIERARCHY[0],
+    [isAllExams, selectedExamKey, allYearDescriptors]
+  );
+
+  const yearOptions = useMemo(
+    () =>
+      isAllExams
+        ? allYearDescriptors
+        : activeExam.years.map((yr) => ({
+            ...yr,
+            examKey: activeExam.key,
+            examShortLabel: activeExam.shortLabel,
+          })),
+    [isAllExams, activeExam, allYearDescriptors]
   );
 
   const activeYear = useMemo(
-    () => activeExam.years.find((y) => y.key === selectedYearKey) || activeExam.years[0],
-    [activeExam, selectedYearKey]
+    () =>
+      isAllYears
+        ? {
+            key: 'all',
+            label: 'All Years / Stages',
+            shortLabel: 'All Years / Stages',
+            examKey: selectedExamKey,
+            examShortLabel: activeExam.shortLabel,
+          }
+        : yearOptions.find((y) => y.key === selectedYearKey) || yearOptions[0],
+    [isAllYears, yearOptions, selectedYearKey, selectedExamKey, activeExam.shortLabel]
   );
+
+  // Display label for the Year / Stage selector; prefixed with the exam when
+  // All Exams is selected so a specific stage is never ambiguous.
+  const yearDisplayLabel = isAllYears
+    ? 'All Years / Stages'
+    : isAllExams
+      ? `${activeYear.examShortLabel} · ${activeYear.shortLabel}`
+      : activeYear.shortLabel;
+
+  // Year / Stage groups actually in scope for the current selection.
+  const scopeYears = useMemo(
+    () => (isAllYears ? yearOptions : [activeYear]),
+    [isAllYears, yearOptions, activeYear]
+  );
+  const includesTradeStage = scopeYears.some((y) => y.key === 'alp-cbt2-b');
 
   const tradeOptions = useMemo(() => {
     const tradeTests = railwayTests.filter((t) => t.stage === 'CBT-2 Part B');
@@ -117,13 +171,73 @@ export default function PYQExplorerView({
     return Array.from(seen.entries()).map(([key, name]) => ({ key, name }));
   }, [railwayTests]);
 
+  // Combined pack for the selection: union of every in-scope Year / Stage,
+  // de-duplicated by test id. A specific trade narrows only the CBT-2 Part B
+  // shifts in scope; 'all' keeps every trade. When several Year / Stage
+  // groups are combined, shifts are interleaved round-robin across groups so
+  // the existing first-batch limit still spans the whole selection instead
+  // of only its first group.
   const packTests = useMemo(() => {
-    let list = railwayTests.filter(activeYear.filter);
-    if (activeYear.key === 'alp-cbt2-b') {
-      list = list.filter((t) => t.tradeKey === selectedTradeKey);
+    const seen = new Set();
+    const buckets = new Map(scopeYears.map((y) => [y.key, []]));
+    railwayTests.forEach((t) => {
+      if (seen.has(t.id)) return;
+      const yr = scopeYears.find((y) => y.filter(t));
+      if (!yr) return;
+      if (
+        selectedTradeKey !== 'all' &&
+        t.stage === 'CBT-2 Part B' &&
+        t.tradeKey !== selectedTradeKey
+      ) {
+        return;
+      }
+      seen.add(t.id);
+      buckets.get(yr.key).push(t);
+    });
+    if (scopeYears.length === 1) return buckets.get(scopeYears[0].key);
+    const interleaved = [];
+    let added = true;
+    while (added) {
+      added = false;
+      scopeYears.forEach((yr) => {
+        const bucket = buckets.get(yr.key);
+        if (bucket.length > 0) {
+          interleaved.push(bucket.shift());
+          added = true;
+        }
+      });
     }
-    return list;
-  }, [railwayTests, activeYear, selectedTradeKey]);
+    return interleaved;
+  }, [railwayTests, scopeYears, selectedTradeKey]);
+
+  // Real shift count for an Exam + Year / Stage scope (de-duplicated union,
+  // current trade filter applied to Part B shifts), used for selector counts.
+  const shiftCountForScope = (examKey, yearKey) => {
+    const years =
+      examKey === 'all'
+        ? allYearDescriptors
+        : (EXAM_HIERARCHY.find((e) => e.key === examKey)?.years || []).map((yr) => ({
+            ...yr,
+            examKey,
+          }));
+    const scoped = yearKey === 'all' ? years : years.filter((y) => y.key === yearKey);
+    const seen = new Set();
+    let count = 0;
+    railwayTests.forEach((t) => {
+      if (seen.has(t.id)) return;
+      if (!scoped.some((y) => y.filter(t))) return;
+      if (
+        selectedTradeKey !== 'all' &&
+        t.stage === 'CBT-2 Part B' &&
+        t.tradeKey !== selectedTradeKey
+      ) {
+        return;
+      }
+      seen.add(t.id);
+      count++;
+    });
+    return count;
+  };
 
   const { unlockedTests, lockedTests } = useMemo(() => {
     const unlocked = [];
@@ -159,6 +273,7 @@ export default function PYQExplorerView({
     Promise.all(
       targetTests.map(async (test) => {
         const qs = await loadTestQuestions(test);
+        const yr = scopeYears.find((y) => y.filter(test));
         return qs.map((q, idx) => {
           const tax = classifyQuestionTaxonomy(q);
           return {
@@ -166,6 +281,7 @@ export default function PYQExplorerView({
             _uid: `${test.id}_${q.id || idx}`,
             _shiftName: test.shiftName || test.badge || test.title,
             _examName: test.exam,
+            _stageLabel: yr ? `${yr.examShortLabel} · ${yr.shortLabel}` : test.exam,
             _subject: tax.subject,
             _chapter: tax.chapter,
             _topic: tax.topic,
@@ -175,7 +291,15 @@ export default function PYQExplorerView({
     )
       .then((chunks) => {
         if (cancelled) return;
-        setLoadedQuestions(chunks.flat());
+        // De-duplicate the combined pool by question identity (test + id),
+        // so overlapping scopes never show the same question twice.
+        const seenUids = new Set();
+        const deduped = chunks.flat().filter((q) => {
+          if (seenUids.has(q._uid)) return false;
+          seenUids.add(q._uid);
+          return true;
+        });
+        setLoadedQuestions(deduped);
         setLoadedShiftCount(targetTests.length);
       })
       .catch((err) => {
@@ -188,18 +312,28 @@ export default function PYQExplorerView({
     return () => {
       cancelled = true;
     };
-  }, [activeYear.key, selectedTradeKey, loadAllShifts, unlockedTests.length]);
+  }, [selectedExamKey, selectedYearKey, selectedTradeKey, loadAllShifts, unlockedTests.length]);
 
   const handleSelectExam = (examKey) => {
-    const targetExam = EXAM_HIERARCHY.find((e) => e.key === examKey) || EXAM_HIERARCHY[0];
-    setSelectedExamKey(targetExam.key);
-    setSelectedYearKey(targetExam.years[0].key);
+    if (examKey === 'all') {
+      // All Exams keeps the current Year / Stage choice (specific or All).
+      setSelectedExamKey('all');
+      if (isAllYears) setSelectedTradeKey('all');
+    } else {
+      const targetExam = EXAM_HIERARCHY.find((e) => e.key === examKey) || EXAM_HIERARCHY[0];
+      setSelectedExamKey(targetExam.key);
+      // Keep All Years / Stages if chosen; otherwise start at the exam's
+      // first cycle, as before.
+      if (!isAllYears) setSelectedYearKey(targetExam.years[0].key);
+    }
     setLoadAllShifts(false);
     setSearchQuery('');
   };
 
   const handleSelectYear = (yearKey) => {
     setSelectedYearKey(yearKey);
+    // All Years / Stages means every trade too, until narrowed explicitly.
+    if (yearKey === 'all') setSelectedTradeKey('all');
     setLoadAllShifts(false);
     setSearchQuery('');
   };
@@ -224,9 +358,10 @@ export default function PYQExplorerView({
     loadedQuestions.forEach((q) => {
       if (selectedSubject !== 'All' && q._subject !== selectedSubject) return;
       if (!map.has(q._chapter)) {
-        map.set(q._chapter, { name: q._chapter, total: 0, solved: 0, correct: 0 });
+        map.set(q._chapter, { name: q._chapter, total: 0, solved: 0, correct: 0, subjects: new Set() });
       }
       const entry = map.get(q._chapter);
+      entry.subjects.add(q._subject);
       entry.total++;
       const att = progress.attempts[q._uid];
       if (att) {
@@ -234,21 +369,33 @@ export default function PYQExplorerView({
         if (att.isCorrect) entry.correct++;
       }
     });
-    return Array.from(map.values()).sort((a, b) => b.total - a.total);
+    return Array.from(map.values())
+      .map((ch) => ({ ...ch, subjects: Array.from(ch.subjects) }))
+      .sort((a, b) => b.total - a.total);
   }, [loadedQuestions, selectedSubject, progress.attempts]);
 
   // Level 5: Specific Topics inside selected Chapter
   const topicsList = useMemo(() => {
-    const counts = new Map();
+    const map = new Map();
     loadedQuestions.forEach((q) => {
       if (selectedSubject !== 'All' && q._subject !== selectedSubject) return;
       if (selectedChapter !== 'All' && q._chapter !== selectedChapter) return;
-      counts.set(q._topic, (counts.get(q._topic) || 0) + 1);
+      if (!map.has(q._topic)) {
+        map.set(q._topic, { name: q._topic, count: 0, chapters: new Set(), subjects: new Set() });
+      }
+      const entry = map.get(q._topic);
+      entry.count++;
+      entry.chapters.add(q._chapter);
+      entry.subjects.add(q._subject);
     });
-    const sorted = Array.from(counts.entries())
-      .map(([name, count]) => ({ name, count }))
+    const sorted = Array.from(map.values())
+      .map((tp) => ({
+        ...tp,
+        chapters: Array.from(tp.chapters),
+        subjects: Array.from(tp.subjects),
+      }))
       .sort((a, b) => b.count - a.count);
-    return [{ name: 'All', count: sorted.reduce((acc, t) => acc + t.count, 0) }, ...sorted];
+    return [{ name: 'All', count: sorted.reduce((acc, t) => acc + t.count, 0), chapters: [], subjects: [] }, ...sorted];
   }, [loadedQuestions, selectedSubject, selectedChapter]);
 
   // Filtered Questions before Status Filter (for mastery summary)
@@ -271,6 +418,10 @@ export default function PYQExplorerView({
         hiText.includes(qText) ||
         chapText.includes(qText) ||
         topText.includes(qText) ||
+        q._subject.toLowerCase().includes(qText) ||
+        String(q._examName || '').toLowerCase().includes(qText) ||
+        String(q._stageLabel || '').toLowerCase().includes(qText) ||
+        String(q._shiftName || '').toLowerCase().includes(qText) ||
         enOpts.includes(qText) ||
         hiOpts.includes(qText)
       );
@@ -394,7 +545,7 @@ export default function PYQExplorerView({
 
     const effectiveSize = quizSize === 'all' ? Math.min(50, pool.length) : quizSize;
     const customQuiz = buildCustomTopicQuiz({
-      examLabel: `${activeExam.shortLabel} • ${activeYear.shortLabel}`,
+      examLabel: `${activeExam.shortLabel} • ${yearDisplayLabel}`,
       subjectLabel: selectedSubject,
       chapterLabel: selectedChapter,
       topicLabel: selectedTopic !== 'All' ? selectedTopic : searchQuery.trim() || 'All',
@@ -418,12 +569,12 @@ export default function PYQExplorerView({
         ? selectedChapter
         : selectedSubject !== 'All'
         ? selectedSubject
-        : `${activeExam.shortLabel} (${activeYear.shortLabel})`;
+        : `${activeExam.shortLabel} (${yearDisplayLabel})`;
     renderPrintableShiftWindow(
       {
-        id: `pyq_${activeYear.key}_${chapterHeading}`,
+        id: `pyq_${selectedExamKey}_${selectedYearKey}_${selectedTradeKey}_${chapterHeading}`,
         title: `Chapter PYQ Solved PDF: ${chapterHeading} (${picked.length} Qs)`,
-        subTitle: `${activeExam.label} • ${activeYear.label} • Curated Bilingual PYQs`,
+        subTitle: `${activeExam.shortLabel} • ${yearDisplayLabel} • Curated Bilingual PYQs`,
         maxMarks: picked.length,
         shiftTime: `${picked.length} Questions`,
         questions: picked,
@@ -446,13 +597,12 @@ export default function PYQExplorerView({
 
   // --- Cascade selection handlers: each choice loads the next step's options
   // and opens it, so the student only ever sees the next decision. ---
-  const shiftCountForYear = (yr) => railwayTests.filter(yr.filter).length;
   const topicsForChapter = (chapterName) => {
     const names = new Set();
     loadedQuestions.forEach((q) => {
-      if (q._chapter === chapterName && (selectedSubject === 'All' || q._subject === selectedSubject)) {
-        names.add(q._topic);
-      }
+      if (selectedSubject !== 'All' && q._subject !== selectedSubject) return;
+      if (chapterName !== 'All' && q._chapter !== chapterName) return;
+      names.add(q._topic);
     });
     return names.size;
   };
@@ -460,12 +610,14 @@ export default function PYQExplorerView({
     setSelectedSubject(name);
     setSelectedChapter('All');
     setSelectedTopic('All');
-    if (name !== 'All') setOpenId('chapter');
+    // Chapters are selectable under All Subjects too, labelled by subject.
+    setOpenId('chapter');
   };
   const handleSelectChapter = (name) => {
     setSelectedChapter(name);
     setSelectedTopic('All');
-    if (name !== 'All' && topicsForChapter(name) > 1) setOpenId('topic');
+    // Specific topics are selectable under All Chapters too.
+    if (topicsForChapter(name) > 1) setOpenId('topic');
   };
   const resetSelection = () => {
     setSelectedSubject('All');
@@ -495,7 +647,8 @@ export default function PYQExplorerView({
             Topic-Wise Railway PYQ Explorer
           </h1>
           <p className="text-sm text-[var(--rp-text-muted)] mt-1.5 leading-relaxed">
-            Choose an exam and year, then a subject and chapter. Practise the questions below,
+            Choose an exam and year — or All Exams and All Years / Stages — then a subject,
+            chapter and topic, each with an All option. Practise the questions below,
             track your progress, bookmark questions for revision, or start a timed test from your selection.
           </p>
         </div>
@@ -508,50 +661,94 @@ export default function PYQExplorerView({
       {/* Cascading selectors: Exam -> Year -> Subject -> Chapter -> Topic.
           Each selector's options depend on the previous choice. */}
       <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
-        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 ${activeYear.key === 'alp-cbt2-b' ? 'lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-3 xl:grid-cols-5'}`}>
+        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 ${includesTradeStage ? 'lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-3 xl:grid-cols-5'}`}>
           <CascadeSelector
             id="exam"
             label="Select Exam"
             value={activeExam.shortLabel}
             openId={openId}
             setOpenId={setOpenId}
-            options={EXAM_HIERARCHY.map((ex) => ({
-              key: ex.key,
-              label: ex.shortLabel,
-              sub: ex.years.length === 1 ? '1 cycle available' : `${ex.years.length} cycles available`,
-              selected: selectedExamKey === ex.key,
-              onSelect: () => { handleSelectExam(ex.key); setOpenId('year'); },
-            }))}
+            options={[
+              {
+                key: 'all',
+                label: 'All Exams',
+                sub: 'Every exam in the PYQ bank · shifts',
+                count: shiftCountForScope('all', selectedYearKey),
+                selected: isAllExams,
+                onSelect: () => { handleSelectExam('all'); setOpenId('year'); },
+              },
+              ...EXAM_HIERARCHY.map((ex) => ({
+                key: ex.key,
+                label: ex.shortLabel,
+                sub: `${ex.years.length === 1 ? '1 cycle available' : `${ex.years.length} cycles available`} · shifts`,
+                count: shiftCountForScope(
+                  ex.key,
+                  isAllYears
+                    ? 'all'
+                    : ex.years.some((y) => y.key === selectedYearKey)
+                      ? selectedYearKey
+                      : ex.years[0].key
+                ),
+                selected: selectedExamKey === ex.key,
+                onSelect: () => { handleSelectExam(ex.key); setOpenId('year'); },
+              })),
+            ]}
           />
           <CascadeSelector
             id="year"
             label="Select Year / Stage"
-            value={activeYear.shortLabel}
+            value={yearDisplayLabel}
             openId={openId}
             setOpenId={setOpenId}
-            options={activeExam.years.map((yr) => ({
-              key: yr.key,
-              label: yr.shortLabel,
-              sub: yr.label,
-              count: shiftCountForYear(yr),
-              selected: activeYear.key === yr.key,
-              onSelect: () => handleSelectYear(yr.key),
-            }))}
+            options={[
+              {
+                key: 'all',
+                label: 'All Years / Stages',
+                sub: isAllExams
+                  ? 'Every cycle and stage of every exam · shifts'
+                  : `Every cycle and stage of ${activeExam.shortLabel} · shifts`,
+                count: shiftCountForScope(selectedExamKey, 'all'),
+                selected: isAllYears,
+                onSelect: () => handleSelectYear('all'),
+              },
+              ...yearOptions.map((yr) => ({
+                key: yr.key,
+                label: isAllExams ? `${yr.examShortLabel} · ${yr.shortLabel}` : yr.shortLabel,
+                sub: yr.label,
+                count: shiftCountForScope(selectedExamKey, yr.key),
+                selected: !isAllYears && activeYear.key === yr.key,
+                onSelect: () => handleSelectYear(yr.key),
+              })),
+            ]}
           />
-          {activeYear.key === 'alp-cbt2-b' && (
+          {includesTradeStage && (
             <CascadeSelector
               id="trade"
               label="Select Trade"
-              value={tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name || 'Select trade'}
+              value={
+                selectedTradeKey === 'all'
+                  ? 'All Trades'
+                  : tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name || 'Select trade'
+              }
               openId={openId}
               setOpenId={setOpenId}
-              options={tradeOptions.map((tr) => ({
-                key: tr.key,
-                label: tr.name,
-                count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B' && t.tradeKey === tr.key).length,
-                selected: selectedTradeKey === tr.key,
-                onSelect: () => setSelectedTradeKey(tr.key),
-              }))}
+              options={[
+                {
+                  key: 'all',
+                  label: 'All Trades',
+                  sub: 'Every ITI trade (CBT-2 Part B) · shifts',
+                  count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B').length,
+                  selected: selectedTradeKey === 'all',
+                  onSelect: () => setSelectedTradeKey('all'),
+                },
+                ...tradeOptions.map((tr) => ({
+                  key: tr.key,
+                  label: tr.name,
+                  count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B' && t.tradeKey === tr.key).length,
+                  selected: selectedTradeKey === tr.key,
+                  onSelect: () => setSelectedTradeKey(tr.key),
+                })),
+              ]}
             />
           )}
           <CascadeSelector
@@ -564,7 +761,7 @@ export default function PYQExplorerView({
             options={subjectsList.map((sub) => ({
               key: sub.name,
               label: sub.name === 'All' ? 'All Subjects' : sub.name,
-              sub: sub.name === 'All' ? 'Every subject in this pack' : 'Questions loaded',
+              sub: sub.name === 'All' ? 'Every subject in the loaded questions' : 'Questions loaded',
               count: sub.count,
               selected: selectedSubject === sub.name,
               onSelect: () => handleSelectSubject(sub.name),
@@ -573,21 +770,18 @@ export default function PYQExplorerView({
           <CascadeSelector
             id="chapter"
             label="Select Chapter / Topic"
-            value={
-              selectedSubject === 'All'
-                ? 'Select a subject first'
-                : selectedChapter === 'All'
-                  ? 'All Chapters'
-                  : selectedChapter
-            }
+            value={selectedChapter === 'All' ? 'All Chapters' : selectedChapter}
             openId={openId}
             setOpenId={setOpenId}
-            disabled={loadingPack || selectedSubject === 'All'}
+            disabled={loadingPack || loadedQuestions.length === 0}
             options={[
               {
                 key: 'All',
                 label: 'All Chapters',
-                sub: `Every chapter in ${selectedSubject}`,
+                sub:
+                  selectedSubject === 'All'
+                    ? 'Every chapter across all subjects'
+                    : `Every chapter in ${selectedSubject}`,
                 count: chapterTotal,
                 selected: selectedChapter === 'All',
                 onSelect: () => handleSelectChapter('All'),
@@ -595,9 +789,14 @@ export default function PYQExplorerView({
               ...chaptersList.map((ch) => ({
                 key: ch.name,
                 label: ch.name,
-                sub: ch.solved > 0
-                  ? `${ch.solved}/${ch.total} practised · ${Math.round((ch.correct / ch.solved) * 100)}% accuracy`
-                  : 'Not practised yet',
+                sub: [
+                  selectedSubject === 'All' ? ch.subjects.join(' · ') : null,
+                  ch.solved > 0
+                    ? `${ch.solved}/${ch.total} practised · ${Math.round((ch.correct / ch.solved) * 100)}% accuracy`
+                    : 'Not practised yet',
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
                 count: ch.total,
                 selected: selectedChapter === ch.name,
                 onSelect: () => handleSelectChapter(ch.name),
@@ -607,20 +806,25 @@ export default function PYQExplorerView({
           <CascadeSelector
             id="topic"
             label="Select Specific Topic"
-            value={
-              selectedChapter === 'All'
-                ? 'Select a chapter first'
-                : selectedTopic === 'All'
-                  ? 'All Topics'
-                  : selectedTopic
-            }
+            value={selectedTopic === 'All' ? 'All Topics' : selectedTopic}
             openId={openId}
             setOpenId={setOpenId}
-            disabled={loadingPack || selectedChapter === 'All' || topicsList.length <= 1}
+            disabled={loadingPack || loadedQuestions.length === 0 || topicsList.length <= 1}
             options={topicsList.map((tp) => ({
               key: tp.name,
               label: tp.name === 'All' ? 'All Topics' : tp.name,
-              sub: tp.name === 'All' ? `Every topic in ${selectedChapter}` : 'Questions loaded',
+              sub:
+                tp.name === 'All'
+                  ? selectedChapter === 'All'
+                    ? 'Every topic across all chapters'
+                    : `Every topic in ${selectedChapter}`
+                  : [
+                      selectedSubject === 'All' ? tp.subjects.join(' · ') : null,
+                      selectedChapter === 'All' ? tp.chapters.join(' · ') : null,
+                      'Questions loaded',
+                    ]
+                      .filter(Boolean)
+                      .join(' · '),
               count: tp.count,
               selected: selectedTopic === tp.name,
               onSelect: () => setSelectedTopic(tp.name),
@@ -631,10 +835,15 @@ export default function PYQExplorerView({
         <SelectionPathBar
           steps={[
             activeExam.shortLabel,
-            activeYear.shortLabel,
-            selectedSubject !== 'All' ? selectedSubject : null,
-            selectedChapter !== 'All' ? selectedChapter : null,
-            selectedTopic !== 'All' ? selectedTopic : null,
+            yearDisplayLabel,
+            includesTradeStage
+              ? selectedTradeKey === 'all'
+                ? 'All Trades'
+                : tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name
+              : null,
+            selectedSubject === 'All' ? 'All Subjects' : selectedSubject,
+            selectedChapter === 'All' ? 'All Chapters' : selectedChapter,
+            selectedTopic === 'All' ? 'All Topics' : selectedTopic,
           ]}
           onChange={resetSelection}
         />
@@ -700,6 +909,9 @@ export default function PYQExplorerView({
             <Layers className="w-4 h-4 text-[var(--rp-link)] shrink-0" />
             <span className="tabular-nums">
               Loaded <b>{loadedShiftCount}</b> of {packTests.length} shifts ({loadedQuestions.length} questions)
+              {scopeYears.length > 1 && hasMoreUnlockedToLoad
+                ? ' · first batch spans your selection'
+                : ''}
             </span>
             {hasMoreUnlockedToLoad && (
               <button
@@ -818,7 +1030,7 @@ export default function PYQExplorerView({
         <div className="py-16 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
           <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
           <div className="text-xs font-bold text-[var(--rp-text)]">
-            Loading {activeExam.shortLabel} ({activeYear.shortLabel}) Official PYQs...
+            Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
           </div>
         </div>
       ) : pagedQuestions.length === 0 ? (
@@ -884,7 +1096,7 @@ export default function PYQExplorerView({
 
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] text-[var(--rp-text-muted)] font-medium hidden sm:inline">
-                      {q._examName} • {q._shiftName} (Q.{q.shiftQuestionNo || q.id})
+                      {q._stageLabel || q._examName} • {q._shiftName} (Q.{q.shiftQuestionNo || q.id})
                     </span>
                     <button
                       type="button"
@@ -903,7 +1115,7 @@ export default function PYQExplorerView({
 
                 {/* Mobile Shift Source */}
                 <div className="text-[10px] text-[var(--rp-text-muted)] sm:hidden">
-                  {q._examName} • {q._shiftName} (Q.{q.shiftQuestionNo || q.id})
+                  {q._stageLabel || q._examName} • {q._shiftName} (Q.{q.shiftQuestionNo || q.id})
                 </div>
 
                 {/* Question Body */}

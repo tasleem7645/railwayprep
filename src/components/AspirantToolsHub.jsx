@@ -69,6 +69,10 @@ const TOOL_TABS = [
 
 const toolByKey = (key) => TOOL_TABS.find((t) => t.key === key) || null;
 const toolsInCategory = (catId) => TOOL_TABS.filter((t) => t.cat === catId);
+const categoryLabel = (catId) => TOOL_CATEGORIES.find((c) => c.id === catId)?.label || '';
+// All tools grouped by category (category order, then tool order within it),
+// used when 'All Categories' is selected.
+const ALL_TOOLS_GROUPED = TOOL_CATEGORIES.flatMap((c) => toolsInCategory(c.id));
 
 export default function AspirantToolsHub({
   onStartMock,
@@ -97,7 +101,9 @@ export default function AspirantToolsHub({
   useEffect(() => {
     if (isDirectToolRoute) {
       setActiveTool(initialTool || 'calculator');
-      setToolCat(toolByKey(initialTool)?.cat || null);
+      // Preserve an explicit 'All Categories' choice across the route change
+      // that selecting a tool triggers, so the full tool list stays available.
+      setToolCat((prev) => (prev === 'all' ? 'all' : toolByKey(initialTool)?.cat || null));
     } else {
       setActiveTool(null);
       setToolCat(null);
@@ -196,11 +202,19 @@ export default function AspirantToolsHub({
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
-  const selectedCategory = TOOL_CATEGORIES.find((c) => c.id === toolCat) || null;
+  const isAllCategories = toolCat === 'all';
+  const selectedCategory = isAllCategories
+    ? { id: 'all', label: 'All Categories' }
+    : TOOL_CATEGORIES.find((c) => c.id === toolCat) || null;
   const selectedTool = toolByKey(activeTool);
-  const categoryTools = toolCat ? toolsInCategory(toolCat) : [];
+  const categoryTools = isAllCategories
+    ? ALL_TOOLS_GROUPED
+    : toolCat
+      ? toolsInCategory(toolCat)
+      : [];
 
-  // Step 1: choosing a category reveals only that category's tools in step 2.
+  // Step 1: choosing a category reveals that category's tools in step 2;
+  // 'All Categories' reveals every tool, grouped and labelled by category.
   const selectCategory = (catId) => {
     if (catId === toolCat) {
       if (!activeTool) setOpenSelector('tool');
@@ -215,7 +229,8 @@ export default function AspirantToolsHub({
   const selectTool = (toolKey) => {
     const tool = toolByKey(toolKey);
     if (!tool) return;
-    setToolCat(tool.cat);
+    // Keep 'All Categories' if that is how the tool was found.
+    setToolCat((prev) => (prev === 'all' ? 'all' : tool.cat));
     setActiveTool(toolKey);
     onSelectTool?.(toolKey);
     trackEvent('tool_use', { tool_name: toolKey });
@@ -243,7 +258,7 @@ export default function AspirantToolsHub({
         <p className="text-[13px] text-[#68707A] mt-1">
           {isDirectToolRoute && selectedTool
             ? selectedTool.desc
-            : `Select a category, then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
+            : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
         </p>
       </div>
 
@@ -259,14 +274,24 @@ export default function AspirantToolsHub({
             openId={openSelector}
             setOpenId={setOpenSelector}
             value={selectedCategory ? selectedCategory.label : 'Select a category'}
-            options={TOOL_CATEGORIES.map((c) => ({
-              key: c.id,
-              label: c.label,
-              sub: c.sub,
-              count: toolsInCategory(c.id).length,
-              selected: c.id === toolCat,
-              onSelect: () => selectCategory(c.id),
-            }))}
+            options={[
+              {
+                key: 'all',
+                label: 'All Categories',
+                sub: 'Every tool, grouped by category',
+                count: TOOL_TABS.length,
+                selected: isAllCategories,
+                onSelect: () => selectCategory('all'),
+              },
+              ...TOOL_CATEGORIES.map((c) => ({
+                key: c.id,
+                label: c.label,
+                sub: c.sub,
+                count: toolsInCategory(c.id).length,
+                selected: c.id === toolCat,
+                onSelect: () => selectCategory(c.id),
+              })),
+            ]}
           />
           <CascadeSelector
             id="tool"
@@ -284,7 +309,8 @@ export default function AspirantToolsHub({
             options={categoryTools.map((t) => ({
               key: t.key,
               label: t.label,
-              sub: t.desc,
+              // Under All Categories each tool is labelled with its category.
+              sub: isAllCategories ? `${categoryLabel(t.cat)} · ${t.desc}` : t.desc,
               selected: t.key === activeTool,
               onSelect: () => selectTool(t.key),
             }))}
@@ -296,9 +322,11 @@ export default function AspirantToolsHub({
         />
         {!activeTool && (
           <p className="text-sm text-[#5B6570]">
-            {selectedCategory
-              ? `Now select a tool from ${selectedCategory.label} (${categoryTools.length} tools).`
-              : `Start by selecting a category. ${TOOL_TABS.length} free tools are available across ${TOOL_CATEGORIES.length} categories.`}
+            {isAllCategories
+              ? `Now select any of the ${categoryTools.length} tools, grouped by category.`
+              : selectedCategory
+                ? `Now select a tool from ${selectedCategory.label} (${categoryTools.length} tools).`
+                : `Start by selecting a category, or All Categories to see every tool. ${TOOL_TABS.length} free tools are available across ${TOOL_CATEGORIES.length} categories.`}
           </p>
         )}
       </section>

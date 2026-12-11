@@ -68,8 +68,8 @@ export default function SuperCoachingView({
 }) {
   const [hubMode, setHubMode] = useState(() =>
     String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home'
-  ); // 'home' | 'maths' | 'ncert' | 'shortcuts' | 'important'
-  const [selectedClass, setSelectedClass] = useState('class9'); // 'class9' | 'class10'
+  ); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important'
+  const [selectedClass, setSelectedClass] = useState('class9'); // 'all' | 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
   const [catalogLang, setCatalogLang] = useState('hi'); // chapter content language
@@ -260,7 +260,7 @@ export default function SuperCoachingView({
     const open = (ch) => () => {
       if (!ch) return;
       if (hub === 'maths') handleOpenMathsChapter(ch);
-      else { setSelectedClass(ch.classId); handleOpenNcertChapter(ch); }
+      else { if (selectedClass !== 'all') setSelectedClass(ch.classId); handleOpenNcertChapter(ch); }
     };
     return {
       nextChapterTitle: next?.title?.[catalogLang] || '',
@@ -314,8 +314,152 @@ export default function SuperCoachingView({
     }
   }, [activeMathsData]);
 
+  // ---- 'All' flexibility helpers ----
+  // All Subjects combines the chapter catalogues with the Reasoning and
+  // General Awareness notes. The Formula Vault holds those same shortcut
+  // notes, so its entries are not repeated here (no duplicates).
+  const reasoningNotes = SUPER_COACHING_DATA.filter((n) => n.subject === 'Reasoning');
+  const gaNotes = SUPER_COACHING_DATA.filter((n) => n.subject === 'Static GK & CA');
+  const allSubjectsCount =
+    MATHS_CHAPTER_CATALOG.length + NCERT_CHAPTER_CATALOG.length + reasoningNotes.length + gaNotes.length;
+  const classShortLabel = (classId) =>
+    classId === 'class9' ? 'Class 9' : classId === 'class10' ? 'Class 10'
+      : NCERT_CLASSES.find((c) => c.id === classId)?.label.en || classId;
+  const inSelectedClass = (ch) => selectedClass === 'all' || ch.classId === selectedClass;
+  const matchesChapterSearch = (ch) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return ch.title.en.toLowerCase().includes(q) || ch.title.hi.toLowerCase().includes(q)
+      || ch.tagline.en.toLowerCase().includes(q) || ch.tagline.hi.toLowerCase().includes(q);
+  };
+  const matchesNoteSearch = (note) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return note.title.toLowerCase().includes(q) || note.overview.toLowerCase().includes(q);
+  };
+
+  const renderSearchBox = (placeholder) => (
+    <div className="relative w-full sm:w-80">
+      <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
+      <input
+        type="text"
+        placeholder={placeholder}
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#F06414]"
+      />
+    </div>
+  );
+
+  const renderGroupHeading = (label, count) => (
+    <h2 className="text-[15px] font-extrabold text-[#102A43] pt-3 first:pt-0">
+      {label} <span className="text-[12px] font-bold text-[#5B6570]">({count})</span>
+    </h2>
+  );
+
+  const subjectChip = (label) => label ? (
+    <span className="px-2 py-0.5 rounded bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">{label}</span>
+  ) : null;
+
+  const renderMathsChapterRow = (ch, subjectLabel = null) => {
+    const isLive = ch.status === 'live';
+    const isRev = Boolean(mathsRevisedMap[ch.id]);
+    const track = MATHS_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en;
+    return (
+      <div key={`maths-${ch.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex-1 min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            {subjectChip(subjectLabel)}
+            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
+            {track && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{track}</span>}
+            <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
+            {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
+            <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
+          </div>
+          <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
+          <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
+          {renderChapterProgress('maths', ch)}
+        </div>
+        {isLive ? (
+          <button
+            type="button"
+            onClick={() => handleOpenMathsChapter(ch)}
+            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+          >
+            {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        ) : (
+          <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
+            <Lock className="w-4 h-4" /> Coming soon
+          </span>
+        )}
+      </div>
+    );
+  };
+
+  const renderNcertChapterRow = (ch, subjectLabel = null) => {
+    const isLive = ch.status === 'live';
+    const isRev = Boolean(revisedMap[ch.id]);
+    const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en;
+    return (
+      <div key={`ncert-${ch.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex-1 min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            {subjectChip(subjectLabel)}
+            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{classShortLabel(ch.classId)}</span>
+            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
+            {branch && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{branch}</span>}
+            <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
+            {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
+            <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
+          </div>
+          <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
+          <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
+          <p className="text-[12px] font-semibold text-[#5B6570]">{ch.activitiesCount} Activities • {ch.figuresCount} Figures • {ch.pages} Pages</p>
+          {renderChapterProgress('ncert', ch)}
+        </div>
+        {isLive ? (
+          <a
+            href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
+            onClick={(e) => { e.preventDefault(); handleOpenNcertChapter(ch); }}
+            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+          >
+            {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
+            <ChevronRight className="w-4 h-4" />
+          </a>
+        ) : (
+          <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
+            <Lock className="w-4 h-4" /> Coming soon
+          </span>
+        )}
+      </div>
+    );
+  };
+
+  const renderShortcutNoteRow = (note, subjectLabel) => (
+    <div key={`note-${note.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div className="flex-1 min-w-0 space-y-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          {subjectChip(subjectLabel)}
+          <span className="text-[#5B6570] inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden="true" /> {note.readTime}</span>
+        </div>
+        <h3 className="text-[16px] font-extrabold text-[#102A43]">{note.title}</h3>
+        <p className="text-[13px] text-[#5B6570] leading-snug">{note.overview}</p>
+      </div>
+      <button
+        type="button"
+        onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setActiveNote(note); setSearchQuery(''); }}
+        className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+      >
+        Open Notes
+        <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+  );
+
   // If full Maths Mastery Pro Reader is open
-  if (hubMode === 'maths' && activeMathsData) {
+  if (activeMathsData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
@@ -355,7 +499,7 @@ export default function SuperCoachingView({
   }
 
   // If a full NCERT Chapter Reader is open, render the immersive reader workspace
-  if (hubMode === 'ncert' && activeChapterData) {
+  if (activeChapterData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
@@ -419,13 +563,14 @@ export default function SuperCoachingView({
       <section aria-label="Notes" className="mb-5">
         <h1 className="text-[24px] sm:text-[28px] font-extrabold text-[#102A43]">Notes</h1>
         <p className="text-[14px] text-[#5B6570] mt-1 mb-4">
-          Select a subject, then its class or track, then open a chapter. Chapter notes are in Hindi and English.
+          Select a subject, then its class or track, then open a chapter. Choose All Subjects or All Classes to browse everything together. Chapter notes are in Hindi and English.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           <CascadeSelector
             id="notes-subject" label="Select Subject" openId={openSelector} setOpenId={setOpenSelector}
             value={
-              hubMode === 'maths' ? 'Maths'
+              hubMode === 'all' ? 'All Subjects'
+              : hubMode === 'maths' ? 'Maths'
               : hubMode === 'ncert' ? 'NCERT Science'
               : hubMode === 'important' ? 'My Important Points'
               : hubMode === 'shortcuts'
@@ -435,11 +580,12 @@ export default function SuperCoachingView({
               : 'Choose a subject'
             }
             options={[
+              { key: 'all', label: 'All Subjects', sub: 'Maths, NCERT Science, Reasoning and General Awareness together', count: allSubjectsCount, selected: hubMode === 'all', onSelect: () => { setHubMode('all'); setSearchQuery(''); } },
               { key: 'maths', label: 'Maths', sub: 'Chapter notes with short methods and PYQ practice', count: MATHS_CHAPTER_CATALOG.length, selected: hubMode === 'maths', onSelect: () => { setHubMode('maths'); setSearchQuery(''); } },
               { key: 'ncert', label: 'NCERT Science', sub: 'Class 9–10 Physics, Chemistry and Biology', count: NCERT_CHAPTER_CATALOG.length, selected: hubMode === 'ncert', onSelect: () => { setHubMode('ncert'); setSearchQuery(''); } },
-              { key: 'reasoning', label: 'Reasoning', sub: 'Methods and practice notes', selected: hubMode === 'shortcuts' && selectedSubject === 'Reasoning', onSelect: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'))) },
-              { key: 'ga', label: 'General Awareness', sub: 'GK, polity, economy and current affairs', selected: hubMode === 'shortcuts' && selectedSubject === 'Static GK & CA', onSelect: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'))) },
-              { key: 'formula', label: 'Formula & Shortcut Vault', sub: 'Quick revision formulas and shortcut methods', selected: hubMode === 'shortcuts' && selectedSubject !== 'Reasoning' && selectedSubject !== 'Static GK & CA', onSelect: () => { setHubMode('shortcuts'); setSelectedSubject('All'); } },
+              { key: 'reasoning', label: 'Reasoning', sub: 'Methods and practice notes', count: reasoningNotes.length, selected: hubMode === 'shortcuts' && selectedSubject === 'Reasoning', onSelect: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'))) },
+              { key: 'ga', label: 'General Awareness', sub: 'GK, polity, economy and current affairs', count: gaNotes.length, selected: hubMode === 'shortcuts' && selectedSubject === 'Static GK & CA', onSelect: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'))) },
+              { key: 'formula', label: 'Formula & Shortcut Vault', sub: 'Quick revision formulas and shortcut methods', count: SUPER_COACHING_DATA.length, selected: hubMode === 'shortcuts' && selectedSubject !== 'Reasoning' && selectedSubject !== 'Static GK & CA', onSelect: () => { setHubMode('shortcuts'); setSelectedSubject('All'); } },
               { key: 'important', label: 'My Important Points', sub: 'Your pinned points for last-night revision', count: importantCount || null, selected: hubMode === 'important', onSelect: () => setHubMode('important') },
             ]}
           />
@@ -461,22 +607,25 @@ export default function SuperCoachingView({
             <>
               <CascadeSelector
                 id="notes-class" label="Select Class" openId={openSelector} setOpenId={setOpenSelector}
-                value={NCERT_CLASSES.find((c) => c.id === selectedClass)?.label.en || 'Select class'}
-                options={NCERT_CLASSES.map((cls) => ({
-                  key: cls.id, label: cls.label.en, sub: cls.bookTitle.en,
-                  count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id).length,
-                  selected: selectedClass === cls.id,
-                  onSelect: () => { setSelectedClass(cls.id); setSubjectFilter('all'); },
-                }))}
+                value={selectedClass === 'all' ? 'All Classes' : (NCERT_CLASSES.find((c) => c.id === selectedClass)?.label.en || 'Select class')}
+                options={[
+                  { key: 'all', label: 'All Classes', sub: 'Class 9 and Class 10 chapters together', count: NCERT_CHAPTER_CATALOG.length, selected: selectedClass === 'all', onSelect: () => setSelectedClass('all') },
+                  ...NCERT_CLASSES.map((cls) => ({
+                    key: cls.id, label: cls.label.en, sub: cls.bookTitle.en,
+                    count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id).length,
+                    selected: selectedClass === cls.id,
+                    onSelect: () => setSelectedClass(cls.id),
+                  })),
+                ]}
               />
               <CascadeSelector
                 id="notes-branch" label="Select Branch" openId={openSelector} setOpenId={setOpenSelector}
                 value={subjectFilter === 'all' ? 'All Branches' : (SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en || 'All Branches')}
                 options={[
-                  { key: 'all', label: 'All Branches', sub: 'Biology, Physics and Chemistry', count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === selectedClass).length, selected: subjectFilter === 'all', onSelect: () => setSubjectFilter('all') },
+                  { key: 'all', label: 'All Branches', sub: 'Biology, Physics and Chemistry', count: NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length, selected: subjectFilter === 'all', onSelect: () => setSubjectFilter('all') },
                   ...SUBJECT_SECTIONS.map((sub) => ({
                     key: sub.id, label: sub.shortLabel.en, sub: sub.description.en,
-                    count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === selectedClass && c.subjectId === sub.id).length,
+                    count: NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id).length,
                     selected: subjectFilter === sub.id, onSelect: () => setSubjectFilter(sub.id),
                   })),
                 ]}
@@ -498,7 +647,8 @@ export default function SuperCoachingView({
         <div className="mt-3">
           <SelectionPathBar
             steps={[
-              hubMode === 'maths' ? 'Maths'
+              hubMode === 'all' ? 'All Subjects'
+                : hubMode === 'maths' ? 'Maths'
                 : hubMode === 'ncert' ? 'NCERT Science'
                 : hubMode === 'important' ? 'My Important Points'
                 : hubMode === 'shortcuts'
@@ -506,13 +656,13 @@ export default function SuperCoachingView({
                 : null,
               hubMode === 'maths'
                 ? (mathsTrackFilter === 'all' ? 'All Tracks' : MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en)
-                : hubMode === 'ncert' ? NCERT_CLASSES.find((c) => c.id === selectedClass)?.label.en
-                : hubMode === 'shortcuts' && selectedSubject !== 'All' ? selectedSubject
+                : hubMode === 'ncert' ? (selectedClass === 'all' ? 'All Classes' : NCERT_CLASSES.find((c) => c.id === selectedClass)?.label.en)
+                : hubMode === 'shortcuts' ? (selectedSubject === 'All' ? 'All Categories' : selectedSubject)
                 : null,
               hubMode === 'ncert'
                 ? (subjectFilter === 'all' ? 'All Branches' : SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en)
                 : null,
-              hubMode === 'maths' || hubMode === 'ncert' ? 'Select a chapter below' : null,
+              hubMode === 'all' || hubMode === 'maths' || hubMode === 'ncert' ? 'Select a chapter below' : null,
             ]}
             onChange={hubMode !== 'home' ? () => { setHubMode('home'); setSearchQuery(''); } : null}
           />
@@ -523,58 +673,44 @@ export default function SuperCoachingView({
       </section>
       {hubMode !== 'home' && <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />}
 
+      {hubMode === 'all' && (
+        <div className="space-y-3 mt-5">
+          {renderSearchBox('Search chapter or topic...')}
+          {(() => {
+            const groups = [
+              { label: 'Maths', rows: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderMathsChapterRow(ch, 'Maths')) },
+              { label: 'NCERT Science', rows: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderNcertChapterRow(ch, 'NCERT Science')) },
+              { label: 'Reasoning', rows: reasoningNotes.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, 'Reasoning')) },
+              { label: 'General Awareness', rows: gaNotes.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, 'General Awareness')) },
+            ].filter((g) => g.rows.length > 0);
+            if (groups.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
+            return groups.map((g) => (
+              <React.Fragment key={g.label}>
+                {renderGroupHeading(g.label, g.rows.length)}
+                {g.rows}
+              </React.Fragment>
+            ));
+          })()}
+        </div>
+      )}
+
       {hubMode === 'maths' && (
         <div className="space-y-3 mt-5">
-          <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search chapter or topic..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#F06414]"
-            />
-          </div>
+          {renderSearchBox('Search chapter or topic...')}
           {(() => {
-            const chapters = MATHS_CHAPTER_CATALOG.filter((ch) => {
-              if (mathsTrackFilter !== 'all' && ch.trackId !== mathsTrackFilter) return false;
-              if (!searchQuery.trim()) return true;
-              const q = searchQuery.toLowerCase();
-              return ch.title.en.toLowerCase().includes(q) || ch.title.hi.toLowerCase().includes(q)
-                || ch.tagline.en.toLowerCase().includes(q) || ch.tagline.hi.toLowerCase().includes(q);
-            });
+            const chapters = MATHS_CHAPTER_CATALOG.filter((ch) =>
+              (mathsTrackFilter === 'all' || ch.trackId === mathsTrackFilter) && matchesChapterSearch(ch));
             if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
-            return chapters.map((ch) => {
-              const isLive = ch.status === 'live';
-              const isRev = Boolean(mathsRevisedMap[ch.id]);
+            if (mathsTrackFilter !== 'all') return chapters.map((ch) => renderMathsChapterRow(ch));
+            // All Tracks: group by track so combined chapters stay labelled.
+            return MATHS_TRACKS.map((trk) => {
+              const rows = chapters.filter((ch) => ch.trackId === trk.id);
+              if (rows.length === 0) return null;
               return (
-                <div key={ch.id} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <div className="flex-1 min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-                      <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
-                      <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
-                      {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
-                      <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
-                    </div>
-                    <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
-                    <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
-                    {renderChapterProgress('maths', ch)}
-                  </div>
-                  {isLive ? (
-                    <button
-                      type="button"
-                      onClick={() => handleOpenMathsChapter(ch)}
-                      className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
-                    >
-                      {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  ) : (
-                    <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
-                      <Lock className="w-4 h-4" /> Coming soon
-                    </span>
-                  )}
-                </div>
+                <React.Fragment key={trk.id}>
+                  {renderGroupHeading(trk.shortLabel.en, rows.length)}
+                  {rows.map((ch) => renderMathsChapterRow(ch))}
+                </React.Fragment>
               );
             });
           })()}
@@ -584,60 +720,23 @@ export default function SuperCoachingView({
       {/* ================= MODE 1: NCERT CLASS 9 & 10 PRO HUB ================= */}
       {hubMode === 'ncert' && (
         <div className="space-y-3 mt-5">
-          <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search chapter or topic..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#F06414]"
-            />
-          </div>
+          {renderSearchBox('Search chapter or topic...')}
           {(() => {
-            const chapters = NCERT_CHAPTER_CATALOG.filter((ch) => {
-              if (ch.classId !== selectedClass) return false;
-              if (subjectFilter !== 'all' && ch.subjectId !== subjectFilter) return false;
-              if (!searchQuery.trim()) return true;
-              const q = searchQuery.toLowerCase();
-              return ch.title.en.toLowerCase().includes(q) || ch.title.hi.toLowerCase().includes(q)
-                || ch.tagline.en.toLowerCase().includes(q) || ch.tagline.hi.toLowerCase().includes(q);
-            });
-            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Change the class or branch above.</p>;
-            return chapters.map((ch) => {
-              const isLive = ch.status === 'live';
-              const isRev = Boolean(revisedMap[ch.id]);
-              const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en;
+            const chapters = NCERT_CHAPTER_CATALOG.filter((ch) =>
+              inSelectedClass(ch)
+              && (subjectFilter === 'all' || ch.subjectId === subjectFilter)
+              && matchesChapterSearch(ch));
+            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Change the class or branch above, or clear the search.</p>;
+            if (selectedClass !== 'all') return chapters.map((ch) => renderNcertChapterRow(ch));
+            // All Classes: group by class; each row also carries its class tag.
+            return NCERT_CLASSES.map((cls) => {
+              const rows = chapters.filter((ch) => ch.classId === cls.id);
+              if (rows.length === 0) return null;
               return (
-                <div key={ch.id} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <div className="flex-1 min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-                      <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
-                      {branch && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{branch}</span>}
-                      <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
-                      {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
-                      <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
-                    </div>
-                    <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
-                    <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
-                    <p className="text-[12px] font-semibold text-[#5B6570]">{ch.activitiesCount} Activities • {ch.figuresCount} Figures • {ch.pages} Pages</p>
-                    {renderChapterProgress('ncert', ch)}
-                  </div>
-                  {isLive ? (
-                    <a
-                      href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
-                      onClick={(e) => { e.preventDefault(); handleOpenNcertChapter(ch); }}
-                      className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
-                    >
-                      {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
-                      <ChevronRight className="w-4 h-4" />
-                    </a>
-                  ) : (
-                    <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
-                      <Lock className="w-4 h-4" /> Coming soon
-                    </span>
-                  )}
-                </div>
+                <React.Fragment key={cls.id}>
+                  {renderGroupHeading(cls.label.en, rows.length)}
+                  {rows.map((ch) => renderNcertChapterRow(ch))}
+                </React.Fragment>
               );
             });
           })()}
@@ -663,16 +762,7 @@ export default function SuperCoachingView({
       {/* ================= MODE 2: CLASSIC SHORTCUT & FORMULA HUB ================= */}
       {hubMode === 'shortcuts' && (
         <div>
-          <div className="relative w-full sm:w-80 my-5">
-            <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search notes or formulas..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#F06414]"
-            />
-          </div>
+          <div className="my-5">{renderSearchBox('Search notes or formulas...')}</div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-4 space-y-3">

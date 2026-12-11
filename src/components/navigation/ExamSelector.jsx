@@ -8,6 +8,14 @@ import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 // 6 exams with a tick on the selected one. Selecting an exam scopes the
 // whole site to it (saved goal) and the panel then shows that exam's
 // sections, so the next tap goes straight to its tests/notes/etc.
+//
+// 'All Exams' is offered as a browse entry only, not as the saved goal:
+// site scoping (header, bottom nav, homepage, mock-test routing) resolves
+// the saved goal to one specific exam and falls back to RRB ALP for an
+// unrecognised goal, so persisting 'All Exams' would silently scope the
+// site to ALP. Browsing all exams therefore goes to the all-exams page and
+// leaves the selected exam unchanged; Explore offers the grouped
+// all-exams material view.
 export default function ExamSelector({
   selectedExam,
   onSelectGoal,
@@ -101,6 +109,26 @@ export default function ExamSelector({
               Select Exam
             </div>
             <div role="listbox" aria-label="Select Exam" className="px-2 pb-2">
+              <button
+                type="button"
+                role="option"
+                aria-selected={false}
+                onClick={() => {
+                  setOpen(false);
+                  onNavigate?.({ tab: 'syllabus' });
+                }}
+                className="w-full min-h-[52px] px-3 py-2 rounded-md flex items-center gap-3 text-left cursor-pointer touch-manipulation transition-colors hover:bg-[#F7F9FB]"
+              >
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[15px] font-bold leading-snug text-[#102A43]">
+                    All Exams
+                  </span>
+                  <span className="block text-[12.5px] text-[#5B6570] leading-snug truncate">
+                    Browse every exam — your selected exam stays unchanged
+                  </span>
+                </span>
+                <ChevronRight className="w-[18px] h-[18px] text-[#98A2AD] shrink-0" aria-hidden="true" />
+              </button>
               {NAV_EXAMS.map((exam) => {
                 const selected = exam.id === selectedExam.id;
                 return (

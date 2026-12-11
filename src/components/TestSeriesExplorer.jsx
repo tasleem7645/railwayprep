@@ -30,6 +30,19 @@ import {
   normalizeSelection,
 } from '../utils/testSeriesHierarchy';
 
+// 'All' selections combine buckets, so the same test must never appear
+// twice in a combined list or count. Dedupe by test id, keeping order.
+const dedupeItems = (items) => {
+  const seen = new Set();
+  return items.filter((item) => {
+    const id = item.test?.id;
+    if (id == null) return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+};
+
 
 export default function TestSeriesExplorer({
   railwayTests = [],
@@ -68,6 +81,12 @@ export default function TestSeriesExplorer({
 
   useLayoutEffect(() => {
     if (!selection?.examKey) return;
+    // Explicit 'All' choices (exam/year/stage/type) are valid selections
+    // handled by the scoped lists below; normalizeSelection would rewrite
+    // them to a single concrete bucket, so leave them untouched. This also
+    // keeps shared links such as ?exam=all&cbt=all&mode=all working.
+    const hasAllChoice = [selection.examKey, selection.yearKey, selection.cbtKey, selection.modeKey].includes('all');
+    if (hasAllChoice) return;
     const normalized = normalizeSelection(selection);
     if (JSON.stringify(normalized) !== JSON.stringify(selection)) {
       onChangeSelection(normalized);
@@ -86,67 +105,168 @@ export default function TestSeriesExplorer({
     [examStats, selection?.examKey]
   );
 
+  // ---- Flexible scope: every dimension may be a concrete value or 'all' ----
+  // examKey 'all' = All Exams (null still means the exam hub), yearKey 'all'
+  // = All Years, cbtKey 'all' = All Stages, modeKey 'all' = All Types.
+  // Dimensions combine freely; a dimension set to 'all' simply does not
+  // narrow the list. Missing values in an 'All' deep link default to 'all'
+  // for year/stage so the link keeps its combined meaning.
+  const isAllExams = selection?.examKey === 'all';
+  const hasExamScope = Boolean(selectedExam || isAllExams);
+  const yearKey = selection?.yearKey || 'all';
+  const cbtKey = selection?.cbtKey || 'all';
+  const modeKey = selection?.modeKey || (isAllExams ? 'all' : 'full');
+  const examScopeStats = useMemo(
+    () => (selectedExam ? [selectedExam] : isAllExams ? examStats : []),
+    [selectedExam, isAllExams, examStats]
+  );
+
   const selectedYear = useMemo(() => {
-    if (!selectedExam || !selection?.yearKey) return null;
-    return selectedExam.years.find((y) => y.key === selection.yearKey) || null;
-  }, [selectedExam, selection?.yearKey]);
+    if (!selectedExam || yearKey === 'all') return null;
+    return selectedExam.years.find((y) => y.key === yearKey) || null;
+  }, [selectedExam, yearKey]);
 
   const selectedCbt = useMemo(() => {
-    if (!selectedYear || !selection?.cbtKey) return null;
-    return selectedYear.cbts.find((c) => c.key === selection.cbtKey) || null;
-  }, [selectedYear, selection?.cbtKey]);
-
-  // All tests strictly inside selected Exam -> Year -> CBT
-  const cbtScopedItems = useMemo(() => {
-    if (!selectedExam || !selectedYear || !selectedCbt) return [];
-    return annotatedCatalog.filter(
-      (item) =>
-        item.meta?.examKey === selectedExam.key &&
-        item.meta?.yearKey === selectedYear.key &&
-        item.meta?.cbtKey === selectedCbt.key
+    if (cbtKey === 'all') return null;
+    return (
+      examScopeStats
+        .flatMap((exam) => exam.years.flatMap((yr) => yr.cbts))
+        .find((c) => c.key === cbtKey) || null
     );
-  }, [annotatedCatalog, selectedExam, selectedYear, selectedCbt]);
+  }, [examScopeStats, cbtKey]);
 
-  const cbtFullItems = useMemo(
-    () => cbtScopedItems.filter((item) => item.meta.modeKey === 'full'),
-    [cbtScopedItems]
+  const matchesExam = (item) => isAllExams || item.meta?.examKey === selectedExam?.key;
+
+  // Scope slices used for the list and for real selector counts:
+  // exam+year (All Stages count), exam+stage (All Years count) and the
+  // full exam+year+stage intersection actually listed.
+  const examYearItems = useMemo(
+    () =>
+      hasExamScope
+        ? dedupeItems(
+            annotatedCatalog.filter(
+              (item) => matchesExam(item) && (yearKey === 'all' || item.meta?.yearKey === yearKey)
+            )
+          )
+        : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [annotatedCatalog, hasExamScope, isAllExams, selectedExam, yearKey]
   );
-  const cbtSectionalItems = useMemo(
-    () => cbtScopedItems.filter((item) => item.meta.modeKey === 'sectional'),
-    [cbtScopedItems]
+  const examStageItems = useMemo(
+    () =>
+      hasExamScope
+        ? dedupeItems(
+            annotatedCatalog.filter(
+              (item) => matchesExam(item) && (cbtKey === 'all' || item.meta?.cbtKey === cbtKey)
+            )
+          )
+        : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [annotatedCatalog, hasExamScope, isAllExams, selectedExam, cbtKey]
+  );
+  const scopedItems = useMemo(
+    () =>
+      hasExamScope
+        ? dedupeItems(
+            annotatedCatalog.filter(
+              (item) =>
+                matchesExam(item) &&
+                (yearKey === 'all' || item.meta?.yearKey === yearKey) &&
+                (cbtKey === 'all' || item.meta?.cbtKey === cbtKey)
+            )
+          )
+        : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [annotatedCatalog, hasExamScope, isAllExams, selectedExam, yearKey, cbtKey]
+  );
+
+  const fullItems = useMemo(
+    () => scopedItems.filter((item) => item.meta.modeKey === 'full'),
+    [scopedItems]
+  );
+  const sectionalItems = useMemo(
+    () => scopedItems.filter((item) => item.meta.modeKey === 'sectional'),
+    [scopedItems]
+  );
+  const tradeItems = useMemo(
+    () => fullItems.filter((item) => item.test.tradeKey),
+    [fullItems]
   );
 
   const availableSectionals = useMemo(() => {
     const counts = new Map();
-    for (const item of cbtSectionalItems) {
+    for (const item of sectionalItems) {
       const k = item.meta.sectionKey || 'general';
       counts.set(k, (counts.get(k) || 0) + 1);
     }
     return Array.from(counts.entries()).map(([key, count]) => ({
       key,
       count,
-      freeCount: cbtSectionalItems.filter(
+      freeCount: sectionalItems.filter(
         (i) => i.meta.sectionKey === key && isGuestDemoTest(i.test)
       ).length,
       ...(SECTION_LABELS[key] || { label: key, short: key }),
     }));
-  }, [cbtSectionalItems, isGuestDemoTest]);
+  }, [sectionalItems, isGuestDemoTest]);
 
-  const activeMode = selectedCbt?.isCbatSimulator
-    ? 'cbat'
-    : selection?.modeKey || null;
+  // Deduped real totals per exam, and across every exam, for header and
+  // selector counts.
+  const examCounts = useMemo(() => {
+    const map = new Map();
+    for (const exam of examStats) {
+      const items = dedupeItems(annotatedCatalog.filter((i) => i.meta?.examKey === exam.key));
+      map.set(exam.key, {
+        total: items.length,
+        free: items.filter((i) => isGuestDemoTest(i.test)).length,
+      });
+    }
+    return map;
+  }, [examStats, annotatedCatalog, isGuestDemoTest]);
+  const allExamItems = useMemo(() => dedupeItems(annotatedCatalog), [annotatedCatalog]);
+  const allExamFreeCount = useMemo(
+    () => allExamItems.filter((i) => isGuestDemoTest(i.test)).length,
+    [allExamItems, isGuestDemoTest]
+  );
 
+  const activeMode = selectedCbt?.isCbatSimulator ? 'cbat' : modeKey;
+
+  // Subject/trade act as filters within Sectional/All Types and Full/All
+  // Types respectively. 'All Subjects'/'All Trades' (null or legacy 'all')
+  // means no narrowing; a specific choice narrows to that subject's
+  // sectional tests or that trade's papers. A choice that no longer exists
+  // in the current scope falls back to All instead of an empty list.
   const activeSectionKey =
-    activeMode === 'sectional' && selection?.sectionKey && availableSectionals.some((s) => s.key === selection.sectionKey)
+    ['sectional', 'all'].includes(activeMode) &&
+    selection?.sectionKey &&
+    selection.sectionKey !== 'all' &&
+    availableSectionals.some((s) => s.key === selection.sectionKey)
       ? selection.sectionKey
       : null;
 
   const activeTradeKey =
-    activeMode === 'full' && selectedCbt?.isTradeStage && selection?.tradeKey && selection.tradeKey !== 'all'
+    ['full', 'all'].includes(activeMode) &&
+    selection?.tradeKey &&
+    selection.tradeKey !== 'all' &&
+    tradeItems.some((i) => i.test.tradeKey === selection.tradeKey)
       ? selection.tradeKey
-      : selection?.tradeKey === 'all'
-      ? 'all'
       : null;
+
+  const freeCountOf = (items) => items.filter((i) => isGuestDemoTest(i.test)).length;
+
+  // Rows in a mixed scope carry an exam/stage/year/type tag so combined
+  // lists stay readable.
+  const showItemTags = isAllExams || cbtKey === 'all' || yearKey === 'all' || activeMode === 'all';
+  const itemTag = (item) => {
+    const exam = examStats.find((e) => e.key === item.meta?.examKey);
+    const year = exam?.years.find((y) => y.key === item.meta?.yearKey);
+    const stage = exam?.years.flatMap((y) => y.cbts).find((c) => c.key === item.meta?.cbtKey);
+    const type = item.test.tradeKey
+      ? 'Trade Paper'
+      : item.meta?.modeKey === 'sectional'
+        ? 'Sectional Test'
+        : 'Full Length Test';
+    return [exam?.shortTitle, stage?.shortLabel, year?.shortLabel, type].filter(Boolean).join(' • ');
+  };
 
   useEffect(() => {
     if (selection?.modeKey === 'notes') setTab('notes');
@@ -155,12 +275,12 @@ export default function TestSeriesExplorer({
   useEffect(() => {
     setVisibleCount(12);
     setStatusFilter('all');
-  }, [selectedExam?.key, selectedYear?.key, selectedCbt?.key, activeMode, activeSectionKey, activeTradeKey, searchQuery]);
+  }, [selection?.examKey, selection?.yearKey, selection?.cbtKey, selection?.modeKey, selection?.sectionKey, selection?.tradeKey, searchQuery]);
 
   const globalSearchMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
-    return annotatedCatalog
+    return dedupeItems(annotatedCatalog)
       .filter((item) => {
         const t = item.test;
         return [
@@ -181,67 +301,78 @@ export default function TestSeriesExplorer({
       .map((item) => item.test);
   }, [annotatedCatalog, searchQuery]);
 
-  const displayedTests = useMemo(() => {
-    if (!activeMode || !['full', 'sectional'].includes(activeMode)) return [];
+  // Items (test + catalogue meta) so combined lists can label each row.
+  // All Types is the deduped union of Full Length and Sectional tests in
+  // scope; Subject Practice is a drill over those same full tests, so it
+  // adds no separate cards to the combined list.
+  const displayedItems = useMemo(() => {
+    if (!['full', 'sectional', 'all'].includes(activeMode)) return [];
 
-    let base = activeMode === 'sectional' ? cbtSectionalItems : cbtFullItems;
-    if (activeMode === 'sectional' && activeSectionKey) {
+    let base =
+      activeMode === 'sectional' ? sectionalItems : activeMode === 'full' ? fullItems : scopedItems;
+    if (activeSectionKey) {
       base = base.filter((i) => i.meta.sectionKey === activeSectionKey);
     }
-    if (selectedCbt?.isTradeStage && activeTradeKey && activeTradeKey !== 'all') {
+    if (activeTradeKey) {
       base = base.filter((i) => i.test.tradeKey === activeTradeKey);
     }
+    base = dedupeItems(base);
 
-    let list = base.map((i) => i.test);
     if (statusFilter === 'free') {
-      list = list.filter((t) => getTestAccess(t) === 'open');
+      base = base.filter((i) => getTestAccess(i.test) === 'open');
     } else if (statusFilter === 'attempted') {
-      list = list.filter((t) => Boolean(attemptSummaries[t.id]));
+      base = base.filter((i) => Boolean(attemptSummaries[i.test.id]));
     } else if (statusFilter === 'unattempted') {
-      list = list.filter((t) => !attemptSummaries[t.id]);
+      base = base.filter((i) => !attemptSummaries[i.test.id]);
     }
-    return list;
+    return base;
   }, [
     activeMode,
     activeSectionKey,
     activeTradeKey,
-    selectedCbt,
-    cbtSectionalItems,
-    cbtFullItems,
+    scopedItems,
+    sectionalItems,
+    fullItems,
     statusFilter,
     getTestAccess,
     attemptSummaries,
   ]);
 
   const hasParticipantsData = useMemo(
-    () => displayedTests.some((t) => Number(participantsCounts[t.id] || 0) > 0),
-    [displayedTests, participantsCounts]
+    () => displayedItems.some((i) => Number(participantsCounts[i.test.id] || 0) > 0),
+    [displayedItems, participantsCounts]
   );
 
-  const sortedDisplayedTests = useMemo(() => {
-    if (sortBy === 'default') return displayedTests;
-    const list = [...displayedTests];
+  const sortedDisplayedItems = useMemo(() => {
+    if (sortBy === 'default') return displayedItems;
+    const list = [...displayedItems];
     if (sortBy === 'attempted') {
       list.sort(
-        (a, b) => Number(participantsCounts[b.id] || 0) - Number(participantsCounts[a.id] || 0)
+        (a, b) =>
+          Number(participantsCounts[b.test.id] || 0) - Number(participantsCounts[a.test.id] || 0)
       );
     } else if (sortBy === 'duration') {
-      list.sort((a, b) => Number(a.durationMinutes || 0) - Number(b.durationMinutes || 0));
+      list.sort((a, b) => Number(a.test.durationMinutes || 0) - Number(b.test.durationMinutes || 0));
     } else if (sortBy === 'questions') {
-      list.sort((a, b) => Number(b.totalQuestions || 0) - Number(a.totalQuestions || 0));
+      list.sort((a, b) => Number(b.test.totalQuestions || 0) - Number(a.test.totalQuestions || 0));
     }
     return list;
-  }, [displayedTests, sortBy, participantsCounts]);
+  }, [displayedItems, sortBy, participantsCounts]);
 
   // Batch-fetch participant counts for the tests on screen (leaf list, or
   // the visible slice of search results). Graceful fallback: if the RPC is
   // unavailable, counts stay empty and cards omit them.
   const countFetchIds = useMemo(() => {
+    // Only the visible slice: combined 'All' lists can hold the whole
+    // catalogue, and participant counts are fetched as more rows show.
     const source = searchQuery.trim()
       ? globalSearchMatches.slice(0, visibleCount)
-      : displayedTests;
-    return source.map((t) => t.id).filter(Boolean);
-  }, [searchQuery, globalSearchMatches, visibleCount, displayedTests]);
+      : [
+          ...sortedDisplayedItems.slice(0, visibleCount),
+          ...sortedDisplayedItems.filter((i) => attemptSummaries[i.test.id]).slice(0, 2),
+        ].map((i) => i.test);
+    return [...new Set(source.map((t) => t.id).filter(Boolean))];
+  }, [searchQuery, globalSearchMatches, visibleCount, sortedDisplayedItems, attemptSummaries]);
 
   useEffect(() => {
     const missing = countFetchIds.filter((id) => !fetchedCountIdsRef.current.has(id));
@@ -299,74 +430,166 @@ export default function TestSeriesExplorer({
     return unattemptedFree ? { kind: 'suggested', test: unattemptedFree } : null;
   }, [savedSessions, railwayTests, getTestAccess, attemptSummaries]);
 
+  // Back from Subject Practice returns to the category rows, keeping the
+  // current exam/stage/year scope (including any 'All' choices).
   const handleBackOneStep = () => {
-    if (activeSectionKey || activeTradeKey) {
-      onChangeSelection({ ...selection, sectionKey: null, tradeKey: null });
-    } else if (activeMode && activeMode !== 'full' && !selectedCbt?.isCbatSimulator) {
-      onChangeSelection({ ...selection, modeKey: 'full', sectionKey: null, tradeKey: null });
-    } else {
-      onChangeSelection({ examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null });
-    }
+    setDrilled(false);
+    onChangeSelection({
+      ...selection,
+      modeKey: isAllExams || cbtKey === 'all' || yearKey === 'all' ? 'all' : 'full',
+      sectionKey: null,
+      tradeKey: null,
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const getBackLabel = () => {
-    if (activeSectionKey) return 'All Sectionals';
-    if (activeTradeKey) return 'All Trades';
-    if (activeMode && activeMode !== 'full' && !selectedCbt?.isCbatSimulator) return 'Full Length';
-    return 'All Exams';
-  };
-
   // ---- Cascading selectors: Exam -> Stage -> Type -> Year ----
-  // Stage options aggregate across years; choosing a stage lands on the
-  // latest year that has it, then the Year selector offers only years
-  // containing that stage. Every count is a real catalogue count.
+  // Every selector offers an 'All' option that combines its buckets, and
+  // the choices combine freely across selectors. Counts are real deduped
+  // catalogue counts for the scope each option would produce.
   const stageOptions = useMemo(() => {
-    if (!selectedExam) return [];
+    if (!hasExamScope) return [];
     const map = new Map();
-    for (const yr of selectedExam.years) {
-      for (const cbt of yr.cbts) {
-        const cur = map.get(cbt.key) || { ...cbt, totalCount: 0, freeCount: 0, years: [] };
-        cur.totalCount += cbt.totalCount;
-        cur.freeCount += cbt.freeCount;
-        cur.years.push(yr.key);
-        map.set(cbt.key, cur);
+    for (const exam of examScopeStats) {
+      for (const yr of exam.years) {
+        for (const cbt of yr.cbts) {
+          // The CBAT simulator has no test list; it stays an ALP-only stage
+          // rather than appearing under All Exams.
+          if (isAllExams && cbt.isCbatSimulator) continue;
+          if (!map.has(cbt.key)) map.set(cbt.key, { ...cbt, years: [] });
+          const cur = map.get(cbt.key);
+          if (!cur.years.includes(yr.key)) cur.years.push(yr.key);
+        }
       }
     }
-    return Array.from(map.values());
-  }, [selectedExam]);
+    return Array.from(map.values()).map((st) => {
+      const years = [...st.years].sort((a, b) => String(b).localeCompare(String(a)));
+      // Count within the selected year when the stage exists there; if it
+      // does not, choosing it moves to its latest year, so count that scope.
+      let items = examYearItems.filter((i) => i.meta.cbtKey === st.key);
+      if (yearKey !== 'all' && items.length === 0 && !st.isCbatSimulator) {
+        items = dedupeItems(
+          annotatedCatalog.filter(
+            (i) =>
+              (isAllExams || i.meta?.examKey === selectedExam?.key) && i.meta?.cbtKey === st.key
+          )
+        );
+      }
+      return { ...st, years, totalCount: items.length, freeCount: freeCountOf(items) };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasExamScope, examScopeStats, isAllExams, examYearItems, yearKey, annotatedCatalog, selectedExam, isGuestDemoTest]);
+
+  const yearOptions = useMemo(() => {
+    if (!hasExamScope) return [];
+    const map = new Map();
+    for (const exam of examScopeStats) {
+      for (const yr of exam.years) {
+        if (cbtKey !== 'all' && !yr.cbts.some((c) => c.key === cbtKey)) continue;
+        if (!map.has(yr.key)) {
+          map.set(
+            yr.key,
+            isAllExams
+              ? { key: yr.key, label: `Year ${yr.key}`, shortLabel: `Year ${yr.key}`, subtitle: 'All exam tracks' }
+              : { key: yr.key, label: yr.label, shortLabel: yr.shortLabel, subtitle: yr.subtitle }
+          );
+        }
+      }
+    }
+    return Array.from(map.values())
+      .sort((a, b) => String(b.key).localeCompare(String(a.key)))
+      .map((yr) => {
+        const items = examStageItems.filter((i) => i.meta.yearKey === yr.key);
+        return { ...yr, totalCount: items.length, freeCount: freeCountOf(items) };
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasExamScope, examScopeStats, cbtKey, isAllExams, examStageItems, isGuestDemoTest]);
 
   const typeOptions = useMemo(() => {
-    if (!selectedCbt || selectedCbt.isCbatSimulator) return [];
-    const freeOf = (items) => items.filter((i) => isGuestDemoTest(i.test)).length;
+    if (!hasExamScope || selectedCbt?.isCbatSimulator) return [];
     return [
-      { key: 'full', label: selectedCbt.isTradeStage ? 'Trade Papers' : 'Full Length Tests', count: cbtFullItems.length, freeCount: freeOf(cbtFullItems) },
-      ...(availableSectionals.length
-        ? [{ key: 'sectional', label: 'Sectional Tests', count: cbtSectionalItems.length, freeCount: freeOf(cbtSectionalItems) }]
+      {
+        key: 'all',
+        label: 'All Types',
+        sub: 'Full length and sectional tests together',
+        count: scopedItems.length,
+        freeCount: freeCountOf(scopedItems),
+      },
+      {
+        key: 'full',
+        label: selectedCbt?.isTradeStage ? 'Trade Papers' : 'Full Length Tests',
+        count: fullItems.length,
+        freeCount: freeCountOf(fullItems),
+      },
+      ...(sectionalItems.length
+        ? [{ key: 'sectional', label: 'Sectional Tests', count: sectionalItems.length, freeCount: freeCountOf(sectionalItems) }]
         : []),
       { key: 'subject', label: 'Subject Practice', sub: 'Subject, chapter and topic wise', count: null, freeCount: null },
     ];
-  }, [selectedCbt, cbtFullItems, cbtSectionalItems, availableSectionals, isGuestDemoTest]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasExamScope, selectedCbt, scopedItems, fullItems, sectionalItems, isGuestDemoTest]);
 
   const chooseExam = (examKey) => {
     setTab('mock');
     setDrilled(false);
-    onChangeSelection(examKey ? getInitialSelectionForExam(examKey) : { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null });
+    if (examKey === 'all') {
+      // All Exams starts fully combined; stage/type/year can then narrow it.
+      onChangeSelection({ examKey: 'all', yearKey: 'all', cbtKey: 'all', modeKey: 'all', sectionKey: null, tradeKey: null });
+    } else {
+      onChangeSelection(
+        examKey
+          ? getInitialSelectionForExam(examKey)
+          : { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null }
+      );
+    }
   };
   const chooseStage = (stage) => {
-    const yearKey = stage.years[0];
     setDrilled(false);
+    if (!['full', 'sectional', 'all'].includes(activeMode)) setTab('mock');
+    if (stage === 'all') {
+      onChangeSelection({
+        ...selection,
+        yearKey,
+        cbtKey: 'all',
+        modeKey: ['full', 'sectional', 'all'].includes(activeMode) ? activeMode : 'all',
+        sectionKey: null,
+        tradeKey: null,
+      });
+      return;
+    }
     if (stage.isCbatSimulator) setTab('mock');
-    onChangeSelection({ examKey: selectedExam.key, yearKey, cbtKey: stage.key, modeKey: stage.isCbatSimulator ? 'cbat' : 'full', sectionKey: null, tradeKey: null });
+    // Keep the selected year (or All Years) when the stage exists there;
+    // otherwise move to the latest year that has this stage.
+    const nextYear = yearKey === 'all' || stage.years.includes(yearKey) ? yearKey : stage.years[0];
+    onChangeSelection({
+      examKey: selection.examKey,
+      yearKey: nextYear,
+      cbtKey: stage.key,
+      modeKey: stage.isCbatSimulator
+        ? 'cbat'
+        : ['full', 'sectional', 'all'].includes(activeMode)
+          ? activeMode
+          : 'full',
+      sectionKey: null,
+      tradeKey: null,
+    });
   };
-  const chooseType = (modeKey) => {
+  const chooseType = (nextModeKey) => {
     setTab('mock');
     setDrilled(true);
-    onChangeSelection({ ...selection, modeKey, sectionKey: null, tradeKey: null });
+    onChangeSelection({ ...selection, modeKey: nextModeKey, sectionKey: null, tradeKey: null });
   };
-  const chooseYear = (yearKey) => {
+  const chooseYear = (nextYearKey) => {
     setDrilled(false);
-    onChangeSelection({ ...selection, yearKey, sectionKey: null, tradeKey: null });
+    onChangeSelection({ ...selection, yearKey: nextYearKey, sectionKey: null, tradeKey: null });
+  };
+  const chooseSubject = (sectionKey) => {
+    setDrilled(true);
+    onChangeSelection({ ...selection, sectionKey });
+  };
+  const chooseTrade = (tradeKey) => {
+    setDrilled(true);
+    onChangeSelection({ ...selection, tradeKey });
   };
   const chooseTab = (next) => {
     setTab(next);
@@ -375,11 +598,54 @@ export default function TestSeriesExplorer({
     else if (next === 'pyp' || activeMode === 'notes' || activeMode === 'subject') onChangeSelection({ ...selection, modeKey: 'full', sectionKey: null, tradeKey: null });
   };
 
-  const typeLabel = typeOptions.find((t) => t.key === activeMode)?.label
-    || (activeMode === 'cbat' ? 'CBAT Simulator' : 'Full Length Tests');
-  const yearsForStage = selectedExam
-    ? selectedExam.years.filter((yr) => yr.cbts.some((c) => c.key === selectedCbt?.key))
-    : [];
+  const typeLabel =
+    activeMode === 'all'
+      ? 'All Types'
+      : activeMode === 'cbat'
+        ? 'CBAT Simulator'
+        : activeMode === 'subject'
+          ? 'Subject Practice'
+          : activeMode === 'notes'
+            ? 'Study Notes'
+            : typeOptions.find((t) => t.key === activeMode)?.label || 'Full Length Tests';
+  const stageValue = !hasExamScope
+    ? 'Select exam first'
+    : cbtKey === 'all'
+      ? 'All Stages'
+      : selectedCbt?.shortLabel || 'Select Stage';
+  const yearValue = !hasExamScope
+    ? 'Select exam first'
+    : yearKey === 'all'
+      ? 'All Years'
+      : yearOptions.find((y) => y.key === yearKey)?.shortLabel || selectedYear?.shortLabel || 'Select Year';
+
+  // Base list a subject/trade 'All' choice returns to, for honest counts.
+  const subjectBaseItems = activeMode === 'all' ? scopedItems : sectionalItems;
+  const tradeBaseItems = activeMode === 'all' ? scopedItems : fullItems;
+
+  const renderTestItem = (item, keyPrefix = '') => (
+    <div key={`${keyPrefix}${item.test.id}`} className={showItemTags ? 'grid grid-rows-[auto_1fr] gap-1.5 min-w-0' : 'min-w-0'}>
+      {showItemTags && (
+        <span className="justify-self-start px-2 py-1 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-semibold text-[#102A43] break-words">
+          {itemTag(item)}
+        </span>
+      )}
+      <TestCard
+        test={item.test}
+        accessStatus={getTestAccess(item.test)}
+        isGuestDemo={isGuestDemoTest(item.test)}
+        savedSession={savedSessions.find((x) => x.testId === item.test.id) || null}
+        attemptSummary={attemptSummaries[item.test.id]}
+        participantsCount={participantsCounts[item.test.id] ?? null}
+        loadingTestId={loadingTestId}
+        onStartMock={onStartMock}
+        onResumeTest={onResumeTest}
+        onDiscardSavedSession={onDiscardSavedSession}
+        onViewAttemptResult={onViewAttemptResult}
+        onOpenPassPro={onOpenPassPro}
+      />
+    </div>
+  );
 
   const renderSelectorBar = () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" aria-label="Select exam, stage, type and year">
@@ -387,68 +653,102 @@ export default function TestSeriesExplorer({
         id="exam" label="Select Exam" openId={openSelector} setOpenId={setOpenSelector}
         value={selectedExam ? selectedExam.shortTitle : 'All Exams'}
         options={[
-          { key: 'all', label: 'All Exams', sub: 'Browse every exam track', selected: !selectedExam, count: examStats.reduce((n, e) => n + e.totalCount, 0), freeCount: examStats.reduce((n, e) => n + e.freeCount, 0), onSelect: () => chooseExam(null) },
+          { key: 'all', label: 'All Exams', sub: 'Browse every exam track together', selected: isAllExams, count: allExamItems.length, freeCount: allExamFreeCount, onSelect: () => chooseExam('all') },
           ...examStats.map((e) => ({
             key: e.key, label: e.title, sub: e.badge, selected: e.key === selectedExam?.key,
-            count: e.totalCount, freeCount: e.freeCount, onSelect: () => chooseExam(e.key),
+            count: examCounts.get(e.key)?.total ?? e.totalCount,
+            freeCount: examCounts.get(e.key)?.free ?? e.freeCount,
+            onSelect: () => chooseExam(e.key),
           })),
         ]}
       />
       <CascadeSelector
         id="stage" label="Select Stage" openId={openSelector} setOpenId={setOpenSelector}
-        disabled={!selectedExam}
-        value={selectedCbt ? selectedCbt.shortLabel : 'Select exam first'}
-        options={stageOptions.map((st) => ({
-          key: st.key, label: st.label, sub: st.patternInfo, selected: st.key === selectedCbt?.key,
-          count: st.isCbatSimulator ? null : st.totalCount,
-          freeCount: st.isCbatSimulator ? null : st.freeCount,
-          onSelect: () => chooseStage(st),
-        }))}
+        disabled={!hasExamScope}
+        value={stageValue}
+        options={[
+          {
+            key: 'all', label: 'All Stages',
+            sub: isAllExams ? 'Every stage across all exams' : 'Every stage of this exam',
+            selected: cbtKey === 'all',
+            count: examYearItems.length, freeCount: freeCountOf(examYearItems),
+            onSelect: () => chooseStage('all'),
+          },
+          ...stageOptions.map((st) => ({
+            key: st.key,
+            label: isAllExams ? st.shortLabel : st.label,
+            sub: isAllExams ? 'Across all exam tracks' : st.patternInfo,
+            selected: st.key === cbtKey,
+            count: st.isCbatSimulator ? null : st.totalCount,
+            freeCount: st.isCbatSimulator ? null : st.freeCount,
+            onSelect: () => chooseStage(st),
+          })),
+        ]}
       />
       <CascadeSelector
         id="type" label="Select Type" openId={openSelector} setOpenId={setOpenSelector}
-        disabled={!selectedExam || selectedCbt?.isCbatSimulator}
-        value={selectedExam ? typeLabel : 'Select exam first'}
+        disabled={!hasExamScope || selectedCbt?.isCbatSimulator}
+        value={hasExamScope ? typeLabel : 'Select exam first'}
         options={typeOptions.map((t) => ({
           ...t, selected: t.key === activeMode && tab === 'mock', onSelect: () => chooseType(t.key),
         }))}
       />
       <CascadeSelector
         id="year" label="Select Year" openId={openSelector} setOpenId={setOpenSelector}
-        disabled={!selectedExam || yearsForStage.length <= 1}
-        value={selectedYear ? selectedYear.shortLabel : 'Select exam first'}
-        options={yearsForStage.map((yr) => ({
-          key: yr.key, label: yr.label, sub: yr.subtitle, selected: yr.key === selectedYear?.key,
-          count: yr.cbts.find((c) => c.key === selectedCbt?.key)?.totalCount ?? yr.totalCount,
-          freeCount: yr.cbts.find((c) => c.key === selectedCbt?.key)?.freeCount ?? null,
-          onSelect: () => chooseYear(yr.key),
-        }))}
+        disabled={!hasExamScope}
+        value={yearValue}
+        options={[
+          {
+            key: 'all', label: 'All Years', sub: 'Every year cycle together',
+            selected: yearKey === 'all',
+            count: examStageItems.length, freeCount: freeCountOf(examStageItems),
+            onSelect: () => chooseYear('all'),
+          },
+          ...yearOptions.map((yr) => ({
+            key: yr.key, label: yr.label, sub: yr.subtitle, selected: yr.key === yearKey,
+            count: yr.totalCount, freeCount: yr.freeCount,
+            onSelect: () => chooseYear(yr.key),
+          })),
+        ]}
       />
-      {activeMode === 'sectional' && availableSectionals.length > 0 && (
+      {['sectional', 'all'].includes(activeMode) && sectionalItems.length > 0 && (
         <CascadeSelector
           id="subject" label="Select Subject" openId={openSelector} setOpenId={setOpenSelector}
           value={activeSectionKey ? (SECTION_LABELS[activeSectionKey]?.label || activeSectionKey) : 'All Subjects'}
           options={[
-            { key: 'all', label: 'All Subjects', selected: !activeSectionKey, count: cbtSectionalItems.length, onSelect: () => onChangeSelection({ ...selection, sectionKey: null }) },
+            {
+              key: 'all', label: 'All Subjects', selected: !activeSectionKey,
+              count: subjectBaseItems.length, freeCount: freeCountOf(subjectBaseItems),
+              onSelect: () => chooseSubject(null),
+            },
             ...availableSectionals.map((sec) => ({
               key: sec.key, label: sec.label, selected: activeSectionKey === sec.key,
               count: sec.count, freeCount: sec.freeCount,
-              onSelect: () => onChangeSelection({ ...selection, sectionKey: sec.key }),
+              onSelect: () => chooseSubject(sec.key),
             })),
           ]}
         />
       )}
-      {activeMode === 'full' && selectedCbt?.isTradeStage && (
+      {['full', 'all'].includes(activeMode) && tradeItems.length > 0 && (
         <CascadeSelector
           id="trade" label="Select Trade" openId={openSelector} setOpenId={setOpenSelector}
-          value={!activeTradeKey || activeTradeKey === 'all' ? 'All Trades' : (CBT2_PART_B_TRADES.find((tr) => tr.key === activeTradeKey)?.name || activeTradeKey)}
+          value={activeTradeKey ? (CBT2_PART_B_TRADES.find((tr) => tr.key === activeTradeKey)?.name || activeTradeKey) : 'All Trades'}
           options={[
-            { key: 'all', label: 'All Trades', selected: !activeTradeKey || activeTradeKey === 'all', count: cbtFullItems.length, onSelect: () => onChangeSelection({ ...selection, tradeKey: 'all' }) },
-            ...CBT2_PART_B_TRADES.map((tr) => ({
-              key: tr.key, label: tr.name, selected: activeTradeKey === tr.key,
-              count: cbtFullItems.filter((i) => i.test.tradeKey === tr.key).length,
-              onSelect: () => onChangeSelection({ ...selection, tradeKey: tr.key }),
-            })).filter((o) => o.count > 0),
+            {
+              key: 'all', label: 'All Trades',
+              sub: tradeBaseItems.length !== tradeItems.length ? 'No trade filter' : undefined,
+              selected: !activeTradeKey,
+              count: tradeBaseItems.length, freeCount: freeCountOf(tradeBaseItems),
+              onSelect: () => chooseTrade(null),
+            },
+            ...CBT2_PART_B_TRADES.map((tr) => {
+              const items = tradeItems.filter((i) => i.test.tradeKey === tr.key);
+              return {
+                key: tr.key, label: tr.name, selected: activeTradeKey === tr.key,
+                count: items.length, freeCount: freeCountOf(items),
+                onSelect: () => chooseTrade(tr.key),
+              };
+            }).filter((o) => o.count > 0),
           ]}
         />
       )}
@@ -514,17 +814,28 @@ export default function TestSeriesExplorer({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold text-[#102A43] break-words">
-              {selectedExam ? `${selectedExam.title} Mock Test Series` : 'Railway Mock Test Series'}
+              {selectedExam
+                ? `${selectedExam.title} Mock Test Series`
+                : isAllExams
+                  ? 'All Railway Exams Mock Test Series'
+                  : 'Railway Mock Test Series'}
             </h1>
             <p className="text-[13px] text-[#5B6570] mt-1">Available in Hindi and English</p>
           </div>
           <div className="flex items-center gap-2 shrink-0 tabular-nums">
             <span className="px-2.5 py-1.5 rounded-md bg-[#102A43] text-white text-[13px] font-bold">
-              {selectedExam ? `${selectedExam.totalCount} Total Tests` : `${TEST_COUNT_LABEL} Tests`}
+              {selectedExam
+                ? `${examCounts.get(selectedExam.key)?.total ?? selectedExam.totalCount} Total Tests`
+                : isAllExams
+                  ? `${allExamItems.length} Total Tests`
+                  : `${TEST_COUNT_LABEL} Tests`}
             </span>
-            {selectedExam && (
+            {hasExamScope && (
               <span className="px-2.5 py-1.5 rounded-md bg-[#E7F3EC] text-[#1E7A46] text-[13px] font-bold">
-                {selectedExam.freeCount} Free Tests
+                {selectedExam
+                  ? (examCounts.get(selectedExam.key)?.free ?? selectedExam.freeCount)
+                  : allExamFreeCount}{' '}
+                Free Tests
               </span>
             )}
           </div>
@@ -550,7 +861,7 @@ export default function TestSeriesExplorer({
           )}
         </div>
         {renderSelectorBar()}
-        {selectedExam && !searchQuery.trim() && renderTabs()}
+        {hasExamScope && !searchQuery.trim() && renderTabs()}
       </div>
 
       <ContinueTestsSection
@@ -596,7 +907,7 @@ export default function TestSeriesExplorer({
             ))}
           </div>
         </div>
-      ) : !selectedExam ? (
+      ) : !hasExamScope ? (
         /* =========================================================
            LEVEL 0: EXAMS VERTICAL LIST HUB
            ========================================================= */
@@ -655,10 +966,10 @@ export default function TestSeriesExplorer({
                         </span>
                         <span className="flex flex-wrap justify-end items-center gap-1.5 tabular-nums min-w-0">
                           <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">
-                            {exam.freeCount} FREE
+                            {examCounts.get(exam.key)?.free ?? exam.freeCount} FREE
                           </span>
                           <span className="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[10px] font-semibold text-[#102A43]">
-                            {exam.totalCount} Tests
+                            {examCounts.get(exam.key)?.total ?? exam.totalCount} Tests
                           </span>
                         </span>
                       </div>
@@ -737,11 +1048,11 @@ export default function TestSeriesExplorer({
         <div className="space-y-4">
           <Suspense fallback={<div className="h-64 rounded-lg rp-shimmer" aria-busy="true" />}>
             <NestedSubjectDrillPanel
-              cbtTests={cbtFullItems.map((i) => i.test)}
+              cbtTests={fullItems.map((i) => i.test)}
               getTestAccess={getTestAccess}
-              examTitle={selectedExam.shortTitle}
-              yearLabel={selectedYear.shortLabel}
-              cbtLabel={selectedCbt.shortLabel}
+              examTitle={selectedExam?.shortTitle || 'All Exams'}
+              yearLabel={yearValue}
+              cbtLabel={stageValue}
               onBackToCategories={handleBackOneStep}
               onStartTopicQuiz={onStartTopicQuiz}
               onOpenNcertNotes={onOpenNcertNotes}
@@ -794,7 +1105,7 @@ export default function TestSeriesExplorer({
               <div>
                 <div className="text-xs font-bold uppercase text-[#B34A08]">Printable PDF Papers</div>
                 <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#B34A08]">
-                  Export Printable {selectedExam.shortTitle} Question &amp; Solution PDFs
+                  Export Printable {selectedExam?.shortTitle || 'All Exams'} Question &amp; Solution PDFs
                 </div>
                 <div className="text-xs text-[#5B6570] mt-1">
                   Download solved papers in English, हिंदी, or Bilingual layout.
@@ -807,6 +1118,20 @@ export default function TestSeriesExplorer({
       ) : (
         /* LEAF LEVEL: TEST CARDS INSIDE CHOSEN FOLDER */
         <div className="space-y-4">
+          {showItemTags && tab === 'mock' && (
+            <p className="text-[13px] text-[#5B6570]">
+              Showing tests across{' '}
+              {[
+                isAllExams && 'all exams',
+                cbtKey === 'all' && 'all stages',
+                yearKey === 'all' && 'all years',
+                activeMode === 'all' && 'all types',
+              ]
+                .filter(Boolean)
+                .join(', ')}
+              . Each test is labelled with its exam, stage and year.
+            </p>
+          )}
 
           {tab === 'mock' && !drilled ? (
             renderCategoryRows()
@@ -817,27 +1142,14 @@ export default function TestSeriesExplorer({
               <ArrowLeft className="w-4 h-4" /> All Categories
             </button>
           )}
-          {tab === 'pyp' && sortedDisplayedTests.some((t) => attemptSummaries[t.id]) && (
+          {tab === 'pyp' && sortedDisplayedItems.some((i) => attemptSummaries[i.test.id]) && (
             <div>
               <h2 className="text-[15px] font-bold text-[#102A43] mb-2.5">Previously Attempted</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sortedDisplayedTests.filter((t) => attemptSummaries[t.id]).slice(0, 2).map((test) => (
-                  <TestCard
-                    key={`attempted-${test.id}`}
-                    test={test}
-                    accessStatus={getTestAccess(test)}
-                    isGuestDemo={isGuestDemoTest(test)}
-                    savedSession={savedSessions.find((x) => x.testId === test.id) || null}
-                    attemptSummary={attemptSummaries[test.id]}
-                    participantsCount={participantsCounts[test.id] ?? null}
-                    loadingTestId={loadingTestId}
-                    onStartMock={onStartMock}
-                    onResumeTest={onResumeTest}
-                    onDiscardSavedSession={onDiscardSavedSession}
-                    onViewAttemptResult={onViewAttemptResult}
-                    onOpenPassPro={onOpenPassPro}
-                  />
-                ))}
+                {sortedDisplayedItems
+                  .filter((i) => attemptSummaries[i.test.id])
+                  .slice(0, 2)
+                  .map((item) => renderTestItem(item, 'attempted-'))}
               </div>
             </div>
           )}
@@ -868,51 +1180,43 @@ export default function TestSeriesExplorer({
             </div>
           </div>
           <p className="text-xs text-[#5B6570] font-semibold tabular-nums">
-            Showing {Math.min(visibleCount, sortedDisplayedTests.length)} of {sortedDisplayedTests.length} Tests
+            Showing {Math.min(visibleCount, sortedDisplayedItems.length)} of {sortedDisplayedItems.length} Tests
           </p>
 
-          {sortedDisplayedTests.length === 0 ? (
+          {sortedDisplayedItems.length === 0 ? (
             <div className="py-12 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3">
               <CheckCircle2 className="w-7 h-7 text-[#5B6570] mx-auto" />
-              <div className="text-sm font-bold text-[#1C2733]">No tests match this filter yet.</div>
+              <div className="text-sm font-bold text-[#1C2733]">No tests match this selection yet.</div>
               <button
                 type="button"
-                onClick={() => setStatusFilter('all')}
+                onClick={() => {
+                  if (statusFilter !== 'all') {
+                    setStatusFilter('all');
+                  } else {
+                    setTab('mock');
+                    setDrilled(true);
+                    onChangeSelection({ examKey: 'all', yearKey: 'all', cbtKey: 'all', modeKey: 'all', sectionKey: null, tradeKey: null });
+                  }
+                }}
                 className="min-h-[44px] px-4 py-2 rounded-md bg-[#102A43] text-white font-bold text-xs cursor-pointer"
               >
-                Show All Tests
+                {statusFilter !== 'all' ? 'Show All Tests' : 'Browse All Exams, Stages and Years'}
               </button>
             </div>
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {sortedDisplayedTests.slice(0, visibleCount).map((test) => (
-                  <TestCard
-                    key={test.id}
-                    test={test}
-                    accessStatus={getTestAccess(test)}
-                    isGuestDemo={isGuestDemoTest(test)}
-                    savedSession={savedSessions.find((x) => x.testId === test.id) || null}
-                    attemptSummary={attemptSummaries[test.id]}
-                    participantsCount={participantsCounts[test.id] ?? null}
-                    loadingTestId={loadingTestId}
-                    onStartMock={onStartMock}
-                    onResumeTest={onResumeTest}
-                    onDiscardSavedSession={onDiscardSavedSession}
-                    onViewAttemptResult={onViewAttemptResult}
-                    onOpenPassPro={onOpenPassPro}
-                  />
-                ))}
+                {sortedDisplayedItems.slice(0, visibleCount).map((item) => renderTestItem(item))}
               </div>
 
-              {visibleCount < sortedDisplayedTests.length && (
+              {visibleCount < sortedDisplayedItems.length && (
                 <div className="mt-4 text-center">
                   <button
                     type="button"
                     onClick={() => setVisibleCount((c) => c + 12)}
                     className="min-h-[48px] px-5 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#1D6FB8] font-semibold text-[13px] cursor-pointer transition-colors"
                   >
-                    Show More Tests ({sortedDisplayedTests.length - visibleCount} Remaining)
+                    Show More Tests ({sortedDisplayedItems.length - visibleCount} Remaining)
                   </button>
                 </div>
               )}

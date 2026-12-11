@@ -28,6 +28,11 @@ export default function ExploreSheet({
   const [openSection, setOpenSection] = useState(null);
   const [openRailKey, setOpenRailKey] = useState(null);
   const [examDropdownOpen, setExamDropdownOpen] = useState(false);
+  // 'All Exams' is a local browsing choice in this sheet only: it shows every
+  // exam's material grouped by exam without overwriting the saved selected
+  // exam (site scoping always needs one specific exam). Choosing a specific
+  // exam, or following a link for another exam, updates the saved exam.
+  const [browseAllExams, setBrowseAllExams] = useState(false);
   const closeRef = useRef(null);
   const materialHeadingRef = useRef(null);
   const bodyRef = useRef(null);
@@ -39,6 +44,7 @@ export default function ExploreSheet({
     setOpenSection(null);
     setOpenRailKey(null);
     setExamDropdownOpen(false);
+    setBrowseAllExams(false);
     document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -61,6 +67,16 @@ export default function ExploreSheet({
   // there so the next tap is obvious (also for screen-reader users).
   const chooseExam = (e) => {
     onSelectExamGoal?.(e.goal);
+    setBrowseAllExams(false);
+    setExamDropdownOpen(false);
+    requestAnimationFrame(() => {
+      materialHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      materialHeadingRef.current?.focus({ preventScroll: true });
+    });
+  };
+
+  const chooseAllExams = () => {
+    setBrowseAllExams(true);
     setExamDropdownOpen(false);
     requestAnimationFrame(() => {
       materialHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -142,7 +158,9 @@ export default function ExploreSheet({
                   1. Select Exam
                 </h2>
                 <p className="text-[13.5px] text-[#5B6570] mb-3">
-                  Your selection is saved — tests and links will match your exam.
+                  {browseAllExams
+                    ? `Showing material for every exam, grouped by exam. Your saved exam stays ${exam.label} until you choose another.`
+                    : 'Your selection is saved — tests and links will match your exam. Choose All Exams to browse every exam.'}
                 </p>
                 <div className={`bg-white border rounded-lg overflow-hidden ${examDropdownOpen ? 'border-[#F06414]' : 'border-[#DFE3E8]'}`}>
                   <button
@@ -150,7 +168,7 @@ export default function ExploreSheet({
                     aria-haspopup="listbox"
                     aria-expanded={examDropdownOpen}
                     aria-controls="explore-exam-dropdown"
-                    aria-label={`Select Exam. Currently selected: ${exam.label}`}
+                    aria-label={`Select Exam. Currently selected: ${browseAllExams ? 'All Exams' : exam.label}`}
                     onClick={() => setExamDropdownOpen((v) => !v)}
                     className="w-full min-h-[60px] px-4 py-3 flex items-center justify-between gap-3 text-left cursor-pointer touch-manipulation"
                   >
@@ -159,7 +177,7 @@ export default function ExploreSheet({
                         Select Exam
                       </span>
                       <span className="block text-[17px] font-extrabold text-[#102A43] leading-tight truncate">
-                        {exam.label}
+                        {browseAllExams ? 'All Exams' : exam.label}
                       </span>
                     </span>
                     <span className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${examDropdownOpen ? 'bg-[#F06414] text-white' : 'bg-[#FFF3EC] text-[#C24E0A]'}`}>
@@ -168,9 +186,31 @@ export default function ExploreSheet({
                   </button>
                   {examDropdownOpen && (
                     <div id="explore-exam-dropdown" role="listbox" aria-label="Select Exam" className="border-t border-[#DFE3E8] px-2 py-2">
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={browseAllExams}
+                        onClick={chooseAllExams}
+                        className={`w-full min-h-[56px] px-3 py-2.5 rounded-md flex items-center gap-3 text-left cursor-pointer touch-manipulation ${browseAllExams ? 'bg-[#FFF3EC]' : 'hover:bg-[#F7F9FB]'}`}
+                      >
+                        <Compass className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
+                        <span className="flex-1 min-w-0">
+                          <span className={`block text-[16px] font-bold leading-snug ${browseAllExams ? 'text-[#C24E0A]' : 'text-[#102A43]'}`}>
+                            All Exams
+                          </span>
+                          <span className="block text-[12.5px] text-[#5B6570] leading-snug truncate">
+                            Material for every exam, grouped by exam
+                          </span>
+                        </span>
+                        {browseAllExams && (
+                          <span className="w-6 h-6 rounded-full bg-[#F06414] flex items-center justify-center shrink-0">
+                            <Check className="w-4 h-4 text-white" aria-hidden="true" />
+                          </span>
+                        )}
+                      </button>
                       {NAV_EXAMS.map((e) => {
                         const Icon = EXAM_ICONS[e.id] || Train;
-                        const selected = e.id === exam.id;
+                        const selected = !browseAllExams && e.id === exam.id;
                         return (
                           <button
                             key={e.id}
@@ -200,20 +240,38 @@ export default function ExploreSheet({
                 </div>
               </section>
 
-              {/* 2. Everything for chosen exam */}
-              <section aria-label={`All Material for ${exam.label}`}>
+              {/* 2. Everything for chosen exam, or every exam grouped */}
+              <section aria-label={browseAllExams ? 'All Material for All Exams' : `All Material for ${exam.label}`}>
                 <h2
                   ref={materialHeadingRef}
                   tabIndex={-1}
                   className="text-[17px] font-extrabold text-[#102A43] mb-3 scroll-mt-4 focus:outline-none"
                 >
-                  {`2. All Material for ${exam.label}`}
+                  {browseAllExams ? '2. All Material for All Exams' : `2. All Material for ${exam.label}`}
                 </h2>
-                <div className="grid sm:grid-cols-2 gap-2.5">
-                  {examQuickLinks(exam).map((it) => (
-                    <Row key={`${it.label}-${it.action.tab}-${it.action.hubMode || ''}`} it={it} />
-                  ))}
-                </div>
+                {browseAllExams ? (
+                  <div className="space-y-6">
+                    {NAV_EXAMS.map((e) => (
+                      <div key={e.id}>
+                        <h3 className="text-[15.5px] font-extrabold text-[#102A43] leading-snug">
+                          {e.label}
+                        </h3>
+                        <p className="text-[13px] text-[#5B6570] leading-snug mb-2.5">{e.sub}</p>
+                        <div className="grid sm:grid-cols-2 gap-2.5">
+                          {examQuickLinks(e).map((it) => (
+                            <Row key={`${e.id}-${it.label}-${it.action.tab}-${it.action.hubMode || ''}`} it={it} />
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid sm:grid-cols-2 gap-2.5">
+                    {examQuickLinks(exam).map((it) => (
+                      <Row key={`${it.label}-${it.action.tab}-${it.action.hubMode || ''}`} it={it} />
+                    ))}
+                  </div>
+                )}
               </section>
 
               {/* Utility rows: pricing + account always visible */}
