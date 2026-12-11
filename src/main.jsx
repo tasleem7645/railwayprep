@@ -4,6 +4,7 @@ import App from './App';
 import './index.css';
 import { triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { initAnalytics } from './analytics';
+import { UPDATE_AVAILABLE_EVENT, runLegacyStorageMigration } from './utils/appUpdate';
 
 // GA4: no-op unless VITE_GA_MEASUREMENT_ID is set at build time AND the
 // user has accepted non-essential cookies (see src/analytics.js).
@@ -29,32 +30,32 @@ window.addEventListener('vite:preloadError', (event) => {
 
 // Light-only design: clear any legacy stored dark preference on every load
 // (old browsers/profiles may still carry it) and pin the theme attribute.
-try {
-  ['railwayprep_theme_v1', 'railwayprep_theme', 'theme', 'rp_theme'].forEach((k) =>
-    localStorage.removeItem(k)
-  );
-  document.documentElement.dataset.theme = 'light';
-  document.documentElement.classList.remove('dark');
-} catch {}
+runLegacyStorageMigration();
 
-// Register lightweight Network-First PWA Service Worker in production.
-// Actively check for updates so stale bundles in old browsers refresh;
-// reload at most once when a new worker takes control (no loop: guarded
-// by sessionStorage flag + only when there was a previous controller).
+// Register the network-first service worker in production and keep it
+// fresh forever: update checks on load, focus, visibility return and every
+// 5 minutes. When a new worker takes control we notify UpdateManager,
+// which refreshes immediately unless a test/payment/login flow is open
+// (never force-reload mid-test; progress resume is the safety net, not
+// the plan).
 if (import.meta.env?.PROD && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
   const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController) return;
-    try {
-      if (sessionStorage.getItem('rp_sw_reloaded_v3')) return;
-      sessionStorage.setItem('rp_sw_reloaded_v3', '1');
-    } catch {}
-    window.location.reload();
+    window.dispatchEvent(new CustomEvent(UPDATE_AVAILABLE_EVENT));
   });
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('/sw.js', { updateViaCache: 'none' })
-      .then((reg) => reg.update().catch(() => {}))
+      .then((reg) => {
+        const checkForUpdate = () => reg.update().catch(() => {});
+        checkForUpdate();
+        setInterval(checkForUpdate, 5 * 60 * 1000);
+        window.addEventListener('focus', checkForUpdate);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkForUpdate();
+        });
+      })
       .catch(() => {});
   });
 }

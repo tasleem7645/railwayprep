@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
+import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
   ensureClarityLoaded,
@@ -2019,6 +2020,12 @@ export default function App() {
           onNavigateTab={handleNavigateFromFooter}
         />
       </Suspense>
+
+      {/* Permanent instant updates: auto-refresh on new deploy, deferred
+          while a test, payment, login or result flow is open. */}
+      <UpdateManager
+        critical={Boolean(activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult)}
+      />
 
       {/* Mobile Sticky Bottom Navigation */}
       <MobileBottomNav

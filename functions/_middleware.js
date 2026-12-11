@@ -30,16 +30,32 @@ export async function onRequest(context) {
   }
 
   const response = await context.next();
-  if (!isProdHost || response.status === 101) {
+  if (response.status === 101) {
     return response;
   }
 
   const headers = new Headers(response.headers);
-  if (!headers.has('Strict-Transport-Security')) {
+  if (isProdHost && !headers.has('Strict-Transport-Security')) {
     headers.set('Strict-Transport-Security', HSTS_HEADER);
   }
   if (!headers.has('Content-Security-Policy')) {
     headers.set('Content-Security-Policy', 'upgrade-insecure-requests');
+  }
+
+  // Permanent instant updates: HTML, the version probe and the service
+  // worker must never be cached by browser or CDN, on any route (SPA
+  // fallback paths included) — a new deploy is visible on the very next
+  // request. Hashed build assets are immutable and cache forever.
+  const contentType = headers.get('Content-Type') || '';
+  if (
+    url.pathname === '/version.json' ||
+    url.pathname === '/sw.js' ||
+    contentType.includes('text/html')
+  ) {
+    headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    headers.set('Pragma', 'no-cache');
+  } else if (url.pathname.startsWith('/assets/')) {
+    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
   }
 
   const body = response.status === 204 || response.status === 304 ? null : response.body;
