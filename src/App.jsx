@@ -1706,7 +1706,7 @@ export default function App() {
         selectedLang={selectedLang}
         setSelectedLang={setSelectedLang}
         selectedGoal={selectedGoal}
-        onSelectGoal={handleSelectGoal}
+        onSelectGoal={setSelectedGoal}
         user={session?.user || null}
         profile={profile}
         hasPassPro={hasPassPro}

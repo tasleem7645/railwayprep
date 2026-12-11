@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Crown, Search, ChevronDown, ChevronRight,
+  Crown, Search, ChevronDown, ChevronRight, Check,
   Flame, LogIn, Smartphone, Timer, Sun, Moon,
 } from 'lucide-react';
-import { RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { buildNavMenus, examFromGoal } from './navigation/navData';
+import ExamSelector from './navigation/ExamSelector';
 
 export default function Navbar({
   activeTab,
@@ -33,31 +33,14 @@ export default function Navbar({
   onNavigate = null,
   onOpenExplore = null,
 }) {
-  const [goalDropdownOpen, setGoalDropdownOpen] = useState(false);
   const [openMenuId, setOpenMenuId] = useState(null);
   const [activeRailId, setActiveRailId] = useState(null);
-  const goalRef = useRef(null);
-  const menuTimerRef = useRef(null);
+  const navRef = useRef(null);
   const menuTriggerRefs = useRef({});
   const menuPanelRefs = useRef({});
 
   const selectedExam = examFromGoal(selectedGoal);
   const menus = buildNavMenus({ testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL });
-
-  // Clicking a top-level menu navigates to its section landing (hover /
-  // focus only opens the mega-menu), so hover and click never fight.
-  const menuLanding = (menu) => {
-    switch (menu.id) {
-      case 'exams': return { tab: selectedExam.landing, examId: selectedExam.id };
-      case 'tests': return selectedExam.testSearch
-        ? { tab: 'mock-tests', search: selectedExam.testSearch, examId: selectedExam.id }
-        : { tab: selectedExam.landing, examId: selectedExam.id };
-      case 'notes': return { tab: 'super-coaching', hubMode: 'home' };
-      case 'pyq': return { tab: 'pyq-explorer', search: '' };
-      case 'tools': return { tab: 'tools' };
-      default: return { tab: 'pricing' };
-    }
-  };
 
   const defaultRailId = (menu) => {
     if (menu.id === 'exams') return selectedExam.id;
@@ -69,20 +52,17 @@ export default function Navbar({
   };
 
   const openMenu = (menu) => {
-    clearTimeout(menuTimerRef.current);
     setOpenMenuId(menu.id);
     setActiveRailId((cur) => (menu.rail.some((r) => r.id === cur) ? cur : defaultRailId(menu)));
   };
-  const scheduleOpen = (menu) => {
-    clearTimeout(menuTimerRef.current);
-    menuTimerRef.current = setTimeout(() => openMenu(menu), 120);
-  };
-  const scheduleClose = () => {
-    clearTimeout(menuTimerRef.current);
-    menuTimerRef.current = setTimeout(() => setOpenMenuId(null), 180);
+  // Dropdown-selector behaviour: click the selector button to open its
+  // dropdown, click again (or outside / Escape) to close. No hover-only
+  // opening, so mouse, touch and keyboard all behave the same.
+  const toggleMenu = (menu) => {
+    if (openMenuId === menu.id) setOpenMenuId(null);
+    else openMenu(menu);
   };
   const closeMenu = (refocusId = null) => {
-    clearTimeout(menuTimerRef.current);
     setOpenMenuId(null);
     if (refocusId) menuTriggerRefs.current[refocusId]?.focus();
   };
@@ -114,20 +94,14 @@ export default function Navbar({
     }
   };
 
-  const GOALS = RAILWAY_EXAM_GOALS;
-
   useEffect(() => {
     const onDocClick = (e) => {
-      
-      if (goalDropdownOpen && goalRef.current && !goalRef.current.contains(e.target)) {
-        setGoalDropdownOpen(false);
+      if (openMenuId && navRef.current && !navRef.current.contains(e.target)) {
+        setOpenMenuId(null);
       }
     };
     const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpenMenuId(null);
-        setGoalDropdownOpen(false);
-      }
+      if (e.key === 'Escape' && openMenuId) closeMenu(openMenuId);
     };
     document.addEventListener('mousedown', onDocClick);
     window.addEventListener('keydown', onKey);
@@ -135,18 +109,12 @@ export default function Navbar({
       document.removeEventListener('mousedown', onDocClick);
       window.removeEventListener('keydown', onKey);
     };
-  }, [goalDropdownOpen]);
+  }, [openMenuId]);
 
   const handleNav = (tab) => {
     setActiveTab(tab);
-    setGoalDropdownOpen(false);
     setOpenMenuId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleGoalSelect = (goal) => {
-    if (onSelectGoal) onSelectGoal(goal);
-    setGoalDropdownOpen(false);
   };
 
   return (
@@ -167,7 +135,7 @@ export default function Navbar({
                 onClick={() => handleNav('home')}
                 aria-label="RailwayPrep PRO — Home"
                 aria-current={activeTab === 'home' ? 'page' : undefined}
-                className="min-h-[40px] flex items-center gap-1 sm:gap-2 cursor-pointer group shrink-0 text-left"
+                className="min-h-[48px] flex items-center gap-1 sm:gap-2 cursor-pointer group shrink-0 text-left"
               >
                 <img
                   src="/logo.webp"
@@ -190,47 +158,18 @@ export default function Navbar({
                 </div>
               </button>
 
-              {/* Desktop Exam Goal Switcher */}
-              <div ref={goalRef} className="relative hidden 2xl:block ml-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setGoalDropdownOpen((prev) => !prev)}
-                  aria-haspopup="true"
-                  aria-expanded={goalDropdownOpen}
-                  aria-label={`Target exam: ${selectedGoal}. Change target exam`}
-                  className="flex items-center gap-1.5 min-h-[44px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/15 hover:border-white/40 text-xs text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
-                  <span className="font-semibold text-white truncate max-w-[125px]">{selectedGoal}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                </button>
-
-                {goalDropdownOpen && (
-                  <div className="absolute left-0 mt-2 w-64 rounded-lg bg-[#16324F] border border-white/20 shadow-lg py-1.5 z-50">
-                    <div className="px-3 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      Select Target Railway Exam
-                    </div>
-                    {GOALS.map((goal) => (
-                      <button
-                        key={goal}
-                        type="button"
-                        onClick={() => handleGoalSelect(goal)}
-                        aria-pressed={selectedGoal === goal}
-                        className={`w-full min-h-[44px] text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer ${
-                          selectedGoal === goal ? 'text-[#FF9E5E] font-bold bg-white/10' : 'text-slate-300'
-                        }`}
-                      >
-                        <span>{goal}</span>
-                        {selectedGoal === goal && <span className="text-[#FF9E5E]" aria-hidden="true">✓</span>}
-                      </button>
-                    ))}
-                  </div>
-                )}
+              {/* Exam dropdown selector beside the logo (desktop) */}
+              <div className="hidden lg:block ml-1">
+                <ExamSelector
+                  selectedExam={selectedExam}
+                  onSelectGoal={onSelectGoal}
+                  onNavigate={onNavigate}
+                />
               </div>
             </div>
 
             {/* Center: Dropdown selector menus — Exams / Tests / Notes / PYQ / Tools / More */}
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0 xl:gap-0.5">
+            <nav ref={navRef} aria-label="Main navigation" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenuId(null); }} className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
               <a
                 href="/"
                 onClick={(e) => {
@@ -240,7 +179,7 @@ export default function Navbar({
                   }
                 }}
                 aria-current={activeTab === 'home' ? 'page' : undefined}
-                className={`rp-press relative hidden xl:flex min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap items-center ${
+                className={`rp-press relative hidden xl:flex min-h-[48px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap items-center ${
                   activeTab === 'home' ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
                 }`}
               >
@@ -254,18 +193,11 @@ export default function Navbar({
                 const open = openMenuId === menu.id;
                 const activeRail = menu.rail.find((r) => r.id === activeRailId) || menu.rail[0];
                 return (
-                  <div
-                    key={menu.id}
-                    className="relative"
-                    onMouseEnter={() => scheduleOpen(menu)}
-                    onMouseLeave={scheduleClose}
-                    onFocus={() => openMenu(menu)}
-                    onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenu(); }}
-                  >
+                  <div key={menu.id} className="relative">
                     <button
                       ref={(el) => { menuTriggerRefs.current[menu.id] = el; }}
                       type="button"
-                      onClick={() => goAction(menuLanding(menu))}
+                      onClick={() => toggleMenu(menu)}
                       onKeyDown={(e) => {
                         if (e.key === 'ArrowDown') {
                           e.preventDefault();
@@ -278,26 +210,30 @@ export default function Navbar({
                       aria-haspopup="true"
                       aria-expanded={open}
                       aria-controls={`mega-menu-${menu.id}`}
-                      title={`${menu.label} — open section`}
-                      className={`relative min-h-[44px] px-2 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-0.5 xl:gap-1 ${
-                        isActive || open ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
+                      title={`${menu.label} — select a section`}
+                      className={`relative min-h-[48px] px-2 xl:px-3.5 py-2 rounded-lg border text-[12.5px] xl:text-[15px] font-semibold transition-colors cursor-pointer touch-manipulation whitespace-nowrap flex items-center gap-1 xl:gap-1.5 ${
+                        open
+                          ? 'bg-white border-[#F06414] text-[#102A43] font-bold'
+                          : isActive
+                            ? 'bg-[#16324F] border-[#F06414]/70 text-white font-bold'
+                            : 'bg-[#16324F] border-white/20 text-slate-200 hover:border-white/50 hover:text-white'
                       }`}
                     >
                       <span>{menu.label}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                      <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open ? 'rotate-180 text-[#C24E0A]' : 'text-slate-400'}`} aria-hidden="true" />
                       {isActive && (
                         <span aria-hidden="true" className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#F06414]" />
                       )}
                     </button>
                     {open && activeRail && (
-                      <div className="fixed left-1/2 -translate-x-1/2 top-16 pt-2 z-50 w-[min(760px,94vw)]">
+                      <div className="fixed left-1/2 -translate-x-1/2 top-[4.25rem] z-50 w-[min(760px,94vw)]">
                         <div
                           id={`mega-menu-${menu.id}`}
                           ref={(el) => { menuPanelRefs.current[menu.id] = el; }}
                           role="menu"
                           aria-label={menu.label}
                           onKeyDown={onPanelKeyDown(menu)}
-                          className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_16px_40px_rgba(16,42,67,0.22)] overflow-hidden grid grid-cols-[230px_1fr] max-h-[calc(100svh-5.5rem)]"
+                          className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_16px_40px_rgba(16,42,67,0.25)] overflow-hidden grid grid-cols-[240px_1fr] max-h-[calc(100svh-5.5rem)]"
                         >
                           {/* Left rail: categories / exams */}
                           <div className="bg-[#F7F9FB] border-r border-[#DFE3E8] p-2 overflow-y-auto" aria-label={`${menu.label} categories`}>
@@ -310,8 +246,7 @@ export default function Navbar({
                                   data-menu-focusable
                                   data-menu-rail
                                   aria-current={railActive ? 'true' : undefined}
-                                  onMouseEnter={() => setActiveRailId(r.id)}
-                                  onFocus={() => setActiveRailId(r.id)}
+                                  aria-pressed={railActive}
                                   onClick={() => setActiveRailId(r.id)}
                                   className={`w-full min-h-[52px] text-left px-3 py-2 rounded-md cursor-pointer flex items-center justify-between gap-2 ${
                                     railActive ? 'bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)]' : 'border border-transparent hover:bg-white'
@@ -326,7 +261,13 @@ export default function Navbar({
                                     </span>
                                     <span className="block text-[11.5px] text-[#5B6570] leading-snug mt-0.5 truncate">{r.sub}</span>
                                   </span>
-                                  <ChevronRight className={`w-4 h-4 shrink-0 ${railActive ? 'text-[#F06414]' : 'text-[#98A2AD]'}`} aria-hidden="true" />
+                                  {railActive ? (
+                                    <span className="w-6 h-6 rounded-full bg-[#F06414] flex items-center justify-center shrink-0">
+                                      <Check className="w-4 h-4 text-white" aria-hidden="true" />
+                                    </span>
+                                  ) : (
+                                    <ChevronRight className="w-4 h-4 shrink-0 text-[#98A2AD]" aria-hidden="true" />
+                                  )}
                                 </button>
                               );
                             })}
@@ -343,7 +284,7 @@ export default function Navbar({
                                   data-menu-focusable
                                   data-menu-item
                                   onClick={() => goAction(activeRail.action)}
-                                  className="min-h-[44px] px-2 -my-2 inline-flex items-center gap-1 text-[13px] font-bold text-[#1D6FB8] hover:underline cursor-pointer"
+                                  className="min-h-[48px] px-2 -my-2 inline-flex items-center gap-1 text-[13px] font-bold text-[#1D6FB8] hover:underline cursor-pointer"
                                 >
                                   View all <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                                 </button>
@@ -401,7 +342,7 @@ export default function Navbar({
                   onClick={onOpenSearch}
                   aria-label="Search tests, tools, NCERT chapters, and RRB zones"
                   title="Search (⌘K or /)"
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
+                  className="min-w-[48px] min-h-[48px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
                 >
                   <Search className="w-4 h-4 text-[#FF9E5E]" />
                   <span className="hidden 2xl:inline text-[11px] font-medium text-slate-400">Search</span>
@@ -418,7 +359,7 @@ export default function Navbar({
                   onClick={onToggleTheme}
                   aria-label={theme === 'light' ? 'Switch to Dark Night Study Theme' : 'Switch to Light Paper Theme'}
                   title={theme === 'light' ? 'Night Study (Dark Mode)' : 'Paper Mode (Light Theme)'}
-                  className="hidden min-[430px]:flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
+                  className="hidden min-[430px]:flex items-center justify-center min-w-[48px] min-h-[48px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
                 >
                   {theme === 'light' ? (
                     <Moon className="w-4 h-4 text-slate-200" />
@@ -433,7 +374,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
                 aria-label={selectedLang === 'hi' ? 'Switch study content language to English' : 'Switch study content language to Hindi'}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
+                className="min-w-[48px] min-h-[48px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
                 title="Study Content Language (English / Hindi)"
               >
                 <span className="sm:hidden text-white font-bold">{selectedLang === 'hi' ? 'हिंदी' : 'EN'}</span>
@@ -449,7 +390,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onToggleFocusTimer}
-                  className="hidden xl:flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-white transition-colors cursor-pointer touch-manipulation"
+                  className="hidden xl:flex items-center justify-center min-w-[48px] min-h-[48px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-white transition-colors cursor-pointer touch-manipulation"
                   title="Library Focus Pomodoro Timer"
                   aria-label="Open Library Focus Timer"
                 >
@@ -462,7 +403,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => (user ? onOpenDashboard() : handleNav('daily-quiz'))}
                 aria-label={`Daily study streak: ${studyStreak?.activeStreak || 0} days. ${user ? 'Open student dashboard' : 'Open daily quiz'}`}
-                className="hidden xl:flex items-center justify-center gap-1 min-h-[40px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer tabular-nums"
+                className="hidden xl:flex items-center justify-center gap-1 min-h-[48px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer tabular-nums"
                 title={`Daily Study Streak: ${studyStreak?.activeStreak || 0} Days`}
               >
                 <Flame
@@ -479,7 +420,7 @@ export default function Navbar({
                 onClick={onOpenPassPro}
                 aria-label={hasPassPro ? 'Pass Pro active' : 'Pass Pro plans'}
                 title="Pass Pro"
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1 px-2 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
+                className="min-w-[48px] min-h-[48px] flex items-center justify-center gap-1 px-2 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
               >
                 <Crown className="w-4 h-4 min-[560px]:w-3.5 min-[560px]:h-3.5 text-[#C24E0A] shrink-0" />
                 <span className="hidden xl:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
@@ -492,7 +433,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenDashboard}
                   aria-label="Open student dashboard"
-                  className="rp-press min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-press min-w-[48px] min-h-[48px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
                   <span className="w-5 h-5 rounded-full bg-white text-[#102A43] font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
@@ -506,13 +447,22 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="rp-cta-primary min-h-[44px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 min-[430px]:px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-cta-primary min-h-[48px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 min-[430px]:px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
                 >
                   <LogIn className="hidden min-[430px]:block w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Login</span>
                 </button>
               )}
             </div>
+          </div>
+          {/* Exam dropdown selector (mobile / tablet) — always visible */}
+          <div className="lg:hidden pb-2.5">
+            <ExamSelector
+              variant="mobile"
+              selectedExam={selectedExam}
+              onSelectGoal={onSelectGoal}
+              onNavigate={onNavigate}
+            />
           </div>
         </div>
       </header>

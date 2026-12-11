@@ -250,7 +250,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
     },
     {
       id: 'pyq',
-      label: 'PYQ Practice',
+      label: 'PYQ',
       rail: [
         rail('pyq-all', 'All PYQs', `${pyqCountLabel || ''} questions with solutions`, { tab: 'pyq-explorer', search: '' }, [
           item('Topic-Wise PYQ Bank', 'Filter by subject, chapter and topic', { tab: 'pyq-explorer', search: '' }, 'FREE'),
