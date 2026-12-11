@@ -1,16 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  X, Search, ChevronDown, ChevronRight, Check, Compass,
-  Train, Target, Zap, Shield, Wrench, Cog,
+  X, Search, ChevronDown, ChevronRight, Check, Compass, ArrowLeft,
+  Train, Target, Zap, Shield, Wrench, Cog, Crown, LogIn,
 } from 'lucide-react';
 import { NAV_EXAMS, buildNavMenus, examFromGoal, examQuickLinks } from './navData';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 
 const EXAM_ICONS = { ntpc: Target, alp: Train, groupd: Zap, rpf: Shield, technician: Wrench, je: Cog };
 
-// Full-screen Explore selector (mobile-first, also works on desktop):
-// search at top, exam selector first, everything for the
-// chosen exam, then big accordion sections for Tests / Notes / PYQ / Tools.
+// Full-screen Explore selector — the single mobile discovery surface
+// (no duplicate hamburger). Search first, then the exam selector, all
+// material for the chosen exam, utility rows (Pass Pro / Login), and the
+// same nested hierarchy as the desktop mega-menu: category -> rail group
+// -> sub-sections, with breadcrumb/back inside the sheet when drilled in.
 export default function ExploreSheet({
   open,
   onClose,
@@ -18,15 +20,22 @@ export default function ExploreSheet({
   onOpenSearch,
   selectedGoal,
   onSelectExamGoal,
+  user = null,
+  onOpenAuth = null,
+  onOpenDashboard = null,
 }) {
   const [openSection, setOpenSection] = useState('tests');
+  const [drill, setDrill] = useState(null); // { menuId, railId }
   const closeRef = useRef(null);
+  const materialHeadingRef = useRef(null);
+  const bodyRef = useRef(null);
   const exam = examFromGoal(selectedGoal);
   const menus = buildNavMenus({ testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL })
     .filter((m) => m.id !== 'exams');
 
   useEffect(() => {
     if (!open) return undefined;
+    setDrill(null);
     document.body.style.overflow = 'hidden';
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
@@ -43,6 +52,16 @@ export default function ExploreSheet({
   const go = (action) => {
     onClose();
     onNavigate(action);
+  };
+
+  // After choosing an exam, bring its material into view and move focus
+  // there so the next tap is obvious (also for screen-reader users).
+  const chooseExam = (e) => {
+    onSelectExamGoal?.(e.goal);
+    requestAnimationFrame(() => {
+      materialHeadingRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      materialHeadingRef.current?.focus({ preventScroll: true });
+    });
   };
 
   const Row = ({ it }) => (
@@ -64,6 +83,9 @@ export default function ExploreSheet({
     </button>
   );
 
+  const drillMenu = drill ? menus.find((m) => m.id === drill.menuId) : null;
+  const drillRail = drillMenu?.rail.find((r) => r.id === drill.railId) || null;
+
   return (
     <div
       className="fixed inset-0 z-[var(--rp-z-drawer,60)] bg-[#F7F8F9] flex flex-col print:hidden"
@@ -71,20 +93,18 @@ export default function ExploreSheet({
       aria-modal="true"
       aria-label="Explore — find study material"
     >
-      {/* Header */}
+      {/* Header: search first */}
       <div className="bg-[#102A43] text-white px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-4 shrink-0">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="w-10 h-10 rounded-lg bg-[#F06414] flex items-center justify-center shrink-0">
-                <Compass className="w-5.5 h-5.5 text-white" aria-hidden="true" />
+                <Compass className="w-5 h-5 text-white" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <div className="text-[19px] font-extrabold leading-tight">
-                  Explore
-                </div>
+                <div className="text-[19px] font-extrabold leading-tight">Explore</div>
                 <div className="text-[13px] text-slate-300 leading-tight">
-                  Mock Tests, Notes, PYQs and Tools — All in One Place
+                  Mock Tests, Notes, PYQ Practice and Tools — All in One Place
                 </div>
               </div>
             </div>
@@ -113,104 +133,196 @@ export default function ExploreSheet({
       </div>
 
       {/* Body */}
-      <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      <div ref={bodyRef} className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <div className="max-w-3xl mx-auto space-y-7">
-          {/* 1. Exam selector */}
-          <section aria-label="Choose Your Exam">
-            <h2 className="text-[17px] font-extrabold text-[#102A43] mb-1">
-              1. Choose Your Exam
-            </h2>
-            <p className="text-[13.5px] text-[#5B6570] mb-3">
-Your selection is saved — tests and links will match your exam.
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {NAV_EXAMS.map((e) => {
-                const Icon = EXAM_ICONS[e.id] || Train;
-                const selected = e.id === exam.id;
-                return (
+          {drillMenu && drillRail ? (
+            /* Drilled-in rail group: breadcrumb + back inside the sheet */
+            <section aria-label={`${drillMenu.label} — ${drillRail.label}`}>
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[13px] text-[#5B6570] mb-3">
+                <button
+                  type="button"
+                  onClick={() => setDrill(null)}
+                  className="min-h-[44px] px-2 -ml-2 inline-flex items-center gap-1 font-bold text-[#1D6FB8] hover:underline cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Explore
+                </button>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => { setOpenSection(drillMenu.id); setDrill(null); }}
+                  className="min-h-[44px] px-2 inline-flex items-center font-bold text-[#1D6FB8] hover:underline cursor-pointer"
+                >
+                  {drillMenu.label}
+                </button>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <span aria-current="page" className="font-bold text-[#102A43]">{drillRail.label}</span>
+              </nav>
+              <h2 className="text-[19px] font-extrabold text-[#102A43]">{drillRail.label}</h2>
+              <p className="text-[13.5px] text-[#5B6570] mt-0.5 mb-4">{drillRail.sub}</p>
+              <div className="grid sm:grid-cols-2 gap-2.5">
+                {drillRail.items.map((it) => (
+                  <Row key={`${it.label}-${it.action.tab}-${it.action.search || ''}-${it.action.hubMode || ''}`} it={it} />
+                ))}
+              </div>
+              {drillRail.action && (
+                <button
+                  type="button"
+                  onClick={() => go(drillRail.action)}
+                  className="mt-4 w-full min-h-[52px] rounded-lg bg-[#102A43] text-white text-[15px] font-bold cursor-pointer touch-manipulation"
+                >
+                  {`View all — ${drillRail.label}`}
+                </button>
+              )}
+            </section>
+          ) : (
+            <>
+              {/* 1. Exam selector (persistent selected exam) */}
+              <section aria-label="Choose Your Exam">
+                <h2 className="text-[17px] font-extrabold text-[#102A43] mb-1">
+                  1. Choose Your Exam
+                </h2>
+                <p className="text-[13.5px] text-[#5B6570] mb-3">
+                  {`Selected Exam: ${exam.label}. Your selection is saved — tests and links will match your exam.`}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  {NAV_EXAMS.map((e) => {
+                    const Icon = EXAM_ICONS[e.id] || Train;
+                    const selected = e.id === exam.id;
+                    return (
+                      <button
+                        key={e.id}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => chooseExam(e)}
+                        className={`relative min-h-[72px] px-3 py-3 rounded-lg border-2 text-left cursor-pointer touch-manipulation transition-colors ${
+                          selected
+                            ? 'bg-[#102A43] border-[#102A43] text-white'
+                            : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#F06414]'
+                        }`}
+                      >
+                        {selected && (
+                          <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#F06414] flex items-center justify-center">
+                            <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+                          </span>
+                        )}
+                        <Icon className={`w-5 h-5 mb-1.5 ${selected ? 'text-[#FF9E5E]' : 'text-[#F06414]'}`} aria-hidden="true" />
+                        <span className="block text-[15.5px] font-extrabold leading-tight">{e.label}</span>
+                        <span className={`block text-[12px] leading-tight mt-0.5 ${selected ? 'text-slate-300' : 'text-[#5B6570]'}`}>
+                          {e.sub}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+
+              {/* 2. Everything for chosen exam */}
+              <section aria-label={`All Material for ${exam.label}`}>
+                <h2
+                  ref={materialHeadingRef}
+                  tabIndex={-1}
+                  className="text-[17px] font-extrabold text-[#102A43] mb-3 scroll-mt-4 focus:outline-none"
+                >
+                  {`2. All Material for ${exam.label}`}
+                </h2>
+                <div className="grid sm:grid-cols-2 gap-2.5">
+                  {examQuickLinks(exam).map((it) => (
+                    <Row key={`${it.label}-${it.action.tab}-${it.action.hubMode || ''}`} it={it} />
+                  ))}
+                </div>
+              </section>
+
+              {/* Utility rows: pricing + account always visible */}
+              <section aria-label="Plans and account">
+                <div className="grid sm:grid-cols-2 gap-2.5">
                   <button
-                    key={e.id}
                     type="button"
-                    aria-pressed={selected}
-                    onClick={() => onSelectExamGoal?.(e.goal)}
-                    className={`relative min-h-[72px] px-3 py-3 rounded-lg border-2 text-left cursor-pointer touch-manipulation transition-colors ${
-                      selected
-                        ? 'bg-[#102A43] border-[#102A43] text-white'
-                        : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#F06414]'
-                    }`}
+                    onClick={() => go({ tab: 'pricing' })}
+                    className="min-h-[56px] px-4 py-3 flex items-center gap-3 text-left bg-[#102A43] text-white rounded-lg cursor-pointer touch-manipulation"
                   >
-                    {selected && (
-                      <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#F06414] flex items-center justify-center">
-                        <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-                      </span>
-                    )}
-                    <Icon className={`w-5 h-5 mb-1.5 ${selected ? 'text-[#FF9E5E]' : 'text-[#F06414]'}`} aria-hidden="true" />
-                    <span className="block text-[15.5px] font-extrabold leading-tight">{e.label}</span>
-                    <span className={`block text-[12px] leading-tight mt-0.5 ${selected ? 'text-slate-300' : 'text-[#5B6570]'}`}>
-                      {e.sub}
+                    <Crown className="w-5 h-5 text-[#FF9E5E] shrink-0" aria-hidden="true" />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[16px] font-bold leading-snug">Pass Pro</span>
+                      <span className="block text-[13px] text-slate-300 leading-snug">Plans &amp; pricing — ₹49/year</span>
                     </span>
+                    <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
                   </button>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 2. Everything for chosen exam */}
-          <section aria-label={`All Material for ${exam.label}`}>
-            <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
-              {`2. All Material for ${exam.label}`}
-            </h2>
-            <div className="grid sm:grid-cols-2 gap-2.5">
-              {examQuickLinks(exam).map((it) => (
-                <Row key={`${it.label}-${it.action.tab}`} it={it} />
-              ))}
-            </div>
-          </section>
-
-          {/* 3. Accordion sections */}
-          <section aria-label="Browse by Category">
-            <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
-              3. Browse by Category
-            </h2>
-            <div className="space-y-2.5">
-              {menus.map((menu) => {
-                const expanded = openSection === menu.id;
-                return (
-                  <div key={menu.id} className="bg-white border border-[#DFE3E8] rounded-lg overflow-hidden">
-                    <button
-                      type="button"
-                      aria-expanded={expanded}
-                      onClick={() => setOpenSection(expanded ? null : menu.id)}
-                      className="w-full min-h-[60px] px-4 py-3 flex items-center justify-between gap-3 cursor-pointer touch-manipulation"
-                    >
-                      <span className="text-[17px] font-extrabold text-[#102A43]">
-                        {menu.label}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      if (user) onOpenDashboard?.();
+                      else onOpenAuth?.();
+                    }}
+                    className="min-h-[56px] px-4 py-3 flex items-center gap-3 text-left bg-white border border-[#DFE3E8] rounded-lg cursor-pointer touch-manipulation"
+                  >
+                    <LogIn className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-[16px] font-bold text-[#1C2733] leading-snug">
+                        {user ? 'My Dashboard' : 'Login / Sign Up'}
                       </span>
-                      <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${expanded ? 'bg-[#F06414] text-white' : 'bg-[#FFF3EC] text-[#C24E0A]'}`}>
-                        <ChevronDown className={`w-5 h-5 transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                      <span className="block text-[13px] text-[#5B6570] leading-snug">
+                        {user ? 'Progress, streak and saved tests' : 'Free account — save progress and results'}
                       </span>
-                    </button>
-                    {expanded && (
-                      <div className="px-3 pb-3 space-y-4">
-                        {menu.columns.map((col) => (
-                          <div key={col.heading}>
-                            <div className="px-1 pb-2 text-[12px] font-bold uppercase tracking-wider text-[#5B6570]">
-                              {col.heading}
-                            </div>
-                            <div className="grid sm:grid-cols-2 gap-2">
-                              {col.items.map((it) => (
-                                <Row key={`${it.label}-${it.action.tab}-${it.action.search || ''}-${it.action.hubMode || ''}`} it={it} />
-                              ))}
-                            </div>
+                    </span>
+                    <ChevronRight className="w-5 h-5 text-[#98A2AD] shrink-0" aria-hidden="true" />
+                  </button>
+                </div>
+              </section>
+
+              {/* 3. Nested accordion: category -> rail group -> sub-sections */}
+              <section aria-label="Browse by Category">
+                <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
+                  3. Browse by Category
+                </h2>
+                <div className="space-y-2.5">
+                  {menus.map((menu) => {
+                    const expanded = openSection === menu.id;
+                    return (
+                      <div key={menu.id} className="bg-white border border-[#DFE3E8] rounded-lg overflow-hidden">
+                        <button
+                          type="button"
+                          aria-expanded={expanded}
+                          aria-controls={`explore-section-${menu.id}`}
+                          onClick={() => setOpenSection(expanded ? null : menu.id)}
+                          className="w-full min-h-[60px] px-4 py-3 flex items-center justify-between gap-3 cursor-pointer touch-manipulation"
+                        >
+                          <span className="text-[17px] font-extrabold text-[#102A43]">{menu.label}</span>
+                          <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${expanded ? 'bg-[#F06414] text-white' : 'bg-[#FFF3EC] text-[#C24E0A]'}`}>
+                            <ChevronDown className={`w-5 h-5 transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+                          </span>
+                        </button>
+                        {expanded && (
+                          <div id={`explore-section-${menu.id}`} className="px-3 pb-3 grid sm:grid-cols-2 gap-2">
+                            {menu.rail.map((r) => (
+                              <button
+                                key={r.id}
+                                type="button"
+                                onClick={() => setDrill({ menuId: menu.id, railId: r.id })}
+                                aria-label={`${r.label} — view sub-sections`}
+                                className="min-h-[56px] px-4 py-3 flex items-center gap-3 text-left bg-[#F7F9FB] hover:bg-[#FFF3EC] border border-[#DFE3E8] rounded-lg cursor-pointer touch-manipulation"
+                              >
+                                <span className="flex-1 min-w-0">
+                                  <span className="flex items-center gap-2">
+                                    <span className="text-[15.5px] font-bold text-[#102A43] leading-snug">{r.label}</span>
+                                    {r.badge && (
+                                      <span className="px-1.5 py-0.5 rounded bg-[#EEF2F6] text-[#5B6570] text-[9px] font-bold leading-none">{r.badge}</span>
+                                    )}
+                                  </span>
+                                  <span className="block text-[12.5px] text-[#5B6570] leading-snug mt-0.5">{r.sub}</span>
+                                </span>
+                                <ChevronRight className="w-5 h-5 text-[#98A2AD] shrink-0" aria-hidden="true" />
+                              </button>
+                            ))}
                           </div>
-                        ))}
+                        )}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+                    );
+                  })}
+                </div>
+              </section>
+            </>
+          )}
         </div>
       </div>
     </div>

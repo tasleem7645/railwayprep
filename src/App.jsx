@@ -3,7 +3,7 @@ import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
 import ExploreSheet from './components/navigation/ExploreSheet';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
-import { NAV_EXAMS } from './components/navigation/navData';
+import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
@@ -27,7 +27,7 @@ import {
   SAVED_SESSIONS_EVENT,
 } from './utils/savedTestSessions';
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
-import { mapTrackKeyToNestedState } from './utils/testSeriesHierarchy';
+import { mapTrackKeyToNestedState, normalizeSelection } from './utils/testSeriesHierarchy';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
 import {
   loadAttemptSummaries,
@@ -401,7 +401,7 @@ export default function App() {
     } catch {}
   };
   const [activeExamId, setActiveExamId] = useState(null);
-  const [notesInitialHubMode, setNotesInitialHubMode] = useState('maths');
+  const [notesInitialHubMode, setNotesInitialHubMode] = useState('home');
   const [challengeParam, setChallengeParam] = useState(() =>
     typeof window !== 'undefined' ? parseChallengeParam(window.location.search) : null
   );
@@ -574,9 +574,28 @@ export default function App() {
       if (exam) setSelectedGoal(exam.goal);
     }
     if (action.hubMode) setNotesInitialHubMode(action.hubMode);
+    else if (action.tab === 'super-coaching') setNotesInitialHubMode('home');
     if (action.tab === 'mock-tests') {
       const sp = new URLSearchParams((action.search || '').replace(/^\?/, ''));
-      setNestedTestSelection(mapTrackKeyToNestedState(sp.get('exam')));
+      if (sp.get('exam')) {
+        setNestedTestSelection(normalizeSelection({
+          examKey: sp.get('exam'),
+          yearKey: sp.get('year'),
+          cbtKey: sp.get('cbt'),
+          modeKey: sp.get('mode'),
+          sectionKey: sp.get('sec'),
+          tradeKey: sp.get('trade'),
+        }));
+      } else {
+        const exam = examFromGoal(selectedGoal);
+        if (exam.testSearch) {
+          const esp = new URLSearchParams(exam.testSearch.replace(/^\?/, ''));
+          setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
+          action = { ...action, search: exam.testSearch };
+        } else {
+          setNestedTestSelection(mapTrackKeyToNestedState(null));
+        }
+      }
     }
     setActiveTab(action.tab, action.search !== undefined ? action.search : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1800,7 +1819,7 @@ export default function App() {
               onOpenPassPro={() => setIsPassProOpen(true)}
               onOpenPdfModal={() => setIsPdfModalOpen(true)}
               onOpenCbatSimulator={() => {
-                setActiveTab('tools', '');
+                setActiveTab('tools/alp-cbat-psycho-test', '');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onOpenNcertNotes={(targetHub = 'ncert') => {
@@ -1854,7 +1873,7 @@ export default function App() {
               onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)} 
               hasPassPro={hasPassPro}
               hideAds={isPaidPro}
-              initialHubMode={isNcertNotesRoute(activeTab) ? 'ncert' : notesInitialHubMode}
+              initialHubMode={activeTab === 'notes' ? 'home' : isNcertNotesRoute(activeTab) ? 'ncert' : notesInitialHubMode}
               initialNcertChapterId={
                 isNcertNotesRoute(activeTab)
                   ? getNcertSeoBySlug(extractNcertNoteSlug(activeTab))?.chapterId || null
@@ -1869,6 +1888,7 @@ export default function App() {
                 }
               }}
               onStartChapterQuiz={(quiz, quizLang) => handleStartMock(quiz, quizLang)}
+              onNavigateTab={handleNavigateFromFooter}
             />
           )}
 
@@ -2098,9 +2118,25 @@ export default function App() {
       {/* Mobile Sticky Bottom Navigation */}
       <MobileBottomNav
         activeTab={activeTab}
+        selectedGoal={selectedGoal}
         onOpenExplore={() => setIsExploreOpen(true)}
         onSelectTab={(tab) => {
-          if (tab === 'super-coaching') setNotesInitialHubMode('maths');
+          if (tab === 'super-coaching') {
+            setNotesInitialHubMode('home');
+            setActiveTab(tab);
+            return;
+          }
+          if (tab === 'mock-tests') {
+            const exam = examFromGoal(selectedGoal);
+            if (exam.testSearch) {
+              const esp = new URLSearchParams(exam.testSearch.replace(/^\?/, ''));
+              setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
+              setActiveTab('mock-tests', exam.testSearch);
+              return;
+            }
+            setActiveTab('rrb-' + (exam.id === 'je' ? 'je' : 'rpf'), '');
+            return;
+          }
           setActiveTab(tab);
         }}
       />
@@ -2113,6 +2149,9 @@ export default function App() {
         onOpenSearch={() => setIsQuickSearchOpen(true)}
         selectedGoal={selectedGoal}
         onSelectExamGoal={setSelectedGoal}
+        user={session?.user || null}
+        onOpenAuth={() => openAuthPrompt('')}
+        onOpenDashboard={() => setIsDashboardOpen(true)}
       />
 
       {idleWidgetsReady && (
@@ -2191,6 +2230,10 @@ export default function App() {
             hasPassPro={hasPassPro}
             studyStreak={studyStreak}
             onClose={() => setTestResult(null)}
+            onNextMock={() => {
+              setTestResult(null);
+              handleNavAction({ tab: 'mock-tests', search: '' });
+            }}
             onRetake={handleRetakeTest}
             onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
             onOpenMistakes={() => setIsMistakeModalOpen(true)}

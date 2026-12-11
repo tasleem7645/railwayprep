@@ -1,4 +1,5 @@
 import React from 'react';
+import { examFromGoal } from './navigation/navData';
 import { Home, CheckSquare, Compass, BookOpen, FileText } from 'lucide-react';
 
 // Mobile bottom nav: Home · Tests · Explore (big centre button opening the
@@ -8,13 +9,15 @@ export default function MobileBottomNav({
   activeTab,
   onSelectTab,
   onOpenExplore,
+  selectedGoal = '',
 }) {
+  const exam = examFromGoal(selectedGoal);
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'mock-tests', label: 'Tests', icon: CheckSquare },
+    { id: 'mock-tests', label: exam.testSearch ? 'Mock Tests' : 'Practice Sets', icon: CheckSquare },
     { id: 'explore', label: 'Explore', icon: Compass, centre: true },
-    { id: 'super-coaching', label: 'Notes', ariaLabel: 'Maths and Notes', icon: BookOpen },
-    { id: 'pyq-explorer', label: 'PYQs', icon: FileText },
+    { id: 'super-coaching', label: 'Notes', ariaLabel: 'Notes — Maths and NCERT chapters', icon: BookOpen },
+    { id: 'pyq-explorer', label: 'PYQ Practice', icon: FileText },
   ];
 
   return (
@@ -31,7 +34,7 @@ export default function MobileBottomNav({
                 key={item.id}
                 type="button"
                 onClick={() => onOpenExplore?.()}
-                aria-label="Explore — view mock tests, notes, PYQs and tools"
+                aria-label="Explore — view mock tests, notes, PYQ practice and tools"
                 className="rp-press relative min-h-[56px] min-w-0 px-0.5 flex flex-col items-center justify-end cursor-pointer touch-manipulation"
               >
                 <span className="w-12 h-12 -mt-5 rounded-full bg-[#F06414] text-white flex items-center justify-center shadow-[0_6px_16px_rgba(240,100,20,0.45)] border-4 border-white">

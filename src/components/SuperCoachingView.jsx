@@ -60,13 +60,14 @@ export default function SuperCoachingView({
   hasPassPro = false,
   hideAds = false,
   onStartChapterQuiz,
-  initialHubMode = 'maths',
+  initialHubMode = 'home',
   initialNcertChapterId = null,
   onNcertChapterChange = null,
+  onNavigateTab = null,
 }) {
   const [hubMode, setHubMode] = useState(() =>
-    String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'maths'
-  ); // 'maths' | 'ncert' | 'shortcuts'
+    String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home'
+  ); // 'home' | 'maths' | 'ncert' | 'shortcuts' | 'important'
   const [selectedClass, setSelectedClass] = useState('class9'); // 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
@@ -415,6 +416,62 @@ export default function SuperCoachingView({
       <div className="mb-6">
         <ContinueReadingCard lang={catalogLang} onContinue={openChapterFromProgress} />
       </div>
+      {hubMode === 'home' && (
+        <section aria-label="Notes" className="mb-6">
+          <h1 className="text-[24px] sm:text-[28px] font-extrabold text-[#102A43]">Notes</h1>
+          <p className="text-[14px] text-[#5B6570] mt-1 mb-4">
+            Choose a subject to start reading. Chapter notes are in Hindi and English.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              {
+                title: 'Maths Chapters',
+                sub: 'Number system, percentage, ratio, algebra and more — short methods with PYQ practice',
+                onClick: () => setHubMode('maths'),
+              },
+              {
+                title: 'NCERT Science Chapters',
+                sub: 'Class 9–10 Physics, Chemistry and Biology — every chapter, activity and table',
+                onClick: () => setHubMode('ncert'),
+              },
+              {
+                title: 'Reasoning Notes',
+                sub: 'Simple methods and practice sets for reasoning topics',
+                onClick: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : setHubMode('shortcuts')),
+              },
+              {
+                title: 'General Awareness Notes',
+                sub: 'GK, polity, economy, awards and current affairs',
+                onClick: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : setHubMode('shortcuts')),
+              },
+              {
+                title: 'Formula & Shortcut Vault',
+                sub: 'Quick revision formulas and shortcut methods',
+                onClick: () => setHubMode('shortcuts'),
+              },
+              {
+                title: `My Important Points${importantCount > 0 ? ` (${importantCount})` : ''}`,
+                sub: 'Your pinned points in one place for last-night revision',
+                onClick: () => setHubMode('important'),
+              },
+            ].map((card) => (
+              <button
+                key={card.title}
+                type="button"
+                onClick={card.onClick}
+                className="min-h-[88px] p-4 rounded-lg bg-white border border-[#DFE3E8] hover:border-[#F06414] text-left cursor-pointer touch-manipulation flex items-center justify-between gap-3"
+              >
+                <span>
+                  <span className="block text-[17px] font-extrabold text-[#102A43]">{card.title}</span>
+                  <span className="block text-[13px] text-[#5B6570] leading-snug mt-1">{card.sub}</span>
+                </span>
+                <ChevronRight className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+      {hubMode !== 'home' && (<>
       {/* Studio Banner with Bespoke Lab Visual */}
       <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 mb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-lg">
         <div className="lg:col-span-8">
@@ -500,8 +557,19 @@ export default function SuperCoachingView({
       <div className="flex flex-wrap items-center justify-between gap-3 my-5">
         <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800">
           <button
+            onClick={() => setHubMode('home')}
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
+              hubMode === 'home'
+                ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Notes Home</span>
+          </button>
+          <button
             onClick={() => setHubMode('maths')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
               hubMode === 'maths'
                 ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
@@ -517,7 +585,7 @@ export default function SuperCoachingView({
 
           <button
             onClick={() => setHubMode('ncert')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
               hubMode === 'ncert'
                 ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
@@ -533,7 +601,7 @@ export default function SuperCoachingView({
 
           <button
             onClick={() => setHubMode('shortcuts')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
               hubMode === 'shortcuts'
                 ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
@@ -549,7 +617,7 @@ export default function SuperCoachingView({
 
           <button
             onClick={() => setHubMode('important')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all min-h-[40px] ${
+            className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
               hubMode === 'important'
                 ? 'bg-amber-400 text-slate-950 font-extrabold shadow-sm'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
@@ -565,6 +633,7 @@ export default function SuperCoachingView({
       </div>
 
       <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
+      </>)}
 
       {/* ================= MODE 0: MATHS MASTERY PRO (ZERO-TO-TOPPER) ================= */}
       {hubMode === 'maths' && (

@@ -1,14 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Sparkles, Crown, Search, ChevronDown,
-  Menu, X, BookOpen, CheckSquare, Zap, Flame, FileText, ShoppingBag,
-  Calculator, Bookmark, LogIn, Send, Home, ChevronRight, ShieldCheck, Smartphone, BarChart3,
-  Eye, Timer, Sun, Moon, MapPin, Compass
+  Crown, Search, ChevronDown, ChevronRight,
+  Flame, LogIn, Smartphone, Timer, Sun, Moon,
 } from 'lucide-react';
-import { MONETIZATION_CONFIG, RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
-import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
+import { RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
-import { buildNavMenus } from './navigation/navData';
+import { buildNavMenus, examFromGoal } from './navigation/navData';
 
 export default function Navbar({
   activeTab,
@@ -36,28 +33,88 @@ export default function Navbar({
   onNavigate = null,
   onOpenExplore = null,
 }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [goalDropdownOpen, setGoalDropdownOpen] = useState(false);
   const [openMenuId, setOpenMenuId] = useState(null);
-  const closeBtnRef = useRef(null);
+  const [activeRailId, setActiveRailId] = useState(null);
   const goalRef = useRef(null);
+  const menuTimerRef = useRef(null);
+  const menuTriggerRefs = useRef({});
+  const menuPanelRefs = useRef({});
+
+  const selectedExam = examFromGoal(selectedGoal);
+  const menus = buildNavMenus({ testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL });
+
+  // Clicking a top-level menu navigates to its section landing (hover /
+  // focus only opens the mega-menu), so hover and click never fight.
+  const menuLanding = (menu) => {
+    switch (menu.id) {
+      case 'exams': return { tab: selectedExam.landing, examId: selectedExam.id };
+      case 'tests': return selectedExam.testSearch
+        ? { tab: 'mock-tests', search: selectedExam.testSearch, examId: selectedExam.id }
+        : { tab: selectedExam.landing, examId: selectedExam.id };
+      case 'notes': return { tab: 'super-coaching', hubMode: 'home' };
+      case 'pyq': return { tab: 'pyq-explorer', search: '' };
+      case 'tools': return { tab: 'tools' };
+      default: return { tab: 'pricing' };
+    }
+  };
+
+  const defaultRailId = (menu) => {
+    if (menu.id === 'exams') return selectedExam.id;
+    if (menu.id === 'tests') {
+      const track = { ntpc: 'ntpc-grad', alp: 'alp', groupd: 'groupd', technician: 'tech3' }[selectedExam.id];
+      return track || 'all-tests';
+    }
+    return menu.rail[0]?.id;
+  };
+
+  const openMenu = (menu) => {
+    clearTimeout(menuTimerRef.current);
+    setOpenMenuId(menu.id);
+    setActiveRailId((cur) => (menu.rail.some((r) => r.id === cur) ? cur : defaultRailId(menu)));
+  };
+  const scheduleOpen = (menu) => {
+    clearTimeout(menuTimerRef.current);
+    menuTimerRef.current = setTimeout(() => openMenu(menu), 120);
+  };
+  const scheduleClose = () => {
+    clearTimeout(menuTimerRef.current);
+    menuTimerRef.current = setTimeout(() => setOpenMenuId(null), 180);
+  };
+  const closeMenu = (refocusId = null) => {
+    clearTimeout(menuTimerRef.current);
+    setOpenMenuId(null);
+    if (refocusId) menuTriggerRefs.current[refocusId]?.focus();
+  };
+  const goAction = (action) => {
+    closeMenu();
+    if (onNavigate) onNavigate(action);
+    else handleNav(action.tab);
+  };
+
+  // Arrow-key movement inside an open mega-menu panel.
+  const onPanelKeyDown = (menu) => (e) => {
+    const panel = menuPanelRefs.current[menu.id];
+    if (!panel) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeMenu(menu.id); return; }
+    const focusables = Array.from(panel.querySelectorAll('[data-menu-focusable]'));
+    const idx = focusables.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const next = e.key === 'ArrowDown'
+        ? focusables[(idx + 1) % focusables.length]
+        : focusables[(idx - 1 + focusables.length) % focusables.length];
+      next?.focus();
+    } else if (e.key === 'ArrowRight' && document.activeElement?.dataset.menuRail) {
+      e.preventDefault();
+      panel.querySelector('[data-menu-item]')?.focus();
+    } else if (e.key === 'ArrowLeft' && document.activeElement?.dataset.menuItem) {
+      e.preventDefault();
+      panel.querySelector('[data-menu-rail][aria-current="true"]')?.focus();
+    }
+  };
 
   const GOALS = RAILWAY_EXAM_GOALS;
-
-  useEffect(() => {
-    if (!drawerOpen) return;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e) => {
-      if (e.key === 'Escape') setDrawerOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    const t = setTimeout(() => closeBtnRef.current?.focus(), 40);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
-      clearTimeout(t);
-    };
-  }, [drawerOpen]);
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -82,7 +139,6 @@ export default function Navbar({
 
   const handleNav = (tab) => {
     setActiveTab(tab);
-    setDrawerOpen(false);
     setGoalDropdownOpen(false);
     setOpenMenuId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -92,57 +148,6 @@ export default function Navbar({
     if (onSelectGoal) onSelectGoal(goal);
     setGoalDropdownOpen(false);
   };
-
-  const drawerSections = [
-    {
-      heading: 'LEARN',
-      items: [
-        { label: 'Home', icon: Home, onClick: () => handleNav('home'), active: activeTab === 'home' },
-        { label: 'Maths & Science Pro Studio', badge: 'PRO STUDIO', badgeColor: 'bg-white/10 text-slate-200', icon: BookOpen, onClick: () => handleNav('super-coaching'), active: activeTab === 'super-coaching' },
-        { label: 'Free Formula & Notes PDFs', badge: 'FREE A4', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('free-pdfs'), active: activeTab === 'free-pdfs' },
-        { label: 'Daily Current Affairs & GK', badge: 'DAILY', badgeColor: 'bg-white/10 text-slate-200', icon: Flame, onClick: () => handleNav('current-affairs'), active: activeTab === 'current-affairs' },
-        { label: 'Exam & Formula Study Guides', badge: 'GUIDES', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('guides'), active: activeTab === 'guides' || String(activeTab).startsWith('guides/') },
-        { label: '26 NCERT Chapter PYQ Quiz', badge: '624 PYQs', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/ncert-chapter-quiz'), active: activeTab === 'tools/ncert-chapter-quiz' },
-        { label: 'All 21 RRB Regional Portals', badge: 'ZONES', badgeColor: 'bg-white/10 text-slate-200', icon: MapPin, onClick: () => handleNav('rrb'), active: activeTab === 'rrb' || String(activeTab).startsWith('rrb/') },
-        { label: 'Syllabus & Vacancies', icon: FileText, onClick: () => handleNav('syllabus'), active: activeTab === 'syllabus' },
-        { label: 'Recommended Books', icon: ShoppingBag, onClick: () => handleNav('books'), active: activeTab === 'books' },
-      ],
-    },
-    {
-      heading: 'TESTS & PRACTICE',
-      items: [
-        { label: `Test Series (${TEST_COUNT_LABEL} Mocks)`, badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
-        { label: 'Topic-Wise PYQ Bank', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Search, onClick: () => handleNav('pyq-explorer'), active: activeTab === 'pyq-explorer' },
-        { label: 'Daily Rapid Quiz', badge: 'STREAK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('daily-quiz'), active: activeTab === 'daily-quiz' },
-        { label: 'Mistake Notebook', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
-        { label: 'Solved Shift PDFs', icon: FileText, onClick: () => { setDrawerOpen(false); onOpenPdfModal?.(); } },
-      ],
-    },
-    {
-      heading: 'TOOLS & COMMUNITY',
-      items: [
-        { label: 'Paramedical 2026 Answer Key', badge: 'OUT', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('tools/rrb-paramedical-answer-key-calculator'), active: activeTab === 'tools/rrb-paramedical-answer-key-calculator' },
-        { label: 'Answer Key Score Checker', badge: 'HOT', badgeColor: 'bg-white/10 text-slate-200', icon: FileText, onClick: () => handleNav('tools/rrb-answer-key-calculator'), active: activeTab === 'tools/rrb-answer-key-calculator' || (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key') && activeTab !== 'tools/rrb-paramedical-answer-key-calculator') },
-        { label: 'AI Photo Doubt Solver', badge: 'AI', badgeColor: 'bg-white/10 text-slate-200', icon: Sparkles, onClick: () => handleNav('tools/ai-photo-doubt-solver'), active: activeTab === 'tools/ai-photo-doubt-solver' },
-        { label: 'PYQ Weightage & Repeats', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: BarChart3, onClick: () => handleNav('tools/railway-pyq-weightage-repeated'), active: activeTab === 'tools/railway-pyq-weightage-repeated' },
-        { label: 'Admit Card & 21 RRB Links', badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/rrb-admit-card-links'), active: activeTab === 'tools/rrb-admit-card-links' },
-        { label: 'Photo & Sign KB Resizer', badge: 'FORM', badgeColor: 'bg-white/10 text-slate-200', icon: Smartphone, onClick: () => handleNav('tools/rrb-photo-signature-resizer'), active: activeTab === 'tools/rrb-photo-signature-resizer' },
-        { label: 'Form Rejection Pre-Check', badge: 'AUDIT', badgeColor: 'bg-white/10 text-slate-200', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-form-rejection-checker'), active: activeTab === 'tools/rrb-form-rejection-checker' },
-        { label: 'Syllabus & Weightage Tracker', badge: 'TRACK', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('tools/syllabus-tracker'), active: activeTab === 'tools/syllabus-tracker' },
-        { label: 'Age & 7th CPC Salary Tool', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Calculator, onClick: () => handleNav('tools/rrb-age-salary-calculator'), active: activeTab === 'tools/rrb-age-salary-calculator' },
-        { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
-        { label: 'A-1/A-2 Medical Eye Test', badge: 'EYE', badgeColor: 'bg-white/10 text-slate-200', icon: Eye, onClick: () => handleNav('tools/rrb-medical-eye-test-simulator'), active: activeTab === 'tools/rrb-medical-eye-test-simulator' },
-        { label: 'DV & Caste Date Checker', badge: 'DV', badgeColor: 'bg-white/10 text-slate-200', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-document-verification-checker'), active: activeTab === 'tools/rrb-document-verification-checker' },
-        { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-white/10 text-slate-200', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
-        { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-white/10 text-slate-200', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
-        { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-white/10 text-slate-200', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
-        { label: 'About, Privacy & Policies', icon: ShieldCheck, onClick: () => handleNav('privacy-policy'), active: LEGAL_PAGE_KEYS.includes(activeTab) },
-        { label: `RRB Alerts (${MONETIZATION_CONFIG.community.telegramAlertsChannelName || '@RRB_Alerts_Official'})`, badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: Send, href: MONETIZATION_CONFIG.community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official' },
-        { label: `Study Hub (${MONETIZATION_CONFIG.community.telegramChannelName})`, icon: Send, href: MONETIZATION_CONFIG.community.telegramChannelUrl },
-        { label: `Doubt Group (${MONETIZATION_CONFIG.community.telegramGroupName})`, icon: Sparkles, href: MONETIZATION_CONFIG.community.telegramGroupUrl },
-      ],
-    },
-  ];
 
   return (
     <>
@@ -156,16 +161,6 @@ export default function Navbar({
           <div className="flex items-center justify-between gap-1 min-[430px]:gap-1.5 sm:gap-2 h-16 min-w-0">
             {/* Left: Mobile Drawer Trigger + Brand Identity + Exam Goal Switcher */}
             <div className="flex items-center gap-1 sm:gap-2.5 shrink-0 min-w-0">
-              <button
-                type="button"
-                onClick={() => (onOpenExplore ? onOpenExplore() : setDrawerOpen(true))}
-                aria-label="Open all study options"
-                aria-expanded={drawerOpen}
-                aria-controls="railwayprep-drawer"
-                className="xl:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
 
               <button
                 type="button"
@@ -203,7 +198,7 @@ export default function Navbar({
                   aria-haspopup="true"
                   aria-expanded={goalDropdownOpen}
                   aria-label={`Target exam: ${selectedGoal}. Change target exam`}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/15 hover:border-white/40 text-xs text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex items-center gap-1.5 min-h-[44px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/15 hover:border-white/40 text-xs text-slate-200 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
                   <span className="font-semibold text-white truncate max-w-[125px]">{selectedGoal}</span>
@@ -221,7 +216,7 @@ export default function Navbar({
                         type="button"
                         onClick={() => handleGoalSelect(goal)}
                         aria-pressed={selectedGoal === goal}
-                        className={`w-full text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer ${
+                        className={`w-full min-h-[44px] text-left px-3 py-2 text-xs flex items-center justify-between hover:bg-white/10 transition-colors cursor-pointer ${
                           selectedGoal === goal ? 'text-[#FF9E5E] font-bold bg-white/10' : 'text-slate-300'
                         }`}
                       >
@@ -235,7 +230,7 @@ export default function Navbar({
             </div>
 
             {/* Center: Dropdown selector menus — Exams / Tests / Notes / PYQ / Tools / More */}
-            <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5">
+            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0 xl:gap-0.5">
               <a
                 href="/"
                 onClick={(e) => {
@@ -245,32 +240,46 @@ export default function Navbar({
                   }
                 }}
                 aria-current={activeTab === 'home' ? 'page' : undefined}
-                className={`rp-press relative min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
+                className={`rp-press relative hidden xl:flex min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap items-center ${
                   activeTab === 'home' ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 Home
               </a>
-              {buildNavMenus({ testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL }).map((menu) => {
-                const menuTabs = menu.columns.flatMap((c) => c.items.map((i) => i.action.tab));
+              {menus.map((menu) => {
+                const menuTabs = menu.rail.flatMap((r) => [r.action?.tab, ...r.items.map((i) => i.action.tab)]).filter(Boolean);
                 const isActive = menuTabs.some(
                   (t) => activeTab === t || (t !== 'home' && String(activeTab).startsWith(`${t}/`))
                 );
                 const open = openMenuId === menu.id;
-                const wide = menu.columns.length > 1;
+                const activeRail = menu.rail.find((r) => r.id === activeRailId) || menu.rail[0];
                 return (
                   <div
                     key={menu.id}
                     className="relative"
-                    onMouseEnter={() => setOpenMenuId(menu.id)}
-                    onMouseLeave={() => setOpenMenuId((cur) => (cur === menu.id ? null : cur))}
+                    onMouseEnter={() => scheduleOpen(menu)}
+                    onMouseLeave={scheduleClose}
+                    onFocus={() => openMenu(menu)}
+                    onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeMenu(); }}
                   >
                     <button
+                      ref={(el) => { menuTriggerRefs.current[menu.id] = el; }}
                       type="button"
-                      onClick={() => setOpenMenuId(open ? null : menu.id)}
+                      onClick={() => goAction(menuLanding(menu))}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          openMenu(menu);
+                          requestAnimationFrame(() => menuPanelRefs.current[menu.id]?.querySelector('[data-menu-focusable]')?.focus());
+                        } else if (e.key === 'Escape') {
+                          closeMenu(menu.id);
+                        }
+                      }}
                       aria-haspopup="true"
                       aria-expanded={open}
-                      className={`min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                      aria-controls={`mega-menu-${menu.id}`}
+                      title={`${menu.label} — open section`}
+                      className={`relative min-h-[44px] px-2 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-0.5 xl:gap-1 ${
                         isActive || open ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
                       }`}
                     >
@@ -280,41 +289,89 @@ export default function Navbar({
                         <span aria-hidden="true" className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#F06414]" />
                       )}
                     </button>
-                    {open && (
-                      <div
-                        className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 ${wide ? 'w-[560px]' : 'w-[320px]'}`}
-                      >
-                        <div className={`rounded-lg bg-white border border-[#DFE3E8] shadow-[0_16px_40px_rgba(16,42,67,0.22)] p-4 grid gap-5 ${wide ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                          {menu.columns.map((col) => (
-                            <div key={col.heading}>
-                              <div className="px-2 pb-2 text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
-                                {col.heading}
-                              </div>
-                              <div className="space-y-0.5">
-                                {col.items.map((it) => (
-                                  <button
-                                    key={`${it.label}-${it.action.tab}-${it.action.search || ''}-${it.action.hubMode || ''}`}
-                                    type="button"
-                                    onClick={() => {
-                                      setOpenMenuId(null);
-                                      if (onNavigate) onNavigate(it.action);
-                                      else handleNav(it.action.tab);
-                                    }}
-                                    aria-current={activeTab === it.action.tab ? 'page' : undefined}
-                                    className="w-full min-h-[48px] text-left px-2.5 py-2 rounded-md hover:bg-[#FFF3EC] transition-colors cursor-pointer"
-                                  >
-                                    <span className="flex items-center gap-2">
-                                      <span className="text-[14.5px] font-bold text-[#1C2733] leading-snug">{it.label}</span>
-                                      {it.badge && (
-                                        <span className="px-1.5 py-0.5 rounded bg-[#F06414] text-white text-[9px] font-bold leading-none">{it.badge}</span>
+                    {open && activeRail && (
+                      <div className="fixed left-1/2 -translate-x-1/2 top-16 pt-2 z-50 w-[min(760px,94vw)]">
+                        <div
+                          id={`mega-menu-${menu.id}`}
+                          ref={(el) => { menuPanelRefs.current[menu.id] = el; }}
+                          role="menu"
+                          aria-label={menu.label}
+                          onKeyDown={onPanelKeyDown(menu)}
+                          className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_16px_40px_rgba(16,42,67,0.22)] overflow-hidden grid grid-cols-[230px_1fr] max-h-[calc(100svh-5.5rem)]"
+                        >
+                          {/* Left rail: categories / exams */}
+                          <div className="bg-[#F7F9FB] border-r border-[#DFE3E8] p-2 overflow-y-auto" aria-label={`${menu.label} categories`}>
+                            {menu.rail.map((r) => {
+                              const railActive = r.id === activeRail.id;
+                              return (
+                                <button
+                                  key={r.id}
+                                  type="button"
+                                  data-menu-focusable
+                                  data-menu-rail
+                                  aria-current={railActive ? 'true' : undefined}
+                                  onMouseEnter={() => setActiveRailId(r.id)}
+                                  onFocus={() => setActiveRailId(r.id)}
+                                  onClick={() => setActiveRailId(r.id)}
+                                  className={`w-full min-h-[52px] text-left px-3 py-2 rounded-md cursor-pointer flex items-center justify-between gap-2 ${
+                                    railActive ? 'bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)]' : 'border border-transparent hover:bg-white'
+                                  }`}
+                                >
+                                  <span className="min-w-0">
+                                    <span className={`flex items-center gap-1.5 text-[14px] font-bold leading-snug ${railActive ? 'text-[#C24E0A]' : 'text-[#102A43]'}`}>
+                                      {r.label}
+                                      {r.badge && (
+                                        <span className="px-1.5 py-0.5 rounded bg-[#EEF2F6] text-[#5B6570] text-[8.5px] font-bold leading-none">{r.badge}</span>
                                       )}
                                     </span>
-                                    <span className="block text-[12.5px] text-[#5B6570] leading-snug mt-0.5">{it.sub}</span>
-                                  </button>
-                                ))}
+                                    <span className="block text-[11.5px] text-[#5B6570] leading-snug mt-0.5 truncate">{r.sub}</span>
+                                  </span>
+                                  <ChevronRight className={`w-4 h-4 shrink-0 ${railActive ? 'text-[#F06414]' : 'text-[#98A2AD]'}`} aria-hidden="true" />
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {/* Right pane: sub-sections of the selected rail entry */}
+                          <div className="p-4 overflow-y-auto">
+                            <div className="flex items-center justify-between gap-3 pb-2">
+                              <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
+                                {activeRail.label}
                               </div>
+                              {activeRail.action && (
+                                <button
+                                  type="button"
+                                  data-menu-focusable
+                                  data-menu-item
+                                  onClick={() => goAction(activeRail.action)}
+                                  className="min-h-[44px] px-2 -my-2 inline-flex items-center gap-1 text-[13px] font-bold text-[#1D6FB8] hover:underline cursor-pointer"
+                                >
+                                  View all <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              )}
                             </div>
-                          ))}
+                            <div className="grid grid-cols-2 gap-1">
+                              {activeRail.items.map((it) => (
+                                <button
+                                  key={`${it.label}-${it.action.tab}-${it.action.search || ''}-${it.action.hubMode || ''}`}
+                                  type="button"
+                                  role="menuitem"
+                                  data-menu-focusable
+                                  data-menu-item
+                                  onClick={() => goAction(it.action)}
+                                  aria-current={activeTab === it.action.tab ? 'page' : undefined}
+                                  className="min-h-[56px] text-left px-3 py-2.5 rounded-md hover:bg-[#FFF3EC] transition-colors cursor-pointer"
+                                >
+                                  <span className="flex items-center gap-2">
+                                    <span className="text-[14.5px] font-bold text-[#1C2733] leading-snug">{it.label}</span>
+                                    {it.badge && (
+                                      <span className="px-1.5 py-0.5 rounded bg-[#F06414] text-white text-[9px] font-bold leading-none">{it.badge}</span>
+                                    )}
+                                  </span>
+                                  <span className="block text-[12.5px] text-[#5B6570] leading-snug mt-0.5">{it.sub}</span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     )}
@@ -344,7 +401,7 @@ export default function Navbar({
                   onClick={onOpenSearch}
                   aria-label="Search tests, tools, NCERT chapters, and RRB zones"
                   title="Search (⌘K or /)"
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
                 >
                   <Search className="w-4 h-4 text-[#FF9E5E]" />
                   <span className="hidden 2xl:inline text-[11px] font-medium text-slate-400">Search</span>
@@ -361,7 +418,7 @@ export default function Navbar({
                   onClick={onToggleTheme}
                   aria-label={theme === 'light' ? 'Switch to Dark Night Study Theme' : 'Switch to Light Paper Theme'}
                   title={theme === 'light' ? 'Night Study (Dark Mode)' : 'Paper Mode (Light Theme)'}
-                  className="hidden min-[430px]:flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
+                  className="hidden min-[430px]:flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
                 >
                   {theme === 'light' ? (
                     <Moon className="w-4 h-4 text-slate-200" />
@@ -376,7 +433,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
                 aria-label={selectedLang === 'hi' ? 'Switch study content language to English' : 'Switch study content language to Hindi'}
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
                 title="Study Content Language (English / Hindi)"
               >
                 <span className="sm:hidden text-white font-bold">{selectedLang === 'hi' ? 'हिंदी' : 'EN'}</span>
@@ -392,7 +449,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onToggleFocusTimer}
-                  className="hidden sm:flex items-center justify-center min-w-[40px] min-h-[40px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-white transition-colors cursor-pointer touch-manipulation"
+                  className="hidden xl:flex items-center justify-center min-w-[44px] min-h-[44px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-white transition-colors cursor-pointer touch-manipulation"
                   title="Library Focus Pomodoro Timer"
                   aria-label="Open Library Focus Timer"
                 >
@@ -405,7 +462,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => (user ? onOpenDashboard() : handleNav('daily-quiz'))}
                 aria-label={`Daily study streak: ${studyStreak?.activeStreak || 0} days. ${user ? 'Open student dashboard' : 'Open daily quiz'}`}
-                className="hidden sm:flex items-center justify-center gap-1 min-h-[40px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer tabular-nums"
+                className="hidden xl:flex items-center justify-center gap-1 min-h-[40px] px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-[11px] font-bold text-slate-200 transition-colors cursor-pointer tabular-nums"
                 title={`Daily Study Streak: ${studyStreak?.activeStreak || 0} Days`}
               >
                 <Flame
@@ -422,10 +479,10 @@ export default function Navbar({
                 onClick={onOpenPassPro}
                 aria-label={hasPassPro ? 'Pass Pro active' : 'Pass Pro plans'}
                 title="Pass Pro"
-                className="min-w-[40px] min-h-[42px] flex items-center justify-center gap-1 px-2 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center gap-1 px-2 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
               >
                 <Crown className="w-4 h-4 min-[560px]:w-3.5 min-[560px]:h-3.5 text-[#C24E0A] shrink-0" />
-                <span className="hidden md:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
+                <span className="hidden xl:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
                 <span className="hidden min-[560px]:inline md:hidden">PRO</span>
               </button>
 
@@ -435,7 +492,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenDashboard}
                   aria-label="Open student dashboard"
-                  className="rp-press min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-press min-w-[44px] min-h-[44px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
                   <span className="w-5 h-5 rounded-full bg-white text-[#102A43] font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
@@ -449,7 +506,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="rp-cta-primary min-h-[42px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 min-[430px]:px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-cta-primary min-h-[44px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 min-[430px]:px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
                 >
                   <LogIn className="hidden min-[430px]:block w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Login</span>
@@ -460,184 +517,6 @@ export default function Navbar({
         </div>
       </header>
 
-      {/* Categorized Left Slide-Over Drawer (Mobile/Tablet) */}
-      {drawerOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-[var(--rp-z-drawer)] flex"
-          role="dialog"
-          aria-modal="true"
-          aria-label="RailwayPrep Navigation"
-          id="railwayprep-drawer"
-        >
-          <div
-            className="fixed inset-0 bg-black/60"
-            onClick={() => setDrawerOpen(false)}
-          />
-
-          <aside className="rp-navy-chrome relative z-10 w-[82vw] max-w-[310px] h-[100svh] border-r border-white/15 shadow-lg flex flex-col overflow-y-auto overscroll-contain no-scrollbar">
-            <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/15 sticky top-0 bg-[#102A43] z-10">
-              <div className="flex items-center gap-2.5">
-                <img
-                  src="/logo.webp"
-                  alt=""
-                  aria-hidden="true"
-                  className="w-8 h-8 rounded-lg object-cover border border-white/25"
-                />
-                <span className="font-display text-base font-extrabold text-white">RailwayPrep PRO</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                {onToggleTheme && (
-                  <button
-                    type="button"
-                    onClick={onToggleTheme}
-                    aria-label="Toggle Light or Dark theme"
-                    className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-md bg-[#16324F] text-slate-300 border border-white/15 cursor-pointer"
-                  >
-                    {theme === 'light' ? <Moon className="w-4 h-4 text-slate-200" /> : <Sun className="w-4 h-4 text-[#FF9E5E]" />}
-                  </button>
-                )}
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  onClick={() => setDrawerOpen(false)}
-                  aria-label="Close navigation"
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-md bg-[#16324F] text-slate-300 hover:text-white border border-white/15 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            <div className="p-4 border-b border-white/15 space-y-3 bg-white/5">
-              {user ? (
-                <button
-                  type="button"
-                  onClick={() => { setDrawerOpen(false); onOpenDashboard(); }}
-                  className="w-full p-3 rounded-lg bg-[#16324F] border border-white/25 flex items-center justify-between gap-2 text-left cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-9 h-9 rounded-md bg-white text-[#102A43] font-extrabold flex items-center justify-center uppercase shrink-0">
-                      {(profile?.full_name || user?.email || 'U').charAt(0)}
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-white truncate">
-                        {profile?.full_name || user?.email?.split('@')[0]}
-                      </div>
-                      <div className="text-[10px] text-white font-semibold">
-                        {hasPassPro ? 'Pass Pro Active ✓' : 'Free Member'} • {studyStreak?.activeStreak || 0}d Streak
-                      </div>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => { setDrawerOpen(false); onOpenAuth(); }}
-                  className="rp-cta-primary w-full p-3 font-bold text-xs flex items-center justify-between cursor-pointer"
-                >
-                  <div className="flex items-center gap-2">
-                    <LogIn className="w-4 h-4 stroke-[2.5]" />
-                    <span>Login / Free Sign Up (Unlock Shifts 2 &amp; 3)</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 shrink-0" />
-                </button>
-              )}
-
-              <div>
-                <label htmlFor="railwayprep-target-exam" className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
-                  Target Railway Exam
-                </label>
-                <select
-                  id="railwayprep-target-exam"
-                  value={selectedGoal}
-                  onChange={(e) => handleGoalSelect(e.target.value)}
-                  className="w-full min-h-[40px] px-3 py-2 rounded-md bg-[#16324F] border border-white/15 focus:border-white/50 text-xs text-white font-semibold focus:outline-none cursor-pointer"
-                >
-                  {GOALS.map((goal) => (
-                    <option key={goal} value={goal} className="bg-[#102A43] text-white">
-                      {goal}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="p-3 space-y-5 flex-1">
-              {canInstallApp && onInstallApp && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDrawerOpen(false);
-                    onInstallApp();
-                  }}
-                  className="w-full p-3 rounded-lg bg-white/10 border border-white/25 text-slate-200 font-bold text-xs flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <Smartphone className="w-4 h-4 text-[#FF9E5E]" />
-                    <span>Install Mobile App (Fast Access)</span>
-                  </span>
-                  <ChevronRight className="w-4 h-4 shrink-0" />
-                </button>
-              )}
-              {drawerSections.map((section) => (
-                <div key={section.heading}>
-                  <div className="px-3 mb-1.5 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
-                    {section.heading}
-                  </div>
-                  <div className="space-y-0.5">
-                    {section.items.map((item) => {
-                      const Icon = item.icon;
-                      const baseCls = `w-full min-h-[40px] px-3 py-2.5 rounded-md text-xs font-semibold flex items-center justify-between gap-2 transition-colors ${
-                        item.active
-                          ? 'bg-white/10 text-white font-bold border border-white/25'
-                          : 'text-slate-200 hover:bg-white/10'
-                      }`;
-                      if (item.href) {
-                        return (
-                          <a
-                            key={item.label}
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setDrawerOpen(false)}
-                            className={baseCls}
-                          >
-                            <span className="flex items-center gap-2.5">
-                              <Icon className="w-4 h-4 text-slate-300 shrink-0" />
-                              <span>{item.label}</span>
-                            </span>
-                            <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
-                          </a>
-                        );
-                      }
-                      return (
-                        <button
-                          key={item.label}
-                          type="button"
-                          onClick={item.onClick}
-                          aria-current={item.active ? 'page' : undefined}
-                          className={`${baseCls} cursor-pointer text-left`}
-                        >
-                          <span className="flex items-center gap-2.5">
-                            <Icon className={`w-4 h-4 shrink-0 ${item.active ? 'text-[#FF9E5E]' : 'text-slate-400'}`} />
-                            <span>{item.label}</span>
-                          </span>
-                          {item.badge && (
-                            <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${item.badgeColor}`}>
-                              {item.badge}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </aside>
-        </div>
-      )}
     </>
   );
 }

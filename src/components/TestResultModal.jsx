@@ -38,6 +38,7 @@ export default function TestResultModal({
   hasPassPro = false,
   studyStreak = null,
   onClose,
+  onNextMock = null,
   onRetake,
   onOpenPassPro,
   onOpenMistakes,
@@ -326,7 +327,7 @@ export default function TestResultModal({
                   layoutMode: 'solved',
                 })
               }
-              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
+              className="min-h-[44px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
               title="Generate A4 Bilingual Solved Paper PDF"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -335,7 +336,7 @@ export default function TestResultModal({
             {onOpenMistakes && wrongCount > 0 && (
               <button
                 onClick={onOpenMistakes}
-                className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
+                className="min-h-[44px] px-3 py-2 rounded-md justify-center text-center bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
                 title="Open Saved Mistake Notebook"
               >
                 <Bookmark className="w-3.5 h-3.5 fill-[#FBEDEB]" />
@@ -344,7 +345,7 @@ export default function TestResultModal({
             )}
             <button
               onClick={onRetake}
-              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              className="min-h-[44px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retake</span>
@@ -448,7 +449,80 @@ export default function TestResultModal({
           </div>
         </div>
 
-        {/* Share your result + Telegram: the value moment right after the score.
+        {/* Primary next step for learning, directly under the score and
+            before any share/Telegram ask. */}
+        <section
+          aria-label="What to do next"
+          className="mb-6 rounded-lg border border-[#DFE3E8] bg-white p-4 shadow-[0_1px_2px_rgba(16,42,67,0.06)] sm:p-5"
+        >
+          <h3 className="text-[15px] font-bold text-[#102A43]">What to do next</h3>
+          <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
+            {wrongCount > 0
+              ? `Review your ${wrongCount} wrong answer${wrongCount === 1 ? '' : 's'} first — that is where the next marks come from.`
+              : 'No wrong answers in this attempt. Keep the momentum with the next mock.'}
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {wrongCount > 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSolutionFilter('incorrect');
+                  setSelectedSection('All');
+                  setReviewIndex(0);
+                  setActiveTab('solutions');
+                }}
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+              >
+                <Eye className="h-4 w-4" aria-hidden="true" />
+                {`Review wrong answers (${wrongCount})`}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => (onNextMock ? onNextMock() : onClose())}
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Next mock
+              </button>
+            )}
+            {!weakInsight.insufficient && weakInsight.weakest[0]?.pyqLink ? (
+              <a
+                href={weakInsight.weakest[0].pyqLink.href}
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
+              >
+                <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
+                {`Practise weakest topic: ${weakInsight.weakest[0].chapter}`}
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setSolutionFilter('all');
+                  setSelectedSection('All');
+                  setReviewIndex(0);
+                  setActiveTab('solutions');
+                }}
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] cursor-pointer"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                Review all solutions
+              </button>
+            )}
+            {wrongCount > 0 && (
+              <button
+                type="button"
+                onClick={() => (onNextMock ? onNextMock() : onClose())}
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer"
+              >
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Next mock
+              </button>
+            )}
+          </div>
+        </section>
+
+        {/* Share your result + Telegram: after the learning next step.
             These actions previously sat as small buttons in the crowded header;
             they now have one prominent, labelled home (no duplicates). */}
         <section
@@ -469,7 +543,7 @@ export default function TestResultModal({
             <button
               type="button"
               onClick={() => setIsShareCardOpen(true)}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-[#FFF3E8] px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFE8D6] cursor-pointer"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               Share score card
@@ -477,7 +551,7 @@ export default function TestResultModal({
             <button
               type="button"
               onClick={handleShareChallenge}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-[#FFF3E8] px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFE8D6] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-white px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFF3E8] cursor-pointer"
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
               Challenge a friend
@@ -485,7 +559,7 @@ export default function TestResultModal({
             <button
               type="button"
               onClick={handleShareTelegram}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-white px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#EAF2F8] cursor-pointer"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               Share on Telegram
@@ -506,7 +580,7 @@ export default function TestResultModal({
         <div className="flex border-b border-[#DFE3E8] mb-6 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+            className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'overview'
                 ? 'border-[#F06414] text-[#102A43]'
                 : 'border-transparent text-[#68707A] hover:text-[#102A43]'
@@ -518,7 +592,7 @@ export default function TestResultModal({
           {showLeaderboard && (
             <button
               onClick={() => setActiveTab('leaderboard')}
-              className={`px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'leaderboard'
                   ? 'border-[#F06414] text-[#102A43]'
                   : 'border-transparent text-[#68707A] hover:text-[#102A43]'
@@ -535,7 +609,7 @@ export default function TestResultModal({
           )}
           <button
             onClick={() => setActiveTab('solutions')}
-            className={`px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
+            className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'solutions'
                 ? 'border-[#F06414] text-[#102A43]'
                 : 'border-transparent text-[#68707A] hover:text-[#102A43]'
@@ -624,9 +698,9 @@ export default function TestResultModal({
                         </div>
                         <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[12px]">
                           {w.notesLink && (
-                            <a href={w.notesLink.href} className="font-semibold text-[#1D6FB8] hover:underline">{w.notesLink.label}</a>
+                            <a href={w.notesLink.href} className="inline-flex min-h-[44px] items-center font-semibold text-[#1D6FB8] hover:underline">{w.notesLink.label}</a>
                           )}
-                          <a href={w.pyqLink.href} className="font-semibold text-[#1D6FB8] hover:underline">{w.pyqLink.label}</a>
+                          <a href={w.pyqLink.href} className="inline-flex min-h-[44px] items-center font-semibold text-[#1D6FB8] hover:underline">{w.pyqLink.label}</a>
                         </div>
                       </div>
                     ))}

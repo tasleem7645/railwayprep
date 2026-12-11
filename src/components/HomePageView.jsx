@@ -63,14 +63,16 @@ export default function HomePageView({
         />
       </div>
       {onNavigate && (
-        <QuickSelector onNavigate={onNavigate} selectedGoal={selectedGoal} />
+        <QuickSelector onNavigate={onNavigate} selectedGoal={selectedGoal} onSelectExamGoal={onSelectGoal} />
       )}
       <HeroSection
         onStartMock={() => onStartMock(railwayTests[0])}
         onExploreNotes={() => {
-          onSetNotesHubMode('maths');
+          onSetNotesHubMode('home');
           onSetActiveTab('super-coaching');
         }}
+        selectedGoal={selectedGoal}
+        onNavigate={onNavigate}
         onOpenPassPro={(tab, pk) => onOpenPassPro(tab, pk)}
         onOpenAnswerKey={() => onSetActiveTab('tools/rrb-answer-key-calculator')}
         onOpenParamedicalKey={() => onSetActiveTab('tools/rrb-paramedical-answer-key-calculator')}

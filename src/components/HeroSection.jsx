@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { examFromGoal } from './navigation/navData';
 import {
   ArrowRight,
   BookOpen,
@@ -22,12 +23,12 @@ import {
 // same navigation inside the SPA; the href keeps crawlers, middle-click and
 // no-JS working.
 const TARGET_EXAMS = [
-  { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train, href: '/rrb-alp', cta: 'Pattern, syllabus & tests' },
-  { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target, href: '/rrb-ntpc', cta: 'Pattern, syllabus & tests' },
-  { id: 'groupd', title: 'Group D / Level-1', sub: 'CBT pattern & mocks', icon: Zap, href: '/rrb-group-d', cta: 'Pattern, syllabus & tests' },
-  { id: 'tech', title: 'Technician I / III', sub: 'Grade I Signal & III', icon: Wrench, href: '/rrb-technician', cta: 'Pattern, syllabus & tests' },
-  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/rrb-je', cta: 'Pattern, syllabus & tests' },
-  { id: 'rpf', title: 'RPF SI & Constable', sub: 'CBT pattern & practice', icon: Shield, href: '/rrb-rpf', cta: 'Pattern, syllabus & tests' },
+  { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train, href: '/rrb-alp', cta: 'Pattern, syllabus & mock tests' },
+  { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target, href: '/rrb-ntpc', cta: 'Pattern, syllabus & mock tests' },
+  { id: 'groupd', title: 'Group D / Level-1', sub: 'CBT pattern & mocks', icon: Zap, href: '/rrb-group-d', cta: 'Pattern, syllabus & mock tests' },
+  { id: 'tech', title: 'Technician I / III', sub: 'Grade I Signal & III', icon: Wrench, href: '/rrb-technician', cta: 'Pattern, syllabus & mock tests' },
+  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/rrb-je', cta: 'Pattern, syllabus & practice sets' },
+  { id: 'rpf', title: 'RPF SI & Constable', sub: 'CBT pattern & practice sets', icon: Shield, href: '/rrb-rpf', cta: 'Pattern, syllabus & practice sets' },
 ];
 
 const SAMPLE_QS = [
@@ -54,6 +55,8 @@ export default function HeroSection({
   onOpenTab,
   onOpenExam,
   onOpenSearch,
+  selectedGoal = '',
+  onNavigate = null,
   selectedLang = 'hi',
   publicStats = null,
 }) {
@@ -132,15 +135,15 @@ export default function HeroSection({
 
             {/* Stats: clean 2x2 grid on mobile, 4 columns on larger screens */}
             <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 border border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
-              <button type="button" onClick={() => onOpenTab?.('mock-tests')} className="px-4 py-3 border-b border-r border-[#DFE3E8] sm:border-b-0 text-left cursor-pointer hover:bg-[#F7F8FA]">
-                <span className="block text-[12.5px] text-[#68707A]">Mock tests</span>
+              <button type="button" onClick={() => onOpenTab?.('mock-tests')} className="min-h-[56px] px-4 py-3 border-b border-r border-[#DFE3E8] sm:border-b-0 text-left cursor-pointer hover:bg-[#F7F8FA]">
+                <span className="block text-[12.5px] text-[#68707A]">Mock Tests</span>
                 <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">1,075+</span>
               </button>
-              <button type="button" onClick={() => onOpenTab?.('pyq-explorer')} className="px-4 py-3 border-b border-[#DFE3E8] sm:border-b-0 sm:border-r text-left cursor-pointer hover:bg-[#F7F8FA]">
-                <span className="block text-[12.5px] text-[#68707A]">Solved PYQs</span>
+              <button type="button" onClick={() => onOpenTab?.('pyq-explorer')} className="min-h-[56px] px-4 py-3 border-b border-[#DFE3E8] sm:border-b-0 sm:border-r text-left cursor-pointer hover:bg-[#F7F8FA]">
+                <span className="block text-[12.5px] text-[#68707A]">PYQ Practice</span>
                 <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">21,483+</span>
               </button>
-              <button type="button" onClick={() => (onOpenPassPro ? onOpenPassPro() : onOpenTab?.('pricing'))} className="px-4 py-3 border-r border-[#DFE3E8] text-left cursor-pointer hover:bg-[#F7F8FA]">
+              <button type="button" onClick={() => (onOpenPassPro ? onOpenPassPro() : onOpenTab?.('pricing'))} className="min-h-[56px] px-4 py-3 border-r border-[#DFE3E8] text-left cursor-pointer hover:bg-[#F7F8FA]">
                 <span className="block text-[12.5px] text-[#68707A]">Pass Pro</span>
                 <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">
                   ₹49<span className="text-[12.5px] font-medium text-[#68707A]">/year</span>
@@ -152,57 +155,49 @@ export default function HeroSection({
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
-              <button
-                type="button"
-                onClick={onStartMock}
-                className="rp-btn-primary min-h-[44px] px-5 cursor-pointer"
-              >
-                <Play className="w-4 h-4 fill-white" aria-hidden="true" />
-                Start Free Mock
-                <span className="text-[11px] font-medium text-white/85">No login needed</span>
-              </button>
-              <button
-                type="button"
-                onClick={onExploreNotes}
-                className="rp-btn-secondary min-h-[44px] px-5 cursor-pointer"
-              >
-                <BookOpen className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
-                Notes &amp; NCERT Revision
-              </button>
-            </div>
+            {(() => {
+              const exam = examFromGoal(selectedGoal);
+              return (
+                <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (onNavigate) {
+                        onNavigate(exam.testSearch
+                          ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
+                          : { tab: exam.landing, examId: exam.id });
+                      } else {
+                        onStartMock?.();
+                      }
+                    }}
+                    className="rp-btn-primary min-h-[48px] px-5 cursor-pointer"
+                  >
+                    <Play className="w-4 h-4 fill-white" aria-hidden="true" />
+                    {exam.testSearch ? `Start ${exam.label} Mock Test` : `${exam.label} Practice Sets`}
+                    <span className="text-[11px] font-medium text-white/85">Free · No login needed</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onExploreNotes}
+                    className="rp-btn-secondary min-h-[48px] px-5 cursor-pointer"
+                  >
+                    <BookOpen className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
+                    Notes
+                  </button>
+                </div>
+              );
+            })()}
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
-              {onOpenAnswerKey && (
-                <button
-                  type="button"
-                  onClick={onOpenAnswerKey}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
-                >
-                  <FileCheck2 className="w-4 h-4" aria-hidden="true" />
-                  Answer Key Checker
-                </button>
-              )}
-              {onOpenSearch && (
-                <button
-                  type="button"
-                  onClick={onOpenSearch}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
-                >
-                  <Search className="w-4 h-4" aria-hidden="true" />
-                  Search exams &amp; tests
-                </button>
-              )}
-              {onOpenPassPro && (
-                <button
-                  type="button"
-                  onClick={() => onOpenPassPro()}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
-                >
-                  Pass Pro @ ₹49/year <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              )}
-            </div>
+            {onOpenSearch && (
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
+              >
+                <Search className="w-4 h-4" aria-hidden="true" />
+                Search exams &amp; tests
+              </button>
+            )}
 
             <ul className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-[#3D4A57]">
               <li className="flex items-center gap-1">
@@ -228,14 +223,14 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-                  className="px-2 py-1 rounded-md bg-white border border-[#DFE3E8] text-[12px] font-semibold text-[#1C2733] hover:border-[#C3CCD4] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] px-2 py-1 rounded-md bg-white border border-[#DFE3E8] text-[12px] font-semibold text-[#1C2733] hover:border-[#C3CCD4] cursor-pointer"
                 >
                   {lang === 'hi' ? 'EN' : 'हिंदी'}
                 </button>
                 <button
                   type="button"
                   onClick={() => { setPicked(null); setIdx((i) => (i + 1) % SAMPLE_QS.length); }}
-                  className="p-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#3D4A57] hover:border-[#C3CCD4] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#3D4A57] hover:border-[#C3CCD4] cursor-pointer"
                   aria-label="Next question"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
