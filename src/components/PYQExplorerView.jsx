@@ -1,21 +1,21 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
-  Search, Zap, Filter, Globe, BookOpen, Lock, Check, X,
-  ChevronLeft, ChevronRight, Sparkles, Layers, Eye, EyeOff, RotateCcw,
-  Star, FolderTree, Flag, CheckCircle2, Printer
+  Search, Zap, BookOpen, Lock, Check, X,
+  ChevronLeft, ChevronRight, Layers, Eye, EyeOff, RotateCcw,
+  Star, Flag, CheckCircle2, Printer
 } from 'lucide-react';
-import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
+import { CascadeSelector, SelectionPathBar } from './navigation/CascadeSelector';
+import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
 import ReportQuestionModal from './ReportQuestionModal';
 import ContinueTestsSection from './ContinueTestsSection';
 import { trackEvent } from '../utils/googleServices';
-import { PYQ_TOPICS, getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopicsData';
+import { getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopicsData';
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { fetchCrowdTrapMap } from '../utils/questionTelemetry';
 import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
 import {
-  HOT_PYQ_KEYWORDS,
   getPyqOptions,
   getPyqCorrectIndex,
   getQuestionImage,
@@ -85,7 +85,7 @@ export default function PYQExplorerView({
   const [selectedTopic, setSelectedTopic] = useState('All');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'unattempted' | 'wrong' | 'solved' | 'starred'
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAllChapters, setShowAllChapters] = useState(false);
+  const [openId, setOpenId] = useState(null); // which cascade selector is open
   const [lang, setLang] = useState('hi');
   const [page, setPage] = useState(1);
 
@@ -196,14 +196,12 @@ export default function PYQExplorerView({
     setSelectedYearKey(targetExam.years[0].key);
     setLoadAllShifts(false);
     setSearchQuery('');
-    setShowAllChapters(false);
   };
 
   const handleSelectYear = (yearKey) => {
     setSelectedYearKey(yearKey);
     setLoadAllShifts(false);
     setSearchQuery('');
-    setShowAllChapters(false);
   };
 
   // Level 3: Subjects inside selected Exam -> Year
@@ -444,8 +442,40 @@ export default function PYQExplorerView({
     setProgress(updated);
   };
 
-  const visibleChapters = showAllChapters ? chaptersList : chaptersList.slice(0, 12);
   const hasMoreUnlockedToLoad = !loadAllShifts && unlockedTests.length > DEFAULT_BATCH_LIMIT;
+
+  // --- Cascade selection handlers: each choice loads the next step's options
+  // and opens it, so the student only ever sees the next decision. ---
+  const shiftCountForYear = (yr) => railwayTests.filter(yr.filter).length;
+  const topicsForChapter = (chapterName) => {
+    const names = new Set();
+    loadedQuestions.forEach((q) => {
+      if (q._chapter === chapterName && (selectedSubject === 'All' || q._subject === selectedSubject)) {
+        names.add(q._topic);
+      }
+    });
+    return names.size;
+  };
+  const handleSelectSubject = (name) => {
+    setSelectedSubject(name);
+    setSelectedChapter('All');
+    setSelectedTopic('All');
+    if (name !== 'All') setOpenId('chapter');
+  };
+  const handleSelectChapter = (name) => {
+    setSelectedChapter(name);
+    setSelectedTopic('All');
+    if (name !== 'All' && topicsForChapter(name) > 1) setOpenId('topic');
+  };
+  const resetSelection = () => {
+    setSelectedSubject('All');
+    setSelectedChapter('All');
+    setSelectedTopic('All');
+    setSearchQuery('');
+    setStatusFilter('all');
+    setOpenId('subject');
+  };
+  const chapterTotal = chaptersList.reduce((acc, ch) => acc + ch.total, 0);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
@@ -458,388 +488,174 @@ export default function PYQExplorerView({
         filterKinds={['pyq_topic', 'custom', 'adaptive', 'mistake_retest']}
         heading="Continue your PYQ practice"
       />
-      {/* Topic-wise PYQ landing pages (real chapter weightage) */}
-      <nav aria-label="Topic-wise PYQ pages" className="flex flex-wrap items-center gap-2 text-[13px]">
-        <span className="font-bold text-[var(--rp-text)]">Topic PYQs:</span>
-        {PYQ_TOPICS.map((t) => (
-          <a key={t.slug} href={t.path} className="px-2.5 py-1 rounded-md border border-[var(--rp-border)] bg-white text-[var(--rp-link)] font-semibold hover:border-[#F06414]">
-            {t.name} ({t.count.toLocaleString('en-IN')})
-          </a>
-        ))}
-      </nav>
-      {/* Top Hero & Instant Quiz Box */}
-      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-4 sm:p-7 relative overflow-hidden">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1D6FB8]/10 text-[var(--rp-link)] border border-[#1D6FB8]/40 text-xs font-bold uppercase mb-3">
-              <FolderTree className="w-3.5 h-3.5" />
-              <span>5-level PYQ drill: Exam, Year, Subject, Chapter, Topic</span>
-            </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-bold text-[var(--rp-text)] tracking-tight">
-              Topic-Wise Railway PYQ Explorer &amp; Quiz Engine
-            </h1>
-            <p className="text-xs sm:text-sm text-[var(--rp-text)] mt-2 leading-relaxed">
-              Select your target <b>exam</b> and <b>year</b>, then practise any <b>subject, chapter or topic</b>, track chapter mastery, bookmark questions and start an instant CBT mock test.
-            </p>
-          </div>
-
-          {/* Dynamic Instant Quiz Launch Card */}
-          <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] shrink-0 space-y-3 w-full min-w-0 lg:w-auto lg:min-w-[270px] lg:max-w-[320px]">
-            <div className="rp-keep-dark relative rounded-lg overflow-hidden aspect-[16/6] border border-[var(--rp-border)]">
-              <img
-                src="/images/track-pyq.webp"
-                alt="PYQ Explorer Vault"
-                width="640"
-                height="358"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
-              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-xs tabular-nums">
-                <span className="text-white rp-keep-white font-semibold">Selected Pool Ready:</span>
-                <span className="font-bold text-white rp-keep-white">{filteredQuestions.length} PYQs</span>
-              </div>
-            </div>
-            <div className="grid grid-cols-4 gap-1.5">
-              {[10, 15, 25, 'all'].map((cnt) => (
-                <button
-                  key={cnt}
-                  type="button"
-                  onClick={() => setQuizSize(cnt)}
-                  className={`py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-all tabular-nums ${
-                    quizSize === cnt
-                      ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
-                      : 'bg-[var(--rp-surface-elevated)] text-[var(--rp-text)] border-[var(--rp-border)] hover:border-[#1D6FB8]'
-                  }`}
-                >
-                  {cnt === 'all' ? 'Max 50' : `${cnt} Qs`}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              disabled={filteredQuestions.length === 0 || loadingPack}
-              onClick={() => handleLaunchTopicQuiz()}
-              className="w-full py-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
-            >
-              <Zap className="w-4 h-4 fill-white" />
-              <span>
-                Start {quizSize === 'all' ? Math.min(50, filteredQuestions.length) : Math.min(quizSize, filteredQuestions.length || quizSize)}-Q Topic CBT Quiz
-              </span>
-            </button>
-            <button
-              type="button"
-              disabled={filteredQuestions.length === 0 || loadingPack}
-              onClick={handleExportChapterPdf}
-              className="w-full py-2.5 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] text-[var(--rp-link)] border border-[var(--rp-border)] hover:border-[#1D6FB8] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Export Chapter PDF (Up to 50 Qs)</span>
-            </button>
-          </div>
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="max-w-2xl">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--rp-text)] tracking-tight">
+            Topic-Wise Railway PYQ Explorer
+          </h1>
+          <p className="text-sm text-[var(--rp-text-muted)] mt-1.5 leading-relaxed">
+            Choose an exam and year, then a subject and chapter. Practise the questions below,
+            track your progress, bookmark questions for revision, or start a timed test from your selection.
+          </p>
         </div>
+        <p className="text-sm text-[var(--rp-text-muted)] tabular-nums" aria-live="polite">
+          <b className="text-[var(--rp-text)]">{filteredQuestions.length}</b>{' '}
+          {filteredQuestions.length === 1 ? 'question' : 'questions'} in your selection
+        </p>
       </div>
 
-      {/* LEVEL 1 & LEVEL 2: EXAM -> YEAR / STAGE NAVIGATOR */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-4">
-        {/* Step 1: Exam Selector */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-text-muted)] mr-1">
-            1. Exam:
-          </span>
-          {EXAM_HIERARCHY.map((ex) => (
-            <button
-              key={ex.key}
-              type="button"
-              onClick={() => handleSelectExam(ex.key)}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                selectedExamKey === ex.key
-                  ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
-                  : 'bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-text)] hover:text-[var(--rp-text)]'
-              }`}
-            >
-              {ex.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Step 2: Year / Cycle Selector inside Selected Exam */}
-        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--rp-border)]">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-text-muted)] mr-1">
-            2. Year / Stage:
-          </span>
-          {activeExam.years.map((yr) => (
-            <button
-              key={yr.key}
-              type="button"
-              onClick={() => handleSelectYear(yr.key)}
-              className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
-                activeYear.key === yr.key
-                  ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)] font-bold'
-                  : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] text-[var(--rp-text)] hover:text-[var(--rp-text)]'
-              }`}
-            >
-              {yr.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Optional Trade Sub-Selector when CBT-2 Part B selected */}
-        {activeYear.key === 'alp-cbt2-b' && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[var(--rp-border)]">
-            <span className="text-[11px] font-bold text-[var(--rp-link)] mr-1">Trade:</span>
-            {tradeOptions.map((tr) => (
-              <button
-                key={tr.key}
-                type="button"
-                onClick={() => setSelectedTradeKey(tr.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${
-                  selectedTradeKey === tr.key
-                    ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
-                    : 'bg-[var(--rp-canvas)] text-[var(--rp-text)] border-[var(--rp-border)] hover:text-[var(--rp-text)]'
-                }`}
-              >
-                {tr.name}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Shift Load / Unlock Status Bar */}
-        <div className="p-3 rounded-lg bg-[var(--rp-canvas)] border border-[var(--rp-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2 text-[var(--rp-text)]">
-            <Layers className="w-4 h-4 text-[var(--rp-link)] shrink-0" />
-            <span>
-              Loaded <b className="text-[var(--rp-text)]">{loadedShiftCount}</b> / {packTests.length} shifts ({loadedQuestions.length} official PYQs)
-            </span>
-            {hasMoreUnlockedToLoad && (
-              <button
-                type="button"
-                disabled={loadingPack}
-                onClick={() => setLoadAllShifts(true)}
-                className="px-3 py-1 rounded-lg bg-[#1D6FB8]/10 hover:bg-[#1D6FB8]/15 text-[var(--rp-link)] border border-[#1D6FB8]/40 font-bold cursor-pointer"
-              >
-                Load All {unlockedTests.length} Unlocked Shifts ({unlockedTests.length * (['groupd', 'ntpc-ug', 'ntpc-grad', 'tech3'].includes(activeExam.key) ? 100 : 75)} Qs)
-              </button>
-            )}
-          </div>
-
-          {lockedTests.length > 0 && (
-            <div className="flex items-center gap-2 text-[11px]">
-              <span className="text-[var(--rp-amber)] flex items-center gap-1">
-                <Lock className="w-3.5 h-3.5" />
-                <span>{lockedTests.length} more shifts locked</span>
-              </span>
-              {!session?.user ? (
-                <button
-                  type="button"
-                  onClick={() => onOpenAuth('Login karke Shifts 2–3 ke PYQs free mein unlock karein!')}
-                  className="px-2.5 py-1 rounded-lg bg-[var(--rp-surface)] border border-[#1D6FB8] text-[var(--rp-link)] font-bold cursor-pointer"
-                >
-                  Free Login
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onOpenPassPro}
-                  className="px-2.5 py-1 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold cursor-pointer"
-                >
-                  Unlock All (₹49 / 4 Referrals)
-                </button>
-              )}
-            </div>
+      {/* Cascading selectors: Exam -> Year -> Subject -> Chapter -> Topic.
+          Each selector's options depend on the previous choice. */}
+      <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
+        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 ${activeYear.key === 'alp-cbt2-b' ? 'lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-3 xl:grid-cols-5'}`}>
+          <CascadeSelector
+            id="exam"
+            label="Select Exam"
+            value={activeExam.shortLabel}
+            openId={openId}
+            setOpenId={setOpenId}
+            options={EXAM_HIERARCHY.map((ex) => ({
+              key: ex.key,
+              label: ex.shortLabel,
+              sub: ex.years.length === 1 ? '1 cycle available' : `${ex.years.length} cycles available`,
+              selected: selectedExamKey === ex.key,
+              onSelect: () => { handleSelectExam(ex.key); setOpenId('year'); },
+            }))}
+          />
+          <CascadeSelector
+            id="year"
+            label="Select Year / Stage"
+            value={activeYear.shortLabel}
+            openId={openId}
+            setOpenId={setOpenId}
+            options={activeExam.years.map((yr) => ({
+              key: yr.key,
+              label: yr.shortLabel,
+              sub: yr.label,
+              count: shiftCountForYear(yr),
+              selected: activeYear.key === yr.key,
+              onSelect: () => handleSelectYear(yr.key),
+            }))}
+          />
+          {activeYear.key === 'alp-cbt2-b' && (
+            <CascadeSelector
+              id="trade"
+              label="Select Trade"
+              value={tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name || 'Select trade'}
+              openId={openId}
+              setOpenId={setOpenId}
+              options={tradeOptions.map((tr) => ({
+                key: tr.key,
+                label: tr.name,
+                count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B' && t.tradeKey === tr.key).length,
+                selected: selectedTradeKey === tr.key,
+                onSelect: () => setSelectedTradeKey(tr.key),
+              }))}
+            />
           )}
-        </div>
-      </div>
-
-      {/* LEVEL 3: SUBJECT -> LEVEL 4: CHAPTER GRID -> LEVEL 5: TOPIC DRILLDOWN */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-4">
-        {/* Live Breadcrumb Path */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--rp-border)] text-xs">
-          <div className="flex flex-wrap items-center gap-1.5 text-[var(--rp-text)]">
-            <span className="font-bold text-[var(--rp-link)]">{activeExam.shortLabel}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-[var(--rp-text-muted)]" />
-            <span className="font-bold text-[var(--rp-amber)]">{activeYear.shortLabel}</span>
-            {selectedSubject !== 'All' && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5 text-[var(--rp-text-muted)]" />
-                <button
-                  type="button"
-                  onClick={() => { setSelectedChapter('All'); setSelectedTopic('All'); }}
-                  className="font-bold text-[var(--rp-text)] hover:text-[var(--rp-link)] cursor-pointer"
-                >
-                  {selectedSubject}
-                </button>
-              </>
-            )}
-            {selectedChapter !== 'All' && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5 text-[var(--rp-text-muted)]" />
-                <button
-                  type="button"
-                  onClick={() => setSelectedTopic('All')}
-                  className="font-bold text-[var(--rp-green)] hover:underline cursor-pointer"
-                >
-                  {selectedChapter}
-                </button>
-              </>
-            )}
-            {selectedTopic !== 'All' && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5 text-[var(--rp-text-muted)]" />
-                <span className="font-bold text-[var(--rp-link)]">{selectedTopic}</span>
-              </>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-            className="px-3 py-1.5 rounded-lg bg-[var(--rp-canvas)] border border-[#1D6FB8]/40 text-[var(--rp-link)] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
-          >
-            <Globe className="w-3.5 h-3.5 text-[var(--rp-link)]" />
-            <span>{lang === 'hi' ? 'हिंदी' : 'English'}</span>
-          </button>
-        </div>
-
-        {/* Step 3: Subject Selector */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-text-muted)] mr-1">
-            3. Subject:
-          </span>
-          {subjectsList.map((sub) => (
-            <button
-              key={sub.name}
-              type="button"
-              onClick={() => {
-                setSelectedSubject(sub.name);
-                setSelectedChapter('All');
-                setSelectedTopic('All');
-                setShowAllChapters(false);
-              }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
-                selectedSubject === sub.name
-                  ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)] font-bold'
-                  : 'bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-text)] hover:text-[var(--rp-text)]'
-              }`}
-            >
-              {sub.name} ({sub.count})
-            </button>
-          ))}
+          <CascadeSelector
+            id="subject"
+            label="Select Subject"
+            value={loadingPack ? 'Loading questions…' : selectedSubject === 'All' ? 'All Subjects' : selectedSubject}
+            openId={openId}
+            setOpenId={setOpenId}
+            disabled={loadingPack || loadedQuestions.length === 0}
+            options={subjectsList.map((sub) => ({
+              key: sub.name,
+              label: sub.name === 'All' ? 'All Subjects' : sub.name,
+              sub: sub.name === 'All' ? 'Every subject in this pack' : 'Questions loaded',
+              count: sub.count,
+              selected: selectedSubject === sub.name,
+              onSelect: () => handleSelectSubject(sub.name),
+            }))}
+          />
+          <CascadeSelector
+            id="chapter"
+            label="Select Chapter / Topic"
+            value={
+              selectedSubject === 'All'
+                ? 'Select a subject first'
+                : selectedChapter === 'All'
+                  ? 'All Chapters'
+                  : selectedChapter
+            }
+            openId={openId}
+            setOpenId={setOpenId}
+            disabled={loadingPack || selectedSubject === 'All'}
+            options={[
+              {
+                key: 'All',
+                label: 'All Chapters',
+                sub: `Every chapter in ${selectedSubject}`,
+                count: chapterTotal,
+                selected: selectedChapter === 'All',
+                onSelect: () => handleSelectChapter('All'),
+              },
+              ...chaptersList.map((ch) => ({
+                key: ch.name,
+                label: ch.name,
+                sub: ch.solved > 0
+                  ? `${ch.solved}/${ch.total} practised · ${Math.round((ch.correct / ch.solved) * 100)}% accuracy`
+                  : 'Not practised yet',
+                count: ch.total,
+                selected: selectedChapter === ch.name,
+                onSelect: () => handleSelectChapter(ch.name),
+              })),
+            ]}
+          />
+          <CascadeSelector
+            id="topic"
+            label="Select Specific Topic"
+            value={
+              selectedChapter === 'All'
+                ? 'Select a chapter first'
+                : selectedTopic === 'All'
+                  ? 'All Topics'
+                  : selectedTopic
+            }
+            openId={openId}
+            setOpenId={setOpenId}
+            disabled={loadingPack || selectedChapter === 'All' || topicsList.length <= 1}
+            options={topicsList.map((tp) => ({
+              key: tp.name,
+              label: tp.name === 'All' ? 'All Topics' : tp.name,
+              sub: tp.name === 'All' ? `Every topic in ${selectedChapter}` : 'Questions loaded',
+              count: tp.count,
+              selected: selectedTopic === tp.name,
+              onSelect: () => setSelectedTopic(tp.name),
+            }))}
+          />
         </div>
 
-        {/* Step 4: Chapter Cards Grid with Mastery Progress */}
-        <div className="space-y-2.5 pt-2 border-t border-[var(--rp-border)]">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-text-muted)]">
-              4. Choose Chapter ({chaptersList.length} Chapters):
-            </span>
-            <div className="flex items-center gap-2">
-              {selectedChapter !== 'All' && (
-                <button
-                  type="button"
-                  onClick={() => { setSelectedChapter('All'); setSelectedTopic('All'); }}
-                  className="text-xs font-bold text-[var(--rp-link)] hover:underline cursor-pointer"
-                >
-                  Show All Chapters
-                </button>
-              )}
-              {chaptersList.length > 12 && (
-                <button
-                  type="button"
-                  onClick={() => setShowAllChapters(!showAllChapters)}
-                  className="text-xs font-bold text-[var(--rp-amber)] hover:underline cursor-pointer"
-                >
-                  {showAllChapters ? 'Collapse Chapters ▲' : `+${chaptersList.length - 12} More Chapters ▼`}
-                </button>
-              )}
-            </div>
-          </div>
+        <SelectionPathBar
+          steps={[
+            activeExam.shortLabel,
+            activeYear.shortLabel,
+            selectedSubject !== 'All' ? selectedSubject : null,
+            selectedChapter !== 'All' ? selectedChapter : null,
+            selectedTopic !== 'All' ? selectedTopic : null,
+          ]}
+          onChange={resetSelection}
+        />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
-            {visibleChapters.map((ch) => {
-              const isSelected = selectedChapter === ch.name;
-              const pct = ch.total > 0 ? Math.round((ch.solved / ch.total) * 100) : 0;
-              return (
-                <button
-                  key={ch.name}
-                  type="button"
-                  onClick={() => {
-                    setSelectedChapter(isSelected ? 'All' : ch.name);
-                    setSelectedTopic('All');
-                  }}
-                  className={`p-3 rounded-lg border text-left transition-all cursor-pointer space-y-2 ${
-                    isSelected
-                      ? 'bg-[#F06414]/10 border-[#F06414]'
-                      : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] hover:border-[#1D6FB8] hover:bg-[var(--rp-surface)]'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className={`text-xs font-bold line-clamp-2 ${isSelected ? 'text-[var(--rp-text)]' : 'text-[var(--rp-text)]'}`}>
-                      {ch.name}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[10px] font-bold text-[var(--rp-amber)] shrink-0">
-                      {ch.total} Qs
-                    </span>
-                  </div>
-                  <div className="space-y-1">
-                    <div className="h-1.5 rounded-full bg-[var(--rp-border)] overflow-hidden">
-                      <div
-                        className="h-full bg-[#1E7A46] rounded-full transition-all"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                    <div className="flex justify-between text-[10px] text-[var(--rp-text-muted)]">
-                      <span>{ch.solved}/{ch.total} Practiced</span>
-                      {ch.solved > 0 && (
-                        <span className="text-[var(--rp-green)] font-bold">
-                          {Math.round((ch.correct / ch.solved) * 100)}% Acc
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Step 5: Specific Topic Pills inside Selected Chapter */}
-        {selectedChapter !== 'All' && topicsList.length > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[var(--rp-border)]">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--rp-link)] mr-1">
-              5. Specific Topic:
-            </span>
-            {topicsList.map((tp) => (
-              <button
-                key={tp.name}
-                type="button"
-                onClick={() => setSelectedTopic(tp.name)}
-                className={`px-3 py-1 rounded-lg text-[11px] font-bold cursor-pointer border transition-all ${
-                  selectedTopic === tp.name
-                    ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
-                    : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] text-[var(--rp-text)] hover:border-[#1D6FB8]'
-                }`}
-              >
-                {tp.name} ({tp.count})
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Keyword Search + Hot Keywords */}
-        <div className="pt-3 border-t border-[var(--rp-border)] space-y-2.5">
+        {/* Search, status and language */}
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_220px_180px] gap-2.5">
           <div className="relative">
+            <label htmlFor="pyq-search" className="sr-only">Search questions</label>
             <Search className="w-4 h-4 text-[var(--rp-link)] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
+              id="pyq-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search keyword inside selected Exam / Chapter (e.g. Ohm, LCM, Train, प्रतिशत)..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] focus:border-[#1D6FB8] text-xs sm:text-sm text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none"
+              placeholder="Search within your selection (e.g. Ohm, LCM, Train)…"
+              className="w-full min-h-[56px] pl-10 pr-9 py-2.5 rounded-lg bg-white border border-[#C9D1D9] focus:border-[#F06414] text-sm text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
+                aria-label="Clear search"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] cursor-pointer"
               >
@@ -847,56 +663,125 @@ export default function PYQExplorerView({
               </button>
             )}
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="text-[var(--rp-text-muted)] font-bold mr-1">Quick Search:</span>
-            {HOT_PYQ_KEYWORDS.map((kw) => (
+          <CascadeSelector
+            id="status"
+            label="Show"
+            value={{ all: 'All Questions', unattempted: 'Unattempted', wrong: 'Answered Incorrectly', solved: 'Attempted', starred: 'Bookmarked' }[statusFilter]}
+            openId={openId}
+            setOpenId={setOpenId}
+            options={[
+              { key: 'all', label: 'All Questions', count: scopeStats.total },
+              { key: 'unattempted', label: 'Unattempted', count: scopeStats.unattempted },
+              { key: 'wrong', label: 'Answered Incorrectly', count: scopeStats.wrong },
+              { key: 'solved', label: 'Attempted', count: scopeStats.solved },
+              { key: 'starred', label: 'Bookmarked', count: scopeStats.starred },
+            ].map((st) => ({
+              ...st,
+              selected: statusFilter === st.key,
+              onSelect: () => setStatusFilter(st.key),
+            }))}
+          />
+          <CascadeSelector
+            id="language"
+            label="Question Language"
+            value={lang === 'hi' ? 'Hindi' : 'English'}
+            openId={openId}
+            setOpenId={setOpenId}
+            options={[
+              { key: 'hi', label: 'Hindi', selected: lang === 'hi', onSelect: () => setLang('hi') },
+              { key: 'en', label: 'English', selected: lang === 'en', onSelect: () => setLang('en') },
+            ]}
+          />
+        </div>
+
+        {/* Pack loading / unlock status */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--rp-text)]">
+          <div className="flex flex-wrap items-center gap-2">
+            <Layers className="w-4 h-4 text-[var(--rp-link)] shrink-0" />
+            <span className="tabular-nums">
+              Loaded <b>{loadedShiftCount}</b> of {packTests.length} shifts ({loadedQuestions.length} questions)
+            </span>
+            {hasMoreUnlockedToLoad && (
               <button
-                key={kw}
                 type="button"
-                onClick={() => setSearchQuery(searchQuery === kw ? '' : kw)}
-                className={`px-2.5 py-0.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
-                  searchQuery.toLowerCase() === kw.toLowerCase()
-                    ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
-                    : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] text-[var(--rp-text)] hover:border-[#1D6FB8]'
-                }`}
+                disabled={loadingPack}
+                onClick={() => setLoadAllShifts(true)}
+                className="min-h-[36px] px-3 rounded-lg bg-[#1D6FB8]/10 hover:bg-[#1D6FB8]/15 text-[var(--rp-link)] border border-[#1D6FB8]/40 font-bold cursor-pointer"
               >
-                {kw}
+                Load all {unlockedTests.length} unlocked shifts
               </button>
-            ))}
+            )}
           </div>
+          {lockedTests.length > 0 && (
+            <div className="flex items-center gap-2">
+              <span className="text-[var(--rp-amber)] flex items-center gap-1 font-semibold">
+                <Lock className="w-3.5 h-3.5" />
+                {lockedTests.length} more {lockedTests.length === 1 ? 'shift' : 'shifts'} locked
+              </span>
+              {!session?.user ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenAuth('Log in free to unlock more shifts in this pack.')}
+                  className="min-h-[36px] px-3 rounded-lg bg-white border border-[#1D6FB8] text-[var(--rp-link)] font-bold cursor-pointer"
+                >
+                  Log in free
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenPassPro}
+                  className="min-h-[36px] px-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold cursor-pointer"
+                >
+                  Unlock all with Pass Pro
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* SMART STATUS FILTER & MASTERY SUMMARY BAR */}
-      <div className="p-3.5 sm:p-4 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {[
-            { key: 'all', label: `All (${scopeStats.total})` },
-            { key: 'unattempted', label: `Unattempted (${scopeStats.unattempted})` },
-            { key: 'wrong', label: `Wrong (${scopeStats.wrong})` },
-            { key: 'solved', label: `Solved (${scopeStats.solved})` },
-            { key: 'starred', label: `Starred (${scopeStats.starred})` },
-          ].map((st) => (
-            <button
-              key={st.key}
-              type="button"
-              onClick={() => setStatusFilter(st.key)}
-              className={`px-3 py-1.5 rounded-lg font-bold cursor-pointer border transition-all ${
-                statusFilter === st.key
-                  ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
-                  : 'bg-[var(--rp-canvas)] text-[var(--rp-text)] border-[var(--rp-border)] hover:text-[var(--rp-text)]'
-              }`}
-            >
-              {st.label}
-            </button>
-          ))}
+      {/* Start a test from the current selection */}
+      <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-col lg:flex-row lg:items-end gap-3">
+        <div className="w-full sm:w-52 shrink-0">
+          <CascadeSelector
+            id="quiz-size"
+            label="Test Length"
+            value={quizSize === 'all' ? 'Up to 50 questions' : `${quizSize} questions`}
+            openId={openId}
+            setOpenId={setOpenId}
+            options={[10, 15, 25, 'all'].map((cnt) => ({
+              key: String(cnt),
+              label: cnt === 'all' ? 'Up to 50 questions' : `${cnt} questions`,
+              selected: quizSize === cnt,
+              onSelect: () => setQuizSize(cnt),
+            }))}
+          />
         </div>
-
-        <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          disabled={filteredQuestions.length === 0 || loadingPack}
+          onClick={() => handleLaunchTopicQuiz()}
+          className="min-h-[56px] px-5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+        >
+          <Zap className="w-4 h-4 fill-white" />
+          <span>
+            Start {quizSize === 'all' ? Math.min(50, filteredQuestions.length) : Math.min(quizSize, filteredQuestions.length || quizSize)}-question test
+          </span>
+        </button>
+        <button
+          type="button"
+          disabled={filteredQuestions.length === 0 || loadingPack}
+          onClick={handleExportChapterPdf}
+          className="min-h-[56px] px-5 rounded-lg bg-white hover:bg-[var(--rp-canvas)] text-[var(--rp-link)] border border-[var(--rp-border)] hover:border-[#1D6FB8] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+        >
+          <Printer className="w-4 h-4" />
+          <span>Export PDF (up to 50 questions)</span>
+        </button>
+        <div className="flex flex-wrap items-center gap-2 lg:ml-auto text-xs">
           {scopeStats.solved > 0 && (
-            <span className="text-[var(--rp-green)] font-bold flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Scope Mastery: {scopeStats.accuracy}% ({scopeStats.correct}/{scopeStats.solved})</span>
+            <span className="text-[var(--rp-green)] font-bold flex items-center gap-1 tabular-nums">
+              <CheckCircle2 className="w-4 h-4" />
+              Accuracy {scopeStats.accuracy}% ({scopeStats.correct}/{scopeStats.solved} attempted)
             </span>
           )}
           {scopeStats.wrong > 0 && (
@@ -907,9 +792,9 @@ export default function PYQExplorerView({
                   taxonomyAndSearchMatched.filter((q) => progress.attempts[q._uid] && !progress.attempts[q._uid].isCorrect)
                 )
               }
-              className="px-3 py-1.5 rounded-lg bg-[#D92D20]/10 hover:bg-[#D92D20]/15 text-[#D92D20] border border-[#D92D20]/40 font-bold cursor-pointer"
+              className="min-h-[40px] px-3 rounded-lg bg-[#D92D20]/10 hover:bg-[#D92D20]/15 text-[#D92D20] border border-[#D92D20]/40 font-bold cursor-pointer"
             >
-              Re-Test {scopeStats.wrong} Wrong Qs
+              Re-test {scopeStats.wrong} incorrect
             </button>
           )}
           {scopeStats.starred > 0 && (
@@ -920,9 +805,9 @@ export default function PYQExplorerView({
                   taxonomyAndSearchMatched.filter((q) => Boolean(progress.bookmarks[q._uid]))
                 )
               }
-              className="px-3 py-1.5 rounded-lg bg-[#F06414]/10 hover:bg-[#F06414]/15 text-[var(--rp-amber)] border border-[#F06414]/40 font-bold cursor-pointer"
+              className="min-h-[40px] px-3 rounded-lg bg-[#F06414]/10 hover:bg-[#F06414]/15 text-[var(--rp-amber)] border border-[#F06414]/40 font-bold cursor-pointer"
             >
-              Quiz {scopeStats.starred} Starred
+              Test {scopeStats.starred} bookmarked
             </button>
           )}
         </div>
@@ -939,9 +824,9 @@ export default function PYQExplorerView({
       ) : pagedQuestions.length === 0 ? (
         <div className="py-14 px-4 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
           <BookOpen className="w-8 h-8 text-[var(--rp-text-muted)] mx-auto" />
-          <div className="text-sm font-bold text-[var(--rp-text)]">Is filter ke liye koi PYQ nahi mila</div>
+          <div className="text-sm font-bold text-[var(--rp-text)]">No questions match your selection</div>
           <p className="text-xs text-[var(--rp-text-muted)]">
-            Koi aur Chapter/Topic ya Status filter select karein.
+            Try a different subject, chapter or topic, or clear your search.
           </p>
           <button
             type="button"
@@ -955,7 +840,7 @@ export default function PYQExplorerView({
             className="px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset Filters</span>
+            <span>Reset selection</span>
           </button>
         </div>
       ) : (
