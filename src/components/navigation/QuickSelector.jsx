@@ -1,12 +1,12 @@
 import React from 'react';
 import { CheckSquare, BookOpen, FileText, FileCheck2, Calculator, Zap } from 'lucide-react';
-import { examFromGoal } from './navData';
+import { examFromGoal, NAV_EXAMS } from './navData';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 
 // Homepage "Start Studying" quick selector — six big buttons so a new
 // student never has to guess where things are. Test/PYQ links respect the
 // saved exam choice.
-export default function QuickSelector({ onNavigate, selectedGoal }) {
+export default function QuickSelector({ onNavigate, selectedGoal, onSelectGoal }) {
   const exam = examFromGoal(selectedGoal);
 
   const buttons = [
@@ -64,6 +64,33 @@ export default function QuickSelector({ onNavigate, selectedGoal }) {
           {`Selected Exam: ${exam.label}`}
         </span>
       </div>
+      {onSelectGoal && (
+        <div className="mb-3">
+          <p className="text-[13px] font-semibold text-[#5B6570] mb-2">
+            Choose your exam — tests, notes and PYQs below will match it. Free mock tests need no login to start.
+          </p>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Choose your exam">
+            {NAV_EXAMS.map((e) => {
+              const active = e.id === exam.id;
+              return (
+                <button
+                  key={e.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onSelectGoal(e.goal)}
+                  className={`min-h-[44px] px-3.5 py-2 rounded-lg border text-[14px] font-bold cursor-pointer touch-manipulation transition-colors ${
+                    active
+                      ? 'bg-[#102A43] border-[#102A43] text-white'
+                      : 'bg-white border-[#C3CCD4] text-[#102A43] hover:border-[#102A43]'
+                  }`}
+                >
+                  {e.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3">
         {buttons.map((b) => {
           const Icon = b.icon;

@@ -130,8 +130,8 @@ export const RRB_ZONE_SEO_ENTRIES = OFFICIAL_21_RRB_ZONES_LINKS.map((linkItem) =
     competition: cutoffZone.competition,
     offsetRatio: cutoffZone.offsetRatio,
     expectedCutoff: cutoffZone.expectedCutoff,
-    title: `${linkItem.name} (${linkItem.code}) Official Website, Vacancy, Admit Card, Result & Cutoff`,
-    description: `${linkItem.name} official website is ${linkItem.url}. Find ${linkItem.name} vacancy and notification updates, admit card and result links, latest notices, ${cutoffZone.competition.toLowerCase()} competition level and expected safe-score benchmarks (UR/OBC/EWS/SC/ST) for NTPC, ALP, Group D and Technician, with free bilingual mock tests.`,
+    title: `${linkItem.name} (${linkItem.code}) 2026: Official Website, Vacancy, Admit Card, Result & Cutoff`,
+    description: `${linkItem.name} official website is ${linkItem.url}. Find ${linkItem.name} vacancy and notification updates, admit card and result links, latest notices, ${cutoffZone.competition.toLowerCase()} competition level and expected safe-score benchmarks (UR/OBC/EWS/SC/ST) for NTPC, ALP, Group D and Technician, with free bilingual mock tests. Start a free mock test without login.`,
     keywords: `${linkItem.name}, ${linkItem.name} official website, ${linkItem.name} vacancy, ${linkItem.name} notification, ${linkItem.name} admit card, ${linkItem.name} result, ${linkItem.name} cutoff, RRB ${linkItem.code}`,
     changefreq: 'daily',
     priority: '0.88',
@@ -164,7 +164,7 @@ export const EXPANSION_SEO_ROUTES = [
   {
     routeKey: 'rrb',
     path: '/rrb',
-    title: 'All 21 RRB Zones (RRB All Zone): Official Websites, Vacancy, Admit Card, Result & Cutoff',
+    title: 'All 21 RRB Zones (RRB All Zone) 2026: Official Websites, Vacancy, Admit Card, Result & Cutoff',
     description:
       'All 21 Railway Recruitment Boards in one directory: RRB Chennai, Ranchi, Prayagraj, Patna, Chandigarh, Mumbai, Secunderabad, Kolkata and every other zone, with official website links, vacancy, admit card and result updates, competition level and expected cutoff benchmarks.',
     keywords: 'rrb all zone, all 21 RRB zones, RRB official website list, RRB Chennai, RRB Ranchi, RRB Prayagraj, RRB zone wise cutoff, railway recruitment board admit card result',

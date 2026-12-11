@@ -63,7 +63,7 @@ export default function HomePageView({
         />
       </div>
       {onNavigate && (
-        <QuickSelector onNavigate={onNavigate} selectedGoal={selectedGoal} />
+        <QuickSelector onNavigate={onNavigate} selectedGoal={selectedGoal} onSelectGoal={onSelectGoal} />
       )}
       <HeroSection
         onStartMock={() => onStartMock(railwayTests[0])}
