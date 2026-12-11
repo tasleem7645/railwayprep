@@ -1156,3 +1156,50 @@ html.rp-ai-open .rp-pwa-banner {
     display: none !important;
   }
 }
+
+/* ===== Notes reader: readable type, no cut-off, desktop-mode-on-phone =====
+   .rp-reader wraps NCERT/Maths chapter readers. Body text is forced to a
+   comfortable reading size (scaled by the student's A-/A+ preference),
+   headings wrap instead of overflowing, and wide diagrams/tables scroll
+   inside their card. In Chrome "Desktop site" mode on a phone the layout
+   viewport is ~980px wide, so desktop breakpoints make text physically
+   tiny; .rp-desktop-mode (set from JS) zooms the reader back up and
+   collapses multi-column grids to one readable column. */
+.rp-reader {
+  max-width: 100%;
+  overflow-x: clip;
+  font-size: calc(16.5px * var(--rp-read-scale, 1));
+  line-height: 1.75;
+}
+.rp-reader p,
+.rp-reader li {
+  font-size: calc(16.5px * var(--rp-read-scale, 1)) !important;
+  line-height: 1.75 !important;
+  overflow-wrap: break-word;
+}
+.rp-reader h1, .rp-reader h2, .rp-reader h3, .rp-reader h4 {
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.rp-reader img, .rp-reader svg, .rp-reader video { max-width: 100%; height: auto; }
+.rp-reader table { max-width: none; }
+.rp-reader section { scroll-margin-top: 150px; }
+.rp-resume-highlight {
+  outline: 3px solid rgba(13, 148, 136, 0.65) !important;
+  outline-offset: 3px;
+  transition: outline-color 400ms ease;
+}
+@media (max-width: 639.98px) {
+  .rp-reader { font-size: calc(16.5px * var(--rp-read-scale, 1)); }
+  .rp-reader section { scroll-margin-top: 170px; }
+}
+/* Desktop site mode on a phone: scale the whole reader up so text is
+   physically readable without pinch-zoom (which cuts off the right edge),
+   and stack option/concept grids into a single column. */
+.rp-reader.rp-desktop-mode { zoom: 1.7; }
+.rp-reader.rp-desktop-mode .grid { grid-template-columns: minmax(0, 1fr) !important; }
+.rp-reader.rp-desktop-mode [class~="grid-cols-3"],
+.rp-reader.rp-desktop-mode [class~="sm:grid-cols-6"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}

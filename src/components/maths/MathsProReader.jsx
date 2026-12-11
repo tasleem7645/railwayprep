@@ -5,6 +5,7 @@ import {
   RotateCcw, ChevronDown, ChevronUp, Compass, Filter, Target, Download, ExternalLink, ArrowUpRight
 } from 'lucide-react';
 import { MathText, RichFormatText } from '../QuestionContentRenderer';
+import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
 import MultiMethodSolutionBox from '../MultiMethodSolutionBox';
 import NumberSystemLabSVG from './NumberSystemLabSVG';
 import PercentageLabSVG from './PercentageLabSVG';
@@ -61,6 +62,14 @@ export default function MathsProReader({
   const [pdfLangChoice, setPdfLangChoice] = useState('hi');
   const [revisedMap, setRevisedMap] = useState(loadRevisedMap);
   const containerRef = useRef(null);
+  const reader = useReaderEnhancements({
+    rootRef: containerRef,
+    progressKey: `maths:${chapterData.id}`,
+    hub: 'maths',
+    chapterId: chapterData.id,
+    title: chapterData.title?.[lang] || chapterData.title?.en || '',
+    lang,
+  });
 
   const isHi = lang !== 'en';
   const isRevised = Boolean(revisedMap[chapterData.id]);
@@ -160,7 +169,7 @@ export default function MathsProReader({
   );
 
   return (
-    <div ref={containerRef} className="space-y-5 pb-16 print:hidden">
+    <div ref={containerRef} className={`space-y-5 pb-16 print:hidden ${reader.readerClassName}`} style={reader.readerStyle}>
       {/* Compact 1-Row Sticky Toolbar (Zero Screen Clutter on Mobile!) */}
       <div className="sticky top-14 sm:top-16 z-30 -mx-2 px-3 py-2.5 rounded-2xl bg-[#070B18]/95 backdrop-blur-md border border-slate-800/90 shadow-lg flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
@@ -188,6 +197,8 @@ export default function MathsProReader({
             <span>{isHi ? 'हिन्दी' : 'English'}</span>
           </button>
 
+          <FontSizeControl fontScale={reader.fontScale} onChange={reader.changeFontScale} lang={lang} />
+
           <button
             type="button"
             onClick={toggleRevised}
@@ -211,6 +222,8 @@ export default function MathsProReader({
           </button>
         </div>
       </div>
+
+      <ResumeReadingBanner sectionTitle={reader.resumedSectionTitle} lang={lang} />
 
       {/* Scrollable Sub-Tabs + Mode Strip (Non-Sticky so Content Breathes Freely!) */}
       <div className="space-y-2">
@@ -458,6 +471,8 @@ export default function MathsProReader({
               <section
                 id={sec.id}
                 key={sec.id}
+                data-rp-section={sec.id}
+                data-rp-section-title={sec.title?.[lang] || ''}
                 className={`scroll-mt-24 rounded-3xl bg-slate-900/70 border p-4 sm:p-7 space-y-5 transition-all ${
                   isHiLight
                     ? 'border-emerald-400 ring-2 ring-emerald-400/50 shadow-2xl shadow-emerald-950/60'

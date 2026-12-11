@@ -13,6 +13,8 @@ import {
 import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
+import ContinueReadingCard from './ContinueReadingCard';
+import { getLatestReadingProgress } from '../utils/readingProgress';
 import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
 import { FORMULA_VAULT_INFOGRAPHICS } from '../data/infographics/portalInfographicsData';
 import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../utils/chunkRecovery';
@@ -176,6 +178,28 @@ export default function SuperCoachingView({
     }
   }, [initialNcertChapterId]);
 
+  const openChapterFromProgress = (entry) => {
+    if (!entry) return;
+    if (entry.hub === 'maths') {
+      const target = MATHS_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
+      if (target) { setHubMode('maths'); handleOpenMathsChapter(target); }
+    } else {
+      const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
+      if (target) { setHubMode('ncert'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
+    }
+  };
+
+  // Homepage "Continue reading" hands off via sessionStorage.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('rp_resume_reading_open') === '1') {
+        sessionStorage.removeItem('rp_resume_reading_open');
+        openChapterFromProgress(getLatestReadingProgress());
+      }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleDownloadClick = () => {
     if (isPdfUnlocked) {
       setShowExportModal(true);
@@ -304,6 +328,9 @@ export default function SuperCoachingView({
           </button>
         </div>
       )}
+      <div className="mb-6">
+        <ContinueReadingCard lang={catalogLang} onContinue={openChapterFromProgress} />
+      </div>
       {/* Studio Banner with Bespoke Lab Visual */}
       <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 mb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-lg">
         <div className="lg:col-span-8">
