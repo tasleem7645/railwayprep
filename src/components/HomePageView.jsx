@@ -5,6 +5,7 @@ import StudentRetentionHub from './StudentRetentionHub';
 import ContinueTestsSection from './ContinueTestsSection';
 import ContinueReadingCard from './ContinueReadingCard';
 import QuickSelector from './navigation/QuickSelector';
+import PriceComparisonSection from './PriceComparisonSection';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const HomeBelowFold = lazyWithRetry(() => import('./HomeBelowFold'), lazy);
@@ -96,6 +97,19 @@ export default function HomePageView({
         onOpenTestCatalog={() => onSetActiveTab('mock-tests')}
         onViewAttemptResult={onViewAttemptResult}
       />
+
+      {/* Honest Pass Pro price comparison vs competitor annual plans */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <PriceComparisonSection
+          placement="home"
+          onGetPassPro={() => onOpenPassPro('paid', 'pass_pro_annual')}
+          onStartFreeMock={() => onStartMock(railwayTests[0])}
+          onViewPricing={() => {
+            onSetActiveTab('pricing');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      </div>
 
       <Suspense fallback={<div className="min-h-[115vh]" aria-hidden="true" />}>
         <HomeBelowFold

@@ -1760,13 +1760,28 @@ export default function App() {
             />
           )}
           {activeTab === 'hi' && (
-            <HindiHomeView onNavigateTab={handleNavigateFromFooter} />
+            <>
+              <HindiHomeView onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
           )}
           {isExamLandingRoute(activeTab) && (
-            <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+            <>
+              <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
           )}
           {isCutoffRoute(activeTab) && (
-            <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+            <>
+              <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
@@ -1919,6 +1934,7 @@ export default function App() {
           )}
 
           {activeTab === 'free-pdfs' && (
+            <>
             <FreePdfHubView
               onOpenSuperCoaching={() => {
                 setNotesInitialHubMode('ncert');
@@ -1930,9 +1946,14 @@ export default function App() {
               }}
               onStartMock={() => handleStartMock(railwayTests[0])}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+            </div>
+            </>
           )}
 
           {(activeTab === 'current-affairs' || activeTab === 'hi/current-affairs') && (
+            <>
             <DailyAffairsView
               user={session?.user || null}
               onOpenAuth={(msg) => openAuthPrompt(msg)}
@@ -1942,22 +1963,41 @@ export default function App() {
               onNavigateTab={handleNavigateFromFooter}
               lang={activeTab === 'hi/current-affairs' ? 'hi' : 'en'}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+            </div>
+            </>
           )}
 
           {isPyqTopicRoute(activeTab) && (
-            <PyqTopicView slug={extractPyqTopicSlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+            <>
+              <PyqTopicView slug={extractPyqTopicSlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
           )}
 
           {isNotesCategoryRoute(activeTab) && (
-            <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+            <>
+              <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
           )}
 
           {isStudyPlanRoute(activeTab) && (
-            <StudyPlanView
-              slug={extractStudyPlanSlug(activeTab)}
-              lang={activeTab.startsWith('hi/') ? 'hi' : 'en'}
-              onNavigateTab={handleNavigateFromFooter}
-            />
+            <>
+              <StudyPlanView
+                slug={extractStudyPlanSlug(activeTab)}
+                lang={activeTab.startsWith('hi/') ? 'hi' : 'en'}
+                onNavigateTab={handleNavigateFromFooter}
+              />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
           )}
 
           {isToolRoute(activeTab) && (

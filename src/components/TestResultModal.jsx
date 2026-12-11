@@ -16,6 +16,7 @@ import AiInlineActionCard from './AiInlineActionCard';
 import ExpectedCutoffCard from './ExpectedCutoffCard';
 import ShiftLeaderboardTab from './ShiftLeaderboardTab';
 import ShareScoreCardModal from './ShareScoreCardModal';
+import TelegramCta from './TelegramCta';
 import ReportQuestionModal from './ReportQuestionModal';
 import { getCutoffBenchmark, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 import { renderPrintableShiftWindow } from '../utils/shiftPdfGenerator';
@@ -266,6 +267,32 @@ export default function TestResultModal({
 
   const activeReviewQ = filteredQuestions[reviewIndex] || filteredQuestions[0] || test.questions[0];
 
+  const handleShareChallenge = () => {
+    const name =
+      profile?.full_name ||
+      user?.user_metadata?.full_name ||
+      (user?.email ? user.email.split('@')[0] : 'Aspirant');
+    const url = buildCbtChallengeUrl({
+      testId: test.id,
+      testTitle: test.title,
+      score: finalScore,
+      maxMarks: test.maxMarks,
+      accuracy,
+      challengerName: name,
+    });
+    const msg = `I scored ${finalScore}/${test.maxMarks} (${accuracy}% accuracy) on "${test.title}" on RailwayPrep. Try the same test and see if you can beat my score: ${url}`;
+    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleShareTelegram = () => {
+    const msg = `I scored ${finalScore}/${test.maxMarks} (${accuracy}% accuracy) on "${test.title}" on RailwayPrep. Try a free CBT mock test:`;
+    window.open(
+      `https://t.me/share/url?url=${encodeURIComponent('https://railwayprep.com/mock-tests')}&text=${encodeURIComponent(msg)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
   return (
     <div className="fixed inset-0 z-[70] bg-[#102A43]/60 overflow-y-auto overscroll-contain p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-6 flex justify-center select-none">
       <div className="w-full max-w-5xl min-w-0 bg-[#F2F4F7] text-[#1C2733] border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-6 my-auto">
@@ -293,54 +320,6 @@ export default function TestResultModal({
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
             <button
-              onClick={() => setIsShareCardOpen(true)}
-              className="min-h-[40px] px-3 rounded-md bg-white justify-center text-center hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Create Score Card for WhatsApp Status"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>Share Score Card</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const name =
-                  profile?.full_name ||
-                  user?.user_metadata?.full_name ||
-                  (user?.email ? user.email.split('@')[0] : 'Aspirant');
-                const url = buildCbtChallengeUrl({
-                  testId: test.id,
-                  testTitle: test.title,
-                  score: finalScore,
-                  maxMarks: test.maxMarks,
-                  accuracy,
-                  challengerName: name,
-                });
-                const msg = `⚔️ *Beat My RailwayPrep Score Challenge!*\n\nMaine *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya!\nKya tum mujhe hara sakte ho? 👇\n${url}`;
-                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-              }}
-              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#FFF3E8] hover:bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Send 1-vs-1 Beat My Score WhatsApp Challenge Link"
-            >
-              <Swords className="w-3.5 h-3.5" />
-              <span>Beat My Score</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                const msg = `Maine RailwayPrep par *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya! Free CBT mock try karo:`;
-                window.open(
-                  `https://t.me/share/url?url=${encodeURIComponent('https://railwayprep.com/mock-tests')}&text=${encodeURIComponent(msg)}`,
-                  '_blank',
-                  'noopener,noreferrer'
-                );
-              }}
-              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EAF2F8] hover:bg-[#DCEBF6] border border-[#C9DCEC] text-[#1D6FB8] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
-              title="Share your score on Telegram"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Share on Telegram</span>
-            </button>
-            <button
               onClick={() =>
                 renderPrintableShiftWindow(test, {
                   langMode: reviewLang === 'hi' ? 'bilingual' : 'en',
@@ -363,16 +342,6 @@ export default function TestResultModal({
                 <span>गलतियाँ दोहराएँ ({wrongCount})</span>
               </button>
             )}
-            <a
-              href={MONETIZATION_CONFIG.community.telegramChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EAF2F8] hover:bg-[#EAF2F8] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors border border-[#C9DCEC]"
-              title="Join Official Telegram for Daily PYQ Polls & Shift PDFs"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Telegram</span>
-            </a>
             <button
               onClick={onRetake}
               className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
@@ -478,6 +447,57 @@ export default function TestResultModal({
             <div className="text-[10px] text-[#68707A] font-medium mt-0.5">Avg ~{Math.round(timeTakenSeconds / test.questions.length)}s / question</div>
           </div>
         </div>
+
+        {/* Share your result + Telegram: the value moment right after the score.
+            These actions previously sat as small buttons in the crowded header;
+            they now have one prominent, labelled home (no duplicates). */}
+        <section
+          aria-label="Share your result"
+          className="mb-6 rounded-lg border border-[#F0C9A8] bg-white p-4 shadow-[0_1px_2px_rgba(16,42,67,0.06)] sm:p-5"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-[15px] font-bold text-[#102A43]">Share your result</h3>
+            <p className="text-[13px] tabular-nums text-[#5B6570]">
+              Score <strong className="text-[#102A43]">{finalScore} / {test.maxMarks}</strong>
+              {' · '}Accuracy <strong className="text-[#102A43]">{accuracy}%</strong>
+            </p>
+          </div>
+          <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
+            Send your score card to friends, or challenge them to take the same test.
+          </p>
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <button
+              type="button"
+              onClick={() => setIsShareCardOpen(true)}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+            >
+              <Share2 className="h-4 w-4" aria-hidden="true" />
+              Share score card
+            </button>
+            <button
+              type="button"
+              onClick={handleShareChallenge}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-[#FFF3E8] px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFE8D6] cursor-pointer"
+            >
+              <Swords className="h-4 w-4" aria-hidden="true" />
+              Challenge a friend
+            </button>
+            <button
+              type="button"
+              onClick={handleShareTelegram}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] cursor-pointer"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              Share on Telegram
+            </button>
+          </div>
+          <TelegramCta
+            placement="test-result"
+            className="mt-3"
+            title="Keep the practice going on Telegram"
+            subtitle={`Join ${MONETIZATION_CONFIG.community.telegramChannelName} free for the daily quiz, GK capsule and exam updates.`}
+          />
+        </section>
 
         {/* High-Converting Monetization / AdSlot */}
         <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />

@@ -59,31 +59,31 @@ export default function ContinueTestsSection({
               key={s.testId}
               className="min-w-0 p-4 rounded-lg bg-[#FFF7EF] border border-l-4 border-[#F0C9A8] border-l-[#F06414] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col gap-3"
             >
-              <div className="min-w-0">
+              <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest?.(s.testId)} className="min-w-0 block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
                 <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase tracking-wide">
                   {KIND_LABELS[s.kind] || 'Mock Test'}
                 </span>
-                <h3 className="text-sm font-semibold text-[#1C2733] mt-1.5 line-clamp-2 break-words">
+                <span className="block text-sm font-semibold text-[#1C2733] mt-1.5 line-clamp-2 break-words">
                   {titleFor(s)}
-                </h3>
-                <p className="text-xs text-[#5B6570] mt-1 tabular-nums">
+                </span>
+                <span className="block text-xs text-[#5B6570] mt-1 tabular-nums">
                   Question {(s.currentIndex || 0) + 1}
                   {total ? ` of ${total}` : ''} • {answered} answered
                   {timeLeft ? ` • ${timeLeft}` : ''}
-                </p>
+                </span>
                 {pct != null && (
-                  <div
-                    className="w-full h-1.5 rounded-full bg-[#E4E9EF] overflow-hidden mt-2"
+                  <span
+                    className="block w-full h-1.5 rounded-full bg-[#E4E9EF] overflow-hidden mt-2"
                     role="progressbar"
                     aria-valuenow={pct}
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-label={`${pct}% answered`}
                   >
-                    <div className="h-full rounded-full bg-[#F06414]" style={{ width: `${Math.max(3, pct)}%` }} />
-                  </div>
+                    <span className="block h-full rounded-full bg-[#F06414]" style={{ width: `${Math.max(3, pct)}%` }} />
+                  </span>
                 )}
-              </div>
+              </button>
               <div className="flex flex-wrap items-center gap-2 mt-auto">
                 <button
                   type="button"

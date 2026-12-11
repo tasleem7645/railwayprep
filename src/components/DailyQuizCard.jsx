@@ -1,7 +1,12 @@
 import React from 'react';
-import { Zap, Clock, Users, ArrowRight, Award, Flame } from 'lucide-react';
+import { Zap, Clock, Users, ArrowRight, Award, Flame, Newspaper } from 'lucide-react';
+import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
 
-export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
+export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, studyStreak = null }) {
+  const todayIst = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  const todayLabel = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  const latestCapsule = getCurrentAffairsEntries().find((e) => e.date) || null;
+  const capsuleIsToday = latestCapsule?.date === todayIst;
   const activeStreak = studyStreak?.activeStreak || 0;
   const totalSessions = studyStreak?.totalSessions || 0;
   const weeklyGoalPct = Math.min(100, Math.round(((totalSessions % 3) / 3) * 100) || (activeStreak > 0 ? 33 : 0));
@@ -17,7 +22,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-xs font-bold uppercase">
                 <Zap className="w-3.5 h-3.5" />
-                <span>Daily Free Practice Streak</span>
+                <span>Daily Free Practice Streak · {todayLabel}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-xs font-semibold text-[var(--rp-text)] tabular-nums">
                 <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'text-[#1E7A46]' : 'text-[var(--rp-text-muted)]'}`} />
@@ -26,7 +31,9 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
             </div>
 
             <h3 className="font-display text-xl sm:text-3xl font-extrabold text-[var(--rp-text)] tracking-tight">
-              Today&apos;s RRB ALP CBT-1 Daily Rapid Quiz
+              <button type="button" onClick={onStartMock} className="text-left cursor-pointer touch-manipulation hover:underline">
+                Today&apos;s RRB ALP CBT-1 Daily Rapid Quiz
+              </button>
             </h3>
             <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2 leading-relaxed">
               10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to build your daily study streak, with instant solutions after you submit.
@@ -70,6 +77,31 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
             </button>
           </div>
         </div>
+
+        {latestCapsule && (
+          <div className="mt-6 pt-5 border-t border-[var(--rp-border)] relative z-10">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-xs font-bold uppercase">
+                <Newspaper className="w-3.5 h-3.5" />
+                {capsuleIsToday ? "Today's Current Affairs" : 'Latest Current Affairs'} · {formatEntryDate(latestCapsule)}
+              </span>
+            </div>
+            <h4 className="font-display text-base sm:text-lg font-bold text-[var(--rp-text)]">{latestCapsule.titleEn}</h4>
+            <ul className="mt-2 space-y-1.5 text-xs sm:text-sm text-[var(--rp-text-muted)] leading-relaxed list-disc pl-5">
+              {latestCapsule.points.slice(0, 3).map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <a
+              href="/current-affairs"
+              onClick={(e) => { if (onOpenCurrentAffairs) { e.preventDefault(); onOpenCurrentAffairs(); } }}
+              className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-[#F06414] hover:underline"
+            >
+              Read the full {formatEntryDate(latestCapsule)} capsule (English + हिन्दी)
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );

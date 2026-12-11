@@ -241,16 +241,19 @@
   box-shadow: var(--rp-card-shadow);
 }
 
-/* Flat bordered card: no lift, no glow. */
+/* Flat bordered card: no lift, no glow, and no hover affordance — these
+   cards contain buttons but are not themselves clickable. */
 .rp-card-editorial {
   background-color: var(--rp-surface);
   border: 1px solid var(--rp-border);
   border-radius: 8px;
   box-shadow: var(--rp-card-shadow);
-  transition: border-color 160ms ease;
 }
-.rp-card-editorial:hover {
-  border-color: #c3ccd4;
+
+/* Disabled controls must not look tappable (dead-click source). */
+button:disabled,
+[role='button'][aria-disabled='true'] {
+  cursor: not-allowed;
 }
 
 /* Shared dense primitives */

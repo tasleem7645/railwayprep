@@ -52,7 +52,7 @@ export default function TelegramCta({
           : 'bg-[#EAF2F8] border-[#1D6FB8]/40 text-[#1C2733] shadow-[0_2px_10px_rgba(29,111,184,0.10)]'
       } ${className}`}
     >
-      <div className="min-w-0 flex-1 basis-[220px] pr-8">
+      <a href={community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" data-telegram-placement={placement} className="min-w-0 flex-1 basis-[220px] pr-8 block">
         <p className="text-[15px] font-bold leading-snug">
           {title || (hi
             ? 'रोज़ का क्विज़ और GK कैप्सूल Telegram पर पाएँ'
@@ -63,7 +63,7 @@ export default function TelegramCta({
             ? `${community.telegramChannelName} से मुफ़्त जुड़ें — रोज़ अभ्यास की याद भी मिलेगी।`
             : `Join ${community.telegramChannelName} free — a daily practice reminder, no spam.`)}
         </p>
-      </div>
+      </a>
       <a
         href={community.telegramChannelUrl}
         target="_blank"

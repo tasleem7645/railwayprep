@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Zap, Clock, Users, ArrowRight, Award, Trophy, Sparkles,
   CheckCircle2, XCircle, RotateCcw, ChevronRight, Bookmark,
-  Check, X, HelpCircle, Flame, Calendar, Share2, Globe, Play, Swords
+  Check, X, HelpCircle, Flame, Calendar, Share2, Globe, Play, Swords, Send
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
@@ -253,26 +253,26 @@ export default function DailyQuizView({
                 </div>
 
                 <h3 className="text-lg font-bold text-white group-hover:text-teal-300 transition-colors mb-1 break-words">
-                  {quiz.title}
+                  <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation">{quiz.title}</button>
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-300 line-clamp-2 mb-4 break-words">
                   {quiz.subTitle}
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4">
-                  <div>
-                    <div className="text-slate-300 text-[10px] font-semibold break-words">Questions</div>
-                    <div className="font-extrabold text-white mt-0.5">{quiz.questionsCount} Qs</div>
-                  </div>
-                  <div>
-                    <div className="text-slate-300 text-[10px] font-semibold break-words">Marks</div>
-                    <div className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
-                  </div>
-                  <div>
-                    <div className="text-slate-300 text-[10px] font-semibold break-words">Time</div>
-                    <div className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
-                  </div>
-                </div>
+                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4 w-full cursor-pointer touch-manipulation">
+                  <span className="block">
+                    <span className="text-slate-300 text-[10px] font-semibold break-words">Questions</span>
+                    <span className="font-extrabold text-white mt-0.5">{quiz.questionsCount} Qs</span>
+                  </span>
+                  <span className="block">
+                    <span className="text-slate-300 text-[10px] font-semibold break-words">Marks</span>
+                    <span className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</span>
+                  </span>
+                  <span className="block">
+                    <span className="text-slate-300 text-[10px] font-semibold break-words">Time</span>
+                    <span className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} Mins</span>
+                  </span>
+                </button>
 
                 <div className="text-[11px] text-slate-300 space-y-1 mb-5">
                   <div className="flex items-center gap-1.5 text-teal-300">
@@ -314,26 +314,26 @@ export default function DailyQuizView({
                 </div>
 
                 <h3 className="text-lg font-bold text-white mb-1 break-words">
-                  {quiz.title}
+                  <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation hover:underline">{quiz.title}</button>
                 </h3>
                 <p className="text-xs leading-relaxed text-slate-300 line-clamp-2 mb-4 break-words">
                   {quiz.subTitle}
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4">
-                  <div>
-                    <div className="text-slate-300 text-[10px] font-semibold break-words">Questions</div>
-                    <div className="font-bold text-white mt-0.5">{quiz.questionsCount} Qs</div>
-                  </div>
-                  <div>
-                    <div className="text-slate-300 text-[10px] font-semibold break-words">Marks</div>
-                    <div className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
-                  </div>
-                  <div>
-                    <div className="text-slate-300 text-[10px] font-semibold break-words">Time</div>
-                    <div className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
-                  </div>
-                </div>
+                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4 w-full cursor-pointer touch-manipulation">
+                  <span className="block">
+                    <span className="text-slate-300 text-[10px] font-semibold break-words">Questions</span>
+                    <span className="font-bold text-white mt-0.5">{quiz.questionsCount} Qs</span>
+                  </span>
+                  <span className="block">
+                    <span className="text-slate-300 text-[10px] font-semibold break-words">Marks</span>
+                    <span className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</span>
+                  </span>
+                  <span className="block">
+                    <span className="text-slate-300 text-[10px] font-semibold break-words">Time</span>
+                    <span className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} Mins</span>
+                  </span>
+                </button>
               </div>
 
               <button
@@ -602,6 +602,16 @@ function RapidQuizRunnerModal({
   const score = Math.max(0, (correctCount * 1.0) - (wrongCount * 0.33)).toFixed(2);
   const accuracy = (correctCount + wrongCount) > 0 ? ((correctCount / (correctCount + wrongCount)) * 100).toFixed(1) : 0;
 
+  const handleShareResult = (channel) => {
+    trackEvent('daily_quiz_share', { quiz_id: quiz.id, channel, score: Number(score), accuracy: Number(accuracy) });
+    const url = 'https://railwayprep.com/daily-quiz';
+    const text = `I scored ${score}/${questions.length} (${accuracy}% accuracy) in today's RailwayPrep Daily Quiz. Try today's quiz free:`;
+    const shareUrl = channel === 'telegram'
+      ? `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`
+      : `https://api.whatsapp.com/send?text=${encodeURIComponent(`${text} ${url}`)}`;
+    window.open(shareUrl, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
       <div className="max-w-2xl w-full max-h-[92vh] bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
@@ -719,7 +729,40 @@ function RapidQuizRunnerModal({
                 </button>
               )}
 
-              <TelegramCta placement="daily-quiz-complete" variant="dark" className="text-left" />
+              {/* Share the result while it is fresh, then the dismissible
+                  Telegram join CTA for tomorrow's quiz. */}
+              <div className="rounded-xl border border-amber-500/35 bg-slate-950/70 p-4 text-left">
+                <h5 className="text-sm font-bold text-white">Share your result</h5>
+                <p className="mt-0.5 text-xs leading-5 text-slate-300">
+                  Send your score to a friend and challenge them to beat it in today&apos;s quiz.
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => handleShareResult('whatsapp')}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+                  >
+                    <Share2 className="h-4 w-4" aria-hidden="true" />
+                    Share on WhatsApp
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleShareResult('telegram')}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-sm font-bold text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+                  >
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    Share on Telegram
+                  </button>
+                </div>
+              </div>
+
+              <TelegramCta
+                placement="daily-quiz-complete"
+                variant="dark"
+                className="text-left"
+                title="Get tomorrow's quiz on Telegram"
+                subtitle="Join free for the daily quiz, GK capsule and RRB exam updates."
+              />
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 pt-2">

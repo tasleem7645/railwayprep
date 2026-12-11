@@ -33,7 +33,7 @@ export default function ShareScoreCardModal({
     user?.email?.split('@')[0] ||
     'Railway Aspirant';
 
-  const shareCaption = `🚂 Maine abhi RailwayPrep par "${test.title}" mein ${score}/${test.maxMarks} (${accuracy}% Accuracy${rankLabel ? `, ${rankLabel}` : ''}) score kiya! 🔥\n\nKya tum mujhe beat kar sakte ho? Free Official Railway CBT Mock Test try karo 👇\n${inviteUrl}`;
+  const shareCaption = `I scored ${score}/${test.maxMarks} (${accuracy}% accuracy${rankLabel ? `, ${rankLabel}` : ''}) on "${test.title}" on RailwayPrep.\n\nTry a free railway CBT mock test and see if you can beat my score:\n${inviteUrl}`;
 
   useEffect(() => {
     let active = true;
@@ -124,11 +124,11 @@ export default function ShareScoreCardModal({
             <Sparkles className="w-3 h-3" />
             <span>WhatsApp Status & Telegram Ready</span>
           </div>
-          <h3 className="text-lg font-black text-white">Share Your Official Score Card</h3>
+          <h3 className="text-lg font-black text-white">Share your score card</h3>
           <p className="text-xs text-slate-400 mt-0.5">
             {refCode
-              ? `Aapka Invite Link (?ref=${refCode}) card me auto-attached hai — friends join karenge toh 4 Referrals count badhega!`
-              : 'Apne WhatsApp Status ya Telegram group me image share karke doston ko challenge karein!'}
+              ? 'Your invite link is attached to this card, so friends who join through it count towards your referrals.'
+              : 'Share this image on WhatsApp Status or in your Telegram group to challenge your friends.'}
           </p>
         </div>
 

@@ -110,14 +110,16 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onFocusCapture={() => setIsPaused(true)}
     >
       <div className="min-h-[52px] rounded-lg bg-[#FFF7EF] border border-l-[6px] shadow-[0_2px_8px_rgba(16,42,67,0.10)] border-[#F0C9A8] border-l-[#B42318] px-3 sm:px-4 py-3 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
         {/* Left Live Status + Active Rotating Notice */}
         <div className="flex items-center gap-2.5 min-w-0 flex-1">
-          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-[#B42318] border border-[#B42318] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
-            <span className="w-2 h-2 rounded-full bg-white shrink-0" />
+          <button type="button" onClick={openModal} aria-label="Open all RRB notices" className="inline-flex items-center gap-1.5 min-h-[36px] px-2 py-1 rounded bg-[#B42318] border border-[#B42318] text-white text-[10px] font-bold uppercase tracking-wider shrink-0 cursor-pointer touch-manipulation">
+            <span className="w-2 h-2 rounded-full bg-white shrink-0" aria-hidden="true" />
             <span>RRB Notices</span>
-          </span>
+          </button>
 
           {currentNotice ? (
             <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -287,8 +289,15 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
                 <a
                   key={item.uid || item.headline}
                   href={item.link || alertsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={item.internalRoute ? undefined : '_blank'}
+                  rel={item.internalRoute ? undefined : 'noopener noreferrer'}
+                  onClick={(e) => {
+                    if (item.internalRoute && onOpenRoute && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      closeModal();
+                      onOpenRoute(item.internalRoute);
+                    }
+                  }}
                   className="block p-3.5 rounded-lg bg-[#FFF7EF] hover:bg-[#FFF3EC] border border-l-4 border-[#F0C9A8] border-l-[#F06414] transition-all group"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">

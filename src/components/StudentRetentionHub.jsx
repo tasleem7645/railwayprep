@@ -82,8 +82,10 @@ export default function StudentRetentionHub({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Left: Personalized Status & Inline Exam Goal Personalizer */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0 max-w-full">
-            <span
-              className={`inline-flex items-center gap-1.5 min-h-[40px] max-w-full px-3 py-1.5 rounded-md border text-xs font-bold ${
+            <button
+              type="button"
+              onClick={onOpenDailyQuiz}
+              className={`inline-flex items-center gap-1.5 min-h-[40px] max-w-full px-3 py-1.5 rounded-md border text-xs font-bold cursor-pointer touch-manipulation ${
                 practicedToday
                   ? 'bg-[#F2F4F7] border-[#DFE3E8] text-[#1E7A46]'
                   : 'bg-[#FFF3EC] border-[#DFE3E8] text-[#102A43]'
@@ -97,7 +99,7 @@ export default function StudentRetentionHub({
                   ? `${activeStreak}d Streak बचाएँ — 1 Quiz हल करें`
                   : 'Daily Study Target शुरू करें'}
               </span>
-            </span>
+            </button>
 
             {onSelectGoal ? (
               <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#DFE3E8] hover:border-[#B9C4CE] text-[11px] font-semibold text-[#3D4A57] transition-colors cursor-pointer">
