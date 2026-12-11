@@ -27,7 +27,7 @@ export default function Navbar({
   onOpenDashboard,
   onOpenSearch = null,
   onNavigate = null,
-  onOpenExplore = null,
+  onOpenMenu = null,
 }) {
   const go = (tab) => {
     if (onNavigate) onNavigate({ tab });
@@ -41,10 +41,10 @@ export default function Navbar({
     <header className="sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 backdrop-blur border-b border-[#E4EAF1]">
       <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8">
         <div className="flex items-center gap-2 sm:gap-3 h-14 sm:h-16 min-w-0">
-          {onOpenExplore && (
+          {onOpenMenu && (
             <button
               type="button"
-              onClick={onOpenExplore}
+              onClick={onOpenMenu}
               aria-label="Open menu"
               className="lg:hidden min-w-[40px] min-h-[44px] -ml-1 flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
             >

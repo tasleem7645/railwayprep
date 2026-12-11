@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 
 import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
 import ExploreSheet from './components/navigation/ExploreSheet';
+import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import UpdateManager from './components/UpdateManager';
@@ -573,6 +574,7 @@ export default function App() {
   // selector): one navigation action shape everywhere. Choosing an exam
   // persists it as the target goal so tests/links stay filtered to it.
   const [isExploreOpen, setIsExploreOpen] = useState(false);
+  const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
   const handleNavAction = (action) => {
     if (!action?.tab) return;
     if (action.examId) {
@@ -1744,7 +1746,7 @@ export default function App() {
         theme={theme}
         onOpenSearch={() => setIsQuickSearchOpen(true)}
         onNavigate={handleNavAction}
-        onOpenExplore={() => setIsExploreOpen(true)}
+        onOpenMenu={() => setIsSidePanelOpen(true)}
       />
 
       {/* Main Content Areas */}
@@ -2198,7 +2200,31 @@ export default function App() {
         }}
       />
 
-      {/* Full-screen Explore selector: exam chips + everything, big buttons */}
+      {/* Side panel (Design A): hamburger opens this on all pages */}
+      <SidePanel
+        open={isSidePanelOpen}
+        onClose={() => setIsSidePanelOpen(false)}
+        activeTab={activeTab}
+        user={session?.user || null}
+        profile={profile}
+        hasPassPro={hasPassPro}
+        selectedLang={selectedLang}
+        setSelectedLang={setSelectedLang}
+        onNavigate={handleNavAction}
+        onOpenAuth={() => openAuthPrompt('')}
+        onOpenDashboard={() => setIsDashboardOpen(true)}
+        onOpenPassPro={(tab) => openPassProModal(tab || null)}
+        onOpenMistakes={() => setIsMistakeModalOpen(true)}
+        attemptSummaries={attemptSummaries}
+        studyStreak={studyStreak}
+        savedSessions={savedSessions}
+        railwayTests={railwayTests}
+        onResumeTest={handleResumeTest}
+        onStartMock={handleStartMock}
+        loadingTestId={loadingTestId}
+      />
+
+      {/* Full-screen Explore selector: bottom-nav centre button */}
       <ExploreSheet
         open={isExploreOpen}
         onClose={() => setIsExploreOpen(false)}
