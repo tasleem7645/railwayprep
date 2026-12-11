@@ -74,5 +74,14 @@ export function mergeStreakState(localRaw = {}, cloudRaw = {}) {
     lastActiveDate: (useLocCurrent ? locDate : cldDate) || null,
     topicStats: mergeTopicStats(loc.topicStats || {}, cld.topicStats || {}),
     speedProfiles: mergeSpeedProfiles(loc.speedProfiles || {}, cld.speedProfiles || {}),
+    readingProgress: mergeReadingProgressMaps(loc.readingProgress || {}, cld.readingProgress || {}),
   };
+}
+
+export function mergeReadingProgressMaps(localMap = {}, cloudMap = {}) {
+  const merged = { ...(cloudMap || {}) };
+  Object.entries(localMap || {}).forEach(([key, entry]) => {
+    if (!merged[key] || (entry?.updatedAt || 0) >= (merged[key]?.updatedAt || 0)) merged[key] = entry;
+  });
+  return merged;
 }

@@ -3,6 +3,7 @@ import HeroSection from './HeroSection';
 import LiveNoticeTicker from './LiveNoticeTicker';
 import StudentRetentionHub from './StudentRetentionHub';
 import ContinueTestsSection from './ContinueTestsSection';
+import ContinueReadingCard from './ContinueReadingCard';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const HomeBelowFold = lazyWithRetry(() => import('./HomeBelowFold'), lazy);
@@ -48,6 +49,16 @@ export default function HomePageView({
           />
         </div>
       )}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <ContinueReadingCard
+          lang={selectedLang === 'en' ? 'en' : 'hi'}
+          onContinue={(entry) => {
+            try { sessionStorage.setItem('rp_resume_reading_open', '1'); } catch {}
+            onSetNotesHubMode(entry.hub === 'maths' ? 'maths' : 'ncert');
+            onSetActiveTab('super-coaching');
+          }}
+        />
+      </div>
       <HeroSection
         onStartMock={() => onStartMock(railwayTests[0])}
         onExploreNotes={() => {

@@ -1,11 +1,12 @@
-import React, { useState, useMemo, lazy, Suspense } from 'react';
+import React, { useState, useMemo, useRef, lazy, Suspense } from 'react';
 import {
   ArrowLeft, Crown, Sparkles, BookOpen, FlaskConical, Table2,
   Lightbulb, Zap, CheckCircle2, Printer, Maximize2, X,
   Award, HelpCircle, RotateCcw, ChevronDown, ChevronUp, Play, Layers, Globe,
   GitBranch, Star, AlertTriangle, BarChart3, Bookmark, Check
 } from 'lucide-react';
-import { MathText } from '../QuestionContentRenderer';
+import { MathText, RichFormatText as RichHighlightText } from '../QuestionContentRenderer';
+import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
 import ProFeatureGate from './ProFeatureGate';
 import SectionFlowDiagramSVG from './SectionFlowDiagramSVG';
 import InfographicTemplateSVG from '../infographics/InfographicTemplateSVG';
@@ -63,49 +64,6 @@ function loadStorageMap(key) {
   }
 }
 
-/**
- * Renders **bold**, ==highlighted== key terms, `chips`, and $KaTeX$ cleanly at comfortable font scale.
- */
-function RichHighlightText({ text = '', className = '' }) {
-  const raw = String(text ?? '');
-  const parts = raw.split(/(==[^=]+==|\*\*[^*]+\*\*|`[^`]+`)/g);
-  return (
-    <span className={className}>
-      {parts.map((part, idx) => {
-        if (!part) return null;
-        if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
-          return (
-            <mark
-              key={idx}
-              className="px-1.5 py-0.5 mx-0.5 rounded-md bg-amber-400/25 text-amber-200 border border-amber-400/40 font-bold"
-            >
-              <MathText text={part.slice(2, -2)} />
-            </mark>
-          );
-        }
-        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-          return (
-            <strong key={idx} className="font-extrabold text-white">
-              <MathText text={part.slice(2, -2)} />
-            </strong>
-          );
-        }
-        if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
-          return (
-            <span
-              key={idx}
-              className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-800 text-teal-300 border border-slate-700 font-bold text-[13px]"
-            >
-              <MathText text={part.slice(1, -1)} />
-            </span>
-          );
-        }
-        return <MathText key={idx} text={part} />;
-      })}
-    </span>
-  );
-}
-
 export default function NcertProReader({
   chapterData,
   onBack,
@@ -125,6 +83,15 @@ export default function NcertProReader({
   const [activityPredictions, setActivityPredictions] = useState({});
   const [revisedMap, setRevisedMap] = useState(() => loadStorageMap(REVISION_STORAGE_KEY));
   const [masteryMap, setMasteryMap] = useState(() => loadStorageMap(MASTERY_STORAGE_KEY));
+  const readerRootRef = useRef(null);
+  const reader = useReaderEnhancements({
+    rootRef: readerRootRef,
+    progressKey: `ncert:${chapterData.id}`,
+    hub: 'ncert',
+    chapterId: chapterData.id,
+    title: pickLocalized(chapterData.title, lang),
+    lang,
+  });
 
   const pyqLookup = useMemo(() => new Map((chapterData.pyqBank || []).map((q) => [q.id, q])), [chapterData.pyqBank]);
   const isRevised = Boolean(revisedMap[chapterData.id]);
@@ -231,7 +198,7 @@ export default function NcertProReader({
   }, [pyqAnswers, pyqLookup]);
 
   return (
-    <div className="space-y-6 pb-14 print:hidden">
+    <div ref={readerRootRef} className={`space-y-6 pb-14 print:hidden ${reader.readerClassName}`} style={reader.readerStyle}>
       {/* Sticky Toolbar: Language + Read Depth + Revision + Pro A4 Booklet Export */}
       <div className="sticky top-14 sm:top-16 z-30 -mx-2 px-3 sm:px-4 py-3 rounded-2xl bg-[#070B18]/95 backdrop-blur-md border border-slate-800/90 shadow-xl space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -256,6 +223,8 @@ export default function NcertProReader({
               <Globe className="w-3.5 h-3.5" />
               <span>{lang === 'hi' ? 'अ -> English' : 'EN -> हिन्दी'}</span>
             </button>
+
+            <FontSizeControl fontScale={reader.fontScale} onChange={reader.changeFontScale} lang={lang} />
 
             <button
               onClick={toggleRevised}
@@ -319,6 +288,8 @@ export default function NcertProReader({
           )}
         </div>
       </div>
+
+      <ResumeReadingBanner sectionTitle={reader.resumedSectionTitle} lang={lang} />
 
       {/* Hero Banner */}
       <div className="rounded-3xl border border-emerald-500/30 bg-[#0A1022] overflow-hidden shadow-2xl">
@@ -447,7 +418,7 @@ export default function NcertProReader({
       {showConcepts && (
         <div className="space-y-7">
           {chapterData.sections.map((sec) => (
-            <section key={sec.id} className="rounded-3xl bg-slate-900/65 border border-slate-800 p-4 sm:p-7 space-y-5">
+            <section key={sec.id} data-rp-section={sec.id} data-rp-section-title={pickLocalized(sec.title, lang)} className="rounded-3xl bg-slate-900/65 border border-slate-800 p-4 sm:p-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
                 <div className="flex items-center gap-3">
                   <span className="px-3 py-1 rounded-xl bg-teal-500 text-slate-950 text-xs font-black">
