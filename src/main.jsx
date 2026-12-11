@@ -27,10 +27,35 @@ window.addEventListener('vite:preloadError', (event) => {
   }
 });
 
-// Register lightweight Network-First PWA Service Worker in production
+// Light-only design: clear any legacy stored dark preference on every load
+// (old browsers/profiles may still carry it) and pin the theme attribute.
+try {
+  ['railwayprep_theme_v1', 'railwayprep_theme', 'theme', 'rp_theme'].forEach((k) =>
+    localStorage.removeItem(k)
+  );
+  document.documentElement.dataset.theme = 'light';
+  document.documentElement.classList.remove('dark');
+} catch {}
+
+// Register lightweight Network-First PWA Service Worker in production.
+// Actively check for updates so stale bundles in old browsers refresh;
+// reload at most once when a new worker takes control (no loop: guarded
+// by sessionStorage flag + only when there was a previous controller).
 if (import.meta.env?.PROD && typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    try {
+      if (sessionStorage.getItem('rp_sw_reloaded_v3')) return;
+      sessionStorage.setItem('rp_sw_reloaded_v3', '1');
+    } catch {}
+    window.location.reload();
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker
+      .register('/sw.js', { updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
   });
 }
 

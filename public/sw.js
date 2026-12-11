@@ -1,5 +1,5 @@
-/* Network-First PWA Service Worker + Offline Train Travel Mode + Exam Alert Push (v2) */
-const CACHE_NAME = 'railwayprep-shell-v2';
+/* Network-First PWA Service Worker + Offline Train Travel Mode + Exam Alert Push (v3) */
+const CACHE_NAME = 'railwayprep-shell-v3';
 const TRAVEL_CACHE = 'railwayprep-travel-v1';
 const RUNTIME_MEDIA_PREFIXES = ['/fonts/', '/images/', '/maths-notes/', '/ncert-notes/', '/icons/', '/logo.webp', '/banner.svg', '/hero-cbt-visual.webp'];
 
@@ -124,8 +124,9 @@ self.addEventListener('fetch', (event) => {
   ) {
     event.respondWith(
       caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req)
+        // Stale-while-revalidate: serve cache instantly but always refresh
+        // in background so old browsers pick up new bundles next visit.
+        const network = fetch(req)
           .then((res) => {
             if (res && res.ok && RUNTIME_MEDIA_PREFIXES.some((p) => url.pathname.startsWith(p))) {
               const copy = res.clone();
@@ -134,6 +135,7 @@ self.addEventListener('fetch', (event) => {
             return res;
           })
           .catch(() => cached);
+        return cached || network;
       })
     );
   }
