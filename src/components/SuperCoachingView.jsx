@@ -291,7 +291,7 @@ export default function SuperCoachingView({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-w-0">
       {chapterLoadError && (
         <div className="mb-4 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center justify-between gap-3">
           <span>{chapterLoadError}</span>
@@ -480,7 +480,7 @@ export default function SuperCoachingView({
                 placeholder={catalogLang === 'hi' ? 'गणित अध्याय या टॉपिक खोजें...' : 'Search Maths chapter...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-teal-500"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
               />
             </div>
           </div>
@@ -582,7 +582,7 @@ export default function SuperCoachingView({
                               </span>
                             </div>
                           ) : (
-                            <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">
+                            <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
                               <span>{ch.typesCount} Types • {ch.methodsPerQuestion}</span>
                               <span className="inline-flex items-center gap-1">
                                 <Lock className="w-3 h-3" />
@@ -671,7 +671,7 @@ export default function SuperCoachingView({
                 placeholder={catalogLang === 'hi' ? 'अध्याय या टॉपिक खोजें...' : 'Search chapter or topic...'}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-teal-500"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
               />
             </div>
           </div>
@@ -800,7 +800,7 @@ export default function SuperCoachingView({
                                 </a>
                               </div>
                             ) : (
-                              <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-500">
+                              <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
                                 <span>{ch.pages} NCERT Pages</span>
                                 <span className="inline-flex items-center gap-1">
                                   <Lock className="w-3 h-3" />
@@ -847,7 +847,7 @@ export default function SuperCoachingView({
                 placeholder="Search notes, formulas..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-teal-500 transition-colors"
+                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-teal-500 transition-colors"
               />
             </div>
           </div>
@@ -951,11 +951,11 @@ export default function SuperCoachingView({
       )}
 
       {showExportModal && (
-        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="max-w-md w-full bg-[#090D1A] border border-teal-500/40 rounded-3xl p-6 shadow-2xl relative space-y-4">
+        <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-[#090D1A] border border-teal-500/40 rounded-2xl sm:rounded-3xl p-5 pt-12 sm:p-6 shadow-2xl relative space-y-4 my-auto">
             <button
               onClick={() => setShowExportModal(false)}
-              className="absolute top-4 right-4 p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+              className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

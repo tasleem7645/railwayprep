@@ -149,7 +149,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
   return (
     <div className="bg-white text-[#1C2733]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#68707A] mb-3">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#5B6570] mb-3">
           <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="hover:underline">{page.crumb.replace(' Cutoff', '')}</a>
@@ -159,7 +159,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
 
         <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">{page.heading}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">{page.intro}</p>
-        <p className="mt-3 border border-[#F0C9A8] bg-[#FFF7EF] rounded-lg px-4 py-3 text-[14px] text-[#7A3E0A] leading-relaxed">
+        <p className="mt-3 border border-l-[6px] border-[#F0C9A8] border-l-[#F06414] bg-[#FFF7EF] rounded-lg px-4 py-3 text-[14px] font-medium text-[#7A3E0A] leading-relaxed">
           These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official
           RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB
           notice for the real cutoff.
@@ -170,24 +170,24 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
           return (
             <section key={track.label} className="mt-9">
               <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{track.label}</h2>
-              <p className="mt-1 text-[14px] text-[#68707A]">{allIndia.label}. {allIndia.note}</p>
+              <p className="mt-1 text-[14px] text-[#5B6570]">{allIndia.label}. {allIndia.note}</p>
 
               <h3 className="mt-5 text-[17px] font-bold text-[#102A43]">All-India expected benchmark by category</h3>
               <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
-                <table className="w-full text-[15px]">
+                <table className="w-full min-w-[560px] text-[15px]">
                   <thead>
                     <tr className="border-b border-[#DFE3E8] bg-[#F7F8FA] text-left">
-                      <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Category</th>
+                      <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">Category</th>
                       {CUTOFF_CATEGORIES.map((cat) => (
-                        <th key={cat} scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
+                        <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td className="px-4 py-2.5">Expected safe score / {allIndia.maxMarks}</td>
+                      <td className="px-3 sm:px-4 py-2.5">Expected safe score / {allIndia.maxMarks}</td>
                       {CUTOFF_CATEGORIES.map((cat) => (
-                        <td key={cat} className="px-4 py-2.5 text-right tabular-nums font-semibold">{allIndia.cutoffs[cat]}</td>
+                        <td key={cat} className="px-3 sm:px-4 py-2.5 text-right tabular-nums font-semibold">{allIndia.cutoffs[cat]}</td>
                       ))}
                     </tr>
                   </tbody>
@@ -199,10 +199,10 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
                 <table className="w-full text-[15px] min-w-[640px]">
                   <thead>
                     <tr className="border-b border-[#DFE3E8] bg-[#F7F8FA] text-left">
-                      <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">RRB zone</th>
-                      <th scope="col" className="px-4 py-2.5 font-semibold text-[#102A43]">Competition</th>
+                      <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">RRB zone</th>
+                      <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">Competition</th>
                       {CUTOFF_CATEGORIES.map((cat) => (
-                        <th key={cat} scope="col" className="px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
+                        <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
                       ))}
                     </tr>
                   </thead>
@@ -211,10 +211,10 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
                       const bench = getCutoffBenchmark(track.test, zone.code);
                       return (
                         <tr key={zone.code} className="border-b border-[#EEF1F4] last:border-0">
-                          <td className="px-4 py-2.5">{zone.name}</td>
-                          <td className="px-4 py-2.5 text-[#3D4A57]">{zone.competition}</td>
+                          <td className="px-3 sm:px-4 py-2.5">{zone.name}</td>
+                          <td className="px-3 sm:px-4 py-2.5 text-[#3D4A57]">{zone.competition}</td>
                           {CUTOFF_CATEGORIES.map((cat) => (
-                            <td key={cat} className="px-4 py-2.5 text-right tabular-nums">{bench.cutoffs[cat]}</td>
+                            <td key={cat} className="px-3 sm:px-4 py-2.5 text-right tabular-nums">{bench.cutoffs[cat]}</td>
                           ))}
                         </tr>
                       );
@@ -230,27 +230,27 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
           <h2 className="text-[18px] font-bold text-[#102A43]">Reach the safe score</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
-              <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 {page.examLink.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/mock-tests" onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/mock-tests" onClick={nav('mock-tests')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 Full CBT mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 Today&apos;s daily quiz (10 questions) <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 Zone cutoff &amp; competition explorer tool <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
@@ -275,7 +275,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
               </details>
             ))}
           </div>
-          <p className="mt-4 text-[13px] text-[#68707A] leading-relaxed">
+          <p className="mt-4 text-[13px] text-[#5B6570] leading-relaxed">
             RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
             Railway Recruitment Boards. Official cutoffs are published only by your zone RRB with the result.
           </p>

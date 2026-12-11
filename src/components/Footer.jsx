@@ -36,8 +36,8 @@ export default function Footer({
   };
 
   return (
-    <footer className="rp-navy-chrome rp-footer-navy print:hidden border-t border-[#0D2238] text-slate-300 text-[14px] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24 lg:py-9">
+    <footer className="rp-site-footer rp-navy-chrome rp-footer-navy print:hidden border-t border-[#0D2238] text-slate-300 text-[14px] relative">
+      <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24 lg:py-9">
         {/* Top Architectural 4-Column Directory (Balanced Heights per Footer.design) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Col 1: Brand Identity & Status */}
@@ -288,11 +288,6 @@ export default function Footer({
                   <span>Paramedical 2026 Answer Key</span>
                 </a>
               </li>
-              <li><a href="/tools/free-railway-tools" onClick={(e) => handleAnchorNav(e, 'tools/free-railway-tools')} className="hover:text-white transition-colors block font-semibold text-slate-200">Free Railway Tools</a></li>
-              <li><a href="/contribute" onClick={(e) => handleAnchorNav(e, 'contribute')} className="hover:text-white transition-colors block">Fix Questions, Earn Points</a></li>
-              <li><a href="/open-question-bank" onClick={(e) => handleAnchorNav(e, 'open-question-bank')} className="hover:text-white transition-colors block">Open Question Bank</a></li>
-              <li><a href="/daily-quiz-widget" onClick={(e) => handleAnchorNav(e, 'daily-quiz-widget')} className="hover:text-white transition-colors block">Daily Quiz Widget for Websites</a></li>
-              <li><a href="/telegram-daily-question" onClick={(e) => handleAnchorNav(e, 'telegram-daily-question')} className="hover:text-white transition-colors block">Daily Question on Telegram</a></li>
               <li>
                 <a
                   href="/tools/rrb-answer-key-calculator"
@@ -385,7 +380,7 @@ export default function Footer({
             </div>
             <p className="text-xs text-slate-400">
               Join {community.membersCount} for daily revision quizzes, 21-RRB PDF alerts &amp; direct support at{' '}
-              <a href={`mailto:${community.emailContact}`} className="text-[#7FB3E0] hover:underline font-mono">
+              <a href={`mailto:${community.emailContact}`} className="text-[#7FB3E0] hover:underline font-mono break-all">
                 {community.emailContact}
               </a>
             </p>
@@ -396,7 +391,7 @@ export default function Footer({
               href={community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official'}
               target="_blank"
               rel="noopener noreferrer"
-              className="rp-cta-primary inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-2 font-bold text-xs"
+              className="rp-cta-primary inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 font-bold text-xs"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Alerts ({community.telegramAlertsChannelName || '@RRB_Alerts_Official'})</span>
@@ -405,7 +400,7 @@ export default function Footer({
               href={community.telegramChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold text-xs transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold text-xs transition-colors"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Study ({community.telegramChannelName})</span>
@@ -414,7 +409,7 @@ export default function Footer({
               href={community.telegramBotUrl || 'https://t.me/RailwayPrepOfficialBot'}
               target="_blank"
               rel="noopener noreferrer"
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
+              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Notes Bot</span>
@@ -423,7 +418,7 @@ export default function Footer({
             <a
               href="/contact-us"
               onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
+              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-slate-400" />
               <span>Contact</span>
@@ -449,7 +444,7 @@ export default function Footer({
             <a
               href="/about-us"
               onClick={(e) => handleAnchorNav(e, 'about-us')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               About Us
             </a>
@@ -457,7 +452,7 @@ export default function Footer({
             <a
               href="/pricing"
               onClick={(e) => handleAnchorNav(e, 'pricing')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors font-semibold text-slate-300"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors font-semibold text-slate-300"
             >
               Pricing (₹{payments.passProPrice})
             </a>
@@ -465,7 +460,7 @@ export default function Footer({
             <a
               href="/privacy-policy"
               onClick={(e) => handleAnchorNav(e, 'privacy-policy')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               Privacy Policy
             </a>
@@ -473,7 +468,7 @@ export default function Footer({
             <a
               href="/terms-and-conditions"
               onClick={(e) => handleAnchorNav(e, 'terms-and-conditions')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               Terms &amp; Conditions
             </a>
@@ -481,7 +476,7 @@ export default function Footer({
             <a
               href="/refund-policy"
               onClick={(e) => handleAnchorNav(e, 'refund-policy')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               Refund Policy
             </a>
@@ -489,7 +484,7 @@ export default function Footer({
             <a
               href="/shipping-policy"
               onClick={(e) => handleAnchorNav(e, 'shipping-policy')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               Digital Delivery
             </a>
@@ -497,7 +492,7 @@ export default function Footer({
             <a
               href="/disclaimer"
               onClick={(e) => handleAnchorNav(e, 'disclaimer')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               Disclaimer
             </a>
@@ -505,7 +500,7 @@ export default function Footer({
             <a
               href="/contact-us"
               onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
             >
               Contact Us
             </a>
@@ -515,7 +510,7 @@ export default function Footer({
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal('privacy')}
-                  className="inline-flex items-center min-h-[28px] px-1 hover:text-white transition-colors cursor-pointer text-slate-300"
+                  className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors cursor-pointer text-slate-300"
                 >
                   Quick Policy Viewer
                 </button>

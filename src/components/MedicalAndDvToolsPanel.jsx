@@ -232,12 +232,12 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
         ? {
             ok: true,
             badge: 'SC/ST CERTIFICATE LIFETIME VALID ✓',
-            msg: 'The SC/ST caste certificate remains valid for life (Central Government format, as per Annexure-I of the Railway notification).',
+            msg: 'SC/ST Caste Certificate valid lifetime hota hai (Central Govt Format per Railway Notification Annexure-I).',
           }
         : {
             ok: false,
             badge: 'ISSUED AFTER CUT-OFF ⚠️',
-            msg: 'Ideally, the certificate should have been issued before the closing date; please also carry any earlier certificate available with you to document verification.',
+            msg: 'Ideally certificate issue date closing date se pehle honi chahiye; purana available certificate bhi DV mein saath le jaayein.',
           };
     }
 
@@ -254,13 +254,13 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
         return {
           ok: true,
           badge: `VALID EWS FY ${fyStartYear}–${String(fyStartYear + 1).slice(-2)} ✓`,
-          msg: `Your EWS Income & Asset Certificate (Annexure-III) was issued within financial year ${fyStartYear}-${fyStartYear + 1} and before the closing date — fully valid.`,
+          msg: `Aapka EWS Income & Asset Certificate (Annexure-III) financial year ${fyStartYear}-${fyStartYear + 1} aur closing date ke andar bana hai — 100% safe!`,
         };
       }
       return {
         ok: false,
         badge: afterClosing ? 'POST-CLOSING EWS ⚠️' : 'EXPIRED FINANCIAL YEAR ❌',
-        msg: `The EWS certificate must belong to the notification financial year (issued between ${fyStartYear}-04-01 and ${closingDate}). Please keep both the earlier and the new certificate, along with a self-declaration, ready.`,
+        msg: `EWS certificate Notification wale Financial Year (${fyStartYear}-04-01 se ${closingDate} ke beech) ka hona zaroori hai. Purana + naya dono + self-declaration ready rakhein.`,
       };
     }
 
@@ -269,13 +269,13 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
       return {
         ok: true,
         badge: 'VALID CENTRAL OBC-NCL ✓',
-        msg: 'Your OBC-NCL certificate was issued within the one-year window before the closing date. Please ensure it is in the Central Government format (Annexure-II, not the State OBC format) and signed by the Tehsildar/SDM.',
+        msg: 'Aapka OBC-NCL certificate Closing Date ke 1 year window mein bana hai. Ensure Central Govt format (Annexure-II — Not State OBC) par Tehsildar/SDM sign ho.',
       };
     }
     return {
       ok: false,
       badge: afterClosing ? 'NEW CERTIFICATE (AFFIDAVIT / OLD REQ)' : 'OLDER THAN 1 YEAR ⚠️',
-      msg: 'An OBC-NCL (Non-Creamy Layer) certificate issued within one year before the closing date is usually required; along with the earlier certificate, please obtain a fresh Central OBC-NCL certificate for the latest financial year.',
+      msg: 'OBC-NCL (Non-Creamy Layer) usually 1 year ke andar aur Closing Date se pehle ka maanga jaata hai; purane ke saath latest Financial Year ka fresh Central OBC-NCL zaroor banwa lein.',
     };
   }, [dvCategory, certDate, closingDate]);
 
@@ -301,8 +301,8 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
           </h2>
           <p className="text-xs text-slate-400 mt-0.5">
             {subMode === 'medical'
-              ? 'Check your colour vision and distant vision before the ALP / Station Master A-1 and A-2 medical screening.'
-              : 'Check OBC-NCL and EWS financial-year validity and common document-verification pitfalls in 30 seconds.'}
+              ? 'ALP / Station Master A-1 & A-2 Medical screening se pehle Colour Vision aur Distant Vision pre-check karein.'
+              : 'OBC-NCL, EWS Financial Year validity aur DV rejection pitfalls 30 second mein check karein.'}
           </p>
         </div>
 
@@ -331,7 +331,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
       {subMode === 'medical' ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Card 1: Ishihara Color Blindness Test */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
+          <div className="p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-black text-cyan-300 uppercase">Test 1 • Colour Vision</div>
@@ -366,7 +366,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                     inputMode="numeric"
                     value={plateInput}
                     onChange={(e) => setPlateInput(e.target.value)}
-                    placeholder="Enter the number you can see..."
+                    placeholder="Jo number dikh raha hai likhein..."
                     className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                   />
                   <button
@@ -391,8 +391,8 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                   </div>
                   <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                     {colorCorrectCount === ISHIHARA_PLATES.length
-                      ? 'Excellent. Your red-green colour discrimination is normal and consistent with the A-1 / A-2 Ishihara screening criteria.'
-                      : 'Some plates were missed. Please retake the test at full screen brightness without a blue-light or night filter, or consult an eye specialist.'}
+                      ? 'Shabaash! Normal Red-Green colour discrimination — A-1 / A-2 Ishihara screening criteria ke anukul.'
+                      : 'Kuch plates miss hui hain. Screen brightness full rakhkar bina blue-light/night-filter ke re-test karein ya eye specialist checkup karwayein.'}
                   </p>
                 </div>
 
@@ -424,7 +424,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
           </div>
 
           {/* Card 2: Landolt C Visual Acuity (6/6, 6/9) Check */}
-          <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
+          <div className="p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-black text-amber-300 uppercase">Test 2 • Distant Acuity</div>
@@ -435,7 +435,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
               </span>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white flex flex-col items-center justify-center min-h-[210px] border-4 border-slate-800">
+            <div className="p-4 sm:p-6 rounded-2xl bg-white flex flex-col items-center justify-center min-h-[210px] border-4 border-slate-800">
               <div
                 style={{
                   width: LANDOLT_LEVELS[acuityIdx].px,
@@ -453,12 +453,12 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                   />
                 </svg>
               </div>
-              <p className="text-[11px] text-slate-500 font-bold mt-6">
-                Hold your phone at arm's length (approximately 50–60 cm) and indicate the direction of the opening in the C:
+              <p className="text-[11px] text-slate-400 font-bold mt-6">
+                Phone ko haath bhar (~50–60 cm) door rakhkar batayein C ka khula hissa kis taraf hai:
               </p>
             </div>
 
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
               {[
                 { dir: 'up', label: 'Up', Icon: ArrowUp },
                 { dir: 'right', label: 'Right', Icon: ArrowRight },
@@ -469,7 +469,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                   key={dir}
                   type="button"
                   onClick={() => handleAcuityGuess(dir)}
-                  className="py-2.5 rounded-xl bg-slate-950 hover:bg-teal-500 hover:text-slate-950 border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  className="min-h-[44px] py-2.5 px-1 rounded-xl bg-slate-950 hover:bg-teal-500 hover:text-slate-950 border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                   <span>{label}</span>
@@ -500,14 +500,14 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
             )}
 
             <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-[11px] text-slate-400 leading-relaxed">
-              <strong className="text-slate-200">Note:</strong> The official RRB medical officer checks the <b>A-1 standard (6/6 without glasses, no LASIK mark)</b> for Railway ALP and the <b>A-2 standard (6/9 without glasses)</b> for Station Master. This simulator is intended only as a quick practice screening.
+              <strong className="text-slate-200">Note:</strong> Railway ALP ke liye <b>A-1 standard (6/6 without glasses, zero LASIK mark)</b> aur Station Master ke liye <b>A-2 standard (6/9 without glasses)</b> official RRB doctor check karta hai. Yeh simulator sirf quick practice screening ke liye hai.
             </div>
           </div>
         </div>
       ) : (
         /* TAB 2: DV & CASTE CRUCIAL DATE CHECKER */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
+          <div className="lg:col-span-7 p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
             <h3 className="text-base font-black text-white flex items-center gap-2">
               <Calendar className="w-4 h-4 text-emerald-400" />
               <span>Crucial Date &amp; Financial Year Validator</span>
@@ -530,13 +530,13 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
               </div>
               <div>
                 <label className="block text-slate-400 font-bold mb-1">Reservation Category</label>
-                <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-950 border border-slate-700">
+                <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-950 border border-slate-700 min-w-0">
                   {['OBC-NCL', 'EWS', 'SC/ST', 'UR'].map((c) => (
                     <button
                       key={c}
                       type="button"
                       onClick={() => setDvCategory(c)}
-                      className={`py-1.5 rounded-lg font-black text-[11px] cursor-pointer ${
+                      className={`min-h-[36px] py-1.5 px-0.5 rounded-lg font-black text-[10px] min-[420px]:text-[11px] cursor-pointer break-words ${
                         dvCategory === c ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:text-white'
                       }`}
                     >
@@ -584,7 +584,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-5 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-3.5">
+          <div className="lg:col-span-5 p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-3.5">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black text-white flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-teal-400" />
@@ -602,7 +602,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
               },
               {
                 key: 'nameMatch',
-                label: "Name and father's name spellings match the Class 10 marksheet, Aadhaar and application form exactly (or a notarised affidavit is ready)",
+                label: 'Name & Father Name spelling 10th Marksheet, Aadhaar aur Form se 100% same hai (ya Notary Affidavit ready)',
               },
               {
                 key: 'originals',
@@ -610,11 +610,11 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
               },
               {
                 key: 'noc',
-                label: 'NOC certificate (only for candidates already employed in a Government/PSU job)',
+                label: 'NOC Certificate (sirf unke liye jo pehle se Govt/PSU job mein hain)',
               },
               {
                 key: 'photoId',
-                label: '4–6 passport photographs matching the application form + E-Call Letter upper/lower tear-off foil',
+                label: 'Form wali 4-6 passport photos + E-Call Letter upper/lower tear-off foil',
               },
             ].map((item) => (
               <label

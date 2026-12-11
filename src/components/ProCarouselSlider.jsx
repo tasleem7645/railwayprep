@@ -276,7 +276,7 @@ export default function ProCarouselSlider({
 
       {/* Bottom Dots + Auto-Play Pause/Resume Control */}
       {(showDots || autoPlayMs > 0) && total > 1 && (
-        <div className="mt-2.5 flex items-center justify-center gap-2">
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1 sm:gap-2 max-w-full overflow-x-auto no-scrollbar">
           {autoPlayMs > 0 && (
             <button
               type="button"
@@ -300,7 +300,7 @@ export default function ProCarouselSlider({
                     onClick={() => scrollToSlide(idx)}
                     aria-label={`Go to slide ${idx + 1} of ${total}`}
                     aria-current={active ? 'true' : undefined}
-                    className="min-w-[32px] min-h-[40px] p-2 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-teal-400 rounded-full flex items-center justify-center"
+                    className="min-w-[28px] min-h-[40px] p-1.5 sm:p-2 cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-teal-400 rounded-full flex items-center justify-center"
                   >
                     <span
                       className={`block h-1.5 rounded-full transition-all duration-300 ${

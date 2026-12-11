@@ -41,7 +41,7 @@ export default function LeaderboardCard({ limit = 10 }) {
     <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 mt-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-[17px] sm:text-lg font-bold text-[#102A43]">
-          <Trophy className="w-5 h-5 text-[#F06414]" aria-hidden="true" />
+          <Trophy className="w-5 h-5 text-[#B34A08]" aria-hidden="true" />
           Leaderboard
         </h2>
         <div className="flex rounded-md border border-[#DFE3E8] overflow-hidden" role="tablist" aria-label="Leaderboard period">
@@ -55,7 +55,7 @@ export default function LeaderboardCard({ limit = 10 }) {
               role="tab"
               aria-selected={period === value}
               onClick={() => setPeriod(value)}
-              className={`px-3.5 py-1.5 text-sm font-semibold cursor-pointer ${
+              className={`min-h-[40px] px-3 sm:px-3.5 py-1.5 text-sm font-semibold cursor-pointer ${
                 period === value ? 'bg-[#102A43] text-white' : 'bg-white text-[#3D4A57] hover:bg-[#F2F4F7]'
               }`}
             >
@@ -64,14 +64,14 @@ export default function LeaderboardCard({ limit = 10 }) {
           ))}
         </div>
       </div>
-      <p className="mt-1 text-sm text-[#5B6570]">
+      <p className="mt-1 text-sm text-[#4A5560]">
         Ranked by best mock test score. Every student who attempts a test is included automatically.
       </p>
 
       {rows === null ? (
-        <p className="mt-4 text-sm text-[#5B6570]">Loading leaderboard…</p>
+        <p className="mt-4 text-sm text-[#4A5560]">Loading leaderboard…</p>
       ) : rows.length === 0 ? (
-        <p className="mt-4 text-sm text-[#5B6570]">
+        <p className="mt-4 text-sm text-[#4A5560]">
           {failed
             ? 'The leaderboard could not be loaded right now. Please try again shortly.'
             : period === 'daily'
@@ -80,9 +80,9 @@ export default function LeaderboardCard({ limit = 10 }) {
         </p>
       ) : (
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full text-left text-sm sm:text-[15px]">
+          <table className="w-full min-w-[440px] text-left text-sm sm:text-[15px]">
             <thead>
-              <tr className="border-b border-[#DFE3E8] text-[#5B6570]">
+              <tr className="border-b border-[#DFE3E8] text-[#4A5560]">
                 <th className="py-2 pr-2 font-semibold w-12">Rank</th>
                 <th className="py-2 pr-2 font-semibold">Student</th>
                 <th className="py-2 pr-2 font-semibold hidden sm:table-cell">Target Exam</th>
@@ -95,7 +95,7 @@ export default function LeaderboardCard({ limit = 10 }) {
               {rows.map((r) => (
                 <tr key={`${r.rank}-${r.display_name}`} className="border-b border-[#EEF1F4] last:border-0">
                   <td className="py-2.5 pr-2 font-bold text-[#102A43] tabular-nums">{r.rank}</td>
-                  <td className="py-2.5 pr-2 font-semibold text-[#1C2733]">{r.display_name}</td>
+                  <td className="py-2.5 pr-2 font-semibold text-[#1C2733] break-words max-w-[160px]">{r.display_name}</td>
                   <td className="py-2.5 pr-2 text-[#3D4A57] hidden sm:table-cell">{r.target_exam || '—'}</td>
                   <td className="py-2.5 pr-2 text-right font-bold text-[#1E7A46] tabular-nums">
                     {r.best_score_pct != null ? `${Number(r.best_score_pct).toFixed(1)}%` : '—'}

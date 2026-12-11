@@ -50,14 +50,14 @@ export default function AdBanner({
   // House Study Promo Unit (Displayed before AdSense slots go live or when Pass Pro promo is active)
   if (slot === 'result') {
     return (
-      <div className={`p-4 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] my-4 shadow-sm ${className}`}>
+      <div className={`p-4 rounded-lg bg-[#FFF7F2] border-2 border-[#F06414]/45 my-4 shadow-[0_2px_10px_rgba(240,100,20,0.10)] ${className}`}>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] flex items-center justify-center shrink-0">
               <Crown className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)]">
                   Featured Plan
                 </span>
@@ -87,14 +87,14 @@ export default function AdBanner({
   }
 
   return (
-    <div className={`w-full p-3 sm:p-4 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] my-4 shadow-sm ${className}`}>
+    <div className={`w-full p-3 sm:p-4 rounded-lg bg-[#FFF7F2] border-2 border-[#F06414]/45 my-4 shadow-[0_2px_10px_rgba(240,100,20,0.10)] ${className}`}>
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-start sm:items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] flex items-center justify-center shrink-0">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
               <span className="text-[9px] font-black uppercase px-1.5 py-0.2 rounded bg-[var(--rp-surface-elevated)] text-[var(--rp-text-muted)] border border-[var(--rp-border)]">
                 Study Resource • Pro Vault
               </span>
@@ -106,12 +106,12 @@ export default function AdBanner({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+        <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto justify-stretch sm:justify-end">
           {onOpenPdfModal && (
             <button
               type="button"
               onClick={onOpenPdfModal}
-              className="px-3.5 py-2 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+              className="flex-1 sm:flex-none min-h-[44px] justify-center text-center px-3.5 py-2 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Solved Shift PDFs</span>
@@ -122,7 +122,7 @@ export default function AdBanner({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Free Telegram PDFs"
-            className="px-3.5 py-2 rounded-md bg-[var(--rp-surface)] hover:bg-[var(--rp-surface-elevated)] text-[#1D6FB8] border border-[var(--rp-border)] font-bold text-xs flex items-center gap-1.5 transition-all"
+            className="min-h-[44px] px-3.5 py-2 rounded-md bg-white hover:bg-[var(--rp-surface-elevated)] text-[#1D6FB8] border border-[var(--rp-border)] font-bold text-xs flex items-center gap-1.5 transition-all"
           >
             <Send className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Free Telegram PDFs</span>

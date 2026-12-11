@@ -17,7 +17,7 @@ export default function AffiliateBooksSection() {
   });
 
   return (
-    <section className="py-12 border-t border-slate-800/80 bg-[#070B18]">
+    <section className="py-8 sm:py-12 border-t border-slate-800/80 bg-[#070B18]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -34,7 +34,7 @@ export default function AffiliateBooksSection() {
           </p>
 
           {/* Subject Filter Tabs */}
-          <div className="flex items-center justify-center gap-2 mt-5 overflow-x-auto no-scrollbar">
+          <div className="flex items-center justify-start sm:justify-center gap-2 mt-5 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
             {[
               { key: 'all', label: 'All Books' },
               { key: 'maths', label: 'Mathematics' },
@@ -44,7 +44,7 @@ export default function AffiliateBooksSection() {
               <button
                 key={f.key}
                 onClick={() => setSelectedSubject(f.key)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedSubject === f.key
                     ? 'bg-amber-400 text-slate-950 font-black shadow-md shadow-amber-400/20'
                     : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800'
@@ -96,7 +96,7 @@ export default function AffiliateBooksSection() {
                 </h3>
 
                 {/* Edition & Syllabus Note (Amazon Associates Compliant — Live Pricing on Amazon) */}
-                <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-4 pt-1 border-t border-slate-800/80">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-slate-400 mb-4 pt-1 border-t border-slate-800/80">
                   <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Syllabus Matched
                   </span>
@@ -116,7 +116,7 @@ export default function AffiliateBooksSection() {
                     subject_filter: selectedSubject,
                   })
                 }
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-amber-500/20 active:scale-98 transition-all"
+                className="w-full min-h-[44px] py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-amber-500/20 active:scale-98 transition-all"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />
                 <span>View on Amazon.in</span>
@@ -127,7 +127,7 @@ export default function AffiliateBooksSection() {
         </div>
 
         {/* Affiliate Disclosure Notice */}
-        <div className="text-center text-[11px] text-slate-500 mt-8">
+        <div className="text-center text-[11px] text-slate-400 mt-8">
           *Disclosure: As an Amazon Associate, we earn from qualifying purchases at no additional cost to you.
         </div>
 

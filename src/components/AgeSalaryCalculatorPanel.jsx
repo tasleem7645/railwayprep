@@ -99,7 +99,7 @@ export default function AgeSalaryCalculatorPanel() {
       {/* SUB-MODE A: AGE ELIGIBILITY CHECKER */}
       {subMode === 'age' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
             <div>
               <h2 className="text-lg font-black text-white flex items-center gap-2">
                 <Cake className="w-5 h-5 text-teal-400" />
@@ -177,7 +177,7 @@ export default function AgeSalaryCalculatorPanel() {
             )}
           </div>
 
-          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
+          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-4">
             <h3 className="text-sm font-black uppercase tracking-wider text-slate-300">
               Railway Recruitment Age Benchmark Matrix
             </h3>
@@ -213,7 +213,7 @@ export default function AgeSalaryCalculatorPanel() {
             ) : (
               <div className="text-xs text-rose-300">कृपया सही जन्म-तिथि और Cut-off दिनांक चुनें।</div>
             )}
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-slate-400">
               *अधिकृत CEN विज्ञापन की आयु-गणना तिथि और विशेष Covid/सरकारी छूट की अंतिम पुष्टि आधिकारिक RRB नोटिफिकेशन से अवश्य करें।
             </p>
           </div>
@@ -223,7 +223,7 @@ export default function AgeSalaryCalculatorPanel() {
       {/* SUB-MODE B: 7TH CPC SALARY CALCULATOR */}
       {subMode === 'salary' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
             <div>
               <h2 className="text-lg font-black text-white flex items-center gap-2">
                 <IndianRupee className="w-5 h-5 text-amber-400" />
@@ -269,7 +269,7 @@ export default function AgeSalaryCalculatorPanel() {
 
                 <div>
                   <label className="font-bold text-slate-300 block mb-1.5">Posting City HRA Class</label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {[
                       { code: 'X', label: 'X (Metro)' },
                       { code: 'Y', label: 'Y (Tier-2)' },
@@ -279,7 +279,7 @@ export default function AgeSalaryCalculatorPanel() {
                         key={c.code}
                         type="button"
                         onClick={() => setCityClass(c.code)}
-                        className={`py-2 rounded-xl font-bold text-xs cursor-pointer border ${
+                        className={`min-h-[40px] py-2 px-1 rounded-xl font-bold text-[11px] min-[420px]:text-xs cursor-pointer border break-words ${
                           cityClass === c.code
                             ? 'bg-amber-500 text-slate-950 border-amber-400 font-black'
                             : 'bg-slate-950 text-slate-300 border-slate-800'
@@ -321,7 +321,7 @@ export default function AgeSalaryCalculatorPanel() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-amber-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-4">
             <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
               {salaryResult.preset.levelTag} • City {cityClass} ({salaryResult.hraPct}% HRA)
             </div>
@@ -374,7 +374,7 @@ export default function AgeSalaryCalculatorPanel() {
               <span>Share Salary Estimate on WhatsApp</span>
             </button>
 
-            <p className="text-[10px] text-slate-500">
+            <p className="text-[10px] text-slate-400">
               *अनुमानित 7th CPC गणना (रात्रि ड्यूटी, ओवरटाइम, नेशनल हॉलिडे और विभागीय भत्ते वास्तविक ड्यूटी अनुसार अतिरिक्त हो सकते हैं)।
             </p>
           </div>

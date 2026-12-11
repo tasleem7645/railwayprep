@@ -38,8 +38,8 @@ export default function ContinueTestsSection({
 
   return (
     <section aria-label={heading} className="space-y-3">
-      <div className="flex items-center gap-2">
-        <PauseCircle className="w-5 h-5 text-[#F06414]" />
+      <div className="flex flex-wrap items-center gap-2">
+        <PauseCircle className="w-5 h-5 text-[#B34A08]" />
         <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
           {heading}
         </h2>
@@ -57,16 +57,16 @@ export default function ContinueTestsSection({
           return (
             <div
               key={s.testId}
-              className="p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col gap-3"
+              className="min-w-0 p-4 rounded-lg bg-[#FFF7EF] border border-l-4 border-[#F0C9A8] border-l-[#F06414] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col gap-3"
             >
               <div className="min-w-0">
                 <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase tracking-wide">
                   {KIND_LABELS[s.kind] || 'Mock Test'}
                 </span>
-                <h3 className="text-sm font-semibold text-[#1C2733] mt-1.5 line-clamp-2">
+                <h3 className="text-sm font-semibold text-[#1C2733] mt-1.5 line-clamp-2 break-words">
                   {titleFor(s)}
                 </h3>
-                <p className="text-xs text-[#68707A] mt-1 tabular-nums">
+                <p className="text-xs text-[#5B6570] mt-1 tabular-nums">
                   Question {(s.currentIndex || 0) + 1}
                   {total ? ` of ${total}` : ''} • {answered} answered
                   {timeLeft ? ` • ${timeLeft}` : ''}
@@ -84,12 +84,12 @@ export default function ContinueTestsSection({
                   </div>
                 )}
               </div>
-              <div className="flex items-center gap-2 mt-auto">
+              <div className="flex flex-wrap items-center gap-2 mt-auto">
                 <button
                   type="button"
                   disabled={Boolean(loadingTestId)}
                   onClick={() => onResumeTest?.(s.testId)}
-                  className="h-[38px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] disabled:opacity-60 text-white font-semibold text-[13px] flex items-center gap-1.5 cursor-pointer"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] disabled:opacity-60 text-white font-bold text-[13px] flex items-center gap-1.5 cursor-pointer text-center"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>{loading ? 'Loading…' : 'Resume Test'}</span>
@@ -97,7 +97,7 @@ export default function ContinueTestsSection({
                 <button
                   type="button"
                   onClick={() => onDiscardSavedSession?.(s.testId)}
-                  className="h-[38px] px-3 rounded-md bg-white hover:bg-[#FBEDEB] border border-[#DFE3E8] text-[#B42318] font-semibold text-[13px] flex items-center gap-1.5 cursor-pointer"
+                  className="justify-center min-h-[44px] px-3 rounded-md bg-white hover:bg-[#FBEDEB] border border-[#DFE3E8] text-[#B42318] font-semibold text-[13px] flex items-center gap-1.5 cursor-pointer"
                   aria-label={`Discard saved progress for ${titleFor(s)}`}
                 >
                   <Trash2 className="w-3.5 h-3.5" />

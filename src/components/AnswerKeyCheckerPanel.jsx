@@ -41,14 +41,12 @@ import {
   Tag,
   LayoutGrid,
   ArrowUpRight,
-  Crown,
-  LogIn,
-  Gift,
-  Wallet,
   Send,
   Stethoscope,
 } from 'lucide-react';
 import AiInlineActionCard from './AiInlineActionCard';
+import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
+import AnswerKeyDistribution from './AnswerKeyDistribution';
 import {
   parseRrbAnswerKey,
   buildShiftKey,
@@ -88,8 +86,6 @@ import {
 import {
   computeWalletCheckoutQuote,
   getEffectiveWalletBalance,
-  isSurpriseGiftScratched,
-  markSurpriseGiftScratched,
 } from '../utils/studyWallet';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -125,16 +121,16 @@ const QUICK_EXAM_SWITCHER = [
 
 const CHECKER_FAQS = [
   {
-    q: 'How to check RRB Answer Key directly via Digialm URL without downloading HTML?',
-    a: 'Open your official RRB regional response sheet in Chrome/mobile browser, copy the full address-bar URL (https://rrb.digialm.com/... or cdn.digialm.com/...), tap "Paste URL" above, select Category & Zone, and press Calculate. Our Mumbai Edge Proxy auto-rewrites rrb.digialm.com to fast cdn.digialm.com and computes everything in seconds.',
+    q: 'How do I check my answer key with the official link?',
+    a: 'Open your official response sheet, copy the full link from the address bar, paste it above, select your category and zone, and tap Check. Your marks and rank appear in seconds.',
   },
   {
     q: 'What is the official Railway negative marking & bonus question formula?',
     a: 'All major RRB CBT stages (ALP CBT-1/CBT-2 Part A, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per right answer and deduct -1/3 (-0.333) mark per incorrect answer. Official dropped/bonus questions automatically credit full marks (+1).',
   },
   {
-    q: 'How does RailwayPrep PRO calculate Normalized Score & Live Shift Rank?',
-    a: 'Your score is calibrated anonymously against real candidates in your exact Shift Key in our live database (overall rank, category rank, percentile, shift mean) plus a difficulty-adjusted normalization estimate across all 21 RRB zones.',
+    q: 'How are my rank and normalised marks estimated?',
+    a: 'Your marks are compared anonymously with other students from the same shift who checked here, and normalisation is estimated from shift difficulty. Rank and cutoff are estimates, not official RRB figures.',
   },
   {
     q: 'Is my Roll Number or personal details stored or leaked anywhere?',
@@ -145,8 +141,8 @@ const CHECKER_FAQS = [
     a: 'If you saved your response sheet page (.html) before the window closed, switch to "Upload .HTML / Paste" above or restore from your "Recent Saved Checks" history, or use "Manual Score Rank Check" anytime.',
   },
   {
-    q: 'How do I challenge wrong official questions (Objection Tracker)?',
-    a: 'Scroll to the "Question Audit & Objection Tracker" panel inside your result report, filter by "Wrong Only", copy the exact 6–11 digit Digialm Question ID with one click, and attach it with our verified PYQ solution on your RRB portal.',
+    q: 'How do I challenge a wrong official answer?',
+    a: 'Open Review your questions in your result, filter by Wrong, copy the question ID, and use it with your proof on the official RRB objection portal.',
   },
 ];
 
@@ -187,7 +183,6 @@ export default function AnswerKeyCheckerPanel({
   const [zoneCode, setZoneCode] = useState('ALL');
   const [paramedicalPostId, setParamedicalPostId] = useState('all');
   const [difficultyId, setDifficultyId] = useState('moderate');
-  const [giftScratched, setGiftScratched] = useState(() => isSurpriseGiftScratched());
   const [copiedTelegramInvite, setCopiedTelegramInvite] = useState(false);
 
   // Telemetry + Addon Panels
@@ -286,6 +281,7 @@ export default function AnswerKeyCheckerPanel({
       const updatedHist = saveAnswerKeyHistoryEntry(parsed);
       setSavedHistory(updatedHist);
     }
+    trackEvent('answer_key_check', { exam_preset: parsed.examPreset || examPreset, source_kind: sourceKind });
     trackEvent('answer_key_parsed', {
       source_kind: sourceKind,
       format: parsed.format,
@@ -306,14 +302,14 @@ export default function AnswerKeyCheckerPanel({
     const trimmed = String(text || '').trim();
     if (!trimmed) {
       setResult(null);
-      setParseError('कृपया पहले RRB उत्तर-कुंजी की .html फ़ाइल अपलोड करें या पाठ चिपकाएँ।');
+      setParseError('कृपया पहले RRB Answer Key की .html फ़ाइल अपलोड करें या टेक्स्ट पेस्ट करें।');
       return;
     }
     const parsed = parseRrbAnswerKey(trimmed, getParserOptions(mode, mr, bonus));
     if (!parsed || parsed.totalQuestions === 0) {
       setResult(null);
       setParseError(
-        'इस इनपुट में Digialm उत्तर-कुंजी का प्रारूप (Question ID / Chosen Option / rightAns) नहीं मिला। कृपया सीधे URL चिपकाएँ, Chrome से सहेजी गई .html फ़ाइल चुनें या "Try Sample Shift" का उपयोग करें।'
+        'इस इनपुट में Digialm Answer Key पैटर्न (Question ID / Chosen Option / rightAns) नहीं मिला। कृपया डायरेक्ट URL पेस्ट करें, Chrome से सेव की गई .html फ़ाइल चुनें या "Try Sample Shift" आज़माएँ।'
       );
       return;
     }
@@ -326,7 +322,7 @@ export default function AnswerKeyCheckerPanel({
     setParseError('');
     if (isDigialmLoginPortalUrl(rewritten)) {
       setUrlStatusMsg(
-        'यह आधिकारिक लॉगिन URL है। कृपया पहले Digialm में लॉग इन करें, Candidate Response खोलें और फिर उस Response Sheet पृष्ठ का URL चिपकाएँ।'
+        'Yeh Official Login URL hai — pehle Digialm mein Login karein, Candidate Response kholein, aur fir us Response Sheet page ka URL paste karein.'
       );
       return;
     }
@@ -341,14 +337,14 @@ export default function AnswerKeyCheckerPanel({
     try {
       const clip = (await navigator.clipboard.readText()).trim();
       if (!clip) {
-        setParseError('क्लिपबोर्ड रिक्त है। कृपया पहले अपने ब्राउज़र से Digialm उत्तर-कुंजी का URL प्रतिलिपि करें।');
+        setParseError('क्लिपबोर्ड खाली है। कृपया पहले अपने ब्राउज़र से Digialm Answer Key URL कॉपी करें।');
         return;
       }
       const rewritten = normalizeAnswerKeyUrl(clip);
       setAnswerKeyUrl(rewritten);
       if (isDigialmLoginPortalUrl(rewritten)) {
         setParseError(
-          'आपने Digialm लॉगिन पोर्टल का लिंक चिपकाया है। कृपया पहले ऊपर दिए गए "Step 1: Official Digialm Login" से लॉग इन करें, "Candidate Response" खोलें और फिर नए खुले पृष्ठ का URL प्रतिलिपि करके यहाँ चिपकाएँ, या Chrome से सहेजी गई .HTML फ़ाइल अपलोड करें।'
+          'आपने Digialm Login Portal का लिंक पेस्ट किया है! पहले ऊपर "Step 1: Official Digialm Login" पर लॉग इन करें → "Candidate Response" खोलें → फिर नए खुले पेज का URL कॉपी करके यहाँ पेस्ट करें (या Chrome से Save Page .HTML अपलोड करें)।'
         );
         return;
       }
@@ -357,7 +353,7 @@ export default function AnswerKeyCheckerPanel({
         setUrlStatusMsg('URL pasted & prefetched! Click Calculate.');
       }
     } catch {
-      setParseError('ब्राउज़र ने क्लिपबोर्ड की अनुमति नहीं दी। कृपया URL बॉक्स में सीधे चिपकाएँ (Ctrl+V या लंबे समय तक दबाकर Paste चुनें)।');
+      setParseError('ब्राउज़र ने क्लिपबोर्ड अनुमति नहीं दी — कृपया URL बॉक्स में सीधे पेस्ट (Ctrl+V / Long-Press Paste) करें।');
     }
   };
 
@@ -367,13 +363,13 @@ export default function AnswerKeyCheckerPanel({
     setAnswerKeyUrl(norm);
     if (isDigialmLoginPortalUrl(norm)) {
       setParseError(
-        'यह लॉगिन पोर्टल का URL है (login.html), आपकी निजी Response Sheet नहीं। कृपया पहले Digialm में लॉग इन करें, "Candidate Response" टैब खोलें और उस खुले हुए Response Sheet पृष्ठ का URL प्रतिलिपि करके यहाँ चिपकाएँ, या .HTML फ़ाइल सहेजकर अपलोड करें।'
+        'यह Login Portal URL है (login.html), आपकी निजी Response Sheet नहीं! कृपया पहले Digialm में लॉग इन करें → "Candidate Response" टैब खोलें → और उस खुले हुए Response Sheet पेज का URL कॉपी करके यहाँ पेस्ट करें (या .HTML सेव करके Upload करें)।'
       );
       return;
     }
     if (!isLikelyAnswerKeyUrl(norm)) {
       setParseError(
-        'कृपया आधिकारिक https://cdn.digialm.com/... या https://rrb.digialm.com/... उत्तर-कुंजी का URL चिपकाएँ, या .HTML फ़ाइल अपलोड करें।'
+        'कृपया आधिकारिक https://cdn.digialm.com/... या https://rrb.digialm.com/... Answer Key URL पेस्ट करें (या .HTML फ़ाइल अपलोड करें)।'
       );
       return;
     }
@@ -389,10 +385,10 @@ export default function AnswerKeyCheckerPanel({
       setUrlStatusMsg('');
       const msg =
         err?.kind === 'login_portal'
-          ? 'यह लिंक लॉगिन पृष्ठ पर ले जा रहा है। कृपया पहले ब्राउज़र में लॉग इन करके Candidate Response शीट खोलें, फिर उस शीट का URL चिपकाएँ या .HTML फ़ाइल अपलोड करें।'
+          ? 'यह लिंक Login पेज पर जा रहा है। कृपया पहले ब्राउज़र में Login करके Candidate Response शीट खोलें, फिर उस शीट का URL पेस्ट करें या .HTML अपलोड करें।'
           : err?.kind === 'broken'
-          ? 'यह उत्तर-कुंजी लिंक या तो अमान्य है या आधिकारिक अवधि समाप्त हो चुकी है। यदि आपने पृष्ठ सहेजा था तो "Upload .HTML" का उपयोग करें; अन्यथा "Manual Score Rank" से तुरंत अपनी रैंक देखें।'
-          : 'आधिकारिक उत्तर-कुंजी सर्वर अभी व्यस्त है। कृपया 10 सेकंड बाद पुनः प्रयास करें या "Upload .HTML" से जाँच करें।';
+          ? 'यह Answer Key लिंक या तो अमान्य है या आधिकारिक विंडो बंद हो चुकी है। यदि आपने पेज सेव किया था तो "Upload .HTML" का उपयोग करें, अन्यथा "Manual Score Rank" से तुरंत रैंक देखें।'
+          : 'आधिकारिक Answer Key सर्वर अभी व्यस्त है। कृपया 10 सेकंड बाद पुनः प्रयास करें या "Upload .HTML" से चेक करें।';
       setParseError(msg);
     } finally {
       setFetchingUrl(false);
@@ -403,7 +399,7 @@ export default function AnswerKeyCheckerPanel({
     const maxMarks = activePresetObj.maxMarks || 100;
     const parsedNum = Number.parseFloat(manualScoreInput);
     if (!Number.isFinite(parsedNum) || parsedNum < 0 || parsedNum > maxMarks) {
-      setParseError(`कृपया 0 से ${maxMarks} के बीच मान्य अंक दर्ज करें।`);
+      setParseError(`कृपया 0 से ${maxMarks} के बीच मान्य स्कोर दर्ज करें।`);
       return;
     }
     setParseError('');
@@ -435,6 +431,7 @@ export default function AnswerKeyCheckerPanel({
       questions: [],
       warnings: [],
     });
+    trackEvent('answer_key_check', { exam_preset: activePresetObj.id, source_kind: 'manual' });
     trackEvent('answer_key_manual_rank', {
       exam_preset: activePresetObj.id,
       raw_score: Number(parsedNum.toFixed(2)),
@@ -663,7 +660,7 @@ export default function AnswerKeyCheckerPanel({
     const scoreLine = result
       ? `Exam: ${result.examTitle}\nRaw Score: ${result.rawScore}/${result.totalQuestions} (${result.accuracy}% Acc)\n`
       : 'RRB Paramedical Categories Exam 2026 (CEN 05/2026) Answer Key Out!\n';
-    const text = `🩺 ${scoreLine}✅ Check your direct marks, 8-dimension shift rank, cut-offs for all 21 RRB zones and the ₹10 welcome wallet gift:`;
+    const text = `${scoreLine}Check your marks, rank and expected cutoff free:`;
     trackEvent('tool_telegram_share', {
       tool_name: activeRouteSlug,
       has_result: Boolean(result),
@@ -703,7 +700,7 @@ export default function AnswerKeyCheckerPanel({
         ? `⚡ Borderline (${category} Target Zone)`
         : `📊 Target Benchmark Check`;
 
-    const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\n👇 Check your rank and percentile for this shift by entering your answer-key URL or score:\n${shareUrl}`;
+    const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\n👇 इसी Shift पर अपनी रैंक व पर्सेंटाइल चेक करो (Direct Answer Key URL या Score डालकर):\n${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -929,18 +926,18 @@ export default function AnswerKeyCheckerPanel({
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 text-[11px] font-bold uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>TCS Digialm CDN URL • HTML Parser • Live Rank Engine</span>
+              <span>Free answer key check · Score, rank and cutoff estimate</span>
             </div>
             <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
               <FileCheck2 className="w-6 h-6 text-teal-400 shrink-0" />
               <span>
                 {isParamedicalView
-                  ? 'RRB Paramedical 2026 Answer Key, Shift Rank & Cutoff Analyzer'
-                  : 'RRB Answer Key URL, Shift Rank & Cutoff Analyzer'}
+                  ? 'RRB Paramedical 2026 Answer Key Checker'
+                  : 'RRB Answer Key Checker — Score, Rank and Cutoff'}
               </span>
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
-              अपनी आधिकारिक Digialm उत्तर-कुंजी का URL सीधे चिपकाएँ या .HTML फ़ाइल अपलोड करें और तुरंत अपने अंक, सभी 21 RRB क्षेत्रों की कट-ऑफ़, सामान्यीकृत अंक, HD स्कोरकार्ड तथा आपत्ति हेतु प्रश्न ID प्राप्त करें।
+              Paste your official answer key link or upload the saved file to see your marks after negative marking, your rank among students who checked here, and the expected cutoff for your zone.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800 text-xs">
@@ -982,7 +979,7 @@ export default function AnswerKeyCheckerPanel({
             <div className="rp-keep-dark relative rounded-xl overflow-hidden border border-slate-800 bg-[#0B1120] aspect-[16/9]">
               <img
                 src="/images/slide-answer-key.webp"
-                alt="Digialm Answer Key Normalization and Rank Engine"
+                alt="RailwayPrep answer key checker"
                 width="1200"
                 height="670"
                 loading="eager"
@@ -993,10 +990,10 @@ export default function AnswerKeyCheckerPanel({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-bold">
                 <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-teal-300">
-                  1. Paste URL / HTML
+                  1. Paste your link
                 </span>
                 <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-amber-300">
-                  2. Get 8-Dim AIR
+                  2. See score and rank
                 </span>
               </div>
             </div>
@@ -1043,10 +1040,10 @@ export default function AnswerKeyCheckerPanel({
                   <span>CEN 05/2026 • RRB Paramedical Answer Key Out (590 Posts)</span>
                 </div>
                 <h3 className="text-sm sm:text-base font-black text-white">
-                  Official Digialm Login → Instant Marks, Shift Rank &amp; ₹10 Study Wallet Gift
+                  Official Digialm login, then check marks and shift rank
                 </h3>
                 <p className="text-[11px] text-slate-300 leading-relaxed">
-                  <strong>Step 1:</strong> Open the official login portal (registration number + date of birth). <strong>Step 2:</strong> Open &ldquo;Candidate Response&rdquo; and copy the new URL, or use <em>Download .HTML</em> in Chrome. <strong>Step 3:</strong> Paste it below to view your marks and claim the ₹10 welcome gift.
+                  <strong>Step 1:</strong> Log in on the official portal with your registration number and date of birth. <strong>Step 2:</strong> Open Candidate Response and copy the new URL, or save the page as .HTML. <strong>Step 3:</strong> Paste it below to see your marks and rank. No login is needed on RailwayPrep to check.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1093,6 +1090,8 @@ export default function AnswerKeyCheckerPanel({
         )}
       </div>
 
+      <AnswerKeyHowItWorks />
+
       {/* FRIEND VS-BATTLE CHALLENGE BANNER (When opened via ?fs= friend rank share URL) */}
       {friendBenchmark && (
         <div className="rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-900 to-teal-500/15 border border-amber-400/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -1100,11 +1099,11 @@ export default function AnswerKeyCheckerPanel({
             <Swords className="w-5 h-5 text-amber-300 shrink-0" />
             <div className="text-xs">
               <div className="font-black text-amber-200">
-                Shift Peer Head-to-Head Challenge: Target {friendBenchmark.score}{' '}
+                Shiftmate Head-to-Head Challenge: Target {friendBenchmark.score}{' '}
                 {friendBenchmark.acc ? `(${friendBenchmark.acc}% Accuracy)` : ''}
               </div>
               <div className="text-[11px] text-slate-300">
-                नीचे अपना Digialm URL या अंक दर्ज करें और देखें कि आप अपने शिफ्ट-साथी से कितने अंक आगे या पीछे हैं।
+                नीचे अपनी Digialm URL या स्कोर डालें और देखें आप अपने शिफ्टमेट से कितने अंक आगे या पीछे हैं!
               </div>
             </div>
           </div>
@@ -1191,13 +1190,13 @@ export default function AnswerKeyCheckerPanel({
                 type="url"
                 value={answerKeyUrl}
                 onChange={(e) => handleUrlChange(e.target.value)}
-                placeholder="https://cdn.digialm.com/... or https://rrb.digialm.com/..."
+                placeholder="https://cdn.digialm.com/... या https://rrb.digialm.com/..."
                 className="w-full rounded-2xl bg-slate-950 border border-slate-700 focus:border-teal-400 focus:outline-none px-3.5 py-3 text-xs font-mono text-white placeholder-slate-500"
               />
               {answerKeyUrl.includes('cdn.digialm.com') && (
                 <div className="text-[11px] text-teal-300 font-bold flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Fast Digialm CDN auto-enabled &amp; background prefetch active.</span>
+                  <span>Link accepted. You can calculate your score now.</span>
                 </div>
               )}
               {urlStatusMsg && (
@@ -1213,13 +1212,13 @@ export default function AnswerKeyCheckerPanel({
                   onClick={() => setShowBookmarklet((v) => !v)}
                   className="w-full flex items-center justify-between text-slate-300 font-bold cursor-pointer"
                 >
-                  <span>URL नहीं मिल रहा है, या वह लॉगिन पोर्टल के अंदर खुला है? (एक-टैप Chrome एक्सट्रैक्टर)</span>
+                  <span>Cannot copy the link from the official portal? Tap for help</span>
                   {showBookmarklet ? <ChevronUp className="w-3.5 h-3.5 text-teal-400" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400" />}
                 </button>
                 {showBookmarklet && (
                   <div className="mt-2 pt-2 border-t border-slate-800 space-y-2 text-slate-400 leading-relaxed">
                     <p>
-                      आधिकारिक <strong className="text-slate-200">rrb.digialm.com</strong> टैब में URL की प्रतिलिपि बनाने या HTML सहेजने के लिए Chrome में <strong className="text-teal-300">Share / Download Page</strong> चुनें और &ldquo;Upload .HTML&rdquo; का उपयोग करें, या इस एक-टैप बुकमार्कलेट को अपने बुकमार्क में सहेजें:
+                      On the official answer key page, use Chrome Share / Download Page to save the file, then choose Upload .HTML above. Advanced users can save this helper as a bookmark:
                     </p>
                     <div className="flex items-center gap-2">
                       <code className="flex-1 truncate px-2 py-1 rounded bg-slate-900 border border-slate-800 font-mono text-[10px] text-cyan-300">
@@ -1269,7 +1268,7 @@ export default function AnswerKeyCheckerPanel({
                 rows={4}
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
-                placeholder="अथवा Chrome से प्रतिलिपि किया गया Response Sheet HTML / पाठ यहाँ चिपकाएँ..."
+                placeholder="या Chrome से कॉपी किया Response Sheet HTML / टेक्स्ट यहाँ पेस्ट करें..."
                 className="w-full rounded-2xl bg-slate-950 border border-slate-800 focus:border-teal-500 focus:outline-none p-3 text-xs font-mono text-slate-200"
               />
             </div>
@@ -1325,7 +1324,7 @@ export default function AnswerKeyCheckerPanel({
           {inputTab !== 'manual' && (
             <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-slate-800/90 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-slate-300">Marking Scheme:</span>
+                <span className="font-bold text-slate-300">Marking rule (official rule is selected):</span>
                 <div className="flex flex-wrap items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
                   {Object.values(MARKING_PRESETS).map((mp) => (
                     <button
@@ -1368,11 +1367,11 @@ export default function AnswerKeyCheckerPanel({
           <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
             <div className="text-[11px] font-black uppercase text-cyan-300 tracking-wider flex items-center gap-1.5">
               <Trophy className="w-3.5 h-3.5" />
-              <span>Category, Horizontal Reservation &amp; Zone</span>
+              <span>Your category and zone (for rank and cutoff)</span>
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-400 block mb-1">Category (Required for Rank)</label>
+              <label className="text-[10px] font-bold text-slate-400 block mb-1">Your category</label>
               <div className="grid grid-cols-5 gap-1">
                 {CUTOFF_CATEGORIES.map((c) => (
                   <button
@@ -1393,7 +1392,7 @@ export default function AnswerKeyCheckerPanel({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="text-[10px] font-bold text-slate-400 block mb-1">Horizontal Quota</label>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Reservation (PwBD / Ex-Servicemen)</label>
                 <select
                   value={reservation}
                   onChange={(e) => setReservation(e.target.value)}
@@ -1407,7 +1406,7 @@ export default function AnswerKeyCheckerPanel({
                 </select>
               </div>
               <div>
-                <label className="text-[10px] font-bold text-slate-400 block mb-1">Target RRB Zone</label>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Your RRB zone</label>
                 <select
                   value={zoneCode}
                   onChange={(e) => setZoneCode(e.target.value)}
@@ -1423,7 +1422,7 @@ export default function AnswerKeyCheckerPanel({
             </div>
 
             <div>
-              <label className="text-[10px] font-bold text-slate-400 block mb-1">Shift Difficulty Level</label>
+              <label className="text-[10px] font-bold text-slate-400 block mb-1">How tough was your shift? (optional)</label>
               <select
                 value={difficultyId}
                 onChange={(e) => setDifficultyId(e.target.value)}
@@ -1440,7 +1439,7 @@ export default function AnswerKeyCheckerPanel({
             {activeExamPreset === 'paramedical-2026' && (
               <div>
                 <label className="text-[10px] font-bold text-teal-300 block mb-1">
-                  Paramedical Post Category (Cutoff Calibration)
+                  Paramedical post
                 </label>
                 <select
                   value={paramedicalPostId}
@@ -1477,12 +1476,12 @@ export default function AnswerKeyCheckerPanel({
               className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg shadow-teal-950/40"
             >
               {fetchingUrl
-                ? 'Fetching Digialm Sheet...'
+                ? 'Checking your answer key…'
                 : inputTab === 'url'
-                ? 'Calculate Score & Shift Rank →'
+                ? 'Check my score and rank →'
                 : inputTab === 'html'
-                ? 'Parse HTML & Check Rank →'
-                : 'Check Live Shift Rank & Cutoff →'}
+                ? 'Check my score and rank →'
+                : 'Check my rank and cutoff →'}
             </button>
             {result && (
               <button
@@ -1524,25 +1523,25 @@ export default function AnswerKeyCheckerPanel({
                   <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     {result.rollNumber && (
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Roll No (Private)</span>
+                        <span className="text-slate-400 block text-[10px]">Roll No (Private)</span>
                         <strong className="text-white font-mono">{result.rollNumber}</strong>
                       </div>
                     )}
                     {result.shiftDate && (
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Exam Date</span>
+                        <span className="text-slate-400 block text-[10px]">Exam Date</span>
                         <strong className="text-teal-300">{result.shiftDate}</strong>
                       </div>
                     )}
                     {result.shiftTime && (
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Shift Time</span>
+                        <span className="text-slate-400 block text-[10px]">Shift Time</span>
                         <strong className="text-cyan-300">{result.shiftTime}</strong>
                       </div>
                     )}
                     {result.venue && (
                       <div className="truncate">
-                        <span className="text-slate-500 block text-[10px]">Test Centre</span>
+                        <span className="text-slate-400 block text-[10px]">Test Centre</span>
                         <strong className="text-slate-300 truncate block">{result.venue}</strong>
                       </div>
                     )}
@@ -1578,7 +1577,7 @@ export default function AnswerKeyCheckerPanel({
                       </div>
                       <div className="text-3xl sm:text-4xl font-black text-white mt-1 tabular-nums">
                         {activeMeritScore}{' '}
-                        <span className="text-base text-slate-500 font-semibold">/ {activeMeritMax}</span>
+                        <span className="text-base text-slate-400 font-semibold">/ {activeMeritMax}</span>
                       </div>
                       <div className="text-[10px] text-slate-400 mt-1">
                         Official Response Score
@@ -1599,7 +1598,7 @@ export default function AnswerKeyCheckerPanel({
                           </div>
                           <div className="text-3xl sm:text-4xl font-black text-cyan-200 mt-1 tabular-nums">
                             {normObj.normalizedScore}{' '}
-                            <span className="text-base text-slate-500 font-semibold">/ {activeMeritMax}</span>
+                            <span className="text-base text-slate-400 font-semibold">/ {activeMeritMax}</span>
                           </div>
                           <div className="text-[10px] text-slate-400 mt-1">
                             {normObj.methodLabel || normObj.difficulty?.label}
@@ -1646,8 +1645,8 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* Right / Wrong / Bonus / Skipped Grid */}
                 {result.format !== 'manual_score' && (
-                  <div className="grid grid-cols-4 gap-2 text-center">
-                    <div className="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25">
+                  <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2 text-center">
+                    <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25 min-w-0">
                       <div className="text-[10px] text-slate-400">Right</div>
                       <div className="text-lg font-black text-emerald-300">
                         {result.correct}
@@ -1677,7 +1676,7 @@ export default function AnswerKeyCheckerPanel({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-black uppercase text-teal-300 flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5" />
-                        <span>Multi-Dimensional Raw &amp; Normalized Rank Engine</span>
+                        <span>Your rank</span>
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <div className="inline-flex rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-[10px] font-bold">
@@ -1702,12 +1701,12 @@ export default function AnswerKeyCheckerPanel({
                         </div>
                         <span className="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300">
                           {rankLoading
-                            ? 'Syncing...'
+                            ? 'Loading…'
                             : rankMatrix?.isSqlV4
-                            ? `${rankMatrix.examTotal.toLocaleString('en-IN')} in Exam DB`
+                            ? `${rankMatrix.examTotal.toLocaleString('en-IN')} students checked`
                             : rankReport.shiftStats?.total_in_shift > 0
-                            ? `${rankReport.shiftStats.total_in_shift.toLocaleString('en-IN')} in Shift`
-                            : 'Fresh Shift'}
+                            ? `${rankReport.shiftStats.total_in_shift.toLocaleString('en-IN')} in your shift`
+                            : 'New shift'}
                         </span>
                       </div>
                     </div>
@@ -1717,21 +1716,21 @@ export default function AnswerKeyCheckerPanel({
                         {[
                           {
                             visible: rankTabMode !== 'normalized',
-                            title: 'Raw Rank Details',
+                            title: 'Rank on raw marks',
                             subtitle: rankMatrix.isSqlV4
-                              ? 'Live SQL database rank across exam & shift'
-                              : 'Based on unnormalized raw marks',
+                              ? 'Compared with students who checked here'
+                              : 'Before normalisation',
                             cards: rankMatrix.rawCards,
                             isNormSection: false,
                           },
                           {
                             visible: rankTabMode !== 'raw',
-                            title: 'Normalization Rank Details',
+                            title: 'Rank after normalisation (estimate)',
                             subtitle: rankMatrix.isSqlV4
-                              ? `Live SQL V4 ranked by Normalized Score (${rankMatrix.examTotal.toLocaleString('en-IN')} candidates)`
+                              ? `Estimated from ${rankMatrix.examTotal.toLocaleString('en-IN')} students who checked here`
                               : rankMatrix.hasMultiShift
                               ? `Ranked on ${liveNormEst?.methodLabel || 'Normalized Score'} across ${rankMatrix.shiftCount} shifts`
-                              : 'Projected normalized position across exam cohorts',
+                              : 'Estimated position after normalisation',
                             cards: rankMatrix.normCards,
                             isNormSection: true,
                           },
@@ -1795,7 +1794,7 @@ export default function AnswerKeyCheckerPanel({
                                               {card.topPctLabel}
                                             </span>
                                           )}
-                                          <span className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">
+                                          <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">
                                             {card.isExactLive ? '• Live DB' : '• Cross-Shift'}
                                           </span>
                                         </div>
@@ -1828,7 +1827,7 @@ export default function AnswerKeyCheckerPanel({
                       </div>
                     ) : (
                       <p className="text-[11px] text-slate-400 leading-relaxed">
-                        आप इस शिफ्ट में रैंक जाँचने वाले पहले अभ्यर्थी हैं। कृपया नीचे दिए गए <strong>WhatsApp Share</strong> बटन से अपने शिफ्ट समूह में लिंक भेजें, ताकि वास्तविक शिफ्ट औसत और बहु-आयामी रैंक तुरंत अद्यतन हो सके।
+                        You are among the first students from this shift to check here. Share this page with your shift group so the rank and average become more accurate.
                       </p>
                     )}
 
@@ -1878,8 +1877,8 @@ export default function AnswerKeyCheckerPanel({
                     </div>
 
                     <AiInlineActionCard
-                      title="🤖 AI Rank Verdict & Next-Stage Advisor"
-                      subtitle="A CBT-2, medical and document-verification plan based on your score, zone cut-off and normalisation"
+                      title="What your score means"
+                      subtitle="Based on your score and the expected cutoff for your zone"
                       buttonLabel="Get AI Verdict & Strategy"
                       payloadBuilder={() => ({
                         mode: 'answer_key_advisor',
@@ -1936,8 +1935,8 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* SECTION-WISE TABLE (RankGuruJi Clean Tabular Summary + Bonus) */}
                 {result.sections?.length > 0 && (
-                  <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                    <table className="w-full text-left text-xs">
+                  <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
+                    <table className="w-full min-w-[580px] text-left text-xs">
                       <thead className="bg-slate-950 text-teal-300 font-black uppercase text-[10px]">
                         <tr>
                           <th className="px-3 py-2.5">Section</th>
@@ -2002,20 +2001,20 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* BILINGUAL AUTO SUBJECT BREAKDOWN (When Digialm Groups Entire Paper Into 1 Label e.g. RRB ALP) */}
                 {Array.isArray(result.subjectBreakdown) && result.subjectBreakdown.length > 1 && (
-                  <div className="rounded-2xl border border-teal-500/25 bg-teal-950/15 overflow-x-auto">
+                  <div className="rounded-2xl border border-teal-500/25 bg-teal-950/15 overflow-x-auto max-w-full">
                     <div className="px-3.5 py-2.5 border-b border-teal-500/20 flex flex-wrap items-center justify-between gap-2 bg-slate-900/85">
                       <span className="text-xs font-black text-teal-300 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
-                        <span>Smart Subject Breakdown (Auto-Split from Single Section)</span>
+                        <span>Subject-wise score</span>
                       </span>
                       <span className="text-[10px] text-slate-400">
                         Digialm lumped {result.totalQuestions} Qs under 1 section — classified across Maths, Reasoning, Science &amp; GA
                       </span>
                     </div>
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full min-w-[580px] text-left text-xs">
                       <thead>
                         <tr className="text-[10px] uppercase tracking-wider text-slate-400 bg-slate-950/70 border-b border-slate-800">
-                          <th className="px-3 py-2">Estimated Subject</th>
+                          <th className="px-3 py-2">Subject</th>
                           <th className="px-2 py-2 text-center">Qs</th>
                           <th className="px-2 py-2 text-center text-emerald-300">Right</th>
                           <th className="px-2 py-2 text-center text-rose-300">Wrong</th>
@@ -2224,109 +2223,20 @@ export default function AnswerKeyCheckerPanel({
                     </button>
                   </div>
 
-                  {/* Surprise ₹10 Study Wallet Gift Scratch Card & Login / Pass Pro Conversion Bridge */}
-                  {!user && onOpenAuth ? (
-                    <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/55 via-teal-950/55 to-slate-900 border border-amber-400/50 space-y-3 shadow-lg">
-                      {!giftScratched ? (
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="space-y-0.5 text-left">
-                            <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
-                              <Gift className="w-4 h-4 shrink-0" />
-                              <span>Surprise Gift Unlocked for Checking Answer Key!</span>
-                            </div>
-                            <p className="text-[11px] text-slate-200">
-                              Reveal your welcome gift — your <strong>study wallet bonus, cloud shift rank and free mock tests</strong> are waiting.
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              markSurpriseGiftScratched();
-                              setGiftScratched(true);
-                              trackEvent('ak_surprise_gift_revealed', { exam_preset: activeExamPreset });
-                            }}
-                            className="min-h-[40px] px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer transition-all"
-                          >
-                            <Sparkles className="w-4 h-4" />
-                            <span>Tap to Reveal Surprise Gift 🎁</span>
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="space-y-1 text-left">
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-black uppercase">
-                              <Wallet className="w-3 h-3" />
-                              <span>Gift Revealed: ₹10.00 Welcome Study Wallet + Cloud Rank Watch</span>
-                            </div>
-                            <div className="text-xs sm:text-sm font-black text-white">
-                              Claim ₹10 Wallet Balance + Save Score &amp; Wrong Questions FREE!
-                            </div>
-                            <p className="text-[11px] text-slate-300 leading-relaxed">
-                              Sign in free with Google in 10 seconds to receive a <strong>₹10 study wallet</strong> immediately (1-year Pass Pro ₹49 → <strong>₹39</strong>; earn +₹5 per referred friend, with a minimum payment of ₹29), plus free Shift 2–3 mock tests.
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              if (result.questions?.length) {
-                                const { saveWrongAnswerKeyQuestionsToMistakes } = await import('../utils/answerKeyMistakeBridge');
-                                saveWrongAnswerKeyQuestionsToMistakes({
-                                  questions: result.questions,
-                                  examTitle: result.examTitle || 'RRB Digialm Response Sheet',
-                                });
-                              }
-                              trackEvent('ak_login_bridge_click', { exam_preset: activeExamPreset, gift: 'wallet_10' });
-                              onOpenAuth('Please sign in free of charge to claim your ₹10 study wallet gift and save your answer-key score and live shift rank.');
-                            }}
-                            className="min-h-[42px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg shrink-0 cursor-pointer"
-                          >
-                            <LogIn className="w-4 h-4" />
-                            <span>Claim ₹10 Gift &amp; Save Rank →</span>
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/55 via-slate-900 to-teal-950/45 border border-amber-500/40 space-y-2.5">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div className="space-y-0.5 text-left">
-                          <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
-                            <Wallet className="w-4 h-4 shrink-0" />
-                            <span>
-                              Study Wallet Balance: ₹{walletBalanceInr} Active •{' '}
-                              {hasPassPro ? 'Pass Pro VIP Active ✓' : `1-year Pass Pro for only ₹${passProQuote.finalPayable}`}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-slate-300">
-                            Share your rank link in Telegram/WhatsApp groups and receive <strong>+₹5 in your wallet</strong> for every verified friend (up to ₹20 may be used towards the 1-year Pass Pro, with a minimum payment of ₹29).
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
-                          <button
-                            type="button"
-                            onClick={handleShareTelegramGroup}
-                            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                          >
-                            <Send className="w-3.5 h-3.5" />
-                            <span>Invite (+₹5/Friend)</span>
-                          </button>
-                          {!hasPassPro && onOpenPassPro && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                trackEvent('ak_passpro_bridge_click', { exam_preset: activeExamPreset, wallet: walletBalanceInr });
-                                onOpenPassPro('paid');
-                              }}
-                              className="min-h-[40px] px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 shadow cursor-pointer"
-                            >
-                              <Crown className="w-3.5 h-3.5" />
-                              <span>Use ₹{passProQuote.walletApplied} → Pay ₹{passProQuote.finalPayable}</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  )}
+                  <AnswerKeyFunnel
+                    result={result}
+                    rankReport={rankReport}
+                    category={category}
+                    user={user}
+                    hasPassPro={hasPassPro}
+                    passProQuote={passProQuote}
+                    examPreset={activeExamPreset}
+                    onOpenAuth={onOpenAuth}
+                    onOpenPassPro={onOpenPassPro}
+                    onNavigateRoute={onNavigateRoute}
+                    onShareWhatsApp={handleShareWhatsApp}
+                    onShareTelegram={handleShareTelegramGroup}
+                  />
                 </div>
               </div>
 
@@ -2342,17 +2252,17 @@ export default function AnswerKeyCheckerPanel({
                 />
               </Suspense>
 
-              {/* QUESTION AUDIT, OPTIONS VIEWER, OBJECTION DRAFTER & MISTAKE NOTEBOOK IMPORT */}
+              {/* QUESTION AUDIT, OPTIONS VIEWER, OBJECTION DRAFTER & Galti Diary IMPORT */}
               {result.questions?.length > 0 && (
                 <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
                         <TrendingUp className="w-4 h-4 text-amber-400" />
-                        <span>Question Audit, 4-Option Review &amp; Objection ID Tracker</span>
+                        <span>Review your questions</span>
                       </h3>
                       <p className="text-[11px] text-slate-400">
-                        सभी विकल्प देखें, गलत प्रश्न अपनी <strong>गलती डायरी</strong> में जोड़ें या <strong>आपत्ति प्रारूप</strong> की प्रतिलिपि बनाएँ।
+                        See every question with the correct answer, save wrong questions to your Mistake Diary, or copy an objection draft if an official answer looks wrong.
                       </p>
                     </div>
 
@@ -2371,7 +2281,7 @@ export default function AnswerKeyCheckerPanel({
                         className="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                       >
                         <Bookmark className="w-3.5 h-3.5 text-rose-400" />
-                        <span>Save {result.wrong} wrong questions to the Mistake Notebook</span>
+                        <span>Save {result.wrong} Wrong Qs to गलती डायरी</span>
                       </button>
                     )}
                   </div>
@@ -2380,10 +2290,10 @@ export default function AnswerKeyCheckerPanel({
                     <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-2">
                       <span>
                         ✓ {mistakeSaveFeedback.added > 0
-                          ? `Added ${mistakeSaveFeedback.added} new wrong questions to your Mistake Notebook (total: ${mistakeSaveFeedback.total}).`
-                          : `All wrong questions are already saved in your Mistake Notebook (total: ${mistakeSaveFeedback.total}).`}
+                          ? `Added ${mistakeSaveFeedback.added} new wrong questions to मेरी गलती डायरी (Total: ${mistakeSaveFeedback.total})!`
+                          : `All wrong questions are already synced in मेरी गलती डायरी (Total: ${mistakeSaveFeedback.total}).`}
                       </span>
-                      <span className="text-[11px] font-bold text-emerald-300">Open the Mistake Notebook at any time to practise SRS revision.</span>
+                      <span className="text-[11px] font-bold text-emerald-300">Open गलती डायरी anytime to practice SRS revision!</span>
                     </div>
                   )}
 
@@ -2413,7 +2323,7 @@ export default function AnswerKeyCheckerPanel({
                   </div>
 
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={qSearch}
@@ -2655,8 +2565,8 @@ export default function AnswerKeyCheckerPanel({
                                   {objDraftText}
                                 </pre>
                                 <AiInlineActionCard
-                                  title="⚖️ Verify Objection & Draft Legal Proof"
-                                  subtitle="AI will verify whether the challenge is genuine (or help you save the ₹50 fee) and prepare a formal draft"
+                                  title="Check this objection"
+                                  subtitle="We will help you check whether challenging this answer is worthwhile and draft the objection."
                                   buttonLabel="Verify with AI"
                                   payloadBuilder={() => ({
                                     mode: 'answer_key_advisor',
@@ -2690,23 +2600,23 @@ export default function AnswerKeyCheckerPanel({
             <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-8 sm:p-10 text-center space-y-4">
               <FileCheck2 className="w-12 h-12 text-teal-400 mx-auto" />
               <div className="text-base sm:text-lg font-black text-white">
-                Instant Digialm Scorecard, Live Rank &amp; 21-Zone Verdict Appears Here
+                Your score, rank and cutoff will appear here
               </div>
               <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
-                बाएँ बॉक्स में अपना आधिकारिक <strong>Digialm URL</strong> चिपकाएँ, सहेजी गई <strong>.HTML</strong> फ़ाइल अपलोड करें, या तुरंत नमूना देखने के लिए <strong>&ldquo;Try Sample Shift Demo&rdquo;</strong> चुनें।
+                Paste your official answer key link, upload the saved file, or try the sample to see how it works.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left text-xs">
                 <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
-                  <div className="font-black text-teal-300">1. Auto CDN Fetch</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">Rewrites <code>rrb.digialm.com</code> to fast CDN automatically.</div>
+                  <div className="font-black text-teal-300">1. Paste your link</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">We read your official response sheet for you.</div>
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
-                  <div className="font-black text-amber-300">2. All 21 RRB Matrix</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">Checks safety across every RRB zone + PwBD/Ex-SM quota.</div>
+                  <div className="font-black text-amber-300">2. See zone-wise cutoff</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">Compare your score with the expected cutoff in every RRB zone.</div>
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
-                  <div className="font-black text-cyan-300">3. Objection Tracker</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">1-Click Copy Wrong &amp; Bonus Question IDs + HD PNG Card.</div>
+                  <div className="font-black text-cyan-300">3. Review wrong questions</div>
+                  <div className="text-[11px] text-slate-400 mt-0.5">Save wrong questions to your Mistake Diary and download your scorecard.</div>
                 </div>
               </div>
             </div>
@@ -2714,14 +2624,24 @@ export default function AnswerKeyCheckerPanel({
         </div>
       </div>
 
-      {/* BILINGUAL NORMALIZATION, MARKING FORMULA & INTERNAL SEO GUIDE */}
+      {/* Marks distribution + top 10 (All India / zone-wise) with free PDF report */}
+      <AnswerKeyDistribution
+        examPreset={activeExamPreset}
+        examLabel={activePresetObj.label}
+        shiftKey={result?.shiftKey || null}
+        cutoffEstimate={rankReport?.threshold ?? null}
+        category={category}
+      />
+
+      {/* Marking rule and normalisation, in student language */}
+
       <section className="rounded-3xl bg-slate-900/75 border border-slate-800 p-5 sm:p-7 space-y-5">
         <div className="space-y-1.5">
           <h3 className="text-base sm:text-lg font-black text-white">
-            RRB Official TCS Normalization Formula, Raw vs Normalized Rank &amp; Evaluation Guide
+            How marking and normalisation affect your result
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            रेलवे भर्ती बोर्ड (RRB ALP, NTPC, Group D, Technician और JE) की बहु-शिफ्ट CBT परीक्षाओं में कठिन और सरल शिफ्टों के बीच समानता बनाए रखने के लिए <strong>TCS / Equipercentile सामान्यीकरण सूत्र</strong> लागू किया जाता है। इसलिए कठिन शिफ्ट के अभ्यर्थियों की अखिल भारतीय और क्षेत्रीय रैंक सामान्यीकरण के बाद उल्लेखनीय रूप से सुधर जाती है।
+            When an exam is held in many shifts, RRB adjusts marks so that a tough shift and an easy shift are compared fairly. This adjustment is called normalisation. Your final merit is based on normalised marks, so a good score in a tough shift can move up.
           </p>
         </div>
 
@@ -2729,26 +2649,26 @@ export default function AnswerKeyCheckerPanel({
           <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5">
             <div className="font-black text-emerald-300">+1 / -0.333 Marking Rule</div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              प्रत्येक सही उत्तर पर <strong>+1 अंक</strong> मिलता है और प्रत्येक गलत उत्तर पर <strong>-1/3 (-0.333) अंक</strong> काटा जाता है। हटाए गए या अनदेखा किए गए प्रश्नों पर <strong>पूर्ण बोनस (+1)</strong> मिलता है, जबकि अनुत्तरित प्रश्नों पर कोई कटौती नहीं होती।
+              Each correct answer gives <strong>+1 mark</strong> and each wrong answer deducts <strong>1/3 mark</strong>. Dropped questions give full bonus marks, and skipped questions deduct nothing.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-            <div className="font-black text-cyan-300">Raw vs Normalized Rank Engine</div>
+            <div className="font-black text-cyan-300">Raw marks vs normalised marks</div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              एक ही शिफ्ट के भीतर रैंक (<em>Shift Rank, Shift Category, Shift+Category+Zone</em>) अपरिवर्तित रहती है, जबकि सभी शिफ्टों के संयुक्त समूह में (<em>Overall, Category, Zone</em>) आपकी स्थिति शिफ्ट की कठिनाई के अनुसार अद्यतन होती है।
+              Within your own shift, rank is based on raw marks. Across all shifts, normalised marks decide the final position, so students from a tougher shift are not at a disadvantage.
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5">
-            <div className="font-black text-amber-300">Single-Section AI Subject Split</div>
+            <div className="font-black text-amber-300">Subject-wise score</div>
             <p className="text-[11px] text-slate-300 leading-relaxed">
-              RRB ALP CBT-1 जैसी शीटों में, जहाँ Digialm सभी 75 प्रश्न एक ही खंड में प्रस्तुत करता है, RailwayPrep गणित, तर्कशक्ति, सामान्य विज्ञान और समसामयिकी के अंक स्वतः अलग-अलग प्रदर्शित करता है।
+              Even when the official sheet shows all questions in one section, we split your score subject-wise so you can see where you lost marks.
             </p>
           </div>
         </div>
 
         <div className="pt-2 border-t border-slate-800/80 space-y-2.5">
           <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">
-            Dedicated RRB Exam Checkers, Zone Cutoffs &amp; Official Guides
+            Answer key checkers for each exam
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
             {[
@@ -2783,7 +2703,7 @@ export default function AnswerKeyCheckerPanel({
       {/* INTERACTIVE FAQ ACCORDION FOR HIGH USER DWELL TIME */}
       <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-5 sm:p-7 space-y-4">
         <h3 className="text-base sm:text-lg font-black text-white">
-          Frequently Asked Questions — RRB Answer Key &amp; Shift Rank Predictor
+          Frequently asked questions
         </h3>
         <div className="space-y-2">
           {CHECKER_FAQS.map((item, idx) => {

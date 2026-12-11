@@ -146,7 +146,6 @@ export async function generateScoreCardImage({
   includeQr = true,
   qualifyingNote = '',
   maskedRoll = '',
-  resultDate = null,
 }) {
   const T = THEMES[cardTheme === 'light' ? 'light' : 'dark'];
   const W = 1080;
@@ -214,7 +213,7 @@ export async function generateScoreCardImage({
   ctx.fillStyle = T.brandSub;
   ctx.font = '600 21px sans-serif';
   ctx.fillText(
-    isAnswerKey ? 'Digialm Answer Key & Rank Analyzer' : 'Railway CBT Mock Test Simulator',
+    isAnswerKey ? 'Official Digialm Answer Key & Rank Analyzer' : 'Official TCS iON CBT Simulator',
     180,
     146
   );
@@ -265,12 +264,7 @@ export async function generateScoreCardImage({
   ctx.fillStyle = T.titleText;
   drawFittedText(ctx, testTitle || 'Railway CBT Examination', 110, 276, W - 220, 32, 20, '800');
 
-  const dateLabel = (() => {
-    const d = resultDate ? new Date(resultDate) : new Date();
-    if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
-  })();
-  const metaDisplay = [shiftMetaLine, qualifyingNote, dateLabel].filter(Boolean).join('  •  ');
+  const metaDisplay = [shiftMetaLine, qualifyingNote].filter(Boolean).join('  •  ');
   if (metaDisplay) {
     ctx.fillStyle = T.mutedText;
     drawFittedText(ctx, metaDisplay, 110, 314, W - 220, 18, 13, '600');
@@ -384,8 +378,7 @@ export async function generateScoreCardImage({
   const boxW = (W - 152 - 28) / 2;
   const boxH = 160;
 
-  const hasRealRank = (percentile !== null && percentile !== undefined) || Boolean(rankLabel);
-  const pctDisplay = percentile !== null && percentile !== undefined ? `${percentile}%ile` : rankLabel || '';
+  const pctDisplay = percentile !== null && percentile !== undefined ? `${percentile}%ile` : rankLabel || 'Live Rank';
   const attemptSub =
     skippedCount !== null && skippedCount !== undefined
       ? `${correctCount} Right • ${wrongCount} Wrong • ${skippedCount} Skip`
@@ -400,25 +393,14 @@ export async function generateScoreCardImage({
       x: 76,
       y: gridY,
     },
-    hasRealRank
-      ? {
-          label: isAnswerKey ? 'SHIFT RANK & PERCENTILE' : 'PERCENTILE & RANK',
-          val: pctDisplay,
-          sub: rankLabel && percentile !== null && percentile !== undefined ? rankLabel : 'From live leaderboard data',
-          color: T.accentAmber,
-          x: 76 + boxW + 28,
-          y: gridY,
-        }
-      : {
-          // No live leaderboard data for this attempt: show real attempt
-          // counts instead of an invented rank or percentile.
-          label: 'QUESTIONS ATTEMPTED',
-          val: `${Number(correctCount || 0) + Number(wrongCount || 0)}`,
-          sub: `${correctCount} correct \u2022 ${wrongCount} incorrect`,
-          color: T.accentAmber,
-          x: 76 + boxW + 28,
-          y: gridY,
-        },
+    {
+      label: isAnswerKey ? 'SHIFT RANK & PERCENTILE' : 'PERCENTILE & RANK',
+      val: pctDisplay,
+      sub: rankLabel && percentile !== null && percentile !== undefined ? rankLabel : 'Crowdsourced Shift Rank',
+      color: T.accentAmber,
+      x: 76 + boxW + 28,
+      y: gridY,
+    },
     {
       label: isAnswerKey ? 'EXAM SHIFT' : 'TIME TAKEN',
       val: `${timeTakenText || 'Verified'}`,

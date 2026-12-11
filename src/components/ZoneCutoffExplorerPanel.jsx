@@ -47,7 +47,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
   };
 
   return (
-    <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+    <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -123,8 +123,8 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
       </div>
 
       {/* Responsive Table */}
-      <div className="overflow-x-auto rounded-2xl border border-slate-800">
-        <table className="w-full text-left text-xs">
+      <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
+        <table className="w-full min-w-[560px] text-left text-xs">
           <thead className="bg-slate-950 text-slate-400 uppercase text-[10px]">
             <tr>
               <th className="py-3 px-4">RRB Zone</th>
@@ -163,7 +163,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
                   </span>
                 </td>
                 <td className="py-3 px-4 font-black text-emerald-300">
-                  {r.benchmark} <span className="text-slate-500 font-normal">/ {r.maxMarks}</span>
+                  {r.benchmark} <span className="text-slate-400 font-normal">/ {r.maxMarks}</span>
                 </td>
                 <td className="py-3 px-4 font-bold">
                   {r.delta === 0 ? (
@@ -180,7 +180,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
         </table>
       </div>
 
-      <p className="text-[11px] text-slate-500">
+      <p className="text-[11px] text-slate-400">
         *नोट: यह तुलना ऐतिहासिक नॉर्मलाइज्ड बेंचमार्क मार्गदर्शन पर आधारित है; अंतिम आधिकारिक कटऑफ़ रिक्तियों व शिफ़्ट कठिनाई अनुसार भिन्न हो सकती है।
       </p>
     </div>

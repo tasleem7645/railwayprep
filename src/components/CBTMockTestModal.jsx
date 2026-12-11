@@ -412,8 +412,8 @@ export default function CBTMockTestModal({
 
   // Palette Inner Content Component (Matches Testbook Drawer Screenshot 3)
   const renderPaletteContent = () => (
-    <div className="flex flex-col h-full justify-between select-none">
-      <div>
+    <div className="flex flex-col flex-1 min-h-0 justify-between select-none">
+      <div className="overflow-y-auto overscroll-contain min-h-0 pr-0.5">
         {/* User Profile Header (Indian Flag + Aspirant Name - Testbook Style) */}
         <div className="flex items-center gap-3 p-3 rounded-lg bg-white border border-[#DFE3E8] mb-3">
           <span className="w-9 h-9 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
@@ -462,7 +462,7 @@ export default function CBTMockTestModal({
         </div>
 
         {/* 5-Column Question Grid */}
-        <div className="grid grid-cols-5 gap-1.5 max-h-[46vh] sm:max-h-[50vh] overflow-y-auto pr-1 no-scrollbar p-1.5 rounded-lg bg-white border border-[#DFE3E8]">
+        <div className="grid grid-cols-5 gap-1.5 max-h-[42dvh] sm:max-h-[50vh] overflow-y-auto overscroll-contain pr-1 no-scrollbar p-1.5 rounded-lg bg-white border border-[#DFE3E8]">
           {test.questions.map((q, idx) => {
             if (activeSectionFilter !== 'All Sections' && q.section !== activeSectionFilter) {
               return null;
@@ -482,7 +482,7 @@ export default function CBTMockTestModal({
       </div>
 
       {/* Drawer Action Buttons: Paper + Instructions + Submit Test (Exact Testbook Drawer Screenshot 3) */}
-      <div className="pt-3 border-t border-[#DFE3E8] mt-2 space-y-2">
+      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#DFE3E8] mt-2 space-y-2 shrink-0 bg-white">
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => setShowQuestionPaper(true)}
@@ -522,7 +522,7 @@ export default function CBTMockTestModal({
     const negMarks = test.negativeMarks || 0.33;
 
     return (
-      <div className="fixed inset-0 z-50 bg-[#F2F4F7] flex flex-col justify-between text-[#1C2733] overflow-y-auto">
+      <div className="fixed inset-0 z-[70] bg-[#F2F4F7] flex flex-col justify-between text-[#1C2733] overflow-y-auto overscroll-contain">
         {/* Header Bar */}
         <header className="bg-[#102A43] px-4 sm:px-8 py-3 flex items-center justify-between shrink-0">
           <button
@@ -584,7 +584,7 @@ export default function CBTMockTestModal({
         </main>
 
         {/* Bottom Sticky Action Bar */}
-        <footer className="bg-white border-t border-[#DFE3E8] px-4 sm:px-8 py-4 shrink-0">
+        <footer className="sticky bottom-0 bg-white border-t border-[#DFE3E8] px-4 sm:px-8 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
           <div className="max-w-3xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
             <div className="w-full sm:w-auto flex-1 max-w-sm">
               <label className="text-[10px] text-[#68707A] font-bold block mb-1 uppercase tracking-wider">
@@ -631,7 +631,7 @@ export default function CBTMockTestModal({
   // ACTIVE CBT EXAM INTERFACE (Matches Testbook Screenshot 2)
   // -------------------------------------------------------------
   return (
-    <div className="fixed inset-0 z-50 bg-[#F2F4F7] flex flex-col overflow-hidden text-[#1C2733] select-none">
+    <div className="fixed inset-0 z-[70] bg-[#F2F4F7] flex flex-col overflow-hidden text-[#1C2733] select-none">
       
       {/* 1. TESTBOOK TOP BAR (Exact Testbook Screenshot 2: Pause Icon + Timer + Title + Lang + Menu) */}
       <header className="bg-[#102A43] px-3 sm:px-5 py-2 flex items-center justify-between shrink-0 z-30">
@@ -649,10 +649,10 @@ export default function CBTMockTestModal({
 
           {/* Bold Digital Countdown Timer + Test Title Underneath */}
           <div className="min-w-0">
-            <div className="font-mono font-bold text-sm sm:text-base text-white tracking-wide tabular-nums">
+            <div className="font-mono font-bold text-sm sm:text-base text-white tracking-wide tabular-nums whitespace-nowrap">
               {formatOverallTime(timeLeft)}
             </div>
-            <div className="text-[11px] sm:text-xs text-[#C7D2DE] truncate max-w-[170px] sm:max-w-md">
+            <div className="text-[11px] sm:text-xs text-[#C7D2DE] truncate max-w-[104px] min-[420px]:max-w-[170px] sm:max-w-md">
               {test.title}
             </div>
           </div>
@@ -783,13 +783,13 @@ export default function CBTMockTestModal({
         
         {/* LEFT: QUESTION WORKSPACE (Auto-expands to 100% when palette is collapsed) */}
         <main
-          className="flex-1 flex flex-col justify-between overflow-y-auto p-3 sm:p-5 bg-[#F2F4F7] text-[#1C2733] touch-pan-y"
+          className="flex-1 min-w-0 flex flex-col justify-between overflow-y-auto overscroll-contain p-3 pb-2 sm:p-5 bg-[#F2F4F7] text-[#1C2733] touch-pan-y"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div className="{CARD} p-4 sm:p-5">
+          <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3.5 sm:p-5 min-w-0 overflow-x-hidden">
             {/* SUBHEADER (Exact Testbook Screenshot 2: [1] | ⏱ 00:06  +1.0  -0.33  ⚠  Bookmark) */}
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EEF2F6] mb-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 pb-3 border-b border-[#EEF2F6] mb-4 text-xs">
               
               {/* Question Number Pill + Vertical Separator + Per-Question Timer + Marks Pills */}
               <div className="flex items-center gap-2 sm:gap-3">
@@ -849,7 +849,7 @@ export default function CBTMockTestModal({
             </div>
 
             {/* QUESTION CONTENT (Renderer with Tables, KaTeX Math & Figures/Diagrams) */}
-            <div className="mb-6">
+            <div className="mb-6 min-w-0 break-words [overflow-wrap:anywhere]">
               <QuestionContentRenderer
                 text={currentQ.question[currentQLang] || currentQ.question['en']}
                 image={getQuestionImage(currentQ, currentQLang)}
@@ -865,7 +865,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
                   <div
                     key={optIdx}
                     onClick={() => handleSelectOption(optIdx)}
-                    className={`p-3.5 rounded-md border transition-colors cursor-pointer flex items-center gap-3 select-none ${
+                    className={`p-3.5 rounded-md border transition-colors cursor-pointer flex items-center gap-3 select-none min-h-[48px] min-w-0 ${
                       isSelected
                         ? 'bg-[#EAF2F8] border-[#102A43] ring-1 ring-[#102A43] text-[#1C2733]'
                         : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:bg-[#F7F9FB] hover:border-[#C9D1D9]'
@@ -879,7 +879,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
                     </span>
 
                     {/* Option Text Statement */}
-                    <span className="text-sm font-normal leading-relaxed text-[#1C2733]">
+                    <span className="text-sm font-normal leading-relaxed text-[#1C2733] min-w-0 break-words [overflow-wrap:anywhere]">
                       <OptionContentRenderer value={optText} />
                     </span>
                   </div>
@@ -898,21 +898,21 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
           )}
 
           {/* FIXED BOTTOM ACTION BAR (Exact Testbook Screenshot 2: Mark & Next | Clear | Save & Next) */}
-          <footer className="mt-3 px-3 py-2.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex items-center justify-between gap-2 shrink-0">
+          <footer data-no-swipe className="sticky bottom-0 z-20 mt-3 px-2 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:px-3 sm:py-2.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_-2px_10px_rgba(16,42,67,0.10)] flex items-center justify-between gap-1.5 sm:gap-2 shrink-0">
             {/* 1. Mark & Next Button (Outlined) */}
             <button
               onClick={handleMarkForReviewAndNext}
-              className="h-[38px] px-3 sm:px-4 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] text-[#102A43] font-semibold text-[13px] transition-colors cursor-pointer"
+              className="min-h-[42px] px-2 sm:px-4 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] text-[#102A43] font-semibold text-xs sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer"
             >
-              Mark & Next
+              Mark &amp; Next
             </button>
 
             {/* Center: Previous Navigation (for desktop/tablet convenience) */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 onClick={handlePrev}
                 disabled={currentIndex === 0}
-                className="flex h-[38px] px-3 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] disabled:opacity-40 text-[13px] font-semibold text-[#102A43] items-center gap-1 cursor-pointer"
+                className="flex min-h-[42px] px-2 sm:px-3 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] disabled:opacity-40 text-xs sm:text-[13px] font-semibold text-[#102A43] items-center gap-0.5 sm:gap-1 whitespace-nowrap cursor-pointer"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
@@ -921,7 +921,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
               {/* 2. Clear Response Button (Outlined) */}
               <button
                 onClick={handleClearResponse}
-                className="h-[38px] px-3 sm:px-4 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] text-[#102A43] font-semibold text-[13px] transition-colors cursor-pointer"
+                className="min-h-[42px] px-2 sm:px-4 rounded-md border border-[#C9D1D9] bg-white hover:bg-[#F7F9FB] text-[#102A43] font-semibold text-xs sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer"
               >
                 Clear
               </button>
@@ -930,7 +930,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
             {/* 3. Save & Next Button (Solid Vibrant Blue #2563eb - Exact Testbook Screenshot 2) */}
             <button
               onClick={handleSaveAndNext}
-              className="h-[38px] px-5 sm:px-7 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors cursor-pointer"
+              className="min-h-[42px] px-3 sm:px-7 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-xs sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer"
             >
               Save & Next
             </button>
@@ -941,9 +941,9 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
         {/* On Mobile: Slide-over backdrop drawer. On Desktop: Seamless collapsible column */}
         <aside
           className={`
-            fixed lg:static top-0 right-0 bottom-0 z-40 
-            w-80 sm:w-88 lg:w-80 shrink-0
-            bg-white border-l border-[#DFE3E8] p-4 
+            fixed lg:static top-0 right-0 bottom-0 z-40
+            w-[min(20rem,88vw)] sm:w-88 lg:w-80 shrink-0
+            bg-white border-l border-[#DFE3E8] p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
             flex flex-col justify-between 
             transition-transform duration-300 ease-in-out shadow-[0_1px_2px_rgba(16,42,67,0.06)]
             ${isPaletteOpen ? 'translate-x-0' : 'translate-x-full lg:hidden'}
@@ -954,7 +954,8 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
             <span className="text-xs font-bold text-[#1C2733]">Question Palette</span>
             <button
               onClick={() => setIsPaletteOpen(false)}
-              className="p-1 rounded-lg bg-[#EEF2F6] text-[#1C2733] hover:text-[#102A43]"
+              aria-label="Close question palette"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-[#EEF2F6] text-[#1C2733] hover:text-[#102A43] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -976,8 +977,8 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
       {/* PAUSE & EXIT CONFIRMATION MODAL (Testbook & Student Flexibility) */}
       {/* ------------------------------------------------------------- */}
       {showPauseModal && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-md w-full p-5 text-center">
+        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 text-center my-auto">
             <div className="w-10 h-10 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center mx-auto mb-3">
               <Pause className="w-5 h-5 fill-current" />
             </div>
@@ -1022,8 +1023,8 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
       {/* FINAL SUBMIT CONFIRMATION MODAL */}
       {/* ------------------------------------------------------------- */}
       {showConfirmSubmit && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-4">
-          <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-md w-full p-5 text-center">
+        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 text-center my-auto">
             <div className="w-10 h-10 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center mx-auto mb-3">
               <AlertCircle className="w-6 h-6" />
             </div>
@@ -1074,11 +1075,11 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
       {/* QUESTION PAPER FULL MODAL */}
       {/* ------------------------------------------------------------- */}
       {showQuestionPaper && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex flex-col p-4 sm:p-6 overflow-hidden">
+        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex flex-col p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-6 overflow-hidden">
           <div className="max-w-4xl w-full mx-auto bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col h-full overflow-hidden">
             <div className="p-4 border-b border-[#DFE3E8] flex items-center justify-between">
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-[#1C2733] flex items-center gap-2">
+                <h3 className="text-sm sm:text-base font-bold text-[#1C2733] flex items-center gap-2 min-w-0 break-words">
                   <FileText className="w-4 h-4 text-[#1D6FB8]" />
                   <span>Question Paper View • {test.title}</span>
                 </h3>
@@ -1132,8 +1133,8 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
       {/* INSTRUCTIONS MODAL */}
       {/* ------------------------------------------------------------- */}
       {showInstructions && (
-        <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-4">
-          <div className="max-w-xl w-full bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-5 space-y-4">
+        <div className="fixed inset-0 z-[80] bg-[#102A43]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+          <div className="max-w-xl w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-5 space-y-4 my-auto">
             <div className="flex items-center justify-between border-b border-[#DFE3E8] pb-3">
               <h3 className="text-base font-bold text-[#1C2733] flex items-center gap-2">
                 <Info className="w-4 h-4 text-[#1D6FB8]" />

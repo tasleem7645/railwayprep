@@ -54,7 +54,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10 min-w-0">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
@@ -99,18 +99,18 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                   </span>
                 </div>
               </div>
-              <div className="p-6 pb-4">
+              <div className="p-4 pb-3 sm:p-6 sm:pb-4">
                 <h2 className="text-lg font-black text-[var(--rp-text)]">{pack.title}</h2>
                 <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-0.5">{pack.titleHi}</p>
                 <p className="text-xs text-[var(--rp-text-muted)] mt-2 leading-relaxed">{pack.description}</p>
               </div>
             </div>
 
-            <div className="px-6 pb-6 flex flex-wrap gap-2.5">
+            <div className="px-4 pb-4 sm:px-6 sm:pb-6 flex flex-wrap gap-2.5">
               <button
                 type="button"
                 onClick={() => handlePrintSheet(pack.id)}
-                className="flex-1 min-w-[160px] py-2.5 px-4 rounded-lg bg-[#F06414] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-lg bg-[#F06414] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print / Save A4 PDF</span>
@@ -118,7 +118,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               <button
                 type="button"
                 onClick={() => handleDownloadHtml(pack.id)}
-                className="py-2.5 px-4 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="flex-1 sm:flex-none justify-center min-h-[44px] py-2.5 px-3 sm:px-4 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 {downloadedId === pack.id ? (
                   <>
@@ -138,7 +138,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* NCERT 26 Chapter Revision Index */}
-      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-6 sm:p-8 space-y-5">
+      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-4 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-black text-[var(--rp-text)] flex items-center gap-2">
@@ -149,7 +149,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               किसी भी अध्याय को चुनकर Visual Studio व Printable Revision नोट्स खोलें।
             </p>
           </div>
-          <div className="flex gap-2 text-xs">
+          <div className="flex flex-wrap gap-2 text-xs">
             {['all', 'physics', 'chemistry', 'biology'].map((s) => (
               <button
                 key={s}
@@ -206,7 +206,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* Bottom CTA */}
-      <div className="p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 sm:p-6 rounded-lg bg-[#FFF7F2] border-2 border-[#F06414]/50 shadow-[0_2px_10px_rgba(240,100,20,0.12)] flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-base sm:text-lg font-black text-[var(--rp-text)]">नोट्स पढ़ लिए? अब असली CBT शिफ्ट मॉक में खुद को परखें!</h3>
           <p className="text-xs text-[var(--rp-text)] mt-0.5">1,075+ द्विभाषी मॉक टेस्ट व 21,483+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
@@ -214,7 +214,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="px-5 py-3 rounded-lg bg-[#F06414] text-white font-black text-xs sm:text-sm cursor-pointer"
+          className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-lg bg-[#F06414] hover:bg-[#D9570F] text-white font-black text-sm cursor-pointer"
         >
           Attempt Free CBT Mock →
         </button>

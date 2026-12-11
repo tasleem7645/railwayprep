@@ -133,8 +133,6 @@ export default function Navbar({
         { label: 'Rapid GK/Science Flashcards', badge: 'QUIK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('tools/railway-flashcards'), active: activeTab === 'tools/railway-flashcards' },
         { label: 'A-1/A-2 Medical Eye Test', badge: 'EYE', badgeColor: 'bg-white/10 text-slate-200', icon: Eye, onClick: () => handleNav('tools/rrb-medical-eye-test-simulator'), active: activeTab === 'tools/rrb-medical-eye-test-simulator' },
         { label: 'DV & Caste Date Checker', badge: 'DV', badgeColor: 'bg-white/10 text-slate-200', icon: ShieldCheck, onClick: () => handleNav('tools/rrb-document-verification-checker'), active: activeTab === 'tools/rrb-document-verification-checker' },
-        { label: 'Free Railway Tools (New)', badge: 'FREE', badgeColor: 'bg-white/10 text-slate-200', icon: Calculator, onClick: () => handleNav('tools/free-railway-tools'), active: String(activeTab).includes('free-railway-tools') },
-        { label: selectedLang === 'hi' ? 'सवाल सुधारो, पॉइंट पाओ' : 'Fix Questions, Earn Points', badge: 'POINTS', badgeColor: 'bg-white/10 text-slate-200', icon: Sparkles, onClick: () => handleNav('contribute'), active: activeTab === 'contribute' },
         { label: 'Score & Cutoff Predictor', badge: 'HOT', badgeColor: 'bg-white/10 text-slate-200', icon: Calculator, onClick: () => handleNav('tools'), active: activeTab === 'tools' },
         { label: 'Plans & Pricing', badge: hasPassPro ? 'ACTIVE' : `₹${MONETIZATION_CONFIG.payments.passProPrice}`, badgeColor: 'bg-white/10 text-slate-200', icon: Crown, onClick: () => handleNav('pricing'), active: activeTab === 'pricing' },
         { label: 'Pass Pro Checkout', badge: hasPassPro ? 'VIP' : 'PRO', badgeColor: 'bg-white/10 text-slate-200', icon: Sparkles, onClick: () => { setDrawerOpen(false); onOpenPassPro(); } },
@@ -170,15 +168,15 @@ export default function Navbar({
   return (
     <>
       {/* Clean Single-Row Sticky Header with Scroll Elevation & Reading Hairline */}
-      <header className="rp-sticky-header rp-navy-chrome sticky top-0 z-40 print:hidden border-b border-[#0D2238] relative">
+      <header className="rp-sticky-header rp-navy-chrome sticky top-0 z-[var(--rp-z-header)] print:hidden border-b border-[#0D2238] relative">
         <div
           aria-hidden="true"
           className="rp-scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#F06414]"
         />
-        <div className="max-w-7xl mx-auto px-2.5 sm:px-5 lg:px-6 xl:px-8">
-          <div className="flex items-center justify-between gap-1.5 sm:gap-2 h-16 min-w-0">
+        <div className="max-w-7xl mx-auto px-2 min-[430px]:px-2.5 sm:px-5 lg:px-6 xl:px-8">
+          <div className="flex items-center justify-between gap-1 min-[430px]:gap-1.5 sm:gap-2 h-16 min-w-0">
             {/* Left: Mobile Drawer Trigger + Brand Identity + Exam Goal Switcher */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2.5 shrink-0 min-w-0">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
@@ -195,7 +193,7 @@ export default function Navbar({
                 onClick={() => handleNav('home')}
                 aria-label="RailwayPrep PRO home"
                 aria-current={activeTab === 'home' ? 'page' : undefined}
-                className="min-h-[40px] flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 text-left"
+                className="min-h-[40px] flex items-center gap-1 sm:gap-2 cursor-pointer group shrink-0 text-left"
               >
                 <img
                   src="/logo.webp"
@@ -206,10 +204,10 @@ export default function Navbar({
                   loading="eager"
                   fetchPriority="high"
                   decoding="sync"
-                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-md object-cover border border-white/25 shadow-sm shrink-0"
+                  className="w-6 h-6 min-[430px]:w-7 min-[430px]:h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-md object-cover border border-white/25 shadow-sm shrink-0"
                 />
                 <div className="flex items-center gap-1 whitespace-nowrap">
-                  <span className="font-display text-[15px] sm:text-[17px] font-extrabold tracking-tight text-white">
+                  <span className="font-display text-[13px] min-[430px]:text-[15px] sm:text-[17px] font-extrabold tracking-tight text-white">
                     RailwayPrep
                   </span>
                   <span className="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border border-white/30 text-slate-200 leading-none shrink-0">
@@ -389,7 +387,7 @@ export default function Navbar({
             </nav>
 
             {/* Right: Search + Theme Toggle + Language + Streak + Pass Pro + Account */}
-            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 min-w-0">
               {canInstallApp && onInstallApp && (
                 <button
                   type="button"
@@ -409,7 +407,7 @@ export default function Navbar({
                   onClick={onOpenSearch}
                   aria-label="Search tests, tools, NCERT chapters, and RRB zones"
                   title="Search (⌘K or /)"
-                  className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
+                  className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
                 >
                   <Search className="w-4 h-4 text-[#FF9E5E]" />
                   <span className="hidden 2xl:inline text-[11px] font-medium text-slate-400">Search</span>
@@ -441,12 +439,15 @@ export default function Navbar({
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
                 aria-label={selectedLang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें (Switch language to Hindi)'}
-                className="min-w-[42px] min-h-[40px] flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
                 title="Switch Language (हिंदी / English)"
               >
-                <span className={selectedLang === 'en' ? 'text-white font-bold' : 'text-slate-400'}>EN</span>
-                <span aria-hidden="true" className="text-slate-500">|</span>
-                <span className={selectedLang === 'hi' ? 'text-white font-bold' : 'text-slate-400'}>हिं<span className="hidden min-[430px]:inline">दी</span></span>
+                <span className="sm:hidden text-white font-bold">{selectedLang === 'hi' ? 'हिंदी' : 'EN'}</span>
+                <span className="hidden sm:flex items-center gap-1">
+                  <span className={selectedLang === 'en' ? 'text-white font-bold' : 'text-slate-400'}>EN</span>
+                  <span aria-hidden="true" className="text-slate-500">|</span>
+                  <span className={selectedLang === 'hi' ? 'text-white font-bold' : 'text-slate-400'}>हिंदी</span>
+                </span>
               </button>
 
               {/* Focus Pomodoro Toggle */}
@@ -482,11 +483,13 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="min-h-[42px] flex items-center justify-center gap-1 px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
+                aria-label={hasPassPro ? 'Pass Pro active' : 'Pass Pro plans'}
+                title="Pass Pro"
+                className="min-w-[40px] min-h-[42px] flex items-center justify-center gap-1 px-2 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
               >
-                <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#C24E0A]" />
+                <Crown className="w-4 h-4 min-[560px]:w-3.5 min-[560px]:h-3.5 text-[#C24E0A] shrink-0" />
                 <span className="hidden md:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
-                <span className="md:hidden">PRO</span>
+                <span className="hidden min-[560px]:inline md:hidden">PRO</span>
               </button>
 
               {/* Login / Student Account CTA */}
@@ -495,7 +498,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenDashboard}
                   aria-label="Open student dashboard"
-                  className="rp-press min-h-[40px] flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-press min-w-[40px] min-h-[40px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
                   <span className="w-5 h-5 rounded-full bg-white text-[#102A43] font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
@@ -509,9 +512,9 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="rp-cta-primary min-h-[42px] flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-cta-primary min-h-[42px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 min-[430px]:px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
                 >
-                  <LogIn className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <LogIn className="hidden min-[430px]:block w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Login</span>
                 </button>
               )}
@@ -523,7 +526,7 @@ export default function Navbar({
       {/* Categorized Left Slide-Over Drawer (Mobile/Tablet) */}
       {drawerOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-50 flex"
+          className="lg:hidden fixed inset-0 z-[var(--rp-z-drawer)] flex"
           role="dialog"
           aria-modal="true"
           aria-label="RailwayPrep Navigation Menu"
@@ -612,7 +615,7 @@ export default function Navbar({
                   id="railwayprep-target-exam"
                   value={selectedGoal}
                   onChange={(e) => handleGoalSelect(e.target.value)}
-                  className="w-full px-3 py-2 rounded-md bg-[#16324F] border border-white/15 focus:border-white/50 text-xs text-white font-semibold focus:outline-none cursor-pointer"
+                  className="w-full min-h-[40px] px-3 py-2 rounded-md bg-[#16324F] border border-white/15 focus:border-white/50 text-xs text-white font-semibold focus:outline-none cursor-pointer"
                 >
                   {GOALS.map((goal) => (
                     <option key={goal} value={goal} className="bg-[#102A43] text-white">
@@ -648,7 +651,7 @@ export default function Navbar({
                   <div className="space-y-0.5">
                     {section.items.map((item) => {
                       const Icon = item.icon;
-                      const baseCls = `w-full px-3 py-2.5 rounded-md text-xs font-semibold flex items-center justify-between gap-2 transition-colors ${
+                      const baseCls = `w-full min-h-[40px] px-3 py-2.5 rounded-md text-xs font-semibold flex items-center justify-between gap-2 transition-colors ${
                         item.active
                           ? 'bg-white/10 text-white font-bold border border-white/25'
                           : 'text-slate-200 hover:bg-white/10'

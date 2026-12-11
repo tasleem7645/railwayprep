@@ -8,7 +8,7 @@ export default function MobileBottomNav({
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'mock-tests', label: 'Tests', icon: CheckSquare },
-    { id: 'super-coaching', label: 'Maths & Notes', icon: BookOpen, hot: true },
+    { id: 'super-coaching', label: 'Notes', ariaLabel: 'Maths and Notes', icon: BookOpen, hot: true },
     { id: 'pyq-explorer', label: 'PYQs', icon: Search },
     { id: 'daily-quiz', label: 'Quiz', icon: Zap },
   ];
@@ -16,7 +16,7 @@ export default function MobileBottomNav({
   return (
     <nav
       aria-label="Mobile Quick Navigation"
-      className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--rp-surface)] border-t border-[var(--rp-border)] px-2 pt-1 pb-[calc(0.4rem+env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgba(16,42,67,0.08)]"
+      className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-[var(--rp-z-bottomnav)] bg-[var(--rp-surface)] border-t border-[var(--rp-border)] px-2 pt-1 pb-[calc(0.4rem+env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgba(16,42,67,0.08)]"
     >
       <div className="grid grid-cols-5 items-center max-w-md mx-auto">
         {navItems.map((item) => {
@@ -30,12 +30,12 @@ export default function MobileBottomNav({
                 onSelectTab(item.id);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`rp-press relative min-h-[48px] flex flex-col items-center justify-center py-1 rounded-md transition-colors cursor-pointer touch-manipulation ${
+              className={`rp-press relative min-h-[48px] min-w-0 px-0.5 flex flex-col items-center justify-center py-1 rounded-md transition-colors cursor-pointer touch-manipulation ${
                 active
                   ? 'text-[#F06414] font-bold bg-[#FFF3EC]'
                   : 'text-[#5B6570] hover:text-[#1C2733] font-medium'
               }`}
-              aria-label={item.label}
+              aria-label={item.ariaLabel || item.label}
               aria-current={active ? 'page' : undefined}
             >
               {active && (

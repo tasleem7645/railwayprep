@@ -3,10 +3,10 @@ import { X, Flag, CheckCircle2, AlertTriangle, Send } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 
 const ISSUE_TYPES = [
-  { id: 'Wrong Official Answer Key', labelHi: 'गलत उत्तर कुंजी / विकल्प' },
+  { id: 'Wrong Official Answer Key', labelHi: 'गलत उत्तर कुंजी / Option' },
   { id: 'Hindi Translation Error', labelHi: 'हिंदी अनुवाद में त्रुटि' },
-  { id: 'Missing Diagram / Table', labelHi: 'चित्र / तालिका अनुपलब्ध है' },
-  { id: 'Typo / Formatting Issue', labelHi: 'प्रश्न / विकल्प में मुद्रण त्रुटि' },
+  { id: 'Missing Diagram / Table', labelHi: 'चित्र / टेबल गायब है' },
+  { id: 'Typo / Formatting Issue', labelHi: 'प्रश्न / विकल्प में टाइपिंग गलती' },
 ];
 
 export default function ReportQuestionModal({ targetQuestion, onClose }) {
@@ -61,7 +61,7 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
     } catch (err) {
       setErrorMsg(
         err?.message ||
-          'Your report could not be submitted. Please check your internet connection or try again shortly.'
+          'Report submit nahi ho payi. Kripya internet check karein ya thodi der baad try karein.'
       );
     } finally {
       setSubmitting(false);
@@ -84,7 +84,7 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
             </div>
             <div>
               <h3 className="text-sm font-black text-white">Report Question Error</h3>
-              <p className="text-[11px] text-amber-300/90">Send this report directly to the review queue</p>
+              <p className="text-[11px] text-amber-300/90">Admin Error Queue me seedha bhejein</p>
             </div>
           </div>
           <button
@@ -101,7 +101,7 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
           <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-bold text-teal-300 truncate max-w-[75%]">
-                {targetQuestion.shiftTitle || 'Railway Previous-Year Question'}
+                {targetQuestion.shiftTitle || 'Railway Official PYQ'}
               </span>
               {targetQuestion.questionNo != null && (
                 <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-300 font-mono">
@@ -122,9 +122,9 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
                 <CheckCircle2 className="w-6 h-6 text-emerald-400" />
               </div>
               <div className="space-y-1">
-                <h4 className="text-sm font-black text-emerald-300">Report Submitted for Review</h4>
+                <h4 className="text-sm font-black text-emerald-300">Report Admin Queue Me Bhej Di Gayi!</h4>
                 <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                  Thank you. We will verify your report and update the question or answer key if required.
+                  Aapki report verify karke jald hi question / answer key ko update kiya jayega. Thank you!
                 </p>
               </div>
               <button
@@ -132,14 +132,14 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
                 onClick={onClose}
                 className="px-5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs cursor-pointer"
               >
-                Done
+                Done & Back
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <label className="text-xs font-bold text-slate-300 block">
-                  What is the issue? (Select an issue type)
+                  Kya Galti Mili? (Select Issue Type)
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {ISSUE_TYPES.map((t) => {
@@ -165,13 +165,13 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
 
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-slate-300 block">
-                  Details or Suggested Correct Answer (Optional)
+                  Details / Sahi Answer Batayein (Optional)
                 </label>
                 <textarea
                   rows={3}
                   value={issueNote}
                   onChange={(e) => setIssueNote(e.target.value)}
-                  placeholder="For example: Option B should be correct because Ohm's law states V = I × R..."
+                  placeholder="Jaise: Option B sahi hona chahiye kyunki Ohm's Law V = I × R..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 text-xs text-white focus:outline-none resize-none"
                 />
               </div>
@@ -186,7 +186,7 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
                     href={`mailto:support@railwayprep.com?subject=${encodeURIComponent(`Question report: ${targetQuestion.shiftTitle || 'RailwayPrep'} Q.${targetQuestion.questionNo ?? ''}`)}&body=${encodeURIComponent(`Issue: ${issueType}\nDetails: ${issueNote}\nQuestion: ${String(targetQuestion.previewText || '').slice(0, 300)}`)}`}
                     className="inline-block font-bold underline"
                   >
-                    Send the report by email (support@railwayprep.com)
+                    Email se report bhejein (support@railwayprep.com)
                   </a>
                 </div>
               )}

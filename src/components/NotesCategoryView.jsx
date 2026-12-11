@@ -41,7 +41,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <nav className="flex items-center gap-1 text-[13px] text-[var(--rp-text-muted)]" aria-label="Breadcrumb">
+      <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[var(--rp-text-muted)]" aria-label="Breadcrumb">
         <a href="/" onClick={(e) => nav(e, 'home')} className="text-[var(--rp-link)] hover:underline">Home</a>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
         <a href="/notes" onClick={(e) => nav(e, 'notes')} className="text-[var(--rp-link)] hover:underline">Notes</a>
@@ -55,25 +55,25 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         </h1>
         <p className="text-[15px] text-[var(--rp-text-muted)] mt-2">{cat.nameHi} · {cat.count} study items</p>
         <p className="text-[15px] leading-relaxed text-[var(--rp-text)] mt-3">{cat.blurb}</p>
-        <div className="flex flex-wrap gap-2.5 mt-5">
+        <div className="flex flex-col min-[430px]:flex-row min-[430px]:flex-wrap gap-2.5 mt-5">
           <a
             href="/mock-tests"
             onClick={(e) => nav(e, 'mock-tests')}
-            className="px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[15px] inline-flex items-center gap-1.5"
+            className="min-h-[48px] justify-center px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[15px] inline-flex items-center gap-1.5 text-center"
           >
             Free mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
             href="/free-pdfs"
             onClick={(e) => nav(e, 'free-pdfs')}
-            className="px-5 py-2.5 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[15px]"
+            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[15px] text-center"
           >
             Free formula PDF sheets
           </a>
           <a
             href="/daily-quiz"
             onClick={(e) => nav(e, 'daily-quiz')}
-            className="px-5 py-2.5 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[15px]"
+            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[15px] text-center"
           >
             Daily quiz
           </a>
@@ -88,7 +88,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
               key={`${item.href}-${item.title}`}
               href={item.href}
               onClick={(e) => nav(e, item.route)}
-              className="p-4 rounded-lg bg-white border border-[var(--rp-border)] hover:border-[#F06414] block"
+              className="min-w-0 p-4 rounded-lg bg-white border border-[var(--rp-border)] hover:border-[#F06414] block break-words"
             >
               <div className="font-bold text-[15px] text-[#102A43] leading-snug">{item.title}</div>
               <div className="text-[13px] text-[var(--rp-text-muted)] mt-1">{item.subtitle}</div>
@@ -97,7 +97,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         </div>
       </section>
 
-      <section className="p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+      <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
         <h2 className="text-[19px] font-extrabold text-[#102A43]">Practise {cat.name} PYQs</h2>
         <div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 text-[15px]">
           {cat.pyqLinks.map((l) => (
@@ -116,7 +116,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         </div>
       </section>
 
-      <section className="p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+      <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
         <h2 className="text-[19px] font-extrabold text-[#102A43]">Frequently asked questions</h2>
         <div className="mt-3 divide-y divide-[var(--rp-border)]">
           {faqs.map((f) => (

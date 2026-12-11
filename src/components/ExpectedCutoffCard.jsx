@@ -199,7 +199,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
           />
         </div>
 
-        <div className="flex items-center justify-between text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px]">
           <span className={`font-bold flex items-center gap-1 ${statusConfig.deltaClass}`}>
             {status === 'safe' ? (
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -210,14 +210,14 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
             )}
             <span>{statusConfig.text}</span>
           </span>
-          <span className="text-slate-500 hidden sm:inline">White bar = Target Cutoff</span>
+          <span className="text-slate-400 hidden sm:inline">White bar = Target Cutoff</span>
         </div>
       </div>
 
       {/* Historical 3-Cycle Zone Cutoff vs Current Score Bar Chart */}
       {benchmark.mode !== 'qualifying' && (
         <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/80 space-y-2.5">
-          <div className="flex items-center justify-between text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px]">
             <span className="font-bold text-slate-200 flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5 text-teal-400" />
               <span>Historical Cutoff Trend vs. Your Score ({selectedCategory})</span>
@@ -256,7 +256,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
       )}
 
       {/* Compact All-Category Snapshot */}
-      <div className="grid grid-cols-5 gap-2 pt-2 border-t border-slate-800/70">
+      <div className="grid grid-cols-5 gap-1.5 sm:gap-2 pt-2 border-t border-slate-800/70">
         {CUTOFF_CATEGORIES.map((cat) => {
           const catTarget = benchmark.cutoffs[cat];
           const passed = evaluatedScore >= catTarget;
@@ -266,7 +266,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`p-2 rounded-xl border text-center transition-all cursor-pointer ${
+              className={`p-1.5 sm:p-2 rounded-xl border text-center transition-all cursor-pointer min-w-0 min-h-[52px] ${
                 isSelected
                   ? 'border-teal-500/60 bg-slate-900'
                   : 'border-slate-800/80 bg-slate-950/50 hover:border-slate-700'
@@ -282,7 +282,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
         })}
       </div>
 
-      <div className="flex items-center gap-1.5 text-[10px] text-slate-500">
+      <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
         <ShieldCheck className="w-3.5 h-3.5 text-teal-500/70 shrink-0" />
         <span>{benchmark.note}</span>
       </div>

@@ -196,7 +196,7 @@ export default function PhotoSignatureResizerPanel() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* Left: Presets & Upload Controls */}
-      <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+      <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -357,7 +357,7 @@ export default function PhotoSignatureResizerPanel() {
       </div>
 
       {/* Right: Output Preview & Download */}
-      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-5">
         {outputInfo && sourceInfo ? (
           <>
             <div className="flex items-center justify-between gap-2">
@@ -380,11 +380,11 @@ export default function PhotoSignatureResizerPanel() {
               <img
                 src={outputInfo.url}
                 alt="Compressed RRB Output Preview"
-                className="max-h-56 w-auto object-contain rounded shadow"
+                className="max-h-56 max-w-full w-auto object-contain rounded shadow"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 text-xs">
               <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
                 <div className="text-[10px] text-slate-400">Original Image</div>
                 <div className="font-bold text-slate-200 mt-0.5">{formatFileBytes(sourceInfo.bytes)}</div>

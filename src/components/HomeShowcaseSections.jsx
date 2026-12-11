@@ -66,7 +66,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
     image: '/images/slide-answer-key.webp',
     badge: 'PARAMEDICAL 2026 OUT',
     title: 'Paramedical & Digialm Answer Key + ₹10 Gift',
-    desc: 'CEN 05/2026 Paramedical ya kisi bhi RRB response sheet URL se raw score, TCS normalization aur shift rank dekhein + ₹10 Wallet Gift paayein.',
+    desc: 'Enter a CEN 05/2026 Paramedical or any RRB response-sheet URL to see your raw score, TCS-normalised marks and shift rank, plus a ₹10 wallet gift.',
     cta: 'Check Paramedical Answer Key',
     route: 'tools/rrb-paramedical-answer-key-calculator',
     icon: FileCheck2,
@@ -76,7 +76,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
     image: '/images/slide-cbt-simulator.webp',
     badge: 'PACE ANALYTICS',
     title: 'Per-Question Speed-Trap Radar',
-    desc: 'Har test ke baad Superfast Right, Silly Mistakes (<=12s) aur Time-Waster Traps identify karke negative marking kam karein.',
+    desc: 'After every test, identify superfast correct answers, silly mistakes (12 seconds or less) and time-waster traps to reduce negative marking.',
     cta: 'Try Free Shift-1 CBT',
     route: 'mock-tests',
     icon: Gauge,
@@ -86,7 +86,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
     image: '/images/tool-pyq-radar.webp',
     badge: 'AI DOUBT + PHOTO SOLVER',
     title: 'AI Saarthi & 3-Gear Unseen Predictor',
-    desc: 'Photo snap karke step-by-step bilingual explanation aur 5-second shortcut paayein, plus unseen 2026 pattern drills.',
+    desc: 'Photograph a question for a step-by-step bilingual explanation and a 5-second shortcut, plus unseen 2026-pattern drills.',
     cta: 'Open AI Photo Doubt',
     route: 'tools/ai-photo-doubt-solver',
     icon: Sparkles,
@@ -96,7 +96,7 @@ const FEATURE_WALKTHROUGH_SLIDES = [
     image: '/images/slide-ncert-labs.webp',
     badge: 'SM-2 + VISUAL NOTES',
     title: 'NCERT Visual Labs & Spaced Repetition',
-    desc: 'Galat prashn automatic Mistake Notebook (Day 1 → 3 → 7 → 21) me schedule hote hain aur visual notes se revise karein.',
+    desc: 'Incorrect questions are scheduled automatically in the Mistake Notebook (Day 1, 3, 7 and 21) for revision with visual notes.',
     cta: 'Open Science & Maths Hub',
     route: 'super-coaching',
     icon: BrainCircuit,
@@ -249,7 +249,7 @@ export default function HomeShowcaseSections({
     <div className="space-y-6 sm:space-y-8 py-6 sm:py-8">
       {/* 1. Illustrated Horizontal Exam Series Carousel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-3 mb-3">
+        <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
@@ -257,7 +257,7 @@ export default function HomeShowcaseSections({
                 Popular Railway Test Series
               </h2>
             </div>
-            <p className="text-xs text-[#68707A] mt-0.5">
+            <p className="text-xs text-[#5B6570] mt-0.5">
               Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 1,075+ tests.
             </p>
           </div>
@@ -265,7 +265,7 @@ export default function HomeShowcaseSections({
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer"
+            className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
             <span>View All (1,075+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -320,9 +320,9 @@ export default function HomeShowcaseSections({
 
                     <ul className="space-y-1.5 text-xs text-[#3D4A57]">
                       {pack.bullets.map((b) => (
-                        <li key={b} className="flex items-center gap-1.5">
+                        <li key={b} className="flex items-start gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
-                          <span>{b}</span>
+                          <span className="min-w-0 break-words">{b}</span>
                         </li>
                       ))}
                     </ul>
@@ -355,11 +355,11 @@ export default function HomeShowcaseSections({
                 <>
                   <span className={`relative inline-flex items-center justify-center w-12 h-12 rounded-lg border mb-1.5 ${act.color}`}>
                       <Icon className="w-5 h-5" />
-                    <span className="absolute -top-1.5 -right-2 px-1.5 py-0.2 rounded bg-[#102A43] text-white text-[8px] font-semibold tracking-wide">
+                    <span className="absolute -top-1.5 -right-1 px-1.5 py-0.5 rounded bg-[#102A43] text-white text-[8px] font-semibold tracking-wide">
                       {act.badge}
                     </span>
                   </span>
-                  <span className="text-[11px] font-semibold text-[#1C2733] group-hover:text-[#1D6FB8] text-center leading-tight">
+                  <span className="text-[11px] font-semibold text-[#1C2733] group-hover:text-[#1D6FB8] text-center leading-tight break-words max-w-full">
                     {act.label}
                   </span>
                 </>
@@ -395,7 +395,7 @@ export default function HomeShowcaseSections({
 
       {/* 3. Free Shift-1 Quick Launch Carousel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-3 mb-3">
+        <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
@@ -403,14 +403,14 @@ export default function HomeShowcaseSections({
                 Try Shift-1 Free Without Login
               </h2>
             </div>
-            <p className="text-xs text-[#68707A] mt-0.5">
+            <p className="text-xs text-[#5B6570] mt-0.5">
               Launch an authentic bilingual CBT paper in 1 click, or browse all 1,075+ shifts &amp; sectionals.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer"
+            className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
             <span>All 1,075+ Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -450,7 +450,7 @@ export default function HomeShowcaseSections({
               <div className="text-sm font-semibold text-[#102A43]">
                 Explore All 1,075+ Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
-              <div className="text-xs text-[#68707A] mt-0.5">
+              <div className="text-xs text-[#5B6570] mt-0.5">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
               </div>
             </div>
@@ -458,7 +458,7 @@ export default function HomeShowcaseSections({
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 touch-manipulation"
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-[13px] flex items-center justify-center gap-1.5 cursor-pointer shrink-0 touch-manipulation text-center"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>Open Full Test Catalog →</span>
@@ -468,7 +468,7 @@ export default function HomeShowcaseSections({
 
       {/* 4. High-Yield Study Notes & Visual Labs */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-3 mb-3">
+        <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2 mb-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" />
@@ -476,14 +476,14 @@ export default function HomeShowcaseSections({
                 High-Yield Study Notes &amp; Formula Studio
               </h2>
             </div>
-            <p className="text-xs text-[#68707A] mt-0.5">
+            <p className="text-xs text-[#5B6570] mt-0.5">
               Concise NCERT visual science chapters, 2-second maths shortcuts, and Reasoning mind maps.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenTab('super-coaching')}
-            className="text-xs font-bold text-[#F06414] hover:text-[#102A43] flex items-center gap-1 shrink-0 cursor-pointer"
+            className="text-xs font-bold text-[#B34A08] hover:text-[#102A43] flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <span>Open Studio</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -523,7 +523,7 @@ export default function HomeShowcaseSections({
                   <div className="text-sm font-semibold text-[#102A43] group-hover:text-[#1D6FB8] transition-colors mb-1">
                     {n.subject}
                   </div>
-                  <p className="text-[13px] text-[#68707A] leading-5 line-clamp-2">{n.desc}</p>
+                  <p className="text-[13px] text-[#5B6570] leading-5 line-clamp-2">{n.desc}</p>
                 </div>
               </div>
               <div className="px-4 pb-4 text-[11px] font-bold text-[#1D6FB8] flex items-center gap-1">
@@ -545,7 +545,7 @@ export default function HomeShowcaseSections({
                 Built Around Real Railway CBT Workflows
               </h2>
             </div>
-            <p className="text-xs text-[#68707A] mt-0.5">
+            <p className="text-xs text-[#5B6570] mt-0.5">
               End-to-end preparation utilities — from Answer Key normalization &amp; AI Photo Doubt to A-1 Eye &amp; DV checks.
             </p>
           </div>
@@ -575,7 +575,7 @@ export default function HomeShowcaseSections({
           renderItem={(feat) => {
             const Icon = feat.icon;
             return (
-              <div className="h-full rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] overflow-hidden grid grid-cols-1 sm:grid-cols-12 hover:border-[#B9C4CE] group">
+              <div className={`h-full rounded-lg bg-white shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 sm:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] hover:border-[#B9C4CE]'}`}>
                 <div className="sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#F2F4F7] overflow-hidden">
                   <img
                     src={feat.image}
@@ -597,10 +597,10 @@ export default function HomeShowcaseSections({
                         {feat.badge}
                       </span>
                     </div>
-                    <h3 className="text-sm font-semibold text-[#102A43] leading-snug mb-1.5">
+                    <h3 className="text-[15px] font-bold text-[#102A43] leading-snug mb-1.5 break-words">
                       {feat.title}
                     </h3>
-                    <p className="text-[13px] text-[#68707A] leading-5">
+                    <p className="text-[13px] text-[#5B6570] leading-5 break-words">
                       {feat.desc}
                     </p>
                   </div>
@@ -608,7 +608,9 @@ export default function HomeShowcaseSections({
                   <button
                     type="button"
                     onClick={() => onOpenTab(feat.route)}
-                    className="mt-4 w-fit text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] flex items-center gap-1 cursor-pointer"
+                    className={feat.id === 'answer-key-matrix'
+                      ? 'mt-4 w-full sm:w-fit min-h-[44px] justify-center px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-[13px] font-bold flex items-center gap-1.5 cursor-pointer text-center'
+                      : 'mt-4 w-fit min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 cursor-pointer'}
                   >
                     <span>{feat.cta}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -622,7 +624,7 @@ export default function HomeShowcaseSections({
 
       {/* 6. Pass Pro VIP EdTech Promo Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
-        <div className="rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="rounded-lg bg-[#FFF7EF] border border-l-[6px] shadow-[0_2px_8px_rgba(16,42,67,0.10)] border-[#F0C9A8] border-l-[#F06414] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
             <img
               src="/images/promo-pass-pro.webp"
@@ -642,7 +644,7 @@ export default function HomeShowcaseSections({
 
           <div className="lg:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#F06414]">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#B34A08]">
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
               </div>
               <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] leading-tight">
@@ -659,11 +661,11 @@ export default function HomeShowcaseSections({
               <span className="inline-flex items-center gap-1 px-2 py-1 rounded bg-[#F2F4F7] border border-[#DFE3E8]"><Check className="w-3.5 h-3.5 text-[#1E7A46]" />100% Ad-Free Mode</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation"
+                className="min-h-[48px] justify-center px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-[13px] sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation text-center"
               >
                 <span>Unlock Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -671,7 +673,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={() => onOpenTab('pricing')}
-                className="rp-press px-4 py-2.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1C2733] font-bold text-xs cursor-pointer touch-manipulation"
+                className="rp-press min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-xs cursor-pointer touch-manipulation text-center"
               >
                 Compare All 3 Plans
               </button>

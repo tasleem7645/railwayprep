@@ -83,7 +83,7 @@ export default function RapidFlashcardsPanel({
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header + Progress Bar */}
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-5 sm:p-7 shadow-xl space-y-4">
+      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-7 shadow-xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -108,7 +108,7 @@ export default function RapidFlashcardsPanel({
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar max-w-full">
           {FLASHCARD_CATEGORIES.map((cat) => (
             <button
               key={cat.id}
@@ -163,7 +163,7 @@ export default function RapidFlashcardsPanel({
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
-            className={`w-full min-h-[210px] rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-center gap-3 border transition-all cursor-pointer ${
+            className={`w-full min-h-[210px] rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-center break-words flex flex-col items-center justify-center gap-3 border transition-all cursor-pointer ${
               flipped
                 ? 'bg-emerald-950/35 border-emerald-500/45 shadow-inner'
                 : 'bg-slate-950/90 border-slate-800 hover:border-teal-500/50'

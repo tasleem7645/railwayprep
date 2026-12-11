@@ -1655,32 +1655,6 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
         </section>
       </article>`;
-  } else if (route.routeKey === 'daily-quiz-widget' || route.routeKey === 'hi/daily-quiz-widget' || route.routeKey === 'telegram-daily-question' || route.routeKey === 'hi/telegram-daily-question' || route.routeKey === 'embed/daily-quiz') {
-    const hi = route.routeKey.startsWith('hi/');
-    const isWidget = route.routeKey.includes('daily-quiz-widget');
-    const isEmbed = route.routeKey === 'embed/daily-quiz';
-    mainInner = `
-      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        ${isEmbed ? '' : `<p style="margin-top:0;">${hi
-          ? `<strong>हिंदी</strong> | <a href="/${isWidget ? 'daily-quiz-widget' : 'telegram-daily-question'}" style="color:#1D6FB8;">English</a>`
-          : `<strong>English</strong> | <a href="/hi/${isWidget ? 'daily-quiz-widget' : 'telegram-daily-question'}" style="color:#1D6FB8;">हिंदी</a>`}</p>`}
-        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(/ \| RailwayPrep PRO$/, ''))}</h1>
-        <p>${escapeHtml(route.description)}</p>
-        ${isWidget ? `<p>${hi
-          ? 'विजेट निःशुल्क है; शर्त केवल यह है कि RailwayPrep PRO का श्रेय और railwayprep.com का लिंक बना रहे। एम्बेड कोड और आकार के विकल्प इस पृष्ठ पर उपलब्ध हैं।'
-          : 'The widget is free to use; the only condition is that the RailwayPrep PRO credit and the railwayprep.com link remain visible. Embed code and size options are available on this page.'}</p>` : ''}
-        ${!isWidget && !isEmbed ? `<p>${hi
-          ? 'प्रतिदिन प्रातः 10 बजे और सायं 6 बजे (भारतीय समय) द्विभाषी PYQ क्विज़ पोल प्रकाशित होते हैं। मुख्य चैनल: <a href="https://t.me/RailwayPrep_Official" style="color:#1D6FB8;">@RailwayPrep_Official</a>।'
-          : 'Bilingual PYQ quiz polls are published every day at 10:00 AM and 6:00 PM IST. Main channel: <a href="https://t.me/RailwayPrep_Official" style="color:#1D6FB8;">@RailwayPrep_Official</a>.'}</p>` : ''}
-        <p>
-          <a href="/daily-quiz" style="color:#1D6FB8;font-weight:600;">${hi ? 'दैनिक प्रश्नोत्तरी' : 'Daily quiz'}</a> ·
-          <a href="/mock-tests" style="color:#1D6FB8;font-weight:600;">${hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a> ·
-          <a href="/daily-quiz-widget" style="color:#1D6FB8;font-weight:600;">${hi ? 'क्विज़ विजेट' : 'Quiz widget'}</a> ·
-          <a href="/telegram-daily-question" style="color:#1D6FB8;font-weight:600;">${hi ? 'Telegram पर दैनिक प्रश्न' : 'Daily question on Telegram'}</a> ·
-          <a href="/open-question-bank" style="color:#1D6FB8;font-weight:600;">${hi ? 'खुला प्रश्न बैंक' : 'Open question bank'}</a> ·
-          <a href="/tools/free-railway-tools" style="color:#1D6FB8;font-weight:600;">${hi ? 'मुफ़्त रेलवे टूल्स' : 'Free railway tools'}</a>
-        </p>
-      </article>`;
   } else if (route.routeKey === 'daily-quiz') {
     mainInner = `
       <article>
@@ -2282,7 +2256,7 @@ function replaceOrInsertHeadMeta(
 
   upsertMeta('name', 'description', route.description);
   upsertMeta('name', 'keywords', route.keywords);
-  upsertMeta('name', 'robots', route.noindex ? 'noindex, follow' : 'index, follow');
+  upsertMeta('name', 'robots', 'index, follow');
   upsertMeta('property', 'og:title', route.title);
   upsertMeta('property', 'og:description', route.description);
   upsertMeta('property', 'og:url', canonicalUrl);
@@ -2314,7 +2288,7 @@ function replaceOrInsertHeadMeta(
 
 function generateSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
-  const items = SEO_ROUTES.filter((r) => !r.noindex).map((r) => {
+  const items = SEO_ROUTES.map((r) => {
     const loc = r.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${r.path}`;
     const alternates = getHreflangAlternates(r.routeKey)
       .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)

@@ -34,24 +34,21 @@ import {
 import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
 
-const getWelcomeMsg = (lang) => ({
+const DEFAULT_WELCOME_MSG = {
   role: 'assistant',
-  text:
-    lang === 'en'
-      ? 'Hello, I am RailwayPrep AI Saarthi. 🚆 Ask me about a shortcut for any RRB ALP/NTPC/Group D question, the A-1 medical rules, document-verification dates, or a 15-question drill for your weak topics.'
-      : 'नमस्ते! मैं RailwayPrep AI सारथी हूँ। 🚆 RRB ALP/NTPC/Group D के किसी प्रश्न की युक्ति, A-1 चिकित्सा नियम, दस्तावेज़ सत्यापन की तिथि या कमज़ोर विषयों के लिए 15-प्रश्न अभ्यास के बारे में पूछें।',
+  text: 'नमस्ते! मैं RailwayPrep AI सारथी हूँ। 🚆 RRB ALP/NTPC/Group D के किसी सवाल की trick, A-1 Medical नियम, DV date या Weak-Topic 15-Q drill पूछें!',
   routes: [
     { label: '📸 Photo Doubt Solver', route: 'tools/ai-photo-doubt-solver' },
     { label: '📄 Answer Key Predictor', route: 'tools/rrb-answer-key-calculator' },
   ],
   actions: [],
-});
+};
 
 const BASE_QUICK_PROMPTS = [
-  'What are the ALP A-1 eye test 6/6 and colour-vision rules?',
-  'Create a 30-question 2026 hybrid mock test (new questions + PYQs) for me.',
-  'Launch a 15-question mini test on my weak topics.',
-  'Start a 100% unseen, difficult topper-level mock test.',
+  'ALP A-1 Eye Test 6/6 & color rule kya hai?',
+  'Mere liye 30-Q 2026 Hybrid Mock (New+PYQ) banao',
+  'Mere weak topic par 15-Q mini test launch karo',
+  '100% Unseen Tough Topper Mock chalao',
 ];
 
 export default function AiSaarthiDrawer({
@@ -78,7 +75,7 @@ export default function AiSaarthiDrawer({
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState(() => {
     const saved = loadSaarthiLocalHistory();
-    return saved.length > 0 ? [getWelcomeMsg(lang), ...saved] : [getWelcomeMsg(lang)];
+    return saved.length > 0 ? [DEFAULT_WELCOME_MSG, ...saved] : [DEFAULT_WELCOME_MSG];
   });
   const [cloudMemSynced, setCloudMemSynced] = useState(false);
   const [quotaInfo, setQuotaInfo] = useState(null);
@@ -105,11 +102,11 @@ export default function AiSaarthiDrawer({
       setCloudMemSynced(true);
       syncSaarthiMemoryFromCloud().then((mem) => {
         if (mem?.chatHistory?.length > 0) {
-          setMessages((prev) => (prev.length <= 1 ? [getWelcomeMsg(lang), ...mem.chatHistory] : prev));
+          setMessages((prev) => (prev.length <= 1 ? [DEFAULT_WELCOME_MSG, ...mem.chatHistory] : prev));
         }
       });
     }
-  }, [user, quotaInfo, cloudMemSynced, lang]);
+  }, [user, quotaInfo, cloudMemSynced]);
 
   useEffect(() => {
     const toPersist = messages.slice(1);
@@ -128,12 +125,12 @@ export default function AiSaarthiDrawer({
     const telemetry = getSaarthiTelemetryContext({ activeTab });
     const list = [...BASE_QUICK_PROMPTS];
     if (telemetry?.weakTopics?.[0]?.topic) {
-      list[2] = `Give me a 15-question test and study tips for my weak topic "${telemetry.weakTopics[0].topic}".`;
+      list[2] = `Mere weak topic "${telemetry.weakTopics[0].topic}" par 15-Q test aur tip do`;
     }
     if (String(activeTab || '').includes('cbat')) {
-      list.unshift('How can I score T >= 42 in all five CBAT psychometric batteries?');
+      list.unshift('CBAT Psycho 5 batteries mein T >= 42 kaise layein?');
     } else if (String(activeTab || '').includes('answer-key')) {
-      list.unshift('Explain the RRB normalisation process and the rules for challenging the answer key.');
+      list.unshift('RRB Normalization aur objection challenge rule samjhao');
     }
     return list.slice(0, 4);
   }, [activeTab]);
@@ -194,7 +191,7 @@ export default function AiSaarthiDrawer({
     setSpeakingIdx(null);
 
     if (!user) {
-      if (onOpenAuth) onOpenAuth('Please sign in with a free account to chat with AI Saarthi.');
+      if (onOpenAuth) onOpenAuth('🤖 AI Saarthi se instant baat karne ke liye free account login karein!');
       return;
     }
 
@@ -233,8 +230,8 @@ export default function AiSaarthiDrawer({
 
       const replyText =
         data?.configured === false
-          ? 'This feature is being set up. Please try again shortly.\n\nIn the meantime, you may use the RailwayPrep tools below:'
-          : data?.explanation || 'Please try again.';
+          ? `${data?.message || 'AI key setup pending.'}\n\nMeanwhile neeche diye direct RailwayPrep tools check karein:`
+          : data?.explanation || 'Kripya dubara try karein.';
 
       setMessages((prev) =>
         prev.map((m) =>
@@ -264,7 +261,7 @@ export default function AiSaarthiDrawer({
     } catch (err) {
       setMessages((prev) => prev.filter((m) => m.id !== streamMsgId || m.text.length > 0));
       if (err?.limitReached) setLimitHit(true);
-      setErrorMsg(err?.message || 'AI Saarthi is currently busy. Please try again shortly.');
+      setErrorMsg(err?.message || 'AI Saarthi busy hai, thodi der baad try karein.');
     } finally {
       setLoading(false);
     }
@@ -282,7 +279,7 @@ export default function AiSaarthiDrawer({
     <div
       ref={containerRef}
       style={drawerStyle}
-      className={`fixed bottom-20 lg:bottom-5 right-3 sm:right-5 z-40 print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-slate-900 border border-indigo-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] ${
+      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+52px)] lg:bottom-[76px] right-3 sm:right-5 z-[var(--rp-z-ai,41)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-slate-900 border border-indigo-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-160px)] ${
         isDragging ? 'ring-2 ring-teal-400/70' : 'animate-fade-in'
       }`}
     >
@@ -327,7 +324,7 @@ export default function AiSaarthiDrawer({
               onClick={() => {
                 stopAiSpeech();
                 setSpeakingIdx(null);
-                setMessages([getWelcomeMsg(lang)]);
+                setMessages([DEFAULT_WELCOME_MSG]);
                 setErrorMsg('');
                 clearSaarthiPersistentHistory();
               }}
@@ -391,7 +388,7 @@ export default function AiSaarthiDrawer({
             ) : (
               <div className="flex items-center gap-2 text-indigo-300 text-xs font-bold">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                <span>{lang === 'en' ? 'AI Saarthi is thinking...' : 'AI सारथी विचार कर रहा है...'}</span>
+                <span>AI Saarthi soch raha hai...</span>
               </div>
             )}
 
@@ -491,7 +488,7 @@ export default function AiSaarthiDrawer({
             type="button"
             onClick={() => {
               onClose();
-              onOpenAuth?.('Please sign in with a free account to use AI Saarthi.');
+              onOpenAuth?.('🤖 AI Saarthi use karne ke liye free account login karein!');
             }}
             className="w-full min-h-[40px] py-2 rounded-xl bg-teal-500 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
@@ -504,7 +501,7 @@ export default function AiSaarthiDrawer({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={listening ? (lang === 'en' ? 'Listening... please speak.' : 'सुन रहा हूँ... कृपया बोलिए।') : lang === 'en' ? 'Ask a question, follow-up or drill...' : 'प्रश्न, अनुवर्ती प्रश्न या अभ्यास पूछें...'}
+              placeholder={listening ? 'Sun raha hoon... boliye!' : 'Sawal / Follow-up / Drill puchhein...'}
               className="flex-1 min-h-[40px] px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
             />
             {isSpeechRecognitionSupported() && (

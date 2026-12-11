@@ -267,8 +267,8 @@ export default function TestResultModal({
   const activeReviewQ = filteredQuestions[reviewIndex] || filteredQuestions[0] || test.questions[0];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#102A43]/60 overflow-y-auto p-3 sm:p-6 flex justify-center select-none">
-      <div className="w-full max-w-5xl bg-[#F2F4F7] text-[#1C2733] border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-6 my-auto">
+    <div className="fixed inset-0 z-[70] bg-[#102A43]/60 overflow-y-auto overscroll-contain p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-6 flex justify-center select-none">
+      <div className="w-full max-w-5xl min-w-0 bg-[#F2F4F7] text-[#1C2733] border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-6 my-auto">
         
         {/* Top Header Card */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#DFE3E8]">
@@ -287,14 +287,14 @@ export default function TestResultModal({
                 </span>
                 <span className="text-xs text-[#68707A]">{test.shiftDate || 'Official Paper'}</span>
               </div>
-              <h2 className="text-lg font-bold text-[#102A43] mt-0.5">{test.title}</h2>
+              <h2 className="text-lg font-bold text-[#102A43] mt-0.5 break-words">{test.title}</h2>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setIsShareCardOpen(true)}
-              className="h-[36px] px-3 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[40px] px-3 rounded-md bg-white justify-center text-center hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Create Score Card for WhatsApp Status"
             >
               <Share2 className="w-3.5 h-3.5" />
@@ -318,7 +318,7 @@ export default function TestResultModal({
                 const msg = `⚔️ *Beat My RailwayPrep Score Challenge!*\n\nMaine *${test.title}* mein *${finalScore}/${test.maxMarks}* (${accuracy}% accuracy) score kiya!\nKya tum mujhe hara sakte ho? 👇\n${url}`;
                 window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
               }}
-              className="px-3 py-2 rounded-md bg-[#FFF3E8] hover:bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#FFF3E8] hover:bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Send 1-vs-1 Beat My Score WhatsApp Challenge Link"
             >
               <Swords className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export default function TestResultModal({
                   'noopener,noreferrer'
                 );
               }}
-              className="px-3 py-2 rounded-md bg-[#EAF2F8] hover:bg-[#DCEBF6] border border-[#C9DCEC] text-[#1D6FB8] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EAF2F8] hover:bg-[#DCEBF6] border border-[#C9DCEC] text-[#1D6FB8] text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Share your score on Telegram"
             >
               <Send className="w-3.5 h-3.5" />
@@ -347,7 +347,7 @@ export default function TestResultModal({
                   layoutMode: 'solved',
                 })
               }
-              className="px-3 py-2 rounded-md bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
+              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
               title="Generate A4 Bilingual Solved Paper PDF"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -356,7 +356,7 @@ export default function TestResultModal({
             {onOpenMistakes && wrongCount > 0 && (
               <button
                 onClick={onOpenMistakes}
-                className="px-3 py-2 rounded-md bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
+                className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
                 title="Open Saved Mistake Notebook"
               >
                 <Bookmark className="w-3.5 h-3.5 fill-[#FBEDEB]" />
@@ -367,7 +367,7 @@ export default function TestResultModal({
               href={MONETIZATION_CONFIG.community.telegramChannelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-2 rounded-md bg-[#EAF2F8] hover:bg-[#EAF2F8] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors border border-[#C9DCEC]"
+              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EAF2F8] hover:bg-[#EAF2F8] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors border border-[#C9DCEC]"
               title="Join Official Telegram for Daily PYQ Polls & Shift PDFs"
             >
               <Send className="w-3.5 h-3.5" />
@@ -375,14 +375,14 @@ export default function TestResultModal({
             </a>
             <button
               onClick={onRetake}
-              className="px-3 py-2 rounded-md bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              className="min-h-[40px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retake</span>
             </button>
             <button
               onClick={onClose}
-              className="h-[36px] px-4 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+              className="col-span-2 order-first sm:order-none min-h-[44px] px-4 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white text-[13px] font-semibold transition-colors cursor-pointer"
             >
               Exit to Tests
             </button>
@@ -538,8 +538,8 @@ export default function TestResultModal({
                 <Layers className="w-4 h-4 text-[#1D6FB8]" />
                 <span>Section-Wise Performance Breakdown</span>
               </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto max-w-full">
+                <table className="w-full min-w-[580px] text-left text-xs">
                   <thead>
                     <tr className="border-b border-[#DFE3E8] text-[#68707A]">
                       <th className="pb-2.5 font-semibold">Section</th>
@@ -1244,7 +1244,7 @@ export default function TestResultModal({
             wrongCount={wrongCount}
             timeTakenText={formatTime(timeTakenSeconds)}
             percentile={displayPercentile}
-            rankLabel={displayPercentile ? rankLabel : null}
+            rankLabel={rankLabel}
             cutoffInfo={{
               badge: cutoffBadge,
               shortText: cutoffShort,

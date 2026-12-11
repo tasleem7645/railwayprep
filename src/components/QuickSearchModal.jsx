@@ -106,7 +106,7 @@ export default function QuickSearchModal({
           id: `guide:${g.slug}`,
           category: 'Guide',
           title: g.title,
-          subtitle: g.description?.slice(0, 95) || 'Railway study guide',
+          subtitle: g.description?.slice(0, 95) || 'Official Railway Study Guide',
           keywords: `${g.keywords || ''} ${g.slug}`,
           icon: Compass,
           accent: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
@@ -120,8 +120,8 @@ export default function QuickSearchModal({
       items.push({
         id: `ncert:${ch.slug}`,
         category: `${ch.classLabel} ${ch.subjectLabel}`,
-        title: `Chapter ${ch.chapterNumber}: ${ch.titleEn}`,
-        subtitle: `${ch.pyqHits}+ RRB PYQs • Bilingual notes and quiz`,
+        title: `Ch ${ch.chapterNumber}: ${ch.titleEn} (${ch.titleHi})`,
+        subtitle: `${ch.pyqHits}+ RRB PYQs • Bilingual Visual Notes & Quiz`,
         keywords: `${ch.keywords} ${ch.slug} ncert science`,
         icon: BookOpen,
         accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
@@ -134,7 +134,7 @@ export default function QuickSearchModal({
       items.push({
         id: `rrb:${z.slug}`,
         category: `RRB ${z.code}`,
-        title: `${z.name} (${z.code}) — Cutoffs and Notices`,
+        title: `${z.name} (${z.code}) — Cutoff & Notices`,
         subtitle: `${z.railwayZone} • ${z.states} • Competition: ${z.competition}`,
         keywords: `${z.keywords} ${z.states} ${z.slug}`,
         icon: MapPin,
@@ -162,9 +162,9 @@ export default function QuickSearchModal({
     PYQ_TOPICS.forEach((t) => {
       items.push({
         id: `pyq-topic:${t.slug}`,
-        category: 'Topic-wise PYQs',
+        category: 'Topic PYQs',
         title: `${t.name} PYQs (${t.count.toLocaleString('en-IN')})`,
-        subtitle: `About ${t.avgPerShift} questions per shift`,
+        subtitle: `${t.nameHi} · about ${t.avgPerShift} questions per shift`,
         keywords: `${t.name} ${t.nameHi} ${t.subject} pyq previous year questions purane sawal ${t.slug}`,
         icon: BookOpen,
         accent: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
@@ -176,7 +176,7 @@ export default function QuickSearchModal({
         id: `notes-cat:${c.slug}`,
         category: 'Subject Notes',
         title: `${c.name} Notes (${c.count} items)`,
-        subtitle: 'Notes in Hindi and English',
+        subtitle: `${c.nameHi} notes · Hindi + English`,
         keywords: `${c.name} ${c.nameHi} notes nots pdf ${c.slug}`,
         icon: BookOpen,
         accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
@@ -188,9 +188,9 @@ export default function QuickSearchModal({
     railwayTests.forEach((test) => {
       items.push({
         id: `test:${test.id}`,
-        category: test.stage || test.exam || 'CBT Mock Test',
+        category: test.stage || test.exam || 'CBT Mock',
         title: test.title,
-        subtitle: `${test.totalQuestions} questions • ${test.durationMinutes} minutes • ${test.shiftTime || 'Exam pattern'}`,
+        subtitle: `${test.totalQuestions} Qs • ${test.durationMinutes} Min • ${test.shiftTime || 'Official Pattern'}`,
         keywords: `${test.exam || ''} ${test.subTitle || ''} ${test.badge || ''} ${test.trade || ''}`,
         icon: CheckSquare,
         accent: 'text-teal-400 bg-teal-500/15 border-teal-500/30',
@@ -213,8 +213,8 @@ export default function QuickSearchModal({
       {
         id: 'action:mistakes',
         category: 'Revision',
-        title: 'Mistake Notebook and Spaced Repetition',
-        subtitle: 'Revise incorrect mock-test questions on Days 1, 3, 7 and 21',
+        title: 'गलती डायरी (Mistake Notebook & Spaced Repetition)',
+        subtitle: 'Revise wrong mock questions via Day 1 → 3 → 7 → 21 CBT Re-Test',
         icon: Bookmark,
         accent: 'text-rose-400 bg-rose-500/15 border-rose-500/30',
         action: () => onOpenMistakes?.(),
@@ -281,7 +281,7 @@ export default function QuickSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-3 sm:px-4"
+      className="fixed inset-0 z-[70] flex items-start justify-center pt-[4dvh] sm:pt-[12vh] px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-4 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-label="Global RailwayPrep Search"
@@ -292,7 +292,7 @@ export default function QuickSearchModal({
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden">
         {/* Search Input Header */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
           <Search className="w-4 h-4 text-teal-400 shrink-0" />
@@ -302,8 +302,8 @@ export default function QuickSearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search mock tests, NTPC syllabus in Hindi, cutoffs, notes or PYQ topics"
-            className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+            placeholder="Search mocks, NTPC syllabus Hindi, cutoff, notes, PYQ topics..."
+            className="w-full min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-slate-400 focus:outline-none"
             role="combobox"
             aria-expanded="true"
             aria-controls="quick-search-results"
@@ -313,7 +313,7 @@ export default function QuickSearchModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono font-bold cursor-pointer shrink-0 flex items-center gap-1"
+            className="min-h-[40px] px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-mono font-bold cursor-pointer shrink-0 flex items-center gap-1"
             aria-label="Close search"
           >
             <span>ESC</span>
@@ -322,15 +322,15 @@ export default function QuickSearchModal({
         </div>
 
         {/* Results List */}
-        <div id="quick-search-results" role="listbox" aria-label="Search results" className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
+        <div id="quick-search-results" role="listbox" aria-label="Search results" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 space-y-1">
           <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            {query.trim() ? `Results (${results.length})` : 'Suggested Destinations'}
+            {query.trim() ? `Matches (${results.length})` : 'Quick Jump Destinations'}
           </div>
 
           {results.length === 0 ? (
             <div className="py-10 px-4 text-center">
               <p className="text-sm font-semibold text-slate-300">
-                No results for &ldquo;{query}&rdquo;
+                No direct matches for &ldquo;{query}&rdquo;
               </p>
               <p className="text-xs text-slate-400 mt-1">
                 Try searching &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;Answer Key&rdquo;, &ldquo;Cell&rdquo;, &ldquo;Prayagraj&rdquo;, or &ldquo;CBAT&rdquo;.
@@ -370,7 +370,7 @@ export default function QuickSearchModal({
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className={`w-4 h-4 shrink-0 ${isSelected ? 'text-teal-400' : 'text-slate-500'}`} />
+                  <ArrowRight className={`w-4 h-4 shrink-0 ${isSelected ? 'text-teal-400' : 'text-slate-400'}`} />
                 </button>
               );
             })
@@ -378,12 +378,12 @@ export default function QuickSearchModal({
         </div>
 
         {/* Footer Shortcut Legend */}
-        <div className="px-4 py-2 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-[10px] text-slate-400">
+        <div className="px-4 py-2 border-t border-slate-800 bg-slate-950/60 hidden min-[420px]:flex items-center justify-between gap-2 text-[10px] text-slate-400 shrink-0">
           <div className="flex items-center gap-3">
             <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↑↓</kbd> Navigate</span>
             <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↵</kbd> Open</span>
           </div>
-          <span>RailwayPrep Search</span>
+          <span>RailwayPrep Instant Spotlight</span>
         </div>
       </div>
     </div>

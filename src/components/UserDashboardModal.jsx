@@ -595,17 +595,17 @@ export default function UserDashboardModal({
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Aspirant';
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-3xl w-full max-h-[90vh] bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-2xl relative flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-4 overscroll-contain">
+      <div className="max-w-3xl w-full h-[calc(100dvh-1rem)] sm:h-auto sm:max-h-[calc(100dvh-2rem)] bg-[#090D1A] border border-slate-800 rounded-2xl p-4 sm:p-7 shadow-2xl relative flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-base uppercase">
+        <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-800 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-base uppercase">
               {displayName.charAt(0)}
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="font-display text-base sm:text-lg font-bold text-white">{displayName}</h2>
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <h2 className="font-display text-base sm:text-lg font-bold text-white truncate max-w-[150px] min-[420px]:max-w-[220px] sm:max-w-none">{displayName}</h2>
                 {hasPassPro && (
                   <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black flex items-center gap-1">
                     <Crown className="w-3 h-3 fill-amber-300" /> PASS PRO
@@ -617,13 +617,14 @@ export default function UserDashboardModal({
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400">{user?.email}</p>
+              <p className="text-xs text-slate-400 truncate max-w-[180px] min-[420px]:max-w-[260px] sm:max-w-none">{user?.email}</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            aria-label="Close dashboard"
+            className="min-w-[40px] min-h-[40px] shrink-0 flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -679,7 +680,7 @@ export default function UserDashboardModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto py-4 space-y-4 custom-scrollbar">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 custom-scrollbar">
           {/* PROFILE TAB */}
           {activeTab === 'profile' && (
             <div className="space-y-4">
@@ -870,7 +871,7 @@ export default function UserDashboardModal({
                         className={`p-2.5 rounded-xl border text-center transition-all ${
                           earned
                             ? 'bg-amber-500/15 border-amber-500/40 text-white shadow-sm'
-                            : 'bg-slate-950/60 border-slate-800/80 text-slate-500 opacity-65'
+                            : 'bg-slate-950/60 border-slate-800/80 text-slate-400 opacity-65'
                         }`}
                       >
                         <div className="text-lg">{b.icon}</div>
@@ -1835,7 +1836,7 @@ export default function UserDashboardModal({
                                 {p.notes}
                               </div>
                             )}
-                            <div className="text-[10px] text-slate-500">
+                            <div className="text-[10px] text-slate-400">
                               {new Date(p.created_at).toLocaleString('en-IN')}
                             </div>
                           </div>
@@ -1928,7 +1929,7 @@ export default function UserDashboardModal({
                                   <span className="text-[11px] font-mono text-teal-300">Q.{r.question_no}</span>
                                 )}
                               </div>
-                              <span className="text-[10px] text-slate-500 font-mono">
+                              <span className="text-[10px] text-slate-400 font-mono">
                                 UID: {r.question_uid}
                               </span>
                             </div>
