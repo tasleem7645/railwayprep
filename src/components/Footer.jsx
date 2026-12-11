@@ -70,10 +70,10 @@ export default function Footer({
             </p>
 
             {/* Live Portal Status Indicator */}
-            <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-[12px] text-slate-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
+            <a href="/rrb" onClick={(e) => handleAnchorNav(e, 'rrb')} className="inline-flex items-center gap-2 min-h-[36px] px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-[12px] text-slate-300 hover:text-white hover:border-white/25 transition-colors">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" aria-hidden="true" />
               <span>21 RRB zones · 1,075+ CBT mock tests</span>
-            </div>
+            </a>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
               <a

@@ -15,6 +15,7 @@ import {
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
+import PassProValueSection from './PriceComparisonSection';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
@@ -302,9 +303,12 @@ export default function PricingPageView({
         </div>
       </div>
 
-      <p className="text-xs text-[#5B6570] tabular-nums">
-        For comparison: Testbook Pass ₹799/yr • PracticeMock ₹699–1,299 (checked 11 Dec 2026). RailwayPrep Pass Pro is ₹{payments.passProPrice}/yr, one-time — no auto-renewal, no card mandate.
-      </p>
+      {/* Pass Pro value: Free plan vs Pass Pro */}
+      <PassProValueSection
+        placement="pricing"
+        onGetPassPro={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
+        onStartFreeMock={onStartFreeTest}
+      />
 
       {/* Trust & Billing Compliance Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-xs">

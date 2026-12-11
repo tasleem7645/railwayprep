@@ -75,7 +75,7 @@ export default function AffiliateBooksSection() {
                 </div>
 
                 {/* Book Image Cover Thumbnail */}
-                <div className="rp-keep-dark aspect-[16/9] rounded-2xl overflow-hidden mb-3.5 relative group-hover:scale-[1.02] transition-transform bg-slate-950 border border-slate-800/80 flex items-center justify-center">
+                <a href={book.buyUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label={book.title} onClick={() => trackEvent('affiliate_book_click', { book_id: book.id, book_title: book.title, subject_filter: selectedSubject })} className="rp-keep-dark aspect-[16/9] rounded-2xl overflow-hidden mb-3.5 relative group-hover:scale-[1.02] transition-transform bg-slate-950 border border-slate-800/80 flex items-center justify-center">
                   <img 
                     src={book.coverUrl} 
                     alt={book.title} 
@@ -85,14 +85,14 @@ export default function AffiliateBooksSection() {
                     decoding="async"
                     className="w-full h-full object-cover group-hover:opacity-100 transition-opacity"
                   />
-                </div>
+                </a>
 
                 <div className="text-[11px] font-semibold text-teal-400 mb-1 truncate">
                   {book.publisher}
                 </div>
 
                 <h3 className="text-sm font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2 mb-2">
-                  {book.title}
+                  <a href={book.buyUrl} target="_blank" rel="noopener noreferrer nofollow sponsored" onClick={() => trackEvent('affiliate_book_click', { book_id: book.id, book_title: book.title, subject_filter: selectedSubject })}>{book.title}</a>
                 </h3>
 
                 {/* Edition & Syllabus Note (Amazon Associates Compliant — Live Pricing on Amazon) */}

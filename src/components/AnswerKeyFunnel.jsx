@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, BarChart3, BookOpen, CalendarCheck2, Crown, LogIn, Send, Share2, ShieldCheck, Target, X } from 'lucide-react';
 import { trackEvent } from '../analytics';
+import TelegramCta from './TelegramCta';
 
 const NOTES_BY_SECTION = [
   [/math|quant|arithmetic/i, { href: '/notes/maths', route: 'notes/maths', label: 'Maths notes' }],
@@ -100,25 +101,40 @@ export default function AnswerKeyFunnel({
         )}
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-3">
+      {/* Share first, while the result is fresh: prominent, labelled actions
+          instead of the previous small secondary buttons. */}
+      <div className="rounded-lg border border-[#F0C9A8] bg-[#FFF7F2] p-4">
+        <h4 className="text-sm font-bold text-[#102A43]">Share your result</h4>
+        <p className="mt-0.5 text-[13px] leading-5 text-[#5B6570]">
+          Send your score and shift rank to your study group so friends from the same
+          shift can check theirs too.
+        </p>
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <button type="button" onClick={onShareWhatsApp} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer">
+            <Share2 className="h-4 w-4" aria-hidden="true" /> Share result on WhatsApp
+          </button>
+          <button type="button" onClick={onShareTelegram} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#102A43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1B3A5C] cursor-pointer">
+            <Send className="h-4 w-4" aria-hidden="true" /> Share on Telegram
+          </button>
+        </div>
+      </div>
+
+      <TelegramCta
+        placement="answer-key-result"
+        title="Get answer-key and result updates on Telegram"
+        subtitle="Join free for the daily quiz, GK capsule and RRB exam updates."
+      />
+
+      <div className="grid gap-2 sm:grid-cols-2">
         <a href="/mock-tests" onClick={go('mock-tests')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95">
           <Target className="h-4 w-4" /> Take a free mock test
         </a>
         <a href="/daily-quiz" onClick={go('daily-quiz')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]">
           <CalendarCheck2 className="h-4 w-4" /> Today&apos;s Daily Quiz
         </a>
-        <a href="https://t.me/RailwayPrep_Official" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]">
-          <Send className="h-4 w-4" /> Join Telegram updates
-        </a>
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={onShareWhatsApp} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer">
-          <Share2 className="h-4 w-4" /> Share result on WhatsApp
-        </button>
-        <button type="button" onClick={onShareTelegram} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer">
-          <Send className="h-4 w-4" /> Share on Telegram
-        </button>
         <a href="/notes/maths" onClick={go('notes/maths')} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB]">
           <BookOpen className="h-4 w-4" /> Explore free notes
         </a>

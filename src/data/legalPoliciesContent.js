@@ -116,7 +116,8 @@ export function getLegalPolicySections() {
           heading: '4. Cookies, Local Storage & Advertising Partners',
           paragraphs: [
             'We use browser storage (localStorage and session cookies) strictly required for login persistence, saved exam sessions, language preferences, and progress sync.',
-            'If advertising networks such as Google AdSense are enabled on free-tier pages, third-party vendors may use cookies (including Google advertising cookies) in accordance with Google policies to display relevant ads and measure performance. Paid Pass Pro members receive an ad-free learning environment. You can manage personalized ad preferences via Google Ad Settings.',
+            'Free-tier pages may show advertisements served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a visitor\'s prior visits to this website or other websites. Google\'s use of advertising cookies enables it and its partners to serve ads to our visitors based on their visit to this site and/or other sites on the Internet.',
+            'You may opt out of personalised advertising by visiting Google Ads Settings (adssettings.google.com), and you can opt out of some third-party vendors\' use of cookies for personalised advertising at www.aboutads.info. Advertising cookies are loaded only after you accept non-essential cookies in our cookie banner; choosing "Essential" keeps ads and analytics cookies off. Paid Pass Pro members receive an ad-free learning environment.',
           ],
         },
         {

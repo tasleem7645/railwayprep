@@ -24,15 +24,15 @@ export default function ContinueReadingCard({ onContinue, lang = 'hi' }) {
         <X className="w-4 h-4" />
       </button>
       <div className="flex items-start gap-3 pr-8">
-        <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-600 text-white shrink-0">
-          <BookOpen className="w-5 h-5" />
-        </span>
+        <button type="button" onClick={() => onContinue?.(entry)} aria-label={entry.title} className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-600 text-white shrink-0 cursor-pointer touch-manipulation">
+          <BookOpen className="w-5 h-5" aria-hidden="true" />
+        </button>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold uppercase tracking-wide text-teal-700">
             {isHi ? 'पढ़ना जारी रखें' : 'Continue reading'}
           </p>
           <p className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">
-            {entry.title}
+            <button type="button" onClick={() => onContinue?.(entry)} className="text-left cursor-pointer touch-manipulation hover:underline">{entry.title}</button>
           </p>
           {entry.sectionTitle && (
             <p className="text-sm text-slate-600 mt-0.5 break-words">

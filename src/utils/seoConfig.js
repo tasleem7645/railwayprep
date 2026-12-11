@@ -5,7 +5,6 @@ import { PYQ_COUNT_LABEL } from '../constants.js';
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS } from '../data/pyqTopicsData.js';
 import { NOTES_CATEGORIES } from '../data/notesCategoriesData.js';
 import { STUDY_PLANS } from '../data/studyPlansData.js';
-import { EXAM_INFO_EXAMS, EXAM_INFO_KINDS, PYQ_PAPERS, examInfoRouteKey, pyqPaperRouteKey } from '../data/examInfoData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -358,96 +357,6 @@ export const STUDY_PLAN_SEO_ROUTES = STUDY_PLANS.flatMap((plan) => [
   },
 ]);
 
-
-// Exam info pages (vacancy / notification / admit card / result) and
-// individual PYQ paper pages. These existed as views but were missing from
-// SEO_ROUTES, so they had no static HTML and were absent from the sitemap.
-const EXAM_INFO_KIND_COPY = {
-  vacancy: {
-    title: (e) => `${e.name} Vacancy: Posts, Eligibility, Pay & Official Notification | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} vacancy details from official notifications: posts, eligibility, pay level and how to apply, with free bilingual mock tests and previous-year questions for preparation.`,
-  },
-  notification: {
-    title: (e) => `${e.name} Notification: CEN, Important Dates & How to Apply | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} notification updates: CEN number, important dates, eligibility and how to apply on the official RRB website, with free mock tests to start preparation.`,
-  },
-  'admit-card': {
-    title: (e) => `${e.name} Admit Card: E-Call Letter, City Intimation & Exam Date | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} admit card and city intimation updates with official RRB download links for all 21 zones, plus free bilingual mock tests for last-stage revision.`,
-  },
-  result: {
-    title: (e) => `${e.name} Result: Scorecard, Cutoff & Next Stage | RailwayPrep PRO`,
-    description: (e) => `${e.fullName} result, scorecard and cutoff updates with official RRB links, answer key score checking and free mock tests for the next stage.`,
-  },
-};
-
-export const EXAM_INFO_SEO_ROUTES = EXAM_INFO_EXAMS.flatMap((exam) =>
-  EXAM_INFO_KINDS.map(({ kind }) => ({
-    routeKey: examInfoRouteKey(exam, kind),
-    path: `/${examInfoRouteKey(exam, kind)}`,
-    title: EXAM_INFO_KIND_COPY[kind].title(exam),
-    description: EXAM_INFO_KIND_COPY[kind].description(exam),
-    keywords: `${exam.name} ${kind.replace('-', ' ')}, ${exam.name} notification, ${exam.name} admit card, ${exam.name} result, ${exam.name} vacancy`,
-    changefreq: 'daily',
-    priority: '0.9',
-    ogType: 'website',
-    ogImage: exam.ogImage,
-  }))
-);
-
-export const PYQ_PAPER_SEO_ROUTES = PYQ_PAPERS.map((paper) => ({
-  routeKey: pyqPaperRouteKey(paper),
-  path: `/${pyqPaperRouteKey(paper)}`,
-  title: `${paper.title} — ${paper.totalQuestions} Questions with Answers | RailwayPrep PRO`,
-  description: `${paper.title} (${paper.cen}): ${paper.totalQuestions} questions in ${paper.durationMinutes} minutes (${paper.sectionSummary}). Read the free preview with answers, then attempt the full paper as a timed bilingual mock test.`,
-  keywords: `${paper.examLabel} previous year paper, ${paper.examLabel} PYQ ${paper.shiftLabel}, railway previous year question paper with answers`,
-  changefreq: 'monthly',
-  priority: '0.85',
-  ogType: 'article',
-  ogImage: paper.ogImage,
-}));
-
-
-// Free tools / contribution / reach pages (English + Hindi). These views
-// existed but were missing from SEO_ROUTES and App routing, so the generated
-// sitemap dropped them and the URLs fell back to the home page.
-const FREE_PAGE_COPY = [
-  ['tools/free-railway-tools', 'Free Railway Exam Tools', 'मुफ़्त रेलवे परीक्षा टूल', 'Free tools for railway exam aspirants: age and eligibility checker, salary calculator, marks and normalisation calculator, RRB zone finder and typing test. No login required.', 'रेलवे परीक्षा अभ्यर्थियों के लिए मुफ़्त टूल: आयु और पात्रता जाँच, वेतन कैलकुलेटर, अंक और नॉर्मलाइज़ेशन कैलकुलेटर, RRB ज़ोन खोज और टाइपिंग टेस्ट। लॉगिन आवश्यक नहीं है।'],
-  ['tools/railway-eligibility-checker', 'Railway Age & Eligibility Checker', 'रेलवे आयु और पात्रता जाँच', 'Check which railway posts you are eligible for based on your date of birth, education and category.', 'जन्म तिथि, शिक्षा और श्रेणी के आधार पर जानें कि आप किन रेलवे पदों के लिए पात्र हैं।'],
-  ['tools/railway-salary-calculator', 'Railway Salary Calculator', 'रेलवे वेतन कैलकुलेटर', 'Estimate your in-hand railway salary based on the post and pay level.', 'पद और वेतन स्तर के आधार पर अपने अनुमानित इन-हैंड वेतन की गणना करें।'],
-  ['tools/railway-marks-normalisation-calculator', 'Railway Marks & Normalisation Calculator', 'रेलवे अंक और नॉर्मलाइज़ेशन कैलकुलेटर', 'Calculate your raw score from correct and incorrect answers, with an honest normalisation estimate.', 'सही और गलत उत्तरों से अपना रॉ स्कोर निकालें, नॉर्मलाइज़ेशन के ईमानदार अनुमान के साथ।'],
-  ['tools/rrb-zone-finder', 'RRB Zone Finder — Find Your Railway Recruitment Board', 'RRB ज़ोन खोज — अपना रेलवे भर्ती बोर्ड खोजें', 'Select your state to find your nearest RRB zone among all 21 Railway Recruitment Boards and open its official website, vacancy, admit card and result page.', 'अपना राज्य चुनें और सभी 21 रेलवे भर्ती बोर्डों में से निकटतम RRB ज़ोन तथा उसका आधिकारिक वेबसाइट, रिक्ति, एडमिट कार्ड और परिणाम पृष्ठ देखें।'],
-  ['tools/railway-typing-test', 'Railway Typing Test', 'रेलवे टाइपिंग टेस्ट', 'Check your 60-second typing speed and accuracy for railway typing tests. No login required.', 'रेलवे टाइपिंग टेस्ट के लिए 60 सेकंड में अपनी टाइपिंग गति और सटीकता जाँचें। लॉगिन आवश्यक नहीं है।'],
-  ['contribute', 'Fix Questions, Earn Points — Student Contribution', 'प्रश्न सुधारें, पॉइंट अर्जित करें — छात्र योगदान', 'Correct an error, or submit a new question or notes, and earn points after review. 100 points give 7 days of Pass Pro.', 'कोई त्रुटि सुधारें, या नया प्रश्न अथवा नोट्स भेजें, और समीक्षा के बाद पॉइंट अर्जित करें। 100 पॉइंट पर 7 दिन का Pass Pro मिलता है।'],
-  ['open-question-bank', 'Open Question Bank for Teachers and Blogs', 'शिक्षकों और ब्लॉग के लिए खुला प्रश्न बैंक', 'Teachers, blogs and channels may use RailwayPrep open previous-year question pages with credit and a link.', 'शिक्षक, ब्लॉग और चैनल RailwayPrep के खुले पिछले वर्ष प्रश्न पृष्ठों का उपयोग श्रेय और लिंक के साथ कर सकते हैं।'],
-  ['daily-quiz-widget', 'Free Daily Quiz Widget for Your Website', 'अपनी वेबसाइट के लिए मुफ़्त दैनिक प्रश्नोत्तरी विजेट', 'Add the RailwayPrep daily railway quiz to your website or blog with one line of embed code. Free, with attribution.', 'एक पंक्ति के एम्बेड कोड से RailwayPrep की दैनिक रेलवे प्रश्नोत्तरी अपनी वेबसाइट या ब्लॉग पर लगाएँ। निःशुल्क, श्रेय सहित।'],
-  ['telegram-daily-question', 'Daily Railway Question on Telegram', 'Telegram पर प्रतिदिन रेलवे प्रश्न', 'Free bilingual previous-year question quiz polls on Telegram every day at 10 AM and 6 PM IST, with instant answers.', 'प्रतिदिन प्रातः 10 बजे व सायं 6 बजे Telegram पर द्विभाषी पिछले वर्ष प्रश्न क्विज़ पोल, तत्काल उत्तर सहित।'],
-];
-
-export const FREE_PAGE_SEO_ROUTES = FREE_PAGE_COPY.flatMap(([key, enTitle, hiTitle, enDesc, hiDesc]) => [
-  {
-    routeKey: key,
-    path: `/${key}`,
-    title: `${enTitle} | RailwayPrep PRO`,
-    description: enDesc,
-    keywords: `${enTitle.toLowerCase()}, railway exam free tool, RRB NTPC ALP Group D`,
-    changefreq: 'weekly',
-    priority: '0.85',
-    ogType: 'website',
-  },
-  {
-    routeKey: `hi/${key}`,
-    path: `/hi/${key}`,
-    lang: 'hi',
-    title: `${hiTitle} | RailwayPrep PRO`,
-    description: hiDesc,
-    keywords: `${hiTitle}, रेलवे परीक्षा मुफ़्त टूल, RRB NTPC ALP Group D हिंदी`,
-    changefreq: 'weekly',
-    priority: '0.85',
-    ogType: 'website',
-  },
-]);
-
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -508,9 +417,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'rrb-ntpc',
     path: '/rrb-ntpc',
-    title: 'RRB NTPC Free Mock Test & Test Series: CBT-1/CBT-2 Pattern & Syllabus | RailwayPrep PRO',
+    title: 'RRB NTPC CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'Start a free RRB NTPC mock test without login. Graduate & Undergraduate (12th level) CBT-1 pattern (100 questions: GA 40, Maths 30, Reasoning 30), CBT-2 pattern, syllabus summary, bilingual test series and previous-year questions.',
+      'RRB NTPC Graduate & Undergraduate (12th level) CBT-1 pattern (100 questions: GA 40, Maths 30, Reasoning 30), CBT-2 pattern, syllabus summary, bilingual mock tests and previous-year questions.',
     keywords:
       'RRB NTPC CBT 1 pattern, RRB NTPC syllabus, NTPC Graduate mock test, NTPC UG mock test, RRB NTPC previous year questions',
     changefreq: 'weekly',
@@ -520,9 +429,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'rrb-alp',
     path: '/rrb-alp',
-    title: 'RRB ALP Free Mock Test & Test Series: CBT-1/CBT-2 Pattern & Syllabus | RailwayPrep PRO',
+    title: 'RRB ALP CBT-1 & CBT-2: Exam Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'Start a free RRB ALP mock test without login. CBT-1 pattern (75 questions in 60 minutes), CBT-2 Part A & Part B trade pattern, syllabus summary, CBAT overview, bilingual test series and previous-year questions.',
+      'RRB ALP (Assistant Loco Pilot) CBT-1 pattern (75 questions in 60 minutes), CBT-2 Part A & Part B trade pattern, syllabus summary, CBAT overview, bilingual mock tests and previous-year questions.',
     keywords:
       'RRB ALP CBT 1 pattern, RRB ALP syllabus, ALP mock test, ALP CBT 2 Part B trade, RRB ALP previous year questions',
     changefreq: 'weekly',
@@ -532,16 +441,16 @@ export const SEO_ROUTES = [
   {
     routeKey: 'rrb-group-d',
     path: '/rrb-group-d',
-    title: 'RRB Group D Free Mock Test & Test Series: Level-1 Pattern & Syllabus | RailwayPrep PRO',
+    title: 'RRB Group D (Level-1): CBT Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'Start a free RRB Group D mock test without login. Level-1 CBT pattern (100 questions in 90 minutes: Reasoning 30, Maths 25, General Science 25, GA 20), syllabus summary, PET stage, bilingual test series and previous-year questions.',
+      'RRB Group D Level-1 CBT pattern (100 questions in 90 minutes: Reasoning 30, Maths 25, General Science 25, GA 20), syllabus summary, PET stage, bilingual mock tests and previous-year questions.',
     keywords: 'RRB Group D CBT pattern, RRB Group D syllabus, Group D mock test, Level-1 previous year questions, Group D PET',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
     routeKey: 'rrb-rpf',
     path: '/rrb-rpf',
-    title: 'RPF SI & Constable Free Practice Sets: CBT Pattern & Syllabus | RailwayPrep PRO',
+    title: 'RPF SI & Constable: CBT Pattern, Syllabus & Practice | RailwayPrep PRO',
     description:
       'RPF Sub-Inspector and Constable CBT pattern (120 questions in 90 minutes), syllabus summary, PMT/PET stages, bilingual practice sets and previous-year questions.',
     keywords: 'RPF SI CBT pattern, RPF Constable syllabus, RPF mock test, RPF previous year questions',
@@ -550,16 +459,16 @@ export const SEO_ROUTES = [
   {
     routeKey: 'rrb-technician',
     path: '/rrb-technician',
-    title: 'RRB Technician Free Mock Test & Test Series: Grade I & III Pattern, Syllabus | RailwayPrep PRO',
+    title: 'RRB Technician Grade I & III: CBT Pattern, Syllabus & Mock Tests | RailwayPrep PRO',
     description:
-      'Start a free RRB Technician mock test without login. Grade-III and Grade-I Signal CBT pattern (100 questions in 90 minutes), syllabus summary, bilingual test series and previous-year questions.',
+      'RRB Technician Grade-III and Grade-I Signal CBT pattern (100 questions in 90 minutes), syllabus summary, bilingual mock tests and previous-year questions.',
     keywords: 'RRB Technician CBT pattern, Technician Grade 3 syllabus, Technician mock test, Grade I Signal syllabus',
     changefreq: 'weekly', priority: '0.92', ogType: 'website',
   },
   {
     routeKey: 'rrb-je',
     path: '/rrb-je',
-    title: 'RRB JE Free Practice Sets: CBT-1/CBT-2 Pattern & Syllabus | RailwayPrep PRO',
+    title: 'RRB JE: CBT-1 & CBT-2 Pattern, Syllabus & Practice | RailwayPrep PRO',
     description:
       'RRB Junior Engineer CBT-1 pattern (100 questions in 90 minutes) and CBT-2 pattern (150 questions in 120 minutes), syllabus summary and bilingual previous-year questions.',
     keywords: 'RRB JE CBT 1 pattern, RRB JE CBT 2 syllabus, Junior Engineer previous year questions',
@@ -982,9 +891,6 @@ export const SEO_ROUTES = [
   ...NOTES_CATEGORY_SEO_ROUTES,
   ...STUDY_PLAN_SEO_ROUTES,
   ...EXPANSION_SEO_ROUTES,
-  ...EXAM_INFO_SEO_ROUTES,
-  ...PYQ_PAPER_SEO_ROUTES,
-  ...FREE_PAGE_SEO_ROUTES,
 ];
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
@@ -1288,7 +1194,7 @@ export function applyDocumentSeo(routeKey) {
   setMeta('meta[property="og:type"]', 'content', meta.ogType || 'website');
   setMeta('meta[property="og:site_name"]', 'content', 'RailwayPrep PRO');
   setMeta('meta[property="og:locale"]', 'content', meta.lang === 'hi' ? 'hi_IN' : 'en_IN');
-  setMeta('meta[property="og:image"]', 'content', meta.ogImage ? `${SITE_ORIGIN}${meta.ogImage}` : `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  setMeta('meta[property="og:image"]', 'content', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'content', meta.title);
   setMeta('meta[name="twitter:description"]', 'content', meta.description);

@@ -16,7 +16,7 @@ const EXAM_PAGES = {
   'rrb-ntpc': {
     crumb: 'RRB NTPC',
     cutoff: { href: '/rrb-ntpc-cutoff', route: 'rrb-ntpc-cutoff', label: 'NTPC expected cutoff benchmarks' },
-    heading: 'RRB NTPC Free Mock Test — CBT-1 & CBT-2 Pattern, Syllabus and Test Series',
+    heading: 'RRB NTPC — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     intro:
       'Prepare for RRB NTPC Graduate level and NTPC Undergraduate (12th level) in one place: the CBT-1 and CBT-2 exam pattern, a subject-wise syllabus summary, bilingual (हिंदी + English) mock tests filtered to NTPC, and previous-year questions.',
     syllabusIds: ['rrb-ntpc-grad', 'rrb-ntpc-ug'],
@@ -57,7 +57,7 @@ const EXAM_PAGES = {
   'rrb-alp': {
     crumb: 'RRB ALP',
     cutoff: { href: '/rrb-alp-cutoff', route: 'rrb-alp-cutoff', label: 'ALP expected cutoff benchmarks' },
-    heading: 'RRB ALP Free Mock Test — CBT-1 & CBT-2 Pattern, Syllabus and Test Series',
+    heading: 'RRB ALP — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     intro:
       'Prepare for RRB ALP (Assistant Loco Pilot) in one place: the CBT-1 screening pattern, CBT-2 Part A and Part B trade pattern, a subject-wise syllabus summary, the CBAT stage overview, bilingual (हिंदी + English) mock tests filtered to ALP, and previous-year questions.',
     syllabusIds: ['rrb-alp'],
@@ -96,7 +96,7 @@ const EXAM_PAGES = {
   'rrb-group-d': {
     crumb: 'RRB Group D',
     cutoff: { href: '/rrb-group-d-cutoff', route: 'rrb-group-d-cutoff', label: 'Group D expected cutoff benchmarks' },
-    heading: 'RRB Group D Free Mock Test — Level-1 CBT Pattern, Syllabus and Test Series',
+    heading: 'RRB Group D (Level-1) — CBT Pattern, Syllabus and Mock Tests',
     intro:
       'Prepare for RRB Group D Level-1 in one place: the single-stage CBT pattern, a subject-wise syllabus summary, the PET stage overview, bilingual (हिंदी + English) mock tests filtered to Group D, and previous-year questions.',
     syllabusIds: ['rrb-group-d'],
@@ -189,7 +189,7 @@ const EXAM_PAGES = {
   'rrb-technician': {
     crumb: 'RRB Technician',
     cutoff: { href: '/rrb-technician-cutoff', route: 'rrb-technician-cutoff', label: 'Technician expected cutoff benchmarks' },
-    heading: 'RRB Technician Free Mock Test — Grade I & III Pattern, Syllabus and Test Series',
+    heading: 'RRB Technician Grade I & III — CBT Pattern, Syllabus and Mock Tests',
     intro:
       'Prepare for RRB Technician Grade-III and Grade-I Signal in one place: the single-stage CBT pattern for both grades, a subject-wise syllabus summary, bilingual (हिंदी + English) mock tests filtered to Technician, and previous-year questions.',
     syllabusIds: ['rrb-technician'],
@@ -635,37 +635,6 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             {L.pyq}
           </a>
         </div>
-
-        <p className="mt-3 text-[14px] text-[#3D4A57]">
-          {lang === 'hi'
-            ? 'पहला मॉक टेस्ट बिना लॉगिन के मुफ़्त शुरू करें। प्रश्न हिंदी और English दोनों में उपलब्ध हैं।'
-            : 'Start your first mock test free, without login. Questions are available in Hindi and English.'}
-        </p>
-
-        <nav aria-label={lang === 'hi' ? 'परीक्षा अपडेट' : 'Exam updates'} className="mt-4 flex flex-wrap gap-2 text-[14px]">
-          {[
-            { kind: 'vacancy', en: 'Vacancy', hi: 'रिक्तियाँ' },
-            { kind: 'notification', en: 'Notification', hi: 'अधिसूचना' },
-            { kind: 'admit-card', en: 'Admit Card', hi: 'एडमिट कार्ड' },
-            { kind: 'result', en: 'Result', hi: 'परिणाम' },
-          ].map((item) => (
-            <a
-              key={item.kind}
-              href={`/${baseKey}-${item.kind}`}
-              onClick={nav(`${baseKey}-${item.kind}`)}
-              className="inline-flex items-center min-h-[44px] px-3.5 rounded-lg bg-white border border-[#C3CCD4] font-semibold text-[#102A43] hover:border-[#102A43]"
-            >
-              {page.crumb} {lang === 'hi' ? item.hi : item.en}
-            </a>
-          ))}
-          <a
-            href="/rrb"
-            onClick={nav('rrb')}
-            className="inline-flex items-center min-h-[44px] px-3.5 rounded-lg bg-white border border-[#C3CCD4] font-semibold text-[#102A43] hover:border-[#102A43]"
-          >
-            {lang === 'hi' ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB Zones'}
-          </a>
-        </nav>
 
         {/* Answer-key notice — highlighted so candidates spot it immediately */}
         <section className="mt-6 rounded-lg border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF] shadow-[0_2px_8px_rgba(16,42,67,0.10)] p-4 sm:p-5" aria-label={page.answerKey.label}>

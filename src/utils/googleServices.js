@@ -42,6 +42,10 @@ export function ensureSearchConsoleMeta(token = '') {
 
 export function ensureAdSenseScriptLoaded(pubId = '') {
   if (typeof document === 'undefined' || !isValidAdSensePublisherId(pubId)) return false;
+  // Consent gate (same choice as GA4): the google-adsense-account meta tag
+  // below is cookie-free and kept for site verification, but the ad script
+  // itself loads only after the visitor accepts non-essential cookies.
+  // Callers re-invoke this on the 'railwayprep:consent-change' event.
 
   let accountMeta = document.head.querySelector('meta[name="google-adsense-account"]');
   if (!accountMeta) {
@@ -50,6 +54,8 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
     document.head.appendChild(accountMeta);
   }
   accountMeta.setAttribute('content', pubId);
+
+  if (!hasAnalyticsConsent()) return false;
 
   const existing = document.head.querySelector(
     'script[data-rp-adsense="1"], script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'

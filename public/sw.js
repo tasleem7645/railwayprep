@@ -133,10 +133,25 @@ self.addEventListener('fetch', (event) => {
         (cached) =>
           cached ||
           fetch(req).then((res) => {
-            if (res && res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(req, copy).catch(() => {}));
+            // A deleted hashed chunk must fail as a chunk error (which the
+            // app recovers from with one fresh reload), never as stale
+            // HTML served for a .js/.css request (MIME-type crash) and
+            // never cached. Hosts answer missing paths with the SPA
+            // fallback (200 text/html), so validate status + type.
+            const type = (res && res.headers.get('content-type')) || '';
+            const isJs = url.pathname.endsWith('.js') || url.pathname.endsWith('.mjs');
+            const isCss = url.pathname.endsWith('.css');
+            const typeOk =
+              (!isJs || /javascript|ecmascript/.test(type)) &&
+              (!isCss || type.includes('text/css'));
+            if (!res || !res.ok || !typeOk) {
+              return new Response('Asset not found', {
+                status: 404,
+                headers: { 'Content-Type': 'text/plain' },
+              });
             }
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy).catch(() => {}));
             return res;
           })
       )

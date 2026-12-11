@@ -106,7 +106,11 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
                     )}
                     <span className="text-slate-400">{n.published}</span>
                   </div>
-                  <div className="text-xs sm:text-sm font-bold text-white leading-snug">{n.headline}</div>
+                  {n.link ? (
+                    <a href={n.link} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('official_notice_link_click', { source: n.source, cen: n.cen || 'na' })} className="block text-xs sm:text-sm font-bold text-white leading-snug hover:underline">{n.headline}</a>
+                  ) : (
+                    <div className="text-xs sm:text-sm font-bold text-white leading-snug">{n.headline}</div>
+                  )}
                 </div>
                 {n.link && (
                   <a

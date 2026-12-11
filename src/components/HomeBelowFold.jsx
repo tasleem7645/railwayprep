@@ -99,7 +99,7 @@ export default function HomeBelowFold({
           </div>
         }
       >
-        <DailyQuizCard onStartMock={() => onSetActiveTab('daily-quiz')} studyStreak={studyStreak} />
+        <DailyQuizCard onStartMock={() => onSetActiveTab('daily-quiz')} onOpenCurrentAffairs={() => { onSetActiveTab('current-affairs'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} studyStreak={studyStreak} />
       </Suspense>
 
       <Suspense

@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
-import { triggerOneTimeChunkReload } from './utils/chunkRecovery';
+import { isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { initAnalytics } from './analytics';
 import { UPDATE_AVAILABLE_EVENT, runLegacyStorageMigration } from './utils/appUpdate';
 
@@ -23,8 +23,20 @@ if (
 
 // Recover seamlessly if a user has an old tab open right after a new deployment
 window.addEventListener('vite:preloadError', (event) => {
+  console.error('Chunk preload failed, recovering with a fresh reload:', event.payload || event);
   if (triggerOneTimeChunkReload()) {
     event.preventDefault();
+  }
+});
+
+// Dynamic imports outside React (route prefetch, lazy panels) can also hit
+// a deleted chunk after a deploy; recover the same way, once per version.
+window.addEventListener('unhandledrejection', (event) => {
+  if (isChunkLoadError(event.reason)) {
+    console.error('Chunk load failed, recovering with a fresh reload:', event.reason);
+    if (triggerOneTimeChunkReload()) {
+      event.preventDefault();
+    }
   }
 });
 

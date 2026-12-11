@@ -23,11 +23,9 @@ export default function ShareScoreCardModal({
   const [copiedCaption, setCopiedCaption] = useState(false);
 
   const refCode = profile?.referral_code || '';
-  // Always print the canonical production URL on the card, even when the
-  // attempt was made on a preview deployment.
   const inviteUrl = refCode
-    ? `https://railwayprep.com/?ref=${refCode}`
-    : 'https://railwayprep.com/';
+    ? `${window.location.origin}/?ref=${refCode}`
+    : `${window.location.origin}/`;
 
   const studentName =
     profile?.full_name ||
@@ -35,7 +33,7 @@ export default function ShareScoreCardModal({
     user?.email?.split('@')[0] ||
     'Railway Aspirant';
 
-  const shareCaption = `I scored ${score}/${test.maxMarks} (${accuracy}% accuracy${rankLabel ? `, ${rankLabel}` : ''}) in "${test.title}" on RailwayPrep.\n\nTry the free railway CBT mock test and compare your score:\n${inviteUrl}`;
+  const shareCaption = `I scored ${score}/${test.maxMarks} (${accuracy}% accuracy${rankLabel ? `, ${rankLabel}` : ''}) on "${test.title}" on RailwayPrep.\n\nTry a free railway CBT mock test and see if you can beat my score:\n${inviteUrl}`;
 
   useEffect(() => {
     let active = true;
@@ -56,7 +54,6 @@ export default function ShareScoreCardModal({
       studentName,
       streakDays: studyStreak?.activeStreak || 0,
       inviteUrl,
-      resultDate: new Date(),
     })
       .then((res) => {
         if (active) {
@@ -125,13 +122,13 @@ export default function ShareScoreCardModal({
         <div className="mb-4 pr-8">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-black uppercase mb-1.5">
             <Sparkles className="w-3 h-3" />
-            <span>Ready to Share on WhatsApp and Telegram</span>
+            <span>WhatsApp Status & Telegram Ready</span>
           </div>
-          <h3 className="text-lg font-black text-white">Share Your Score Card</h3>
+          <h3 className="text-lg font-black text-white">Share your score card</h3>
           <p className="text-xs text-slate-400 mt-0.5">
             {refCode
-              ? `Your invite link (?ref=${refCode}) is included in the card. Verified sign-ups through it count towards your four referrals.`
-              : 'Share this image on WhatsApp or Telegram to invite others to compare scores.'}
+              ? 'Your invite link is attached to this card, so friends who join through it count towards your referrals.'
+              : 'Share this image on WhatsApp Status or in your Telegram group to challenge your friends.'}
           </p>
         </div>
 
@@ -140,7 +137,7 @@ export default function ShareScoreCardModal({
           {generating ? (
             <div className="py-24 text-xs text-slate-400 flex flex-col items-center gap-2">
               <span className="w-5 h-5 border-2 border-teal-400 border-t-transparent rounded-full animate-spin" />
-              <span>Preparing your score card...</span>
+              <span>Designing HD Score Card...</span>
             </div>
           ) : cardAsset?.dataUrl ? (
             <img
@@ -149,7 +146,7 @@ export default function ShareScoreCardModal({
               className="max-h-[46vh] w-auto rounded-xl shadow-xl object-contain"
             />
           ) : (
-            <div className="py-12 text-xs text-slate-400">Preview unavailable. Please use the WhatsApp share option below.</div>
+            <div className="py-12 text-xs text-slate-400">Preview unavailable — use WhatsApp Share below!</div>
           )}
         </div>
 
@@ -165,7 +162,7 @@ export default function ShareScoreCardModal({
             <span>Share Image on WhatsApp Status / Apps</span>
           </button>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={handleDownload}
@@ -173,19 +170,8 @@ export default function ShareScoreCardModal({
               className="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-300 border border-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Save PNG</span>
+              <span>Save PNG Card</span>
             </button>
-
-            <a
-              href={`https://wa.me/?text=${encodeURIComponent(shareCaption)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('scorecard_share', { channel: 'whatsapp_link', test_id: test?.id || 'unknown', accuracy })}
-              className="py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
-            >
-              <Share2 className="w-3.5 h-3.5" />
-              <span>WhatsApp</span>
-            </a>
 
             <a
               href={`https://t.me/share/url?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(shareCaption)}`}
@@ -195,7 +181,7 @@ export default function ShareScoreCardModal({
               className="py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Telegram</span>
+              <span>Share on Telegram</span>
             </a>
           </div>
 
@@ -205,14 +191,14 @@ export default function ShareScoreCardModal({
             className="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800 text-[11px] font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
           >
             {copiedCaption ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            <span>{copiedCaption ? 'Result message and link copied.' : 'Copy Result Message and Invite Link'}</span>
+            <span>{copiedCaption ? 'Result Caption & Link Copied!' : 'Copy Result Message & Invite Link'}</span>
           </button>
         </div>
 
         {studyStreak?.activeStreak >= 1 && (
           <div className="mt-3 text-center text-[11px] text-amber-300 font-bold flex items-center justify-center gap-1">
             <Flame className="w-3.5 h-3.5 fill-amber-400" />
-            <span>{studyStreak.activeStreak}-Day Study Streak Maintained Today</span>
+            <span>{studyStreak.activeStreak}-Day Study Streak Saved Today!</span>
           </div>
         )}
       </div>

@@ -164,7 +164,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
           {activeExam.pipeline.map((p, idx) => (
             <div 
               key={idx}
-              className="p-4 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-col justify-between hover:border-[var(--rp-link)] transition-colors"
+              className="p-4 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">

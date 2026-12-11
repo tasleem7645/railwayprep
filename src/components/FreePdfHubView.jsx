@@ -80,7 +80,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
             className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] hover:border-[var(--rp-link)] transition-colors flex flex-col justify-between overflow-hidden group"
           >
             <div>
-              <div className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-[var(--rp-border)]">
+              <button type="button" onClick={() => handlePrintSheet(pack.id)} aria-label={pack.title} className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-[var(--rp-border)] block w-full cursor-pointer touch-manipulation text-left">
                 <img
                   src={PACK_COVERS[pack.id] || '/images/pdf-gk.webp'}
                   alt={pack.title}
@@ -89,18 +89,18 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 pointer-events-none" />
-                <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span className="absolute inset-0 pointer-events-none" aria-hidden="true" />
+                <span className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span className="px-2.5 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/15 text-[#7FB3E0] text-[10px] font-black uppercase">
                     {pack.badge}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
                     {pack.topicCount} Topics / Cards
                   </span>
-                </div>
-              </div>
+                </span>
+              </button>
               <div className="p-4 pb-3 sm:p-6 sm:pb-4">
-                <h2 className="text-lg font-black text-[var(--rp-text)]">{pack.title}</h2>
+                <h2 className="text-lg font-black text-[var(--rp-text)]"><button type="button" onClick={() => handlePrintSheet(pack.id)} className="text-left cursor-pointer touch-manipulation hover:underline">{pack.title}</button></h2>
                 <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-0.5">{pack.titleHi}</p>
                 <p className="text-xs text-[var(--rp-text-muted)] mt-2 leading-relaxed">{pack.description}</p>
               </div>

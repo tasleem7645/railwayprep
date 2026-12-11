@@ -281,7 +281,7 @@ export default function HomeShowcaseSections({
             const matchedGoal = isGoalMatch(pack.key, selectedGoal);
             return (
               <div
-                className={`h-full rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden flex flex-col justify-between group ${
+                className={`relative h-full rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden flex flex-col justify-between group ${
                   matchedGoal ? 'border-[#F06414]' : 'border-[#DFE3E8] hover:border-[#B9C4CE]'
                 }`}
               >
@@ -333,7 +333,7 @@ export default function HomeShowcaseSections({
                   <button
                     type="button"
                     onClick={() => (pack.isTabNav ? onOpenTab('pyq-explorer') : onSelectExamTrack(pack.key))}
-                    className="rp-press w-full py-2.5 rounded-md bg-white hover:bg-[#F2F4F7] text-[#1D6FB8] border border-[#DFE3E8] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+                    className="rp-press w-full py-2.5 rounded-md bg-white hover:bg-[#F2F4F7] text-[#1D6FB8] border border-[#DFE3E8] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation after:absolute after:inset-0 after:content-['']"
                   >
                     <span>{pack.isTabNav ? 'Explore Topic PYQs' : 'Open Test Series'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -442,7 +442,7 @@ export default function HomeShowcaseSections({
 
         {/* Catalog Action Bar */}
         <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8]">
-          <div className="flex items-center gap-3 text-center sm:text-left">
+          <button type="button" onClick={() => onOpenTab('mock-tests')} className="flex items-center gap-3 text-center sm:text-left cursor-pointer">
             <div className="w-10 h-10 rounded-md bg-[#F2F4F7] border border-[#DFE3E8] flex items-center justify-center shrink-0 hidden sm:flex">
               <Layers className="w-5 h-5 text-[#1D6FB8]" />
             </div>
@@ -454,7 +454,7 @@ export default function HomeShowcaseSections({
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
               </div>
             </div>
-          </div>
+          </button>
           <button
             type="button"
             onClick={() => onOpenTab('mock-tests')}
@@ -575,7 +575,7 @@ export default function HomeShowcaseSections({
           renderItem={(feat) => {
             const Icon = feat.icon;
             return (
-              <div className={`h-full rounded-lg bg-white shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 sm:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] hover:border-[#B9C4CE]'}`}>
+              <div className={`relative h-full rounded-lg bg-white shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 sm:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] hover:border-[#B9C4CE]'}`}>
                 <div className="sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#F2F4F7] overflow-hidden">
                   <img
                     src={feat.image}
@@ -609,8 +609,8 @@ export default function HomeShowcaseSections({
                     type="button"
                     onClick={() => onOpenTab(feat.route)}
                     className={feat.id === 'answer-key-matrix'
-                      ? 'mt-4 w-full sm:w-fit min-h-[44px] justify-center px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-[13px] font-bold flex items-center gap-1.5 cursor-pointer text-center'
-                      : 'mt-4 w-fit min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 cursor-pointer'}
+                      ? 'mt-4 w-full sm:w-fit min-h-[44px] justify-center px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-[13px] font-bold flex items-center gap-1.5 cursor-pointer text-center after:absolute after:inset-0 after:content-[\'\']'
+                      : 'mt-4 w-fit min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 cursor-pointer after:absolute after:inset-0 after:content-[\'\']'}
                   >
                     <span>{feat.cta}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -624,7 +624,7 @@ export default function HomeShowcaseSections({
 
       {/* 6. Pass Pro VIP EdTech Promo Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
-        <div className="rounded-lg bg-[#FFF7EF] border border-l-[6px] shadow-[0_2px_8px_rgba(16,42,67,0.10)] border-[#F0C9A8] border-l-[#F06414] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="relative rounded-lg bg-[#FFF7EF] border border-l-[6px] shadow-[0_2px_8px_rgba(16,42,67,0.10)] border-[#F0C9A8] border-l-[#F06414] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
             <img
               src="/images/promo-pass-pro.webp"
@@ -665,7 +665,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="min-h-[48px] justify-center px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-[13px] sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation text-center"
+                className="min-h-[48px] justify-center px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-[13px] sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation text-center after:absolute after:inset-0 after:content-['']"
               >
                 <span>Unlock Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -673,7 +673,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={() => onOpenTab('pricing')}
-                className="rp-press min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-xs cursor-pointer touch-manipulation text-center"
+                className="rp-press relative z-10 min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-xs cursor-pointer touch-manipulation text-center"
               >
                 Compare All 3 Plans
               </button>

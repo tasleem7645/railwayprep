@@ -904,15 +904,15 @@ export default function NcertProReader({
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {(chapterData.visualGallery || []).map((vis) => (
                   <div key={vis.id} className="rounded-2xl bg-[#080D1B] border border-slate-800 overflow-hidden flex flex-col">
-                    <div onClick={() => setZoomedVisual(vis)} className="relative group cursor-pointer aspect-video bg-slate-950 overflow-hidden">
+                    <button type="button" onClick={() => setZoomedVisual(vis)} aria-label={pickLocalized(vis.title, lang)} className="relative group cursor-pointer touch-manipulation aspect-video bg-slate-950 overflow-hidden block w-full text-left">
                       <img src={vis.imageUrl} alt={pickLocalized(vis.title, lang)} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-black/75 border border-slate-700 text-[10px] font-black text-amber-300">
                         {pickLocalized(vis.figRef, lang)}
                       </div>
-                      <button type="button" className="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-black/75 text-white border border-slate-700">
+                      <span aria-hidden="true" className="absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-black/75 text-white border border-slate-700">
                         <Maximize2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                      </span>
+                    </button>
                     <div className="p-4 space-y-2 flex-1">
                       <h3 className="text-sm font-black text-white leading-snug">{pickLocalized(vis.title, lang)}</h3>
                       <div className="space-y-1.5">

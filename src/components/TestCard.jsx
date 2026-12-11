@@ -26,16 +26,26 @@ export default function TestCard({
   const resolvedParticipantsCount =
     participantsCount != null ? Number(participantsCount) : Number(test.participantsCount || 0);
 
+  // Tapping the card body (icon, badges, title, facts) performs the same
+  // primary action as the main CTA below, so the card is never a dead tap.
+  const handleCardPrimary = () => {
+    if (loadingTestId) return;
+    if (isResumable) onResumeTest?.(test.id);
+    else if (accessStatus === 'pass_pro_required') onOpenPassPro?.();
+    else if (hasAttempt && onViewAttemptResult) onViewAttemptResult(test, attemptSummary);
+    else onStartMock?.(test);
+  };
+
   return (
     <div
       className="min-w-0 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 flex flex-col justify-between group h-full hover:border-[#C9D1D9] transition-colors"
     >
-      <div>
-        <div className="flex justify-between items-start gap-2 mb-3">
+      <button type="button" onClick={handleCardPrimary} disabled={Boolean(loadingTestId)} aria-label={test.title} className="block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
+        <span className="flex justify-between items-start gap-2 mb-3">
           <span className="w-9 h-9 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
             <FileText className="w-4.5 h-4.5" />
           </span>
-          <div className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
+          <span className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
             <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] bg-[#EEF2F6] text-[#102A43] border border-[#DFE3E8]">
               {test.badge}
             </span>
@@ -54,21 +64,21 @@ export default function TestCard({
                 <span>PASS PRO</span>
               </span>
             )}
-          </div>
+          </span>
           <span className="text-xs text-[#5B6570] shrink-0 tabular-nums text-right max-w-[34%] break-words">
             {test.shiftTime || 'CBT Pattern'}
           </span>
-        </div>
+        </span>
 
-        <h3 className="text-sm font-semibold text-[#1C2733] line-clamp-2 mb-1 break-words">
+        <span className="block text-sm font-semibold text-[#1C2733] line-clamp-2 mb-1 break-words">
           {test.title}
-        </h3>
+        </span>
         {!compact && test.subTitle && (
-          <p className="text-xs text-[#5B6570] mb-2 line-clamp-2">{test.subTitle}</p>
+          <span className="block text-xs text-[#5B6570] mb-2 line-clamp-2">{test.subTitle}</span>
         )}
 
         {/* Test facts — always shown, attempted or not */}
-        <div className="flex flex-wrap gap-x-1.5 gap-y-1 text-xs text-[#5B6570] my-2.5 tabular-nums">
+        <span className="flex flex-wrap gap-x-1.5 gap-y-1 text-xs text-[#5B6570] my-2.5 tabular-nums">
           {test.totalQuestions} Questions • {test.maxMarks} Marks • {test.durationMinutes} Mins • Hindi, English
           {resolvedParticipantsCount > 0 && (
             <>
@@ -77,26 +87,26 @@ export default function TestCard({
               {resolvedParticipantsCount === 1 ? 'student' : 'students'} attempted
             </>
           )}
-        </div>
+        </span>
 
         {/* Attempted Score Strip (in addition to the facts above) */}
         {hasAttempt && (
-          <div className="p-3 rounded-md bg-[#F7F9FB] border border-[#DFE3E8] my-3 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
+          <span className="block p-3 rounded-md bg-[#F7F9FB] border border-[#DFE3E8] my-3 space-y-2">
+            <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
               <span className="font-semibold text-[#102A43]">
                 Score: {attemptSummary.score} / {attemptSummary.totalMarks || test.maxMarks}
               </span>
               <span className="text-[11px] font-semibold text-[#1E7A46]">
                 {accuracyPct.toFixed(0)}% Accuracy
               </span>
-            </div>
-            <div className="w-full h-1.5 rounded-full bg-[#E4E9EF] overflow-hidden">
-              <div
-                className="h-full rounded-full bg-[#1E7A46]"
+            </span>
+            <span className="block w-full h-1.5 rounded-full bg-[#E4E9EF] overflow-hidden">
+              <span
+                className="block h-full rounded-full bg-[#1E7A46]"
                 style={{ width: `${Math.max(4, accuracyPct)}%` }}
               />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#5B6570]">
+            </span>
+            <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#5B6570]">
               <span className="tabular-nums">
                 ✓ {attemptSummary.correctCount} • ✕ {attemptSummary.wrongCount}
                 {attemptCount > 1 && <> • Attempted {attemptCount} times</>}
@@ -106,26 +116,26 @@ export default function TestCard({
                   Attempted {new Date(attemptSummary.timestamp).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                 </span>
               )}
-            </div>
-          </div>
+            </span>
+          </span>
         )}
 
         {/* Features list */}
-        <div className="text-xs text-[#5B6570] space-y-1.5 mb-3">
-          <div className="flex items-center gap-2">
+        <span className="block text-xs text-[#5B6570] space-y-1.5 mb-3">
+          <span className="flex items-center gap-2">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
             <span className="text-[#1C2733] line-clamp-2 min-w-0 break-words">
               {test.sectionSummary || 'Real-Exam Railway CBT Pattern'}
             </span>
-          </div>
+          </span>
           {!compact && (
-            <div className="flex items-center gap-2">
+            <span className="flex items-center gap-2">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
               <span>Negative marking: -{test.negativeMarks}</span>
-            </div>
+            </span>
           )}
-        </div>
-      </div>
+        </span>
+      </button>
 
       {/* Action Buttons */}
       {isResumable ? (

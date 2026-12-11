@@ -101,7 +101,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
-                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#F06414] hover:bg-[#D9570F] text-white text-[16px] font-bold cursor-pointer"
+                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#F06414] hover:bg-[#D9570F] text-white text-[16px] font-bold cursor-pointer after:absolute after:inset-0 after:content-['']"
               >
                 <FileCheck2 className="w-5 h-5" aria-hidden="true" />
                 Check Answer Key
@@ -131,26 +131,26 @@ export default function HeroSection({
             </p>
 
             {/* Stats: clean 2x2 grid on mobile, 4 columns on larger screens */}
-            <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 border border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
-              <div className="px-4 py-3 border-b border-r border-[#DFE3E8] sm:border-b-0">
-                <dt className="text-[12.5px] text-[#68707A]">Mock tests</dt>
-                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">1,075+</dd>
-              </div>
-              <div className="px-4 py-3 border-b border-[#DFE3E8] sm:border-b-0 sm:border-r">
-                <dt className="text-[12.5px] text-[#68707A]">Solved PYQs</dt>
-                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">21,483+</dd>
-              </div>
-              <div className="px-4 py-3 border-r border-[#DFE3E8]">
-                <dt className="text-[12.5px] text-[#68707A]">Pass Pro</dt>
-                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">
+            <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 border border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
+              <button type="button" onClick={() => onOpenTab?.('mock-tests')} className="px-4 py-3 border-b border-r border-[#DFE3E8] sm:border-b-0 text-left cursor-pointer hover:bg-[#F7F8FA]">
+                <span className="block text-[12.5px] text-[#68707A]">Mock tests</span>
+                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">1,075+</span>
+              </button>
+              <button type="button" onClick={() => onOpenTab?.('pyq-explorer')} className="px-4 py-3 border-b border-[#DFE3E8] sm:border-b-0 sm:border-r text-left cursor-pointer hover:bg-[#F7F8FA]">
+                <span className="block text-[12.5px] text-[#68707A]">Solved PYQs</span>
+                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">21,483+</span>
+              </button>
+              <button type="button" onClick={() => (onOpenPassPro ? onOpenPassPro() : onOpenTab?.('pricing'))} className="px-4 py-3 border-r border-[#DFE3E8] text-left cursor-pointer hover:bg-[#F7F8FA]">
+                <span className="block text-[12.5px] text-[#68707A]">Pass Pro</span>
+                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">
                   ₹49<span className="text-[12.5px] font-medium text-[#68707A]">/year</span>
-                </dd>
-              </div>
+                </span>
+              </button>
               <div className="px-4 py-3">
-                <dt className="text-[12.5px] text-[#68707A]">Negative marking</dt>
-                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">−0.33</dd>
+                <span className="block text-[12.5px] text-[#68707A]">Negative marking</span>
+                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">−0.33</span>
               </div>
-            </dl>
+            </div>
 
             <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
               <button

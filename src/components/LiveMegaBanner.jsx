@@ -115,15 +115,17 @@ export default function LiveMegaBanner({
               </span>
 
               {participantsCount > 0 && (
-                <span className="px-2.5 py-0.5 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[11px] font-semibold text-[var(--rp-text-muted)] flex items-center gap-1 tabular-nums">
-                  <Users className="w-3 h-3" />
+                <button type="button" onClick={() => setShowToppers((prev) => !prev)} aria-expanded={showToppers} className="px-2.5 py-0.5 min-h-[32px] rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[11px] font-semibold text-[var(--rp-text-muted)] flex items-center gap-1 tabular-nums cursor-pointer touch-manipulation">
+                  <Users className="w-3 h-3" aria-hidden="true" />
                   <span>{participantsCount} Aspirants Joined</span>
-                </span>
+                </button>
               )}
             </div>
 
             <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43] leading-snug break-words">
-              {megaStatus.baseShift.title}
+              <button type="button" disabled={Boolean(loadingTestId)} onClick={megaStatus.isWeekendLive && localAttempt ? handleOpenRanklistView : handleLaunchWeekendMock} className="text-left cursor-pointer touch-manipulation hover:underline disabled:cursor-default">
+                {megaStatus.baseShift.title}
+              </button>
             </h3>
             <p className="text-[13px] leading-relaxed text-[#3D4A57]">
               {megaStatus.isWeekendLive

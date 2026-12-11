@@ -651,7 +651,11 @@ export default function SuperCoachingView({
                       return (
                         <div
                           key={ch.id}
-                          onClick={() => isLive && handleOpenMathsChapter(ch)}
+                          role={isLive ? 'button' : undefined}
+                          tabIndex={isLive ? 0 : undefined}
+                          aria-disabled={!isLive || undefined}
+                          onKeyDown={(e) => { if (isLive && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleOpenMathsChapter(ch); } }}
+                          onClick={() => isLive ? handleOpenMathsChapter(ch) : setChapterLoadError(catalogLang === 'hi' ? 'यह अध्याय अभी तैयार हो रहा है। कृपया उपलब्ध अध्यायों से शुरुआत करें।' : 'This chapter is still being prepared. Please start with an available chapter.')}
                           className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
                             isLive
                               ? 'bg-[#080E1E] border-emerald-400/65 hover:border-emerald-300 shadow-lg shadow-emerald-950/30 cursor-pointer hover:scale-[1.01]'
@@ -852,7 +856,11 @@ export default function SuperCoachingView({
                         return (
                           <div
                             key={ch.id}
-                            onClick={() => isLive && handleOpenNcertChapter(ch)}
+                            role={isLive ? 'button' : undefined}
+                            tabIndex={isLive ? 0 : undefined}
+                            aria-disabled={!isLive || undefined}
+                            onKeyDown={(e) => { if (isLive && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleOpenNcertChapter(ch); } }}
+                            onClick={() => isLive ? handleOpenNcertChapter(ch) : setChapterLoadError(catalogLang === 'hi' ? 'यह अध्याय अभी तैयार हो रहा है। कृपया उपलब्ध अध्यायों से शुरुआत करें।' : 'This chapter is still being prepared. Please start with an available chapter.')}
                             className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
                               isLive
                                 ? 'bg-[#080E1E] border-emerald-400/60 hover:border-emerald-300 shadow-lg shadow-emerald-950/30 cursor-pointer hover:scale-[1.01]'
@@ -1011,27 +1019,29 @@ export default function SuperCoachingView({
               }).map((note) => {
                 const isSelected = activeNote.id === note.id;
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={note.id}
                     onClick={() => setActiveNote(note)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                    aria-pressed={isSelected}
+                    className={`block w-full text-left p-4 rounded-2xl border transition-all cursor-pointer touch-manipulation ${
                       isSelected
                         ? 'bg-slate-900 border-teal-500 shadow-lg shadow-teal-950 ring-1 ring-teal-500/50'
                         : 'bg-slate-900/60 border-slate-800/80 hover:bg-slate-800/50 hover:border-slate-700'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-2">
+                    <span className="flex items-center justify-between mb-2">
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">
                         {note.teacher} • {note.role}
                       </span>
                       <span className="text-[10px] text-slate-400 flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> {note.readTime}
+                        <Clock className="w-3 h-3" aria-hidden="true" /> {note.readTime}
                       </span>
-                    </div>
+                    </span>
 
-                    <h4 className="text-sm font-bold text-white line-clamp-1">{note.title}</h4>
-                    <p className="text-xs text-slate-400 mt-1 line-clamp-2">{note.overview}</p>
-                  </div>
+                    <span className="block text-sm font-bold text-white line-clamp-1">{note.title}</span>
+                    <span className="block text-xs text-slate-400 mt-1 line-clamp-2">{note.overview}</span>
+                  </button>
                 );
               })}
             </div>
