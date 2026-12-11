@@ -5,10 +5,21 @@ import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { exportAnswerKeyDistributionPdf } from '../utils/answerKeyPdfExport';
 import { trackEvent } from '../analytics';
 
+const CATEGORY_OPTIONS = [
+  ['ALL', 'All categories'],
+  ['UR', 'General (UR)'],
+  ['OBC', 'OBC'],
+  ['EWS', 'EWS'],
+  ['SC', 'SC'],
+  ['ST', 'ST'],
+  ['PwBD', 'PwBD'],
+  ['EXSM', 'Ex-Serviceman'],
+];
+
 /**
- * Student-facing marks distribution + top 10 (All India / zone-wise),
- * from students who checked their answer key here. Aggregates only —
- * no names, roll numbers or personal data ever shown.
+ * Student-facing marks distribution + top 10 (All India / zone-wise /
+ * category-wise), from students who checked their answer key here.
+ * Aggregates only — no names, roll numbers or personal data ever shown.
  */
 export default function AnswerKeyDistribution({
   examPreset,
@@ -19,6 +30,7 @@ export default function AnswerKeyDistribution({
 }) {
   const [scope, setScope] = useState('all'); // 'all' | 'zone'
   const [zoneCode, setZoneCode] = useState('ALL');
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [useShift, setUseShift] = useState(false);
   const [distribution, setDistribution] = useState(null);
   const [top10, setTop10] = useState([]);
@@ -27,6 +39,7 @@ export default function AnswerKeyDistribution({
 
   const activeZone = scope === 'zone' && zoneCode !== 'ALL' ? zoneCode : null;
   const activeShift = useShift && shiftKey ? shiftKey : null;
+  const activeCategory = selectedCategory !== 'ALL' ? selectedCategory : null;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -36,6 +49,7 @@ export default function AnswerKeyDistribution({
         p_exam_preset: examPreset || null,
         p_shift_key: activeShift,
         p_zone_code: activeZone,
+        p_category: activeCategory,
       };
       const [distRes, topRes] = await Promise.all([
         supabase.rpc('get_answer_key_distribution', args),
@@ -51,7 +65,7 @@ export default function AnswerKeyDistribution({
     } finally {
       setLoading(false);
     }
-  }, [examPreset, activeShift, activeZone]);
+  }, [examPreset, activeShift, activeZone, activeCategory]);
 
   useEffect(() => {
     load();
@@ -64,20 +78,27 @@ export default function AnswerKeyDistribution({
   );
   const maxCount = Math.max(1, ...buckets.map((b) => Number(b.count || 0)));
   const zoneName = RRB_ZONES.find((z) => z.code === zoneCode)?.name || zoneCode;
-  const scopeLabel =
+  const categoryLabel =
+    CATEGORY_OPTIONS.find(([id]) => id === selectedCategory)?.[1] || 'All categories';
+  const scopeLabel = `${
     scope === 'zone' && zoneCode !== 'ALL'
       ? `${zoneName} zone${useShift && shiftKey ? ' · this shift' : ''}`
-      : `All India${useShift && shiftKey ? ' · this shift' : ' · all shifts'}`;
+      : `All India${useShift && shiftKey ? ' · this shift' : ' · all shifts'}`
+  } · ${categoryLabel}`;
 
   const handlePdf = () => {
-    trackEvent('answer_key_pdf_download', { exam_preset: examPreset, scope });
+    trackEvent('answer_key_pdf_download', { exam_preset: examPreset, scope, category: selectedCategory });
     exportAnswerKeyDistributionPdf({
       examLabel: examLabel || 'RRB Exam',
       scopeLabel,
       distribution,
       top10,
-      cutoffEstimate,
-      category,
+      // The cutoff estimate passed in is for the student's own category;
+      // only show it when the report scope matches that category.
+      cutoffEstimate:
+        selectedCategory === 'ALL' || selectedCategory === category ? cutoffEstimate : null,
+      category: selectedCategory === 'ALL' ? category : selectedCategory,
+      categoryLabel,
     });
   };
 
@@ -161,6 +182,32 @@ export default function AnswerKeyDistribution({
         )}
       </div>
 
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Select category">
+        <span className="text-sm font-bold text-[#102A43]">Category:</span>
+        {CATEGORY_OPTIONS.map(([id, label]) => {
+          const catTotal =
+            id === 'ALL'
+              ? null
+              : distribution?.categories?.find((c) => c.category === id)?.total;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={selectedCategory === id}
+              onClick={() => setSelectedCategory(id)}
+              className={`min-h-[40px] rounded-full border px-3.5 py-2 text-sm font-bold cursor-pointer ${
+                selectedCategory === id
+                  ? 'border-[#F06414] bg-[#F06414] text-white'
+                  : 'border-[#DFE3E8] bg-white text-[#102A43] hover:bg-[#F7F9FB]'
+              }`}
+            >
+              {label}
+              {catTotal != null ? ` (${Number(catTotal).toLocaleString('en-IN')})` : ''}
+            </button>
+          );
+        })}
+      </div>
+
       {loading ? (
         <p className="text-sm text-[#5B6570]" aria-busy="true">Loading marks data…</p>
       ) : error ? (
@@ -168,11 +215,12 @@ export default function AnswerKeyDistribution({
       ) : participants === 0 ? (
         <div className="rounded-lg border border-[#DFE3E8] bg-[#F7F9FB] p-4 text-sm text-[#5B6570]">
           <span className="inline-flex items-center gap-2 font-bold text-[#102A43]">
-            <Users className="h-4 w-4" /> No student has checked here yet for this selection.
+            <Users className="h-4 w-4" /> No student has checked here yet for this selection
+            {selectedCategory !== 'ALL' ? ` (${categoryLabel})` : ''}.
           </span>
           <p className="mt-1">
             Check your answer key above and share this page with your shift group — the marks distribution and top 10
-            will appear here as students check.
+            will appear here as students check. You can also try “All categories” above.
           </p>
         </div>
       ) : (

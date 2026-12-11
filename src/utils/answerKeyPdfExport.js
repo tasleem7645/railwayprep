@@ -182,6 +182,7 @@ export function exportAnswerKeyDistributionPdf({
   top10 = [],
   cutoffEstimate = null,
   category = 'UR',
+  categoryLabel = null,
 } = {}) {
   if (typeof window === 'undefined' || !distribution) return false;
   const participants = Number(distribution.total_participants || 0);
@@ -214,6 +215,17 @@ export function exportAnswerKeyDistributionPdf({
     )
     .join('');
 
+  const categoryRows = (Array.isArray(distribution.categories) ? distribution.categories : [])
+    .map(
+      (c) => `<tr>
+        <td><strong>${esc(c.label || c.category)}</strong></td>
+        <td style="text-align:center">${Number(c.total || 0).toLocaleString('en-IN')}</td>
+        <td style="text-align:center">${c.top_score != null ? esc(c.top_score) : '—'}</td>
+        <td style="text-align:center">${c.average_score != null ? esc(c.average_score) : '—'}</td>
+      </tr>`
+    )
+    .join('');
+
   const smallSample =
     participants < 100
       ? `<p style="background:#FFF7F2;border:1px solid #F06414;border-radius:8px;padding:10px 12px;">
@@ -226,7 +238,7 @@ export function exportAnswerKeyDistributionPdf({
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>${esc(examLabel)} — Marks Distribution Report | RailwayPrep</title>
+<title>${esc(examLabel)} — Marks Distribution Report${categoryLabel ? ` (${esc(categoryLabel)})` : ''} | RailwayPrep</title>
 <style>
   @page { size: A4; margin: 14mm; }
   body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1C2733; line-height: 1.5; font-size: 12.5px; }
@@ -258,7 +270,7 @@ export function exportAnswerKeyDistributionPdf({
   <div class="kpi-row">
     <div class="kpi"><div class="l">Students checked here</div><div class="v">${participants.toLocaleString('en-IN')}</div></div>
     <div class="kpi"><div class="l">Maximum marks</div><div class="v">${esc(maxMarks)}</div></div>
-    <div class="kpi"><div class="l">Expected ${esc(category)} cutoff (estimate)</div><div class="v">${cutoffEstimate != null ? esc(cutoffEstimate) : '—'}</div></div>
+    <div class="kpi"><div class="l">Expected ${esc(categoryLabel || category)} cutoff (estimate)</div><div class="v">${cutoffEstimate != null ? esc(cutoffEstimate) : '—'}</div></div>
   </div>
 
   ${smallSample}
@@ -274,6 +286,13 @@ export function exportAnswerKeyDistributionPdf({
     <thead><tr><th style="text-align:center">Rank</th><th>Student</th><th style="text-align:center">Category</th><th style="text-align:center">Zone</th><th style="text-align:center">Accuracy</th><th style="text-align:right">Marks</th></tr></thead>
     <tbody>${topRows || '<tr><td colspan="6">No scores yet.</td></tr>'}</tbody>
   </table>
+
+  <h2>Category-wise summary (${esc(scopeLabel)})</h2>
+  <table>
+    <thead><tr><th>Category</th><th style="text-align:center">Students checked</th><th style="text-align:center">Top score</th><th style="text-align:center">Average score</th></tr></thead>
+    <tbody>${categoryRows || '<tr><td colspan="4">No category data yet.</td></tr>'}</tbody>
+  </table>
+  <p>Category figures count students who selected that category while checking here. PwBD and Ex-Serviceman are horizontal reservations, so their students also appear in their main category. Expected cutoff depends on zone, category and normalisation — treat any cutoff figure in this report as an estimate from this sample, not an official RRB cutoff.</p>
 
   <p>Teachers, bloggers and YouTubers may use this report for cutoff and merit analysis with credit to RailwayPrep.</p>
 
