@@ -99,6 +99,7 @@ const CBTMockTestModal = lazyWithRetry(() => import('./components/CBTMockTestMod
 const TestResultModal = lazyWithRetry(() => import('./components/TestResultModal'), lazy);
 const PassProModal = lazyWithRetry(() => import('./components/PassProModal'), lazy);
 const SuperCoachingView = lazyWithRetry(() => import('./components/SuperCoachingView'), lazy);
+const NotesV2Preview = lazyWithRetry(() => import('./notes-v2/NotesV2Preview'), lazy);
 const DailyQuizView = lazyWithRetry(() => import('./components/DailyQuizView'), lazy);
 const SyllabusView = lazyWithRetry(() => import('./components/SyllabusView'), lazy);
 const AffiliateBooksSection = lazyWithRetry(() => import('./components/AffiliateBooksSection'), lazy);
@@ -1846,6 +1847,8 @@ export default function App() {
               />
             </>
           )}
+
+          {activeTab === 'notes-v2-preview' && <NotesV2Preview />}
 
           {(activeTab === 'super-coaching' || (isNcertNotesRoute(activeTab) && !isNotesCategoryRoute(activeTab))) && (
             <SuperCoachingView 

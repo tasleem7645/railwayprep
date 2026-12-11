@@ -450,6 +450,17 @@ export const FREE_PAGE_SEO_ROUTES = FREE_PAGE_COPY.flatMap(([key, enTitle, hiTit
 
 export const SEO_ROUTES = [
   {
+    routeKey: 'notes-v2-preview',
+    path: '/notes-v2-preview',
+    title: 'NCERT Notes Preview — Class 10 Electricity Sample Chapter | RailwayPrep PRO',
+    description:
+      'Preview of the rebuilt NCERT smart notes format: topic cards, activities, diagrams, flowcharts, mobile-safe tables and practice questions, with a complete Class 10 Electricity sample chapter in Hindi and English.',
+    keywords: 'NCERT class 10 electricity notes Hindi English, railway science smart notes',
+    changefreq: 'weekly',
+    priority: '0.5',
+    ogType: 'website',
+  },
+  {
     routeKey: 'home',
     path: '/',
     title: 'Free Railway Mock Tests 2026 — RRB NTPC, ALP, Group D | RailwayPrep PRO',
