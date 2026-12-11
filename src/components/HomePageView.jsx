@@ -4,6 +4,7 @@ import LiveNoticeTicker from './LiveNoticeTicker';
 import StudentRetentionHub from './StudentRetentionHub';
 import ContinueTestsSection from './ContinueTestsSection';
 import ContinueReadingCard from './ContinueReadingCard';
+import QuickSelector from './navigation/QuickSelector';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const HomeBelowFold = lazyWithRetry(() => import('./HomeBelowFold'), lazy);
@@ -33,6 +34,7 @@ export default function HomePageView({
   onSetActiveTab,
   onSetNestedSelection,
   onOpenExam,
+  onNavigate,
   getTestAccess,
   isGuestDemoTest,
 }) {
@@ -59,6 +61,9 @@ export default function HomePageView({
           }}
         />
       </div>
+      {onNavigate && (
+        <QuickSelector onNavigate={onNavigate} selectedGoal={selectedGoal} lang={selectedLang} />
+      )}
       <HeroSection
         onStartMock={() => onStartMock(railwayTests[0])}
         onExploreNotes={() => {

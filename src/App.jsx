@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
+import ExploreSheet from './components/navigation/ExploreSheet';
+import BreadcrumbBar from './components/navigation/BreadcrumbBar';
+import { NAV_EXAMS } from './components/navigation/navData';
+import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
   ensureClarityLoaded,
@@ -557,6 +561,25 @@ export default function App() {
     } else {
       setActiveTab('mock-tests', '');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Explore selector (desktop dropdowns / mobile sheet / homepage quick
+  // selector): one navigation action shape everywhere. Choosing an exam
+  // persists it as the target goal so tests/links stay filtered to it.
+  const [isExploreOpen, setIsExploreOpen] = useState(false);
+  const handleNavAction = (action) => {
+    if (!action?.tab) return;
+    if (action.examId) {
+      const exam = NAV_EXAMS.find((e) => e.id === action.examId);
+      if (exam) setSelectedGoal(exam.goal);
+    }
+    if (action.hubMode) setNotesInitialHubMode(action.hubMode);
+    if (action.tab === 'mock-tests') {
+      const sp = new URLSearchParams((action.search || '').replace(/^\?/, ''));
+      setNestedTestSelection(mapTrackKeyToNestedState(sp.get('exam')));
+    }
+    setActiveTab(action.tab, action.search !== undefined ? action.search : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -1674,10 +1697,13 @@ export default function App() {
         onToggleFocusTimer={() => setFocusTimerOpen((prev) => !prev)}
         theme={theme}
         onOpenSearch={() => setIsQuickSearchOpen(true)}
+        onNavigate={handleNavAction}
+        onOpenExplore={() => setIsExploreOpen(true)}
       />
 
       {/* Main Content Areas */}
       <main className="rp-main-clearance flex-1 min-w-0">
+        <BreadcrumbBar activeTab={activeTab} lang={selectedLang} onNavigate={handleNavAction} />
         {!session?.user && pendingRefCode && (
           <div className="bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-b border-emerald-500/30 px-4 py-2.5">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
@@ -1725,6 +1751,7 @@ export default function App() {
               onSetActiveTab={setActiveTab}
               onSetNestedSelection={setNestedTestSelection}
               onOpenExam={handleOpenExamCard}
+              onNavigate={handleNavAction}
               getTestAccess={getTestAccess}
               isGuestDemoTest={isGuestDemoTest}
             />
@@ -2020,13 +2047,32 @@ export default function App() {
         />
       </Suspense>
 
+      {/* Permanent instant updates: auto-refresh on new deploy, deferred
+          while a test, payment, login or result flow is open. */}
+      <UpdateManager
+        critical={Boolean(activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult)}
+      />
+
       {/* Mobile Sticky Bottom Navigation */}
       <MobileBottomNav
         activeTab={activeTab}
+        lang={selectedLang}
+        onOpenExplore={() => setIsExploreOpen(true)}
         onSelectTab={(tab) => {
           if (tab === 'super-coaching') setNotesInitialHubMode('maths');
           setActiveTab(tab);
         }}
+      />
+
+      {/* Full-screen Explore selector: exam chips + everything, big buttons */}
+      <ExploreSheet
+        open={isExploreOpen}
+        onClose={() => setIsExploreOpen(false)}
+        onNavigate={handleNavAction}
+        onOpenSearch={() => setIsQuickSearchOpen(true)}
+        selectedGoal={selectedGoal}
+        onSelectExamGoal={setSelectedGoal}
+        lang={selectedLang}
       />
 
       {idleWidgetsReady && (
