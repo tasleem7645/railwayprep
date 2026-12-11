@@ -1,5 +1,8 @@
-/* Network-First PWA Service Worker + Offline Train Travel Mode + Exam Alert Push (v2) */
-const CACHE_NAME = 'railwayprep-shell-v2';
+/* Network-First PWA Service Worker + Offline Train Travel Mode + Exam Alert Push.
+   __RP_BUILD_ID__ is stamped at build time (vite.config.js), so every deploy
+   ships a new worker with a fresh cache name and activation purges all
+   older shell caches. HTML and /version.json are never served from cache. */
+const CACHE_NAME = 'railwayprep-shell-__RP_BUILD_ID__';
 const TRAVEL_CACHE = 'railwayprep-travel-v1';
 const RUNTIME_MEDIA_PREFIXES = ['/fonts/', '/images/', '/maths-notes/', '/ncert-notes/', '/icons/', '/logo.webp', '/banner.svg', '/hero-cbt-visual.webp'];
 
@@ -25,6 +28,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   const msg = event.data || {};
+  if (msg.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
   if (msg.type === 'CACHE_TRAVEL_PACK' && Array.isArray(msg.urls)) {
     const cleanUrls = msg.urls.filter((u) => typeof u === 'string' && u.startsWith('/')).slice(0, 40);
     event.waitUntil(
@@ -100,7 +107,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname === '/ads.txt') return;
+  if (url.pathname.startsWith('/api/') || url.pathname === '/ads.txt' || url.pathname === '/version.json' || url.pathname === '/sw.js') return; // network-only, never cached
 
   if (req.mode === 'navigate' || url.pathname === '/live_notices_cache.json') {
     event.respondWith(
@@ -117,23 +124,40 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Offline-first fallback for cached Train Travel assets & static revision media
-  if (
-    url.pathname.startsWith('/assets/') ||
-    RUNTIME_MEDIA_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))
-  ) {
+  // Hashed build assets are immutable: cache-first is safe and instant.
+  // A new deploy references new hashes, so stale code can never be served
+  // for a new page; old hashes simply stop being requested.
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(req).then(
+        (cached) =>
+          cached ||
+          fetch(req).then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(req, copy).catch(() => {}));
+            }
+            return res;
+          })
+      )
+    );
+    return;
+  }
+
+  // Static revision media: stale-while-revalidate.
+  if (RUNTIME_MEDIA_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
     event.respondWith(
       caches.match(req).then((cached) => {
-        if (cached) return cached;
-        return fetch(req)
+        const network = fetch(req)
           .then((res) => {
-            if (res && res.ok && RUNTIME_MEDIA_PREFIXES.some((p) => url.pathname.startsWith(p))) {
+            if (res && res.ok) {
               const copy = res.clone();
               caches.open(CACHE_NAME).then((c) => c.put(req, copy).catch(() => {}));
             }
             return res;
           })
           .catch(() => cached);
+        return cached || network;
       })
     );
   }
