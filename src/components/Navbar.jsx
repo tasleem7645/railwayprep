@@ -114,7 +114,7 @@ export default function Navbar({
         { label: `Test Series (${TEST_COUNT_LABEL} Mocks)`, badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
         { label: 'Topic-Wise PYQ Bank', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Search, onClick: () => handleNav('pyq-explorer'), active: activeTab === 'pyq-explorer' },
         { label: 'Daily Rapid Quiz', badge: 'STREAK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('daily-quiz'), active: activeTab === 'daily-quiz' },
-        { label: 'गलती डायरी (Mistake CBT)', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
+        { label: 'Mistake Notebook', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
         { label: 'Solved Shift PDFs', icon: FileText, onClick: () => { setDrawerOpen(false); onOpenPdfModal?.(); } },
       ],
     },
@@ -249,10 +249,9 @@ export default function Navbar({
                   activeTab === 'home' ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
                 }`}
               >
-                {selectedLang === 'hi' ? 'होम' : 'Home'}
+                Home
               </a>
               {buildNavMenus({ testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL }).map((menu) => {
-                const hi = selectedLang === 'hi';
                 const menuTabs = menu.columns.flatMap((c) => c.items.map((i) => i.action.tab));
                 const isActive = menuTabs.some(
                   (t) => activeTab === t || (t !== 'home' && String(activeTab).startsWith(`${t}/`))
@@ -275,7 +274,7 @@ export default function Navbar({
                         isActive || open ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
                       }`}
                     >
-                      <span>{hi ? menu.labelHi : menu.label}</span>
+                      <span>{menu.label}</span>
                       <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
                       {isActive && (
                         <span aria-hidden="true" className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#F06414]" />
@@ -289,7 +288,7 @@ export default function Navbar({
                           {menu.columns.map((col) => (
                             <div key={col.heading}>
                               <div className="px-2 pb-2 text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
-                                {hi ? col.headingHi : col.heading}
+                                {col.heading}
                               </div>
                               <div className="space-y-0.5">
                                 {col.items.map((it) => (
@@ -305,12 +304,12 @@ export default function Navbar({
                                     className="w-full min-h-[48px] text-left px-2.5 py-2 rounded-md hover:bg-[#FFF3EC] transition-colors cursor-pointer"
                                   >
                                     <span className="flex items-center gap-2">
-                                      <span className="text-[14.5px] font-bold text-[#1C2733] leading-snug">{hi ? it.labelHi : it.label}</span>
+                                      <span className="text-[14.5px] font-bold text-[#1C2733] leading-snug">{it.label}</span>
                                       {it.badge && (
                                         <span className="px-1.5 py-0.5 rounded bg-[#F06414] text-white text-[9px] font-bold leading-none">{it.badge}</span>
                                       )}
                                     </span>
-                                    <span className="block text-[12.5px] text-[#5B6570] leading-snug mt-0.5">{hi ? it.subHi : it.sub}</span>
+                                    <span className="block text-[12.5px] text-[#5B6570] leading-snug mt-0.5">{it.sub}</span>
                                   </button>
                                 ))}
                               </div>
@@ -376,9 +375,9 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
-                aria-label={selectedLang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें (Switch language to Hindi)'}
+                aria-label={selectedLang === 'hi' ? 'Switch study content language to English' : 'Switch study content language to Hindi'}
                 className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
-                title="Switch Language (हिंदी / English)"
+                title="Study Content Language (English / Hindi)"
               >
                 <span className="sm:hidden text-white font-bold">{selectedLang === 'hi' ? 'हिंदी' : 'EN'}</span>
                 <span className="hidden sm:flex items-center gap-1">

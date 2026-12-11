@@ -18,9 +18,7 @@ export default function ExploreSheet({
   onOpenSearch,
   selectedGoal,
   onSelectExamGoal,
-  lang = 'hi',
 }) {
-  const hi = lang !== 'en';
   const [openSection, setOpenSection] = useState('tests');
   const closeRef = useRef(null);
   const exam = examFromGoal(selectedGoal);
@@ -55,12 +53,12 @@ export default function ExploreSheet({
     >
       <span className="flex-1 min-w-0">
         <span className="flex items-center gap-2">
-          <span className="text-[16px] font-bold text-[#1C2733] leading-snug">{hi ? it.labelHi : it.label}</span>
+          <span className="text-[16px] font-bold text-[#1C2733] leading-snug">{it.label}</span>
           {it.badge && (
             <span className="px-1.5 py-0.5 rounded bg-[#F06414] text-white text-[10px] font-bold leading-none">{it.badge}</span>
           )}
         </span>
-        <span className="block text-[13.5px] text-[#5B6570] leading-snug mt-0.5">{hi ? it.subHi : it.sub}</span>
+        <span className="block text-[13.5px] text-[#5B6570] leading-snug mt-0.5">{it.sub}</span>
       </span>
       <ChevronRight className="w-5 h-5 text-[#98A2AD] shrink-0" aria-hidden="true" />
     </button>
@@ -71,7 +69,7 @@ export default function ExploreSheet({
       className="fixed inset-0 z-[var(--rp-z-drawer,60)] bg-[#F7F8F9] flex flex-col print:hidden"
       role="dialog"
       aria-modal="true"
-      aria-label={hi ? 'सभी विकल्प — अध्ययन सामग्री खोजें' : 'All options — find study material'}
+      aria-label="Explore — find study material"
     >
       {/* Header */}
       <div className="bg-[#102A43] text-white px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-4 shrink-0">
@@ -83,10 +81,10 @@ export default function ExploreSheet({
               </span>
               <div className="min-w-0">
                 <div className="text-[19px] font-extrabold leading-tight">
-                  {hi ? 'अध्ययन विकल्प' : 'Study Options'}
+                  Explore
                 </div>
                 <div className="text-[13px] text-slate-300 leading-tight">
-                  {hi ? 'मॉक टेस्ट, नोट्स, PYQ व उपकरण — सभी एक ही स्थान पर' : 'Mock tests, notes, PYQs and tools — all in one place'}
+                  Mock Tests, Notes, PYQs and Tools — All in One Place
                 </div>
               </div>
             </div>
@@ -94,7 +92,7 @@ export default function ExploreSheet({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              aria-label={hi ? 'बंद करें' : 'Close'}
+              aria-label="Close"
               className="min-w-[48px] min-h-[48px] flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer touch-manipulation shrink-0"
             >
               <X className="w-6 h-6" />
@@ -108,7 +106,7 @@ export default function ExploreSheet({
           >
             <Search className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
             <span className="text-[15.5px] text-[#5B6570]">
-              {hi ? 'खोजें: मॉक टेस्ट, नोट्स, अध्याय, उपकरण…' : 'Search mock tests, notes, chapters and tools…'}
+              Search mock tests, notes, chapters and tools…
             </span>
           </button>
         </div>
@@ -118,14 +116,12 @@ export default function ExploreSheet({
       <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
         <div className="max-w-3xl mx-auto space-y-7">
           {/* 1. Exam selector */}
-          <section aria-label={hi ? 'अपनी परीक्षा चुनें' : 'Choose your exam'}>
+          <section aria-label="Choose Your Exam">
             <h2 className="text-[17px] font-extrabold text-[#102A43] mb-1">
-              {hi ? '1. अपनी परीक्षा चुनें' : '1. Choose Your Exam'}
+              1. Choose Your Exam
             </h2>
             <p className="text-[13.5px] text-[#5B6570] mb-3">
-              {hi
-                ? 'आपका चयन सहेजा जाएगा — मॉक टेस्ट व लिंक उसी परीक्षा के अनुसार दिखेंगे।'
-                : 'Your selection is saved — tests and links will match your exam.'}
+Your selection is saved — tests and links will match your exam.
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {NAV_EXAMS.map((e) => {
@@ -149,9 +145,9 @@ export default function ExploreSheet({
                       </span>
                     )}
                     <Icon className={`w-5 h-5 mb-1.5 ${selected ? 'text-[#FF9E5E]' : 'text-[#F06414]'}`} aria-hidden="true" />
-                    <span className="block text-[15.5px] font-extrabold leading-tight">{hi ? e.labelHi : e.label}</span>
+                    <span className="block text-[15.5px] font-extrabold leading-tight">{e.label}</span>
                     <span className={`block text-[12px] leading-tight mt-0.5 ${selected ? 'text-slate-300' : 'text-[#5B6570]'}`}>
-                      {hi ? e.subHi : e.sub}
+                      {e.sub}
                     </span>
                   </button>
                 );
@@ -160,9 +156,9 @@ export default function ExploreSheet({
           </section>
 
           {/* 2. Everything for chosen exam */}
-          <section aria-label={hi ? `${exam.labelHi} के लिए सभी सामग्री` : `All material for ${exam.label}`}>
+          <section aria-label={`All Material for ${exam.label}`}>
             <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
-              {hi ? `2. ${exam.labelHi} के लिए सभी सामग्री` : `2. All Material for ${exam.label}`}
+              {`2. All Material for ${exam.label}`}
             </h2>
             <div className="grid sm:grid-cols-2 gap-2.5">
               {examQuickLinks(exam).map((it) => (
@@ -172,9 +168,9 @@ export default function ExploreSheet({
           </section>
 
           {/* 3. Accordion sections */}
-          <section aria-label={hi ? 'सभी विकल्प' : 'All options'}>
+          <section aria-label="Browse by Category">
             <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
-              {hi ? '3. अन्य विकल्प चुनें' : '3. Choose from Other Options'}
+              3. Browse by Category
             </h2>
             <div className="space-y-2.5">
               {menus.map((menu) => {
@@ -188,7 +184,7 @@ export default function ExploreSheet({
                       className="w-full min-h-[60px] px-4 py-3 flex items-center justify-between gap-3 cursor-pointer touch-manipulation"
                     >
                       <span className="text-[17px] font-extrabold text-[#102A43]">
-                        {hi ? menu.labelHi : menu.label}
+                        {menu.label}
                       </span>
                       <span className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${expanded ? 'bg-[#F06414] text-white' : 'bg-[#FFF3EC] text-[#C24E0A]'}`}>
                         <ChevronDown className={`w-5 h-5 transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
@@ -199,7 +195,7 @@ export default function ExploreSheet({
                         {menu.columns.map((col) => (
                           <div key={col.heading}>
                             <div className="px-1 pb-2 text-[12px] font-bold uppercase tracking-wider text-[#5B6570]">
-                              {hi ? col.headingHi : col.heading}
+                              {col.heading}
                             </div>
                             <div className="grid sm:grid-cols-2 gap-2">
                               {col.items.map((it) => (

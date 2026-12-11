@@ -6,15 +6,14 @@ import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 // Homepage "Start Studying" quick selector — six big buttons so a new
 // student never has to guess where things are. Test/PYQ links respect the
 // saved exam choice.
-export default function QuickSelector({ onNavigate, selectedGoal, lang = 'hi' }) {
-  const hi = lang !== 'en';
+export default function QuickSelector({ onNavigate, selectedGoal }) {
   const exam = examFromGoal(selectedGoal);
 
   const buttons = [
     {
       icon: CheckSquare,
-      label: hi ? 'मॉक टेस्ट दें' : 'Take a Mock Test',
-      sub: hi ? `${exam.labelHi} · ${TEST_COUNT_LABEL} मॉक टेस्ट` : `${exam.label} · ${TEST_COUNT_LABEL} mocks`,
+      label: 'Take a Mock Test',
+      sub: `${exam.label} · ${TEST_COUNT_LABEL} mock tests`,
       action: exam.testSearch
         ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
         : { tab: exam.landing, examId: exam.id },
@@ -22,47 +21,47 @@ export default function QuickSelector({ onNavigate, selectedGoal, lang = 'hi' })
     },
     {
       icon: BookOpen,
-      label: hi ? 'नोट्स पढ़ें' : 'Read Notes',
-      sub: hi ? 'NCERT व गणित अध्याय' : 'NCERT & maths chapters',
+      label: 'Read Notes',
+      sub: 'NCERT and Maths chapters',
       action: { tab: 'super-coaching', hubMode: 'ncert' },
     },
     {
       icon: FileText,
-      label: hi ? 'PYQ अभ्यास' : 'PYQ Practice',
-      sub: hi ? `${PYQ_COUNT_LABEL} पिछले वर्षों के प्रश्न` : `${PYQ_COUNT_LABEL} previous-year questions`,
+      label: 'PYQ Practice',
+      sub: `${PYQ_COUNT_LABEL} previous-year questions`,
       action: { tab: 'pyq-explorer', search: '' },
     },
     {
       icon: FileCheck2,
-      label: hi ? 'उत्तर कुंजी' : 'Answer Key',
-      sub: hi ? 'अंक व रैंक निःशुल्क जाँचें' : 'Check your score and rank, free',
+      label: 'Answer Key',
+      sub: 'Check your score and rank for free',
       action: { tab: exam.answerKey, examId: exam.id },
     },
     {
       icon: Calculator,
-      label: hi ? 'उपकरण' : 'Tools',
-      sub: hi ? 'कटऑफ़, पात्रता, वेतन' : 'Cutoff, eligibility, salary',
+      label: 'Tools',
+      sub: 'Cutoff, eligibility and salary',
       action: { tab: 'tools' },
     },
     {
       icon: Zap,
-      label: hi ? 'दैनिक क्विज़' : 'Daily Quiz',
-      sub: hi ? 'आज के 10 प्रश्न' : "Today's 10 questions",
+      label: 'Daily Quiz',
+      sub: "Today's 10 questions",
       action: { tab: 'daily-quiz' },
     },
   ];
 
   return (
     <section
-      aria-label={hi ? 'पढ़ाई शुरू करें' : 'Start studying'}
+      aria-label="Start Studying"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5"
     >
       <div className="flex items-baseline justify-between gap-3 mb-3">
         <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#102A43]">
-          {hi ? 'पढ़ाई शुरू करें' : 'Start Studying'}
+          Start Studying
         </h2>
         <span className="text-[13px] font-semibold text-[#5B6570] whitespace-nowrap">
-          {hi ? `चयनित परीक्षा: ${exam.labelHi}` : `Selected exam: ${exam.label}`}
+          {`Selected Exam: ${exam.label}`}
         </span>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3">
