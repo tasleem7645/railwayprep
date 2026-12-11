@@ -3,6 +3,8 @@ import {
   Search,
   X,
   ChevronRight,
+  ChevronDown,
+  Check,
   ArrowLeft,
   FileText,
   BookOpen,
@@ -26,6 +28,72 @@ import {
   getInitialSelectionForExam,
   normalizeSelection,
 } from '../utils/testSeriesHierarchy';
+
+
+// Form-style cascading dropdown selector: tap -> option list with real
+// counts and a tick on the current choice -> next selector's options update.
+function CascadeSelector({ id, label, value, options, openId, setOpenId, disabled = false }) {
+  const open = openId === id;
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDoc = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpenId(null); };
+    const onKey = (e) => { if (e.key === 'Escape') setOpenId(null); };
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDoc); document.removeEventListener('keydown', onKey); };
+  }, [open, setOpenId]);
+  return (
+    <div ref={ref} className="relative min-w-0">
+      <button
+        type="button"
+        disabled={disabled}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpenId(open ? null : id)}
+        className={`w-full min-h-[56px] px-3.5 py-2 rounded-lg border text-left cursor-pointer touch-manipulation transition-colors disabled:opacity-50 disabled:cursor-default ${
+          open ? 'bg-white border-[#F06414] shadow-[0_0_0_3px_rgba(240,100,20,0.15)]' : 'bg-white border-[#C9D1D9] hover:border-[#102A43]'
+        }`}
+      >
+        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570]">{label}</span>
+        <span className="flex items-center justify-between gap-2">
+          <span className="text-[15px] font-bold text-[#102A43] truncate">{value}</span>
+          <ChevronDown className={`w-5 h-5 shrink-0 text-[#F06414] transition-transform ${open ? 'rotate-180' : ''}`} />
+        </span>
+      </button>
+      {open && (
+        <div role="listbox" aria-label={label} className="absolute z-30 mt-1.5 left-0 right-0 sm:right-auto sm:min-w-[300px] max-h-[320px] overflow-y-auto bg-white border border-[#DFE3E8] rounded-lg shadow-[0_12px_32px_rgba(16,42,67,0.18)] py-1.5">
+          {options.map((opt) => (
+            <button
+              key={opt.key}
+              type="button"
+              role="option"
+              aria-selected={Boolean(opt.selected)}
+              onClick={() => { setOpenId(null); opt.onSelect(); }}
+              className={`w-full min-h-[52px] px-3.5 py-2 flex items-center gap-2.5 text-left cursor-pointer touch-manipulation ${
+                opt.selected ? 'bg-[#FFF3EC]' : 'hover:bg-[#F7F9FB]'
+              }`}
+            >
+              <span className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${opt.selected ? 'bg-[#F06414] text-white' : 'border border-[#C9D1D9] text-transparent'}`}>
+                <Check className="w-3.5 h-3.5" />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className={`block text-sm truncate ${opt.selected ? 'font-bold text-[#102A43]' : 'font-semibold text-[#1C2733]'}`}>{opt.label}</span>
+                {opt.sub && <span className="block text-xs text-[#5B6570] truncate">{opt.sub}</span>}
+              </span>
+              {opt.count != null && (
+                <span className="text-right shrink-0 tabular-nums">
+                  <span className="block text-sm font-bold text-[#102A43]">{opt.count}</span>
+                  {opt.freeCount != null && <span className="block text-[11px] font-semibold text-[#1E7A46]">{opt.freeCount} free</span>}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function TestSeriesExplorer({
   railwayTests = [],
@@ -54,6 +122,9 @@ export default function TestSeriesExplorer({
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'free' | 'unattempted' | 'attempted'
   const [sortBy, setSortBy] = useState('default'); // 'default' | 'attempted' | 'duration' | 'questions'
   const [visibleCount, setVisibleCount] = useState(12);
+  const [openSelector, setOpenSelector] = useState(null);
+  const [tab, setTab] = useState('mock'); // 'mock' | 'pyp' | 'notes'
+  const [drilled, setDrilled] = useState(false);
   // Real participant counts per test ID from get_test_attempt_counts.
   // Empty until the RPC succeeds; cards simply omit the count if unavailable.
   const [participantsCounts, setParticipantsCounts] = useState({});
@@ -140,6 +211,10 @@ export default function TestSeriesExplorer({
       : selection?.tradeKey === 'all'
       ? 'all'
       : null;
+
+  useEffect(() => {
+    if (selection?.modeKey === 'notes') setTab('notes');
+  }, [selection?.modeKey]);
 
   useEffect(() => {
     setVisibleCount(12);
@@ -306,280 +381,226 @@ export default function TestSeriesExplorer({
     return 'All Exams';
   };
 
-  // Hierarchy as changeable chips above the list: Exam / Year / CBT stage /
-  // Mode (+ subject or trade filter when relevant). Counts are real
-  // catalogue counts; every chip is a >=44px tap target.
-  const chipCls = (active) =>
-    `min-h-[44px] px-3.5 py-2 rounded-full border text-[13px] font-bold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
-      active
-        ? 'bg-[#102A43] border-[#102A43] text-white'
-        : 'bg-white border-[#C9D1D9] text-[#102A43] hover:border-[#F06414]'
-    }`;
-  const chipCount = (active) => (active ? 'text-orange-200' : 'text-[#5B6570]');
+  // ---- Cascading selectors: Exam -> Stage -> Type -> Year ----
+  // Stage options aggregate across years; choosing a stage lands on the
+  // latest year that has it, then the Year selector offers only years
+  // containing that stage. Every count is a real catalogue count.
+  const stageOptions = useMemo(() => {
+    if (!selectedExam) return [];
+    const map = new Map();
+    for (const yr of selectedExam.years) {
+      for (const cbt of yr.cbts) {
+        const cur = map.get(cbt.key) || { ...cbt, totalCount: 0, freeCount: 0, years: [] };
+        cur.totalCount += cbt.totalCount;
+        cur.freeCount += cbt.freeCount;
+        cur.years.push(yr.key);
+        map.set(cbt.key, cur);
+      }
+    }
+    return Array.from(map.values());
+  }, [selectedExam]);
 
-  const renderChipBar = () => {
-    if (!selectedExam) return null;
-    const modes = selectedCbt?.isCbatSimulator
-      ? []
-      : [
-          { key: 'full', label: selectedCbt?.isTradeStage ? 'Trade Papers' : 'Full Length', count: cbtFullItems.length },
-          ...(availableSectionals.length
-            ? [{ key: 'sectional', label: 'Sectional', count: cbtSectionalItems.length }]
-            : []),
-          { key: 'subject', label: 'Subject → Chapter → Topic', count: null },
-          { key: 'notes', label: 'Notes & PDFs', count: null },
-        ];
-    return (
-      <div className="space-y-2" aria-label="Test filters">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Exam">
-          <button type="button" aria-pressed={!selectedExam} onClick={handleBackOneStep} className={chipCls(false)}>
-            All Exams
-          </button>
-          {examStats.map((e) => (
-            <button
-              key={e.key}
-              type="button"
-              aria-pressed={e.key === selectedExam.key}
-              onClick={() => onChangeSelection(getInitialSelectionForExam(e.key))}
-              className={chipCls(e.key === selectedExam.key)}
-            >
-              {e.shortTitle}{' '}
-              <span className={`tabular-nums font-semibold ${chipCount(e.key === selectedExam.key)}`}>({e.totalCount})</span>
-            </button>
-          ))}
-        </div>
-        {selectedExam.years.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Exam year">
-            {selectedExam.years.map((yr) => (
-              <button
-                key={yr.key}
-                type="button"
-                aria-pressed={yr.key === selectedYear?.key}
-                onClick={() => {
-                  const primary = yr.cbts.find((c) => !c.isCbatSimulator && !c.isTradeStage) || yr.cbts[0];
-                  onChangeSelection({ examKey: selectedExam.key, yearKey: yr.key, cbtKey: primary.key, modeKey: 'full', sectionKey: null, tradeKey: null });
-                }}
-                className={chipCls(yr.key === selectedYear?.key)}
-              >
-                {yr.shortLabel}{' '}
-                <span className={`tabular-nums font-semibold ${chipCount(yr.key === selectedYear?.key)}`}>({yr.totalCount})</span>
-              </button>
-            ))}
-          </div>
-        )}
-        {selectedYear && selectedYear.cbts.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="CBT stage">
-            {selectedYear.cbts.map((cbt) => (
-              <button
-                key={cbt.key}
-                type="button"
-                aria-pressed={cbt.key === selectedCbt?.key}
-                onClick={() => onChangeSelection({
-                  examKey: selectedExam.key,
-                  yearKey: selectedYear.key,
-                  cbtKey: cbt.key,
-                  modeKey: cbt.isCbatSimulator ? 'cbat' : 'full',
-                  sectionKey: null,
-                  tradeKey: null,
-                })}
-                className={chipCls(cbt.key === selectedCbt?.key)}
-              >
-                {cbt.shortLabel}{' '}
-                <span className={`tabular-nums font-semibold ${chipCount(cbt.key === selectedCbt?.key)}`}>
-                  ({cbt.isCbatSimulator ? '5 batteries' : cbt.totalCount})
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-        {modes.length > 0 && (
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Test type">
-            {modes.map((m) => (
-              <button
-                key={m.key}
-                type="button"
-                aria-pressed={activeMode === m.key}
-                onClick={() => onChangeSelection({ ...selection, modeKey: m.key, sectionKey: null, tradeKey: null })}
-                className={chipCls(activeMode === m.key)}
-              >
-                {m.label}
-                {m.count != null && (
-                  <span className={`tabular-nums font-semibold ${chipCount(activeMode === m.key)}`}> ({m.count})</span>
-                )}
-              </button>
-            ))}
-          </div>
-        )}
-        {activeMode === 'sectional' && availableSectionals.length > 0 && (
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="Sectional subject">
-            <button
-              type="button"
-              aria-pressed={!activeSectionKey}
-              onClick={() => onChangeSelection({ ...selection, sectionKey: null })}
-              className={chipCls(!activeSectionKey)}
-            >
-              All Subjects <span className={`tabular-nums font-semibold ${chipCount(!activeSectionKey)}`}>({cbtSectionalItems.length})</span>
-            </button>
-            {availableSectionals.map((sec) => (
-              <button
-                key={sec.key}
-                type="button"
-                aria-pressed={activeSectionKey === sec.key}
-                onClick={() => onChangeSelection({ ...selection, sectionKey: sec.key })}
-                className={chipCls(activeSectionKey === sec.key)}
-              >
-                {sec.short} <span className={`tabular-nums font-semibold ${chipCount(activeSectionKey === sec.key)}`}>({sec.count})</span>
-              </button>
-            ))}
-          </div>
-        )}
-        {activeMode === 'full' && selectedCbt?.isTradeStage && (
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0" role="group" aria-label="ITI trade">
-            <button
-              type="button"
-              aria-pressed={!activeTradeKey || activeTradeKey === 'all'}
-              onClick={() => onChangeSelection({ ...selection, tradeKey: 'all' })}
-              className={chipCls(!activeTradeKey || activeTradeKey === 'all')}
-            >
-              All Trades <span className={`tabular-nums font-semibold ${chipCount(!activeTradeKey || activeTradeKey === 'all')}`}>({cbtFullItems.length})</span>
-            </button>
-            {CBT2_PART_B_TRADES.map((tr) => {
-              const cnt = cbtFullItems.filter((i) => i.test.tradeKey === tr.key).length;
-              if (!cnt) return null;
-              return (
-                <button
-                  key={tr.key}
-                  type="button"
-                  aria-pressed={activeTradeKey === tr.key}
-                  onClick={() => onChangeSelection({ ...selection, tradeKey: tr.key })}
-                  className={chipCls(activeTradeKey === tr.key)}
-                >
-                  {tr.name} <span className={`tabular-nums font-semibold ${chipCount(activeTradeKey === tr.key)}`}>({cnt})</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    );
+  const typeOptions = useMemo(() => {
+    if (!selectedCbt || selectedCbt.isCbatSimulator) return [];
+    const freeOf = (items) => items.filter((i) => isGuestDemoTest(i.test)).length;
+    return [
+      { key: 'full', label: selectedCbt.isTradeStage ? 'Trade Papers' : 'Full Length Tests', count: cbtFullItems.length, freeCount: freeOf(cbtFullItems) },
+      ...(availableSectionals.length
+        ? [{ key: 'sectional', label: 'Sectional Tests', count: cbtSectionalItems.length, freeCount: freeOf(cbtSectionalItems) }]
+        : []),
+      { key: 'subject', label: 'Subject Practice', sub: 'Subject, chapter and topic wise', count: null, freeCount: null },
+    ];
+  }, [selectedCbt, cbtFullItems, cbtSectionalItems, availableSectionals, isGuestDemoTest]);
+
+  const chooseExam = (examKey) => {
+    setTab('mock');
+    setDrilled(false);
+    onChangeSelection(examKey ? getInitialSelectionForExam(examKey) : { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null });
+  };
+  const chooseStage = (stage) => {
+    const yearKey = stage.years[0];
+    setDrilled(false);
+    if (stage.isCbatSimulator) setTab('mock');
+    onChangeSelection({ examKey: selectedExam.key, yearKey, cbtKey: stage.key, modeKey: stage.isCbatSimulator ? 'cbat' : 'full', sectionKey: null, tradeKey: null });
+  };
+  const chooseType = (modeKey) => {
+    setTab('mock');
+    setDrilled(true);
+    onChangeSelection({ ...selection, modeKey, sectionKey: null, tradeKey: null });
+  };
+  const chooseYear = (yearKey) => {
+    setDrilled(false);
+    onChangeSelection({ ...selection, yearKey, sectionKey: null, tradeKey: null });
+  };
+  const chooseTab = (next) => {
+    setTab(next);
+    setDrilled(next !== 'mock');
+    if (next === 'notes') onChangeSelection({ ...selection, modeKey: 'notes', sectionKey: null, tradeKey: null });
+    else if (next === 'pyp' || activeMode === 'notes' || activeMode === 'subject') onChangeSelection({ ...selection, modeKey: 'full', sectionKey: null, tradeKey: null });
   };
 
-  const renderStickyNavHeader = () => (
-    <div className="sticky top-14 sm:top-16 z-20 px-3 py-2.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div className="flex flex-wrap items-center gap-2 min-w-0">
-        <button
-          type="button"
-          onClick={handleBackOneStep}
-          className="inline-flex items-center gap-1 min-h-[44px] px-3 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] font-semibold cursor-pointer shrink-0"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>{getBackLabel()}</span>
-        </button>
+  const typeLabel = typeOptions.find((t) => t.key === activeMode)?.label
+    || (activeMode === 'cbat' ? 'CBAT Simulator' : 'Full Length Tests');
+  const yearsForStage = selectedExam
+    ? selectedExam.years.filter((yr) => yr.cbts.some((c) => c.key === selectedCbt?.key))
+    : [];
 
-        {/* Clickable Trail */}
-        <div className="flex flex-wrap items-center gap-1 text-[#5B6570] text-[11px] sm:text-xs">
-          <button
-            type="button"
-            onClick={() => onChangeSelection(getInitialSelectionForExam(selectedExam.key))}
-            className="min-h-[44px] px-1 inline-flex items-center text-[#1D6FB8] hover:underline font-semibold cursor-pointer"
-          >
-            {selectedExam.shortTitle}
-          </button>
-          {selectedYear && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-              <button
-                type="button"
-                onClick={() =>
-                  onChangeSelection({
-                    examKey: selectedExam.key,
-                    yearKey: selectedYear.key,
-                    cbtKey: (selectedYear.cbts.find((c) => !c.isCbatSimulator && !c.isTradeStage) || selectedYear.cbts[0]).key,
-                    modeKey: 'full',
-                    sectionKey: null,
-                    tradeKey: null,
-                  })
-                }
-                className="min-h-[44px] px-1 inline-flex items-center text-[#1D6FB8] hover:underline font-semibold cursor-pointer"
-              >
-                {selectedYear.shortLabel}
-              </button>
-            </>
+  const renderSelectorBar = () => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" aria-label="Select exam, stage, type and year">
+      <CascadeSelector
+        id="exam" label="Select Exam" openId={openSelector} setOpenId={setOpenSelector}
+        value={selectedExam ? selectedExam.shortTitle : 'All Exams'}
+        options={[
+          { key: 'all', label: 'All Exams', sub: 'Browse every exam track', selected: !selectedExam, count: examStats.reduce((n, e) => n + e.totalCount, 0), freeCount: examStats.reduce((n, e) => n + e.freeCount, 0), onSelect: () => chooseExam(null) },
+          ...examStats.map((e) => ({
+            key: e.key, label: e.title, sub: e.badge, selected: e.key === selectedExam?.key,
+            count: e.totalCount, freeCount: e.freeCount, onSelect: () => chooseExam(e.key),
+          })),
+        ]}
+      />
+      <CascadeSelector
+        id="stage" label="Select Stage" openId={openSelector} setOpenId={setOpenSelector}
+        disabled={!selectedExam}
+        value={selectedCbt ? selectedCbt.shortLabel : 'Select exam first'}
+        options={stageOptions.map((st) => ({
+          key: st.key, label: st.label, sub: st.patternInfo, selected: st.key === selectedCbt?.key,
+          count: st.isCbatSimulator ? null : st.totalCount,
+          freeCount: st.isCbatSimulator ? null : st.freeCount,
+          onSelect: () => chooseStage(st),
+        }))}
+      />
+      <CascadeSelector
+        id="type" label="Select Type" openId={openSelector} setOpenId={setOpenSelector}
+        disabled={!selectedExam || selectedCbt?.isCbatSimulator}
+        value={selectedExam ? typeLabel : 'Select exam first'}
+        options={typeOptions.map((t) => ({
+          ...t, selected: t.key === activeMode && tab === 'mock', onSelect: () => chooseType(t.key),
+        }))}
+      />
+      <CascadeSelector
+        id="year" label="Select Year" openId={openSelector} setOpenId={setOpenSelector}
+        disabled={!selectedExam || yearsForStage.length <= 1}
+        value={selectedYear ? selectedYear.shortLabel : 'Select exam first'}
+        options={yearsForStage.map((yr) => ({
+          key: yr.key, label: yr.label, sub: yr.subtitle, selected: yr.key === selectedYear?.key,
+          count: yr.cbts.find((c) => c.key === selectedCbt?.key)?.totalCount ?? yr.totalCount,
+          freeCount: yr.cbts.find((c) => c.key === selectedCbt?.key)?.freeCount ?? null,
+          onSelect: () => chooseYear(yr.key),
+        }))}
+      />
+      {activeMode === 'sectional' && availableSectionals.length > 0 && (
+        <CascadeSelector
+          id="subject" label="Select Subject" openId={openSelector} setOpenId={setOpenSelector}
+          value={activeSectionKey ? (SECTION_LABELS[activeSectionKey]?.label || activeSectionKey) : 'All Subjects'}
+          options={[
+            { key: 'all', label: 'All Subjects', selected: !activeSectionKey, count: cbtSectionalItems.length, onSelect: () => onChangeSelection({ ...selection, sectionKey: null }) },
+            ...availableSectionals.map((sec) => ({
+              key: sec.key, label: sec.label, selected: activeSectionKey === sec.key,
+              count: sec.count, freeCount: sec.freeCount,
+              onSelect: () => onChangeSelection({ ...selection, sectionKey: sec.key }),
+            })),
+          ]}
+        />
+      )}
+      {activeMode === 'full' && selectedCbt?.isTradeStage && (
+        <CascadeSelector
+          id="trade" label="Select Trade" openId={openSelector} setOpenId={setOpenSelector}
+          value={!activeTradeKey || activeTradeKey === 'all' ? 'All Trades' : (CBT2_PART_B_TRADES.find((tr) => tr.key === activeTradeKey)?.name || activeTradeKey)}
+          options={[
+            { key: 'all', label: 'All Trades', selected: !activeTradeKey || activeTradeKey === 'all', count: cbtFullItems.length, onSelect: () => onChangeSelection({ ...selection, tradeKey: 'all' }) },
+            ...CBT2_PART_B_TRADES.map((tr) => ({
+              key: tr.key, label: tr.name, selected: activeTradeKey === tr.key,
+              count: cbtFullItems.filter((i) => i.test.tradeKey === tr.key).length,
+              onSelect: () => onChangeSelection({ ...selection, tradeKey: tr.key }),
+            })).filter((o) => o.count > 0),
+          ]}
+        />
+      )}
+    </div>
+  );
+
+  const renderTabs = () => (
+    <div className="flex border-b border-[#DFE3E8]" role="tablist" aria-label="Test sections">
+      {[
+        { key: 'mock', label: 'Mock Tests' },
+        { key: 'pyp', label: 'Previous Year Papers' },
+        { key: 'notes', label: 'Study Notes' },
+      ].map((t) => (
+        <button
+          key={t.key}
+          type="button"
+          role="tab"
+          aria-selected={tab === t.key}
+          onClick={() => chooseTab(t.key)}
+          className={`flex-1 sm:flex-none min-h-[52px] px-3 sm:px-5 -mb-px border-b-[3px] text-sm sm:text-[15px] cursor-pointer touch-manipulation transition-colors ${
+            tab === t.key
+              ? 'border-[#F06414] text-[#102A43] font-bold'
+              : 'border-transparent text-[#5B6570] font-semibold hover:text-[#102A43]'
+          }`}
+        >
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  // Clean category rows (count + name + free count + chevron). Tapping a
+  // row drills into that category's test list.
+  const renderCategoryRows = () => (
+    <div className="rounded-lg bg-white border border-[#DFE3E8] divide-y divide-[#EEF2F6] overflow-hidden">
+      {typeOptions.map((t) => (
+        <button
+          key={t.key}
+          type="button"
+          onClick={() => chooseType(t.key)}
+          className="w-full min-h-[60px] px-4 py-3 flex items-center gap-3 text-left cursor-pointer touch-manipulation hover:bg-[#F7F9FB] group"
+        >
+          <span className="flex-1 min-w-0">
+            <span className="block text-[15px] font-semibold text-[#1C2733] group-hover:text-[#102A43] truncate">
+              {t.count != null ? `${t.count} ` : ''}{t.label}
+            </span>
+            {t.sub && <span className="block text-xs text-[#5B6570] truncate">{t.sub}</span>}
+          </span>
+          {t.freeCount != null && t.freeCount > 0 && (
+            <span className="text-[13px] font-bold text-[#1E7A46] shrink-0 tabular-nums">{t.freeCount} Free Tests</span>
           )}
-          {selectedCbt && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-              <button
-                type="button"
-                onClick={() =>
-                  onChangeSelection({
-                    examKey: selectedExam.key,
-                    yearKey: selectedYear.key,
-                    cbtKey: selectedCbt.key,
-                    modeKey: selectedCbt.isCbatSimulator ? 'cbat' : 'full',
-                    sectionKey: null,
-                    tradeKey: null,
-                  })
-                }
-                className="min-h-[44px] px-1 inline-flex items-center text-[#1D6FB8] hover:underline font-semibold cursor-pointer"
-              >
-                {selectedCbt.shortLabel}
-              </button>
-            </>
-          )}
-          {activeMode && !selectedCbt?.isCbatSimulator && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-              <span className="font-bold text-[#1C2733] capitalize">
-                {activeMode === 'subject' ? 'Subject → Chapter → Topic' : `${activeMode}`}
-              </span>
-            </>
-          )}
-          {activeSectionKey && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-              <span className="font-bold text-[#1D6FB8]">
-                {SECTION_LABELS[activeSectionKey]?.short || activeSectionKey}
-              </span>
-            </>
-          )}
-          {activeTradeKey && activeTradeKey !== 'all' && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5 shrink-0" />
-              <span className="font-bold text-[#1D6FB8]">
-                {CBT2_PART_B_TRADES.find((tr) => tr.key === activeTradeKey)?.name || activeTradeKey}
-              </span>
-            </>
-          )}
-        </div>
-      </div>
+          <ChevronRight className="w-5 h-5 text-[#9AA5B1] shrink-0" />
+        </button>
+      ))}
     </div>
   );
 
   return (
     <div className="bg-white text-[#1C2733]">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
-      {/* Catalog Hero Header + Search */}
-      <div className="space-y-2">
-        <nav aria-label="Breadcrumb" className="text-xs text-[#5B6570] flex items-center gap-1.5">
-          <span>RailwayPrep</span>
-          <span aria-hidden="true">/</span>
-          <span className="text-[#102A43] font-semibold">Test Series</span>
-        </nav>
-        <h1 className="text-xl font-bold text-[#102A43]">
-          Railway Online Test Series
-        </h1>
-        <p className="text-[13px] text-[#5B6570] tabular-nums">
-          {TEST_COUNT_LABEL} bilingual CBT tests. Your selected exam opens on its full-length papers — change year, CBT stage or test type with the filter chips, or search any shift date.
-        </p>
-        <div className="relative max-w-xl pt-1">
+      {/* Clean header: exam title + total/free counts + one search field */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#102A43] break-words">
+              {selectedExam ? `${selectedExam.title} Mock Test Series` : 'Railway Mock Test Series'}
+            </h1>
+            <p className="text-[13px] text-[#5B6570] mt-1">Available in Hindi and English</p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 tabular-nums">
+            <span className="px-2.5 py-1.5 rounded-md bg-[#102A43] text-white text-[13px] font-bold">
+              {selectedExam ? `${selectedExam.totalCount} Total Tests` : `${TEST_COUNT_LABEL} Tests`}
+            </span>
+            {selectedExam && (
+              <span className="px-2.5 py-1.5 rounded-md bg-[#E7F3EC] text-[#1E7A46] text-[13px] font-bold">
+                {selectedExam.freeCount} Free Tests
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="relative">
           <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search exam, shift date, trade or subject..."
-            className="w-full min-h-[48px] pl-9 pr-11 rounded-md bg-white border border-[#C9D1D9] focus:border-[#1D6FB8] text-[15px] text-[#1C2733] placeholder-[#68707A] focus:outline-none"
+            className="w-full min-h-[52px] pl-9 pr-11 rounded-lg bg-white border border-[#C9D1D9] focus:border-[#1D6FB8] text-[15px] text-[#1C2733] placeholder-[#68707A] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -592,6 +613,8 @@ export default function TestSeriesExplorer({
             </button>
           )}
         </div>
+        {renderSelectorBar()}
+        {selectedExam && !searchQuery.trim() && renderTabs()}
       </div>
 
       <ContinueTestsSection
@@ -755,8 +778,6 @@ export default function TestSeriesExplorer({
       ) : activeMode === 'cbat' ? (
         /* CBAT PSYCHOMETRIC SIMULATOR */
         <div className="space-y-4">
-          {renderStickyNavHeader()}
-          {renderChipBar()}
           <div className="p-5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-3 text-center">
             <div className="w-10 h-10 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center mx-auto">
               <Brain className="w-6 h-6" />
@@ -778,8 +799,6 @@ export default function TestSeriesExplorer({
       ) : activeMode === 'subject' ? (
         /* SUBJECT -> CHAPTER -> TOPIC VERTICAL DRILL */
         <div className="space-y-4">
-          {renderStickyNavHeader()}
-          {renderChipBar()}
           <Suspense fallback={<div className="h-64 rounded-lg rp-shimmer" aria-busy="true" />}>
             <NestedSubjectDrillPanel
               cbtTests={cbtFullItems.map((i) => i.test)}
@@ -796,10 +815,8 @@ export default function TestSeriesExplorer({
           </Suspense>
         </div>
       ) : activeMode === 'notes' ? (
-        /* STUDY NOTES & PDF STUDIO */
+        /* STUDY NOTES */
         <div className="space-y-4">
-          {renderStickyNavHeader()}
-          {renderChipBar()}
           <div className="rounded-lg bg-white border border-[#DFE3E8] divide-y divide-[#DFE3E8] overflow-hidden shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <button
               type="button"
@@ -807,9 +824,9 @@ export default function TestSeriesExplorer({
               className="w-full p-4 sm:p-5 hover:bg-[#F7F9FB] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
               <div>
-                <div className="text-xs font-bold uppercase text-[#B34A08]">Maths Mastery Pro (Zero-to-Topper)</div>
+                <div className="text-xs font-bold uppercase text-[#B34A08]">Maths Notes</div>
                 <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#B34A08]">
-                  Visual Maths Deep-Dive, 5 SVG Labs &amp; 2–4 Method PYQs (Ch 1 Live!)
+                  Chapter-wise Maths notes with solved previous-year questions
                 </div>
                 <div className="text-xs text-[#5B6570] mt-1">
                   Number System, Divisibility, HCF–LCM, VBODMAS, Recurring Decimals &amp; Surds.
@@ -823,9 +840,9 @@ export default function TestSeriesExplorer({
               className="w-full p-4 sm:p-5 hover:bg-[#F7F9FB] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
               <div>
-                <div className="text-xs font-bold uppercase text-[#1E7A46]">NCERT Class 9 &amp; 10 Pro Vault</div>
+                <div className="text-xs font-bold uppercase text-[#1E7A46]">NCERT Science Notes</div>
                 <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#1E7A46]">
-                  Visual Science Notes &amp; Animated SVG Labs (26 Chapters)
+                  Class 9 and 10 Science notes, chapter by chapter
                 </div>
                 <div className="text-xs text-[#5B6570] mt-1">
                   Physics, Chemistry &amp; Biology complete railway exam hotspot notes.
@@ -839,7 +856,7 @@ export default function TestSeriesExplorer({
               className="w-full p-4 sm:p-5 hover:bg-[#F7F9FB] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
               <div>
-                <div className="text-xs font-bold uppercase text-[#B34A08]">A4 Bilingual Shift PDF Studio</div>
+                <div className="text-xs font-bold uppercase text-[#B34A08]">Printable PDF Papers</div>
                 <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#B34A08]">
                   Export Printable {selectedExam.shortTitle} Question &amp; Solution PDFs
                 </div>
@@ -854,53 +871,69 @@ export default function TestSeriesExplorer({
       ) : (
         /* LEAF LEVEL: TEST CARDS INSIDE CHOSEN FOLDER */
         <div className="space-y-4">
-          {renderStickyNavHeader()}
-          {renderChipBar()}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-[#DFE3E8]">
-            <div className="flex flex-wrap items-center">
-              {[
-                { key: 'all', label: 'All' },
-                { key: 'free', label: 'Free Unlocked' },
-                { key: 'unattempted', label: 'Unattempted' },
-                { key: 'attempted', label: 'Attempted' },
-              ].map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  onClick={() => setStatusFilter(f.key)}
-                  className={`min-h-[44px] px-3 py-2 -mb-px border-b-2 text-[13px] cursor-pointer transition-colors ${
-                    statusFilter === f.key
-                      ? 'border-[#F06414] text-[#102A43] font-semibold'
-                      : 'border-transparent text-[#5B6570] hover:text-[#102A43]'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
+          {tab === 'mock' && !drilled ? (
+            renderCategoryRows()
+          ) : (
+          <>
+          {tab === 'mock' && (
+            <button type="button" onClick={() => setDrilled(false)} className="inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-[#1D6FB8] cursor-pointer">
+              <ArrowLeft className="w-4 h-4" /> All Categories
+            </button>
+          )}
+          {tab === 'pyp' && sortedDisplayedTests.some((t) => attemptSummaries[t.id]) && (
+            <div>
+              <h2 className="text-[15px] font-bold text-[#102A43] mb-2.5">Previously Attempted</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {sortedDisplayedTests.filter((t) => attemptSummaries[t.id]).slice(0, 2).map((test) => (
+                  <TestCard
+                    key={`attempted-${test.id}`}
+                    test={test}
+                    accessStatus={getTestAccess(test)}
+                    isGuestDemo={isGuestDemoTest(test)}
+                    savedSession={savedSessions.find((x) => x.testId === test.id) || null}
+                    attemptSummary={attemptSummaries[test.id]}
+                    participantsCount={participantsCounts[test.id] ?? null}
+                    loadingTestId={loadingTestId}
+                    onStartMock={onStartMock}
+                    onResumeTest={onResumeTest}
+                    onDiscardSavedSession={onDiscardSavedSession}
+                    onViewAttemptResult={onViewAttemptResult}
+                    onOpenPassPro={onOpenPassPro}
+                  />
+                ))}
+              </div>
             </div>
-            <div className="flex items-center gap-3 pb-1.5">
-              <label className="flex items-center gap-1.5 text-[11px] text-[#5B6570] font-semibold">
-                <span>Sort</span>
-                <select
-                  value={sortBy === 'attempted' && !hasParticipantsData ? 'default' : sortBy}
-                  onChange={(e) => {
-                    setSortBy(e.target.value);
-                    setVisibleCount(12);
-                  }}
-                  className="min-h-[44px] rounded-md bg-white border border-[#C9D1D9] text-xs font-semibold text-[#102A43] px-2 focus:outline-none focus:border-[#1D6FB8] cursor-pointer"
-                >
-                  <option value="default">Default</option>
-                  {hasParticipantsData && <option value="attempted">Most attempted</option>}
-                  <option value="duration">Shortest duration</option>
-                  <option value="questions">Most questions</option>
-                </select>
-              </label>
-              <span className="text-[11px] text-[#5B6570] font-semibold tabular-nums">
-                Showing {Math.min(visibleCount, sortedDisplayedTests.length)} of {sortedDisplayedTests.length} Tests
-              </span>
+          )}
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:justify-between">
+            <div className="sm:w-56">
+              <CascadeSelector
+                id="show" label="Show" openId={openSelector} setOpenId={setOpenSelector}
+                value={{ all: 'All Tests', free: 'Free Tests', unattempted: 'Unattempted', attempted: 'Attempted' }[statusFilter]}
+                options={[
+                  { key: 'all', label: 'All Tests', selected: statusFilter === 'all', onSelect: () => setStatusFilter('all') },
+                  { key: 'free', label: 'Free Tests', selected: statusFilter === 'free', onSelect: () => setStatusFilter('free') },
+                  { key: 'unattempted', label: 'Unattempted', selected: statusFilter === 'unattempted', onSelect: () => setStatusFilter('unattempted') },
+                  { key: 'attempted', label: 'Attempted', selected: statusFilter === 'attempted', onSelect: () => setStatusFilter('attempted') },
+                ]}
+              />
+            </div>
+            <div className="sm:w-56">
+              <CascadeSelector
+                id="sort" label="Sort By" openId={openSelector} setOpenId={setOpenSelector}
+                value={{ default: 'Default', attempted: 'Most Attempted', duration: 'Shortest Duration', questions: 'Most Questions' }[sortBy === 'attempted' && !hasParticipantsData ? 'default' : sortBy]}
+                options={[
+                  { key: 'default', label: 'Default', selected: sortBy === 'default', onSelect: () => { setSortBy('default'); setVisibleCount(12); } },
+                  ...(hasParticipantsData ? [{ key: 'attempted', label: 'Most Attempted', selected: sortBy === 'attempted', onSelect: () => { setSortBy('attempted'); setVisibleCount(12); } }] : []),
+                  { key: 'duration', label: 'Shortest Duration', selected: sortBy === 'duration', onSelect: () => { setSortBy('duration'); setVisibleCount(12); } },
+                  { key: 'questions', label: 'Most Questions', selected: sortBy === 'questions', onSelect: () => { setSortBy('questions'); setVisibleCount(12); } },
+                ]}
+              />
             </div>
           </div>
+          <p className="text-xs text-[#5B6570] font-semibold tabular-nums">
+            Showing {Math.min(visibleCount, sortedDisplayedTests.length)} of {sortedDisplayedTests.length} Tests
+          </p>
 
           {sortedDisplayedTests.length === 0 ? (
             <div className="py-12 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3">
@@ -948,6 +981,8 @@ export default function TestSeriesExplorer({
                 </div>
               )}
             </>
+          )}
+          </>
           )}
         </div>
       )}
