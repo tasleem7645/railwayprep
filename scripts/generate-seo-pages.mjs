@@ -45,6 +45,8 @@ import {
   getStudyGuideBySlug,
 } from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
+import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
+import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES } from '../src/data/ntpcPostData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import {
@@ -640,6 +642,55 @@ function buildStructuredData(route, meta, extra = {}) {
     });
   }
 
+  const examInfoPage = getExamInfoPage(route.routeKey);
+  if (examInfoPage) {
+    const { exam, label } = examInfoPage;
+    schemas.push(buildFaqPageSchema([
+      {
+        q: `Where is the official ${exam.name} ${label.toLowerCase()} update published?`,
+        a: `Official ${exam.name} ${label.toLowerCase()} updates are published on the Railway Recruitment Board websites. This page summarises the information from official notifications and links to the official RRB portals; always verify dates and eligibility there before applying.`,
+      },
+      {
+        q: `Can I practise for ${exam.name} for free?`,
+        a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
+      },
+    ]));
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: exam.name, path: `/${exam.landingRoute}` },
+      { name: label, path: route.path },
+    ]));
+  }
+
+  const pyqPaper = getPyqPaper(route.routeKey);
+  if (pyqPaper) {
+    schemas.push(buildFaqPageSchema([
+      {
+        q: `How many questions are in the ${pyqPaper.title}?`,
+        a: `This paper has ${pyqPaper.totalQuestions} questions to be attempted in ${pyqPaper.durationMinutes} minutes (${pyqPaper.sectionSummary}).`,
+      },
+      {
+        q: 'Can I attempt this previous-year paper as a timed test?',
+        a: 'Yes. After reading the free preview with answers on this page, you can attempt the full paper as a timed bilingual mock test on RailwayPrep.',
+      },
+    ]));
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: 'PYQ Explorer', path: '/pyq-explorer' },
+      { name: pyqPaper.title, path: route.path },
+    ]));
+  }
+
+  const ntpcPost = getNtpcPost(route.routeKey);
+  if (ntpcPost) {
+    schemas.push(buildFaqPageSchema(ntpcPost.faqs));
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: 'RRB NTPC', path: '/rrb-ntpc' },
+      { name: ntpcPost.name, path: route.path },
+    ]));
+  }
+
   if (isExamLandingRoute(route.routeKey)) {
     const landing = EXAM_LANDING_STATIC[route.routeKey];
     const L = landing.lang === 'hi' ? HI_LABELS : EN_LABELS;
@@ -990,6 +1041,74 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </section>`
           )
           .join('\n')}
+      </article>`;
+  } else if (getExamInfoPage(route.routeKey) || getPyqPaper(route.routeKey)) {
+    const info = getExamInfoPage(route.routeKey);
+    const paper = getPyqPaper(route.routeKey);
+    const exam = info ? info.exam : EXAM_INFO_EXAMS.find((e) => e.key === paper.examKey);
+    const kindLinks = EXAM_INFO_KINDS.map(({ kind, label }) =>
+      `<li><a href="/${examInfoRouteKey(exam, kind)}" style="color:#1D6FB8;">${escapeHtml(exam.name)} ${escapeHtml(label)}</a></li>`).join('');
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
+        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Information on this page is summarised from official RRB notifications. Always verify vacancy, dates, eligibility and admit card or result status on the official Railway Recruitment Board website for your zone before applying or travelling.</p>`}
+        <p>
+          <a href="${escapeHtml(exam.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Start a free ${escapeHtml(exam.name)} mock test</a>
+          <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">All 21 RRB zones</a>
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Previous-year questions</a>
+        </p>
+        <h2 style="color:#102A43;">${escapeHtml(exam.name)} updates</h2>
+        <ul>${kindLinks}</ul>
+        <p>RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards.</p>
+      </article>`;
+  } else if (getNtpcPost(route.routeKey)) {
+    const post = getNtpcPost(route.routeKey);
+    const kindLinks = EXAM_INFO_KINDS.map(({ kind, label }) =>
+      `<li><a href="/${examInfoRouteKey(EXAM_INFO_EXAMS[0], kind)}" style="color:#1D6FB8;">RRB NTPC ${escapeHtml(label)}</a></li>`).join('');
+    const siblingLinks = NTPC_POSTS.filter((p) => p.slug !== post.slug).map((p) =>
+      `<li><a href="/${p.slug}" style="color:#1D6FB8;">${escapeHtml(p.name)}</a></li>`).join('');
+    const summaryRows = [
+      ['Recruitment', `${post.cycleLabel} — ${post.cen}`],
+      ['Vacancies', post.vacancies.toLocaleString('en-IN')],
+      ['Department', post.department],
+      ['Pay level', `Level ${post.level}`],
+      ['Initial pay', `₹${post.initialPay.toLocaleString('en-IN')} per month`],
+      ['Pay scale', `₹${post.payScale}`],
+      ['Qualification', post.qualification],
+      ...(post.age ? [['Age limit', post.age]] : []),
+      ...(post.applications ? [['Application dates', post.applications]] : []),
+      ['Medical standard', post.medical],
+      ['Selection stages', post.selection],
+    ].map(([label, value]) =>
+      `<tr><th style="padding:8px 10px;border:1px solid #DFE3E8;text-align:left;color:#102A43;">${escapeHtml(label)}</th><td style="padding:8px 10px;border:1px solid #DFE3E8;">${escapeHtml(value)}</td></tr>`).join('');
+    const faqHtml = post.faqs.map((f) =>
+      `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('');
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb-ntpc" style="color:#1D6FB8;">RRB NTPC</a> › ${escapeHtml(post.name)}</p>
+        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${post.separateRecruitment ? '<p><strong>Note:</strong> Station Master in this cycle is a separate recruitment under CEN 08/2026, not part of the NTPC Graduate CEN 06/2026 post list.</p>' : ''}
+        <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;border:1px solid #DFE3E8;font-size:15px;"><tbody>${summaryRows}</tbody></table></div>
+        <p>${escapeHtml(MEDICAL_VISION_NOTES[post.medical])}</p>
+        <h2 style="color:#102A43;">What does a ${escapeHtml(post.name)} actually do?</h2>
+        ${post.jobProfile.map((para) => `<p>${escapeHtml(para)}</p>`).join('')}
+        <h2 style="color:#102A43;">Who should prefer this post?</h2>
+        <p>${escapeHtml(post.prefer)}</p>
+        <h2 style="color:#102A43;">${escapeHtml(post.name)} FAQs</h2>
+        ${faqHtml}
+        <p>
+          <a href="/mock-tests?exam=ntpc-grad" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Start a free NTPC mock test</a>
+          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Previous-year questions</a>
+          <a href="/notes" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Study notes</a>
+        </p>
+        <h2 style="color:#102A43;">RRB NTPC updates</h2>
+        <ul>${kindLinks}</ul>
+        <h2 style="color:#102A43;">Other NTPC post-wise pages</h2>
+        <ul>${siblingLinks}</ul>
+        <p>RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Vacancies, pay, eligibility and dates are final only as published in the official ${escapeHtml(post.cen)} notification on your zone RRB website.</p>
       </article>`;
   } else if (isExamLandingRoute(route.routeKey)) {
     const landing = EXAM_LANDING_STATIC[route.routeKey];
@@ -2086,6 +2205,19 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </details>
         </section>
       </article>`;
+  } else if (['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','contribute','open-question-bank','daily-quiz-widget','telegram-daily-question'].includes(route.routeKey.replace(/^hi\//, ''))) {
+    const hi = route.lang === 'hi';
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › ${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</p>
+        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        <p>
+          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
+          <a href="/tools/free-railway-tools" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
+          <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
+        </p>
+      </article>`;
   } else if (route.routeKey === 'books') {
     mainInner = `
       <article>
@@ -2263,7 +2395,7 @@ function replaceOrInsertHeadMeta(
   upsertMeta('property', 'og:type', route.ogType || 'website');
   upsertMeta('property', 'og:site_name', 'RailwayPrep PRO');
   upsertMeta('property', 'og:locale', route.lang === 'hi' ? 'hi_IN' : 'en_IN');
-  upsertMeta('property', 'og:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  upsertMeta('property', 'og:image', route.ogImage ? `${SITE_ORIGIN}${route.ogImage}` : `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', route.title);
   upsertMeta('name', 'twitter:description', route.description);

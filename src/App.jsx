@@ -59,6 +59,8 @@ import {
   routeKeyToLegalTab,
   toolSubTabToRouteKey,
 } from './utils/seoConfig';
+import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
+import { isNtpcPostRoute } from './data/ntpcPostData';
 import {
   getNcertSeoBySlug,
   getNcertSlugByChapterId,
@@ -119,6 +121,9 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
+const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
+const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
+const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -1796,6 +1801,30 @@ export default function App() {
           {isCutoffRoute(activeTab) && (
             <>
               <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {isExamInfoRoute(activeTab) && (
+            <>
+              <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {isPyqPaperRoute(activeTab) && (
+            <>
+              <PyqPaperPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {isNtpcPostRoute(activeTab) && (
+            <>
+              <NtpcPostPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>

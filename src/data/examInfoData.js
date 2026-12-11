@@ -1,4 +1,5 @@
 // Batch 1 SEO expansion data: exam info pages (vacancy / notification /
+// apply online / application status / exam date / city intimation slip /
 // admit card / result) and individual PYQ paper pages.
 //
 // Honesty rule: every vacancy count, CEN number and date shown on these
@@ -96,6 +97,10 @@ export const EXAM_INFO_EXAMS = [
 export const EXAM_INFO_KINDS = [
   { kind: 'vacancy', label: 'Vacancy', heading: 'Vacancy — Posts, Eligibility & Pay' },
   { kind: 'notification', label: 'Notification', heading: 'Notification — CEN, Dates & How to Apply' },
+  { kind: 'apply-online', label: 'Apply Online', heading: 'Apply Online — Official Application Process' },
+  { kind: 'application-status', label: 'Application Status', heading: 'Application Status — How to Check' },
+  { kind: 'exam-date', label: 'Exam Date', heading: 'Exam Date — Schedule & City Intimation' },
+  { kind: 'city-intimation-slip', label: 'City Intimation Slip', heading: 'City Intimation Slip — How to Check Exam City' },
   { kind: 'admit-card', label: 'Admit Card', heading: 'Admit Card — E-Call Letter & City Intimation' },
   { kind: 'result', label: 'Result', heading: 'Result — Scorecard, Cutoff & Next Stage' },
 ];
