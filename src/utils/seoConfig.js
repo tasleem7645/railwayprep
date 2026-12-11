@@ -1288,7 +1288,7 @@ export function applyDocumentSeo(routeKey) {
   setMeta('meta[property="og:type"]', 'content', meta.ogType || 'website');
   setMeta('meta[property="og:site_name"]', 'content', 'RailwayPrep PRO');
   setMeta('meta[property="og:locale"]', 'content', meta.lang === 'hi' ? 'hi_IN' : 'en_IN');
-  setMeta('meta[property="og:image"]', 'content', route.ogImage ? `${SITE_ORIGIN}${route.ogImage}` : `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  setMeta('meta[property="og:image"]', 'content', meta.ogImage ? `${SITE_ORIGIN}${meta.ogImage}` : `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   setMeta('meta[name="twitter:card"]', 'content', 'summary_large_image');
   setMeta('meta[name="twitter:title"]', 'content', meta.title);
   setMeta('meta[name="twitter:description"]', 'content', meta.description);
