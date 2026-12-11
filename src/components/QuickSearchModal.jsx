@@ -281,7 +281,7 @@ export default function QuickSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[8vh] sm:pt-[12vh] px-3 sm:px-4"
+      className="fixed inset-0 z-[70] flex items-start justify-center pt-[4dvh] sm:pt-[12vh] px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-4 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-label="Global RailwayPrep Search"
@@ -292,7 +292,7 @@ export default function QuickSearchModal({
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden">
         {/* Search Input Header */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
           <Search className="w-4 h-4 text-teal-400 shrink-0" />
@@ -303,7 +303,7 @@ export default function QuickSearchModal({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
             placeholder="Search mocks, NTPC syllabus Hindi, cutoff, notes, PYQ topics..."
-            className="w-full bg-transparent text-sm text-white placeholder:text-slate-400 focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-slate-400 focus:outline-none"
             role="combobox"
             aria-expanded="true"
             aria-controls="quick-search-results"
@@ -313,7 +313,7 @@ export default function QuickSearchModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-mono font-bold cursor-pointer shrink-0 flex items-center gap-1"
+            className="min-h-[40px] px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-mono font-bold cursor-pointer shrink-0 flex items-center gap-1"
             aria-label="Close search"
           >
             <span>ESC</span>
@@ -322,7 +322,7 @@ export default function QuickSearchModal({
         </div>
 
         {/* Results List */}
-        <div id="quick-search-results" role="listbox" aria-label="Search results" className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
+        <div id="quick-search-results" role="listbox" aria-label="Search results" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 space-y-1">
           <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             {query.trim() ? `Matches (${results.length})` : 'Quick Jump Destinations'}
           </div>
@@ -370,7 +370,7 @@ export default function QuickSearchModal({
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className={`w-4 h-4 shrink-0 ${isSelected ? 'text-teal-400' : 'text-slate-500'}`} />
+                  <ArrowRight className={`w-4 h-4 shrink-0 ${isSelected ? 'text-teal-400' : 'text-slate-400'}`} />
                 </button>
               );
             })
@@ -378,7 +378,7 @@ export default function QuickSearchModal({
         </div>
 
         {/* Footer Shortcut Legend */}
-        <div className="px-4 py-2 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between text-[10px] text-slate-400">
+        <div className="px-4 py-2 border-t border-slate-800 bg-slate-950/60 hidden min-[420px]:flex items-center justify-between gap-2 text-[10px] text-slate-400 shrink-0">
           <div className="flex items-center gap-3">
             <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↑↓</kbd> Navigate</span>
             <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↵</kbd> Open</span>

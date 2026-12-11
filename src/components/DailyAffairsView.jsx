@@ -61,7 +61,7 @@ export default function DailyAffairsView({
   const { community } = MONETIZATION_CONFIG;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10">
       {/* Hero Header */}
       <div className="text-center max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
@@ -75,7 +75,7 @@ export default function DailyAffairsView({
             <><strong>English</strong> | <a href="/hi/current-affairs" onClick={(e) => nav(e, 'hi/current-affairs')} className="text-[var(--rp-link)] hover:underline">हिंदी</a></>
           )}
         </p>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--rp-text)] tracking-tight">
+        <h1 className="font-display text-[26px] leading-tight sm:text-4xl font-extrabold text-[var(--rp-text)] tracking-tight break-words">
           {hi ? `रेलवे करंट अफेयर्स — ${todayLabel}` : `Railway Current Affairs — ${todayLabel}`}
         </h1>
         <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2">
@@ -103,7 +103,7 @@ export default function DailyAffairsView({
               key={t}
               type="button"
               onClick={() => setSelectedTag(t)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-all ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition-all ${
                 selectedTag === t
                   ? 'bg-[#102A43] text-white border-[#102A43] font-black'
                   : 'bg-[var(--rp-surface)] border-[var(--rp-border)] text-[var(--rp-text)] hover:text-[var(--rp-text)]'
@@ -120,23 +120,23 @@ export default function DailyAffairsView({
         {visibleCapsules.map((cap) => (
           <article
             key={cap.id}
-            className="p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-4"
+            className="min-w-0 p-4 sm:p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-4"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
               <span className="px-2.5 py-0.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-link)] text-[10px] font-black uppercase">
                 {cap.tag}
               </span>
-              <span className="text-[11px] font-bold text-[var(--rp-text-muted)]">{cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}</span>
+              <span className="text-[11px] font-bold text-[var(--rp-text-muted)] text-right break-words">{cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}</span>
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-[var(--rp-text)] leading-snug">{hi ? cap.titleHi : cap.titleEn}</h2>
+              <h2 className="text-base sm:text-lg font-black text-[var(--rp-text)] leading-snug break-words">{hi ? cap.titleHi : cap.titleEn}</h2>
               <p className="text-xs text-[var(--rp-text-muted)] font-semibold mt-1">{hi ? cap.titleEn : cap.titleHi}</p>
             </div>
             <ul className="space-y-2.5 text-xs text-[var(--rp-text)] leading-relaxed">
               {(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points).map((pt, i) => (
                 <li key={i} className="flex items-start gap-2 bg-[var(--rp-surface-elevated)] p-3 rounded-lg border border-[var(--rp-border)]">
                   <span className="text-[var(--rp-text-muted)] font-black">•</span>
-                  <span>{pt}</span>
+                  <span className="min-w-0 break-words">{pt}</span>
                 </li>
               ))}
             </ul>
@@ -159,21 +159,21 @@ export default function DailyAffairsView({
       </div>
 
       {/* Quick 5 MCQ Practice */}
-      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-6 sm:p-8 space-y-5">
+      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-4 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[var(--rp-text)] flex items-center gap-2">
               <Newspaper className="w-5 h-5 text-[var(--rp-link)]" />
-              <span>Instant 5-Question Digest Practice</span>
+              <span className="min-w-0 break-words">Instant 5-Question Digest Practice</span>
             </h2>
             <p className="text-xs text-[var(--rp-text-muted)] mt-0.5">
-              विकल्प चुनते ही सही उत्तर व व्याख्या तुरंत देखें:
+              {hi ? 'विकल्प चुनते ही सही उत्तर व व्याख्या तुरंत देखें:' : 'Select an option to see the correct answer and explanation immediately.'}
             </p>
           </div>
           <button
             type="button"
             onClick={() => onOpenDailyQuiz?.()}
-            className="px-4 py-2 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-link)] text-xs font-extrabold cursor-pointer flex items-center gap-1"
+            className="min-h-[44px] w-full sm:w-auto justify-center px-4 py-2 rounded-lg bg-[#102A43] hover:bg-[#1B3A5C] border border-[#102A43] text-white text-xs font-extrabold cursor-pointer flex items-center gap-1 text-center"
           >
             Full Daily Quizzes <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -184,7 +184,7 @@ export default function DailyAffairsView({
             const picked = quizAnswers[qIdx];
             const answered = picked !== undefined;
             return (
-              <div key={q.id || qIdx} className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] space-y-3">
+              <div key={q.id || qIdx} className="min-w-0 p-4 sm:p-5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] space-y-3">
                 <div className="text-xs sm:text-sm font-bold text-[var(--rp-text)]">
                   <span className="text-[var(--rp-link)] mr-1.5">Q.{qIdx + 1}</span>
                   {q.question?.en || q.question?.hi}
@@ -205,7 +205,7 @@ export default function DailyAffairsView({
                         onClick={() => handlePickMcq(qIdx, optIdx, q.correctIndex)}
                         className={`p-2.5 rounded-lg border text-left flex items-center justify-between gap-2 cursor-pointer transition-all ${cls}`}
                       >
-                        <span>
+                        <span className="min-w-0 break-words">
                           {String.fromCharCode(65 + optIdx)}. {opt}
                         </span>
                         {answered && isCorrect && <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" />}
@@ -236,7 +236,7 @@ export default function DailyAffairsView({
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="px-4 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-xs cursor-pointer"
+          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-[13px] cursor-pointer text-center"
         >
           Free CBT Mock →
         </button>

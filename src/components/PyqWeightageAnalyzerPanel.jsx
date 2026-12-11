@@ -217,7 +217,7 @@ export default function PyqWeightageAnalyzerPanel({
   return (
     <div className="space-y-6">
       {/* HERO HEADER + KPI STATS */}
-      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/35 border border-slate-800 p-5 sm:p-7 shadow-xl">
+      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/35 border border-slate-800 p-4 sm:p-7 shadow-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[11px] font-black uppercase tracking-wider mb-2.5">
@@ -479,7 +479,7 @@ export default function PyqWeightageAnalyzerPanel({
                         {/* Top Key Sub-Topics */}
                         {Array.isArray(ch.topTopics) && ch.topTopics.length > 0 && (
                           <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                            <span className="text-[10px] font-bold text-slate-500 uppercase">Key Sub-Topics:</span>
+                            <span className="text-[10px] font-bold text-slate-400 uppercase">Key Sub-Topics:</span>
                             {ch.topTopics.map((tp) => (
                               <span
                                 key={tp}
@@ -567,7 +567,7 @@ export default function PyqWeightageAnalyzerPanel({
                 return (
                   <div
                     key={`${tr.subject}-${tr.chapter}`}
-                    className="rounded-2xl bg-slate-950/85 border border-slate-800 p-4 flex items-center justify-between gap-3"
+                    className="rounded-2xl bg-slate-950/85 border border-slate-800 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 min-w-0"
                   >
                     <div className="min-w-0">
                       <div className="text-[10px] font-black uppercase text-slate-400 truncate">

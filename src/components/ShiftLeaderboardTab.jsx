@@ -118,7 +118,7 @@ export default function ShiftLeaderboardTab({
   return (
     <div className="space-y-4">
       {/* Header Summary Strip — real recorded data only */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
         {statCards.map(({ icon: Icon, label, value }) => (
           <div
             key={label}
@@ -157,7 +157,7 @@ export default function ShiftLeaderboardTab({
       )}
 
       {/* Leaderboard List Card */}
-      <div className="p-4 sm:p-5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-4">
+      <div className="p-3.5 sm:p-5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-4 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Trophy className="w-4 h-4 text-[#F06414]" />

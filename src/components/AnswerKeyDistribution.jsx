@@ -106,7 +106,7 @@ export default function AnswerKeyDistribution({
     <section
       id="ak-distribution"
       aria-label="Marks distribution and top scores"
-      className="rounded-lg border border-[#DFE3E8] bg-white p-5 shadow-sm space-y-4"
+      className="rounded-lg border border-[#DFE3E8] bg-white p-4 sm:p-5 shadow-sm min-w-0 space-y-4"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -236,8 +236,8 @@ export default function AnswerKeyDistribution({
             )}
           </p>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="overflow-x-auto max-w-full">
+            <table className="w-full min-w-[540px] text-sm">
               <thead>
                 <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570]">
                   <th className="py-2 pr-3 font-bold">Marks range</th>
@@ -274,8 +274,8 @@ export default function AnswerKeyDistribution({
               <Trophy className="h-4 w-4 text-[#F06414]" /> Top 10 scores — {scopeLabel}
             </h4>
             {top10.length ? (
-              <div className="mt-2 overflow-x-auto">
-                <table className="w-full text-sm">
+              <div className="mt-2 overflow-x-auto max-w-full">
+                <table className="w-full min-w-[540px] text-sm">
                   <thead>
                     <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570]">
                       <th className="py-2 pr-3 text-center font-bold">Rank</th>

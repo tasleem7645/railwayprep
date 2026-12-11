@@ -32,7 +32,7 @@ const envAdSenseSlotInFeed =
 const envGaMeasurementId =
   typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA_MEASUREMENT_ID
     ? import.meta.env.VITE_GA_MEASUREMENT_ID
-    : ''; // Env-only: set VITE_GA_MEASUREMENT_ID in the build environment; no ID ships in code.
+    : 'G-QZ0E3GB70N'; // RailwayPrep GA4 measurement ID (public); env var overrides.
 
 const envGscVerification =
   typeof import.meta !== 'undefined' && import.meta.env?.VITE_GSC_VERIFICATION

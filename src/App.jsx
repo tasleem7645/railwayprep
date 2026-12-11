@@ -622,6 +622,7 @@ export default function App() {
   }, []);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
   const [showInstallBanner, setShowInstallBanner] = useState(false);
+  const installBannerRef = useRef(null);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
   const [passProInitialTab, setPassProInitialTab] = useState(null);
@@ -1624,6 +1625,29 @@ export default function App() {
     return () => window.clearTimeout(t);
   }, [deferredInstallPrompt]);
 
+  // Publish the PWA prompt's measured height so page clearance and the AI
+  // pill stack around it instead of being covered by it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!showInstallBanner) {
+      root.style.setProperty('--rp-pwa-h', '0px');
+      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
+      return undefined;
+    }
+    const publish = () => {
+      root.style.setProperty('--rp-pwa-h', `${installBannerRef.current?.offsetHeight || 0}px`);
+      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
+    };
+    publish();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(publish) : null;
+    if (ro && installBannerRef.current) ro.observe(installBannerRef.current);
+    return () => {
+      ro?.disconnect();
+      root.style.setProperty('--rp-pwa-h', '0px');
+      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
+    };
+  }, [showInstallBanner]);
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[#1C2733]">
@@ -1653,7 +1677,7 @@ export default function App() {
       />
 
       {/* Main Content Areas */}
-      <main className="flex-1">
+      <main className="rp-main-clearance flex-1 min-w-0">
         {!session?.user && pendingRefCode && (
           <div className="bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-b border-emerald-500/30 px-4 py-2.5">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
@@ -2017,16 +2041,21 @@ export default function App() {
       )}
 
       {showInstallBanner && deferredInstallPrompt && !activeTest && (
-        <div className="fixed left-3 right-3 sm:left-auto sm:right-5 bottom-20 sm:bottom-5 z-40 sm:max-w-sm rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4">
-          <div className="text-[15px] font-bold text-[#102A43]">RailwayPrep app install karo</div>
+        <div
+          ref={installBannerRef}
+          role="complementary"
+          aria-label="Install the RailwayPrep app"
+          className="rp-pwa-banner fixed left-3 right-3 lg:left-auto lg:right-5 bottom-[var(--rp-pwa-bottom)] lg:bottom-[76px] z-[var(--rp-z-pwa)] lg:max-w-sm print:hidden rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4"
+        >
+          <div className="text-[15px] font-bold text-[#102A43]">Install the RailwayPrep app</div>
           <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">
-            Home screen se ek tap mein daily quiz aur mock test khulega. Koi extra download nahi.
+            Open daily quizzes and mock tests from your home screen in one tap. No separate download is required.
           </p>
           <div className="flex gap-2 mt-3">
             <button
               type="button"
               onClick={() => { setShowInstallBanner(false); handleInstallPwa(); }}
-              className="h-[42px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-sm font-semibold cursor-pointer"
+              className="min-h-[42px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-sm font-semibold cursor-pointer touch-manipulation"
             >
               Install
             </button>
@@ -2036,9 +2065,9 @@ export default function App() {
                 setShowInstallBanner(false);
                 try { localStorage.setItem('railwayprep_install_dismissed_at', String(Date.now())); } catch {}
               }}
-              className="h-[42px] px-4 rounded-md bg-white border border-[#C9D1D9] text-[#1C2733] text-sm font-semibold cursor-pointer"
+              className="min-h-[42px] px-4 rounded-md bg-white border border-[#C9D1D9] text-[#1C2733] text-sm font-semibold cursor-pointer touch-manipulation"
             >
-              Baad mein
+              Later
             </button>
           </div>
         </div>

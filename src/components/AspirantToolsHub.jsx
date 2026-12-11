@@ -598,8 +598,8 @@ export default function AspirantToolsHub({
               </div>
 
               {/* Number Inputs for Quick Type */}
-              <div className="grid grid-cols-3 gap-3 pt-2">
-                <div className="bg-white p-3 rounded-lg border border-[#DFE3E8] text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-2">
+                <div className="bg-white p-2 sm:p-3 rounded-lg border border-[#DFE3E8] text-center min-w-0">
                   <span className="text-[11px] text-[#68707A] block mb-1">Attempted</span>
                   <input
                     type="number"
@@ -614,7 +614,7 @@ export default function AspirantToolsHub({
                     className="w-full h-[38px] bg-white border border-[#C9D1D9] rounded-md text-center font-semibold text-[#1C2733] text-sm focus:border-[#1D6FB8] focus:outline-none"
                   />
                 </div>
-                <div className="bg-white p-3 rounded-lg border border-[#DFE3E8] text-center">
+                <div className="bg-white p-2 sm:p-3 rounded-lg border border-[#DFE3E8] text-center min-w-0">
                   <span className="text-[11px] text-[#1E7A46] block mb-1">Correct</span>
                   <input
                     type="number"
@@ -628,7 +628,7 @@ export default function AspirantToolsHub({
                     className="w-full h-[38px] bg-white border border-[#C9D1D9] rounded-md text-center font-semibold text-[#1E7A46] text-sm focus:border-[#1D6FB8] focus:outline-none"
                   />
                 </div>
-                <div className="bg-white p-3 rounded-lg border border-[#DFE3E8] text-center">
+                <div className="bg-white p-2 sm:p-3 rounded-lg border border-[#DFE3E8] text-center min-w-0">
                   <span className="text-[11px] text-[#B42318] block mb-1">Wrong (-0.33)</span>
                   <div className="py-1 font-bold text-[#B42318] text-sm">{incorrect}</div>
                 </div>
@@ -637,7 +637,7 @@ export default function AspirantToolsHub({
               {/* Category Selection */}
               <div>
                 <span className="text-xs text-[#68707A] block mb-2 font-medium">आपकी श्रेणी (Category):</span>
-                <div className="grid grid-cols-5 gap-2">
+                <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                   {['UR', 'OBC', 'EWS', 'SC', 'ST'].map(cat => (
                     <button
                       key={cat}
@@ -738,7 +738,7 @@ export default function AspirantToolsHub({
 
               <div>
                 <label className="text-xs font-bold text-[#1C2733] block mb-2">आपकी शिफ्ट का स्तर (Shift Difficulty):</label>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 sm:gap-3">
                   {[
                     { id: 'tough', label: 'कठिन (Tough)', boost: '+5 से +8 अंक' },
                     { id: 'moderate', label: 'मध्यम (Moderate)', boost: '+2 से +4 अंक' },
@@ -747,7 +747,7 @@ export default function AspirantToolsHub({
                     <button
                       key={lvl.id}
                       onClick={() => setShiftDiff(lvl.id)}
-                      className={`p-3 rounded-lg border text-center cursor-pointer transition-all ${
+                      className={`p-2.5 sm:p-3 rounded-lg border text-center cursor-pointer transition-all min-w-0 break-words ${
                         shiftDiff === lvl.id
                           ? 'bg-[#EAF2F8] border-[#102A43] text-[#1C2733] font-bold'
                           : 'bg-white border-[#DFE3E8] text-[#68707A] hover:text-[#102A43]'

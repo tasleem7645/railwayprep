@@ -118,7 +118,7 @@ export default function DailyQuizView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      <div className="mb-7 [&_h2]:text-white">
+      <div className="mb-7">
         <ContinueTestsSection
           savedSessions={savedSessions}
           onResumeTest={resumeSavedQuiz}
@@ -129,7 +129,7 @@ export default function DailyQuizView({
       </div>
       
       {/* Top Header Banner with Streak Counter */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-6 sm:p-8 shadow-lg relative overflow-hidden mb-7">
+      <div className="rounded-2xl bg-slate-900 border border-slate-700 p-4 sm:p-8 shadow-lg relative overflow-hidden mb-7">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase mb-3">
@@ -157,21 +157,21 @@ export default function DailyQuizView({
                 : '10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300 mt-4 tabular-nums">
-              <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
+            <div className="grid grid-cols-1 min-[430px]:grid-cols-3 gap-2 text-xs text-slate-200 mt-4 tabular-nums">
+              <span className="flex items-center justify-center gap-1.5 bg-slate-950 px-2 py-2 rounded-xl border border-slate-700 text-center break-words">
                 <Clock className="w-4 h-4 text-teal-400" /> {hi ? '10 मिनट का समय' : '10 Mins Duration'}
               </span>
-              <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
+              <span className="flex items-center justify-center gap-1.5 bg-slate-950 px-2 py-2 rounded-xl border border-slate-700 text-center break-words">
                 <Award className="w-4 h-4 text-amber-400" /> {hi ? '10 अंक (+1.0, -0.33)' : '10 Marks (+1.0, -0.33)'}
               </span>
-              <span className="flex items-center gap-1.5 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-slate-800">
+              <span className="flex items-center justify-center gap-1.5 bg-slate-950 px-2 py-2 rounded-xl border border-slate-700 text-center break-words">
                 <Users className="w-4 h-4 text-emerald-400" /> Bilingual (हिंदी + English)
               </span>
             </div>
           </div>
 
           {/* Streak Box */}
-          <div className="flex items-center gap-4 bg-slate-950/85 border border-slate-800 rounded-2xl p-4 sm:p-5 shrink-0 shadow-sm tabular-nums">
+          <div className="flex items-center gap-3 sm:gap-4 w-full lg:w-auto min-w-0 bg-slate-950 border border-slate-700 rounded-2xl p-4 sm:p-5 shrink-0 shadow-sm tabular-nums">
             <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400">
               <Flame className="w-6 h-6 fill-amber-400" />
             </div>
@@ -180,10 +180,10 @@ export default function DailyQuizView({
               <div className="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">
                 {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
               </div>
-              <div className="text-[11px] text-emerald-400 font-semibold mt-0.5">
+              <div className="text-[11px] text-emerald-300 font-semibold mt-0.5 break-words">
                 {streakData.totalSolved > 0
                   ? `${streakData.totalSolved} Questions Solved \u2022 ${streakData.accuracy}% Acc.`
-                  : 'Aaj ka quiz karke Day 1 streak shuru karo'}
+                  : (hi ? 'आज का क्विज़ हल करके Day 1 स्ट्रीक शुरू करें' : 'Complete today\u2019s quiz to start your Day 1 streak')}
               </div>
             </div>
           </div>
@@ -191,13 +191,13 @@ export default function DailyQuizView({
       </div>
 
       {/* Tabs navigation */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-4 mb-7 overflow-x-auto no-scrollbar">
+      <div className="grid grid-cols-2 gap-2 border-b border-[#DFE3E8] pb-4 mb-7">
         <button
           onClick={() => setActiveTab('today')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${
             activeTab === 'today'
               ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
-              : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+              : 'bg-white border border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
           }`}
         >
           <Zap className="w-4 h-4" />
@@ -206,10 +206,10 @@ export default function DailyQuizView({
 
         <button
           onClick={() => setActiveTab('archive')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 shrink-0 ${
+          className={`min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${
             activeTab === 'archive'
               ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
-              : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+              : 'bg-white border border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
           }`}
         >
           <Calendar className="w-4 h-4" />
@@ -235,7 +235,7 @@ export default function DailyQuizView({
           {todayQuizzes.map(quiz => (
             <div
               key={quiz.id}
-              className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/50 hover:bg-slate-900 transition-all shadow-xl flex flex-col justify-between group"
+              className="min-w-0 p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-teal-500/50 hover:bg-slate-900 transition-all shadow-xl flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -252,29 +252,29 @@ export default function DailyQuizView({
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white group-hover:text-teal-300 transition-colors mb-1">
+                <h3 className="text-lg font-bold text-white group-hover:text-teal-300 transition-colors mb-1 break-words">
                   {quiz.title}
                 </h3>
-                <p className="text-xs text-slate-400 line-clamp-2 mb-4">
+                <p className="text-xs leading-relaxed text-slate-300 line-clamp-2 mb-4 break-words">
                   {quiz.subTitle}
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950/60 border border-slate-800/80 text-center text-xs mb-4">
+                <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4">
                   <div>
-                    <div className="text-slate-400 text-[10px]">Questions</div>
+                    <div className="text-slate-300 text-[10px] font-semibold break-words">Questions</div>
                     <div className="font-extrabold text-white mt-0.5">{quiz.questionsCount} Qs</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Marks</div>
+                    <div className="text-slate-300 text-[10px] font-semibold break-words">Marks</div>
                     <div className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Time</div>
+                    <div className="text-slate-300 text-[10px] font-semibold break-words">Time</div>
                     <div className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
                   </div>
                 </div>
 
-                <div className="text-[11px] text-slate-400 space-y-1 mb-5">
+                <div className="text-[11px] text-slate-300 space-y-1 mb-5">
                   <div className="flex items-center gap-1.5 text-teal-300">
                     <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
                     <span>Bilingual (English & हिन्दी)</span>
@@ -304,7 +304,7 @@ export default function DailyQuizView({
           {archiveQuizzes.map(quiz => (
             <div
               key={quiz.id}
-              className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all shadow-xl flex flex-col justify-between"
+              className="min-w-0 p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-700 hover:border-slate-500 transition-all shadow-xl flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -313,24 +313,24 @@ export default function DailyQuizView({
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-1">
+                <h3 className="text-lg font-bold text-white mb-1 break-words">
                   {quiz.title}
                 </h3>
-                <p className="text-xs text-slate-400 line-clamp-2 mb-4">
+                <p className="text-xs leading-relaxed text-slate-300 line-clamp-2 mb-4 break-words">
                   {quiz.subTitle}
                 </p>
 
-                <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950/60 border border-slate-800 text-center text-xs mb-4">
+                <div className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4">
                   <div>
-                    <div className="text-slate-400 text-[10px]">Questions</div>
+                    <div className="text-slate-300 text-[10px] font-semibold break-words">Questions</div>
                     <div className="font-bold text-white mt-0.5">{quiz.questionsCount} Qs</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Marks</div>
+                    <div className="text-slate-300 text-[10px] font-semibold break-words">Marks</div>
                     <div className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</div>
                   </div>
                   <div>
-                    <div className="text-slate-400 text-[10px]">Time</div>
+                    <div className="text-slate-300 text-[10px] font-semibold break-words">Time</div>
                     <div className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} Mins</div>
                   </div>
                 </div>
@@ -607,15 +607,15 @@ function RapidQuizRunnerModal({
       <div className="max-w-2xl w-full max-h-[92vh] bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
         
         {/* Top bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-700">
           <div>
             <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
               {quiz.subject}
             </span>
-            <h3 className="font-display text-sm sm:text-base font-bold text-white mt-1 line-clamp-1">{quiz.title}</h3>
+            <h3 className="font-display text-sm sm:text-base font-bold text-white mt-1 line-clamp-2 break-words">{quiz.title}</h3>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Viral 1-Question Friend Challenge */}
             <button
               type="button"
@@ -677,30 +677,30 @@ function RapidQuizRunnerModal({
 
               <div>
                 <h4 className="text-xl sm:text-2xl font-black text-white">Quiz Completed! 🎉</h4>
-                <p className="text-xs text-slate-400 mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
+                <p className="text-xs text-slate-300 mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
               </div>
 
               {/* Scorecard */}
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-slate-950 border border-slate-700 text-center">
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Score</div>
-                  <div className="text-xl font-black text-teal-400 mt-0.5">{score} <span className="text-xs text-slate-500">/ 10</span></div>
+                  <div className="text-[10px] text-slate-300 uppercase font-bold break-words">Score</div>
+                  <div className="text-lg sm:text-xl font-black break-all text-teal-400 mt-0.5">{score} <span className="text-xs text-slate-300">/ 10</span></div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Accuracy</div>
-                  <div className="text-xl font-black text-amber-400 mt-0.5">{accuracy}%</div>
+                  <div className="text-[10px] text-slate-300 uppercase font-bold break-words">Accuracy</div>
+                  <div className="text-lg sm:text-xl font-black break-all text-amber-400 mt-0.5">{accuracy}%</div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Time Taken</div>
-                  <div className="text-xl font-black text-emerald-400 mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
+                  <div className="text-[10px] text-slate-300 uppercase font-bold break-words">Time Taken</div>
+                  <div className="text-lg sm:text-xl font-black break-all text-emerald-400 mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
                 </div>
               </div>
 
               {/* Breakdown */}
-              <div className="flex items-center justify-center gap-6 text-xs font-semibold">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-semibold">
                 <span className="text-emerald-400">✓ {correctCount} Correct</span>
                 <span className="text-rose-400">✗ {wrongCount} Incorrect</span>
-                <span className="text-slate-400">○ {unattemptedCount} Skipped</span>
+                <span className="text-slate-300">○ {unattemptedCount} Skipped</span>
               </div>
 
               {wrongCount > 0 && (
@@ -805,7 +805,7 @@ function RapidQuizRunnerModal({
                       }`}>
                         {String.fromCharCode(65 + optIdx)}
                       </div>
-                      <span className="flex-1 leading-relaxed"><OptionContentRenderer value={opt} /></span>
+                      <span className="flex-1 min-w-0 leading-relaxed break-words"><OptionContentRenderer value={opt} /></span>
                       {isSubmitted && isCorrectOpt && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
                       {isSubmitted && isSelected && !isCorrectOpt && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
                     </div>
@@ -864,7 +864,7 @@ function RapidQuizRunnerModal({
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
+        <div className="pt-3 border-t border-slate-700 flex flex-wrap items-center justify-between gap-2">
           {!isSubmitted ? (
             <>
               <button
@@ -900,7 +900,7 @@ function RapidQuizRunnerModal({
               </div>
             </>
           ) : (
-            <div className="w-full flex items-center justify-between">
+            <div className="w-full flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <button
                   disabled={currentIndex === 0}

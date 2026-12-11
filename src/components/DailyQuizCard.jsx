@@ -8,7 +8,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 sm:pb-10">
-      <div className="rp-card-editorial rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-5 sm:p-8 relative overflow-hidden">
+      <div className="rp-card-editorial rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-4 sm:p-8 relative overflow-hidden">
         {/* Subtle top-right ambient accent */}
         <div className="hidden" />
 
@@ -21,7 +21,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
               </div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-xs font-semibold text-[var(--rp-text)] tabular-nums">
                 <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'text-[#1E7A46]' : 'text-[var(--rp-text-muted)]'}`} />
-                <span>{activeStreak > 0 ? `${activeStreak} Day Streak \u2022 ${totalSessions} Tests Done` : 'Streak abhi shuru nahi \u2014 aaj ka quiz karke Day 1 banao'}</span>
+                <span>{activeStreak > 0 ? `${activeStreak} Day Streak \u2022 ${totalSessions} Tests Done` : 'No streak yet \u2014 take today\u2019s quiz to start Day 1'}</span>
               </div>
             </div>
 
@@ -34,7 +34,7 @@ export default function DailyQuizCard({ onStartMock, studyStreak = null }) {
 
             {/* Compact Consistency Progress Bar */}
             <div className="mt-4 p-3 rounded-lg bg-[var(--rp-canvas)] border border-[var(--rp-border)] max-w-md">
-              <div className="flex items-center justify-between text-[11px] font-semibold mb-1.5 tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-semibold mb-1.5 tabular-nums">
                 <span className="text-[#102A43]">Weekly Consistency Goal (3 sessions)</span>
                 <span className="text-[var(--rp-text-muted)]">{totalSessions} / {Math.max(3, totalSessions + 1)} Sessions</span>
               </div>

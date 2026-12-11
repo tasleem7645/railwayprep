@@ -37,6 +37,17 @@ const TIER_LIMITS: Record<string, { freshLimit: number; totalLimit: number; pref
   admin: { freshLimit: 1000, totalLimit: 99999, preferPremium: true },
 };
 
+// Daily TTS (Sarvam voice) caps per tier — enforced atomically in Postgres
+// via increment_ai_tts_usage() so concurrent requests cannot bypass them.
+const TTS_DAILY_LIMITS: Record<string, number> = {
+  free: 5,
+  referral_trial: 10,
+  pass_pro: 30,
+  maha_vip: 100,
+  admin: 1000,
+};
+const TTS_MAX_CHARS = 900;
+
 const memoryUsageFallback = new Map<string, { day: string; fresh: number; cached: number }>();
 
 let cachedLiveNotices: { ts: number; summary: string } = { ts: 0, summary: '' };
@@ -1129,8 +1140,26 @@ Deno.serve(async (req) => {
 
     // 0C. Natural Hinglish Voice Audio (Sarvam Bulbul TTS with graceful unavailable signal)
     if (mode === 'tts') {
-      const ttsText = String(body.text || '').trim();
+      const ttsText = String(body.text || '').trim().slice(0, TTS_MAX_CHARS);
       if (!ttsText) return jsonRes({ ok: false, available: false });
+      // Atomic daily cap (auth already verified above). Fail closed with the
+      // graceful unavailable signal so the client falls back to browser TTS.
+      const ttsLimit = TTS_DAILY_LIMITS[tier] ?? TTS_DAILY_LIMITS.free;
+      const { data: ttsGate, error: ttsGateErr } = await adminClient.rpc('increment_ai_tts_usage', {
+        p_user_id: userId,
+        p_day: today,
+        p_limit: ttsLimit,
+      });
+      const gate = Array.isArray(ttsGate) ? ttsGate[0] : ttsGate;
+      if (ttsGateErr || !gate?.allowed) {
+        return jsonRes({
+          ok: true,
+          available: false,
+          limit_reached: !ttsGateErr,
+          tts_used: Number(gate?.used || 0),
+          tts_limit: ttsLimit,
+        });
+      }
       const ttsRes = await invokeSarvamTts({ text: ttsText, lang: langCode });
       if (!ttsRes.available || !ttsRes.audioBase64) {
         return jsonRes({ ok: true, available: false });

@@ -81,15 +81,15 @@ export default function StudentRetentionHub({
       <div className="rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] p-3.5 sm:p-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Left: Personalized Status & Inline Exam Goal Personalizer */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0 max-w-full">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-bold ${
+              className={`inline-flex items-center gap-1.5 min-h-[40px] max-w-full px-3 py-1.5 rounded-md border text-xs font-bold ${
                 practicedToday
                   ? 'bg-[#F2F4F7] border-[#DFE3E8] text-[#1E7A46]'
                   : 'bg-[#FFF3EC] border-[#DFE3E8] text-[#102A43]'
               }`}
             >
-              <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'fill-[#F06414] text-[#F06414]' : ''}`} />
+              <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'fill-[#F06414] text-[#B34A08]' : ''}`} />
               <span>
                 {practicedToday
                   ? `आज का लक्ष्य सक्रिय (${activeStreak}d Streak)`
@@ -106,7 +106,7 @@ export default function StudentRetentionHub({
                   aria-label="Select Target Railway Exam"
                   value={selectedGoal}
                   onChange={(e) => onSelectGoal(e.target.value)}
-                  className="bg-transparent text-[#1C2733] font-semibold focus:outline-none cursor-pointer max-w-[180px] sm:max-w-xs truncate"
+                  className="bg-transparent text-[#1C2733] font-semibold focus:outline-none cursor-pointer min-w-0 max-w-[150px] min-[430px]:max-w-[200px] sm:max-w-xs truncate"
                 >
                   {RAILWAY_EXAM_GOALS.map((g) => (
                     <option key={g} value={g} className="bg-white text-[#1C2733]">
@@ -124,12 +124,12 @@ export default function StudentRetentionHub({
           </div>
 
           {/* Right: Smart Retention Quick Jumps */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
             {!practicedToday && (
               <button
                 type="button"
                 onClick={onOpenDailyQuiz}
-                className="px-3 py-1.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer touch-manipulation"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <Zap className="w-3.5 h-3.5 fill-current" />
                 <span>2-Min Daily Quiz</span>
@@ -140,7 +140,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#B42318] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#B42318] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Bookmark className="w-3.5 h-3.5" />
                 <span>{snapshot.dueMistakes} गलतियाँ Revision बाकी</span>
@@ -149,7 +149,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1C2733] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1C2733] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" />
                 <span>Mistake Notebook ({snapshot.totalMistakes})</span>
@@ -158,11 +158,11 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#3D4A57] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
-                title="Galat sawal yahan auto-save hote hain, phir revision ke liye milte hain"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#3D4A57] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                title="Incorrect questions are saved here automatically for later revision"
               >
                 <Bookmark className="w-3.5 h-3.5" />
-                <span>गलती डायरी (0) — गलत सवाल यहाँ जमा होंगे</span>
+                <span className="text-left break-words">गलती डायरी (0) — गलत सवाल यहाँ जमा होंगे</span>
               </button>
             )}
 
@@ -170,8 +170,8 @@ export default function StudentRetentionHub({
               <a
                 key={`${w.subject}::${w.chapter}`}
                 href={w.pyqLink.href}
-                className="px-3 py-1.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] font-semibold text-xs flex items-center gap-1.5 transition-colors max-w-[260px]"
-                title={`Galti diary mein is chapter ke ${w.wrong} galat sawal hain — PYQ practice karein`}
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] font-semibold text-xs flex items-center gap-1.5 transition-colors max-w-full sm:max-w-[260px]"
+                title={`${w.wrong} incorrect questions from this chapter are in your mistake diary — practise its PYQs`}
               >
                 <Target className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">कमज़ोर: {w.chapter} ({w.wrong})</span>
@@ -182,7 +182,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenPyqBank}
-                className="px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Star className="w-3.5 h-3.5 fill-[#1D6FB8] text-[#1D6FB8]" />
                 <span>{snapshot.bookmarksCount} Starred PYQs</span>
@@ -193,7 +193,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={() => onViewAttemptResult(latestTestObj)}
-                className="px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors max-w-[230px] tabular-nums"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors max-w-full sm:max-w-[230px] tabular-nums"
               >
                 <Play className="w-3 h-3 shrink-0" />
                 <span className="truncate">Last Score: {latestAttempt.score}/{latestAttempt.totalMarks}</span>
@@ -204,7 +204,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenTestCatalog}
-                className="px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#E8ECF0] border border-[#DFE3E8] text-[#1D6FB8] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#F2F4F7] hover:bg-[#E8ECF0] border border-[#DFE3E8] text-[#1D6FB8] font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <span>Step 1: Try Free Shift-1 CBT</span>
                 <ArrowRight className="w-3.5 h-3.5" />

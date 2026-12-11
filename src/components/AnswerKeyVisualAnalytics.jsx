@@ -208,7 +208,7 @@ export default function AnswerKeyVisualAnalytics({
     <div className="space-y-5">
       {/* 1. SECTIONAL EFFICIENCY SVG VISUALIZER (Only when parsed sections exist) */}
       {Array.isArray(result?.sections) && result.sections.length > 0 && (
-        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
               <BarChart2 className="w-4 h-4 text-teal-400" />
@@ -261,7 +261,7 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 1B. SHIFT MARKS DISTRIBUTION HISTOGRAM */}
       {rankReport && (
-        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
@@ -318,7 +318,7 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 1C. MULTI-SHIFT DIFFICULTY & AVERAGE LEADERBOARD (When Exam Shifts Data Available) */}
       {shiftComparison?.shifts?.length > 0 && (
-        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-3">
+        <div className="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 min-w-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
               <Award className="w-4 h-4 text-amber-400" />
@@ -330,8 +330,8 @@ export default function AnswerKeyVisualAnalytics({
               </span>
             )}
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-slate-800">
-            <table className="w-full text-left text-xs">
+          <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
+            <table className="w-full min-w-[580px] text-left text-xs">
               <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-black">
                 <tr>
                   <th className="px-3 py-2">Shift</th>
@@ -376,7 +376,7 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 2. WHAT-IF WRONG-GUESS ELIMINATOR SIMULATOR */}
       {wrongCount > 0 && (
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0E1629] to-indigo-950/35 border border-indigo-500/35 p-5 sm:p-6 space-y-4">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#0E1629] to-indigo-950/35 border border-indigo-500/35 p-4 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
@@ -430,7 +430,7 @@ export default function AnswerKeyVisualAnalytics({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 text-center text-xs">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 text-center text-xs">
             <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
               <div className="text-[10px] text-slate-400">Projected Raw</div>
               <div className="text-base font-black text-white">{whatIf.projectedRaw}</div>
@@ -454,7 +454,7 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 1B. SHIFT MARKS DISTRIBUTION HISTOGRAM */}
       {rankReport && (
-        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+        <div className="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
@@ -511,7 +511,7 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 1C. MULTI-SHIFT DIFFICULTY & AVERAGE LEADERBOARD (When Exam Shifts Data Available) */}
       {shiftComparison?.shifts?.length > 0 && (
-        <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-3">
+        <div className="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 min-w-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
               <Award className="w-4 h-4 text-amber-400" />
@@ -523,8 +523,8 @@ export default function AnswerKeyVisualAnalytics({
               </span>
             )}
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-slate-800">
-            <table className="w-full text-left text-xs">
+          <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
+            <table className="w-full min-w-[580px] text-left text-xs">
               <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-black">
                 <tr>
                   <th className="px-3 py-2">Shift</th>
@@ -568,7 +568,7 @@ export default function AnswerKeyVisualAnalytics({
       )}
 
       {/* 3. OFFICIAL RRB MULTI-SHIFT NORMALIZATION FORMULA INSPECTOR */}
-      <div className="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
+      <div className="rounded-2xl sm:rounded-3xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-2">
@@ -625,7 +625,7 @@ export default function AnswerKeyVisualAnalytics({
       </div>
 
       {/* 4. NEXT-STAGE EXAM SELECTION ROADMAP CARD */}
-      <div className="rounded-3xl bg-gradient-to-r from-teal-950/50 via-slate-900 to-slate-900 border border-teal-500/35 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-3xl bg-gradient-to-r from-teal-950/50 via-slate-900 to-slate-900 border border-teal-500/35 p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-[10px] font-black uppercase text-teal-300">
             <Compass className="w-3 h-3" />

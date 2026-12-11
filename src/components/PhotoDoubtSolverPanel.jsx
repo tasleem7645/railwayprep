@@ -306,7 +306,7 @@ export default function PhotoDoubtSolverPanel({
   };
 
   return (
-    <div className="rounded-3xl bg-slate-900/75 border border-indigo-500/30 p-5 sm:p-8 shadow-2xl space-y-6">
+    <div className="rounded-3xl bg-slate-900/75 border border-indigo-500/30 p-4 sm:p-8 shadow-2xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 text-[10px] font-black uppercase mb-1.5">
@@ -347,7 +347,7 @@ export default function PhotoDoubtSolverPanel({
                 <img
                   src={previewUrl}
                   alt="Uploaded doubt preview"
-                  className="max-h-60 mx-auto rounded-xl border border-slate-700 object-contain"
+                  className="max-h-60 max-w-full w-auto mx-auto rounded-xl border border-slate-700 object-contain"
                 />
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-teal-300">
                   <Upload className="w-3.5 h-3.5" />
@@ -615,7 +615,7 @@ export default function PhotoDoubtSolverPanel({
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold'
                           : picked
                           ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                          : 'bg-slate-950/50 border-slate-800 text-slate-500';
+                          : 'bg-slate-950/50 border-slate-800 text-slate-400';
                       return (
                         <button
                           key={idx}

@@ -360,7 +360,7 @@ export default function NestedSubjectDrillPanel({
                         sub.name
                       )
                     }
-                    className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500 hover:text-slate-950 border border-amber-500/35 text-amber-300 font-bold text-[11px] cursor-pointer transition-colors"
+                    className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/15 whitespace-nowrap hover:bg-amber-500 hover:text-slate-950 border border-amber-500/35 text-amber-300 font-bold text-[11px] cursor-pointer transition-colors"
                   >
                     15-Q CBT
                   </button>
@@ -368,7 +368,7 @@ export default function NestedSubjectDrillPanel({
                     type="button"
                     onClick={() => setSelectedSubject(sub.name)}
                     aria-label={`Open ${sub.name} chapters`}
-                    className="p-2 rounded-xl text-slate-400 hover:text-teal-300 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-400 hover:text-teal-300 cursor-pointer shrink-0"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -655,7 +655,7 @@ export default function NestedSubjectDrillPanel({
                         } else if (isPick) {
                           cls += 'bg-rose-950/60 border-rose-500 text-rose-200 font-semibold';
                         } else {
-                          cls += 'bg-slate-950/40 border-slate-800/60 text-slate-500';
+                          cls += 'bg-slate-950/40 border-slate-800/60 text-slate-400';
                         }
 
                         return (

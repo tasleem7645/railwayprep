@@ -187,11 +187,11 @@ export default function MistakeNotebookModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto animate-fade-in font-['Plus_Jakarta_Sans',sans-serif]">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto overscroll-contain animate-fade-in font-['Plus_Jakarta_Sans',sans-serif]">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col h-[calc(100dvh-1rem)] sm:h-auto sm:max-h-[calc(100dvh-2rem)] overflow-hidden">
         
         {/* Modal Header */}
-        <div className="p-5 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60">
+        <div className="p-4 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60 shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center shadow-lg shrink-0">
               <Bookmark className="w-5 h-5 fill-rose-500/20" />
@@ -223,7 +223,7 @@ export default function MistakeNotebookModal({
             </button>
             <button
               onClick={onClose}
-              className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+              className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
             >
               <X className="w-5 h-5" />
             </button>
@@ -231,7 +231,7 @@ export default function MistakeNotebookModal({
         </div>
 
         {/* Filter Bar + Spaced Repetition Queue Filters */}
-        <div className="px-6 py-3 border-b border-slate-800/80 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3 border-b border-slate-800/80 shrink-0 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setSelectedSubject('due')}
@@ -285,7 +285,7 @@ export default function MistakeNotebookModal({
         </div>
 
         {/* Question Cards List */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1">
+        <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto overscroll-contain space-y-6 flex-1 min-h-0">
           {mistakes.length > 0 && (
             <div className="space-y-2.5">
               <AiInlineActionCard
@@ -372,7 +372,7 @@ export default function MistakeNotebookModal({
                         Q.{idx + 1}
                       </span>
                       <span className="font-bold text-teal-400">{q.subject}</span>
-                      {q.topic && <span className="text-slate-500">• {q.topic}</span>}
+                      {q.topic && <span className="text-slate-400">• {q.topic}</span>}
                       <span
                         title={srsInfo.detail}
                         className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${srsBadgeCls}`}
@@ -383,7 +383,7 @@ export default function MistakeNotebookModal({
 
                     <button
                       onClick={() => handleRemoveMistake(q.id)}
-                      className="text-slate-500 hover:text-rose-400 flex items-center gap-1 cursor-pointer text-[11px]"
+                      className="text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer text-[11px]"
                     >
                       <Trash2 className="w-3 h-3" />
                       <span>Remove</span>

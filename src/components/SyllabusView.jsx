@@ -21,7 +21,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
   const activeExam = RAILWAY_SYLLABUS.find(e => e.id === selectedExamId) || RAILWAY_SYLLABUS[0];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 min-w-0">
       
       {/* Top Title Banner */}
       <div className="pb-6 border-b border-[var(--rp-border)]">
@@ -218,8 +218,8 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
               </div>
 
               {/* Table */}
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-xs">
+              <div className="mt-4 overflow-x-auto max-w-full">
+                <table className="w-full min-w-[560px] text-left text-xs">
                   <thead>
                     <tr className="border-b border-[var(--rp-border)] text-[var(--rp-text-muted)]">
                       <th className="pb-2.5 font-bold uppercase tracking-wider">Subject / Section</th>
@@ -253,8 +253,8 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
               <p className="text-xs text-[var(--rp-text-muted)] mt-2 mb-3">
                 Diploma & Degree candidates must choose one trade from the relevant grouping below. ITI candidates appear in their own trade. Mandatory 35% pass required.
               </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto max-w-full">
+                <table className="w-full min-w-[560px] text-left text-xs">
                   <thead>
                     <tr className="border-b border-[var(--rp-border)] text-[var(--rp-text-muted)]">
                       <th className="pb-2 font-bold uppercase">Discipline</th>
@@ -415,8 +415,8 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
               <p className="text-xs text-[var(--rp-text-muted)] mt-2 mb-3">
                 {activeExam.qualification}
               </p>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto max-w-full">
+                <table className="w-full min-w-[560px] text-left text-xs">
                   <thead>
                     <tr className="border-b border-[var(--rp-border)] text-[var(--rp-text-muted)]">
                       <th className="pb-2 font-bold uppercase">Post / Designation</th>

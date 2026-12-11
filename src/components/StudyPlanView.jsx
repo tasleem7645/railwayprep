@@ -66,7 +66,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <nav className="flex items-center gap-1 text-[13px] text-[var(--rp-text-muted)]" aria-label="Breadcrumb">
+      <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[var(--rp-text-muted)]" aria-label="Breadcrumb">
         <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="text-[var(--rp-link)] hover:underline">
           {hi ? 'होम' : 'Home'}
         </a>
@@ -105,7 +105,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
           <button
             type="button"
             onClick={() => window.print()}
-            className="px-4 py-2 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[14px] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[14px] inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             {hi ? 'चेकलिस्ट प्रिंट करें' : 'Print checklist'}
@@ -113,7 +113,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
           <a
             href={hi ? '/daily-quiz' : '/daily-quiz'}
             onClick={nav('daily-quiz')}
-            className="px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[14px] inline-flex items-center gap-1.5"
+            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[14px] inline-flex items-center justify-center gap-1.5 text-center"
           >
             {hi ? 'आज का डेली क्विज़' : "Today's daily quiz"} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -135,8 +135,8 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
 
       {weeks.map(({ week, days }) => (
         <section key={week} aria-label={hi ? `सप्ताह ${week}` : `Week ${week}`}>
-          <h2 className="text-[19px] font-extrabold text-[#102A43] flex items-center gap-2">
-            <CalendarDays className="w-5 h-5 text-[#F06414]" aria-hidden="true" />
+          <h2 className="text-[19px] font-extrabold text-[#102A43] flex flex-wrap items-center gap-x-2 gap-y-1">
+            <CalendarDays className="w-5 h-5 text-[#B34A08]" aria-hidden="true" />
             {hi ? `सप्ताह ${week}` : `Week ${week}`}
             <span className="text-[13px] font-semibold text-[var(--rp-text-muted)]">
               ({hi ? 'दिन' : 'Days'} {days[0].day}–{days[days.length - 1].day})
@@ -148,7 +148,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
               return (
                 <article
                   key={d.day}
-                  className={`p-4 rounded-lg bg-white border ${isDone ? 'border-[#BFDCCB]' : 'border-[var(--rp-border)]'}`}
+                  className={`min-w-0 p-4 rounded-lg bg-white border ${isDone ? 'border-[#BFDCCB]' : 'border-[var(--rp-border)]'}`}
                 >
                   <label className="flex items-start gap-2.5 cursor-pointer">
                     <input
@@ -158,8 +158,8 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
                       className="mt-1 w-4 h-4 accent-[#1E7A46] cursor-pointer"
                       aria-label={hi ? `दिन ${d.day} पूरा` : `Mark day ${d.day} done`}
                     />
-                    <span>
-                      <span className="block text-[12px] font-bold uppercase tracking-wide text-[#F06414]">
+                    <span className="min-w-0">
+                      <span className="block text-[12px] font-bold uppercase tracking-wide text-[#B34A08]">
                         {hi ? `दिन ${d.day}` : `Day ${d.day}`}
                       </span>
                       <span className={`block font-bold text-[15px] leading-snug ${isDone ? 'text-[var(--rp-text-muted)] line-through' : 'text-[#102A43]'}`}>
@@ -167,12 +167,12 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
                       </span>
                     </span>
                   </label>
-                  <ul className="mt-2.5 ml-7 list-disc text-[13.5px] text-[var(--rp-text-muted)] space-y-1">
+                  <ul className="mt-2.5 ml-6 list-disc text-[13.5px] leading-relaxed text-[var(--rp-text-muted)] space-y-1 break-words">
                     {(hi ? d.tasksHi : d.tasksEn).map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  <div className="mt-3 ml-7 flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px]">
+                  <div className="mt-3 ml-6 flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px]">
                     {d.links.map((l) => (
                       <a
                         key={l.href}
@@ -191,7 +191,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
         </section>
       ))}
 
-      <section className="p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+      <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
         <h2 className="text-[19px] font-extrabold text-[#102A43]">
           {hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently asked questions'}
         </h2>

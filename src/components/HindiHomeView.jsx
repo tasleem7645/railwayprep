@@ -45,7 +45,7 @@ export default function HindiHomeView({ onNavigateTab }) {
   return (
     <div className="bg-white text-[#1C2733]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-        <p className="mb-2 text-[14px] text-[#68707A]">
+        <p className="mb-2 text-[14px] text-[#5B6570]">
           <span className="font-semibold text-[#102A43]">हिंदी</span>
           {' | '}
           <a href="/" onClick={nav('home')} className="font-semibold text-[#1D6FB8] hover:underline">English</a>
@@ -64,12 +64,12 @@ export default function HindiHomeView({ onNavigateTab }) {
               key={card.route}
               href={card.href}
               onClick={nav(card.route)}
-              className="block border border-[#DFE3E8] rounded-lg p-4 sm:p-5 hover:border-[#102A43] bg-white"
+              className={`block min-w-0 border border-[#DFE3E8] rounded-lg p-4 sm:p-5 hover:border-[#102A43] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#F06414] bg-[#FFF7EF]' : ''}`}
             >
-              <span className="flex items-center gap-2 text-[16px] font-bold text-[#102A43]">
+              <span className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-[#102A43] break-words">
                 {card.route === 'hi/daily-quiz'
-                  ? <Zap className="w-4 h-4 text-[#F06414]" aria-hidden="true" />
-                  : <Play className="w-4 h-4 text-[#F06414]" aria-hidden="true" />}
+                  ? <Zap className="w-4 h-4 text-[#B34A08]" aria-hidden="true" />
+                  : <Play className="w-4 h-4 text-[#B34A08]" aria-hidden="true" />}
                 {card.title}
               </span>
               <span className="mt-1.5 block text-[15px] text-[#3D4A57] leading-relaxed">{card.desc}</span>
@@ -84,23 +84,23 @@ export default function HindiHomeView({ onNavigateTab }) {
           <h2 className="text-[18px] font-bold text-[#102A43]">अभ्यास शुरू करें</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
-              <a href="/mock-tests" onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/mock-tests" onClick={nav('mock-tests')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 सभी रेलवे मॉक टेस्ट <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 <BookOpen className="w-4 h-4" aria-hidden="true" />
                 विषयवार पिछले वर्षों के प्रश्न (PYQ) <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
             <li>
-              <a href="/syllabus" onClick={nav('syllabus')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
+              <a href="/syllabus" onClick={nav('syllabus')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 पूरा सिलेबस और चयन चरण <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
           </ul>
-          <p className="mt-4 text-[13px] text-[#68707A] leading-relaxed">
+          <p className="mt-4 text-[13px] text-[#5B6570] leading-relaxed">
             RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है।
             नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।
           </p>

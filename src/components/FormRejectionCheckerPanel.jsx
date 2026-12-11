@@ -25,7 +25,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-8 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+      <div className="lg:col-span-8 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -102,7 +102,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
       </div>
 
       {/* Right Summary Panel */}
-      <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+      <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5">
         <div>
           <div className="text-[11px] font-bold text-teal-300 uppercase tracking-wider">Audit Status</div>
           <div className="text-3xl font-black text-white mt-1">

@@ -39,6 +39,20 @@ export default function AiSaarthiWidget(props) {
 
   useEffect(() => () => clearTimeout(announceTimerRef.current), []);
 
+  // While the drawer is open, cookie/PWA prompts fade out (see index.css).
+  useEffect(() => {
+    document.documentElement.classList.toggle('rp-ai-open', open);
+    return () => document.documentElement.classList.remove('rp-ai-open');
+  }, [open]);
+
+  // Re-clamp a saved/dragged pill when cookie/PWA prompts appear or leave.
+  const [stackTick, setStackTick] = useState(0);
+  useEffect(() => {
+    const onStackChange = () => setStackTick((t) => t + 1);
+    window.addEventListener('railwayprep:floating-stack-change', onStackChange);
+    return () => window.removeEventListener('railwayprep:floating-stack-change', onStackChange);
+  }, []);
+
   const announcePosition = useCallback((x, y, elW, elH) => {
     if (typeof window === 'undefined') return;
     const midX = window.innerWidth / 2;
@@ -56,7 +70,17 @@ export default function AiSaarthiWidget(props) {
     const vh = window.innerHeight;
     const padX = 8;
     const topSafe = 64;
-    const bottomSafe = vw < 1024 ? 80 : 16;
+    // Keep a dragged/saved pill clear of the whole floating stack
+    // (bottom nav + cookie banner + PWA prompt, heights published as CSS vars).
+    const rootStyle = getComputedStyle(document.documentElement);
+    const cookieH = parseFloat(rootStyle.getPropertyValue('--rp-cookie-h')) || 0;
+    const pwaH = parseFloat(rootStyle.getPropertyValue('--rp-pwa-h')) || 0;
+    const stackTop = pwaH > 0
+      ? 59 + 16 + 44 + 12 + cookieH + 12 + pwaH
+      : cookieH > 0
+        ? 59 + 16 + 44 + 12 + cookieH
+        : 59;
+    const bottomSafe = vw < 1024 ? stackTop + 8 : Math.max(16, cookieH + 24, pwaH + 24);
     const maxLeft = Math.max(padX, vw - elWidth - padX);
     const maxTop = Math.max(topSafe, vh - elHeight - bottomSafe);
     return {
@@ -93,7 +117,7 @@ export default function AiSaarthiWidget(props) {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', syncBounds);
     };
-  }, [open, pillPos, drawerPos, clampToViewport]);
+  }, [open, pillPos, drawerPos, clampToViewport, stackTick]);
 
   const startPointerDrag = useCallback((event, mode) => {
     if (event.button !== undefined && event.button !== 0) return;
@@ -214,9 +238,10 @@ export default function AiSaarthiWidget(props) {
     const h = rect.height;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
+    const bottomDock = vw < 1024 ? 140 : 16;
     const corners = [
-      clampToViewport(vw - w - 12, vh - h - (vw < 1024 ? 80 : 16), w, h),
-      clampToViewport(10, vh - h - (vw < 1024 ? 80 : 16), w, h),
+      clampToViewport(vw - w - 12, vh - h - bottomDock, w, h),
+      clampToViewport(10, vh - h - bottomDock, w, h),
       clampToViewport(10, 68, w, h),
       clampToViewport(vw - w - 12, 68, w, h),
     ];
@@ -281,13 +306,13 @@ export default function AiSaarthiWidget(props) {
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
-          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-5 right-4 z-40 print:hidden min-h-[40px] pl-2.5 pr-2.5 sm:pl-2 sm:pr-3 py-2 rounded-md bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[13px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-1.5 select-none ${
+          className={`rp-ai-pill fixed bottom-[var(--rp-ai-bottom)] lg:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden min-h-[44px] pl-2.5 pr-2.5 sm:pl-2 sm:pr-3 py-2 rounded-md bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[13px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-1.5 select-none ${
             isDragging ? 'cursor-grabbing ring-2 ring-[#F06414]/50 transition-none' : 'cursor-grab'
           }`}
         >
           <GripVertical className="hidden sm:block w-3.5 h-3.5 text-[#9AA5B1] shrink-0" />
           <Bot className="w-4 h-4 text-[#F06414] shrink-0" />
-          <span>AI Saarthi</span>
+          <span className="rp-ai-pill-label">AI Saarthi</span>
           <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-sm bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-bold">24×7</span>
         </button>
       </>
@@ -301,7 +326,7 @@ export default function AiSaarthiWidget(props) {
       </div>
       <Suspense
         fallback={
-          <div className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-5 right-3 sm:right-5 z-40 print:hidden w-[calc(100vw-24px)] max-w-sm rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.14)] p-4 flex items-center gap-3 text-[13px] font-semibold text-[var(--rp-text)]">
+          <div className="fixed bottom-[var(--rp-ai-bottom)] lg:bottom-5 right-3 sm:right-5 z-[var(--rp-z-ai)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.14)] p-4 flex items-center gap-3 text-[13px] font-semibold text-[var(--rp-text)]">
             <span className="w-4 h-4 rounded-full border-2 border-[#F06414] border-t-transparent animate-spin" />
             <span>Loading RailwayPrep AI Saarthi...</span>
           </div>

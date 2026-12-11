@@ -119,13 +119,61 @@
   line-gap-override: 0%;
 }
 
+/* Floating-element stack (mobile): bottom nav < AI pill < PWA < cookie < drawer/modals.
+   Cookie/PWA components publish their measured heights as --rp-cookie-h /
+   --rp-pwa-h on <html>; every offset below derives from those, so the stack
+   reflows instead of overlapping when several prompts are present. */
+:root {
+  --rp-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --rp-z-bottomnav: 30;
+  --rp-z-header: 40;
+  --rp-z-ai: 41;
+  --rp-z-pwa: 44;
+  --rp-z-cookie: 45;
+  --rp-z-drawer: 50;
+  --rp-bottomnav-h: calc(59px + var(--rp-safe-bottom));
+  --rp-ai-pill-h: 44px;
+  --rp-float-gap: 12px;
+  --rp-cookie-h: 0px;
+  --rp-pwa-h: 0px;
+  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + 16px);
+  --rp-cookie-bottom: calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h) + var(--rp-float-gap));
+  --rp-pwa-bottom: calc(var(--rp-cookie-bottom) + var(--rp-cookie-h) + var(--rp-float-gap));
+  --rp-stack-clearance: calc(
+    max(
+      calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h)),
+      calc(var(--rp-cookie-bottom) + var(--rp-cookie-h)),
+      calc(var(--rp-pwa-bottom) + var(--rp-pwa-h))
+    ) + 16px
+  );
+}
+@media (min-width: 1024px) {
+  :root { --rp-bottomnav-h: 0px; }
+}
+
 @layer base {
   html {
     font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     font-size-adjust: from-font;
     accent-color: var(--rp-orange);
     scroll-padding-top: 4.5rem;
+    /* Focused/anchored content scrolls clear of the floating stack. */
+    scroll-padding-bottom: var(--rp-stack-clearance);
   }
+  @media (min-width: 1024px) {
+    html { scroll-padding-bottom: 1rem; }
+  }
+  html, body {
+    /* clip (not hidden) avoids creating a scroll container, so the sticky
+       header keeps working while horizontal overflow is contained. */
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  img, video, canvas { max-width: 100%; }
+  img, video { height: auto; }
+  table { max-width: 100%; }
+  :where(p, li, td, th, h1, h2, h3, h4, a, span) { overflow-wrap: break-word; }
+  a[href] { overflow-wrap: anywhere; }
 
   body {
     background-color: var(--rp-canvas);
@@ -1059,6 +1107,40 @@ dialog::backdrop {
 /* Primary/secondary action buttons: comfortable 42-44px touch height. */
 :root[data-theme="light"] button[class*="py-2.5"],
 :root[data-theme="light"] a[class*="py-2.5"] { min-height: 42px; }
+
+/* Main content clears the mobile bottom nav (footer clearance below also
+   accounts for the AI pill / cookie / PWA stack above it). */
+@media (max-width: 1023.98px) {
+  .rp-main-clearance { padding-bottom: calc(var(--rp-bottomnav-h) + 1rem); }
+  .rp-footer-clearance { padding-bottom: var(--rp-stack-clearance); }
+  /* Comfortable footer tap targets on touch screens. */
+  .rp-site-footer li a, .rp-site-footer li button {
+    display: flex; align-items: center; min-height: 36px;
+  }
+}
+/* While the AI drawer is open it is the active surface; temporarily fade the
+   cookie/PWA prompts (they return on close) instead of covering the drawer. */
+html.rp-ai-open .rp-cookie-banner,
+html.rp-ai-open .rp-pwa-banner {
+  opacity: 0; pointer-events: none; visibility: hidden;
+}
+.rp-cookie-banner, .rp-pwa-banner { transition: opacity 160ms ease, visibility 160ms; }
+/* On narrow phones the AI pill shrinks to an icon while the cookie banner is
+   up, so the stacked prompts cover as little content as possible. */
+@media (max-width: 429.98px) {
+  html.rp-cookie-visible .rp-ai-pill .rp-ai-pill-label { display: none; }
+  html.rp-cookie-visible .rp-ai-pill { min-width: 44px; justify-content: center; }
+}
+/* Wrapper for wide data tables: scrolls horizontally inside its card
+   instead of widening the page. */
+.rp-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.rp-table-scroll > table { width: 100%; }
+.rp-break-anywhere { overflow-wrap: anywhere; word-break: break-word; }
 
 @media print {
   body {

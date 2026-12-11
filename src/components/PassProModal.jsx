@@ -478,15 +478,15 @@ export default function PassProModal({
       onClick={(e) => {
         if (e.target === e.currentTarget && onClose) onClose();
       }}
-      className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-[70] bg-black/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overscroll-contain"
     >
-      <div className="max-w-lg w-full max-h-[92vh] bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-5 sm:p-7 relative overflow-y-auto custom-scrollbar text-[var(--rp-text)]">
+      <div className="max-w-lg w-full max-h-[calc(100dvh-1.5rem)] bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-4 pt-12 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-7 relative overflow-y-auto overscroll-contain custom-scrollbar text-[var(--rp-text)]">
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Close Pass Pro dialog"
-          className="absolute top-5 right-5 p-2 rounded-lg text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-canvas)] transition-colors cursor-pointer"
+          className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-[var(--rp-surface)] text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-canvas)] transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -694,7 +694,7 @@ export default function PassProModal({
                         <span className="font-bold text-[var(--rp-link)]">{Math.min(4, refCount)} / 4 Completed</span>
                       </div>
 
-                      <div className="grid grid-cols-4 gap-2 mb-2">
+                      <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2 mb-2">
                         {[1, 2, 3, 4].map((step) => {
                           const done = refCount >= step;
                           return (
@@ -809,7 +809,7 @@ export default function PassProModal({
                 {/* Abandoned Checkout Nudge */}
                 {abandonedCheckout && !appliedCoupon?.valid && activePlan.key !== 'cbat_express_15d' && (
                   <div className="p-2.5 rounded-lg bg-[#F06414]/10 border border-[#F06414] flex items-center justify-between gap-2 text-[11px] text-[var(--rp-amber)]">
-                    <span>Adhura checkout poora karein — ₹10 OFF instant!</span>
+                    <span>Complete your pending checkout — ₹10 off instantly.</span>
                     <button
                       type="button"
                       onClick={() => handleApplyCoupon('RAIL10')}
@@ -1064,7 +1064,7 @@ export default function PassProModal({
                                 ? `Fixed Amount: ₹${effectivePrice} • Ref ${orderCode}`
                                 : `Scan & Pay ₹${effectivePrice} • MD`}
                             </div>
-                            <div className="text-[10px] font-mono text-slate-600">{payments.upiId}</div>
+                            <div className="text-[11px] font-mono text-[#5B6570] break-all">{payments.upiId}</div>
                             <button
                               type="button"
                               onClick={handleDownloadCurrentQr}

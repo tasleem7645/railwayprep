@@ -1523,25 +1523,25 @@ export default function AnswerKeyCheckerPanel({
                   <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     {result.rollNumber && (
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Roll No (Private)</span>
+                        <span className="text-slate-400 block text-[10px]">Roll No (Private)</span>
                         <strong className="text-white font-mono">{result.rollNumber}</strong>
                       </div>
                     )}
                     {result.shiftDate && (
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Exam Date</span>
+                        <span className="text-slate-400 block text-[10px]">Exam Date</span>
                         <strong className="text-teal-300">{result.shiftDate}</strong>
                       </div>
                     )}
                     {result.shiftTime && (
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Shift Time</span>
+                        <span className="text-slate-400 block text-[10px]">Shift Time</span>
                         <strong className="text-cyan-300">{result.shiftTime}</strong>
                       </div>
                     )}
                     {result.venue && (
                       <div className="truncate">
-                        <span className="text-slate-500 block text-[10px]">Test Centre</span>
+                        <span className="text-slate-400 block text-[10px]">Test Centre</span>
                         <strong className="text-slate-300 truncate block">{result.venue}</strong>
                       </div>
                     )}
@@ -1577,7 +1577,7 @@ export default function AnswerKeyCheckerPanel({
                       </div>
                       <div className="text-3xl sm:text-4xl font-black text-white mt-1 tabular-nums">
                         {activeMeritScore}{' '}
-                        <span className="text-base text-slate-500 font-semibold">/ {activeMeritMax}</span>
+                        <span className="text-base text-slate-400 font-semibold">/ {activeMeritMax}</span>
                       </div>
                       <div className="text-[10px] text-slate-400 mt-1">
                         Official Response Score
@@ -1598,7 +1598,7 @@ export default function AnswerKeyCheckerPanel({
                           </div>
                           <div className="text-3xl sm:text-4xl font-black text-cyan-200 mt-1 tabular-nums">
                             {normObj.normalizedScore}{' '}
-                            <span className="text-base text-slate-500 font-semibold">/ {activeMeritMax}</span>
+                            <span className="text-base text-slate-400 font-semibold">/ {activeMeritMax}</span>
                           </div>
                           <div className="text-[10px] text-slate-400 mt-1">
                             {normObj.methodLabel || normObj.difficulty?.label}
@@ -1645,8 +1645,8 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* Right / Wrong / Bonus / Skipped Grid */}
                 {result.format !== 'manual_score' && (
-                  <div className="grid grid-cols-4 gap-2 text-center">
-                    <div className="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25">
+                  <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2 text-center">
+                    <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/25 min-w-0">
                       <div className="text-[10px] text-slate-400">Right</div>
                       <div className="text-lg font-black text-emerald-300">
                         {result.correct}
@@ -1794,7 +1794,7 @@ export default function AnswerKeyCheckerPanel({
                                               {card.topPctLabel}
                                             </span>
                                           )}
-                                          <span className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">
+                                          <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold">
                                             {card.isExactLive ? '• Live DB' : '• Cross-Shift'}
                                           </span>
                                         </div>
@@ -1935,8 +1935,8 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* SECTION-WISE TABLE (RankGuruJi Clean Tabular Summary + Bonus) */}
                 {result.sections?.length > 0 && (
-                  <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                    <table className="w-full text-left text-xs">
+                  <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
+                    <table className="w-full min-w-[580px] text-left text-xs">
                       <thead className="bg-slate-950 text-teal-300 font-black uppercase text-[10px]">
                         <tr>
                           <th className="px-3 py-2.5">Section</th>
@@ -2001,7 +2001,7 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* BILINGUAL AUTO SUBJECT BREAKDOWN (When Digialm Groups Entire Paper Into 1 Label e.g. RRB ALP) */}
                 {Array.isArray(result.subjectBreakdown) && result.subjectBreakdown.length > 1 && (
-                  <div className="rounded-2xl border border-teal-500/25 bg-teal-950/15 overflow-x-auto">
+                  <div className="rounded-2xl border border-teal-500/25 bg-teal-950/15 overflow-x-auto max-w-full">
                     <div className="px-3.5 py-2.5 border-b border-teal-500/20 flex flex-wrap items-center justify-between gap-2 bg-slate-900/85">
                       <span className="text-xs font-black text-teal-300 flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
@@ -2011,7 +2011,7 @@ export default function AnswerKeyCheckerPanel({
                         Digialm lumped {result.totalQuestions} Qs under 1 section — classified across Maths, Reasoning, Science &amp; GA
                       </span>
                     </div>
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full min-w-[580px] text-left text-xs">
                       <thead>
                         <tr className="text-[10px] uppercase tracking-wider text-slate-400 bg-slate-950/70 border-b border-slate-800">
                           <th className="px-3 py-2">Subject</th>
@@ -2323,7 +2323,7 @@ export default function AnswerKeyCheckerPanel({
                   </div>
 
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={qSearch}

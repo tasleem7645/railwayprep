@@ -1,10 +1,38 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Cookie, ShieldCheck } from 'lucide-react';
 
 const CONSENT_KEY = 'railwayprep_cookie_consent_v1';
 
 export default function CookieConsentBanner({ onOpenPrivacy }) {
   const [visible, setVisible] = useState(false);
+  const bannerRef = useRef(null);
+
+  // Publish measured height so the AI pill / PWA prompt / page clearance
+  // stack around this banner instead of overlapping it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible) {
+      root.style.setProperty('--rp-cookie-h', '0px');
+      root.classList.remove('rp-cookie-visible');
+      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
+      return undefined;
+    }
+    root.classList.add('rp-cookie-visible');
+    const publish = () => {
+      const h = bannerRef.current?.offsetHeight || 0;
+      root.style.setProperty('--rp-cookie-h', `${h}px`);
+      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
+    };
+    publish();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(publish) : null;
+    if (ro && bannerRef.current) ro.observe(bannerRef.current);
+    return () => {
+      ro?.disconnect();
+      root.style.setProperty('--rp-cookie-h', '0px');
+      root.classList.remove('rp-cookie-visible');
+      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
+    };
+  }, [visible]);
 
   useEffect(() => {
     try {
@@ -30,13 +58,14 @@ export default function CookieConsentBanner({ onOpenPrivacy }) {
 
   return (
     <aside
+      ref={bannerRef}
       aria-label="Cookie and Privacy Consent"
-      className="fixed bottom-[calc(132px+env(safe-area-inset-bottom))] lg:bottom-4 inset-x-3 lg:right-auto lg:left-4 lg:max-w-[390px] z-30 print:hidden"
+      className="rp-cookie-banner fixed bottom-[var(--rp-cookie-bottom)] lg:bottom-4 inset-x-3 lg:right-auto lg:left-4 lg:max-w-[390px] z-[var(--rp-z-cookie)] print:hidden"
     >
       <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.12)] px-3 py-2 text-[12px] text-[var(--rp-text)] flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <Cookie className="w-3.5 h-3.5 text-[#68707A] shrink-0" />
-          <p className="leading-snug truncate sm:whitespace-normal">
+          <p className="leading-snug">
             Progress saved locally.{' '}
             <a
               href="/privacy-policy"
@@ -56,14 +85,14 @@ export default function CookieConsentBanner({ onOpenPrivacy }) {
           <button
             type="button"
             onClick={() => acceptConsent('essential_only')}
-            className="min-h-[36px] px-2.5 py-1 rounded-md bg-[var(--rp-surface)] border border-[var(--rp-border)] hover:border-[#C3CCD4] text-[var(--rp-text)] font-semibold text-[12px] cursor-pointer touch-manipulation"
+            className="min-h-[40px] px-2.5 py-1 rounded-md bg-[var(--rp-surface)] border border-[var(--rp-border)] hover:border-[#C3CCD4] text-[var(--rp-text)] font-semibold text-[12px] cursor-pointer touch-manipulation"
           >
             Essential
           </button>
           <button
             type="button"
             onClick={() => acceptConsent('accepted')}
-            className="rp-cta-primary min-h-[36px] px-3 py-1 font-bold text-[12px] flex items-center gap-1 cursor-pointer touch-manipulation"
+            className="rp-cta-primary min-h-[40px] px-3 py-1 font-bold text-[12px] flex items-center gap-1 cursor-pointer touch-manipulation"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Got it</span>

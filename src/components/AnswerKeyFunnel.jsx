@@ -16,7 +16,7 @@ export function AnswerKeyHowItWorks() {
     ['3. See score, rank and next steps', 'Get marks after negative marking, section analysis, an expected-cutoff estimate and practice links.'],
   ];
   return (
-    <section aria-label="How the answer key checker works" className="rounded-lg border border-[#DFE3E8] bg-white p-5 shadow-sm">
+    <section aria-label="How the answer key checker works" className="rounded-lg border border-[#DFE3E8] bg-white p-4 sm:p-5 shadow-sm min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-bold text-[#102A43]">How it works</h3>
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E7A46]">
@@ -69,7 +69,7 @@ export default function AnswerKeyFunnel({
   };
 
   return (
-    <section aria-label="Your result and next steps" className="rounded-lg border border-[#DFE3E8] bg-white p-5 shadow-sm space-y-4">
+    <section aria-label="Your result and next steps" className="rounded-lg border border-[#DFE3E8] bg-white p-4 sm:p-5 shadow-sm space-y-4 min-w-0">
       <div>
         <h3 className="text-lg font-bold text-[#102A43]">Your result and next steps</h3>
         <p className="mt-1 text-sm text-[#5B6570]">
@@ -122,7 +122,7 @@ export default function AnswerKeyFunnel({
         <a href="/notes/maths" onClick={go('notes/maths')} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB]">
           <BookOpen className="h-4 w-4" /> Explore free notes
         </a>
-        <a href="#ak-distribution" className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#F06414]/50 bg-[#FFF7F2] px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#FFEFE5]">
+        <a href="#ak-distribution" className="inline-flex min-h-[44px] w-full sm:w-auto justify-center text-center items-center gap-2 rounded-lg border border-[#F06414]/50 bg-[#FFF7F2] px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#FFEFE5]">
           <BarChart3 className="h-4 w-4 text-[#F06414]" /> See marks distribution, top 10 &amp; free PDF report
         </a>
       </div>

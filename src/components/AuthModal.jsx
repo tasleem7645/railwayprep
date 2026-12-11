@@ -297,13 +297,13 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0D2238]/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="max-w-md w-full bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-6 sm:p-8 shadow-xl relative overflow-hidden my-auto">
+    <div className="fixed inset-0 z-[70] bg-[#0D2238]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+      <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-5 pt-12 sm:p-8 shadow-xl relative my-auto">
         <div className="hidden" />
 
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-md text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface-elevated)] transition-colors cursor-pointer"
+          className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md bg-[var(--rp-surface)] text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface-elevated)] transition-colors cursor-pointer"
           aria-label="Close login modal"
         >
           <X className="w-5 h-5" />
@@ -324,20 +324,20 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
               : mode === 'signup'
               ? 'Create Free Student Account'
               : mode === 'forgot'
-              ? 'Password Reset Karein'
-              : 'Naya Password Set Karein'}
+              ? 'Reset Your Password'
+              : 'Set a New Password'}
           </h2>
           <p className="text-xs text-[var(--rp-text-muted)] mt-1">
-            {initialMessage || 'Apne Test Scores, Progress aur Pass Pro ko Cloud par sync rakhein'}
+            {initialMessage || 'Keep your test scores, progress and Pass Pro synced securely in the cloud'}
           </p>
           <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-[11px] font-bold">
             <Gift className="w-3.5 h-3.5 shrink-0" />
-            <span>Welcome Gift: ₹10 Study Wallet credit (Pass Pro checkout par discount) + Shifts 2 &amp; 3 Free!</span>
+            <span>Welcome gift: ₹10 Study Wallet credit towards Pass Pro checkout, plus Shifts 2 &amp; 3 free.</span>
           </div>
           {refCode && (
             <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#1E7A46] border border-[var(--rp-border)] text-[11px] font-bold">
               <Gift className="w-3.5 h-3.5" />
-              <span>Invite Code {refCode} Applied • Signup ke baad Shifts 2 & 3 Unlock!</span>
+              <span>Invite code {refCode} applied — Shifts 2 &amp; 3 unlock after sign-up.</span>
             </div>
           )}
         </div>

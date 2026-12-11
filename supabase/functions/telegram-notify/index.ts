@@ -992,7 +992,9 @@ Deno.serve(async (req) => {
         disable_web_page_preview: true,
         reply_markup: card.reply_markup,
       });
-      return jsonRes({ ok: Boolean(tgRes?.ok), telegram_response: tgRes });
+      // Do not echo telegram_response: it contains reporter email/note/preview
+      // and this mode is reachable without auth (guest reports).
+      return jsonRes({ ok: Boolean(tgRes?.ok) });
     }
 
     return jsonRes({ ok: true, ignored: true });

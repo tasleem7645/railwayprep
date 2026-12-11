@@ -61,7 +61,7 @@ export default function StudyGuidesView({
     const guideInfographic =
       guideInfographicRaw === 'pipeline' ? RRB_PIPELINE_INFOGRAPHIC : guideInfographicRaw;
     return (
-      <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6 min-w-0 break-words">
         {/* Top Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <a
@@ -170,8 +170,8 @@ export default function StudyGuidesView({
               )}
 
               {sec.table?.rows?.length > 0 && (
-                <div className="overflow-x-auto rounded-lg border border-[var(--rp-border)]">
-                  <table className="w-full text-left border-collapse text-xs">
+                <div className="overflow-x-auto max-w-full rounded-lg border border-[var(--rp-border)]">
+                  <table className="w-full min-w-[540px] text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-[var(--rp-surface-elevated)] border-b border-[var(--rp-border)] text-[var(--rp-text-muted)] font-black">
                         {sec.table.headers.map((h) => (

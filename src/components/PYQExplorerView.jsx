@@ -468,23 +468,23 @@ export default function PYQExplorerView({
         ))}
       </nav>
       {/* Top Hero & Instant Quiz Box */}
-      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-5 sm:p-7 relative overflow-hidden">
+      <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] p-4 sm:p-7 relative overflow-hidden">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1D6FB8]/10 text-[var(--rp-link)] border border-[#1D6FB8]/40 text-xs font-bold uppercase mb-3">
               <FolderTree className="w-3.5 h-3.5" />
-              <span>5-Level Smart PYQ Drill: Exam → Year → Subject → Chapter → Topic</span>
+              <span>5-level PYQ drill: Exam, Year, Subject, Chapter, Topic</span>
             </div>
             <h1 className="font-display text-2xl sm:text-4xl font-bold text-[var(--rp-text)] tracking-tight">
               Topic-Wise Railway PYQ Explorer &amp; Quiz Engine
             </h1>
             <p className="text-xs sm:text-sm text-[var(--rp-text)] mt-2 leading-relaxed">
-              Apne target <b>Exam</b> aur <b>Year</b> ke andar kisi bhi <b>Subject → Chapter → Specific Topic</b> par click karke practice karein, chapter mastery track karein, bookmark karein aur instant CBT Mock test lagayein.
+              Select your target <b>exam</b> and <b>year</b>, then practise any <b>subject, chapter or topic</b>, track chapter mastery, bookmark questions and start an instant CBT mock test.
             </p>
           </div>
 
           {/* Dynamic Instant Quiz Launch Card */}
-          <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] shrink-0 space-y-3 min-w-[270px] lg:max-w-[320px]">
+          <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] shrink-0 space-y-3 w-full min-w-0 lg:w-auto lg:min-w-[270px] lg:max-w-[320px]">
             <div className="rp-keep-dark relative rounded-lg overflow-hidden aspect-[16/6] border border-[var(--rp-border)]">
               <img
                 src="/images/track-pyq.webp"

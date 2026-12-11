@@ -290,7 +290,7 @@ export default function CbatPsychoSimulator({
 
   if (stage === 'hub') {
     return (
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-xl max-w-4xl mx-auto space-y-6">
+      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-4xl mx-auto space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-xs font-black uppercase mb-2">
@@ -344,7 +344,7 @@ export default function CbatPsychoSimulator({
 
   if (stage === 'briefing') {
     return (
-      <div className="bg-slate-900/70 border border-purple-500/35 rounded-3xl p-6 sm:p-8 shadow-xl max-w-2xl mx-auto text-center space-y-5">
+      <div className="bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-2xl mx-auto text-center space-y-5">
         <div className="inline-flex px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-black">
           Full CBAT Exam • Battery {batteryIdx + 1} of 5
         </div>
@@ -383,7 +383,7 @@ export default function CbatPsychoSimulator({
     const tScore = computeCbatTScore(raw, activeBattery.id);
     const qualified = tScore >= CBAT_MIN_TSCORE;
     return (
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-xl mx-auto text-center space-y-5">
+      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-xl mx-auto text-center space-y-5">
         <div className="text-xs font-bold text-slate-400 uppercase">{activeBattery.name}</div>
         <div className="text-4xl font-black text-teal-300">
           {raw} / {activeBattery.totalItems} Correct
@@ -427,7 +427,7 @@ export default function CbatPsychoSimulator({
   if (stage === 'final_result') {
     const report = evaluateFullCbatResult(batteryScores);
     return (
-      <div className="bg-slate-900/70 border border-purple-500/35 rounded-3xl p-5 sm:p-8 shadow-xl max-w-3xl mx-auto space-y-5">
+      <div className="bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-3xl mx-auto space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div>
             <div className="text-xs font-bold text-purple-300 uppercase">Stage-3 ALP CBAT Composite Scorecard</div>
@@ -618,7 +618,7 @@ export default function CbatPsychoSimulator({
                           <span className="text-[10px] font-bold text-teal-300 mt-1">{picked.label}</span>
                         </>
                       ) : (
-                        <span className="text-xs text-slate-600">Select</span>
+                        <span className="text-xs text-slate-400">Select</span>
                       )}
                       <select
                         value={pickedId || ''}
@@ -732,9 +732,9 @@ export default function CbatPsychoSimulator({
             return (
               <div key={pair.id} className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono text-xs sm:text-sm font-black">
-                  <span className="text-slate-500 text-[11px]">{idx + 1}.</span>
+                  <span className="text-slate-400 text-[11px]">{idx + 1}.</span>
                   <span className="text-white tracking-wider">{pair.left}</span>
-                  <span className="text-slate-600">|</span>
+                  <span className="text-slate-400">|</span>
                   <span className="text-sky-300 tracking-wider">{pair.right}</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
@@ -776,13 +776,13 @@ export default function CbatPsychoSimulator({
                 <div className="text-[10px] font-black text-teal-300 uppercase mb-1">Q.{idx + 1} Target</div>
                 <SimilarityGlyphSvg glyph={p.target} size={74} />
               </div>
-              <div className="grid grid-cols-5 gap-2 flex-1 w-full">
+              <div className="grid grid-cols-5 gap-1.5 sm:gap-2 flex-1 w-full min-w-0">
                 {p.options.map((opt, optIdx) => (
                   <button
                     key={optIdx}
                     type="button"
                     onClick={() => setSimAnswers((prev) => ({ ...prev, [p.id]: optIdx }))}
-                    className={`p-2 rounded-xl border text-center cursor-pointer transition-all ${
+                    className={`p-1.5 sm:p-2 rounded-xl border text-center cursor-pointer transition-all min-w-0 overflow-hidden [&_svg]:max-w-full [&_svg]:h-auto ${
                       simAnswers[p.id] === optIdx
                         ? 'border-teal-400 bg-teal-500/15 ring-2 ring-teal-400/50'
                         : 'border-slate-800 bg-slate-900 hover:border-slate-600'
@@ -799,11 +799,11 @@ export default function CbatPsychoSimulator({
       )}
 
       {!(activeBattery.id === 'memory' && memoryPhase === 'memorize') && (
-        <div className="flex justify-end pt-2 border-t border-slate-800">
+        <div className="flex justify-stretch sm:justify-end pt-2 border-t border-slate-800">
           <button
             type="button"
             onClick={gradeCurrentBattery}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg"
+            className="w-full sm:w-auto min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg"
           >
             {isFullExam && batteryIdx < CBAT_BATTERIES.length - 1
               ? `Submit Battery ${batteryIdx + 1} & Next →`

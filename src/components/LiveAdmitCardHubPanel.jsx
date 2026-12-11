@@ -49,7 +49,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
   return (
     <div className="space-y-8">
       {/* Live Notice & Admit Card Links Feed */}
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -124,14 +124,14 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
             ))}
           </div>
         ) : (
-          <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400 text-center">
+          <div className="p-4 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400 text-center">
             आधिकारिक नोटिस लोड हो रहे हैं — या नीचे दी गई 21 आधिकारिक RRB वेबसाइट्स सूची से सीधे अपना ज़ोन खोलें।
           </div>
         )}
       </div>
 
       {/* Verified 21 RRB Official Websites Directory */}
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
+      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
