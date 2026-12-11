@@ -3,6 +3,7 @@ import { BookOpen, CheckCircle2, ChevronDown, FlaskConical, Lightbulb, Sigma, Sp
 import { RichFormatText } from '../components/QuestionContentRenderer';
 import { NOTES_V2_STRUCTURE, NOTES_V2_TEMPLATE } from './structure';
 import { SAMPLE_CHAPTER } from './sampleElectricity';
+import { CHAPTER_9_1 } from './chapter9Ch1';
 
 const pick = (v, lang) => (v && typeof v === 'object' && !Array.isArray(v) ? v[lang] || v.en || '' : v);
 
@@ -50,6 +51,10 @@ function Diagram({ kind, lang }) {
       </svg>
     );
   }
+  if (kind === 'lens-compass') return (<svg viewBox="0 0 340 170" className="w-full max-w-md mx-auto" role="img" aria-label="Lens and compass"><circle cx="95" cy="75" r="48" fill="#e0f2fe" stroke="#0f766e" strokeWidth="5"/><line x1="130" y1="112" x2="175" y2="155" stroke="#0f2a52" strokeWidth="9" strokeLinecap="round"/><text x="55" y="145" fontSize="12" fontWeight="700" fill={stroke}>{lang==='hi'?'लेंस = अवलोकन':'Lens = Observe'}</text><circle cx="260" cy="80" r="52" fill="#fef9c3" stroke="#d97706" strokeWidth="4"/><polygon points="260,38 272,80 260,72 248,80" fill="#dc2626"/><polygon points="260,122 248,80 260,88 272,80" fill="#0f2a52"/><text x="252" y="30" fontSize="13" fontWeight="800" fill={stroke}>N</text><text x="205" y="150" fontSize="12" fontWeight="700" fill={stroke}>{lang==='hi'?'दिशासूचक = दिशा':'Compass = Direction'}</text></svg>);
+  if (kind === 'law-theory') return (<svg viewBox="0 0 340 150" className="w-full max-w-md mx-auto" role="img" aria-label="Law vs theory"><rect x="15" y="35" width="140" height="70" rx="14" fill="#e0f2fe" stroke="#0284c7" strokeWidth="3"/><text x="45" y="65" fontSize="15" fontWeight="800" fill={stroke}>{lang==='hi'?'नियम':'LAW'}</text><text x="30" y="90" fontSize="12" fill={stroke}>{lang==='hi'?'पैटर्न क्या है?':'What pattern?'}</text><path d="M160 70 H185" stroke={accent} strokeWidth="4"/><polygon points="185,62 200,70 185,78" fill={accent}/><rect x="205" y="35" width="125" height="70" rx="14" fill="#fef9c3" stroke="#d97706" strokeWidth="3"/><text x="232" y="65" fontSize="15" fontWeight="800" fill={stroke}>{lang==='hi'?'सिद्धांत':'THEORY'}</text><text x="222" y="90" fontSize="12" fill={stroke}>{lang==='hi'?'क्यों होता है?':'Why does it?'}</text></svg>);
+  if (kind === 'eclipse') return (<svg viewBox="0 0 340 160" className="w-full max-w-md mx-auto" role="img" aria-label="Eclipse shadow"><circle cx="55" cy="80" r="34" fill="#facc15" stroke="#d97706" strokeWidth="3"/><text x="32" y="85" fontSize="12" fontWeight="800" fill={stroke}>{lang==='hi'?'सूर्य':'SUN'}</text><polygon points="88,52 215,68 215,92 88,108" fill="#334155" opacity="0.35"/><circle cx="175" cy="80" r="20" fill="#0f2a52"/><text x="152" y="125" fontSize="12" fontWeight="700" fill={stroke}>{lang==='hi'?'चंद्रमा':'Moon'}</text><circle cx="285" cy="80" r="30" fill="#38bdf8" stroke="#0369a1" strokeWidth="3"/><ellipse cx="272" cy="80" rx="10" ry="16" fill="#0f2a52" opacity="0.55"/><text x="258" y="130" fontSize="12" fontWeight="700" fill={stroke}>{lang==='hi'?'पृथ्वी · छाया':'Earth · Shadow'}</text></svg>);
+  if (kind === 'branches') return (<svg viewBox="0 0 340 190" className="w-full max-w-md mx-auto" role="img" aria-label="Branches of science"><circle cx="170" cy="95" r="34" fill="#0f2a52"/><text x="140" y="92" fontSize="12" fontWeight="800" fill="#fff">{lang==='hi'?'प्रकृति':'NATURE'}</text><text x="148" y="110" fontSize="11" fill="#fff">{lang==='hi'?'एक है':'is one'}</text>{[[70,45,'#0284c7',lang==='hi'?'भौतिकी':'Physics'],[270,45,'#059669',lang==='hi'?'रसायन':'Chemistry'],[70,150,'#65a30d',lang==='hi'?'जीव विज्ञान':'Biology'],[270,150,'#d97706',lang==='hi'?'पृथ्वी विज्ञान':'Earth Sci.']].map(([x,y,c,t],i)=>(<g key={i}><line x1="170" y1="95" x2={x} y2={y} stroke={c} strokeWidth="3" strokeDasharray="5 4"/><rect x={x-48} y={y-18} width="96" height="36" rx="12" fill="#fff" stroke={c} strokeWidth="3"/><text x={x} y={y+5} textAnchor="middle" fontSize="12" fontWeight="800" fill={stroke}>{t}</text></g>))}</svg>);
   return (
     <svg viewBox="0 0 340 170" className="w-full max-w-md mx-auto" role="img" aria-label="Simple circuit">
       <rect x="35" y="35" width="270" height="95" fill="none" stroke={stroke} strokeWidth="2" rx="8" />
@@ -189,7 +194,7 @@ export default function NotesV2Preview() {
   const [lang, setLang] = useState('hi');
   const [done, setDone] = useState({});
   const [fontScale, setFontScale] = useState(1);
-  const ch = SAMPLE_CHAPTER;
+  const ch = CHAPTER_9_1;
   const doneCount = useMemo(() => ch.topics.filter((t) => done[t.id]).length, [done, ch.topics]);
 
   return (
@@ -257,9 +262,14 @@ export default function NotesV2Preview() {
         <section className="mt-8">
           <p className="text-sm font-extrabold tracking-wide text-orange-600">{pick(ch.subject, lang)}</p>
           <h2 className="text-2xl sm:text-3xl font-black text-[#0f2a52] mt-1">
-            {lang === 'hi' ? `अध्याय ${ch.chapterNumber}: ${pick(ch.title, lang)}` : `Chapter ${ch.chapterNumber}: ${pick(ch.title, lang)}`}
+            {`अध्याय ${ch.chapterNumber}: ${ch.title.hi} · Chapter ${ch.chapterNumber}: ${ch.title.en}`}
           </h2>
           <p className="mt-2 text-slate-700 leading-relaxed">{pick(ch.intro, lang)}</p>
+          <div className="mt-3 flex flex-wrap gap-2 text-xs font-extrabold">
+            <span className="rounded-full bg-teal-100 text-teal-900 border border-teal-300 px-3 py-1">NCERT CLASS 9 · अन्वेषण</span>
+            <span className="rounded-full bg-amber-300 text-amber-950 px-3 py-1">HIGH-YIELD RRB FOUNDATION</span>
+            <span className="rounded-full bg-sky-100 text-sky-900 border border-sky-300 px-3 py-1">{lang==='hi'?'पुराना अध्याय तभी हटेगा जब यह approve होगा':'Old chapter removed only after this is approved'}</span>
+          </div>
           <div className="mt-4 rounded-2xl bg-white border border-slate-200 p-3">
             <div className="flex justify-between text-sm font-bold text-slate-600">
               <span>{lang === 'hi' ? 'अध्याय प्रगति' : 'Chapter progress'}</span>
@@ -276,7 +286,7 @@ export default function NotesV2Preview() {
                 <header className="bg-[#0f2a52] text-white px-4 sm:px-6 py-4 flex items-start gap-3">
                   <span className="rounded-full bg-orange-500 text-white font-black w-8 h-8 grid place-items-center shrink-0">{ti + 1}</span>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-black text-lg leading-snug">{pick(topic.title, lang)}</h3>
+                    <h3 className="font-black text-lg leading-snug">{topic.title.hi} · {topic.title.en}</h3>
                     <p className="text-slate-300 text-sm flex items-center gap-1 mt-0.5"><Timer className="w-4 h-4" />{topic.minutes} {lang === 'hi' ? 'मिनट' : 'min'}</p>
                   </div>
                   <button type="button" onClick={() => setDone((d) => ({ ...d, [topic.id]: !d[topic.id] }))}
@@ -296,6 +306,24 @@ export default function NotesV2Preview() {
             <ul className="space-y-1.5 font-mono text-sm leading-relaxed">
               {ch.revision60.map((line, i) => <li key={i}>• {line}</li>)}
             </ul>
+          </section>
+          <section className="mt-6 grid gap-4">
+            <div className="rounded-3xl border border-teal-200 bg-teal-50 p-5">
+              <h3 className="font-black text-[#0f2a52]">{lang==='hi'?'Retention Plan · याद रखने की योजना':'Retention Plan'}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-800">{lang==='hi'?'आज पढ़ो → कल 60-सेकंड revision → Day 3 practice MCQ → Day 7 PYQ → Day 21 trap-alert revision. हर topic के बाद Done दबाओ, important point pin करो, और बिना देखे recall करो: मॉडल क्या है? c का मान? नियम बनाम सिद्धांत?':'Study today → 60-second revision tomorrow → Day 3 practice MCQs → Day 7 PYQs → Day 21 trap-alert revision. Mark Done, pin important points, recall without looking.'}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a href="/pyq-explorer" className="rounded-xl bg-[#0f2a52] !text-white px-4 py-2.5 font-bold min-h-[44px] inline-flex items-center">{lang==='hi'?'PYQ Practice खोलो':'Open PYQ Practice'}</a>
+                <a href="/notes" className="rounded-xl bg-white border border-slate-300 px-4 py-2.5 font-bold min-h-[44px] inline-flex items-center text-[#0f2a52]">{lang==='hi'?'पुराने Notes (अभी live)':'Current Notes (still live)'}</a>
+              </div>
+            </div>
+            <div className="rounded-3xl border border-slate-200 bg-white p-5">
+              <h3 className="font-black text-[#0f2a52]">FAQ · {lang==='hi'?'अक्सर पूछे जाने वाले प्रश्न':'Frequently Asked Questions'}</h3>
+              {ch.faq.map((f,i)=>(<div key={i} className="mt-3 border-t border-slate-100 pt-3"><h4 className="font-bold text-[#0f2a52]">{f.q.hi} · {f.q.en}</h4><p className="text-slate-700 mt-1 leading-relaxed">{pick(f.a,lang)}</p></div>))}
+            </div>
+            <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-[15px] leading-relaxed text-slate-800">
+              <h3 className="font-black text-[#0f2a52]">{lang==='hi'?'एक-एक करके Replacement Queue':'One-by-One Replacement Queue'}</h3>
+              <p className="mt-2">{lang==='hi'?'यह Chapter 1 preview है। Approve होते ही सिर्फ यही अध्याय पुराने से replace होगा, फिर Chapter 2 कोशिका बनेगा। Class 9 के 13 और Class 10 के 13 अध्याय इसी order में एक-एक करके आएँगे — एक साथ सब नहीं बदलेगा।':'This is the Chapter 1 preview. On approval only this chapter replaces the old one, then Chapter 2 Cell begins. All 13+13 chapters follow one by one.'}</p>
+            </div>
           </section>
         </section>
       </div>
