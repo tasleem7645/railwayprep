@@ -49,7 +49,7 @@ export function RichFormatText({ text = '', className = '' }) {
       return (
         <mark
           key={idx}
-          className="px-1.5 py-0.5 mx-0.5 rounded-md bg-amber-400/20 text-amber-200 border border-amber-400/40 font-bold"
+          className="rp-rich-mark px-1 py-px mx-px rounded bg-amber-400/20 text-amber-200 font-bold"
         >
           <RichFormatText text={part.slice(2, -2)} />
         </mark>
@@ -57,7 +57,7 @@ export function RichFormatText({ text = '', className = '' }) {
     }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={idx} className="font-extrabold text-white">
+        <strong key={idx} className="rp-rich-strong font-extrabold text-white">
           <RichFormatText text={part.slice(2, -2)} />
         </strong>
       );
@@ -66,7 +66,7 @@ export function RichFormatText({ text = '', className = '' }) {
       return (
         <span
           key={idx}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-800/90 text-cyan-200 border border-slate-700 font-bold text-[0.92em]"
+          className="rp-rich-chip px-1 py-px mx-px rounded bg-slate-800/90 text-cyan-200 border border-slate-700 font-bold text-[0.95em]"
         >
           <MathText text={part.slice(1, -1)} />
         </span>

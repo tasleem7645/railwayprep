@@ -390,9 +390,9 @@ export default function NcertProReader({
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {(chapterData.quickRevision60Sec || []).map((bullet, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-[14px] sm:text-[15px] text-slate-100 leading-relaxed bg-slate-950/75 p-3 rounded-xl border border-slate-800">
+                <div key={i} className="flex items-start gap-2.5 text-[16px] sm:text-[16.5px] text-slate-100 leading-[1.8] bg-slate-950/75 p-3.5 rounded-xl border border-slate-800">
                   <span className="text-teal-400 font-black shrink-0">{i + 1}.</span>
-                  <RichHighlightText text={pickLocalized(bullet, lang)} />
+                  <div className="min-w-0 flex-1"><RichHighlightText text={pickLocalized(bullet, lang)} /></div>
                 </div>
               ))}
             </div>
@@ -580,7 +580,7 @@ export default function NcertProReader({
 
                       {/* Layer 1: Full Classroom Teacher Explanation */}
                       {conceptBody && depthMode !== 'ranker' && depthMode !== 'traps_only' && (
-                        <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-[15px] sm:text-base text-emerald-100 leading-relaxed whitespace-pre-line">
+                        <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-[16.5px] sm:text-[17px] text-emerald-100 leading-[1.85] whitespace-pre-line">
                           <span className="inline-block text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1.5">
                             {lang === 'hi' ? '📘 शिक्षक व्याख्या (Concept Clarity)' : '📘 Teacher Explanation (Mechanism & Why)'}
                           </span>
@@ -594,7 +594,7 @@ export default function NcertProReader({
                       {Array.isArray(blk.bullets) && depthMode !== 'traps_only' && (
                         <ul className="space-y-3 pl-1">
                           {blk.bullets.map((bullet, k) => (
-                            <li key={k} className="flex items-start gap-2.5 text-[15px] sm:text-base text-slate-100 leading-7">
+                            <li key={k} className="flex items-start gap-2.5 text-[16.5px] sm:text-[17px] text-slate-100 leading-8">
                               <span className="mt-2.5 w-2 h-2 rounded-full bg-teal-400 shrink-0" />
                               <div>
                                 <RichHighlightText text={pickLocalized(bullet, lang)} />
@@ -644,7 +644,7 @@ export default function NcertProReader({
 
                       {/* Exam Memory Key Card */}
                       {mnemonicBody && (
-                        <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-[14.5px] sm:text-[15px] text-amber-100 leading-relaxed whitespace-pre-line">
+                        <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-[16px] sm:text-[16.5px] text-amber-100 leading-[1.8] whitespace-pre-line">
                           <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 mb-1.5">
                             <Lightbulb className="w-3.5 h-3.5" />
                             <span>{lang === 'hi' ? '🧠 परीक्षा स्मृति सूत्र (Exam Memory Key)' : '🧠 Exam Memory Key / Mnemonic'}</span>
@@ -657,7 +657,7 @@ export default function NcertProReader({
 
                       {/* Layer 3: NCERT+ CBT Edge */}
                       {blk.topperEdge && depthMode !== 'easy' && depthMode !== 'traps_only' && (
-                        <div className="p-3.5 sm:p-4 rounded-2xl bg-violet-500/10 border border-violet-400/40 text-[14.5px] sm:text-[15px] text-violet-100 leading-relaxed whitespace-pre-line">
+                        <div className="p-3.5 sm:p-4 rounded-2xl bg-violet-500/10 border border-violet-400/40 text-[16px] sm:text-[16.5px] text-violet-100 leading-[1.8] whitespace-pre-line">
                           <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 mb-1.5">
                             <Star className="w-3.5 h-3.5" />
                             <span>{lang === 'hi' ? '🎯 NCERT+ एवं CBT उच्च-स्तरीय बिंदु' : '🎯 NCERT+ & Railway CBT Edge'}</span>
@@ -670,7 +670,7 @@ export default function NcertProReader({
 
                       {/* Layer 4: Common Negative Marking Trap Alert (-0.33 Trap) */}
                       {blk.trapAlert && depthMode !== 'easy' && (
-                        <div className="p-3.5 sm:p-4 rounded-2xl bg-rose-500/10 border border-rose-400/40 text-[14.5px] sm:text-[15px] text-rose-100 leading-relaxed">
+                        <div className="p-3.5 sm:p-4 rounded-2xl bg-rose-500/10 border border-rose-400/40 text-[16px] sm:text-[16.5px] text-rose-100 leading-[1.8]">
                           <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 mb-1.5">
                             <AlertTriangle className="w-3.5 h-3.5" />
                             <span>{lang === 'hi' ? '⚠️ -0.33 Trap Alert (परीक्षा में सावधानी)' : '⚠️ -0.33 Exam Trap Alert'}</span>
@@ -891,11 +891,11 @@ export default function NcertProReader({
               <div key={tbl.id} className="space-y-2">
                 <h3 className="text-sm sm:text-base font-black text-white">{pickLocalized(tbl.title, lang)}</h3>
                 <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <table className="rp-notes-table w-full text-left border-collapse text-[15px]">
                     <thead>
                       <tr className="bg-slate-900 border-b border-slate-800">
                         {pickLocalizedArray(tbl.headers, lang).map((h, i) => (
-                          <th key={i} className="px-3.5 py-3 font-black text-cyan-300 whitespace-nowrap">{h}</th>
+                          <th key={i} className="px-3.5 py-3 font-black text-cyan-300">{h}</th>
                         ))}
                       </tr>
                     </thead>
@@ -950,8 +950,8 @@ export default function NcertProReader({
                       <div className="space-y-1.5">
                         {(vis.hotspots || []).map((hs, i) => (
                           <div key={i} className="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-1.5">
-                            <span className="text-teal-400 font-black">•</span>
-                            <RichHighlightText text={pickLocalized(hs, lang)} />
+                            <span className="text-teal-400 font-black shrink-0">•</span>
+                            <div className="min-w-0 flex-1"><RichHighlightText text={pickLocalized(hs, lang)} /></div>
                           </div>
                         ))}
                       </div>
@@ -1252,8 +1252,8 @@ export default function NcertProReader({
             <div className="p-4 space-y-1.5 bg-slate-950">
               {(zoomedVisual.hotspots || []).map((hs, i) => (
                 <div key={i} className="text-sm text-slate-200 flex items-start gap-2">
-                  <span className="text-teal-400 font-black">•</span>
-                  <RichHighlightText text={pickLocalized(hs, lang)} />
+                  <span className="text-teal-400 font-black shrink-0">•</span>
+                  <div className="min-w-0 flex-1"><RichHighlightText text={pickLocalized(hs, lang)} /></div>
                 </div>
               ))}
             </div>

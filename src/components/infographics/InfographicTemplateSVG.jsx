@@ -48,15 +48,18 @@ export default function InfographicTemplateSVG({
             title="Expand infographic"
           >
             <Maximize2 className="w-3 h-3" />
-            <span>Zoom</span>
+            <span>{lang === 'hi' ? 'बड़ा देखें' : 'Tap to Zoom'}</span>
           </button>
         </div>
 
         <div
           onClick={() => setZoomed(true)}
-          className="cursor-zoom-in rounded-xl overflow-x-auto"
+          className="rp-diagram-scroll cursor-zoom-in rounded-xl overflow-x-auto"
           dangerouslySetInnerHTML={{ __html: svgMarkup }}
         />
+        <div className="sm:hidden mt-1.5 text-center text-[11px] font-bold text-slate-400">
+          {lang === 'hi' ? '← Swipe karke dekho • Tap karke bada karo →' : '← Swipe to view • Tap to zoom →'}
+        </div>
       </div>
 
       {zoomed && (
@@ -76,7 +79,7 @@ export default function InfographicTemplateSVG({
             >
               <X className="w-4 h-4" />
             </button>
-            <div dangerouslySetInnerHTML={{ __html: svgMarkup }} />
+            <div className="rp-diagram-zoom overflow-x-auto" dangerouslySetInnerHTML={{ __html: svgMarkup }} />
           </div>
         </div>
       )}

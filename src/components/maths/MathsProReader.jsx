@@ -610,7 +610,7 @@ export default function MathsProReader({
                       )}
 
                       {/* Crisp Smart-Board Short Bullets (15px airy readability) */}
-                      <ul className="space-y-2 text-[14px] sm:text-[15px] text-slate-100 leading-relaxed">
+                      <ul className="space-y-2.5 text-[16px] sm:text-[16.5px] text-slate-100 leading-[1.8]">
                         {(card.points || []).map((pt, pIdx) => (
                           <li key={pIdx} className="flex items-start gap-2.5">
                             <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" />
@@ -625,7 +625,7 @@ export default function MathsProReader({
                       {card.trap && (
                         <div className="px-3.5 py-2 rounded-xl bg-rose-950/30 border border-rose-500/35 text-xs sm:text-[13px] font-bold text-rose-200 flex items-center gap-2">
                           <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
-                          <RichFormatText text={card.trap[lang]} />
+                          <span className="min-w-0 flex-1"><RichFormatText text={card.trap[lang]} /></span>
                         </div>
                       )}
 
@@ -936,11 +936,11 @@ export default function MathsProReader({
               <div key={tbl.id} className="space-y-2">
                 <h3 className="text-sm sm:text-base font-black text-white">{tbl.title[lang]}</h3>
                 <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <table className="rp-notes-table w-full text-left border-collapse text-[15px]">
                     <thead>
                       <tr className="bg-slate-900 border-b border-slate-800">
                         {tbl.headers[lang].map((h, i) => (
-                          <th key={i} className="px-3.5 py-3 font-black text-cyan-300 whitespace-nowrap">{h}</th>
+                          <th key={i} className="px-3.5 py-3 font-black text-cyan-300">{h}</th>
                         ))}
                       </tr>
                     </thead>

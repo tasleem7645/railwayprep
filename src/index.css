@@ -135,11 +135,11 @@
   --rp-z-cookie: 45;
   --rp-z-drawer: 50;
   --rp-bottomnav-h: calc(59px + var(--rp-safe-bottom));
-  --rp-ai-pill-h: 48px;
-  --rp-float-gap: 8px;
+  --rp-ai-pill-h: 44px;
+  --rp-float-gap: 12px;
   --rp-cookie-h: 0px;
   --rp-pwa-h: 0px;
-  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + 10px);
+  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + 16px);
   --rp-cookie-bottom: calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h) + var(--rp-float-gap));
   --rp-pwa-bottom: calc(var(--rp-cookie-bottom) + var(--rp-cookie-h) + var(--rp-float-gap));
   --rp-stack-clearance: calc(
@@ -1119,11 +1119,11 @@ dialog::backdrop {
 /* Main content clears the mobile bottom nav (footer clearance below also
    accounts for the AI pill / cookie / PWA stack above it). */
 @media (max-width: 1023.98px) {
-  .rp-main-clearance { padding-bottom: calc(var(--rp-bottomnav-h) + var(--rp-ai-pill-h) + 1.25rem); }
+  .rp-main-clearance { padding-bottom: calc(var(--rp-bottomnav-h) + 1rem); }
   .rp-footer-clearance { padding-bottom: var(--rp-stack-clearance); }
   /* Comfortable footer tap targets on touch screens. */
   .rp-site-footer li a, .rp-site-footer li button {
-    display: flex; align-items: center; min-height: 44px;
+    display: flex; align-items: center; min-height: 36px;
   }
 }
 /* While the AI drawer is open it is the active surface; temporarily fade the
@@ -1133,9 +1133,12 @@ html.rp-ai-open .rp-pwa-banner {
   opacity: 0; pointer-events: none; visibility: hidden;
 }
 .rp-cookie-banner, .rp-pwa-banner { transition: opacity 160ms ease, visibility 160ms; }
-/* The AI Saarthi pill always stays full-size (icon + label) even while the
-   cookie banner is up; the banner stacks above it via --rp-cookie-bottom,
-   which derives from --rp-ai-pill-h, so the two never overlap. */
+/* On narrow phones the AI pill shrinks to an icon while the cookie banner is
+   up, so the stacked prompts cover as little content as possible. */
+@media (max-width: 429.98px) {
+  html.rp-cookie-visible .rp-ai-pill .rp-ai-pill-label { display: none; }
+  html.rp-cookie-visible .rp-ai-pill { min-width: 44px; justify-content: center; }
+}
 /* Wrapper for wide data tables: scrolls horizontally inside its card
    instead of widening the page. */
 .rp-table-scroll {
@@ -1204,14 +1207,54 @@ html.rp-ai-open .rp-pwa-banner {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 }
 
-/* ===== Final getup polish =====
-   One consistent card language + narrow-phone safety. Unlayered so it
-   wins over utility defaults without touching component logic. */
-:root { --rp-card-shadow: 0 1px 2px rgba(16, 42, 67, 0.06); }
-h1, h2, h3 { letter-spacing: -0.01em; }
-main { min-width: 0; }
-main .grid > * { min-width: 0; }
-button, a { -webkit-tap-highlight-color: transparent; }
-@media (max-width: 399.98px) {
-  main [class~="max-w-7xl"] { padding-inline: 0.75rem; }
+/* ===== Notes readability fix (user feedback 2026-12-11) =====
+   1) Tables never squeeze words one-by-one on mobile: columns keep a
+      readable minimum width and the table scrolls sideways inside its
+      card instead of crushing/cutting content.
+   2) Diagram/infographic SVGs render wider than the phone screen inside
+      a swipeable area so their labels stay readable; tap opens a
+      fullscreen zoom where the diagram is larger still.
+   3) Body text clarity: bigger type, taller line-height, softer
+      highlight/chip styling so dense notes stop looking cluttered. */
+.rp-reader {
+  font-size: calc(17px * var(--rp-read-scale, 1));
+  line-height: 1.85;
+  letter-spacing: 0.01em;
 }
+.rp-reader p,
+.rp-reader li {
+  font-size: calc(17px * var(--rp-read-scale, 1)) !important;
+  line-height: 1.85 !important;
+}
+.rp-reader .rp-rich-mark {
+  background: rgba(251, 191, 36, 0.28) !important;
+  color: inherit !important;
+  border: none !important;
+  padding: 0 3px !important;
+  border-radius: 4px !important;
+}
+.rp-reader .rp-rich-chip {
+  background: rgba(255, 255, 255, 0.75) !important;
+  color: #0f766e !important;
+  border: 1px solid rgba(45, 212, 191, 0.45) !important;
+  padding: 0 4px !important;
+  white-space: nowrap;
+}
+.rp-reader .rp-rich-strong { color: inherit !important; }
+.rp-notes-table { font-size: 15px; line-height: 1.65; }
+.rp-notes-table th,
+.rp-notes-table td {
+  min-width: 118px;
+  white-space: normal !important;
+  word-break: normal;
+  overflow-wrap: break-word;
+  vertical-align: top;
+}
+.rp-notes-table th:first-child,
+.rp-notes-table td:first-child { min-width: 134px; }
+@media (max-width: 639.98px) {
+  .rp-reader { font-size: calc(17px * var(--rp-read-scale, 1)); }
+  .rp-diagram-scroll { -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .rp-diagram-scroll svg { min-width: 620px; width: 620px; max-width: none; height: auto; }
+}
+.rp-diagram-zoom svg { min-width: 860px; width: 100%; max-width: none; height: auto; }
