@@ -29,7 +29,15 @@ function writeMap(map) {
 export function saveReadingProgress(entry) {
   if (!entry?.key) return;
   const map = loadReadingProgressMap();
-  map[entry.key] = { ...entry, updatedAt: Date.now() };
+  const prev = map[entry.key] || {};
+  const completed = Boolean(entry.completed || prev.completed);
+  map[entry.key] = {
+    ...entry,
+    completed,
+    completedAt: entry.completedAt || prev.completedAt || (completed ? Date.now() : undefined),
+    progressPct: completed ? Math.max(entry.progressPct || 0, 100) : entry.progressPct,
+    updatedAt: Date.now(),
+  };
   const keys = Object.keys(map).sort((a, b) => (map[b].updatedAt || 0) - (map[a].updatedAt || 0));
   keys.slice(MAX_ENTRIES).forEach((k) => delete map[k]);
   writeMap(map);
@@ -41,10 +49,17 @@ export function getReadingProgress(key) {
 
 export function getLatestReadingProgress() {
   const entries = Object.values(loadReadingProgressMap()).filter(
-    (e) => e && e.chapterId && (e.scrollY > 300 || e.sectionId)
+    (e) => e && e.chapterId && !e.completed && (e.scrollY > 300 || e.sectionId)
   );
   entries.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   return entries[0] || null;
+}
+
+/** Mark a chapter fully read (reached the end). Keeps resume data intact. */
+export function markChapterCompleted(key) {
+  const existing = getReadingProgress(key);
+  if (!existing || existing.completed) return;
+  saveReadingProgress({ ...existing, completed: true, completedAt: Date.now(), progressPct: 100 });
 }
 
 export function clearReadingProgress(key) {

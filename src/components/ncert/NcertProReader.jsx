@@ -7,6 +7,9 @@ import {
 } from 'lucide-react';
 import { MathText, RichFormatText as RichHighlightText } from '../QuestionContentRenderer';
 import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
+import ChapterNextSteps from '../ChapterNextSteps';
+import { setImportantPoint, cleanSnippet } from '../../utils/importantPoints';
+import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
 import ProFeatureGate from './ProFeatureGate';
 import SectionFlowDiagramSVG from './SectionFlowDiagramSVG';
 import InfographicTemplateSVG from '../infographics/InfographicTemplateSVG';
@@ -70,6 +73,10 @@ export default function NcertProReader({
   hasPassPro = false,
   onOpenPassPro,
   onStartChapterQuiz,
+  nextChapterTitle = '',
+  onNextChapter = null,
+  relatedTitle = '',
+  onRelated = null,
 }) {
   const [lang, setLang] = useState('hi'); // 'hi' | 'en'
   const [depthMode, setDepthMode] = useState('all'); // 'all' | 'easy' | 'ranker' | 'traps_only'
@@ -109,7 +116,22 @@ export default function NcertProReader({
   const doneCount = Object.values(chapterMastery.done || {}).filter(Boolean).length;
   const pinnedCount = Object.values(chapterMastery.pinned || {}).filter(Boolean).length;
 
-  const toggleBlockFlag = (blockId, field) => {
+  const toggleBlockFlag = (blockId, field, snapshot = null) => {
+    if (field === 'pinned') {
+      const nowPinned = !chapterMastery.pinned?.[blockId];
+      setImportantPoint(
+        {
+          hub: 'ncert',
+          chapterId: chapterData.id,
+          chapterTitle: pickLocalized(chapterData.title, lang),
+          blockId,
+          lang,
+          ...(snapshot || {}),
+        },
+        nowPinned
+      );
+      notifyStudyStateChanged();
+    }
     setMasteryMap((prev) => {
       const cur = prev[chapterData.id] || { done: {}, pinned: {} };
       const nextGroup = { ...(cur[field] || {}), [blockId]: !cur[field]?.[blockId] };
@@ -492,7 +514,17 @@ export default function NcertProReader({
                         <div className="flex items-center gap-1.5 shrink-0">
                           <button
                             type="button"
-                            onClick={() => toggleBlockFlag(blockId, 'pinned')}
+                            onClick={() =>
+                              toggleBlockFlag(blockId, 'pinned', {
+                                sectionId: sec.id,
+                                sectionTitle: pickLocalized(sec.title, lang),
+                                title: pickLocalized(blkHeading, lang),
+                                snippet: cleanSnippet(
+                                  pickLocalized(conceptBody || mnemonicBody, lang) ||
+                                    (Array.isArray(blk.bullets) ? pickLocalized(blk.bullets[0], lang) : '')
+                                ),
+                              })
+                            }
                             className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border cursor-pointer ${
                               isBlkPinned
                                 ? 'bg-amber-500/20 border-amber-400 text-amber-300'
@@ -1154,6 +1186,21 @@ export default function NcertProReader({
             </div>
           </div>
         </div>
+      )}
+
+      {activeSubTab === 'all' && (
+        <ChapterNextSteps
+          lang={lang}
+          chapterTitle={pickLocalized(chapterData.title, lang)}
+          pyqCount={(chapterData.pyqBank || []).length}
+          onStartPyq={handleLaunchChapterPyqCbt}
+          nextChapterTitle={nextChapterTitle}
+          onNextChapter={onNextChapter}
+          relatedTitle={relatedTitle}
+          onRelated={onRelated}
+          onBackToHub={onBack}
+          onReachedEnd={reader.markCompleted}
+        />
       )}
 
       {/* HD Visual Zoom Lightbox */}
