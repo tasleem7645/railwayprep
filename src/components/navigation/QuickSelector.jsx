@@ -3,7 +3,7 @@ import { CheckSquare, BookOpen, FileText, FileCheck2, Calculator, Zap } from 'lu
 import { examFromGoal } from './navData';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 
-// Homepage "Kya padhna hai?" quick selector — six big buttons so a new
+// Homepage "Start Studying" quick selector — six big buttons so a new
 // student never has to guess where things are. Test/PYQ links respect the
 // saved exam choice.
 export default function QuickSelector({ onNavigate, selectedGoal, lang = 'hi' }) {
@@ -13,8 +13,8 @@ export default function QuickSelector({ onNavigate, selectedGoal, lang = 'hi' })
   const buttons = [
     {
       icon: CheckSquare,
-      label: hi ? 'टेस्ट दो' : 'Take a Test',
-      sub: hi ? `${exam.labelHi} · ${TEST_COUNT_LABEL} मॉक` : `${exam.label} · ${TEST_COUNT_LABEL} mocks`,
+      label: hi ? 'मॉक टेस्ट दें' : 'Take a Mock Test',
+      sub: hi ? `${exam.labelHi} · ${TEST_COUNT_LABEL} मॉक टेस्ट` : `${exam.label} · ${TEST_COUNT_LABEL} mocks`,
       action: exam.testSearch
         ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
         : { tab: exam.landing, examId: exam.id },
@@ -22,31 +22,31 @@ export default function QuickSelector({ onNavigate, selectedGoal, lang = 'hi' })
     },
     {
       icon: BookOpen,
-      label: hi ? 'नोट्स पढ़ो' : 'Read Notes',
+      label: hi ? 'नोट्स पढ़ें' : 'Read Notes',
       sub: hi ? 'NCERT व गणित अध्याय' : 'NCERT & maths chapters',
       action: { tab: 'super-coaching', hubMode: 'ncert' },
     },
     {
       icon: FileText,
       label: hi ? 'PYQ अभ्यास' : 'PYQ Practice',
-      sub: hi ? `${PYQ_COUNT_LABEL} पिछले प्रश्न` : `${PYQ_COUNT_LABEL} past questions`,
+      sub: hi ? `${PYQ_COUNT_LABEL} पिछले वर्षों के प्रश्न` : `${PYQ_COUNT_LABEL} previous-year questions`,
       action: { tab: 'pyq-explorer', search: '' },
     },
     {
       icon: FileCheck2,
-      label: hi ? 'आंसर की' : 'Answer Key',
-      sub: hi ? 'स्कोर व रैंक मुफ़्त जाँचें' : 'Check score & rank free',
+      label: hi ? 'उत्तर कुंजी' : 'Answer Key',
+      sub: hi ? 'अंक व रैंक निःशुल्क जाँचें' : 'Check your score and rank, free',
       action: { tab: exam.answerKey, examId: exam.id },
     },
     {
       icon: Calculator,
-      label: hi ? 'टूल्स' : 'Tools',
+      label: hi ? 'उपकरण' : 'Tools',
       sub: hi ? 'कटऑफ़, पात्रता, वेतन' : 'Cutoff, eligibility, salary',
       action: { tab: 'tools' },
     },
     {
       icon: Zap,
-      label: hi ? 'डेली क्विज़' : 'Daily Quiz',
+      label: hi ? 'दैनिक क्विज़' : 'Daily Quiz',
       sub: hi ? 'आज के 10 प्रश्न' : "Today's 10 questions",
       action: { tab: 'daily-quiz' },
     },
@@ -54,15 +54,15 @@ export default function QuickSelector({ onNavigate, selectedGoal, lang = 'hi' })
 
   return (
     <section
-      aria-label={hi ? 'क्या पढ़ना है?' : 'What do you want to study?'}
+      aria-label={hi ? 'पढ़ाई शुरू करें' : 'Start studying'}
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5"
     >
       <div className="flex items-baseline justify-between gap-3 mb-3">
         <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#102A43]">
-          {hi ? 'क्या पढ़ना है?' : 'What do you want to study?'}
+          {hi ? 'पढ़ाई शुरू करें' : 'Start Studying'}
         </h2>
         <span className="text-[13px] font-semibold text-[#5B6570] whitespace-nowrap">
-          {hi ? `परीक्षा: ${exam.labelHi}` : `Exam: ${exam.label}`}
+          {hi ? `चयनित परीक्षा: ${exam.labelHi}` : `Selected exam: ${exam.label}`}
         </span>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Home, CheckSquare, Compass, BookOpen, FileText } from 'lucide-react';
 
-// Mobile bottom nav: Home · Tests · EXPLORE (big centre button opening the
+// Mobile bottom nav: Home · Tests · Options (big centre button opening the
 // full-screen selector) · Notes · PYQs. Everything else lives in Explore.
 export default function MobileBottomNav({
   activeTab,
@@ -11,10 +11,10 @@ export default function MobileBottomNav({
 }) {
   const hi = lang !== 'en';
   const navItems = [
-    { id: 'home', label: hi ? 'होम' : 'Home', icon: Home },
-    { id: 'mock-tests', label: hi ? 'टेस्ट' : 'Tests', icon: CheckSquare },
-    { id: 'explore', label: hi ? 'एक्सप्लोर' : 'Explore', icon: Compass, centre: true },
-    { id: 'super-coaching', label: hi ? 'नोट्स' : 'Notes', ariaLabel: 'Maths and Notes', icon: BookOpen },
+    { id: 'home', label: hi ? 'मुख्य पृष्ठ' : 'Home', icon: Home },
+    { id: 'mock-tests', label: hi ? 'मॉक टेस्ट' : 'Tests', icon: CheckSquare },
+    { id: 'explore', label: hi ? 'विकल्प' : 'Options', icon: Compass, centre: true },
+    { id: 'super-coaching', label: hi ? 'नोट्स' : 'Notes', ariaLabel: hi ? 'गणित व नोट्स' : 'Maths and Notes', icon: BookOpen },
     { id: 'pyq-explorer', label: 'PYQ', icon: FileText },
   ];
 
@@ -32,7 +32,7 @@ export default function MobileBottomNav({
                 key={item.id}
                 type="button"
                 onClick={() => onOpenExplore?.()}
-                aria-label={hi ? 'एक्सप्लोर खोलें — टेस्ट, नोट्स, PYQ, टूल्स सब खोजें' : 'Open Explore — find tests, notes, PYQs and tools'}
+                aria-label={hi ? 'सभी विकल्प खोलें — मॉक टेस्ट, नोट्स, PYQ व उपकरण देखें' : 'Open all options — view mock tests, notes, PYQs and tools'}
                 className="rp-press relative min-h-[56px] min-w-0 px-0.5 flex flex-col items-center justify-end cursor-pointer touch-manipulation"
               >
                 <span className="w-12 h-12 -mt-5 rounded-full bg-[#F06414] text-white flex items-center justify-center shadow-[0_6px_16px_rgba(240,100,20,0.45)] border-4 border-white">

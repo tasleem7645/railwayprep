@@ -9,7 +9,7 @@ import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 const EXAM_ICONS = { ntpc: Target, alp: Train, groupd: Zap, rpf: Shield, technician: Wrench, je: Cog };
 
 // Full-screen Explore selector (mobile-first, also works on desktop):
-// search at top, exam chips first ("Apna exam chuno"), everything for the
+// search at top, exam selector first, everything for the
 // chosen exam, then big accordion sections for Tests / Notes / PYQ / Tools.
 export default function ExploreSheet({
   open,
@@ -71,7 +71,7 @@ export default function ExploreSheet({
       className="fixed inset-0 z-[var(--rp-z-drawer,60)] bg-[#F7F8F9] flex flex-col print:hidden"
       role="dialog"
       aria-modal="true"
-      aria-label={hi ? 'एक्सप्लोर — सब कुछ खोजें' : 'Explore — find everything'}
+      aria-label={hi ? 'सभी विकल्प — अध्ययन सामग्री खोजें' : 'All options — find study material'}
     >
       {/* Header */}
       <div className="bg-[#102A43] text-white px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] pb-4 shrink-0">
@@ -83,10 +83,10 @@ export default function ExploreSheet({
               </span>
               <div className="min-w-0">
                 <div className="text-[19px] font-extrabold leading-tight">
-                  {hi ? 'क्या चाहिए?' : 'What do you need?'}
+                  {hi ? 'अध्ययन विकल्प' : 'Study Options'}
                 </div>
                 <div className="text-[13px] text-slate-300 leading-tight">
-                  {hi ? 'टेस्ट, नोट्स, PYQ, टूल्स — सब एक जगह' : 'Tests, notes, PYQs and tools — all in one place'}
+                  {hi ? 'मॉक टेस्ट, नोट्स, PYQ व उपकरण — सभी एक ही स्थान पर' : 'Mock tests, notes, PYQs and tools — all in one place'}
                 </div>
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function ExploreSheet({
           >
             <Search className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
             <span className="text-[15.5px] text-[#5B6570]">
-              {hi ? 'खोजें: टेस्ट, नोट्स, अध्याय, टूल…' : 'Search tests, notes, chapters, tools…'}
+              {hi ? 'खोजें: मॉक टेस्ट, नोट्स, अध्याय, उपकरण…' : 'Search mock tests, notes, chapters and tools…'}
             </span>
           </button>
         </div>
@@ -120,12 +120,12 @@ export default function ExploreSheet({
           {/* 1. Exam selector */}
           <section aria-label={hi ? 'अपनी परीक्षा चुनें' : 'Choose your exam'}>
             <h2 className="text-[17px] font-extrabold text-[#102A43] mb-1">
-              {hi ? '1. अपना exam चुनो' : '1. Choose your exam'}
+              {hi ? '1. अपनी परीक्षा चुनें' : '1. Choose Your Exam'}
             </h2>
             <p className="text-[13.5px] text-[#5B6570] mb-3">
               {hi
-                ? 'चुनी हुई परीक्षा सेव रहेगी — टेस्ट और लिंक उसी के हिसाब से मिलेंगे।'
-                : 'Your choice is saved — tests and links will match your exam.'}
+                ? 'आपका चयन सहेजा जाएगा — मॉक टेस्ट व लिंक उसी परीक्षा के अनुसार दिखेंगे।'
+                : 'Your selection is saved — tests and links will match your exam.'}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {NAV_EXAMS.map((e) => {
@@ -160,9 +160,9 @@ export default function ExploreSheet({
           </section>
 
           {/* 2. Everything for chosen exam */}
-          <section aria-label={hi ? `${exam.labelHi} के लिए सब कुछ` : `Everything for ${exam.label}`}>
+          <section aria-label={hi ? `${exam.labelHi} के लिए सभी सामग्री` : `All material for ${exam.label}`}>
             <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
-              {hi ? `2. ${exam.labelHi} के लिए सब कुछ` : `2. Everything for ${exam.label}`}
+              {hi ? `2. ${exam.labelHi} के लिए सभी सामग्री` : `2. All Material for ${exam.label}`}
             </h2>
             <div className="grid sm:grid-cols-2 gap-2.5">
               {examQuickLinks(exam).map((it) => (
@@ -174,7 +174,7 @@ export default function ExploreSheet({
           {/* 3. Accordion sections */}
           <section aria-label={hi ? 'सभी विकल्प' : 'All options'}>
             <h2 className="text-[17px] font-extrabold text-[#102A43] mb-3">
-              {hi ? '3. या यहाँ से चुनो' : '3. Or pick from here'}
+              {hi ? '3. अन्य विकल्प चुनें' : '3. Choose from Other Options'}
             </h2>
             <div className="space-y-2.5">
               {menus.map((menu) => {

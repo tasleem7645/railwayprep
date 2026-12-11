@@ -159,7 +159,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => (onOpenExplore ? onOpenExplore() : setDrawerOpen(true))}
-                aria-label="Open navigation menu"
+                aria-label="Open all study options"
                 aria-expanded={drawerOpen}
                 aria-controls="railwayprep-drawer"
                 className="xl:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
@@ -170,7 +170,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => handleNav('home')}
-                aria-label="RailwayPrep PRO home"
+                aria-label="RailwayPrep PRO — Home"
                 aria-current={activeTab === 'home' ? 'page' : undefined}
                 className="min-h-[40px] flex items-center gap-1 sm:gap-2 cursor-pointer group shrink-0 text-left"
               >
@@ -467,7 +467,7 @@ export default function Navbar({
           className="lg:hidden fixed inset-0 z-[var(--rp-z-drawer)] flex"
           role="dialog"
           aria-modal="true"
-          aria-label="RailwayPrep Navigation Menu"
+          aria-label="RailwayPrep Navigation"
           id="railwayprep-drawer"
         >
           <div
@@ -501,7 +501,7 @@ export default function Navbar({
                   ref={closeBtnRef}
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  aria-label="Close navigation menu"
+                  aria-label="Close navigation"
                   className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-md bg-[#16324F] text-slate-300 hover:text-white border border-white/15 cursor-pointer"
                 >
                   <X className="w-4 h-4" />

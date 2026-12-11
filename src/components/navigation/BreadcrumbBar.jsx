@@ -6,15 +6,15 @@ import { ChevronRight, Home } from 'lucide-react';
 const LABELS = {
   'super-coaching': ['Notes', 'नोट्स'],
   notes: ['Notes', 'नोट्स'],
-  'daily-quiz': ['Daily Quiz', 'डेली क्विज़'],
-  'hi/daily-quiz': ['Daily Quiz', 'डेली क्विज़'],
-  'current-affairs': ['Current Affairs', 'करंट अफेयर्स'],
-  'hi/current-affairs': ['Current Affairs', 'करंट अफेयर्स'],
+  'daily-quiz': ['Daily Quiz', 'दैनिक क्विज़'],
+  'hi/daily-quiz': ['Daily Quiz', 'दैनिक क्विज़'],
+  'current-affairs': ['Current Affairs', 'समसामयिक घटनाएँ'],
+  'hi/current-affairs': ['Current Affairs', 'समसामयिक घटनाएँ'],
   syllabus: ['Syllabus & Vacancies', 'सिलेबस व रिक्तियाँ'],
-  pricing: ['Plans & Pricing', 'प्लान व कीमत'],
-  books: ['Recommended Books', 'सुझाई गई किताबें'],
-  'free-pdfs': ['Free Notes PDFs', 'मुफ़्त नोट्स PDF'],
-  hi: ['हिंदी होम', 'हिंदी होम'],
+  pricing: ['Plans & Pricing', 'योजनाएँ व शुल्क'],
+  books: ['Recommended Books', 'अनुशंसित पुस्तकें'],
+  'free-pdfs': ['Free Notes PDFs', 'निःशुल्क नोट्स PDF'],
+  hi: ['Hindi Home', 'हिंदी मुख्य पृष्ठ'],
 };
 
 export default function BreadcrumbBar({ activeTab, lang = 'hi', onNavigate }) {
@@ -26,7 +26,7 @@ export default function BreadcrumbBar({ activeTab, lang = 'hi', onNavigate }) {
 
   return (
     <nav
-      aria-label="Breadcrumb"
+      aria-label={hi ? 'पृष्ठ मार्ग' : 'Breadcrumb'}
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 print:hidden"
     >
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13.5px]">
@@ -37,7 +37,7 @@ export default function BreadcrumbBar({ activeTab, lang = 'hi', onNavigate }) {
             className="min-h-[36px] inline-flex items-center gap-1 font-semibold text-[#1D6FB8] hover:underline cursor-pointer touch-manipulation"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
-            {hi ? 'होम' : 'Home'}
+            {hi ? 'मुख्य पृष्ठ' : 'Home'}
           </button>
         </li>
         <li aria-hidden="true" className="text-[#98A2AD]">
