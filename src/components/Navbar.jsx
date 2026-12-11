@@ -8,6 +8,7 @@ import {
 import { MONETIZATION_CONFIG, RAILWAY_EXAM_GOALS } from '../config/monetizationConfig';
 import { LEGAL_PAGE_KEYS } from '../utils/seoConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
+import { buildNavMenus } from './navigation/navData';
 
 export default function Navbar({
   activeTab,
@@ -32,12 +33,13 @@ export default function Navbar({
   theme = 'dark',
   onToggleTheme = null,
   onOpenSearch = null,
+  onNavigate = null,
+  onOpenExplore = null,
 }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [goalDropdownOpen, setGoalDropdownOpen] = useState(false);
-  const [exploreMenuOpen, setExploreMenuOpen] = useState(false);
+  const [openMenuId, setOpenMenuId] = useState(null);
   const closeBtnRef = useRef(null);
-  const exploreRef = useRef(null);
   const goalRef = useRef(null);
 
   const GOALS = RAILWAY_EXAM_GOALS;
@@ -59,16 +61,14 @@ export default function Navbar({
 
   useEffect(() => {
     const onDocClick = (e) => {
-      if (exploreMenuOpen && exploreRef.current && !exploreRef.current.contains(e.target)) {
-        setExploreMenuOpen(false);
-      }
+      
       if (goalDropdownOpen && goalRef.current && !goalRef.current.contains(e.target)) {
         setGoalDropdownOpen(false);
       }
     };
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        setExploreMenuOpen(false);
+        setOpenMenuId(null);
         setGoalDropdownOpen(false);
       }
     };
@@ -78,13 +78,13 @@ export default function Navbar({
       document.removeEventListener('mousedown', onDocClick);
       window.removeEventListener('keydown', onKey);
     };
-  }, [exploreMenuOpen, goalDropdownOpen]);
+  }, [goalDropdownOpen]);
 
   const handleNav = (tab) => {
     setActiveTab(tab);
     setDrawerOpen(false);
     setGoalDropdownOpen(false);
-    setExploreMenuOpen(false);
+    setOpenMenuId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -114,7 +114,7 @@ export default function Navbar({
         { label: `Test Series (${TEST_COUNT_LABEL} Mocks)`, badge: 'LIVE', badgeColor: 'bg-white/10 text-slate-200', icon: CheckSquare, onClick: () => handleNav('mock-tests'), active: activeTab === 'mock-tests' },
         { label: 'Topic-Wise PYQ Bank', badge: 'NEW', badgeColor: 'bg-white/10 text-slate-200', icon: Search, onClick: () => handleNav('pyq-explorer'), active: activeTab === 'pyq-explorer' },
         { label: 'Daily Rapid Quiz', badge: 'STREAK', badgeColor: 'bg-white/10 text-slate-200', icon: Zap, onClick: () => handleNav('daily-quiz'), active: activeTab === 'daily-quiz' },
-        { label: 'गलती डायरी (Mistake CBT)', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
+        { label: 'Mistake Notebook', icon: Bookmark, onClick: () => { setDrawerOpen(false); onOpenMistakes?.(); } },
         { label: 'Solved Shift PDFs', icon: FileText, onClick: () => { setDrawerOpen(false); onOpenPdfModal?.(); } },
       ],
     },
@@ -144,27 +144,6 @@ export default function Navbar({
     },
   ];
 
-  // Clean 5-item primary desktop nav (secondary routes live inside Explore Mega-Menu)
-  const desktopLinks = [
-    { id: 'home', href: '/', label: 'Home' },
-    { id: 'mock-tests', href: '/mock-tests', label: 'Test Series' },
-    { id: 'tools/rrb-answer-key-calculator', href: '/tools/rrb-answer-key-calculator', label: 'Answer Key' },
-    { id: 'pyq-explorer', href: '/pyq-explorer', label: 'PYQ Bank' },
-    { id: 'super-coaching', href: '/super-coaching', label: 'Maths & Notes' },
-  ];
-
-  const isExploreActive =
-    activeTab === 'daily-quiz' ||
-    activeTab === 'pricing' ||
-    activeTab === 'books' ||
-    activeTab === 'syllabus' ||
-    activeTab === 'free-pdfs' ||
-    activeTab === 'current-affairs' ||
-    activeTab === 'rrb' ||
-    String(activeTab).startsWith('rrb/') ||
-    String(activeTab).startsWith('guides') ||
-    (String(activeTab).startsWith('tools') && !String(activeTab).includes('answer-key'));
-
   return (
     <>
       {/* Clean Single-Row Sticky Header with Scroll Elevation & Reading Hairline */}
@@ -179,11 +158,11 @@ export default function Navbar({
             <div className="flex items-center gap-1 sm:gap-2.5 shrink-0 min-w-0">
               <button
                 type="button"
-                onClick={() => setDrawerOpen(true)}
-                aria-label="Open navigation menu"
+                onClick={() => (onOpenExplore ? onOpenExplore() : setDrawerOpen(true))}
+                aria-label="Open all study options"
                 aria-expanded={drawerOpen}
                 aria-controls="railwayprep-drawer"
-                className="lg:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
+                className="xl:hidden w-10 h-10 -ml-1 flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-white/10 transition-colors cursor-pointer touch-manipulation shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
@@ -191,7 +170,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => handleNav('home')}
-                aria-label="RailwayPrep PRO home"
+                aria-label="RailwayPrep PRO — Home"
                 aria-current={activeTab === 'home' ? 'page' : undefined}
                 className="min-h-[40px] flex items-center gap-1 sm:gap-2 cursor-pointer group shrink-0 text-left"
               >
@@ -255,135 +234,93 @@ export default function Navbar({
               </div>
             </div>
 
-            {/* Center: Crisp Focused Navigation + Explore Mega-Dropdown */}
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-              {desktopLinks.map((lnk) => {
-                const isAnswerKeyRoute =
-                  activeTab === 'tools/rrb-answer-key-calculator' ||
-                  (String(activeTab).startsWith('tools/') && String(activeTab).includes('answer-key'));
-                const isActive =
-                  activeTab === lnk.id ||
-                  (lnk.id === 'tools/rrb-answer-key-calculator' && isAnswerKeyRoute);
+            {/* Center: Dropdown selector menus — Exams / Tests / Notes / PYQ / Tools / More */}
+            <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-0.5">
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    handleNav('home');
+                  }
+                }}
+                aria-current={activeTab === 'home' ? 'page' : undefined}
+                className={`rp-press relative min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
+                  activeTab === 'home' ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
+                }`}
+              >
+                Home
+              </a>
+              {buildNavMenus({ testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL }).map((menu) => {
+                const menuTabs = menu.columns.flatMap((c) => c.items.map((i) => i.action.tab));
+                const isActive = menuTabs.some(
+                  (t) => activeTab === t || (t !== 'home' && String(activeTab).startsWith(`${t}/`))
+                );
+                const open = openMenuId === menu.id;
+                const wide = menu.columns.length > 1;
                 return (
-                  <a
-                    key={lnk.id}
-                    href={lnk.href}
-                    onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                        e.preventDefault();
-                        handleNav(lnk.id);
-                      }
-                    }}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`rp-press relative min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center ${
-                      isActive
-                        ? 'text-white bg-white/10 font-bold'
-                        : 'text-slate-300 hover:text-white hover:bg-white/10'
-                    }`}
+                  <div
+                    key={menu.id}
+                    className="relative"
+                    onMouseEnter={() => setOpenMenuId(menu.id)}
+                    onMouseLeave={() => setOpenMenuId((cur) => (cur === menu.id ? null : cur))}
                   >
-                    {lnk.label}
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#F06414]"
-                      />
+                    <button
+                      type="button"
+                      onClick={() => setOpenMenuId(open ? null : menu.id)}
+                      aria-haspopup="true"
+                      aria-expanded={open}
+                      className={`min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                        isActive || open ? 'text-white bg-white/10 font-bold' : 'text-slate-300 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      <span>{menu.label}</span>
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+                      {isActive && (
+                        <span aria-hidden="true" className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#F06414]" />
+                      )}
+                    </button>
+                    {open && (
+                      <div
+                        className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50 ${wide ? 'w-[560px]' : 'w-[320px]'}`}
+                      >
+                        <div className={`rounded-lg bg-white border border-[#DFE3E8] shadow-[0_16px_40px_rgba(16,42,67,0.22)] p-4 grid gap-5 ${wide ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                          {menu.columns.map((col) => (
+                            <div key={col.heading}>
+                              <div className="px-2 pb-2 text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
+                                {col.heading}
+                              </div>
+                              <div className="space-y-0.5">
+                                {col.items.map((it) => (
+                                  <button
+                                    key={`${it.label}-${it.action.tab}-${it.action.search || ''}-${it.action.hubMode || ''}`}
+                                    type="button"
+                                    onClick={() => {
+                                      setOpenMenuId(null);
+                                      if (onNavigate) onNavigate(it.action);
+                                      else handleNav(it.action.tab);
+                                    }}
+                                    aria-current={activeTab === it.action.tab ? 'page' : undefined}
+                                    className="w-full min-h-[48px] text-left px-2.5 py-2 rounded-md hover:bg-[#FFF3EC] transition-colors cursor-pointer"
+                                  >
+                                    <span className="flex items-center gap-2">
+                                      <span className="text-[14.5px] font-bold text-[#1C2733] leading-snug">{it.label}</span>
+                                      {it.badge && (
+                                        <span className="px-1.5 py-0.5 rounded bg-[#F06414] text-white text-[9px] font-bold leading-none">{it.badge}</span>
+                                      )}
+                                    </span>
+                                    <span className="block text-[12.5px] text-[#5B6570] leading-snug mt-0.5">{it.sub}</span>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     )}
-                  </a>
+                  </div>
                 );
               })}
-
-              {/* Explore Tools & Guides Mega-Menu */}
-              <div ref={exploreRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setExploreMenuOpen((prev) => !prev)}
-                  aria-haspopup="true"
-                  aria-expanded={exploreMenuOpen}
-                  className={`min-h-[44px] px-2.5 xl:px-3 py-2 rounded-md text-[13px] xl:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1 ${
-                    isExploreActive || exploreMenuOpen
-                      ? 'text-white bg-white/10 font-bold'
-                      : 'text-slate-300 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  <span>Tools</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${exploreMenuOpen ? 'rotate-180' : ''}`} />
-                </button>
-
-                {exploreMenuOpen && (
-                  <div className="absolute left-1/2 -translate-x-1/2 mt-2.5 w-[520px] rounded-lg bg-[#16324F] border border-white/15 shadow-lg p-4 z-50 grid grid-cols-2 gap-4">
-                    <div>
-                      <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Smart Aspirant Tools
-                      </div>
-                      <div className="space-y-0.5">
-                        {[
-                          { tab: 'tools/rrb-paramedical-answer-key-calculator', label: 'Paramedical 2026 Key (OUT)', sub: 'CEN 05/2026 Marks & ₹10 Gift', icon: FileText },
-                          { tab: 'tools/ai-photo-doubt-solver', label: 'AI Photo Doubt Solver', sub: 'Snap Q → Instant Trick', icon: Sparkles },
-                          { tab: 'tools/railway-pyq-weightage-repeated', label: 'PYQ Weightage Matrix', sub: `${PYQ_COUNT_LABEL} Qs Trend Radar`, icon: BarChart3 },
-                          { tab: 'tools/alp-cbat-psycho-test', label: 'ALP CBAT Psycho Simulator', sub: '5 Batteries • T-Score 42+', icon: Zap },
-                          { tab: 'tools/rrb-medical-eye-test-simulator', label: 'A-1 / A-2 Medical Eye Test', sub: 'Ishihara & 6/6 Acuity', icon: Eye },
-                          { tab: 'tools/rrb-document-verification-checker', label: 'DV & Caste Date Checker', sub: 'OBC-NCL & EWS Rules', icon: ShieldCheck },
-                          { tab: 'tools', label: 'View All 17+ Free Tools', sub: 'Cutoffs, Resizer & Salary', icon: Calculator },
-                        ].map((item) => {
-                          const Icon = item.icon;
-                          return (
-                            <button
-                              key={item.tab}
-                              type="button"
-                              onClick={() => handleNav(item.tab)}
-                              aria-current={activeTab === item.tab ? 'page' : undefined}
-                              className="w-full text-left px-2.5 py-2 rounded-md hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
-                            >
-                              <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-[#FF9E5E] flex items-center justify-center shrink-0">
-                                <Icon className="w-3.5 h-3.5" />
-                              </span>
-                              <div className="min-w-0">
-                                <div className="text-xs font-bold text-white truncate">{item.label}</div>
-                                <div className="text-[10px] text-slate-400 truncate">{item.sub}</div>
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Study, Zones &amp; Plans
-                      </div>
-                      <div className="space-y-0.5">
-                        {[
-                          { tab: 'daily-quiz', label: 'Daily Rapid Quiz', sub: '10 Qs • Build Study Streak', icon: Flame },
-                          { tab: 'current-affairs', label: 'Daily Railway GK & CA', sub: 'Vande Bharat & Kavach', icon: Compass },
-                          { tab: 'rrb', label: 'All 21 RRB Zone Portals', sub: 'Admit Cards & Cutoffs', icon: MapPin },
-                          { tab: 'guides', label: 'Exam & Formula Guides', sub: '9 In-Depth Handbooks', icon: BookOpen },
-                          { tab: 'free-pdfs', label: 'Free Formula & Notes PDFs', sub: 'Printable A4 Packs', icon: FileText },
-                          { tab: 'pricing', label: `Plans & Pricing (₹${MONETIZATION_CONFIG.payments.passProPrice})`, sub: 'Compare Free vs Pass Pro', icon: Crown },
-                        ].map((item) => {
-                          const Icon = item.icon;
-                          return (
-                            <button
-                              key={item.tab}
-                              type="button"
-                              onClick={() => handleNav(item.tab)}
-                              aria-current={activeTab === item.tab ? 'page' : undefined}
-                              className="w-full text-left px-2.5 py-2 rounded-md hover:bg-white/10 transition-colors flex items-center gap-2.5 cursor-pointer"
-                            >
-                              <span className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-[#FF9E5E] flex items-center justify-center shrink-0">
-                                <Icon className="w-3.5 h-3.5" />
-                              </span>
-                              <div className="min-w-0">
-                                <div className="text-xs font-bold text-white truncate">{item.label}</div>
-                                <div className="text-[10px] text-slate-400 truncate">{item.sub}</div>
-                              </div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
             </nav>
 
             {/* Right: Search + Theme Toggle + Language + Streak + Pass Pro + Account */}
@@ -438,9 +375,9 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
-                aria-label={selectedLang === 'hi' ? 'Switch language to English' : 'भाषा हिंदी में बदलें (Switch language to Hindi)'}
+                aria-label={selectedLang === 'hi' ? 'Switch study content language to English' : 'Switch study content language to Hindi'}
                 className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
-                title="Switch Language (हिंदी / English)"
+                title="Study Content Language (English / Hindi)"
               >
                 <span className="sm:hidden text-white font-bold">{selectedLang === 'hi' ? 'हिंदी' : 'EN'}</span>
                 <span className="hidden sm:flex items-center gap-1">
@@ -529,7 +466,7 @@ export default function Navbar({
           className="lg:hidden fixed inset-0 z-[var(--rp-z-drawer)] flex"
           role="dialog"
           aria-modal="true"
-          aria-label="RailwayPrep Navigation Menu"
+          aria-label="RailwayPrep Navigation"
           id="railwayprep-drawer"
         >
           <div
@@ -563,7 +500,7 @@ export default function Navbar({
                   ref={closeBtnRef}
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  aria-label="Close navigation menu"
+                  aria-label="Close navigation"
                   className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-md bg-[#16324F] text-slate-300 hover:text-white border border-white/15 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
