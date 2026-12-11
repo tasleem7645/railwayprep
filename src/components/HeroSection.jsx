@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { examFromGoal } from './navigation/navData';
+import { examFromGoal, NAV_EXAMS } from './navigation/navData';
 import {
   ArrowRight,
   BookOpen,
@@ -56,6 +56,7 @@ export default function HeroSection({
   onOpenExam,
   onOpenSearch,
   selectedGoal = '',
+  onSelectGoal = null,
   onNavigate = null,
   selectedLang = 'hi',
   publicStats = null,
@@ -80,7 +81,7 @@ export default function HeroSection({
   };
 
   return (
-    <section className="bg-white border-b border-[#DFE3E8]">
+    <section className="bg-[#F5F8FC]">
       {/* Prominent answer-key announcement (no invented counts) */}
       {(onOpenParamedicalKey || onOpenAnswerKey) && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
@@ -115,7 +116,7 @@ export default function HeroSection({
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[12px] text-[#68707A] mb-3">
           <span>Home</span>
           <ChevronRight className="w-3 h-3" aria-hidden="true" />
@@ -124,41 +125,22 @@ export default function HeroSection({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-7">
-            <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
-              Crack Railway Exams 2026
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF1F8] text-[#33506E] text-[12.5px] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#F06414]" aria-hidden="true" />
+              Our Goal: Your RRB Selection
+            </span>
+            <h1 className="mt-4 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold text-[#102A43] leading-[1.12] tracking-tight">
+              Crack Your Railway Exam with Smart Practice
             </h1>
-            <p className="mt-2.5 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-xl">
-              Bilingual (हिंदी + English) CBT mock tests in the TCS iON pattern, previous-year
-              questions with solutions, answer-key score checking, and NCERT-based revision notes
-              for ALP, NTPC, Group D, Technician, JE and RPF.
+            <p className="mt-3 text-[15.5px] sm:text-[17px] text-[#4A5A6A] leading-relaxed max-w-xl">
+              Attempt full-length, exam-accurate mock tests in Hindi and English with instant
+              solutions and All-India rank analysis.
             </p>
-
-            {/* Stats: clean 2x2 grid on mobile, 4 columns on larger screens */}
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 border border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
-              <button type="button" onClick={() => onOpenTab?.('mock-tests')} className="min-h-[56px] px-4 py-3 border-b border-r border-[#DFE3E8] sm:border-b-0 text-left cursor-pointer hover:bg-[#F7F8FA]">
-                <span className="block text-[12.5px] text-[#68707A]">Mock Tests</span>
-                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">1,075+</span>
-              </button>
-              <button type="button" onClick={() => onOpenTab?.('pyq-explorer')} className="min-h-[56px] px-4 py-3 border-b border-[#DFE3E8] sm:border-b-0 sm:border-r text-left cursor-pointer hover:bg-[#F7F8FA]">
-                <span className="block text-[12.5px] text-[#68707A]">PYQ Practice</span>
-                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">21,483+</span>
-              </button>
-              <button type="button" onClick={() => (onOpenPassPro ? onOpenPassPro() : onOpenTab?.('pricing'))} className="min-h-[56px] px-4 py-3 border-r border-[#DFE3E8] text-left cursor-pointer hover:bg-[#F7F8FA]">
-                <span className="block text-[12.5px] text-[#68707A]">Pass Pro</span>
-                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">
-                  ₹49<span className="text-[12.5px] font-medium text-[#68707A]">/year</span>
-                </span>
-              </button>
-              <div className="px-4 py-3">
-                <span className="block text-[12.5px] text-[#68707A]">Negative marking</span>
-                <span className="mt-0.5 block text-[17px] font-bold text-[#102A43] tabular-nums">−0.33</span>
-              </div>
-            </div>
 
             {(() => {
               const exam = examFromGoal(selectedGoal);
               return (
-                <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <>
                   <button
                     type="button"
                     onClick={() => {
@@ -170,21 +152,40 @@ export default function HeroSection({
                         onStartMock?.();
                       }
                     }}
-                    className="rp-btn-primary min-h-[48px] px-5 cursor-pointer"
+                    className="mt-5 w-full sm:w-auto min-h-[54px] px-8 rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] shadow-[0_6px_18px_rgba(194,78,10,0.28)] text-white text-[16.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors touch-manipulation"
                   >
-                    <Play className="w-4 h-4 fill-white" aria-hidden="true" />
-                    {exam.testSearch ? `Start ${exam.label} Mock Test` : `${exam.label} Practice Sets`}
-                    <span className="text-[11px] font-medium text-white">Free · No login needed</span>
+                    Start Practising Free
+                    <ArrowRight className="w-5 h-5" aria-hidden="true" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={onExploreNotes}
-                    className="rp-btn-secondary min-h-[48px] px-5 cursor-pointer"
+                  <p className="mt-3.5 text-[13.5px] sm:text-[14px] text-[#5B6570] tabular-nums">
+                    1,075+ Mock Tests · 21,483+ PYQs · No login needed
+                  </p>
+                  <div
+                    className="mt-5 flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    role="group"
+                    aria-label="Choose your exam"
                   >
-                    <BookOpen className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
-                    Notes
-                  </button>
-                </div>
+                    {NAV_EXAMS.map((e) => {
+                      const active = e.id === exam.id;
+                      const short = { ntpc: 'NTPC', alp: 'ALP', groupd: 'Group D', rpf: 'RPF', technician: 'Technician', je: 'JE' }[e.id] || e.label;
+                      return (
+                        <button
+                          key={e.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => onSelectGoal?.(e.goal)}
+                          className={`shrink-0 min-h-[44px] px-5 rounded-full text-[14.5px] font-semibold cursor-pointer transition-colors touch-manipulation ${
+                            active
+                              ? 'bg-[#102A43] text-white shadow-[0_4px_12px_rgba(16,42,67,0.25)]'
+                              : 'bg-white text-[#33506E] border border-[#D7E3EF] hover:border-[#102A43]'
+                          }`}
+                        >
+                          {short}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
               );
             })()}
 
@@ -213,7 +214,7 @@ export default function HeroSection({
           </div>
 
           {/* Live sample question */}
-          <div className="lg:col-span-5 rp-card p-4 sm:p-5">
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E3EAF2] shadow-[0_8px_28px_rgba(16,42,67,0.08)] p-5 sm:p-6">
             <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#DFE3E8]">
               <div>
                 <h2 className="text-[16px] font-semibold text-[#1C2733]">Try a sample question</h2>
@@ -281,7 +282,7 @@ export default function HeroSection({
         </div>
 
         {/* Exam cards */}
-        <h2 className="mt-7 mb-3 text-[20px] font-bold text-[#102A43]">Choose your exam</h2>
+        <h2 className="mt-8 mb-3 text-[20px] sm:text-[22px] font-bold text-[#102A43]">Choose your exam</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
           {TARGET_EXAMS.map((exam) => {
             const Icon = exam.icon;
@@ -290,7 +291,7 @@ export default function HeroSection({
                 key={exam.id}
                 href={exam.href}
                 onClick={openExam(exam)}
-                className="rp-card block p-3.5 sm:p-4 text-left cursor-pointer hover:border-[#C3CCD4]"
+                className="block bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 text-left cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow"
               >
                 <Icon className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
                 <span className="mt-2 block text-[15px] font-semibold text-[#1C2733] leading-snug">

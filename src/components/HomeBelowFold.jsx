@@ -1,6 +1,5 @@
 import React, { lazy, Suspense } from 'react';
 import LiveMegaBanner from './LiveMegaBanner';
-import LiveTestHomeCard from './LiveTestHomeCard';
 import AdBanner from './AdBanner';
 import HomeShowcaseSections from './HomeShowcaseSections';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -37,13 +36,6 @@ export default function HomeBelowFold({
 }) {
   return (
     <>
-      <LiveTestHomeCard
-        railwayTests={railwayTests}
-        onStartMock={onStartMock}
-        onOpenLiveTests={() => onSetActiveTab('live-tests', '')}
-        loadingTestId={loadingTestId}
-      />
-
       <LiveMegaBanner
         railwayTests={railwayTests}
         onStartLiveMega={(payload) => onStartMock(payload)}

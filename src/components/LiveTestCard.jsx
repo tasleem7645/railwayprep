@@ -118,7 +118,7 @@ export default function LiveTestCard({
 
   return (
     <article
-      className={`rounded-lg border border-l-[6px] bg-white shadow-[0_2px_8px_rgba(16,42,67,0.10)] ${
+      className={`relative overflow-hidden rounded-3xl border bg-white shadow-[0_8px_28px_rgba(16,42,67,0.08)] ${
         state === 'live' ? 'border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border-[#DFE3E8] border-l-[#C24E0A]'
       } ${compact ? 'p-4' : 'p-4 sm:p-5'}`}
     >

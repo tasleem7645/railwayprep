@@ -6,6 +6,8 @@ import ContinueTestsSection from './ContinueTestsSection';
 import ContinueReadingCard from './ContinueReadingCard';
 import QuickSelector from './navigation/QuickSelector';
 import PassProValueSection from './PriceComparisonSection';
+import LiveTestHomeCard from './LiveTestHomeCard';
+import HomeDesignASections from './HomeDesignASections';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const HomeBelowFold = lazyWithRetry(() => import('./HomeBelowFold'), lazy);
@@ -72,6 +74,7 @@ export default function HomePageView({
           onSetActiveTab('super-coaching');
         }}
         selectedGoal={selectedGoal}
+        onSelectGoal={onSelectGoal}
         onNavigate={onNavigate}
         onOpenPassPro={(tab, pk) => onOpenPassPro(tab, pk)}
         onOpenAnswerKey={() => onSetActiveTab('tools/rrb-answer-key-calculator')}
@@ -81,6 +84,25 @@ export default function HomePageView({
         onOpenSearch={onOpenSearch}
         selectedLang={selectedLang}
         publicStats={publicStats}
+      />
+
+      <div className="bg-[#F5F8FC] pb-2">
+        <LiveTestHomeCard
+          railwayTests={railwayTests}
+          onStartMock={onStartMock}
+          onOpenLiveTests={() => onSetActiveTab('live-tests', '')}
+          loadingTestId={loadingTestId}
+        />
+      </div>
+
+      <HomeDesignASections
+        onOpenTab={(tab) => { onSetActiveTab(tab, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        onStartMock={onStartMock}
+        onOpenPassPro={onOpenPassPro}
+        onOpenMistakes={onOpenMistakes}
+        onExploreNotes={() => { onSetNotesHubMode('home'); onSetActiveTab('super-coaching'); }}
+        getTestAccess={getTestAccess}
+        loadingTestId={loadingTestId}
       />
 
       {/* Real-Time 21-RRB Official Notices Ticker & On-Demand Modal */}
