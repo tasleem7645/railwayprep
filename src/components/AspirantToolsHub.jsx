@@ -250,10 +250,11 @@ export default function AspirantToolsHub({
     : toolStep === 'content' && !activeTool ? 'tool'
     : toolStep;
   const showToolPanel = step === 'content' && Boolean(activeTool);
+  const isAnswerKeyPanel = showToolPanel && activeTool === 'answer-key';
 
   return (
     <div className="bg-white text-[#1C2733]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+    <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${isAnswerKeyPanel ? 'py-3 space-y-3' : 'py-5 sm:py-7 space-y-5'}`}>
       <div>
         <nav aria-label="Breadcrumb" className="text-xs text-[#68707A] flex items-center gap-1.5 flex-wrap">
           <span>RailwayPrep</span>
@@ -270,16 +271,19 @@ export default function AspirantToolsHub({
         <h1 className="text-xl font-bold text-[#102A43] mt-2">
           {showToolPanel && selectedTool ? selectedTool.label : 'Railway Aspirant Tools'}
         </h1>
+        {!isAnswerKeyPanel && (
         <p className="text-[13px] text-[#68707A] mt-1">
           {showToolPanel && selectedTool
             ? selectedTool.desc
             : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
         </p>
+        )}
       </div>
 
       {/* Step-by-step selector: Category -> Tool -> tool panel. Choosing
           an option hides that step's list and shows only the next step;
           chosen steps stay in the path bar with Back / Change. */}
+      {!isAnswerKeyPanel && (
       <section aria-label="Select a tool" className="space-y-3">
         {step !== 'category' && (
           <StepPathBar
@@ -338,6 +342,7 @@ export default function AspirantToolsHub({
           />
         )}
       </section>
+      )}
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {showToolPanel && activeTool === 'answer-key' && (

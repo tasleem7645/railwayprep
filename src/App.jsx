@@ -2053,9 +2053,11 @@ export default function App() {
 
           {isToolRoute(activeTab) && (
             <>
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
-              </div>
+              {!activeTab.includes('answer-key') && (
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+                  <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                </div>
+              )}
               <AspirantToolsHub
                 initialTool={extractToolSubTab(activeTab)}
                 initialRouteKey={activeTab}
@@ -2076,6 +2078,11 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />
+              {activeTab.includes('answer-key') && (
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+                  <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                </div>
+              )}
             </>
           )}
 

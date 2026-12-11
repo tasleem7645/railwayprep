@@ -234,6 +234,9 @@ export default function AnswerKeyCheckerPanel({
   const [ccaaPct, setCcaaPct] = useState('');
   const [shareAnon, setShareAnon] = useState(true);
   const [copiedBookmarklet, setCopiedBookmarklet] = useState(false);
+  const [showOptional, setShowOptional] = useState(false);
+  const resultRef = useRef(null);
+  const lastScrolledShiftRef = useRef('');
 
   const fileRef = useRef(null);
 
@@ -344,7 +347,7 @@ export default function AnswerKeyCheckerPanel({
     setParseError('');
     if (isDigialmLoginPortalUrl(rewritten)) {
       setUrlStatusMsg(
-        'Yeh Official Login URL hai — pehle Digialm mein Login karein, Candidate Response kholein, aur fir us Response Sheet page ka URL paste karein.'
+        'This is the official login link. Log in on Digialm, open Candidate Response, then paste that response-sheet link here.'
       );
       return;
     }
@@ -362,6 +365,12 @@ export default function AnswerKeyCheckerPanel({
         setParseError('Your clipboard is empty. Copy the Digialm answer key URL from your browser first.');
         return;
       }
+      if (/Question ID|Chosen Option|rightAns/i.test(clip)) {
+        setInputTab('html');
+        setRawInput(clip);
+        evaluateHtmlInput(clip, markingMode, 'clipboard_html');
+        return;
+      }
       const rewritten = normalizeAnswerKeyUrl(clip);
       setAnswerKeyUrl(rewritten);
       if (isDigialmLoginPortalUrl(rewritten)) {
@@ -371,17 +380,39 @@ export default function AnswerKeyCheckerPanel({
         return;
       }
       if (isLikelyAnswerKeyUrl(rewritten)) {
-        prefetchAnswerKeyHtml(rewritten);
-        setUrlStatusMsg('URL pasted & prefetched! Click Calculate.');
+        setUrlStatusMsg('Link pasted — checking your score…');
+        handleFetchAndCalculateUrl(rewritten);
+      } else {
+        setParseError('That does not look like an official answer key link. Paste the full Digialm response-sheet link, or upload the saved .HTML file.');
       }
     } catch {
       setParseError('The browser did not allow clipboard access. Paste directly into the URL box (Ctrl+V, or long-press and tap Paste).');
     }
   };
 
-  const handleFetchAndCalculateUrl = async () => {
+  // Instant check: pasting a valid link (or sheet HTML) starts checking immediately.
+  const handleHeroPaste = (e) => {
+    const text = (e.clipboardData?.getData('text') || '').trim();
+    if (!text) return;
+    if (/Question ID|Chosen Option|rightAns/i.test(text)) {
+      e.preventDefault();
+      setInputTab('html');
+      setRawInput(text);
+      evaluateHtmlInput(text, markingMode, 'clipboard_html');
+      return;
+    }
+    const rewritten = normalizeAnswerKeyUrl(text);
+    if (isLikelyAnswerKeyUrl(rewritten) && !isDigialmLoginPortalUrl(rewritten)) {
+      e.preventDefault();
+      setAnswerKeyUrl(rewritten);
+      setUrlStatusMsg('Link pasted — checking your score…');
+      handleFetchAndCalculateUrl(rewritten);
+    }
+  };
+
+  const handleFetchAndCalculateUrl = async (urlOverride) => {
     setParseError('');
-    const norm = normalizeAnswerKeyUrl(answerKeyUrl);
+    const norm = normalizeAnswerKeyUrl(typeof urlOverride === 'string' ? urlOverride : answerKeyUrl);
     setAnswerKeyUrl(norm);
     if (isDigialmLoginPortalUrl(norm)) {
       setParseError(
@@ -567,6 +598,16 @@ export default function AnswerKeyCheckerPanel({
   useEffect(() => {
     setPngPreviewAsset(null);
   }, [result]);
+
+  // Smooth-scroll to the score summary as soon as a new result is ready.
+  useEffect(() => {
+    if (!result?.shiftKey || lastScrolledShiftRef.current === result.shiftKey) return;
+    lastScrolledShiftRef.current = result.shiftKey;
+    const t = setTimeout(() => {
+      resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+    return () => clearTimeout(t);
+  }, [result?.shiftKey]);
 
   useEffect(() => {
     if (!pngPreviewAsset || !result) return undefined;
@@ -948,16 +989,12 @@ export default function AnswerKeyCheckerPanel({
   const showBranchField = ['tech3-2024', 'alp-cbt1', 'cbt2'].includes(activeExamPreset);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 pb-28 lg:pb-10">
       {/* TOP EXAM TRACK SWITCHER + VISUAL STEP WORKFLOW */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 shadow-lg space-y-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Free answer key check · Score, rank and cutoff estimate</span>
-            </div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
+      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 sm:p-6 shadow-lg space-y-3">
+        <div className="space-y-3">
+          <div>
+            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white flex items-center gap-2">
               <FileCheck2 className="w-6 h-6 text-teal-400 shrink-0" />
               <span>
                 {isParamedicalView
@@ -965,73 +1002,99 @@ export default function AnswerKeyCheckerPanel({
                   : 'RRB Answer Key Checker — Score, Rank and Cutoff'}
               </span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
-              Paste your official answer key link or upload the saved file to see your marks after negative marking, your rank among students who checked here, and the expected cutoff for your zone.
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+              Paste your official answer key link — your score, rank and zone cutoff appear instantly. Free, no login needed.
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 border border-slate-800 text-xs">
-                <span className="text-[10px] font-bold uppercase text-teal-400">Direct Link:</span>
-                <code className="font-mono text-[11px] sm:text-xs font-semibold text-cyan-200 select-all">
-                  {directCheckerUrl.replace(/^https?:\/\//, '')}
-                </code>
-                <button
-                  type="button"
-                  onClick={handleCopyCheckerUrl}
-                  className="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/35 text-teal-200 text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
-                >
-                  {copiedCheckerUrl ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleLoadSample}
-                className="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Try Sample Shift Demo</span>
-              </button>
-            </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <div className="rp-keep-dark relative rounded-xl overflow-hidden border border-slate-800 bg-[#0B1120] aspect-[16/9]">
-              <img
-                src="/images/slide-answer-key.webp"
-                alt="RailwayPrep answer key checker"
-                width="1200"
-                height="670"
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                className="w-full h-full object-cover"
+          {/* INSTANT ACTION ZONE: paste link -> auto check */}
+          <div className="space-y-2.5">
+            <div className="flex gap-2">
+              <input
+                type="url"
+                inputMode="url"
+                autoComplete="off"
+                aria-label="Official answer key link"
+                value={answerKeyUrl}
+                onChange={(e) => handleUrlChange(e.target.value)}
+                onPaste={handleHeroPaste}
+                onKeyDown={(e) => { if (e.key === 'Enter') handleFetchAndCalculateUrl(); }}
+                placeholder="Paste your answer key link here…"
+                className="flex-1 min-w-0 min-h-[52px] rounded-2xl bg-slate-950 border-2 border-teal-500/50 focus:border-teal-400 focus:outline-none px-3.5 text-sm font-mono text-white placeholder-slate-500 placeholder:font-sans"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-bold">
-                <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-teal-300">
-                  1. Paste your link
-                </span>
-                <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-amber-300">
-                  2. See score and rank
-                </span>
+              <button
+                type="button"
+                onClick={handlePasteUrlFromClipboard}
+                className="min-h-[52px] px-3.5 sm:px-4 rounded-2xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-200 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+              >
+                <ClipboardPaste className="w-4 h-4" />
+                <span>Paste</span>
+              </button>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={fetchingUrl}
+                onClick={() => handleFetchAndCalculateUrl()}
+                className="flex-1 min-h-[52px] px-4 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-105 disabled:opacity-60 text-white rp-keep-white font-black text-sm sm:text-base cursor-pointer shadow-lg shadow-orange-950/40"
+              >
+                {fetchingUrl ? 'Checking your answer key…' : 'Check My Score & Rank →'}
+              </button>
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                className="min-h-[52px] px-3.5 sm:px-4 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+              >
+                <Upload className="w-4 h-4 text-teal-400" />
+                <span className="hidden min-[420px]:inline">Upload .HTML</span>
+                <span className="min-[420px]:hidden">Upload</span>
+              </button>
+            </div>
+            {fetchingUrl && (
+              <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" role="progressbar" aria-label="Checking answer key">
+                <div className="h-full w-1/2 rounded-full bg-teal-400 animate-pulse" />
               </div>
+            )}
+            {urlStatusMsg && !fetchingUrl && (
+              <div className="text-[11px] text-cyan-300 font-bold bg-cyan-500/10 border border-cyan-500/30 rounded-xl px-3 py-2">
+                {urlStatusMsg}
+              </div>
+            )}
+            {parseError && inputTab === 'url' && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2" role="alert">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{parseError}</span>
+              </div>
+            )}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold">
+              <button type="button" onClick={handleLoadSample} className="text-amber-300 hover:text-amber-200 underline underline-offset-2 cursor-pointer py-1">
+                Try a sample shift
+              </button>
+              <button
+                type="button"
+                onClick={() => { setInputTab('manual'); setParseError(''); }}
+                className="text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer py-1"
+              >
+                No link? Check rank by marks
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyCheckerUrl}
+                className="text-slate-400 hover:text-slate-200 inline-flex items-center gap-1 cursor-pointer py-1"
+              >
+                {copiedCheckerUrl ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                <span>{copiedCheckerUrl ? 'Checker link copied' : 'Copy checker link to share'}</span>
+              </button>
+              <span className="text-slate-500 inline-flex items-center gap-1">
+                <Lock className="w-3 h-3 text-emerald-400" /> Name &amp; roll number stay private
+              </span>
             </div>
           </div>
         </div>
 
         {/* Dedicated Exam Calculator Quick Links */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80">
-          <span className="text-[10px] font-black uppercase text-slate-400 mr-1">Exam Shortcuts:</span>
+        <div className="flex flex-nowrap items-center gap-2 pt-2 border-t border-slate-800/80 overflow-x-auto pb-1 pr-2 [-webkit-overflow-scrolling:touch]">
+          <span className="text-[10px] font-black uppercase text-slate-400 mr-1 shrink-0">Exams:</span>
           {QUICK_EXAM_SWITCHER.map((item) => {
             const isCurr = initialRouteKey === item.route || examPreset === item.preset;
             return (
@@ -1042,7 +1105,7 @@ export default function AnswerKeyCheckerPanel({
                   setExamPreset(item.preset);
                   onNavigateRoute?.(item.route);
                 }}
-                className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
                   isCurr
                     ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/60'
                     : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
@@ -1119,7 +1182,6 @@ export default function AnswerKeyCheckerPanel({
         )}
       </div>
 
-      <AnswerKeyHowItWorks />
 
       {/* FRIEND VS-BATTLE CHALLENGE BANNER (When opened via ?fs= friend rank share URL) */}
       {friendBenchmark && (
@@ -1155,10 +1217,10 @@ export default function AnswerKeyCheckerPanel({
       {/* MAIN TWO-COLUMN CHECKER + REPORT GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         {/* LEFT COLUMN: INPUTS, MARKING RULES & PROFILE */}
-        <div className="lg:col-span-5 bg-slate-900/75 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+        <div className="lg:col-span-5 bg-slate-900/75 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl space-y-4">
           <GuidedSteps hasSheet={Boolean(answerKeyUrl || rawInput || fileName)} hasResult={Boolean(result)} />
           <CascadingExamSelector presets={RANK_EXAM_PRESETS} examPreset={examPreset} onSelectPreset={setExamPreset} />
-          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">Step 2 · Add your response sheet</div>
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">Other ways to check</div>
           {/* 3 Input Modes */}
           <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-950 border border-slate-800 text-[11px] font-black">
             <button
@@ -1172,7 +1234,7 @@ export default function AnswerKeyCheckerPanel({
               }`}
             >
               <Link2 className="w-3.5 h-3.5 shrink-0" />
-              <span>Paste URL</span>
+              <span>Link Help</span>
             </button>
             <button
               type="button"
@@ -1185,7 +1247,7 @@ export default function AnswerKeyCheckerPanel({
               }`}
             >
               <Upload className="w-3.5 h-3.5 shrink-0" />
-              <span>Upload .HTML</span>
+              <span>Upload / Paste</span>
             </button>
             <button
               type="button"
@@ -1202,41 +1264,12 @@ export default function AnswerKeyCheckerPanel({
             </button>
           </div>
 
-          {/* MODE 1: DIRECT ANSWER KEY URL */}
+          {/* MODE 1: LINK HELP (paste field is in the hero above) */}
           {inputTab === 'url' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-extrabold text-slate-200">
-                  Official Digialm / TCS iON Answer Key URL
-                </label>
-                <button
-                  type="button"
-                  onClick={handlePasteUrlFromClipboard}
-                  className="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <ClipboardPaste className="w-3.5 h-3.5" />
-                  <span>Paste URL</span>
-                </button>
-              </div>
-              <input
-                type="url"
-                value={answerKeyUrl}
-                onChange={(e) => handleUrlChange(e.target.value)}
-                placeholder="https://cdn.digialm.com/... or https://rrb.digialm.com/..."
-                className="w-full rounded-2xl bg-slate-950 border border-slate-700 focus:border-teal-400 focus:outline-none px-3.5 py-3 text-xs font-mono text-white placeholder-slate-500"
-              />
-              {answerKeyUrl.includes('cdn.digialm.com') && (
-                <div className="text-[11px] text-teal-300 font-bold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Link accepted. You can calculate your score now.</span>
-                </div>
-              )}
-              {urlStatusMsg && (
-                <div className="text-[11px] text-cyan-300 font-bold bg-cyan-500/10 border border-cyan-500/30 rounded-xl px-3 py-2">
-                  {urlStatusMsg}
-                </div>
-              )}
-
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Paste the link in the box at the top — checking starts automatically. Your exam and shift are detected from the response sheet itself.
+              </p>
               {/* Chrome Mobile / Locked Portal 1-Tap Bookmarklet Helper */}
               <div className="rounded-xl bg-slate-950/70 border border-slate-800/90 px-3 py-2 text-[11px]">
                 <button
@@ -1300,6 +1333,14 @@ export default function AnswerKeyCheckerPanel({
                 rows={4}
                 value={rawInput}
                 onChange={(e) => setRawInput(e.target.value)}
+                onPaste={(e) => {
+                  const text = (e.clipboardData?.getData('text') || '').trim();
+                  if (/Question ID|Chosen Option|rightAns/i.test(text)) {
+                    e.preventDefault();
+                    setRawInput(text);
+                    evaluateHtmlInput(text, markingMode, 'clipboard_html');
+                  }
+                }}
                 placeholder="Or paste the response sheet HTML / text copied from Chrome here..."
                 className="w-full rounded-2xl bg-slate-950 border border-slate-800 focus:border-teal-500 focus:outline-none p-3 text-xs font-mono text-slate-200"
               />
@@ -1410,7 +1451,7 @@ export default function AnswerKeyCheckerPanel({
                     key={c}
                     type="button"
                     onClick={() => setCategory(c)}
-                    className={`py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
+                    className={`min-h-[40px] py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
                       category === c
                         ? 'bg-teal-500 text-slate-950 border-teal-400'
                         : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700'
@@ -1422,7 +1463,33 @@ export default function AnswerKeyCheckerPanel({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label className="text-[10px] font-bold text-slate-400 block mb-1">Your RRB zone</label>
+                <select
+                  value={zoneCode}
+                  onChange={(e) => setZoneCode(e.target.value)}
+                  className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 min-h-[44px] py-2 text-xs font-bold text-white"
+                >
+                  {ZONES_LIST.map((z) => (
+                    <option key={z.code} value={z.code}>
+                      {z.code === 'ALL' ? 'All-India Average' : `${z.name} (${z.competition})`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+            <button
+              type="button"
+              onClick={() => setShowOptional((v) => !v)}
+              aria-expanded={showOptional}
+              className="w-full min-h-[44px] px-3 rounded-xl bg-slate-900 border border-slate-800 text-left text-xs font-black text-slate-200 flex items-center justify-between cursor-pointer"
+            >
+              <span>Your details (optional) — reservation, gender, state, branch</span>
+              {showOptional ? <ChevronUp className="w-4 h-4 text-teal-400 shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />}
+            </button>
+            {showOptional && (
+            <>
+            <div>
               <div>
                 <label className="text-[10px] font-bold text-slate-400 block mb-1">Reservation (PwBD / Ex-Servicemen)</label>
                 <select
@@ -1433,20 +1500,6 @@ export default function AnswerKeyCheckerPanel({
                   {HORIZONTAL_RESERVATIONS.map((r) => (
                     <option key={r.id} value={r.id}>
                       {r.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="text-[10px] font-bold text-slate-400 block mb-1">Your RRB zone</label>
-                <select
-                  value={zoneCode}
-                  onChange={(e) => setZoneCode(e.target.value)}
-                  className="w-full rounded-xl bg-slate-900 border border-slate-800 px-2.5 py-2 text-xs font-bold text-white"
-                >
-                  {ZONES_LIST.map((z) => (
-                    <option key={z.code} value={z.code}>
-                      {z.code === 'ALL' ? 'All-India Average' : `${z.name} (${z.competition})`}
                     </option>
                   ))}
                 </select>
@@ -1493,9 +1546,11 @@ export default function AnswerKeyCheckerPanel({
                 </select>
               </div>
             )}
+            </>
+            )}
           </div>
 
-          {parseError && (
+          {parseError && inputTab !== 'url' && (
             <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 flex items-start gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{parseError}</span>
@@ -1514,7 +1569,7 @@ export default function AnswerKeyCheckerPanel({
                 else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
                 else computeManualResult();
               }}
-              className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg shadow-teal-950/40"
+              className="flex-1 min-h-[48px] py-3 px-4 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 disabled:opacity-60 text-slate-950 font-black text-xs sm:text-sm cursor-pointer shadow-lg shadow-teal-950/40"
             >
               {fetchingUrl
                 ? 'Checking your answer key…'
@@ -1543,7 +1598,18 @@ export default function AnswerKeyCheckerPanel({
         </div>
 
         {/* RIGHT COLUMN: COMPREHENSIVE SCORE, RANK, 21 RRB ZONES & QUESTION AUDIT */}
-        <div className="lg:col-span-7 space-y-5">
+        <div ref={resultRef} className="lg:col-span-7 space-y-5 scroll-mt-36">
+          {fetchingUrl && !result && (
+            <div className="rounded-3xl border border-teal-500/30 bg-slate-900/75 p-5 space-y-3 animate-pulse" aria-label="Loading your result">
+              <div className="h-4 w-2/3 rounded bg-slate-800" />
+              <div className="grid grid-cols-2 gap-3">
+                <div className="h-20 rounded-2xl bg-slate-800/80" />
+                <div className="h-20 rounded-2xl bg-slate-800/80" />
+              </div>
+              <div className="h-4 w-1/2 rounded bg-slate-800" />
+              <p className="text-xs font-bold text-teal-300">Reading your response sheet…</p>
+            </div>
+          )}
           {result ? (
             <>
               {/* TOP SCORECARD CARD */}
@@ -2638,7 +2704,7 @@ export default function AnswerKeyCheckerPanel({
               )}
             </>
           ) : (
-            <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-8 sm:p-10 text-center space-y-4">
+            <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-5 sm:p-8 text-center space-y-3">
               <FileCheck2 className="w-12 h-12 text-teal-400 mx-auto" />
               <div className="text-base sm:text-lg font-black text-white">
                 Your score, rank and cutoff will appear here
@@ -2646,7 +2712,7 @@ export default function AnswerKeyCheckerPanel({
               <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
                 Paste your official answer key link, upload the saved file, or try the sample to see how it works.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-left text-xs">
+              <div className="hidden sm:grid grid-cols-3 gap-3 pt-2 text-left text-xs">
                 <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
                   <div className="font-black text-teal-300">1. Paste your link</div>
                   <div className="text-[11px] text-slate-400 mt-0.5">We read your official response sheet for you.</div>
@@ -2664,6 +2730,8 @@ export default function AnswerKeyCheckerPanel({
           )}
         </div>
       </div>
+
+      <AnswerKeyHowItWorks />
 
       {/* Marks distribution + top 10 (All India / zone-wise) with free PDF report */}
       <AnswerKeyDistribution
