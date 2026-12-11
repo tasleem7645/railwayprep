@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import '@fontsource-variable/noto-sans-devanagari';
+import '@fontsource-variable/jetbrains-mono';
 import './index.css';
 import { isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { initAnalytics } from './analytics';
