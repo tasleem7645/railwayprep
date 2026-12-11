@@ -6,11 +6,13 @@
 // derived from that data at runtime. If a chapter disappears from the stats,
 // the topic is dropped automatically instead of showing a stale number.
 
-import { PYQ_WEIGHTAGE_STATS } from './pyqWeightageStatsData.js';
+// Light summary only (12 topic chapters). The full 116 KB weightage stats
+// stay out of the entry bundle; regenerate with scripts/build-light-seo-data.mjs
+import { PYQ_WEIGHTAGE_STATS } from './pyqWeightageStatsLight.js';
 
 // slug -> { chapter (exact name in stats), subject, nameHi, blurb }
 // Only high-volume chapters with genuine data are listed (12 topics).
-const TOPIC_DEFS = [
+export const TOPIC_DEFS = [
   {
     slug: 'awards-sports-books',
     chapter: 'Awards, Sports, Books & Summits',

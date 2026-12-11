@@ -273,7 +273,7 @@ export default function RrbZonePageView({
               <button
                 type="button"
                 onClick={() => onStartMock?.()}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#F06414] text-white text-[15px] font-semibold hover:bg-[#D9550D] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#C24E0A] text-white text-[15px] font-semibold hover:bg-[#D9550D] cursor-pointer"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 Attempt a Free CBT Mock
@@ -417,7 +417,7 @@ export default function RrbZonePageView({
               <a
                 href="/tools/rrb-admit-card-links"
                 onClick={nav('tools/rrb-admit-card-links')}
-                className="min-h-[44px] px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D9570E] text-white text-[14px] font-bold inline-flex items-center justify-center gap-1 text-center"
+                className="min-h-[44px] px-4 py-2 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14px] font-bold inline-flex items-center justify-center gap-1 text-center"
               >
                 Admit card &amp; notice hub <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -434,7 +434,7 @@ export default function RrbZonePageView({
                 {(showAllNotices ? matchedNotices : matchedNotices.slice(0, 4)).map((n) => (
                   <div
                     key={n.uid}
-                    className="p-4 rounded-lg border border-l-[6px] border-[#F0C9A8] border-l-[#F06414] bg-[#FFF7EF] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-4 rounded-lg border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF7EF] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold">

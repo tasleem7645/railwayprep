@@ -88,7 +88,7 @@ export default function ShiftLeaderboardTab({
                 {pinned ? 'Your rank' : entry.display_name}
               </span>
               {(entry.is_me || pinned) && (
-                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F06414] text-white text-[10px] font-bold uppercase">
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#C24E0A] text-white text-[10px] font-bold uppercase">
                   You
                 </span>
               )}
@@ -125,7 +125,7 @@ export default function ShiftLeaderboardTab({
             className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-center"
           >
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center justify-center gap-1">
-              <Icon className="w-3.5 h-3.5 text-[#F06414]" />
+              <Icon className="w-3.5 h-3.5 text-[#C24E0A]" />
               <span>{label}</span>
             </div>
             <div className="text-xl font-bold text-[#102A43] mt-1 tabular-nums">{value}</div>
@@ -148,7 +148,7 @@ export default function ShiftLeaderboardTab({
             onClick={() =>
               onOpenAuth('Log in to save your test score and rank on the leaderboard:')
             }
-            className="h-[36px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="h-[36px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Save Score on Leaderboard</span>
@@ -160,7 +160,7 @@ export default function ShiftLeaderboardTab({
       <div className="p-3.5 sm:p-5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-4 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-[#F06414]" />
+            <Trophy className="w-4 h-4 text-[#C24E0A]" />
             <h3 className="text-sm font-bold text-[#102A43]">Live Leaderboard (Top 10)</h3>
           </div>
           <button

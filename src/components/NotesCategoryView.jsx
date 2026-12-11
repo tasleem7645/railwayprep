@@ -59,7 +59,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
           <a
             href="/mock-tests"
             onClick={(e) => nav(e, 'mock-tests')}
-            className="min-h-[48px] justify-center px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[15px] inline-flex items-center gap-1.5 text-center"
+            className="min-h-[48px] justify-center px-5 py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white font-bold text-[15px] inline-flex items-center gap-1.5 text-center"
           >
             Free mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -88,7 +88,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
               key={`${item.href}-${item.title}`}
               href={item.href}
               onClick={(e) => nav(e, item.route)}
-              className="min-w-0 p-4 rounded-lg bg-white border border-[var(--rp-border)] hover:border-[#F06414] block break-words"
+              className="min-w-0 p-4 rounded-lg bg-white border border-[var(--rp-border)] hover:border-[#C24E0A] block break-words"
             >
               <div className="font-bold text-[15px] text-[#102A43] leading-snug">{item.title}</div>
               <div className="text-[13px] text-[var(--rp-text-muted)] mt-1">{item.subtitle}</div>

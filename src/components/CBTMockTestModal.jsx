@@ -410,9 +410,9 @@ export default function CBTMockTestModal({
     let base = "h-9 rounded-md text-xs font-semibold flex items-center justify-center transition-colors cursor-pointer relative ";
 
     if (isAnswered && isMarked) {
-      base += "bg-[#1E7A46] text-white border-2 border-[#F06414]";
+      base += "bg-[#1E7A46] text-white border-2 border-[#C24E0A]";
     } else if (isMarked) {
-      base += "bg-white text-[#B34A08] border-2 border-[#F06414]";
+      base += "bg-white text-[#B34A08] border-2 border-[#C24E0A]";
     } else if (isAnswered) {
       base += "bg-[#1E7A46] text-white border border-[#1E7A46]";
     } else if (isVisited) {
@@ -453,7 +453,7 @@ export default function CBTMockTestModal({
           </div>
 
           <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#1C2733]">
-            <span className="w-3 h-3 rounded-[4px] bg-white border-2 border-[#F06414] shrink-0"></span>
+            <span className="w-3 h-3 rounded-[4px] bg-white border-2 border-[#C24E0A] shrink-0"></span>
             <span className="truncate">{markedOnlyCount} Marked</span>
           </div>
 
@@ -463,7 +463,7 @@ export default function CBTMockTestModal({
           </div>
 
           <div className="flex items-center gap-1.5 px-2 py-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#1C2733]">
-            <span className="w-3 h-3 rounded-[4px] bg-[#1E7A46] border-2 border-[#F06414] shrink-0"></span>
+            <span className="w-3 h-3 rounded-[4px] bg-[#1E7A46] border-2 border-[#C24E0A] shrink-0"></span>
             <span className="truncate">{answeredAndMarkedCount} Marked & Ans</span>
           </div>
 
@@ -636,7 +636,7 @@ export default function CBTMockTestModal({
                 });
                 setHasStarted(true);
               }}
-              className="w-full sm:w-auto h-[38px] px-6 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
+              className="w-full sm:w-auto h-[38px] px-6 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors flex items-center justify-center gap-2 cursor-pointer mt-1 sm:mt-4"
             >
               <span>Agree and Continue</span>
               <ChevronRight className="w-4 h-4" />
@@ -730,7 +730,7 @@ export default function CBTMockTestModal({
 
           <button
             onClick={() => setShowConfirmSubmit(true)}
-            className="h-[32px] px-3 sm:px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+            className="h-[32px] px-3 sm:px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
           >
             Submit
           </button>
@@ -854,14 +854,14 @@ export default function CBTMockTestModal({
                 <button
                   title="Report question"
                   onClick={() => alert('Question marked for reporting/verification.')}
-                  className="hover:text-[#F06414] transition-colors p-1 cursor-pointer"
+                  className="hover:text-[#C24E0A] transition-colors p-1 cursor-pointer"
                 >
                   <AlertTriangle className="w-4 h-4" />
                 </button>
                 <button
                   title="Bookmark question"
                   onClick={() => setReviewStatus(prev => ({ ...prev, [currentQ.id]: !prev[currentQ.id] }))}
-                  className={`transition-colors p-1 cursor-pointer ${reviewStatus[currentQ.id] ? 'text-[#F06414]' : 'hover:text-[#F06414]'}`}
+                  className={`transition-colors p-1 cursor-pointer ${reviewStatus[currentQ.id] ? 'text-[#C24E0A]' : 'hover:text-[#C24E0A]'}`}
                 >
                   <Bookmark className="w-4 h-4 fill-current" />
                 </button>
@@ -930,7 +930,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
                   aria-pressed={confidence[currentQ.id] === 'guess'}
                   className={`min-h-[40px] px-4 text-xs font-bold border-l border-[#C9D1D9] transition-colors cursor-pointer ${
                     confidence[currentQ.id] === 'guess'
-                      ? 'bg-[#F06414] text-white'
+                      ? 'bg-[#C24E0A] text-white'
                       : 'bg-white text-[#102A43] hover:bg-[#F7F9FB]'
                   }`}
                 >
@@ -987,7 +987,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
             {/* 3. Save & Next Button (Solid Vibrant Blue #2563eb - Exact Testbook Screenshot 2) */}
             <button
               onClick={handleSaveAndNext}
-              className="min-h-[42px] px-3 sm:px-7 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-xs sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer"
+              className="min-h-[42px] px-3 sm:px-7 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-xs sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer"
             >
               Save & Next
             </button>
@@ -1061,7 +1061,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
                   setIsPaused(false);
                   setShowPauseModal(false);
                 }}
-                className="w-full h-[38px] rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors cursor-pointer"
+                className="w-full h-[38px] rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors cursor-pointer"
               >
                 टेस्ट जारी रखें (Resume Test Now)
               </button>
@@ -1119,7 +1119,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
               </button>
               <button
                 onClick={handleFinalSubmit}
-                className="flex-1 h-[38px] rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] cursor-pointer"
+                className="flex-1 h-[38px] rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] cursor-pointer"
               >
                 Yes, Submit Final
               </button>
@@ -1215,7 +1215,7 @@ className="text-[15px] sm:text-base font-normal leading-relaxed text-[#1C2733]"
             <div className="pt-2 text-right">
               <button
                 onClick={() => setShowInstructions(false)}
-                className="h-[38px] px-5 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] cursor-pointer"
+                className="h-[38px] px-5 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] cursor-pointer"
               >
                 Understood, Return to Test
               </button>

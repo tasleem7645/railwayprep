@@ -80,7 +80,7 @@ export default function ChapterNextSteps({
           <button
             type="button"
             onClick={onStartPyq}
-            className={`${btn} bg-[#F06414] hover:bg-[#D3540E] border-[#F06414] text-white sm:col-span-2`}
+            className={`${btn} bg-[#C24E0A] hover:bg-[#D3540E] border-[#C24E0A] text-white sm:col-span-2`}
           >
             <Zap className="w-5 h-5 shrink-0 mt-0.5" />
             <span className="min-w-0">

@@ -524,7 +524,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
+            className="w-full py-3 rounded-md bg-[#C24E0A] hover:opacity-90 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
           >
             {mode === 'login' ? (
               <LogIn className="w-4 h-4" />

@@ -72,7 +72,7 @@ export default function ChallengeQuestionModal({
     const challengerTime = formatChallengeTime(ch.timeTakenSeconds);
     return (
       <div className="fixed inset-0 z-[70] bg-[#102A43]/60 flex items-center justify-center p-4 overflow-y-auto">
-        <div className="max-w-md w-full bg-white border border-[#F0C9A8] border-t-[6px] border-t-[#F06414] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
+        <div className="max-w-md w-full bg-white border border-[#F0C9A8] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
           <button
             type="button"
             onClick={onClose}
@@ -128,7 +128,7 @@ export default function ChallengeQuestionModal({
                   onStartMock?.();
                 }
               }}
-              className="w-full min-h-[52px] py-3 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              className="w-full min-h-[52px] py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
             >
               <Play className="w-4 h-4 fill-white" aria-hidden="true" />
               <span>Accept Challenge — Start the Same Test</span>

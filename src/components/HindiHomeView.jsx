@@ -64,7 +64,7 @@ export default function HindiHomeView({ onNavigateTab }) {
               key={card.route}
               href={card.href}
               onClick={nav(card.route)}
-              className={`block min-w-0 border border-[#DFE3E8] rounded-lg p-4 sm:p-5 hover:border-[#102A43] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#F06414] bg-[#FFF7EF]' : ''}`}
+              className={`block min-w-0 border border-[#DFE3E8] rounded-lg p-4 sm:p-5 hover:border-[#102A43] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7EF]' : ''}`}
             >
               <span className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-[#102A43] break-words">
                 {card.route === 'hi/daily-quiz'

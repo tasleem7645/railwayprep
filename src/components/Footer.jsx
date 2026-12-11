@@ -71,7 +71,7 @@ export default function Footer({
 
             {/* Live Portal Status Indicator */}
             <a href="/rrb" onClick={(e) => handleAnchorNav(e, 'rrb')} className="inline-flex items-center gap-2 min-h-[36px] px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-[12px] text-slate-300 hover:text-white hover:border-white/25 transition-colors">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" aria-hidden="true" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C24E0A] shrink-0" aria-hidden="true" />
               <span>21 RRB zones · 1,075+ CBT mock tests</span>
             </a>
 
@@ -293,7 +293,7 @@ export default function Footer({
                   onClick={(e) => handleAnchorNav(e, 'tools/rrb-paramedical-answer-key-calculator')}
                   className="hover:text-white transition-colors flex items-center gap-1.5 font-semibold text-slate-200"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C24E0A] shrink-0" />
                   <span>Paramedical 2026 Answer Key</span>
                 </a>
               </li>

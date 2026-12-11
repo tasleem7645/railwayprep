@@ -173,7 +173,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
           <a
             href={exam.mockHref}
             onClick={nav('mock-tests')}
-            className="inline-flex items-center gap-1.5 bg-[#F06414] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
+            className="inline-flex items-center gap-1.5 bg-[#C24E0A] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
           >
             <Play className="w-4 h-4" aria-hidden="true" /> Start a free mock test without logging in
           </a>

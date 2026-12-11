@@ -111,7 +111,7 @@ export default function AnswerKeyDistribution({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="inline-flex items-center gap-2 text-lg font-bold text-[#102A43]">
-            <BarChart3 className="h-5 w-5 text-[#F06414]" />
+            <BarChart3 className="h-5 w-5 text-[#C24E0A]" />
             How many students scored how much?
           </h3>
           <p className="mt-1 text-sm text-[#5B6570]">
@@ -122,7 +122,7 @@ export default function AnswerKeyDistribution({
           type="button"
           onClick={handlePdf}
           disabled={!distribution || participants === 0}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-50 cursor-pointer"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95 disabled:opacity-50 cursor-pointer"
         >
           <Download className="h-4 w-4" /> Download PDF report — free
         </button>
@@ -175,7 +175,7 @@ export default function AnswerKeyDistribution({
               type="checkbox"
               checked={useShift}
               onChange={(e) => setUseShift(e.target.checked)}
-              className="h-4 w-4 accent-[#F06414]"
+              className="h-4 w-4 accent-[#C24E0A]"
             />
             Only my shift
           </label>
@@ -197,7 +197,7 @@ export default function AnswerKeyDistribution({
               onClick={() => setSelectedCategory(id)}
               className={`min-h-[40px] rounded-full border px-3.5 py-2 text-sm font-bold cursor-pointer ${
                 selectedCategory === id
-                  ? 'border-[#F06414] bg-[#F06414] text-white'
+                  ? 'border-[#C24E0A] bg-[#C24E0A] text-white'
                   : 'border-[#DFE3E8] bg-white text-[#102A43] hover:bg-[#F7F9FB]'
               }`}
             >
@@ -258,7 +258,7 @@ export default function AnswerKeyDistribution({
                     </td>
                     <td className="py-2 w-[38%]">
                       <div
-                        className="h-3 rounded bg-[#F06414]"
+                        className="h-3 rounded bg-[#C24E0A]"
                         style={{ width: `${Math.max(2, (Number(b.count || 0) / maxCount) * 100)}%` }}
                         aria-hidden="true"
                       />
@@ -271,7 +271,7 @@ export default function AnswerKeyDistribution({
 
           <div>
             <h4 className="inline-flex items-center gap-2 font-bold text-[#102A43]">
-              <Trophy className="h-4 w-4 text-[#F06414]" /> Top 10 scores — {scopeLabel}
+              <Trophy className="h-4 w-4 text-[#C24E0A]" /> Top 10 scores — {scopeLabel}
             </h4>
             {top10.length ? (
               <div className="mt-2 overflow-x-auto max-w-full">

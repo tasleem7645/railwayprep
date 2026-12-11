@@ -345,7 +345,7 @@ class ErrorBoundary extends React.Component {
     }
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-14 h-14 rounded-full bg-[#FFF1E8] text-[#F06414] flex items-center justify-center mb-4 text-2xl font-bold" aria-hidden="true">
+        <div className="w-14 h-14 rounded-full bg-[#FFF1E8] text-[#C24E0A] flex items-center justify-center mb-4 text-2xl font-bold" aria-hidden="true">
           !
         </div>
         <h1 className="text-xl font-bold text-[#102A43]">Something went wrong</h1>
@@ -354,7 +354,7 @@ class ErrorBoundary extends React.Component {
         </p>
         <button
           onClick={() => forceFreshReload({ manual: true })}
-          className="mt-6 px-8 py-3 rounded-lg bg-[#F06414] hover:bg-[#D9550D] text-white font-semibold text-sm cursor-pointer min-h-[44px]"
+          className="mt-6 px-8 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#D9550D] text-white font-semibold text-sm cursor-pointer min-h-[44px]"
         >
           Reload
         </button>
@@ -2237,7 +2237,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => { setShowInstallBanner(false); handleInstallPwa(); }}
-              className="min-h-[42px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-sm font-semibold cursor-pointer touch-manipulation"
+              className="min-h-[42px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white text-sm font-semibold cursor-pointer touch-manipulation"
             >
               Install
             </button>

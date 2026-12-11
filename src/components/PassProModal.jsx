@@ -305,7 +305,7 @@ export default function PassProModal({
           name: profile?.full_name || '',
           email: user.email || '',
         },
-        theme: { color: '#F06414' },
+        theme: { color: '#C24E0A' },
         handler: async function (response) {
           if (response?.razorpay_payment_id && response?.razorpay_order_id && response?.razorpay_signature) {
             const { data: verifyData, error: verifyErr } = await supabase.functions.invoke(
@@ -507,7 +507,7 @@ export default function PassProModal({
                   downloadPaymentReceiptPng({ payment: pendingPayment, user, profile });
                   trackEvent('payment_receipt_download', { format: 'png', status: 'approved' });
                 }}
-                className="px-4 py-2.5 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[#F06414]/40 text-[var(--rp-amber)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[#C24E0A]/40 text-[var(--rp-amber)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Receipt (PNG)</span>
@@ -527,14 +527,14 @@ export default function PassProModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer"
+              className="px-6 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer"
             >
               Start Practicing Now →
             </button>
           </div>
         ) : pendingPayment?.status === 'pending' ? (
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#F06414]/10 text-[var(--rp-amber)] border border-[#F06414]/40 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#C24E0A]/10 text-[var(--rp-amber)] border border-[#C24E0A]/40 flex items-center justify-center mx-auto">
               <Clock className="w-7 h-7" />
             </div>
             <h2 id="passpro-modal-title" className="font-display text-xl font-bold text-[var(--rp-text)]">Payment Verification Pending</h2>
@@ -570,7 +570,7 @@ export default function PassProModal({
                 type="button"
                 disabled={refreshingPayment}
                 onClick={handleRefreshPaymentStatus}
-                className="px-4 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer disabled:opacity-60"
+                className="px-4 py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer disabled:opacity-60"
               >
                 {refreshingPayment ? 'Checking...' : 'Check Activation Status'}
               </button>
@@ -596,8 +596,8 @@ export default function PassProModal({
           <>
             {/* Header */}
             <div className="text-center pb-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F06414]/10 text-[var(--rp-amber)] border border-[#F06414]/40 text-xs font-bold uppercase mb-2.5">
-                <Crown className="w-3.5 h-3.5 fill-[#F06414]" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C24E0A]/10 text-[var(--rp-amber)] border border-[#C24E0A]/40 text-xs font-bold uppercase mb-2.5">
+                <Crown className="w-3.5 h-3.5 fill-[#C24E0A]" />
                 <span>Unlock All {TEST_COUNT_LABEL} Tests &amp; Pro Notes</span>
               </div>
               <h2 id="passpro-modal-title" className="font-display text-2xl font-bold text-[var(--rp-text)] tracking-tight">
@@ -618,7 +618,7 @@ export default function PassProModal({
                 onClick={() => setActiveTab('referral')}
                 className={`py-2.5 px-2 rounded-lg text-xs font-bold transition-all flex flex-col items-center cursor-pointer ${
                   activeTab === 'referral'
-                    ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
+                    ? 'bg-[#C24E0A]/10 border border-[#C24E0A] text-[var(--rp-text)]'
                     : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'
                 }`}
               >
@@ -636,7 +636,7 @@ export default function PassProModal({
                 onClick={() => setActiveTab('paid')}
                 className={`py-2.5 px-2 rounded-lg text-xs font-bold transition-all flex flex-col items-center cursor-pointer ${
                   activeTab === 'paid'
-                    ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
+                    ? 'bg-[#C24E0A]/10 border border-[#C24E0A] text-[var(--rp-text)]'
                     : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'
                 }`}
               >
@@ -653,10 +653,10 @@ export default function PassProModal({
             {/* TAB 1: REFERRAL ENGINE */}
             {activeTab === 'referral' && (
               <div className="space-y-4">
-                <div className="p-3.5 rounded-lg bg-[#F06414]/10 border border-[#F06414]/40">
+                <div className="p-3.5 rounded-lg bg-[#C24E0A]/10 border border-[#C24E0A]/40">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[var(--rp-amber)] flex items-center gap-1.5">
-                      <Flame className="w-4 h-4 text-[#F06414]" />
+                      <Flame className="w-4 h-4 text-[#C24E0A]" />
                       <span>First-Come-First-Serve Launch Offer</span>
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-[#D92D20]/10 text-[#D92D20] font-bold text-[10px] border border-[#D92D20]/40">
@@ -677,7 +677,7 @@ export default function PassProModal({
                     </p>
                     <button
                       onClick={() => onOpenAuth && onOpenAuth('Apna Referral Link pane ke liye Login / Sign Up karein!')}
-                      className="w-full py-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <LogIn className="w-4 h-4" />
                       <span>Login &amp; Get My Referral Link</span>
@@ -790,7 +790,7 @@ export default function PassProModal({
                             }}
                             className={`py-2 px-1.5 rounded-lg transition-all cursor-pointer ${
                               active
-                                ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)] font-bold'
+                                ? 'bg-[#C24E0A]/10 border border-[#C24E0A] text-[var(--rp-text)] font-bold'
                                 : 'text-[var(--rp-text)] hover:bg-[var(--rp-canvas)]'
                             }`}
                           >
@@ -808,12 +808,12 @@ export default function PassProModal({
 
                 {/* Abandoned Checkout Nudge */}
                 {abandonedCheckout && !appliedCoupon?.valid && activePlan.key !== 'cbat_express_15d' && (
-                  <div className="p-2.5 rounded-lg bg-[#F06414]/10 border border-[#F06414] flex items-center justify-between gap-2 text-[11px] text-[var(--rp-amber)]">
+                  <div className="p-2.5 rounded-lg bg-[#C24E0A]/10 border border-[#C24E0A] flex items-center justify-between gap-2 text-[11px] text-[var(--rp-amber)]">
                     <span>Complete your pending checkout — ₹10 off instantly.</span>
                     <button
                       type="button"
                       onClick={() => handleApplyCoupon('RAIL10')}
-                      className="px-2.5 py-1 rounded-lg bg-[var(--rp-surface)] border border-[#F06414] text-[var(--rp-amber)] font-bold text-[10px] shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[var(--rp-surface)] border border-[#C24E0A] text-[var(--rp-amber)] font-bold text-[10px] shrink-0 cursor-pointer"
                     >
                       Apply RAIL10
                     </button>
@@ -840,7 +840,7 @@ export default function PassProModal({
                           type="checkbox"
                           checked={useWallet}
                           onChange={(e) => setUseWallet(e.target.checked)}
-                          className="accent-[#F06414] rounded"
+                          className="accent-[#C24E0A] rounded"
                         />
                         <span>Use -₹{checkoutQuote.maxWalletUsable}</span>
                       </label>
@@ -849,7 +849,7 @@ export default function PassProModal({
                 )}
 
                 {/* Transparent Pricing & Inclusions Card */}
-                <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#F06414]/40 text-center space-y-2">
+                <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#C24E0A]/40 text-center space-y-2">
                   <div className="text-xs font-bold text-[var(--rp-text-muted)] line-through">
                     Standard Plan: ₹{activePlan.regularPrice}
                   </div>
@@ -927,7 +927,7 @@ export default function PassProModal({
                       <button
                         type="button"
                         onClick={() => handleApplyCoupon('RAIL10')}
-                        className="px-2 py-0.5 rounded-md bg-[#F06414]/10 hover:bg-[#F06414]/15 border border-[#F06414]/40 text-[var(--rp-amber)] font-mono font-bold cursor-pointer"
+                        className="px-2 py-0.5 rounded-md bg-[#C24E0A]/10 hover:bg-[#C24E0A]/15 border border-[#C24E0A]/40 text-[var(--rp-amber)] font-mono font-bold cursor-pointer"
                       >
                         Tap RAIL10 (₹39)
                       </button>
@@ -954,7 +954,7 @@ export default function PassProModal({
                 )}
 
                 {pendingPayment?.status === 'rejected' && !errorMsg && (
-                  <div className="p-2.5 rounded-lg bg-[#F06414]/10 border border-[#F06414]/40 text-[var(--rp-amber)] text-[11px] flex items-start gap-2">
+                  <div className="p-2.5 rounded-lg bg-[#C24E0A]/10 border border-[#C24E0A]/40 text-[var(--rp-amber)] text-[11px] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--rp-amber)]" />
                     <span>
                       Pichhla UTR (<b className="font-mono">{pendingPayment.utr_or_payment_id}</b>) verify nahi ho paya. Kripya sahi amount pay karke sahi 12-digit UTR dobara submit karein.
@@ -963,7 +963,7 @@ export default function PassProModal({
                 )}
 
                 {!user ? (
-                  <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#F06414]/40 space-y-3 text-center">
+                  <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#C24E0A]/40 space-y-3 text-center">
                     <p className="text-xs text-[var(--rp-text)] leading-relaxed">
                       {hasRealUpi ? (
                         <>
@@ -976,7 +976,7 @@ export default function PassProModal({
                     <button
                       type="button"
                       onClick={() => onOpenAuth && onOpenAuth('Pass Pro buy karne ke liye pehle Login karein')}
-                      className="w-full py-3.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
                     >
                       <LogIn className="w-4 h-4" />
                       <span>Login / Create Free Account to Pay ₹{payments.passProPrice}</span>
@@ -989,7 +989,7 @@ export default function PassProModal({
                         type="button"
                         disabled={checkoutBusy}
                         onClick={handleRazorpayCheckout}
-                        className="w-full py-3.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                        className="w-full py-3.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                       >
                         <Lock className="w-4 h-4" />
                         <span>
@@ -1002,7 +1002,7 @@ export default function PassProModal({
                     )}
 
                     {hasRealUpi && (
-                      <div className="p-3.5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#F06414]/40 space-y-3">
+                      <div className="p-3.5 rounded-lg bg-[var(--rp-surface-elevated)] border border-[#C24E0A]/40 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                           <span className="font-bold text-[var(--rp-amber)]">
                             Step 1: Pay Fixed ₹{effectivePrice} via UPI QR / App
@@ -1022,7 +1022,7 @@ export default function PassProModal({
                             onClick={() => { setQrMode('dynamic'); setShowQR(true); }}
                             className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-all ${
                               qrMode === 'dynamic'
-                                ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)]'
+                                ? 'bg-[#C24E0A]/10 border border-[#C24E0A] text-[var(--rp-text)]'
                                 : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'
                             }`}
                           >
@@ -1033,7 +1033,7 @@ export default function PassProModal({
                             onClick={() => { setQrMode('payzapp'); setShowQR(true); }}
                             className={`py-1.5 px-2 rounded-lg font-bold cursor-pointer transition-all ${
                               qrMode === 'payzapp'
-                                ? 'bg-[#F06414]/10 border border-[#F06414] text-[var(--rp-text)] font-bold'
+                                ? 'bg-[#C24E0A]/10 border border-[#C24E0A] text-[var(--rp-text)] font-bold'
                                 : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'
                             }`}
                           >
@@ -1084,7 +1084,7 @@ export default function PassProModal({
                           <button
                             type="button"
                             onClick={handleCopyUPI}
-                            className="px-3 py-1.5 rounded-lg bg-[#F06414]/10 hover:bg-[#F06414]/15 text-[var(--rp-amber)] border border-[#F06414]/40 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#C24E0A]/10 hover:bg-[#C24E0A]/15 text-[var(--rp-amber)] border border-[#C24E0A]/40 text-xs font-bold flex items-center gap-1 cursor-pointer"
                           >
                             {copiedUPI ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                             <span>{copiedUPI ? 'Copied!' : 'Copy UPI'}</span>
@@ -1101,7 +1101,7 @@ export default function PassProModal({
                               { id: 'gpay', label: `GPay ₹${effectivePrice}`, scheme: 'gpay', cls: 'bg-[var(--rp-surface)] border-[var(--rp-border)] text-[var(--rp-link)] hover:bg-[var(--rp-canvas)]' },
                               { id: 'phonepe', label: `PhonePe ₹${effectivePrice}`, scheme: 'phonepe', cls: 'bg-[var(--rp-surface)] border-[var(--rp-border)] text-[var(--rp-link)] hover:bg-[var(--rp-canvas)]' },
                               { id: 'paytm', label: `Paytm ₹${effectivePrice}`, scheme: 'paytm', cls: 'bg-[var(--rp-surface)] border-[var(--rp-border)] text-[var(--rp-link)] hover:bg-[var(--rp-canvas)]' },
-                              { id: 'upi', label: 'Any UPI App', scheme: 'upi', cls: 'bg-[var(--rp-surface)] border-[#F06414] text-[var(--rp-amber)] font-bold' },
+                              { id: 'upi', label: 'Any UPI App', scheme: 'upi', cls: 'bg-[var(--rp-surface)] border-[#C24E0A] text-[var(--rp-amber)] font-bold' },
                             ].map((app) => (
                               <a
                                 key={app.id}
@@ -1205,7 +1205,7 @@ export default function PassProModal({
                           <button
                             type="button"
                             onClick={() => setActiveTab('referral')}
-                            className="w-full py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer"
+                            className="w-full py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer"
                           >
                             Unlock Free Now via 4 Referrals →
                           </button>

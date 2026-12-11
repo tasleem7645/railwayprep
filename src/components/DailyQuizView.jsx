@@ -740,7 +740,7 @@ function RapidQuizRunnerModal({
                   <button
                     type="button"
                     onClick={() => handleShareResult('whatsapp')}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
                   >
                     <Share2 className="h-4 w-4" aria-hidden="true" />
                     Share on WhatsApp

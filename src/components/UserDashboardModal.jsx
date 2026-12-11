@@ -759,7 +759,7 @@ export default function UserDashboardModal({
                   disabled={leaderboardSaving}
                   onClick={handleToggleLeaderboard}
                   className={`relative shrink-0 w-12 h-7 rounded-full transition-colors cursor-pointer disabled:opacity-60 ${
-                    leaderboardVisible ? 'bg-[#F06414]' : 'bg-[#B9C4CE]'
+                    leaderboardVisible ? 'bg-[#C24E0A]' : 'bg-[#B9C4CE]'
                   }`}
                 >
                   <span

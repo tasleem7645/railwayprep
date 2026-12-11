@@ -450,7 +450,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
             </div>
             <button
               onClick={() => onStartMock()}
-              className="px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-xs flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white font-black text-xs flex items-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Attempt Mock Test Now</span>
@@ -487,7 +487,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
 
             <button
               onClick={onOpenPassPro}
-              className="mt-6 w-full py-3 rounded-lg bg-[#F06414] text-white font-black text-xs text-center cursor-pointer"
+              className="mt-6 w-full py-3 rounded-lg bg-[#C24E0A] text-white font-black text-xs text-center cursor-pointer"
             >
               Get Full Chapterwise PDF Notes (Pass Pro)
             </button>

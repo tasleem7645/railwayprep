@@ -245,7 +245,7 @@ export default function SuperCoachingView({
     return (
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] font-bold">
-          <span className={entry?.completed ? 'text-[#1E7A46]' : started ? 'text-[#F06414]' : 'text-[#5B6570]'}>
+          <span className={entry?.completed ? 'text-[#1E7A46]' : started ? 'text-[#C24E0A]' : 'text-[#5B6570]'}>
             {entry?.completed ? '✓ Completed' : started ? `${pct}% read` : 'Start'}
           </span>
           {started && !entry?.completed && entry.sectionTitle && (
@@ -254,7 +254,7 @@ export default function SuperCoachingView({
         </div>
         <div className="h-1.5 rounded-full bg-[#E8EDF1] overflow-hidden" aria-hidden="true">
           <div
-            className={`h-full rounded-full ${entry?.completed ? 'bg-[#1E7A46]' : 'bg-[#F06414]'}`}
+            className={`h-full rounded-full ${entry?.completed ? 'bg-[#1E7A46]' : 'bg-[#C24E0A]'}`}
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -366,7 +366,7 @@ export default function SuperCoachingView({
         placeholder={placeholder}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#F06414]"
+        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#C24E0A]"
       />
     </div>
   );
@@ -404,7 +404,7 @@ export default function SuperCoachingView({
           <button
             type="button"
             onClick={() => handleOpenMathsChapter(ch)}
-            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
           >
             {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
             <ChevronRight className="w-4 h-4" />
@@ -443,7 +443,7 @@ export default function SuperCoachingView({
           <a
             href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
             onClick={(e) => { e.preventDefault(); handleOpenNcertChapter(ch); }}
-            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
           >
             {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
             <ChevronRight className="w-4 h-4" />
@@ -470,7 +470,7 @@ export default function SuperCoachingView({
       <button
         type="button"
         onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA'); setActiveNote(note); setSearchQuery(''); setNotesStep('content'); }}
-        className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+        className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
       >
         Open Notes
         <ChevronRight className="w-4 h-4" />
@@ -806,7 +806,7 @@ export default function SuperCoachingView({
       {hubMode === 'important' && notesStep === 'content' && (
         <div className="mt-5">
           <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] mb-1 flex items-center gap-2">
-            <Star className="w-5 h-5 text-[#F06414] fill-[#F06414]" />
+            <Star className="w-5 h-5 text-[#C24E0A] fill-[#C24E0A]" />
             My Important Points
           </h3>
           <p className="text-sm text-[#5B6570] mb-4">Your chosen key points from every chapter, in one place for pre-exam revision.</p>

@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Trophy } from 'lucide-react';
-import { supabase } from '../lib/supabaseClient';
 
 // Automatic leaderboard: every student with a scored attempt is included.
 // Only safe fields come back from get_leaderboard (first name, target exam,
@@ -10,13 +9,37 @@ export default function LeaderboardCard({ limit = 10 }) {
   const [period, setPeriod] = useState('weekly');
   const [rows, setRows] = useState(null); // null = loading
   const [failed, setFailed] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const rootRef = useRef(null);
+
+  // Defer the Supabase chunk (~220 KB) until the card is near the viewport;
+  // homepage first paint never pays for the leaderboard.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '400px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
+    if (!visible) return undefined;
     let cancelled = false;
     setRows(null);
     setFailed(false);
-    supabase
-      .rpc('get_leaderboard', { p_period: period, p_limit: limit })
+    import('../lib/supabaseClient')
+      .then(({ supabase }) => supabase.rpc('get_leaderboard', { p_period: period, p_limit: limit }))
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
@@ -35,10 +58,10 @@ export default function LeaderboardCard({ limit = 10 }) {
     return () => {
       cancelled = true;
     };
-  }, [period, limit]);
+  }, [period, limit, visible]);
 
   return (
-    <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 mt-4">
+    <div ref={rootRef} className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 mt-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="flex items-center gap-2 text-[17px] sm:text-lg font-bold text-[#102A43]">
           <Trophy className="w-5 h-5 text-[#B34A08]" aria-hidden="true" />

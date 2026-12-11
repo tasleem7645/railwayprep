@@ -307,11 +307,11 @@ export default function AiSaarthiWidget(props) {
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
           className={`rp-ai-pill fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden min-h-[48px] pl-3.5 pr-3.5 sm:pl-3 sm:pr-4 py-2.5 rounded-full bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[14px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-2 select-none ${
-            isDragging ? 'cursor-grabbing ring-2 ring-[#F06414]/50 transition-none' : 'cursor-grab'
+            isDragging ? 'cursor-grabbing ring-2 ring-[#C24E0A]/50 transition-none' : 'cursor-grab'
           }`}
         >
           <GripVertical className="hidden sm:block w-3.5 h-3.5 text-[#9AA5B1] shrink-0" />
-          <Bot className="w-5 h-5 text-[#F06414] shrink-0" />
+          <Bot className="w-5 h-5 text-[#C24E0A] shrink-0" />
           <span className="rp-ai-pill-label">AI Saarthi</span>
           <span className="inline-block px-1.5 py-0.5 rounded-sm bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-bold">24×7</span>
         </button>
@@ -327,7 +327,7 @@ export default function AiSaarthiWidget(props) {
       <Suspense
         fallback={
           <div className="fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-5 z-[var(--rp-z-ai)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.14)] p-4 flex items-center gap-3 text-[13px] font-semibold text-[var(--rp-text)]">
-            <span className="w-4 h-4 rounded-full border-2 border-[#F06414] border-t-transparent animate-spin" />
+            <span className="w-4 h-4 rounded-full border-2 border-[#C24E0A] border-t-transparent animate-spin" />
             <span>Loading RailwayPrep AI Saarthi...</span>
           </div>
         }

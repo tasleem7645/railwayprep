@@ -24,7 +24,7 @@ function CopyBlock({ label, code, hi }) {
         <button
           type="button"
           onClick={copy}
-          className="rounded-lg bg-[#F06414] px-3.5 py-2 text-[13px] font-black text-white hover:bg-[#D9570F]"
+          className="rounded-lg bg-[#C24E0A] px-3.5 py-2 text-[13px] font-black text-white hover:bg-[#D9570F]"
         >
           {copied ? (hi ? 'प्रतिलिपि हो गई ✓' : 'Copied ✓') : (hi ? 'कोड प्रतिलिपि करें' : 'Copy code')}
         </button>
@@ -132,7 +132,7 @@ function WidgetLanding({ lang, nav }) {
           {terms.map((t) => <li key={t}>{t}</li>)}
         </ul>
         <div className="flex flex-wrap gap-2 pt-1">
-          <button onClick={() => nav(hi ? 'hi/open-question-bank' : 'open-question-bank')} className="rounded-xl bg-[#F06414] px-4 py-2.5 font-black text-white">
+          <button onClick={() => nav(hi ? 'hi/open-question-bank' : 'open-question-bank')} className="rounded-xl bg-[#C24E0A] px-4 py-2.5 font-black text-white">
             {hi ? 'खुला प्रश्न बैंक भी देखें' : 'See the Open Question Bank'}
           </button>
           <button onClick={() => nav(hi ? 'hi/tools/free-railway-tools' : 'tools/free-railway-tools')} className="rounded-xl border border-slate-500 px-4 py-2.5 font-bold text-white">
@@ -200,7 +200,7 @@ function TelegramDaily({ lang, nav }) {
             target="_blank"
             rel="noopener noreferrer"
             data-telegram-placement="telegram-daily-question-page"
-            className="rounded-xl bg-[#F06414] px-5 py-3 font-black text-white hover:bg-[#D9570F]"
+            className="rounded-xl bg-[#C24E0A] px-5 py-3 font-black text-white hover:bg-[#D9570F]"
           >
             {hi ? `Telegram चैनल से जुड़ें — ${community.telegramChannelName}` : `Join the Telegram channel — ${community.telegramChannelName}`}
           </a>
@@ -252,7 +252,7 @@ function TelegramDaily({ lang, nav }) {
                     : 'border-slate-700 bg-slate-800 text-slate-200'
                 }`}
               >
-                <span className="mr-2 font-black text-[#F06414]">{'ABCD'[i]}.</span>{option}
+                <span className="mr-2 font-black text-[#C24E0A]">{'ABCD'[i]}.</span>{option}
                 {revealed && i === sample.correctIndex ? ' ✓' : ''}
               </li>
             ))}
@@ -296,7 +296,7 @@ function TelegramDaily({ lang, nav }) {
           <button onClick={() => nav(hi ? 'hi/daily-quiz-widget' : 'daily-quiz-widget')} className="rounded-xl border border-slate-500 px-4 py-2.5 font-bold text-white">
             {hi ? 'अपनी वेबसाइट पर क्विज़ विजेट लगाएँ' : 'Add the quiz widget to your website'}
           </button>
-          <button onClick={() => nav('mock-tests')} className="rounded-xl bg-[#F06414] px-4 py-2.5 font-black text-white">
+          <button onClick={() => nav('mock-tests')} className="rounded-xl bg-[#C24E0A] px-4 py-2.5 font-black text-white">
             {hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}
           </button>
         </div>
@@ -325,7 +325,7 @@ export default function ReachExpansionView({ routeKey, onNavigateTab }) {
         <h1 className="text-3xl font-black text-[#102A43] sm:text-4xl">{title}</h1>
         <p className="text-sm text-[#68707A]">
           Hindi + English •{' '}
-          <button className="font-bold text-[#F06414] underline" onClick={() => nav(hi ? key : `hi/${key}`)}>
+          <button className="font-bold text-[#C24E0A] underline" onClick={() => nav(hi ? key : `hi/${key}`)}>
             {hi ? 'View in English' : 'हिंदी में देखें'}
           </button>
         </p>

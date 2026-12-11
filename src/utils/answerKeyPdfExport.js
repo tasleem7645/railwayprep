@@ -197,7 +197,7 @@ export function exportAnswerKeyDistributionPdf({
         <td><strong>${esc(b.label)}</strong></td>
         <td style="text-align:center">${Number(b.count || 0).toLocaleString('en-IN')}</td>
         <td style="text-align:center">${b.share_pct != null ? `${b.share_pct}%` : '—'}</td>
-        <td style="width:38%"><div style="background:#F06414;height:10px;border-radius:3px;width:${Math.max(2, (Number(b.count || 0) / maxCount) * 100)}%"></div></td>
+        <td style="width:38%"><div style="background:#C24E0A;height:10px;border-radius:3px;width:${Math.max(2, (Number(b.count || 0) / maxCount) * 100)}%"></div></td>
       </tr>`
     )
     .join('');
@@ -228,7 +228,7 @@ export function exportAnswerKeyDistributionPdf({
 
   const smallSample =
     participants < 100
-      ? `<p style="background:#FFF7F2;border:1px solid #F06414;border-radius:8px;padding:10px 12px;">
+      ? `<p style="background:#FFF7F2;border:1px solid #C24E0A;border-radius:8px;padding:10px 12px;">
            <strong>Small sample:</strong> only ${participants.toLocaleString('en-IN')} student(s) have checked here so far.
            Treat this distribution and any cutoff estimate as early and indicative — figures will change as more students check.
          </p>`
@@ -242,9 +242,9 @@ export function exportAnswerKeyDistributionPdf({
 <style>
   @page { size: A4; margin: 14mm; }
   body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1C2733; line-height: 1.5; font-size: 12.5px; }
-  .hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #F06414; padding-bottom:10px; margin-bottom:14px; }
+  .hdr { display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #C24E0A; padding-bottom:10px; margin-bottom:14px; }
   .brand { font-size:19px; font-weight:900; color:#102A43; }
-  .brand span { color:#F06414; }
+  .brand span { color:#C24E0A; }
   h2 { color:#102A43; font-size:15px; margin:18px 0 8px; }
   table { width:100%; border-collapse:collapse; margin-bottom:14px; }
   th, td { border:1px solid #DFE3E8; padding:6px 8px; }

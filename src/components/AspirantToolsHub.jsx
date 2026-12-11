@@ -658,7 +658,7 @@ export default function AspirantToolsHub({
               </button>
               <button
                 onClick={() => onStartMock()}
-                className="w-full h-[38px] rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full h-[38px] rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <span>Take a CBT Mock Test</span>
                 <ArrowRight className="w-4 h-4" />

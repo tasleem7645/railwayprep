@@ -106,7 +106,7 @@ export default function StudyGuidesView({
                   });
                   onNavigateTab?.(activeGuide.ctaAction.tab, activeGuide.ctaAction.search || '');
                 }}
-                className="px-4 py-2.5 rounded-lg bg-[#F06414] text-white font-black text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-lg bg-[#C24E0A] text-white font-black text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-white" />
                 <span>{activeGuide.ctaAction.label}</span>

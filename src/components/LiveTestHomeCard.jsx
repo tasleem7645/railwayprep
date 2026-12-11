@@ -41,7 +41,7 @@ export default function LiveTestHomeCard({ railwayTests = [], onStartMock, onOpe
         <>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight flex items-center gap-2">
-          <span className="w-[3px] h-4 rounded-sm bg-[#F06414]" aria-hidden="true" />
+          <span className="w-[3px] h-4 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
           <Radio className="w-5 h-5 text-[#B42318]" aria-hidden="true" />
           Daily All-India Live Test
         </h2>

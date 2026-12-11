@@ -913,7 +913,7 @@ export default function TestSeriesExplorer({
           onClick={() => chooseTab(t.key)}
           className={`flex-1 sm:flex-none min-h-[52px] px-3 sm:px-5 -mb-px border-b-[3px] text-sm sm:text-[15px] cursor-pointer touch-manipulation transition-colors ${
             tab === t.key
-              ? 'border-[#F06414] text-[#102A43] font-bold'
+              ? 'border-[#C24E0A] text-[#102A43] font-bold'
               : 'border-transparent text-[#5B6570] font-semibold hover:text-[#102A43]'
           }`}
         >
@@ -1075,7 +1075,7 @@ export default function TestSeriesExplorer({
                     ? onResumeTest(suggestedTest.test.id)
                     : onStartMock(suggestedTest.test)
                 }
-                className="min-h-[44px] w-full sm:w-auto px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-bold text-[13px] flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="min-h-[44px] w-full sm:w-auto px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-bold text-[13px] flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Play className="w-3.5 h-3.5 fill-white" />
                 <span>{suggestedTest.kind === 'resume' ? 'Resume' : 'Start Free'}</span>
@@ -1121,7 +1121,7 @@ export default function TestSeriesExplorer({
             <button
               type="button"
               onClick={onOpenCbatSimulator}
-              className="min-h-[48px] px-5 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[48px] px-5 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Launch CBAT Batteries →</span>

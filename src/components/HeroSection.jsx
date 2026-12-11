@@ -84,10 +84,10 @@ export default function HeroSection({
       {/* Prominent answer-key announcement (no invented counts) */}
       {(onOpenParamedicalKey || onOpenAnswerKey) && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
-          <div className="relative overflow-hidden rounded-xl bg-[#102A43] border-l-4 border-l-[#F06414] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_10px_rgba(16,42,67,0.18)]">
+          <div className="relative overflow-hidden rounded-xl bg-[#102A43] border-l-4 border-l-[#C24E0A] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_10px_rgba(16,42,67,0.18)]">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
               <div className="flex-1 min-w-0">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-[#F06414] text-white text-[11px] font-bold uppercase tracking-wide">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-[#C24E0A] text-white text-[11px] font-bold uppercase tracking-wide">
                   <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
@@ -104,7 +104,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
-                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#F06414] hover:bg-[#D9570F] text-white text-[16px] font-bold cursor-pointer after:absolute after:inset-0 after:content-['']"
+                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#C24E0A] hover:bg-[#D9570F] text-white text-[16px] font-bold cursor-pointer after:absolute after:inset-0 after:content-['']"
               >
                 <FileCheck2 className="w-5 h-5" aria-hidden="true" />
                 Check Answer Key
@@ -174,7 +174,7 @@ export default function HeroSection({
                   >
                     <Play className="w-4 h-4 fill-white" aria-hidden="true" />
                     {exam.testSearch ? `Start ${exam.label} Mock Test` : `${exam.label} Practice Sets`}
-                    <span className="text-[11px] font-medium text-white/85">Free · No login needed</span>
+                    <span className="text-[11px] font-medium text-white">Free · No login needed</span>
                   </button>
                   <button
                     type="button"

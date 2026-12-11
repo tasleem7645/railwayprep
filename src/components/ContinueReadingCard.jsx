@@ -46,7 +46,7 @@ export default function ContinueReadingCard({ onContinue, lang = 'hi' }) {
             <button
               type="button"
               onClick={() => onContinue?.(entry)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F06414] hover:bg-[#D3540E] text-white text-sm font-bold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#D3540E] text-white text-sm font-bold cursor-pointer"
             >
               {isHi ? 'वहीं से जारी रखें' : 'Resume reading'}
               <ArrowRight className="w-4 h-4" />

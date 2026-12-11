@@ -119,7 +119,7 @@ export default function LiveTestCard({
   return (
     <article
       className={`rounded-lg border border-l-[6px] bg-white shadow-[0_2px_8px_rgba(16,42,67,0.10)] ${
-        state === 'live' ? 'border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border-[#DFE3E8] border-l-[#F06414]'
+        state === 'live' ? 'border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border-[#DFE3E8] border-l-[#C24E0A]'
       } ${compact ? 'p-4' : 'p-4 sm:p-5'}`}
     >
       <div className="flex flex-wrap items-center gap-2">
@@ -176,7 +176,7 @@ export default function LiveTestCard({
             type="button"
             onClick={startLive}
             disabled={isLoading}
-            className="flex-1 sm:flex-none justify-center min-h-[48px] px-5 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
+            className="flex-1 sm:flex-none justify-center min-h-[48px] px-5 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
           >
             <Zap className="w-4 h-4" aria-hidden="true" />
             {isLoading ? 'Loading…' : 'Start Live Test Now'}
@@ -212,7 +212,7 @@ export default function LiveTestCard({
               className={`flex-1 sm:flex-none justify-center min-h-[48px] px-5 py-2.5 rounded-md font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation ${
                 registered
                   ? 'bg-[#E7F3EC] border border-[#1E7A46] text-[#1E7A46]'
-                  : 'bg-[#F06414] hover:bg-[#D9570E] text-white'
+                  : 'bg-[#C24E0A] hover:bg-[#B34A08] text-white'
               }`}
             >
               {registered ? <BellRing className="w-4 h-4" aria-hidden="true" /> : <Bell className="w-4 h-4" aria-hidden="true" />}

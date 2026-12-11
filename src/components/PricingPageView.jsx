@@ -171,13 +171,13 @@ export default function PricingPageView({
         </div>
 
         {/* Plan 2: Pass Pro VIP (Featured) */}
-        <div className="rounded-lg bg-white border border-[#F06414] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between relative">
+        <div className="rounded-lg bg-white border border-[#C24E0A] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between relative">
           <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded bg-[#102A43] text-white font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">
             Most Popular • Launch Price
           </div>
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-[#B34A08] flex items-center gap-1.5">
-              <Crown className="w-3.5 h-3.5 fill-[#F06414]" />
+              <Crown className="w-3.5 h-3.5 fill-[#C24E0A]" />
               <span>Annual All-Access + Maha Pack</span>
             </div>
             <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">RailwayPrep Pass Pro</h2>
@@ -212,7 +212,7 @@ export default function PricingPageView({
             <button
               type="button"
               onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="w-full py-2.5 min-h-[44px] rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
+              className="w-full py-2.5 min-h-[44px] rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
             >
               <Crown className="w-4 h-4 fill-current" />
               <span>{hasPassPro ? 'Pass Pro Active — Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
@@ -235,7 +235,7 @@ export default function PricingPageView({
                 </span>
               </button>
               <div className="flex items-center gap-2.5 px-3 py-2.5 bg-[#FFF3EC]" aria-current="true">
-                <span className="w-4 h-4 rounded-full border-[5px] border-[#F06414] bg-white shrink-0" aria-hidden="true" />
+                <span className="w-4 h-4 rounded-full border-[5px] border-[#C24E0A] bg-white shrink-0" aria-hidden="true" />
                 <span className="flex-1 min-w-0">
                   <span className="block text-[13px] font-semibold text-[#102A43]">Pass Pro Annual</span>
                   <span className="block text-xs text-[#5B6570]">Validity {annualPlan.validityDays} days</span>

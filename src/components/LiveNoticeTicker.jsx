@@ -188,7 +188,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
             href={alertsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-w-0 min-h-[44px] justify-center px-3 py-2 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-xs flex items-center gap-1.5 shrink-0 touch-manipulation text-center"
+            className="min-w-0 min-h-[44px] justify-center px-3 py-2 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs flex items-center gap-1.5 shrink-0 touch-manipulation text-center"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Telegram Alerts</span>
@@ -298,7 +298,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
                       onOpenRoute(item.internalRoute);
                     }
                   }}
-                  className="block p-3.5 rounded-lg bg-[#FFF7EF] hover:bg-[#FFF3EC] border border-l-4 border-[#F0C9A8] border-l-[#F06414] transition-all group"
+                  className="block p-3.5 rounded-lg bg-[#FFF7EF] hover:bg-[#FFF3EC] border border-l-4 border-[#F0C9A8] border-l-[#C24E0A] transition-all group"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -346,7 +346,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
                 href={alertsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center justify-center gap-1.5"
+                className="px-4 py-2 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-xs flex items-center justify-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Join @RRB_Alerts_Official</span>

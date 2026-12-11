@@ -38,7 +38,7 @@ function Cta({nav,lang,shareText,path}) {
     <h2 className="text-xl font-black text-white">{hi?'अब मुफ़्त मॉक टेस्ट दें':'Start a Free Mock Test'}</h2>
     <p className="text-sm text-slate-300">{hi?'बिना लॉगिन पहला मॉक टेस्ट शुरू करें। यदि आपको यह उपयोगी लगे, तो PRO केवल ₹49 में पूरे एक वर्ष के लिए उपलब्ध है, सभी परीक्षाओं के साथ और बिना किसी ऑटो-डेबिट के।':'Start your first mock test without logging in. If you find it useful, PRO is available for just ₹49 for a full year, covering all exams, with no auto-debit.'}</p>
     <div className="flex flex-wrap gap-2">
-      <button onClick={()=>nav('mock-tests')} className="px-4 py-2.5 rounded-xl bg-[#F06414] text-white font-black">{hi?'मुफ़्त मॉक टेस्ट शुरू करें':'Start a Free Mock Test'}</button>
+      <button onClick={()=>nav('mock-tests')} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi?'मुफ़्त मॉक टेस्ट शुरू करें':'Start a Free Mock Test'}</button>
       <button onClick={()=>nav('pricing')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'PRO ₹49/वर्ष देखें':'View PRO at ₹49/year'}</button>
     </div>
     {shareText && <Share text={shareText} path={path} />}
@@ -119,7 +119,7 @@ function Zone({lang,nav}) {
     <label className="text-sm text-slate-300">{hi?'अपना राज्य / क्षेत्र चुनें':'Select your state / region'}<select className={inp} value={slug} onChange={e=>setSlug(e.target.value)}>{STATES.map(([l,s])=><option key={s+l} value={s}>{l}</option>)}</select></label>
     {z && <div className="rounded-xl bg-slate-800 p-4 space-y-2 text-slate-200">
       <p className="text-xl font-black text-white">{z.name}</p><p className="text-sm">{z.railwayZone} • {z.states}</p>
-      <div className="flex flex-wrap gap-2"><button onClick={()=>nav(z.routeKey)} className="px-3 py-2 rounded-lg bg-[#F06414] text-white font-bold text-sm">{hi?'इस ज़ोन का पृष्ठ देखें':'View this zone page'}</button>
+      <div className="flex flex-wrap gap-2"><button onClick={()=>nav(z.routeKey)} className="px-3 py-2 rounded-lg bg-[#C24E0A] text-white font-bold text-sm">{hi?'इस ज़ोन का पृष्ठ देखें':'View this zone page'}</button>
       <a href={z.officialUrl} target="_blank" rel="noreferrer" className="px-3 py-2 rounded-lg border border-slate-500 text-white text-sm font-bold">{hi?'आधिकारिक वेबसाइट':'Official website'}</a></div>
       <p className="text-xs text-slate-400">{hi?'ज़ोन का चयन आपका निर्णय है; आवेदन में केवल एक RRB चुनें और आधिकारिक अधिसूचना अवश्य पढ़ें।':'Choosing a zone is your decision. Select only one RRB in your application and read the official notification carefully.'}</p>
     </div>}
@@ -200,7 +200,7 @@ function Contribute({lang,nav}) {
       <input required className={inp} placeholder={hi?'प्रश्न / नोट्स का संक्षिप्त शीर्षक':'Short title for the question / notes'} value={title} onChange={e=>setTitle(e.target.value)} />
       <textarea required rows={5} className={inp} placeholder={hi?'संपूर्ण विवरण लिखें: प्रश्न, सही उत्तर, व्याख्या सहित समाधान, और यदि ज्ञात हो तो परीक्षा/शिफ्ट':'Write the full details: the question, the correct answer, an explained solution, and the exam/shift if known'} value={details} onChange={e=>setDetails(e.target.value)} />
       <input className={inp} placeholder={hi?'नाम / ईमेल (पॉइंट के लिए, वैकल्पिक)':'Name / email (for points, optional)'} value={contact} onChange={e=>setContact(e.target.value)} />
-      <button disabled={busy} className="px-4 py-2.5 rounded-xl bg-[#F06414] text-white font-black">{busy?(hi?'भेजा जा रहा है…':'Submitting…'):(hi?'योगदान भेजें':'Submit contribution')}</button>
+      <button disabled={busy} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{busy?(hi?'भेजा जा रहा है…':'Submitting…'):(hi?'योगदान भेजें':'Submit contribution')}</button>
       {msg && <p className="text-sm text-emerald-300">{msg}</p>}
     </form>
     <Cta nav={nav} lang={lang} path="/contribute" shareText="Help improve questions on RailwayPrep, earn points and gain PRO access days:" />
@@ -214,7 +214,7 @@ function OpenBank({lang,nav}) {
       ? <p className="text-slate-200">शिक्षक, ब्लॉग और Telegram चैनल संचालक हमारे खुले PYQ पृष्ठ अपने विद्यार्थियों के साथ साझा कर सकते हैं। शर्त केवल यह है: <b className="text-white">RailwayPrep PRO का नाम और लिंक</b> साथ रहे, प्रश्न-उत्तर में कोई परिवर्तन न किया जाए, और यह न कहा जाए कि यह आधिकारिक RRB वेबसाइट है।</p>
       : <p className="text-slate-200">Teachers, blogs and Telegram channel owners may share our open PYQ pages with their students. The only conditions are that the <b className="text-white">RailwayPrep PRO name and link</b> remain in place, the questions and answers are not altered, and it is not presented as an official RRB website.</p>}
     <div className="flex flex-wrap gap-2">
-      <button onClick={()=>nav('pyq-explorer')} className="px-4 py-2.5 rounded-xl bg-[#F06414] text-white font-black">{hi?'PYQ बैंक खोलें':'Open PYQ Bank'}</button>
+      <button onClick={()=>nav('pyq-explorer')} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi?'PYQ बैंक खोलें':'Open PYQ Bank'}</button>
       <button onClick={()=>nav('contribute')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'प्रश्न का योगदान दें':'Contribute a Question'}</button>
       <button onClick={()=>nav(hi?'hi/daily-quiz-widget':'daily-quiz-widget')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'दैनिक प्रश्नोत्तरी विजेट लगाएँ':'Embed the Daily Quiz Widget'}</button>
     </div>

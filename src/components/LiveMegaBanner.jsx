@@ -93,7 +93,7 @@ export default function LiveMegaBanner({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5">
       <div
         className={`rp-card-editorial rounded-lg border border-l-[6px] p-4 sm:p-5 bg-[#FFF7EF] shadow-[0_2px_8px_rgba(16,42,67,0.10)] ${
-          megaStatus.isWeekendLive ? 'border-[#F0C9A8] border-l-[#B42318]' : 'border-[#F0C9A8] border-l-[#F06414]'
+          megaStatus.isWeekendLive ? 'border-[#F0C9A8] border-l-[#B42318]' : 'border-[#F0C9A8] border-l-[#C24E0A]'
         }`}
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -165,7 +165,7 @@ export default function LiveMegaBanner({
                   type="button"
                   onClick={handleLaunchWeekendMock}
                   disabled={Boolean(loadingTestId)}
-                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition-colors text-center"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition-colors text-center"
                 >
                   <Zap className="w-4 h-4" />
                   <span>Join Live Mega Test</span>
@@ -188,7 +188,7 @@ export default function LiveMegaBanner({
                   type="button"
                   onClick={handleLaunchWeekendMock}
                   disabled={Boolean(loadingTestId)}
-                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition-colors text-center"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 transition-colors text-center"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Early Practice Shift</span>

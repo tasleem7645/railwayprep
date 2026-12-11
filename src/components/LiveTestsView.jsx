@@ -64,7 +64,7 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
         <>
           <section aria-label="Today's live tests" className="mt-6 space-y-4">
             <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
-              <span className="w-[3px] h-5 rounded-sm bg-[#F06414]" aria-hidden="true" />
+              <span className="w-[3px] h-5 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
               Today&rsquo;s Live Tests
             </h2>
             {schedule.today.full && (
@@ -83,7 +83,7 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
 
           <section aria-label="Upcoming live tests" className="mt-8 space-y-4">
             <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
-              <span className="w-[3px] h-5 rounded-sm bg-[#F06414]" aria-hidden="true" />
+              <span className="w-[3px] h-5 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
               <CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
               Upcoming — Register for a Reminder
             </h2>
@@ -107,7 +107,7 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
 
           <section aria-label="Yesterday's closed live test" className="mt-8 space-y-4">
             <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
-              <span className="w-[3px] h-5 rounded-sm bg-[#F06414]" aria-hidden="true" />
+              <span className="w-[3px] h-5 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
               <Trophy className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
               Yesterday&rsquo;s Live Test — Final Leaderboard
             </h2>

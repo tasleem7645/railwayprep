@@ -113,7 +113,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
           <a
             href={hi ? '/daily-quiz' : '/daily-quiz'}
             onClick={nav('daily-quiz')}
-            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-bold text-[14px] inline-flex items-center justify-center gap-1.5 text-center"
+            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white font-bold text-[14px] inline-flex items-center justify-center gap-1.5 text-center"
           >
             {hi ? 'आज का डेली क्विज़' : "Today's daily quiz"} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>

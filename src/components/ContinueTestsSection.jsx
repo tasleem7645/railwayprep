@@ -57,7 +57,7 @@ export default function ContinueTestsSection({
           return (
             <div
               key={s.testId}
-              className="min-w-0 p-4 rounded-lg bg-[#FFF7EF] border border-l-4 border-[#F0C9A8] border-l-[#F06414] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col gap-3"
+              className="min-w-0 p-4 rounded-lg bg-[#FFF7EF] border border-l-4 border-[#F0C9A8] border-l-[#C24E0A] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col gap-3"
             >
               <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest?.(s.testId)} className="min-w-0 block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
                 <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase tracking-wide">
@@ -80,7 +80,7 @@ export default function ContinueTestsSection({
                     aria-valuemax={100}
                     aria-label={`${pct}% answered`}
                   >
-                    <span className="block h-full rounded-full bg-[#F06414]" style={{ width: `${Math.max(3, pct)}%` }} />
+                    <span className="block h-full rounded-full bg-[#C24E0A]" style={{ width: `${Math.max(3, pct)}%` }} />
                   </span>
                 )}
               </button>
@@ -89,7 +89,7 @@ export default function ContinueTestsSection({
                   type="button"
                   disabled={Boolean(loadingTestId)}
                   onClick={() => onResumeTest?.(s.testId)}
-                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] disabled:opacity-60 text-white font-bold text-[13px] flex items-center gap-1.5 cursor-pointer text-center"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] disabled:opacity-60 text-white font-bold text-[13px] flex items-center gap-1.5 cursor-pointer text-center"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>{loading ? 'Loading…' : 'Resume Test'}</span>

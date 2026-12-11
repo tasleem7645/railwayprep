@@ -103,7 +103,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
           <button
             type="button"
             onClick={onBrowseNotes}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F06414] hover:bg-[#D3540E] text-white text-sm font-bold cursor-pointer min-h-[44px]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#D3540E] text-white text-sm font-bold cursor-pointer min-h-[44px]"
           >
             <BookOpen className="w-4 h-4" />
             {isHi ? 'नोट्स पढ़ना शुरू करें' : 'Start reading notes'}
@@ -151,7 +151,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
                       {item.snippet}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F06414] mt-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C24E0A] mt-2">
                     {isHi ? 'अध्याय में खोलें' : 'Open in chapter'}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>

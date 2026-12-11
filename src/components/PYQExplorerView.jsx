@@ -890,7 +890,7 @@ export default function PYQExplorerView({
         {step !== 'content' &&
           (loadingPack && ['subject', 'chapter', 'topic'].includes(step) ? (
             <div className="py-10 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3" aria-busy="true">
-              <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-7 h-7 border-2 border-[#C24E0A] border-t-transparent rounded-full animate-spin mx-auto" />
               <div className="text-xs font-bold text-[var(--rp-text)]">
                 Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
               </div>
@@ -916,7 +916,7 @@ export default function PYQExplorerView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search within your selection (e.g. Ohm, LCM, Train)…"
-              className="w-full min-h-[56px] pl-10 pr-9 py-2.5 rounded-lg bg-white border border-[#C9D1D9] focus:border-[#F06414] text-sm text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none"
+              className="w-full min-h-[56px] pl-10 pr-9 py-2.5 rounded-lg bg-white border border-[#C9D1D9] focus:border-[#C24E0A] text-sm text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -1001,7 +1001,7 @@ export default function PYQExplorerView({
                 <button
                   type="button"
                   onClick={onOpenPassPro}
-                  className="min-h-[36px] px-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold cursor-pointer"
+                  className="min-h-[36px] px-3 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold cursor-pointer"
                 >
                   Unlock all with Pass Pro
                 </button>
@@ -1034,7 +1034,7 @@ export default function PYQExplorerView({
           type="button"
           disabled={filteredQuestions.length === 0 || loadingPack}
           onClick={() => handleLaunchTopicQuiz()}
-          className="min-h-[56px] px-5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+          className="min-h-[56px] px-5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
         >
           <Zap className="w-4 h-4 fill-white" />
           <span>
@@ -1078,7 +1078,7 @@ export default function PYQExplorerView({
                   taxonomyAndSearchMatched.filter((q) => Boolean(progress.bookmarks[q._uid]))
                 )
               }
-              className="min-h-[40px] px-3 rounded-lg bg-[#F06414]/10 hover:bg-[#F06414]/15 text-[var(--rp-amber)] border border-[#F06414]/40 font-bold cursor-pointer"
+              className="min-h-[40px] px-3 rounded-lg bg-[#C24E0A]/10 hover:bg-[#C24E0A]/15 text-[var(--rp-amber)] border border-[#C24E0A]/40 font-bold cursor-pointer"
             >
               Test {scopeStats.starred} bookmarked
             </button>
@@ -1090,7 +1090,7 @@ export default function PYQExplorerView({
       {/* INLINE QUESTION PRACTICE FEED (content step) */}
       {step === 'content' && (loadingPack ? (
         <div className="py-16 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
-          <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-7 h-7 border-2 border-[#C24E0A] border-t-transparent rounded-full animate-spin mx-auto" />
           <div className="text-xs font-bold text-[var(--rp-text)]">
             Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
           </div>
@@ -1111,7 +1111,7 @@ export default function PYQExplorerView({
               setSelectedTopic('All');
               setStatusFilter('all');
             }}
-            className="px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset selection</span>
@@ -1143,7 +1143,7 @@ export default function PYQExplorerView({
                     <span className="px-2.5 py-0.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-semibold">
                       {q._subject}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#F06414]/10 text-[var(--rp-amber)] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#C24E0A]/10 text-[var(--rp-amber)] font-semibold">
                       {q._chapter}
                     </span>
                     <span className="px-2.5 py-0.5 rounded-md bg-[#1D6FB8]/10 text-[var(--rp-link)] font-semibold">
@@ -1166,11 +1166,11 @@ export default function PYQExplorerView({
                       title={isStarred ? 'Remove Bookmark' : 'Star for Revision'}
                       className={`p-1.5 rounded-lg border cursor-pointer transition-colors ${
                         isStarred
-                          ? 'bg-[#F06414]/10 border-[#F06414] text-[var(--rp-amber)]'
+                          ? 'bg-[#C24E0A]/10 border-[#C24E0A] text-[var(--rp-amber)]'
                           : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] text-[var(--rp-text-muted)] hover:text-[var(--rp-amber)]'
                       }`}
                     >
-                      <Star className={`w-3.5 h-3.5 ${isStarred ? 'fill-[#F06414]' : ''}`} />
+                      <Star className={`w-3.5 h-3.5 ${isStarred ? 'fill-[#C24E0A]' : ''}`} />
                     </button>
                   </div>
                 </div>

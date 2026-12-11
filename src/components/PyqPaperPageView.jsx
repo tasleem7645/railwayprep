@@ -109,7 +109,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           <a
             href={paper.mockHref}
             onClick={nav('mock-tests')}
-            className="inline-flex items-center gap-1.5 bg-[#F06414] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
+            className="inline-flex items-center gap-1.5 bg-[#C24E0A] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
           >
             <Play className="w-4 h-4" aria-hidden="true" /> Take the timed mock test — free, no login required
           </a>

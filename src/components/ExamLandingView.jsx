@@ -618,7 +618,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               onClick={nav('mock-tests', { year: link.track })}
               className={
                 i === 0
-                  ? 'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#F06414] text-white text-[15px] font-semibold hover:bg-[#D9550D]'
+                  ? 'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-[#C24E0A] text-white text-[15px] font-semibold hover:bg-[#D9550D]'
                   : 'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-white border border-[#C3CCD4] text-[#102A43] text-[15px] font-semibold hover:border-[#102A43]'
               }
             >
@@ -653,7 +653,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             <a
               href={page.answerKey.href}
               onClick={nav(page.answerKey.route)}
-              className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-5 rounded-lg bg-[#F06414] hover:bg-[#D9570E] text-white text-[15px] font-bold text-center"
+              className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-5 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[15px] font-bold text-center"
             >
               <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               {lang === 'hi' ? 'स्कोर जाँचें' : 'Check My Score'}
@@ -684,7 +684,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
                       <a
                         href={`/pyq-explorer?subject=${set.param}`}
                         onClick={nav('pyq-explorer', { search: `?subject=${set.param}` })}
-                        className="mt-2.5 flex sm:inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-4 rounded-lg bg-[#F06414] text-white text-[15px] font-semibold hover:bg-[#D9550D] text-center"
+                        className="mt-2.5 flex sm:inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-4 rounded-lg bg-[#C24E0A] text-white text-[15px] font-semibold hover:bg-[#D9550D] text-center"
                       >
                         <Play className="w-4 h-4" aria-hidden="true" />
                         {L.practiceStart}

@@ -91,7 +91,7 @@ export default function StudentRetentionHub({
                   : 'bg-[#FFF3EC] border-[#DFE3E8] text-[#102A43]'
               }`}
             >
-              <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'fill-[#F06414] text-[#B34A08]' : ''}`} />
+              <Flame className={`w-3.5 h-3.5 ${activeStreak > 0 ? 'fill-[#C24E0A] text-[#B34A08]' : ''}`} />
               <span>
                 {practicedToday
                   ? `आज का लक्ष्य सक्रिय (${activeStreak}d Streak)`
@@ -131,7 +131,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenDailyQuiz}
-                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer touch-manipulation"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-xs flex items-center gap-1.5 cursor-pointer touch-manipulation"
               >
                 <Zap className="w-3.5 h-3.5 fill-current" />
                 <span>2-Min Daily Quiz</span>

@@ -110,7 +110,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               <button
                 type="button"
                 onClick={() => handlePrintSheet(pack.id)}
-                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-lg bg-[#F06414] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-lg bg-[#C24E0A] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print / Save A4 PDF</span>
@@ -206,7 +206,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* Bottom CTA */}
-      <div className="p-4 sm:p-6 rounded-lg bg-[#FFF7F2] border-2 border-[#F06414]/50 shadow-[0_2px_10px_rgba(240,100,20,0.12)] flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 sm:p-6 rounded-lg bg-[#FFF7F2] border-2 border-[#C24E0A]/50 shadow-[0_2px_10px_rgba(194,78,10,0.12)] flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-base sm:text-lg font-black text-[var(--rp-text)]">नोट्स पढ़ लिए? अब असली CBT शिफ्ट मॉक में खुद को परखें!</h3>
           <p className="text-xs text-[var(--rp-text)] mt-0.5">1,075+ द्विभाषी मॉक टेस्ट व 21,483+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
@@ -214,7 +214,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-lg bg-[#F06414] hover:bg-[#D9570F] text-white font-black text-sm cursor-pointer"
+          className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#D9570F] text-white font-black text-sm cursor-pointer"
         >
           Attempt Free CBT Mock →
         </button>

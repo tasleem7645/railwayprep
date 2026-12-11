@@ -591,7 +591,7 @@ export default function TestResultModal({
                   setReviewIndex(0);
                   setActiveTab('solutions');
                 }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
               >
                 <Eye className="h-4 w-4" aria-hidden="true" />
                 {`Review wrong answers (${wrongCount})`}
@@ -600,7 +600,7 @@ export default function TestResultModal({
               <button
                 type="button"
                 onClick={() => (onNextMock ? onNextMock() : onClose())}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 Next mock
@@ -667,7 +667,7 @@ export default function TestResultModal({
               value={challengerName}
               onChange={(e) => setChallengerName(e.target.value.slice(0, 40))}
               maxLength={40}
-              className="min-h-[44px] rounded-md border border-[#C3CCD4] bg-white px-3 py-2 text-sm font-semibold text-[#102A43] outline-none focus:border-[#F06414] focus:ring-2 focus:ring-[#F06414]/25"
+              className="min-h-[44px] rounded-md border border-[#C3CCD4] bg-white px-3 py-2 text-sm font-semibold text-[#102A43] outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/25"
               placeholder="A RailwayPrep student"
             />
           </label>
@@ -722,7 +722,7 @@ export default function TestResultModal({
             onClick={() => setActiveTab('overview')}
             className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'overview'
-                ? 'border-[#F06414] text-[#102A43]'
+                ? 'border-[#C24E0A] text-[#102A43]'
                 : 'border-transparent text-[#68707A] hover:text-[#102A43]'
             }`}
           >
@@ -734,7 +734,7 @@ export default function TestResultModal({
               onClick={() => setActiveTab('leaderboard')}
               className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'leaderboard'
-                  ? 'border-[#F06414] text-[#102A43]'
+                  ? 'border-[#C24E0A] text-[#102A43]'
                   : 'border-transparent text-[#68707A] hover:text-[#102A43]'
               }`}
             >
@@ -751,7 +751,7 @@ export default function TestResultModal({
             onClick={() => setActiveTab('solutions')}
             className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'solutions'
-                ? 'border-[#F06414] text-[#102A43]'
+                ? 'border-[#C24E0A] text-[#102A43]'
                 : 'border-transparent text-[#68707A] hover:text-[#102A43]'
             }`}
           >
@@ -814,7 +814,7 @@ export default function TestResultModal({
             {/* Advanced analysis: guess analysis, likely error reasons, what-if */}
             <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
               <h3 className="text-sm font-bold text-[#1C2733] mb-1 flex items-center gap-2">
-                <Target className="w-4 h-4 text-[#F06414]" />
+                <Target className="w-4 h-4 text-[#C24E0A]" />
                 <span>Guess Analysis — Did Guessing Help or Hurt?</span>
               </h3>
               {!advanced.guessAnalysis.hasConfidenceData ? (
@@ -922,7 +922,7 @@ export default function TestResultModal({
                           aria-pressed={isSelected}
                           className={`min-h-[44px] text-left p-3 rounded-md border transition-colors cursor-pointer ${
                             isSelected
-                              ? 'border-[#F06414] bg-[#FFF3E8]'
+                              ? 'border-[#C24E0A] bg-[#FFF3E8]'
                               : 'border-[#DFE3E8] bg-white hover:bg-[#F7F9FB]'
                           }`}
                         >
@@ -1145,7 +1145,7 @@ export default function TestResultModal({
                         {speedReport.sectionSpeed.map((s) => {
                           const barCls =
                             s.paceStatus === 'slow'
-                              ? 'bg-[#F06414]'
+                              ? 'bg-[#C24E0A]'
                               : s.paceStatus === 'fast'
                               ? 'bg-[#1E7A46]'
                               : 'bg-[#102A43]';
@@ -1217,7 +1217,7 @@ export default function TestResultModal({
               </div>
               <button
                 onClick={() => setActiveTab('solutions')}
-                className="h-[38px] px-5 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="h-[38px] px-5 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Open Detailed Solutions</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1579,7 +1579,7 @@ export default function TestResultModal({
                     <button
                       onClick={() => setReviewIndex(Math.min(filteredQuestions.length - 1, reviewIndex + 1))}
                       disabled={reviewIndex === filteredQuestions.length - 1}
-                      className="h-[38px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] disabled:opacity-30 disabled:cursor-not-allowed text-[13px] font-semibold text-white transition-colors cursor-pointer"
+                      className="h-[38px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] disabled:opacity-30 disabled:cursor-not-allowed text-[13px] font-semibold text-white transition-colors cursor-pointer"
                     >
                       Next Question →
                     </button>

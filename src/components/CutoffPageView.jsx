@@ -159,7 +159,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
 
         <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">{page.heading}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">{page.intro}</p>
-        <p className="mt-3 border border-l-[6px] border-[#F0C9A8] border-l-[#F06414] bg-[#FFF7EF] rounded-lg px-4 py-3 text-[14px] font-medium text-[#7A3E0A] leading-relaxed">
+        <p className="mt-3 border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF7EF] rounded-lg px-4 py-3 text-[14px] font-medium text-[#7A3E0A] leading-relaxed">
           These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official
           RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB
           notice for the real cutoff.

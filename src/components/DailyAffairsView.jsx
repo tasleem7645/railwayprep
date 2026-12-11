@@ -236,7 +236,7 @@ export default function DailyAffairsView({
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white font-black text-[13px] cursor-pointer text-center"
+          className="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white font-black text-[13px] cursor-pointer text-center"
         >
           Free CBT Mock →
         </button>

@@ -70,7 +70,7 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
             <button
               type="button"
               onClick={onStartMock}
-              className="rp-cta-primary w-full lg:w-auto px-8 py-3.5 sm:py-4 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              className="rp-cta-primary w-full lg:w-auto px-8 py-3.5 sm:py-4 rounded-md bg-[#C24E0A] hover:opacity-90 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
             >
               <span>Attempt Daily Quiz Free</span>
               <ArrowRight className="w-4 h-4" />
@@ -95,7 +95,7 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
             <a
               href="/current-affairs"
               onClick={(e) => { if (onOpenCurrentAffairs) { e.preventDefault(); onOpenCurrentAffairs(); } }}
-              className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-[#F06414] hover:underline"
+              className="inline-flex items-center gap-1.5 mt-3 text-sm font-bold text-[#C24E0A] hover:underline"
             >
               Read the full {formatEntryDate(latestCapsule)} capsule (English + हिन्दी)
               <ArrowRight className="w-4 h-4" />
