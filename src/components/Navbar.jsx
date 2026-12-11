@@ -110,7 +110,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search RRB exams, PYQs"
-                  className="xl:hidden min-w-[40px] min-h-[44px] flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
+                  className="hidden min-[480px]:flex xl:hidden min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
                 >
                   <Search className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -121,7 +121,7 @@ export default function Navbar({
               type="button"
               onClick={() => go('live-tests')}
               aria-label="Live test notifications"
-              className="lg:hidden min-w-[40px] min-h-[44px] flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
+              className="hidden min-[480px]:flex lg:hidden min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
             >
               <Bell className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -168,7 +168,7 @@ export default function Navbar({
               type="button"
               onClick={onOpenPassPro}
               aria-label={hasPassPro ? 'Pass Pro active' : 'Get Pass Pro'}
-              className="hidden min-[480px]:flex items-center h-10 px-3.5 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap"
+              className="flex items-center h-10 px-3 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap"
             >
               {hasPassPro ? 'Pass Pro Active' : 'Get Pass Pro'}
             </button>

@@ -14,7 +14,7 @@ import {
   Play,
   Zap,
 } from 'lucide-react';
-import { FEATURED_HOME_TESTS } from '../data/featuredHomeTests';
+import { FEATURED_HOME_TESTS, HOME_EXAM_TEST_COUNTS } from '../data/featuredHomeTests';
 import { NAV_EXAMS, examFromGoal } from './navigation/navData';
 import { useLiveCatalog } from './useLiveCatalog';
 import {
@@ -88,7 +88,7 @@ function SnapshotCard({ attemptSummaries, studyStreak, slot, nowMs, onStartLive,
   const liveMs = slot ? Math.max(0, (slot.state === 'upcoming' ? slot.startsAtMs : slot.endsAtMs) - nowMs) : 0;
 
   return (
-    <div className="hidden lg:block bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_10px_34px_rgba(16,42,67,0.10)] p-5">
+    <div className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_10px_34px_rgba(16,42,67,0.10)] p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[10.5px] font-bold tracking-[0.14em] text-[#68707A]">
@@ -101,7 +101,7 @@ function SnapshotCard({ attemptSummaries, studyStreak, slot, nowMs, onStartLive,
         </span>
       </div>
 
-      <div className="mt-4 grid grid-cols-[1fr_1.25fr] gap-5">
+      <div className="mt-4 grid grid-cols-1 min-[480px]:grid-cols-[1fr_1.25fr] gap-5">
         <div className="rounded-xl bg-[#EEF4FB] p-3.5">
           <p className="text-[10px] font-bold tracking-[0.12em] text-[#68707A]">SCORE TREND</p>
           <p className="mt-1 text-[26px] font-extrabold text-[#102A43] leading-none tabular-nums">
@@ -148,8 +148,8 @@ function SnapshotCard({ attemptSummaries, studyStreak, slot, nowMs, onStartLive,
       <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#EEF4FB] px-4 py-3">
         <div className="flex-1 min-w-0">
           <p className="flex items-center gap-2 text-[13px] font-bold text-[#102A43]">
-            <span className="px-2 py-0.5 rounded-full bg-[#B42318] text-white text-[10px] font-extrabold tracking-wide">● LIVE</span>
-            <span className="truncate">{slot ? `All India Live Mock — ${(slot.label || 'RRB').replace(' All-India Live Mock', '')}` : 'All India Live Mock'}</span>
+            <span className="shrink-0 px-2 py-0.5 rounded-full bg-[#B42318] text-white text-[10px] font-extrabold tracking-wide whitespace-nowrap">● LIVE</span>
+            <span>{slot ? `All India Live Mock — ${(slot.label || 'RRB').replace(' All-India Live Mock', '')}` : 'All India Live Mock'}</span>
           </p>
           <p className="mt-0.5 text-[12px] text-[#5B6570] tabular-nums">
             {slot
@@ -231,10 +231,10 @@ export default function HomeExactA({
     || railwayTests.find((t) => t.id === session?.testId)?.title || '';
 
   const features = [
-    { icon: ClipboardList, title: 'Mock Tests', desc: '1,075+ full-length & sectional CBT mocks matching official RRB difficulty.', short: 'Latest CBT pattern mocks', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('mock-tests') },
-    { icon: FileText, title: 'PYQs', desc: '21,483+ shift-wise previous year questions with verified answer keys.', short: 'Shift-wise solved papers', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('pyq-explorer') },
-    { icon: BookOpen, title: 'Smart Notes', desc: 'Crisp formula sheets, science capsules, and railway GK revision PDFs.', short: 'Crisp revision capsules', bg: 'bg-[#E7F8EE] text-[#14532D]', onClick: () => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); } },
-    { icon: BarChart3, title: 'Analysis', desc: 'Question-level time tracking, accuracy breakdown, and All-India rank.', short: 'Weak-topic accuracy insights', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => (onOpenMistakes ? onOpenMistakes() : openTab('tools/rrb-answer-key-calculator')) },
+    { icon: ClipboardList, title: 'Mock Tests', desc: '1,075+ full-length & sectional CBT mocks matching official RRB difficulty.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('mock-tests') },
+    { icon: FileText, title: 'PYQs', desc: '21,483+ shift-wise previous year questions with verified answer keys.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('pyq-explorer') },
+    { icon: BookOpen, title: 'Smart Notes', desc: 'Crisp formula sheets, science capsules, and railway GK revision PDFs.', bg: 'bg-[#E7F8EE] text-[#14532D]', onClick: () => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); } },
+    { icon: BarChart3, title: 'Analysis', desc: 'Question-level time tracking, accuracy breakdown, and All-India rank.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => (onOpenMistakes ? onOpenMistakes() : openTab('tools/rrb-answer-key-calculator')) },
   ];
 
   const continueCard = (
@@ -285,7 +285,7 @@ export default function HomeExactA({
       <button type="button" onClick={() => openTab('current-affairs')} className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 sm:p-5 cursor-pointer touch-manipulation">
         <span className="inline-flex w-10 h-10 rounded-lg items-center justify-center bg-[#EEF4FB] text-[#102A43]"><Newspaper className="w-5 h-5" aria-hidden="true" /></span>
         <span className="mt-2.5 block text-[15.5px] font-bold text-[#102A43]">Current Affairs</span>
-        <span className="mt-0.5 block text-[12.5px] text-[#68707A]">Today&rsquo;s 6-min brief</span>
+        <span className="mt-0.5 block text-[12.5px] text-[#68707A]">Daily current affairs brief</span>
       </button>
     </div>
   );
@@ -306,8 +306,7 @@ export default function HomeExactA({
               Crack Your Railway Exam with Smart Practice
             </h1>
             <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#4A5A6A] leading-relaxed max-w-[520px]">
-              <span className="lg:hidden">Attempt full-length, exam-accurate mock tests in Hindi and English with instant solutions and All-India rank analysis.</span>
-              <span className="hidden lg:inline">Attempt free Hindi &amp; English mock tests built on the latest CBT pattern, complete with instant step-by-step solutions and All-India rank analysis.</span>
+              Attempt free Hindi &amp; English mock tests built on the latest CBT pattern, complete with instant solutions and All-India rank analysis.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <button
@@ -326,7 +325,7 @@ export default function HomeExactA({
               <button
                 type="button"
                 onClick={() => openTab('live-tests')}
-                className="hidden sm:inline-flex min-h-[52px] px-7 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[15.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                className="inline-flex min-h-[52px] px-7 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[15.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
               >
                 <span className="w-2 h-2 rounded-full bg-[#B42318]" aria-hidden="true" /> View Live Tests
               </button>
@@ -352,34 +351,15 @@ export default function HomeExactA({
 
         {/* Choose your railway exam */}
         <section aria-label="Choose your railway exam">
-          <div className="hidden sm:flex items-end justify-between gap-3 mb-4">
+          <div className="flex items-end justify-between gap-3 mb-4">
             <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">Choose Your Railway Exam</h2>
-            <p className="text-[12px] text-[#68707A]">6 Active RRB Categories</p>
+            <p className="text-[12px] text-[#68707A] shrink-0">6 Active RRB Categories</p>
           </div>
-          {/* Mobile chips (Stitch mobile) */}
-          <div className="sm:hidden flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Choose your exam">
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
             {EXAM_CARDS.map((card) => {
               const nav = NAV_EXAMS.find((e) => e.id === card.id);
               const active = exam.id === card.id;
-              const short = { ntpc: 'NTPC', alp: 'ALP', groupd: 'Group D', rpf: 'RPF', technician: 'Technician', je: 'JE' }[card.id];
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => onSelectGoal?.(nav?.goal)}
-                  className={`shrink-0 min-h-[44px] px-5 rounded-full text-[14.5px] font-semibold cursor-pointer touch-manipulation ${active ? 'bg-[#102A43] text-white' : 'bg-white text-[#33506E] border border-[#D7E3EF]'}`}
-                >
-                  {short}
-                </button>
-              );
-            })}
-          </div>
-          {/* Desktop/tablet cards */}
-          <div className="hidden sm:grid grid-cols-3 xl:grid-cols-6 gap-3">
-            {EXAM_CARDS.map((card) => {
-              const nav = NAV_EXAMS.find((e) => e.id === card.id);
-              const active = exam.id === card.id;
+              const count = HOME_EXAM_TEST_COUNTS[card.id];
               return (
                 <button
                   key={card.id}
@@ -389,7 +369,9 @@ export default function HomeExactA({
                   className={`relative text-left rounded-xl px-4 py-3.5 min-h-[68px] cursor-pointer touch-manipulation transition-shadow ${active ? 'bg-[#102A43] text-white shadow-[0_8px_20px_rgba(16,42,67,0.28)]' : 'bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] hover:shadow-[0_6px_18px_rgba(16,42,67,0.10)]'}`}
                 >
                   <span className={`block text-[14.5px] font-bold leading-snug ${active ? 'text-white' : 'text-[#102A43]'}`}>{card.title}</span>
-                  <span className={`mt-0.5 block text-[11.5px] leading-snug ${active ? 'text-white/75' : 'text-[#68707A]'}`}>{nav?.sub}</span>
+                  <span className={`mt-0.5 block text-[11.5px] leading-snug tabular-nums ${active ? 'text-white/75' : 'text-[#68707A]'}`}>
+                    {count ? `${count.toLocaleString('en-IN')}+ Mock Tests` : 'PYQ practice sets'}
+                  </span>
                   {active && (
                     <span className="absolute top-3 right-3 w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center">
                       <Check className="w-3 h-3 text-white" aria-hidden="true" />
@@ -469,16 +451,12 @@ export default function HomeExactA({
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <span className="mt-3 block text-[16px] font-bold text-[#102A43]">{f.title}</span>
-                  <span className="mt-1 hidden lg:block text-[13px] text-[#5B6570] leading-relaxed">{f.desc}</span>
-                  <span className="mt-1 lg:hidden block text-[13px] text-[#5B6570] leading-snug">{f.short}</span>
+                  <span className="mt-1 block text-[13px] text-[#5B6570] leading-relaxed">{f.desc}</span>
                 </button>
               );
             })}
           </div>
         </section>
-
-        {/* Mobile continue (before popular, per Stitch mobile) */}
-        <div className="lg:hidden">{continueCard}</div>
 
         {/* Popular + right column */}
         <section className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-4 sm:gap-5 items-start" aria-label="Popular mock tests">
@@ -486,7 +464,7 @@ export default function HomeExactA({
             <div className="flex items-end justify-between gap-3 mb-3 lg:mb-1">
               <div>
                 <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">Popular Mock Tests</h2>
-                <p className="hidden lg:block mt-0.5 text-[12.5px] text-[#68707A]">Start immediately without login</p>
+                <p className="mt-0.5 text-[12.5px] text-[#68707A]">Start immediately without login</p>
               </div>
               <button type="button" onClick={() => openTab('mock-tests')} className="shrink-0 min-h-[44px] inline-flex items-center text-[13.5px] font-bold text-[#B34A08] hover:underline cursor-pointer touch-manipulation">
                 View All
@@ -524,7 +502,7 @@ export default function HomeExactA({
           </div>
 
           <div className="flex flex-col gap-4 sm:gap-5">
-            <div className="hidden lg:block">{continueCard}</div>
+            {continueCard}
             {dailyCards}
           </div>
         </section>
@@ -535,8 +513,7 @@ export default function HomeExactA({
           <div className="lg:flex lg:items-center lg:gap-10">
             <div className="flex-1 min-w-0">
               <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-white text-[10.5px] font-extrabold tracking-[0.12em]">
-                <span className="lg:hidden">ALL RRB EXAMS</span>
-                <span className="hidden lg:inline">ALL-ACCESS ANNUAL PLAN</span>
+                ALL-ACCESS ANNUAL PLAN
               </span>
               <h2 className="mt-3.5 text-[26px] sm:text-[30px] font-extrabold leading-tight" style={{ color: '#FFFFFF' }}>
                 Pass Pro — ₹49/year
