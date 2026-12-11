@@ -3,17 +3,13 @@ import {
   Search,
   X,
   ChevronRight,
-  ChevronDown,
-  Check,
   ArrowLeft,
-  FileText,
-  BookOpen,
   Brain,
   CheckCircle2,
   Play,
 } from 'lucide-react';
 import TestCard from './TestCard';
-import { CascadeSelector } from './navigation/CascadeSelector';
+import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import ContinueTestsSection from './ContinueTestsSection';
 import AdBanner from './AdBanner';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
@@ -74,6 +70,12 @@ export default function TestSeriesExplorer({
   const [openSelector, setOpenSelector] = useState(null);
   const [tab, setTab] = useState('mock'); // 'mock' | 'pyp' | 'notes'
   const [drilled, setDrilled] = useState(false);
+  // Step-by-step selector flow: one step's options visible at a time
+  // (Exam -> Stage -> Type -> Year -> Subject/Trade -> test list).
+  // A deep link / preselected exam lands directly on the content step
+  // with the chosen path shown; Change restarts from Step 1.
+  const [step, setStep] = useState(selection?.examKey ? 'content' : 'exam');
+  const userRestartedRef = useRef(false);
   // Real participant counts per test ID from get_test_attempt_counts.
   // Empty until the RPC succeeds; cards simply omit the count if unavailable.
   const [participantsCounts, setParticipantsCounts] = useState({});
@@ -585,11 +587,13 @@ export default function TestSeriesExplorer({
   };
   const chooseSubject = (sectionKey) => {
     setDrilled(true);
-    onChangeSelection({ ...selection, sectionKey });
+    // A specific subject and a specific trade together would empty an
+    // All Types list, so each specific choice clears the other filter.
+    onChangeSelection({ ...selection, sectionKey, tradeKey: sectionKey ? null : selection?.tradeKey ?? null });
   };
   const chooseTrade = (tradeKey) => {
     setDrilled(true);
-    onChangeSelection({ ...selection, tradeKey });
+    onChangeSelection({ ...selection, tradeKey, sectionKey: tradeKey ? null : selection?.sectionKey ?? null });
   };
   const chooseTab = (next) => {
     setTab(next);
@@ -647,109 +651,248 @@ export default function TestSeriesExplorer({
     </div>
   );
 
-  const renderSelectorBar = () => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" aria-label="Select exam, stage, type and year">
-      <CascadeSelector
-        id="exam" label="Select Exam" openId={openSelector} setOpenId={setOpenSelector}
-        value={selectedExam ? selectedExam.shortTitle : 'All Exams'}
-        options={[
-          { key: 'all', label: 'All Exams', sub: 'Browse every exam track together', selected: isAllExams, count: allExamItems.length, freeCount: allExamFreeCount, onSelect: () => chooseExam('all') },
-          ...examStats.map((e) => ({
-            key: e.key, label: e.title, sub: e.badge, selected: e.key === selectedExam?.key,
-            count: examCounts.get(e.key)?.total ?? e.totalCount,
-            freeCount: examCounts.get(e.key)?.free ?? e.freeCount,
-            onSelect: () => chooseExam(e.key),
-          })),
-        ]}
+  // ---- Step-by-step flow -------------------------------------------------
+  // Canonical order; a step is only "shown" when it offers a real choice
+  // (single-option / irrelevant steps are skipped gracefully). The chosen
+  // path stays in the StepPathBar; Back returns to the previous shown
+  // step, tapping a path item revisits that step, Change restarts.
+  const subjectStepApplicable =
+    ['sectional', 'all'].includes(activeMode) && sectionalItems.length > 0;
+  const tradeStepApplicable =
+    ['full', 'all'].includes(activeMode) && tradeItems.length > 0;
+  const stepDefs = [
+    { key: 'exam', label: 'Select Exam', shown: true, value: hasExamScope ? (selectedExam ? selectedExam.shortTitle : 'All Exams') : null },
+    { key: 'stage', label: 'Select Stage', shown: hasExamScope && stageOptions.length > 1, value: hasExamScope ? stageValue : null },
+    { key: 'type', label: 'Select Type', shown: hasExamScope && activeMode !== 'cbat', value: hasExamScope ? typeLabel : null },
+    { key: 'year', label: 'Select Year', shown: hasExamScope && activeMode !== 'cbat' && yearOptions.length > 1, value: hasExamScope && activeMode !== 'cbat' ? yearValue : null },
+    { key: 'subject', label: 'Select Subject', shown: subjectStepApplicable, value: subjectStepApplicable ? (activeSectionKey ? (SECTION_LABELS[activeSectionKey]?.label || activeSectionKey) : 'All Subjects') : null },
+    // In All Types a specific subject already narrows the list, so the
+    // trade step is only offered while All Subjects is chosen.
+    { key: 'trade', label: 'Select Trade', shown: tradeStepApplicable && !(activeMode === 'all' && activeSectionKey), value: tradeStepApplicable ? (activeTradeKey ? (CBT2_PART_B_TRADES.find((tr) => tr.key === activeTradeKey)?.name || activeTradeKey) : 'All Trades') : null },
+    { key: 'content', label: 'Tests', shown: true, value: null },
+  ];
+  const shownSteps = stepDefs.filter((d) => d.shown);
+  const stepIndex = stepDefs.findIndex((d) => d.key === step);
+
+  // Land on content if an exam arrives externally (deep link) while the
+  // exam step is showing, unless the student pressed Change themselves.
+  useEffect(() => {
+    if (step === 'exam' && hasExamScope && !userRestartedRef.current) setStep('content');
+    if (!hasExamScope && step !== 'exam') setStep('exam');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasExamScope, step]);
+
+  // Auto-skip a step that stopped offering a real choice after the
+  // previous selection (e.g. the chosen year has no sectional tests).
+  useEffect(() => {
+    if (!hasExamScope || step === 'exam' || step === 'content') return;
+    if (annotatedCatalog.length === 0) return;
+    const def = stepDefs.find((d) => d.key === step);
+    if (def && !def.shown) {
+      const next = shownSteps.find((d) => stepDefs.findIndex((x) => x.key === d.key) > stepIndex);
+      setStep(next ? next.key : 'content');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, hasExamScope, stageOptions.length, yearOptions.length, subjectStepApplicable, tradeStepApplicable, activeMode, annotatedCatalog.length]);
+
+  const goBackStep = () => {
+    const prev = [...shownSteps].reverse().find(
+      (d) => stepDefs.findIndex((x) => x.key === d.key) < stepIndex
+    );
+    if (prev) {
+      if (prev.key === 'exam') userRestartedRef.current = true;
+      setStep(prev.key);
+    }
+  };
+  const restartSteps = () => {
+    userRestartedRef.current = true;
+    setDrilled(false);
+    setStep('exam');
+  };
+
+  // Subject/trade availability for a year that is about to be chosen
+  // (current scoped items still describe the previous year).
+  const scopeForYear = (nextYearKey) =>
+    dedupeItems(
+      annotatedCatalog.filter(
+        (item) =>
+          matchesExam(item) &&
+          (nextYearKey === 'all' || item.meta?.yearKey === nextYearKey) &&
+          (cbtKey === 'all' || item.meta?.cbtKey === cbtKey)
+      )
+    );
+  const afterYearStep = (nextYearKey) => {
+    const items = scopeForYear(nextYearKey);
+    if (['sectional', 'all'].includes(activeMode) && items.some((i) => i.meta.modeKey === 'sectional')) return 'subject';
+    if (['full', 'all'].includes(activeMode) && items.some((i) => i.meta.modeKey === 'full' && i.test.tradeKey)) return 'trade';
+    return 'content';
+  };
+
+  const chooseExamStep = (examKey) => {
+    userRestartedRef.current = false;
+    chooseExam(examKey);
+    const stages =
+      examKey === 'all'
+        ? new Set(examStats.flatMap((e) => e.years.flatMap((y) => y.cbts.map((c) => c.key))))
+        : new Set(
+            (examStats.find((e) => e.key === examKey)?.years || []).flatMap((y) =>
+              y.cbts.map((c) => c.key)
+            )
+          );
+    setStep(stages.size > 1 ? 'stage' : 'type');
+  };
+  const chooseStageStep = (stage) => {
+    chooseStage(stage);
+    setStep(stage !== 'all' && stage.isCbatSimulator ? 'content' : 'type');
+  };
+  const chooseTypeStep = (nextModeKey) => {
+    chooseType(nextModeKey);
+    if (yearOptions.length > 1) { setStep('year'); return; }
+    if (['sectional', 'all'].includes(nextModeKey) && sectionalItems.length > 0) { setStep('subject'); return; }
+    if (['full', 'all'].includes(nextModeKey) && tradeItems.length > 0) { setStep('trade'); return; }
+    setStep('content');
+  };
+  const chooseYearStep = (nextYearKey) => {
+    chooseYear(nextYearKey);
+    setDrilled(true);
+    setStep(afterYearStep(nextYearKey));
+  };
+  const chooseSubjectStep = (sectionKey) => {
+    chooseSubject(sectionKey);
+    setStep(!sectionKey && tradeStepApplicable && activeMode === 'all' ? 'trade' : 'content');
+  };
+  const chooseTradeStep = (tradeKey) => {
+    chooseTrade(tradeKey);
+    setStep('content');
+  };
+
+  const examStepOptions = [
+    { key: 'all', label: 'All Exams', sub: 'Browse every exam track together', selected: isAllExams, count: allExamItems.length, freeCount: allExamFreeCount, onSelect: () => chooseExamStep('all') },
+    ...examStats.map((e) => {
+      const attempted = annotatedCatalog.filter(
+        (x) => x.meta?.examKey === e.key && attemptSummaries[x.test.id]
+      ).length;
+      return {
+        key: e.key, label: e.title,
+        sub: [e.badge, attempted > 0 ? `${attempted} completed` : null].filter(Boolean).join(' · '),
+        selected: e.key === selectedExam?.key,
+        count: examCounts.get(e.key)?.total ?? e.totalCount,
+        freeCount: examCounts.get(e.key)?.free ?? e.freeCount,
+        onSelect: () => chooseExamStep(e.key),
+      };
+    }),
+  ];
+  const stageStepOptions = [
+    {
+      key: 'all', label: 'All Stages',
+      sub: isAllExams ? 'Every stage across all exams' : 'Every stage of this exam',
+      selected: cbtKey === 'all',
+      count: examYearItems.length, freeCount: freeCountOf(examYearItems),
+      onSelect: () => chooseStageStep('all'),
+    },
+    ...stageOptions.map((st) => ({
+      key: st.key,
+      label: isAllExams ? st.shortLabel : st.label,
+      sub: isAllExams ? 'Across all exam tracks' : st.patternInfo,
+      selected: st.key === cbtKey,
+      count: st.isCbatSimulator ? null : st.totalCount,
+      freeCount: st.isCbatSimulator ? null : st.freeCount,
+      onSelect: () => chooseStageStep(st),
+    })),
+  ];
+  const typeStepOptions = typeOptions.map((t) => ({
+    ...t, selected: t.key === activeMode && tab === 'mock', onSelect: () => chooseTypeStep(t.key),
+  }));
+  const yearStepOptions = [
+    {
+      key: 'all', label: 'All Years', sub: 'Every year cycle together',
+      selected: yearKey === 'all',
+      count: examStageItems.length, freeCount: freeCountOf(examStageItems),
+      onSelect: () => chooseYearStep('all'),
+    },
+    ...yearOptions.map((yr) => ({
+      key: yr.key, label: yr.label, sub: yr.subtitle, selected: yr.key === yearKey,
+      count: yr.totalCount, freeCount: yr.freeCount,
+      onSelect: () => chooseYearStep(yr.key),
+    })),
+  ];
+  const subjectStepOptions = [
+    {
+      key: 'all', label: 'All Subjects', selected: !activeSectionKey,
+      count: subjectBaseItems.length, freeCount: freeCountOf(subjectBaseItems),
+      onSelect: () => chooseSubjectStep(null),
+    },
+    ...availableSectionals.map((sec) => ({
+      key: sec.key, label: sec.label, selected: activeSectionKey === sec.key,
+      count: sec.count, freeCount: sec.freeCount,
+      onSelect: () => chooseSubjectStep(sec.key),
+    })),
+  ];
+  const tradeStepOptions = [
+    {
+      key: 'all', label: 'All Trades',
+      sub: tradeBaseItems.length !== tradeItems.length ? 'No trade filter' : undefined,
+      selected: !activeTradeKey,
+      count: tradeBaseItems.length, freeCount: freeCountOf(tradeBaseItems),
+      onSelect: () => chooseTradeStep(null),
+    },
+    ...CBT2_PART_B_TRADES.map((tr) => {
+      const items = tradeItems.filter((i) => i.test.tradeKey === tr.key);
+      return {
+        key: tr.key, label: tr.name, selected: activeTradeKey === tr.key,
+        count: items.length, freeCount: freeCountOf(items),
+        onSelect: () => chooseTradeStep(tr.key),
+      };
+    }).filter((o) => o.count > 0),
+  ];
+  const stepOptionsByKey = {
+    exam: examStepOptions,
+    stage: stageStepOptions,
+    type: typeStepOptions,
+    year: yearStepOptions,
+    subject: subjectStepOptions,
+    trade: tradeStepOptions,
+  };
+
+  // Chosen path for the steps before the current one (all of them on the
+  // content step). Shown steps are tappable to revisit; skipped steps
+  // display their implicit value without an action.
+  const pathSteps = stepDefs
+    .slice(0, step === 'content' ? stepDefs.length - 1 : stepIndex)
+    .filter((d) => d.value)
+    .map((d) => ({
+      label: d.label,
+      value: d.value,
+      onClick: d.shown
+        ? () => {
+            if (d.key === 'exam') userRestartedRef.current = true;
+            setStep(d.key);
+          }
+        : undefined,
+    }));
+  const hasPreviousStep = shownSteps.some(
+    (d) => stepDefs.findIndex((x) => x.key === d.key) < stepIndex
+  );
+
+  const renderStepFlow = () => (
+    <div className="space-y-3">
+      <StepPathBar
+        steps={pathSteps}
+        onBack={
+          hasPreviousStep
+            ? goBackStep
+            : step === 'exam' && hasExamScope && userRestartedRef.current
+              ? () => setStep('content')
+              : null
+        }
+        onChange={restartSteps}
       />
-      <CascadeSelector
-        id="stage" label="Select Stage" openId={openSelector} setOpenId={setOpenSelector}
-        disabled={!hasExamScope}
-        value={stageValue}
-        options={[
-          {
-            key: 'all', label: 'All Stages',
-            sub: isAllExams ? 'Every stage across all exams' : 'Every stage of this exam',
-            selected: cbtKey === 'all',
-            count: examYearItems.length, freeCount: freeCountOf(examYearItems),
-            onSelect: () => chooseStage('all'),
-          },
-          ...stageOptions.map((st) => ({
-            key: st.key,
-            label: isAllExams ? st.shortLabel : st.label,
-            sub: isAllExams ? 'Across all exam tracks' : st.patternInfo,
-            selected: st.key === cbtKey,
-            count: st.isCbatSimulator ? null : st.totalCount,
-            freeCount: st.isCbatSimulator ? null : st.freeCount,
-            onSelect: () => chooseStage(st),
-          })),
-        ]}
-      />
-      <CascadeSelector
-        id="type" label="Select Type" openId={openSelector} setOpenId={setOpenSelector}
-        disabled={!hasExamScope || selectedCbt?.isCbatSimulator}
-        value={hasExamScope ? typeLabel : 'Select exam first'}
-        options={typeOptions.map((t) => ({
-          ...t, selected: t.key === activeMode && tab === 'mock', onSelect: () => chooseType(t.key),
-        }))}
-      />
-      <CascadeSelector
-        id="year" label="Select Year" openId={openSelector} setOpenId={setOpenSelector}
-        disabled={!hasExamScope}
-        value={yearValue}
-        options={[
-          {
-            key: 'all', label: 'All Years', sub: 'Every year cycle together',
-            selected: yearKey === 'all',
-            count: examStageItems.length, freeCount: freeCountOf(examStageItems),
-            onSelect: () => chooseYear('all'),
-          },
-          ...yearOptions.map((yr) => ({
-            key: yr.key, label: yr.label, sub: yr.subtitle, selected: yr.key === yearKey,
-            count: yr.totalCount, freeCount: yr.freeCount,
-            onSelect: () => chooseYear(yr.key),
-          })),
-        ]}
-      />
-      {['sectional', 'all'].includes(activeMode) && sectionalItems.length > 0 && (
-        <CascadeSelector
-          id="subject" label="Select Subject" openId={openSelector} setOpenId={setOpenSelector}
-          value={activeSectionKey ? (SECTION_LABELS[activeSectionKey]?.label || activeSectionKey) : 'All Subjects'}
-          options={[
-            {
-              key: 'all', label: 'All Subjects', selected: !activeSectionKey,
-              count: subjectBaseItems.length, freeCount: freeCountOf(subjectBaseItems),
-              onSelect: () => chooseSubject(null),
-            },
-            ...availableSectionals.map((sec) => ({
-              key: sec.key, label: sec.label, selected: activeSectionKey === sec.key,
-              count: sec.count, freeCount: sec.freeCount,
-              onSelect: () => chooseSubject(sec.key),
-            })),
-          ]}
-        />
-      )}
-      {['full', 'all'].includes(activeMode) && tradeItems.length > 0 && (
-        <CascadeSelector
-          id="trade" label="Select Trade" openId={openSelector} setOpenId={setOpenSelector}
-          value={activeTradeKey ? (CBT2_PART_B_TRADES.find((tr) => tr.key === activeTradeKey)?.name || activeTradeKey) : 'All Trades'}
-          options={[
-            {
-              key: 'all', label: 'All Trades',
-              sub: tradeBaseItems.length !== tradeItems.length ? 'No trade filter' : undefined,
-              selected: !activeTradeKey,
-              count: tradeBaseItems.length, freeCount: freeCountOf(tradeBaseItems),
-              onSelect: () => chooseTrade(null),
-            },
-            ...CBT2_PART_B_TRADES.map((tr) => {
-              const items = tradeItems.filter((i) => i.test.tradeKey === tr.key);
-              return {
-                key: tr.key, label: tr.name, selected: activeTradeKey === tr.key,
-                count: items.length, freeCount: freeCountOf(items),
-                onSelect: () => chooseTrade(tr.key),
-              };
-            }).filter((o) => o.count > 0),
-          ]}
+      {step !== 'content' && (
+        <StepOptions
+          label={stepDefs[stepIndex]?.label || 'Select'}
+          options={stepOptionsByKey[step] || []}
+          stepNumber={hasExamScope ? shownSteps.findIndex((d) => d.key === step) + 1 : null}
+          totalSteps={hasExamScope ? shownSteps.length - 1 : null}
         />
       )}
     </div>
@@ -814,23 +957,23 @@ export default function TestSeriesExplorer({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-xl sm:text-2xl font-bold text-[#102A43] break-words">
-              {selectedExam
-                ? `${selectedExam.title} Mock Test Series`
-                : isAllExams
-                  ? 'All Railway Exams Mock Test Series'
-                  : 'Railway Mock Test Series'}
+              {step === 'exam' || !hasExamScope
+                ? 'Railway Mock Test Series'
+                : selectedExam
+                  ? `${selectedExam.title} Mock Test Series`
+                  : 'All Railway Exams Mock Test Series'}
             </h1>
             <p className="text-[13px] text-[#5B6570] mt-1">Available in Hindi and English</p>
           </div>
           <div className="flex items-center gap-2 shrink-0 tabular-nums">
             <span className="px-2.5 py-1.5 rounded-md bg-[#102A43] text-white text-[13px] font-bold">
-              {selectedExam
+              {step !== 'exam' && selectedExam
                 ? `${examCounts.get(selectedExam.key)?.total ?? selectedExam.totalCount} Total Tests`
-                : isAllExams
+                : step !== 'exam' && isAllExams
                   ? `${allExamItems.length} Total Tests`
                   : `${TEST_COUNT_LABEL} Tests`}
             </span>
-            {hasExamScope && (
+            {hasExamScope && step !== 'exam' && (
               <span className="px-2.5 py-1.5 rounded-md bg-[#E7F3EC] text-[#1E7A46] text-[13px] font-bold">
                 {selectedExam
                   ? (examCounts.get(selectedExam.key)?.free ?? selectedExam.freeCount)
@@ -860,17 +1003,19 @@ export default function TestSeriesExplorer({
             </button>
           )}
         </div>
-        {renderSelectorBar()}
-        {hasExamScope && !searchQuery.trim() && renderTabs()}
+        {!searchQuery.trim() && renderStepFlow()}
+        {hasExamScope && step === 'content' && !searchQuery.trim() && renderTabs()}
       </div>
 
-      <ContinueTestsSection
-        savedSessions={savedSessions}
-        railwayTests={railwayTests}
-        loadingTestId={loadingTestId}
-        onResumeTest={onResumeTest}
-        onDiscardSavedSession={onDiscardSavedSession}
-      />
+      {(step === 'exam' || step === 'content' || searchQuery.trim()) && (
+        <ContinueTestsSection
+          savedSessions={savedSessions}
+          railwayTests={railwayTests}
+          loadingTestId={loadingTestId}
+          onResumeTest={onResumeTest}
+          onDiscardSavedSession={onDiscardSavedSession}
+        />
+      )}
 
       {/* SEARCH OVERRIDE */}
       {searchQuery.trim() ? (
@@ -907,11 +1052,11 @@ export default function TestSeriesExplorer({
             ))}
           </div>
         </div>
-      ) : !hasExamScope ? (
-        /* =========================================================
-           LEVEL 0: EXAMS VERTICAL LIST HUB
-           ========================================================= */
-        <div className="space-y-5">
+      ) : step !== 'content' ? (
+        /* Selector step: only the current step's options (above) plus,
+           on the exam step, the suggested test and syllabus shortcuts. */
+        step === 'exam' ? (
+          <div className="space-y-5">
           {suggestedTest && (
             <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
@@ -938,67 +1083,6 @@ export default function TestSeriesExplorer({
             </div>
           )}
 
-          {/* Illustrated Exam Series Grid */}
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3 px-1">
-              <h2 className="text-[17px] font-bold text-[#102A43]">
-                Select Exam Track ({examStats.length})
-              </h2>
-              <span className="text-xs text-[#5B6570]">Shift-1 free on every track</span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {examStats.map((exam) => {
-                const examItems = annotatedCatalog.filter((x) => x.meta?.examKey === exam.key);
-                const attemptedCount = examItems.filter((x) => Boolean(attemptSummaries[x.test.id])).length;
-
-                return (
-                  <button
-                    key={exam.key}
-                    type="button"
-                    onClick={() => onChangeSelection(getInitialSelectionForExam(exam.key))}
-                    className="min-w-0 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] hover:border-[#C9D1D9] text-left cursor-pointer group transition-colors flex flex-col justify-between p-4"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span className="w-9 h-9 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
-                          <FileText className="w-4.5 h-4.5" />
-                        </span>
-                        <span className="flex flex-wrap justify-end items-center gap-1.5 tabular-nums min-w-0">
-                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">
-                            {examCounts.get(exam.key)?.free ?? exam.freeCount} FREE
-                          </span>
-                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[10px] font-semibold text-[#102A43]">
-                            {examCounts.get(exam.key)?.total ?? exam.totalCount} Tests
-                          </span>
-                        </span>
-                      </div>
-                      <h3 className="text-sm font-semibold text-[#1C2733] mt-3 break-words">
-                        {exam.title}
-                      </h3>
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#5B6570] mt-1 tabular-nums">
-                        <span>{exam.years.length} Year Cycle{exam.years.length > 1 ? 's' : ''}</span>
-                        <span>•</span>
-                        <span>Hindi, English</span>
-                        {attemptedCount > 0 && (
-                          <>
-                            <span>•</span>
-                            <span className="text-[#1E7A46] font-semibold">{attemptedCount} Completed</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="mt-3 pt-3 border-t border-[#EEF2F6] flex items-center justify-between text-[13px] font-semibold text-[#1D6FB8]">
-                      <span>View Mock Tests</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Syllabus & Prep List Rows */}
           <div className="rounded-lg bg-white border border-[#DFE3E8] divide-y divide-[#DFE3E8] overflow-hidden">
             <div className="px-5 py-3 bg-[#F7F9FB] text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
@@ -1021,7 +1105,8 @@ export default function TestSeriesExplorer({
               </button>
             ))}
           </div>
-        </div>
+          </div>
+        ) : null
       ) : activeMode === 'cbat' ? (
         /* CBAT PSYCHOMETRIC SIMULATOR */
         <div className="space-y-4">

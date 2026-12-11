@@ -16,7 +16,7 @@ import AiInlineActionCard from './AiInlineActionCard';
 import ContinueReadingCard from './ContinueReadingCard';
 import { getLatestReadingProgress, loadReadingProgressMap } from '../utils/readingProgress';
 import ImportantPointsView from './ImportantPointsView';
-import { CascadeSelector, SelectionPathBar } from './navigation/CascadeSelector';
+import { StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import { countImportantPoints } from '../utils/importantPoints';
 import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
 import { FORMULA_VAULT_INFOGRAPHICS } from '../data/infographics/portalInfographicsData';
@@ -73,7 +73,19 @@ export default function SuperCoachingView({
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
   const [catalogLang, setCatalogLang] = useState('hi'); // chapter content language
-  const [openSelector, setOpenSelector] = useState(null);
+  // Step-by-step selector flow: 'subject' -> 'classTrack' (class / track /
+  // category) -> 'branch' (NCERT Science only) -> 'content' (chapter list).
+  // Only the current step's options are visible; earlier choices collapse
+  // into the path bar. Subjects with fewer steps skip straight to content.
+  const [notesStep, setNotesStep] = useState(() =>
+    !initialHubMode || initialHubMode === 'home' ? 'subject' : 'content'
+  );
+  // True when the shortcut notes were reached via Formula & Shortcut Vault
+  // (so Category is a real step); Reasoning / General Awareness chosen
+  // directly as subjects skip the category step.
+  const [vaultFlow, setVaultFlow] = useState(
+    () => initialHubMode === 'shortcuts'
+  );
 
   // Active NCERT / Maths Chapter Reader State
   const [activeChapterData, setActiveChapterData] = useState(null);
@@ -118,14 +130,21 @@ export default function SuperCoachingView({
       setHubMode('shortcuts');
       if (initialHubMode === 'shortcuts:reasoning') {
         setSelectedSubject('Reasoning');
+        setVaultFlow(false);
         setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Reasoning') || SUPER_COACHING_DATA[0]);
       } else if (initialHubMode === 'shortcuts:gk') {
         setSelectedSubject('Static GK & CA');
+        setVaultFlow(false);
         setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Static GK & CA') || SUPER_COACHING_DATA[0]);
+      } else {
+        setVaultFlow(true);
       }
+      // Preselected subject: land on the content step, path bar on top.
+      setNotesStep('content');
       return;
     }
     setHubMode(initialHubMode);
+    setNotesStep(initialHubMode === 'home' ? 'subject' : 'content');
   }, [initialHubMode]);
 
   const handleOpenMathsChapter = async (chapter) => {
@@ -187,6 +206,7 @@ export default function SuperCoachingView({
     const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === initialNcertChapterId);
     if (!target) return;
     setHubMode('ncert');
+    setNotesStep('content');
     setSelectedClass(target.classId);
     if (activeChapterData?.id !== target.id) {
       handleOpenNcertChapter(target, { skipUrlCallback: true });
@@ -197,10 +217,10 @@ export default function SuperCoachingView({
     if (!entry) return;
     if (entry.hub === 'maths') {
       const target = MATHS_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
-      if (target) { setHubMode('maths'); handleOpenMathsChapter(target); }
+      if (target) { setHubMode('maths'); setNotesStep('content'); handleOpenMathsChapter(target); }
     } else {
       const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
-      if (target) { setHubMode('ncert'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
+      if (target) { setHubMode('ncert'); setNotesStep('content'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
     }
   };
 
@@ -449,7 +469,7 @@ export default function SuperCoachingView({
       </div>
       <button
         type="button"
-        onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setActiveNote(note); setSearchQuery(''); }}
+        onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA'); setActiveNote(note); setSearchQuery(''); setNotesStep('content'); }}
         className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
       >
         Open Notes
@@ -558,122 +578,161 @@ export default function SuperCoachingView({
       <div className="mb-6">
         <ContinueReadingCard lang={catalogLang} onContinue={openChapterFromProgress} />
       </div>
-      {/* Systematic cascading selector: Subject -> Class/Track -> Chapter.
-          Only the chosen path and the next step are shown. */}
+      {/* Step-by-step selector: Subject -> Class/Track/Category -> Branch
+          -> chapter list. Choosing an option hides that step's list and
+          shows only the next step; chosen steps stay in the path bar. */}
       <section aria-label="Notes" className="mb-5">
         <h1 className="text-[24px] sm:text-[28px] font-extrabold text-[#102A43]">Notes</h1>
         <p className="text-[14px] text-[#5B6570] mt-1 mb-4">
           Select a subject, then its class or track, then open a chapter. Choose All Subjects or All Classes to browse everything together. Chapter notes are in Hindi and English.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          <CascadeSelector
-            id="notes-subject" label="Select Subject" openId={openSelector} setOpenId={setOpenSelector}
-            value={
-              hubMode === 'all' ? 'All Subjects'
-              : hubMode === 'maths' ? 'Maths'
-              : hubMode === 'ncert' ? 'NCERT Science'
-              : hubMode === 'important' ? 'My Important Points'
-              : hubMode === 'shortcuts'
-                ? (selectedSubject === 'Reasoning' ? 'Reasoning'
-                  : selectedSubject === 'Static GK & CA' ? 'General Awareness'
-                  : 'Formula & Shortcut Vault')
-              : 'Choose a subject'
-            }
-            options={[
-              { key: 'all', label: 'All Subjects', sub: 'Maths, NCERT Science, Reasoning and General Awareness together', count: allSubjectsCount, selected: hubMode === 'all', onSelect: () => { setHubMode('all'); setSearchQuery(''); } },
-              { key: 'maths', label: 'Maths', sub: 'Chapter notes with short methods and PYQ practice', count: MATHS_CHAPTER_CATALOG.length, selected: hubMode === 'maths', onSelect: () => { setHubMode('maths'); setSearchQuery(''); } },
-              { key: 'ncert', label: 'NCERT Science', sub: 'Class 9–10 Physics, Chemistry and Biology', count: NCERT_CHAPTER_CATALOG.length, selected: hubMode === 'ncert', onSelect: () => { setHubMode('ncert'); setSearchQuery(''); } },
-              { key: 'reasoning', label: 'Reasoning', sub: 'Methods and practice notes', count: reasoningNotes.length, selected: hubMode === 'shortcuts' && selectedSubject === 'Reasoning', onSelect: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'))) },
-              { key: 'ga', label: 'General Awareness', sub: 'GK, polity, economy and current affairs', count: gaNotes.length, selected: hubMode === 'shortcuts' && selectedSubject === 'Static GK & CA', onSelect: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'))) },
-              { key: 'formula', label: 'Formula & Shortcut Vault', sub: 'Quick revision formulas and shortcut methods', count: SUPER_COACHING_DATA.length, selected: hubMode === 'shortcuts' && selectedSubject !== 'Reasoning' && selectedSubject !== 'Static GK & CA', onSelect: () => { setHubMode('shortcuts'); setSelectedSubject('All'); } },
-              { key: 'important', label: 'My Important Points', sub: 'Your pinned points for last-night revision', count: importantCount || null, selected: hubMode === 'important', onSelect: () => setHubMode('important') },
-            ]}
-          />
-          {hubMode === 'maths' && (
-            <CascadeSelector
-              id="notes-track" label="Select Track" openId={openSelector} setOpenId={setOpenSelector}
-              value={mathsTrackFilter === 'all' ? 'All Tracks' : (MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en || 'All Tracks')}
-              options={[
-                { key: 'all', label: 'All Tracks', count: MATHS_CHAPTER_CATALOG.length, selected: mathsTrackFilter === 'all', onSelect: () => setMathsTrackFilter('all') },
-                ...MATHS_TRACKS.map((trk) => ({
-                  key: trk.id, label: trk.shortLabel.en, sub: trk.label.en,
-                  count: MATHS_CHAPTER_CATALOG.filter((c) => c.trackId === trk.id).length,
-                  selected: mathsTrackFilter === trk.id, onSelect: () => setMathsTrackFilter(trk.id),
-                })),
-              ]}
-            />
-          )}
-          {hubMode === 'ncert' && (
-            <>
-              <CascadeSelector
-                id="notes-class" label="Select Class" openId={openSelector} setOpenId={setOpenSelector}
-                value={selectedClass === 'all' ? 'All Classes' : (NCERT_CLASSES.find((c) => c.id === selectedClass)?.label.en || 'Select class')}
-                options={[
-                  { key: 'all', label: 'All Classes', sub: 'Class 9 and Class 10 chapters together', count: NCERT_CHAPTER_CATALOG.length, selected: selectedClass === 'all', onSelect: () => setSelectedClass('all') },
-                  ...NCERT_CLASSES.map((cls) => ({
-                    key: cls.id, label: cls.label.en, sub: cls.bookTitle.en,
-                    count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id).length,
-                    selected: selectedClass === cls.id,
-                    onSelect: () => setSelectedClass(cls.id),
-                  })),
-                ]}
-              />
-              <CascadeSelector
-                id="notes-branch" label="Select Branch" openId={openSelector} setOpenId={setOpenSelector}
-                value={subjectFilter === 'all' ? 'All Branches' : (SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en || 'All Branches')}
-                options={[
-                  { key: 'all', label: 'All Branches', sub: 'Biology, Physics and Chemistry', count: NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length, selected: subjectFilter === 'all', onSelect: () => setSubjectFilter('all') },
-                  ...SUBJECT_SECTIONS.map((sub) => ({
-                    key: sub.id, label: sub.shortLabel.en, sub: sub.description.en,
-                    count: NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id).length,
-                    selected: subjectFilter === sub.id, onSelect: () => setSubjectFilter(sub.id),
-                  })),
-                ]}
-              />
-            </>
-          )}
-          {hubMode === 'shortcuts' && (
-            <CascadeSelector
-              id="notes-vault-cat" label="Select Category" openId={openSelector} setOpenId={setOpenSelector}
-              value={selectedSubject === 'All' ? 'All Categories' : selectedSubject}
-              options={['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => ({
-                key: sub, label: sub === 'All' ? 'All Categories' : sub,
-                count: sub === 'All' ? SUPER_COACHING_DATA.length : SUPER_COACHING_DATA.filter((n) => n.subject === sub).length,
-                selected: selectedSubject === sub, onSelect: () => setSelectedSubject(sub),
-              }))}
-            />
-          )}
-        </div>
-        <div className="mt-3">
-          <SelectionPathBar
-            steps={[
-              hubMode === 'all' ? 'All Subjects'
-                : hubMode === 'maths' ? 'Maths'
-                : hubMode === 'ncert' ? 'NCERT Science'
-                : hubMode === 'important' ? 'My Important Points'
-                : hubMode === 'shortcuts'
-                  ? (selectedSubject === 'Reasoning' ? 'Reasoning' : selectedSubject === 'Static GK & CA' ? 'General Awareness' : 'Formula & Shortcut Vault')
-                : null,
-              hubMode === 'maths'
-                ? (mathsTrackFilter === 'all' ? 'All Tracks' : MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en)
-                : hubMode === 'ncert' ? (selectedClass === 'all' ? 'All Classes' : NCERT_CLASSES.find((c) => c.id === selectedClass)?.label.en)
-                : hubMode === 'shortcuts' ? (selectedSubject === 'All' ? 'All Categories' : selectedSubject)
-                : null,
-              hubMode === 'ncert'
-                ? (subjectFilter === 'all' ? 'All Branches' : SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en)
-                : null,
-              hubMode === 'all' || hubMode === 'maths' || hubMode === 'ncert' ? 'Select a chapter below' : null,
-            ]}
-            onChange={hubMode !== 'home' ? () => { setHubMode('home'); setSearchQuery(''); } : null}
-          />
-        </div>
-        {hubMode === 'home' && (
-          <p className="mt-4 text-[14px] text-[#5B6570]">Start with <b className="text-[#102A43]">Select Subject</b> above — the next step will appear here.</p>
-        )}
-      </section>
-      {hubMode !== 'home' && <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />}
+        {(() => {
+          const subjectLabel =
+            hubMode === 'all' ? 'All Subjects'
+            : hubMode === 'maths' ? 'Maths'
+            : hubMode === 'ncert' ? 'NCERT Science'
+            : hubMode === 'important' ? 'My Important Points'
+            : hubMode === 'shortcuts'
+              ? (vaultFlow ? 'Formula & Shortcut Vault'
+                : selectedSubject === 'Reasoning' ? 'Reasoning'
+                : selectedSubject === 'Static GK & CA' ? 'General Awareness'
+                : 'Formula & Shortcut Vault')
+            : null;
+          const step2Label =
+            hubMode === 'maths' ? 'Select Track'
+            : hubMode === 'ncert' ? 'Select Class'
+            : 'Select Category';
+          const step2Value =
+            hubMode === 'maths'
+              ? (mathsTrackFilter === 'all' ? 'All Tracks' : MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en)
+            : hubMode === 'ncert'
+              ? (selectedClass === 'all' ? 'All Classes' : classShortLabel(selectedClass))
+            : hubMode === 'shortcuts' && vaultFlow
+              ? (selectedSubject === 'All' ? 'All Categories' : selectedSubject)
+            : null;
+          const branchValue = hubMode === 'ncert'
+            ? (subjectFilter === 'all' ? 'All Branches' : SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en)
+            : null;
+          const hasStep2 = hubMode === 'maths' || hubMode === 'ncert' || (hubMode === 'shortcuts' && vaultFlow);
+          const totalSteps = hubMode === 'ncert' ? 3 : hasStep2 ? 2 : 1;
+          // Never show a later step without a subject; Branch is NCERT-only.
+          const step = hubMode === 'home' ? 'subject'
+            : notesStep === 'branch' && hubMode !== 'ncert' ? 'content'
+            : notesStep;
+          const goSubject = () => { setNotesStep('subject'); setSearchQuery(''); };
+          const goStep2 = () => setNotesStep('classTrack');
+          const goBranch = () => setNotesStep('branch');
+          const backTarget =
+            step === 'classTrack' ? goSubject
+            : step === 'branch' ? goStep2
+            : step === 'content'
+              ? (hubMode === 'ncert' ? goBranch : hasStep2 ? goStep2 : goSubject)
+            : null;
+          const pathSteps = [
+            step !== 'subject' && subjectLabel
+              ? { label: 'Subject', value: subjectLabel, onClick: goSubject }
+              : null,
+            (step === 'branch' || step === 'content') && step2Value
+              ? { label: step2Label.replace('Select ', ''), value: step2Value, onClick: goStep2 }
+              : null,
+            step === 'content' && branchValue
+              ? { label: 'Branch', value: branchValue, onClick: goBranch }
+              : null,
+          ].filter(Boolean);
 
-      {hubMode === 'all' && (
+          return (
+            <div className="space-y-3">
+              {step !== 'subject' && (
+                <StepPathBar steps={pathSteps} onBack={backTarget} onChange={goSubject} />
+              )}
+
+              {step === 'subject' && (
+                <StepOptions
+                  label="Select Subject"
+                  stepNumber={1}
+                  options={[
+                    { key: 'all', label: 'All Subjects', sub: 'Maths, NCERT Science, Reasoning and General Awareness together', count: allSubjectsCount, selected: hubMode === 'all', onSelect: () => { setHubMode('all'); setSearchQuery(''); setNotesStep('content'); } },
+                    { key: 'maths', label: 'Maths', sub: 'Chapter notes with short methods and PYQ practice', count: MATHS_CHAPTER_CATALOG.length, selected: hubMode === 'maths', onSelect: () => { setHubMode('maths'); setSearchQuery(''); setNotesStep('classTrack'); } },
+                    { key: 'ncert', label: 'NCERT Science', sub: 'Class 9–10 Physics, Chemistry and Biology', count: NCERT_CHAPTER_CATALOG.length, selected: hubMode === 'ncert', onSelect: () => { setHubMode('ncert'); setSearchQuery(''); setNotesStep('classTrack'); } },
+                    { key: 'reasoning', label: 'Reasoning', sub: 'Methods and practice notes', count: reasoningNotes.length, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Reasoning', onSelect: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setVaultFlow(false), setNotesStep('content'))) },
+                    { key: 'ga', label: 'General Awareness', sub: 'GK, polity, economy and current affairs', count: gaNotes.length, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Static GK & CA', onSelect: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setVaultFlow(false), setNotesStep('content'))) },
+                    { key: 'formula', label: 'Formula & Shortcut Vault', sub: 'Quick revision formulas and shortcut methods', count: SUPER_COACHING_DATA.length, selected: hubMode === 'shortcuts' && vaultFlow, onSelect: () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setNotesStep('classTrack'); } },
+                    { key: 'important', label: 'My Important Points', sub: 'Your pinned points for last-night revision', count: importantCount || null, selected: hubMode === 'important', onSelect: () => { setHubMode('important'); setNotesStep('content'); } },
+                  ]}
+                />
+              )}
+
+              {step === 'classTrack' && hubMode === 'maths' && (
+                <StepOptions
+                  label="Select Track"
+                  stepNumber={2}
+                  totalSteps={totalSteps}
+                  options={[
+                    { key: 'all', label: 'All Tracks', sub: 'Every Maths chapter together, grouped by track', count: MATHS_CHAPTER_CATALOG.length, selected: mathsTrackFilter === 'all', onSelect: () => { setMathsTrackFilter('all'); setNotesStep('content'); } },
+                    ...MATHS_TRACKS.map((trk) => ({
+                      key: trk.id, label: trk.shortLabel.en, sub: trk.label.en,
+                      count: MATHS_CHAPTER_CATALOG.filter((c) => c.trackId === trk.id).length,
+                      selected: mathsTrackFilter === trk.id,
+                      onSelect: () => { setMathsTrackFilter(trk.id); setNotesStep('content'); },
+                    })),
+                  ]}
+                />
+              )}
+
+              {step === 'classTrack' && hubMode === 'ncert' && (
+                <StepOptions
+                  label="Select Class"
+                  stepNumber={2}
+                  totalSteps={totalSteps}
+                  options={[
+                    { key: 'all', label: 'All Classes', sub: 'Class 9 and Class 10 chapters together', count: NCERT_CHAPTER_CATALOG.length, selected: selectedClass === 'all', onSelect: () => { setSelectedClass('all'); setNotesStep('branch'); } },
+                    ...NCERT_CLASSES.map((cls) => ({
+                      key: cls.id, label: cls.label.en, sub: cls.bookTitle.en,
+                      count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id).length,
+                      selected: selectedClass === cls.id,
+                      onSelect: () => { setSelectedClass(cls.id); setNotesStep('branch'); },
+                    })),
+                  ]}
+                />
+              )}
+
+              {step === 'classTrack' && hubMode === 'shortcuts' && (
+                <StepOptions
+                  label="Select Category"
+                  stepNumber={2}
+                  totalSteps={totalSteps}
+                  options={['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => ({
+                    key: sub, label: sub === 'All' ? 'All Categories' : sub,
+                    count: sub === 'All' ? SUPER_COACHING_DATA.length : SUPER_COACHING_DATA.filter((n) => n.subject === sub).length,
+                    selected: selectedSubject === sub,
+                    onSelect: () => { setSelectedSubject(sub); setNotesStep('content'); },
+                  }))}
+                />
+              )}
+
+              {step === 'branch' && hubMode === 'ncert' && (
+                <StepOptions
+                  label="Select Branch"
+                  stepNumber={3}
+                  totalSteps={totalSteps}
+                  options={[
+                    { key: 'all', label: 'All Branches', sub: 'Biology, Physics and Chemistry', count: NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length, selected: subjectFilter === 'all', onSelect: () => { setSubjectFilter('all'); setNotesStep('content'); } },
+                    ...SUBJECT_SECTIONS.map((sub) => ({
+                      key: sub.id, label: sub.shortLabel.en, sub: sub.description.en,
+                      count: NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id).length,
+                      selected: subjectFilter === sub.id,
+                      onSelect: () => { setSubjectFilter(sub.id); setNotesStep('content'); },
+                    })),
+                  ]}
+                />
+              )}
+            </div>
+          );
+        })()}
+      </section>
+      {hubMode !== 'home' && notesStep === 'content' && <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />}
+
+      {hubMode === 'all' && notesStep === 'content' && (
         <div className="space-y-3 mt-5">
           {renderSearchBox('Search chapter or topic...')}
           {(() => {
@@ -694,7 +753,7 @@ export default function SuperCoachingView({
         </div>
       )}
 
-      {hubMode === 'maths' && (
+      {hubMode === 'maths' && notesStep === 'content' && (
         <div className="space-y-3 mt-5">
           {renderSearchBox('Search chapter or topic...')}
           {(() => {
@@ -718,7 +777,7 @@ export default function SuperCoachingView({
       )}
 
       {/* ================= MODE 1: NCERT CLASS 9 & 10 PRO HUB ================= */}
-      {hubMode === 'ncert' && (
+      {hubMode === 'ncert' && notesStep === 'content' && (
         <div className="space-y-3 mt-5">
           {renderSearchBox('Search chapter or topic...')}
           {(() => {
@@ -726,7 +785,7 @@ export default function SuperCoachingView({
               inSelectedClass(ch)
               && (subjectFilter === 'all' || ch.subjectId === subjectFilter)
               && matchesChapterSearch(ch));
-            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Change the class or branch above, or clear the search.</p>;
+            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Use Back to change the class or branch, or clear the search.</p>;
             if (selectedClass !== 'all') return chapters.map((ch) => renderNcertChapterRow(ch));
             // All Classes: group by class; each row also carries its class tag.
             return NCERT_CLASSES.map((cls) => {
@@ -744,7 +803,7 @@ export default function SuperCoachingView({
       )}
 
       {/* ================= MODE: MY IMPORTANT POINTS ================= */}
-      {hubMode === 'important' && (
+      {hubMode === 'important' && notesStep === 'content' && (
         <div className="mt-5">
           <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] mb-1 flex items-center gap-2">
             <Star className="w-5 h-5 text-[#F06414] fill-[#F06414]" />
@@ -754,13 +813,13 @@ export default function SuperCoachingView({
           <ImportantPointsView
             lang={catalogLang}
             onJump={jumpToImportantPoint}
-            onBrowseNotes={() => setHubMode('ncert')}
+            onBrowseNotes={() => { setHubMode('ncert'); setNotesStep('classTrack'); }}
           />
         </div>
       )}
 
       {/* ================= MODE 2: CLASSIC SHORTCUT & FORMULA HUB ================= */}
-      {hubMode === 'shortcuts' && (
+      {hubMode === 'shortcuts' && notesStep === 'content' && (
         <div>
           <div className="my-5">{renderSearchBox('Search notes or formulas...')}</div>
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, ChevronRight } from 'lucide-react';
 
 // Shared form-style cascading dropdown selector.
 // Tap -> option list (real counts, tick on current choice) -> choosing an
@@ -91,6 +91,106 @@ export function SelectionPathBar({ steps = [], onChange = null, changeLabel = 'C
           {changeLabel}
         </button>
       )}
+    </div>
+  );
+}
+
+// ---- Step-by-step selector flow -------------------------------------------
+// One step visible at a time: Step 1 options -> choose -> parent list hides,
+// Step 2 sub-child options show -> choose -> Step 3, and so on. The chosen
+// path stays compactly at the top with Back / Change to revisit a step.
+
+// Compact chosen-path bar for step flow. steps: [{ label, value }] for the
+// steps already chosen (value = chosen option label). Tapping a path item
+// (or Back) returns to that step; Change restarts from step 1.
+export function StepPathBar({ steps = [], onBack = null, onChange = null }) {
+  const visible = steps.filter((s) => s && s.value);
+  if (visible.length === 0 && !onBack) return null;
+  return (
+    <div className="flex items-center gap-1.5 flex-wrap rounded-lg border border-[#DFE3E8] bg-[#F7F9FB] px-2.5 py-2" aria-label="Your selection">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-lg border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
+        >
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
+        </button>
+      )}
+      {visible.map((step, i) => (
+        <React.Fragment key={`${step.label}-${i}`}>
+          {i > 0 && <ChevronRight className="w-4 h-4 text-[#F06414] shrink-0" aria-hidden="true" />}
+          {step.onClick ? (
+            <button
+              type="button"
+              onClick={step.onClick}
+              title={`Change ${step.label}`}
+              className={`text-sm truncate min-h-[36px] px-1.5 rounded-md cursor-pointer touch-manipulation hover:bg-white ${i === visible.length - 1 ? 'font-extrabold text-[#102A43]' : 'font-semibold text-[#5B6570]'}`}
+            >
+              {step.value}
+            </button>
+          ) : (
+            <span className={`text-sm truncate px-1.5 ${i === visible.length - 1 ? 'font-extrabold text-[#102A43]' : 'font-semibold text-[#5B6570]'}`}>{step.value}</span>
+          )}
+        </React.Fragment>
+      ))}
+      {onChange && visible.length > 0 && (
+        <button
+          type="button"
+          onClick={onChange}
+          className="ml-auto min-h-[36px] px-3 rounded-lg border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
+        >
+          Change
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Inline option list for the CURRENT step only (parent steps are hidden).
+// options: [{ key, label, sub, count, freeCount, selected, onSelect }]
+export function StepOptions({ label, options = [], stepNumber = null, totalSteps = null }) {
+  return (
+    <div className="rounded-lg border border-[#DFE3E8] bg-white overflow-hidden animate-[rpStepIn_180ms_ease-out]">
+      <style>{'@keyframes rpStepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
+      <div className="px-4 pt-3 pb-1 flex items-baseline justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">{label}</span>
+        {stepNumber != null && totalSteps != null && (
+          <span className="text-[11px] font-semibold text-[#98A2AD] tabular-nums">Step {stepNumber} of {totalSteps}</span>
+        )}
+      </div>
+      <div role="listbox" aria-label={label} className="px-2 pb-2 max-h-[420px] overflow-y-auto">
+        {options.map((opt) => (
+          <button
+            key={opt.key}
+            type="button"
+            role="option"
+            aria-selected={Boolean(opt.selected)}
+            onClick={opt.onSelect}
+            className={`w-full min-h-[52px] px-3 py-2 rounded-md flex items-center gap-2.5 text-left cursor-pointer touch-manipulation transition-colors ${
+              opt.selected ? 'bg-[#FFF3EC]' : 'hover:bg-[#F7F9FB]'
+            }`}
+          >
+            <span className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${opt.selected ? 'bg-[#F06414] text-white' : 'border border-[#C9D1D9] text-transparent'}`}>
+              <Check className="w-3.5 h-3.5" />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className={`block text-[15px] leading-snug ${opt.selected ? 'font-bold text-[#C24E0A]' : 'font-semibold text-[#1C2733]'}`}>{opt.label}</span>
+              {opt.sub && <span className="block text-xs text-[#5B6570] leading-snug truncate">{opt.sub}</span>}
+            </span>
+            {opt.count != null && (
+              <span className="text-right shrink-0 tabular-nums">
+                <span className="block text-sm font-bold text-[#102A43]">{opt.count}</span>
+                {opt.freeCount != null && <span className="block text-[11px] font-semibold text-[#1E7A46]">{opt.freeCount} free</span>}
+              </span>
+            )}
+            <ChevronRight className="w-[18px] h-[18px] text-[#98A2AD] shrink-0" aria-hidden="true" />
+          </button>
+        ))}
+        {options.length === 0 && (
+          <p className="px-3 py-4 text-sm text-[#5B6570]">No options available for this selection.</p>
+        )}
+      </div>
     </div>
   );
 }

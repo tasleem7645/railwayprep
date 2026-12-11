@@ -1,21 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { NAV_EXAMS, examSubSections } from './navData';
+import { StepOptions, StepPathBar } from './CascadeSelector';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 
-// Dropdown-selector style exam picker (like a select box): button shows
-// the current exam with a chevron; clicking opens a dropdown list of the
-// 6 exams with a tick on the selected one. Selecting an exam scopes the
-// whole site to it (saved goal) and the panel then shows that exam's
-// sections, so the next tap goes straight to its tests/notes/etc.
-//
-// 'All Exams' is offered as a browse entry only, not as the saved goal:
-// site scoping (header, bottom nav, homepage, mock-test routing) resolves
-// the saved goal to one specific exam and falls back to RRB ALP for an
-// unrecognised goal, so persisting 'All Exams' would silently scope the
-// site to ALP. Browsing all exams therefore goes to the all-exams page and
-// leaves the selected exam unchanged; Explore offers the grouped
-// all-exams material view.
+// 'All Exams' is a browse entry only, not the saved goal: site scoping
+// (header, bottom nav, homepage, mock-test routing) resolves the saved
+// goal to one specific exam and falls back to RRB ALP for an unrecognised
+// goal, so persisting 'All Exams' would silently scope the site to ALP.
+// Its Step 2 therefore shows the all-exams sections and leaves the
+// selected exam unchanged.
+const ALL_EXAMS = { id: 'all', label: 'All Exams' };
+const ALL_EXAMS_SECTIONS = [
+  { label: 'Syllabus & Vacancies', sub: 'Pattern, stages & CEN notices', action: { tab: 'syllabus' } },
+  { label: 'All 21 RRB Zones', sub: 'Zone portals, mocks & cutoffs', action: { tab: 'rrb' } },
+  { label: 'Admit Card & Result Links', sub: 'All 21 RRB official portals', action: { tab: 'tools/rrb-admit-card-links' }, badge: 'FREE' },
+  { label: 'Cutoff Estimates', sub: 'NTPC, ALP, Group D, Technician', action: { tab: 'rrb-ntpc-cutoff' } },
+  { label: '30-Day Study Plans', sub: 'NTPC & ALP day-by-day plan', action: { tab: 'study-plan/rrb-ntpc' } },
+];
+
+// Header exam picker as a step-by-step flow — only one step is visible at
+// a time. Step 1: exam options only (tick on the current exam, path bar
+// shows it). Choosing an exam hides the exam list and Step 2 shows only
+// that exam's sections, with a Back / Change path bar on top. Choosing a
+// section navigates and closes. Reopening always starts at Step 1 so the
+// student can change exam; the current exam stays ticked there.
 export default function ExamSelector({
   selectedExam,
   onSelectGoal,
@@ -23,18 +32,27 @@ export default function ExamSelector({
   variant = 'desktop',
 }) {
   const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(1);
+  const [chosenExam, setChosenExam] = useState(null);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
+  const stepRegionRef = useRef(null);
   const mobile = variant === 'mobile';
+
+  const close = () => {
+    setOpen(false);
+    setStep(1);
+    setChosenExam(null);
+  };
 
   useEffect(() => {
     if (!open) return undefined;
     const onDocClick = (e) => {
-      if (rootRef.current && !rootRef.current.contains(e.target)) setOpen(false);
+      if (rootRef.current && !rootRef.current.contains(e.target)) close();
     };
     const onKey = (e) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        close();
         triggerRef.current?.focus();
       }
     };
@@ -46,17 +64,56 @@ export default function ExamSelector({
     };
   }, [open]);
 
-  const sections = examSubSections(selectedExam, {
-    testCountLabel: TEST_COUNT_LABEL,
-    pyqCountLabel: PYQ_COUNT_LABEL,
-  });
+  const toggle = () => {
+    if (open) {
+      close();
+    } else {
+      setStep(1);
+      setChosenExam(null);
+      setOpen(true);
+    }
+  };
+
+  // Move focus to the new step so keyboard / screen-reader users land on
+  // the options that just replaced the previous list.
+  const focusStep = () => {
+    requestAnimationFrame(() => stepRegionRef.current?.focus({ preventScroll: true }));
+  };
+
+  const chooseExam = (exam) => {
+    onSelectGoal?.(exam.goal);
+    setChosenExam(exam);
+    setStep(2);
+    focusStep();
+  };
+
+  const chooseAllExams = () => {
+    setChosenExam(ALL_EXAMS);
+    setStep(2);
+    focusStep();
+  };
+
+  const backToExams = () => {
+    setStep(1);
+    setChosenExam(null);
+    focusStep();
+  };
+
+  const sections = !chosenExam
+    ? []
+    : chosenExam.id === 'all'
+      ? ALL_EXAMS_SECTIONS
+      : examSubSections(chosenExam, {
+          testCountLabel: TEST_COUNT_LABEL,
+          pyqCountLabel: PYQ_COUNT_LABEL,
+        });
 
   return (
     <div ref={rootRef} className={`relative ${mobile ? 'w-full' : 'shrink-0'}`}>
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={toggle}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Select Exam. Currently selected: ${selectedExam.label}`}
@@ -104,99 +161,70 @@ export default function ExamSelector({
             mobile ? 'left-0 right-0' : 'left-0 w-[340px]'
           }`}
         >
-          <div className="max-h-[calc(100svh-9rem)] overflow-y-auto">
-            <div className="px-4 pt-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
-              Select Exam
-            </div>
-            <div role="listbox" aria-label="Select Exam" className="px-2 pb-2">
-              <button
-                type="button"
-                role="option"
-                aria-selected={false}
-                onClick={() => {
-                  setOpen(false);
-                  onNavigate?.({ tab: 'syllabus' });
-                }}
-                className="w-full min-h-[52px] px-3 py-2 rounded-md flex items-center gap-3 text-left cursor-pointer touch-manipulation transition-colors hover:bg-[#F7F9FB]"
-              >
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[15px] font-bold leading-snug text-[#102A43]">
-                    All Exams
-                  </span>
-                  <span className="block text-[12.5px] text-[#5B6570] leading-snug truncate">
-                    Browse every exam — your selected exam stays unchanged
-                  </span>
-                </span>
-                <ChevronRight className="w-[18px] h-[18px] text-[#98A2AD] shrink-0" aria-hidden="true" />
-              </button>
-              {NAV_EXAMS.map((exam) => {
-                const selected = exam.id === selectedExam.id;
-                return (
-                  <button
-                    key={exam.id}
-                    type="button"
-                    role="option"
-                    aria-selected={selected}
-                    onClick={() => onSelectGoal?.(exam.goal)}
-                    className={`w-full min-h-[52px] px-3 py-2 rounded-md flex items-center gap-3 text-left cursor-pointer touch-manipulation transition-colors ${
-                      selected ? 'bg-[#FFF3EC]' : 'hover:bg-[#F7F9FB]'
-                    }`}
-                  >
-                    <span className="flex-1 min-w-0">
-                      <span
-                        className={`block text-[15px] font-bold leading-snug ${
-                          selected ? 'text-[#C24E0A]' : 'text-[#102A43]'
-                        }`}
-                      >
-                        {exam.label}
-                      </span>
-                      <span className="block text-[12.5px] text-[#5B6570] leading-snug truncate">
-                        {exam.sub}
-                      </span>
-                    </span>
-                    {selected && (
-                      <span className="w-6 h-6 rounded-full bg-[#F06414] flex items-center justify-center shrink-0">
-                        <Check className="w-4 h-4 text-white" aria-hidden="true" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="border-t border-[#DFE3E8] bg-[#F7F9FB] px-2 py-2">
-              <div className="px-2 pt-1 pb-1 text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
-                {`${selectedExam.label} Sections`}
-              </div>
-              {sections.map((it) => (
-                <button
-                  key={`${it.label}-${it.action.tab}-${it.action.hubMode || ''}`}
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    onNavigate?.(it.action);
-                  }}
-                  className="w-full min-h-[48px] px-3 py-2 rounded-md flex items-center gap-3 text-left hover:bg-white cursor-pointer touch-manipulation transition-colors"
-                >
-                  <span className="flex-1 min-w-0">
-                    <span className="flex items-center gap-2">
-                      <span className="text-[14.5px] font-bold text-[#1C2733] leading-snug">
-                        {it.label}
-                      </span>
-                      {it.badge && (
-                        <span className="px-1.5 py-0.5 rounded bg-[#F06414] text-white text-[9px] font-bold leading-none">
-                          {it.badge}
-                        </span>
-                      )}
-                    </span>
-                    <span className="block text-[12.5px] text-[#5B6570] leading-snug truncate">
-                      {it.sub}
-                    </span>
-                  </span>
-                  <ChevronRight className="w-[18px] h-[18px] text-[#98A2AD] shrink-0" aria-hidden="true" />
-                </button>
-              ))}
-            </div>
+          <div
+            ref={stepRegionRef}
+            tabIndex={-1}
+            aria-label={
+              step === 1
+                ? 'Step 1 of 2: Select Exam'
+                : `Step 2 of 2: ${chosenExam?.label} Sections`
+            }
+            className="max-h-[calc(100svh-9rem)] overflow-y-auto p-2.5 space-y-2.5 focus:outline-none"
+          >
+            {step === 1 ? (
+              <>
+                <StepPathBar
+                  steps={[{ label: 'Exam', value: `Current: ${selectedExam.label}` }]}
+                />
+                <StepOptions
+                  label="Select Exam"
+                  stepNumber={1}
+                  totalSteps={2}
+                  options={[
+                    {
+                      key: 'all',
+                      label: 'All Exams',
+                      sub: 'Browse every exam — your selected exam stays unchanged',
+                      selected: false,
+                      onSelect: chooseAllExams,
+                    },
+                    ...NAV_EXAMS.map((exam) => ({
+                      key: exam.id,
+                      label: exam.label,
+                      sub: exam.sub,
+                      selected: exam.id === selectedExam.id,
+                      onSelect: () => chooseExam(exam),
+                    })),
+                  ]}
+                />
+              </>
+            ) : (
+              <>
+                <StepPathBar
+                  steps={[{ label: 'Exam', value: chosenExam.label, onClick: backToExams }]}
+                  onBack={backToExams}
+                  onChange={backToExams}
+                />
+                <StepOptions
+                  label={`${chosenExam.label} Sections`}
+                  stepNumber={2}
+                  totalSteps={2}
+                  options={sections.map((it) => ({
+                    key: `${it.label}-${it.action.tab}-${it.action.hubMode || ''}`,
+                    label: it.label,
+                    sub: it.sub,
+                    // StepOptions has no badge slot; the badge (e.g. FREE)
+                    // rides in the right-hand count position instead.
+                    count: it.badge || null,
+                    selected: false,
+                    onSelect: () => {
+                      close();
+                      onNavigate?.(it.action);
+                    },
+                  }))}
+                />
+              </>
+            )}
           </div>
         </div>
       )}

@@ -4,7 +4,7 @@ import {
   Calendar, CheckCircle2, ArrowRight, Share2,
   Zap, Copy, Check
 } from 'lucide-react';
-import { CascadeSelector, SelectionPathBar } from './navigation/CascadeSelector';
+import { StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -94,7 +94,12 @@ export default function AspirantToolsHub({
   const [toolCat, setToolCat] = useState(() =>
     isDirectToolRoute ? toolByKey(initialTool)?.cat || null : null
   );
-  const [openSelector, setOpenSelector] = useState(null);
+  // Step-by-step selector flow: 'category' -> 'tool' -> 'content' (tool
+  // panel). Only the current step's options are visible; earlier choices
+  // collapse into the path bar. A direct tool route lands on 'content'.
+  const [toolStep, setToolStep] = useState(() =>
+    isDirectToolRoute ? 'content' : 'category'
+  );
 
   // Keep the cascade in sync with the route: a direct tool route preselects
   // its category and tool, while the tools hub starts the cascade fresh.
@@ -104,10 +109,11 @@ export default function AspirantToolsHub({
       // Preserve an explicit 'All Categories' choice across the route change
       // that selecting a tool triggers, so the full tool list stays available.
       setToolCat((prev) => (prev === 'all' ? 'all' : toolByKey(initialTool)?.cat || null));
+      setToolStep('content');
     } else {
       setActiveTool(null);
       setToolCat(null);
-      setOpenSelector(null);
+      setToolStep('category');
     }
   }, [initialTool, initialRouteKey, isDirectToolRoute]);
 
@@ -213,28 +219,37 @@ export default function AspirantToolsHub({
       ? toolsInCategory(toolCat)
       : [];
 
-  // Step 1: choosing a category reveals that category's tools in step 2;
-  // 'All Categories' reveals every tool, grouped and labelled by category.
+  // Step 1: choosing a category hides the category list and shows only
+  // that category's tools in step 2; 'All Categories' shows every tool,
+  // grouped and labelled by category. Re-choosing the same category (via
+  // Back / Change) keeps the current tool ticked in step 2.
   const selectCategory = (catId) => {
-    if (catId === toolCat) {
-      if (!activeTool) setOpenSelector('tool');
-      return;
+    if (catId !== toolCat) {
+      setToolCat(catId);
+      setActiveTool(null);
     }
-    setToolCat(catId);
-    setActiveTool(null);
-    setOpenSelector('tool');
+    setToolStep('tool');
   };
 
-  // Step 2: choosing a tool opens its panel below and moves to its route.
+  // Step 2: choosing a tool hides the tool list, opens its panel as the
+  // content step and moves to its route.
   const selectTool = (toolKey) => {
     const tool = toolByKey(toolKey);
     if (!tool) return;
     // Keep 'All Categories' if that is how the tool was found.
     setToolCat((prev) => (prev === 'all' ? 'all' : tool.cat));
     setActiveTool(toolKey);
+    setToolStep('content');
     onSelectTool?.(toolKey);
     trackEvent('tool_use', { tool_name: toolKey });
   };
+
+  // Effective step, guarded so a later step never shows without its parent
+  // choice (e.g. no category yet, or content with no tool selected).
+  const step = !toolCat ? 'category'
+    : toolStep === 'content' && !activeTool ? 'tool'
+    : toolStep;
+  const showToolPanel = step === 'content' && Boolean(activeTool);
 
   return (
     <div className="bg-white text-[#1C2733]">
@@ -243,8 +258,8 @@ export default function AspirantToolsHub({
         <nav aria-label="Breadcrumb" className="text-xs text-[#68707A] flex items-center gap-1.5 flex-wrap">
           <span>RailwayPrep</span>
           <span aria-hidden="true">/</span>
-          <span className={selectedTool ? '' : 'text-[#102A43] font-semibold'}>Aspirant Tools</span>
-          {selectedTool && (
+          <span className={showToolPanel ? '' : 'text-[#102A43] font-semibold'}>Aspirant Tools</span>
+          {showToolPanel && selectedTool && (
             <>
               <span aria-hidden="true">/</span>
               <span className="text-[#102A43] font-semibold">{selectedTool.label}</span>
@@ -253,27 +268,39 @@ export default function AspirantToolsHub({
           <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">FREE</span>
         </nav>
         <h1 className="text-xl font-bold text-[#102A43] mt-2">
-          {isDirectToolRoute && selectedTool ? selectedTool.label : 'Railway Aspirant Tools'}
+          {showToolPanel && selectedTool ? selectedTool.label : 'Railway Aspirant Tools'}
         </h1>
         <p className="text-[13px] text-[#68707A] mt-1">
-          {isDirectToolRoute && selectedTool
+          {showToolPanel && selectedTool
             ? selectedTool.desc
             : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
         </p>
       </div>
 
-      {/* Cascading selector: Category -> Tool -> panel below */}
-      <section
-        aria-label="Select a tool"
-        className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 space-y-3"
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <CascadeSelector
-            id="tool-category"
+      {/* Step-by-step selector: Category -> Tool -> tool panel. Choosing
+          an option hides that step's list and shows only the next step;
+          chosen steps stay in the path bar with Back / Change. */}
+      <section aria-label="Select a tool" className="space-y-3">
+        {step !== 'category' && (
+          <StepPathBar
+            steps={[
+              selectedCategory
+                ? { label: 'Category', value: selectedCategory.label, onClick: () => setToolStep('category') }
+                : null,
+              step === 'content' && selectedTool
+                ? { label: 'Tool', value: selectedTool.label, onClick: () => setToolStep('tool') }
+                : null,
+            ].filter(Boolean)}
+            onBack={() => setToolStep(step === 'content' ? 'tool' : 'category')}
+            onChange={() => setToolStep('category')}
+          />
+        )}
+
+        {step === 'category' && (
+          <StepOptions
             label="Select Category"
-            openId={openSelector}
-            setOpenId={setOpenSelector}
-            value={selectedCategory ? selectedCategory.label : 'Select a category'}
+            stepNumber={1}
+            totalSteps={2}
             options={[
               {
                 key: 'all',
@@ -293,19 +320,13 @@ export default function AspirantToolsHub({
               })),
             ]}
           />
-          <CascadeSelector
-            id="tool"
+        )}
+
+        {step === 'tool' && (
+          <StepOptions
             label="Select Tool"
-            openId={openSelector}
-            setOpenId={setOpenSelector}
-            disabled={!toolCat}
-            value={
-              selectedTool
-                ? selectedTool.label
-                : toolCat
-                  ? 'Select a tool'
-                  : 'Select a category first'
-            }
+            stepNumber={2}
+            totalSteps={2}
             options={categoryTools.map((t) => ({
               key: t.key,
               label: t.label,
@@ -315,24 +336,11 @@ export default function AspirantToolsHub({
               onSelect: () => selectTool(t.key),
             }))}
           />
-        </div>
-        <SelectionPathBar
-          steps={[selectedCategory?.label, selectedTool?.label]}
-          onChange={() => setOpenSelector('tool-category')}
-        />
-        {!activeTool && (
-          <p className="text-sm text-[#5B6570]">
-            {isAllCategories
-              ? `Now select any of the ${categoryTools.length} tools, grouped by category.`
-              : selectedCategory
-                ? `Now select a tool from ${selectedCategory.label} (${categoryTools.length} tools).`
-                : `Start by selecting a category, or All Categories to see every tool. ${TOOL_TABS.length} free tools are available across ${TOOL_CATEGORIES.length} categories.`}
-          </p>
         )}
       </section>
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
-      {activeTool === 'answer-key' && (
+      {showToolPanel && activeTool === 'answer-key' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AnswerKeyCheckerPanel
             onStartMock={onStartMock}
@@ -349,21 +357,21 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0B: RRB PHOTO & SIGNATURE KB RESIZER */}
-      {activeTool === 'photo-resizer' && (
+      {showToolPanel && activeTool === 'photo-resizer' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <PhotoSignatureResizerPanel />
         </Suspense>
       )}
 
       {/* TOOL 0C: EXACT AGE ELIGIBILITY & 7TH CPC SALARY */}
-      {activeTool === 'age-salary' && (
+      {showToolPanel && activeTool === 'age-salary' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AgeSalaryCalculatorPanel />
         </Suspense>
       )}
 
       {/* TOOL 0D: RAILWAY RAPID MEMORY FLASHCARDS */}
-      {activeTool === 'flashcards' && (
+      {showToolPanel && activeTool === 'flashcards' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <RapidFlashcardsPanel
             user={user}
@@ -374,21 +382,21 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0E: ZONE-WISE CUTOFF & COMPETITION EXPLORER */}
-      {activeTool === 'cutoff-explorer' && (
+      {showToolPanel && activeTool === 'cutoff-explorer' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <ZoneCutoffExplorerPanel onStartMock={onStartMock} onNavigateRoute={onNavigateRoute} />
         </Suspense>
       )}
 
       {/* TOOL 0F: INTERACTIVE SYLLABUS WEIGHTAGE & PROGRESS TRACKER */}
-      {activeTool === 'syllabus-tracker' && (
+      {showToolPanel && activeTool === 'syllabus-tracker' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <SyllabusTrackerPanel onStartMock={onStartMock} />
         </Suspense>
       )}
 
       {/* TOOL 0G: RRB FORM REJECTION PRE-CHECK */}
-      {activeTool === 'rejection-checker' && (
+      {showToolPanel && activeTool === 'rejection-checker' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <FormRejectionCheckerPanel
             onSwitchTool={selectTool}
@@ -397,7 +405,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0H: LIVE ADMIT CARD, E-CALL & 21 OFFICIAL RRBS */}
-      {activeTool === 'admit-links' && (
+      {showToolPanel && activeTool === 'admit-links' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <LiveAdmitCardHubPanel
             onSwitchTool={selectTool}
@@ -407,14 +415,14 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0I: 26 NCERT CHAPTER PYQ QUIZZER */}
-      {activeTool === 'ncert-quiz' && (
+      {showToolPanel && activeTool === 'ncert-quiz' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <NcertChapterQuizPanel onStartMock={onStartMock} />
         </Suspense>
       )}
 
       {/* TOOL 0J: EXAM WEIGHTAGE MATRIX, TREND RADAR & TOP REPEATED PYQS ANALYZER */}
-      {activeTool === 'pyq-weightage' && (
+      {showToolPanel && activeTool === 'pyq-weightage' && (
         <Suspense
           fallback={
             <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
@@ -432,7 +440,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0K: A-1/A-2 MEDICAL VISION SIMULATOR & DV CRUCIAL DATE CHECKER */}
-      {(activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
+      {showToolPanel && (activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
         <Suspense
           fallback={
             <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
@@ -449,7 +457,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0L: MULTIMODAL AI PHOTO DOUBT SOLVER */}
-      {activeTool === 'photo-doubt' && (
+      {showToolPanel && activeTool === 'photo-doubt' && (
         <Suspense
           fallback={
             <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
@@ -468,7 +476,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}
-      {activeTool === 'calculator' && (
+      {showToolPanel && activeTool === 'calculator' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Controls */}
           <div className="lg:col-span-7 bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
@@ -661,7 +669,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 2: NORMALIZATION PREDICTOR */}
-      {activeTool === 'normalization' && (
+      {showToolPanel && activeTool === 'normalization' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div className="lg:col-span-7 bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
@@ -755,7 +763,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 3: ELIGIBILITY & TRADE CHECKER */}
-      {activeTool === 'eligibility' && (
+      {showToolPanel && activeTool === 'eligibility' && (
         <div className="bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
           <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
             <GraduationCap className="w-5 h-5 text-[#1D6FB8]" />
@@ -860,7 +868,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 4: CHEATSHEETS & FORMULAS */}
-      {activeTool === 'cheatsheets' && (
+      {showToolPanel && activeTool === 'cheatsheets' && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex gap-2 overflow-x-auto pb-1">
@@ -955,7 +963,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 5: FULL 5-BATTERY ALP CBAT PSYCHO SIMULATOR */}
-      {activeTool === 'psycho' && (
+      {showToolPanel && activeTool === 'psycho' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <CbatPsychoSimulator
             onStartMock={onStartMock}
@@ -967,7 +975,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 6: EXAM CALENDAR */}
-      {activeTool === 'calendar' && (
+      {showToolPanel && activeTool === 'calendar' && (
         <div className="bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
           <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
             <Calendar className="w-5 h-5 text-[#1D6FB8]" />

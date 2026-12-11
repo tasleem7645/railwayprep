@@ -4,7 +4,7 @@ import {
   ChevronLeft, ChevronRight, Layers, Eye, EyeOff, RotateCcw,
   Star, Flag, CheckCircle2, Printer
 } from 'lucide-react';
-import { CascadeSelector, SelectionPathBar } from './navigation/CascadeSelector';
+import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
@@ -86,6 +86,11 @@ export default function PYQExplorerView({
   const [selectedChapter, setSelectedChapter] = useState(deepLink?.chapter || 'All');
   const [selectedTopic, setSelectedTopic] = useState('All');
   const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'unattempted' | 'wrong' | 'solved' | 'starred'
+  // Step-by-step selector flow: one step's options visible at a time
+  // (Exam -> Year / Stage -> Trade -> Subject -> Chapter -> Specific
+  // Topic -> questions). Deep links land on the content step.
+  const [step, setStep] = useState(deepLink ? 'content' : 'exam');
+  const userRestartedRef = useRef(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [openId, setOpenId] = useState(null); // which cascade selector is open
   const [lang, setLang] = useState('hi');
@@ -479,6 +484,7 @@ export default function PYQExplorerView({
         setSelectedSubject(dl.subject);
         setSelectedChapter(dl.chapter);
         setSelectedTopic('All');
+        setStep('content');
       }
     };
     window.addEventListener('popstate', onPop);
@@ -611,13 +617,14 @@ export default function PYQExplorerView({
     setSelectedChapter('All');
     setSelectedTopic('All');
     // Chapters are selectable under All Subjects too, labelled by subject.
-    setOpenId('chapter');
+    setStep('chapter');
   };
   const handleSelectChapter = (name) => {
     setSelectedChapter(name);
     setSelectedTopic('All');
-    // Specific topics are selectable under All Chapters too.
-    if (topicsForChapter(name) > 1) setOpenId('topic');
+    // Specific topics are selectable under All Chapters too; a chapter
+    // with a single topic goes straight to its questions.
+    setStep(topicsForChapter(name) > 1 ? 'topic' : 'content');
   };
   const resetSelection = () => {
     setSelectedSubject('All');
@@ -625,21 +632,228 @@ export default function PYQExplorerView({
     setSelectedTopic('All');
     setSearchQuery('');
     setStatusFilter('all');
-    setOpenId('subject');
+    userRestartedRef.current = true;
+    setStep('exam');
   };
   const chapterTotal = chaptersList.reduce((acc, ch) => acc + ch.total, 0);
 
+  // ---- Step-by-step flow -------------------------------------------------
+  // Canonical order; a step is only "shown" when it offers a real choice
+  // (single-option / irrelevant steps are skipped gracefully). The chosen
+  // path stays in the StepPathBar; Back returns to the previous shown
+  // step, tapping a path item revisits that step, Change restarts.
+  const tradeValue =
+    selectedTradeKey === 'all'
+      ? 'All Trades'
+      : tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name || 'Select Trade';
+  const stepDefs = [
+    { key: 'exam', label: 'Select Exam', shown: true, value: activeExam.shortLabel },
+    { key: 'year', label: 'Select Year / Stage', shown: yearOptions.length > 1, value: yearDisplayLabel },
+    { key: 'trade', label: 'Select Trade', shown: includesTradeStage, value: includesTradeStage ? tradeValue : null },
+    { key: 'subject', label: 'Select Subject', shown: loadingPack || loadedQuestions.length === 0 || subjectsList.length > 2, value: selectedSubject === 'All' ? 'All Subjects' : selectedSubject },
+    { key: 'chapter', label: 'Select Chapter / Topic', shown: chaptersList.length > 1, value: selectedChapter === 'All' ? 'All Chapters' : selectedChapter },
+    { key: 'topic', label: 'Select Specific Topic', shown: topicsList.length > 2, value: selectedTopic === 'All' ? 'All Topics' : selectedTopic },
+    { key: 'content', label: 'Questions', shown: true, value: null },
+  ];
+  const shownSteps = stepDefs.filter((d) => d.shown);
+  const stepIndex = stepDefs.findIndex((d) => d.key === step);
+
+  // Auto-skip a step that stopped offering a real choice after the
+  // previous selection (e.g. one subject, or no loaded questions at all,
+  // which lands on the content step with its load/unlock status).
+  useEffect(() => {
+    if (step === 'exam' || step === 'content' || loadingPack) return;
+    if (step === 'subject' && loadedQuestions.length === 0) { setStep('content'); return; }
+    const def = stepDefs.find((d) => d.key === step);
+    if (def && !def.shown) {
+      const next = shownSteps.find((d) => stepDefs.findIndex((x) => x.key === d.key) > stepIndex);
+      setStep(next ? next.key : 'content');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, loadingPack, loadedQuestions.length, subjectsList.length, chaptersList.length, topicsList.length, includesTradeStage, yearOptions.length]);
+
+  const goBackStep = () => {
+    const prev = [...shownSteps].reverse().find(
+      (d) => stepDefs.findIndex((x) => x.key === d.key) < stepIndex
+    );
+    if (prev) setStep(prev.key);
+  };
+  const hasPreviousStep = shownSteps.some(
+    (d) => stepDefs.findIndex((x) => x.key === d.key) < stepIndex
+  );
+  // Chosen path for the steps before the current one (all of them on the
+  // content step). Shown steps are tappable to revisit; skipped steps
+  // display their implicit value without an action.
+  const pathSteps = stepDefs
+    .slice(0, step === 'content' ? stepDefs.length - 1 : stepIndex)
+    .filter((d) => d.value)
+    .map((d) => ({
+      label: d.label,
+      value: d.value,
+      onClick: d.shown ? () => setStep(d.key) : undefined,
+    }));
+
+  const chooseExamStep = (examKey) => {
+    userRestartedRef.current = false;
+    handleSelectExam(examKey);
+    const years =
+      examKey === 'all'
+        ? allYearDescriptors.length
+        : (EXAM_HIERARCHY.find((e) => e.key === examKey)?.years.length ?? 0);
+    // A single-cycle exam has no real Year / Stage choice to make.
+    setStep(years > 1 ? 'year' : 'subject');
+  };
+  const chooseYearStep = (yearKey) => {
+    handleSelectYear(yearKey);
+    const withTrade =
+      yearKey === 'alp-cbt2-b' ||
+      (yearKey === 'all' && (isAllExams || selectedExamKey === 'alp'));
+    setStep(withTrade ? 'trade' : 'subject');
+  };
+  const chooseTradeStep = (tradeKey) => {
+    setSelectedTradeKey(tradeKey);
+    setStep('subject');
+  };
+
+  const examStepOptions = [
+    {
+      key: 'all',
+      label: 'All Exams',
+      sub: 'Every exam in the PYQ bank · shifts',
+      count: shiftCountForScope('all', selectedYearKey),
+      selected: isAllExams,
+      onSelect: () => chooseExamStep('all'),
+    },
+    ...EXAM_HIERARCHY.map((ex) => ({
+      key: ex.key,
+      label: ex.shortLabel,
+      sub: `${ex.years.length === 1 ? '1 cycle available' : `${ex.years.length} cycles available`} · shifts`,
+      count: shiftCountForScope(
+        ex.key,
+        isAllYears
+          ? 'all'
+          : ex.years.some((y) => y.key === selectedYearKey)
+            ? selectedYearKey
+            : ex.years[0].key
+      ),
+      selected: selectedExamKey === ex.key,
+      onSelect: () => chooseExamStep(ex.key),
+    })),
+  ];
+  const yearStepOptions = [
+    {
+      key: 'all',
+      label: 'All Years / Stages',
+      sub: isAllExams
+        ? 'Every cycle and stage of every exam · shifts'
+        : `Every cycle and stage of ${activeExam.shortLabel} · shifts`,
+      count: shiftCountForScope(selectedExamKey, 'all'),
+      selected: isAllYears,
+      onSelect: () => chooseYearStep('all'),
+    },
+    ...yearOptions.map((yr) => ({
+      key: yr.key,
+      label: isAllExams ? `${yr.examShortLabel} · ${yr.shortLabel}` : yr.shortLabel,
+      sub: yr.label,
+      count: shiftCountForScope(selectedExamKey, yr.key),
+      selected: !isAllYears && activeYear.key === yr.key,
+      onSelect: () => chooseYearStep(yr.key),
+    })),
+  ];
+  const tradeStepOptions = [
+    {
+      key: 'all',
+      label: 'All Trades',
+      sub: 'Every ITI trade (CBT-2 Part B) · shifts',
+      count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B').length,
+      selected: selectedTradeKey === 'all',
+      onSelect: () => chooseTradeStep('all'),
+    },
+    ...tradeOptions.map((tr) => ({
+      key: tr.key,
+      label: tr.name,
+      count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B' && t.tradeKey === tr.key).length,
+      selected: selectedTradeKey === tr.key,
+      onSelect: () => chooseTradeStep(tr.key),
+    })),
+  ];
+  const subjectStepOptions = subjectsList.map((sub) => ({
+    key: sub.name,
+    label: sub.name === 'All' ? 'All Subjects' : sub.name,
+    sub: sub.name === 'All' ? 'Every subject in the loaded questions' : 'Questions loaded',
+    count: sub.count,
+    selected: selectedSubject === sub.name,
+    onSelect: () => handleSelectSubject(sub.name),
+  }));
+  const chapterStepOptions = [
+    {
+      key: 'All',
+      label: 'All Chapters',
+      sub:
+        selectedSubject === 'All'
+          ? 'Every chapter across all subjects'
+          : `Every chapter in ${selectedSubject}`,
+      count: chapterTotal,
+      selected: selectedChapter === 'All',
+      onSelect: () => handleSelectChapter('All'),
+    },
+    ...chaptersList.map((ch) => ({
+      key: ch.name,
+      label: ch.name,
+      sub: [
+        selectedSubject === 'All' ? ch.subjects.join(' · ') : null,
+        ch.solved > 0
+          ? `${ch.solved}/${ch.total} practised · ${Math.round((ch.correct / ch.solved) * 100)}% accuracy`
+          : 'Not practised yet',
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      count: ch.total,
+      selected: selectedChapter === ch.name,
+      onSelect: () => handleSelectChapter(ch.name),
+    })),
+  ];
+  const topicStepOptions = topicsList.map((tp) => ({
+    key: tp.name,
+    label: tp.name === 'All' ? 'All Topics' : tp.name,
+    sub:
+      tp.name === 'All'
+        ? selectedChapter === 'All'
+          ? 'Every topic across all chapters'
+          : `Every topic in ${selectedChapter}`
+        : [
+            selectedSubject === 'All' ? tp.subjects.join(' · ') : null,
+            selectedChapter === 'All' ? tp.chapters.join(' · ') : null,
+            'Questions loaded',
+          ]
+            .filter(Boolean)
+            .join(' · '),
+    count: tp.count,
+    selected: selectedTopic === tp.name,
+    onSelect: () => { setSelectedTopic(tp.name); setStep('content'); },
+  }));
+  const stepOptionsByKey = {
+    exam: examStepOptions,
+    year: yearStepOptions,
+    trade: tradeStepOptions,
+    subject: subjectStepOptions,
+    chapter: chapterStepOptions,
+    topic: topicStepOptions,
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
-      <ContinueTestsSection
-        savedSessions={savedSessions}
-        railwayTests={railwayTests}
-        loadingTestId={loadingTestId}
-        onResumeTest={onResumeTest}
-        onDiscardSavedSession={onDiscardSavedSession}
-        filterKinds={['pyq_topic', 'custom', 'adaptive', 'mistake_retest']}
-        heading="Continue your PYQ practice"
-      />
+      {(step === 'exam' || step === 'content') && (
+        <ContinueTestsSection
+          savedSessions={savedSessions}
+          railwayTests={railwayTests}
+          loadingTestId={loadingTestId}
+          onResumeTest={onResumeTest}
+          onDiscardSavedSession={onDiscardSavedSession}
+          filterKinds={['pyq_topic', 'custom', 'adaptive', 'mistake_retest']}
+          heading="Continue your PYQ practice"
+        />
+      )}
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-2xl">
@@ -647,9 +861,9 @@ export default function PYQExplorerView({
             Topic-Wise Railway PYQ Explorer
           </h1>
           <p className="text-sm text-[var(--rp-text-muted)] mt-1.5 leading-relaxed">
-            Choose an exam and year — or All Exams and All Years / Stages — then a subject,
-            chapter and topic, each with an All option. Practise the questions below,
-            track your progress, bookmark questions for revision, or start a timed test from your selection.
+            Choose step by step: exam, year / stage, subject, chapter and topic —
+            each with an All option. Then practise the questions, track your progress,
+            bookmark questions for revision, or start a timed test from your selection.
           </p>
         </div>
         <p className="text-sm text-[var(--rp-text-muted)] tabular-nums" aria-live="polite">
@@ -658,197 +872,40 @@ export default function PYQExplorerView({
         </p>
       </div>
 
-      {/* Cascading selectors: Exam -> Year -> Subject -> Chapter -> Topic.
-          Each selector's options depend on the previous choice. */}
+      {/* Step-by-step selectors: Exam -> Year / Stage -> Trade ->
+          Subject -> Chapter -> Specific Topic -> questions. Only the
+          current step's options show; the chosen path stays on top. */}
       <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
-        <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 ${includesTradeStage ? 'lg:grid-cols-3 xl:grid-cols-6' : 'lg:grid-cols-3 xl:grid-cols-5'}`}>
-          <CascadeSelector
-            id="exam"
-            label="Select Exam"
-            value={activeExam.shortLabel}
-            openId={openId}
-            setOpenId={setOpenId}
-            options={[
-              {
-                key: 'all',
-                label: 'All Exams',
-                sub: 'Every exam in the PYQ bank · shifts',
-                count: shiftCountForScope('all', selectedYearKey),
-                selected: isAllExams,
-                onSelect: () => { handleSelectExam('all'); setOpenId('year'); },
-              },
-              ...EXAM_HIERARCHY.map((ex) => ({
-                key: ex.key,
-                label: ex.shortLabel,
-                sub: `${ex.years.length === 1 ? '1 cycle available' : `${ex.years.length} cycles available`} · shifts`,
-                count: shiftCountForScope(
-                  ex.key,
-                  isAllYears
-                    ? 'all'
-                    : ex.years.some((y) => y.key === selectedYearKey)
-                      ? selectedYearKey
-                      : ex.years[0].key
-                ),
-                selected: selectedExamKey === ex.key,
-                onSelect: () => { handleSelectExam(ex.key); setOpenId('year'); },
-              })),
-            ]}
-          />
-          <CascadeSelector
-            id="year"
-            label="Select Year / Stage"
-            value={yearDisplayLabel}
-            openId={openId}
-            setOpenId={setOpenId}
-            options={[
-              {
-                key: 'all',
-                label: 'All Years / Stages',
-                sub: isAllExams
-                  ? 'Every cycle and stage of every exam · shifts'
-                  : `Every cycle and stage of ${activeExam.shortLabel} · shifts`,
-                count: shiftCountForScope(selectedExamKey, 'all'),
-                selected: isAllYears,
-                onSelect: () => handleSelectYear('all'),
-              },
-              ...yearOptions.map((yr) => ({
-                key: yr.key,
-                label: isAllExams ? `${yr.examShortLabel} · ${yr.shortLabel}` : yr.shortLabel,
-                sub: yr.label,
-                count: shiftCountForScope(selectedExamKey, yr.key),
-                selected: !isAllYears && activeYear.key === yr.key,
-                onSelect: () => handleSelectYear(yr.key),
-              })),
-            ]}
-          />
-          {includesTradeStage && (
-            <CascadeSelector
-              id="trade"
-              label="Select Trade"
-              value={
-                selectedTradeKey === 'all'
-                  ? 'All Trades'
-                  : tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name || 'Select trade'
-              }
-              openId={openId}
-              setOpenId={setOpenId}
-              options={[
-                {
-                  key: 'all',
-                  label: 'All Trades',
-                  sub: 'Every ITI trade (CBT-2 Part B) · shifts',
-                  count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B').length,
-                  selected: selectedTradeKey === 'all',
-                  onSelect: () => setSelectedTradeKey('all'),
-                },
-                ...tradeOptions.map((tr) => ({
-                  key: tr.key,
-                  label: tr.name,
-                  count: railwayTests.filter((t) => t.stage === 'CBT-2 Part B' && t.tradeKey === tr.key).length,
-                  selected: selectedTradeKey === tr.key,
-                  onSelect: () => setSelectedTradeKey(tr.key),
-                })),
-              ]}
-            />
-          )}
-          <CascadeSelector
-            id="subject"
-            label="Select Subject"
-            value={loadingPack ? 'Loading questions…' : selectedSubject === 'All' ? 'All Subjects' : selectedSubject}
-            openId={openId}
-            setOpenId={setOpenId}
-            disabled={loadingPack || loadedQuestions.length === 0}
-            options={subjectsList.map((sub) => ({
-              key: sub.name,
-              label: sub.name === 'All' ? 'All Subjects' : sub.name,
-              sub: sub.name === 'All' ? 'Every subject in the loaded questions' : 'Questions loaded',
-              count: sub.count,
-              selected: selectedSubject === sub.name,
-              onSelect: () => handleSelectSubject(sub.name),
-            }))}
-          />
-          <CascadeSelector
-            id="chapter"
-            label="Select Chapter / Topic"
-            value={selectedChapter === 'All' ? 'All Chapters' : selectedChapter}
-            openId={openId}
-            setOpenId={setOpenId}
-            disabled={loadingPack || loadedQuestions.length === 0}
-            options={[
-              {
-                key: 'All',
-                label: 'All Chapters',
-                sub:
-                  selectedSubject === 'All'
-                    ? 'Every chapter across all subjects'
-                    : `Every chapter in ${selectedSubject}`,
-                count: chapterTotal,
-                selected: selectedChapter === 'All',
-                onSelect: () => handleSelectChapter('All'),
-              },
-              ...chaptersList.map((ch) => ({
-                key: ch.name,
-                label: ch.name,
-                sub: [
-                  selectedSubject === 'All' ? ch.subjects.join(' · ') : null,
-                  ch.solved > 0
-                    ? `${ch.solved}/${ch.total} practised · ${Math.round((ch.correct / ch.solved) * 100)}% accuracy`
-                    : 'Not practised yet',
-                ]
-                  .filter(Boolean)
-                  .join(' · '),
-                count: ch.total,
-                selected: selectedChapter === ch.name,
-                onSelect: () => handleSelectChapter(ch.name),
-              })),
-            ]}
-          />
-          <CascadeSelector
-            id="topic"
-            label="Select Specific Topic"
-            value={selectedTopic === 'All' ? 'All Topics' : selectedTopic}
-            openId={openId}
-            setOpenId={setOpenId}
-            disabled={loadingPack || loadedQuestions.length === 0 || topicsList.length <= 1}
-            options={topicsList.map((tp) => ({
-              key: tp.name,
-              label: tp.name === 'All' ? 'All Topics' : tp.name,
-              sub:
-                tp.name === 'All'
-                  ? selectedChapter === 'All'
-                    ? 'Every topic across all chapters'
-                    : `Every topic in ${selectedChapter}`
-                  : [
-                      selectedSubject === 'All' ? tp.subjects.join(' · ') : null,
-                      selectedChapter === 'All' ? tp.chapters.join(' · ') : null,
-                      'Questions loaded',
-                    ]
-                      .filter(Boolean)
-                      .join(' · '),
-              count: tp.count,
-              selected: selectedTopic === tp.name,
-              onSelect: () => setSelectedTopic(tp.name),
-            }))}
-          />
-        </div>
-
-        <SelectionPathBar
-          steps={[
-            activeExam.shortLabel,
-            yearDisplayLabel,
-            includesTradeStage
-              ? selectedTradeKey === 'all'
-                ? 'All Trades'
-                : tradeOptions.find((tr) => tr.key === selectedTradeKey)?.name
-              : null,
-            selectedSubject === 'All' ? 'All Subjects' : selectedSubject,
-            selectedChapter === 'All' ? 'All Chapters' : selectedChapter,
-            selectedTopic === 'All' ? 'All Topics' : selectedTopic,
-          ]}
+        <StepPathBar
+          steps={pathSteps}
+          onBack={
+            hasPreviousStep
+              ? goBackStep
+              : step === 'exam' && userRestartedRef.current
+                ? () => setStep('content')
+                : null
+          }
           onChange={resetSelection}
         />
+        {step !== 'content' &&
+          (loadingPack && ['subject', 'chapter', 'topic'].includes(step) ? (
+            <div className="py-10 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3" aria-busy="true">
+              <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="text-xs font-bold text-[var(--rp-text)]">
+                Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
+              </div>
+            </div>
+          ) : (
+            <StepOptions
+              label={stepDefs[stepIndex]?.label || 'Select'}
+              options={stepOptionsByKey[step] || []}
+              stepNumber={shownSteps.findIndex((d) => d.key === step) + 1}
+              totalSteps={shownSteps.length - 1}
+            />
+          ))}
 
-        {/* Search, status and language */}
+        {/* Search, status and language (content step) */}
+        {step === 'content' && (
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_220px_180px] gap-2.5">
           <div className="relative">
             <label htmlFor="pyq-search" className="sr-only">Search questions</label>
@@ -902,8 +959,10 @@ export default function PYQExplorerView({
             ]}
           />
         </div>
+        )}
 
         {/* Pack loading / unlock status */}
+        {['subject', 'chapter', 'topic', 'content'].includes(step) && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--rp-text)]">
           <div className="flex flex-wrap items-center gap-2">
             <Layers className="w-4 h-4 text-[var(--rp-link)] shrink-0" />
@@ -950,9 +1009,11 @@ export default function PYQExplorerView({
             </div>
           )}
         </div>
+        )}
       </div>
 
-      {/* Start a test from the current selection */}
+      {/* Start a test from the current selection (content step) */}
+      {step === 'content' && (
       <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-col lg:flex-row lg:items-end gap-3">
         <div className="w-full sm:w-52 shrink-0">
           <CascadeSelector
@@ -1024,9 +1085,10 @@ export default function PYQExplorerView({
           )}
         </div>
       </div>
+      )}
 
-      {/* INLINE QUESTION PRACTICE FEED */}
-      {loadingPack ? (
+      {/* INLINE QUESTION PRACTICE FEED (content step) */}
+      {step === 'content' && (loadingPack ? (
         <div className="py-16 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
           <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
           <div className="text-xs font-bold text-[var(--rp-text)]">
@@ -1288,7 +1350,7 @@ export default function PYQExplorerView({
             </div>
           )}
         </div>
-      )}
+      ))}
 
       {reportTarget && (
         <ReportQuestionModal
