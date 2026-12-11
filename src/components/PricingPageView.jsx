@@ -8,8 +8,6 @@ import {
   Lock,
   ArrowRight,
   ChevronDown,
-  Truck,
-  FileText,
   Zap,
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
@@ -77,85 +75,163 @@ export default function PricingPageView({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 text-[#1C2733]">
+    <div className="bg-[#F5F8FC]">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 text-[#1C2733]">
       {/* Header */}
-      <header className="max-w-3xl space-y-2">
-        <div className="inline-flex flex-wrap items-center gap-1.5 px-2 py-1 rounded bg-[#FFF3EC] border border-[#F0C9A8] text-[#102A43] text-xs font-bold uppercase tracking-wider">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Transparent INR Pricing • No Auto-Renewal</span>
-        </div>
-        <h1 className="text-[22px] sm:text-[26px] font-semibold text-[#102A43] tracking-tight">
-          Affordable Access Built for{' '}
-          Indian Railway Aspirants
+      <header className="max-w-3xl">
+        <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] text-[12px] font-bold text-[#102A43]">
+          <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
+          <Sparkles className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
+          Transparent INR Pricing · No Auto-Renewal
+        </p>
+        <h1 className="mt-4 text-[30px] sm:text-[40px] font-extrabold tracking-tight text-[#102A43] leading-[1.12]">
+          Affordable Access Built for Indian Railway Aspirants
         </h1>
-        <p className="text-[13.5px] text-[#3D4A57] leading-6">
+        <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-[#3D4A57]">
           Start free without credit cards. Upgrade to Pass Pro anytime for{' '}
           <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all {TEST_COUNT_LABEL} bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
       </header>
 
-      {/* Visual All-Access Showcase Card */}
-      <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <div className="md:col-span-5 relative aspect-[16/9] md:aspect-auto bg-[#F2F4F7] overflow-hidden">
-          <img
-            src="/images/promo-pass-pro.webp"
-            alt="RailwayPrep Pass Pro All-Access Benefits"
-            width="960"
-            height="540"
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="md:col-span-7 p-4 flex flex-col justify-center gap-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#1D6FB8]">
-            All-in-One CBT + NCERT Labs + AI Vault
+      {/* Pass Pro hero plan — navy banner, as on the homepage */}
+      <section aria-label="RailwayPrep Pass Pro" className="relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-10 items-center">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-[10.5px] font-extrabold tracking-[0.12em] uppercase">
+              <Crown className="w-3.5 h-3.5" aria-hidden="true" />
+              All-Access Annual Plan · Most Popular
+            </span>
+            <h2 className="mt-4 text-[28px] sm:text-[34px] font-extrabold leading-tight tabular-nums" style={{ color: '#FFFFFF' }}>
+              Pass Pro — ₹{payments.passProPrice}/year
+            </h2>
+            <p className="mt-1.5 text-[13.5px] text-white/80 tabular-nums">
+              <span className="line-through">₹{payments.passProRegularPrice}</span>
+              <span className="font-bold text-[#F5C6A5]"> · {offPct(annualPlan)}% OFF</span>
+              {' '}· Validity {annualPlan.validityDays} days · One-time payment, no auto-renewal
+            </p>
+            <p className="mt-3 text-[14px] leading-relaxed text-white/85">
+              Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
+            </p>
+            <ul className="mt-5 space-y-2.5 text-[14.5px] text-white/90">
+              {[
+                `All ${TEST_COUNT_LABEL} Full-Length Mocks, Pure Sectionals & 15 ITI Trades`,
+                `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Custom Mini CBTs`,
+                'All 26 NCERT Class 9–10 Animated SVG Science Labs',
+                'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor (Maha Pack)',
+                '100% Ad-Free VIP Reading & Test Mode',
+              ].map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 shrink-0 text-[#F5C6A5]" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
+              className="mt-7 w-full sm:w-auto min-h-[52px] px-8 rounded-[10px] bg-white text-[#102A43] text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer hover:bg-[#FFF3EC] transition-colors touch-manipulation"
+            >
+              <span>{hasPassPro ? 'Pass Pro Active — Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center tabular-nums">
-            <div className="min-w-0 p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
-              <div className="text-[15px] font-semibold text-[#102A43]">{TEST_COUNT_LABEL}</div>
-              <div className="text-xs text-[#5B6570] leading-5 break-words">Official Shifts</div>
-            </div>
-            <div className="min-w-0 p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
-              <div className="text-[15px] font-semibold text-[#102A43]">26 + 13</div>
-              <div className="text-xs text-[#5B6570] leading-5 break-words">NCERT &amp; Maths</div>
-            </div>
-            <div className="min-w-0 p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
-              <div className="text-[15px] font-semibold text-[#102A43]">{PYQ_COUNT_LABEL}</div>
-              <div className="text-xs text-[#5B6570] leading-5 break-words">Solved PYQs</div>
-            </div>
-            <div className="min-w-0 p-2.5 rounded-md bg-[#F2F4F7] border border-[#DFE3E8]">
-              <div className="text-[15px] font-semibold text-[#102A43]">₹0 Auto</div>
-              <div className="text-xs text-[#5B6570] leading-5 break-words">No Renewal Trap</div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      {/* 3 Plan Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-        {/* Plan 1: Free Forever */}
-        <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between">
-          <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#1D6FB8]">Starter Plan</div>
-            <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">Free Aspirant Access</h2>
-            <div className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums">
-              <span className="text-[26px] font-semibold text-[#102A43]">₹0</span>
-              <span className="text-xs text-[#5B6570]">/ Forever Free</span>
+          {/* Plan selector */}
+          <div className="bg-white rounded-2xl shadow-[0_8px_28px_rgba(0,0,0,0.18)] p-5 sm:p-6">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570]">Choose Your Plan</p>
+            <div className="mt-3.5 divide-y divide-[#EDF2F7] border border-[#E3EAF2] rounded-2xl overflow-hidden tabular-nums">
+              <button
+                type="button"
+                onClick={() => onOpenPassPro?.('paid', 'cbat_express_15d')}
+                className="w-full flex items-center gap-3 px-4 py-3.5 bg-white hover:bg-[#EFF5FB] text-left cursor-pointer touch-manipulation"
+              >
+                <span className="w-[18px] h-[18px] rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[14px] font-bold text-[#102A43]">15-Day Express</span>
+                  <span className="block text-xs text-[#5B6570]">Validity {expressPlan.validityDays} days</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block text-[15px] font-bold text-[#102A43]">₹{expressPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{expressPlan.regularPrice}</span></span>
+                  <span className="block text-[11px] font-bold text-[#C24E0A]">{offPct(expressPlan)}% OFF</span>
+                </span>
+              </button>
+              <div className="flex items-center gap-3 px-4 py-3.5 bg-[#FFF7F0]" aria-current="true">
+                <span className="w-[18px] h-[18px] rounded-full border-[5px] border-[#C24E0A] bg-white shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[14px] font-bold text-[#102A43]">Pass Pro Annual</span>
+                  <span className="block text-xs text-[#5B6570]">Validity {annualPlan.validityDays} days</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block text-[15px] font-bold text-[#102A43]">₹{annualPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{annualPlan.regularPrice}</span></span>
+                  <span className="block text-[11px] font-bold text-[#C24E0A]">{offPct(annualPlan)}% OFF</span>
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
+                className="w-full flex items-center gap-3 px-4 py-3.5 bg-white hover:bg-[#EFF5FB] text-left cursor-pointer touch-manipulation"
+              >
+                <span className="w-[18px] h-[18px] rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[14px] font-bold text-[#102A43]">Maha Pack Bundle (Unlimited AI)</span>
+                  <span className="block text-xs text-[#5B6570]">Validity {mahaPlan.validityDays} days</span>
+                </span>
+                <span className="text-right shrink-0">
+                  <span className="block text-[15px] font-bold text-[#102A43]">₹{mahaPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{mahaPlan.regularPrice}</span></span>
+                  <span className="block text-[11px] font-bold text-[#C24E0A]">{offPct(mahaPlan)}% OFF</span>
+                </span>
+              </button>
             </div>
-            <p className="text-[13px] text-[#5B6570] leading-5 mt-2">
+            <p className="mt-3.5 text-xs leading-5 text-[#5B6570]">
+              One-time payment only. Your plan simply expires at the end of its validity — nothing is charged again.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* All-access stats (content kept from the former showcase card) */}
+      <section aria-label="What Pass Pro includes">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#C24E0A]">All-in-One CBT + NCERT Labs + AI Vault</p>
+        <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-4 tabular-nums">
+          {[
+            { value: TEST_COUNT_LABEL, label: 'Official Shifts' },
+            { value: '26 + 13', label: 'NCERT & Maths' },
+            { value: PYQ_COUNT_LABEL, label: 'Solved PYQs' },
+            { value: '₹0 Auto', label: 'No Renewal Trap' },
+          ].map((stat) => (
+            <div key={stat.label} className="min-w-0 bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5">
+              <div className="text-[22px] font-extrabold tracking-tight text-[#102A43]">{stat.value}</div>
+              <div className="mt-0.5 text-[13px] text-[#5B6570] break-words">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Free + Referral plans */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+        <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570]">Starter Plan</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E7F3EC] text-[10.5px] font-extrabold tracking-wide text-[#1E7A46]">FREE</span>
+            </div>
+            <h2 className="text-lg font-extrabold tracking-tight text-[#102A43] mt-2">Free Aspirant Access</h2>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums">
+              <span className="text-[32px] font-extrabold tracking-tight text-[#102A43]">₹0</span>
+              <span className="text-[13px] text-[#5B6570]">/ Forever Free</span>
+            </div>
+            <p className="text-[13.5px] text-[#5B6570] leading-6 mt-2">
               Ideal for trying our bilingual CBT engine, daily rapid quizzes, and full NCERT Class 9–10 science text notes.
             </p>
-            <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
+            <ul className="mt-5 space-y-2.5 text-[13.5px] leading-5 text-[#1C2733]">
               {[
                 'Shift 1 Full Paper of every exam (No Login Needed)',
                 'Shifts 2 & 3 unlocked free after Google/Email Login',
                 'Complete NCERT Science Bilingual Notes (Free Text)',
                 'Daily Rapid Quizzes, Syllabus & Score Calculators',
               ].map((pt) => (
-                <li key={pt} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
+                <li key={pt} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-[18px] h-[18px] text-[#C24E0A] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -164,130 +240,38 @@ export default function PricingPageView({
           <button
             type="button"
             onClick={onStartFreeTest}
-            className="rp-press mt-5 w-full py-2.5 min-h-[44px] rounded-md bg-[#F2F4F7] hover:bg-[#E8ECF0] border border-[#DFE3E8] text-[#102A43] font-semibold text-xs cursor-pointer touch-manipulation"
+            className="rp-press mt-6 w-full min-h-[52px] px-6 py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm cursor-pointer touch-manipulation transition-colors"
           >
             Start Free Mock Test
           </button>
         </div>
 
-        {/* Plan 2: Pass Pro VIP (Featured) */}
-        <div className="rounded-lg bg-white border border-[#C24E0A] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between relative">
-          <div className="absolute -top-2.5 left-4 px-2 py-0.5 rounded bg-[#102A43] text-white font-semibold text-[10px] uppercase tracking-wider whitespace-nowrap">
-            Most Popular • Launch Price
-          </div>
+        <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#B34A08] flex items-center gap-1.5">
-              <Crown className="w-3.5 h-3.5 fill-[#C24E0A]" />
-              <span>Annual All-Access + Maha Pack</span>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570] inline-flex items-center gap-1.5">
+                <Gift className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
+                Community Reward
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E7F3EC] text-[10.5px] font-extrabold tracking-wide text-[#1E7A46]">FREE</span>
             </div>
-            <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">RailwayPrep Pass Pro</h2>
-            <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
-              <span className="text-[28px] font-semibold text-[#102A43]">₹{payments.passProPrice}</span>
-              <span className="text-sm text-[#5B6570] line-through">₹{payments.passProRegularPrice}</span>
-              <span className="text-xs text-[#3D4A57] font-semibold">/ {payments.passProValidityDays} Days</span>
-            </div>
-            <div className="mt-1 text-xs tabular-nums">
-              <span className="font-semibold text-[#B34A08]">{offPct(annualPlan)}% OFF</span>
-              <span className="text-[#5B6570]"> • Validity {annualPlan.validityDays} days • One-time payment, no auto-renewal</span>
-            </div>
-            <p className="text-[13px] text-[#3D4A57] leading-5 mt-2">
-              Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
-            </p>
-            <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
-              {[
-                `All ${TEST_COUNT_LABEL} Full-Length Mocks, Pure Sectionals & 15 ITI Trades`,
-                `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Custom Mini CBTs`,
-                'All 26 NCERT Class 9–10 Animated SVG Science Labs',
-                'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor (Maha Pack)',
-                '100% Ad-Free VIP Reading & Test Mode',
-              ].map((pt) => (
-                <li key={pt} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
-                  <span>{pt}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-5 space-y-2.5">
-            <button
-              type="button"
-              onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="w-full py-2.5 min-h-[44px] rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation"
-            >
-              <Crown className="w-4 h-4 fill-current" />
-              <span>{hasPassPro ? 'Pass Pro Active — Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-            <div className="divide-y divide-[#DFE3E8] border border-[#DFE3E8] rounded-lg overflow-hidden tabular-nums">
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', 'cbat_express_15d')}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 bg-white hover:bg-[#F2F4F7] text-left cursor-pointer"
-              >
-                <span className="w-4 h-4 rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[13px] font-semibold text-[#102A43]">15-Day Express</span>
-                  <span className="block text-xs text-[#5B6570]">Validity {expressPlan.validityDays} days</span>
-                </span>
-                <span className="text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#102A43]">₹{expressPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{expressPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-semibold text-[#B34A08]">{offPct(expressPlan)}% OFF</span>
-                </span>
-              </button>
-              <div className="flex items-center gap-2.5 px-3 py-2.5 bg-[#FFF3EC]" aria-current="true">
-                <span className="w-4 h-4 rounded-full border-[5px] border-[#C24E0A] bg-white shrink-0" aria-hidden="true" />
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[13px] font-semibold text-[#102A43]">Pass Pro Annual</span>
-                  <span className="block text-xs text-[#5B6570]">Validity {annualPlan.validityDays} days</span>
-                </span>
-                <span className="text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#102A43]">₹{annualPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{annualPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-semibold text-[#B34A08]">{offPct(annualPlan)}% OFF</span>
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 bg-white hover:bg-[#F2F4F7] text-left cursor-pointer"
-              >
-                <span className="w-4 h-4 rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[13px] font-semibold text-[#102A43]">Maha Pack Bundle (Unlimited AI)</span>
-                  <span className="block text-xs text-[#5B6570]">Validity {mahaPlan.validityDays} days</span>
-                </span>
-                <span className="text-right shrink-0">
-                  <span className="block text-sm font-semibold text-[#102A43]">₹{mahaPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{mahaPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-semibold text-[#B34A08]">{offPct(mahaPlan)}% OFF</span>
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Plan 3: Free Referral Trial */}
-        <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex flex-col justify-between">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D6FB8] flex items-center gap-1.5">
-              <Gift className="w-3.5 h-3.5" />
-              <span>Community Reward</span>
-            </div>
-            <h2 className="text-[15px] font-semibold text-[#102A43] mt-1">Earn Free Pass Pro</h2>
+            <h2 className="text-lg font-extrabold tracking-tight text-[#102A43] mt-2">Earn Free Pass Pro</h2>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums">
-              <span className="text-[26px] font-semibold text-[#102A43]">₹0</span>
-              <span className="text-xs text-[#5B6570]">/ 90 Days (4 Invites)</span>
+              <span className="text-[32px] font-extrabold tracking-tight text-[#102A43]">₹0</span>
+              <span className="text-[13px] text-[#5B6570]">/ 90 Days (4 Invites)</span>
             </div>
-            <p className="text-[13px] text-[#5B6570] leading-5 mt-2">
-              Invite {referral.requiredCount} aspirants using your referral link (limited to first {referral.maxSeats} claimers) to unlock full test series & science labs free for 3 months.
+            <p className="text-[13.5px] text-[#5B6570] leading-6 mt-2">
+              Invite {referral.requiredCount} aspirants using your referral link (limited to first {referral.maxSeats} claimers) to unlock full test series &amp; science labs free for 3 months.
             </p>
-            <ul className="mt-4 space-y-2 text-[13px] leading-5 text-[#1C2733]">
+            <ul className="mt-5 space-y-2.5 text-[13.5px] leading-5 text-[#1C2733]">
               {[
                 `Unlocks All ${TEST_COUNT_LABEL} Mock Shifts & Trades`,
                 'Unlocks All NCERT Interactive Pro Labs',
                 'Unlocks Solved Shift & Chapter PDF Exports',
                 'Instant auto-activation on 4th verified signup',
               ].map((pt) => (
-                <li key={pt} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
+                <li key={pt} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-[18px] h-[18px] text-[#C24E0A] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{pt}</span>
                 </li>
               ))}
@@ -296,7 +280,7 @@ export default function PricingPageView({
           <button
             type="button"
             onClick={() => onOpenPassPro?.('referral')}
-            className="mt-5 w-full py-2.5 min-h-[44px] rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] font-semibold text-xs cursor-pointer transition-colors"
+            className="mt-6 w-full min-h-[52px] px-6 py-3 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-sm cursor-pointer touch-manipulation transition-colors"
           >
             Open Referral Tracker
           </button>
@@ -311,87 +295,79 @@ export default function PricingPageView({
       />
 
       {/* Trust & Billing Compliance Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-xs">
-        <div className="flex items-start gap-2.5 min-w-0">
-          <Lock className="w-4 h-4 text-[#102A43] shrink-0 mt-0.5" />
-          <div>
-            <div className="font-semibold text-[#102A43] break-all">
-              {hasRazorpayKey
-                ? 'Secure Online Checkout'
-                : hasDirectUpi
-                ? `Direct UPI & PayZapp QR (${payments.upiId})`
-                : 'Secure Online Checkout'}
-            </div>
-            <div className="text-xs text-[#5B6570] leading-5 break-words">
-              {hasRazorpayKey && hasDirectUpi
-                ? `Pay via Razorpay (Cards/NetBanking) or directly via UPI/QR (${payments.upiId}) with 12-digit UTR verification.`
-                : hasRazorpayKey
-                ? 'UPI, Debit/Credit Cards & NetBanking processed via PCI-DSS compliant Razorpay gateway.'
-                : hasDirectUpi
-                ? `Pay ₹${payments.passProPrice} directly using PayZapp QR, GPay, PhonePe or Paytm (${payments.upiId}), then submit your 12-digit UTR for manual verification and activation.`
-                : 'UPI, Debit/Credit Cards & NetBanking processed securely.'}
-            </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+        <div className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 min-w-0">
+          <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center"><Lock className="w-[18px] h-[18px] text-[#102A43]" aria-hidden="true" /></span>
+          <div className="mt-3 font-bold text-[13px] text-[#102A43] break-all">
+            {hasRazorpayKey
+              ? 'Secure Online Checkout'
+              : hasDirectUpi
+              ? `Direct UPI & PayZapp QR (${payments.upiId})`
+              : 'Secure Online Checkout'}
+          </div>
+          <div className="mt-1 text-xs text-[#5B6570] leading-5 break-words">
+            {hasRazorpayKey && hasDirectUpi
+              ? `Pay via Razorpay (Cards/NetBanking) or directly via UPI/QR (${payments.upiId}) with 12-digit UTR verification.`
+              : hasRazorpayKey
+              ? 'UPI, Debit/Credit Cards & NetBanking processed via PCI-DSS compliant Razorpay gateway.'
+              : hasDirectUpi
+              ? `Pay ₹${payments.passProPrice} directly using PayZapp QR, GPay, PhonePe or Paytm (${payments.upiId}), then submit your 12-digit UTR for manual verification and activation.`
+              : 'UPI, Debit/Credit Cards & NetBanking processed securely.'}
           </div>
         </div>
-        <div className="flex items-start gap-2.5 min-w-0">
-          <Zap className="w-4 h-4 text-[#1D6FB8] shrink-0 mt-0.5" />
-          <div>
-            <div className="font-semibold text-[#102A43]">Digital Delivery</div>
-            <div className="text-xs text-[#5B6570] leading-5 break-words">
-              {hasRazorpayKey
-                ? '100% online service; zero shipping charges. '
-                : '100% online service; zero shipping charges. Direct UPI payments activate after manual UTR verification. '}
-              Read{' '}
-              <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#1D6FB8] underline">
-                Digital Delivery Policy
-              </a>.
-            </div>
+        <div className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 min-w-0">
+          <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center"><Zap className="w-[18px] h-[18px] text-[#102A43]" aria-hidden="true" /></span>
+          <div className="mt-3 font-bold text-[13px] text-[#102A43]">Digital Delivery</div>
+          <div className="mt-1 text-xs text-[#5B6570] leading-5 break-words">
+            {hasRazorpayKey
+              ? '100% online service; zero shipping charges. '
+              : '100% online service; zero shipping charges. Direct UPI payments activate after manual UTR verification. '}
+            Read{' '}
+            <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#C24E0A] font-semibold underline">
+              Digital Delivery Policy
+            </a>.
           </div>
         </div>
-        <div className="flex items-start gap-2.5 min-w-0">
-          <ShieldCheck className="w-4 h-4 text-[#1D6FB8] shrink-0 mt-0.5" />
-          <div>
-            <div className="font-semibold text-[#102A43]">Clear Refund Protection</div>
-            <div className="text-xs text-[#5B6570] leading-5 break-words">
-              Duplicate or failed debits refunded within 5–7 business days.{' '}
-              <a href="/refund-policy" onClick={(e) => handleLink(e, 'refund-policy')} className="text-[#1D6FB8] underline">
-                Refund Policy
-              </a>.
-            </div>
+        <div className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 min-w-0">
+          <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center"><ShieldCheck className="w-[18px] h-[18px] text-[#102A43]" aria-hidden="true" /></span>
+          <div className="mt-3 font-bold text-[13px] text-[#102A43]">Clear Refund Protection</div>
+          <div className="mt-1 text-xs text-[#5B6570] leading-5 break-words">
+            Duplicate or failed debits refunded within 5–7 business days.{' '}
+            <a href="/refund-policy" onClick={(e) => handleLink(e, 'refund-policy')} className="text-[#C24E0A] font-semibold underline">
+              Refund Policy
+            </a>.
           </div>
         </div>
-        <div className="flex items-start gap-2.5 min-w-0">
-          <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
-          <div>
-            <div className="font-semibold text-[#102A43]">No Auto-Renewal</div>
-            <div className="text-xs text-[#5B6570] leading-5 break-words">
-              One-time payment only. Your plan simply expires at the end of its validity — nothing is charged again.
-            </div>
+        <div className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 min-w-0">
+          <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center"><CheckCircle2 className="w-[18px] h-[18px] text-[#102A43]" aria-hidden="true" /></span>
+          <div className="mt-3 font-bold text-[13px] text-[#102A43]">No Auto-Renewal</div>
+          <div className="mt-1 text-xs text-[#5B6570] leading-5 break-words">
+            One-time payment only. Your plan simply expires at the end of its validity — nothing is charged again.
           </div>
         </div>
       </div>
 
       {/* Feature Comparison Table */}
-      <section className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#DFE3E8] flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-[17px] font-semibold text-[#102A43]">Free vs Pass Pro Feature Breakdown</h2>
+      <section className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] overflow-hidden">
+        <div className="px-5 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">Free vs Pass Pro Feature Breakdown</h2>
           <span className="text-[11px] font-semibold text-[#5B6570]">Currency: INR (₹)</span>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left border-collapse text-[13px]">
+          <table className="w-full min-w-[640px] text-left border-collapse text-[13.5px]">
             <thead>
-              <tr className="bg-[#F2F4F7] text-[#102A43]">
-                <th className="py-2.5 px-4 font-semibold border border-[#DFE3E8]">Portal Capability</th>
-                <th className="py-2.5 px-4 font-semibold border border-[#DFE3E8]">Free Account (₹0)</th>
-                <th className="py-2.5 px-4 font-semibold text-[#102A43] border border-[#DFE3E8]">Pass Pro (₹{payments.passProPrice}/Yr)</th>
+              <tr className="bg-[#EFF5FB] text-[#102A43]">
+                <th className="py-3 px-5 sm:px-6 font-bold">Portal Capability</th>
+                <th className="py-3 px-5 font-bold">Free Account (₹0)</th>
+                <th className="py-3 px-5 font-bold">Pass Pro (₹{payments.passProPrice}/Yr)</th>
               </tr>
             </thead>
             <tbody>
               {FEATURE_MATRIX.map((row) => (
-                <tr key={row.name} className="hover:bg-[#F2F4F7]">
-                  <td className="py-2.5 px-4 font-semibold text-[#102A43] border border-[#DFE3E8]">{row.name}</td>
-                  <td className="py-2.5 px-4 text-[#5B6570] border border-[#DFE3E8]">{row.free}</td>
-                  <td className="py-2.5 px-4 font-semibold text-[#102A43] border border-[#DFE3E8]"><span className="inline-flex items-start gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0 mt-0.5" />{row.pro}</span></td>
+                <tr key={row.name} className="border-t border-[#EDF2F7] hover:bg-[#F5F8FC]">
+                  <td className="py-3.5 px-5 sm:px-6 font-semibold text-[#102A43]">{row.name}</td>
+                  <td className="py-3.5 px-5 text-[#5B6570]">{row.free}</td>
+                  <td className="py-3.5 px-5 font-semibold text-[#102A43]"><span className="inline-flex items-start gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#C24E0A] shrink-0 mt-0.5" aria-hidden="true" />{row.pro}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -401,8 +377,8 @@ export default function PricingPageView({
 
       {/* FAQs */}
       <section>
-        <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] mb-3">Billing &amp; Subscription FAQs</h2>
-        <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] divide-y divide-[#DFE3E8] overflow-hidden">
+        <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] mb-4">Billing &amp; Subscription FAQs</h2>
+        <div className="bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_4px_18px_rgba(16,42,67,0.06)] divide-y divide-[#EDF2F7] overflow-hidden">
           {PRICING_FAQS.map((item, idx) => {
             const isOpen = openFaq === idx;
             return (
@@ -410,13 +386,13 @@ export default function PricingPageView({
                 <button
                   type="button"
                   onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="w-full px-4 py-3 text-left flex items-center justify-between gap-3 text-sm font-semibold text-[#102A43] cursor-pointer"
+                  className="w-full px-5 sm:px-6 py-4 min-h-[52px] text-left flex items-center justify-between gap-3 text-sm font-bold text-[#102A43] cursor-pointer touch-manipulation"
                 >
                   <span>{item.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-[#5B6570] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#5B6570] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
                 {isOpen && (
-                  <div className="px-4 pb-3.5 text-[13.5px] text-[#3D4A57] leading-6">
+                  <div className="px-5 sm:px-6 pb-5 text-[13.5px] text-[#3D4A57] leading-6">
                     {item.a}
                   </div>
                 )}
@@ -425,6 +401,7 @@ export default function PricingPageView({
           })}
         </div>
       </section>
+    </div>
     </div>
   );
 }

@@ -38,19 +38,19 @@ const SUBJECT_ICONS = {
 
 const SUBJECT_STYLES = {
   emerald: {
-    border: 'border-emerald-500/35',
-    badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
-    iconBg: 'bg-emerald-500/15 text-emerald-300',
+    border: 'border-[#BFDCCB]',
+    badge: 'bg-[#E7F3EC] text-[#1E7A46] border-[#BFDCCB]',
+    iconBg: 'bg-[#E7F3EC] text-[#1E7A46]',
   },
   cyan: {
-    border: 'border-cyan-500/35',
-    badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
-    iconBg: 'bg-cyan-500/15 text-cyan-300',
+    border: 'border-[#C9DCEC]',
+    badge: 'bg-[#EAF2F8] text-[#1D6FB8] border-[#C9DCEC]',
+    iconBg: 'bg-[#EEF3F9] text-[#102A43]',
   },
   amber: {
-    border: 'border-amber-500/35',
-    badge: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-    iconBg: 'bg-amber-500/15 text-amber-300',
+    border: 'border-[#F5C6A8]',
+    badge: 'bg-[#FFF3EC] text-[#B34700] border-[#F5C6A8]',
+    iconBg: 'bg-[#FFF3EC] text-[#C24E0A]',
   },
 };
 
@@ -366,7 +366,7 @@ export default function SuperCoachingView({
         placeholder={placeholder}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#C24E0A]"
+        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-[10px] bg-white border border-[#D7E1EC] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-sm text-[#102A43] placeholder:text-[#5B6570] focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20 transition-colors"
       />
     </div>
   );
@@ -378,7 +378,7 @@ export default function SuperCoachingView({
   );
 
   const subjectChip = (label) => label ? (
-    <span className="px-2 py-0.5 rounded bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">{label}</span>
+    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">{label}</span>
   ) : null;
 
   const renderMathsChapterRow = (ch, subjectLabel = null) => {
@@ -386,12 +386,12 @@ export default function SuperCoachingView({
     const isRev = Boolean(mathsRevisedMap[ch.id]);
     const track = MATHS_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en;
     return (
-      <div key={`maths-${ch.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div key={`maths-${ch.id}`} className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C9DCEC] transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex-1 min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             {subjectChip(subjectLabel)}
-            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
-            {track && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{track}</span>}
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">Chapter {ch.chapterNumber}</span>
+            {track && <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">{track}</span>}
             <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
             {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
             <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
@@ -404,13 +404,13 @@ export default function SuperCoachingView({
           <button
             type="button"
             onClick={() => handleOpenMathsChapter(ch)}
-            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+            className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
           >
             {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
             <ChevronRight className="w-4 h-4" />
           </button>
         ) : (
-          <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
+          <span className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
             <Lock className="w-4 h-4" /> Coming soon
           </span>
         )}
@@ -423,13 +423,13 @@ export default function SuperCoachingView({
     const isRev = Boolean(revisedMap[ch.id]);
     const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en;
     return (
-      <div key={`ncert-${ch.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div key={`ncert-${ch.id}`} className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C9DCEC] transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex-1 min-w-0 space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             {subjectChip(subjectLabel)}
-            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{classShortLabel(ch.classId)}</span>
-            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
-            {branch && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{branch}</span>}
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">{classShortLabel(ch.classId)}</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">Chapter {ch.chapterNumber}</span>
+            {branch && <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">{branch}</span>}
             <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
             {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
             <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
@@ -443,13 +443,13 @@ export default function SuperCoachingView({
           <a
             href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
             onClick={(e) => { e.preventDefault(); handleOpenNcertChapter(ch); }}
-            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+            className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
           >
             {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
             <ChevronRight className="w-4 h-4" />
           </a>
         ) : (
-          <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
+          <span className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
             <Lock className="w-4 h-4" /> Coming soon
           </span>
         )}
@@ -458,7 +458,7 @@ export default function SuperCoachingView({
   };
 
   const renderShortcutNoteRow = (note, subjectLabel) => (
-    <div key={`note-${note.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+    <div key={`note-${note.id}`} className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C9DCEC] transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
       <div className="flex-1 min-w-0 space-y-1.5">
         <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
           {subjectChip(subjectLabel)}
@@ -470,7 +470,7 @@ export default function SuperCoachingView({
       <button
         type="button"
         onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA'); setActiveNote(note); setSearchQuery(''); setNotesStep('content'); }}
-        className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#C24E0A] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+        className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
       >
         Open Notes
         <ChevronRight className="w-4 h-4" />
@@ -484,7 +484,7 @@ export default function SuperCoachingView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
           fallback={
-            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-20 text-center text-xs font-bold text-slate-300">
+            <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] py-20 text-center text-xs font-bold text-[#5B6570]">
               Loading Interactive Maths Mastery Reader...
             </div>
           }
@@ -499,8 +499,8 @@ export default function SuperCoachingView({
           />
         </Suspense>
         <AiInlineActionCard
-          title={`✨ AI Maths Concept Trick: ${activeMathsData.title || 'Chapter Doubt'}`}
-          subtitle="Is chapter ka easiest exam-hall shortcut + expected 1-mark trap samjhein"
+          title={`AI Maths Concept Trick: ${activeMathsData.title || 'Chapter Doubt'}`}
+          subtitle="The easiest exam-hall shortcut for this chapter, plus the expected one-mark trap"
           buttonLabel="Explain Chapter Trick with AI"
           payloadBuilder={() => ({
             mode: 'concept_help',
@@ -524,7 +524,7 @@ export default function SuperCoachingView({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
           fallback={
-            <div className="rounded-3xl bg-slate-900/80 border border-slate-800 py-20 text-center text-xs font-bold text-slate-300">
+            <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] py-20 text-center text-xs font-bold text-[#5B6570]">
               Loading Interactive NCERT Visual Lab...
             </div>
           }
@@ -542,8 +542,8 @@ export default function SuperCoachingView({
           />
         </Suspense>
         <AiInlineActionCard
-          title={`✨ AI NCERT Concept Summary: ${activeChapterData.title || 'Science Chapter'}`}
-          subtitle="Exam-hall memory trick + expected RRB Group D / ALP MCQ samjhein"
+          title={`AI NCERT Concept Summary: ${activeChapterData.title || 'Science Chapter'}`}
+          subtitle="An exam-hall memory trick and the expected RRB Group D / ALP question pattern"
           buttonLabel="Get AI NCERT Cheat Note"
           payloadBuilder={() => ({
             mode: 'concept_help',
@@ -562,14 +562,14 @@ export default function SuperCoachingView({
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 min-w-0">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 min-w-0">
       {chapterLoadError && (
-        <div className="mb-4 p-3.5 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-center justify-between gap-3">
+        <div className="mb-4 p-3.5 rounded-2xl bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] text-xs sm:text-sm flex items-center justify-between gap-3">
           <span>{chapterLoadError}</span>
           <button
             type="button"
             onClick={() => setChapterLoadError('')}
-            className="p-1 rounded-lg hover:bg-rose-500/20 text-rose-200 cursor-pointer"
+            className="p-1 rounded-[8px] hover:bg-white/60 text-[#B42318] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -582,7 +582,7 @@ export default function SuperCoachingView({
           -> chapter list. Choosing an option hides that step's list and
           shows only the next step; chosen steps stay in the path bar. */}
       <section aria-label="Notes" className="mb-5">
-        <h1 className="text-[24px] sm:text-[28px] font-extrabold text-[#102A43]">Notes</h1>
+        <h1 className="text-[28px] sm:text-[34px] font-extrabold text-[#102A43] tracking-tight">Smart Notes</h1>
         <p className="text-[14px] text-[#5B6570] mt-1 mb-4">
           Select a subject, then its class or track, then open a chapter. Choose All Subjects or All Classes to browse everything together. Chapter notes are in Hindi and English.
         </p>
@@ -839,40 +839,40 @@ export default function SuperCoachingView({
                     key={note.id}
                     onClick={() => setActiveNote(note)}
                     aria-pressed={isSelected}
-                    className={`block w-full text-left p-4 rounded-2xl border transition-all cursor-pointer touch-manipulation ${
+                    className={`block w-full text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer touch-manipulation shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] ${
                       isSelected
-                        ? 'bg-slate-900 border-teal-500 shadow-lg shadow-teal-950 ring-1 ring-teal-500/50'
-                        : 'bg-slate-900/60 border-slate-800/80 hover:bg-slate-800/50 hover:border-slate-700'
+                        ? 'bg-[#102A43] border-[#102A43]'
+                        : 'bg-white border-[#E3EAF2] hover:border-[#C9DCEC] hover:bg-[#F5F8FC]'
                     }`}
                   >
                     <span className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">
+                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isSelected ? 'bg-white/10 text-white' : 'bg-[#EEF3F9] text-[#102A43]'}`}>
                         {note.teacher} • {note.role}
                       </span>
-                      <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                      <span className={`text-[10px] flex items-center gap-1 ${isSelected ? 'text-[#C9DCEC]' : 'text-[#5B6570]'}`}>
                         <Clock className="w-3 h-3" aria-hidden="true" /> {note.readTime}
                       </span>
                     </span>
 
-                    <span className="block text-sm font-bold text-white line-clamp-1">{note.title}</span>
-                    <span className="block text-xs text-slate-400 mt-1 line-clamp-2">{note.overview}</span>
+                    <span className={`block text-[15px] font-extrabold line-clamp-1 ${isSelected ? 'text-white' : 'text-[#102A43]'}`}>{note.title}</span>
+                    <span className={`block text-xs mt-1 line-clamp-2 leading-relaxed ${isSelected ? 'text-[#C9DCEC]' : 'text-[#5B6570]'}`}>{note.overview}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="lg:col-span-8 bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8">
-              <div className="pb-4 border-b border-slate-800/80">
+            <div className="lg:col-span-8 bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] rounded-2xl p-5 sm:p-8">
+              <div className="pb-4 border-b border-[#E3EAF2]">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-teal-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-[#C24E0A] uppercase tracking-[0.08em]">
                     {activeNote.subject} • {activeNote.category}
                   </span>
-                  <span className="text-xs text-amber-400 font-bold bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">
+                  <span className="text-xs text-[#B34700] font-bold bg-[#FFF3EC] px-2.5 py-0.5 rounded-full border border-[#F5C6A8]">
                     {activeNote.badge}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white mt-2">{activeNote.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1">{activeNote.overview}</p>
+                <h3 className="text-xl sm:text-2xl font-extrabold text-[#102A43] tracking-tight mt-2">{activeNote.title}</h3>
+                <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed mt-1">{activeNote.overview}</p>
               </div>
 
               <div className="mt-6 space-y-6">
@@ -885,37 +885,37 @@ export default function SuperCoachingView({
                 )}
 
                 {activeNote.points.map((point, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-                    <h4 className="text-sm font-bold text-teal-300 flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div key={idx} className="p-4 sm:p-5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2]">
+                    <h4 className="text-sm font-extrabold text-[#102A43] flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" />
                       <span>{point.title}</span>
                     </h4>
 
                     {point.formula && (
-                      <div className="my-3 p-3 rounded-xl bg-slate-900 border border-teal-500/30 text-sm text-teal-200 overflow-x-auto">
+                      <div className="my-3 p-3 rounded-[10px] bg-white border border-[#F5C6A8] text-sm text-[#102A43] overflow-x-auto">
                         <MathText text={`$$${point.formula}$$`} />
                       </div>
                     )}
 
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mt-2 font-normal">
+                    <p className="text-xs sm:text-sm text-[#3D4A57] leading-relaxed mt-2 font-normal">
                       {point.content}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-8 p-4 rounded-2xl bg-gradient-to-r from-teal-950/40 to-slate-900 border border-teal-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-[#102A43] flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
-                  <h5 className="text-sm font-bold text-white">Need printable PDF for quick revision?</h5>
-                  <p className="text-xs text-slate-400">
+                  <h5 className="text-[15px] font-extrabold text-white">Need a printable PDF for quick revision?</h5>
+                  <p className="text-xs text-[#C9DCEC] mt-0.5">
                     Complete formula sheets + short notes ready for print & offline study.
                   </p>
                 </div>
                 <button
                   onClick={handleDownloadClick}
-                  className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold shrink-0 cursor-pointer shadow-md"
+                  className="min-h-[48px] px-5 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold shrink-0 cursor-pointer transition-colors"
                 >
-                  {hasPassPro ? '🖨️ Print / Save as PDF' : 'Get PDF via Pass Pro (₹49)'}
+                  {hasPassPro ? 'Print / Save as PDF' : 'Get PDF via Pass Pro (₹49)'}
                 </button>
               </div>
             </div>
@@ -925,20 +925,20 @@ export default function SuperCoachingView({
 
       {showExportModal && (
         <div className="fixed inset-0 z-[70] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-          <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-[#090D1A] border border-teal-500/40 rounded-2xl sm:rounded-3xl p-5 pt-12 sm:p-6 shadow-2xl relative space-y-4 my-auto">
+          <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white border border-[#E3EAF2] rounded-2xl p-5 pt-12 sm:p-6 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] relative space-y-4 my-auto">
             <button
               onClick={() => setShowExportModal(false)}
-              className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+              className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[10px] text-[#5B6570] hover:text-[#102A43] hover:bg-[#F5F8FC] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="text-center pt-2">
-              <div className="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-[12px] bg-[#EEF3F9] text-[#102A43] flex items-center justify-center mx-auto mb-3">
                 <Printer className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black text-white">Print / Export Notes PDF</h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <h3 className="text-lg font-extrabold text-[#102A43]">Print / Export Notes PDF</h3>
+              <p className="text-xs text-[#5B6570] mt-1">
                 Pass Pro Active! You have full access to print and copy all formula sheets.
               </p>
             </div>
@@ -946,7 +946,7 @@ export default function SuperCoachingView({
             <div className="space-y-3 pt-2">
               <button
                 onClick={() => window.print()}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                className="w-full min-h-[48px] py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print or Save as PDF (Chrome / Android)</span>
@@ -954,9 +954,9 @@ export default function SuperCoachingView({
 
               <button
                 onClick={handleCopyFormulas}
-                className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-teal-300 font-bold text-xs flex items-center justify-center gap-2 border border-slate-700 cursor-pointer"
+                className="w-full min-h-[48px] py-2.5 rounded-[10px] bg-white hover:bg-[#F5F8FC] text-[#102A43] font-bold text-sm flex items-center justify-center gap-2 border border-[#D7E1EC] cursor-pointer transition-colors"
               >
-                {copiedAll ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copiedAll ? <Check className="w-4 h-4 text-[#1E7A46]" /> : <Copy className="w-4 h-4" />}
                 <span>{copiedAll ? 'All Formulas Copied!' : 'Copy All Formulas to Clipboard'}</span>
               </button>
             </div>

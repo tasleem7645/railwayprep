@@ -628,9 +628,9 @@ export default function TestSeriesExplorer({
   const tradeBaseItems = activeMode === 'all' ? scopedItems : fullItems;
 
   const renderTestItem = (item, keyPrefix = '') => (
-    <div key={`${keyPrefix}${item.test.id}`} className={showItemTags ? 'grid grid-rows-[auto_1fr] gap-1.5 min-w-0' : 'min-w-0'}>
+    <div key={`${keyPrefix}${item.test.id}`} className={showItemTags ? 'grid grid-rows-[auto_1fr] gap-2 min-w-0' : 'min-w-0'}>
       {showItemTags && (
-        <span className="justify-self-start px-2 py-1 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-semibold text-[#102A43] break-words">
+        <span className="justify-self-start px-2.5 py-1 rounded-full bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] text-xs font-semibold text-[#102A43] break-words">
           {itemTag(item)}
         </span>
       )}
@@ -899,7 +899,7 @@ export default function TestSeriesExplorer({
   );
 
   const renderTabs = () => (
-    <div className="flex border-b border-[#DFE3E8]" role="tablist" aria-label="Test sections">
+    <div className="flex gap-1.5 p-1.5 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)]" role="tablist" aria-label="Test sections">
       {[
         { key: 'mock', label: 'Mock Tests' },
         { key: 'pyp', label: 'Previous Year Papers' },
@@ -911,10 +911,10 @@ export default function TestSeriesExplorer({
           role="tab"
           aria-selected={tab === t.key}
           onClick={() => chooseTab(t.key)}
-          className={`flex-1 sm:flex-none min-h-[52px] px-3 sm:px-5 -mb-px border-b-[3px] text-sm sm:text-[15px] cursor-pointer touch-manipulation transition-colors ${
+          className={`flex-1 sm:flex-none min-h-[48px] px-3 sm:px-5 rounded-[10px] text-sm sm:text-[15px] cursor-pointer touch-manipulation transition-colors ${
             tab === t.key
-              ? 'border-[#C24E0A] text-[#102A43] font-bold'
-              : 'border-transparent text-[#5B6570] font-semibold hover:text-[#102A43]'
+              ? 'bg-[#102A43] text-white font-bold'
+              : 'text-[#5B6570] font-semibold hover:bg-[#F5F8FC] hover:text-[#102A43]'
           }`}
         >
           {t.label}
@@ -926,47 +926,48 @@ export default function TestSeriesExplorer({
   // Clean category rows (count + name + free count + chevron). Tapping a
   // row drills into that category's test list.
   const renderCategoryRows = () => (
-    <div className="rounded-lg bg-white border border-[#DFE3E8] divide-y divide-[#EEF2F6] overflow-hidden">
+    <div className="space-y-3">
       {typeOptions.map((t) => (
         <button
           key={t.key}
           type="button"
           onClick={() => chooseType(t.key)}
-          className="w-full min-h-[60px] px-4 py-3 flex items-center gap-3 text-left cursor-pointer touch-manipulation hover:bg-[#F7F9FB] group"
+          className="w-full min-h-[68px] px-5 py-4 flex items-center gap-3 text-left cursor-pointer touch-manipulation bg-white border border-[#E1E9F1] rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] hover:border-[#C24E0A]/40 group transition-colors"
         >
           <span className="flex-1 min-w-0">
-            <span className="block text-[15px] font-semibold text-[#1C2733] group-hover:text-[#102A43] truncate">
+            <span className="block text-base font-bold text-[#102A43] truncate">
               {t.count != null ? `${t.count} ` : ''}{t.label}
             </span>
-            {t.sub && <span className="block text-xs text-[#5B6570] truncate">{t.sub}</span>}
+            {t.sub && <span className="block text-[13px] text-[#5B6570] mt-0.5 truncate">{t.sub}</span>}
           </span>
           {t.freeCount != null && t.freeCount > 0 && (
-            <span className="text-[13px] font-bold text-[#1E7A46] shrink-0 tabular-nums">{t.freeCount} Free Tests</span>
+            <span className="px-2.5 py-1 rounded-full bg-[#E7F3EC] text-[13px] font-bold text-[#1E7A46] shrink-0 tabular-nums">{t.freeCount} Free Tests</span>
           )}
-          <ChevronRight className="w-5 h-5 text-[#9AA5B1] shrink-0" />
+          <ChevronRight className="w-5 h-5 text-[#9AA5B1] group-hover:text-[#C24E0A] shrink-0" />
         </button>
       ))}
     </div>
   );
 
   return (
-    <div className="bg-white text-[#1C2733]">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+    <div className="bg-[#F5F8FC] text-[#1C2733]">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 sm:space-y-8">
       {/* Clean header: exam title + total/free counts + one search field */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <h1 className="text-xl sm:text-2xl font-bold text-[#102A43] break-words">
+            <span aria-hidden="true" className="block w-10 h-1 rounded-full bg-[#C24E0A] mb-3" />
+            <h1 className="text-2xl sm:text-[32px] font-bold tracking-tight leading-tight text-[#102A43] break-words">
               {step === 'exam' || !hasExamScope
                 ? 'Railway Mock Test Series'
                 : selectedExam
                   ? `${selectedExam.title} Mock Test Series`
                   : 'All Railway Exams Mock Test Series'}
             </h1>
-            <p className="text-[13px] text-[#5B6570] mt-1">Available in Hindi and English</p>
+            <p className="text-sm sm:text-[15px] text-[#5B6570] mt-2">Available in Hindi and English</p>
           </div>
           <div className="flex items-center gap-2 shrink-0 tabular-nums">
-            <span className="px-2.5 py-1.5 rounded-md bg-[#102A43] text-white text-[13px] font-bold">
+            <span className="px-3.5 py-2 rounded-full bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] text-[#102A43] text-sm font-bold">
               {step !== 'exam' && selectedExam
                 ? `${examCounts.get(selectedExam.key)?.total ?? selectedExam.totalCount} Total Tests`
                 : step !== 'exam' && isAllExams
@@ -974,7 +975,7 @@ export default function TestSeriesExplorer({
                   : `${TEST_COUNT_LABEL} Tests`}
             </span>
             {hasExamScope && step !== 'exam' && (
-              <span className="px-2.5 py-1.5 rounded-md bg-[#E7F3EC] text-[#1E7A46] text-[13px] font-bold">
+              <span className="px-3.5 py-2 rounded-full bg-[#E7F3EC] text-[#1E7A46] text-sm font-bold">
                 {selectedExam
                   ? (examCounts.get(selectedExam.key)?.free ?? selectedExam.freeCount)
                   : allExamFreeCount}{' '}
@@ -984,13 +985,13 @@ export default function TestSeriesExplorer({
           </div>
         </div>
         <div className="relative">
-          <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-5 h-5 text-[#5B6570] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search exam, shift date, trade or subject..."
-            className="w-full min-h-[52px] pl-9 pr-11 rounded-lg bg-white border border-[#C9D1D9] focus:border-[#1D6FB8] text-[15px] text-[#1C2733] placeholder-[#68707A] focus:outline-none"
+            className="w-full min-h-[56px] pl-12 pr-12 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] focus:border-[#C24E0A] text-base text-[#1C2733] placeholder-[#68707A] focus:outline-none transition-colors"
           />
           {searchQuery && (
             <button
@@ -1020,19 +1021,19 @@ export default function TestSeriesExplorer({
       {/* SEARCH OVERRIDE */}
       {searchQuery.trim() ? (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-lg bg-white border border-[#DFE3E8] text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] text-sm">
             <span className="font-bold text-[#1C2733] min-w-0 break-words">
-              Results for <span className="text-[#1D6FB8]">&ldquo;{searchQuery.trim()}&rdquo;</span> ({globalSearchMatches.length})
+              Results for <span className="text-[#102A43]">&ldquo;{searchQuery.trim()}&rdquo;</span> ({globalSearchMatches.length})
             </span>
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="shrink-0 min-h-[44px] px-4 py-1 rounded-lg bg-[#EEF2F6] text-[#1D6FB8] font-bold cursor-pointer"
+              className="shrink-0 min-h-[44px] px-4 py-1 rounded-[10px] bg-[#F5F8FC] border border-[#E1E9F1] text-[#102A43] font-bold cursor-pointer hover:text-[#C24E0A]"
             >
               Clear
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {globalSearchMatches.slice(0, visibleCount).map((test) => (
               <TestCard
                 key={test.id}
@@ -1058,13 +1059,13 @@ export default function TestSeriesExplorer({
         step === 'exam' ? (
           <div className="space-y-5">
           {suggestedTest && (
-            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-5 sm:p-6 bg-white border border-[#E1E9F1] rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-0.5 min-w-0">
-                <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase">
+                <span className="inline-block px-2.5 py-1 rounded-full bg-[#EEF4FA] text-[#102A43] text-[11px] font-bold uppercase tracking-wider">
                   {suggestedTest.kind === 'resume' ? 'Continue Test' : 'Suggested Free Test'}
                 </span>
-                <div className="text-sm font-semibold text-[#1C2733] mt-1 break-words">{suggestedTest.test.title}</div>
-                <div className="text-xs text-[#5B6570] tabular-nums">
+                <div className="text-base sm:text-lg font-bold text-[#102A43] mt-2 break-words">{suggestedTest.test.title}</div>
+                <div className="text-sm text-[#5B6570] mt-1 tabular-nums">
                   {suggestedTest.test.totalQuestions} Questions • {suggestedTest.test.durationMinutes} Mins • Hindi, English
                 </div>
               </div>
@@ -1075,7 +1076,7 @@ export default function TestSeriesExplorer({
                     ? onResumeTest(suggestedTest.test.id)
                     : onStartMock(suggestedTest.test)
                 }
-                className="min-h-[44px] w-full sm:w-auto px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-bold text-[13px] flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="min-h-[48px] w-full sm:w-auto px-6 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-[15px] flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors"
               >
                 <Play className="w-3.5 h-3.5 fill-white" />
                 <span>{suggestedTest.kind === 'resume' ? 'Resume' : 'Start Free'}</span>
@@ -1084,8 +1085,8 @@ export default function TestSeriesExplorer({
           )}
 
           {/* Syllabus & Prep List Rows */}
-          <div className="rounded-lg bg-white border border-[#DFE3E8] divide-y divide-[#DFE3E8] overflow-hidden">
-            <div className="px-5 py-3 bg-[#F7F9FB] text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">
+          <div className="rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] divide-y divide-[#E1E9F1] overflow-hidden">
+            <div className="px-5 sm:px-6 pt-5 pb-3 text-xs font-bold uppercase tracking-wider text-[#5B6570]">
               Syllabus &amp; Other Railway Exams
             </div>
             {UPCOMING_SYLLABUS_EXAMS.map((u) => (
@@ -1093,15 +1094,15 @@ export default function TestSeriesExplorer({
                 key={u.examId}
                 type="button"
                 onClick={() => onOpenSyllabus?.(u.examId)}
-                className="w-full px-4 sm:px-5 py-3.5 hover:bg-[#F7F9FB] flex items-center justify-between gap-3 text-left cursor-pointer group"
+                className="w-full px-5 sm:px-6 py-4 hover:bg-[#F5F8FC] flex items-center justify-between gap-3 text-left cursor-pointer group transition-colors"
               >
                 <div>
-                  <div className="text-xs sm:text-sm font-bold text-[#1C2733] group-hover:text-[#1D6FB8]">
+                  <div className="text-sm sm:text-base font-bold text-[#102A43] group-hover:text-[#C24E0A]">
                     {u.title}
                   </div>
-                  <div className="text-[11px] text-[#1D6FB8]">{u.tag}</div>
+                  <div className="text-[13px] text-[#5B6570] mt-0.5">{u.tag}</div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[#5B6570] group-hover:text-[#1D6FB8] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[#5B6570] group-hover:text-[#C24E0A] shrink-0" />
               </button>
             ))}
           </div>
@@ -1110,18 +1111,18 @@ export default function TestSeriesExplorer({
       ) : activeMode === 'cbat' ? (
         /* CBAT PSYCHOMETRIC SIMULATOR */
         <div className="space-y-4">
-          <div className="p-5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-3 text-center">
-            <div className="w-10 h-10 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center mx-auto">
+          <div className="p-6 sm:p-10 bg-white border border-[#E1E9F1] rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] space-y-4 text-center">
+            <div className="w-14 h-14 rounded-2xl bg-[#EEF4FA] text-[#102A43] flex items-center justify-center mx-auto">
               <Brain className="w-6 h-6" />
             </div>
-            <h3 className="text-[17px] font-bold text-[#102A43]">RRB ALP Stage-3 CBAT Psychometric Simulator</h3>
-            <p className="text-xs sm:text-sm text-[#1C2733] max-w-xl mx-auto leading-relaxed">
+            <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#102A43]">RRB ALP Stage-3 CBAT Psychometric Simulator</h3>
+            <p className="text-sm sm:text-base text-[#3D4A57] max-w-xl mx-auto leading-relaxed">
               All 5 RDSO timed psychometric batteries (Memory, Following Directions, Depth Perception, Concentration, Perceptual Speed) with normalized T-Score cutoff gauge.
             </p>
             <button
               type="button"
               onClick={onOpenCbatSimulator}
-              className="min-h-[48px] px-5 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] text-white font-semibold text-[13px] inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[52px] px-7 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-[15px] inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Launch CBAT Batteries →</span>
@@ -1131,7 +1132,7 @@ export default function TestSeriesExplorer({
       ) : activeMode === 'subject' ? (
         /* SUBJECT -> CHAPTER -> TOPIC VERTICAL DRILL */
         <div className="space-y-4">
-          <Suspense fallback={<div className="h-64 rounded-lg rp-shimmer" aria-busy="true" />}>
+          <Suspense fallback={<div className="h-64 rounded-2xl rp-shimmer" aria-busy="true" />}>
             <NestedSubjectDrillPanel
               cbtTests={fullItems.map((i) => i.test)}
               getTestAccess={getTestAccess}
@@ -1149,18 +1150,18 @@ export default function TestSeriesExplorer({
       ) : activeMode === 'notes' ? (
         /* STUDY NOTES */
         <div className="space-y-4">
-          <div className="rounded-lg bg-white border border-[#DFE3E8] divide-y divide-[#DFE3E8] overflow-hidden shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+          <div className="rounded-2xl bg-white border border-[#E1E9F1] divide-y divide-[#E1E9F1] overflow-hidden shadow-[0_2px_12px_rgba(16,42,67,0.06)]">
             <button
               type="button"
               onClick={() => onOpenNcertNotes('maths')}
-              className="w-full p-4 sm:p-5 hover:bg-[#F7F9FB] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group"
+              className="w-full p-5 sm:p-6 hover:bg-[#F5F8FC] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group transition-colors"
             >
               <div>
-                <div className="text-xs font-bold uppercase text-[#B34A08]">Maths Notes</div>
-                <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#B34A08]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#C24E0A]">Maths Notes</div>
+                <div className="text-base font-bold text-[#102A43] mt-1.5 group-hover:text-[#B34A08]">
                   Chapter-wise Maths notes with solved previous-year questions
                 </div>
-                <div className="text-xs text-[#5B6570] mt-1">
+                <div className="text-sm text-[#5B6570] mt-1 leading-relaxed">
                   Number System, Divisibility, HCF–LCM, VBODMAS, Recurring Decimals &amp; Surds.
                 </div>
               </div>
@@ -1169,30 +1170,30 @@ export default function TestSeriesExplorer({
             <button
               type="button"
               onClick={() => onOpenNcertNotes('ncert')}
-              className="w-full p-4 sm:p-5 hover:bg-[#F7F9FB] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group"
+              className="w-full p-5 sm:p-6 hover:bg-[#F5F8FC] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group transition-colors"
             >
               <div>
-                <div className="text-xs font-bold uppercase text-[#1E7A46]">NCERT Science Notes</div>
-                <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#1E7A46]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#102A43]">NCERT Science Notes</div>
+                <div className="text-base font-bold text-[#102A43] mt-1.5 group-hover:text-[#102A43]">
                   Class 9 and 10 Science notes, chapter by chapter
                 </div>
-                <div className="text-xs text-[#5B6570] mt-1">
+                <div className="text-sm text-[#5B6570] mt-1 leading-relaxed">
                   Physics, Chemistry &amp; Biology complete railway exam hotspot notes.
                 </div>
               </div>
-              <ChevronRight className="w-5 h-5 text-[#5B6570] group-hover:text-[#1E7A46] shrink-0" />
+              <ChevronRight className="w-5 h-5 text-[#5B6570] group-hover:text-[#102A43] shrink-0" />
             </button>
             <button
               type="button"
               onClick={onOpenPdfModal}
-              className="w-full p-4 sm:p-5 hover:bg-[#F7F9FB] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group"
+              className="w-full p-5 sm:p-6 hover:bg-[#F5F8FC] min-w-0 flex items-center justify-between gap-4 text-left cursor-pointer group transition-colors"
             >
               <div>
-                <div className="text-xs font-bold uppercase text-[#B34A08]">Printable PDF Papers</div>
-                <div className="text-sm font-semibold text-[#1C2733] mt-0.5 group-hover:text-[#B34A08]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#C24E0A]">Printable PDF Papers</div>
+                <div className="text-base font-bold text-[#102A43] mt-1.5 group-hover:text-[#B34A08]">
                   Export Printable {selectedExam?.shortTitle || 'All Exams'} Question &amp; Solution PDFs
                 </div>
-                <div className="text-xs text-[#5B6570] mt-1">
+                <div className="text-sm text-[#5B6570] mt-1 leading-relaxed">
                   Download solved papers in English, हिंदी, or Bilingual layout.
                 </div>
               </div>
@@ -1204,7 +1205,7 @@ export default function TestSeriesExplorer({
         /* LEAF LEVEL: TEST CARDS INSIDE CHOSEN FOLDER */
         <div className="space-y-4">
           {showItemTags && tab === 'mock' && (
-            <p className="text-[13px] text-[#5B6570]">
+            <p className="text-sm text-[#5B6570] leading-relaxed">
               Showing tests across{' '}
               {[
                 isAllExams && 'all exams',
@@ -1223,14 +1224,14 @@ export default function TestSeriesExplorer({
           ) : (
           <>
           {tab === 'mock' && (
-            <button type="button" onClick={() => setDrilled(false)} className="inline-flex items-center gap-1 min-h-[44px] text-sm font-semibold text-[#1D6FB8] cursor-pointer">
+            <button type="button" onClick={() => setDrilled(false)} className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-[#C24E0A] hover:text-[#A84308] cursor-pointer">
               <ArrowLeft className="w-4 h-4" /> All Categories
             </button>
           )}
           {tab === 'pyp' && sortedDisplayedItems.some((i) => attemptSummaries[i.test.id]) && (
             <div>
-              <h2 className="text-[15px] font-bold text-[#102A43] mb-2.5">Previously Attempted</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <h2 className="flex items-center gap-2.5 text-lg font-bold text-[#102A43] mb-4"><span aria-hidden="true" className="w-1 h-5 rounded-full bg-[#C24E0A]" />Previously Attempted</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {sortedDisplayedItems
                   .filter((i) => attemptSummaries[i.test.id])
                   .slice(0, 2)
@@ -1264,14 +1265,14 @@ export default function TestSeriesExplorer({
               />
             </div>
           </div>
-          <p className="text-xs text-[#5B6570] font-semibold tabular-nums">
+          <p className="text-sm text-[#5B6570] font-semibold tabular-nums">
             Showing {Math.min(visibleCount, sortedDisplayedItems.length)} of {sortedDisplayedItems.length} Tests
           </p>
 
           {sortedDisplayedItems.length === 0 ? (
-            <div className="py-12 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3">
+            <div className="py-14 px-6 text-center rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] space-y-4">
               <CheckCircle2 className="w-7 h-7 text-[#5B6570] mx-auto" />
-              <div className="text-sm font-bold text-[#1C2733]">No tests match this selection yet.</div>
+              <div className="text-base font-bold text-[#102A43]">No tests match this selection yet.</div>
               <button
                 type="button"
                 onClick={() => {
@@ -1283,14 +1284,14 @@ export default function TestSeriesExplorer({
                     onChangeSelection({ examKey: 'all', yearKey: 'all', cbtKey: 'all', modeKey: 'all', sectionKey: null, tradeKey: null });
                   }
                 }}
-                className="min-h-[44px] px-4 py-2 rounded-md bg-[#102A43] text-white font-bold text-xs cursor-pointer"
+                className="min-h-[48px] px-6 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm cursor-pointer transition-colors"
               >
                 {statusFilter !== 'all' ? 'Show All Tests' : 'Browse All Exams, Stages and Years'}
               </button>
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {sortedDisplayedItems.slice(0, visibleCount).map((item) => renderTestItem(item))}
               </div>
 
@@ -1299,7 +1300,7 @@ export default function TestSeriesExplorer({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((c) => c + 12)}
-                    className="min-h-[48px] px-5 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#1D6FB8] font-semibold text-[13px] cursor-pointer transition-colors"
+                    className="min-h-[52px] px-7 rounded-[10px] bg-white shadow-[0_2px_12px_rgba(16,42,67,0.06)] border border-[#E1E9F1] text-[#102A43] font-bold text-sm cursor-pointer hover:border-[#C24E0A]/50 hover:text-[#C24E0A] transition-colors"
                   >
                     Show More Tests ({sortedDisplayedItems.length - visibleCount} Remaining)
                   </button>

@@ -99,7 +99,7 @@ export default function LiveTestCard({
 
   const stateBadge =
     state === 'live' ? (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#B42318] text-white text-[10px] font-bold uppercase tracking-wider">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#B42318] text-white text-[10px] font-bold uppercase tracking-wider">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
@@ -107,47 +107,50 @@ export default function LiveTestCard({
         Live Now
       </span>
     ) : state === 'upcoming' ? (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#102A43] text-white text-[10px] font-bold uppercase tracking-wider">
+      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#102A43] text-white text-[10px] font-bold uppercase tracking-wider">
         <Clock className="w-3 h-3" /> Upcoming
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#EEF2F6] border border-[#DFE3E8] text-[#5B6570] text-[10px] font-bold uppercase tracking-wider">
+      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EFF5FB] border border-[#E3EAF2] text-[#5B6570] text-[10px] font-bold uppercase tracking-wider">
         Closed
       </span>
     );
 
   return (
     <article
-      className={`relative overflow-hidden rounded-3xl border bg-white shadow-[0_8px_28px_rgba(16,42,67,0.08)] ${
-        state === 'live' ? 'border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border-[#DFE3E8] border-l-[#C24E0A]'
-      } ${compact ? 'p-4' : 'p-4 sm:p-5'}`}
+      className={`relative overflow-hidden rounded-2xl border bg-white ${
+        state === 'live'
+          ? 'border-[#F0C9A8] shadow-[0_8px_28px_rgba(16,42,67,0.09)]'
+          : 'border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)]'
+      } ${compact ? 'p-5' : 'p-5 sm:p-7'}`}
     >
       <div className="flex flex-wrap items-center gap-2">
         {stateBadge}
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#B34A08]">{slot.label}</span>
-        <span className="text-[11px] font-semibold text-[#1E7A46] bg-[#E7F3EC] border border-[#BFDCCB] px-2 py-0.5 rounded-md">
+        <span className="text-[11px] font-bold text-[#1E7A46] bg-[#E7F3EC] px-2.5 py-1 rounded-full">
           FREE · No login needed
         </span>
       </div>
 
-      <h3 className={`mt-2 font-bold text-[#102A43] leading-snug break-words ${compact ? 'text-[16px]' : 'text-lg sm:text-xl'}`}>
+      <h3 className={`mt-3 font-extrabold tracking-tight text-[#102A43] leading-snug break-words ${compact ? 'text-[17px]' : 'text-xl sm:text-2xl'}`}>
         {test.title}
       </h3>
-      <p className="mt-1 text-[13px] leading-relaxed text-[#3D4A57]">
+      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#3D4A57]">
         {showDate ? `${formatLiveDate(slot.dateKey)} · ` : ''}
         {test.totalQuestions} questions · {test.durationMinutes} minutes · {test.maxMarks} marks · Hindi + English
         {test.sectionSummary ? ` · ${test.sectionSummary}` : ''}
       </p>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-[#5B6570]">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] text-[#5B6570]">
         <span className="inline-flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5 text-[#102A43]" aria-hidden="true" />
           Live window: <strong className="text-[#102A43]">{formatLiveWindow()} IST</strong>
         </span>
         {state !== 'closed' && (
-          <span className="inline-flex items-center gap-1.5 tabular-nums">
-            {state === 'live' ? 'Closes in' : 'Starts in'}{' '}
-            <strong className="text-[#B42318] font-mono">{formatCountdown(countdownMs)}</strong>
+          <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] bg-[#EFF5FB] tabular-nums">
+            <Clock className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
+            <strong className="text-[#102A43] text-[14px]">{formatCountdown(countdownMs)}</strong>
+            <span className="text-[#5B6570]">{state === 'live' ? 'remaining' : 'to start'}</span>
           </span>
         )}
         {state !== 'upcoming' &&
@@ -163,20 +166,20 @@ export default function LiveTestCard({
             </span>
           ))}
         {localAttempt && (
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E7A46]">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#102A43]">
             <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
             Your live score: {localAttempt.score}
           </span>
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-2.5">
         {state === 'live' && !localAttempt && (
           <button
             type="button"
             onClick={startLive}
             disabled={isLoading}
-            className="flex-1 sm:flex-none justify-center min-h-[48px] px-5 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
+            className="flex-1 sm:flex-none justify-center min-h-[52px] px-6 py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
           >
             <Zap className="w-4 h-4" aria-hidden="true" />
             {isLoading ? 'Loading…' : 'Start Live Test Now'}
@@ -187,7 +190,7 @@ export default function LiveTestCard({
             <button
               type="button"
               onClick={() => onViewLeaderboard?.(slot)}
-              className="flex-1 sm:flex-none justify-center min-h-[48px] px-5 py-2.5 rounded-md bg-[#1E7A46] hover:opacity-90 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
+              className="flex-1 sm:flex-none justify-center min-h-[52px] px-6 py-3 rounded-[10px] bg-[#102A43] hover:bg-[#1B3A5C] text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
             >
               <Trophy className="w-4 h-4" aria-hidden="true" />
               View Live Leaderboard
@@ -196,7 +199,7 @@ export default function LiveTestCard({
               type="button"
               onClick={startPractice}
               disabled={isLoading}
-              className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
+              className="flex-1 sm:flex-none justify-center min-h-[52px] px-5 py-3 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               Practice Again
@@ -209,10 +212,10 @@ export default function LiveTestCard({
               type="button"
               onClick={handleRegister}
               aria-pressed={registered}
-              className={`flex-1 sm:flex-none justify-center min-h-[48px] px-5 py-2.5 rounded-md font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation ${
+              className={`flex-1 sm:flex-none justify-center min-h-[52px] px-6 py-3 rounded-[10px] font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation ${
                 registered
-                  ? 'bg-[#E7F3EC] border border-[#1E7A46] text-[#1E7A46]'
-                  : 'bg-[#C24E0A] hover:bg-[#B34A08] text-white'
+                  ? 'bg-[#EFF5FB] border border-[#102A43] text-[#102A43]'
+                  : 'bg-[#C24E0A] hover:bg-[#A84308] text-white'
               }`}
             >
               {registered ? <BellRing className="w-4 h-4" aria-hidden="true" /> : <Bell className="w-4 h-4" aria-hidden="true" />}
@@ -223,7 +226,7 @@ export default function LiveTestCard({
               target="_blank"
               rel="noopener noreferrer"
               data-telegram-placement="live-test-register"
-              className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-white hover:bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
+              className="flex-1 sm:flex-none justify-center min-h-[52px] px-5 py-3 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
             >
               Get reminder on Telegram
             </a>
@@ -235,7 +238,7 @@ export default function LiveTestCard({
               type="button"
               onClick={() => setShowToppers((v) => !v)}
               aria-expanded={showToppers}
-              className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
+              className="flex-1 sm:flex-none justify-center min-h-[52px] px-5 py-3 rounded-[10px] bg-[#102A43] hover:bg-[#1B3A5C] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
             >
               <Trophy className="w-4 h-4" aria-hidden="true" />
               View Leaderboard
@@ -244,7 +247,7 @@ export default function LiveTestCard({
               type="button"
               onClick={startPractice}
               disabled={isLoading}
-              className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
+              className="flex-1 sm:flex-none justify-center min-h-[52px] px-5 py-3 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
             >
               <Play className="w-4 h-4" aria-hidden="true" />
               Attempt as Practice
@@ -265,7 +268,7 @@ export default function LiveTestCard({
       )}
 
       {showToppers && state === 'closed' && (
-        <div className="mt-4 pt-4 border-t border-[#DFE3E8]">
+        <div className="mt-4 pt-4 border-t border-[#E3EAF2]">
           {toppers.length === 0 ? (
             <p className="text-[13px] text-[#5B6570]">
               No recorded attempts on this live test yet — the leaderboard will appear here once students submit during a live window.
@@ -275,13 +278,13 @@ export default function LiveTestCard({
               {toppers.slice(0, 10).map((t) => (
                 <li
                   key={t.rank}
-                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-[#F6F8F9] border border-[#DFE3E8] text-[13px]"
+                  className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-[10px] bg-[#F5F8FC] text-[13px]"
                 >
                   <span className="min-w-0 flex items-center gap-2">
                     <strong className="text-[#102A43] shrink-0">#{t.rank}</strong>
                     <span className="font-semibold text-[#1C2733] truncate">{t.display_name}</span>
                   </span>
-                  <strong className="text-[#1E7A46] tabular-nums shrink-0">
+                  <strong className="text-[#102A43] tabular-nums shrink-0">
                     {t.score}/{t.total_marks}
                   </strong>
                 </li>

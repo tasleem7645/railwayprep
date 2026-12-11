@@ -40,15 +40,17 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="bg-[#F5F8FC]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <header className="max-w-3xl">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#B34A08] flex items-center gap-1.5">
-          <Radio className="w-3.5 h-3.5" aria-hidden="true" /> Daily All-India Live Test
+        <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] text-[12px] font-bold text-[#102A43]">
+          <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
+          <Radio className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" /> Daily All-India Live Test
         </p>
-        <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#102A43] leading-tight">
+        <h1 className="mt-4 text-[30px] sm:text-[40px] font-extrabold tracking-tight text-[#102A43] leading-[1.12]">
           One live railway mock every day, with a real All-India rank
         </h1>
-        <p className="mt-2 text-[14px] leading-relaxed text-[#3D4A57]">
+        <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-[#3D4A57]">
           Every day a full-length paper rotates across RRB NTPC, ALP, Group D and Technician as the
           All-India Live Test. The live window is <strong>{formatLiveWindow()} IST</strong> — submit
           inside the window to appear on the day&rsquo;s leaderboard with your rank and percentile.
@@ -57,14 +59,13 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
       </header>
 
       {!catalogReady || !schedule ? (
-        <div className="mt-6 rounded-lg border border-[#DFE3E8] bg-[#F6F8F9] p-6 text-[14px] text-[#5B6570]" role="status">
+        <div className="mt-8 rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 text-[14px] text-[#5B6570]" role="status">
           Loading today&rsquo;s live test…
         </div>
       ) : (
         <>
-          <section aria-label="Today's live tests" className="mt-6 space-y-4">
-            <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
-              <span className="w-[3px] h-5 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
+          <section aria-label="Today's live tests" className="mt-10 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
               Today&rsquo;s Live Tests
             </h2>
             {schedule.today.full && (
@@ -81,13 +82,12 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
             )}
           </section>
 
-          <section aria-label="Upcoming live tests" className="mt-8 space-y-4">
-            <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
-              <span className="w-[3px] h-5 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
-              <CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
+          <section aria-label="Upcoming live tests" className="mt-12 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
               Upcoming — Register for a Reminder
             </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               {schedule.upcoming.map(
                 (day) =>
                   day.full && (
@@ -105,10 +105,9 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
             </div>
           </section>
 
-          <section aria-label="Yesterday's closed live test" className="mt-8 space-y-4">
-            <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
-              <span className="w-[3px] h-5 rounded-sm bg-[#C24E0A]" aria-hidden="true" />
-              <Trophy className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
+          <section aria-label="Yesterday's closed live test" className="mt-12 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><Trophy className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
               Yesterday&rsquo;s Live Test — Final Leaderboard
             </h2>
             {schedule.yesterday.full && (
@@ -124,8 +123,8 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
         </>
       )}
 
-      <section aria-label="How the live test works" className="mt-10 max-w-3xl">
-        <h2 className="text-lg font-bold text-[#102A43]">How it works</h2>
+      <section aria-label="How the live test works" className="mt-12 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
+        <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">How it works</h2>
         <ol className="mt-3 space-y-2 text-[14px] leading-relaxed text-[#3D4A57] list-decimal pl-5">
           <li>Register free for tomorrow&rsquo;s test, or start today&rsquo;s test inside the {formatLiveWindow()} IST window.</li>
           <li>Attempt the full paper in the TCS-pattern CBT interface with negative marking (-0.33).</li>
@@ -136,14 +135,14 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
           <button
             type="button"
             onClick={() => onNavigateTab?.('mock-tests')}
-            className="min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+            className="min-h-[48px] px-5 py-2.5 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
           >
             All Mock Tests
           </button>
           <button
             type="button"
             onClick={() => onNavigateTab?.('daily-quiz')}
-            className="min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+            className="min-h-[48px] px-5 py-2.5 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
           >
             Daily Quiz
           </button>
@@ -156,9 +155,9 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
         />
       </section>
 
-      <section aria-label="Live test FAQs" className="mt-10 max-w-3xl">
-        <h2 className="text-lg font-bold text-[#102A43]">Frequently asked questions</h2>
-        <div className="mt-3 divide-y divide-[#EEF1F4] border-y border-[#EEF1F4]">
+      <section aria-label="Live test FAQs" className="mt-6 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
+        <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">Frequently asked questions</h2>
+        <div className="mt-3 divide-y divide-[#EDF2F7]">
           {LIVE_TEST_FAQS.map((faq) => (
             <details key={faq.q} className="py-3">
               <summary className="cursor-pointer font-semibold text-[14.5px] text-[#102A43] min-h-[32px]">{faq.q}</summary>
@@ -172,6 +171,7 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
           this platform.
         </p>
       </section>
+    </div>
     </div>
   );
 }

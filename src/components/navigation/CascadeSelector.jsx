@@ -24,7 +24,7 @@ export function CascadeSelector({ id, label, value, options, openId, setOpenId, 
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpenId(open ? null : id)}
-        className={`w-full min-h-[56px] px-3.5 py-2 rounded-lg border text-left cursor-pointer touch-manipulation transition-colors disabled:opacity-50 disabled:cursor-default ${
+        className={`w-full min-h-[56px] px-3.5 py-2 rounded-2xl border text-left cursor-pointer touch-manipulation transition-colors disabled:opacity-50 disabled:cursor-default ${
           open ? 'bg-white border-[#F06414] shadow-[0_0_0_3px_rgba(240,100,20,0.15)]' : 'bg-white border-[#C9D1D9] hover:border-[#102A43]'
         }`}
       >
@@ -35,7 +35,7 @@ export function CascadeSelector({ id, label, value, options, openId, setOpenId, 
         </span>
       </button>
       {open && (
-        <div role="listbox" aria-label={label} className="absolute z-30 mt-1.5 left-0 right-0 sm:right-auto sm:min-w-[300px] max-h-[340px] overflow-y-auto bg-white border border-[#DFE3E8] rounded-lg shadow-[0_12px_32px_rgba(16,42,67,0.18)] py-1.5">
+        <div role="listbox" aria-label={label} className="absolute z-30 mt-1.5 left-0 right-0 sm:right-auto sm:min-w-[300px] max-h-[340px] overflow-y-auto bg-white border border-[#E1E9F1] rounded-2xl shadow-[0_12px_32px_rgba(16,42,67,0.18)] py-1.5">
           {options.map((opt) => (
             <button
               key={opt.key}
@@ -74,7 +74,7 @@ export function SelectionPathBar({ steps = [], onChange = null, changeLabel = 'C
   const visible = steps.filter(Boolean);
   if (visible.length === 0) return null;
   return (
-    <div className="flex items-center gap-1.5 flex-wrap rounded-lg border border-[#DFE3E8] bg-[#F7F9FB] px-3 py-1.5" aria-label="Your selection">
+    <div className="flex items-center gap-1.5 flex-wrap rounded-2xl border border-[#E1E9F1] bg-[#F7F9FB] px-3 py-1.5" aria-label="Your selection">
       <span className="text-[10px] font-bold uppercase tracking-wider text-[#5B6570]">Selected</span>
       {visible.map((step, i) => (
         <React.Fragment key={`${step}-${i}`}>
@@ -86,7 +86,7 @@ export function SelectionPathBar({ steps = [], onChange = null, changeLabel = 'C
         <button
           type="button"
           onClick={onChange}
-          className="ml-auto min-h-[44px] px-3 rounded-lg border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
+          className="ml-auto min-h-[44px] px-3 rounded-2xl border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
         >
           {changeLabel}
         </button>
@@ -107,12 +107,12 @@ export function StepPathBar({ steps = [], onBack = null, onChange = null }) {
   const visible = steps.filter((s) => s && s.value);
   if (visible.length === 0 && !onBack) return null;
   return (
-    <div className="flex items-center gap-1 flex-wrap rounded-lg border border-[#DFE3E8] bg-[#F7F9FB] px-2 py-1.5" aria-label="Your selection">
+    <div className="flex items-center gap-1 flex-wrap rounded-2xl border border-[#E1E9F1] bg-[#F7F9FB] px-2 py-1.5" aria-label="Your selection">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-lg border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
+          className="inline-flex items-center gap-1 min-h-[44px] px-2.5 rounded-2xl border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back
         </button>
@@ -138,7 +138,7 @@ export function StepPathBar({ steps = [], onBack = null, onChange = null }) {
         <button
           type="button"
           onClick={onChange}
-          className="ml-auto min-h-[44px] px-3 rounded-lg border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
+          className="ml-auto min-h-[44px] px-3 rounded-2xl border border-[#C9D1D9] bg-white text-[13px] font-bold text-[#102A43] hover:border-[#F06414] cursor-pointer touch-manipulation"
         >
           Change
         </button>
@@ -151,7 +151,7 @@ export function StepPathBar({ steps = [], onBack = null, onChange = null }) {
 // options: [{ key, label, sub, count, freeCount, selected, onSelect }]
 export function StepOptions({ label, options = [], stepNumber = null, totalSteps = null }) {
   return (
-    <div className="rounded-lg border border-[#DFE3E8] bg-white overflow-hidden animate-[rpStepIn_180ms_ease-out]">
+    <div className="rounded-2xl border border-[#E1E9F1] bg-white overflow-hidden animate-[rpStepIn_180ms_ease-out]">
       <style>{'@keyframes rpStepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
       <div className="px-3.5 pt-3 pb-1 flex items-baseline justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">{label}</span>
