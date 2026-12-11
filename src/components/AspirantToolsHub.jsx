@@ -1,9 +1,10 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { 
-  Calculator, Scale, GraduationCap, BookOpen, Brain, 
-  Calendar, CheckCircle2, AlertCircle, ArrowRight, Share2, 
-  RefreshCw, Trophy, Zap, Download, Copy, Check, Clock, Eye, FileCheck2, Wrench as WrenchIcon
+import {
+  Calculator, Scale, GraduationCap,
+  Calendar, CheckCircle2, ArrowRight, Share2,
+  Zap, Copy, Check
 } from 'lucide-react';
+import { StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -38,67 +39,40 @@ const ToolPanelSkeleton = (
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
 const TOOL_CATEGORIES = [
-  { id: 'all', label: 'All Tools (19)' },
-  { id: 'rank', label: 'Score & Rank' },
-  { id: 'study', label: 'AI & Study' },
-  { id: 'medical', label: 'Medical & DV' },
-  { id: 'forms', label: 'Form Utilities' },
+  { id: 'rank', label: 'Score & Rank', sub: 'Answer key, cutoff and score tools' },
+  { id: 'study', label: 'AI & Study Tools', sub: 'Doubt solving, PYQ analysis and revision' },
+  { id: 'medical', label: 'Medical & Document Verification', sub: 'Vision, DV dates and CBAT practice' },
+  { id: 'forms', label: 'Forms & Utilities', sub: 'Application, eligibility and salary tools' },
 ];
 
 const TOOL_TABS = [
-  { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', badge: 'HOT' },
-  { key: 'photo-doubt', cat: 'study', label: 'AI Photo Doubt Solver', badge: 'AI' },
-  { key: 'pyq-weightage', cat: 'study', label: 'PYQ Weightage & Repeats', badge: '21K+' },
-  { key: 'admit-links', cat: 'forms', label: 'Admit Card & 21 RRBs', badge: 'LIVE' },
-  { key: 'medical-eye', cat: 'medical', label: 'A-1 / A-2 Medical Eye Test', badge: 'EYE' },
-  { key: 'dv-checker', cat: 'medical', label: 'DV & Caste Date Checker', badge: 'DV' },
-  { key: 'psycho', cat: 'medical', label: 'ALP CBAT Psycho Simulator', badge: 'T-42' },
-  { key: 'cutoff-explorer', cat: 'rank', label: 'Zone Cutoff Explorer' },
-  { key: 'calculator', cat: 'rank', label: 'स्कोर व निगेटिव मार्किंग' },
-  { key: 'normalization', cat: 'rank', label: 'नॉर्मलाइजेशन प्रिडिक्टर' },
-  { key: 'ncert-quiz', cat: 'study', label: '26 NCERT PYQ Quiz' },
-  { key: 'flashcards', cat: 'study', label: 'Rapid Flashcards' },
-  { key: 'cheatsheets', cat: 'study', label: 'फॉर्मूला व शॉर्टकट्स' },
-  { key: 'syllabus-tracker', cat: 'study', label: 'Syllabus Tracker' },
-  { key: 'photo-resizer', cat: 'forms', label: 'Photo & Sign Resizer' },
-  { key: 'rejection-checker', cat: 'forms', label: 'Form Rejection Check' },
-  { key: 'age-salary', cat: 'forms', label: 'Age & 7th CPC Salary' },
-  { key: 'eligibility', cat: 'forms', label: 'ALP / टेक एलिजिबिलिटी' },
-  { key: 'calendar', cat: 'forms', label: 'रेलवे परीक्षा कैलेंडर' },
+  { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', desc: 'Response sheet score, shift rank and cutoff estimate' },
+  { key: 'cutoff-explorer', cat: 'rank', label: 'Zone Cutoff Explorer', desc: 'Zone-wise cutoff and competition explorer' },
+  { key: 'calculator', cat: 'rank', label: 'Score & Negative Marking Calculator', desc: 'Raw score with negative marking and accuracy' },
+  { key: 'normalization', cat: 'rank', label: 'Normalization Predictor', desc: 'Estimated normalized score by shift difficulty' },
+  { key: 'photo-doubt', cat: 'study', label: 'AI Photo Doubt Solver', desc: 'Upload a question photo for a step-by-step AI solution' },
+  { key: 'pyq-weightage', cat: 'study', label: 'PYQ Weightage & Repeats', desc: `Chapter weightage and repeated questions from ${PYQ_COUNT_LABEL} PYQs` },
+  { key: 'ncert-quiz', cat: 'study', label: 'NCERT Chapter PYQ Quiz', desc: 'Previous-year questions across 26 NCERT chapters' },
+  { key: 'flashcards', cat: 'study', label: 'Rapid Flashcards', desc: 'Rapid revision flashcards for key facts and formulas' },
+  { key: 'cheatsheets', cat: 'study', label: 'Formula Sheets & Shortcuts', desc: 'Physics, Chemistry, Maths and Reasoning formulas' },
+  { key: 'syllabus-tracker', cat: 'study', label: 'Syllabus Tracker', desc: 'Track syllabus coverage and chapter weightage' },
+  { key: 'medical-eye', cat: 'medical', label: 'A-1 / A-2 Medical Eye Test', desc: 'A-1 and A-2 vision standards self-check' },
+  { key: 'dv-checker', cat: 'medical', label: 'DV & Caste Certificate Date Checker', desc: 'Document verification and crucial-date checker' },
+  { key: 'psycho', cat: 'medical', label: 'ALP CBAT Psycho Simulator', desc: 'Timed CBAT aptitude practice batteries for ALP' },
+  { key: 'admit-links', cat: 'forms', label: 'Admit Card & Official RRB Links', desc: 'Admit card links and official websites for all 21 RRBs' },
+  { key: 'photo-resizer', cat: 'forms', label: 'Photo & Signature Resizer', desc: 'Resize photo and signature to RRB application specifications' },
+  { key: 'rejection-checker', cat: 'forms', label: 'Form Rejection Checker', desc: 'Check common application-form mistakes before submission' },
+  { key: 'age-salary', cat: 'forms', label: 'Age & 7th CPC Salary Calculator', desc: 'Exact age eligibility and 7th CPC salary calculator' },
+  { key: 'eligibility', cat: 'forms', label: 'ALP / Technician Eligibility Checker', desc: 'Eligible posts by qualification and trade' },
+  { key: 'calendar', cat: 'forms', label: 'Railway Exam Calendar', desc: 'Railway exam stages, dates and recruitment schedule' },
 ];
 
-const FEATURED_TOOL_ICONS = { 'answer-key': FileCheck2, 'pyq-weightage': BookOpen, psycho: Brain, 'photo-doubt': Eye };
-
-const FEATURED_TOOL_CARDS = [
-  {
-    key: 'answer-key',
-    badge: 'MOST USED',
-    title: 'Digialm Answer Key & Shift Rank',
-    desc: 'Paste response sheet URL for raw score, TCS normalization & 8-dim rank.',
-    image: '/images/slide-answer-key.webp',
-  },
-  {
-    key: 'pyq-weightage',
-    badge: `${PYQ_COUNT_LABEL} PYQs`,
-    title: 'PYQ Weightage & Trend Radar',
-    desc: 'Spot highest-weightage Physics, Chemistry, Maths & GK chapters across shifts.',
-    image: '/images/tool-pyq-radar.webp',
-  },
-  {
-    key: 'psycho',
-    badge: 'STAGE 3 + A1',
-    title: 'ALP CBAT Psycho & Medical Lab',
-    desc: '5 timed T-42 batteries + Snellen 6/6 & Ishihara color vision self-check.',
-    image: '/images/tool-cbat-medical.webp',
-  },
-  {
-    key: 'photo-doubt',
-    badge: 'AI VISION',
-    title: 'AI Photo Doubt Solver',
-    desc: 'Snap any printed or handwritten Railway question for instant bilingual solution.',
-    image: '/images/notes-maths.webp',
-  },
-];
+const toolByKey = (key) => TOOL_TABS.find((t) => t.key === key) || null;
+const toolsInCategory = (catId) => TOOL_TABS.filter((t) => t.cat === catId);
+const categoryLabel = (catId) => TOOL_CATEGORIES.find((c) => c.id === catId)?.label || '';
+// All tools grouped by category (category order, then tool order within it),
+// used when 'All Categories' is selected.
+const ALL_TOOLS_GROUPED = TOOL_CATEGORIES.flatMap((c) => toolsInCategory(c.id));
 
 export default function AspirantToolsHub({
   onStartMock,
@@ -113,12 +87,35 @@ export default function AspirantToolsHub({
   onSelectTool = null,
   onNavigateRoute = null,
 }) {
-  const [activeTool, setActiveTool] = useState(initialTool || 'calculator');
-  const [toolCat, setToolCat] = useState('all');
+  const isDirectToolRoute = Boolean(initialRouteKey && initialRouteKey !== 'tools');
+  const [activeTool, setActiveTool] = useState(() =>
+    isDirectToolRoute ? initialTool || 'calculator' : null
+  );
+  const [toolCat, setToolCat] = useState(() =>
+    isDirectToolRoute ? toolByKey(initialTool)?.cat || null : null
+  );
+  // Step-by-step selector flow: 'category' -> 'tool' -> 'content' (tool
+  // panel). Only the current step's options are visible; earlier choices
+  // collapse into the path bar. A direct tool route lands on 'content'.
+  const [toolStep, setToolStep] = useState(() =>
+    isDirectToolRoute ? 'content' : 'category'
+  );
 
+  // Keep the cascade in sync with the route: a direct tool route preselects
+  // its category and tool, while the tools hub starts the cascade fresh.
   useEffect(() => {
-    if (initialTool) setActiveTool(initialTool);
-  }, [initialTool]);
+    if (isDirectToolRoute) {
+      setActiveTool(initialTool || 'calculator');
+      // Preserve an explicit 'All Categories' choice across the route change
+      // that selecting a tool triggers, so the full tool list stays available.
+      setToolCat((prev) => (prev === 'all' ? 'all' : toolByKey(initialTool)?.cat || null));
+      setToolStep('content');
+    } else {
+      setActiveTool(null);
+      setToolCat(null);
+      setToolStep('category');
+    }
+  }, [initialTool, initialRouteKey, isDirectToolRoute]);
 
   // Tool 1: Score Calculator State
   const [examPreset, setExamPreset] = useState('alp'); // 'alp' | 'tech' | 'ntpc' | 'groupd'
@@ -211,174 +208,139 @@ export default function AspirantToolsHub({
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
-  const visibleToolTabs =
-    toolCat === 'all'
-      ? TOOL_TABS
-      : TOOL_TABS.filter((t) => t.cat === toolCat || t.key === activeTool);
+  const isAllCategories = toolCat === 'all';
+  const selectedCategory = isAllCategories
+    ? { id: 'all', label: 'All Categories' }
+    : TOOL_CATEGORIES.find((c) => c.id === toolCat) || null;
+  const selectedTool = toolByKey(activeTool);
+  const categoryTools = isAllCategories
+    ? ALL_TOOLS_GROUPED
+    : toolCat
+      ? toolsInCategory(toolCat)
+      : [];
 
-  const isDirectToolRoute = Boolean(initialRouteKey && initialRouteKey !== 'tools');
+  // Step 1: choosing a category hides the category list and shows only
+  // that category's tools in step 2; 'All Categories' shows every tool,
+  // grouped and labelled by category. Re-choosing the same category (via
+  // Back / Change) keeps the current tool ticked in step 2.
+  const selectCategory = (catId) => {
+    if (catId !== toolCat) {
+      setToolCat(catId);
+      setActiveTool(null);
+    }
+    setToolStep('tool');
+  };
 
-  const toolDiscoveryDirectory = (
-    <>
-      {isDirectToolRoute && (
-        <div className="pt-2 border-t border-[#DFE3E8]">
-          <h2 className="text-[17px] font-bold text-[#102A43] mb-3">
-            Explore More Free Railway Aspirant Tools
-          </h2>
-        </div>
-      )}
+  // Step 2: choosing a tool hides the tool list, opens its panel as the
+  // content step and moves to its route.
+  const selectTool = (toolKey) => {
+    const tool = toolByKey(toolKey);
+    if (!tool) return;
+    // Keep 'All Categories' if that is how the tool was found.
+    setToolCat((prev) => (prev === 'all' ? 'all' : tool.cat));
+    setActiveTool(toolKey);
+    setToolStep('content');
+    onSelectTool?.(toolKey);
+    trackEvent('tool_use', { tool_name: toolKey });
+  };
 
-      {/* Featured Visual Flagship Tools Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        {FEATURED_TOOL_CARDS.map((card) => {
-          const isSelected = activeTool === card.key;
-          return (
-            <button
-              key={card.key}
-              type="button"
-              onClick={() => {
-                setActiveTool(card.key);
-                onSelectTool?.(card.key);
-                trackEvent('tool_use', { tool_name: card.key });
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`text-left bg-white border rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 transition-colors cursor-pointer flex flex-col justify-between group ${
-                isSelected
-                  ? 'border-[#102A43] ring-1 ring-[#102A43]'
-                  : 'border-[#DFE3E8] hover:border-[#C9D1D9]'
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="w-9 h-9 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
-                    {React.createElement(FEATURED_TOOL_ICONS[card.key] || WrenchIcon, { className: 'w-4.5 h-4.5' })}
-                  </span>
-                  <span className="px-1.5 py-0.5 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[10px] font-semibold text-[#102A43]">
-                    {card.badge}
-                  </span>
-                </div>
-                <div className="text-sm font-semibold text-[#1C2733] mt-3 line-clamp-2">
-                  {card.title}
-                </div>
-                <p className="text-xs text-[#68707A] mt-1 line-clamp-2 leading-relaxed">{card.desc}</p>
-              </div>
-              <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#EEF2F6]">
-                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">FREE</span>
-                <span className="text-xs font-semibold text-[#F06414] inline-flex items-center gap-1">
-                  Open Tool <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Categorized Tool Directory Picker */}
-      <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFE3E8]">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {TOOL_CATEGORIES.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setToolCat(c.id)}
-                className={`px-3 py-2 -mb-px border-b-2 text-[13px] transition-colors cursor-pointer ${
-                  toolCat === c.id
-                    ? 'border-[#F06414] text-[#102A43] font-semibold'
-                    : 'border-transparent text-[#68707A] hover:text-[#102A43]'
-                }`}
-              >
-                {c.label}
-              </button>
-            ))}
-          </div>
-          <span className="text-[11px] text-[#68707A] hidden sm:inline">
-            Active: <b className="text-[#1D6FB8]">{TOOL_TABS.find((t) => t.key === activeTool)?.label}</b>
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          {visibleToolTabs.map((t) => {
-            const isActive = activeTool === t.key;
-            return (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => {
-                  setActiveTool(t.key);
-                  onSelectTool?.(t.key);
-                  trackEvent('tool_use', { tool_name: t.key });
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`px-3 py-2.5 rounded-md text-[13px] text-left transition-colors flex items-center justify-between gap-2 cursor-pointer border ${
-                  isActive
-                    ? 'bg-[#102A43] text-white border-[#102A43] font-semibold'
-                    : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#C9D1D9] hover:bg-[#F7F9FB]'
-                }`}
-              >
-                <span>{t.label}</span>
-                {t.badge && (
-                  <span
-                    className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-[4px] shrink-0 ${
-                      isActive ? 'bg-white/15 text-white' : 'bg-[#EAF2F8] text-[#1D6FB8]'
-                    }`}
-                  >
-                    {t.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </>
-  );
+  // Effective step, guarded so a later step never shows without its parent
+  // choice (e.g. no category yet, or content with no tool selected).
+  const step = !toolCat ? 'category'
+    : toolStep === 'content' && !activeTool ? 'tool'
+    : toolStep;
+  const showToolPanel = step === 'content' && Boolean(activeTool);
 
   return (
     <div className="bg-white text-[#1C2733]">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
-      {!isDirectToolRoute ? (
-        <>
-          {/* Breadcrumb-style header */}
-          <div>
-            <nav aria-label="Breadcrumb" className="text-xs text-[#68707A] flex items-center gap-1.5">
-              <span>RailwayPrep</span>
+      <div>
+        <nav aria-label="Breadcrumb" className="text-xs text-[#68707A] flex items-center gap-1.5 flex-wrap">
+          <span>RailwayPrep</span>
+          <span aria-hidden="true">/</span>
+          <span className={showToolPanel ? '' : 'text-[#102A43] font-semibold'}>Aspirant Tools</span>
+          {showToolPanel && selectedTool && (
+            <>
               <span aria-hidden="true">/</span>
-              <span className="text-[#102A43] font-semibold">Aspirant Tools</span>
-              <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">FREE</span>
-            </nav>
-            <h1 className="text-xl font-bold text-[#102A43] mt-2">
-              रेलवे अभ्यर्थी स्मार्ट टूल्स एवं सुविधाएं
-            </h1>
-            <p className="text-[13px] text-[#68707A] mt-1">
-              Answer Key चेकर, Photo/Sign रिसाइज़र, सटीक उम्र व 7th CPC सैलरी कैलकुलेटर, Flashcards और ALP साइको सिम्युलेटर।
-            </p>
-          </div>
-          {toolDiscoveryDirectory}
-        </>
-      ) : (
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8] text-xs">
-          <div className="inline-flex items-center gap-2 text-[#1C2733] font-semibold">
-            <span className="px-2.5 py-0.5 rounded-[4px] bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-[11px]">
-              Free RRB Utility
-            </span>
-            <span className="text-[#1C2733] font-bold">
-              {TOOL_TABS.find((t) => t.key === activeTool)?.label || 'RailwayPrep Tool'}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigateRoute?.('tools')}
-            className="text-xs font-bold text-[#1D6FB8] hover:underline cursor-pointer inline-flex items-center gap-1"
-          >
-            <span>All 19 Free RRB Tools</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
+              <span className="text-[#102A43] font-semibold">{selectedTool.label}</span>
+            </>
+          )}
+          <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#E7F3EC] text-[10px] font-semibold text-[#1E7A46]">FREE</span>
+        </nav>
+        <h1 className="text-xl font-bold text-[#102A43] mt-2">
+          {showToolPanel && selectedTool ? selectedTool.label : 'Railway Aspirant Tools'}
+        </h1>
+        <p className="text-[13px] text-[#68707A] mt-1">
+          {showToolPanel && selectedTool
+            ? selectedTool.desc
+            : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
+        </p>
+      </div>
+
+      {/* Step-by-step selector: Category -> Tool -> tool panel. Choosing
+          an option hides that step's list and shows only the next step;
+          chosen steps stay in the path bar with Back / Change. */}
+      <section aria-label="Select a tool" className="space-y-3">
+        {step !== 'category' && (
+          <StepPathBar
+            steps={[
+              selectedCategory
+                ? { label: 'Category', value: selectedCategory.label, onClick: () => setToolStep('category') }
+                : null,
+              step === 'content' && selectedTool
+                ? { label: 'Tool', value: selectedTool.label, onClick: () => setToolStep('tool') }
+                : null,
+            ].filter(Boolean)}
+            onBack={() => setToolStep(step === 'content' ? 'tool' : 'category')}
+            onChange={() => setToolStep('category')}
+          />
+        )}
+
+        {step === 'category' && (
+          <StepOptions
+            label="Select Category"
+            stepNumber={1}
+            totalSteps={2}
+            options={[
+              {
+                key: 'all',
+                label: 'All Categories',
+                sub: 'Every tool, grouped by category',
+                count: TOOL_TABS.length,
+                selected: isAllCategories,
+                onSelect: () => selectCategory('all'),
+              },
+              ...TOOL_CATEGORIES.map((c) => ({
+                key: c.id,
+                label: c.label,
+                sub: c.sub,
+                count: toolsInCategory(c.id).length,
+                selected: c.id === toolCat,
+                onSelect: () => selectCategory(c.id),
+              })),
+            ]}
+          />
+        )}
+
+        {step === 'tool' && (
+          <StepOptions
+            label="Select Tool"
+            stepNumber={2}
+            totalSteps={2}
+            options={categoryTools.map((t) => ({
+              key: t.key,
+              label: t.label,
+              // Under All Categories each tool is labelled with its category.
+              sub: isAllCategories ? `${categoryLabel(t.cat)} · ${t.desc}` : t.desc,
+              selected: t.key === activeTool,
+              onSelect: () => selectTool(t.key),
+            }))}
+          />
+        )}
+      </section>
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
-      {activeTool === 'answer-key' && (
+      {showToolPanel && activeTool === 'answer-key' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AnswerKeyCheckerPanel
             onStartMock={onStartMock}
@@ -395,21 +357,21 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0B: RRB PHOTO & SIGNATURE KB RESIZER */}
-      {activeTool === 'photo-resizer' && (
+      {showToolPanel && activeTool === 'photo-resizer' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <PhotoSignatureResizerPanel />
         </Suspense>
       )}
 
       {/* TOOL 0C: EXACT AGE ELIGIBILITY & 7TH CPC SALARY */}
-      {activeTool === 'age-salary' && (
+      {showToolPanel && activeTool === 'age-salary' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AgeSalaryCalculatorPanel />
         </Suspense>
       )}
 
       {/* TOOL 0D: RAILWAY RAPID MEMORY FLASHCARDS */}
-      {activeTool === 'flashcards' && (
+      {showToolPanel && activeTool === 'flashcards' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <RapidFlashcardsPanel
             user={user}
@@ -420,53 +382,47 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0E: ZONE-WISE CUTOFF & COMPETITION EXPLORER */}
-      {activeTool === 'cutoff-explorer' && (
+      {showToolPanel && activeTool === 'cutoff-explorer' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <ZoneCutoffExplorerPanel onStartMock={onStartMock} onNavigateRoute={onNavigateRoute} />
         </Suspense>
       )}
 
       {/* TOOL 0F: INTERACTIVE SYLLABUS WEIGHTAGE & PROGRESS TRACKER */}
-      {activeTool === 'syllabus-tracker' && (
+      {showToolPanel && activeTool === 'syllabus-tracker' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <SyllabusTrackerPanel onStartMock={onStartMock} />
         </Suspense>
       )}
 
       {/* TOOL 0G: RRB FORM REJECTION PRE-CHECK */}
-      {activeTool === 'rejection-checker' && (
+      {showToolPanel && activeTool === 'rejection-checker' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <FormRejectionCheckerPanel
-            onSwitchTool={(nextKey) => {
-              setActiveTool(nextKey);
-              onSelectTool?.(nextKey);
-            }}
+            onSwitchTool={selectTool}
           />
         </Suspense>
       )}
 
       {/* TOOL 0H: LIVE ADMIT CARD, E-CALL & 21 OFFICIAL RRBS */}
-      {activeTool === 'admit-links' && (
+      {showToolPanel && activeTool === 'admit-links' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <LiveAdmitCardHubPanel
-            onSwitchTool={(nextKey) => {
-              setActiveTool(nextKey);
-              onSelectTool?.(nextKey);
-            }}
+            onSwitchTool={selectTool}
             onNavigateRoute={onNavigateRoute}
           />
         </Suspense>
       )}
 
       {/* TOOL 0I: 26 NCERT CHAPTER PYQ QUIZZER */}
-      {activeTool === 'ncert-quiz' && (
+      {showToolPanel && activeTool === 'ncert-quiz' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <NcertChapterQuizPanel onStartMock={onStartMock} />
         </Suspense>
       )}
 
       {/* TOOL 0J: EXAM WEIGHTAGE MATRIX, TREND RADAR & TOP REPEATED PYQS ANALYZER */}
-      {activeTool === 'pyq-weightage' && (
+      {showToolPanel && activeTool === 'pyq-weightage' && (
         <Suspense
           fallback={
             <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
@@ -484,7 +440,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0K: A-1/A-2 MEDICAL VISION SIMULATOR & DV CRUCIAL DATE CHECKER */}
-      {(activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
+      {showToolPanel && (activeTool === 'medical-eye' || activeTool === 'dv-checker') && (
         <Suspense
           fallback={
             <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
@@ -501,7 +457,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0L: MULTIMODAL AI PHOTO DOUBT SOLVER */}
-      {activeTool === 'photo-doubt' && (
+      {showToolPanel && activeTool === 'photo-doubt' && (
         <Suspense
           fallback={
             <div className="rounded-lg bg-white border border-[#DFE3E8] p-8 space-y-4">
@@ -520,7 +476,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 1: SCORE & NEGATIVE MARKING CALCULATOR */}
-      {activeTool === 'calculator' && (
+      {showToolPanel && activeTool === 'calculator' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           {/* Controls */}
           <div className="lg:col-span-7 bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
@@ -713,7 +669,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 2: NORMALIZATION PREDICTOR */}
-      {activeTool === 'normalization' && (
+      {showToolPanel && activeTool === 'normalization' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div className="lg:col-span-7 bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
             <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
@@ -807,7 +763,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 3: ELIGIBILITY & TRADE CHECKER */}
-      {activeTool === 'eligibility' && (
+      {showToolPanel && activeTool === 'eligibility' && (
         <div className="bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
           <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
             <GraduationCap className="w-5 h-5 text-[#1D6FB8]" />
@@ -912,7 +868,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 4: CHEATSHEETS & FORMULAS */}
-      {activeTool === 'cheatsheets' && (
+      {showToolPanel && activeTool === 'cheatsheets' && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex gap-2 overflow-x-auto pb-1">
@@ -1007,7 +963,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 5: FULL 5-BATTERY ALP CBAT PSYCHO SIMULATOR */}
-      {activeTool === 'psycho' && (
+      {showToolPanel && activeTool === 'psycho' && (
         <Suspense fallback={ToolPanelSkeleton}>
           <CbatPsychoSimulator
             onStartMock={onStartMock}
@@ -1019,7 +975,7 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 6: EXAM CALENDAR */}
-      {activeTool === 'calendar' && (
+      {showToolPanel && activeTool === 'calendar' && (
         <div className="bg-white border border-[#DFE3E8] rounded-lg p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
           <h3 className="text-lg font-bold text-[#1C2733] flex items-center gap-2 mb-2">
             <Calendar className="w-5 h-5 text-[#1D6FB8]" />
@@ -1086,7 +1042,6 @@ export default function AspirantToolsHub({
         </div>
       )}
 
-      {isDirectToolRoute && toolDiscoveryDirectory}
 
     </div>
     </div>

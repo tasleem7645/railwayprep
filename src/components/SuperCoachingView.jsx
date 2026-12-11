@@ -16,6 +16,7 @@ import AiInlineActionCard from './AiInlineActionCard';
 import ContinueReadingCard from './ContinueReadingCard';
 import { getLatestReadingProgress, loadReadingProgressMap } from '../utils/readingProgress';
 import ImportantPointsView from './ImportantPointsView';
+import { StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import { countImportantPoints } from '../utils/importantPoints';
 import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
 import { FORMULA_VAULT_INFOGRAPHICS } from '../data/infographics/portalInfographicsData';
@@ -60,17 +61,31 @@ export default function SuperCoachingView({
   hasPassPro = false,
   hideAds = false,
   onStartChapterQuiz,
-  initialHubMode = 'maths',
+  initialHubMode = 'home',
   initialNcertChapterId = null,
   onNcertChapterChange = null,
+  onNavigateTab = null,
 }) {
   const [hubMode, setHubMode] = useState(() =>
-    String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'maths'
-  ); // 'maths' | 'ncert' | 'shortcuts'
-  const [selectedClass, setSelectedClass] = useState('class9'); // 'class9' | 'class10'
+    String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home'
+  ); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important'
+  const [selectedClass, setSelectedClass] = useState('class9'); // 'all' | 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
-  const [catalogLang, setCatalogLang] = useState('hi'); // 'hi' | 'en'
+  const [catalogLang, setCatalogLang] = useState('hi'); // chapter content language
+  // Step-by-step selector flow: 'subject' -> 'classTrack' (class / track /
+  // category) -> 'branch' (NCERT Science only) -> 'content' (chapter list).
+  // Only the current step's options are visible; earlier choices collapse
+  // into the path bar. Subjects with fewer steps skip straight to content.
+  const [notesStep, setNotesStep] = useState(() =>
+    !initialHubMode || initialHubMode === 'home' ? 'subject' : 'content'
+  );
+  // True when the shortcut notes were reached via Formula & Shortcut Vault
+  // (so Category is a real step); Reasoning / General Awareness chosen
+  // directly as subjects skip the category step.
+  const [vaultFlow, setVaultFlow] = useState(
+    () => initialHubMode === 'shortcuts'
+  );
 
   // Active NCERT / Maths Chapter Reader State
   const [activeChapterData, setActiveChapterData] = useState(null);
@@ -115,14 +130,21 @@ export default function SuperCoachingView({
       setHubMode('shortcuts');
       if (initialHubMode === 'shortcuts:reasoning') {
         setSelectedSubject('Reasoning');
+        setVaultFlow(false);
         setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Reasoning') || SUPER_COACHING_DATA[0]);
       } else if (initialHubMode === 'shortcuts:gk') {
         setSelectedSubject('Static GK & CA');
+        setVaultFlow(false);
         setActiveNote(SUPER_COACHING_DATA.find((n) => n.subject === 'Static GK & CA') || SUPER_COACHING_DATA[0]);
+      } else {
+        setVaultFlow(true);
       }
+      // Preselected subject: land on the content step, path bar on top.
+      setNotesStep('content');
       return;
     }
     setHubMode(initialHubMode);
+    setNotesStep(initialHubMode === 'home' ? 'subject' : 'content');
   }, [initialHubMode]);
 
   const handleOpenMathsChapter = async (chapter) => {
@@ -184,6 +206,7 @@ export default function SuperCoachingView({
     const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === initialNcertChapterId);
     if (!target) return;
     setHubMode('ncert');
+    setNotesStep('content');
     setSelectedClass(target.classId);
     if (activeChapterData?.id !== target.id) {
       handleOpenNcertChapter(target, { skipUrlCallback: true });
@@ -194,10 +217,10 @@ export default function SuperCoachingView({
     if (!entry) return;
     if (entry.hub === 'maths') {
       const target = MATHS_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
-      if (target) { setHubMode('maths'); handleOpenMathsChapter(target); }
+      if (target) { setHubMode('maths'); setNotesStep('content'); handleOpenMathsChapter(target); }
     } else {
       const target = NCERT_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
-      if (target) { setHubMode('ncert'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
+      if (target) { setHubMode('ncert'); setNotesStep('content'); setSelectedClass(target.classId); handleOpenNcertChapter(target); }
     }
   };
 
@@ -222,20 +245,16 @@ export default function SuperCoachingView({
     return (
       <div className="space-y-1.5">
         <div className="flex items-center justify-between text-[11px] font-bold">
-          <span className={entry?.completed ? 'text-emerald-300' : started ? 'text-teal-300' : 'text-slate-400'}>
-            {entry?.completed
-              ? catalogLang === 'hi' ? '✓ पूर्ण हो गया' : '✓ Completed'
-              : started
-              ? catalogLang === 'hi' ? `${pct}% पढ़ा` : `${pct}% read`
-              : catalogLang === 'hi' ? 'शुरू करें' : 'Start'}
+          <span className={entry?.completed ? 'text-[#1E7A46]' : started ? 'text-[#F06414]' : 'text-[#5B6570]'}>
+            {entry?.completed ? '✓ Completed' : started ? `${pct}% read` : 'Start'}
           </span>
           {started && !entry?.completed && entry.sectionTitle && (
-            <span className="text-slate-400 truncate max-w-[55%]">{entry.sectionTitle}</span>
+            <span className="text-[#5B6570] truncate max-w-[55%]">{entry.sectionTitle}</span>
           )}
         </div>
-        <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden" aria-hidden="true">
+        <div className="h-1.5 rounded-full bg-[#E8EDF1] overflow-hidden" aria-hidden="true">
           <div
-            className={`h-full rounded-full ${entry?.completed ? 'bg-emerald-400' : 'bg-teal-400'}`}
+            className={`h-full rounded-full ${entry?.completed ? 'bg-[#1E7A46]' : 'bg-[#F06414]'}`}
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -261,7 +280,7 @@ export default function SuperCoachingView({
     const open = (ch) => () => {
       if (!ch) return;
       if (hub === 'maths') handleOpenMathsChapter(ch);
-      else { setSelectedClass(ch.classId); handleOpenNcertChapter(ch); }
+      else { if (selectedClass !== 'all') setSelectedClass(ch.classId); handleOpenNcertChapter(ch); }
     };
     return {
       nextChapterTitle: next?.title?.[catalogLang] || '',
@@ -315,8 +334,152 @@ export default function SuperCoachingView({
     }
   }, [activeMathsData]);
 
+  // ---- 'All' flexibility helpers ----
+  // All Subjects combines the chapter catalogues with the Reasoning and
+  // General Awareness notes. The Formula Vault holds those same shortcut
+  // notes, so its entries are not repeated here (no duplicates).
+  const reasoningNotes = SUPER_COACHING_DATA.filter((n) => n.subject === 'Reasoning');
+  const gaNotes = SUPER_COACHING_DATA.filter((n) => n.subject === 'Static GK & CA');
+  const allSubjectsCount =
+    MATHS_CHAPTER_CATALOG.length + NCERT_CHAPTER_CATALOG.length + reasoningNotes.length + gaNotes.length;
+  const classShortLabel = (classId) =>
+    classId === 'class9' ? 'Class 9' : classId === 'class10' ? 'Class 10'
+      : NCERT_CLASSES.find((c) => c.id === classId)?.label.en || classId;
+  const inSelectedClass = (ch) => selectedClass === 'all' || ch.classId === selectedClass;
+  const matchesChapterSearch = (ch) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return ch.title.en.toLowerCase().includes(q) || ch.title.hi.toLowerCase().includes(q)
+      || ch.tagline.en.toLowerCase().includes(q) || ch.tagline.hi.toLowerCase().includes(q);
+  };
+  const matchesNoteSearch = (note) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return note.title.toLowerCase().includes(q) || note.overview.toLowerCase().includes(q);
+  };
+
+  const renderSearchBox = (placeholder) => (
+    <div className="relative w-full sm:w-80">
+      <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
+      <input
+        type="text"
+        placeholder={placeholder}
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-lg bg-white border border-[#C9D1D9] text-sm text-[#1C2733] placeholder:text-[#5B6570] focus:outline-none focus:border-[#F06414]"
+      />
+    </div>
+  );
+
+  const renderGroupHeading = (label, count) => (
+    <h2 className="text-[15px] font-extrabold text-[#102A43] pt-3 first:pt-0">
+      {label} <span className="text-[12px] font-bold text-[#5B6570]">({count})</span>
+    </h2>
+  );
+
+  const subjectChip = (label) => label ? (
+    <span className="px-2 py-0.5 rounded bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">{label}</span>
+  ) : null;
+
+  const renderMathsChapterRow = (ch, subjectLabel = null) => {
+    const isLive = ch.status === 'live';
+    const isRev = Boolean(mathsRevisedMap[ch.id]);
+    const track = MATHS_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en;
+    return (
+      <div key={`maths-${ch.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex-1 min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            {subjectChip(subjectLabel)}
+            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
+            {track && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{track}</span>}
+            <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
+            {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
+            <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
+          </div>
+          <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
+          <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
+          {renderChapterProgress('maths', ch)}
+        </div>
+        {isLive ? (
+          <button
+            type="button"
+            onClick={() => handleOpenMathsChapter(ch)}
+            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+          >
+            {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        ) : (
+          <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
+            <Lock className="w-4 h-4" /> Coming soon
+          </span>
+        )}
+      </div>
+    );
+  };
+
+  const renderNcertChapterRow = (ch, subjectLabel = null) => {
+    const isLive = ch.status === 'live';
+    const isRev = Boolean(revisedMap[ch.id]);
+    const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en;
+    return (
+      <div key={`ncert-${ch.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="flex-1 min-w-0 space-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            {subjectChip(subjectLabel)}
+            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{classShortLabel(ch.classId)}</span>
+            <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">Chapter {ch.chapterNumber}</span>
+            {branch && <span className="px-2 py-0.5 rounded bg-[#EEF3F7] text-[#102A43]">{branch}</span>}
+            <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
+            {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
+            <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
+          </div>
+          <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
+          <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
+          <p className="text-[12px] font-semibold text-[#5B6570]">{ch.activitiesCount} Activities • {ch.figuresCount} Figures • {ch.pages} Pages</p>
+          {renderChapterProgress('ncert', ch)}
+        </div>
+        {isLive ? (
+          <a
+            href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
+            onClick={(e) => { e.preventDefault(); handleOpenNcertChapter(ch); }}
+            className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+          >
+            {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
+            <ChevronRight className="w-4 h-4" />
+          </a>
+        ) : (
+          <span className="shrink-0 min-h-[48px] px-5 rounded-lg border border-[#DFE3E8] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
+            <Lock className="w-4 h-4" /> Coming soon
+          </span>
+        )}
+      </div>
+    );
+  };
+
+  const renderShortcutNoteRow = (note, subjectLabel) => (
+    <div key={`note-${note.id}`} className="rounded-lg bg-white border border-[#DFE3E8] p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div className="flex-1 min-w-0 space-y-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+          {subjectChip(subjectLabel)}
+          <span className="text-[#5B6570] inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden="true" /> {note.readTime}</span>
+        </div>
+        <h3 className="text-[16px] font-extrabold text-[#102A43]">{note.title}</h3>
+        <p className="text-[13px] text-[#5B6570] leading-snug">{note.overview}</p>
+      </div>
+      <button
+        type="button"
+        onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA'); setActiveNote(note); setSearchQuery(''); setNotesStep('content'); }}
+        className="shrink-0 min-h-[48px] px-5 rounded-lg bg-[#F06414] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation"
+      >
+        Open Notes
+        <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+  );
+
   // If full Maths Mastery Pro Reader is open
-  if (hubMode === 'maths' && activeMathsData) {
+  if (activeMathsData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
@@ -356,7 +519,7 @@ export default function SuperCoachingView({
   }
 
   // If a full NCERT Chapter Reader is open, render the immersive reader workspace
-  if (hubMode === 'ncert' && activeChapterData) {
+  if (activeChapterData) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
         <Suspense
@@ -415,598 +578,250 @@ export default function SuperCoachingView({
       <div className="mb-6">
         <ContinueReadingCard lang={catalogLang} onContinue={openChapterFromProgress} />
       </div>
-      {/* Studio Banner with Bespoke Lab Visual */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 mb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center shadow-lg">
-        <div className="lg:col-span-8">
-          <div className="flex items-center gap-2 mb-2.5 flex-wrap">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/12 text-teal-300 border border-teal-500/30 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-teal-400" />
-              <span>RailwayPrep Pro Study Vault</span>
+      {/* Step-by-step selector: Subject -> Class/Track/Category -> Branch
+          -> chapter list. Choosing an option hides that step's list and
+          shows only the next step; chosen steps stay in the path bar. */}
+      <section aria-label="Notes" className="mb-5">
+        <h1 className="text-[24px] sm:text-[28px] font-extrabold text-[#102A43]">Notes</h1>
+        <p className="text-[14px] text-[#5B6570] mt-1 mb-4">
+          Select a subject, then its class or track, then open a chapter. Choose All Subjects or All Classes to browse everything together. Chapter notes are in Hindi and English.
+        </p>
+        {(() => {
+          const subjectLabel =
+            hubMode === 'all' ? 'All Subjects'
+            : hubMode === 'maths' ? 'Maths'
+            : hubMode === 'ncert' ? 'NCERT Science'
+            : hubMode === 'important' ? 'My Important Points'
+            : hubMode === 'shortcuts'
+              ? (vaultFlow ? 'Formula & Shortcut Vault'
+                : selectedSubject === 'Reasoning' ? 'Reasoning'
+                : selectedSubject === 'Static GK & CA' ? 'General Awareness'
+                : 'Formula & Shortcut Vault')
+            : null;
+          const step2Label =
+            hubMode === 'maths' ? 'Select Track'
+            : hubMode === 'ncert' ? 'Select Class'
+            : 'Select Category';
+          const step2Value =
+            hubMode === 'maths'
+              ? (mathsTrackFilter === 'all' ? 'All Tracks' : MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en)
+            : hubMode === 'ncert'
+              ? (selectedClass === 'all' ? 'All Classes' : classShortLabel(selectedClass))
+            : hubMode === 'shortcuts' && vaultFlow
+              ? (selectedSubject === 'All' ? 'All Categories' : selectedSubject)
+            : null;
+          const branchValue = hubMode === 'ncert'
+            ? (subjectFilter === 'all' ? 'All Branches' : SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en)
+            : null;
+          const hasStep2 = hubMode === 'maths' || hubMode === 'ncert' || (hubMode === 'shortcuts' && vaultFlow);
+          const totalSteps = hubMode === 'ncert' ? 3 : hasStep2 ? 2 : 1;
+          // Never show a later step without a subject; Branch is NCERT-only.
+          const step = hubMode === 'home' ? 'subject'
+            : notesStep === 'branch' && hubMode !== 'ncert' ? 'content'
+            : notesStep;
+          const goSubject = () => { setNotesStep('subject'); setSearchQuery(''); };
+          const goStep2 = () => setNotesStep('classTrack');
+          const goBranch = () => setNotesStep('branch');
+          const backTarget =
+            step === 'classTrack' ? goSubject
+            : step === 'branch' ? goStep2
+            : step === 'content'
+              ? (hubMode === 'ncert' ? goBranch : hasStep2 ? goStep2 : goSubject)
+            : null;
+          const pathSteps = [
+            step !== 'subject' && subjectLabel
+              ? { label: 'Subject', value: subjectLabel, onClick: goSubject }
+              : null,
+            (step === 'branch' || step === 'content') && step2Value
+              ? { label: step2Label.replace('Select ', ''), value: step2Value, onClick: goStep2 }
+              : null,
+            step === 'content' && branchValue
+              ? { label: 'Branch', value: branchValue, onClick: goBranch }
+              : null,
+          ].filter(Boolean);
+
+          return (
+            <div className="space-y-3">
+              {step !== 'subject' && (
+                <StepPathBar steps={pathSteps} onBack={backTarget} onChange={goSubject} />
+              )}
+
+              {step === 'subject' && (
+                <StepOptions
+                  label="Select Subject"
+                  stepNumber={1}
+                  options={[
+                    { key: 'all', label: 'All Subjects', sub: 'Maths, NCERT Science, Reasoning and General Awareness together', count: allSubjectsCount, selected: hubMode === 'all', onSelect: () => { setHubMode('all'); setSearchQuery(''); setNotesStep('content'); } },
+                    { key: 'maths', label: 'Maths', sub: 'Chapter notes with short methods and PYQ practice', count: MATHS_CHAPTER_CATALOG.length, selected: hubMode === 'maths', onSelect: () => { setHubMode('maths'); setSearchQuery(''); setNotesStep('classTrack'); } },
+                    { key: 'ncert', label: 'NCERT Science', sub: 'Class 9–10 Physics, Chemistry and Biology', count: NCERT_CHAPTER_CATALOG.length, selected: hubMode === 'ncert', onSelect: () => { setHubMode('ncert'); setSearchQuery(''); setNotesStep('classTrack'); } },
+                    { key: 'reasoning', label: 'Reasoning', sub: 'Methods and practice notes', count: reasoningNotes.length, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Reasoning', onSelect: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setVaultFlow(false), setNotesStep('content'))) },
+                    { key: 'ga', label: 'General Awareness', sub: 'GK, polity, economy and current affairs', count: gaNotes.length, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Static GK & CA', onSelect: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setVaultFlow(false), setNotesStep('content'))) },
+                    { key: 'formula', label: 'Formula & Shortcut Vault', sub: 'Quick revision formulas and shortcut methods', count: SUPER_COACHING_DATA.length, selected: hubMode === 'shortcuts' && vaultFlow, onSelect: () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setNotesStep('classTrack'); } },
+                    { key: 'important', label: 'My Important Points', sub: 'Your pinned points for last-night revision', count: importantCount || null, selected: hubMode === 'important', onSelect: () => { setHubMode('important'); setNotesStep('content'); } },
+                  ]}
+                />
+              )}
+
+              {step === 'classTrack' && hubMode === 'maths' && (
+                <StepOptions
+                  label="Select Track"
+                  stepNumber={2}
+                  totalSteps={totalSteps}
+                  options={[
+                    { key: 'all', label: 'All Tracks', sub: 'Every Maths chapter together, grouped by track', count: MATHS_CHAPTER_CATALOG.length, selected: mathsTrackFilter === 'all', onSelect: () => { setMathsTrackFilter('all'); setNotesStep('content'); } },
+                    ...MATHS_TRACKS.map((trk) => ({
+                      key: trk.id, label: trk.shortLabel.en, sub: trk.label.en,
+                      count: MATHS_CHAPTER_CATALOG.filter((c) => c.trackId === trk.id).length,
+                      selected: mathsTrackFilter === trk.id,
+                      onSelect: () => { setMathsTrackFilter(trk.id); setNotesStep('content'); },
+                    })),
+                  ]}
+                />
+              )}
+
+              {step === 'classTrack' && hubMode === 'ncert' && (
+                <StepOptions
+                  label="Select Class"
+                  stepNumber={2}
+                  totalSteps={totalSteps}
+                  options={[
+                    { key: 'all', label: 'All Classes', sub: 'Class 9 and Class 10 chapters together', count: NCERT_CHAPTER_CATALOG.length, selected: selectedClass === 'all', onSelect: () => { setSelectedClass('all'); setNotesStep('branch'); } },
+                    ...NCERT_CLASSES.map((cls) => ({
+                      key: cls.id, label: cls.label.en, sub: cls.bookTitle.en,
+                      count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id).length,
+                      selected: selectedClass === cls.id,
+                      onSelect: () => { setSelectedClass(cls.id); setNotesStep('branch'); },
+                    })),
+                  ]}
+                />
+              )}
+
+              {step === 'classTrack' && hubMode === 'shortcuts' && (
+                <StepOptions
+                  label="Select Category"
+                  stepNumber={2}
+                  totalSteps={totalSteps}
+                  options={['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => ({
+                    key: sub, label: sub === 'All' ? 'All Categories' : sub,
+                    count: sub === 'All' ? SUPER_COACHING_DATA.length : SUPER_COACHING_DATA.filter((n) => n.subject === sub).length,
+                    selected: selectedSubject === sub,
+                    onSelect: () => { setSelectedSubject(sub); setNotesStep('content'); },
+                  }))}
+                />
+              )}
+
+              {step === 'branch' && hubMode === 'ncert' && (
+                <StepOptions
+                  label="Select Branch"
+                  stepNumber={3}
+                  totalSteps={totalSteps}
+                  options={[
+                    { key: 'all', label: 'All Branches', sub: 'Biology, Physics and Chemistry', count: NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length, selected: subjectFilter === 'all', onSelect: () => { setSubjectFilter('all'); setNotesStep('content'); } },
+                    ...SUBJECT_SECTIONS.map((sub) => ({
+                      key: sub.id, label: sub.shortLabel.en, sub: sub.description.en,
+                      count: NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id).length,
+                      selected: subjectFilter === sub.id,
+                      onSelect: () => { setSubjectFilter(sub.id); setNotesStep('content'); },
+                    })),
+                  ]}
+                />
+              )}
             </div>
-            {hasPassPro && (
-              <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1">
-                <Crown className="w-3 h-3 fill-amber-300" />
-                <span>Pass Pro Active • Pro Labs &amp; PDFs Unlocked</span>
-              </span>
-            )}
-          </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            {hubMode === 'maths'
-              ? catalogLang === 'hi'
-                ? 'गणित मास्टरी प्रो (Zero-to-Topper) — 13 अध्याय'
-                : 'Railway Maths Mastery Pro (Zero-to-Topper)'
-              : hubMode === 'ncert'
-              ? catalogLang === 'hi'
-                ? 'NCERT कक्षा 9 व 10 विज्ञान — Pro Notes'
-                : 'NCERT Class 9 & 10 Science — Pro Notes'
-              : 'High-Yield Formula & Shortcut Hub'}
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-            {hubMode === 'maths'
-              ? catalogLang === 'hi'
-                ? 'शून्य से टॉपर संपूर्ण क्लास: सभी नियम, 5-इन-1 एनिमेटेड SVG लैब, टाइप-वाइज PYQs (बेसिक + स्मार्ट + 3-सेकंड ऑप्शन ट्रिक) — बिना किसी कोचिंग के एग्जाम क्रैक करें!'
-                : 'Complete classroom replacement: zero-base theory, animated SVG labs, Decision Matrix, RRB Trap Alerts & Type-wise PYQs solved with 2–4 methods!'
-              : hubMode === 'ncert'
-              ? catalogLang === 'hi'
-                ? 'नया 2026–27 पाठ्यक्रम: भौतिकी, रसायन और जीव विज्ञान में प्रत्येक टॉपिक, क्रियाकलाप, तालिका, एनिमेटेड SVG लैब और रेलवे PYQ।'
-                : 'New 2026–27 Syllabus organized cleanly into Biology, Physics & Chemistry with Activities, Tables, SVG Labs & RRB PYQs.'
-              : '2-Second Maths Shortcuts, Reasoning rules and quick revision formula packs for NTPC, Group D & ALP.'}
-          </p>
+          );
+        })()}
+      </section>
+      {hubMode !== 'home' && notesStep === 'content' && <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />}
 
-          <div className="flex flex-wrap items-center gap-2 mt-4">
-            <button
-              onClick={() => setCatalogLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-              className="px-3.5 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/50 text-teal-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>{catalogLang === 'hi' ? 'अ | EN' : 'EN | अ'}</span>
-            </button>
-
-            {!hasPassPro && (
-              <button
-                onClick={onOpenPassPro}
-                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-sm transition-colors cursor-pointer"
-              >
-                <Crown className="w-4 h-4 fill-slate-950" />
-                <span>Unlock Pass Pro (₹49)</span>
-              </button>
-            )}
-          </div>
+      {hubMode === 'all' && notesStep === 'content' && (
+        <div className="space-y-3 mt-5">
+          {renderSearchBox('Search chapter or topic...')}
+          {(() => {
+            const groups = [
+              { label: 'Maths', rows: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderMathsChapterRow(ch, 'Maths')) },
+              { label: 'NCERT Science', rows: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderNcertChapterRow(ch, 'NCERT Science')) },
+              { label: 'Reasoning', rows: reasoningNotes.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, 'Reasoning')) },
+              { label: 'General Awareness', rows: gaNotes.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, 'General Awareness')) },
+            ].filter((g) => g.rows.length > 0);
+            if (groups.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
+            return groups.map((g) => (
+              <React.Fragment key={g.label}>
+                {renderGroupHeading(g.label, g.rows.length)}
+                {g.rows}
+              </React.Fragment>
+            ));
+          })()}
         </div>
+      )}
 
-        <div className="lg:col-span-4">
-          <div className="rp-keep-dark relative rounded-xl overflow-hidden border border-slate-800 bg-[#0B1120] aspect-[16/9]">
-            <img
-              src="/images/slide-ncert-labs.webp"
-              alt="Interactive NCERT Visual Labs and Maths Mastery Studio"
-              width="1200"
-              height="670"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-bold">
-              <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-teal-300">
-                26 NCERT + 13 Maths
-              </span>
-              <span className="px-2 py-0.5 rounded bg-slate-950/85 border border-white/15 text-amber-300">
-                Interactive SVG Labs
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Primary Workspace Segmented Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 my-5">
-        <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-900/80 border border-slate-800">
-          <button
-            onClick={() => setHubMode('maths')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
-              hubMode === 'maths'
-                ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
-            }`}
-          >
-            <Calculator className="w-4 h-4" />
-            <span>
-              {catalogLang === 'hi'
-                ? 'गणित मास्टरी प्रो (Ch 1–4 LIVE)'
-                : 'Maths Mastery Pro (Ch 1–4 LIVE)'}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setHubMode('ncert')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
-              hubMode === 'ncert'
-                ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
-            }`}
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>
-              {catalogLang === 'hi'
-                ? 'NCERT कक्षा 9 एवं 10 विज्ञान'
-                : 'NCERT Class 9 & 10 Science'}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setHubMode('shortcuts')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all ${
-              hubMode === 'shortcuts'
-                ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
-            }`}
-          >
-            <Zap className="w-4 h-4" />
-            <span>
-              {catalogLang === 'hi'
-                ? 'शॉर्टकट फॉर्मूला Vault'
-                : 'Formula & Shortcut Vault'}
-            </span>
-          </button>
-
-          <button
-            onClick={() => setHubMode('important')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition-all min-h-[40px] ${
-              hubMode === 'important'
-                ? 'bg-amber-400 text-slate-950 font-extrabold shadow-sm'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
-            }`}
-          >
-            <Star className="w-4 h-4" />
-            <span>
-              {catalogLang === 'hi' ? 'मेरे Important Points' : 'My Important Points'}
-              {importantCount > 0 ? ` (${importantCount})` : ''}
-            </span>
-          </button>
-        </div>
-      </div>
-
-      <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
-
-      {/* ================= MODE 0: MATHS MASTERY PRO (ZERO-TO-TOPPER) ================= */}
-      {hubMode === 'maths' && (
-        <div className="space-y-6 mt-5">
-          {/* Track Filter Pills + Search */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => setMathsTrackFilter('all')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
-                  mathsTrackFilter === 'all'
-                    ? 'bg-white text-slate-950 border-white'
-                    : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
-                }`}
-              >
-                {catalogLang === 'hi' ? 'सभी 13 अध्याय' : 'All 13 Chapters'}
-              </button>
-              {MATHS_TRACKS.map((trk) => (
-                <button
-                  key={trk.id}
-                  type="button"
-                  onClick={() => setMathsTrackFilter(trk.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
-                    mathsTrackFilter === trk.id
-                      ? 'bg-emerald-400 text-slate-950 border-emerald-200'
-                      : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
-                  }`}
-                >
-                  {trk.shortLabel[catalogLang]}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder={catalogLang === 'hi' ? 'गणित अध्याय या टॉपिक खोजें...' : 'Search Maths chapter...'}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {MATHS_TRACKS.filter((t) => mathsTrackFilter === 'all' || mathsTrackFilter === t.id).map((trk) => {
-              const sty = SUBJECT_STYLES[trk.accent] || SUBJECT_STYLES.emerald;
-              const chapters = MATHS_CHAPTER_CATALOG.filter((ch) => {
-                if (ch.trackId !== trk.id) return false;
-                if (!searchQuery.trim()) return true;
-                const q = searchQuery.toLowerCase();
-                return (
-                  ch.title.en.toLowerCase().includes(q) ||
-                  ch.title.hi.toLowerCase().includes(q) ||
-                  ch.tagline.en.toLowerCase().includes(q) ||
-                  ch.tagline.hi.toLowerCase().includes(q)
-                );
-              });
-              if (chapters.length === 0) return null;
-
+      {hubMode === 'maths' && notesStep === 'content' && (
+        <div className="space-y-3 mt-5">
+          {renderSearchBox('Search chapter or topic...')}
+          {(() => {
+            const chapters = MATHS_CHAPTER_CATALOG.filter((ch) =>
+              (mathsTrackFilter === 'all' || ch.trackId === mathsTrackFilter) && matchesChapterSearch(ch));
+            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
+            if (mathsTrackFilter !== 'all') return chapters.map((ch) => renderMathsChapterRow(ch));
+            // All Tracks: group by track so combined chapters stay labelled.
+            return MATHS_TRACKS.map((trk) => {
+              const rows = chapters.filter((ch) => ch.trackId === trk.id);
+              if (rows.length === 0) return null;
               return (
-                <div key={trk.id} className={`rounded-3xl bg-slate-900/55 border ${sty.border} p-5 sm:p-6 space-y-4`}>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${sty.iconBg}`}>
-                        <Calculator className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-base sm:text-lg font-black text-white">{trk.label[catalogLang]}</h3>
-                        <p className="text-xs text-slate-400">{trk.description[catalogLang]}</p>
-                      </div>
-                    </div>
-                    <span className={`px-3 py-1 rounded-full border text-[11px] font-black ${sty.badge}`}>
-                      {chapters.length} {catalogLang === 'hi' ? 'अध्याय' : 'Chapters'}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {chapters.map((ch) => {
-                      const isLive = ch.status === 'live';
-                      const isRev = Boolean(mathsRevisedMap[ch.id]);
-                      return (
-                        <div
-                          key={ch.id}
-                          role={isLive ? 'button' : undefined}
-                          tabIndex={isLive ? 0 : undefined}
-                          aria-disabled={!isLive || undefined}
-                          onKeyDown={(e) => { if (isLive && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleOpenMathsChapter(ch); } }}
-                          onClick={() => isLive ? handleOpenMathsChapter(ch) : setChapterLoadError(catalogLang === 'hi' ? 'यह अध्याय अभी तैयार हो रहा है। कृपया उपलब्ध अध्यायों से शुरुआत करें।' : 'This chapter is still being prepared. Please start with an available chapter.')}
-                          className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
-                            isLive
-                              ? 'bg-[#080E1E] border-emerald-400/65 hover:border-emerald-300 shadow-lg shadow-emerald-950/30 cursor-pointer hover:scale-[1.01]'
-                              : 'bg-slate-950/45 border-slate-800/80 opacity-80'
-                          }`}
-                        >
-                          <div className="space-y-2">
-                            <div className="flex flex-wrap items-center justify-between gap-1.5">
-                              <div className="flex items-center gap-1.5 flex-wrap">
-                                <span className="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200 text-[10px] font-black">
-                                  Ch {ch.chapterNumber}
-                                </span>
-                                {isLive ? (
-                                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase animate-pulse">
-                                    ● LIVE • DEEP-DIVE STUDIO
-                                  </span>
-                                ) : (
-                                  <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold">
-                                    {catalogLang === 'hi' ? 'क्रमशः अगला अध्याय' : 'Queued 1-by-1'}
-                                  </span>
-                                )}
-                                {isRev && (
-                                  <span className="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[9px] font-black">
-                                    ✓ Revised
-                                  </span>
-                                )}
-                              </div>
-                              <span className="text-[10px] font-bold text-amber-300">
-                                🔥 {ch.pyqHits}+ Shift PYQs
-                              </span>
-                            </div>
-
-                            <h4 className="text-sm sm:text-base font-black text-white">{ch.title[catalogLang]}</h4>
-                            <p className="text-xs text-slate-400 leading-relaxed">{ch.tagline[catalogLang]}</p>
-                            {renderChapterProgress('maths', ch)}
-                          </div>
-
-                          {isLive ? (
-                            <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                              <span className="text-[11px] font-bold text-teal-300 flex items-center gap-1.5">
-                                <Layers className="w-3.5 h-3.5" />
-                                <span>
-                                  {ch.typesCount} Types • {ch.methodsPerQuestion} • {ch.svgLabsCount} SVG Labs
-                                </span>
-                              </span>
-                              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">
-                                <span>
-                                  {loadingChapterId === ch.id
-                                    ? 'Loading...'
-                                    : catalogLang === 'hi'
-                                    ? 'क्लास खोलें'
-                                    : 'Open Class'}
-                                </span>
-                                <ChevronRight className="w-3.5 h-3.5" />
-                              </span>
-                            </div>
-                          ) : (
-                            <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
-                              <span>{ch.typesCount} Types • {ch.methodsPerQuestion}</span>
-                              <span className="inline-flex items-center gap-1">
-                                <Lock className="w-3 h-3" />
-                                {catalogLang === 'hi' ? 'क्रम से अपडेट होगा' : 'Next Queue'}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+                <React.Fragment key={trk.id}>
+                  {renderGroupHeading(trk.shortLabel.en, rows.length)}
+                  {rows.map((ch) => renderMathsChapterRow(ch))}
+                </React.Fragment>
               );
-            })}
-          </div>
+            });
+          })()}
         </div>
       )}
 
       {/* ================= MODE 1: NCERT CLASS 9 & 10 PRO HUB ================= */}
-      {hubMode === 'ncert' && (
-        <div className="space-y-6 mt-5">
-          {/* Class 9th vs Class 10th Cards + Subject Filter */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {NCERT_CLASSES.map((cls) => {
-              const active = selectedClass === cls.id;
-              const liveCount = NCERT_CHAPTER_CATALOG.filter(
-                (c) => c.classId === cls.id && c.status === 'live'
-              ).length;
+      {hubMode === 'ncert' && notesStep === 'content' && (
+        <div className="space-y-3 mt-5">
+          {renderSearchBox('Search chapter or topic...')}
+          {(() => {
+            const chapters = NCERT_CHAPTER_CATALOG.filter((ch) =>
+              inSelectedClass(ch)
+              && (subjectFilter === 'all' || ch.subjectId === subjectFilter)
+              && matchesChapterSearch(ch));
+            if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Use Back to change the class or branch, or clear the search.</p>;
+            if (selectedClass !== 'all') return chapters.map((ch) => renderNcertChapterRow(ch));
+            // All Classes: group by class; each row also carries its class tag.
+            return NCERT_CLASSES.map((cls) => {
+              const rows = chapters.filter((ch) => ch.classId === cls.id);
+              if (rows.length === 0) return null;
               return (
-                <button
-                  key={cls.id}
-                  onClick={() => setSelectedClass(cls.id)}
-                  className={`p-5 rounded-3xl border text-left transition-all cursor-pointer ${
-                    active
-                      ? 'bg-gradient-to-br from-slate-900 via-[#0C162D] to-teal-950/35 border-teal-400 shadow-xl shadow-teal-950/40 ring-1 ring-teal-400/40'
-                      : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 text-[10px] font-black uppercase">
-                      {cls.badge[catalogLang]}
-                    </span>
-                    <span className="text-[11px] font-bold text-emerald-300">
-                      {liveCount > 0 ? `${liveCount} Live Now` : catalogLang === 'hi' ? 'जल्द आ रहा है' : 'Next Queue'}
-                    </span>
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-black text-white">{cls.label[catalogLang]}</h3>
-                  <p className="text-xs text-slate-400 mt-1">{cls.bookTitle[catalogLang]}</p>
-                </button>
+                <React.Fragment key={cls.id}>
+                  {renderGroupHeading(cls.label.en, rows.length)}
+                  {rows.map((ch) => renderNcertChapterRow(ch))}
+                </React.Fragment>
               );
-            })}
-          </div>
-
-          {/* Subject Pills & Search */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <button
-                onClick={() => setSubjectFilter('all')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
-                  subjectFilter === 'all'
-                    ? 'bg-white text-slate-950 border-white'
-                    : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
-                }`}
-              >
-                {catalogLang === 'hi' ? 'सभी विषय (Bio • Phy • Chem)' : 'All Subjects'}
-              </button>
-              {SUBJECT_SECTIONS.map((sub) => (
-                <button
-                  key={sub.id}
-                  onClick={() => setSubjectFilter(sub.id)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer border transition-colors ${
-                    subjectFilter === sub.id
-                      ? 'bg-teal-500 text-slate-950 border-teal-300'
-                      : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
-                  }`}
-                >
-                  {sub.shortLabel[catalogLang]}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder={catalogLang === 'hi' ? 'अध्याय या टॉपिक खोजें...' : 'Search chapter or topic...'}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-teal-500"
-              />
-            </div>
-          </div>
-
-          {/* Strict Subject Sections (Biology -> Physics -> Chemistry) */}
-          <div className="space-y-6">
-            {SUBJECT_SECTIONS.filter((sub) => subjectFilter === 'all' || subjectFilter === sub.id).map(
-              (sub) => {
-                const SubIcon = SUBJECT_ICONS[sub.id] || BookOpen;
-                const sty = SUBJECT_STYLES[sub.accent] || SUBJECT_STYLES.emerald;
-                const chapters = NCERT_CHAPTER_CATALOG.filter((ch) => {
-                  if (ch.classId !== selectedClass || ch.subjectId !== sub.id) return false;
-                  if (!searchQuery.trim()) return true;
-                  const q = searchQuery.toLowerCase();
-                  return (
-                    ch.title.en.toLowerCase().includes(q) ||
-                    ch.title.hi.toLowerCase().includes(q) ||
-                    ch.tagline.en.toLowerCase().includes(q) ||
-                    ch.tagline.hi.toLowerCase().includes(q)
-                  );
-                });
-
-                if (chapters.length === 0) return null;
-
-                return (
-                  <div
-                    key={sub.id}
-                    className={`rounded-3xl bg-slate-900/55 border ${sty.border} p-5 sm:p-6 space-y-4`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/90">
-                      <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${sty.iconBg}`}>
-                          <SubIcon className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <h3 className="text-base sm:text-lg font-black text-white">
-                            {sub.label[catalogLang]}
-                          </h3>
-                          <p className="text-xs text-slate-400">{sub.description[catalogLang]}</p>
-                        </div>
-                      </div>
-                      <span className={`px-3 py-1 rounded-full border text-[11px] font-black ${sty.badge}`}>
-                        {chapters.length} {catalogLang === 'hi' ? 'अध्याय' : 'Chapters'}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {chapters.map((ch) => {
-                        const isLive = ch.status === 'live';
-                        const isRev = Boolean(revisedMap[ch.id]);
-                        return (
-                          <div
-                            key={ch.id}
-                            role={isLive ? 'button' : undefined}
-                            tabIndex={isLive ? 0 : undefined}
-                            aria-disabled={!isLive || undefined}
-                            onKeyDown={(e) => { if (isLive && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleOpenNcertChapter(ch); } }}
-                            onClick={() => isLive ? handleOpenNcertChapter(ch) : setChapterLoadError(catalogLang === 'hi' ? 'यह अध्याय अभी तैयार हो रहा है। कृपया उपलब्ध अध्यायों से शुरुआत करें।' : 'This chapter is still being prepared. Please start with an available chapter.')}
-                            className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
-                              isLive
-                                ? 'bg-[#080E1E] border-emerald-400/60 hover:border-emerald-300 shadow-lg shadow-emerald-950/30 cursor-pointer hover:scale-[1.01]'
-                                : 'bg-slate-950/45 border-slate-800/80 opacity-80'
-                            }`}
-                          >
-                            <div className="space-y-2">
-                              <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="px-2 py-0.5 rounded-lg bg-slate-800 text-slate-200 text-[10px] font-black">
-                                    Ch {ch.chapterNumber}
-                                  </span>
-                                  {isLive ? (
-                                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase animate-pulse">
-                                      ● LIVE • PRO LABS
-                                    </span>
-                                  ) : (
-                                    <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold">
-                                      {catalogLang === 'hi' ? 'अगले अपडेट में' : 'Up Next'}
-                                    </span>
-                                  )}
-                                  {ch.isNew2026Topic && (
-                                    <span className="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[9px] font-black">
-                                      2026-27 NEW
-                                    </span>
-                                  )}
-                                  {isRev && (
-                                    <span className="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[9px] font-black">
-                                      ✓ Revised
-                                    </span>
-                                  )}
-                                </div>
-
-                                <span className="text-[10px] font-bold text-amber-300">
-                                  🔥 {ch.pyqHits}+ PYQs
-                                </span>
-                              </div>
-
-                              <h4 className="text-sm sm:text-base font-black text-white">
-                                {ch.title[catalogLang]}
-                              </h4>
-                              <p className="text-xs text-slate-400 leading-relaxed">
-                                {ch.tagline[catalogLang]}
-                              </p>
-                              {renderChapterProgress('ncert', ch)}
-                            </div>
-
-                            {isLive ? (
-                              <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-bold text-teal-300 flex items-center gap-1.5">
-                                  <Layers className="w-3.5 h-3.5" />
-                                  <span>
-                                    {ch.activitiesCount} Activities • {ch.figuresCount} Figs Mapped • {ch.pages}p
-                                  </span>
-                                </span>
-                                <a
-                                  href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    handleOpenNcertChapter(ch);
-                                  }}
-                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black"
-                                >
-                                  <span>
-                                    {loadingChapterId === ch.id
-                                      ? 'Loading...'
-                                      : catalogLang === 'hi'
-                                      ? 'नोट्स खोलें'
-                                      : 'Open Studio'}
-                                  </span>
-                                  <ChevronRight className="w-3.5 h-3.5" />
-                                </a>
-                              </div>
-                            ) : (
-                              <div className="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
-                                <span>{ch.pages} NCERT Pages</span>
-                                <span className="inline-flex items-center gap-1">
-                                  <Lock className="w-3 h-3" />
-                                  {catalogLang === 'hi' ? 'शीघ्र अपलोड होगा' : 'Queued Next'}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              }
-            )}
-          </div>
+            });
+          })()}
         </div>
       )}
 
       {/* ================= MODE: MY IMPORTANT POINTS ================= */}
-      {hubMode === 'important' && (
+      {hubMode === 'important' && notesStep === 'content' && (
         <div className="mt-5">
-          <h3 className="text-base sm:text-lg font-black text-white mb-1 flex items-center gap-2">
-            <Star className="w-5 h-5 text-amber-300 fill-amber-300" />
-            {catalogLang === 'hi' ? 'मेरे Important Points' : 'My Important Points'}
+          <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] mb-1 flex items-center gap-2">
+            <Star className="w-5 h-5 text-[#F06414] fill-[#F06414]" />
+            My Important Points
           </h3>
-          <p className="text-xs sm:text-sm text-slate-400 mb-4">
-            {catalogLang === 'hi'
-              ? 'सभी अध्यायों से चुने हुए ज़रूरी point, परीक्षा से पहले के revision के लिए एक ही जगह।'
-              : 'Your chosen key points from every chapter, in one place for pre-exam revision.'}
-          </p>
+          <p className="text-sm text-[#5B6570] mb-4">Your chosen key points from every chapter, in one place for pre-exam revision.</p>
           <ImportantPointsView
             lang={catalogLang}
             onJump={jumpToImportantPoint}
-            onBrowseNotes={() => setHubMode('ncert')}
+            onBrowseNotes={() => { setHubMode('ncert'); setNotesStep('classTrack'); }}
           />
         </div>
       )}
 
       {/* ================= MODE 2: CLASSIC SHORTCUT & FORMULA HUB ================= */}
-      {hubMode === 'shortcuts' && (
+      {hubMode === 'shortcuts' && notesStep === 'content' && (
         <div>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 my-6">
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              {['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => (
-                <button
-                  key={sub}
-                  onClick={() => setSelectedSubject(sub)}
-                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    selectedSubject === sub
-                      ? 'bg-teal-500 text-slate-950 font-bold shadow-md shadow-teal-900/50'
-                      : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  {sub}
-                </button>
-              ))}
-            </div>
-
-            <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder="Search notes, formulas..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-teal-500 transition-colors"
-              />
-            </div>
-          </div>
+          <div className="my-5">{renderSearchBox('Search notes or formulas...')}</div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-4 space-y-3">

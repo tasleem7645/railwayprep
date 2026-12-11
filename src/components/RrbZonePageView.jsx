@@ -60,39 +60,6 @@ const ZONE_EXAM_LINKS = [
     mocks: [{ href: '/mock-tests?exam=groupd', label: 'Group D mock tests' }],
     cutoff: { href: '/rrb-group-d-cutoff', route: 'rrb-group-d-cutoff', label: 'Group D expected cutoff' },
   },
-  {
-    title: 'RRB Technician',
-    landing: { href: '/rrb-technician', route: 'rrb-technician', label: 'Technician pattern & syllabus' },
-    mocks: [{ href: '/mock-tests?exam=tech3', label: 'Technician mock tests' }],
-    cutoff: { href: '/rrb-technician-cutoff', route: 'rrb-technician-cutoff', label: 'Technician expected cutoff' },
-  },
-  {
-    title: 'RPF SI & Constable',
-    landing: { href: '/rrb-rpf', route: 'rrb-rpf', label: 'RPF pattern & syllabus' },
-    mocks: [{ href: '/mock-tests?exam=ntpc-grad', label: 'Related-subject practice sets' }],
-    cutoff: null,
-  },
-  {
-    title: 'RRB JE',
-    landing: { href: '/rrb-je', route: 'rrb-je', label: 'JE pattern & syllabus' },
-    mocks: [{ href: '/mock-tests?exam=tech3', label: 'Related-subject practice sets' }],
-    cutoff: null,
-  },
-];
-
-const HUB_FAQS = [
-  {
-    q: 'How many RRB zones are there in India?',
-    a: 'There are 21 Railway Recruitment Boards (RRBs) in India, including RRB Chennai, RRB Ranchi, RRB Prayagraj, RRB Patna, RRB Chandigarh, RRB Mumbai and RRB Secunderabad. Each board publishes its own vacancy, admit card and result updates on its official website.',
-  },
-  {
-    q: 'Where can I find the official website of my RRB zone?',
-    a: 'Select your zone from the directory on this page. Each zone page links directly to that board\'s official website and lists its latest notices, competition level and expected cutoff benchmarks.',
-  },
-  {
-    q: 'Does the cutoff differ from one RRB zone to another?',
-    a: 'Yes. Competition and vacancy counts differ across zones, so the expected safe score for the same exam is usually higher in high-competition zones. Zone pages on RailwayPrep show category-wise expected benchmarks for NTPC, ALP, Technician and Group D. These are estimates for preparation, not official cutoffs.',
-  },
 ];
 
 function tierBadgeClass(tier) {
@@ -117,14 +84,6 @@ function buildZoneFaqs(zone, alpUr, groupDUr) {
     {
       q: `Where can I practise for ${zone.name} exams?`,
       a: 'On RailwayPrep you can attempt bilingual (Hindi + English) NTPC, ALP and Group D mock tests, topic-wise previous-year questions and the free daily quiz linked on this page.',
-    },
-    {
-      q: `How do I download the ${zone.name} admit card and check the result?`,
-      a: `Open the official ${zone.name} website (${zone.officialUrl}) and use the admit card (e-call letter) or result link for your CEN notification. You will need your registration number and date of birth. RailwayPrep exam pages linked on this page summarise the same updates with official links for all 21 zones.`,
-    },
-    {
-      q: `Can I apply from ${zone.name} if I live in another state?`,
-      a: `Yes. RRB recruitment is open to eligible candidates from across India; you choose one board while applying and your exam centre is allotted within that board's region. Compare competition level and expected cutoff benchmarks across zones on this page before choosing, and confirm the rules in the official notification.`,
     },
     {
       q: `What is the expected safe cutoff for ${zone.name} in RRB ALP and Group D?`,
@@ -209,7 +168,6 @@ export default function RrbZonePageView({
           { name: 'Home', path: '/' },
           { name: 'RRB Zones', path: '/rrb' },
         ]),
-        buildFaqPageSchema(HUB_FAQS),
       ]);
     }
     return injectPageJsonLd([
@@ -280,7 +238,7 @@ export default function RrbZonePageView({
 
           <header className="mt-3">
             <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
-              {activeZone.name} ({activeZone.code}) — Official Website, Vacancy, Admit Card, Result &amp; Cutoff
+              {activeZone.name} ({activeZone.code}) — Official Website, Notices &amp; Expected Cutoff
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#3D4A57]">
               <span className="inline-flex items-center gap-1.5">
@@ -293,11 +251,10 @@ export default function RrbZonePageView({
               </span>
             </div>
             <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-              The official website of {activeZone.name} is {activeZone.officialUrl}. {activeZone.name} is the
-              Railway Recruitment Board for {activeZone.railwayZone} covering {activeZone.states}. This page
-              links to its official website, vacancy, notification, admit card and result updates, lists the
-              latest notices matched to this zone, and shows category-wise expected safe-score benchmarks for
-              NTPC, ALP, Technician and Group D so you can set a preparation target. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
+              {activeZone.name} is the Railway Recruitment Board for {activeZone.railwayZone} covering{' '}
+              {activeZone.states}. This page links to its official website, lists the latest notices matched to
+              this zone, and shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and
+              Group D so you can set a preparation target. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
               और अपेक्षित कटऑफ बेंचमार्क नीचे दिए गए हैं।
             </p>
 
@@ -340,32 +297,6 @@ export default function RrbZonePageView({
             </div>
           </header>
 
-          {/* Zone at a glance + how to use this page */}
-          <section className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-3" aria-label={`${activeZone.name} at a glance`}>
-            <div className="border border-[#DFE3E8] rounded-lg p-4">
-              <h2 className="text-[18px] font-bold text-[#102A43]">{activeZone.name} at a glance</h2>
-              <dl className="mt-3 space-y-2.5 text-[15px]">
-                <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-[#102A43]">Board:</dt><dd className="text-[#3D4A57]">{activeZone.name} ({activeZone.code})</dd></div>
-                <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-[#102A43]">Railway:</dt><dd className="text-[#3D4A57]">{activeZone.railwayZone}</dd></div>
-                <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-[#102A43]">Region covered:</dt><dd className="text-[#3D4A57]">{activeZone.states}</dd></div>
-                <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-[#102A43]">Competition level:</dt><dd className="text-[#3D4A57]">{activeZone.competition}</dd></div>
-                <div className="flex flex-wrap gap-x-2"><dt className="font-semibold text-[#102A43]">Official website:</dt><dd><a href={activeZone.officialUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1D6FB8] hover:underline break-all">{activeZone.officialUrl}</a></dd></div>
-              </dl>
-              <p className="mt-3 text-[14px] text-[#5B6570] leading-relaxed">
-                Free mock tests on RailwayPrep need no login to start. Pass Pro is ₹49 per year for all exams, with no auto-debit.
-              </p>
-            </div>
-            <div className="border border-[#DFE3E8] rounded-lg p-4">
-              <h2 className="text-[18px] font-bold text-[#102A43]">How to track {activeZone.code} updates</h2>
-              <ol className="mt-3 space-y-2.5 text-[15px] text-[#3D4A57] leading-relaxed list-decimal pl-5">
-                <li>Check the latest {activeZone.name} notices listed on this page.</li>
-                <li>Open your exam below for vacancy, notification, admit card and result updates.</li>
-                <li>Confirm dates and eligibility on the official {activeZone.code} website before applying.</li>
-                <li>Set your target from the expected cutoff benchmarks, then practise with a free mock test.</li>
-              </ol>
-            </div>
-          </section>
-
           {/* Exam preparation links */}
           <section className="mt-9">
             <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
@@ -388,13 +319,11 @@ export default function RrbZonePageView({
                         </a>
                       </li>
                     ))}
-                    {exam.cutoff && (
                     <li>
                       <a href={exam.cutoff.href} onClick={nav(exam.cutoff.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                         {exam.cutoff.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                     </li>
-                    )}
                   </ul>
                 </div>
               ))}
@@ -408,45 +337,6 @@ export default function RrbZonePageView({
                 Today&apos;s daily quiz (10 questions)
               </a>
             </p>
-          </section>
-
-          {/* Vacancy / notification / admit card / result updates */}
-          <section className="mt-9">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
-              {activeZone.name} vacancy, admit card and result updates
-            </h2>
-            <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">
-              Track the latest {activeZone.name} recruitment updates exam-wise. Vacancy, notification, admit
-              card and result information is summarised from official RRB notifications; always confirm dates
-              and eligibility on the official {activeZone.name} website linked at the top of this page.
-            </p>
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {[
-                { base: 'rrb-ntpc', name: 'RRB NTPC' },
-                { base: 'rrb-alp', name: 'RRB ALP' },
-                { base: 'rrb-group-d', name: 'RRB Group D' },
-                { base: 'rrb-rpf', name: 'RPF SI & Constable' },
-                { base: 'rrb-technician', name: 'RRB Technician' },
-                { base: 'rrb-je', name: 'RRB JE' },
-              ].map((exam) => (
-                <div key={exam.base} className="border border-[#DFE3E8] rounded-lg p-4">
-                  <h3 className="text-[16px] font-bold text-[#102A43]">{exam.name}</h3>
-                  <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
-                    {['vacancy', 'notification', 'admit-card', 'result'].map((kind) => (
-                      <li key={kind}>
-                        <a
-                          href={`/${exam.base}-${kind}`}
-                          onClick={nav(`${exam.base}-${kind}`)}
-                          className="font-semibold text-[#1D6FB8] hover:underline capitalize"
-                        >
-                          {kind.replace('-', ' ')}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
           </section>
 
           {/* Category-wise expected safe cutoff table */}
@@ -698,13 +588,11 @@ export default function RrbZonePageView({
         </nav>
 
         <h1 className="mt-3 text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">
-          All 21 RRB Zones (RRB All Zone) — Official Websites, Vacancy, Admit Card, Result &amp; Cutoff
+          All 21 RRB Zones — Official Websites, Cutoffs &amp; Notices
         </h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
-          There are 21 Railway Recruitment Boards (RRBs) in India, including RRB Chennai, RRB Ranchi and RRB
-          Prayagraj. Choose your zone to open its official website link, vacancy, admit card and result
-          updates, see its competition level, and check expected safe-score benchmarks for NTPC, ALP and
-          Group D. अपने RRB ज़ोन का चयन करें —
+          Choose your Railway Recruitment Board to open its official website link, see its competition level,
+          and check expected safe-score benchmarks for ALP, NTPC and Group D. अपने RRB ज़ोन का चयन करें —
           आधिकारिक वेबसाइट लिंक और अपेक्षित कटऑफ देखें।
         </p>
 
@@ -777,23 +665,6 @@ export default function RrbZonePageView({
         {filteredDirectory.length === 0 && (
           <p className="mt-5 text-[15px] text-[#3D4A57]">No RRB zone matches your search. Try a city name or zone code.</p>
         )}
-
-        <section className="mt-10">
-          <h2 className="text-[20px] font-bold text-[#102A43]">RRB Zones — Frequently Asked Questions</h2>
-          <div className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
-            {HUB_FAQS.map((faq, i) => (
-              <details key={faq.q} open={i === 0} className="px-4 py-3">
-                <summary className="text-[15px] font-semibold text-[#1C2733] cursor-pointer">{faq.q}</summary>
-                <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-          <p className="mt-4 text-[13px] text-[#5B6570] leading-relaxed">
-            RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
-            Railway Recruitment Boards. Always verify notifications, dates and eligibility on the official
-            zone website.
-          </p>
-        </section>
       </div>
     </div>
   );

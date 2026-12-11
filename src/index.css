@@ -135,11 +135,11 @@
   --rp-z-cookie: 45;
   --rp-z-drawer: 50;
   --rp-bottomnav-h: calc(59px + var(--rp-safe-bottom));
-  --rp-ai-pill-h: 44px;
-  --rp-float-gap: 12px;
+  --rp-ai-pill-h: 48px;
+  --rp-float-gap: 8px;
   --rp-cookie-h: 0px;
   --rp-pwa-h: 0px;
-  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + 16px);
+  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + 10px);
   --rp-cookie-bottom: calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h) + var(--rp-float-gap));
   --rp-pwa-bottom: calc(var(--rp-cookie-bottom) + var(--rp-cookie-h) + var(--rp-float-gap));
   --rp-stack-clearance: calc(
@@ -1119,11 +1119,11 @@ dialog::backdrop {
 /* Main content clears the mobile bottom nav (footer clearance below also
    accounts for the AI pill / cookie / PWA stack above it). */
 @media (max-width: 1023.98px) {
-  .rp-main-clearance { padding-bottom: calc(var(--rp-bottomnav-h) + 1rem); }
+  .rp-main-clearance { padding-bottom: calc(var(--rp-bottomnav-h) + var(--rp-ai-pill-h) + 1.25rem); }
   .rp-footer-clearance { padding-bottom: var(--rp-stack-clearance); }
   /* Comfortable footer tap targets on touch screens. */
   .rp-site-footer li a, .rp-site-footer li button {
-    display: flex; align-items: center; min-height: 36px;
+    display: flex; align-items: center; min-height: 44px;
   }
 }
 /* While the AI drawer is open it is the active surface; temporarily fade the
@@ -1133,12 +1133,9 @@ html.rp-ai-open .rp-pwa-banner {
   opacity: 0; pointer-events: none; visibility: hidden;
 }
 .rp-cookie-banner, .rp-pwa-banner { transition: opacity 160ms ease, visibility 160ms; }
-/* On narrow phones the AI pill shrinks to an icon while the cookie banner is
-   up, so the stacked prompts cover as little content as possible. */
-@media (max-width: 429.98px) {
-  html.rp-cookie-visible .rp-ai-pill .rp-ai-pill-label { display: none; }
-  html.rp-cookie-visible .rp-ai-pill { min-width: 44px; justify-content: center; }
-}
+/* The AI Saarthi pill always stays full-size (icon + label) even while the
+   cookie banner is up; the banner stacks above it via --rp-cookie-bottom,
+   which derives from --rp-ai-pill-h, so the two never overlap. */
 /* Wrapper for wide data tables: scrolls horizontally inside its card
    instead of widening the page. */
 .rp-table-scroll {
@@ -1205,4 +1202,16 @@ html.rp-ai-open .rp-pwa-banner {
 .rp-reader.rp-desktop-mode [class~="grid-cols-3"],
 .rp-reader.rp-desktop-mode [class~="sm:grid-cols-6"] {
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* ===== Final getup polish =====
+   One consistent card language + narrow-phone safety. Unlayered so it
+   wins over utility defaults without touching component logic. */
+:root { --rp-card-shadow: 0 1px 2px rgba(16, 42, 67, 0.06); }
+h1, h2, h3 { letter-spacing: -0.01em; }
+main { min-width: 0; }
+main .grid > * { min-width: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 399.98px) {
+  main [class~="max-w-7xl"] { padding-inline: 0.75rem; }
 }

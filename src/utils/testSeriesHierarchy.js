@@ -354,26 +354,26 @@ export function mapTrackKeyToNestedState(trackKey) {
   switch (trackKey) {
     case '2026':
     case 'alp-2026':
-      return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
     case '2025':
     case 'alp-2025':
-      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'cbt2':
-      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'cbt2-part-b':
       return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'alp-cbat':
       return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbat', modeKey: 'cbat', sectionKey: null, tradeKey: null };
     case 'ntpc-grad-2025':
-      return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'ntpc-grad-2024':
-      return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'ntpc-ug-2025':
-      return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'groupd-2025':
-      return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'tech3-2024':
-      return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: null, sectionKey: null, tradeKey: null };
+      return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: 'full', sectionKey: null, tradeKey: null };
     case 'alp':
     case 'ntpc-grad':
     case 'ntpc-ug':
@@ -385,17 +385,47 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
 }
 
+// Preselected exam lands directly on its mock list: latest year cycle +
+// primary CBT stage + Full Length. Year/CBT/mode stay changeable via the
+// chip rows above the list (no folder screens to tap through).
 export function getInitialSelectionForExam(examKey) {
   const def = EXAM_CATALOG_DEFS.find((e) => e.key === examKey);
   if (!def) {
-    return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+    return { examKey: null, yearKey: null, cbtKey: null, modeKey: 'full', sectionKey: null, tradeKey: null };
   }
+  const year = def.years[0];
+  const cbt = year.cbts.find((c) => !c.isCbatSimulator && !c.isTradeStage) || year.cbts[0];
   return {
     examKey: def.key,
-    yearKey: null,
-    cbtKey: null,
-    modeKey: null,
+    yearKey: year.key,
+    cbtKey: cbt.key,
+    modeKey: 'full',
     sectionKey: null,
     tradeKey: null,
+  };
+}
+
+// Fill any missing hierarchy level with the same defaults, preserving an
+// explicitly chosen year/CBT/mode (legacy deep links, partial URLs).
+export function normalizeSelection(selection) {
+  if (!selection?.examKey) return selection;
+  const def = EXAM_CATALOG_DEFS.find((e) => e.key === selection.examKey);
+  if (!def) return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  const year = def.years.find((y) => y.key === selection.yearKey) || def.years[0];
+  const cbt = year.cbts.find((c) => c.key === selection.cbtKey)
+    || year.cbts.find((c) => !c.isCbatSimulator && !c.isTradeStage)
+    || year.cbts[0];
+  const modeKey = cbt.isCbatSimulator
+    ? 'cbat'
+    : ['full', 'sectional', 'subject', 'notes'].includes(selection.modeKey)
+      ? selection.modeKey
+      : 'full';
+  return {
+    examKey: def.key,
+    yearKey: year.key,
+    cbtKey: cbt.key,
+    modeKey,
+    sectionKey: modeKey === 'sectional' ? selection.sectionKey || null : null,
+    tradeKey: cbt.isTradeStage && modeKey === 'full' ? selection.tradeKey || null : null,
   };
 }

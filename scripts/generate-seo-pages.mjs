@@ -45,7 +45,6 @@ import {
   getStudyGuideBySlug,
 } from '../src/data/studyGuidesData.js';
 import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
-import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import {
@@ -99,7 +98,7 @@ const ZONE_SEO_CUTOFF_TRACKS = [
 const EXAM_LANDING_STATIC = {
   'rrb-ntpc': {
     crumb: 'RRB NTPC', cutoff: { href: '/rrb-ntpc-cutoff', label: 'NTPC expected cutoff benchmarks' },
-    heading: 'RRB NTPC Free Mock Test — CBT-1 & CBT-2 Pattern, Syllabus and Test Series',
+    heading: 'RRB NTPC — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-ntpc-grad', 'rrb-ntpc-ug'],
     mockLinks: [
       { href: '/mock-tests?exam=ntpc-grad', label: 'NTPC Graduate mock tests' },
@@ -117,7 +116,7 @@ const EXAM_LANDING_STATIC = {
   },
   'rrb-alp': {
     crumb: 'RRB ALP', cutoff: { href: '/rrb-alp-cutoff', label: 'ALP expected cutoff benchmarks' },
-    heading: 'RRB ALP Free Mock Test — CBT-1 & CBT-2 Pattern, Syllabus and Test Series',
+    heading: 'RRB ALP — CBT-1 & CBT-2 Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-alp'],
     mockLinks: [{ href: '/mock-tests?exam=alp', label: 'ALP mock tests' }],
     guide: { href: '/guides/rrb-alp-syllabus-medical-cbat', label: 'ALP syllabus, medical & CBAT guide' },
@@ -133,7 +132,7 @@ const EXAM_LANDING_STATIC = {
 
   'rrb-group-d': {
     crumb: 'RRB Group D', cutoff: { href: '/rrb-group-d-cutoff', label: 'Group D expected cutoff benchmarks' },
-    heading: 'RRB Group D Free Mock Test — Level-1 CBT Pattern, Syllabus and Test Series',
+    heading: 'RRB Group D (Level-1) — CBT Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-group-d'],
     mockLinks: [{ href: '/mock-tests?exam=groupd', label: 'Group D mock tests' }],
     guide: { href: '/guides/rrb-group-d-level1-rpf-guide', label: 'Group D Level-1 & RPF guide' },
@@ -178,7 +177,7 @@ const EXAM_LANDING_STATIC = {
   },
   'rrb-technician': {
     crumb: 'RRB Technician', cutoff: { href: '/rrb-technician-cutoff', label: 'Technician expected cutoff benchmarks' },
-    heading: 'RRB Technician Free Mock Test — Grade I & III Pattern, Syllabus and Test Series',
+    heading: 'RRB Technician Grade I & III — CBT Pattern, Syllabus and Mock Tests',
     syllabusIds: ['rrb-technician'],
     mockLinks: [{ href: '/mock-tests?exam=tech3', label: 'Technician mock tests' }],
     guide: { href: '/guides/rrb-technician-je-exam-guide', label: 'Technician & JE exam guide' },
@@ -501,10 +500,6 @@ function buildZoneStaticFaqs(zone, alpUr, groupDUr) {
      `Railway Recruitment Boards such as ${zone.name} recruit for exams including RRB NTPC, RRB ALP (Assistant Loco Pilot), RRB Group D Level-1 and RRB Technician. Always confirm the posts, eligibility and dates in the latest official notification on the zone website above.`],
     [`Where can I practise for ${zone.name} exams?`,
      'On RailwayPrep you can attempt bilingual (Hindi + English) NTPC, ALP and Group D mock tests, topic-wise previous-year questions and the free daily quiz linked on this page.'],
-    [`How do I download the ${zone.name} admit card and check the result?`,
-     `Open the official ${zone.name} website (${zone.officialUrl}) and use the admit card (e-call letter) or result link for your CEN notification. You will need your registration number and date of birth. RailwayPrep exam pages linked on this page summarise the same updates with official links for all 21 zones.`],
-    [`Can I apply from ${zone.name} if I live in another state?`,
-     `Yes. RRB recruitment is open to eligible candidates from across India; you choose one board while applying and your exam centre is allotted within that board's region. Compare competition level and expected cutoff benchmarks across zones on this page before choosing, and confirm the rules in the official notification.`],
     [`What is the expected safe cutoff for ${zone.name} in RRB ALP and Group D?`,
      `${zone.name} falls in the ${zone.competition} competition tier. The expected UR safe-score benchmark on this page is about ${alpUr}/75 for ALP CBT-1 and about ${groupDUr}/100 for Group D Level-1. These are estimates for setting a preparation target, not official cutoffs; the official cutoff is published by ${zone.name} along with the result.`],
   ];
@@ -643,45 +638,6 @@ function buildStructuredData(route, meta, extra = {}) {
         },
       ],
     });
-  }
-
-  const examInfoPage = getExamInfoPage(route.routeKey);
-  if (examInfoPage) {
-    const { exam, label } = examInfoPage;
-    schemas.push(buildFaqPageSchema([
-      {
-        q: `Where is the official ${exam.name} ${label.toLowerCase()} update published?`,
-        a: `Official ${exam.name} ${label.toLowerCase()} updates are published on the Railway Recruitment Board websites. This page summarises the information from official notifications and links to the official RRB portals; always verify dates and eligibility there before applying.`,
-      },
-      {
-        q: `Can I practise for ${exam.name} for free?`,
-        a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
-      },
-    ]));
-    schemas.push(buildBreadcrumbListSchema([
-      { name: 'Home', path: '/' },
-      { name: exam.name, path: `/${exam.landingRoute}` },
-      { name: label, path: route.path },
-    ]));
-  }
-
-  const pyqPaper = getPyqPaper(route.routeKey);
-  if (pyqPaper) {
-    schemas.push(buildFaqPageSchema([
-      {
-        q: `How many questions are in the ${pyqPaper.title}?`,
-        a: `This paper has ${pyqPaper.totalQuestions} questions to be attempted in ${pyqPaper.durationMinutes} minutes (${pyqPaper.sectionSummary}).`,
-      },
-      {
-        q: 'Can I attempt this previous-year paper as a timed test?',
-        a: 'Yes. After reading the free preview with answers on this page, you can attempt the full paper as a timed bilingual mock test on RailwayPrep.',
-      },
-    ]));
-    schemas.push(buildBreadcrumbListSchema([
-      { name: 'Home', path: '/' },
-      { name: 'PYQ Explorer', path: '/pyq-explorer' },
-      { name: pyqPaper.title, path: route.path },
-    ]));
   }
 
   if (isExamLandingRoute(route.routeKey)) {
@@ -1034,27 +990,6 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </section>`
           )
           .join('\n')}
-      </article>`;
-  } else if (getExamInfoPage(route.routeKey) || getPyqPaper(route.routeKey)) {
-    const info = getExamInfoPage(route.routeKey);
-    const paper = getPyqPaper(route.routeKey);
-    const exam = info ? info.exam : EXAM_INFO_EXAMS.find((e) => e.key === paper.examKey);
-    const kindLinks = EXAM_INFO_KINDS.map(({ kind, label }) =>
-      `<li><a href="/${examInfoRouteKey(exam, kind)}" style="color:#1D6FB8;">${escapeHtml(exam.name)} ${escapeHtml(label)}</a></li>`).join('');
-    mainInner = `
-      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
-        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
-        <p>${escapeHtml(route.description)}</p>
-        ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Information on this page is summarised from official RRB notifications. Always verify vacancy, dates, eligibility and admit card or result status on the official Railway Recruitment Board website for your zone before applying or travelling.</p>`}
-        <p>
-          <a href="${escapeHtml(exam.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Start a free ${escapeHtml(exam.name)} mock test</a>
-          <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">All 21 RRB zones</a>
-          <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Previous-year questions</a>
-        </p>
-        <h2 style="color:#102A43;">${escapeHtml(exam.name)} updates</h2>
-        <ul>${kindLinks}</ul>
-        <p>RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards.</p>
       </article>`;
   } else if (isExamLandingRoute(route.routeKey)) {
     const landing = EXAM_LANDING_STATIC[route.routeKey];
@@ -2151,19 +2086,6 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </details>
         </section>
       </article>`;
-  } else if (['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','contribute','open-question-bank','daily-quiz-widget','telegram-daily-question'].includes(route.routeKey.replace(/^hi\//, ''))) {
-    const hi = route.lang === 'hi';
-    mainInner = `
-      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="${hi ? '/hi' : '/'}" style="color:#1D6FB8;">${hi ? 'होम' : 'Home'}</a> › ${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</p>
-        <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
-        <p>${escapeHtml(route.description)}</p>
-        <p>
-          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
-          <a href="/tools/free-railway-tools" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
-          <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
-        </p>
-      </article>`;
   } else if (route.routeKey === 'books') {
     mainInner = `
       <article>
@@ -2341,7 +2263,7 @@ function replaceOrInsertHeadMeta(
   upsertMeta('property', 'og:type', route.ogType || 'website');
   upsertMeta('property', 'og:site_name', 'RailwayPrep PRO');
   upsertMeta('property', 'og:locale', route.lang === 'hi' ? 'hi_IN' : 'en_IN');
-  upsertMeta('property', 'og:image', route.ogImage ? `${SITE_ORIGIN}${route.ogImage}` : `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
+  upsertMeta('property', 'og:image', `${SITE_ORIGIN}/hero-cbt-visual.jpg`);
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', route.title);
   upsertMeta('name', 'twitter:description', route.description);

@@ -2,10 +2,15 @@
 // Explore sheet, homepage quick selector). Every item points at a real
 // route/view in App.jsx — no dead links.
 //
+// Nested structure (same hierarchy on desktop and mobile):
+//   menu -> rail (category / exam) -> items (sub-sections)
+// Desktop renders rail on the left + items on the right; mobile Explore
+// drills into the same rail groups with a breadcrumb/back row.
+//
 // Action shape: { tab, search?, hubMode?, examId? }
 // - tab: App activeTab route key (path is `/${tab}`, home is `/`)
 // - search: query string for filtered views (mock-tests / pyq-explorer)
-// - hubMode: notes hub mode for SuperCoachingView (maths/ncert/important/...)
+// - hubMode: notes hub mode for SuperCoachingView (home/maths/ncert/...)
 // - examId: also persist this exam as the student's chosen exam
 
 export const NAV_EXAMS = [
@@ -51,12 +56,13 @@ export const NAV_EXAMS = [
     id: 'rpf',
     label: 'RPF SI & Constable',
     labelHi: 'RPF SI व कॉन्स्टेबल',
-    sub: 'CBT pattern & practice',
-    subHi: 'CBT पैटर्न व अभ्यास',
+    sub: 'CBT pattern & practice sets',
+    subHi: 'CBT पैटर्न व अभ्यास सेट',
     goal: 'RPF SI & Constable',
     landing: 'rrb-rpf',
-    // JE/RPF have no dedicated test track yet — landing page links the
-    // relevant-subject practice sets honestly.
+    // JE/RPF have no dedicated mock-test track yet — every entry point is
+    // labelled "Practice Sets" and links the honest PYQ practice sets on
+    // the exam landing page, never a mock-test promise.
     testSearch: null,
     answerKey: 'tools/rrb-answer-key-calculator',
     cutoff: null,
@@ -98,159 +104,226 @@ export function examFromGoal(goal = '') {
   return NAV_EXAMS[1];
 }
 
-const item = (label, labelHi, sub, subHi, action, badge) => ({
-  label, labelHi, sub, subHi, action, badge,
-});
+const item = (label, sub, action, badge) => ({ label, sub, action, badge });
+const rail = (id, label, sub, action, items, badge) => ({ id, label, sub, action, items, badge });
 
-// Desktop mega-menus + mobile accordion sections share this structure.
+// Sub-sections shown for one exam (Exams mega-menu right pane, and the
+// "All Material for <exam>" block in Explore).
+export function examSubSections(exam, { testCountLabel, pyqCountLabel } = {}) {
+  const links = [];
+  if (exam.testSearch) {
+    links.push(item(
+      'Mock Tests',
+      `${exam.label} full-length mocks${testCountLabel ? ` · ${testCountLabel} tests on the site` : ''} — free to start`,
+      { tab: 'mock-tests', search: exam.testSearch, examId: exam.id },
+      'FREE'
+    ));
+  } else {
+    links.push(item(
+      'Practice Sets',
+      `${exam.label} PYQ practice sets by subject — no dedicated mock track yet`,
+      { tab: exam.landing, examId: exam.id },
+      'FREE'
+    ));
+  }
+  links.push(
+    item('PYQ Practice', `Topic-wise previous-year questions${pyqCountLabel ? ` · ${pyqCountLabel} questions` : ''}`, { tab: 'pyq-explorer', search: '', examId: exam.id }),
+    item('Syllabus & Pattern', `${exam.label} stages, subjects and marks`, { tab: exam.landing, examId: exam.id }),
+    item('Answer Key Checker', 'Score, rank and cutoff estimate', { tab: exam.answerKey, examId: exam.id }, 'FREE'),
+    item('Notes', 'Maths and NCERT Science chapters', { tab: 'super-coaching', hubMode: 'home', examId: exam.id })
+  );
+  if (exam.cutoff) {
+    links.push(item('Cutoff Estimate', `Expected ${exam.label} cutoff range`, { tab: exam.cutoff, examId: exam.id }));
+  }
+  if (exam.studyPlan) {
+    links.push(item('30-Day Study Plan', 'Day-by-day checklist', { tab: exam.studyPlan, examId: exam.id }));
+  }
+  if (exam.id === 'alp') {
+    links.push(item('CBAT Simulator', 'Stage-3 psychometric batteries with T-score', { tab: 'tools/alp-cbat-psycho-test', examId: exam.id }, 'FREE'));
+  }
+  links.push(item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz', examId: exam.id }, 'FREE'));
+  return links;
+}
+
+// Test-series tracks (exam -> CBT stage / full / sectional / daily).
+const TEST_TRACKS = [
+  { id: 'ntpc-grad', examId: 'ntpc', label: 'RRB NTPC Graduate', sub: 'CBT-1 · Graduate level', search: '?exam=ntpc-grad' },
+  { id: 'ntpc-ug', examId: 'ntpc', label: 'RRB NTPC Undergraduate', sub: 'CBT-1 · 12th level', search: '?exam=ntpc-ug' },
+  { id: 'alp', examId: 'alp', label: 'RRB ALP', sub: 'CBT-1, CBT-2 & trades', search: '?exam=alp' },
+  { id: 'groupd', examId: 'groupd', label: 'Group D / Level-1', sub: 'Single-stage CBT', search: '?exam=groupd' },
+  { id: 'tech3', examId: 'technician', label: 'Technician Grade III', sub: 'Single CBT', search: '?exam=tech3' },
+];
+
+function testTrackItems(track) {
+  const base = track.search;
+  const items = [
+    item('Full Length Mock Tests', `${track.label} complete CBT papers`, { tab: 'mock-tests', search: `${base}&mode=full`, examId: track.examId }, 'FREE'),
+    item('Sectional Tests', 'Subject-wise timed practice', { tab: 'mock-tests', search: `${base}&mode=sectional`, examId: track.examId }),
+    item('Subject → Chapter → Topic', 'Chapter and topic drills', { tab: 'mock-tests', search: `${base}&mode=subject`, examId: track.examId }),
+    item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz', examId: track.examId }, 'FREE'),
+    item('PYQ Practice', 'Previous-year questions with solutions', { tab: 'pyq-explorer', search: '', examId: track.examId }),
+  ];
+  if (track.id === 'alp') {
+    items.splice(1, 0,
+      item('CBT-2 Part A Mock Tests', 'Merit-stage papers', { tab: 'mock-tests', search: '?exam=alp&year=2025&cbt=cbt2-a&mode=full', examId: 'alp' }),
+      item('CBT-2 Part B Trade Tests', '15 ITI trades, qualifying stage', { tab: 'mock-tests', search: '?exam=alp&year=2025&cbt=cbt2-b&mode=full', examId: 'alp' }),
+      item('CBAT Simulator', 'Stage-3 psychometric batteries', { tab: 'tools/alp-cbat-psycho-test', examId: 'alp' }, 'FREE')
+    );
+  }
+  return items;
+}
+
 export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
+  const counts = { testCountLabel, pyqCountLabel };
   return [
     {
       id: 'exams',
       label: 'Exams',
-      labelHi: 'परीक्षाएँ',
-      columns: [
-        {
-          heading: 'Choose Your Exam',
-          headingHi: 'अपनी परीक्षा चुनें',
-          items: NAV_EXAMS.map((e) =>
-            item(e.label, e.labelHi, e.sub, e.subHi, { tab: e.landing, examId: e.id })
-          ),
-        },
-        {
-          heading: 'Exam Information',
-          headingHi: 'परीक्षा जानकारी',
-          items: [
-            item('Syllabus & Vacancies', 'सिलेबस व रिक्तियाँ', 'Pattern, stages & CEN notices', 'पैटर्न, चरण व CEN सूचना', { tab: 'syllabus' }),
-            item('Admit Card & Result Links', 'एडमिट कार्ड व रिज़ल्ट लिंक', 'All 21 RRB official portals', 'सभी 21 RRB आधिकारिक पोर्टल', { tab: 'tools/rrb-admit-card-links' }),
-            item('Cutoff Estimates', 'कटऑफ़ अनुमान', 'NTPC, ALP, Group D, Technician', 'NTPC, ALP, ग्रुप D, टेक्नीशियन', { tab: 'rrb-ntpc-cutoff' }),
-            item('All 21 RRB Zones', 'सभी 21 RRB ज़ोन', 'Zone portals, mocks & cutoffs', 'ज़ोन पोर्टल, मॉक व कटऑफ़', { tab: 'rrb' }),
-            item('30-Day Study Plans', '30-दिन अध्ययन योजना', 'NTPC & ALP day-by-day plan', 'NTPC व ALP दिन-वार योजना', { tab: 'study-plan/rrb-ntpc' }),
-          ],
-        },
+      rail: [
+        ...NAV_EXAMS.map((e) => rail(
+          e.id, e.label, e.sub,
+          { tab: e.landing, examId: e.id },
+          examSubSections(e, counts),
+          e.testSearch ? null : 'PRACTICE SETS'
+        )),
+        rail('all-exams', 'All Exams & Zones', 'Syllabus, zones and official links', { tab: 'syllabus' }, [
+          item('Syllabus & Vacancies', 'Pattern, stages & CEN notices', { tab: 'syllabus' }),
+          item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
+          item('Admit Card & Result Links', 'All 21 RRB official portals', { tab: 'tools/rrb-admit-card-links' }, 'FREE'),
+          item('Cutoff Estimates', 'NTPC, ALP, Group D, Technician', { tab: 'rrb-ntpc-cutoff' }),
+          item('30-Day Study Plans', 'NTPC & ALP day-by-day plan', { tab: 'study-plan/rrb-ntpc' }),
+        ]),
       ],
     },
     {
       id: 'tests',
       label: 'Test Series',
-      labelHi: 'मॉक टेस्ट श्रृंखला',
-      columns: [
-        {
-          heading: 'Mock Tests by Exam',
-          headingHi: 'परीक्षा अनुसार मॉक टेस्ट',
-          items: [
-            item('All Mock Tests', 'सभी मॉक टेस्ट', `${testCountLabel || ''} tests — free to start`, `${testCountLabel || ''} मॉक टेस्ट, निःशुल्क प्रारंभ करें`, { tab: 'mock-tests', search: '' }),
-            item('NTPC Tests', 'NTPC टेस्ट', 'Graduate & UG CBT-1', 'स्नातक व UG CBT-1', { tab: 'mock-tests', search: '?exam=ntpc-grad', examId: 'ntpc' }),
-            item('ALP Tests', 'ALP टेस्ट', 'CBT-1, CBT-2 & trades', 'CBT-1, CBT-2 व ट्रेड', { tab: 'mock-tests', search: '?exam=alp', examId: 'alp' }),
-            item('Group D Tests', 'ग्रुप D टेस्ट', 'Level-1 CBT mocks', 'लेवल-1 CBT मॉक', { tab: 'mock-tests', search: '?exam=groupd', examId: 'groupd' }),
-            item('Technician Tests', 'टेक्नीशियन टेस्ट', 'Grade III CBT mocks', 'ग्रेड III CBT मॉक', { tab: 'mock-tests', search: '?exam=tech3', examId: 'technician' }),
-          ],
-        },
-        {
-          heading: 'Daily Practice',
-          headingHi: 'दैनिक अभ्यास',
-          items: [
-            item('Daily Rapid Quiz', 'दैनिक रैपिड क्विज़', '10 questions to maintain your streak', '10 प्रश्न, निरंतरता बनाए रखें', { tab: 'daily-quiz' }),
-            item('PYQ Bank', 'PYQ बैंक', `${pyqCountLabel || ''} previous-year questions`, `${pyqCountLabel || ''} पिछले वर्षों के प्रश्न`, { tab: 'pyq-explorer', search: '' }),
-            item('NCERT Chapter Quiz', 'NCERT अध्याय क्विज़', 'Chapter-wise PYQ practice', 'अध्याय-वार PYQ अभ्यास', { tab: 'tools/ncert-chapter-quiz' }),
-            item('Answer Key Checker', 'उत्तर कुंजी जाँच', 'Score, rank & cutoff estimate', 'अंक, रैंक व कटऑफ़ अनुमान', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
-          ],
-        },
+      rail: [
+        rail('all-tests', 'All Mock Tests', `${testCountLabel || ''} tests — free to start`, { tab: 'mock-tests', search: '' }, [
+          item('Mock Tests', 'Your selected exam, full-length papers first', { tab: 'mock-tests', search: '' }, 'FREE'),
+          item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, 'FREE'),
+          item('PYQ Practice', `${pyqCountLabel || ''} previous-year questions`, { tab: 'pyq-explorer', search: '' }),
+          item('Answer Key Checker', 'Score, rank & cutoff estimate', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
+        ]),
+        ...TEST_TRACKS.map((t) => rail(
+          t.id, t.label, t.sub,
+          { tab: 'mock-tests', search: t.search, examId: t.examId },
+          testTrackItems(t)
+        )),
+        rail('je-rpf-practice', 'JE & RPF Practice Sets', 'PYQ sets — no dedicated mock track yet', { tab: 'rrb-je' }, [
+          item('RRB JE Practice Sets', 'Maths, Science, Reasoning & GA PYQs', { tab: 'rrb-je', examId: 'je' }, 'FREE'),
+          item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
+          item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
+        ], 'PRACTICE SETS'),
       ],
     },
     {
       id: 'notes',
       label: 'Notes',
-      labelHi: 'नोट्स',
-      columns: [
-        {
-          heading: 'Chapter Notes',
-          headingHi: 'अध्याय नोट्स',
-          items: [
-            item('NCERT Science Chapters', 'NCERT विज्ञान अध्याय', 'Class 9–10, Hindi + English', 'कक्षा 9–10, हिंदी + अंग्रेज़ी', { tab: 'super-coaching', hubMode: 'ncert' }),
-            item('Maths Chapters', 'गणित अध्याय', 'Short methods with PYQ practice', 'संक्षिप्त विधियाँ व PYQ अभ्यास', { tab: 'super-coaching', hubMode: 'maths' }),
-            item('My Important Points', 'मेरे महत्वपूर्ण बिंदु', 'Your saved points in one place', 'आपके सहेजे गए महत्वपूर्ण बिंदु', { tab: 'super-coaching', hubMode: 'important' }),
-          ],
-        },
-        {
-          heading: 'Subject Notes',
-          headingHi: 'विषय नोट्स',
-          items: [
-            item('Mathematics Notes', 'गणित नोट्स', 'Formulas & chapter notes', 'सूत्र व अध्याय नोट्स', { tab: 'notes/maths' }),
-            item('General Science Notes', 'सामान्य विज्ञान नोट्स', 'Physics, Chemistry, Biology', 'भौतिकी, रसायन, जीव विज्ञान', { tab: 'notes/science' }),
-            item('Reasoning Notes', 'रीज़निंग नोट्स', 'Simple methods and practice sets', 'सरल युक्तियाँ व अभ्यास सेट', { tab: 'notes/reasoning' }),
-            item('General Awareness Notes', 'सामान्य जागरूकता नोट्स', 'GK & current affairs', 'GK व समसामयिक घटनाएँ', { tab: 'notes/general-awareness' }),
-            item('Free Notes PDFs', 'निःशुल्क नोट्स PDF', 'Printable A4 packs', 'मुद्रण योग्य A4 पैक', { tab: 'free-pdfs' }),
-          ],
-        },
+      rail: [
+        rail('notes-home', 'Notes Home', 'Maths & NCERT chapters in one place', { tab: 'super-coaching', hubMode: 'home' }, [
+          item('Notes', 'Choose Maths or NCERT Science chapters', { tab: 'super-coaching', hubMode: 'home' }, 'FREE'),
+          item('My Important Points', 'Your saved points for last-night revision', { tab: 'super-coaching', hubMode: 'important' }),
+          item('Free Notes PDFs', 'Printable A4 packs', { tab: 'free-pdfs' }, 'FREE'),
+        ]),
+        rail('notes-maths', 'Mathematics', 'Chapters, formulas & PYQs', { tab: 'super-coaching', hubMode: 'maths' }, [
+          item('Maths Chapters', 'Short methods with PYQ practice', { tab: 'super-coaching', hubMode: 'maths' }),
+          item('Mathematics Notes', 'Formulas & chapter notes', { tab: 'notes/maths' }),
+          item('Maths PYQ Practice', 'Chapter-wise previous-year questions', { tab: 'pyq-explorer', search: '?subject=mathematics' }),
+        ]),
+        rail('notes-science', 'NCERT Science', 'Class 9–10 Physics, Chemistry, Biology', { tab: 'super-coaching', hubMode: 'ncert' }, [
+          item('NCERT Science Chapters', 'Class 9–10, Hindi + English', { tab: 'super-coaching', hubMode: 'ncert' }),
+          item('General Science Notes', 'Physics, Chemistry, Biology', { tab: 'notes/science' }),
+          item('NCERT Chapter Quiz', 'Chapter-wise PYQ practice', { tab: 'tools/ncert-chapter-quiz' }, 'FREE'),
+          item('Science PYQ Practice', 'Chapter-wise previous-year questions', { tab: 'pyq-explorer', search: '?subject=general-science' }),
+        ]),
+        rail('notes-reasoning', 'Reasoning', 'Simple methods and practice', { tab: 'notes/reasoning' }, [
+          item('Reasoning Notes', 'Simple methods and practice sets', { tab: 'notes/reasoning' }),
+          item('Reasoning PYQ Practice', 'Chapter-wise previous-year questions', { tab: 'pyq-explorer', search: '?subject=reasoning' }),
+        ]),
+        rail('notes-ga', 'General Awareness', 'GK & current affairs', { tab: 'notes/general-awareness' }, [
+          item('General Awareness Notes', 'GK & current affairs', { tab: 'notes/general-awareness' }),
+          item('Daily Current Affairs', 'Railway GK capsule in Hindi and English', { tab: 'current-affairs' }, 'FREE'),
+          item('GA PYQ Practice', 'General awareness previous-year questions', { tab: 'pyq-explorer', search: '?subject=general-awareness' }),
+        ]),
       ],
     },
     {
       id: 'pyq',
       label: 'PYQ',
-      labelHi: 'PYQ',
-      columns: [
-        {
-          heading: 'Previous-Year Questions',
-          headingHi: 'पिछले वर्षों के प्रश्न',
-          items: [
-            item('Topic-Wise PYQ Bank', 'टॉपिक-वार PYQ बैंक', `${pyqCountLabel || ''} questions with solutions`, `${pyqCountLabel || ''} प्रश्न हल सहित`, { tab: 'pyq-explorer', search: '' }),
-            item('Maths PYQs', 'गणित PYQ', 'Chapter-wise practice', 'अध्याय-वार अभ्यास', { tab: 'pyq-explorer', search: '?subject=mathematics' }),
-            item('Reasoning PYQs', 'रीज़निंग PYQ', 'Chapter-wise practice', 'अध्याय-वार अभ्यास', { tab: 'pyq-explorer', search: '?subject=reasoning' }),
-            item('Science PYQs', 'विज्ञान PYQ', 'Chapter-wise practice', 'अध्याय-वार अभ्यास', { tab: 'pyq-explorer', search: '?subject=general-science' }),
-            item('GK PYQs', 'GK PYQ', 'General awareness practice', 'सामान्य जागरूकता अभ्यास', { tab: 'pyq-explorer', search: '?subject=general-awareness' }),
-            item('PYQ Weightage', 'PYQ वेटेज', 'Most frequently repeated topics', 'सर्वाधिक दोहराए जाने वाले विषय', { tab: 'tools/railway-pyq-weightage-repeated' }),
-          ],
-        },
+      rail: [
+        rail('pyq-all', 'All PYQs', `${pyqCountLabel || ''} questions with solutions`, { tab: 'pyq-explorer', search: '' }, [
+          item('Topic-Wise PYQ Bank', 'Filter by subject, chapter and topic', { tab: 'pyq-explorer', search: '' }, 'FREE'),
+          item('PYQ Weightage', 'Most frequently repeated topics', { tab: 'tools/railway-pyq-weightage-repeated' }, 'FREE'),
+          item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz' }, 'FREE'),
+        ]),
+        rail('pyq-maths', 'Mathematics PYQs', 'Chapter-wise practice', { tab: 'pyq-explorer', search: '?subject=mathematics' }, [
+          item('Maths PYQ Practice', 'All mathematics chapters', { tab: 'pyq-explorer', search: '?subject=mathematics' }),
+          item('Number System PYQs', 'HCF/LCM & simplification topic page', { tab: 'pyq/number-system' }),
+          item('Trigonometry PYQs', 'Heights, distances & identities', { tab: 'pyq/trigonometry' }),
+          item('Ratio & Proportion PYQs', 'Ratio, mixture & partnership', { tab: 'pyq/ratio-proportion-mixture' }),
+        ]),
+        rail('pyq-reasoning', 'Reasoning PYQs', 'Chapter-wise practice', { tab: 'pyq-explorer', search: '?subject=reasoning' }, [
+          item('Reasoning PYQ Practice', 'All reasoning chapters', { tab: 'pyq-explorer', search: '?subject=reasoning' }),
+          item('Analogy & Classification PYQs', 'High-frequency reasoning topic', { tab: 'pyq/analogy-classification' }),
+          item('Series & Missing Numbers PYQs', 'Number and letter series', { tab: 'pyq/series-missing-numbers' }),
+          item('Blood Relations & Direction PYQs', 'Family and direction questions', { tab: 'pyq/blood-relations-direction' }),
+        ]),
+        rail('pyq-science', 'Science PYQs', 'Chapter-wise practice', { tab: 'pyq-explorer', search: '?subject=general-science' }, [
+          item('Science PYQ Practice', 'Physics, Chemistry, Biology', { tab: 'pyq-explorer', search: '?subject=general-science' }),
+          item('NCERT Chapter Quiz', 'Chapter-wise PYQ practice', { tab: 'tools/ncert-chapter-quiz' }, 'FREE'),
+          item('NCERT Science Notes', 'Class 9–10 chapters', { tab: 'super-coaching', hubMode: 'ncert' }),
+        ]),
+        rail('pyq-ga', 'General Awareness PYQs', 'GK practice', { tab: 'pyq-explorer', search: '?subject=general-awareness' }, [
+          item('GA PYQ Practice', 'All general awareness chapters', { tab: 'pyq-explorer', search: '?subject=general-awareness' }),
+          item('Awards, Sports & Books PYQs', 'Biggest GA block in recent papers', { tab: 'pyq/awards-sports-books' }),
+          item('Indian Polity PYQs', 'Constitution and governance', { tab: 'pyq/indian-polity' }),
+          item('Daily Current Affairs', 'Railway GK capsule', { tab: 'current-affairs' }, 'FREE'),
+        ]),
       ],
     },
     {
       id: 'tools',
       label: 'Tools',
-      labelHi: 'उपकरण',
-      columns: [
-        {
-          heading: 'Score and Selection Tools',
-          headingHi: 'अंक व चयन उपकरण',
-          items: [
-            item('Answer Key Checker', 'उत्तर कुंजी जाँच', 'Free — no login required', 'निःशुल्क, लॉगिन आवश्यक नहीं', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
-            item('Paramedical Answer Key', 'पैरामेडिकल उत्तर कुंजी', 'Score & rank estimate', 'अंक व रैंक अनुमान', { tab: 'tools/rrb-paramedical-answer-key-calculator' }, 'OUT'),
-            item('Marks Calculator', 'अंक कैलकुलेटर', 'Raw score with negative marking', 'नेगेटिव मार्किंग सहित स्कोर', { tab: 'tools/rrb-score-calculator' }),
-            item('Normalisation Calculator', 'नॉर्मलाइज़ेशन कैलकुलेटर', 'Shift-wise score estimate', 'शिफ्ट-वार स्कोर अनुमान', { tab: 'tools/rrb-normalization-calculator' }),
-            item('Age & Eligibility Checker', 'आयु व पात्रता चेकर', 'Check if you can apply', 'जाँचें कि आप आवेदन कर सकते हैं या नहीं', { tab: 'tools/rrb-eligibility-age-checker' }),
-            item('Salary Calculator', 'वेतन कैलकुलेटर', '7th CPC in-hand estimate', '7वें CPC अनुसार अनुमान', { tab: 'tools/rrb-age-salary-calculator' }),
-          ],
-        },
-        {
-          heading: 'Application and Exam-Day Tools',
-          headingHi: 'आवेदन व परीक्षा-दिवस उपकरण',
-          items: [
-            item('All Free Tools', 'सभी निःशुल्क उपकरण', 'Complete tools hub', 'संपूर्ण उपकरण केंद्र', { tab: 'tools' }),
-            item('Photo & Signature Resizer', 'फ़ोटो व हस्ताक्षर रिसाइज़र', 'Correct KB size for forms', 'फ़ॉर्म के लिए सही KB आकार', { tab: 'tools/rrb-photo-signature-resizer' }),
-            item('Form Rejection Pre-Check', 'फ़ॉर्म अस्वीकृति जाँच', 'Avoid common application errors', 'आवेदन की सामान्य त्रुटियों से बचें', { tab: 'tools/rrb-form-rejection-checker' }),
-            item('Admit Card Links', 'एडमिट कार्ड लिंक', 'All 21 RRB portals', 'सभी 21 RRB पोर्टल', { tab: 'tools/rrb-admit-card-links' }),
-            item('AI Photo Doubt Solver', 'AI फ़ोटो डाउट सॉल्वर', 'Photograph a question to get its solution', 'प्रश्न की फ़ोटो से हल प्राप्त करें', { tab: 'tools/ai-photo-doubt-solver' }),
-            item('Flashcards', 'फ़्लैशकार्ड', 'Quick GK and science revision', 'GK व विज्ञान का त्वरित पुनरावर्तन', { tab: 'tools/railway-flashcards' }),
-          ],
-        },
+      rail: [
+        rail('tools-score', 'Score & Selection', 'Answer key, marks and cutoff', { tab: 'tools' }, [
+          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
+          item('Paramedical Answer Key', 'Score & rank estimate', { tab: 'tools/rrb-paramedical-answer-key-calculator' }, 'FREE'),
+          item('Marks Calculator', 'Raw score with negative marking', { tab: 'tools/rrb-score-calculator' }, 'FREE'),
+          item('Normalisation Calculator', 'Shift-wise score estimate', { tab: 'tools/rrb-normalization-calculator' }, 'FREE'),
+          item('Cutoff Estimates', 'NTPC, ALP, Group D, Technician', { tab: 'rrb-ntpc-cutoff' }),
+        ]),
+        rail('tools-apply', 'Application & Exam Day', 'Forms, photos and eligibility', { tab: 'tools' }, [
+          item('Age & Eligibility Checker', 'Check if you can apply', { tab: 'tools/rrb-eligibility-age-checker' }, 'FREE'),
+          item('Salary Calculator', '7th CPC in-hand estimate', { tab: 'tools/rrb-age-salary-calculator' }, 'FREE'),
+          item('Photo & Signature Resizer', 'Correct KB size for forms', { tab: 'tools/rrb-photo-signature-resizer' }, 'FREE'),
+          item('Form Rejection Pre-Check', 'Avoid common application errors', { tab: 'tools/rrb-form-rejection-checker' }, 'FREE'),
+          item('Admit Card Links', 'All 21 RRB portals', { tab: 'tools/rrb-admit-card-links' }, 'FREE'),
+        ]),
+        rail('tools-study', 'Study Tools', 'Practice and revision helpers', { tab: 'tools' }, [
+          item('CBAT Simulator', 'ALP Stage-3 psychometric batteries', { tab: 'tools/alp-cbat-psycho-test' }, 'FREE'),
+          item('AI Photo Doubt Solver', 'Photograph a question to get its solution', { tab: 'tools/ai-photo-doubt-solver' }, 'FREE'),
+          item('Flashcards', 'Quick GK and science revision', { tab: 'tools/railway-flashcards' }, 'FREE'),
+          item('Syllabus Tracker', 'Track chapter completion', { tab: 'tools/syllabus-tracker' }, 'FREE'),
+          item('All Free Tools', 'Complete tools hub', { tab: 'tools' }, 'FREE'),
+        ]),
       ],
     },
     {
       id: 'more',
       label: 'More',
-      labelHi: 'अन्य',
-      columns: [
-        {
-          heading: 'Information and Plans',
-          headingHi: 'जानकारी व योजनाएँ',
-          items: [
-            item('Daily Current Affairs', 'दैनिक समसामयिक घटनाएँ', 'Railway GK capsule in Hindi and English', 'हिंदी व अंग्रेज़ी में रेलवे GK सार', { tab: 'current-affairs' }),
-            item('Exam Guides', 'परीक्षा गाइड', 'Pattern & formula handbooks', 'पैटर्न व सूत्र हैंडबुक', { tab: 'guides' }),
-            item('Syllabus Tracker', 'सिलेबस ट्रैकर', 'Track chapter completion', 'अध्याय की प्रगति देखें', { tab: 'tools/syllabus-tracker' }),
-            item('Recommended Books', 'अनुशंसित पुस्तकें', 'Books for railway exams', 'रेलवे परीक्षाओं हेतु पुस्तकें', { tab: 'books' }),
-            item('Plans & Pricing', 'योजनाएँ व शुल्क', 'Pass Pro ₹49/year', 'Pass Pro ₹49/वर्ष', { tab: 'pricing' }),
-          ],
-        },
+      rail: [
+        rail('more-learn', 'Learn', 'Guides, books and daily GK', { tab: 'guides' }, [
+          item('Daily Current Affairs', 'Railway GK capsule in Hindi and English', { tab: 'current-affairs' }, 'FREE'),
+          item('Exam Guides', 'Pattern & formula handbooks', { tab: 'guides' }),
+          item('Recommended Books', 'Books for railway exams', { tab: 'books' }),
+          item('Free Notes PDFs', 'Printable A4 packs', { tab: 'free-pdfs' }, 'FREE'),
+        ]),
+        rail('more-plans', 'Plans & Account', 'Pass Pro and pricing', { tab: 'pricing' }, [
+          item('Pass Pro', 'Plans & pricing — ₹49/year', { tab: 'pricing' }),
+          item('Answer Key Checker', 'Free — no login required', { tab: 'tools/rrb-answer-key-calculator' }, 'FREE'),
+          item('All 21 RRB Zones', 'Zone portals, mocks & cutoffs', { tab: 'rrb' }),
+        ]),
       ],
     },
   ];
@@ -258,23 +331,8 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
 
 // "Everything for my exam" links shown after choosing an exam in Explore.
 export function examQuickLinks(exam) {
-  const links = [
-    item(`${exam.label} — Pattern & Syllabus`, `${exam.labelHi} — पैटर्न व सिलेबस`, exam.sub, exam.subHi, { tab: exam.landing, examId: exam.id }),
+  return [
+    item(`${exam.label} — Syllabus & Pattern`, exam.sub, { tab: exam.landing, examId: exam.id }),
+    ...examSubSections(exam),
   ];
-  if (exam.testSearch) {
-    links.push(item(`${exam.label} Mock Tests`, `${exam.labelHi} मॉक टेस्ट`, 'Free to start — no card required', 'निःशुल्क प्रारंभ करें', { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }));
-  }
-  links.push(
-    item('Read Notes', 'नोट्स पढ़ें', 'NCERT & maths chapters', 'NCERT व गणित अध्याय', { tab: 'super-coaching', hubMode: 'ncert', examId: exam.id }),
-    item('PYQ Practice', 'PYQ अभ्यास', 'Topic-wise previous-year questions', 'टॉपिक-वार पिछले प्रश्न', { tab: 'pyq-explorer', search: '', examId: exam.id }),
-    item('Check Answer Key', 'उत्तर कुंजी जाँचें', 'Score, rank and cutoff estimate', 'अंक, रैंक व कटऑफ़ अनुमान', { tab: exam.answerKey, examId: exam.id })
-  );
-  if (exam.cutoff) {
-    links.push(item('Cutoff Estimate', 'कटऑफ़ अनुमान', 'Expected cutoff range', 'अपेक्षित कटऑफ़ सीमा', { tab: exam.cutoff, examId: exam.id }));
-  }
-  if (exam.studyPlan) {
-    links.push(item('30-Day Study Plan', '30-दिन अध्ययन योजना', 'Day-by-day checklist', 'दिन-वार चेकलिस्ट', { tab: exam.studyPlan, examId: exam.id }));
-  }
-  links.push(item('Daily Quiz', 'दैनिक क्विज़', '10 questions today', 'आज के 10 प्रश्न', { tab: 'daily-quiz', examId: exam.id }));
-  return links;
 }
