@@ -571,12 +571,12 @@ export default function HomeShowcaseSections({
           variant="cards"
           ariaLabel="Platform Capabilities Walkthrough Slider"
           items={FEATURE_WALKTHROUGH_SLIDES}
-          slideClassName="flex-[0_0_84vw] sm:flex-[0_0_330px] lg:flex-[0_0_calc(50%-8px)]"
+          slideClassName="flex-[0_0_84vw] sm:flex-[0_0_420px] md:flex-[0_0_calc(50%-8px)]"
           renderItem={(feat) => {
             const Icon = feat.icon;
             return (
-              <div className={`relative h-full rounded-lg bg-white shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 sm:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] hover:border-[#B9C4CE]'}`}>
-                <div className="sm:col-span-5 relative aspect-[16/9] sm:aspect-auto bg-[#F2F4F7] overflow-hidden">
+              <div className={`relative h-full rounded-lg bg-white shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] hover:border-[#B9C4CE]'}`}>
+                <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
                   <img
                     src={feat.image}
                     alt=""
@@ -589,7 +589,7 @@ export default function HomeShowcaseSections({
                   />
                 </div>
 
-                <div className="sm:col-span-7 p-4 flex flex-col justify-between">
+                <div className="lg:col-span-7 p-4 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
                       <Icon className="w-3.5 h-3.5 text-[#1D6FB8] shrink-0" />
@@ -609,7 +609,7 @@ export default function HomeShowcaseSections({
                     type="button"
                     onClick={() => onOpenTab(feat.route)}
                     className={feat.id === 'answer-key-matrix'
-                      ? 'mt-4 w-full sm:w-fit min-h-[44px] justify-center px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-[13px] font-bold flex items-center gap-1.5 cursor-pointer text-center after:absolute after:inset-0 after:content-[\'\']'
+                      ? 'mt-4 w-full lg:w-fit min-h-[44px] justify-center px-4 py-2.5 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-[13px] font-bold flex items-center gap-1.5 cursor-pointer text-center after:absolute after:inset-0 after:content-[\'\']'
                       : 'mt-4 w-fit min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 cursor-pointer after:absolute after:inset-0 after:content-[\'\']'}
                   >
                     <span>{feat.cta}</span>
@@ -624,8 +624,8 @@ export default function HomeShowcaseSections({
 
       {/* 6. Pass Pro VIP EdTech Promo Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 heavy-section-deferred">
-        <div className="relative rounded-lg bg-[#FFF7EF] border border-l-[6px] shadow-[0_2px_8px_rgba(16,42,67,0.10)] border-[#F0C9A8] border-l-[#F06414] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
+        <div className="relative rounded-lg bg-[#FFF7EF] border border-l-[6px] shadow-[0_2px_8px_rgba(16,42,67,0.10)] border-[#F0C9A8] border-l-[#F06414] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+          <div className="md:col-span-5 relative aspect-[16/9] md:aspect-auto bg-[#F2F4F7] overflow-hidden">
             <img
               src="/images/promo-pass-pro.webp"
               alt="RailwayPrep Pass Pro all-access membership for railway exam preparation"
@@ -642,7 +642,7 @@ export default function HomeShowcaseSections({
             </div>
           </div>
 
-          <div className="lg:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <div className="md:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="space-y-2">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-[#B34A08]">
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)

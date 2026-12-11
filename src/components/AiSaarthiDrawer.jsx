@@ -279,7 +279,7 @@ export default function AiSaarthiDrawer({
     <div
       ref={containerRef}
       style={drawerStyle}
-      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+52px)] lg:bottom-[76px] right-3 sm:right-5 z-[var(--rp-z-ai,41)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-slate-900 border border-indigo-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-160px)] ${
+      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+52px)] md:bottom-[76px] right-3 sm:right-5 z-[var(--rp-z-ai,41)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-slate-900 border border-indigo-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-160px)] ${
         isDragging ? 'ring-2 ring-teal-400/70' : 'animate-fade-in'
       }`}
     >

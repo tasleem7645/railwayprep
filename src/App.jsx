@@ -2199,7 +2199,7 @@ export default function App() {
           ref={installBannerRef}
           role="complementary"
           aria-label="Install the RailwayPrep app"
-          className="rp-pwa-banner fixed left-3 right-3 lg:left-auto lg:right-5 bottom-[var(--rp-pwa-bottom)] lg:bottom-[76px] z-[var(--rp-z-pwa)] lg:max-w-sm print:hidden rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4"
+          className="rp-pwa-banner fixed left-3 right-3 md:left-auto md:right-5 bottom-[var(--rp-pwa-bottom)] md:bottom-[76px] z-[var(--rp-z-pwa)] md:max-w-sm print:hidden rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4"
         >
           <div className="text-[15px] font-bold text-[#102A43]">Install the RailwayPrep app</div>
           <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">

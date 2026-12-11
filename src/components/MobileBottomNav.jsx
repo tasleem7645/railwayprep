@@ -23,7 +23,7 @@ export default function MobileBottomNav({
   return (
     <nav
       aria-label="Mobile Quick Navigation"
-      className="lg:hidden print:hidden fixed bottom-0 inset-x-0 z-[var(--rp-z-bottomnav)] bg-[var(--rp-surface)] border-t border-[var(--rp-border)] px-1.5 pt-1 pb-[calc(0.4rem+env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgba(16,42,67,0.08)]"
+      className="md:hidden print:hidden fixed bottom-0 inset-x-0 z-[var(--rp-z-bottomnav)] bg-[var(--rp-surface)] border-t border-[var(--rp-border)] px-1.5 pt-1 pb-[calc(0.4rem+env(safe-area-inset-bottom))] shadow-[0_-1px_3px_rgba(16,42,67,0.08)]"
     >
       <div className="grid grid-cols-5 items-end max-w-md mx-auto">
         {navItems.map((item) => {
