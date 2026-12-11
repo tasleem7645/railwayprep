@@ -8,6 +8,7 @@ import {
 import { MathText, RichFormatText as RichHighlightText } from '../QuestionContentRenderer';
 import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
 import ChapterNextSteps from '../ChapterNextSteps';
+import TopicNavBar, { TopicBottomNav, useTopicNav } from '../TopicNavBar';
 import { setImportantPoint, cleanSnippet } from '../../utils/importantPoints';
 import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
 import ProFeatureGate from './ProFeatureGate';
@@ -91,6 +92,20 @@ export default function NcertProReader({
   const [revisedMap, setRevisedMap] = useState(() => loadStorageMap(REVISION_STORAGE_KEY));
   const [masteryMap, setMasteryMap] = useState(() => loadStorageMap(MASTERY_STORAGE_KEY));
   const readerRootRef = useRef(null);
+  const topicNav = useTopicNav(chapterData.id);
+  const topics = useMemo(
+    () => (chapterData.sections || []).map((sec) => ({
+      id: sec.id,
+      number: sec.number,
+      titleHi: pickLocalized(sec.title, 'hi'),
+      titleEn: pickLocalized(sec.title, 'en'),
+    })),
+    [chapterData.sections]
+  );
+  const singleTopic = topicNav.selectedTopic !== 'all';
+  const visibleSections = singleTopic
+    ? (chapterData.sections || []).filter((sec) => sec.id === topicNav.selectedTopic)
+    : chapterData.sections || [];
   const reader = useReaderEnhancements({
     rootRef: readerRootRef,
     progressKey: `ncert:${chapterData.id}`,
@@ -309,11 +324,21 @@ export default function NcertProReader({
             </div>
           )}
         </div>
+        <TopicNavBar
+          topics={topics}
+          selectedTopic={topicNav.selectedTopic}
+          onSelectTopic={(id) => { topicNav.setSelectedTopic(id); setActiveSubTab('concepts'); }}
+          topicDone={topicNav.topicDone}
+          onToggleTopicDone={topicNav.toggleTopicDone}
+          chapterTitle={pickLocalized(chapterData.title, lang)}
+          onBackToChapters={onBack}
+        />
       </div>
 
       <ResumeReadingBanner sectionTitle={reader.resumedSectionTitle} lang={lang} />
 
       {/* Hero Banner */}
+      {!singleTopic && (
       <div className="rounded-3xl border border-emerald-500/30 bg-[#0A1022] overflow-hidden shadow-2xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between space-y-4">
@@ -412,6 +437,8 @@ export default function NcertProReader({
         </div>
       </div>
 
+      )}
+
       {/* Section Filter Pills */}
       <div className="flex overflow-x-auto no-scrollbar gap-2 py-1">
         {[
@@ -437,9 +464,10 @@ export default function NcertProReader({
       </div>
 
       {/* 1. CONCEPTS, DESI INTUITION, FLOWCHARTS, REAL IMAGES, MNEMONICS & INLINE PYQs */}
+      <div data-topic-nav-anchor className="scroll-mt-44" />
       {showConcepts && (
         <div className="space-y-7">
-          {chapterData.sections.map((sec) => (
+          {visibleSections.map((sec) => (
             <section key={sec.id} data-rp-section={sec.id} data-rp-section-title={pickLocalized(sec.title, lang)} className="rounded-3xl bg-slate-900/65 border border-slate-800 p-4 sm:p-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
                 <div className="flex items-center gap-3">
@@ -714,7 +742,7 @@ export default function NcertProReader({
           ))}
 
           {/* Confusion Breaker VS Cards */}
-          {Array.isArray(chapterData.confusionBreakers) && (
+          {!singleTopic && Array.isArray(chapterData.confusionBreakers) && (
             <div className="rounded-3xl bg-slate-900/70 border border-rose-500/35 p-5 sm:p-7 space-y-4">
               <div className="flex items-center gap-2 text-rose-300 font-black text-base sm:text-lg">
                 <GitBranch className="w-5 h-5" />
@@ -757,6 +785,10 @@ export default function NcertProReader({
             </div>
           )}
         </div>
+      )}
+
+      {singleTopic && showConcepts && (
+        <TopicBottomNav topics={topics} selectedTopic={topicNav.selectedTopic} onSelectTopic={topicNav.setSelectedTopic} />
       )}
 
       {/* 2. ACTIVITIES & DATA TABLES */}

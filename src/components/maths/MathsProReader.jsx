@@ -7,6 +7,7 @@ import {
 import { MathText, RichFormatText } from '../QuestionContentRenderer';
 import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
 import ChapterNextSteps from '../ChapterNextSteps';
+import TopicNavBar, { TopicBottomNav, useTopicNav } from '../TopicNavBar';
 import { setImportantPoint, isImportantPoint, cleanSnippet } from '../../utils/importantPoints';
 import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
 import MultiMethodSolutionBox from '../MultiMethodSolutionBox';
@@ -98,6 +99,17 @@ export default function MathsProReader({
     notifyStudyStateChanged();
   };
   const containerRef = useRef(null);
+  const topicNav = useTopicNav(chapterData.id);
+  const topics = useMemo(
+    () => (chapterData.sections || []).map((sec) => ({
+      id: sec.id,
+      number: sec.number,
+      titleHi: sec.title?.hi || '',
+      titleEn: sec.title?.en || '',
+    })),
+    [chapterData.sections]
+  );
+  const singleTopic = topicNav.selectedTopic !== 'all';
   const reader = useReaderEnhancements({
     rootRef: containerRef,
     progressKey: `maths:${chapterData.id}`,
@@ -207,7 +219,8 @@ export default function MathsProReader({
   return (
     <div ref={containerRef} className={`space-y-5 pb-16 print:hidden ${reader.readerClassName}`} style={reader.readerStyle}>
       {/* Compact 1-Row Sticky Toolbar (Zero Screen Clutter on Mobile!) */}
-      <div className="sticky top-14 sm:top-16 z-30 -mx-2 px-3 py-2.5 rounded-2xl bg-[#070B18]/95 backdrop-blur-md border border-slate-800/90 shadow-lg flex items-center justify-between gap-2">
+      <div className="sticky top-14 sm:top-16 z-30 -mx-2 px-3 py-2.5 rounded-2xl bg-[#070B18]/95 backdrop-blur-md border border-slate-800/90 shadow-lg">
+        <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
@@ -257,6 +270,16 @@ export default function MathsProReader({
             <span>PDF</span>
           </button>
         </div>
+        </div>
+        <TopicNavBar
+          topics={topics}
+          selectedTopic={topicNav.selectedTopic}
+          onSelectTopic={(id) => { topicNav.setSelectedTopic(id); setActiveSubTab('concepts'); }}
+          topicDone={topicNav.topicDone}
+          onToggleTopicDone={topicNav.toggleTopicDone}
+          chapterTitle={chapterData.title[lang]}
+          onBackToChapters={onBack}
+        />
       </div>
 
       <ResumeReadingBanner sectionTitle={reader.resumedSectionTitle} lang={lang} />
@@ -310,6 +333,7 @@ export default function MathsProReader({
       </div>
 
       {/* HERO BANNER WITH CLICKABLE WEIGHTAGE BARS */}
+      {!singleTopic && (<>
       <div className="rounded-3xl bg-gradient-to-br from-[#091224] via-[#0B162C] to-[#081F26] border border-teal-500/35 overflow-hidden shadow-xl">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-5 sm:p-7 space-y-4">
@@ -375,6 +399,8 @@ export default function MathsProReader({
           )}
         </div>
       </div>
+
+      </>)}
 
       {/* CLICKABLE SMART BOARD ROADMAP & 60-SEC REVISION */}
       <div className="rounded-3xl bg-slate-900/65 border border-teal-500/30 p-4 sm:p-6 space-y-4">
@@ -484,6 +510,7 @@ export default function MathsProReader({
         </div>
       )}
 
+      <div data-topic-nav-anchor className="scroll-mt-44" />
       {/* 1. SMART BOARD MODULES */}
       {showConcepts && studentMode !== 'traps' && (
         <div className="space-y-6">
@@ -497,6 +524,7 @@ export default function MathsProReader({
           </div>
 
           {chapterData.sections.map((sec, sIdx) => {
+            if (singleTopic && sec.id !== topicNav.selectedTopic) return null;
             const plateHtml = sec.diagramKey
               ? renderMathsDiagramSvg(sec.diagramKey, { lang, theme: 'dark' })
               : '';
@@ -641,6 +669,10 @@ export default function MathsProReader({
       )}
 
       {/* 2. INTERACTIVE ANIMATED SVG CONCEPTS LABS */}
+      {singleTopic && showConcepts && (
+        <TopicBottomNav topics={topics} selectedTopic={topicNav.selectedTopic} onSelectTopic={topicNav.setSelectedTopic} />
+      )}
+
       {showLabs && (
         <ProFeatureGate
           hasPassPro={hasPassPro}
