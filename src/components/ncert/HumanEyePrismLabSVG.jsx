@@ -33,9 +33,9 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
   const [spaceVacuum, setSpaceVacuum] = useState(false);
 
   return (
-    <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-3.5 sm:p-4 text-slate-100 shadow-xl space-y-3">
+    <div className="rounded-2xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 sm:p-4 text-[#243B53] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[#102A43]">
           {hi ? 'Pass Pro इंटरैक्टिव मानव नेत्र, दोष-चश्मा व प्रिज़्म लैब (Ch 10)' : 'Pass Pro Human Eye, Lens Power & Prism Lab (Ch 10)'}
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs font-bold">
@@ -49,7 +49,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 transition ${
-                tab === t.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {hi ? t.hi : t.en}
@@ -61,10 +61,10 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
       {tab === 'eye' && (
         <div className="space-y-3">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-            <label className="rounded-xl bg-slate-800/80 p-2.5 block">
+            <label className="rounded-xl bg-[#E3EAF2]/80 p-2.5 block">
               <div className="flex justify-between font-bold">
                 <span>{hi ? 'वस्तु की दूरी (25 cm → ∞)' : 'Object Distance (25 cm → ∞)'}</span>
-                <span className="text-amber-300">{isFar ? '∞ (Far Point)' : `${objDistCm} cm`}</span>
+                <span className="text-[#B34700]">{isFar ? '∞ (Far Point)' : `${objDistCm} cm`}</span>
               </div>
               <input
                 type="range"
@@ -76,12 +76,12 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
                 className="mt-1.5 w-full accent-cyan-400"
               />
             </label>
-            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-800/80 p-2.5">
+            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#E3EAF2]/80 p-2.5">
               <button
                 type="button"
                 onClick={() => setDimLight((v) => !v)}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-bold border ${
-                  dimLight ? 'bg-amber-500/20 border-amber-400 text-amber-200' : 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                  dimLight ? 'bg-[#FFF3EC] border-[#F5C6A8] text-[#B34700]' : 'bg-[#EEF3F9] border-[#C9DCEC] text-[#102A43]'
                 }`}
               >
                 {dimLight
@@ -92,7 +92,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setCataract((v) => !v)}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-bold border ${
-                  cataract ? 'bg-rose-500/20 border-rose-400 text-rose-200' : 'bg-slate-900 border-slate-700 text-slate-300'
+                  cataract ? 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]' : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {cataract ? (hi ? 'मोतियाबिंद: चालू (दूधिया)' : 'Cataract: ON (Cloudy)') : (hi ? 'मोतियाबिंद टेस्ट करें' : 'Toggle Cataract')}
@@ -100,7 +100,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <svg viewBox="0 0 460 190" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 460 190" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             {/* Object Arrow */}
             <line x1={isFar ? 24 : 50 + ((objDistCm - 25) / 275) * 15} y1="95" x2={isFar ? 24 : 50 + ((objDistCm - 25) / 275) * 15} y2="62" stroke="#fbbf24" strokeWidth="2.6" />
             <text x="16" y="52" fontSize="9.5" fontWeight="800" fill="#fbbf24">{isFar ? 'u = ∞' : `u = ${objDistCm}cm`}</text>
@@ -163,20 +163,20 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
       {tab === 'defects' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-            <button type="button" onClick={() => { setDefectMode('myopia'); setFarPtCm(80); setLensOn(true); }} className={`rounded-lg px-2.5 py-1.5 ${defectMode === 'myopia' ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300'}`}>
+            <button type="button" onClick={() => { setDefectMode('myopia'); setFarPtCm(80); setLensOn(true); }} className={`rounded-lg px-2.5 py-1.5 ${defectMode === 'myopia' ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
               {hi ? 'निकट-दृष्टि (Ex Q6: 80cm)' : 'Myopia (Ex Q6: 80cm)'}
             </button>
-            <button type="button" onClick={() => { setDefectMode('hyper'); setNearPtCm(100); setLensOn(true); }} className={`rounded-lg px-2.5 py-1.5 ${defectMode === 'hyper' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}>
+            <button type="button" onClick={() => { setDefectMode('hyper'); setNearPtCm(100); setLensOn(true); }} className={`rounded-lg px-2.5 py-1.5 ${defectMode === 'hyper' ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
               {hi ? 'दीर्घ-दृष्टि (Ex Q7: 1m)' : 'Hypermetropia (Ex Q7: 1m)'}
             </button>
-            <button type="button" onClick={() => { setDefectMode('presby'); setLensOn(true); }} className={`rounded-lg px-2.5 py-1.5 ${defectMode === 'presby' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}>
+            <button type="button" onClick={() => { setDefectMode('presby'); setLensOn(true); }} className={`rounded-lg px-2.5 py-1.5 ${defectMode === 'presby' ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
               {hi ? 'जरा-दूरदृष्टिता (Ex Q5: -5.5/+1.5D)' : 'Presbyopia (Ex Q5 Bifocal)'}
             </button>
             {defectMode !== 'presby' && (
               <button
                 type="button"
                 onClick={() => setLensOn((v) => !v)}
-                className={`ml-auto rounded-lg px-2.5 py-1.5 border ${lensOn ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : 'bg-rose-500/20 border-rose-400 text-rose-200'}`}
+                className={`ml-auto rounded-lg px-2.5 py-1.5 border ${lensOn ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]' : 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]'}`}
               >
                 {lensOn ? (hi ? 'चश्मा लेंस: ON (सही फोकस!)' : 'Corrective Lens: ON') : (hi ? 'चश्मा लेंस: OFF (दोष देखें!)' : 'Corrective Lens: OFF')}
               </button>
@@ -185,14 +185,14 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
 
           {defectMode === 'myopia' && (
             <div className="space-y-2.5 text-xs">
-              <label className="block rounded-xl bg-slate-800/80 p-2.5">
+              <label className="block rounded-xl bg-[#E3EAF2]/80 p-2.5">
                 <div className="flex justify-between font-bold">
                   <span>{hi ? 'दोषयुक्त दूर बिंदु (Far Point v)' : 'Myopic Far Point (v)'}</span>
-                  <span className="text-rose-300">{farPtCm} cm ({(farPtCm / 100).toFixed(2)} m)</span>
+                  <span className="text-[#B42318]">{farPtCm} cm ({(farPtCm / 100).toFixed(2)} m)</span>
                 </div>
                 <input type="range" min="40" max="200" step="10" value={farPtCm} onChange={(e) => setFarPtCm(+e.target.value)} className="mt-1 w-full accent-rose-400" />
               </label>
-              <svg viewBox="0 0 460 155" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+              <svg viewBox="0 0 460 155" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
                 {lensOn && <path d="M 108 42 Q 116 78 108 114 L 122 114 Q 114 78 122 42 Z" fill="#0ea5e933" stroke="#38bdf8" strokeWidth="2" />}
                 <ellipse cx="220" cy="78" rx="68" ry="48" fill="#0c1930" stroke="#94a3b8" strokeWidth="2.2" />
                 <ellipse cx="164" cy="78" rx="7" ry="26" fill="#fbbf2433" stroke="#fbbf24" strokeWidth="1.8" />
@@ -225,14 +225,14 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
 
           {defectMode === 'hyper' && (
             <div className="space-y-2.5 text-xs">
-              <label className="block rounded-xl bg-slate-800/80 p-2.5">
+              <label className="block rounded-xl bg-[#E3EAF2]/80 p-2.5">
                 <div className="flex justify-between font-bold">
                   <span>{hi ? 'दोषयुक्त निकट बिंदु (Hypermetropic Near Point)' : 'Faulty Near Point (v)'}</span>
-                  <span className="text-cyan-300">{nearPtCm} cm ({(nearPtCm / 100).toFixed(2)} m)</span>
+                  <span className="text-[#102A43]">{nearPtCm} cm ({(nearPtCm / 100).toFixed(2)} m)</span>
                 </div>
                 <input type="range" min="50" max="200" step="10" value={nearPtCm} onChange={(e) => setNearPtCm(+e.target.value)} className="mt-1 w-full accent-cyan-400" />
               </label>
-              <svg viewBox="0 0 460 155" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+              <svg viewBox="0 0 460 155" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
                 <circle cx="42" cy="78" r="4" fill="#fbbf24" />
                 <text x="20" y="64" fontSize="9" fontWeight="800" fill="#fbbf24">25cm</text>
                 {lensOn && <ellipse cx="114" cy="78" rx="8" ry="34" fill="#34d39933" stroke="#34d399" strokeWidth="2" />}
@@ -268,18 +268,18 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
           )}
 
           {defectMode === 'presby' && (
-            <div className="rounded-xl bg-slate-950 border border-amber-500/40 p-3 text-xs space-y-2">
-              <div className="font-extrabold text-amber-300">
+            <div className="rounded-xl bg-[#F5F8FC] border border-[#F5C6A8] p-3 text-xs space-y-2">
+              <div className="font-extrabold text-[#B34700]">
                 {hi ? 'NCERT अभ्यास Q5 (द्विफोकसी चश्मा हल): P₁ = -5.5 D (दूर), P₂ = +1.5 D (पास)' : 'NCERT Exercise Q5 Solved: Distant (-5.5 D) & Near (+1.5 D)'}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div className="rounded-lg bg-slate-900 p-2.5 border border-cyan-500/40">
-                  <div className="font-bold text-cyan-300">{hi ? '(i) ऊपरी भाग — दूर दृष्टि संशोधन' : '(i) Upper Concave Part (Distant)'}</div>
-                  <div className="text-slate-200 mt-1">P = -5.5 D ⇒ f = 1 / (-5.5) = <b>-0.1818 m ≈ -18.2 cm</b> ({hi ? 'अवतल लेंस' : 'Concave'})</div>
+                <div className="rounded-lg bg-[#F5F8FC] p-2.5 border border-[#C9DCEC]">
+                  <div className="font-bold text-[#102A43]">{hi ? '(i) ऊपरी भाग — दूर दृष्टि संशोधन' : '(i) Upper Concave Part (Distant)'}</div>
+                  <div className="text-[#243B53] mt-1">P = -5.5 D ⇒ f = 1 / (-5.5) = <b>-0.1818 m ≈ -18.2 cm</b> ({hi ? 'अवतल लेंस' : 'Concave'})</div>
                 </div>
-                <div className="rounded-lg bg-slate-900 p-2.5 border border-emerald-500/40">
-                  <div className="font-bold text-emerald-300">{hi ? '(ii) निचला भाग — निकट पढ़ने हेतु' : '(ii) Lower Convex Part (Near Reading)'}</div>
-                  <div className="text-slate-200 mt-1">P = +1.5 D ⇒ f = 1 / (+1.5) = <b>+0.667 m ≈ +66.7 cm</b> ({hi ? 'उत्तल लेंस' : 'Convex'})</div>
+                <div className="rounded-lg bg-[#F5F8FC] p-2.5 border border-[#BFDCCB]">
+                  <div className="font-bold text-[#1E7A46]">{hi ? '(ii) निचला भाग — निकट पढ़ने हेतु' : '(ii) Lower Convex Part (Near Reading)'}</div>
+                  <div className="text-[#243B53] mt-1">P = +1.5 D ⇒ f = 1 / (+1.5) = <b>+0.667 m ≈ +66.7 cm</b> ({hi ? 'उत्तल लेंस' : 'Convex'})</div>
                 </div>
               </div>
             </div>
@@ -299,7 +299,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
                 key={m.id}
                 type="button"
                 onClick={() => setOpticsMode(m.id)}
-                className={`rounded-lg px-2.5 py-1.5 ${opticsMode === m.id ? 'bg-violet-500 text-white' : 'bg-slate-800 text-slate-300'}`}
+                className={`rounded-lg px-2.5 py-1.5 ${opticsMode === m.id ? 'bg-[#5B4CAD] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
               >
                 {hi ? m.hi : m.en}
               </button>
@@ -307,7 +307,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
           </div>
 
           {opticsMode === 'prism' && (
-            <svg viewBox="0 0 460 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+            <svg viewBox="0 0 460 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
               <polygon points="180,22 110,142 250,142" fill="#0ea5e922" stroke="#38bdf8" strokeWidth="2.4" />
               <text x="180" y="16" textAnchor="middle" fontSize="10" fontWeight="900" fill="#fbbf24">∠A (Prism Angle)</text>
               <line x1="25" y1="98" x2="144" y2="84" stroke="#f8fafc" strokeWidth="3" />
@@ -334,7 +334,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
           )}
 
           {opticsMode === 'recombine' && (
-            <svg viewBox="0 0 460 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+            <svg viewBox="0 0 460 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
               <polygon points="150,32 105,126 195,126" fill="#0ea5e922" stroke="#38bdf8" strokeWidth="2.2" />
               <polygon points="215,32 305,32 260,126" fill="#34d39922" stroke="#34d399" strokeWidth="2.2" />
               <line x1="30" y1="88" x2="124" y2="82" stroke="#f8fafc" strokeWidth="3" />
@@ -354,7 +354,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
 
           {opticsMode === 'scatter' && (
             <div className="space-y-2.5 text-xs">
-              <div className="flex flex-wrap items-center gap-2 rounded-xl bg-slate-800/80 p-2.5">
+              <div className="flex flex-wrap items-center gap-2 rounded-xl bg-[#E3EAF2]/80 p-2.5">
                 {[
                   { id: 1, hi: 'सूक्ष्म वायु कण (नीला आकाश)', en: 'Fine Air Molecules (Blue Sky)' },
                   { id: 2, hi: 'मध्यम कण (लाल/नारंगी)', en: 'Medium Particles (Orange/Red)' },
@@ -364,7 +364,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
                     key={s.id}
                     type="button"
                     onClick={() => { setSpaceVacuum(false); setParticleSize(s.id); }}
-                    className={`rounded-lg px-2.5 py-1 font-bold ${!spaceVacuum && particleSize === s.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-900 text-slate-300'}`}
+                    className={`rounded-lg px-2.5 py-1 font-bold ${!spaceVacuum && particleSize === s.id ? 'bg-[#C24E0A] text-white' : 'bg-[#F5F8FC] text-[#5B6570]'}`}
                   >
                     {hi ? s.hi : s.en}
                   </button>
@@ -372,12 +372,12 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
                 <button
                   type="button"
                   onClick={() => setSpaceVacuum((v) => !v)}
-                  className={`ml-auto rounded-lg px-2.5 py-1 font-bold border ${spaceVacuum ? 'bg-slate-100 text-slate-950 border-white' : 'bg-slate-900 border-slate-700 text-slate-300'}`}
+                  className={`ml-auto rounded-lg px-2.5 py-1 font-bold border ${spaceVacuum ? 'bg-slate-100 text-[#102A43] border-white' : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'}`}
                 >
                   {spaceVacuum ? (hi ? 'अंतरिक्ष (वायुमंडल नहीं)' : 'Space: NO Atmosphere') : (hi ? 'अंतरिक्ष मोड देखें' : 'Try Astronaut Mode')}
                 </button>
               </div>
-              <div className={`rounded-xl p-3 border ${spaceVacuum ? 'bg-black border-slate-600' : particleSize === 1 ? 'bg-sky-950/80 border-sky-500' : particleSize === 2 ? 'bg-orange-950/70 border-orange-500' : 'bg-slate-800 border-slate-400'}`}>
+              <div className={`rounded-xl p-3 border ${spaceVacuum ? 'bg-black border-slate-600' : particleSize === 1 ? 'bg-sky-950/80 border-sky-500' : particleSize === 2 ? 'bg-orange-950/70 border-orange-500' : 'bg-[#E3EAF2] border-slate-400'}`}>
                 <div className="font-extrabold text-sm">
                   {spaceVacuum
                     ? (hi ? 'आकाश का रंग: काला (Black — कोई प्रकीर्णन नहीं!)' : 'Sky Colour: BLACK (Zero scattering without atmosphere!)')
@@ -387,7 +387,7 @@ export function HumanEyePrismLabSVG({ lang = 'hi' }) {
                     ? (hi ? 'प्रकीर्णित प्रकाश: अधिक तरंगदैर्घ्य (सूर्योदय रक्‍ताभ / लाल)' : 'Scattered Light: LONGER λ (Orange / Reddish horizon)')
                     : (hi ? 'प्रकीर्णित प्रकाश: श्वेत (अति बड़े कण सभी रंग समान बिखेरते हैं)' : 'Scattered Light: WHITE (Very large drops scatter all wavelengths equally)')}
                 </div>
-                <div className="text-slate-300 mt-1">
+                <div className="text-[#5B6570] mt-1">
                   {hi
                     ? 'खतरे के सिग्नल सदैव लाल होते हैं क्योंकि कोहरे या धुएँ से लाल रंग का प्रकीर्णन सबसे कम होता है।'
                     : 'Danger signal lights are red because red is least scattered by fog or smoke and stays visible farthest.'}

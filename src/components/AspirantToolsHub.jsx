@@ -253,7 +253,7 @@ export default function AspirantToolsHub({
 
   return (
     <div className="bg-[#F5F8FC] text-[#1C2733]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+    <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 ${showToolPanel && activeTool === 'answer-key' ? 'py-4 sm:py-8' : 'py-8 sm:py-12'}`}>
       <div>
         <nav aria-label="Breadcrumb" className="text-xs text-[#68707A] flex items-center gap-1.5 flex-wrap">
           <span>RailwayPrep</span>
@@ -270,16 +270,19 @@ export default function AspirantToolsHub({
         <h1 className="text-[28px] sm:text-[36px] font-extrabold tracking-tight leading-[1.15] text-[#102A43] mt-3">
           {showToolPanel && selectedTool ? selectedTool.label : 'Railway Aspirant Tools'}
         </h1>
-        <p className="text-[15px] leading-relaxed text-[#3D4A57] mt-2 max-w-3xl">
-          {showToolPanel && selectedTool
-            ? selectedTool.desc
-            : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
-        </p>
+        {!(showToolPanel && activeTool === 'answer-key') && (
+          <p className="text-[15px] leading-relaxed text-[#3D4A57] mt-2 max-w-3xl">
+            {showToolPanel && selectedTool
+              ? selectedTool.desc
+              : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
+          </p>
+        )}
       </div>
 
       {/* Step-by-step selector: Category -> Tool -> tool panel. Choosing
           an option hides that step's list and shows only the next step;
           chosen steps stay in the path bar with Back / Change. */}
+      {!(showToolPanel && activeTool === 'answer-key') && (
       <section aria-label="Select a tool" className="space-y-3 [&>div]:rounded-2xl [&>div]:border-[#E3EAF2] [&>div]:shadow-[0_4px_18px_rgba(16,42,67,0.06)] [&_button]:rounded-[10px]">
         {step !== 'category' && (
           <StepPathBar
@@ -338,6 +341,7 @@ export default function AspirantToolsHub({
           />
         )}
       </section>
+      )}
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {showToolPanel && activeTool === 'answer-key' && (

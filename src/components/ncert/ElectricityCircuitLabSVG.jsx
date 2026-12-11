@@ -69,13 +69,13 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
   const bulbActualW = +(100 * Math.pow(bulbVolt / 220, 2)).toFixed(1);
 
   return (
-    <div className="my-5 rounded-2xl border border-amber-500/30 bg-slate-900/80 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#F5C6A8] bg-white p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+          <span className="inline-block rounded-full bg-[#FFF3EC] px-2.5 py-0.5 text-[11px] font-bold text-[#B34700]">
             {hi ? 'इंटरैक्टिव विद्युत परिपथ व जूल ऊर्जा लैब (NCERT 11.4–11.8)' : 'Interactive Electricity, Ohm, Circuit & kWh Lab (NCERT 11.4–11.8)'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'ओम का नियम (V=IR), श्रेणी-पार्श्वक्रम फॉल्ट टेस्ट एवं 1 kWh बिल सिम्युलेटर' : 'Ohm’s Law & Wire Resistivity, Series vs Parallel Fault & kWh Energy Simulator'}
           </h4>
         </div>
@@ -90,7 +90,7 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -107,7 +107,7 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
                 key={m.id}
                 type="button"
                 onClick={() => setMatId(m.id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${matId === m.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${matId === m.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
               >
                 {hi ? m.hi.split(' ')[0] : m.en.split(' ')[0]}
               </button>
@@ -115,37 +115,37 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
             <button
               type="button"
               onClick={() => setStretchDouble(!stretchDouble)}
-              className={`ml-auto rounded-lg px-2.5 py-1 text-xs font-bold ${stretchDouble ? 'bg-rose-500 text-white' : 'bg-slate-800 text-rose-300'}`}
+              className={`ml-auto rounded-lg px-2.5 py-1 text-xs font-bold ${stretchDouble ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#B42318]'}`}
             >
               {stretchDouble ? (hi ? 'तार 2× खींचा गया (R = 4×!)' : 'Stretched 2× (R = 4×!)') : (hi ? 'तार खींचें (2l → A/2)' : 'Simulate 2× Wire Stretch')}
             </button>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'बैटरी विभवांतर (V)' : 'Voltage V'}</span>
-                <span className="text-amber-300">{voltage} V</span>
+                <span className="text-[#B34700]">{voltage} V</span>
               </div>
               <input type="range" min="1.5" max="12" step="1.5" value={voltage} onChange={(e) => setVoltage(+e.target.value)} className="mt-1 w-full accent-amber-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'तार की लंबाई (l)' : 'Wire Length (l)'}</span>
-                <span className="text-cyan-300">{effL}×</span>
+                <span className="text-[#102A43]">{effL}×</span>
               </div>
               <input type="range" min="1" max="2" step="1" disabled={stretchDouble} value={lenFactor} onChange={(e) => setLenFactor(+e.target.value)} className="mt-1 w-full accent-cyan-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'अनुप्रस्थ काट क्षेत्रफल (A)' : 'Cross-Section Area A'}</span>
-                <span className="text-emerald-300">{effA}×</span>
+                <span className="text-[#1E7A46]">{effA}×</span>
               </div>
               <input type="range" min="0.5" max="2" step="0.5" disabled={stretchDouble} value={areaFactor} onChange={(e) => setAreaFactor(+e.target.value)} className="mt-1 w-full accent-emerald-400" />
             </label>
           </div>
 
-          <svg viewBox="0 0 420 135" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 420 135" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="34" y="28" width="352" height="78" rx="14" fill="none" stroke="#475569" strokeWidth="2.5" />
             <rect x="135" y="16" width="150" height="24" rx="6" fill="#0f172a" stroke={mat.color} strokeWidth="2" />
             <text x="210" y="32" textAnchor="middle" fontSize="10" fontWeight="800" fill={mat.color}>
@@ -171,21 +171,21 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
             <button
               type="button"
               onClick={() => setCircuitMode('series')}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${circuitMode === 'series' ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${circuitMode === 'series' ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {hi ? 'श्रेणीक्रम (Series: 4+6+12 Ω)' : 'Series (4 + 6 + 12 Ω)'}
             </button>
             <button
               type="button"
               onClick={() => setCircuitMode('parallel')}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${circuitMode === 'parallel' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${circuitMode === 'parallel' ? 'bg-[#1E7A46] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {hi ? 'पार्श्वक्रम (Parallel Home: 4∥6∥12 Ω)' : 'Parallel (Home: 4∥6∥12 Ω)'}
             </button>
             <button
               type="button"
               onClick={() => setR2Broken(!r2Broken)}
-              className={`ml-auto rounded-lg px-3 py-1 text-xs font-bold ${r2Broken ? 'bg-rose-500 text-white' : 'bg-slate-800 text-rose-300'}`}
+              className={`ml-auto rounded-lg px-3 py-1 text-xs font-bold ${r2Broken ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#B42318]'}`}
             >
               {r2Broken ? (hi ? 'बल्ब R₂ फ्यूज है! (पुनः जोड़ें)' : 'Bulb R₂ FUSED! (Fix)') : (hi ? 'R₂ बल्ब फ्यूज करके देखें' : 'Simulate R₂ Bulb Break')}
             </button>
@@ -197,9 +197,9 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
               { name: 'R₂ = 6 Ω', cur: i2, alive: !r2Broken },
               { name: 'R₃ = 12 Ω', cur: i3, alive: !(circuitMode === 'series' && r2Broken) },
             ].map((b, idx) => (
-              <div key={idx} className={`rounded-xl p-2.5 border ${b.alive ? 'bg-emerald-950/50 border-emerald-500/40' : 'bg-rose-950/40 border-rose-500/40'}`}>
-                <div className="text-slate-300">{b.name}</div>
-                <div className={`text-sm font-extrabold ${b.alive ? 'text-amber-300' : 'text-rose-400'}`}>
+              <div key={idx} className={`rounded-xl p-2.5 border ${b.alive ? 'bg-[#E7F3EC] border-[#BFDCCB]' : 'bg-[#FBEDEB] border-[#EFC4C0]'}`}>
+                <div className="text-[#5B6570]">{b.name}</div>
+                <div className={`text-sm font-extrabold ${b.alive ? 'text-[#B34700]' : 'text-[#B42318]'}`}>
                   {b.alive ? `💡 ${b.cur} A ON` : hi ? '⚫ बंद (OFF)' : '⚫ OFF'}
                 </div>
               </div>
@@ -207,17 +207,17 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center text-xs font-bold">
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'तुल्य प्रतिरोध R_eq' : 'Total Req'}</div>
-              <div className="text-sm text-cyan-300">{req === Infinity ? '∞ (Open)' : `${req} Ω`}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'तुल्य प्रतिरोध R_eq' : 'Total Req'}</div>
+              <div className="text-sm text-[#102A43]">{req === Infinity ? '∞ (Open)' : `${req} Ω`}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'कुल धारा (12 V से)' : 'Main Current (12V)'}</div>
-              <div className="text-sm text-emerald-300">{totalI} A</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'कुल धारा (12 V से)' : 'Main Current (12V)'}</div>
+              <div className="text-sm text-[#1E7A46]">{totalI} A</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'निष्कर्ष' : 'Result'}</div>
-              <div className="text-[11px] text-amber-300">
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'निष्कर्ष' : 'Result'}</div>
+              <div className="text-[11px] text-[#B34700]">
                 {circuitMode === 'parallel'
                   ? hi ? 'पार्श्व में R_eq < 4Ω (सबसे छोटे से कम)!' : 'Parallel Req < smallest R (4 Ω)!'
                   : hi ? 'श्रेणी में R_eq > 12Ω & 1 बंद → सब बंद!' : 'Series: Req > largest R!'}
@@ -230,45 +230,45 @@ export function ElectricityCircuitLabSVG({ lang = 'hi' }) {
       {tab === 'kwh' && (
         <div className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'उपकरण शक्ति (P)' : 'Appliance Power'}</span>
-                <span className="text-amber-300">{powerW} W</span>
+                <span className="text-[#B34700]">{powerW} W</span>
               </div>
               <input type="range" min="100" max="2000" step="100" value={powerW} onChange={(e) => setPowerW(+e.target.value)} className="mt-1 w-full accent-amber-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'दैनिक समय / दिन' : 'Hours/day (30d)'}</span>
-                <span className="text-cyan-300">{hoursDay} h × {days}d</span>
+                <span className="text-[#102A43]">{hoursDay} h × {days}d</span>
               </div>
               <input type="range" min="1" max="12" step="1" value={hoursDay} onChange={(e) => setHoursDay(+e.target.value)} className="mt-1 w-full accent-cyan-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? '100W बल्ब @ वोल्टेज (Ex Q3)' : '100W@220V Bulb Test'}</span>
-                <span className="text-rose-300">{bulbVolt} V → {bulbActualW} W</span>
+                <span className="text-[#B42318]">{bulbVolt} V → {bulbActualW} W</span>
               </div>
               <input type="range" min="110" max="220" step="55" value={bulbVolt} onChange={(e) => setBulbVolt(+e.target.value)} className="mt-1 w-full accent-rose-400" />
             </label>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'मासिक यूनिट (kWh)' : 'Total Units'}</div>
-              <div className="text-sm text-emerald-300">{totalKwh.toFixed(1)} kWh</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'मासिक यूनिट (kWh)' : 'Total Units'}</div>
+              <div className="text-sm text-[#1E7A46]">{totalKwh.toFixed(1)} kWh</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'ऊर्जा (Joules में)' : 'Energy (MJ)'}</div>
-              <div className="text-sm text-cyan-300">{joulesMJ} × 10⁶ J</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'ऊर्जा (Joules में)' : 'Energy (MJ)'}</div>
+              <div className="text-sm text-[#102A43]">{joulesMJ} × 10⁶ J</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? '220V धारा व फ्यूज' : 'Current & Fuse'}</div>
-              <div className="text-sm text-rose-300">{ratedI} A ({fuseRec} fuse)</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? '220V धारा व फ्यूज' : 'Current & Fuse'}</div>
+              <div className="text-sm text-[#B42318]">{ratedI} A ({fuseRec} fuse)</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? `बिल (₹${rateRs}/यूनिट)` : `Bill (₹${rateRs}/u)`}</div>
-              <div className="text-sm text-amber-300">₹ {billRs}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? `बिल (₹${rateRs}/यूनिट)` : `Bill (₹${rateRs}/u)`}</div>
+              <div className="text-sm text-[#B34700]">₹ {billRs}</div>
             </div>
           </div>
         </div>

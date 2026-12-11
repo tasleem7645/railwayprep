@@ -126,9 +126,9 @@ export default function DiversityTaxonomyHierarchyLabSVG({ lang = 'hi' }) {
   const vCur = VERTEBRATE_ANIMALS.find((x) => x.id === vId) || VERTEBRATE_ANIMALS[0];
 
   return (
-    <div className="my-5 rounded-2xl border border-slate-700/70 bg-slate-900/90 p-4 text-slate-100 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#E3EAF2] bg-[#F5F8FC] p-4 text-[#243B53] shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-extrabold text-emerald-300">
+        <div className="text-sm font-extrabold text-[#1E7A46]">
           {hi ? '🧬 इंटरैक्टिव 3-इन-1 वर्गीकरण प्रयोगशाला: 5-जगत निर्णय, पादप 5 वर्ग एवं कशेरुकी हृदय व पदानुक्रम' : '🧬 Interactive 3-in-1 Taxonomy Lab: 5-Kingdom Keys, Plant Divisions & Vertebrate Hearts'}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -142,7 +142,7 @@ export default function DiversityTaxonomyHierarchyLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                tab === t.id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#1E7A46] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {hi ? t.hi : t.en}
@@ -160,26 +160,26 @@ export default function DiversityTaxonomyHierarchyLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setKId(item.id)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
-                  kId === item.id ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                  kId === item.id ? 'border-[#C9DCEC] bg-[#EEF3F9] text-[#102A43]' : 'border-[#E3EAF2] bg-[#E3EAF2]/70 text-[#5B6570]'
                 }`}
               >
                 {hi ? item.label.hi : item.label.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 text-xs leading-relaxed">
-            <div className="font-extrabold text-cyan-300">{hi ? kCur.label.hi : kCur.label.en}</div>
+          <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 text-xs leading-relaxed">
+            <div className="font-extrabold text-[#102A43]">{hi ? kCur.label.hi : kCur.label.en}</div>
             <div className="mt-1 grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'केंद्रक स्तर: ' : 'Nucleus / Level: '}</span>
-                <span className="font-bold text-emerald-300">{hi ? kCur.nucleus.hi : kCur.nucleus.en}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'केंद्रक स्तर: ' : 'Nucleus / Level: '}</span>
+                <span className="font-bold text-[#1E7A46]">{hi ? kCur.nucleus.hi : kCur.nucleus.en}</span>
               </div>
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'कोशिका भित्ति: ' : 'Cell Wall: '}</span>
-                <span className="font-bold text-amber-300">{hi ? kCur.wall.hi : kCur.wall.en}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'कोशिका भित्ति: ' : 'Cell Wall: '}</span>
+                <span className="font-bold text-[#B34700]">{hi ? kCur.wall.hi : kCur.wall.en}</span>
               </div>
             </div>
-            <p className="mt-2.5 text-slate-200">{hi ? kCur.fact.hi : kCur.fact.en}</p>
+            <p className="mt-2.5 text-[#243B53]">{hi ? kCur.fact.hi : kCur.fact.en}</p>
           </div>
         </div>
       )}
@@ -193,25 +193,25 @@ export default function DiversityTaxonomyHierarchyLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setPId(p.id)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
-                  pId === p.id ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                  pId === p.id ? 'border-[#BFDCCB] bg-[#E7F3EC] text-[#1E7A46]' : 'border-[#E3EAF2] bg-[#E3EAF2]/70 text-[#5B6570]'
                 }`}
               >
                 {hi ? p.label.hi : p.label.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 text-xs leading-relaxed">
+          <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 text-xs leading-relaxed">
             <div className="grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'संवहनी ऊतक (Xylem/Phloem): ' : 'Vascular Tissue: '}</span>
-                <span className="font-bold text-emerald-300">{hi ? pCur.vascular.hi : pCur.vascular.en}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'संवहनी ऊतक (Xylem/Phloem): ' : 'Vascular Tissue: '}</span>
+                <span className="font-bold text-[#1E7A46]">{hi ? pCur.vascular.hi : pCur.vascular.en}</span>
               </div>
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'बीज / फल स्थिति: ' : 'Seeds / Enclosure: '}</span>
-                <span className="font-bold text-amber-300">{hi ? pCur.seeds.hi : pCur.seeds.en}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'बीज / फल स्थिति: ' : 'Seeds / Enclosure: '}</span>
+                <span className="font-bold text-[#B34700]">{hi ? pCur.seeds.hi : pCur.seeds.en}</span>
               </div>
             </div>
-            <p className="mt-2.5 text-slate-200">{hi ? pCur.ex.hi : pCur.ex.en}</p>
+            <p className="mt-2.5 text-[#243B53]">{hi ? pCur.ex.hi : pCur.ex.en}</p>
           </div>
         </div>
       )}
@@ -225,26 +225,26 @@ export default function DiversityTaxonomyHierarchyLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setVId(v.id)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
-                  vId === v.id ? 'border-rose-400 bg-rose-500/20 text-rose-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                  vId === v.id ? 'border-[#EFC4C0] bg-[#FBEDEB] text-[#B42318]' : 'border-[#E3EAF2] bg-[#E3EAF2]/70 text-[#5B6570]'
                 }`}
               >
                 {hi ? v.label.hi : v.label.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 text-xs leading-relaxed">
+          <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 text-xs leading-relaxed">
             <div className="grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'हृदय कक्ष संख्या: ' : 'Heart Chambers: '}</span>
-                <span className="font-bold text-rose-300">{hi ? vCur.heart.hi : vCur.heart.en}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'हृदय कक्ष संख्या: ' : 'Heart Chambers: '}</span>
+                <span className="font-bold text-[#B42318]">{hi ? vCur.heart.hi : vCur.heart.en}</span>
               </div>
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'रक्त ताप व मुख्य लक्षण: ' : 'Thermoregulation & Traits: '}</span>
-                <span className="font-bold text-cyan-300">{hi ? vCur.blood.hi : vCur.blood.en}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'रक्त ताप व मुख्य लक्षण: ' : 'Thermoregulation & Traits: '}</span>
+                <span className="font-bold text-[#102A43]">{hi ? vCur.blood.hi : vCur.blood.en}</span>
               </div>
             </div>
-            <div className="mt-2.5 rounded-lg bg-slate-900/90 p-2.5 text-slate-200">
-              <span className="font-bold text-amber-300">{hi ? '7-स्तरीय पदानुक्रम व द्विपद नियम: ' : '7-Rank Hierarchy & Binomial: '}</span>
+            <div className="mt-2.5 rounded-lg bg-[#F5F8FC] p-2.5 text-[#243B53]">
+              <span className="font-bold text-[#B34700]">{hi ? '7-स्तरीय पदानुक्रम व द्विपद नियम: ' : '7-Rank Hierarchy & Binomial: '}</span>
               {hi ? 'जगत → संघ/प्रभाग → वर्ग → गण → कुल → वंश → जाति (बाघ: Panthera tigris | मटर: Pisum sativum — वंश बड़ा अक्षर, जाति छोटा अक्षर, मुद्रण में तिरछा व हाथ से अलग रेखांकन!)' : 'Kingdom → Phylum/Division → Class → Order → Family → Genus → Species (`Panthera tigris`, `Pisum sativum` — Capital Genus, lowercase species, italicised or separately underlined!).'}
             </div>
           </div>

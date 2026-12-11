@@ -34,17 +34,17 @@ export default function InfographicTemplateSVG({
   return (
     <>
       <div
-        className={`relative rounded-2xl border border-slate-800/90 bg-slate-950/60 p-2.5 sm:p-4 shadow-lg overflow-hidden ${className}`}
+        className={`relative rounded-2xl border border-[#E3EAF2] bg-[#F5F8FC] p-2.5 sm:p-4 shadow-lg overflow-hidden ${className}`}
       >
         <div className="flex items-center justify-between gap-2 mb-2 px-1">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-teal-400">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#102A43]">
             <Sparkles className="w-3 h-3" />
             <span>{badgeLabel || (lang === 'hi' ? 'विज़ुअल इन्फोग्राफिक नोट्स' : 'Visual Concept Infographic')}</span>
           </span>
           <button
             type="button"
             onClick={() => setZoomed(true)}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-300 hover:text-white cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#F5F8FC] hover:bg-[#EEF3F9] border border-[#E3EAF2] text-[10px] font-bold text-[#5B6570] hover:text-[#102A43] cursor-pointer transition-colors"
             title="Expand infographic"
           >
             <Maximize2 className="w-3 h-3" />
@@ -65,13 +65,13 @@ export default function InfographicTemplateSVG({
           onClick={() => setZoomed(false)}
         >
           <div
-            className="relative w-full max-w-5xl max-h-[92vh] overflow-auto rounded-2xl border border-slate-700 bg-slate-950 p-3 sm:p-5 shadow-2xl"
+            className="relative w-full max-w-5xl max-h-[92vh] overflow-auto rounded-2xl border border-[#E3EAF2] bg-[#F5F8FC] p-3 sm:p-5 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setZoomed(false)}
-              className="sticky top-0 float-right z-10 p-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer"
+              className="sticky top-0 float-right z-10 p-2 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] hover:text-[#102A43] cursor-pointer"
               aria-label="Close infographic zoom"
             >
               <X className="w-4 h-4" />

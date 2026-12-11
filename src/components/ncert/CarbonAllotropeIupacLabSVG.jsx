@@ -123,13 +123,13 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
   const rxn = REACTIONS.find((r) => r.id === rxnId) || REACTIONS[0];
 
   return (
-    <div className="my-5 rounded-2xl border border-blue-500/30 bg-slate-900/85 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-blue-500/30 bg-[#F5F8FC] p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="inline-block rounded-full bg-blue-500/20 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
             {hi ? 'इंटरैक्टिव कार्बन अपररूप, IUPAC नामपद्धति व अभिक्रिया लैब (NCERT 4.1–4.5)' : 'Interactive Carbon Allotropes, IUPAC Nomenclature & Reaction Lab (NCERT 4.1–4.5)'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'हीरा-ग्रेफाइट-C₆₀, समजातीय IUPAC बिल्डर व एथेनॉल-एस्टर-मिसेल लैब' : 'Diamond vs Graphite vs C₆₀, Homologous IUPAC Builder & Reaction Studio'}
           </h4>
         </div>
@@ -144,7 +144,7 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-blue-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-blue-400 text-[#102A43]' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -166,14 +166,14 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setAllo(b.id)}
                 className={`rounded-lg px-3 py-1 text-xs font-bold ${
-                  allo === b.id ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  allo === b.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {b.label}
               </button>
             ))}
           </div>
-          <svg viewBox="0 0 640 148" className="w-full rounded-xl bg-slate-950/90 border border-slate-800">
+          <svg viewBox="0 0 640 148" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="14" y="16" width="160" height="116" rx="10" fill="#0f172a" stroke={alloInfo.color} strokeWidth="2" />
             {allo === 'diamond' && (
               <>
@@ -224,7 +224,7 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setNC(r.c)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
-                  effC === r.c ? 'bg-teal-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  effC === r.c ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {hi ? r.hi : `${r.en} (C${r.c})`}
@@ -238,7 +238,7 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setFam(f.id)}
                 className={`rounded-lg px-2 py-1 text-[11px] font-bold ${
-                  fam === f.id ? 'bg-purple-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  fam === f.id ? 'bg-purple-400 text-[#102A43]' : 'bg-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {hi ? f.labelHi : f.labelEn}
@@ -246,20 +246,20 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
             ))}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
-            <div className="rounded-lg bg-slate-800 p-2.5">
-              <div className="text-slate-400">{hi ? 'IUPAC नाम' : 'IUPAC Name'}</div>
-              <div className="text-sm text-cyan-300">{compMap.nameEn}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2.5">
+              <div className="text-[#5B6570]">{hi ? 'IUPAC नाम' : 'IUPAC Name'}</div>
+              <div className="text-sm text-[#102A43]">{compMap.nameEn}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2.5">
-              <div className="text-slate-400">{hi ? 'आण्विक सूत्र' : 'Formula'}</div>
-              <div className="text-sm text-amber-300">{compMap.formula}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2.5">
+              <div className="text-[#5B6570]">{hi ? 'आण्विक सूत्र' : 'Formula'}</div>
+              <div className="text-sm text-[#B34700]">{compMap.formula}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2.5">
-              <div className="text-slate-400">{hi ? 'सहसंयोजी आबंध युग्म' : 'Covalent Pairs'}</div>
-              <div className="text-sm text-emerald-300">{compMap.bonds} {hi ? 'आबंध' : 'bonds'}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2.5">
+              <div className="text-[#5B6570]">{hi ? 'सहसंयोजी आबंध युग्म' : 'Covalent Pairs'}</div>
+              <div className="text-sm text-[#1E7A46]">{compMap.bonds} {hi ? 'आबंध' : 'bonds'}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2.5">
-              <div className="text-slate-400">{hi ? 'समजातीय अंतर व गुण' : 'Homologous Trait'}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2.5">
+              <div className="text-[#5B6570]">{hi ? 'समजातीय अंतर व गुण' : 'Homologous Trait'}</div>
               <div className="text-[11px] text-purple-300">{compMap.typeHi}</div>
             </div>
           </div>
@@ -275,16 +275,16 @@ export function CarbonAllotropeIupacLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setRxnId(r.id)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
-                  rxnId === r.id ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  rxnId === r.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {hi ? r.hi : r.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-amber-500/30 bg-slate-950/80 p-3 space-y-1.5">
-            <div className="font-mono text-xs font-extrabold text-cyan-300">{rxn.eq}</div>
-            <p className="text-xs leading-relaxed text-slate-200">{hi ? rxn.descHi : rxn.descEn}</p>
+          <div className="rounded-xl border border-[#F5C6A8] bg-[#F5F8FC] p-3 space-y-1.5">
+            <div className="font-mono text-xs font-extrabold text-[#102A43]">{rxn.eq}</div>
+            <p className="text-xs leading-relaxed text-[#243B53]">{hi ? rxn.descHi : rxn.descEn}</p>
           </div>
         </div>
       )}

@@ -189,18 +189,18 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
   const currentBodmas = BODMAS_PRESETS[bodmasIdx];
 
   return (
-    <div className="rounded-3xl bg-[#070E1D] border border-teal-500/35 p-4 sm:p-6 space-y-4 shadow-xl">
+    <div className="rounded-2xl bg-white border border-[#C9DCEC] p-4 sm:p-6 space-y-4 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
       {/* Header + 5 Lab Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E3EAF2]">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-[#EEF3F9] text-[#102A43] flex items-center justify-center">
             <Calculator className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm sm:text-base font-black text-white">
+            <h3 className="text-sm sm:text-base font-extrabold text-[#102A43]">
               {isHi ? 'इंटरैक्टिव मैथ्स 5-इन-1 सिम्युलेटर लैब (Ch 1)' : 'Interactive 5-in-1 Number System Concept Lab'}
             </h3>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#5B6570]">
               {isHi ? 'संख्याएं बदलकर खुद नियम और ट्रिक्स लाइव देखें' : 'Experiment live with PYQ numbers, cycles, bells & VBODMAS'}
             </p>
           </div>
@@ -213,10 +213,10 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
             key={t.id}
             type="button"
             onClick={() => setActiveTab(t.id)}
-            className={`px-3 py-1.5 rounded-xl text-[11px] font-black border cursor-pointer transition-all ${
+            className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold border cursor-pointer transition-all ${
               activeTab === t.id
-                ? 'bg-teal-500 text-slate-950 border-teal-300 shadow-md shadow-teal-950/50'
-                : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600'
+                ? 'bg-[#C24E0A] text-white border-[#C9DCEC] shadow-md '
+                : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#C9DCEC]'
             }`}
           >
             {isHi ? t.label.hi : t.label.en}
@@ -234,7 +234,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
               value={numStr}
               onChange={(e) => setNumStr(e.target.value.replace(/\D/g, '').slice(0, 9))}
               placeholder="Enter any integer..."
-              className="px-3.5 py-2 rounded-xl bg-slate-950 border border-teal-500/40 text-sm font-black text-teal-300 w-44 focus:outline-none focus:border-teal-400"
+              className="px-3.5 py-2 rounded-xl bg-[#F5F8FC] border border-[#C9DCEC] text-sm font-extrabold text-[#102A43] w-44 focus:outline-none focus:border-[#C9DCEC]"
             />
             {DIV_PRESETS.map((pr) => (
               <button
@@ -243,8 +243,8 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                 onClick={() => setNumStr(pr.val)}
                 className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold border cursor-pointer ${
                   numStr === pr.val
-                    ? 'bg-amber-400 text-slate-950 border-amber-300'
-                    : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/50'
+                    ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                    : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#F5C6A8]'
                 }`}
               >
                 {pr.label}
@@ -253,8 +253,8 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
           </div>
 
           {/* Alternating Digit X-Ray Visual */}
-          <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-            <div className="text-[11px] font-bold text-slate-400">
+          <div className="p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-2">
+            <div className="text-[11px] font-bold text-[#5B6570]">
               {isHi
                 ? 'विषम (हरे) बनाम सम (नीले) स्थानों का एक्स-रे + 9 व 11 विभाज्यता जांच:'
                 : 'Odd-Place (Green) vs Even-Place (Blue) Digit X-Ray for 11 & Digital Sum (C9):'}
@@ -267,35 +267,35 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                     key={idx}
                     className={`w-10 h-12 rounded-xl border flex flex-col items-center justify-center ${
                       isOddPos
-                        ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300'
+                        ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]'
                         : 'bg-sky-950/40 border-sky-500/50 text-sky-300'
                     }`}
                   >
-                    <span className="text-base font-black">{d}</span>
+                    <span className="text-base font-extrabold">{d}</span>
                     <span className="text-[9px] font-bold opacity-80">{isOddPos ? 'Odd' : 'Even'}</span>
                   </div>
                 );
               })}
 
               <div className="ml-auto flex flex-wrap gap-2 text-xs">
-                <div className="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-200">
-                  <b>C9 (Digital Sum):</b> {divStats.digitSum} → <span className="text-amber-300 font-black">{divStats.c9}</span>
+                <div className="px-3 py-1.5 rounded-xl bg-[#FFF3EC] border border-[#F5C6A8] text-[#B34700]">
+                  <b>C9 (Digital Sum):</b> {divStats.digitSum} → <span className="text-[#B34700] font-extrabold">{divStats.c9}</span>
                 </div>
-                <div className="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-200">
-                  <b>11 Diff:</b> |{divStats.oddSum} − {divStats.evenSum}| = <span className="font-black">{Math.abs(divStats.altDiff)}</span>
+                <div className="px-3 py-1.5 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC] text-[#102A43]">
+                  <b>11 Diff:</b> |{divStats.oddSum} − {divStats.evenSum}| = <span className="font-extrabold">{Math.abs(divStats.altDiff)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="text-[11px] text-slate-300 pt-1 flex flex-wrap gap-x-4 gap-y-1">
+            <div className="text-[11px] text-[#5B6570] pt-1 flex flex-wrap gap-x-4 gap-y-1">
               <span>
-                <b className="text-teal-300">{isHi ? 'अभाज्य गुणनखंड:' : 'Prime Factorization:'}</b>{' '}
+                <b className="text-[#102A43]">{isHi ? 'अभाज्य गुणनखंड:' : 'Prime Factorization:'}</b>{' '}
                 {divStats.factors.length
                   ? divStats.factors.map(([p, e]) => (e > 1 ? `${p}^${e}` : `${p}`)).join(' × ')
                   : '1'}
               </span>
               <span>
-                <b className="text-violet-300">{isHi ? 'कुल गुणनखंड (Factors):' : 'Total Divisors:'}</b>{' '}
+                <b className="text-[#5B4CAD]">{isHi ? 'कुल गुणनखंड (Factors):' : 'Total Divisors:'}</b>{' '}
                 {divStats.totalFactors}
               </span>
             </div>
@@ -308,14 +308,14 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                 key={r.d}
                 className={`p-2.5 rounded-xl border text-xs flex flex-col justify-between gap-1 ${
                   r.ok
-                    ? 'bg-emerald-950/35 border-emerald-500/50 text-emerald-100'
-                    : 'bg-slate-900/60 border-slate-800 text-slate-400'
+                    ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]'
+                    : 'bg-white border-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
-                <div className="flex items-center justify-between font-black">
+                <div className="flex items-center justify-between font-extrabold">
                   <span>÷ {r.d}</span>
                   {r.ok ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" />
                   ) : (
                     <XCircle className="w-3.5 h-3.5 text-slate-600" />
                   )}
@@ -332,7 +332,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div className="md:col-span-7 space-y-3">
             <div>
-              <div className="text-[11px] font-bold text-slate-400 mb-1.5">
+              <div className="text-[11px] font-bold text-[#5B6570] mb-1.5">
                 {isHi ? 'आधार का इकाई अंक चुनें (Base Unit Digit):' : 'Select Base Unit Digit (0–9):'}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -341,10 +341,10 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                     key={d}
                     type="button"
                     onClick={() => setBaseDigit(d)}
-                    className={`w-9 h-9 rounded-xl font-black text-sm border cursor-pointer ${
+                    className={`w-9 h-9 rounded-xl font-extrabold text-sm border cursor-pointer ${
                       baseDigit === d
-                        ? 'bg-amber-400 text-slate-950 border-amber-200'
-                        : 'bg-slate-900 border-slate-700 text-slate-200'
+                        ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                        : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#243B53]'
                     }`}
                   >
                     {d}
@@ -354,9 +354,9 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-[11px] font-bold text-slate-300 mb-1">
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#5B6570] mb-1">
                 <span>{isHi ? 'घात (Exponent n):' : 'Power (n):'}</span>
-                <span className="text-amber-300 font-black">n = {powerVal}</span>
+                <span className="text-[#B34700] font-extrabold">n = {powerVal}</span>
               </div>
               <input
                 type="range"
@@ -372,7 +372,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                     key={pv}
                     type="button"
                     onClick={() => setPowerVal(pv)}
-                    className="px-2 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300 hover:border-teal-400 cursor-pointer"
+                    className="px-2 py-1 rounded-lg bg-[#F5F8FC] border border-[#E3EAF2] text-[10px] font-bold text-[#5B6570] hover:border-[#C9DCEC] cursor-pointer"
                   >
                     n={pv}
                   </button>
@@ -380,21 +380,21 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-1">
-              <div className="text-teal-300 font-black">
+            <div className="p-3 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] text-xs space-y-1">
+              <div className="text-[#102A43] font-extrabold">
                 {isHi
                   ? `चक्र लंबाई (Cycle) = ${unitInfo.len} ⇒ ${powerVal} ÷ ${unitInfo.len} का शेष = ${unitInfo.rem === 0 ? `${unitInfo.len} (r=0)` : unitInfo.rem}`
                   : `Cycle Length = ${unitInfo.len} => ${powerVal} mod ${unitInfo.len} = ${unitInfo.rem === 0 ? `${unitInfo.len} (Remainder 0)` : unitInfo.rem}`}
               </div>
-              <div className="text-slate-300">
+              <div className="text-[#5B6570]">
                 {isHi ? 'चक्र मान: ' : 'Cycle sequence: '}
                 {unitInfo.cyc.map((val, idx) => (
                   <span
                     key={idx}
-                    className={`inline-block px-2 py-0.5 mx-0.5 rounded font-black ${
+                    className={`inline-block px-2 py-0.5 mx-0.5 rounded font-extrabold ${
                       idx === unitInfo.activeIdx
-                        ? 'bg-emerald-500 text-slate-950'
-                        : 'bg-slate-800 text-slate-300'
+                        ? 'bg-[#1E7A46] text-white'
+                        : 'bg-[#E3EAF2] text-[#5B6570]'
                     }`}
                   >
                     {val}
@@ -404,7 +404,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-950 border border-slate-800">
+          <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <svg viewBox="0 0 220 180" className="w-48 h-40">
               <circle cx="110" cy="86" r="56" fill="none" stroke="#1E293B" strokeWidth="8" />
               <circle
@@ -460,32 +460,32 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <label className="flex items-center gap-1.5 text-cyan-300 font-bold">
+              <label className="flex items-center gap-1.5 text-[#102A43] font-bold">
                 <span>Bell A:</span>
                 <select
                   value={bellA}
                   onChange={(e) => { setBellA(Number(e.target.value)); setTickSec(0); }}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white"
+                  className="bg-[#F5F8FC] border border-[#E3EAF2] rounded-lg px-2 py-1 text-[#102A43]"
                 >
                   {[4, 6, 8, 9, 10, 12].map((v) => <option key={v} value={v}>{v}s</option>)}
                 </select>
               </label>
-              <label className="flex items-center gap-1.5 text-amber-300 font-bold">
+              <label className="flex items-center gap-1.5 text-[#B34700] font-bold">
                 <span>Bell B:</span>
                 <select
                   value={bellB}
                   onChange={(e) => { setBellB(Number(e.target.value)); setTickSec(0); }}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white"
+                  className="bg-[#F5F8FC] border border-[#E3EAF2] rounded-lg px-2 py-1 text-[#102A43]"
                 >
                   {[6, 8, 9, 12, 15, 18].map((v) => <option key={v} value={v}>{v}s</option>)}
                 </select>
               </label>
-              <label className="flex items-center gap-1.5 text-emerald-300 font-bold">
+              <label className="flex items-center gap-1.5 text-[#1E7A46] font-bold">
                 <span>Bell C:</span>
                 <select
                   value={bellC}
                   onChange={(e) => { setBellC(Number(e.target.value)); setTickSec(0); }}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white"
+                  className="bg-[#F5F8FC] border border-[#E3EAF2] rounded-lg px-2 py-1 text-[#102A43]"
                 >
                   {[9, 12, 15, 18, 20, 24].map((v) => <option key={v} value={v}>{v}s</option>)}
                 </select>
@@ -496,7 +496,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
               <button
                 type="button"
                 onClick={() => setBellPlaying((p) => !p)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-500 text-slate-950 text-xs font-black cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#C24E0A] text-white text-xs font-extrabold cursor-pointer"
               >
                 {bellPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{bellPlaying ? 'Pause' : isHi ? 'एनिमेशन चलाएं' : 'Play Sync'}</span>
@@ -504,20 +504,20 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
               <button
                 type="button"
                 onClick={() => { setBellPlaying(false); setTickSec(0); }}
-                className="p-1.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] hover:text-[#102A43] cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-3">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className="text-slate-300">
-                ⏱️ {isHi ? 'समय:' : 'Elapsed:'} <b className="text-white text-sm">{tickSec}s</b> / {syncLcm}s
+              <span className="text-[#5B6570]">
+                ⏱️ {isHi ? 'समय:' : 'Elapsed:'} <b className="text-[#102A43] text-sm">{tickSec}s</b> / {syncLcm}s
               </span>
-              <span className="text-emerald-300">
-                HCF = {syncHcf}  •  <b className="text-amber-300">LCM (एक साथ बजेंगी) = {syncLcm}s</b>
+              <span className="text-[#1E7A46]">
+                HCF = {syncHcf}  •  <b className="text-[#B34700]">LCM (एक साथ बजेंगी) = {syncLcm}s</b>
               </span>
             </div>
 
@@ -532,20 +532,20 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
               return (
                 <div key={b.label} className="space-y-1">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-bold text-slate-200">{b.label}</span>
+                    <span className="font-bold text-[#243B53]">{b.label}</span>
                     <span
-                      className={`px-2 py-0.5 rounded-full font-black text-[10px] transition-all ${
+                      className={`px-2 py-0.5 rounded-full font-extrabold text-[10px] transition-all ${
                         allRing
-                          ? 'bg-emerald-500 text-slate-950 animate-pulse'
+                          ? 'bg-[#1E7A46] text-white animate-pulse'
                           : rings
-                          ? 'bg-amber-400 text-slate-950'
-                          : 'bg-slate-900 text-slate-500'
+                          ? 'bg-[#C24E0A] text-white'
+                          : 'bg-[#F5F8FC] text-[#5B6570]'
                       }`}
                     >
                       {allRing ? '🔔 ALL TOGETHER (LCM)!' : rings ? '🔔 RING!' : `${b.period - (tickSec % b.period)}s left`}
                     </span>
                   </div>
-                  <div className="h-2.5 rounded-full bg-slate-900 overflow-hidden border border-slate-800 relative">
+                  <div className="h-2.5 rounded-full bg-[#F5F8FC] overflow-hidden border border-[#E3EAF2] relative">
                     <div
                       className="h-full transition-all duration-200"
                       style={{ width: `${pct}%`, backgroundColor: b.color }}
@@ -569,8 +569,8 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                 onClick={() => { setBodmasIdx(i); setBodmasStep(0); }}
                 className={`px-3 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${
                   bodmasIdx === i
-                    ? 'bg-amber-400 text-slate-950 border-amber-300'
-                    : 'bg-slate-900 border-slate-700 text-slate-300'
+                    ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                    : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {isHi ? p.title.hi : p.title.en}
@@ -578,18 +578,18 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
             ))}
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-            <div className="text-[11px] font-black text-amber-300 uppercase">
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-3">
+            <div className="text-[11px] font-extrabold text-[#B34700] uppercase">
               {isHi
                 ? `चरण ${bodmasStep + 1} / ${currentBodmas.steps.length} — सक्रिय क्रिया: ${currentBodmas.steps[bodmasStep].active}`
                 : `Step ${bodmasStep + 1} of ${currentBodmas.steps.length} — Active Operation: ${currentBodmas.steps[bodmasStep].active}`}
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-900 border border-teal-500/40 font-mono text-sm sm:text-base font-black text-white overflow-x-auto">
+            <div className="p-3.5 rounded-xl bg-[#F5F8FC] border border-[#C9DCEC] font-mono text-sm sm:text-base font-extrabold text-[#102A43] overflow-x-auto">
               {currentBodmas.steps[bodmasStep].expr}
             </div>
 
-            <div className="text-xs sm:text-sm text-teal-200 leading-relaxed">
+            <div className="text-xs sm:text-sm text-[#102A43] leading-relaxed">
               {isHi
                 ? currentBodmas.steps[bodmasStep].note.hi
                 : currentBodmas.steps[bodmasStep].note.en}
@@ -600,7 +600,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                 type="button"
                 disabled={bodmasStep === 0}
                 onClick={() => setBodmasStep((s) => Math.max(0, s - 1))}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 disabled:opacity-40 text-xs font-bold text-slate-200 cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-[#E3EAF2] disabled:opacity-40 text-xs font-bold text-[#243B53] cursor-pointer"
               >
                 ← Prev
               </button>
@@ -609,7 +609,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                 onClick={() =>
                   setBodmasStep((s) => (s + 1 >= currentBodmas.steps.length ? 0 : s + 1))
                 }
-                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black cursor-pointer"
+                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-lg bg-[#1E7A46] text-white text-xs font-extrabold cursor-pointer"
               >
                 <span>
                   {bodmasStep + 1 >= currentBodmas.steps.length
@@ -633,33 +633,33 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
           <div className="md:col-span-6 space-y-3 text-xs">
             <div className="grid grid-cols-3 gap-2">
               <label className="space-y-1">
-                <span className="text-slate-400 font-bold block">{isHi ? 'पूर्ण भाग' : 'Integer'}</span>
+                <span className="text-[#5B6570] font-bold block">{isHi ? 'पूर्ण भाग' : 'Integer'}</span>
                 <input
                   type="number"
                   min={0}
                   max={9}
                   value={intPart}
                   onChange={(e) => setIntPart(Math.max(0, Math.min(9, Number(e.target.value) || 0)))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-black"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#102A43] font-extrabold"
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-rose-300 font-bold block">{isHi ? 'बिना बार अंक' : 'Non-Bar Digits'}</span>
+                <span className="text-[#B42318] font-bold block">{isHi ? 'बिना बार अंक' : 'Non-Bar Digits'}</span>
                 <input
                   type="text"
                   value={nonRep}
                   onChange={(e) => setNonRep(e.target.value.replace(/\D/g, '').slice(0, 2))}
                   placeholder="empty or 2"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-rose-500/40 text-rose-200 font-black"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5F8FC] border border-[#EFC4C0] text-[#B42318] font-extrabold"
                 />
               </label>
               <label className="space-y-1">
-                <span className="text-emerald-300 font-bold block">{isHi ? 'बार वाले अंक' : 'Bar Digits'}</span>
+                <span className="text-[#1E7A46] font-bold block">{isHi ? 'बार वाले अंक' : 'Bar Digits'}</span>
                 <input
                   type="text"
                   value={repPart}
                   onChange={(e) => setRepPart((e.target.value.replace(/\D/g, '') || '3').slice(0, 2))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-emerald-500/40 text-emerald-200 font-black"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5F8FC] border border-[#BFDCCB] text-[#1E7A46] font-extrabold"
                 />
               </label>
             </div>
@@ -675,7 +675,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                   key={p.l}
                   type="button"
                   onClick={() => { setIntPart(p.i); setNonRep(p.nr); setRepPart(p.rp); }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[10px] font-bold text-slate-300 hover:border-teal-400 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#F5F8FC] border border-[#E3EAF2] text-[10px] font-bold text-[#5B6570] hover:border-[#C9DCEC] cursor-pointer"
                 >
                   {p.l}
                 </button>
@@ -683,25 +683,25 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <div className="md:col-span-6 p-4 rounded-2xl bg-slate-950 border border-teal-500/35 space-y-2 text-xs">
-            <div className="text-sm font-black text-white">
+          <div className="md:col-span-6 p-4 rounded-2xl bg-[#F5F8FC] border border-[#C9DCEC] space-y-2 text-xs">
+            <div className="text-sm font-extrabold text-[#102A43]">
               {intPart}.{barInfo.nr}
-              <span className="border-t-2 border-emerald-400 text-emerald-300 px-0.5">{barInfo.rp}</span>
+              <span className="border-t-2 border-[#BFDCCB] text-[#1E7A46] px-0.5">{barInfo.rp}</span>
               {' = '}
-              <span className="text-amber-300">
+              <span className="text-[#B34700]">
                 {barInfo.simpNum} / {barInfo.simpDen}
               </span>
             </div>
-            <div className="text-slate-300 leading-relaxed">
+            <div className="text-[#5B6570] leading-relaxed">
               <div>
                 • <b>{isHi ? 'हर (Denominator):' : 'Denominator Rule:'}</b>{' '}
                 {barInfo.rp.length} {isHi ? 'बार अंक ⇒' : 'bar digit(s) ⇒'}{' '}
-                <span className="text-emerald-300 font-bold">{'9'.repeat(barInfo.rp.length)}</span>
+                <span className="text-[#1E7A46] font-bold">{'9'.repeat(barInfo.rp.length)}</span>
                 {barInfo.nr.length > 0 && (
                   <>
                     {' '}
                     + {barInfo.nr.length} {isHi ? 'बिना बार अंक ⇒' : 'non-bar digit(s) ⇒'}{' '}
-                    <span className="text-rose-300 font-bold">{'0'.repeat(barInfo.nr.length)}</span>
+                    <span className="text-[#B42318] font-bold">{'0'.repeat(barInfo.nr.length)}</span>
                   </>
                 )}{' '}
                 = <b>{barInfo.den}</b>
@@ -713,7 +713,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
               <div>
                 • <b>{isHi ? 'पूर्ण भिन्न:' : 'Full p/q:'}</b>{' '}
                 {intPart > 0 ? `${intPart} + ${barInfo.fracNum}/${barInfo.den} = ` : ''}
-                {barInfo.totalNum}/{barInfo.den} = <b className="text-amber-300">{barInfo.simpNum}/{barInfo.simpDen}</b>
+                {barInfo.totalNum}/{barInfo.den} = <b className="text-[#B34700]">{barInfo.simpNum}/{barInfo.simpDen}</b>
               </div>
             </div>
           </div>

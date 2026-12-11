@@ -42,10 +42,10 @@ export function MendelGeneticsSexLabSVG({ lang = 'hi' }) {
   const [sIdx, setSIdx] = useState(0);
 
   return (
-    <div className="rounded-3xl bg-[#070E1D] border border-emerald-500/35 p-4 sm:p-6 space-y-4">
+    <div className="rounded-2xl bg-white border border-[#BFDCCB] p-4 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm sm:text-base font-black text-emerald-300 flex items-center gap-2">
-          <Dna className="w-4 h-4 text-amber-400" />
+        <div className="text-sm sm:text-base font-extrabold text-[#1E7A46] flex items-center gap-2">
+          <Dna className="w-4 h-4 text-[#B34700]" />
           <span>{hi ? 'इंटरैक्टिव मेंडल संकरण, जीन-एंजाइम व लिंग निर्धारण प्रयोगशाला (Ch 8)' : 'Interactive Mendel Punnett, Gene-Enzyme & Sex Determination Lab'}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -58,8 +58,8 @@ export function MendelGeneticsSexLabSVG({ lang = 'hi' }) {
               key={b.id}
               type="button"
               onClick={() => setTab(b.id)}
-              className={`px-3 py-1 rounded-xl text-xs font-black border cursor-pointer transition-all ${
-                tab === b.id ? 'bg-emerald-400 text-slate-950 border-emerald-200' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/50'
+              className={`px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                tab === b.id ? 'bg-[#1E7A46] text-white border-[#BFDCCB]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#BFDCCB]'
               }`}
             >
               {hi ? b.hi : b.en}
@@ -76,38 +76,38 @@ export function MendelGeneticsSexLabSVG({ lang = 'hi' }) {
                 key={c.key}
                 type="button"
                 onClick={() => setCIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === cIdx ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === cIdx ? 'bg-[#C24E0A] text-white border-[#F5C6A8]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? c.hi : c.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/35 space-y-2.5 text-xs sm:text-sm">
-            <div className="font-bold text-cyan-300">{PEA_CROSSES[cIdx].f1[hi ? 'hi' : 'en']}</div>
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#F5C6A8] space-y-2.5 text-xs sm:text-sm">
+            <div className="font-bold text-[#102A43]">{PEA_CROSSES[cIdx].f1[hi ? 'hi' : 'en']}</div>
             <div className="grid grid-cols-2 gap-2">
               {PEA_CROSSES[cIdx].cells.map((cell, idx) => (
-                <div key={idx} className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-center font-black text-slate-100">
+                <div key={idx} className="p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-center font-extrabold text-[#243B53]">
                   {cell}
                 </div>
               ))}
             </div>
-            <div className="font-black text-emerald-300">{PEA_CROSSES[cIdx].ratio[hi ? 'hi' : 'en']}</div>
+            <div className="font-extrabold text-[#1E7A46]">{PEA_CROSSES[cIdx].ratio[hi ? 'hi' : 'en']}</div>
           </div>
         </div>
       )}
 
       {tab === 'gene' && (
         <div className="space-y-3">
-          <label className="block p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1.5 text-xs font-bold text-slate-300">
+          <label className="block p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-1.5 text-xs font-bold text-[#5B6570]">
             <div className="flex justify-between">
               <span>{hi ? 'जीन उत्परिवर्तन प्रभाव — एंजाइम दक्षता (Sec 8.2.3, पृ. 144):' : 'Gene Variant -> Enzyme Efficiency Slider (Sec 8.2.3):'}</span>
-              <span className="text-cyan-300 font-black">{enzymeEff}%</span>
+              <span className="text-[#102A43] font-extrabold">{enzymeEff}%</span>
             </div>
             <input type="range" min="20" max="100" step="20" value={enzymeEff} onChange={(e) => setEnzymeEff(+e.target.value)} className="w-full accent-cyan-400" />
           </label>
-          <div className={`p-4 rounded-2xl border text-xs sm:text-sm font-bold ${enzymeEff >= 80 ? 'bg-emerald-950/35 border-emerald-400 text-emerald-100' : 'bg-rose-950/35 border-rose-400 text-rose-100'}`}>
+          <div className={`p-4 rounded-2xl border text-xs sm:text-sm font-bold ${enzymeEff >= 80 ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]' : 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]'}`}>
             {enzymeEff >= 80
               ? hi ? '✓ सामान्य सक्रिय जीन (`T`) → दक्ष एंजाइम → पर्याप्त पादप हार्मोन → पौधा लंबा (Tall) होगा!' : '✓ Efficient Gene (`T`) -> Active enzyme -> Plenty growth hormone -> TALL Pea Plant!'
               : hi ? '✗ परिवर्तित कम-दक्ष जीन (`t/t`) → कम दक्ष एंजाइम → कम हार्मोन निर्माण → पौधा बौना (Dwarf) होगा!' : '✗ Altered Gene (`t/t`) -> Less efficient enzyme -> Insufficient hormone -> DWARF Pea Plant!'}
@@ -123,16 +123,16 @@ export function MendelGeneticsSexLabSVG({ lang = 'hi' }) {
                 key={s.key}
                 type="button"
                 onClick={() => setSIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === sIdx ? 'bg-rose-400 text-slate-950 border-rose-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === sIdx ? 'bg-[#B42318] text-white border-[#EFC4C0]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? s.hi : s.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-rose-500/35 text-xs sm:text-sm text-slate-100">
-            <strong className="text-rose-300 block mb-1">{hi ? SEX_SYSTEMS[sIdx].hi : SEX_SYSTEMS[sIdx].en}</strong>
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#EFC4C0] text-xs sm:text-sm text-[#243B53]">
+            <strong className="text-[#B42318] block mb-1">{hi ? SEX_SYSTEMS[sIdx].hi : SEX_SYSTEMS[sIdx].en}</strong>
             {SEX_SYSTEMS[sIdx].desc[hi ? 'hi' : 'en']}
           </div>
         </div>

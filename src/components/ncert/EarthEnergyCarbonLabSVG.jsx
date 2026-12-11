@@ -34,9 +34,9 @@ export default function EarthEnergyCarbonLabSVG({ lang = 'hi' }) {
   const cCur = CYCLES_IMPACTS.find((x) => x.id === cId) || CYCLES_IMPACTS[0];
 
   return (
-    <div className="my-5 rounded-2xl border border-slate-700/70 bg-slate-900/90 p-4 text-slate-100 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#E3EAF2] bg-[#F5F8FC] p-4 text-[#243B53] shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-extrabold text-cyan-300">
+        <div className="text-sm font-extrabold text-[#102A43]">
           {hi ? '🌍 इंटरैक्टिव 3-इन-1 पृथ्वी तंत्र प्रयोगशाला: एल्बिडो-सौर ऊर्जा, पवन-धाराएँ व जैव-भूरासायनिक चक्र' : '🌍 Interactive 3-in-1 Earth System Lab: Albedo/Insolation, Winds/Gyres & C/N Cycles'}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -50,7 +50,7 @@ export default function EarthEnergyCarbonLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                tab === t.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {hi ? t.hi : t.en}
@@ -68,25 +68,25 @@ export default function EarthEnergyCarbonLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setAlbId(s.id)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
-                  albId === s.id ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                  albId === s.id ? 'border-[#F5C6A8] bg-[#FFF3EC] text-[#B34700]' : 'border-[#E3EAF2] bg-[#E3EAF2]/70 text-[#5B6570]'
                 }`}
               >
                 {hi ? s.label.hi : s.label.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 text-xs leading-relaxed">
+          <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 text-xs leading-relaxed">
             <div className="grid gap-2 sm:grid-cols-2">
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'एल्बिडो (Albedo परावर्तन): ' : 'Surface Albedo (Reflected): '}</span>
-                <span className="font-extrabold text-cyan-300">{aCur.albedo}</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'एल्बिडो (Albedo परावर्तन): ' : 'Surface Albedo (Reflected): '}</span>
+                <span className="font-extrabold text-[#102A43]">{aCur.albedo}</span>
               </div>
-              <div className="rounded-lg bg-slate-900 p-2">
-                <span className="font-bold text-slate-400">{hi ? 'सौर स्थिरांक / सतह ऊष्मण: ' : 'Insolation (Ex 13.1): '}</span>
-                <span className="font-bold text-amber-300">1.4 kWm⁻² → ~1 kWm⁻² (3.6×10⁶ J/h)</span>
+              <div className="rounded-lg bg-[#F5F8FC] p-2">
+                <span className="font-bold text-[#5B6570]">{hi ? 'सौर स्थिरांक / सतह ऊष्मण: ' : 'Insolation (Ex 13.1): '}</span>
+                <span className="font-bold text-[#B34700]">1.4 kWm⁻² → ~1 kWm⁻² (3.6×10⁶ J/h)</span>
               </div>
             </div>
-            <p className="mt-2.5 text-slate-200">{hi ? aCur.tempEffect.hi : aCur.tempEffect.en}</p>
+            <p className="mt-2.5 text-[#243B53]">{hi ? aCur.tempEffect.hi : aCur.tempEffect.en}</p>
           </div>
         </div>
       )}
@@ -100,15 +100,15 @@ export default function EarthEnergyCarbonLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setWId(w.id)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
-                  wId === w.id ? 'border-teal-400 bg-teal-500/20 text-teal-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                  wId === w.id ? 'border-[#C9DCEC] bg-[#EEF3F9] text-[#102A43]' : 'border-[#E3EAF2] bg-[#E3EAF2]/70 text-[#5B6570]'
                 }`}
               >
                 {hi ? w.label.hi : w.label.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 text-xs leading-relaxed text-slate-200">
-            <div className="mb-1 font-extrabold text-teal-300">{hi ? wCur.label.hi : wCur.label.en}</div>
+          <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 text-xs leading-relaxed text-[#243B53]">
+            <div className="mb-1 font-extrabold text-[#102A43]">{hi ? wCur.label.hi : wCur.label.en}</div>
             <p>{hi ? wCur.detail.hi : wCur.detail.en}</p>
           </div>
         </div>
@@ -123,15 +123,15 @@ export default function EarthEnergyCarbonLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setCId(c.id)}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition ${
-                  cId === c.id ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-800/70 text-slate-300'
+                  cId === c.id ? 'border-[#BFDCCB] bg-[#E7F3EC] text-[#1E7A46]' : 'border-[#E3EAF2] bg-[#E3EAF2]/70 text-[#5B6570]'
                 }`}
               >
                 {hi ? c.label.hi : c.label.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-slate-700 bg-slate-950/75 p-3.5 text-xs leading-relaxed text-slate-200">
-            <div className="mb-1 font-extrabold text-emerald-300">{hi ? cCur.label.hi : cCur.label.en}</div>
+          <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5 text-xs leading-relaxed text-[#243B53]">
+            <div className="mb-1 font-extrabold text-[#1E7A46]">{hi ? cCur.label.hi : cCur.label.en}</div>
             <p>{hi ? cCur.detail.hi : cCur.detail.en}</p>
           </div>
         </div>

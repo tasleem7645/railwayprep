@@ -6,28 +6,28 @@ import { MathText, RichFormatText } from './QuestionContentRenderer';
 
 const TONE_CLASSES = {
   teal: {
-    tabActive: 'bg-teal-500 text-slate-950 border-teal-300 shadow-sm shadow-teal-950/60',
-    box: 'bg-teal-950/25 border-teal-500/35',
-    badge: 'bg-teal-500/20 text-teal-300 border-teal-500/35',
-    heading: 'text-teal-300',
+    tabActive: 'bg-[#C24E0A] text-white border-[#C9DCEC] shadow-sm ',
+    box: 'bg-[#EEF3F9] border-[#C9DCEC]',
+    badge: 'bg-[#EEF3F9] text-[#102A43] border-[#C9DCEC]',
+    heading: 'text-[#102A43]',
   },
   amber: {
-    tabActive: 'bg-amber-400 text-slate-950 border-amber-200 shadow-sm shadow-amber-950/60',
-    box: 'bg-amber-950/20 border-amber-500/35',
-    badge: 'bg-amber-500/20 text-amber-300 border-amber-500/35',
-    heading: 'text-amber-300',
+    tabActive: 'bg-[#C24E0A] text-white border-[#F5C6A8] shadow-sm ',
+    box: 'bg-[#FFF3EC] border-[#F5C6A8]',
+    badge: 'bg-[#FFF3EC] text-[#B34700] border-[#F5C6A8]',
+    heading: 'text-[#B34700]',
   },
   emerald: {
-    tabActive: 'bg-emerald-400 text-slate-950 border-emerald-200 shadow-sm shadow-emerald-950/60',
-    box: 'bg-emerald-950/25 border-emerald-500/35',
-    badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35',
-    heading: 'text-emerald-300',
+    tabActive: 'bg-[#1E7A46] text-white border-[#BFDCCB] shadow-sm ',
+    box: 'bg-[#E7F3EC] border-[#BFDCCB]',
+    badge: 'bg-[#E7F3EC] text-[#1E7A46] border-[#BFDCCB]',
+    heading: 'text-[#1E7A46]',
   },
   violet: {
-    tabActive: 'bg-violet-400 text-slate-950 border-violet-200 shadow-sm shadow-violet-950/60',
-    box: 'bg-violet-950/25 border-violet-500/35',
-    badge: 'bg-violet-500/20 text-violet-300 border-violet-500/35',
-    heading: 'text-violet-300',
+    tabActive: 'bg-[#5B4CAD] text-white border-[#D6D0F5] shadow-sm ',
+    box: 'bg-[#EFEDFB] border-[#D6D0F5]',
+    badge: 'bg-[#EFEDFB] text-[#5B4CAD] border-[#D6D0F5]',
+    heading: 'text-[#5B4CAD]',
   },
 };
 
@@ -64,28 +64,28 @@ export default function MultiMethodSolutionBox({
 
   if (!hasMethods) {
     return (
-      <div className="space-y-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+      <div className="space-y-2.5 text-xs sm:text-sm text-[#5B6570] leading-relaxed">
         {solution.approach && (
-          <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-200">
-            <strong className="text-teal-300">
+          <div className="p-3 rounded-xl bg-white border border-[#E3EAF2] text-[#243B53]">
+            <strong className="text-[#102A43]">
               {isHi ? 'उत्तर सारांश: ' : 'Answer Key Verdict: '}
             </strong>
             <MathText text={solution.approach} />
           </div>
         )}
         {solution.keyConcept && (
-          <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 font-mono text-xs text-amber-400 font-bold">
+          <div className="p-3 rounded-xl bg-white border border-[#E3EAF2] font-mono text-xs text-[#B34700] font-bold">
             <MathText text={solution.keyConcept} />
           </div>
         )}
         {(solution.hi || solution.en) && (
-          <div className="pt-0.5 text-slate-300">
+          <div className="pt-0.5 text-[#5B6570]">
             {!compact && (
-              <p className="font-semibold text-slate-200 mb-1">
+              <p className="font-semibold text-[#243B53] mb-1">
                 {isHi ? 'विस्तृत व्याख्या:' : 'Step-by-Step Explanation:'}
               </p>
             )}
-            <div className="text-slate-300 whitespace-pre-line">
+            <div className="text-[#5B6570] whitespace-pre-line">
               <MathText text={isHi ? solution.hi || solution.en : solution.en || solution.hi} />
             </div>
           </div>
@@ -103,11 +103,11 @@ export default function MultiMethodSolutionBox({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {solution.pyqType && (
-            <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-black uppercase tracking-wide">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] border border-[#C9DCEC] text-[#102A43] text-[10px] font-extrabold uppercase tracking-wide">
               <MathText text={pickLang(solution.pyqType)} />
             </span>
           )}
-          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-black inline-flex items-center gap-1">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-[10px] font-extrabold inline-flex items-center gap-1">
             <Layers className="w-3 h-3" />
             <span>
               {methods.length} {isHi ? 'विधियाँ (Basic + Smart)' : 'Solving Methods'}
@@ -120,10 +120,10 @@ export default function MultiMethodSolutionBox({
             <button
               type="button"
               onClick={() => setShowHintOnly((v) => !v)}
-              className={`px-2.5 py-1 rounded-lg border text-[10px] font-black cursor-pointer transition-all inline-flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded-lg border text-[10px] font-extrabold cursor-pointer transition-all inline-flex items-center gap-1 ${
                 showHintOnly
-                  ? 'bg-emerald-500 text-slate-950 border-emerald-300'
-                  : 'bg-slate-900 border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/10'
+                  ? 'bg-[#1E7A46] text-white border-[#BFDCCB]'
+                  : 'bg-[#F5F8FC] border-[#BFDCCB] text-[#1E7A46] hover:bg-[#E7F3EC]'
               }`}
             >
               <Sparkles className="w-3 h-3" />
@@ -134,9 +134,9 @@ export default function MultiMethodSolutionBox({
             <button
               type="button"
               onClick={() => setShowAllMethods((v) => !v)}
-              className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 hover:border-teal-500/50 text-slate-200 text-[10px] font-bold cursor-pointer inline-flex items-center gap-1"
+              className="px-2.5 py-1 rounded-lg bg-[#F5F8FC] border border-[#E3EAF2] hover:border-[#C9DCEC] text-[#243B53] text-[10px] font-bold cursor-pointer inline-flex items-center gap-1"
             >
-              <Eye className="w-3 h-3 text-teal-400" />
+              <Eye className="w-3 h-3 text-[#102A43]" />
               <span>
                 {showAllMethods
                   ? isHi
@@ -153,23 +153,23 @@ export default function MultiMethodSolutionBox({
 
       {/* Verdict & Key Formula */}
       {solution.approach && (
-        <div className="px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 text-xs flex flex-wrap items-center gap-1.5">
-          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+        <div className="px-3 py-2 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#243B53] text-xs flex flex-wrap items-center gap-1.5">
+          <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
           <RichFormatText text={solution.approach} />
         </div>
       )}
 
       {solution.keyConcept && (
-        <div className="px-3 py-2 rounded-xl bg-slate-900/70 border border-amber-500/30 text-amber-300 font-semibold text-xs">
-          <strong className="text-amber-200 mr-1.5">{isHi ? 'Key Rule:' : 'Core Rule:'}</strong>
+        <div className="px-3 py-2 rounded-xl bg-white border border-[#F5C6A8] text-[#B34700] font-semibold text-xs">
+          <strong className="text-[#B34700] mr-1.5">{isHi ? 'Key Rule:' : 'Core Rule:'}</strong>
           <RichFormatText text={solution.keyConcept} />
         </div>
       )}
 
       {/* Optional 5-Sec Elimination Quick Hint */}
       {showHintOnly && solution.optionTrick && (
-        <div className="p-3 rounded-xl bg-emerald-950/35 border border-emerald-400/45 text-emerald-100 text-xs space-y-1">
-          <div className="font-black text-emerald-300 flex items-center gap-1.5">
+        <div className="p-3 rounded-xl bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-xs space-y-1">
+          <div className="font-extrabold text-[#1E7A46] flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isHi ? 'Exam-Hall 3–5 Sec Elimination Trick:' : 'Exam-Hall 3–5 Sec Option Elimination:'}</span>
           </div>
@@ -191,16 +191,16 @@ export default function MultiMethodSolutionBox({
                 key={m.id || idx}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`px-3 py-1.5 rounded-xl border text-[11px] font-black cursor-pointer transition-all inline-flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-xl border text-[11px] font-extrabold cursor-pointer transition-all inline-flex items-center gap-1.5 ${
                   active
                     ? tone.tabActive
-                    : 'bg-slate-900/90 border-slate-800 text-slate-300 hover:border-slate-600'
+                    : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#C9DCEC]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span><MathText text={pickLang(m.title).replace(/`([^`]+)`/g, '$1')} /></span>
                 {m.timeTag && !pickLang(m.title).includes(m.timeTag) && (
-                  <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${active ? 'bg-black/20 text-slate-950' : 'bg-slate-800 text-slate-400'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${active ? 'bg-black/20 text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
                     {m.timeTag}
                   </span>
                 )}
@@ -218,7 +218,7 @@ export default function MultiMethodSolutionBox({
           return (
             <div key={m.id || idx} className={`p-3.5 sm:p-4 rounded-2xl border space-y-2 ${tone.box}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className={`text-xs sm:text-[13px] font-black flex items-center gap-1.5 ${tone.heading}`}>
+                <div className={`text-xs sm:text-[13px] font-extrabold flex items-center gap-1.5 ${tone.heading}`}>
                   <Icon className="w-4 h-4 shrink-0" />
                   <span><RichFormatText text={pickLang(m.title)} /></span>
                 </div>
@@ -229,7 +229,7 @@ export default function MultiMethodSolutionBox({
                     </span>
                   )}
                   {m.timeTag && !pickLang(m.title).includes(m.timeTag) && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-950/70 border border-slate-700 text-[10px] font-bold text-slate-300">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#F5F8FC] border border-[#E3EAF2] text-[10px] font-bold text-[#5B6570]">
                       <Clock className="w-2.5 h-2.5" />
                       <span>{m.timeTag}</span>
                     </span>
@@ -238,12 +238,12 @@ export default function MultiMethodSolutionBox({
               </div>
 
               {m.formula && (
-                <div className="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-cyan-200 overflow-x-auto">
+                <div className="px-3 py-2 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-xs text-[#102A43] overflow-x-auto">
                   <MathText text={m.formula} />
                 </div>
               )}
 
-              <div className="text-[13px] sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+              <div className="text-[13px] sm:text-sm text-[#243B53] leading-relaxed whitespace-pre-line">
                 <RichFormatText text={pickLang(m.steps)} />
               </div>
             </div>
@@ -253,10 +253,10 @@ export default function MultiMethodSolutionBox({
 
       {/* Common Silly Mistake / RRB Trap Warning */}
       {solution.trapAlert && (
-        <div className="p-3 rounded-xl bg-rose-950/25 border border-rose-500/35 text-xs text-rose-100 flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div className="p-3 rounded-xl bg-[#FBEDEB] border border-[#EFC4C0] text-xs text-[#B42318] flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 text-[#B42318] shrink-0 mt-0.5" />
           <div>
-            <span className="font-black text-rose-300 block text-[11px] uppercase">
+            <span className="font-extrabold text-[#B42318] block text-[11px] uppercase">
               {isHi ? '⚠️ RRB Common Trap Alert' : '⚠️ RRB Common Trap Alert'}
             </span>
             <span className="leading-relaxed">

@@ -5,7 +5,7 @@ import {
   RotateCcw, ChevronDown, ChevronUp, Compass, Filter, Target, Download, ExternalLink, ArrowUpRight, Bookmark
 } from 'lucide-react';
 import { MathText, RichFormatText } from '../QuestionContentRenderer';
-import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner } from '../ReaderEnhancements';
+import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner, useTopicNav, TopicNavBar, TopicPrevNext } from '../ReaderEnhancements';
 import ChapterNextSteps from '../ChapterNextSteps';
 import { setImportantPoint, isImportantPoint, cleanSnippet } from '../../utils/importantPoints';
 import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
@@ -28,13 +28,13 @@ import {
 const STORAGE_KEY_REVISED = 'railwayprep_maths_revised_v1';
 
 const CH1_PILL_META = {
-  'mod-1-classification': { label: '1.1 Number Tree', typeId: 'type-1-primes-parity' },
-  'mod-2-divisibility': { label: '1.2 Divisibility', typeId: 'type-2-composite-divisibility' },
-  'mod-3-unit-c9': { label: '1.3 Unit Digit & C9', typeId: 'type-7-unit-digit-perfect-sq' },
-  'mod-4-factors-remainders': { label: '1.4 Factors & Rem', typeId: 'type-8-remainder-consecutive' },
-  'mod-5-hcf-lcm': { label: '1.5 HCF & LCM', typeId: 'type-3-hcf-lcm-basics-decimals' },
-  'mod-6-vbodmas-simplification': { label: '1.6 VBODMAS & 4ab', typeId: 'type-9-vbodmas-brackets' },
-  'mod-7-recurring-surds-indices': { label: '1.7 Bar p/q & Surds', typeId: 'type-11-recurring-decimals' },
+ 'mod-1-classification': { label: '1.1 Number Tree', typeId: 'type-1-primes-parity' },
+ 'mod-2-divisibility': { label: '1.2 Divisibility', typeId: 'type-2-composite-divisibility' },
+ 'mod-3-unit-c9': { label: '1.3 Unit Digit & C9', typeId: 'type-7-unit-digit-perfect-sq' },
+ 'mod-4-factors-remainders': { label: '1.4 Factors & Rem', typeId: 'type-8-remainder-consecutive' },
+ 'mod-5-hcf-lcm': { label: '1.5 HCF & LCM', typeId: 'type-3-hcf-lcm-basics-decimals' },
+ 'mod-6-vbodmas-simplification': { label: '1.6 VBODMAS & 4ab', typeId: 'type-9-vbodmas-brackets' },
+ 'mod-7-recurring-surds-indices': { label: '1.7 Bar p/q & Surds', typeId: 'type-11-recurring-decimals' },
 };
 
 function loadRevisedMap() {
@@ -106,6 +106,13 @@ export default function MathsProReader({
     title: chapterData.title?.[lang] || chapterData.title?.en || '',
     lang,
   });
+
+  const topicNav = useTopicNav(
+    (chapterData.sections || []).map((sec) => ({
+      id: sec.id,
+      label: sec.shortLabel || `${sec.number ? `${sec.number} ` : ''}${sec.title?.[lang] || ''}`,
+    }))
+  );
 
   const isHi = lang !== 'en';
   const isRevised = Boolean(revisedMap[chapterData.id]);
@@ -195,7 +202,7 @@ export default function MathsProReader({
   const blueprintSvgHtml = useMemo(
     () =>
       chapterData.blueprintSvgKey
-        ? renderMathsDiagramSvg(chapterData.blueprintSvgKey, { lang, theme: 'dark' })
+        ? renderMathsDiagramSvg(chapterData.blueprintSvgKey, { lang, theme: 'light' })
         : '',
     [chapterData.blueprintSvgKey, lang]
   );
@@ -205,19 +212,19 @@ export default function MathsProReader({
   );
 
   return (
-    <div ref={containerRef} className={`space-y-5 pb-16 print:hidden ${reader.readerClassName}`} style={reader.readerStyle}>
+    <div ref={containerRef} className={`space-y-5 pb-56 md:pb-44 print:hidden ${reader.readerClassName}`} style={reader.readerStyle}>
       {/* Compact 1-Row Sticky Toolbar (Zero Screen Clutter on Mobile!) */}
-      <div className="sticky top-14 sm:top-16 z-30 -mx-2 px-3 py-2.5 rounded-2xl bg-[#070B18]/95 backdrop-blur-md border border-slate-800/90 shadow-lg flex items-center justify-between gap-2">
+      <div className="px-3 sm:px-4 py-3 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F5F8FC] hover:bg-[#EEF3F9] border border-[#E3EAF2] text-xs font-bold text-[#243B53] cursor-pointer shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{isHi ? 'Chapters' : 'Chapters'}</span>
           </button>
-          <span className="text-xs sm:text-sm font-black text-white truncate">
+          <span className="text-xs sm:text-sm font-extrabold text-[#102A43] truncate">
             {chapterData.title[lang]}
           </span>
         </div>
@@ -226,7 +233,7 @@ export default function MathsProReader({
           <button
             type="button"
             onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-teal-500/40 text-[11px] font-black text-teal-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#F5F8FC] border border-[#C9DCEC] text-[11px] font-extrabold text-[#102A43] cursor-pointer"
             title={isHi ? 'English में बदलें' : 'हिन्दी में बदलें'}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -238,10 +245,10 @@ export default function MathsProReader({
           <button
             type="button"
             onClick={toggleRevised}
-            className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-black cursor-pointer ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-extrabold cursor-pointer ${
               isRevised
-                ? 'bg-emerald-500 text-slate-950 border-emerald-300'
-                : 'bg-slate-900 border-slate-700 text-slate-300'
+                ? 'bg-[#1E7A46] text-white border-[#BFDCCB]'
+                : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -251,7 +258,7 @@ export default function MathsProReader({
           <button
             type="button"
             onClick={() => (hasPassPro ? setShowPdfModal(true) : onOpenPassPro())}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 text-[11px] font-black cursor-pointer shadow"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#C24E0A] to-[#A84308] text-white text-[11px] font-extrabold cursor-pointer shadow"
           >
             {hasPassPro ? <Download className="w-3.5 h-3.5" /> : <Crown className="w-3.5 h-3.5" />}
             <span>PDF</span>
@@ -260,6 +267,17 @@ export default function MathsProReader({
       </div>
 
       <ResumeReadingBanner sectionTitle={reader.resumedSectionTitle} lang={lang} />
+
+      <TopicNavBar
+        topics={(chapterData.sections || []).map((sec) => ({
+          id: sec.id,
+          label: sec.shortLabel || `${sec.number ? `${sec.number} ` : ''}${sec.title?.[lang] || ''}`,
+        }))}
+        activeIndex={topicNav.activeIndex}
+        onSelect={(i) => { setActiveSubTab('all'); topicNav.scrollToTopic(i); }}
+        isDone={isRevised}
+        onToggleDone={toggleRevised}
+      />
 
       {/* Scrollable Sub-Tabs + Mode Strip (Non-Sticky so Content Breathes Freely!) */}
       <div className="space-y-2">
@@ -277,8 +295,8 @@ export default function MathsProReader({
               onClick={() => setActiveSubTab(tab.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border whitespace-nowrap cursor-pointer transition-all shrink-0 ${
                 activeSubTab === tab.id
-                  ? 'bg-teal-500 text-slate-950 border-teal-300 shadow'
-                  : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600'
+                  ? 'bg-[#C24E0A] text-white border-[#C9DCEC] shadow'
+                  : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#C9DCEC]'
               }`}
             >
               {tab[lang]}
@@ -297,10 +315,10 @@ export default function MathsProReader({
               key={m.id}
               type="button"
               onClick={() => setStudentMode(m.id)}
-              className={`px-3 py-1 rounded-lg font-black border whitespace-nowrap cursor-pointer shrink-0 ${
+              className={`px-3 py-1 rounded-lg font-extrabold border whitespace-nowrap cursor-pointer shrink-0 ${
                 studentMode === m.id
-                  ? 'bg-amber-400 text-slate-950 border-amber-200'
-                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                  ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                  : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:text-[#102A43]'
               }`}
             >
               {m[lang]}
@@ -310,22 +328,22 @@ export default function MathsProReader({
       </div>
 
       {/* HERO BANNER WITH CLICKABLE WEIGHTAGE BARS */}
-      <div className="rounded-3xl bg-gradient-to-br from-[#091224] via-[#0B162C] to-[#081F26] border border-teal-500/35 overflow-hidden shadow-xl">
+      <div className="rounded-2xl bg-gradient-to-br from-white via-white to-[#F5F8FC] border border-[#C9DCEC] overflow-hidden shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-5 sm:p-7 space-y-4">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-black">
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-extrabold">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46]">
                 CHAPTER {chapterData.chapterNumber} • SMART BOARD PRO
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] border border-[#F5C6A8] text-[#B34700]">
                 {isHi ? 'सीधे टॉपिक पर जाने हेतु किसी भी Weightage Bar पर टैप करें!' : 'Tap any weightage bar below to jump directly!'}
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-black text-white leading-snug">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#102A43] leading-snug">
               {chapterData.title[lang]}
             </h1>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#5B6570] leading-relaxed">
               {chapterData.subtitle[lang]}
             </p>
 
@@ -341,18 +359,18 @@ export default function MathsProReader({
                       pyqType: wb.targetPyqTypeId,
                     })
                   }
-                  className="w-full text-left p-2.5 -mx-2 rounded-xl hover:bg-slate-800/70 transition-all cursor-pointer group border border-transparent hover:border-teal-500/40 space-y-1.5"
+                  className="w-full text-left p-2.5 -mx-2 rounded-xl hover:bg-[#EEF3F9] transition-all cursor-pointer group border border-transparent hover:border-[#C9DCEC] space-y-1.5"
                 >
-                  <div className="flex justify-between items-center text-xs font-bold text-slate-200 group-hover:text-teal-300 gap-2">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#243B53] group-hover:text-[#102A43] gap-2">
                     <span className="flex items-center gap-1.5">
                       <span>{wb.label[lang]}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-teal-400 opacity-75 group-hover:translate-x-0.5 transition-transform" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#102A43] opacity-75 group-hover:translate-x-0.5 transition-transform" />
                     </span>
-                    <span className="text-teal-300 font-black shrink-0">{wb.pct}% →</span>
+                    <span className="text-[#102A43] font-extrabold shrink-0">{wb.pct}% →</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-900 overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#F5F8FC] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-400 group-hover:brightness-110"
+                      className="h-full rounded-full bg-gradient-to-r from-[#C24E0A] to-[#A84308] group-hover:brightness-110"
                       style={{ width: `${wb.pct}%` }}
                     />
                   </div>
@@ -362,14 +380,14 @@ export default function MathsProReader({
           </div>
 
           {chapterData.hero?.imageUrl && (
-            <div className="lg:col-span-5 relative bg-slate-950 min-h-[190px]">
+            <div className="lg:col-span-5 relative bg-[#F5F8FC] min-h-[190px]">
               <img
                 src={chapterData.hero.imageUrl}
                 alt={chapterData.title[lang]}
                 className="w-full h-full object-cover max-h-72 lg:max-h-full"
               />
               <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
-                <p className="text-[11px] text-slate-200 leading-snug">{chapterData.hero.caption[lang]}</p>
+                <p className="text-[11px] text-white leading-snug">{chapterData.hero.caption[lang]}</p>
               </div>
             </div>
           )}
@@ -377,13 +395,13 @@ export default function MathsProReader({
       </div>
 
       {/* CLICKABLE SMART BOARD ROADMAP & 60-SEC REVISION */}
-      <div className="rounded-3xl bg-slate-900/65 border border-teal-500/30 p-4 sm:p-6 space-y-4">
+      <div className="rounded-2xl bg-white border border-[#C9DCEC] p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-teal-300 font-black text-sm sm:text-base">
+          <div className="flex items-center gap-2 text-[#102A43] font-extrabold text-sm sm:text-base">
             <Zap className="w-5 h-5" />
             <span>{isHi ? '60-सेकंड रिविजन बोर्ड (सीधे जाने हेतु किसी भी कार्ड पर टैप करें)' : '60-Second Formula Board (Tap to Jump)'}</span>
           </div>
-          <span className="text-[11px] text-slate-400 font-semibold">
+          <span className="text-[11px] text-[#5B6570] font-semibold">
             {isHi ? '1-टैप सीधा मॉड्यूल नेविगेशन' : '1-Tap Direct Module Navigation'}
           </span>
         </div>
@@ -395,7 +413,7 @@ export default function MathsProReader({
               key={m.id}
               type="button"
               onClick={() => jumpToElement(m.id, { switchTab: 'all', pyqType: m.typeId })}
-              className="px-3 py-1.5 rounded-xl bg-[#070E1D] hover:bg-teal-500/20 border border-slate-700 hover:border-teal-400 text-xs font-extrabold text-teal-200 cursor-pointer transition-all flex items-center gap-1"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF3F9] border border-[#E3EAF2] hover:border-[#C9DCEC] text-xs font-extrabold text-[#102A43] cursor-pointer transition-all flex items-center gap-1"
             >
               <span>{m.label}</span>
               <ArrowUpRight className="w-3 h-3" />
@@ -409,15 +427,15 @@ export default function MathsProReader({
               key={idx}
               type="button"
               onClick={() => jumpToElement(card.targetSectionId, { switchTab: 'concepts' })}
-              className="text-left p-4 rounded-2xl bg-[#070E1D] hover:bg-[#0B162B] border border-slate-800 hover:border-teal-400/60 transition-all cursor-pointer space-y-2 group"
+              className="text-left p-4 rounded-2xl bg-white hover:bg-white border border-[#E3EAF2] hover:border-[#C9DCEC] transition-all cursor-pointer space-y-2 group"
             >
-              <div className="flex items-center justify-between text-xs sm:text-sm font-black text-emerald-300">
+              <div className="flex items-center justify-between text-xs sm:text-sm font-extrabold text-[#1E7A46]">
                 <span>{card.title[lang]}</span>
-                <span className="text-[11px] text-teal-400 group-hover:translate-x-0.5 transition-transform">
+                <span className="text-[11px] text-[#102A43] group-hover:translate-x-0.5 transition-transform">
                   {isHi ? 'खोलें →' : 'Open →'}
                 </span>
               </div>
-              <div className="text-[13px] sm:text-sm text-slate-200 leading-relaxed whitespace-pre-line">
+              <div className="text-[13px] sm:text-sm text-[#243B53] leading-relaxed whitespace-pre-line">
                 <RichFormatText text={card.points[lang]} />
               </div>
             </button>
@@ -434,7 +452,7 @@ export default function MathsProReader({
 
         {blueprintSvgHtml && (
           <div
-            className="pt-1 overflow-hidden rounded-2xl border border-slate-800"
+            className="pt-1 overflow-hidden rounded-2xl border border-[#E3EAF2]"
             dangerouslySetInnerHTML={{ __html: blueprintSvgHtml }}
           />
         )}
@@ -443,21 +461,21 @@ export default function MathsProReader({
       {/* EXAM-HALL DECISION MATRIX + TRAP ALERTS */}
       {(studentMode === 'all' || studentMode === 'topper' || studentMode === 'traps') && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 rounded-3xl bg-slate-900/65 border border-cyan-500/30 p-5 space-y-3">
-            <h2 className="text-sm sm:text-base font-black text-cyan-300 flex items-center gap-2">
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-[#C9DCEC] p-5 space-y-3">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#102A43] flex items-center gap-2">
               <Compass className="w-5 h-5" />
               <span>{chapterData.decisionMatrix.title[lang]}</span>
             </h2>
             <div className="space-y-2.5">
               {chapterData.decisionMatrix.rows.map((row, i) => (
-                <div key={i} className="p-3.5 rounded-2xl bg-[#070E1D] border border-slate-800 space-y-1 text-xs sm:text-[13px]">
-                  <div className="font-black text-white">
+                <div key={i} className="p-3.5 rounded-2xl bg-white border border-[#E3EAF2] space-y-1 text-xs sm:text-[13px]">
+                  <div className="font-extrabold text-[#102A43]">
                     <RichFormatText text={row.trigger[lang]} />
                   </div>
-                  <div className="text-emerald-300 font-bold">
+                  <div className="text-[#1E7A46] font-bold">
                     ✓ <RichFormatText text={row.firstCheck[lang]} />
                   </div>
-                  <div className="text-rose-300/90 text-xs">
+                  <div className="text-[#B42318] text-xs">
                     ✕ <RichFormatText text={row.avoid[lang]} />
                   </div>
                 </div>
@@ -465,16 +483,16 @@ export default function MathsProReader({
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-3xl bg-rose-950/15 border border-rose-500/35 p-5 space-y-3">
-            <h2 className="text-sm sm:text-base font-black text-rose-300 flex items-center gap-2">
+          <div className="lg:col-span-5 rounded-2xl bg-[#FBEDEB] border border-[#EFC4C0] p-5 space-y-3">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#B42318] flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
               <span>{isHi ? '6 सामान्य RRB नेगेटिव-मार्किंग जाल (Traps)' : '6 Negative-Marking Traps'}</span>
             </h2>
             <div className="space-y-2.5">
               {chapterData.trapAlerts.map((tr, i) => (
-                <div key={i} className="p-3 rounded-xl bg-slate-950/90 border border-rose-500/25 text-xs sm:text-[13px] space-y-1">
-                  <div className="font-black text-rose-200">{tr.title[lang]}</div>
-                  <div className="text-slate-300 leading-relaxed">
+                <div key={i} className="p-3 rounded-xl bg-[#F5F8FC] border border-[#EFC4C0] text-xs sm:text-[13px] space-y-1">
+                  <div className="font-extrabold text-[#B42318]">{tr.title[lang]}</div>
+                  <div className="text-[#5B6570] leading-relaxed">
                     <RichFormatText text={tr.detail[lang]} />
                   </div>
                 </div>
@@ -487,7 +505,7 @@ export default function MathsProReader({
       {/* 1. SMART BOARD MODULES */}
       {showConcepts && studentMode !== 'traps' && (
         <div className="space-y-6">
-          <div className="flex items-center gap-2 text-emerald-300 font-black text-lg">
+          <div className="flex items-center gap-2 text-[#1E7A46] font-extrabold text-lg">
             <BookOpen className="w-5 h-5" />
             <span>
               {isHi
@@ -498,7 +516,7 @@ export default function MathsProReader({
 
           {chapterData.sections.map((sec, sIdx) => {
             const plateHtml = sec.diagramKey
-              ? renderMathsDiagramSvg(sec.diagramKey, { lang, theme: 'dark' })
+              ? renderMathsDiagramSvg(sec.diagramKey, { lang, theme: 'light' })
               : '';
             const matchingPill = moduleQuickPills[sIdx];
             const isHiLight = highlightedId === sec.id;
@@ -509,21 +527,21 @@ export default function MathsProReader({
                 key={sec.id}
                 data-rp-section={sec.id}
                 data-rp-section-title={sec.title?.[lang] || ''}
-                className={`scroll-mt-24 rounded-3xl bg-slate-900/70 border p-4 sm:p-7 space-y-5 transition-all ${
+                className={`scroll-mt-48 rounded-2xl bg-white border p-4 sm:p-7 space-y-5 transition-all ${
                   isHiLight
-                    ? 'border-emerald-400 ring-2 ring-emerald-400/50 shadow-2xl shadow-emerald-950/60'
-                    : 'border-slate-800'
+                    ? 'border-[#BFDCCB] ring-2 ring-[#BFDCCB] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] '
+                    : 'border-[#E3EAF2]'
                 }`}
               >
-                <div className="border-b border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="border-b border-[#E3EAF2] pb-3 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-teal-500/20 border border-teal-500/35 text-teal-300 text-[11px] font-black">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] border border-[#C9DCEC] text-[#102A43] text-[11px] font-extrabold">
                       SLIDE {sec.number}
                     </span>
-                    <h3 className="text-base sm:text-xl font-black text-white mt-2">
+                    <h3 className="text-base sm:text-xl font-extrabold text-[#102A43] mt-2">
                       <RichFormatText text={sec.title[lang]} />
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-slate-400 mt-1">{sec.summaryTag[lang]}</p>
+                    <p className="text-xs sm:text-[13px] text-[#5B6570] mt-1">{sec.summaryTag[lang]}</p>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
@@ -532,8 +550,8 @@ export default function MathsProReader({
                       onClick={() => toggleSectionPin(sec)}
                       className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-[11px] font-bold border cursor-pointer min-h-[40px] ${
                         pinnedSections[sec.id]
-                          ? 'bg-amber-500/20 border-amber-400 text-amber-300'
-                          : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-amber-300'
+                          ? 'bg-[#FFF3EC] border-[#F5C6A8] text-[#B34700]'
+                          : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:text-[#B34700]'
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" />
@@ -548,7 +566,7 @@ export default function MathsProReader({
                           pyqType: matchingPill.typeId,
                         })
                       }
-                      className="px-3.5 py-2 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-xs font-black cursor-pointer flex items-center gap-1.5 shrink-0"
+                      className="px-3.5 py-2 rounded-xl bg-[#FFF3EC] hover:bg-[#FFF3EC] border border-[#F5C6A8] text-[#B34700] text-xs font-extrabold cursor-pointer flex items-center gap-1.5 shrink-0"
                     >
                       <Target className="w-3.5 h-3.5" />
                       <span>{isHi ? 'PYQs हल करें →' : 'Solve PYQs →'}</span>
@@ -559,7 +577,7 @@ export default function MathsProReader({
 
                 {plateHtml && (
                   <div
-                    className="rounded-2xl overflow-hidden border border-slate-800"
+                    className="rounded-2xl overflow-hidden border border-[#E3EAF2]"
                     dangerouslySetInnerHTML={{ __html: plateHtml }}
                   />
                 )}
@@ -568,24 +586,25 @@ export default function MathsProReader({
                   {(sec.boardCards || []).map((card) => (
                     <div
                       key={card.id}
-                      className="p-4 sm:p-5 rounded-2xl bg-[#070E1D] border border-slate-800/90 space-y-3.5"
+                      className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E3EAF2] space-y-3.5"
                     >
-                      <h4 className="text-[15px] sm:text-base font-black text-teal-300">
+                      <h4 className="text-[15px] sm:text-base font-extrabold text-[#102A43]">
                         <RichFormatText text={card.title[lang]} />
                       </h4>
 
                       {/* Prominent Chalkboard Formula Strip */}
                       {card.formula && (
-                        <div className="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#0A1F2C] to-[#081526] border border-teal-400/35 text-sm sm:text-[15px] text-emerald-200 overflow-x-auto">
+                        <div className="px-3.5 py-2.5 rounded-xl bg-[#FFF3EC] border border-[#F5C6A8] text-sm sm:text-[15px] font-bold text-[#102A43] overflow-x-auto">
+                          <span className="block text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#B34700] mb-1">Formula</span>
                           <MathText text={card.formula} />
                         </div>
                       )}
 
                       {/* Crisp Smart-Board Short Bullets (15px airy readability) */}
-                      <ul className="space-y-2 text-[14px] sm:text-[15px] text-slate-100 leading-relaxed">
+                      <ul className="space-y-2 text-[14px] sm:text-[15px] text-[#243B53] leading-relaxed">
                         {(card.points || []).map((pt, pIdx) => (
                           <li key={pIdx} className="flex items-start gap-2.5">
-                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" />
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#C24E0A] shrink-0" />
                             <span>
                               <RichFormatText text={pt[lang]} />
                             </span>
@@ -595,35 +614,35 @@ export default function MathsProReader({
 
                       {/* Trap Pill */}
                       {card.trap && (
-                        <div className="px-3.5 py-2 rounded-xl bg-rose-950/30 border border-rose-500/35 text-xs sm:text-[13px] font-bold text-rose-200 flex items-center gap-2">
-                          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+                        <div className="px-3.5 py-2 rounded-xl bg-[#FBEDEB] border border-[#EFC4C0] text-xs sm:text-[13px] font-bold text-[#B42318] flex items-center gap-2">
+                          <AlertTriangle className="w-4 h-4 text-[#B42318] shrink-0" />
                           <RichFormatText text={card.trap[lang]} />
                         </div>
                       )}
 
                       {/* Side-by-Side Board Example */}
                       {card.example && (
-                        <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-amber-500/30 space-y-2.5">
-                          <div className="text-xs sm:text-sm font-black text-amber-300">
+                        <div className="p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#F5C6A8] space-y-2.5">
+                          <div className="text-xs sm:text-sm font-extrabold text-[#B34700]">
                             💡 <RichFormatText text={card.example.title[lang]} />
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px] sm:text-sm">
                             {(studentMode === 'all' || studentMode === 'basic') && (
-                              <div className="p-3 rounded-xl bg-teal-950/30 border border-teal-500/30 space-y-1">
-                                <div className="font-black text-teal-300 text-xs">
+                              <div className="p-3 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC] space-y-1">
+                                <div className="font-extrabold text-[#102A43] text-xs">
                                   {isHi ? 'विधि 1: Basic स्टेप-बाय-स्टेप' : 'Method 1: Basic Step-by-Step'}
                                 </div>
-                                <div className="text-slate-200 leading-relaxed whitespace-pre-line">
+                                <div className="text-[#243B53] leading-relaxed whitespace-pre-line">
                                   <RichFormatText text={card.example.basic[lang]} />
                                 </div>
                               </div>
                             )}
                             {(studentMode === 'all' || studentMode === 'topper') && (
-                              <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 space-y-1">
-                                <div className="font-black text-emerald-300 text-xs">
+                              <div className="p-3 rounded-xl bg-[#E7F3EC] border border-[#BFDCCB] space-y-1">
+                                <div className="font-extrabold text-[#1E7A46] text-xs">
                                   {isHi ? 'विधि 2: Smart 5-Sec ट्रिक' : 'Method 2: Smart 5-Sec Trick'}
                                 </div>
-                                <div className="text-slate-200 leading-relaxed whitespace-pre-line">
+                                <div className="text-[#243B53] leading-relaxed whitespace-pre-line">
                                   <RichFormatText text={card.example.smart[lang]} />
                                 </div>
                               </div>
@@ -673,10 +692,10 @@ export default function MathsProReader({
 
       {/* 3. TYPE-WISE SOLVED RAILWAY PYQs */}
       {showPyqs && (
-        <div id="pyq-section-anchor" className="scroll-mt-24 rounded-3xl bg-slate-900/65 border border-amber-500/35 p-4 sm:p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+        <div id="pyq-section-anchor" className="scroll-mt-24 rounded-2xl bg-white border border-[#F5C6A8] p-4 sm:p-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E3EAF2]">
             <div>
-              <h2 className="text-base sm:text-xl font-black text-amber-300 flex items-center gap-2">
+              <h2 className="text-base sm:text-xl font-extrabold text-[#B34700] flex items-center gap-2">
                 <Target className="w-5 h-5" />
                 <span>
                   {isHi
@@ -684,7 +703,7 @@ export default function MathsProReader({
                     : `Type-Wise Real Railway PYQs (${chapterData.pyqBank.length} Questions)`}
                 </span>
               </h2>
-              <p className="text-xs sm:text-[13px] text-slate-300 mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#5B6570] mt-0.5">
                 {isHi
                   ? 'ALP, CBT-2 Part A, NTPC UG, Group D व Tech Gr-III • Basic + Smart + 3-Sec ट्रिक्स'
                   : 'ALP, CBT-2 Part A, NTPC UG, Group D & Tech Gr-III • Basic + Smart + 3-Sec Elimination Tricks'}
@@ -694,9 +713,9 @@ export default function MathsProReader({
             <button
               type="button"
               onClick={handleLaunchChapterPyqCbt}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm shadow-lg cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#C24E0A] to-[#A84308] hover:brightness-105 text-white font-extrabold text-xs sm:text-sm shadow-lg cursor-pointer"
             >
-              {hasPassPro ? <Play className="w-4 h-4 fill-slate-950" /> : <Crown className="w-4 h-4 fill-slate-950" />}
+              {hasPassPro ? <Play className="w-4 h-4 fill-white" /> : <Crown className="w-4 h-4 fill-white" />}
               <span>
                 {isHi
                   ? `${chapterData.pyqBank.length}-प्रश्नों का Chapter CBT शुरू करें`
@@ -707,7 +726,7 @@ export default function MathsProReader({
 
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="font-black text-slate-400 flex items-center gap-1 mr-1">
+              <span className="font-extrabold text-[#5B6570] flex items-center gap-1 mr-1">
                 <Filter className="w-3.5 h-3.5" /> {isHi ? 'स्तर:' : 'Level:'}
               </span>
               {[
@@ -722,8 +741,8 @@ export default function MathsProReader({
                   onClick={() => setLevelFilter(lv.id)}
                   className={`px-2.5 py-1 rounded-lg border font-bold cursor-pointer ${
                     levelFilter === lv.id
-                      ? 'bg-teal-500 text-slate-950 border-teal-300'
-                      : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-600'
+                      ? 'bg-[#C24E0A] text-white border-[#C9DCEC]'
+                      : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#C9DCEC]'
                   }`}
                 >
                   {lv[lang]}
@@ -737,8 +756,8 @@ export default function MathsProReader({
                 onClick={() => setSelectedTypeId('all')}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                   selectedTypeId === 'all'
-                    ? 'bg-amber-400 text-slate-950 border-amber-200'
-                    : 'bg-slate-950 border-slate-800 text-slate-300'
+                    ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                    : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {isHi ? `सभी ${chapterData.typeWiseGroups.length} टाइप्स` : `All ${chapterData.typeWiseGroups.length} Types`}
@@ -750,8 +769,8 @@ export default function MathsProReader({
                   onClick={() => setSelectedTypeId(tg.typeId)}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                     selectedTypeId === tg.typeId
-                      ? 'bg-amber-400 text-slate-950 border-amber-200'
-                      : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-amber-500/40'
+                      ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                      : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#F5C6A8]'
                   }`}
                 >
                   Type {tg.typeNumber}
@@ -761,8 +780,8 @@ export default function MathsProReader({
           </div>
 
           {pyqStats.answered > 0 && (
-            <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between text-xs sm:text-sm">
-              <span className="font-bold text-white">
+            <div className="p-3 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] flex items-center justify-between text-xs sm:text-sm">
+              <span className="font-bold text-[#102A43]">
                 {isHi
                   ? `लाइव स्कोर: ${pyqStats.correct} / ${pyqStats.answered} सही`
                   : `Live Score: ${pyqStats.correct} / ${pyqStats.answered} Correct`}
@@ -770,7 +789,7 @@ export default function MathsProReader({
               <button
                 type="button"
                 onClick={() => setPyqAnswers({})}
-                className="inline-flex items-center gap-1 text-slate-300 hover:text-white font-bold cursor-pointer"
+                className="inline-flex items-center gap-1 text-[#5B6570] hover:text-[#102A43] font-bold cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{isHi ? 'रीसेट' : 'Reset'}</span>
@@ -788,17 +807,17 @@ export default function MathsProReader({
                 if (items.length === 0) return null;
 
                 return (
-                  <div key={tg.typeId} className="rounded-2xl bg-[#070D1C] border border-slate-800 p-4 sm:p-5 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-800">
+                  <div key={tg.typeId} className="rounded-2xl bg-white border border-[#E3EAF2] p-4 sm:p-5 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E3EAF2]">
                       <div>
-                        <span className="text-[10px] font-black uppercase text-amber-300 bg-amber-500/15 border border-amber-500/35 px-2.5 py-0.5 rounded-full">
+                        <span className="text-[10px] font-extrabold uppercase text-[#B34700] bg-[#FFF3EC] border border-[#F5C6A8] px-2.5 py-0.5 rounded-full">
                           TYPE {tg.typeNumber} • {items.length} PYQs
                         </span>
-                        <h3 className="text-sm sm:text-base font-black text-white mt-1.5">
+                        <h3 className="text-sm sm:text-base font-extrabold text-[#102A43] mt-1.5">
                           <RichFormatText text={tg.title[lang]} />
                         </h3>
                       </div>
-                      <div className="px-3 py-1.5 rounded-xl bg-teal-950/30 border border-teal-500/30 text-xs font-bold text-teal-200 max-w-md">
+                      <div className="px-3 py-1.5 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC] text-xs font-bold text-[#102A43] max-w-md">
                         💡 <RichFormatText text={tg.conceptHint[lang]} />
                       </div>
                     </div>
@@ -810,23 +829,23 @@ export default function MathsProReader({
                         const solOpen = openSolutions[pq.id] ?? isAnswered;
                         const levelBadge =
                           pq.level === 'level1_basic'
-                            ? { cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', txt: 'Level 1 Basic' }
+                            ? { cls: 'bg-[#E7F3EC] text-[#1E7A46] border-[#BFDCCB]', txt: 'Level 1 Basic' }
                             : pq.level === 'level2_mod'
-                            ? { cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', txt: isHi ? 'Level 2 मध्यम' : 'Level 2 Moderate' }
-                            : { cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30', txt: isHi ? 'Level 3 कठिन' : 'Level 3 Hard' };
+                            ? { cls: 'bg-[#EEF3F9] text-[#102A43] border-[#C9DCEC]', txt: isHi ? 'Level 2 मध्यम' : 'Level 2 Moderate' }
+                            : { cls: 'bg-[#FBEDEB] text-[#B42318] border-[#EFC4C0]', txt: isHi ? 'Level 3 कठिन' : 'Level 3 Hard' };
 
                         return (
-                          <div key={pq.id} className="p-4 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+                          <div key={pq.id} className="p-4 rounded-2xl bg-white border border-[#E3EAF2] space-y-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                              <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">
                                 {pq.examTag}
                               </span>
-                              <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border ${levelBadge.cls}`}>
+                              <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${levelBadge.cls}`}>
                                 {levelBadge.txt}
                               </span>
                             </div>
 
-                            <div className="text-[15px] sm:text-base font-bold text-white leading-relaxed">
+                            <div className="text-[15px] sm:text-base font-bold text-[#102A43] leading-relaxed">
                               <MathText text={pq.question[lang]} />
                             </div>
 
@@ -834,11 +853,11 @@ export default function MathsProReader({
                               {pq.options[lang].map((opt, oIdx) => {
                                 const isCorr = oIdx === pq.correctIndex;
                                 const isPicked = picked === oIdx;
-                                let cls = 'bg-slate-950 border-slate-700 text-slate-200 hover:border-teal-400/60';
+                                let cls = 'bg-[#F5F8FC] border-[#E3EAF2] text-[#243B53] hover:border-[#C9DCEC]';
                                 if (isAnswered) {
-                                  if (isCorr) cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold';
-                                  else if (isPicked) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
-                                  else cls = 'bg-slate-950/40 border-slate-800 text-slate-400';
+                                  if (isCorr) cls = 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46] font-bold';
+                                  else if (isPicked) cls = 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]';
+                                  else cls = 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]';
                                 }
                                 return (
                                   <button
@@ -847,7 +866,7 @@ export default function MathsProReader({
                                     onClick={() => setPyqAnswers((prev) => ({ ...prev, [pq.id]: oIdx }))}
                                     className={`px-3.5 py-2.5 rounded-xl border text-left text-sm transition-all cursor-pointer ${cls}`}
                                   >
-                                    <span className="font-black mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>
+                                    <span className="font-extrabold mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>
                                     <MathText text={opt} />
                                   </button>
                                 );
@@ -858,7 +877,7 @@ export default function MathsProReader({
                               <button
                                 type="button"
                                 onClick={() => setOpenSolutions((p) => ({ ...p, [pq.id]: !solOpen }))}
-                                className="inline-flex items-center gap-1.5 text-xs font-black text-teal-300 hover:text-teal-200 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#102A43] hover:text-[#102A43] cursor-pointer"
                               >
                                 <Sparkles className="w-3.5 h-3.5" />
                                 <span>
@@ -873,7 +892,7 @@ export default function MathsProReader({
                             </div>
 
                             {solOpen && (
-                              <div className="pt-2 border-t border-slate-800">
+                              <div className="pt-2 border-t border-[#E3EAF2]">
                                 <MultiMethodSolutionBox
                                   solution={pq.solution}
                                   lang={lang}
@@ -895,31 +914,31 @@ export default function MathsProReader({
       {/* 4. MASTER CHEAT TABLES & FLASHCARDS */}
       {showTables && (
         <div className="space-y-6">
-          <div className="rounded-3xl bg-slate-900/65 border border-cyan-500/30 p-4 sm:p-7 space-y-5">
-            <div className="flex items-center gap-2 text-cyan-300 font-black text-base sm:text-lg">
+          <div className="rounded-2xl bg-white border border-[#C9DCEC] p-4 sm:p-7 space-y-5">
+            <div className="flex items-center gap-2 text-[#102A43] font-extrabold text-base sm:text-lg">
               <Table2 className="w-5 h-5" />
               <span>{isHi ? 'मास्टर फॉर्मूला व चीट टेबल्स (5 संदर्भ चार्ट)' : 'Master Formula & Cheat Tables'}</span>
             </div>
             {chapterData.tables.map((tbl) => (
               <div key={tbl.id} className="space-y-2">
-                <h3 className="text-sm sm:text-base font-black text-white">{tbl.title[lang]}</h3>
-                <div className="overflow-x-auto rounded-2xl border border-slate-800">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#102A43]">{tbl.title[lang]}</h3>
+                <div className="overflow-x-auto rounded-2xl border border-[#E3EAF2] -mx-1 px-0 sm:mx-0" tabIndex={0} aria-label="Table, scroll horizontally">
+                  <table className="w-full min-w-[520px] text-left border-collapse text-xs sm:text-sm">
                     <thead>
-                      <tr className="bg-slate-900 border-b border-slate-800">
+                      <tr className="bg-[#EEF3F9] border-b border-[#E3EAF2]">
                         {tbl.headers[lang].map((h, i) => (
-                          <th key={i} className="px-3.5 py-3 font-black text-cyan-300 whitespace-nowrap">{h}</th>
+                          <th key={i} className="px-3.5 py-3 font-extrabold text-[#102A43] whitespace-nowrap">{h}</th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/80 bg-[#080D1A]">
+                    <tbody className="divide-y divide-[#E3EAF2] bg-white">
                       {tbl.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="hover:bg-slate-900/60">
+                        <tr key={rIdx} className="hover:bg-white">
                           {row.map((cell, cIdx) => (
                             <td
                               key={cIdx}
                               className={`px-3.5 py-3 leading-relaxed ${
-                                cIdx === 0 ? 'font-bold text-white' : 'text-slate-200'
+                                cIdx === 0 ? 'font-bold text-[#102A43]' : 'text-[#243B53]'
                               }`}
                             >
                               <RichFormatText text={typeof cell === 'object' ? cell[lang] : String(cell)} />
@@ -934,8 +953,8 @@ export default function MathsProReader({
             ))}
           </div>
 
-          <div className="rounded-3xl bg-slate-900/65 border border-violet-500/30 p-4 sm:p-7 space-y-4">
-            <h2 className="text-base sm:text-lg font-black text-violet-300 flex items-center gap-2">
+          <div className="rounded-2xl bg-white border border-[#D6D0F5] p-4 sm:p-7 space-y-4">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#5B4CAD] flex items-center gap-2">
               <Layers className="w-5 h-5" />
               <span>{isHi ? 'एक्टिव रिकॉल फ्लैशकार्ड्स (पलटने के लिए टैप करें)' : 'Active Recall Flashcards (Tap Card to Flip)'}</span>
             </h2>
@@ -949,11 +968,11 @@ export default function MathsProReader({
                     onClick={() => setFlippedCards((prev) => ({ ...prev, [i]: !prev[i] }))}
                     className={`text-left p-4 rounded-2xl border min-h-[116px] flex flex-col justify-between transition-all cursor-pointer ${
                       flipped
-                        ? 'bg-emerald-950/35 border-emerald-500/50 text-emerald-100'
-                        : 'bg-[#080D1B] border-slate-800 hover:border-violet-400/50 text-white'
+                        ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]'
+                        : 'bg-white border-[#E3EAF2] hover:border-[#D6D0F5] text-[#102A43]'
                     }`}
                   >
-                    <span className="text-[10px] font-black uppercase text-violet-300">
+                    <span className="text-[10px] font-extrabold uppercase text-[#5B4CAD]">
                       {flipped ? (isHi ? 'उत्तर ✓' : 'Answer ✓') : (isHi ? `कार्ड #${i + 1} • टैप करें` : `Card #${i + 1} • Tap`)}
                     </span>
                     <div className="text-xs sm:text-sm font-bold leading-relaxed my-1">
@@ -967,6 +986,11 @@ export default function MathsProReader({
         </div>
       )}
 
+        <TopicPrevNext
+          topics={(chapterData.sections || []).map((sec) => ({ id: sec.id, label: sec.title?.[lang] || '' }))}
+          activeIndex={topicNav.activeIndex}
+          onSelect={(i) => { setActiveSubTab('all'); topicNav.scrollToTopic(i); }}
+        />
       {activeSubTab === 'all' && (
         <ChapterNextSteps
           lang={lang}
@@ -985,17 +1009,17 @@ export default function MathsProReader({
       {/* FIXED 3-WAY ANDROID & DESKTOP PDF DOWNLOAD MODAL */}
       {showPdfModal && (
         <div onClick={() => setShowPdfModal(false)} className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-          <div onClick={(e) => e.stopPropagation()} className="max-w-md w-full rounded-3xl bg-[#090D1A] border border-teal-500/40 p-6 shadow-2xl space-y-4">
+          <div onClick={(e) => e.stopPropagation()} className="max-w-md w-full rounded-2xl bg-white border border-[#C9DCEC] p-6 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4">
             <div className="text-center">
-              <div className="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-300 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-[#EEF3F9] text-[#102A43] flex items-center justify-center mx-auto mb-3">
                 <Download className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-black text-white">
+              <h3 className="text-lg font-extrabold text-[#102A43]">
                 {isHi
                   ? `अध्याय ${chapterData.chapterNumber} स्टडी बुकलेट सेव करें`
                   : `Save Chapter ${chapterData.chapterNumber} Study Booklet`}
               </h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <p className="text-xs text-[#5B6570] mt-1">
                 {isHi
                   ? 'Android Chrome पर सीधे Save as PDF या ऑफलाइन फ़ाइल डाउनलोड करें (अब about:blank समस्या नहीं!)।'
                   : 'Use native Save as PDF dialog or 1-tap offline download (Android Chrome & Desktop friendly!).'}
@@ -1011,10 +1035,10 @@ export default function MathsProReader({
                   key={opt.id}
                   type="button"
                   onClick={() => setPdfLangChoice(opt.id)}
-                  className={`py-2 rounded-xl font-black border cursor-pointer ${
+                  className={`py-2 rounded-xl font-extrabold border cursor-pointer ${
                     pdfLangChoice === opt.id
-                      ? 'bg-teal-500 text-slate-950 border-teal-300'
-                      : 'bg-slate-900 border-slate-700 text-slate-300'
+                      ? 'bg-[#C24E0A] text-white border-[#C9DCEC]'
+                      : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
                   }`}
                 >
                   {opt.label}
@@ -1029,7 +1053,7 @@ export default function MathsProReader({
                   triggerMathsSavePdfDialog(chapterData, { langMode: pdfLangChoice });
                   setShowPdfModal(false);
                 }}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#C24E0A] to-[#A84308] text-white font-extrabold text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
               >
                 <Printer className="w-4 h-4" />
                 <span>{isHi ? 'Save as PDF (Android / Desktop प्रिंट डायलॉग)' : 'Save as PDF (Android / Desktop Print Dialog)'}</span>
@@ -1041,7 +1065,7 @@ export default function MathsProReader({
                   downloadOfflineMathsBooklet(chapterData, { langMode: pdfLangChoice });
                   setShowPdfModal(false);
                 }}
-                className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white font-extrabold text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 <span>{isHi ? '1-टैप डायरेक्ट डाउनलोड (.html ऑफलाइन बुकलेट)' : '1-Tap Direct Download (.html Offline Booklet)'}</span>
@@ -1053,7 +1077,7 @@ export default function MathsProReader({
                   openMathsBlobPreviewTab(chapterData, { langMode: pdfLangChoice });
                   setShowPdfModal(false);
                 }}
-                className="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold text-xs cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full py-2 rounded-xl bg-[#F5F8FC] hover:bg-[#EEF3F9] border border-[#E3EAF2] text-[#5B6570] font-bold text-xs cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 <span>{isHi ? 'ब्राउज़र टैब में प्रीव्यू देखें' : 'Preview in Browser Tab'}</span>

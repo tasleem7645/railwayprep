@@ -26,13 +26,13 @@ export function AcidsBasesPhLabSVG({ lang = 'hi' }) {
   const methylColor = phVal <= 3.5 ? (hi ? 'लाल (RED)' : 'RED') : phVal >= 4.5 ? (hi ? 'पीला / संतरा (YELLOW)' : 'YELLOW / Orange') : 'Red-Orange';
 
   return (
-    <div className="my-5 rounded-2xl border border-rose-500/30 bg-slate-900/80 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#EFC4C0] bg-white p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-rose-500/20 px-2.5 py-0.5 text-[11px] font-bold text-rose-300">
+          <span className="inline-block rounded-full bg-[#FBEDEB] px-2.5 py-0.5 text-[11px] font-bold text-[#B42318]">
             {hi ? 'इंटरैक्टिव अम्ल-क्षार-लवण प्रयोगशाला (NCERT 2.1–2.4)' : 'Interactive pH Indicators, Chlor-Alkali & Crystal Salt Lab'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'लाइव pH स्केल + सूचक रंग परीक्षक, क्लोर-क्षार सेल & क्रिस्टलन जल भट्टी' : 'Live pH Indicator Matrix, Chlor-Alkali Plant & Hydrate Furnace'}
           </h4>
         </div>
@@ -47,7 +47,7 @@ export function AcidsBasesPhLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -57,13 +57,13 @@ export function AcidsBasesPhLabSVG({ lang = 'hi' }) {
       </div>
 
       {tab === 'ph' && (
-        <div className="space-y-3 text-xs text-slate-200">
-          <div className="rounded-xl bg-slate-950/90 p-3 border border-slate-800">
+        <div className="space-y-3 text-xs text-[#243B53]">
+          <div className="rounded-xl bg-[#F5F8FC] p-3 border border-[#E3EAF2]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span className="font-extrabold text-sm" style={{ color: sample.color }}>
                 pH = {phVal.toFixed(1)} • {hi ? sample.hi : sample.en} ({hi ? sample.typeHi : sample.typeEn})
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-[#5B6570]">
                 {phVal < 7 ? (hi ? '[H⁺] > [OH⁻]' : '[H⁺] > [OH⁻]') : phVal > 7 ? (hi ? '[OH⁻] > [H⁺]' : '[OH⁻] > [H⁺]') : '[H⁺] = [OH⁻]'}
               </span>
             </div>
@@ -82,7 +82,7 @@ export function AcidsBasesPhLabSVG({ lang = 'hi' }) {
                   key={s.ph}
                   type="button"
                   onClick={() => setPhVal(s.ph)}
-                  className="rounded px-2 py-0.5 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200"
+                  className="rounded px-2 py-0.5 text-[11px] font-bold bg-[#E3EAF2] hover:bg-[#EEF3F9] text-[#243B53]"
                   style={{ borderBottom: `2px solid ${s.color}` }}
                 >
                   {s.ph} ({hi ? s.hi.split(' ')[0] : s.en.split(' ')[0]})
@@ -92,49 +92,49 @@ export function AcidsBasesPhLabSVG({ lang = 'hi' }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl bg-slate-950 p-2.5 border border-slate-800">
-              <div className="text-[11px] text-slate-400">{hi ? 'लिटमस (Litmus)' : 'Litmus Paper'}</div>
-              <div className="font-extrabold text-cyan-300 mt-0.5">{litmusColor}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="text-[11px] text-[#5B6570]">{hi ? 'लिटमस (Litmus)' : 'Litmus Paper'}</div>
+              <div className="font-extrabold text-[#102A43] mt-0.5">{litmusColor}</div>
             </div>
-            <div className="rounded-xl bg-slate-950 p-2.5 border border-slate-800">
-              <div className="text-[11px] text-slate-400">{hi ? 'फिनॉल्फथेलिन (Phenolphthalein)' : 'Phenolphthalein'}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="text-[11px] text-[#5B6570]">{hi ? 'फिनॉल्फथेलिन (Phenolphthalein)' : 'Phenolphthalein'}</div>
               <div className="font-extrabold text-pink-300 mt-0.5">{phenolColor}</div>
             </div>
-            <div className="rounded-xl bg-slate-950 p-2.5 border border-slate-800">
-              <div className="text-[11px] text-slate-400">{hi ? 'मेथिल ऑरेंज (Methyl Orange)' : 'Methyl Orange'}</div>
-              <div className="font-extrabold text-amber-300 mt-0.5">{methylColor}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="text-[11px] text-[#5B6570]">{hi ? 'मेथिल ऑरेंज (Methyl Orange)' : 'Methyl Orange'}</div>
+              <div className="font-extrabold text-[#B34700] mt-0.5">{methylColor}</div>
             </div>
           </div>
-          <p className="text-xs text-slate-300">{hi ? sample.descHi : sample.descEn}</p>
+          <p className="text-xs text-[#5B6570]">{hi ? sample.descHi : sample.descEn}</p>
         </div>
       )}
 
       {tab === 'chlor' && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-3">
-            <div className="font-extrabold text-emerald-300">{hi ? 'एनोड (+) → क्लोरीन (Cl₂)' : 'ANODE (+) → Chlorine (Cl₂)'}</div>
-            <p className="mt-1 text-slate-300">{hi ? 'जल शोधन, स्विमिंग पूल, PVC, कीटनाशक एवं सूखे Ca(OH)₂ से विरंजक चूर्ण Ca(ClO)₂ बनाना!' : 'Water treatment, PVC, pesticides, and + Dry Ca(OH)₂ -> Bleaching Powder!'}</p>
+          <div className="rounded-xl border border-[#BFDCCB] bg-[#E7F3EC] p-3">
+            <div className="font-extrabold text-[#1E7A46]">{hi ? 'एनोड (+) → क्लोरीन (Cl₂)' : 'ANODE (+) → Chlorine (Cl₂)'}</div>
+            <p className="mt-1 text-[#5B6570]">{hi ? 'जल शोधन, स्विमिंग पूल, PVC, कीटनाशक एवं सूखे Ca(OH)₂ से विरंजक चूर्ण Ca(ClO)₂ बनाना!' : 'Water treatment, PVC, pesticides, and + Dry Ca(OH)₂ -> Bleaching Powder!'}</p>
           </div>
-          <div className="rounded-xl border border-rose-500/40 bg-rose-950/30 p-3">
-            <div className="font-extrabold text-rose-300">{hi ? 'कैथोड (−) → हाइड्रोजन (H₂)' : 'CATHODE (−) → Hydrogen (H₂)'}</div>
-            <p className="mt-1 text-slate-300">{hi ? 'स्वच्छ ईंधन, मार्गरीन निर्माण व खाद हेतु अमोनिया (NH₃) बनाना!' : 'Fuels, margarine hydrogenation & Ammonia (NH₃) fertilizers!'}</p>
+          <div className="rounded-xl border border-[#EFC4C0] bg-[#FBEDEB] p-3">
+            <div className="font-extrabold text-[#B42318]">{hi ? 'कैथोड (−) → हाइड्रोजन (H₂)' : 'CATHODE (−) → Hydrogen (H₂)'}</div>
+            <p className="mt-1 text-[#5B6570]">{hi ? 'स्वच्छ ईंधन, मार्गरीन निर्माण व खाद हेतु अमोनिया (NH₃) बनाना!' : 'Fuels, margarine hydrogenation & Ammonia (NH₃) fertilizers!'}</p>
           </div>
           <div className="rounded-xl border border-purple-500/40 bg-purple-950/30 p-3">
             <div className="font-extrabold text-purple-300">{hi ? 'कैथोड के पास → NaOH विलयन' : 'NEAR CATHODE → NaOH (Alkali)'}</div>
-            <p className="mt-1 text-slate-300">{hi ? 'धातु ग्रीज हटाना, साबुन व डिटर्जेंट, कागज उद्योग एवं कृत्रिम फाइबर।' : 'De-greasing metals, soaps, detergents, paper & synthetic fibres.'}</p>
+            <p className="mt-1 text-[#5B6570]">{hi ? 'धातु ग्रीज हटाना, साबुन व डिटर्जेंट, कागज उद्योग एवं कृत्रिम फाइबर।' : 'De-greasing metals, soaps, detergents, paper & synthetic fibres.'}</p>
           </div>
         </div>
       )}
 
       {tab === 'hydrate' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 space-y-2">
+          <div className="rounded-xl bg-[#F5F8FC] p-3 border border-[#E3EAF2] space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-extrabold text-sky-300">CuSO₄ · 5H₂O (Activity 2.15)</span>
               <button
                 type="button"
                 onClick={() => setHydratedBlue((v) => !v)}
-                className="rounded-lg bg-sky-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950"
+                className="rounded-lg bg-sky-500 px-2.5 py-1 text-[11px] font-extrabold text-[#102A43]"
               >
                 {hydratedBlue ? (hi ? 'गर्म करें (बर्नर)' : 'Heat Salt') : (hi ? '2–3 बूँद जल डालें' : 'Add Water Drops')}
               </button>
@@ -146,13 +146,13 @@ export function AcidsBasesPhLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <div className="rounded-xl bg-slate-950 p-3 border border-slate-800 space-y-2">
+          <div className="rounded-xl bg-[#F5F8FC] p-3 border border-[#E3EAF2] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="font-extrabold text-amber-300">Gypsum ↔ POP (373 K)</span>
+              <span className="font-extrabold text-[#B34700]">Gypsum ↔ POP (373 K)</span>
               <button
                 type="button"
                 onClick={() => setGypsumHeated((v) => !v)}
-                className="rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-extrabold text-slate-950"
+                className="rounded-lg bg-[#C24E0A] px-2.5 py-1 text-[11px] font-extrabold text-white"
               >
                 {gypsumHeated ? (hi ? '+ 1½ H₂O मिलाएं (प्लास्टर)' : 'Mix + 1½ H₂O') : (hi ? '373 K पर गर्म करें' : 'Heat @ 373 K')}
               </button>

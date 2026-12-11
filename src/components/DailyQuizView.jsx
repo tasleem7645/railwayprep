@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Zap, Clock, Users, ArrowRight, Award, Trophy, Sparkles,
-  CheckCircle2, XCircle, RotateCcw, ChevronRight, Bookmark,
-  Check, X, HelpCircle, Flame, Calendar, Share2, Globe, Play, Swords, Send
+  Zap, Clock, ArrowRight, Trophy,
+  CheckCircle2, XCircle, RotateCcw,
+  Check, X, Flame, Calendar, Share2, Globe, Play, Swords, Send
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
+import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { recordMockTopicStats } from '../utils/topicPerformance';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
@@ -115,9 +116,12 @@ export default function DailyQuizView({
   const hi = lang === 'hi';
   const todayQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
   const archiveQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'ARCHIVE');
+  const featuredQuiz = todayQuizzes[0] || null;
+  const streakDays = studyStreak ? studyStreak.activeStreak : streakData.streak;
+  const caPreview = getCurrentAffairsEntries().slice(0, 3);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <div className="mb-7">
         <ContinueTestsSection
           savedSessions={savedSessions}
@@ -128,94 +132,98 @@ export default function DailyQuizView({
         />
       </div>
       
-      {/* Top Header Banner with Streak Counter */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-700 p-4 sm:p-8 shadow-lg relative overflow-hidden mb-7">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-          <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/12 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase mb-3">
-              <Zap className="w-3.5 h-3.5 fill-amber-300" />
-              <span>{hi ? 'मुफ़्त रोज़ अभ्यास स्ट्रीक' : 'Free Daily Practice Streak'}</span>
+      {/* Daily Quiz hero card — Option A light premium (Stitch daily-quiz screen).
+          Real format only: question count / duration / marks come from the
+          quiz data itself (10 questions, 10 minutes); free for everyone. */}
+      <div className="rounded-2xl bg-white border border-[#DFE3E8] border-l-4 border-l-[#C24E0A] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-8 mb-7">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="font-display text-[26px] leading-tight sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
+                {hi ? 'रोज़ का रेलवे डेली क्विज़' : 'Daily Railway Quiz'}
+              </h1>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[11px] font-black uppercase tracking-wide">Free</span>
             </div>
-
-            <p className="mb-2 text-sm">
-              <span className="font-semibold text-white">{hi ? 'हिंदी' : 'English'}</span>
-              <span className="text-slate-400">{' | '}</span>
-              <a
-                href={hi ? '/daily-quiz' : '/hi/daily-quiz'}
-                onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'daily-quiz' : 'hi/daily-quiz'); } }}
-                className="font-semibold text-teal-300 hover:underline"
-              >
-                {hi ? 'English' : 'हिंदी'}
-              </a>
+            <p className="text-sm sm:text-[15px] font-semibold text-[#5B6570] mt-1.5">
+              {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {featuredQuiz && (
+                <> · {featuredQuiz.questionsCount} {hi ? 'प्रश्न' : 'Questions'} · {featuredQuiz.durationMins} {hi ? 'मिनट' : 'Mins'} · {featuredQuiz.maxMarks} {hi ? 'अंक' : 'Marks'} (+1.0, −0.33)</>
+              )}
             </p>
-            <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              {hi ? 'रोज़ का रेलवे डेली क्विज़' : 'Daily Railway Quiz'} — {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-{hi
-                ? 'विज्ञान के न्यूमेरिकल, अंकगणित के शॉर्टकट और रेलवे GK के 10 चुने हुए प्रश्न। अपनी रोज़ की स्टडी स्ट्रीक बनाए रखने के लिए 10 मिनट में हल करें। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
-                : '10 handpicked questions covering Science numericals, Arithmetic shortcuts, and Railway GK. Solve in 10 minutes to maintain your daily study streak. Free, bilingual (Hindi + English), with instant solutions.'}
-            </p>
-
-            <div className="grid grid-cols-1 min-[430px]:grid-cols-3 gap-2 text-xs text-slate-200 mt-4 tabular-nums">
-              <span className="flex items-center justify-center gap-1.5 bg-slate-950 px-2 py-2 rounded-xl border border-slate-700 text-center break-words">
-                <Clock className="w-4 h-4 text-teal-400" /> {hi ? '10 मिनट का समय' : '10 Mins Duration'}
-              </span>
-              <span className="flex items-center justify-center gap-1.5 bg-slate-950 px-2 py-2 rounded-xl border border-slate-700 text-center break-words">
-                <Award className="w-4 h-4 text-amber-400" /> {hi ? '10 अंक (+1.0, -0.33)' : '10 Marks (+1.0, -0.33)'}
-              </span>
-              <span className="flex items-center justify-center gap-1.5 bg-slate-950 px-2 py-2 rounded-xl border border-slate-700 text-center break-words">
-                <Users className="w-4 h-4 text-emerald-400" /> Bilingual (हिंदी + English)
-              </span>
-            </div>
           </div>
-
-          {/* Streak Box */}
-          <div className="flex items-center gap-3 sm:gap-4 w-full lg:w-auto min-w-0 bg-slate-950 border border-slate-700 rounded-2xl p-4 sm:p-5 shrink-0 shadow-sm tabular-nums">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400">
-              <Flame className="w-6 h-6 fill-amber-400" />
-            </div>
-            <div>
-              <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Your Daily Streak</div>
-              <div className="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">
-                {studyStreak ? studyStreak.activeStreak : streakData.streak} Days
-              </div>
-              <div className="text-[11px] text-emerald-300 font-semibold mt-0.5 break-words">
-                {streakData.totalSolved > 0
-                  ? `${streakData.totalSolved} Questions Solved \u2022 ${streakData.accuracy}% Acc.`
-                  : (hi ? 'आज का क्विज़ हल करके Day 1 स्ट्रीक शुरू करें' : 'Complete today\u2019s quiz to start your Day 1 streak')}
-              </div>
-            </div>
-          </div>
+          <Zap className="w-6 h-6 text-[#C24E0A] shrink-0 mt-1" aria-hidden="true" />
         </div>
+
+        <p className="text-sm text-[#3D4A57] mt-3 max-w-2xl leading-relaxed">
+          {hi
+            ? 'विज्ञान के न्यूमेरिकल, अंकगणित के शॉर्टकट और रेलवे GK के चुने हुए प्रश्न। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
+            : 'Handpicked questions covering Science numericals, Arithmetic shortcuts and Railway GK. Free, bilingual (Hindi + English), with instant solutions.'}
+        </p>
+
+        <p className="mt-3 text-sm">
+          <span className="font-bold text-[#102A43]">{hi ? 'हिंदी' : 'English'}</span>
+          <span className="text-[#5B6570]">{' | '}</span>
+          <a
+            href={hi ? '/daily-quiz' : '/hi/daily-quiz'}
+            onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'daily-quiz' : 'hi/daily-quiz'); } }}
+            className="font-semibold text-[#1D6FB8] hover:underline"
+          >
+            {hi ? 'English' : 'हिंदी'}
+          </a>
+        </p>
+
+        {/* Streak strip — real streak / solved / accuracy data only */}
+        <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#EAF2FF] px-4 py-3.5">
+          <Flame className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
+          <p className="min-w-0 text-sm font-bold text-[#102A43] break-words">
+            {streakDays > 0
+              ? (hi ? `अपनी स्ट्रीक बनाए रखें — ${streakDays} दिन` : `Keep your streak alive — ${streakDays} ${streakDays === 1 ? 'day' : 'days'}`)
+              : (hi ? 'आज का क्विज़ हल करके Day 1 स्ट्रीक शुरू करें' : 'Complete today’s quiz to start your Day 1 streak')}
+            {streakData.totalSolved > 0 && (
+              <span className="block sm:inline font-semibold text-[#5B6570]">
+                {' '}· {streakData.totalSolved} {hi ? 'प्रश्न हल' : 'questions solved'} · {streakData.accuracy}% {hi ? 'सटीकता' : 'accuracy'}
+              </span>
+            )}
+          </p>
+        </div>
+
+        {featuredQuiz && (
+          <button
+            type="button"
+            onClick={() => openQuiz(featuredQuiz)}
+            className="mt-5 w-full min-h-[52px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-[15px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
+          >
+            <span>{getSavedSession(dailyQuizSessionId(featuredQuiz.id)) ? (hi ? 'डेली क्विज़ जारी रखें' : 'Resume Daily Quiz') : (hi ? 'डेली क्विज़ शुरू करें' : 'Start Daily Quiz')}</span>
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* Tabs navigation */}
-      <div className="grid grid-cols-2 gap-2 border-b border-[#DFE3E8] pb-4 mb-7">
+      <div className="grid grid-cols-2 gap-2 mb-5">
         <button
           onClick={() => setActiveTab('today')}
-          className={`min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${
+          className={`min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-[12px] sm:text-sm font-bold leading-tight text-center transition-colors cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${
             activeTab === 'today'
-              ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
+              ? 'bg-[#102A43] text-white font-extrabold'
               : 'bg-white border border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
           }`}
         >
-          <Zap className="w-4 h-4" />
-          <span>Today&apos;s Live Quizzes ({todayQuizzes.length})</span>
+          <Zap className="w-4 h-4 shrink-0" />
+          <span>Today&apos;s Quizzes ({todayQuizzes.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab('archive')}
-          className={`min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-bold leading-tight text-center transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${
+          className={`min-h-[48px] px-2 sm:px-4 py-2 rounded-xl text-[12px] sm:text-sm font-bold leading-tight text-center transition-colors cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 ${
             activeTab === 'archive'
-              ? 'bg-teal-500 text-slate-950 font-extrabold shadow-sm'
+              ? 'bg-[#102A43] text-white font-extrabold'
               : 'bg-white border border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
           }`}
         >
-          <Calendar className="w-4 h-4" />
-          <span>Previous Days Archive ({archiveQuizzes.length})</span>
+          <Calendar className="w-4 h-4 shrink-0" />
+          <span>Archive ({archiveQuizzes.length})</span>
         </button>
-
       </div>
 
       <nav aria-label="More practice" className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] mb-7">
@@ -231,67 +239,60 @@ export default function DailyQuizView({
 
       {/* Tab 1: Today's Quizzes */}
       {activeTab === 'today' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {todayQuizzes.map(quiz => (
             <div
               key={quiz.id}
-              className="min-w-0 p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:border-teal-500/50 hover:bg-slate-900 transition-all shadow-xl flex flex-col justify-between group"
+              className="min-w-0 p-5 sm:p-6 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className={`text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${
-                    quiz.tagColor === 'rose'
-                      ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                      : quiz.tagColor === 'teal'
-                      ? 'bg-teal-500/20 text-teal-300 border-teal-500/40'
-                      : quiz.tagColor === 'purple'
-                      ? 'bg-purple-500/20 text-purple-300 border-purple-500/40'
-                      : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                  }`}>
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43] text-[10px] font-black uppercase tracking-wide">
                     {quiz.tag}
                   </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[10px] font-black uppercase tracking-wide">Free</span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white group-hover:text-teal-300 transition-colors mb-1 break-words">
-                  <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation">{quiz.title}</button>
+                <h3 className="text-lg font-bold text-[#102A43] leading-snug mb-1 break-words">
+                  <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation hover:underline">{quiz.title}</button>
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-300 line-clamp-2 mb-4 break-words">
+                <p className="text-[13px] leading-relaxed text-[#5B6570] line-clamp-2 mb-4 break-words">
                   {quiz.subTitle}
                 </p>
 
-                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4 w-full cursor-pointer touch-manipulation">
-                  <span className="block">
-                    <span className="text-slate-300 text-[10px] font-semibold break-words">Questions</span>
-                    <span className="font-extrabold text-white mt-0.5">{quiz.questionsCount} Qs</span>
+                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] text-center mb-4 w-full cursor-pointer touch-manipulation">
+                  <span className="block min-w-0">
+                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Questions</span>
+                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.questionsCount} Qs</span>
                   </span>
-                  <span className="block">
-                    <span className="text-slate-300 text-[10px] font-semibold break-words">Marks</span>
-                    <span className="font-extrabold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</span>
+                  <span className="block min-w-0">
+                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Marks</span>
+                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.maxMarks} Marks</span>
                   </span>
-                  <span className="block">
-                    <span className="text-slate-300 text-[10px] font-semibold break-words">Time</span>
-                    <span className="font-extrabold text-amber-400 mt-0.5">{quiz.durationMins} Mins</span>
+                  <span className="block min-w-0">
+                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Time</span>
+                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.durationMins} Mins</span>
                   </span>
                 </button>
 
-                <div className="text-[11px] text-slate-300 space-y-1 mb-5">
-                  <div className="flex items-center gap-1.5 text-teal-300">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                    <span>Bilingual (English & हिन्दी)</span>
+                <div className="text-[12px] text-[#3D4A57] space-y-1.5 mb-5">
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" />
+                    <span>Bilingual (English &amp; हिन्दी)</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                    <span>Instant Scorecard + Solution Review</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" />
+                    <span>Instant scorecard and solution review</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={() => openQuiz(quiz)}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-teal-950 hover:scale-[1.01] active:scale-98 transition-all cursor-pointer"
+                className="w-full min-h-[48px] py-3 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Play className="w-4 h-4 fill-slate-950" />
-                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Start Rapid Quiz (Free)'}</span>
+                <Play className="w-4 h-4 fill-white shrink-0" />
+                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Start Daily Quiz'}</span>
               </button>
             </div>
           ))}
@@ -300,53 +301,89 @@ export default function DailyQuizView({
 
       {/* Tab 2: Archive */}
       {activeTab === 'archive' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {archiveQuizzes.map(quiz => (
             <div
               key={quiz.id}
-              className="min-w-0 p-4 sm:p-6 rounded-3xl bg-slate-900 border border-slate-700 hover:border-slate-500 transition-all shadow-xl flex flex-col justify-between"
+              className="min-w-0 p-5 sm:p-6 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#5B6570] text-[10px] font-black uppercase tracking-wide">
                     {quiz.tag}
                   </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[10px] font-black uppercase tracking-wide">Free</span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white mb-1 break-words">
+                <h3 className="text-lg font-bold text-[#102A43] leading-snug mb-1 break-words">
                   <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation hover:underline">{quiz.title}</button>
                 </h3>
-                <p className="text-xs leading-relaxed text-slate-300 line-clamp-2 mb-4 break-words">
+                <p className="text-[13px] leading-relaxed text-[#5B6570] line-clamp-2 mb-4 break-words">
                   {quiz.subTitle}
                 </p>
 
-                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-slate-950 border border-slate-700 text-center text-xs mb-4 w-full cursor-pointer touch-manipulation">
-                  <span className="block">
-                    <span className="text-slate-300 text-[10px] font-semibold break-words">Questions</span>
-                    <span className="font-bold text-white mt-0.5">{quiz.questionsCount} Qs</span>
+                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] text-center mb-4 w-full cursor-pointer touch-manipulation">
+                  <span className="block min-w-0">
+                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Questions</span>
+                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.questionsCount} Qs</span>
                   </span>
-                  <span className="block">
-                    <span className="text-slate-300 text-[10px] font-semibold break-words">Marks</span>
-                    <span className="font-bold text-teal-400 mt-0.5">{quiz.maxMarks} Marks</span>
+                  <span className="block min-w-0">
+                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Marks</span>
+                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.maxMarks} Marks</span>
                   </span>
-                  <span className="block">
-                    <span className="text-slate-300 text-[10px] font-semibold break-words">Time</span>
-                    <span className="font-bold text-amber-400 mt-0.5">{quiz.durationMins} Mins</span>
+                  <span className="block min-w-0">
+                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Time</span>
+                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.durationMins} Mins</span>
                   </span>
                 </button>
               </div>
 
               <button
                 onClick={() => openQuiz(quiz)}
-                className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs flex items-center justify-center gap-2 border border-slate-700 cursor-pointer transition-colors"
+                className="w-full min-h-[48px] py-3 rounded-xl bg-white hover:bg-[#FFF3EC] text-[#C24E0A] font-black text-sm flex items-center justify-center gap-2 border border-[#C24E0A] cursor-pointer transition-colors"
               >
-                <RotateCcw className="w-4 h-4" />
+                <RotateCcw className="w-4 h-4 shrink-0" />
                 <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Re-attempt Past Quiz'}</span>
               </button>
             </div>
           ))}
         </div>
       )}
+
+      {/* Current Affairs preview — real entries only, from currentAffairsData */}
+      <section className="mt-10" aria-label={hi ? 'करंट अफेयर्स' : 'Current Affairs'}>
+        <div className="flex items-end justify-between gap-3 mb-4">
+          <h2 className="font-display text-[22px] sm:text-[26px] font-extrabold text-[#102A43] tracking-tight">
+            {hi ? 'करंट अफेयर्स' : 'Current Affairs'}
+          </h2>
+          <a
+            href={hi ? '/hi/current-affairs' : '/current-affairs'}
+            onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'hi/current-affairs' : 'current-affairs'); } }}
+            className="shrink-0 text-sm font-bold text-[#C24E0A] hover:underline"
+          >
+            {hi ? 'सभी देखें' : 'View all'}
+          </a>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {caPreview.map((cap) => (
+            <a
+              key={cap.id}
+              href={hi ? '/hi/current-affairs' : '/current-affairs'}
+              onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'hi/current-affairs' : 'current-affairs'); } }}
+              className="block min-w-0 p-5 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C24E0A] transition-colors"
+            >
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43] text-[10px] font-black uppercase tracking-wide">{cap.tag}</span>
+              <h3 className="mt-2.5 text-[16px] font-bold text-[#102A43] leading-snug break-words">{hi ? cap.titleHi : cap.titleEn}</h3>
+              <p className="mt-1.5 text-[13px] text-[#5B6570] leading-relaxed line-clamp-2 break-words">
+                {(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points)?.[0]}
+              </p>
+              <p className="mt-2.5 text-[11px] font-bold text-[#5B6570]">
+                {cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}
+              </p>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {activeQuiz && (
         <RapidQuizRunnerModal
@@ -613,16 +650,16 @@ function RapidQuizRunnerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-2xl w-full max-h-[92vh] bg-[#090D1A] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#102A43]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="max-w-2xl w-full max-h-[92vh] bg-white border border-[#DFE3E8] rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
         
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-700">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFE3E8]">
           <div>
-            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
+            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43]">
               {quiz.subject}
             </span>
-            <h3 className="font-display text-sm sm:text-base font-bold text-white mt-1 line-clamp-2 break-words">{quiz.title}</h3>
+            <h3 className="font-display text-sm sm:text-base font-bold text-[#102A43] mt-1.5 line-clamp-2 break-words">{quiz.title}</h3>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -631,24 +668,24 @@ function RapidQuizRunnerModal({
               type="button"
               onClick={handleShareChallenge}
               title="Copy or Share 1-Question Challenge Link"
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-xs font-bold text-amber-300 hover:bg-amber-500/25 cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF3EC] border border-[#F0C9A8] text-xs font-bold text-[#C24E0A] hover:bg-[#FFE8D9] cursor-pointer"
             >
-              {challengeCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Swords className="w-3.5 h-3.5" />}
+              {challengeCopied ? <Check className="w-3.5 h-3.5 text-[#1E7A46]" /> : <Swords className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{challengeCopied ? 'Link Copied!' : 'Challenge'}</span>
             </button>
 
             {/* Lang switcher */}
             <button
               onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#C3CCD4] text-xs font-semibold text-[#102A43] hover:border-[#102A43] cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-teal-400" />
+              <Globe className="w-3.5 h-3.5 text-[#C24E0A]" />
               <span>{lang === 'hi' ? 'हिन्दी' : 'English'}</span>
             </button>
 
             {/* Timer */}
             {!isSubmitted && (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold">
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFF3EC] border border-[#F0C9A8] text-[#C24E0A] font-mono text-xs font-bold">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{formatTimer(timeLeft)}</span>
               </div>
@@ -658,7 +695,7 @@ function RapidQuizRunnerModal({
               onClick={handleSaveAndExit}
               title="Save & exit — resume anytime"
               aria-label="Save and exit quiz"
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+              className="p-1.5 rounded-xl text-[#5B6570] hover:text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -672,50 +709,50 @@ function RapidQuizRunnerModal({
           onTouchEnd={handleTouchEnd}
         >
           {showSwipeHint && !isSubmitted && (
-            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-teal-500/10 border border-teal-500/30 text-xs text-teal-200">
+            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#EAF2FF] border border-[#C9DDF5] text-xs text-[#102A43]">
               <span>Swipe left or right to move between questions. Closing the quiz saves your progress.</span>
-              <button type="button" onClick={() => { setShowSwipeHint(false); try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {} }} className="font-bold text-teal-300 hover:underline cursor-pointer shrink-0">Got it</button>
+              <button type="button" onClick={() => { setShowSwipeHint(false); try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {} }} className="font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0">Got it</button>
             </div>
           )}
           
           {/* Result view if submitted */}
           {isSubmitted && !showReview ? (
             <div className="text-center py-4 space-y-5 animate-in fade-in">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-teal-500 to-emerald-400 text-slate-950 flex items-center justify-center mx-auto shadow-xl shadow-teal-500/30">
-                <Trophy className="w-8 h-8 fill-slate-950" />
+              <div className="w-16 h-16 rounded-2xl bg-[#FFF3EC] text-[#C24E0A] flex items-center justify-center mx-auto ">
+                <Trophy className="w-8 h-8" />
               </div>
 
               <div>
-                <h4 className="text-xl sm:text-2xl font-black text-white">Quiz Completed! 🎉</h4>
-                <p className="text-xs text-slate-300 mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
+                <h4 className="text-xl sm:text-2xl font-black text-[#102A43]">Quiz Completed</h4>
+                <p className="text-xs text-[#5B6570] mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
               </div>
 
               {/* Scorecard */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-slate-950 border border-slate-700 text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-[#F7F9FB] border border-[#DFE3E8] text-center">
                 <div>
-                  <div className="text-[10px] text-slate-300 uppercase font-bold break-words">Score</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-teal-400 mt-0.5">{score} <span className="text-xs text-slate-300">/ 10</span></div>
+                  <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Score</div>
+                  <div className="text-lg sm:text-xl font-black break-all text-[#C24E0A] mt-0.5">{score} <span className="text-xs text-[#5B6570]">/ 10</span></div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-300 uppercase font-bold break-words">Accuracy</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-amber-400 mt-0.5">{accuracy}%</div>
+                  <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Accuracy</div>
+                  <div className="text-lg sm:text-xl font-black break-all text-[#102A43] mt-0.5">{accuracy}%</div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-slate-300 uppercase font-bold break-words">Time Taken</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-emerald-400 mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
+                  <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Time Taken</div>
+                  <div className="text-lg sm:text-xl font-black break-all text-[#102A43] mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
                 </div>
               </div>
 
               {/* Breakdown */}
               <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-semibold">
-                <span className="text-emerald-400">✓ {correctCount} Correct</span>
-                <span className="text-rose-400">✗ {wrongCount} Incorrect</span>
-                <span className="text-slate-300">○ {unattemptedCount} Skipped</span>
+                <span className="text-[#1E7A46]">✓ {correctCount} Correct</span>
+                <span className="text-[#B42318]">✗ {wrongCount} Incorrect</span>
+                <span className="text-[#5B6570]">○ {unattemptedCount} Skipped</span>
               </div>
 
               {wrongCount > 0 && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300">
-                  📌 {wrongCount} गलत सवाल आपकी <strong>'गलती डायरी (Mistake Notebook)'</strong> में ऑटो-सेव हो चुके हैं!
+                <div className="p-3 rounded-xl bg-[#FFF3EC] border border-[#F0C9A8] text-xs text-[#7A3E0A]">
+                  {wrongCount} incorrect {wrongCount === 1 ? 'question was' : 'questions were'} saved to your <strong>Mistake Notebook</strong>.
                 </div>
               )}
 
@@ -723,17 +760,17 @@ function RapidQuizRunnerModal({
                 <button
                   type="button"
                   onClick={() => { onClose?.(); onOpenMistakes(); }}
-                  className="w-full py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-200 font-bold text-xs cursor-pointer"
+                  className="w-full py-3 rounded-xl bg-white hover:bg-[#FFF3EC] border border-[#C24E0A] text-[#C24E0A] font-bold text-xs cursor-pointer"
                 >
-                  📌 गलतियाँ दोहराएँ — गलती डायरी खोलें ({wrongCount})
+                  Review mistakes — open Mistake Notebook ({wrongCount})
                 </button>
               )}
 
               {/* Share the result while it is fresh, then the dismissible
                   Telegram join CTA for tomorrow's quiz. */}
-              <div className="rounded-xl border border-amber-500/35 bg-slate-950/70 p-4 text-left">
-                <h5 className="text-sm font-bold text-white">Share your result</h5>
-                <p className="mt-0.5 text-xs leading-5 text-slate-300">
+              <div className="rounded-xl border border-[#DFE3E8] bg-[#F7F9FB] p-4 text-left">
+                <h5 className="text-sm font-bold text-[#102A43]">Share your result</h5>
+                <p className="mt-0.5 text-xs leading-5 text-[#5B6570]">
                   Send your score to a friend and challenge them to beat it in today&apos;s quiz.
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -748,7 +785,7 @@ function RapidQuizRunnerModal({
                   <button
                     type="button"
                     onClick={() => handleShareResult('telegram')}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-sm font-bold text-sky-200 hover:bg-sky-500/25 cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#C3CCD4] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:border-[#102A43] cursor-pointer"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Share on Telegram
@@ -758,7 +795,6 @@ function RapidQuizRunnerModal({
 
               <TelegramCta
                 placement="daily-quiz-complete"
-                variant="dark"
                 className="text-left"
                 title="Get tomorrow's quiz on Telegram"
                 subtitle="Join free for the daily quiz, GK capsule and RRB exam updates."
@@ -768,13 +804,13 @@ function RapidQuizRunnerModal({
               <div className="flex flex-col sm:flex-row gap-3 pt-2">
                 <button
                   onClick={() => setShowReview(true)}
-                  className="flex-1 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg"
+                  className="flex-1 py-3 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs cursor-pointer"
                 >
                   Review All Questions & Solutions
                 </button>
                 <button
                   onClick={onClose}
-                  className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer border border-slate-700"
+                  className="px-6 py-3 rounded-xl bg-white hover:bg-[#F7F9FB] text-[#102A43] font-bold text-xs cursor-pointer border border-[#C3CCD4]"
                 >
                   Done
                 </button>
@@ -790,11 +826,11 @@ function RapidQuizRunnerModal({
                   const isCorrect = isSubmitted && answers[q.id] === q.correctIndex;
                   const isWrong = isSubmitted && isAnswered && answers[q.id] !== q.correctIndex;
 
-                  let btnBg = 'bg-slate-900 border-slate-800 text-slate-400';
-                  if (isCurrent) btnBg = 'bg-teal-500 text-slate-950 border-teal-400 font-black scale-105';
-                  else if (isCorrect) btnBg = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold';
-                  else if (isWrong) btnBg = 'bg-rose-500/20 text-rose-300 border-rose-500/40 font-bold';
-                  else if (isAnswered) btnBg = 'bg-slate-800 text-teal-300 border-teal-500/40 font-bold';
+                  let btnBg = 'bg-white border-[#DFE3E8] text-[#5B6570]';
+                  if (isCurrent) btnBg = 'bg-[#102A43] text-white border-[#102A43] font-black scale-105';
+                  else if (isCorrect) btnBg = 'bg-[#D9F2E3] text-[#1E7A46] border-[#1E7A46] font-bold';
+                  else if (isWrong) btnBg = 'bg-rose-50 text-[#B42318] border-[#B42318] font-bold';
+                  else if (isAnswered) btnBg = 'bg-[#FFF3EC] text-[#C24E0A] border-[#C24E0A] font-bold';
 
                   return (
                     <button
@@ -809,15 +845,15 @@ function RapidQuizRunnerModal({
               </div>
 
               {/* Question Text */}
-              <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
-                <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                  <span className="font-bold text-teal-400">Question {currentIndex + 1} of {questions.length}</span>
+              <div className="p-4 rounded-2xl bg-[#F7F9FB] border border-[#DFE3E8]">
+                <div className="flex items-center justify-between text-xs text-[#5B6570] mb-2">
+                  <span className="font-bold text-[#C24E0A]">Question {currentIndex + 1} of {questions.length}</span>
                   <span>+1.00 / -0.33</span>
                 </div>
                 <QuestionContentRenderer
                   text={lang === 'hi' ? (currentQ.question?.hi || currentQ.question?.en) : (currentQ.question?.en || currentQ.question?.hi)}
                   image={getQuestionImage(currentQ, lang)}
-                  className="text-sm sm:text-base font-semibold text-slate-100 leading-relaxed"
+                  className="text-sm sm:text-base font-semibold text-[#102A43] leading-relaxed"
                 />
               </div>
 
@@ -827,12 +863,12 @@ function RapidQuizRunnerModal({
                   const isSelected = answers[currentQ.id] === optIdx;
                   const isCorrectOpt = optIdx === currentQ.correctIndex;
                   
-                  let optStyle = 'bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800/60 hover:border-slate-700';
+                  let optStyle = 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#102A43]';
                   if (isSubmitted) {
-                    if (isCorrectOpt) optStyle = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold';
-                    else if (isSelected && !isCorrectOpt) optStyle = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                    if (isCorrectOpt) optStyle = 'bg-[#EAF7EF] border-[#1E7A46] text-[#1E7A46] font-bold';
+                    else if (isSelected && !isCorrectOpt) optStyle = 'bg-rose-50 border-[#B42318] text-[#B42318]';
                   } else if (isSelected) {
-                    optStyle = 'bg-teal-500/20 border-teal-500 text-teal-200 font-bold';
+                    optStyle = 'bg-[#FFF3EC] border-[#C24E0A] text-[#102A43] font-bold';
                   }
 
                   return (
@@ -843,14 +879,14 @@ function RapidQuizRunnerModal({
                     >
                       <div className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 border ${
                         isSelected 
-                          ? 'bg-teal-500 text-slate-950 border-teal-400' 
-                          : 'bg-slate-950 border-slate-700 text-slate-400'
+                          ? 'bg-[#C24E0A] text-white border-[#C24E0A]' 
+                          : 'bg-[#F7F9FB] border-[#DFE3E8] text-[#5B6570]'
                       }`}>
                         {String.fromCharCode(65 + optIdx)}
                       </div>
                       <span className="flex-1 min-w-0 leading-relaxed break-words"><OptionContentRenderer value={opt} /></span>
-                      {isSubmitted && isCorrectOpt && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
-                      {isSubmitted && isSelected && !isCorrectOpt && <XCircle className="w-4 h-4 text-rose-400 shrink-0" />}
+                      {isSubmitted && isCorrectOpt && <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" />}
+                      {isSubmitted && isSelected && !isCorrectOpt && <XCircle className="w-4 h-4 text-[#B42318] shrink-0" />}
                     </div>
                   );
                 })}
@@ -858,9 +894,9 @@ function RapidQuizRunnerModal({
 
               {/* Solution box in review mode */}
               {isSubmitted && currentQ.solution && (
-                <div className="p-4 rounded-xl bg-slate-950 border border-teal-500/30 text-xs space-y-2">
-                  <div className="font-bold text-teal-400">💡 विस्तृत समाधान (Solution):</div>
-                  <div className="text-slate-300 leading-relaxed">
+                <div className="p-4 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] text-xs space-y-2">
+                  <div className="font-bold text-[#102A43]">Solution</div>
+                  <div className="text-[#1C2733] leading-relaxed">
                     <MathText text={lang === 'hi' ? (currentQ.solution?.hi || currentQ.solution?.en) : (currentQ.solution?.en || currentQ.solution?.hi)} />
                   </div>
                   <AiTrickTutorBox
@@ -907,12 +943,12 @@ function RapidQuizRunnerModal({
         </div>
 
         {/* Modal Footer Controls */}
-        <div className="pt-3 border-t border-slate-700 flex flex-wrap items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#DFE3E8] flex flex-wrap items-center justify-between gap-2">
           {!isSubmitted ? (
             <>
               <button
                 onClick={handleClear}
-                className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white text-xs cursor-pointer border border-slate-800"
+                className="px-3 py-2 rounded-xl bg-white hover:bg-[#F7F9FB] text-[#5B6570] hover:text-[#102A43] text-xs cursor-pointer border border-[#DFE3E8]"
               >
                 Clear
               </button>
@@ -921,21 +957,21 @@ function RapidQuizRunnerModal({
                 <button
                   disabled={currentIndex === 0}
                   onClick={() => setCurrentIndex(prev => prev - 1)}
-                  className="px-3 py-2 rounded-xl bg-slate-900 disabled:opacity-40 text-slate-300 text-xs font-bold cursor-pointer border border-slate-800"
+                  className="px-3 py-2 rounded-xl bg-white disabled:opacity-40 text-[#102A43] text-xs font-bold cursor-pointer border border-[#C3CCD4]"
                 >
                   Prev
                 </button>
                 {currentIndex < questions.length - 1 ? (
                   <button
                     onClick={() => setCurrentIndex(prev => prev + 1)}
-                    className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-black cursor-pointer shadow"
+                    className="px-4 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-black cursor-pointer"
                   >
                     Next
                   </button>
                 ) : (
                   <button
                     onClick={handleSubmit}
-                    className="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-black cursor-pointer shadow-lg"
+                    className="px-5 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-black cursor-pointer"
                   >
                     Submit Quiz
                   </button>
@@ -948,14 +984,14 @@ function RapidQuizRunnerModal({
                 <button
                   disabled={currentIndex === 0}
                   onClick={() => setCurrentIndex(prev => prev - 1)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 disabled:opacity-40 text-xs font-bold text-slate-300 border border-slate-800 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-white disabled:opacity-40 text-xs font-bold text-[#102A43] border border-[#C3CCD4] cursor-pointer"
                 >
                   ← Previous
                 </button>
                 <button
                   disabled={currentIndex === questions.length - 1}
                   onClick={() => setCurrentIndex(prev => prev + 1)}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 disabled:opacity-40 text-xs font-bold text-slate-300 border border-slate-800 cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-white disabled:opacity-40 text-xs font-bold text-[#102A43] border border-[#C3CCD4] cursor-pointer"
                 >
                   Next →
                 </button>
@@ -963,7 +999,7 @@ function RapidQuizRunnerModal({
 
               <button
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-lg bg-teal-500 text-slate-950 font-bold text-xs cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs cursor-pointer"
               >
                 Close Review
               </button>

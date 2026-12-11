@@ -23,13 +23,13 @@ export function SectionFlowDiagramSVG({ flowKey, lang = 'hi' }) {
   if (!flowKey) return null;
   if (!svgMarkup) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#070D1B] p-4 min-h-[96px] rp-shimmer" />
+      <div className="rounded-2xl border border-[#E3EAF2] bg-white p-4 min-h-[96px] rp-shimmer" />
     );
   }
 
   return (
     <div
-      className="rounded-2xl border border-slate-800 bg-[#070D1B] p-2.5 sm:p-3.5 overflow-x-auto"
+      className="rounded-2xl border border-[#E3EAF2] bg-white p-2.5 sm:p-3.5 overflow-x-auto"
       dangerouslySetInnerHTML={{ __html: svgMarkup }}
     />
   );

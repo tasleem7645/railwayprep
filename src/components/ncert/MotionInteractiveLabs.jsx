@@ -102,9 +102,9 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
   const kinVavg = ((uVal + Number(kinV)) / 2).toFixed(1);
 
   return (
-    <div className="rounded-2xl border border-cyan-500/30 bg-[#080E1D] p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl border border-[#C9DCEC] bg-white p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-cyan-300 font-black text-xs sm:text-sm">
+        <div className="flex items-center gap-2 text-[#102A43] font-extrabold text-xs sm:text-sm">
           <Activity className="w-4 h-4" />
           <span>
             {hi
@@ -112,12 +112,12 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
               : 'Interactive Motion Graph (x-t & v-t) & Kinematic Equations Lab'}
           </span>
         </div>
-        <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700/60">
+        <div className="flex items-center gap-1.5 bg-[#F5F8FC] p-1 rounded-xl border border-[#E3EAF2]">
           <button
             type="button"
             onClick={() => setTab('graphs')}
             className={`px-3 py-1 rounded-lg text-[11px] font-bold transition ${
-              tab === 'graphs' ? 'bg-cyan-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'
+              tab === 'graphs' ? 'bg-[#C24E0A] text-white' : 'text-[#5B6570] hover:bg-[#EEF3F9]'
             }`}
           >
             <Compass className="w-3.5 h-3.5 inline mr-1" />
@@ -127,7 +127,7 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
             type="button"
             onClick={() => setTab('kinematics')}
             className={`px-3 py-1 rounded-lg text-[11px] font-bold transition ${
-              tab === 'kinematics' ? 'bg-emerald-500 text-slate-950' : 'text-slate-300 hover:bg-slate-800'
+              tab === 'kinematics' ? 'bg-[#1E7A46] text-white' : 'text-[#5B6570] hover:bg-[#EEF3F9]'
             }`}
           >
             <Calculator className="w-3.5 h-3.5 inline mr-1" />
@@ -146,8 +146,8 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
                 onClick={() => setGraphPreset(k)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                   graphPreset === k
-                    ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
-                    : 'bg-slate-900/80 border-slate-700 text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#EEF3F9] border-[#C9DCEC] text-[#102A43]'
+                    : 'bg-white border-[#E3EAF2] text-[#5B6570] hover:text-[#243B53]'
                 }`}
               >
                 {item[hi ? 'hi' : 'en']}
@@ -157,8 +157,8 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* Position-Time SVG */}
-            <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
-              <div className="text-[11px] font-bold text-amber-300 mb-1">
+            <div className="rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] p-3">
+              <div className="text-[11px] font-bold text-[#B34700] mb-1">
                 {hi ? 'स्थिति-समय ग्राफ (Slope = वेग)' : 'Position-Time Graph (Slope = Velocity)'}
               </div>
               <svg viewBox="0 0 300 195" className="w-full h-auto">
@@ -191,8 +191,8 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
             </div>
 
             {/* Velocity-Time SVG with shaded Area */}
-            <div className="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
-              <div className="text-[11px] font-bold text-emerald-300 mb-1">
+            <div className="rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] p-3">
+              <div className="text-[11px] font-bold text-[#1E7A46] mb-1">
                 {hi ? 'वेग-समय ग्राफ (छायांकित क्षेत्रफल = विस्थापन)' : 'Velocity-Time Graph (Shaded Area = Displacement)'}
               </div>
               <svg viewBox="0 0 300 195" className="w-full h-auto">
@@ -218,8 +218,8 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 rounded-xl p-3">
-            <label className="flex items-center gap-3 text-xs font-bold text-slate-200 flex-1 min-w-[210px]">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E3EAF2] rounded-xl p-3">
+            <label className="flex items-center gap-3 text-xs font-bold text-[#243B53] flex-1 min-w-[210px]">
               <span>t = {probeT} s</span>
               <input
                 type="range"
@@ -231,14 +231,14 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
                 className="w-full accent-cyan-400"
               />
             </label>
-            <div className="flex flex-wrap gap-2 text-xs font-black">
-              <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            <div className="flex flex-wrap gap-2 text-xs font-extrabold">
+              <span className="px-2.5 py-1 rounded-lg bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">
                 x = {simData.xAtT.toFixed(1)} m
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              <span className="px-2.5 py-1 rounded-lg bg-[#EEF3F9] text-[#102A43] border border-[#C9DCEC]">
                 v = {simData.vAtT.toFixed(1)} m/s
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span className="px-2.5 py-1 rounded-lg bg-[#E7F3EC] text-[#1E7A46] border border-[#BFDCCB]">
                 s (Area) = {simData.dispAtT.toFixed(1)} m
               </span>
             </div>
@@ -261,44 +261,44 @@ export function MotionSimulatorLabSVG({ lang = 'hi' }) {
                   setAVal(pr.a);
                   setTVal(pr.t);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-400 text-xs font-bold text-slate-200 flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] hover:border-[#BFDCCB] text-xs font-bold text-[#243B53] flex items-center gap-1.5"
               >
-                <Play className="w-3 h-3 text-emerald-400" />
+                <Play className="w-3 h-3 text-[#1E7A46]" />
                 {pr.label}
               </button>
             ))}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div className="text-[11px] text-slate-400 font-bold">{hi ? 'आरंभिक वेग u (m/s)' : 'Initial Velocity u (m/s)'}</div>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[11px] text-[#5B6570] font-bold">{hi ? 'आरंभिक वेग u (m/s)' : 'Initial Velocity u (m/s)'}</div>
               <input type="range" min="0" max="40" step="1" value={uVal} onChange={(e) => setUVal(Number(e.target.value))} className="w-full accent-cyan-400 mt-1" />
-              <div className="text-sm font-black text-cyan-300 mt-0.5">{uVal} m/s ({(uVal * 3.6).toFixed(0)} km/h)</div>
+              <div className="text-sm font-extrabold text-[#102A43] mt-0.5">{uVal} m/s ({(uVal * 3.6).toFixed(0)} km/h)</div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div className="text-[11px] text-slate-400 font-bold">{hi ? 'त्वरण a (m/s²)' : 'Acceleration a (m/s²)'}</div>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[11px] text-[#5B6570] font-bold">{hi ? 'त्वरण a (m/s²)' : 'Acceleration a (m/s²)'}</div>
               <input type="range" min="-10" max="12" step="0.2" value={aVal} onChange={(e) => setAVal(Number(e.target.value))} className="w-full accent-amber-400 mt-1" />
-              <div className="text-sm font-black text-amber-300 mt-0.5">{aVal} m/s²</div>
+              <div className="text-sm font-extrabold text-[#B34700] mt-0.5">{aVal} m/s²</div>
             </div>
-            <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-              <div className="text-[11px] text-slate-400 font-bold">{hi ? 'समय अंतराल t (s)' : 'Time t (s)'}</div>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[11px] text-[#5B6570] font-bold">{hi ? 'समय अंतराल t (s)' : 'Time t (s)'}</div>
               <input type="range" min="1" max="15" step="0.5" value={tVal} onChange={(e) => setTVal(Number(e.target.value))} className="w-full accent-emerald-400 mt-1" />
-              <div className="text-sm font-black text-emerald-300 mt-0.5">{tVal} s</div>
+              <div className="text-sm font-extrabold text-[#1E7A46] mt-0.5">{tVal} s</div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-            <div className="p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/30">
-              <div className="text-[11px] text-cyan-300 font-bold">v = u + at</div>
-              <div className="text-lg font-black text-white mt-0.5">{kinV} m/s</div>
+            <div className="p-3 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC]">
+              <div className="text-[11px] text-[#102A43] font-bold">v = u + at</div>
+              <div className="text-lg font-extrabold text-[#102A43] mt-0.5">{kinV} m/s</div>
             </div>
-            <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
-              <div className="text-[11px] text-emerald-300 font-bold">s = ut + ½at²</div>
-              <div className="text-lg font-black text-white mt-0.5">{kinS} m</div>
+            <div className="p-3 rounded-xl bg-[#E7F3EC] border border-[#BFDCCB]">
+              <div className="text-[11px] text-[#1E7A46] font-bold">s = ut + ½at²</div>
+              <div className="text-lg font-extrabold text-[#102A43] mt-0.5">{kinS} m</div>
             </div>
-            <div className="p-3 rounded-xl bg-amber-950/40 border border-amber-500/30">
-              <div className="text-[11px] text-amber-300 font-bold">v_avg = (u + v) / 2</div>
-              <div className="text-lg font-black text-white mt-0.5">{kinVavg} m/s</div>
+            <div className="p-3 rounded-xl bg-[#FFF3EC] border border-[#F5C6A8]">
+              <div className="text-[11px] text-[#B34700] font-bold">v_avg = (u + v) / 2</div>
+              <div className="text-lg font-extrabold text-[#102A43] mt-0.5">{kinVavg} m/s</div>
             </div>
           </div>
         </div>

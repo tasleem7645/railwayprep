@@ -31,13 +31,13 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
   const a2Solo = pullF / m2;
 
   return (
-    <div className="my-5 rounded-2xl border border-cyan-500/30 bg-slate-900/80 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#C9DCEC] bg-white p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">
+          <span className="inline-block rounded-full bg-[#EEF3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#102A43]">
             {hi ? 'इंटरैक्टिव बल व न्यूटन लैब (NCERT 6.2–6.7)' : 'Interactive Forces & Newton Simulator (NCERT 6.2–6.7)'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'परिणामी बल, घर्षण, आवेग सुरक्षा एवं दो-पिंड तनाव प्रयोगशाला' : 'Net Force FBD, Impulse Safety Cushion & Two-Body System Lab'}
           </h4>
         </div>
@@ -52,7 +52,7 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -63,31 +63,31 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
 
       {tab === 'fbd' && (
         <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-xs text-slate-200">
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-xs text-[#243B53]">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
               <div className="flex justify-between font-bold">
                 <span>{hi ? 'प्रयुक्त बल (F)' : 'Applied Force (F)'}</span>
-                <span className="text-emerald-300">{pushF} N</span>
+                <span className="text-[#1E7A46]">{pushF} N</span>
               </div>
               <input type="range" min="10" max="120" step="5" value={pushF} onChange={(e) => setPushF(Number(e.target.value))} className="mt-1 w-full accent-emerald-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
               <div className="flex justify-between font-bold">
                 <span>{hi ? 'सीमांत घर्षण (f)' : 'Max Friction (f)'}</span>
-                <span className="text-rose-300">{frictionF} N</span>
+                <span className="text-[#B42318]">{frictionF} N</span>
               </div>
               <input type="range" min="10" max="100" step="5" value={frictionF} onChange={(e) => setFrictionF(Number(e.target.value))} className="mt-1 w-full accent-rose-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
               <div className="flex justify-between font-bold">
                 <span>{hi ? 'गुटका द्रव्यमान (m)' : 'Block Mass (m)'}</span>
-                <span className="text-amber-300">{massKg} kg</span>
+                <span className="text-[#B34700]">{massKg} kg</span>
               </div>
               <input type="range" min="5" max="50" step="5" value={massKg} onChange={(e) => setMassKg(Number(e.target.value))} className="mt-1 w-full accent-amber-400" />
             </label>
           </div>
 
-          <svg viewBox="0 0 600 175" className="w-full rounded-xl bg-slate-950/90 border border-slate-800">
+          <svg viewBox="0 0 600 175" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <defs>
               <marker id="labG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#34D399" /></marker>
               <marker id="labR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#FB7185" /></marker>
@@ -115,7 +115,7 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
               a = {accel.toFixed(2)} m/s²  |  s(2s) = {dist2s.toFixed(2)} m
             </text>
           </svg>
-          <p className="text-xs text-cyan-200/90">
+          <p className="text-xs text-[#102A43]">
             {hi
               ? `NCERT उदा. 6.5 Preset (F=55 N, f=50 N, m=25 kg): परिणामी बल 5 N से त्वरण 0.20 m/s² तथा 2 सेकंड में विस्थापन 0.40 m प्राप्त होता है!`
               : `NCERT Example 6.5 Check (F=55 N, f=50 N, m=25 kg): Net force 5 N yields a = 0.20 m/s² and s = ½at² = 0.40 m in 2 s!`}
@@ -125,11 +125,11 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
 
       {tab === 'impulse' && (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-200">
-            <label className="flex-1 min-w-[200px] rounded-xl bg-slate-800/70 p-2.5">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#243B53]">
+            <label className="flex-1 min-w-[200px] rounded-xl bg-[#E3EAF2]/70 p-2.5">
               <div className="flex justify-between font-bold">
                 <span>{hi ? 'गेंद चाल (0.2 kg)' : 'Ball Speed (0.2 kg)'}</span>
-                <span className="text-cyan-300">{impactVel} m/s</span>
+                <span className="text-[#102A43]">{impactVel} m/s</span>
               </div>
               <input type="range" min="10" max="50" step="5" value={impactVel} onChange={(e) => setImpactVel(Number(e.target.value))} className="mt-1 w-full accent-cyan-400" />
             </label>
@@ -137,7 +137,7 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setCushioned((c) => !c)}
               className={`rounded-xl px-4 py-3 text-xs font-extrabold transition ${
-                cushioned ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white'
+                cushioned ? 'bg-[#1E7A46] text-white' : 'bg-[#B42318] text-white'
               }`}
             >
               {cushioned
@@ -147,20 +147,20 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
           </div>
 
           <div className="grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-xl border border-slate-700 bg-slate-950 p-2.5">
-              <div className="text-[11px] text-slate-400">{hi ? 'संवेग परिवर्तन (Δp)' : 'Momentum Change (Δp)'}</div>
-              <div className="text-base font-extrabold text-cyan-300">{deltaP.toFixed(1)} kg·m/s</div>
+            <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-2.5">
+              <div className="text-[11px] text-[#5B6570]">{hi ? 'संवेग परिवर्तन (Δp)' : 'Momentum Change (Δp)'}</div>
+              <div className="text-base font-extrabold text-[#102A43]">{deltaP.toFixed(1)} kg·m/s</div>
             </div>
-            <div className="rounded-xl border border-slate-700 bg-slate-950 p-2.5">
-              <div className="text-[11px] text-slate-400">{hi ? 'संपर्क समय (Δt)' : 'Impact Time (Δt)'}</div>
-              <div className="text-base font-extrabold text-amber-300">{dt.toFixed(2)} s</div>
+            <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-2.5">
+              <div className="text-[11px] text-[#5B6570]">{hi ? 'संपर्क समय (Δt)' : 'Impact Time (Δt)'}</div>
+              <div className="text-base font-extrabold text-[#B34700]">{dt.toFixed(2)} s</div>
             </div>
-            <div className="rounded-xl border border-slate-700 bg-slate-950 p-2.5">
-              <div className="text-[11px] text-slate-400">{hi ? 'प्रहार बल (F = Δp/Δt)' : 'Peak Impact Force (F)'}</div>
-              <div className={`text-base font-extrabold ${cushioned ? 'text-emerald-400' : 'text-rose-400'}`}>{peakForce.toFixed(1)} N</div>
+            <div className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-2.5">
+              <div className="text-[11px] text-[#5B6570]">{hi ? 'प्रहार बल (F = Δp/Δt)' : 'Peak Impact Force (F)'}</div>
+              <div className={`text-base font-extrabold ${cushioned ? 'text-[#1E7A46]' : 'text-[#B42318]'}`}>{peakForce.toFixed(1)} N</div>
             </div>
           </div>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-[#5B6570]">
             {hi
               ? `दोनों स्थितियों में संवेग परिवर्तन Δp (${deltaP.toFixed(1)} N·s) बराबर है! समय 15× बढ़ाने (0.04 → 0.60 s) से चोट लगाने वाला बल सीधे 15× कम हो जाता है (एयरबैग, फोम गद्दा, क्रिकेट कैच)।`
               : `Same Δp (${deltaP.toFixed(1)} N·s) in both cases! Extending stopping time Δt 15× (0.04 -> 0.60 s) slashes dangerous peak force by 15×!`}
@@ -170,35 +170,35 @@ export function ForcesMotionLabSVG({ lang = 'hi' }) {
 
       {tab === 'coupled' && (
         <div className="space-y-3">
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs text-slate-200">
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold"><span>m₁ (Harrow)</span><span className="text-cyan-300">{m1} kg</span></div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs text-[#243B53]">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold"><span>m₁ (Harrow)</span><span className="text-[#102A43]">{m1} kg</span></div>
               <input type="range" min="4" max="30" step="2" value={m1} onChange={(e) => setM1(Number(e.target.value))} className="mt-1 w-full accent-cyan-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold"><span>m₂ (Trolley)</span><span className="text-amber-300">{m2} kg</span></div>
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold"><span>m₂ (Trolley)</span><span className="text-[#B34700]">{m2} kg</span></div>
               <input type="range" min="4" max="30" step="2" value={m2} onChange={(e) => setM2(Number(e.target.value))} className="mt-1 w-full accent-amber-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold"><span>{hi ? 'बाह्य बल (F)' : 'External F'}</span><span className="text-emerald-300">{pullF} N</span></div>
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold"><span>{hi ? 'बाह्य बल (F)' : 'External F'}</span><span className="text-[#1E7A46]">{pullF} N</span></div>
               <input type="range" min="20" max="120" step="10" value={pullF} onChange={(e) => setPullF(Number(e.target.value))} className="mt-1 w-full accent-emerald-400" />
             </label>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-            <div className="rounded-xl bg-slate-950 p-2 border border-slate-800">
-              <div className="text-slate-400">{hi ? 'संयुक्त त्वरण a' : 'System Accel a'}</div>
-              <div className="text-sm font-extrabold text-emerald-300">{sysAccel.toFixed(2)} m/s²</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2 border border-[#E3EAF2]">
+              <div className="text-[#5B6570]">{hi ? 'संयुक्त त्वरण a' : 'System Accel a'}</div>
+              <div className="text-sm font-extrabold text-[#1E7A46]">{sysAccel.toFixed(2)} m/s²</div>
             </div>
-            <div className="rounded-xl bg-slate-950 p-2 border border-slate-800">
-              <div className="text-slate-400">{hi ? 'डोरी तनाव T = m₂a' : 'Tension T = m₂a'}</div>
-              <div className="text-sm font-extrabold text-amber-300">{tensionT.toFixed(1)} N</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2 border border-[#E3EAF2]">
+              <div className="text-[#5B6570]">{hi ? 'डोरी तनाव T = m₂a' : 'Tension T = m₂a'}</div>
+              <div className="text-sm font-extrabold text-[#B34700]">{tensionT.toFixed(1)} N</div>
             </div>
-            <div className="rounded-xl bg-slate-950 p-2 border border-slate-800">
-              <div className="text-slate-400">{hi ? 'अकेला a₁ = F/m₁' : 'Solo a₁ = F/m₁'}</div>
-              <div className="text-sm font-extrabold text-cyan-300">{a1Solo.toFixed(2)} m/s²</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2 border border-[#E3EAF2]">
+              <div className="text-[#5B6570]">{hi ? 'अकेला a₁ = F/m₁' : 'Solo a₁ = F/m₁'}</div>
+              <div className="text-sm font-extrabold text-[#102A43]">{a1Solo.toFixed(2)} m/s²</div>
             </div>
-            <div className="rounded-xl bg-slate-950 p-2 border border-slate-800">
-              <div className="text-slate-400">{hi ? 'Ex 15 सूत्र: a₁a₂/(a₁+a₂)' : 'Ex 15 Check'}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2 border border-[#E3EAF2]">
+              <div className="text-[#5B6570]">{hi ? 'Ex 15 सूत्र: a₁a₂/(a₁+a₂)' : 'Ex 15 Check'}</div>
               <div className="text-sm font-extrabold text-purple-300">{((a1Solo * a2Solo) / (a1Solo + a2Solo)).toFixed(2)} m/s²</div>
             </div>
           </div>

@@ -196,9 +196,9 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
   const activeCase = LAB_CASES[caseIdx];
 
   return (
-    <div className="my-5 rounded-2xl border border-teal-500/35 bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/35 p-4 text-slate-100 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/70">
-        <div className="text-xs sm:text-sm font-extrabold text-teal-300 tracking-wide">
+    <div className="my-5 rounded-2xl border border-[#C9DCEC] bg-gradient-to-br from-white via-white to-[#A84308] p-4 text-[#243B53] shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E3EAF2]">
+        <div className="text-xs sm:text-sm font-extrabold text-[#102A43] tracking-wide">
           {hi ? 'इंटरैक्टिव 3-इन-1 सूत्र, आण्विक द्रव्यमान एवं चालकता लैब (Ch 9)' : 'Interactive 3-in-1 Criss-Cross, Formula Mass & Conductivity Lab'}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -212,7 +212,7 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                tab === t.id ? 'bg-teal-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {hi ? t.hi : t.en}
@@ -224,8 +224,8 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
       {tab === 'crisscross' && (
         <div className="mt-3 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl bg-slate-950/70 p-2.5 border border-slate-800">
-              <div className="font-bold text-amber-300 mb-1.5">{hi ? 'धनायन चुनें (+ चार्ज):' : 'Pick Cation (+ Charge):'}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="font-bold text-[#B34700] mb-1.5">{hi ? 'धनायन चुनें (+ चार्ज):' : 'Pick Cation (+ Charge):'}</div>
               <div className="flex flex-wrap gap-1.5">
                 {CATIONS.map((c, i) => (
                   <button
@@ -233,7 +233,7 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
                     type="button"
                     onClick={() => setCatIdx(i)}
                     className={`px-2 py-1 rounded-md font-bold text-[11px] ${
-                      i === catIdx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                      i === catIdx ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#243B53] hover:bg-[#EEF3F9]'
                     }`}
                   >
                     {c.symbol} ({c.charge}+)
@@ -241,8 +241,8 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
                 ))}
               </div>
             </div>
-            <div className="rounded-xl bg-slate-950/70 p-2.5 border border-slate-800">
-              <div className="font-bold text-cyan-300 mb-1.5">{hi ? 'ऋणायन चुनें (− चार्ज):' : 'Pick Anion (− Charge):'}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="font-bold text-[#102A43] mb-1.5">{hi ? 'ऋणायन चुनें (− चार्ज):' : 'Pick Anion (− Charge):'}</div>
               <div className="flex flex-wrap gap-1.5">
                 {ANIONS.map((a, i) => (
                   <button
@@ -250,7 +250,7 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
                     type="button"
                     onClick={() => setAniIdx(i)}
                     className={`px-2 py-1 rounded-md font-bold text-[11px] ${
-                      i === aniIdx ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                      i === aniIdx ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#243B53] hover:bg-[#EEF3F9]'
                     }`}
                   >
                     {a.symbol} ({a.charge}−)
@@ -260,7 +260,7 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <text x="140" y="34" textAnchor="middle" fill="#fbbf24" fontSize="20" fontWeight="800">{cat.symbol}</text>
             <text x="290" y="34" textAnchor="middle" fill="#38bdf8" fontSize="20" fontWeight="800">{ani.symbol}</text>
             <text x="140" y="96" textAnchor="middle" fill="#fbbf24" fontSize="16" fontWeight="800">{cat.charge}+</text>
@@ -295,14 +295,14 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setMassIdx(i)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                  i === massIdx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                  i === massIdx ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#243B53] hover:bg-[#EEF3F9]'
                 }`}
               >
                 {m.formula} ({m.total} u)
               </button>
             ))}
           </div>
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <text x="320" y="28" textAnchor="middle" fill="#fbbf24" fontSize="14" fontWeight="800">
               {activeMass.formula} — {hi ? activeMass.type.hi : activeMass.type.en} ({hi ? activeMass.tag.hi : activeMass.tag.en})
             </text>
@@ -336,14 +336,14 @@ export default function ChemicalFormulaValencyLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setCaseIdx(i)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                  i === caseIdx ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                  i === caseIdx ? 'bg-[#1E7A46] text-white' : 'bg-[#E3EAF2] text-[#243B53] hover:bg-[#EEF3F9]'
                 }`}
               >
                 {hi ? lc.label.hi : lc.label.en}
               </button>
             ))}
           </div>
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="26" y="26" width="175" height="68" rx="10" fill="#132238" stroke="#38bdf8" />
             <text x="113" y="54" textAnchor="middle" fill="#94a3b8" fontSize="11">{hi ? 'आरंभिक अवस्था' : 'Before / Input'}</text>
             <text x="113" y="76" textAnchor="middle" fill="#38bdf8" fontSize="15" fontWeight="800">{activeCase.before}</text>

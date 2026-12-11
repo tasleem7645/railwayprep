@@ -25,16 +25,16 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
 
   const sugarStatus =
     sugarMg > 140
-      ? { en: 'HIGH Blood Sugar → Pancreas detects rise -> Secretes MORE Insulin -> Blood Sugar drops!', hi: 'उच्च रक्त शर्करा → अग्न्याशय संसूचित कर अधिक इंसुलिन स्रावित करता → शर्करा घटती है!', c: 'border-rose-400 bg-rose-950/35 text-rose-100' }
+      ? { en: 'HIGH Blood Sugar → Pancreas detects rise -> Secretes MORE Insulin -> Blood Sugar drops!', hi: 'उच्च रक्त शर्करा → अग्न्याशय संसूचित कर अधिक इंसुलिन स्रावित करता → शर्करा घटती है!', c: 'border-[#EFC4C0] bg-[#FBEDEB] text-[#B42318]' }
       : sugarMg < 80
-      ? { en: 'LOW Blood Sugar → Negative feedback slows/stops Pancreas Insulin secretion!', hi: 'निम्न रक्त शर्करा → पुनर्भरण क्रियाविधि अग्न्याशय से इंसुलिन स्रवण स्वतः कम करती है!', c: 'border-amber-400 bg-amber-950/35 text-amber-100' }
-      : { en: 'NORMAL Blood Sugar (~90–120 mg/dL) → Balanced steady basal Insulin output!', hi: 'सामान्य शर्करा स्तर → अग्न्याशय द्वारा संतुलित इंसुलिन नियमन!', c: 'border-emerald-400 bg-emerald-950/35 text-emerald-100' };
+      ? { en: 'LOW Blood Sugar → Negative feedback slows/stops Pancreas Insulin secretion!', hi: 'निम्न रक्त शर्करा → पुनर्भरण क्रियाविधि अग्न्याशय से इंसुलिन स्रवण स्वतः कम करती है!', c: 'border-[#F5C6A8] bg-[#FFF3EC] text-[#B34700]' }
+      : { en: 'NORMAL Blood Sugar (~90–120 mg/dL) → Balanced steady basal Insulin output!', hi: 'सामान्य शर्करा स्तर → अग्न्याशय द्वारा संतुलित इंसुलिन नियमन!', c: 'border-[#BFDCCB] bg-[#E7F3EC] text-[#1E7A46]' };
 
   return (
-    <div className="rounded-3xl bg-[#070E1D] border border-violet-500/35 p-4 sm:p-6 space-y-4">
+    <div className="rounded-2xl bg-white border border-[#D6D0F5] p-4 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm sm:text-base font-black text-violet-300 flex items-center gap-2">
-          <Brain className="w-4 h-4 text-amber-400" />
+        <div className="text-sm sm:text-base font-extrabold text-[#5B4CAD] flex items-center gap-2">
+          <Brain className="w-4 h-4 text-[#B34700]" />
           <span>{hi ? 'इंटरैक्टिव तंत्रिका, पादप अनुवर्तन व हार्मोन प्रयोगशाला (Ch 6)' : 'Interactive Brain, Auxin Phototropism & Endocrine Feedback Lab'}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -47,8 +47,8 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
               key={b.id}
               type="button"
               onClick={() => setTab(b.id)}
-              className={`px-3 py-1 rounded-xl text-xs font-black border cursor-pointer transition-all ${
-                tab === b.id ? 'bg-violet-400 text-slate-950 border-violet-200' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-violet-500/50'
+              className={`px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                tab === b.id ? 'bg-[#5B4CAD] text-white border-[#D6D0F5]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#D6D0F5]'
               }`}
             >
               {hi ? b.hi : b.en}
@@ -65,18 +65,18 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
                 key={z.key}
                 type="button"
                 onClick={() => setBrainIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === brainIdx ? 'bg-cyan-400 text-slate-950 border-cyan-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === brainIdx ? 'bg-[#C24E0A] text-white border-[#C9DCEC]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? z.hi : z.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-cyan-500/35 space-y-1.5">
-            <div className="text-xs sm:text-sm font-black text-cyan-300">{hi ? BRAIN_ZONES[brainIdx].hi : BRAIN_ZONES[brainIdx].en}</div>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{BRAIN_ZONES[brainIdx].note[hi ? 'hi' : 'en']}</p>
-            <div className="text-xs font-bold text-amber-300 pt-1">
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#C9DCEC] space-y-1.5">
+            <div className="text-xs sm:text-sm font-extrabold text-[#102A43]">{hi ? BRAIN_ZONES[brainIdx].hi : BRAIN_ZONES[brainIdx].en}</div>
+            <p className="text-xs sm:text-sm text-[#243B53] leading-relaxed">{BRAIN_ZONES[brainIdx].note[hi ? 'hi' : 'en']}</p>
+            <div className="text-xs font-bold text-[#B34700] pt-1">
               {hi ? 'न्यूरॉन क्रम: द्रुमिका → कोशिकाकाय → तंत्रिकाक्ष → सिनेप्स (रसायन) → अगली द्रुमिका!' : 'Neuron Relay: Dendrite → Cell Body → Axon → Axon End (Chem Synapse) → Next Dendrite!'}
             </div>
           </div>
@@ -92,15 +92,15 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
                   key={s}
                   type="button"
                   onClick={() => setLightSide(s)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                    lightSide === s ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                    lightSide === s ? 'bg-[#C24E0A] text-white border-[#F5C6A8]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                   }`}
                 >
                   {s === 'left' ? (hi ? 'प्रकाश बाईं ओर से' : 'Light: Left') : s === 'top' ? (hi ? 'प्रकाश ऊपर से' : 'Light: Overhead') : (hi ? 'प्रकाश दाईं ओर से' : 'Light: Right')}
                 </button>
               ))}
             </div>
-            <span className="text-xs font-black text-emerald-300">
+            <span className="text-xs font-extrabold text-[#1E7A46]">
               {lightSide === 'left'
                 ? hi ? 'ऑक्सिन दाएँ (छाया में) जमा → प्ररोह बाईं ओर मुड़ेगा!' : 'Auxin shifts RIGHT (shaded) -> Shoot bends LEFT toward sun!'
                 : lightSide === 'right'
@@ -115,16 +115,16 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
                 key={h.key}
                 type="button"
                 onClick={() => setHIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === hIdx ? 'bg-emerald-400 text-slate-950 border-emerald-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === hIdx ? 'bg-[#1E7A46] text-white border-[#BFDCCB]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? h.hi : h.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-emerald-500/35 text-xs sm:text-sm text-slate-100">
-            <strong className="text-emerald-300 block mb-1">{hi ? HORMONE_LIST[hIdx].hi : HORMONE_LIST[hIdx].en}</strong>
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#BFDCCB] text-xs sm:text-sm text-[#243B53]">
+            <strong className="text-[#1E7A46] block mb-1">{hi ? HORMONE_LIST[hIdx].hi : HORMONE_LIST[hIdx].en}</strong>
             {HORMONE_LIST[hIdx].desc[hi ? 'hi' : 'en']}
           </div>
         </div>
@@ -132,10 +132,10 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
 
       {tab === 'endocrine' && (
         <div className="space-y-3">
-          <label className="block p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-1.5 text-xs font-bold text-slate-300">
+          <label className="block p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-1.5 text-xs font-bold text-[#5B6570]">
             <div className="flex justify-between">
               <span>{hi ? 'रक्त शर्करा स्तर स्लाइडर (पुनर्भरण क्रियाविधि — पृ. 122):' : 'Blood Glucose Level Slider (Feedback Loop — p.122):'}</span>
-              <span className="text-emerald-300 font-black">{sugarMg} mg/dL</span>
+              <span className="text-[#1E7A46] font-extrabold">{sugarMg} mg/dL</span>
             </div>
             <input type="range" min="60" max="240" step="10" value={sugarMg} onChange={(e) => setSugarMg(+e.target.value)} className="w-full accent-emerald-400" />
           </label>
@@ -143,12 +143,12 @@ export function ControlCoordinationLabSVG({ lang = 'hi' }) {
             {hi ? sugarStatus.hi : sugarStatus.en}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200">
-              <span className="font-black text-cyan-300 block">{hi ? 'थाइरॉइड + आयोडीन:' : 'Thyroid + Iodine:'}</span>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#243B53]">
+              <span className="font-extrabold text-[#102A43] block">{hi ? 'थाइरॉइड + आयोडीन:' : 'Thyroid + Iodine:'}</span>
               {hi ? 'थाइरॉक्सिन (कार्बोहाइड्रेट, प्रोटीन, वसा उपापचय); आयोडीन कमी → गॉयटर / घेंघा।' : 'Thyroxine needs Iodine (`carb/protein/fat metabolism`); lack -> Goitre (`swollen neck`).'}
             </div>
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-200">
-              <span className="font-black text-rose-300 block">{hi ? 'अधिवृक्क (एड्रीनलीन):' : 'Adrenal (Adrenaline):'}</span>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#243B53]">
+              <span className="font-extrabold text-[#B42318] block">{hi ? 'अधिवृक्क (एड्रीनलीन):' : 'Adrenal (Adrenaline):'}</span>
               {hi ? 'सीधे रक्त में स्रवण → हृदय धड़कन व श्वसन दर बढ़ाए, कंकाल पेशियों की ओर अधिक रुधिर भेजे।' : 'Blood-borne -> raises heart rate & breathing, diverts gut/skin blood to skeletal muscles!'}
             </div>
           </div>

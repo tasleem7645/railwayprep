@@ -27,7 +27,7 @@ const MathsProReader = lazyWithRetry(() => import('./maths/MathsProReader'), laz
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
   CheckCircle2, Printer, Copy, Check, Crown, X, Lock,
-  Atom, FlaskConical, Dna, ChevronRight, Layers, Globe, Calculator, Star
+  Atom, FlaskConical, Dna, ChevronRight, Layers, Globe, Calculator, Star, Brain, Bookmark, Sigma, ArrowRight
 } from 'lucide-react';
 
 const SUBJECT_ICONS = {
@@ -237,6 +237,17 @@ export default function SuperCoachingView({
 
   const chapterProgress = (hub, chapterId) => progressMap[`${hub}:${chapterId}`] || null;
 
+  // Real subject progress: average read % across live chapters only.
+  const subjectProgress = (hub, catalog) => {
+    const live = catalog.filter((c) => c.status === 'live');
+    if (!live.length) return 0;
+    const total = live.reduce((sum, ch) => {
+      const entry = chapterProgress(hub, ch.id);
+      return sum + (entry?.completed ? 100 : Math.min(100, Math.max(0, entry?.progressPct || 0)));
+    }, 0);
+    return Math.round(total / live.length);
+  };
+
   const renderChapterProgress = (hub, ch) => {
     if (ch.status !== 'live') return null;
     const entry = chapterProgress(hub, ch.id);
@@ -340,8 +351,6 @@ export default function SuperCoachingView({
   // notes, so its entries are not repeated here (no duplicates).
   const reasoningNotes = SUPER_COACHING_DATA.filter((n) => n.subject === 'Reasoning');
   const gaNotes = SUPER_COACHING_DATA.filter((n) => n.subject === 'Static GK & CA');
-  const allSubjectsCount =
-    MATHS_CHAPTER_CATALOG.length + NCERT_CHAPTER_CATALOG.length + reasoningNotes.length + gaNotes.length;
   const classShortLabel = (classId) =>
     classId === 'class9' ? 'Class 9' : classId === 'class10' ? 'Class 10'
       : NCERT_CLASSES.find((c) => c.id === classId)?.label.en || classId;
@@ -358,15 +367,15 @@ export default function SuperCoachingView({
     return note.title.toLowerCase().includes(q) || note.overview.toLowerCase().includes(q);
   };
 
-  const renderSearchBox = (placeholder) => (
-    <div className="relative w-full sm:w-80">
-      <Search className="w-4 h-4 text-[#5B6570] absolute left-3 top-1/2 -translate-y-1/2" />
+  const renderSearchBox = (placeholder, wide = false) => (
+    <div className={`relative w-full ${wide ? '' : 'sm:w-80'}`}>
+      <Search className="w-5 h-5 text-[#5B6570] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
       <input
         type="text"
         placeholder={placeholder}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full min-h-[48px] pl-9 pr-4 py-2 rounded-[10px] bg-white border border-[#D7E1EC] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-sm text-[#102A43] placeholder:text-[#5B6570] focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20 transition-colors"
+        className="w-full min-h-[52px] pl-10 pr-4 py-2 rounded-[14px] bg-white border border-[#D7E1EC] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-sm text-[#102A43] placeholder:text-[#5B6570] focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20 transition-colors"
       />
     </div>
   );
@@ -575,15 +584,21 @@ export default function SuperCoachingView({
           </button>
         </div>
       )}
-      <div className="mb-6">
-        <ContinueReadingCard lang={catalogLang} onContinue={openChapterFromProgress} />
+      <h1 className="text-[30px] sm:text-[36px] font-extrabold text-[#102A43] tracking-tight">Smart Notes</h1>
+      <p className="text-[15px] text-[#5B6570] mt-1">Chapter-wise notes for RRB exams</p>
+      {(notesStep === 'subject' || hubMode === 'home') && (
+        <div className="mt-4">
+          {renderSearchBox('Search chapters, formulas, topics', true)}
+        </div>
+      )}
+      <div className="my-4 empty:hidden">
+        <ContinueReadingCard onContinue={openChapterFromProgress} />
       </div>
       {/* Step-by-step selector: Subject -> Class/Track/Category -> Branch
           -> chapter list. Choosing an option hides that step's list and
           shows only the next step; chosen steps stay in the path bar. */}
       <section aria-label="Notes" className="mb-5">
-        <h1 className="text-[28px] sm:text-[34px] font-extrabold text-[#102A43] tracking-tight">Smart Notes</h1>
-        <p className="text-[14px] text-[#5B6570] mt-1 mb-4">
+        <p className="text-[13px] text-[#5B6570] mb-4">
           Select a subject, then its class or track, then open a chapter. Choose All Subjects or All Classes to browse everything together. Chapter notes are in Hindi and English.
         </p>
         {(() => {
@@ -646,21 +661,119 @@ export default function SuperCoachingView({
                 <StepPathBar steps={pathSteps} onBack={backTarget} onChange={goSubject} />
               )}
 
-              {step === 'subject' && (
-                <StepOptions
-                  label="Select Subject"
-                  stepNumber={1}
-                  options={[
-                    { key: 'all', label: 'All Subjects', sub: 'Maths, NCERT Science, Reasoning and General Awareness together', count: allSubjectsCount, selected: hubMode === 'all', onSelect: () => { setHubMode('all'); setSearchQuery(''); setNotesStep('content'); } },
-                    { key: 'maths', label: 'Maths', sub: 'Chapter notes with short methods and PYQ practice', count: MATHS_CHAPTER_CATALOG.length, selected: hubMode === 'maths', onSelect: () => { setHubMode('maths'); setSearchQuery(''); setNotesStep('classTrack'); } },
-                    { key: 'ncert', label: 'NCERT Science', sub: 'Class 9–10 Physics, Chemistry and Biology', count: NCERT_CHAPTER_CATALOG.length, selected: hubMode === 'ncert', onSelect: () => { setHubMode('ncert'); setSearchQuery(''); setNotesStep('classTrack'); } },
-                    { key: 'reasoning', label: 'Reasoning', sub: 'Methods and practice notes', count: reasoningNotes.length, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Reasoning', onSelect: () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setVaultFlow(false), setNotesStep('content'))) },
-                    { key: 'ga', label: 'General Awareness', sub: 'GK, polity, economy and current affairs', count: gaNotes.length, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Static GK & CA', onSelect: () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setVaultFlow(false), setNotesStep('content'))) },
-                    { key: 'formula', label: 'Formula & Shortcut Vault', sub: 'Quick revision formulas and shortcut methods', count: SUPER_COACHING_DATA.length, selected: hubMode === 'shortcuts' && vaultFlow, onSelect: () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setNotesStep('classTrack'); } },
-                    { key: 'important', label: 'My Important Points', sub: 'Your pinned points for last-night revision', count: importantCount || null, selected: hubMode === 'important', onSelect: () => { setHubMode('important'); setNotesStep('content'); } },
-                  ]}
-                />
-              )}
+              {step === 'subject' && (() => {
+                const goAll = () => { setHubMode('all'); setSearchQuery(''); setNotesStep('content'); };
+                const goMaths = () => { setHubMode('maths'); setSearchQuery(''); setNotesStep('classTrack'); };
+                const goNcert = () => { setHubMode('ncert'); setSearchQuery(''); setNotesStep('classTrack'); };
+                const goReasoning = () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setVaultFlow(false), setNotesStep('content')));
+                const goGa = () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setVaultFlow(false), setNotesStep('content')));
+                const goVault = () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setSearchQuery(''); setNotesStep('classTrack'); };
+                const goImportant = () => { setHubMode('important'); setSearchQuery(''); setNotesStep('content'); };
+                const chips = [
+                  { key: 'all', label: 'All Subjects', selected: hubMode === 'all' || hubMode === 'home', onSelect: goAll },
+                  { key: 'maths', label: 'Maths', selected: hubMode === 'maths', onSelect: goMaths },
+                  { key: 'ncert', label: 'Science', selected: hubMode === 'ncert', onSelect: goNcert },
+                  { key: 'reasoning', label: 'Reasoning', selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Reasoning', onSelect: goReasoning },
+                  { key: 'ga', label: 'General Awareness', selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Static GK & CA', onSelect: goGa },
+                ];
+                const mathsLive = MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length;
+                const ncertLive = NCERT_CHAPTER_CATALOG.filter((c) => c.status === 'live').length;
+
+                // Live search across chapters, formulas and topics.
+                if (searchQuery.trim()) {
+                  const groups = [
+                    { label: 'Maths', rows: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderMathsChapterRow(ch, 'Maths')) },
+                    { label: 'NCERT Science', rows: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderNcertChapterRow(ch, 'NCERT Science')) },
+                    { label: 'Formulas & Shortcut Notes', rows: SUPER_COACHING_DATA.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, note.subject)) },
+                  ].filter((g) => g.rows.length > 0);
+                  return (
+                    <div className="space-y-3">
+                      <p className="text-[13px] font-bold text-[#5B6570]">
+                        Search results for &ldquo;{searchQuery.trim()}&rdquo;
+                      </p>
+                      {groups.length === 0 ? (
+                        <p className="text-sm text-[#5B6570] py-6">No chapter, formula or topic matches your search. Clear the search to browse all subjects.</p>
+                      ) : groups.map((g) => (
+                        <React.Fragment key={g.label}>
+                          {renderGroupHeading(g.label, g.rows.length)}
+                          {g.rows}
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="space-y-4">
+                    <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5" role="tablist" aria-label="Notes subjects">
+                      {chips.map((chip) => (
+                        <button
+                          key={chip.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={chip.selected}
+                          onClick={chip.onSelect}
+                          className={`shrink-0 min-h-[48px] px-5 rounded-full border text-[15px] font-extrabold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
+                            chip.selected
+                              ? 'bg-[#102A43] border-[#102A43] text-white'
+                              : 'bg-white border-[#E3D9CF] text-[#102A43] hover:border-[#C24E0A]'
+                          }`}
+                        >
+                          {chip.label}
+                        </button>
+                      ))}
+                    </div>
+
+                    <StepOptions
+                      label="Select Subject"
+                      stepNumber={1}
+                      totalSteps={3}
+                      variant="cards"
+                      options={[
+                        { key: 'maths', label: 'Maths', icon: Calculator, iconBg: 'bg-[#FFE3D3] text-[#C24E0A]', sub: `${mathsLive} chapters available now`, count: MATHS_CHAPTER_CATALOG.length, countLabel: 'Chapters', progress: subjectProgress('maths', MATHS_CHAPTER_CATALOG), selected: hubMode === 'maths', onSelect: goMaths },
+                        { key: 'ncert', label: 'NCERT Science', icon: FlaskConical, iconBg: 'bg-[#DCE8F5] text-[#102A43]', sub: `Class 9-10 · ${ncertLive} chapters available`, count: NCERT_CHAPTER_CATALOG.length, countLabel: 'Chapters', progress: subjectProgress('ncert', NCERT_CHAPTER_CATALOG), selected: hubMode === 'ncert', onSelect: goNcert },
+                        { key: 'reasoning', label: 'Reasoning', icon: Brain, iconBg: 'bg-[#FFE3D3] text-[#C24E0A]', sub: 'Methods and practice notes', count: reasoningNotes.length, countLabel: reasoningNotes.length === 1 ? 'Note' : 'Notes', progress: null, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Reasoning', onSelect: goReasoning },
+                        { key: 'ga', label: 'General Awareness', icon: Globe, iconBg: 'bg-[#DCE8F5] text-[#102A43]', sub: 'GK, polity, economy and current affairs', count: gaNotes.length, countLabel: gaNotes.length === 1 ? 'Note' : 'Notes', progress: null, selected: hubMode === 'shortcuts' && !vaultFlow && selectedSubject === 'Static GK & CA', onSelect: goGa },
+                      ]}
+                    />
+
+                    <button
+                      type="button"
+                      onClick={goVault}
+                      className="w-full text-left rounded-2xl bg-[#FFF0E6] border border-[#F5C6A8] p-4 sm:p-5 flex items-center gap-4 cursor-pointer touch-manipulation hover:border-[#C24E0A] transition-colors"
+                    >
+                      <span className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#C24E0A] text-white shrink-0">
+                        <Sigma className="w-7 h-7" aria-hidden="true" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[17px] font-extrabold text-[#102A43] leading-snug">Formula &amp; Shortcut Vault</span>
+                        <span className="block text-[13px] text-[#5B6570] mt-0.5">All formulas and shortcuts in one place · {SUPER_COACHING_DATA.length} notes</span>
+                      </span>
+                      <span className="shrink-0 inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-[12px] bg-[#C24E0A] text-white text-sm font-extrabold">
+                        Open <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={goImportant}
+                      className="w-full text-left rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-4 sm:p-5 flex items-center gap-4 cursor-pointer touch-manipulation hover:border-[#C9DCEC] transition-colors"
+                    >
+                      <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#DCE8F5] text-[#102A43] shrink-0">
+                        <Bookmark className="w-6 h-6" aria-hidden="true" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[17px] font-extrabold text-[#102A43] leading-snug">My Important Points</span>
+                        <span className="block text-[13px] text-[#5B6570] mt-0.5">Your saved points from notes</span>
+                      </span>
+                      <span className="shrink-0 text-right">
+                        <span className="block text-[15px] font-extrabold text-[#102A43] tabular-nums">{importantCount} saved</span>
+                        <span className="block text-[12px] font-semibold text-[#5B6570]">for revision</span>
+                      </span>
+                    </button>
+                  </div>
+                );
+              })()}
 
               {step === 'classTrack' && hubMode === 'maths' && (
                 <StepOptions
