@@ -78,21 +78,36 @@ export default function HeroSection({
 
   return (
     <section className="bg-white border-b border-[#DFE3E8]">
-      {/* Thin answer-key strip (no invented counts) */}
+      {/* Prominent answer-key announcement (no invented counts) */}
       {(onOpenParamedicalKey || onOpenAnswerKey) && (
-        <div className="bg-white border-b border-[#DFE3E8]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
-            <span className="px-1.5 py-px rounded-sm bg-[#F06414] text-white text-[10px] font-bold uppercase tracking-wide">
-              Answer key
-            </span>
-            <span className="text-[#1C2733]">Paramedical 2026 answer key is out — check your score and rank.</span>
-            <button
-              type="button"
-              onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
-              className="inline-flex items-center gap-1 font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
-            >
-              Check now <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
+          <div className="relative overflow-hidden rounded-xl bg-[#102A43] border-l-4 border-l-[#F06414] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_10px_rgba(16,42,67,0.18)]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <div className="flex-1 min-w-0">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-[#F06414] text-white text-[11px] font-bold uppercase tracking-wide">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+                  </span>
+                  Answer key out
+                </span>
+                <p className="mt-2 text-[18px] sm:text-[20px] font-bold text-white leading-snug">
+                  Paramedical 2026 answer key is out
+                </p>
+                <p className="mt-1 text-[14px] sm:text-[15px] text-white/85 leading-relaxed">
+                  Check your score, expected rank and cutoff estimate in under a minute. Free, no login needed.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
+                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#F06414] hover:bg-[#D9570F] text-white text-[16px] font-bold cursor-pointer"
+              >
+                <FileCheck2 className="w-5 h-5" aria-hidden="true" />
+                Check Answer Key
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -115,25 +130,25 @@ export default function HeroSection({
               for ALP, NTPC, Group D, Technician, JE and RPF.
             </p>
 
-            {/* Stats as a divided row, not pills */}
-            <dl className="mt-4 flex flex-wrap divide-x divide-[#DFE3E8] border-y border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
-              <div className="px-4 py-2.5">
-                <dt className="text-[12px] text-[#68707A]">Mock tests</dt>
-                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">1,075+</dd>
+            {/* Stats: clean 2x2 grid on mobile, 4 columns on larger screens */}
+            <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 border border-[#DFE3E8] bg-white rounded-lg overflow-hidden">
+              <div className="px-4 py-3 border-b border-r border-[#DFE3E8] sm:border-b-0">
+                <dt className="text-[12.5px] text-[#68707A]">Mock tests</dt>
+                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">1,075+</dd>
               </div>
-              <div className="px-4 py-2.5">
-                <dt className="text-[12px] text-[#68707A]">Solved PYQs</dt>
-                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">21,483+</dd>
+              <div className="px-4 py-3 border-b border-[#DFE3E8] sm:border-b-0 sm:border-r">
+                <dt className="text-[12.5px] text-[#68707A]">Solved PYQs</dt>
+                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">21,483+</dd>
               </div>
-              <div className="px-4 py-2.5">
-                <dt className="text-[12px] text-[#68707A]">Pass Pro</dt>
-                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">
-                  ₹49<span className="text-[12px] font-medium text-[#68707A]">/year</span>
+              <div className="px-4 py-3 border-r border-[#DFE3E8]">
+                <dt className="text-[12.5px] text-[#68707A]">Pass Pro</dt>
+                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">
+                  ₹49<span className="text-[12.5px] font-medium text-[#68707A]">/year</span>
                 </dd>
               </div>
-              <div className="px-4 py-2.5">
-                <dt className="text-[12px] text-[#68707A]">Negative marking</dt>
-                <dd className="text-[15px] font-bold text-[#102A43] tabular-nums">−0.33</dd>
+              <div className="px-4 py-3">
+                <dt className="text-[12.5px] text-[#68707A]">Negative marking</dt>
+                <dd className="mt-0.5 text-[17px] font-bold text-[#102A43] tabular-nums">−0.33</dd>
               </div>
             </dl>
 

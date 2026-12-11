@@ -281,14 +281,14 @@ export default function AiSaarthiWidget(props) {
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
-          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-5 right-4 z-40 print:hidden min-h-[40px] pl-2 pr-3 py-2 rounded-md bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[13px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-1.5 select-none ${
+          className={`fixed bottom-[calc(76px+env(safe-area-inset-bottom))] lg:bottom-5 right-4 z-40 print:hidden min-h-[40px] pl-2.5 pr-2.5 sm:pl-2 sm:pr-3 py-2 rounded-md bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[13px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-1.5 select-none ${
             isDragging ? 'cursor-grabbing ring-2 ring-[#F06414]/50 transition-none' : 'cursor-grab'
           }`}
         >
-          <GripVertical className="w-3.5 h-3.5 text-[#9AA5B1] shrink-0" />
+          <GripVertical className="hidden sm:block w-3.5 h-3.5 text-[#9AA5B1] shrink-0" />
           <Bot className="w-4 h-4 text-[#F06414] shrink-0" />
           <span>AI Saarthi</span>
-          <span className="px-1.5 py-0.5 rounded-sm bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-bold">24×7</span>
+          <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-sm bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-bold">24×7</span>
         </button>
       </>
     );

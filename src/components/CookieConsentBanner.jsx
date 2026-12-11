@@ -31,7 +31,7 @@ export default function CookieConsentBanner({ onOpenPrivacy }) {
   return (
     <aside
       aria-label="Cookie and Privacy Consent"
-      className="fixed bottom-[calc(126px+env(safe-area-inset-bottom))] lg:bottom-4 inset-x-3 lg:right-auto lg:left-4 lg:max-w-[390px] z-30 print:hidden"
+      className="fixed bottom-[calc(132px+env(safe-area-inset-bottom))] lg:bottom-4 inset-x-3 lg:right-auto lg:left-4 lg:max-w-[390px] z-30 print:hidden"
     >
       <div className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.12)] px-3 py-2 text-[12px] text-[var(--rp-text)] flex items-center justify-between gap-2.5">
         <div className="flex items-center gap-2 min-w-0 flex-1">
