@@ -119,7 +119,7 @@ export default function ExamSelector({
         aria-label={`Select Exam. Currently selected: ${selectedExam.label}`}
         className={
           mobile
-            ? `w-full min-h-[52px] px-3.5 py-2 rounded-lg border flex items-center justify-between gap-3 cursor-pointer touch-manipulation text-left transition-colors ${
+            ? `w-full min-h-[46px] px-3 py-1.5 rounded-lg border flex items-center justify-between gap-3 cursor-pointer touch-manipulation text-left transition-colors ${
                 open ? 'bg-white border-[#F06414]' : 'bg-[#16324F] border-white/25 hover:border-white/50'
               }`
             : `min-h-[48px] px-3 py-1.5 rounded-lg border flex items-center gap-2.5 cursor-pointer touch-manipulation text-left transition-colors ${
@@ -137,19 +137,19 @@ export default function ExamSelector({
           </span>
           <span
             className={`block font-extrabold leading-tight truncate ${
-              mobile ? 'text-[16px]' : 'text-[13px] xl:text-[14px]'
+              mobile ? 'text-[15px]' : 'text-[13px] xl:text-[14px]'
             } ${open ? 'text-[#102A43]' : 'text-white'}`}
           >
             {selectedExam.label}
           </span>
         </span>
         <span
-          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+          className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
             open ? 'bg-[#F06414] text-white' : 'bg-white/10 text-slate-200'
           }`}
         >
           <ChevronDown
-            className={`w-5 h-5 transition-transform ${open ? 'rotate-180' : ''}`}
+            className={`w-[18px] h-[18px] transition-transform ${open ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
         </span>

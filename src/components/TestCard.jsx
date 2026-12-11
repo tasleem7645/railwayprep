@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play, Lock, CheckCircle2, Globe, BarChart3, RotateCcw, FileText } from 'lucide-react';
+import { Play, Lock, BarChart3, RotateCcw } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
 export default function TestCard({
@@ -38,15 +38,12 @@ export default function TestCard({
 
   return (
     <div
-      className="min-w-0 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-4 flex flex-col justify-between group h-full hover:border-[#C9D1D9] transition-colors"
+      className="min-w-0 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3.5 sm:p-4 flex flex-col justify-between group h-full hover:border-[#B9C4CF] transition-colors"
     >
       <button type="button" onClick={handleCardPrimary} disabled={Boolean(loadingTestId)} aria-label={test.title} className="block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
-        <span className="flex justify-between items-start gap-2 mb-3">
-          <span className="w-9 h-9 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
-            <FileText className="w-4.5 h-4.5" />
-          </span>
+        <span className="flex justify-between items-center gap-2 mb-2.5">
           <span className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
-            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] bg-[#EEF2F6] text-[#102A43] border border-[#DFE3E8]">
+            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] max-w-full truncate bg-[#EEF2F6] text-[#102A43] border border-[#DFE3E8]">
               {test.badge}
             </span>
             {accessStatus === 'open' ? (
@@ -56,7 +53,7 @@ export default function TestCard({
             ) : accessStatus === 'login_required' ? (
               <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#1D6FB8] flex items-center gap-1">
                 <Lock className="w-3 h-3" />
-                <span>FREE W/ LOGIN</span>
+                <span>FREE WITH LOGIN</span>
               </span>
             ) : (
               <span className="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded-[4px] bg-[#FFF3E8] text-[#B34A08] flex items-center gap-1">
@@ -65,33 +62,27 @@ export default function TestCard({
               </span>
             )}
           </span>
-          <span className="text-xs text-[#5B6570] shrink-0 tabular-nums text-right max-w-[34%] break-words">
-            {test.shiftTime || 'CBT Pattern'}
-          </span>
         </span>
 
-        <span className="block text-sm font-semibold text-[#1C2733] line-clamp-2 mb-1 break-words">
+        <span className="block text-[15px] leading-snug font-bold text-[#1C2733] line-clamp-2 break-words">
           {test.title}
         </span>
-        {!compact && test.subTitle && (
-          <span className="block text-xs text-[#5B6570] mb-2 line-clamp-2">{test.subTitle}</span>
-        )}
 
         {/* Test facts — always shown, attempted or not */}
-        <span className="flex flex-wrap gap-x-1.5 gap-y-1 text-xs text-[#5B6570] my-2.5 tabular-nums">
-          {test.totalQuestions} Questions • {test.maxMarks} Marks • {test.durationMinutes} Mins • Hindi, English
+        <span className="block text-[12.5px] text-[#5B6570] mt-1.5 tabular-nums truncate">
+          {test.totalQuestions} Qs · {test.maxMarks} Marks · {test.durationMinutes} Mins · Hindi/English
           {resolvedParticipantsCount > 0 && (
             <>
               {' • '}
               {resolvedParticipantsCount.toLocaleString('en-IN')}{' '}
-              {resolvedParticipantsCount === 1 ? 'student' : 'students'} attempted
+              attempted
             </>
           )}
         </span>
 
         {/* Attempted Score Strip (in addition to the facts above) */}
         {hasAttempt && (
-          <span className="block p-3 rounded-md bg-[#F7F9FB] border border-[#DFE3E8] my-3 space-y-2">
+          <span className="block px-3 py-2.5 rounded-md bg-[#F7F9FB] border border-[#DFE3E8] mt-2.5 space-y-1.5">
             <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
               <span className="font-semibold text-[#102A43]">
                 Score: {attemptSummary.score} / {attemptSummary.totalMarks || test.maxMarks}
@@ -120,26 +111,11 @@ export default function TestCard({
           </span>
         )}
 
-        {/* Features list */}
-        <span className="block text-xs text-[#5B6570] space-y-1.5 mb-3">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
-            <span className="text-[#1C2733] line-clamp-2 min-w-0 break-words">
-              {test.sectionSummary || 'Real-Exam Railway CBT Pattern'}
-            </span>
-          </span>
-          {!compact && (
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
-              <span>Negative marking: -{test.negativeMarks}</span>
-            </span>
-          )}
-        </span>
       </button>
 
       {/* Action Buttons */}
       {isResumable ? (
-        <div className="space-y-1 pt-2 border-t border-[#EEF2F6]">
+        <div className="space-y-1 pt-2.5 mt-3 border-t border-[#EEF2F6]">
           <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest(test.id)} className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center">
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>{loadingTestId === test.id ? 'Loading Questions...' : `Resume Test — Question ${(savedSession.currentIndex || 0) + 1}`}</span>
@@ -147,12 +123,12 @@ export default function TestCard({
           {onDiscardSavedSession && (
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] px-1 text-[#5B6570]">
               <span>Progress saved • {Object.keys(savedSession.answers || {}).length} answered</span>
-              <button type="button" onClick={() => onDiscardSavedSession(test.id)} className="min-h-[32px] text-[#B42318] font-semibold hover:underline cursor-pointer">Discard &amp; restart</button>
+              <button type="button" onClick={() => onDiscardSavedSession(test.id)} className="min-h-[44px] px-1 text-[#B42318] font-semibold hover:underline cursor-pointer">Discard &amp; restart</button>
             </div>
           )}
         </div>
       ) : accessStatus === 'login_required' ? (
-        <div className="pt-2 border-t border-[#EEF2F6]">
+        <div className="pt-2.5 mt-3 border-t border-[#EEF2F6]">
           <button
             type="button"
             onClick={() => onStartMock(test)}
@@ -163,7 +139,7 @@ export default function TestCard({
           </button>
         </div>
       ) : accessStatus === 'pass_pro_required' ? (
-        <div className="pt-2 border-t border-[#EEF2F6]">
+        <div className="pt-2.5 mt-3 border-t border-[#EEF2F6]">
           <button
             type="button"
             onClick={onOpenPassPro}
@@ -174,7 +150,7 @@ export default function TestCard({
           </button>
         </div>
       ) : hasAttempt ? (
-        <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-[#EEF2F6]">
+        <div className="grid grid-cols-2 gap-2 pt-2.5 mt-3 border-t border-[#EEF2F6]">
           <button
             type="button"
             disabled={Boolean(loadingTestId)}
@@ -199,7 +175,7 @@ export default function TestCard({
           </button>
         </div>
       ) : compact ? (
-        <div className="pt-2 border-t border-[#EEF2F6]">
+        <div className="pt-2.5 mt-3 border-t border-[#EEF2F6]">
           <button
             type="button"
             disabled={Boolean(loadingTestId)}
@@ -207,28 +183,19 @@ export default function TestCard({
             className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center touch-manipulation"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span>{loadingTestId === test.id ? 'Loading Shift...' : 'Attempt Free Shift-1 Mock'}</span>
+            <span>{loadingTestId === test.id ? 'Loading Shift...' : 'Start Free Test'}</span>
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2 pt-2.5 border-t border-[#EEF2F6]">
+        <div className="pt-2.5 mt-3 border-t border-[#EEF2F6]">
           <button
             type="button"
             disabled={Boolean(loadingTestId)}
-            onClick={() => onStartMock(test, 'hi')}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center"
+            onClick={() => onStartMock(test)}
+            className="rp-cta-primary inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-3 text-sm font-bold cursor-pointer disabled:opacity-60 text-center touch-manipulation"
           >
-            <Play className="w-3.5 h-3.5 fill-current" />
-            <span>{loadingTestId === test.id ? 'Loading...' : 'हिंदी में दें'}</span>
-          </button>
-          <button
-            type="button"
-            disabled={Boolean(loadingTestId)}
-            onClick={() => onStartMock(test, 'en')}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#EAF2F8] border border-[#C7DCEC] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>{loadingTestId === test.id ? 'Loading...' : 'In English'}</span>
+            <Play className="w-4 h-4 fill-current" />
+            <span>{loadingTestId === test.id ? 'Loading...' : 'Start Test'}</span>
           </button>
         </div>
       )}

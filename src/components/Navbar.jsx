@@ -126,7 +126,7 @@ export default function Navbar({
           className="rp-scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#F06414]"
         />
         <div className="max-w-7xl mx-auto px-2 min-[430px]:px-2.5 sm:px-5 lg:px-6 xl:px-8">
-          <div className="flex items-center justify-between gap-1 min-[430px]:gap-1.5 sm:gap-2 h-16 min-w-0">
+          <div className="flex items-center justify-between gap-1 sm:gap-2 h-14 sm:h-16 min-w-0">
             {/* Left: Mobile Drawer Trigger + Brand Identity + Exam Goal Switcher */}
             <div className="flex items-center gap-1 sm:gap-2.5 shrink-0 min-w-0">
 
@@ -135,7 +135,7 @@ export default function Navbar({
                 onClick={() => handleNav('home')}
                 aria-label="RailwayPrep PRO — Home"
                 aria-current={activeTab === 'home' ? 'page' : undefined}
-                className="min-h-[48px] flex items-center gap-1 sm:gap-2 cursor-pointer group shrink-0 text-left"
+                className="min-h-[44px] sm:min-h-[48px] flex items-center gap-1.5 sm:gap-2 cursor-pointer group shrink-0 text-left"
               >
                 <img
                   src="/logo.webp"
@@ -146,10 +146,10 @@ export default function Navbar({
                   loading="eager"
                   fetchPriority="high"
                   decoding="sync"
-                  className="w-6 h-6 min-[430px]:w-7 min-[430px]:h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-md object-cover border border-white/25 shadow-sm shrink-0"
+                  className="w-7 h-7 sm:w-9 sm:h-9 rounded-md object-cover border border-white/25 shadow-sm shrink-0"
                 />
                 <div className="flex items-center gap-1 whitespace-nowrap">
-                  <span className="font-display text-[13px] min-[430px]:text-[15px] sm:text-[17px] font-extrabold tracking-tight text-white">
+                  <span className="font-display text-[14px] min-[400px]:text-[15px] sm:text-[17px] font-extrabold tracking-tight text-white">
                     RailwayPrep
                   </span>
                   <span className="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border border-white/30 text-slate-200 leading-none shrink-0">
@@ -342,7 +342,7 @@ export default function Navbar({
                   onClick={onOpenSearch}
                   aria-label="Search tests, tools, NCERT chapters, and RRB zones"
                   title="Search (⌘K or /)"
-                  className="min-w-[48px] min-h-[48px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
+                  className="min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px] flex items-center justify-center gap-1.5 px-0 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer touch-manipulation"
                 >
                   <Search className="w-4 h-4 text-[#FF9E5E]" />
                   <span className="hidden 2xl:inline text-[11px] font-medium text-slate-400">Search</span>
@@ -359,7 +359,7 @@ export default function Navbar({
                   onClick={onToggleTheme}
                   aria-label={theme === 'light' ? 'Switch to Dark Night Study Theme' : 'Switch to Light Paper Theme'}
                   title={theme === 'light' ? 'Night Study (Dark Mode)' : 'Paper Mode (Light Theme)'}
-                  className="hidden min-[430px]:flex items-center justify-center min-w-[48px] min-h-[48px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
+                  className="hidden lg:flex items-center justify-center min-w-[48px] min-h-[48px] p-2 rounded-md bg-[#16324F] border border-white/20 hover:border-white/40 text-slate-200 transition-colors cursor-pointer touch-manipulation"
                 >
                   {theme === 'light' ? (
                     <Moon className="w-4 h-4 text-slate-200" />
@@ -374,7 +374,7 @@ export default function Navbar({
                 type="button"
                 onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
                 aria-label={selectedLang === 'hi' ? 'Switch study content language to English' : 'Switch study content language to Hindi'}
-                className="min-w-[48px] min-h-[48px] flex items-center justify-center gap-1 px-1.5 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
+                className="min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px] flex items-center justify-center gap-1 px-1 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/20 text-[11px] font-bold text-slate-200 hover:border-white/40 transition-colors cursor-pointer touch-manipulation"
                 title="Study Content Language (English / Hindi)"
               >
                 <span className="sm:hidden text-white font-bold">{selectedLang === 'hi' ? 'हिंदी' : 'EN'}</span>
@@ -420,7 +420,7 @@ export default function Navbar({
                 onClick={onOpenPassPro}
                 aria-label={hasPassPro ? 'Pass Pro active' : 'Pass Pro plans'}
                 title="Pass Pro"
-                className="min-w-[48px] min-h-[48px] flex items-center justify-center gap-1 px-2 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
+                className="min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px] flex items-center justify-center gap-1 px-1.5 min-[560px]:px-2.5 sm:px-3.5 py-1.5 rounded-md bg-white hover:bg-slate-100 text-[#102A43] text-[11px] sm:text-xs font-bold cursor-pointer shrink-0 touch-manipulation"
               >
                 <Crown className="w-4 h-4 min-[560px]:w-3.5 min-[560px]:h-3.5 text-[#C24E0A] shrink-0" />
                 <span className="hidden xl:inline">{hasPassPro ? 'PRO' : 'PASS PRO'}</span>
@@ -433,7 +433,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenDashboard}
                   aria-label="Open student dashboard"
-                  className="rp-press min-w-[48px] min-h-[48px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-press min-w-[44px] min-h-[44px] sm:min-w-[48px] sm:min-h-[48px] flex items-center justify-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-md bg-[#16324F] border border-white/40 hover:border-white/60 text-xs font-bold text-white cursor-pointer shrink-0 touch-manipulation"
                   title={user.email}
                 >
                   <span className="w-5 h-5 rounded-full bg-white text-[#102A43] font-extrabold flex items-center justify-center text-[10px] uppercase shrink-0">
@@ -447,7 +447,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="rp-cta-primary min-h-[48px] flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 min-[430px]:px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
+                  className="rp-cta-primary min-h-[44px] sm:min-h-[48px] flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 text-[12.5px] sm:text-sm font-bold cursor-pointer shrink-0 touch-manipulation"
                 >
                   <LogIn className="hidden min-[430px]:block w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Login</span>
@@ -456,7 +456,7 @@ export default function Navbar({
             </div>
           </div>
           {/* Exam dropdown selector (mobile / tablet) — always visible */}
-          <div className="lg:hidden pb-2.5">
+          <div className="lg:hidden pb-2">
             <ExamSelector
               variant="mobile"
               selectedExam={selectedExam}
