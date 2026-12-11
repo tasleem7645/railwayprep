@@ -10,6 +10,7 @@ import {
   examInfoRouteKey,
   getExamInfoPage,
 } from '../data/examInfoData';
+import { NTPC_POSTS } from '../data/ntpcPostData';
 
 // Exam info pages: vacancy / notification / admit card / result for the
 // 6 exams. Facts come from railwaySyllabusData.js and the official-notice
@@ -36,6 +37,51 @@ const KIND_GUIDANCE = {
       'Apply only on the official RRB application portal linked from your zone RRB website. RailwayPrep never collects application forms or fees.',
       'Keep a recent photograph and signature ready in the exact size the notification specifies.',
       'After submitting, save the registration number and payment receipt for admit card and result stages.',
+    ],
+  },
+  'apply-online': {
+    intro: (exam) =>
+      `How to apply online for ${exam.fullName} through the official RRB application portal. Applications are accepted only on the official portal linked from the zone RRB websites during the window given in the CEN notification. RailwayPrep never collects application forms, fees or documents, and no other website can submit your form for you. Where the current-cycle application dates are not in the data we track, this page says so plainly — confirm the live window on your zone RRB website.`,
+    stepsTitle: 'How to apply online (official process)',
+    steps: [
+      'Open your zone RRB website from the official links hub below and follow the CEN apply-online link to the official application portal.',
+      'Register with your own mobile number and email ID, then fill the form exactly as per your certificates — name, date of birth, category and qualification.',
+      'Upload photograph and signature in the size and format the notification specifies, and choose your RRB zone and post preferences carefully; preferences usually cannot be changed later.',
+      'Pay the application fee only through the payment options inside the official portal. RailwayPrep never collects fees.',
+      'Submit before the last date, then save the registration number, submitted form printout and fee receipt for application status, admit card and result stages.',
+    ],
+  },
+  'application-status': {
+    intro: (exam) =>
+      `How to check your ${exam.fullName} application status — whether your form was accepted, and what to do if it shows a rejection or a correction notice. Application status is published only on the official RRB websites / application portal for the CEN you applied under. RailwayPrep cannot check or change your application. Where the current-cycle status link is not in the data we track, check your zone RRB website for the official link.`,
+    stepsTitle: 'How to check your application status',
+    steps: [
+      'Open your zone RRB website from the official links hub below and find the application status link for your CEN.',
+      'Log in with your registration number and date of birth / password as given in the official notice.',
+      'If the status shows accepted, save a screenshot or printout and wait for the exam city intimation and e-call letter on the same official link.',
+      'If it shows rejected or a discrepancy, read the exact reason in the official notice. Corrections are possible only if the RRB opens a correction window — no agent or website can fix it outside that process.',
+    ],
+  },
+  'exam-date': {
+    intro: (exam) =>
+      `${exam.fullName} exam date and schedule information we track, and how the official exam city intimation and e-call letter dates are announced. Exam dates are final only as published by the Railway Recruitment Boards; tentative schedules in the notification can shift through official notices. Where the current-cycle exam date is not in the data we track, this page says so plainly — confirm the schedule on your zone RRB website.`,
+    stepsTitle: 'How exam dates are announced',
+    steps: [
+      'The CEN notification gives the tentative schedule; the firm exam date notice is published later on the zone RRB websites.',
+      'Exam city intimation is usually released before the e-call letter, so you can plan travel to your allotted city.',
+      'Your exact exam date, shift and centre are printed only on your e-call letter (admit card) — download it from the official link and check every detail.',
+      'Use the remaining days for full mock tests in exam timing; start a free mock test below without logging in.',
+    ],
+  },
+  'city-intimation-slip': {
+    intro: (exam) =>
+      `How to check the ${exam.fullName} exam city intimation slip — the advance information that tells you your exam city and date before the admit card is released. City intimation is published only on the official RRB websites. It is not the admit card: you still need the e-call letter and a valid original photo ID to enter the exam centre. RailwayPrep does not issue city intimation slips or admit cards.`,
+    stepsTitle: 'How to check your exam city intimation',
+    steps: [
+      'Open your zone RRB website from the official links hub below when the city intimation link for your CEN is active.',
+      'Log in with your registration number and date of birth / password as given in the official notice.',
+      'Note your exam city and date, and plan travel and stay early — centres can be in a different city from your home.',
+      'Download the e-call letter separately when it is released, usually a few days before the exam, from the same official link.',
     ],
   },
   'admit-card': {
@@ -215,7 +261,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
               </>
             )}
 
-            {kind === 'notification' && entry.dates && (
+            {['notification', 'apply-online', 'exam-date'].includes(kind) && entry.dates && (
               <>
                 <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Important dates (from notification data)</h3>
                 <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
@@ -328,6 +374,21 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
               </li>
             ))}
           </ul>
+
+          {exam.key === 'ntpc' && (
+            <>
+              <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">RRB NTPC post-wise pages</h3>
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
+                {NTPC_POSTS.map((post) => (
+                  <li key={post.slug}>
+                    <a href={`/${post.slug}`} onClick={nav(post.slug)} className="font-semibold text-[#1D6FB8] hover:underline">
+                      {post.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">{label} pages for other exams</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">

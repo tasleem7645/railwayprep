@@ -150,7 +150,7 @@
     ) + 16px
   );
 }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   :root { --rp-bottomnav-h: 0px; }
 }
 
@@ -163,7 +163,7 @@
     /* Focused/anchored content scrolls clear of the floating stack. */
     scroll-padding-bottom: var(--rp-stack-clearance);
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     html { scroll-padding-bottom: 1rem; }
   }
   html, body {
@@ -1118,7 +1118,7 @@ dialog::backdrop {
 
 /* Main content clears the mobile bottom nav (footer clearance below also
    accounts for the AI pill / cookie / PWA stack above it). */
-@media (max-width: 1023.98px) {
+@media (max-width: 767.98px) {
   .rp-main-clearance { padding-bottom: calc(var(--rp-bottomnav-h) + var(--rp-ai-pill-h) + 1.25rem); }
   .rp-footer-clearance { padding-bottom: var(--rp-stack-clearance); }
   /* Comfortable footer tap targets on touch screens. */

@@ -47,6 +47,7 @@ export function saveAttemptSummary({
   accuracy = 0,
   timeTakenSeconds = 0,
   answers = null,
+  confidence = null,
   timestamp = Date.now(),
 }) {
   if (!testId) return loadAttemptSummaries();
@@ -64,6 +65,7 @@ export function saveAttemptSummary({
       accuracy,
       timeTakenSeconds,
       answers: answers || prev?.answers || null,
+      confidence: confidence || prev?.confidence || null,
       timestamp,
       attemptCount: (prev?.attemptCount || 0) + 1,
     },

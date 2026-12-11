@@ -59,6 +59,8 @@ import {
   routeKeyToLegalTab,
   toolSubTabToRouteKey,
 } from './utils/seoConfig';
+import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
+import { isNtpcPostRoute } from './data/ntpcPostData';
 import {
   getNcertSeoBySlug,
   getNcertSlugByChapterId,
@@ -119,6 +121,9 @@ const ChallengeQuestionModal = lazyWithRetry(() => import('./components/Challeng
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
+const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
+const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
+const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -1307,6 +1312,7 @@ export default function App() {
           accuracy,
           timeTakenSeconds: timeTakenSeconds || 0,
           answers,
+          confidence: resultData.confidence || null,
         })
       );
     }
@@ -1439,6 +1445,7 @@ export default function App() {
         answers: attempt.answers_json || {},
         timeTakenSeconds: attempt.time_taken_seconds || 0,
         questionTimes: speedProfile?.questionTimes || {},
+        confidence: attempt.confidence || {},
         attemptSyncedAt: attempt.created_at ? new Date(attempt.created_at).getTime() : Date.now(),
         isHistoricalReview: true,
       });
@@ -1458,6 +1465,7 @@ export default function App() {
         test_id: test.id,
         test_title: test.title,
         answers_json: summary.answers,
+        confidence: summary.confidence || {},
         time_taken_seconds: summary.timeTakenSeconds || 0,
         created_at: summary.timestamp || Date.now(),
       });
@@ -1796,6 +1804,30 @@ export default function App() {
           {isCutoffRoute(activeTab) && (
             <>
               <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {isExamInfoRoute(activeTab) && (
+            <>
+              <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {isPyqPaperRoute(activeTab) && (
+            <>
+              <PyqPaperPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {isNtpcPostRoute(activeTab) && (
+            <>
+              <NtpcPostPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
@@ -2170,7 +2202,7 @@ export default function App() {
           ref={installBannerRef}
           role="complementary"
           aria-label="Install the RailwayPrep app"
-          className="rp-pwa-banner fixed left-3 right-3 lg:left-auto lg:right-5 bottom-[var(--rp-pwa-bottom)] lg:bottom-[76px] z-[var(--rp-z-pwa)] lg:max-w-sm print:hidden rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4"
+          className="rp-pwa-banner fixed left-3 right-3 md:left-auto md:right-5 bottom-[var(--rp-pwa-bottom)] md:bottom-[76px] z-[var(--rp-z-pwa)] md:max-w-sm print:hidden rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4"
         >
           <div className="text-[15px] font-bold text-[#102A43]">Install the RailwayPrep app</div>
           <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">

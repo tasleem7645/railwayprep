@@ -37,7 +37,7 @@ export default function Footer({
 
   return (
     <footer className="rp-site-footer rp-navy-chrome rp-footer-navy print:hidden border-t border-[#0D2238] text-slate-300 text-[14px] relative">
-      <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24 lg:py-9">
+      <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24 md:pb-9">
         {/* Top Architectural 4-Column Directory (Balanced Heights per Footer.design) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Col 1: Brand Identity & Status */}

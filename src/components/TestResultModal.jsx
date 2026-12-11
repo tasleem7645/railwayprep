@@ -25,6 +25,7 @@ import { fetchCrowdTrapMap, normalizeExamKey } from '../utils/questionTelemetry'
 import { supabase } from '../lib/supabaseClient';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { computeWeakTopics } from '../utils/weakTopicInsight';
+import { computeAdvancedResultAnalysis } from '../utils/advancedResultAnalysis';
 import {
   computeTestSpeedReport,
   classifyQuestionSpeed,
@@ -52,6 +53,7 @@ export default function TestResultModal({
     attemptSyncedAt,
     isHistoricalReview = false,
     questionTimes = {},
+    confidence = {},
   } = result;
   
   // Tabs: 'overview' | 'leaderboard' | 'solutions'
@@ -177,6 +179,15 @@ export default function TestResultModal({
     : 0;
   const speedReport = computeTestSpeedReport(test.questions, answers, questionTimes);
   const weakInsight = computeWeakTopics(test.questions, answers);
+  const advanced = computeAdvancedResultAnalysis({
+    questions: test.questions,
+    answers,
+    confidence,
+    questionTimes,
+    positiveMarks: test.positiveMarks || 1,
+    negativeMarks: test.negativeMarks ?? 0.33,
+  });
+  const [selectedScenario, setSelectedScenario] = useState(null);
 
   const jumpToQuestionInSolutions = (questionId) => {
     setSolutionFilter('all');
@@ -669,6 +680,156 @@ export default function TestResultModal({
                   </tbody>
                 </table>
               </div>
+            </div>
+
+            {/* Advanced analysis: guess analysis, likely error reasons, what-if */}
+            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+              <h3 className="text-sm font-bold text-[#1C2733] mb-1 flex items-center gap-2">
+                <Target className="w-4 h-4 text-[#F06414]" />
+                <span>Guess Analysis — Did Guessing Help or Hurt?</span>
+              </h3>
+              {!advanced.guessAnalysis.hasConfidenceData ? (
+                <p className="text-xs text-[#68707A] leading-relaxed">
+                  In your next test, mark each answer <strong className="text-[#1E7A46]">Sure</strong> or{' '}
+                  <strong className="text-[#B34A08]">Guess</strong> on the question screen. Your result will then
+                  show exactly how many marks guessing added or cost you — no guesswork in the analysis itself.
+                </p>
+              ) : (
+                <>
+                  <div className="grid grid-cols-2 gap-3 mt-3">
+                    <div className="p-3 rounded-md bg-[#E7F3EC] border border-[#BFDCCB]">
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#1E7A46]">Sure answers</div>
+                      <div className="text-lg font-bold text-[#102A43] mt-0.5 tabular-nums">
+                        {advanced.guessAnalysis.sure.accuracy ?? '—'}%
+                        <span className="text-[11px] font-semibold text-[#68707A]"> accuracy</span>
+                      </div>
+                      <div className="text-[11px] text-[#5B6570] tabular-nums">
+                        {advanced.guessAnalysis.sure.correct} correct · {advanced.guessAnalysis.sure.wrong} wrong ·{' '}
+                        {advanced.guessAnalysis.sure.netMarks >= 0 ? '+' : ''}{advanced.guessAnalysis.sure.netMarks} marks
+                      </div>
+                    </div>
+                    <div className="p-3 rounded-md bg-[#FFF3E8] border border-[#F3C9A8]">
+                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#B34A08]">Marked guesses</div>
+                      <div className="text-lg font-bold text-[#102A43] mt-0.5 tabular-nums">
+                        {advanced.guessAnalysis.guess.accuracy ?? '—'}%
+                        <span className="text-[11px] font-semibold text-[#68707A]"> accuracy</span>
+                      </div>
+                      <div className="text-[11px] text-[#5B6570] tabular-nums">
+                        {advanced.guessAnalysis.guess.correct} correct · {advanced.guessAnalysis.guess.wrong} wrong ·{' '}
+                        {advanced.guessAnalysis.guess.netMarks >= 0 ? '+' : ''}{advanced.guessAnalysis.guess.netMarks} marks
+                      </div>
+                    </div>
+                  </div>
+                  {advanced.guessAnalysis.advice && (
+                    <p className="mt-3 text-[13px] leading-5 text-[#1C2733] bg-[#F7F9FB] border border-[#DFE3E8] rounded-md px-3 py-2.5">
+                      {advanced.guessAnalysis.advice}
+                    </p>
+                  )}
+                  {advanced.guessAnalysis.unmarkedAttempted > 0 && (
+                    <p className="mt-2 text-[11px] text-[#68707A]">
+                      {advanced.guessAnalysis.unmarkedAttempted} attempted question
+                      {advanced.guessAnalysis.unmarkedAttempted === 1 ? ' was' : 's were'} not marked Sure or Guess,
+                      so {advanced.guessAnalysis.unmarkedAttempted === 1 ? 'it is' : 'they are'} not counted above.
+                    </p>
+                  )}
+                </>
+              )}
+
+              {advanced.errorReasons.length > 0 && (
+                <div className="mt-5">
+                  <h4 className="text-[13px] font-bold text-[#102A43]">Why Marks Were Lost</h4>
+                  <p className="text-[11px] text-[#68707A] mt-0.5">
+                    Likely reasons from your recorded time, confidence marks and answer pattern. Tap a question
+                    number to see its solution.
+                  </p>
+                  <div className="mt-3 space-y-2.5">
+                    {advanced.errorReasons.map((cat) => (
+                      <div key={cat.id} className="p-3 rounded-md border border-[#DFE3E8] bg-white">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span className="text-[13px] font-bold text-[#1C2733]">{cat.label}</span>
+                          <span className="text-[11px] font-bold text-[#B42318] tabular-nums">
+                            {cat.count} Qs · {cat.marksAtStake} marks at stake
+                          </span>
+                        </div>
+                        <p className="text-[11px] leading-4 text-[#68707A] mt-1">{cat.description}</p>
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {cat.items.slice(0, 12).map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => jumpToQuestionInSolutions(item.id)}
+                              className="min-h-[36px] px-2.5 rounded-md bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#102A43] border border-[#DFE3E8] text-[11px] font-bold cursor-pointer tabular-nums"
+                            >
+                              Q.{item.qNo}
+                            </button>
+                          ))}
+                          {cat.items.length > 12 && (
+                            <span className="inline-flex items-center text-[11px] font-semibold text-[#68707A]">
+                              +{cat.items.length - 12} more
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {advanced.whatIf.length > 0 && (
+                <div className="mt-5">
+                  <h4 className="text-[13px] font-bold text-[#102A43]">What-If Simulator</h4>
+                  <p className="text-[11px] text-[#68707A] mt-0.5">
+                    Your actual score is <strong className="text-[#102A43] tabular-nums">{finalScore}</strong>. Tap a
+                    scenario to compare.
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {advanced.whatIf.map((scenario) => {
+                      const isSelected = selectedScenario === scenario.id;
+                      return (
+                        <button
+                          key={scenario.id}
+                          type="button"
+                          onClick={() => setSelectedScenario(isSelected ? null : scenario.id)}
+                          aria-pressed={isSelected}
+                          className={`min-h-[44px] text-left p-3 rounded-md border transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'border-[#F06414] bg-[#FFF3E8]'
+                              : 'border-[#DFE3E8] bg-white hover:bg-[#F7F9FB]'
+                          }`}
+                        >
+                          <span className="block text-[12px] font-bold leading-4 text-[#1C2733]">
+                            {scenario.label}
+                            {scenario.estimate && (
+                              <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#EEF2F6] text-[#68707A] text-[9px] font-bold uppercase">
+                                Estimate
+                              </span>
+                            )}
+                          </span>
+                          <span className="block mt-1.5 text-lg font-bold text-[#102A43] tabular-nums">
+                            {Math.max(0, scenario.score)}
+                            <span
+                              className={`ml-2 text-[12px] font-bold ${
+                                scenario.delta > 0
+                                  ? 'text-[#1E7A46]'
+                                  : scenario.delta < 0
+                                  ? 'text-[#B42318]'
+                                  : 'text-[#68707A]'
+                              }`}
+                            >
+                              {scenario.delta > 0 ? '+' : ''}{scenario.delta}
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {selectedScenario && (
+                    <p className="mt-2.5 text-[12px] leading-5 text-[#5B6570] bg-[#F7F9FB] border border-[#DFE3E8] rounded-md px-3 py-2.5">
+                      {advanced.whatIf.find((s) => s.id === selectedScenario)?.note}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Weak-topic insight from this attempt's actual answers */}
