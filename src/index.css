@@ -1107,56 +1107,59 @@ dialog::backdrop {
 }
 /* Tablet / phone "desktop mode" (~640-1280px CSS viewport): the layout is
    desktop-shaped but physically shrunk on a phone screen, so step the whole
-   type scale up ~15% in this range only. Real desktop (1280px+) and mobile
+   type scale up ~30% in this range only (user asked twice for bigger). Real desktop (1280px+) and mobile
    (<640px) keep the approved sizes above. */
 @media (min-width: 640px) and (max-width: 1279.98px) {
-  body { font-size: 17px; }
-  :root .text-xs { font-size: 14px; }
-  :root .text-sm { font-size: 16.5px; }
-  :root .text-base { font-size: 17.5px; }
-  :root .text-lg { font-size: 20px; }
-  :root .text-xl { font-size: 23px; }
-  :root .text-2xl { font-size: 29px; }
-  :root [class~="text-[10px]"] { font-size: 12.5px; }
-  :root [class~="text-[11px]"] { font-size: 13.5px; }
-  :root [class~="text-[11.5px]"] { font-size: 13px; }
-  :root [class~="text-[12px]"] { font-size: 14px; }
-  :root [class~="text-[12.5px]"] { font-size: 15px; }
-  :root [class~="text-[13px]"] { font-size: 15.5px; }
-  :root [class~="text-[13.5px]"] { font-size: 16.5px; }
-  :root [class~="text-[14px]"] { font-size: 17px; }
-  :root [class~="text-[15px]"] { font-size: 17.5px; }
-  :root [class~="text-[15.5px]"] { font-size: 18px; }
-  :root [class~="text-[16px]"] { font-size: 17.5px; }
-  :root [class~="text-[17px]"] { font-size: 20px; }
-  :root [class~="text-[20px]"] { font-size: 23px; }
-  :root [class~="text-[24px]"] { font-size: 28px; }
-  :root [class~="text-[26px]"] { font-size: 30px; }
-  :root [class~="text-[28px]"] { font-size: 34px; }
-  :root [class~="text-[32px]"] { font-size: 37px; }
-  :root [class~="sm:text-xs"] { font-size: 14px; }
-  :root [class~="sm:text-sm"] { font-size: 16.5px; }
-  :root [class~="sm:text-base"] { font-size: 17.5px; }
-  :root [class~="sm:text-lg"] { font-size: 20px; }
-  :root [class~="sm:text-xl"] { font-size: 23px; }
-  :root [class~="sm:text-2xl"] { font-size: 29px; }
-  :root [class~="sm:text-[12.5px]"] { font-size: 13.5px; }
-  :root [class~="sm:text-[13px]"] { font-size: 15px; }
-  :root [class~="sm:text-[14px]"] { font-size: 15.5px; }
-  :root [class~="sm:text-[14.5px]"] { font-size: 16px; }
-  :root [class~="sm:text-[15px]"] { font-size: 17px; }
-  :root [class~="sm:text-[15.5px]"] { font-size: 17px; }
-  :root [class~="sm:text-[17px]"] { font-size: 18.5px; }
-  :root [class~="sm:text-[20px]"] { font-size: 23px; }
-  :root [class~="sm:text-[22px]"] { font-size: 25px; }
-  :root [class~="sm:text-[23px]"] { font-size: 25px; }
-  :root [class~="sm:text-[25px]"] { font-size: 27px; }
-  :root [class~="sm:text-[26px]"] { font-size: 30px; }
-  :root [class~="sm:text-[28px]"] { font-size: 34px; }
-  :root [class~="sm:text-[32px]"] { font-size: 37px; }
+  body { font-size: 19px; }
+  :root .text-xs { font-size: 15.5px; }
+  :root .text-sm { font-size: 18px; }
+  :root .text-base { font-size: 19px; }
+  :root .text-lg { font-size: 22px; }
+  :root .text-xl { font-size: 25px; }
+  :root .text-2xl { font-size: 32px; }
+  :root [class~="text-[10px]"] { font-size: 14px; }
+  :root [class~="text-[11px]"] { font-size: 15px; }
+  :root [class~="text-[11.5px]"] { font-size: 15px; }
+  :root [class~="text-[12px]"] { font-size: 15.5px; }
+  :root [class~="text-[12.5px]"] { font-size: 16.5px; }
+  :root [class~="text-[13px]"] { font-size: 17px; }
+  :root [class~="text-[13.5px]"] { font-size: 18px; }
+  :root [class~="text-[14px]"] { font-size: 18.5px; }
+  :root [class~="text-[15px]"] { font-size: 19px; }
+  :root [class~="text-[15.5px]"] { font-size: 19.5px; }
+  :root [class~="text-[16px]"] { font-size: 19.5px; }
+  :root [class~="text-[17px]"] { font-size: 22px; }
+  :root [class~="text-[20px]"] { font-size: 25.5px; }
+  :root [class~="text-[24px]"] { font-size: 31px; }
+  :root [class~="text-[26px]"] { font-size: 33px; }
+  :root [class~="text-[28px]"] { font-size: 37px; }
+  :root [class~="text-[32px]"] { font-size: 41px; }
+  :root [class~="sm:text-xs"] { font-size: 15.5px; }
+  :root [class~="sm:text-sm"] { font-size: 18px; }
+  :root [class~="sm:text-base"] { font-size: 19px; }
+  :root [class~="sm:text-lg"] { font-size: 22px; }
+  :root [class~="sm:text-xl"] { font-size: 25px; }
+  :root [class~="sm:text-2xl"] { font-size: 32px; }
+  :root [class~="sm:text-[12.5px]"] { font-size: 15px; }
+  :root [class~="sm:text-[13px]"] { font-size: 17px; }
+  :root [class~="sm:text-[14px]"] { font-size: 17px; }
+  :root [class~="sm:text-[14.5px]"] { font-size: 17.5px; }
+  :root [class~="sm:text-[15px]"] { font-size: 18.5px; }
+  :root [class~="sm:text-[15.5px]"] { font-size: 18px; }
+  :root [class~="sm:text-[17px]"] { font-size: 20px; }
+  :root [class~="sm:text-[20px]"] { font-size: 25.5px; }
+  :root [class~="sm:text-[22px]"] { font-size: 28px; }
+  :root [class~="sm:text-[23px]"] { font-size: 27px; }
+  :root [class~="sm:text-[25px]"] { font-size: 30px; }
+  :root [class~="sm:text-[26px]"] { font-size: 33px; }
+  :root [class~="sm:text-[28px]"] { font-size: 37px; }
+  :root [class~="sm:text-[32px]"] { font-size: 41px; }
   :root button[class*="py-2.5"],
-  :root a[class*="py-2.5"] { min-height: 46px; }
-  :root button[class*="min-h-[44px]"] { min-height: 48px; }
+  :root a[class*="py-2.5"] { min-height: 52px; }
+  :root button[class*="min-h-[44px]"] { min-height: 54px; }
+  /* Bigger type must wrap, never widen the page, in this range. */
+  html, body { overflow-x: clip; }
+  h1, h2, h3 { overflow-wrap: break-word; }
 }
 /* Homepage card grids (Start Studying / Choose your exam) are 3-col at
    desktop-mode widths; 2 wider columns read far better on a phone screen.
