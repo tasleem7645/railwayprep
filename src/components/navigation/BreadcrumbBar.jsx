@@ -7,6 +7,7 @@ import { ChevronRight, Home } from 'lucide-react';
 const LABELS = {
   'super-coaching': 'Notes',
   notes: 'Notes',
+  'live-tests': 'Live Tests',
   'daily-quiz': 'Daily Quiz',
   'hi/daily-quiz': 'Daily Quiz (Hindi)',
   'current-affairs': 'Current Affairs',

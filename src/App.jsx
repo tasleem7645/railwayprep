@@ -124,6 +124,7 @@ const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView')
 const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
 const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
 const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
+const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -1187,7 +1188,7 @@ export default function App() {
 
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
-    if (test?.isLiveMegaMock || isGuestDemoTest(test) || hasPassPro || hasActiveStreakBonus()) return 'open';
+    if (test?.isLiveMegaMock || test?.isLiveDaily || test?.isLivePractice || isGuestDemoTest(test) || hasPassPro || hasActiveStreakBonus()) return 'open';
     if (isLoginFreeTest(test)) {
       return session?.user ? 'open' : 'login_required';
     }
@@ -1315,6 +1316,22 @@ export default function App() {
           confidence: resultData.confidence || null,
         })
       );
+    }
+
+    // Track Daily All-India Live Test submission locally (score shown on the
+    // live card; the leaderboard itself comes from recorded cloud attempts).
+    if (test.isLiveDaily) {
+      import('./utils/liveTestSchedule')
+        .then((m) =>
+          m.saveLiveAttemptLocal(test.id, {
+            score: rawScore,
+            accuracy,
+            timeTakenSeconds: timeTakenSeconds || 0,
+            answers,
+            questionTimes: resultData.questionTimes || {},
+          })
+        )
+        .catch(() => {});
     }
 
     // Track All-India Live Weekend Mega Mock submission locally for instant rank review
@@ -1832,6 +1849,14 @@ export default function App() {
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
+          )}
+          {(activeTab === 'live-tests' || activeTab === 'challenge') && (
+            <LiveTestsView
+              railwayTests={railwayTests}
+              onStartMock={handleStartMock}
+              onNavigateTab={handleNavigateFromFooter}
+              loadingTestId={loadingTestId}
+            />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer

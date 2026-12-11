@@ -480,6 +480,31 @@ export const NTPC_POST_SEO_ROUTES = NTPC_POSTS.map((post) => ({
 }));
 
 
+// Live Tests page FAQs — shared verbatim by the SPA view, the static body
+// and the FAQPage JSON-LD so all three show identical content.
+export const LIVE_TEST_FAQS = [
+  {
+    q: 'What is the RailwayPrep Daily All-India Live Test?',
+    a: 'Every day one full-length railway CBT paper is selected as the All-India Live Test, rotating across RRB NTPC, ALP, Group D and Technician. The live window is 9:00 AM to 9:00 PM IST. Students who submit during the window appear on that day\u2019s live leaderboard with their rank and percentile.',
+  },
+  {
+    q: 'Is the daily live test free? Do I need to log in?',
+    a: 'Yes, the daily live test is completely free and can be started without login, in Hindi and English. Logging in with a free account additionally saves your attempt to your profile so your live rank is recorded against your name.',
+  },
+  {
+    q: 'What happens if I miss the live window?',
+    a: 'After 9:00 PM IST the live leaderboard for that day is closed, but the same paper remains available as a practice test with full solutions. Practice attempts do not change the closed live leaderboard.',
+  },
+  {
+    q: 'How do I get a reminder for the next live test?',
+    a: 'Tap Register / Remind Me on the live test card to save your registration on this device, and join the RailwayPrep Telegram channel for a daily reminder before the window opens. Registration is free.',
+  },
+  {
+    q: 'How is my live rank calculated?',
+    a: 'Your score uses the official pattern with negative marking (-0.33 per wrong answer). Rank and percentile are calculated only from real recorded attempts on that day\u2019s live test; percentile is shown once at least 10 students have attempted.',
+  },
+];
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -643,6 +668,33 @@ export const SEO_ROUTES = [
     changefreq: 'daily',
     priority: '0.8',
     ogType: 'website',
+  },
+  {
+    routeKey: 'live-tests',
+    path: '/live-tests',
+    title: 'Daily All-India Live Test — Free RRB NTPC, ALP, Group D Mock with Live Rank | RailwayPrep PRO',
+    description:
+      'Attempt today\u2019s free All-India Live Test (9 AM–9 PM IST), rotating daily across RRB NTPC, ALP, Group D and Technician papers. Bilingual Hindi + English, live leaderboard, rank and percentile. No login needed to start.',
+    keywords: 'RRB live test today, daily live mock test railway, NTPC live test, ALP live test, Group D live mock test, all India live test rank',
+    changefreq: 'daily',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    // Friend-challenge landing: generated so shared links open directly on
+    // static hosting, but kept out of the sitemap and marked noindex —
+    // challenge URLs carry a personal score and are not search content.
+    routeKey: 'challenge',
+    path: '/challenge',
+    title: 'Friend Challenge — Beat My Score | RailwayPrep PRO',
+    description:
+      'A friend has challenged you to attempt the same railway CBT mock test on RailwayPrep and beat their score. Free, bilingual Hindi + English, no login needed to start.',
+    keywords: 'railway mock test challenge, beat my score RRB',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
   },
   {
     routeKey: 'hi',
@@ -1313,6 +1365,7 @@ export function applyDocumentSeo(routeKey) {
     el.setAttribute(attr, val);
   };
 
+  setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow');
   setMeta('meta[name="description"]', 'content', meta.description);
   setMeta('meta[name="keywords"]', 'content', meta.keywords);
   setMeta('meta[property="og:title"]', 'content', meta.title);

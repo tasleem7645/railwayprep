@@ -7,7 +7,14 @@ import {
   Printer, Bookmark, Flag, Send, Swords
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
-import { buildCbtChallengeUrl } from '../utils/challengeLinkHelper';
+import {
+  buildCbtChallengeUrl,
+  buildChallengeShareMessage,
+  copyChallengeLink,
+  formatChallengeTime,
+  shareChallengeOnTelegram,
+  shareChallengeOnWhatsApp,
+} from '../utils/challengeLinkHelper';
 import AdBanner from './AdBanner';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
@@ -279,30 +286,62 @@ export default function TestResultModal({
 
   const activeReviewQ = filteredQuestions[reviewIndex] || filteredQuestions[0] || test.questions[0];
 
-  const handleShareChallenge = () => {
-    const name =
-      profile?.full_name ||
-      user?.user_metadata?.full_name ||
-      (user?.email ? user.email.split('@')[0] : 'Aspirant');
+  const [challengerName, setChallengerName] = useState(() => {
+    try {
+      return (
+        localStorage.getItem('railwayprep_challenger_name') ||
+        profile?.full_name ||
+        user?.user_metadata?.full_name ||
+        (user?.email ? user.email.split('@')[0] : 'A RailwayPrep student')
+      );
+    } catch {
+      return profile?.full_name || 'A RailwayPrep student';
+    }
+  });
+  const [copyFeedback, setCopyFeedback] = useState('');
+
+  const buildMyChallenge = () => {
+    const name = (challengerName || '').trim() || 'A RailwayPrep student';
+    try {
+      localStorage.setItem('railwayprep_challenger_name', name);
+    } catch {}
+    // Challenge the same paper: for live/mega payloads the catalog id is the
+    // base paper, so the friend's link always resolves to a real test.
     const url = buildCbtChallengeUrl({
-      testId: test.id,
+      testId: test.baseTestId || test.id,
       testTitle: test.title,
       score: finalScore,
       maxMarks: test.maxMarks,
       accuracy,
       challengerName: name,
+      timeTakenSeconds,
     });
-    const msg = `I scored ${finalScore}/${test.maxMarks} (${accuracy}% accuracy) on "${test.title}" on RailwayPrep. Try the same test and see if you can beat my score: ${url}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    const message = buildChallengeShareMessage({
+      challengerName: name,
+      score: finalScore,
+      maxMarks: test.maxMarks,
+      accuracy,
+      testTitle: test.title,
+      url,
+    });
+    return { url, message };
+  };
+
+  const handleShareChallenge = () => {
+    const { message } = buildMyChallenge();
+    shareChallengeOnWhatsApp(message);
   };
 
   const handleShareTelegram = () => {
-    const msg = `I scored ${finalScore}/${test.maxMarks} (${accuracy}% accuracy) on "${test.title}" on RailwayPrep. Try a free CBT mock test:`;
-    window.open(
-      `https://t.me/share/url?url=${encodeURIComponent('https://railwayprep.com/mock-tests')}&text=${encodeURIComponent(msg)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    const { url, message } = buildMyChallenge();
+    shareChallengeOnTelegram(url, message);
+  };
+
+  const handleCopyChallenge = async () => {
+    const { url } = buildMyChallenge();
+    const ok = await copyChallengeLink(url);
+    setCopyFeedback(ok ? 'Challenge link copied ✓' : 'Copy failed — long-press the link to copy');
+    window.setTimeout(() => setCopyFeedback(''), 3000);
   };
 
   return (
@@ -370,34 +409,104 @@ export default function TestResultModal({
           </div>
         </div>
 
-        {/* Optional 1-vs-1 Friend Duel Result Banner */}
-        {test.challengedBy && (
-          <div
-            className={`mt-5 p-4 rounded-lg border flex flex-wrap items-center justify-between gap-3 ${
-              Number(finalScore) > Number(test.challengedBy.score || 0)
-                ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]'
-                : Number(finalScore) === Number(test.challengedBy.score || 0)
-                ? 'bg-[#FFF3E8] border-[#F3C9A8] text-[#B34A08]'
-                : 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]'
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              <Swords className="w-5 h-5 text-[#B34A08] shrink-0" />
-              <div className="text-xs sm:text-sm">
-                <div className="font-bold">
-                  {Number(finalScore) > Number(test.challengedBy.score || 0)
-                    ? `Duel Won! You beat ${test.challengedBy.challengerName}!`
-                    : Number(finalScore) === Number(test.challengedBy.score || 0)
-                    ? `Tie Match with ${test.challengedBy.challengerName}!`
-                    : `Close Duel! ${test.challengedBy.challengerName} leads by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks`}
-                </div>
-                <div className="text-[11px] opacity-85">
-                  You: <b>{finalScore}/{test.maxMarks} ({accuracy}%)</b> vs {test.challengedBy.challengerName}:{' '}
-                  <b>{test.challengedBy.score}/{test.challengedBy.maxMarks} ({test.challengedBy.accuracy}%)</b>
+        {/* Daily Live Test strip: rank comes only from recorded attempts */}
+        {test.isLiveDaily && (
+          <div className="mt-5 p-4 rounded-lg border border-[#F0C9A8] bg-[#FFF7EF] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Trophy className="w-5 h-5 text-[#B42318] shrink-0" aria-hidden="true" />
+              <div className="text-[13px] text-[#3D4A57]">
+                <div className="font-bold text-[#102A43]">Daily All-India Live Test submitted</div>
+                <div>
+                  {displayPercentile
+                    ? `Live rank ${liveRank ? `#${liveRank}` : ''} · ${displayPercentile} percentile among ${totalParticipants} recorded attempts.`
+                    : hasLiveLeaderboard
+                      ? `Among the first ${totalParticipants} recorded attempt${totalParticipants === 1 ? '' : 's'} on today's live test. Percentile appears after 10 attempts.`
+                      : 'Your live rank will appear here once recorded attempts are available. Log in with a free account to record your rank against your name.'}
                 </div>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab('leaderboard')}
+              className="min-h-[44px] px-4 py-2.5 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white font-bold text-[13px] cursor-pointer touch-manipulation"
+            >
+              View Live Leaderboard
+            </button>
           </div>
+        )}
+
+        {/* Friend Challenge comparison: both scores, accuracy and time */}
+        {test.challengedBy && (
+          <section
+            aria-label="Friend challenge result"
+            className={`mt-5 p-4 sm:p-5 rounded-lg border ${
+              Number(finalScore) > Number(test.challengedBy.score || 0)
+                ? 'bg-[#E7F3EC] border-[#BFDCCB]'
+                : Number(finalScore) === Number(test.challengedBy.score || 0)
+                ? 'bg-[#FFF3E8] border-[#F3C9A8]'
+                : 'bg-[#FBEDEB] border-[#EFC4C0]'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Swords className="w-5 h-5 text-[#B34A08] shrink-0" aria-hidden="true" />
+              <h3 className="font-bold text-[15px] text-[#102A43]">
+                {Number(finalScore) > Number(test.challengedBy.score || 0)
+                  ? `You win! You beat ${test.challengedBy.challengerName} by ${(Number(finalScore) - Number(test.challengedBy.score || 0)).toFixed(2)} marks`
+                  : Number(finalScore) === Number(test.challengedBy.score || 0)
+                  ? `It is a tie with ${test.challengedBy.challengerName}!`
+                  : `${test.challengedBy.challengerName} wins by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks — challenge back!`}
+              </h3>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] text-center">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">You</div>
+                <div className="text-[22px] font-bold text-[#102A43] tabular-nums">
+                  {finalScore} <span className="text-xs font-normal text-[#68707A]">/ {test.maxMarks}</span>
+                </div>
+                <div className="text-[12px] text-[#5B6570] tabular-nums">
+                  {accuracy}% accuracy{formatChallengeTime(timeTakenSeconds) ? ` · ${formatChallengeTime(timeTakenSeconds)}` : ''}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] text-center">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] truncate">
+                  {test.challengedBy.challengerName}
+                </div>
+                <div className="text-[22px] font-bold text-[#102A43] tabular-nums">
+                  {test.challengedBy.score} <span className="text-xs font-normal text-[#68707A]">/ {test.challengedBy.maxMarks}</span>
+                </div>
+                <div className="text-[12px] text-[#5B6570] tabular-nums">
+                  {test.challengedBy.accuracy}% accuracy
+                  {formatChallengeTime(test.challengedBy.timeTakenSeconds)
+                    ? ` · ${formatChallengeTime(test.challengedBy.timeTakenSeconds)}`
+                    : ''}
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleShareChallenge}
+                className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-[#1E7A46] hover:opacity-90 text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation"
+              >
+                <Share2 className="w-4 h-4" aria-hidden="true" /> Share Result on WhatsApp
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyChallenge}
+                className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+              >
+                Challenge Back / Another Friend
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('solutions')}
+                className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-md bg-white hover:bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-[13px] cursor-pointer touch-manipulation"
+              >
+                View Solutions
+              </button>
+            </div>
+            {copyFeedback && <p className="mt-2 text-[12.5px] font-semibold text-[#1E7A46]" role="status">{copyFeedback}</p>}
+          </section>
         )}
 
         {/* 4 Key Stat Badges */}
@@ -548,9 +657,21 @@ export default function TestResultModal({
             </p>
           </div>
           <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
-            Send your score card to friends, or challenge them to take the same test.
+            Challenge a friend to attempt the same test and beat your score — the link carries your
+            score, accuracy and time taken.
           </p>
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <label className="mt-3 flex flex-col gap-1 text-[12px] font-semibold text-[#5B6570]">
+            Your name on the challenge
+            <input
+              type="text"
+              value={challengerName}
+              onChange={(e) => setChallengerName(e.target.value.slice(0, 40))}
+              maxLength={40}
+              className="min-h-[44px] rounded-md border border-[#C3CCD4] bg-white px-3 py-2 text-sm font-semibold text-[#102A43] outline-none focus:border-[#F06414] focus:ring-2 focus:ring-[#F06414]/25"
+              placeholder="A RailwayPrep student"
+            />
+          </label>
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setIsShareCardOpen(true)}
@@ -565,7 +686,7 @@ export default function TestResultModal({
               className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-white px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFF3E8] cursor-pointer"
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
-              Challenge a friend
+              Challenge on WhatsApp
             </button>
             <button
               type="button"
@@ -573,9 +694,17 @@ export default function TestResultModal({
               className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-white px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#EAF2F8] cursor-pointer"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
-              Share on Telegram
+              Challenge on Telegram
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyChallenge}
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C3CCD4] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F6F8F9] cursor-pointer"
+            >
+              Copy challenge link
             </button>
           </div>
+          {copyFeedback && <p className="mt-2 text-[12.5px] font-semibold text-[#1E7A46]" role="status">{copyFeedback}</p>}
           <TelegramCta
             placement="test-result"
             className="mt-3"

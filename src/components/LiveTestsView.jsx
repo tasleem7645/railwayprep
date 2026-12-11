@@ -1,0 +1,177 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { CalendarDays, Radio, Trophy } from 'lucide-react';
+import LiveTestCard from './LiveTestCard';
+import TelegramCta from './TelegramCta';
+import { getLiveTestSchedule, formatLiveWindow } from '../utils/liveTestSchedule';
+import { LIVE_TEST_FAQS, buildFaqPageSchema, buildBreadcrumbListSchema, injectPageJsonLd } from '../utils/seoConfig';
+import { useLiveCatalog } from './useLiveCatalog';
+
+/**
+ * /live-tests — Daily All-India Live Test hub.
+ * Today's full mock + subject test, next 3 days (register/remind) and
+ * yesterday's closed test with its real leaderboard. Schedule is computed
+ * from the IST date and the full test bank, so it is identical for everyone.
+ */
+export default function LiveTestsView({ railwayTests = [], onStartMock, onNavigateTab, loadingTestId = null }) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  useEffect(
+    () =>
+      injectPageJsonLd([
+        buildFaqPageSchema(LIVE_TEST_FAQS),
+        buildBreadcrumbListSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Live Tests', path: '/live-tests' },
+        ]),
+      ]),
+    []
+  );
+
+  const { tests: catalog, catalogReady } = useLiveCatalog(railwayTests, { eager: true });
+  const schedule = useMemo(
+    () => (catalogReady ? getLiveTestSchedule(catalog, nowMs, 3) : null),
+    // Recompute the pick at most once a minute; countdown uses nowMs directly.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [catalog, catalogReady, Math.floor(nowMs / 60000)]
+  );
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <header className="max-w-3xl">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#B34A08] flex items-center gap-1.5">
+          <Radio className="w-3.5 h-3.5" aria-hidden="true" /> Daily All-India Live Test
+        </p>
+        <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#102A43] leading-tight">
+          One live railway mock every day, with a real All-India rank
+        </h1>
+        <p className="mt-2 text-[14px] leading-relaxed text-[#3D4A57]">
+          Every day a full-length paper rotates across RRB NTPC, ALP, Group D and Technician as the
+          All-India Live Test. The live window is <strong>{formatLiveWindow()} IST</strong> — submit
+          inside the window to appear on the day&rsquo;s leaderboard with your rank and percentile.
+          Free, bilingual (Hindi + English), and no login is needed to start.
+        </p>
+      </header>
+
+      {!catalogReady || !schedule ? (
+        <div className="mt-6 rounded-lg border border-[#DFE3E8] bg-[#F6F8F9] p-6 text-[14px] text-[#5B6570]" role="status">
+          Loading today&rsquo;s live test…
+        </div>
+      ) : (
+        <>
+          <section aria-label="Today's live tests" className="mt-6 space-y-4">
+            <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
+              <span className="w-[3px] h-5 rounded-sm bg-[#F06414]" aria-hidden="true" />
+              Today&rsquo;s Live Tests
+            </h2>
+            {schedule.today.full && (
+              <LiveTestCard slot={schedule.today.full} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
+            )}
+            {schedule.today.subject && (
+              <LiveTestCard slot={schedule.today.subject} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
+            )}
+            {schedule.today.state === 'closed' && (
+              <p className="text-[13px] text-[#5B6570]">
+                Today&rsquo;s live window has closed. You can still attempt the paper as practice, or
+                register for tomorrow&rsquo;s live test below.
+              </p>
+            )}
+          </section>
+
+          <section aria-label="Upcoming live tests" className="mt-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
+              <span className="w-[3px] h-5 rounded-sm bg-[#F06414]" aria-hidden="true" />
+              <CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
+              Upcoming — Register for a Reminder
+            </h2>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              {schedule.upcoming.map(
+                (day) =>
+                  day.full && (
+                    <LiveTestCard
+                      key={day.dateKey}
+                      slot={day.full}
+                      nowMs={nowMs}
+                      onStartMock={onStartMock}
+                      loadingTestId={loadingTestId}
+                      compact
+                      showDate
+                    />
+                  )
+              )}
+            </div>
+          </section>
+
+          <section aria-label="Yesterday's closed live test" className="mt-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#102A43] flex items-center gap-2">
+              <span className="w-[3px] h-5 rounded-sm bg-[#F06414]" aria-hidden="true" />
+              <Trophy className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
+              Yesterday&rsquo;s Live Test — Final Leaderboard
+            </h2>
+            {schedule.yesterday.full && (
+              <LiveTestCard
+                slot={schedule.yesterday.full}
+                nowMs={nowMs}
+                onStartMock={onStartMock}
+                loadingTestId={loadingTestId}
+                showDate
+              />
+            )}
+          </section>
+        </>
+      )}
+
+      <section aria-label="How the live test works" className="mt-10 max-w-3xl">
+        <h2 className="text-lg font-bold text-[#102A43]">How it works</h2>
+        <ol className="mt-3 space-y-2 text-[14px] leading-relaxed text-[#3D4A57] list-decimal pl-5">
+          <li>Register free for tomorrow&rsquo;s test, or start today&rsquo;s test inside the {formatLiveWindow()} IST window.</li>
+          <li>Attempt the full paper in the TCS-pattern CBT interface with negative marking (-0.33).</li>
+          <li>Submit to see your score, accuracy, live rank and percentile from real recorded attempts.</li>
+          <li>Review solutions, check why marks were lost, and challenge a friend on the same paper.</li>
+        </ol>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => onNavigateTab?.('mock-tests')}
+            className="min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+          >
+            All Mock Tests
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateTab?.('daily-quiz')}
+            className="min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+          >
+            Daily Quiz
+          </button>
+        </div>
+        <TelegramCta
+          placement="live-tests"
+          className="mt-5"
+          title="Get the daily live-test reminder on Telegram"
+          subtitle="Join the RailwayPrep Telegram channel free for the live-test reminder, daily quiz and exam updates."
+        />
+      </section>
+
+      <section aria-label="Live test FAQs" className="mt-10 max-w-3xl">
+        <h2 className="text-lg font-bold text-[#102A43]">Frequently asked questions</h2>
+        <div className="mt-3 divide-y divide-[#EEF1F4] border-y border-[#EEF1F4]">
+          {LIVE_TEST_FAQS.map((faq) => (
+            <details key={faq.q} className="py-3">
+              <summary className="cursor-pointer font-semibold text-[14.5px] text-[#102A43] min-h-[32px]">{faq.q}</summary>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#3D4A57]">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-4 text-[12.5px] text-[#68707A]">
+          RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or
+          the Railway Recruitment Boards. Live ranks are calculated only from real recorded attempts on
+          this platform.
+        </p>
+      </section>
+    </div>
+  );
+}

@@ -27,6 +27,7 @@ import {
   TOOL_SUBROUTES,
   buildBreadcrumbListSchema,
   buildFaqPageSchema,
+  LIVE_TEST_FAQS,
 } from '../src/utils/seoConfig.js';
 import {
   NCERT_SEO_CHAPTERS,
@@ -607,6 +608,14 @@ function buildStructuredData(route, meta, extra = {}) {
         },
       ],
     });
+  }
+
+  if (route.routeKey === 'live-tests') {
+    schemas.push(buildFaqPageSchema(LIVE_TEST_FAQS));
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Live Tests', path: '/live-tests' },
+    ]));
   }
 
   if (route.routeKey === 'pricing') {
@@ -1774,6 +1783,25 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
         </section>
       </article>`;
+  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge') {
+    const isChallenge = route.routeKey === 'challenge';
+    mainInner = `
+      <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : 'Live Tests'}</p>
+        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
+        <p>${escapeHtml(route.description)}</p>
+        ${isChallenge
+          ? '<p>Open the challenge link your friend shared to see their score and attempt the same paper. The score in a challenge link is shared by your friend for a friendly comparison; it is not an official rank.</p>'
+          : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
+        <h2 style="color:#102A43;">Live Tests FAQs</h2>
+        ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
+        <p>
+          <a href="/live-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Today\u2019s live test</a>
+          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">All mock tests</a>
+          <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Daily quiz</a>
+        </p>
+        <p>RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards.</p>
+      </article>`;
   } else if (route.routeKey === 'daily-quiz') {
     mainInner = `
       <article>
@@ -2388,7 +2416,7 @@ function replaceOrInsertHeadMeta(
 
   upsertMeta('name', 'description', route.description);
   upsertMeta('name', 'keywords', route.keywords);
-  upsertMeta('name', 'robots', 'index, follow');
+  upsertMeta('name', 'robots', route.noindex ? 'noindex, follow' : 'index, follow');
   upsertMeta('property', 'og:title', route.title);
   upsertMeta('property', 'og:description', route.description);
   upsertMeta('property', 'og:url', canonicalUrl);
@@ -2420,7 +2448,7 @@ function replaceOrInsertHeadMeta(
 
 function generateSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
-  const items = SEO_ROUTES.map((r) => {
+  const items = SEO_ROUTES.filter((r) => !r.excludeFromSitemap).map((r) => {
     const loc = r.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${r.path}`;
     const alternates = getHreflangAlternates(r.routeKey)
       .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)

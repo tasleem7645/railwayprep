@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Swords, CheckCircle2, XCircle, Share2, Play, ArrowRight, Globe, Repeat } from 'lucide-react';
 import {
   buildChallengeUrl,
+  formatChallengeTime,
   resolveChallengePayload,
   resolveChallengePayloadAsync,
 } from '../utils/challengeLinkHelper';
@@ -68,43 +69,52 @@ export default function ChallengeQuestionModal({
 
   if (resolved.isCbtChallenge && resolved.cbtChallenge) {
     const ch = resolved.cbtChallenge;
+    const challengerTime = formatChallengeTime(ch.timeTakenSeconds);
     return (
-      <div className="fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div className="max-w-md w-full bg-[#090D1A] border border-amber-500/50 rounded-3xl p-6 shadow-2xl space-y-5 relative my-auto">
+      <div className="fixed inset-0 z-[70] bg-[#102A43]/60 flex items-center justify-center p-4 overflow-y-auto">
+        <div className="max-w-md w-full bg-white border border-[#F0C9A8] border-t-[6px] border-t-[#F06414] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close challenge modal"
-            className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+            aria-label="Close challenge"
+            className="absolute top-3 right-3 min-h-[44px] min-w-[44px] p-2 rounded-md text-[#5B6570] hover:text-[#102A43] hover:bg-[#F6F8F9] cursor-pointer flex items-center justify-center"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-black uppercase">
-            <Swords className="w-3.5 h-3.5" />
-            <span>Head-to-Head CBT Score Challenge</span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-[10px] font-bold uppercase tracking-wider">
+            <Swords className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Friend Challenge</span>
           </div>
 
-          <div className="space-y-1.5">
-            <h3 className="text-xl font-black text-white">
-              Can You Beat {ch.challengerName}&apos;s Score?
+          <div className="space-y-1.5 pr-8">
+            <h3 className="text-xl font-bold text-[#102A43] leading-snug">
+              {ch.challengerName} scored {ch.score}/{ch.maxMarks}. Can you beat it?
             </h3>
-            <p className="text-xs text-slate-400">
-              {ch.challengerName} completed <b className="text-teal-300">{ch.testTitle}</b> and has invited you to attempt the same test:
+            <p className="text-[13px] leading-relaxed text-[#3D4A57]">
+              Attempt the same test — <strong className="text-[#102A43]">{ch.testTitle}</strong> — free,
+              in Hindi + English, with no login needed to start. Your result will be compared with{' '}
+              {ch.challengerName}&apos;s score.
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-center">
-              <div className="text-[10px] text-slate-400 uppercase font-bold">Target Score</div>
-              <div className="text-2xl font-black text-amber-300 mt-0.5">
-                {ch.score} <span className="text-xs text-slate-500">/ {ch.maxMarks}</span>
+          <div className={`grid gap-3 ${challengerTime ? 'grid-cols-3' : 'grid-cols-2'}`}>
+            <div className="p-3.5 rounded-lg bg-[#FFF7EF] border border-[#F0C9A8] text-center">
+              <div className="text-[10px] text-[#68707A] uppercase font-semibold tracking-wide">Target Score</div>
+              <div className="text-[22px] font-bold text-[#102A43] mt-0.5 tabular-nums">
+                {ch.score} <span className="text-xs font-normal text-[#68707A]">/ {ch.maxMarks}</span>
               </div>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-center">
-              <div className="text-[10px] text-slate-400 uppercase font-bold">Target Accuracy</div>
-              <div className="text-2xl font-black text-emerald-300 mt-0.5">{ch.accuracy}%</div>
+            <div className="p-3.5 rounded-lg bg-[#F6F8F9] border border-[#DFE3E8] text-center">
+              <div className="text-[10px] text-[#68707A] uppercase font-semibold tracking-wide">Accuracy</div>
+              <div className="text-[22px] font-bold text-[#1E7A46] mt-0.5 tabular-nums">{ch.accuracy}%</div>
             </div>
+            {challengerTime && (
+              <div className="p-3.5 rounded-lg bg-[#F6F8F9] border border-[#DFE3E8] text-center">
+                <div className="text-[10px] text-[#68707A] uppercase font-semibold tracking-wide">Time Taken</div>
+                <div className="text-[22px] font-bold text-[#102A43] mt-0.5 tabular-nums">{challengerTime}</div>
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col gap-2 pt-1">
@@ -118,19 +128,22 @@ export default function ChallengeQuestionModal({
                   onStartMock?.();
                 }
               }}
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-teal-400 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full min-h-[52px] py-3 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
             >
-              <Play className="w-4 h-4 fill-slate-950" />
-              <span>Accept the Challenge and Start the Same Test</span>
+              <Play className="w-4 h-4 fill-white" aria-hidden="true" />
+              <span>Accept Challenge — Start the Same Test</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold text-xs cursor-pointer"
+              className="w-full min-h-[48px] py-2.5 rounded-md bg-white hover:bg-[#F6F8F9] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
             >
               Maybe Later
             </button>
           </div>
+          <p className="text-[11.5px] text-[#68707A]">
+            The target score is shared by your friend for a friendly comparison; it is not a verified rank.
+          </p>
         </div>
       </div>
     );

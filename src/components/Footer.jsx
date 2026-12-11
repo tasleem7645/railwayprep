@@ -168,6 +168,15 @@ export default function Footer({
               </li>
               <li>
                 <a
+                  href="/live-tests"
+                  onClick={(e) => handleAnchorNav(e, 'live-tests')}
+                  className="hover:text-white transition-colors block"
+                >
+                  Daily All-India Live Test
+                </a>
+              </li>
+              <li>
+                <a
                   href="/daily-quiz"
                   onClick={(e) => handleAnchorNav(e, 'daily-quiz')}
                   className="hover:text-white transition-colors block"
