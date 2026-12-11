@@ -63,7 +63,7 @@ import {
   getNcertSeoBySlug,
   getNcertSlugByChapterId,
 } from './data/seoExpansionData';
-import { lazyWithRetry, forceFreshReload, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
+import { lazyWithRetry, forceFreshReload, hasChunkReloaded, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 
 let supabasePromise = null;
 function getSupabase() {
@@ -307,57 +307,56 @@ if (typeof window !== 'undefined') {
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, recovering: false };
   }
   static getDerivedStateFromError(error) {
-    return { hasError: true, error };
+    return { hasError: true, recovering: isChunkLoadError(error) && !hasChunkReloaded() };
   }
   componentDidCatch(error, errorInfo) {
-    console.error("Application Crash Caught:", error, errorInfo);
+    // Technical detail goes to the console / error tracking only,
+    // never onto the student-facing page.
+    console.error('Application error caught:', error, errorInfo);
     const isChunk = isChunkLoadError(error);
     captureSentryException(error, {
       tags: { boundary: 'root_error_boundary', chunk_error: String(isChunk) },
       extra: { componentStack: String(errorInfo?.componentStack || '').slice(0, 1200) },
     });
-    if (isChunk) {
-      triggerOneTimeChunkReload();
+    if (isChunk && triggerOneTimeChunkReload()) {
+      this.setState({ recovering: true });
+    } else if (isChunk) {
+      this.setState({ recovering: false });
     }
   }
   render() {
-    if (this.state.hasError) {
-      const errDetail = this.state.error?.message || '';
+    if (!this.state.hasError) return this.props.children;
+    if (this.state.recovering) {
       return (
-        <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-4 text-2xl font-black">
-            !
-          </div>
-          <h1 className="text-xl font-bold">कुछ समस्या आई (Something went wrong)</h1>
-          <p className="text-xs text-slate-400 mt-2 max-w-md">
-            कृपया पेज को रीलोड करें या सुरक्षित रूप से टेस्ट पुनः प्रारंभ करें।
-          </p>
-          {errDetail && (
-            <div className="mt-3 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-[11px] font-mono text-rose-300/90 max-w-md break-words">
-              {errDetail.slice(0, 180)}
-            </div>
-          )}
-          <div className="flex gap-3 mt-6">
-            <button 
-              onClick={() => forceFreshReload({ clearSessionKey: true })}
-              className="px-6 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs cursor-pointer shadow-lg shadow-teal-950"
-            >
-              Reload Application
-            </button>
-            <button 
-              onClick={() => forceFreshReload({ clearAllStorage: true })}
-              className="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 cursor-pointer"
-            >
-              Clear Cache & Reset
-            </button>
-          </div>
+        <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
+          <p className="text-base font-semibold text-[#102A43]">Updating to the latest version…</p>
+          <p className="text-sm text-[#5B6570] mt-2">This will only take a moment.</p>
         </div>
       );
     }
-    return this.props.children;
+    return (
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-14 h-14 rounded-full bg-[#FFF1E8] text-[#F06414] flex items-center justify-center mb-4 text-2xl font-bold" aria-hidden="true">
+          !
+        </div>
+        <h1 className="text-xl font-bold text-[#102A43]">Something went wrong</h1>
+        <p className="text-sm text-[#5B6570] mt-2 max-w-md leading-relaxed">
+          We could not load this page. Please reload to continue — your progress and saved tests are safe.
+        </p>
+        <button
+          onClick={() => forceFreshReload({ manual: true })}
+          className="mt-6 px-8 py-3 rounded-lg bg-[#F06414] hover:bg-[#D9550D] text-white font-semibold text-sm cursor-pointer min-h-[44px]"
+        >
+          Reload
+        </button>
+        <a href="/" className="mt-4 text-sm font-medium text-[#1D6FB8] hover:underline">
+          Go to Home
+        </a>
+      </div>
+    );
   }
 }
 
