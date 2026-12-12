@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, CalendarDays, CalendarRange, ClipboardList, Download, Info, LogIn, MapPin, Radio, Trophy, Users } from 'lucide-react';
+import { Award, CalendarDays, CalendarRange, ClipboardList, Crown, Download, Info, LogIn, MapPin, Radio, Trophy, Users } from 'lucide-react';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { exportLeaderboardPdf } from '../utils/leaderboardPdfExport';
+import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
+import { passTypeFromKey } from '../utils/passType';
 import {
   PROFILE_ZONE_OPTIONS,
   PROFILE_CATEGORY_OPTIONS,
@@ -44,6 +46,7 @@ function normalizeRow(r) {
     accuracy: r.best_accuracy != null ? Number(r.best_accuracy) : null,
     attempts: r.attempts != null ? Number(r.attempts) : null,
     isMe: Boolean(r.is_me),
+    passType: passTypeFromKey(r.pass_type),
     isSample: false,
   };
 }
@@ -51,10 +54,8 @@ function normalizeRow(r) {
 function PodiumCard({ row, first = false }) {
   return (
     <div
-      className={`rounded-3xl bg-white text-center px-2 py-4 sm:px-4 sm:py-5 min-w-0 ${
-        first
-          ? 'border-2 border-[#C24E0A] shadow-[0_10px_28px_rgba(194,78,10,0.16)] -mt-3 sm:-mt-5'
-          : 'border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)]'
+      className={`rounded-3xl text-center px-2 py-4 sm:px-4 sm:py-5 min-w-0 border ${row.passType.rowClass} ${
+        first ? 'border-2 shadow-[0_10px_28px_rgba(194,78,10,0.16)] -mt-3 sm:-mt-5' : 'shadow-[0_2px_10px_rgba(16,42,67,0.05)]'
       }`}
     >
       {first ? (
@@ -69,15 +70,18 @@ function PodiumCard({ row, first = false }) {
       <div
         className={`mx-auto mt-2.5 flex items-center justify-center rounded-full font-extrabold ${
           first
-            ? 'w-16 h-16 sm:w-[72px] sm:h-[72px] bg-[#C24E0A] text-white text-[22px]'
-            : 'w-14 h-14 sm:w-16 sm:h-16 bg-[#DCEBFA] text-[#102A43] text-[19px]'
+            ? `w-16 h-16 sm:w-[72px] sm:h-[72px] text-[22px] ${row.passType.key === 'free' ? 'bg-[#C24E0A] text-white' : row.passType.avatarClass}`
+            : `w-14 h-14 sm:w-16 sm:h-16 text-[19px] ${row.passType.key === 'free' ? 'bg-[#DCEBFA] text-[#102A43]' : row.passType.avatarClass}`
         }`}
         aria-hidden="true"
       >
         {initials(row.name)}
       </div>
-      <p className="mt-2.5 text-[15px] sm:text-[17px] font-extrabold text-[#102A43] truncate">{row.name}</p>
-      <p className="text-[12px] sm:text-[13px] text-[#5B6B7C] truncate">{row.sub}</p>
+      <p className="mt-2.5 flex items-center justify-center gap-1 text-[15px] sm:text-[17px] font-extrabold text-[#102A43] truncate">
+        {row.passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}{row.name}
+      </p>
+      <div className="mt-1.5 flex justify-center"><PassTypeBadge passType={row.passType.key} short /></div>
+      <p className="mt-1.5 text-[12px] sm:text-[13px] text-[#5B6B7C] truncate">{row.sub}</p>
       <div className="my-3 border-t border-[#DCE6F0]" aria-hidden="true" />
       <p
         className={`text-[16px] sm:text-[19px] font-extrabold tabular-nums ${
@@ -97,20 +101,22 @@ function PodiumCard({ row, first = false }) {
 
 function RankRow({ row }) {
   return (
-    <li className={`flex items-center gap-3 sm:gap-4 rounded-3xl bg-white border shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-4 py-3.5 sm:px-5 ${row.isMe ? 'border-[#C24E0A]' : 'border-[#E3EAF2]'}`}>
+    <li className={`flex items-center gap-3 sm:gap-4 rounded-3xl border shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-4 py-3.5 sm:px-5 ${row.passType.rowClass} ${row.isMe ? 'ring-2 ring-[#C24E0A] ring-offset-1' : ''}`}>
       <span className="w-6 shrink-0 text-center text-[16px] font-extrabold text-[#5B6B7C] tabular-nums">
         {row.rank}
       </span>
       <span
-        className="flex w-11 h-11 sm:w-12 sm:h-12 shrink-0 items-center justify-center rounded-full bg-[#EAF2FB] text-[#102A43] text-[14px] font-extrabold"
+        className={`flex w-11 h-11 sm:w-12 sm:h-12 shrink-0 items-center justify-center rounded-full text-[14px] font-extrabold ${row.passType.avatarClass}`}
         aria-hidden="true"
       >
         {initials(row.name)}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15.5px] sm:text-[17px] font-extrabold text-[#102A43] truncate">
-          {row.name}
-          {row.isMe && <span className="ml-2 align-middle text-[11px] font-bold text-[#C24E0A]">YOU</span>}
+        <span className="flex flex-wrap items-center gap-1.5 text-[15.5px] sm:text-[17px] font-extrabold text-[#102A43]">
+          {row.passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}
+          <span className="truncate">{row.name}</span>
+          <PassTypeBadge passType={row.passType.key} short />
+          {row.isMe && <span className="text-[11px] font-bold text-[#C24E0A]">YOU</span>}
         </span>
         <span className="block text-[12.5px] sm:text-[13.5px] text-[#5B6B7C] truncate">
           {row.sub}
@@ -521,7 +527,8 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
         </>
       )}
 
-      <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-[#EAF2FB] px-4 py-3.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#33506E]">
+      <div className="mt-5"><PassTypeLegend compact /></div>
+      <p className="mt-4 flex items-start gap-2.5 rounded-2xl bg-[#EAF2FB] px-4 py-3.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#33506E]">
         <Info className="mt-0.5 w-5 h-5 shrink-0 text-[#33506E]" aria-hidden="true" />
         <span>
           Every test also has its own leaderboard shown right after you submit. Ranks here are based on
@@ -553,7 +560,7 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
         {user ? (
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[16px] font-bold">Your Rank</p>
+              <p className="flex flex-wrap items-center gap-2 text-[16px] font-bold">Your Rank {myRow && <PassTypeBadge passType={myRow.passType.key} short />}</p>
               {myRow ? (
                 <p className="mt-0.5 text-[30px] leading-none font-extrabold text-[#FFB38A] tabular-nums">
                   #{myRow.rank}

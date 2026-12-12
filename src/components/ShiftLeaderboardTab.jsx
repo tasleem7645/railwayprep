@@ -1,5 +1,7 @@
 import React from 'react';
 import { Trophy, Users, TrendingUp, Award, RefreshCw, LogIn, Share2, Crown } from 'lucide-react';
+import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
+import { passTypeFromKey } from '../utils/passType';
 
 export default function ShiftLeaderboardTab({
   test,
@@ -67,16 +69,12 @@ export default function ShiftLeaderboardTab({
   };
 
   const renderEntryRow = (entry, { pinned = false } = {}) => {
-
+    const passType = passTypeFromKey(entry.pass_type);
     return (
       <div
         key={`${pinned ? 'pinned-' : ''}${entry.rank}-${entry.display_name}-${entry.score}`}
-        className={`px-3.5 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs ${
-          entry.is_me || pinned
-            ? 'bg-[#FFF3E8] border-2 border-[#C24E0A]'
-            : entry.rank === 1
-              ? 'bg-[#FFF9F4] border-2 border-[#C24E0A]'
-              : 'bg-white border border-[#E3EAF2]'
+        className={`px-3.5 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs border ${passType.rowClass} ${
+          entry.is_me || pinned ? 'border-2 ring-2 ring-[#C24E0A] ring-offset-1' : entry.rank === 1 ? 'border-2' : ''
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">
@@ -84,18 +82,18 @@ export default function ShiftLeaderboardTab({
             {entry.rank}
           </span>
           <span
-            className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${
-              entry.rank === 1 ? 'bg-[#C24E0A] text-white' : 'bg-[#EAF2FB] text-[#102A43]'
-            }`}
+            className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${passType.key === 'free' && entry.rank === 1 ? 'bg-[#C24E0A] text-white' : passType.avatarClass}`}
             aria-hidden="true"
           >
             {initials(entry.display_name)}
           </span>
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}
               <span className="font-semibold text-[#1C2733] truncate">
                 {pinned ? 'Your rank' : entry.display_name}
               </span>
+              <PassTypeBadge passType={passType.key} short />
               {(entry.is_me || pinned) && (
                 <span className="px-1.5 py-0.5 rounded-[4px] bg-[#C24E0A] text-white text-[10px] font-bold uppercase">
                   You
@@ -226,6 +224,7 @@ export default function ShiftLeaderboardTab({
           </div>
         )}
 
+        <PassTypeLegend compact />
         {/* WhatsApp Challenge Friends CTA */}
         <div className="pt-1 flex justify-end">
           <a

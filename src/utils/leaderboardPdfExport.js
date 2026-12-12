@@ -27,7 +27,8 @@ export function exportLeaderboardPdf({ rows = [], scopeLabel = 'All India', peri
       (r) => `
       <tr>
         <td style="text-align:center;font-weight:800;color:#102A43">${esc(r.rank)}</td>
-        <td><strong>${esc(r.name)}</strong></td>
+        <td><strong>${esc(r.passType?.vip ? '♛ ' : '')}${esc(r.name)}</strong></td>
+        <td>${esc(r.passType?.label || 'Free')}</td>
         <td>${esc(r.sub || '—')}</td>
         <td style="text-align:center">${r.accuracy != null ? `${Number(r.accuracy).toFixed(1)}%` : '—'}</td>
         <td style="text-align:center">${r.attempts != null ? esc(r.attempts) : '—'}</td>
@@ -68,13 +69,14 @@ export function exportLeaderboardPdf({ rows = [], scopeLabel = 'All India', peri
   </div>
 
   <h1>${esc(scopeLabel)} Leaderboard</h1>
-  <p class="sub">Ranked by best mock test score (${esc(periodLabel.toLowerCase())}). Every student who attempts a test is included automatically; students can hide their name from their dashboard.</p>
+  <p class="sub">Ranked by best mock test score (${esc(periodLabel.toLowerCase())}). Every student who attempts a test is included automatically; students can hide their name from their dashboard. Pass badges are visual recognition only; rank is by score.</p>
 
   <table>
     <thead>
       <tr>
         <th style="text-align:center">Rank</th>
         <th>Student</th>
+        <th>Pass Type</th>
         <th>Target Exam</th>
         <th style="text-align:center">Accuracy</th>
         <th style="text-align:center">Tests</th>

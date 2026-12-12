@@ -11,6 +11,8 @@ import {
   loadGroupMembership, computeStreaks, trophiesFor, groupInviteLink, setGroupNotify,
 } from '../utils/groupTest';
 import { FEATURED_HOME_TESTS, loadFullRailwayTests } from '../data/featuredHomeTests';
+import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
+import { passTypeFromKey } from '../utils/passType';
 
 /**
  * /group-test — Friends Group Test (Stitch design screen d0f57540).
@@ -27,10 +29,10 @@ const initials = (n = '?') => n.trim().split(/\s+/).map((w) => w[0]).slice(0, 2)
 const DEMO = {
   room: { code: 'RP-DEMO42', test_title: 'RRB NTPC CBT-1 Full Mock Test 01', test_exam: 'RRB NTPC', mode: 'live', status: 'live', total_questions: 100, duration_minutes: 90, max_marks: 100, starts_at: null, deadline_at: null },
   members: [
-    { id: 'm1', display_name: 'You', is_host: true, ready: true },
-    { id: 'm2', display_name: 'Aman', is_host: false, ready: true },
-    { id: 'm3', display_name: 'Priya', is_host: false, ready: true },
-    { id: 'm4', display_name: 'Rahul', is_host: false, ready: false },
+    { id: 'm1', display_name: 'You', is_host: true, ready: true, pass_type: 'pass_pro_annual' },
+    { id: 'm2', display_name: 'Aman', is_host: false, ready: true, pass_type: 'maha_pack_vip' },
+    { id: 'm3', display_name: 'Priya', is_host: false, ready: true, pass_type: 'points' },
+    { id: 'm4', display_name: 'Rahul', is_host: false, ready: false, pass_type: 'free' },
   ],
   attempts: [
     { member_id: 'm2', score: 78.5, accuracy: 88, correct_count: 80, wrong_count: 11, skipped_count: 9, time_taken_seconds: 4980, subject_stats: { Mathematics: { correct: 24, wrong: 4, skipped: 2, total: 30 }, Reasoning: { correct: 26, wrong: 3, skipped: 1, total: 30 }, 'General Awareness': { correct: 30, wrong: 4, skipped: 6, total: 40 } }, question_status: Array.from({ length: 100 }, (_, i) => (i % 9 === 0 ? 'wrong' : i % 11 === 0 ? 'skipped' : 'correct')) },
@@ -42,9 +44,9 @@ const DEMO = {
     { id: 'x2', member_id: 'm3', display_name: 'Priya', body: 'Maths section was tricky', reactions: { '👏': ['m2'] }, created_at: new Date().toISOString() },
   ],
   all_time: [
-    { identity: 'i2', display_name: 'Aman', played: 6, wins: 3, best_score: 82, avg_accuracy: 86 },
-    { identity: 'i1', display_name: 'You', played: 6, wins: 2, best_score: 79.5, avg_accuracy: 83 },
-    { identity: 'i3', display_name: 'Priya', played: 5, wins: 1, best_score: 74, avg_accuracy: 80 },
+    { identity: 'i2', display_name: 'Aman', pass_type: 'maha_pack_vip', played: 6, wins: 3, best_score: 82, avg_accuracy: 86 },
+    { identity: 'i1', display_name: 'You', pass_type: 'pass_pro_annual', played: 6, wins: 2, best_score: 79.5, avg_accuracy: 83 },
+    { identity: 'i3', display_name: 'Priya', pass_type: 'points', played: 5, wins: 1, best_score: 74, avg_accuracy: 80 },
   ],
   room_winners: [
     { identity: 'i1', display_name: 'You' }, { identity: 'i2', display_name: 'Aman' },
@@ -53,9 +55,9 @@ const DEMO = {
   ],
 };
 const DEMO_AI = [
-  { member_id: 'm2', display_name: 'Aman', score: 78.5, ai_rank: 142, ai_total: 5210, percentile: 97.3 },
-  { member_id: 'm1', display_name: 'You', score: 72, ai_rank: 386, ai_total: 5210, percentile: 92.6 },
-  { member_id: 'm3', display_name: 'Priya', score: 65.5, ai_rank: 812, ai_total: 5210, percentile: 84.4 },
+  { member_id: 'm2', display_name: 'Aman', pass_type: 'maha_pack_vip', score: 78.5, ai_rank: 142, ai_total: 5210, percentile: 97.3 },
+  { member_id: 'm1', display_name: 'You', pass_type: 'pass_pro_annual', score: 72, ai_rank: 386, ai_total: 5210, percentile: 92.6 },
+  { member_id: 'm3', display_name: 'Priya', pass_type: 'points', score: 65.5, ai_rank: 812, ai_total: 5210, percentile: 84.4 },
 ];
 
 export default function GroupTestView({ railwayTests = [], ensureCatalog, onStartMock, profile, onNavigateTab }) {
@@ -291,12 +293,17 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
               <ul className="mt-3 divide-y divide-[#EDF2F7]">
                 {members.map((m) => {
                   const att = attempts.find((a) => a.member_id === m.id);
+                  const passType = passTypeFromKey(m.pass_type);
                   return (
-                    <li key={m.id} className="py-2.5 flex items-center gap-3">
-                      <span className="w-10 h-10 rounded-full bg-[#0B2A5B] font-extrabold flex items-center justify-center text-[14px]" style={{ color: '#fff' }}>{initials(m.display_name)}</span>
+                    <li key={m.id} className={`my-1.5 rounded-2xl border px-3 py-2.5 flex items-center gap-3 ${passType.rowClass}`}>
+                      <span className={`w-10 h-10 rounded-full font-extrabold flex items-center justify-center text-[14px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(m.display_name)}</span>
                       <span className="flex-1 min-w-0">
-                        <span className="font-bold text-[#102A43]">{m.display_name}{m.id === membership?.memberId ? ' (You)' : ''}</span>
-                        {m.is_host && <span className="ml-2 text-[10.5px] font-extrabold bg-[#FFF3EC] text-[#C24E0A] px-2 py-0.5 rounded-full">HOST</span>}
+                        <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">
+                          {passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}
+                          {m.display_name}{m.id === membership?.memberId ? ' (You)' : ''}
+                          <PassTypeBadge passType={passType.key} short />
+                          {m.is_host && <span className="text-[10.5px] font-extrabold bg-[#FFF3EC] text-[#C24E0A] px-2 py-0.5 rounded-full">HOST</span>}
+                        </span>
                       </span>
                       <span className={`text-[12px] font-extrabold px-2.5 py-1 rounded-full ${att ? 'bg-[#E7F8EE] text-[#14532D]' : m.ready ? 'bg-[#E7F8EE] text-[#1E7A46]' : 'bg-[#EEF3F9] text-[#627D98]'}`}>
                         {att ? `Submitted · ${att.score}` : m.ready ? 'Ready' : 'Joining…'}</span>
@@ -348,6 +355,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                 <div className="mt-3 rounded-2xl bg-[#FFF7E0] border border-[#F3DF9E] p-4 text-center">
                   <Crown className="w-8 h-8 mx-auto text-[#B8860B]" />
                   <p className="font-black text-[#0B2A5B] text-[18px]">{memberById[winner.member_id]?.display_name} wins this round!</p>
+                  <div className="mt-2 flex justify-center"><PassTypeBadge passType={memberById[winner.member_id]?.pass_type || 'free'} /></div>
                   <p className="text-[13px] text-[#627D98]">Score {winner.score} · Accuracy {winner.accuracy}% · {fmtTime(winner.time_taken_seconds)}</p>
                 </div>
               )}
@@ -357,18 +365,19 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                     <th className="py-2 pr-2">Rank</th><th className="py-2 pr-2">Friend</th><th className="py-2 pr-2">Score</th>
                     <th className="py-2 pr-2">Accuracy</th><th className="py-2">Time</th></tr></thead>
                   <tbody>
-                    {attempts.map((a, i) => (
-                      <tr key={a.member_id} className={`border-t border-[#EDF2F7] ${a.member_id === membership?.memberId ? 'bg-[#FFF7F0] font-bold' : ''}`}>
+                    {attempts.map((a, i) => { const passType = passTypeFromKey(memberById[a.member_id]?.pass_type); return (
+                      <tr key={a.member_id} className={`border-t border-[#EDF2F7] ${passType.rowClass} ${a.member_id === membership?.memberId ? 'font-bold outline outline-2 outline-[#C24E0A]' : ''}`}>
                         <td className="py-2.5 pr-2 font-black text-[#0B2A5B]">#{i + 1}{i === 0 && attempts.length >= 2 ? ' 👑' : ''}</td>
-                        <td className="py-2.5 pr-2">{memberById[a.member_id]?.display_name || 'Friend'}</td>
+                        <td className="py-2.5 pr-2"><span className="flex flex-wrap items-center gap-1.5">{passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}{memberById[a.member_id]?.display_name || 'Friend'}<PassTypeBadge passType={passType.key} short /></span></td>
                         <td className="py-2.5 pr-2 font-extrabold">{a.score}</td>
                         <td className="py-2.5 pr-2">{a.accuracy}%</td>
                         <td className="py-2.5">{fmtTime(a.time_taken_seconds)}</td>
                       </tr>
-                    ))}
+                    ); })}
                   </tbody>
                 </table>
               </div>
+              <div className="mt-4"><PassTypeLegend compact /></div>
             </section>
 
             {/* All India rank + gaps */}
@@ -380,11 +389,12 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                   {aiRank.map((r, i) => {
                     const above = aiRank[i - 1];
                     const below = aiRank[i + 1];
+                    const passType = passTypeFromKey(r.pass_type || memberById[r.member_id]?.pass_type);
                     return (
-                      <li key={r.member_id} className={`rounded-2xl border p-3.5 ${r.member_id === membership?.memberId ? 'border-[#C24E0A] bg-[#FFF7F0]' : 'border-[#E3EAF2] bg-[#F8FAFC]'}`}>
+                      <li key={r.member_id} className={`rounded-2xl border p-3.5 ${passType.rowClass} ${r.member_id === membership?.memberId ? 'ring-2 ring-[#C24E0A]' : ''}`}>
                         <div className="flex items-center gap-3">
-                          <span className="w-9 h-9 rounded-full bg-[#0B2A5B] font-extrabold flex items-center justify-center text-[13px]" style={{ color: '#fff' }}>{initials(r.display_name)}</span>
-                          <span className="flex-1 font-bold text-[#102A43]">{r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}</span>
+                          <span className={`w-9 h-9 rounded-full font-extrabold flex items-center justify-center text-[13px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(r.display_name)}</span>
+                          <span className="flex flex-1 flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}{r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}<PassTypeBadge passType={passType.key} short /></span>
                           <span className="text-right">
                             <span className="block font-black text-[#0B2A5B]">AI Rank #{r.ai_rank}</span>
                             <span className="text-[12px] text-[#627D98]">{r.score} marks · {r.percentile} percentile</span>
@@ -470,13 +480,14 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                   {data.all_time.map((p, i) => {
                     const streak = streaks[p.identity] || 0;
                     const trophies = trophiesFor(p.wins, streak);
+                    const passType = passTypeFromKey(p.pass_type);
                     return (
-                      <li key={p.identity} className="rounded-2xl border border-[#E3EAF2] bg-[#F8FAFC] p-3.5">
+                      <li key={p.identity} className={`rounded-2xl border p-3.5 ${passType.rowClass}`}>
                         <div className="flex items-center gap-3">
                           <span className="font-black text-[#0B2A5B]">#{i + 1}</span>
-                          <span className="w-9 h-9 rounded-full bg-[#0B2A5B] font-extrabold flex items-center justify-center text-[13px]" style={{ color: '#fff' }}>{initials(p.display_name)}</span>
+                          <span className={`w-9 h-9 rounded-full font-extrabold flex items-center justify-center text-[13px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(p.display_name)}</span>
                           <span className="flex-1 min-w-0">
-                            <span className="font-bold text-[#102A43]">{p.display_name}</span>
+                            <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}{p.display_name}<PassTypeBadge passType={passType.key} short /></span>
                             <span className="block text-[12.5px] text-[#627D98]">Played {p.played} · Best {p.best_score} · Avg accuracy {p.avg_accuracy}%</span>
                           </span>
                           <span className="text-right">

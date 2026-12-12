@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Trophy } from 'lucide-react';
+import { ArrowRight, Crown, Trophy } from 'lucide-react';
+import PassTypeBadge from './PassTypeBadge';
+import { passTypeFromKey } from '../utils/passType';
 
 // Automatic leaderboard: every student with a scored attempt is included.
 // Only safe fields come back from get_leaderboard (first name, target exam,
@@ -110,26 +112,23 @@ export default function LeaderboardCard({ limit = 10 }) {
         </p>
       ) : (
         <ol className="mt-3.5 space-y-2.5">
-          {rows.map((r) => (
+          {rows.map((r) => { const passType = passTypeFromKey(r.pass_type); return (
             <li
               key={`${r.rank}-${r.display_name}`}
-              className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 ${
-                Number(r.rank) === 1
-                  ? 'border-2 border-[#C24E0A] bg-[#FFF9F4]'
-                  : 'border border-[#E3EAF2] bg-white'
-              }`}
+              className={`flex items-center gap-3 rounded-2xl border px-3.5 py-3 ${passType.rowClass} ${Number(r.rank) === 1 ? 'border-2' : ''}`}
             >
               <span className="w-6 shrink-0 text-center text-[15px] font-extrabold text-[#5B6B7C] tabular-nums">{r.rank}</span>
               <span
-                className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${
-                  Number(r.rank) === 1 ? 'bg-[#C24E0A] text-white' : 'bg-[#EAF2FB] text-[#102A43]'
-                }`}
+                className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${passType.key === 'free' && Number(r.rank) === 1 ? 'bg-[#C24E0A] text-white' : passType.avatarClass}`}
                 aria-hidden="true"
               >
                 {initials(r.display_name)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-extrabold text-[#102A43] truncate">{r.display_name}</span>
+                <span className="flex flex-wrap items-center gap-1.5 font-extrabold text-[#102A43]">
+                  {passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}
+                  <span className="truncate">{r.display_name}</span><PassTypeBadge passType={passType.key} short />
+                </span>
                 <span className="block text-[12.5px] text-[#5B6B7C] truncate">
                   {r.target_exam || 'Railway aspirant'} · {r.attempts} {Number(r.attempts) === 1 ? 'test' : 'tests'}
                 </span>
@@ -145,7 +144,7 @@ export default function LeaderboardCard({ limit = 10 }) {
                 )}
               </span>
             </li>
-          ))}
+          ); })}
         </ol>
       )}
 

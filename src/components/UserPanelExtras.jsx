@@ -4,6 +4,8 @@ import { supabase } from '../lib/supabaseClient';
 import { myGroupHistory } from '../utils/groupTest';
 import { getStoredTheme, setTheme } from '../utils/theme';
 import PassDaysRemaining from './PassDaysRemaining';
+import PassTypeBadge from './PassTypeBadge';
+import { passTypeFromKey } from '../utils/passType';
 
 const card = 'rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4';
 const title = 'text-base font-extrabold text-[#102A43]';
@@ -119,7 +121,7 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
     <div className="space-y-4">
       <div className={card}>
         <div className="flex items-start justify-between gap-3">
-          <div><div className={title}><Crown className="inline w-5 h-5 text-[#C24E0A] mr-1" />Pass Pro</div>
+          <div><div className={title + ' flex flex-wrap items-center gap-2'}><span><Crown className="inline w-5 h-5 text-[#C24E0A] mr-1" />Your Pass</span><PassTypeBadge profile={hasPassPro ? { ...profile, plan_key: profile?.plan_key || payments.find((p) => ['approved','verified'].includes(p.status))?.plan_key } : { pass_type: 'free' }} /></div>
           <p className={sub + ' mt-1'}>{hasPassPro && expiry ? `Active until ${expiry.toLocaleDateString('en-IN')} · ${Math.max(0, daysLeft)} days left` : '₹49/year · all tests, PYQs and notes unlocked.'}</p></div>
           <button type="button" className={btn} onClick={() => { onClose?.(); onOpenPassPro?.(); }}>{hasPassPro ? 'Renew' : 'Get Pass Pro'}</button>
         </div>
@@ -137,7 +139,7 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
       </div>
       <div className={card}>
         <div className={title}><Wallet className="inline w-5 h-5 text-[#1D6FB8] mr-1" />Payment History</div>
-        {payments.length ? <div className="mt-3 space-y-2">{payments.map((p) => <div key={p.id} className="flex justify-between gap-3 text-[13px]"><span>{new Date(p.created_at).toLocaleDateString('en-IN')} · {String(p.plan_key || 'Pass Pro').replaceAll('_', ' ')}</span><b>₹{p.amount} · {p.status}</b></div>)}</div>
+        {payments.length ? <div className="mt-3 space-y-2">{payments.map((p) => <div key={p.id} className="flex justify-between gap-3 text-[13px]"><span>{new Date(p.created_at).toLocaleDateString('en-IN')} · {passTypeFromKey(p.plan_key).label}</span><b>₹{p.amount} · {p.status}</b></div>)}</div>
         : <p className={sub + ' mt-1'}>No payments yet. Your Pass Pro payment history will appear here.</p>}
       </div>
       {note && <p className="rounded-xl bg-[#EEF5FC] p-3 text-[13px] font-bold text-[#102A43]" role="status">{note}</p>}

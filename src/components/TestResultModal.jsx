@@ -17,6 +17,7 @@ import {
 } from '../utils/challengeLinkHelper';
 import AdBanner from './AdBanner';
 import PassProBanner from './PassProBanner';
+import PassTypeBadge from './PassTypeBadge';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
@@ -926,7 +927,10 @@ export default function TestResultModal({
         </section>
 
         {/* High-Converting Monetization / AdSlot */}
-        <div className="mb-6"><PassProBanner variant="light" onOpenPassPro={onOpenPassPro} hide={hideAds} /></div>
+        <div className="mb-6">
+          <div className="mb-2 flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wide text-[#5B6B7C]">Your Pass <PassTypeBadge profile={hasPassPro ? profile : { pass_type: 'free' }} /></div>
+          <PassProBanner variant="light" onOpenPassPro={onOpenPassPro} hide={hideAds} profile={profile} />
+        </div>
         <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
 
         {/* Tab Switcher: Overview vs Live Leaderboard vs Detailed Solutions */}

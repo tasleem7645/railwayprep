@@ -1,6 +1,7 @@
 import React from 'react';
 import { Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
 import NotificationBell from './NotificationBell';
+import { resolvePassType } from '../utils/passType';
 
 // Stitch Option A light header (user-approved reference pic):
 // logo + RailwayPrep | Mock Tests PYQs Notes Live Tests Tools Pricing |
@@ -170,7 +171,7 @@ export default function Navbar({
                 title={user.email}
                 className="flex items-center gap-2 h-10 pl-1.5 pr-3 rounded-[10px] bg-white border border-[#DFE7EF] text-[13px] font-bold text-[#102A43] hover:border-[#C9D6E2] cursor-pointer touch-manipulation"
               >
-                <span className="w-7 h-7 rounded-full bg-[#102A43] text-white font-extrabold flex items-center justify-center text-[11px] uppercase shrink-0">
+                <span className={`w-7 h-7 rounded-full font-extrabold flex items-center justify-center text-[11px] uppercase shrink-0 ${hasPassPro ? resolvePassType(profile).avatarClass : 'bg-[#102A43] text-white'}`}>
                   {(profile?.full_name || user?.email || 'U').charAt(0)}
                 </span>
                 <span className="hidden sm:inline max-w-[90px] truncate">
@@ -190,10 +191,10 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenPassPro}
-              aria-label={hasPassPro ? 'Pass Pro active' : 'Get Pass Pro'}
+              aria-label={hasPassPro ? `${resolvePassType(profile).label} active` : 'Get Pass Pro'}
               className="flex items-center h-10 px-3 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap"
             >
-              {hasPassPro ? 'Pass Pro Active' : 'Get Pass Pro'}
+              {hasPassPro ? `${resolvePassType(profile).shortLabel} Active` : 'Get Pass Pro'}
             </button>
           </div>
         </div>

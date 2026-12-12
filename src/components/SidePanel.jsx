@@ -14,6 +14,8 @@ import { useLiveCatalog } from './useLiveCatalog';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { isUserAdmin } from '../lib/supabaseClient';
 import PassDaysRemaining from './PassDaysRemaining';
+import PassTypeBadge from './PassTypeBadge';
+import { resolvePassType } from '../utils/passType';
 
 
 /**
@@ -257,20 +259,19 @@ export default function SidePanel({
                 <div className="w-12 h-12 rounded-full bg-[#33506E] border border-white/25 flex items-center justify-center text-[15px] font-extrabold">
                   {user ? initials : 'RP'}
                 </div>
-                {hasPassPro && (
-                  <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#1E7A46] text-white text-[9px] font-extrabold px-1.5 py-px rounded-full">
-                    PASS
-                  </span>
+                {hasPassPro && resolvePassType(profile).vip && (
+                  <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#92400E] to-[#F59E0B] text-white text-[9px] font-extrabold px-1.5 py-px rounded-full shadow">VIP</span>
                 )}
               </div>
               <div className="min-w-0">
                 <p className="text-[16px] font-extrabold leading-tight truncate text-white">
                   {user ? displayName : 'Guest Student'}
                 </p>
-                <p className="text-[12px] text-[#B9C9DA] leading-snug">
-                  {hasPassPro ? 'Pass Pro Member' : 'Free Account'}
-                  <br />Goal: Your RRB Selection
-                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <PassTypeBadge profile={hasPassPro ? profile : { pass_type: 'free' }} />
+                  <span className="text-[11px] font-bold text-[#B9C9DA]">{hasPassPro ? 'Member' : 'Account'}</span>
+                </div>
+                <p className="text-[12px] text-[#B9C9DA] leading-snug mt-1">Goal: Your RRB Selection</p>
               </div>
             </div>
             {!user && (

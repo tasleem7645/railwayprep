@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { CalendarDays, Crown } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { resolvePassType } from '../utils/passType';
+import PassTypeBadge from './PassTypeBadge';
 
 export function getPassDays(profile) {
   const expiryRaw = profile?.pass_pro_expires_at || profile?.paid_until;
@@ -8,19 +10,17 @@ export function getPassDays(profile) {
   const expiry = new Date(expiryRaw);
   if (Number.isNaN(expiry.getTime())) return null;
   const daysLeft = Math.max(0, Math.ceil((expiry.getTime() - Date.now()) / 86400000));
-  const sourceRaw = String(profile?.pass_source || profile?.pass_pro_plan || '').toLowerCase();
-  let totalDays = 365;
-  let sourceLabel = 'Paid Pass Pro';
-  if (sourceRaw.includes('point')) { totalDays = Math.max(7, Math.ceil(daysLeft / 7) * 7); sourceLabel = 'Points Pass Pro'; }
-  else if (sourceRaw.includes('referral')) { totalDays = 90; sourceLabel = 'Referral Pass Pro'; }
-  else if (sourceRaw.includes('coupon')) { totalDays = Math.max(7, daysLeft); sourceLabel = 'Coupon Pass Pro'; }
-  else if (sourceRaw.includes('admin')) { totalDays = Math.max(365, daysLeft); sourceLabel = 'Admin Granted Pass Pro'; }
-  else if (sourceRaw.includes('free') || sourceRaw.includes('trial')) { totalDays = Math.max(90, daysLeft); sourceLabel = 'Free Pass Pro'; }
+  const passType = resolvePassType(profile);
+  let totalDays = passType.totalDays || 365;
+  if (passType.key === 'points') totalDays = Math.max(7, Math.ceil(daysLeft / 7) * 7);
+  if (passType.key === 'coupon') totalDays = Math.max(7, daysLeft);
+  if (passType.key === 'admin_grant') totalDays = Math.max(365, daysLeft);
+  const sourceLabel = passType.label;
   totalDays = Math.max(totalDays, daysLeft, 1);
   const usedDays = Math.max(0, totalDays - daysLeft);
   const remainingPct = Math.max(0, Math.min(100, (daysLeft / totalDays) * 100));
   const tone = daysLeft < 7 ? 'red' : daysLeft < 30 ? 'amber' : 'green';
-  return { expiry, daysLeft, totalDays, usedDays, remainingPct, sourceLabel, tone };
+  return { expiry, daysLeft, totalDays, usedDays, remainingPct, sourceLabel, passType, tone };
 }
 
 const TONES = {
@@ -38,16 +38,33 @@ export default function PassDaysRemaining({ profile: profileProp = null, fetchOw
       try {
         const { data: { user } } = await supabase.auth.getUser();
         if (!user || !live) return;
-        const { data } = await supabase.from('profiles')
-          .select('is_pass_pro,pass_pro_plan,pass_source,pass_pro_expires_at,paid_until')
-          .eq('id', user.id).maybeSingle();
-        if (live && data) setFetched(data);
+        const [{ data }, { data: payment }] = await Promise.all([
+          supabase.from('profiles')
+            .select('id,is_pass_pro,pass_pro_plan,pass_source,pass_pro_expires_at,paid_until')
+            .eq('id', user.id).maybeSingle(),
+          supabase.from('pass_pro_payments').select('plan_key')
+            .eq('user_id', user.id).in('status', ['approved', 'verified'])
+            .order('created_at', { ascending: false }).limit(1).maybeSingle(),
+        ]);
+        if (live && data) setFetched({ ...data, plan_key: payment?.plan_key || null });
       } catch { /* guest / offline: banner stays in selling mode */ }
     })();
     return () => { live = false; };
   }, [fetchOwn, profileProp]);
 
-  const profile = profileProp || fetched;
+  const [planKey, setPlanKey] = useState(null);
+  useEffect(() => {
+    if (!profileProp?.id || profileProp.plan_key || profileProp.pass_type) return undefined;
+    let live = true;
+    supabase.from('pass_pro_payments').select('plan_key')
+      .eq('user_id', profileProp.id).in('status', ['approved', 'verified'])
+      .order('created_at', { ascending: false }).limit(1).maybeSingle()
+      .then(({ data }) => { if (live && data?.plan_key) setPlanKey(data.plan_key); })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [profileProp?.id, profileProp?.plan_key, profileProp?.pass_type]);
+
+  const profile = profileProp ? { ...profileProp, plan_key: profileProp.plan_key || planKey } : fetched;
   const info = getPassDays(profile);
   if (!info || info.daysLeft <= 0) return null;
   const tone = TONES[info.tone];
@@ -62,7 +79,7 @@ export default function PassDaysRemaining({ profile: profileProp = null, fetchOw
           <Crown className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
           {info.daysLeft} {info.daysLeft === 1 ? 'day' : 'days'} left of {info.totalDays}
         </span>
-        <span className={`shrink-0 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${dark ? tone.darkBadge : tone.badge}`} style={dark ? { color: '#FFFFFF' } : undefined}>{info.sourceLabel}</span>
+        <PassTypeBadge passType={info.passType.key} />
       </div>
       <div className={`mt-2 h-2 rounded-full overflow-hidden ${dark ? 'bg-white/20' : 'bg-[#E4E9EF]'}`} role="progressbar"
         aria-valuenow={info.daysLeft} aria-valuemin={0} aria-valuemax={info.totalDays}

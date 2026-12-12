@@ -18,6 +18,7 @@ import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
 import PassProValueSection from './PriceComparisonSection';
 import PassDaysRemaining from './PassDaysRemaining';
+import PassTypeBadge from './PassTypeBadge';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
@@ -112,7 +113,7 @@ export default function PricingPageView({
 
       {hasPassPro && (
         <section aria-label="Your Pass Pro days remaining" className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-5">
-          <h2 className="text-[18px] font-extrabold text-[#102A43]">Your Pass Pro</h2>
+          <div className="flex flex-wrap items-center gap-2"><h2 className="text-[18px] font-extrabold text-[#102A43]">Your Pass</h2><PassTypeBadge profile={profile} /></div>
           <div className="mt-3 max-w-xl">
             <PassDaysRemaining profile={profile} fetchOwn={!profile} onRenew={() => onOpenPassPro?.('paid', 'pass_pro_annual')} />
           </div>
@@ -193,9 +194,9 @@ export default function PricingPageView({
             <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570]">Choose Your Plan</p>
             <div className="mt-3.5 grid grid-cols-1 gap-2.5 tabular-nums" role="group" aria-label="Choose your plan">
               {[
-                { key: 'cbat_express_15d', icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: '15-Day Express', desc: `Validity ${expressPlan.validityDays} days · one-time payment`, price: expressPlan.price },
+                { key: 'cbat_express_15d', icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'CBAT Express', desc: `Validity ${expressPlan.validityDays} days · one-time payment`, price: expressPlan.price },
                 { key: 'pass_pro_annual', icon: Crown, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Pass Pro Annual', desc: `Validity ${annualPlan.validityDays} days · one-time payment`, price: annualPlan.price, badge: 'Most Popular' },
-                { key: 'maha_pack_vip', icon: Sparkles, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Maha Pack Bundle (Unlimited AI)', desc: `Validity ${mahaPlan.validityDays} days · one-time payment`, price: mahaPlan.price },
+                { key: 'maha_pack_vip', icon: Sparkles, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Maha Pack VIP (Unlimited AI)', desc: `Validity ${mahaPlan.validityDays} days · one-time payment`, price: mahaPlan.price },
               ].map((plan) => (
                 <button
                   key={plan.key}

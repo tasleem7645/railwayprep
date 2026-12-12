@@ -1063,6 +1063,13 @@ export default function App() {
             }
           } catch {}
         }
+        try {
+          const { data: latestPayment } = await sb.from('pass_pro_payments')
+            .select('plan_key').eq('user_id', userId)
+            .in('status', ['approved', 'verified'])
+            .order('created_at', { ascending: false }).limit(1).maybeSingle();
+          if (latestPayment?.plan_key) profileData = { ...profileData, plan_key: latestPayment.plan_key };
+        } catch {}
         setProfile(profileData);
         // Exam preferences: profile wins when saved there; otherwise push
         // the device selection (chosen at signup) up to the profile.

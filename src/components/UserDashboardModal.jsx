@@ -33,6 +33,8 @@ import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
 import { ScoreGraph, FriendsPanel, PointsPassExtras, SettingsExtras } from './UserPanelExtras';
 import PassDaysRemaining from './PassDaysRemaining';
+import PassTypeBadge from './PassTypeBadge';
+import { resolvePassType } from '../utils/passType';
 import ExamPreferencePicker from './ExamPreferencePicker';
 import { loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, examById } from '../utils/examPreferences';
 import {
@@ -773,11 +775,7 @@ export default function UserDashboardModal({
             <div>
               <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <h2 className="font-display text-xl font-extrabold text-[#102A43] truncate max-w-[170px] min-[420px]:max-w-[240px] sm:max-w-none">{displayName}</h2>
-                {hasPassPro && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#FFF3EA] text-[#C24E0A] border border-[#F0C9A8] text-[10px] font-black flex items-center gap-1">
-                    <Crown className="w-3 h-3 fill-[#C24E0A]" /> PASS PRO
-                  </span>
-                )}
+                <PassTypeBadge profile={hasPassPro ? { ...profile, plan_key: profile?.plan_key || myLatestPayment?.plan_key } : { pass_type: 'free' }} />
                 {isAdmin && (
                   <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] text-[#1D6FB8] border border-[#BFD9F2] text-[10px] font-black">
                     ADMIN
@@ -922,9 +920,7 @@ export default function UserDashboardModal({
                         <>
                           <Crown className="w-5 h-5 text-[#C24E0A] fill-[#C24E0A]" />
                           <span>
-                            {profile?.pass_pro_plan === 'paid'
-                              ? 'Pass Pro active (1 year)'
-                              : 'Referral Pass Pro active (90 days)'}
+                            {resolvePassType({ ...profile, plan_key: profile?.plan_key || myLatestPayment?.plan_key }).label} active
                           </span>
                         </>
                       ) : (
