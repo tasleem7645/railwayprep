@@ -1022,17 +1022,22 @@ export default function TestSeriesExplorer({
           const attempted = annotatedCatalog.filter(
             (x) => x.meta?.examKey === e.key && attemptSummaries[x.test.id]
           ).length;
+          const resumeHere = savedSessions.some((s) =>
+            annotatedCatalog.some((x) => x.test.id === s.testId && x.meta?.examKey === e.key)
+          );
           return {
             icon: meta.icon || Layers,
             tint: meta.tint,
             title: meta.title || e.shortTitle,
             desc: [
+              resumeHere ? 'Resume your last test here' : null,
               `${total} tests`,
               free > 0 ? `${free} free` : null,
               attempted > 0 ? `${attempted} completed` : null,
               'Hindi & English',
             ].filter(Boolean).join(' • '),
-            badge: free > 0 ? 'FREE' : undefined,
+            badge: resumeHere ? 'RESUME' : free > 0 ? 'FREE' : undefined,
+            highlight: resumeHere,
             onClick: () => chooseExamStep(e.key),
           };
         }),

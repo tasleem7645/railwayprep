@@ -470,6 +470,11 @@ export default function App() {
 
   const setActiveTab = (tab, customSearch = undefined) => {
     const cleanTab = tab || 'home';
+    try {
+      if (cleanTab !== 'home' && cleanTab !== 'not-found') {
+        localStorage.setItem('railwayprep_last_section_v1', JSON.stringify({ tab: cleanTab, search: customSearch || '', at: Date.now() }));
+      }
+    } catch {}
     _setActiveTab(cleanTab);
     applyDocumentSeo(cleanTab);
     applySpecialRouteSeo(cleanTab);
@@ -1226,6 +1231,22 @@ export default function App() {
     }
   };
 
+  // Desktop-mode toggle / refresh reloads the page and wipes activeTest.
+  // A sessionStorage flag (survives reload in same tab, cleared on
+  // deliberate exit) lets us reopen the exact test automatically.
+  const testRestoreDoneRef = useRef(false);
+  useEffect(() => {
+    if (!testRestoreDoneRef.current) return;
+    try {
+      if (activeTest?.id) {
+        sessionStorage.setItem('railwayprep_test_open_v1', activeTest.id);
+        localStorage.setItem('railwayprep_last_attempted_v1', JSON.stringify({ testId: activeTest.id, exam: activeTest.exam || null, at: Date.now() }));
+      } else {
+        sessionStorage.removeItem('railwayprep_test_open_v1');
+      }
+    } catch {}
+  }, [activeTest]);
+
   const handleResumeTest = async (testId) => {
     if (loadingTestId) return;
     const tId = testId || savedSessions[0]?.testId;
@@ -1267,6 +1288,18 @@ export default function App() {
       }
     }
   };
+
+  // Auto-restore an open test after reload (desktop-mode toggle,
+  // rotation-triggered reload, accidental refresh).
+  useEffect(() => {
+    let openId = null;
+    try { openId = sessionStorage.getItem('railwayprep_test_open_v1'); } catch {}
+    testRestoreDoneRef.current = true;
+    if (openId && getSavedSession(openId)) {
+      handleResumeTest(openId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleDiscardSavedSession = async (testId) => {
     const tId = testId || savedSessions[0]?.testId;

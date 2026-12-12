@@ -49,7 +49,7 @@ export default function ContinueTestsSection({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {sessions.map((s) => {
+        {sessions.map((s, idx) => {
           const { answered, total } = sessionProgress(s);
           const pct = total ? Math.min(100, Math.round((answered / total) * 100)) : null;
           const timeLeft = formatTimeLeft(s.timeLeft);
@@ -57,11 +57,18 @@ export default function ContinueTestsSection({
           return (
             <div
               key={s.testId}
-              className="min-w-0 p-4 rounded-2xl bg-[#FFF7EF] border border-l-4 border-[#F0C9A8] border-l-[#C24E0A] shadow-[0_1px_3px_rgba(16,42,67,0.08)] flex flex-col gap-3"
+              className={`min-w-0 p-4 rounded-2xl bg-[#FFF7EF] border-l-4 border-l-[#C24E0A] flex flex-col gap-3 ${idx === 0 ? 'border-2 border-[#C24E0A] ring-2 ring-[#F3D9C8] shadow-[0_6px_22px_rgba(194,78,10,0.20)]' : 'border border-[#F0C9A8] shadow-[0_1px_3px_rgba(16,42,67,0.08)]'}`}
             >
               <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest?.(s.testId)} className="min-w-0 block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
-                <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase tracking-wide">
-                  {KIND_LABELS[s.kind] || 'Mock Test'}
+                <span className="inline-flex flex-wrap gap-1.5">
+                  <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#EAF2F8] text-[#102A43] text-[10px] font-semibold uppercase tracking-wide">
+                    {KIND_LABELS[s.kind] || 'Mock Test'}
+                  </span>
+                  {idx === 0 && (
+                    <span className="inline-block px-1.5 py-0.5 rounded-[4px] bg-[#C24E0A] text-white text-[10px] font-black uppercase tracking-wide">
+                      Resume • Last Attempted
+                    </span>
+                  )}
                 </span>
                 <span className="block text-sm font-semibold text-[#1C2733] mt-1.5 line-clamp-2 break-words">
                   {titleFor(s)}

@@ -248,9 +248,9 @@ export default function HomeExactA({
   ];
 
   const continueCard = (
-    <section aria-label="Continue learning" className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5">
+    <section aria-label="Continue learning" className={session ? 'bg-[#FFF7EF] rounded-2xl border-2 border-[#C24E0A] ring-2 ring-[#F3D9C8] shadow-[0_6px_22px_rgba(194,78,10,0.20)] p-5' : 'bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5'}>
       <div className="flex items-center justify-between">
-        <p className="text-[11px] font-bold tracking-[0.12em] text-[#33506E]">CONTINUE LEARNING</p>
+        <p className="text-[11px] font-bold tracking-[0.12em] text-[#33506E]">{session ? 'RESUME • LAST ATTEMPTED TEST' : 'CONTINUE LEARNING'}</p>
         {session && <span className="text-[13px] font-bold text-[#102A43] tabular-nums">{sessionPct}%</span>}
       </div>
       {session ? (
@@ -305,6 +305,42 @@ export default function HomeExactA({
   return (
     <div className="bg-[#F6F8FC] text-[#1C2733]">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14 flex flex-col gap-8 sm:gap-10">
+        {session && (
+          <section aria-label="Resume your last test" className="rounded-2xl border-2 border-[#C24E0A] ring-2 ring-[#F3D9C8] bg-[#FFF7EF] shadow-[0_6px_22px_rgba(194,78,10,0.20)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex-1 min-w-0">
+              <p className="text-[11px] font-black tracking-[0.12em] text-[#B34A08]">RESUME • LAST ATTEMPTED TEST</p>
+              <h2 className="mt-1 text-[16px] sm:text-[18px] font-extrabold text-[#102A43] leading-snug line-clamp-2">{sessionTitle}</h2>
+              <p className="text-[12.5px] text-[#5B6570] tabular-nums">{sessionAnswered} of {sessionTotal} questions completed • {sessionPct}%</p>
+            </div>
+            <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest?.(session.testId)} className={`min-h-[48px] px-6 rounded-lg ${ORANGE} text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shrink-0`}>
+              Resume Test <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+            </button>
+          </section>
+        )}
+        <section aria-label="Your study shortcuts" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {(() => {
+            let last = null; let bookmarks = 0;
+            try { last = JSON.parse(localStorage.getItem('railwayprep_last_section_v1') || 'null'); } catch {}
+            try { bookmarks = Object.keys(JSON.parse(localStorage.getItem('railwayprep_bookmarks_v1') || '{}')).length; } catch {}
+            const historyCount = Object.keys(attemptSummaries || {}).length;
+            if (!session && !last?.tab && !historyCount && !bookmarks) return null;
+            const tiles = [
+              { title: 'Last Section', desc: last?.tab ? `Continue: ${String(last.tab).replace(/[-/]/g, ' ')}` : 'Your last visited section will appear here', badge: last?.tab ? 'RESUME' : null, onClick: () => last?.tab && onSetActiveTab?.(last.tab, last.search || '') },
+              { title: 'Test History', desc: historyCount ? `${historyCount} completed ${historyCount === 1 ? 'test' : 'tests'} • scores & re-attempt` : 'Your completed tests will appear here', badge: historyCount ? String(historyCount) : null, onClick: () => openTab('mock-tests') },
+              { title: 'Weak Topic Mock', desc: 'Direct mock built from your weak topics', badge: 'FREE', onClick: () => openTab('ai-personal-mock') },
+              { title: 'Bookmarked Questions', desc: bookmarks ? `${bookmarks} saved for revision • practice in PYQs` : 'Bookmark questions inside any test', badge: bookmarks ? String(bookmarks) : null, onClick: () => openTab('pyq-explorer') },
+            ];
+            return tiles.map((t) => (
+              <button key={t.title} type="button" onClick={t.onClick} className="text-left rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 cursor-pointer touch-manipulation min-w-0">
+                <span className="flex items-center gap-1.5">
+                  <span className="text-[14px] font-extrabold text-[#102A43] leading-snug">{t.title}</span>
+                  {t.badge && <span className="shrink-0 rounded-full bg-[#FFF3EC] text-[#B34A08] text-[9px] font-black uppercase px-1.5 py-0.5">{t.badge}</span>}
+                </span>
+                <span className="mt-1 block text-[12px] leading-snug text-[#5B6570]">{t.desc}</span>
+              </button>
+            ));
+          })()}
+        </section>
         {/* Hero + snapshot */}
         <section className="grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-8 lg:gap-12 items-start">
           <div className="lg:pt-2">

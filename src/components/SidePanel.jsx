@@ -299,9 +299,9 @@ export default function SidePanel({
           </div>
 
           {/* Resume / Continue */}
-          <section aria-label="Continue your test" className={`mt-3 rounded-2xl border p-4 ${t.card}`}>
+          <section aria-label="Continue your test" className={`mt-3 rounded-2xl p-4 ${session ? 'border-2 border-[#C24E0A] ring-2 ring-[#F3D9C8] bg-[#FFF7EF]' : `border ${t.card}`}`}>
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[10.5px] font-extrabold tracking-[0.12em] text-[#C24E0A]">CONTINUE YOUR TEST</p>
+              <p className="text-[10.5px] font-extrabold tracking-[0.12em] text-[#C24E0A]">{session ? 'RESUME • LAST ATTEMPTED TEST' : 'CONTINUE YOUR TEST'}</p>
               {!session && <SampleTag />}
             </div>
             <h3 className={`mt-1.5 text-[15px] font-bold leading-snug ${t.label}`}>

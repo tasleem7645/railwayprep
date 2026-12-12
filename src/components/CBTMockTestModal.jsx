@@ -135,24 +135,80 @@ export default function CBTMockTestModal({
     }
   }, [test.id, hasStarted, globalLang, questionLangOverrides, currentIndex, activeSectionFilter, answers, confidence, reviewStatus, visitedStatus, timeLeft, questionTimes]);
 
-  // Timer countdown
+  // Timer countdown — wall-clock based so tab-switch throttling,
+  // rotation and resize never steal or gift time.
+  const currentQIdRef = useRef(null);
+  currentQIdRef.current = currentQ?.id;
   useEffect(() => {
-    if (!hasStarted || isPaused || showPauseModal) return;
-    if (timeLeft <= 0) {
-      handleFinalSubmit();
-      return;
-    }
+    if (!hasStarted || isPaused || showPauseModal) return undefined;
+    let last = Date.now();
     const timer = setInterval(() => {
-      setTimeLeft(prev => prev - 1);
-      if (currentQ?.id) {
-        setQuestionTimes(prev => ({
-          ...prev,
-          [currentQ.id]: (prev[currentQ.id] || 0) + 1
-        }));
+      const now = Date.now();
+      const elapsed = Math.floor((now - last) / 1000);
+      if (elapsed < 1) return;
+      last += elapsed * 1000;
+      setTimeLeft(prev => Math.max(0, prev - elapsed));
+      const qid = currentQIdRef.current;
+      if (qid) {
+        setQuestionTimes(prev => ({ ...prev, [qid]: (prev[qid] || 0) + elapsed }));
       }
-    }, 1000);
+    }, 500);
     return () => clearInterval(timer);
-  }, [hasStarted, timeLeft, isPaused, showPauseModal, currentQ?.id]);
+  }, [hasStarted, isPaused, showPauseModal]);
+  useEffect(() => {
+    if (hasStarted && !isPaused && timeLeft <= 0) handleFinalSubmit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeLeft, hasStarted, isPaused]);
+
+  // Save instantly when page is hidden/unloaded (desktop-mode toggle
+  // reload, tab switch, app switch) so nothing is lost.
+  const sessionPayloadRef = useRef(null);
+  sessionPayloadRef.current = hasStarted ? getSessionPayload() : null;
+  useEffect(() => {
+    const save = () => {
+      if (sessionPayloadRef.current) {
+        try { saveSavedSession(sessionPayloadRef.current); } catch {}
+      }
+    };
+    const onVis = () => { if (document.visibilityState === 'hidden') save(); };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', save);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', save);
+    };
+  }, []);
+
+  // Back button must not throw the student out of the test: trap it
+  // and open the pause/save dialog instead.
+  useEffect(() => {
+    if (!hasStarted) return undefined;
+    try { window.history.pushState({ rpTest: test.id }, ''); } catch {}
+    const onPop = () => {
+      try { window.history.pushState({ rpTest: test.id }, ''); } catch {}
+      setIsPaused(true);
+      setShowPauseModal(true);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasStarted, test.id]);
+
+  // Palette follows breakpoint crossings (mobile<->desktop resize)
+  // without remounting or losing state.
+  useEffect(() => {
+    let wasWide = window.innerWidth >= 1280;
+    const onResize = () => {
+      const wide = window.innerWidth >= 1280;
+      if (wide !== wasWide) { wasWide = wide; setIsPaletteOpen(wide); }
+    };
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+    };
+  }, []);
 
   // Track fullscreen changes
   useEffect(() => {
@@ -889,7 +945,19 @@ export default function CBTMockTestModal({
                   aria-label="Bookmark this question"
                   aria-pressed={!!reviewStatus[currentQ.id]}
                   title="Bookmark question"
-                  onClick={() => setReviewStatus(prev => ({ ...prev, [currentQ.id]: !prev[currentQ.id] }))}
+                  onClick={() => {
+                    const next = !reviewStatus[currentQ.id];
+                    setReviewStatus(prev => ({ ...prev, [currentQ.id]: next }));
+                    try {
+                      const key = 'railwayprep_bookmarks_v1';
+                      const map = JSON.parse(localStorage.getItem(key) || '{}');
+                      const bk = `${test.id}::${currentQ.id}`;
+                      if (next) map[bk] = { id: bk, testId: test.id, testTitle: test.title, exam: test.exam || null, question: currentQ, savedAt: Date.now() };
+                      else delete map[bk];
+                      localStorage.setItem(key, JSON.stringify(map));
+                    } catch {}
+                    showReportToast(next ? 'Question bookmarked for revision.' : 'Bookmark removed.');
+                  }}
                   className={`w-10 h-10 rounded-full transition-colors flex items-center justify-center cursor-pointer ${reviewStatus[currentQ.id] ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'hover:bg-[#EEF4FB] hover:text-[#C24E0A]'}`}
                 >
                   <Bookmark className={`w-5 h-5 ${reviewStatus[currentQ.id] ? 'fill-current' : ''}`} />
