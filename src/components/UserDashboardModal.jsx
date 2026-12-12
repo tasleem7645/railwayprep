@@ -32,6 +32,7 @@ import AiInlineActionCard from './AiInlineActionCard';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
 import { ScoreGraph, FriendsPanel, PointsPassExtras, SettingsExtras } from './UserPanelExtras';
+import PassDaysRemaining from './PassDaysRemaining';
 import ExamPreferencePicker from './ExamPreferencePicker';
 import { loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, examById } from '../utils/examPreferences';
 import {
@@ -931,11 +932,8 @@ export default function UserDashboardModal({
                       )}
                     </div>
                     <div className="text-[13px] text-[#5B6570] mt-1">1,075+ Mock Tests · 21,483+ PYQs</div>
-                    {hasPassPro && profile?.pass_pro_expires_at && (
-                      <div className="text-xs text-[#1E7A46] mt-1 flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5" />
-                        <span>Valid until: {new Date(profile.pass_pro_expires_at).toLocaleDateString('en-IN')}</span>
-                      </div>
+                    {hasPassPro && profile && (
+                      <div className="mt-3 max-w-md"><PassDaysRemaining profile={profile} onRenew={() => { onClose(); onOpenPassPro(); }} /></div>
                     )}
                   </div>
 

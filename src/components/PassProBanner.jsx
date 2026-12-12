@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight, Award, CheckCircle2 } from 'lucide-react';
+import PassDaysRemaining, { getPassDays } from './PassDaysRemaining';
+import { supabase } from '../lib/supabaseClient';
 
 // Pass Pro selling banners (Stitch variants): large navy (homepage),
 // light value banner (result page), compact strip (mock tests page).
@@ -13,9 +15,45 @@ const BENEFITS = [
   'Detailed weak-topic analysis',
 ];
 
-export default function PassProBanner({ variant = 'large', onOpenPassPro, hide = false }) {
+export default function PassProBanner({ variant = 'large', onOpenPassPro, hide = false, profile: profileProp = null }) {
+  const [fetchedProfile, setFetchedProfile] = useState(null);
+  useEffect(() => {
+    if (profileProp || hide) return undefined;
+    let live = true;
+    (async () => {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user || !live) return;
+        const { data } = await supabase.from('profiles')
+          .select('is_pass_pro,pass_pro_plan,pass_source,pass_pro_expires_at,paid_until')
+          .eq('id', user.id).maybeSingle();
+        if (live && data) setFetchedProfile(data);
+      } catch { /* guest: selling banner */ }
+    })();
+    return () => { live = false; };
+  }, [profileProp, hide]);
   if (hide) return null;
   const open = () => onOpenPassPro?.('paid', 'pass_pro_annual');
+  const profile = profileProp || fetchedProfile;
+  const passInfo = getPassDays(profile);
+  if (passInfo && passInfo.daysLeft > 0) {
+    const darkBanner = variant === 'large';
+    return (
+      <section aria-label="Pass Pro days remaining" className={darkBanner
+        ? 'relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9'
+        : 'rounded-2xl border border-[#D7E5F2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-6'}>
+        <h2 className={`text-[22px] sm:text-[26px] font-extrabold leading-tight ${darkBanner ? 'text-white' : 'text-[#102A43]'}`} style={darkBanner ? { color: '#FFFFFF' } : undefined}>
+          Your Pass Pro is active
+        </h2>
+        <p className={`mt-1.5 text-[13.5px] ${darkBanner ? 'text-white/80' : 'text-[#5B6570]'}`}>
+          {passInfo.daysLeft} of {passInfo.totalDays} days remaining — keep your preparation going.
+        </p>
+        <div className="mt-4 max-w-xl">
+          <PassDaysRemaining profile={profile} variant={darkBanner ? 'dark' : 'light'} onRenew={open} />
+        </div>
+      </section>
+    );
+  }
 
   if (variant === 'compact') {
     return (

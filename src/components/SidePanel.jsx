@@ -13,6 +13,7 @@ import { useLiveRegistration } from './useLiveRegistration';
 import { useLiveCatalog } from './useLiveCatalog';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { isUserAdmin } from '../lib/supabaseClient';
+import PassDaysRemaining from './PassDaysRemaining';
 
 
 /**
@@ -280,6 +281,9 @@ export default function SidePanel({
               >
                 Login / Start Free
               </button>
+            )}
+            {hasPassPro && profile && (
+              <div className="mt-3"><PassDaysRemaining profile={profile} variant="dark" /></div>
             )}
             <div className="mt-2.5 flex items-center justify-between text-[12px]">
               <span className="text-[#B9C9DA]">Free mock - no card needed</span>
@@ -650,7 +654,7 @@ export default function SidePanel({
               onClick={() => (hasPassPro ? run(onOpenDashboard) : run(() => onOpenPassPro?.()))}
               className="mt-3 w-full min-h-[44px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
             >
-              {hasPassPro ? 'Pass Pro Active - View Account' : 'Unlock Pass Pro'}
+              {hasPassPro ? 'Renew / View Account' : 'Unlock Pass Pro'}
             </button>
           </div>
         </div>

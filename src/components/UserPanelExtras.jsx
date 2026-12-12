@@ -3,6 +3,7 @@ import { Trophy, Users, Crown, Gift, Bell, Flame, Moon, Sun, Languages, LifeBuoy
 import { supabase } from '../lib/supabaseClient';
 import { myGroupHistory } from '../utils/groupTest';
 import { getStoredTheme, setTheme } from '../utils/theme';
+import PassDaysRemaining from './PassDaysRemaining';
 
 const card = 'rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4';
 const title = 'text-base font-extrabold text-[#102A43]';
@@ -122,7 +123,7 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
           <p className={sub + ' mt-1'}>{hasPassPro && expiry ? `Active until ${expiry.toLocaleDateString('en-IN')} · ${Math.max(0, daysLeft)} days left` : '₹49/year · all tests, PYQs and notes unlocked.'}</p></div>
           <button type="button" className={btn} onClick={() => { onClose?.(); onOpenPassPro?.(); }}>{hasPassPro ? 'Renew' : 'Get Pass Pro'}</button>
         </div>
-        {hasPassPro && daysLeft !== null && daysLeft <= 14 && <p className="mt-3 rounded-xl bg-[#FFF3EA] p-3 text-[13px] font-bold text-[#C24E0A]">Your Pass Pro ends in {Math.max(0, daysLeft)} days. Renew early to avoid interruption.</p>}
+        {hasPassPro && profile && <div className="mt-3"><PassDaysRemaining profile={profile} onRenew={() => { onClose?.(); onOpenPassPro?.(); }} /></div>}
       </div>
       <div className={card}>
         <div className={title}><Gift className="inline w-5 h-5 text-[#1E7A46] mr-1" />Points Balance: {points === null ? '…' : points}</div>

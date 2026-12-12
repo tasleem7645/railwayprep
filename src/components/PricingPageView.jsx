@@ -17,6 +17,7 @@ import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationC
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
 import PassProValueSection from './PriceComparisonSection';
+import PassDaysRemaining from './PassDaysRemaining';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
@@ -53,6 +54,7 @@ const PRICING_FAQS = [
 
 export default function PricingPageView({
   hasPassPro = false,
+  profile = null,
   onOpenPassPro,
   onStartFreeTest,
   onNavigateRoute,
@@ -107,6 +109,15 @@ export default function PricingPageView({
           <strong className="text-[#102A43] tabular-nums">₹{payments.passProPrice}/Year</strong> (less than ₹1/week) to unlock all {TEST_COUNT_LABEL} bilingual CBT mock tests, NCERT interactive science labs, and printable solved PDFs.
         </p>
       </header>
+
+      {hasPassPro && (
+        <section aria-label="Your Pass Pro days remaining" className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-5">
+          <h2 className="text-[18px] font-extrabold text-[#102A43]">Your Pass Pro</h2>
+          <div className="mt-3 max-w-xl">
+            <PassDaysRemaining profile={profile} fetchOwn={!profile} onRenew={() => onOpenPassPro?.('paid', 'pass_pro_annual')} />
+          </div>
+        </section>
+      )}
 
       {section === null ? (
         <ServiceHub
