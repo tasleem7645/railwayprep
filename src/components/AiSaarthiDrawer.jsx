@@ -39,6 +39,8 @@ import {
   loadExamPreferences,
 } from '../utils/examPreferences';
 import AiFeedbackBar from './AiFeedbackBar';
+import HelpAssistantPanel from './HelpAssistantPanel';
+import { LifeBuoy } from 'lucide-react';
 
 const DEFAULT_WELCOME_MSG = {
   role: 'assistant',
@@ -239,6 +241,7 @@ export default function AiSaarthiDrawer({
   const [listening, setListening] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState(null);
   const [examIds, setExamIds] = useState(() => loadExamPreferences());
+  const [panelTab, setPanelTab] = useState('help');
 
   useEffect(() => {
     const onPrefs = (e) => {
@@ -494,16 +497,18 @@ export default function AiSaarthiDrawer({
         </button>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 text-[15px] font-extrabold leading-tight truncate">
-            AI Saarthi
+            {panelTab === 'help' ? 'Help Assistant' : 'AI Saarthi'}
             <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">24×7</span>
           </div>
           <div className="text-[11px] text-sky-100/85 leading-tight truncate">
-            Online · Ask anything
+            {panelTab === 'help' ? 'Online · Instant answers, no limit' : 'Online · Ask anything'}
           </div>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-white text-[11px] font-bold whitespace-nowrap shrink-0">
-          {quotaPill}
-        </span>
+        {panelTab === 'ai' && (
+          <span className="px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-white text-[11px] font-bold whitespace-nowrap shrink-0">
+            {quotaPill}
+          </span>
+        )}
         <button
           type="button"
           onClick={() => {
@@ -533,6 +538,23 @@ export default function AiSaarthiDrawer({
         </p>
       </div>
 
+
+      {/* Help (rule-based, unlimited) / AI Saarthi tabs */}
+      <div className="px-3.5 pt-2.5 bg-white flex gap-1.5" role="tablist" aria-label="Help or AI Saarthi">
+        <button type="button" role="tab" aria-selected={panelTab === 'help'} onClick={() => setPanelTab('help')}
+          className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'help' ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>
+          <LifeBuoy className="w-3.5 h-3.5" /> Help · No limit
+        </button>
+        <button type="button" role="tab" aria-selected={panelTab === 'ai'} onClick={() => setPanelTab('ai')}
+          className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'ai' ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>
+          <Sparkles className="w-3.5 h-3.5" /> AI Saarthi
+        </button>
+      </div>
+      {panelTab === 'help' ? (
+        <HelpAssistantPanel user={user} onNavigateRoute={onNavigateRoute} onOpenAuth={onOpenAuth}
+          onOpenPassPro={onOpenPassPro} onClose={onClose} onSwitchToAi={() => setPanelTab('ai')} />
+      ) : (
+      <>
       {/* Daily limit strip + panel utilities */}
       <div className="px-3.5 py-1.5 bg-white border-b border-[#E3EAF2] flex items-center justify-between gap-2">
         <p className="text-[11px] text-[#33506E] truncate">
@@ -764,6 +786,8 @@ export default function AiSaarthiDrawer({
           AI answers can make mistakes. Verify important facts.
         </p>
       </form>
+      </>
+      )}
     </div>
   );
 }

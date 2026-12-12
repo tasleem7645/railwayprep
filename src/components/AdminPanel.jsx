@@ -300,7 +300,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             <h2 className="font-extrabold text-[#102A43]">{cmsForm.id ? 'Edit Content' : 'Add Content'}</h2>
             <select className={inputCls} value={cmsForm.kind} onChange={(e) => setCmsForm({ ...cmsForm, kind: e.target.value })}>
               <option value="daily_quiz">Daily Quiz</option><option value="current_affairs">Current Affairs</option>
-              <option value="note">Note</option><option value="banner">Banner</option><option value="notification">Notification</option>
+              <option value="note">Note</option><option value="banner">Banner</option><option value="notification">Notification</option><option value="help_faq">Help Assistant Q&amp;A (title = question, content = answer)</option>
             </select>
             <input className={inputCls} placeholder="Title" value={cmsForm.title} onChange={(e) => setCmsForm({ ...cmsForm, title: e.target.value })} />
             <textarea className={inputCls} rows={8} placeholder={'Content text, or JSON for structured quiz/current-affairs data'} value={cmsForm.body} onChange={(e) => setCmsForm({ ...cmsForm, body: e.target.value })} />
