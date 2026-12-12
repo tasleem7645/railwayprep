@@ -128,6 +128,37 @@ export function inferExamPreset(title = '') {
 }
 
 function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1 / 3, countBonus = true) {
+  // ALP CBT-2 style split: Part A (100Q, merit) + Part B (75Q trade,
+  // qualifying 35% for all categories). Sheets may label sections
+  // "Part A"/"Part B"/trade name, lump everything into one section, or use
+  // subject sections — decide the part per question so merit/qualifying
+  // scores are always separate.
+  const sectionCounts = new Map();
+  items.forEach((item) => {
+    const name = item.section || 'Overall Section';
+    sectionCounts.set(name, (sectionCounts.get(name) || 0) + 1);
+  });
+  const namedQualifying = [...sectionCounts.keys()].filter((n) =>
+    /part\s*[-–:]?\s*b|trade|qualif/i.test(n));
+  const hasPartSplit = items.length >= 140 &&
+    (namedQualifying.length > 0 || items.length === 175 ||
+      [...sectionCounts.values()].includes(75));
+  const partOf = (item, idx) => {
+    if (!hasPartSplit) return null;
+    const name = item.section || 'Overall Section';
+    if (/part\s*[-–:]?\s*b|trade|qualif/i.test(name)) return 'B';
+    if (/part\s*[-–:]?\s*a\b/i.test(name)) return 'A';
+    // A lone 75-question section in a 175-question paper is Part B.
+    if (items.length === 175 && sectionCounts.get(name) === 75 && sectionCounts.size > 1) return 'B';
+    // Lumped/subject sections: official order is Part A first 100, then B.
+    if (items.length === 175 && namedQualifying.length === 0) return idx >= 100 ? 'B' : 'A';
+    return 'A';
+  };
+  const partAgg = {
+    A: { total: 0, correct: 0, wrong: 0, bonus: 0, unattempted: 0 },
+    B: { total: 0, correct: 0, wrong: 0, bonus: 0, unattempted: 0 },
+  };
+
   const sectionMap = new Map();
   let totalQuestions = 0;
   let attempted = 0;
@@ -187,10 +218,20 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
       }
     }
 
+    const part = partOf(item, idx);
+    if (part && partAgg[part]) {
+      partAgg[part].total += 1;
+      if (status === 'correct') partAgg[part].correct += 1;
+      else if (status === 'wrong') partAgg[part].wrong += 1;
+      else if (status === 'bonus') partAgg[part].bonus += 1;
+      else partAgg[part].unattempted += 1;
+    }
+
     detailedQuestions.push({
       qNo: idx + 1,
       id: item.id,
       section: secName,
+      part,
       snippet: item.snippet || '',
       fullQuestion: item.fullQuestion || item.snippet || '',
       options: Array.isArray(item.options) ? item.options : [],
@@ -211,7 +252,10 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
     const evalAtt = sec.correct + sec.wrong;
     const secMaxMarks = Number((sec.total * positivePerCorrect).toFixed(2));
     const isQualifying =
-      totalQuestions >= 140 && /part\s*[-–:]?\s*b|trade|qualif/i.test(sec.name);
+      totalQuestions >= 140 &&
+      (/part\s*[-–:]?\s*b|trade|qualif/i.test(sec.name) ||
+        (totalQuestions === 175 && sec.total === 75 && sectionMap.size > 1 &&
+          ![...sectionMap.values()].some((s) => s !== sec && s.total === 75)));
     const qualifyingPct =
       secMaxMarks > 0 ? Number(((raw / secMaxMarks) * 100).toFixed(1)) : 0;
 
@@ -260,7 +304,51 @@ function buildSectionSummary(items, positivePerCorrect = 1, negativePerWrong = 1
   const qualifyingSections = sectionsList.filter((s) => s.isQualifying);
   const meritSections = sectionsList.filter((s) => !s.isQualifying);
   let meritSummary = null;
-  if (qualifyingSections.length > 0 && meritSections.length > 0) {
+  if (hasPartSplit && partAgg.A.total > 0 && partAgg.B.total > 0) {
+    // Part A = merit, Part B = qualifying (35% all categories).
+    const partScore = (agg) => Number(Math.max(0,
+      (agg.correct + (countBonus ? agg.bonus : 0)) * positivePerCorrect -
+      agg.wrong * negativePerWrong).toFixed(2));
+    const meritRaw = partScore(partAgg.A);
+    const meritMaxMarks = Number((partAgg.A.total * positivePerCorrect).toFixed(2));
+    const qScore = partScore(partAgg.B);
+    const qMax = Number((partAgg.B.total * positivePerCorrect).toFixed(2));
+    const qThresholdMarks = Number((qMax * 0.35).toFixed(2));
+    const qPct = qMax > 0 ? Number(((qScore / qMax) * 100).toFixed(1)) : 0;
+    const qPassed = qScore >= qThresholdMarks;
+    const shortfall = qPassed ? 0 : Number((qThresholdMarks - qScore).toFixed(2));
+    const meritEval = partAgg.A.correct + partAgg.A.wrong;
+    meritSummary = {
+      meritQuestions: partAgg.A.total,
+      maxMarks: meritMaxMarks,
+      rawScore: meritRaw,
+      correct: partAgg.A.correct,
+      wrong: partAgg.A.wrong,
+      bonus: partAgg.A.bonus,
+      unattempted: partAgg.A.unattempted,
+      accuracy: meritEval > 0 ? Number(((partAgg.A.correct / meritEval) * 100).toFixed(1)) : 0,
+      qualifyingName: 'Part B (Qualifying — Trade)',
+      qualifyingQuestions: partAgg.B.total,
+      qualifyingCorrect: partAgg.B.correct,
+      qualifyingWrong: partAgg.B.wrong,
+      qualifyingBonus: partAgg.B.bonus,
+      qualifyingUnattempted: partAgg.B.unattempted,
+      qualifyingScore: qScore,
+      qualifyingMaxMarks: qMax,
+      qualifyingPct: qPct,
+      qualifyingThresholdPct: 35,
+      qualifyingThresholdMarks: qThresholdMarks,
+      qualifyingPassed: qPassed,
+      qualifyingShortfall: shortfall,
+      // Dropped/ignored-question scenarios at result time (estimate only,
+      // official decision decides): bonus-to-all gives +1 per dropped
+      // question; ignoring removes it from the total, lowering the 35%
+      // threshold by 0.35 mark per question.
+      droppedBonusNeeded: qPassed ? 0 : Math.ceil(shortfall / positivePerCorrect),
+      droppedIgnoredNeeded: qPassed ? 0 : Math.ceil(shortfall / (0.35 * positivePerCorrect)),
+      qualifyingNearMiss: !qPassed && shortfall <= 5,
+    };
+  } else if (qualifyingSections.length > 0 && meritSections.length > 0) {
     const meritQuestions = meritSections.reduce((sum, s) => sum + s.total, 0);
     const meritMaxMarks = Number((meritQuestions * positivePerCorrect).toFixed(2));
     const meritRaw = Number(meritSections.reduce((sum, s) => sum + s.rawScore, 0).toFixed(2));

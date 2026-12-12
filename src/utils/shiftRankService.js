@@ -25,7 +25,7 @@ export const RANK_EXAM_PRESETS = [
   { id: 'groupd-2025', label: 'RRB Group D Level-1 (CEN 09/2025)', examYear: 'groupd-2025', stage: 'CBT', exam: 'RRB Group D', maxMarks: 100 },
   { id: 'tech3-2024', label: 'RRB Technician Grade-III (CEN 02/2024)', examYear: 'tech3-2024', stage: 'CBT', exam: 'RRB Technician Grade III', maxMarks: 100 },
   { id: 'alp-cbt1', label: 'RRB ALP CBT-1 (CEN 01/2024 & 2026)', examYear: 'alp-2026', stage: 'CBT-1', exam: 'RRB ALP', maxMarks: 75 },
-  { id: 'cbt2', label: 'RRB ALP CBT-2 Part A (Merit 100 Marks)', examYear: 'cbt2', stage: 'CBT-2', exam: 'RRB ALP CBT-2 Part A', maxMarks: 100 },
+  { id: 'cbt2', label: 'RRB ALP CBT-2 (Part A Merit + Part B Qualifying)', examYear: 'cbt2', stage: 'CBT-2', exam: 'RRB ALP CBT-2', maxMarks: 100 },
   { id: 'ntpc-grad-cbt2', label: 'RRB NTPC Graduate CBT-2', examYear: 'ntpc-grad-cbt2', stage: 'CBT-2', exam: 'RRB NTPC Graduate', maxMarks: 120 },
   { id: 'ntpc-ug-cbt2', label: 'RRB NTPC UG CBT-2', examYear: 'ntpc-ug-cbt2', stage: 'CBT-2', exam: 'RRB NTPC UG', maxMarks: 120 },
   { id: 'tech1-2024', label: 'RRB Technician Grade-I CBT', examYear: 'tech1-2024', stage: 'CBT', exam: 'RRB Technician Grade I', maxMarks: 100 },
@@ -503,6 +503,11 @@ export async function fetchShiftRankAndPrediction({
   difficultyId = 'auto',
   questionStatsResult = null,
   shiftLabel = '',
+  // ALP CBT-2: merit pool takes Part A marks only, and only from students
+  // who cleared Part B qualifying (35%) — Part B score goes to its own
+  // aggregate pool, never into merit.
+  poolEligible = true,
+  qualifyingSummary = null,
 }) {
   // Toughest Questions crowd data: anonymised per-question
   // correct/wrong/skipped counts (no name/roll/link). Fire-and-forget;
@@ -549,13 +554,29 @@ export async function fetchShiftRankAndPrediction({
   });
 
   const deviceHash = getOrCreateAnonDeviceHash();
+  // Part B fail (ALP CBT-2): read rank for reference, do not enter merit pool.
+  const readOnlyPool = isSampleDemo || !poolEligible;
   let shiftStats = null;
   let multidimStats = null;
   let sourceMode = 'local_verified';
 
   if (!rpcUnavailable && shiftKey) {
     try {
-      if (!isSampleDemo && !v4MultiUnavailable) {
+      if (qualifyingSummary && !isSampleDemo) {
+        // Part B qualifying aggregate — separate preset/shift key, never merit.
+        supabase.rpc('submit_answer_key_rank', {
+          p_shift_key: `${shiftKey}:partb-qualifying`,
+          p_exam_title: `${examTitle || testDesc.label} — Part B Qualifying`,
+          p_exam_preset: 'alp-cbt2-partb-qualifying',
+          p_category: category,
+          p_zone_code: zoneCode,
+          p_raw_score: Number(qualifyingSummary.qualifyingScore || 0),
+          p_max_marks: Number(qualifyingSummary.qualifyingMaxMarks || 75),
+          p_accuracy: 0,
+          p_device_hash: deviceHash,
+        }).then(() => {}, () => {});
+      }
+      if (!readOnlyPool && !v4MultiUnavailable) {
         const { data: v4Data, error: v4Err } = await supabase.rpc('submit_answer_key_rank_v2', {
           p_shift_key: shiftKey,
           p_exam_title: examTitle || testDesc.label,
@@ -578,8 +599,8 @@ export async function fetchShiftRankAndPrediction({
       }
 
       if (!multidimStats) {
-        const rpcName = isSampleDemo ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
-        const rpcPayload = isSampleDemo
+        const rpcName = readOnlyPool ? 'get_answer_key_shift_stats' : 'submit_answer_key_rank';
+        const rpcPayload = readOnlyPool
           ? {
               p_shift_key: shiftKey,
               p_raw_score: Number(rawScore),
@@ -621,7 +642,7 @@ export async function fetchShiftRankAndPrediction({
         }
       }
 
-      if (isSampleDemo && !v4MultiUnavailable && !multidimStats) {
+      if (readOnlyPool && !v4MultiUnavailable && !multidimStats) {
         const { data: v4Read, error: v4ReadErr } = await supabase.rpc('get_answer_key_multidim_ranks', {
           p_shift_key: shiftKey,
           p_exam_preset: testDesc.id,
@@ -643,7 +664,7 @@ export async function fetchShiftRankAndPrediction({
   }
 
   if (!shiftStats) {
-    const entries = isSampleDemo
+    const entries = readOnlyPool
       ? readLocalShiftScores(shiftKey)
       : writeLocalShiftScore(shiftKey, deviceHash, rawScore, category, zoneCode);
     shiftStats = computeLocalShiftStats(entries, rawScore, category, zoneCode, testDesc.maxMarks);

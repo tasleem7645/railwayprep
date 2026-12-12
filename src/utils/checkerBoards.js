@@ -4,11 +4,12 @@
 // RRB marking: +1 / -1/3 in every CBT stage below; cutoff zone-wise.
 // SSC rules live in sscExamRules.js; stage config here mirrors them.
 
-const rrbStage = (id, label, preset, totalQuestions, note = '') => ({
+const rrbStage = (id, label, preset, totalQuestions, note = '', extra = {}) => ({
   id, label, preset, totalQuestions, maxMarks: totalQuestions,
   positive: 1, negative: 1 / 3, markingLabel: '+1 / -0.33',
   cutoffBasis: 'Zone-wise × Category',
   note,
+  ...extra,
 });
 
 export const CHECKER_BOARDS = [
@@ -26,7 +27,15 @@ export const CHECKER_BOARDS = [
       ] },
       { id: 'alp', label: 'RRB ALP (Assistant Loco Pilot)', stages: [
         rrbStage('cbt1', 'CBT-1', 'alp-cbt1', 75, 'Screening stage — shortlisting for CBT-2 is zone-wise.'),
-        rrbStage('cbt2', 'CBT-2 Part A (Merit)', 'cbt2', 100, 'Part A marks make the merit; Part B is qualifying only (35%).'),
+        // Official ALP CBT-2: Part A 100Q (merit) + Part B 75Q trade
+        // (qualifying, 35% = 26.25/75 for ALL categories). Merit pool uses
+        // Part A marks only; failing Part B disqualifies despite Part A.
+        rrbStage('cbt2', 'CBT-2 (Part A Merit + Part B Qualifying)', 'cbt2', 175,
+          'Part A (100Q) marks make the merit. Part B (75Q trade) is qualifying only — 35% (26.25/75) for all categories; below that, disqualified for the next stage.',
+          { maxMarks: 100, parts: [
+            { id: 'A', label: 'Part A (Merit)', questions: 100, maxMarks: 100 },
+            { id: 'B', label: 'Part B (Qualifying — Trade)', questions: 75, maxMarks: 75, qualifyingPct: 35, qualifyingMarks: 26.25 },
+          ] }),
       ] },
       { id: 'group-d', label: 'RRB Group D Level-1', stages: [
         rrbStage('cbt', 'CBT', 'groupd-2025', 100, 'Single CBT — shortlisting for PET is zone-wise.'),

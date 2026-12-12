@@ -158,7 +158,7 @@ const CHECKER_FAQS = [
   },
   {
     q: 'What is the official Railway negative marking & bonus question formula?',
-    a: 'All major RRB CBT stages (ALP CBT-1/CBT-2 Part A, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per right answer and deduct -1/3 (-0.333) mark per incorrect answer. Official dropped/bonus questions automatically credit full marks (+1).',
+    a: 'All major RRB CBT stages (ALP CBT-1, ALP CBT-2 Part A + Part B, NTPC CBT-1/CBT-2, Technician Gr-I/III, Group D) award +1.00 mark per right answer and deduct -1/3 (-0.333) mark per incorrect answer. In ALP CBT-2, Part A (100 questions) makes the merit and Part B (75 trade questions) is qualifying only — 35% (26.25/75) for all categories; below that you are disqualified for the next stage despite your Part A score. Official dropped/bonus questions automatically credit full marks (+1).',
   },
   {
     q: 'How are my rank and normalised marks estimated?',
@@ -670,6 +670,8 @@ export default function AnswerKeyCheckerPanel({
       difficultyId,
       questionStatsResult: result,
       shiftLabel: [result.examTitle, result.shiftLabel].filter(Boolean).join(' · '),
+      poolEligible: !result.meritSummary || result.meritSummary.qualifyingPassed !== false,
+      qualifyingSummary: result.meritSummary || null,
     })
       .then((rep) => {
         if (alive) setRankReport(rep);
@@ -1977,7 +1979,7 @@ export default function AnswerKeyCheckerPanel({
                 {/* Result glance: score, rank and cutoff verdict */}
                 <div className="grid grid-cols-3 gap-2 text-center" aria-label="Result summary">
                   <div className="rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] px-2 py-3 min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Your Score</div>
+                    <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">{result.meritSummary ? 'Part A Score (Merit)' : 'Your Score'}</div>
                     <div className="text-xl sm:text-2xl font-extrabold text-[#102A43] tabular-nums truncate">{activeMeritScore}<span className="text-xs font-semibold text-[#5B6570]"> / {activeMeritMax}</span></div>
                   </div>
                   <div className="rounded-xl bg-[#EEF5FC] border border-[#BFD9F2] px-2 py-3 min-w-0">
@@ -2168,15 +2170,39 @@ export default function AnswerKeyCheckerPanel({
                     })()}
                   </div>
 
-                  {result.meritSummary && (
-                    <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white border border-[#DFE3E8] text-[11px]">
-                      <span className="text-[#5B6570]">{result.meritSummary.qualifyingName}:</span>
-                      <strong className={result.meritSummary.qualifyingPassed ? 'text-[#1E7A46]' : 'text-[#BE123C]'}>
-                        {result.meritSummary.qualifyingScore}/{result.meritSummary.qualifyingMaxMarks} ({result.meritSummary.qualifyingPct}% •{' '}
-                        {result.meritSummary.qualifyingPassed ? 'QUALIFIED ≥35%' : 'BELOW 35%'})
-                      </strong>
-                    </div>
-                  )}
+                  {result.meritSummary && (() => {
+                    const ms = result.meritSummary;
+                    const passed = ms.qualifyingPassed;
+                    return (
+                      <div className={`rounded-2xl border p-4 space-y-3 ${passed ? 'bg-[#F0FAF4] border-[#A7E8C5]' : 'bg-[#FDF2F2] border-[#F3C6C6]'}`}>
+                        <div className="grid grid-cols-2 gap-2 text-center">
+                          <div className="rounded-xl bg-white border border-[#DFE3E8] px-2 py-3">
+                            <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Part A — Merit</div>
+                            <div className="text-xl font-extrabold text-[#102A43] tabular-nums">{ms.rawScore}<span className="text-xs font-semibold text-[#5B6570]"> / {ms.maxMarks}</span></div>
+                            <div className="text-[11px] text-[#5B6570]">Rank &amp; zone cutoff isi se banta hai</div>
+                          </div>
+                          <div className="rounded-xl bg-white border border-[#DFE3E8] px-2 py-3">
+                            <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Part B — Qualifying (Trade)</div>
+                            <div className={`text-xl font-extrabold tabular-nums ${passed ? 'text-[#1E7A46]' : 'text-[#BE123C]'}`}>{ms.qualifyingScore}<span className="text-xs font-semibold text-[#5B6570]"> / {ms.qualifyingMaxMarks}</span></div>
+                            <div className="text-[11px] text-[#5B6570]">{ms.qualifyingPct}% · Qualifying: 35% ({ms.qualifyingThresholdMarks ?? 26.25} marks, sab categories)</div>
+                          </div>
+                        </div>
+                        {passed ? (
+                          <p className="text-sm font-extrabold text-[#1E7A46]">Part B QUALIFIED ✓ — Part A merit aage chalegi, next stage ke liye eligible ho.</p>
+                        ) : (
+                          <>
+                            <p className="text-sm font-extrabold text-[#BE123C]">Part B NOT QUALIFIED — Part A merit kitni bhi ho, next stage ke liye disqualified mana jayega. Upar ki rank/cutoff sirf reference ke liye hai.</p>
+                            <p className="text-xs text-[#5B6570]">
+                              Qualifying se sirf <strong className="text-[#BE123C]">{ms.qualifyingShortfall} marks</strong> kam hain.
+                              {ms.qualifyingNearMiss
+                                ? <> Result time par agar kuch questions dropped/ignored hote hain to qualify hone ka chance ban sakta hai: bonus-to-all mile to lagbhag <strong>{ms.droppedBonusNeeded} dropped question(s)</strong>, aur questions total se ignore/remove hue to lagbhag <strong>{ms.droppedIgnoredNeeded} question(s)</strong> se threshold paar ho sakta hai. Ye sirf estimate hai — final faisla RRB ke official result/normalisation par hoga, guarantee nahi.</>
+                                : <> Dropped/ignored questions se itna gap pura hona mushkil hai (bonus-to-all par lagbhag {ms.droppedBonusNeeded} questions chahiye honge) — final faisla phir bhi RRB ke official result par hi hoga.</>}
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {activeExamPreset === 'paramedical-2026' && (() => {
                     const minQ = getParamedicalMinimumQualifying(category, activeMeritMax || 100);
