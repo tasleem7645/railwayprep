@@ -43,6 +43,11 @@ import {
   ArrowUpRight,
   Send,
   Stethoscope,
+  ChevronRight,
+  BarChart3,
+  Table2,
+  Flag,
+  SlidersHorizontal,
 } from 'lucide-react';
 import AiInlineActionCard from './AiInlineActionCard';
 import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
@@ -221,6 +226,7 @@ export default function AnswerKeyCheckerPanel({
   const [rankTabMode, setRankTabMode] = useState('both'); // 'both' | 'raw' | 'normalized'
   const [qSearch, setQSearch] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [resultTab, setResultTab] = useState('overview');
   const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
   const [previousChecks, setPreviousChecks] = useState(() => loadPreviousChecks());
   const [busyRecheckId, setBusyRecheckId] = useState(null);
@@ -1097,89 +1103,57 @@ export default function AnswerKeyCheckerPanel({
     ? previousChecks.find((c) => c.id === currentCheckId) || null
     : null;
 
+  // Services hub / result tabs: smooth-scroll to a section and keep the
+  // hash shareable (replaceState, so the router is not disturbed).
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { window.history.replaceState(null, '', `#${id}`); } catch { /* ignore */ }
+  };
+  const goRoute = (route) => {
+    if (onNavigateRoute) onNavigateRoute(route);
+    else window.location.href = `/${route}`;
+  };
+  // Deep links like /tools/rrb-answer-key-calculator#toppers-distribution
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '');
+    const known = ['check-score', 'previous-checks', 'toppers-distribution', 'category-cutoff', 'download-reports', 'public-data'];
+    if (!known.includes(id)) return undefined;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 350);
+    return () => clearTimeout(t);
+  }, []);
+
 
   return (
     <div className="space-y-5">
-      {/* TOP EXAM TRACK SWITCHER + VISUAL STEP WORKFLOW */}
-      <div className="rounded-2xl bg-white border border-[#DFE3E8] p-3.5 sm:p-6 shadow-sm space-y-3 sm:space-y-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-8">
-            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7E8C5] text-[#1E7A46] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mb-2 whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>FREE · Score, rank &amp; cutoff</span>
-            </div>
-            <h2 className="font-display text-[23px] leading-tight sm:text-3xl font-extrabold text-[#102A43] flex items-center gap-2">
-              <FileCheck2 className="w-7 h-7 text-[#C24E0A] shrink-0" />
-              <span>
-                {isParamedicalView
-                  ? 'RRB Paramedical 2026 Answer Key Checker'
-                  : 'RRB Answer Key Checker — Score, Rank and Cutoff'}
-              </span>
-            </h2>
-            <p className="text-sm sm:text-base text-[#5B6570] mt-1.5 leading-relaxed">Paste your answer key link — score, shift rank and your zone cutoff estimate in seconds. Cutoff is decided zone-wise; All India rank is for comparison only.</p>
-            <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-2">
-              <div className="hidden sm:inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#DFE3E8] text-xs">
-                <span className="text-[10px] font-bold uppercase text-[#1D6FB8]">Direct Link:</span>
-                <code className="font-mono text-[11px] sm:text-xs font-semibold text-[#1D6FB8] select-all">
-                  {directCheckerUrl.replace(/^https?:\/\//, '')}
-                </code>
-                <button
-                  type="button"
-                  onClick={handleCopyCheckerUrl}
-                  className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] hover:bg-[#EEF5FC] border border-[#BFD9F2] text-[#1D6FB8] text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
-                >
-                  {copiedCheckerUrl ? (
-                    <>
-                      <Check className="w-3 h-3 text-[#1E7A46]" />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleLoadSample}
-                className="hidden sm:flex px-3.5 py-2 rounded-xl bg-[#FFF3EA] hover:bg-[#FFF3EA] border border-[#F0C9A8] text-[#C24E0A] text-xs font-bold items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Try Sample Shift Demo</span>
-              </button>
-            </div>
+      {/* HERO — simple Stitch layout: FREE pill, heading, subtitle, exam chips */}
+      <div className="rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4">
+        <div>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#A7E8C5] text-[#1E7A46] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mb-2">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>FREE · Score, rank &amp; cutoff</span>
           </div>
-
-          <div className="hidden lg:block lg:col-span-4">
-            <div className="rp-keep-dark relative rounded-xl overflow-hidden border border-[#DFE3E8] bg-[#102A43] aspect-[16/9]">
-              <img
-                src="/images/slide-answer-key.webp"
-                alt="RailwayPrep answer key checker"
-                width="1200"
-                height="670"
-                loading="eager"
-                fetchPriority="high"
-                decoding="sync"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102A43]/70 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-bold">
-                <span className="px-2 py-0.5 rounded bg-white border border-white/15 text-[#1D6FB8]">
-                  1. Paste your link
-                </span>
-                <span className="px-2 py-0.5 rounded bg-white border border-white/15 text-[#C24E0A]">
-                  2. See score and rank
-                </span>
-              </div>
-            </div>
+          <h2 className="font-display text-[24px] leading-tight sm:text-3xl font-extrabold text-[#102A43]">
+            {isParamedicalView
+              ? 'RRB Paramedical 2026 Answer Key Checker'
+              : 'Answer Key Checker'}
+          </h2>
+          <p className="text-sm sm:text-base text-[#5B6570] mt-1.5 leading-relaxed max-w-2xl">
+            Paste your answer key link — score, shift rank and your zone cutoff estimate in seconds.
+            Cutoff is decided zone-wise; All India rank is for comparison only.
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold">
+            <button type="button" onClick={handleLoadSample} className="text-[#C24E0A] hover:underline cursor-pointer inline-flex items-center gap-1 py-1">
+              <Sparkles className="w-3.5 h-3.5" /> Try a sample shift demo
+            </button>
+            <button type="button" onClick={handleCopyCheckerUrl} className="text-[#1D6FB8] hover:underline cursor-pointer inline-flex items-center gap-1 py-1">
+              {copiedCheckerUrl ? <Check className="w-3.5 h-3.5 text-[#1E7A46]" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiedCheckerUrl ? 'Checker link copied' : 'Copy checker link'}
+            </button>
           </div>
         </div>
 
         {/* Dedicated Exam Calculator Quick Links */}
-        <div className="hidden sm:flex flex-nowrap sm:flex-wrap items-center gap-2 pt-2 border-t border-[#DFE3E8] overflow-x-auto no-scrollbar">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-3 border-t border-[#DFE3E8] overflow-x-auto no-scrollbar -mx-1 px-1">
           <span className="text-[10px] font-black uppercase text-[#5B6570] mr-1 shrink-0">Exam Shortcuts:</span>
           {QUICK_EXAM_SWITCHER.map((item) => {
             const isCurr = initialRouteKey === item.route || examPreset === item.preset;
@@ -1248,20 +1222,7 @@ export default function AnswerKeyCheckerPanel({
           </div>
         )}
 
-        {/* Rank-change khabar: in-app only, probed quietly on revisit */}
-        <RankChangeBanner onRecheck={handleRecheckPrevious} onMoved={() => setPreviousChecks(loadPreviousChecks())} />
-
-        {/* Previous checks: multiple students, remembered on this device */}
-        <PreviousChecks
-          checks={previousChecks}
-          busyId={busyRecheckId}
-          onRecheck={handleRecheckPrevious}
-          onDelete={(id) => setPreviousChecks(deletePreviousCheck(id))}
-          onClearAll={() => setPreviousChecks(clearPreviousChecks())}
-          onRename={(id, nickname) => setPreviousChecks(updatePreviousCheck(id, { nickname }))}
-        />
       </div>
-
 
       {/* FRIEND VS-BATTLE CHALLENGE BANNER (When opened via ?fs= friend rank share URL) */}
       {friendBenchmark && (
@@ -1296,407 +1257,502 @@ export default function AnswerKeyCheckerPanel({
         </div>
       )}
 
-      {/* MAIN TWO-COLUMN CHECKER + REPORT GRID */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        {/* LEFT COLUMN: INPUTS, MARKING RULES & PROFILE */}
-        <div className="lg:col-span-5 bg-white border border-[#DFE3E8] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
-          {/* 3 Input Modes */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-black">
-            <button
-              type="button"
-              onClick={() => {
-                setInputTab('url');
-                setParseError('');
-              }}
-              className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
-                inputTab === 'url' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
-              }`}
-            >
-              <Link2 className="w-3.5 h-3.5 shrink-0" />
-              <span>Paste URL</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setInputTab('html');
-                setParseError('');
-              }}
-              className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
-                inputTab === 'html' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
-              }`}
-            >
-              <Upload className="w-3.5 h-3.5 shrink-0" />
-              <span>Upload .HTML</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setInputTab('manual');
-                setParseError('');
-              }}
-              className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
-                inputTab === 'manual' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
-              }`}
-            >
-              <Zap className="w-3.5 h-3.5 shrink-0" />
-              <span>Manual Rank</span>
-            </button>
-          </div>
+      {/* PASTE CARD — 1-action check (paste auto-checks) */}
+      <div id="check-score" className="scroll-mt-20 bg-white border border-[#DFE3E8] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+        {/* 3 Input Modes */}
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-black">
+          <button
+            type="button"
+            onClick={() => {
+              setInputTab('url');
+              setParseError('');
+            }}
+            className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
+              inputTab === 'url' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
+            }`}
+          >
+            <Link2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Paste URL</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setInputTab('html');
+              setParseError('');
+            }}
+            className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
+              inputTab === 'html' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
+            }`}
+          >
+            <Upload className="w-3.5 h-3.5 shrink-0" />
+            <span>Upload .HTML</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setInputTab('manual');
+              setParseError('');
+            }}
+            className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
+              inputTab === 'manual' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5 shrink-0" />
+            <span>Manual Rank</span>
+          </button>
+        </div>
 
-          {/* MODE 1: DIRECT ANSWER KEY URL */}
-          {inputTab === 'url' && (
-            <div className="space-y-3">
-              <label className="text-sm font-bold text-[#102A43] block">
-                Official Digialm / TCS iON answer key link
-              </label>
-              <div className="relative">
-                <input
-                  type="url"
-                  value={answerKeyUrl}
-                  onChange={(e) => handleUrlChange(e.target.value)}
-                  onPaste={(e) => {
-                    const text = (e.clipboardData?.getData('text') || '').trim();
-                    const rewritten = normalizeAnswerKeyUrl(text);
-                    if (text && isLikelyAnswerKeyUrl(rewritten) && !isDigialmLoginPortalUrl(rewritten)) {
-                      e.preventDefault();
-                      setAnswerKeyUrl(rewritten);
-                      setUrlStatusMsg('Link pasted. Checking your score and rank...');
-                      handleFetchAndCalculateUrl(rewritten);
-                    }
-                  }}
-                  placeholder="Paste your answer key link here"
-                  className="w-full rounded-xl bg-white border border-[#E8C9B0] focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20 focus:outline-none pl-3.5 pr-24 py-3.5 text-sm text-[#102A43] placeholder-[#7A8794]"
-                />
-                <button
-                  type="button"
-                  onClick={handlePasteUrlFromClipboard}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-2 rounded-lg bg-[#EEF5FC] hover:bg-[#DCECF9] text-[#C24E0A] text-sm font-bold inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <ClipboardPaste className="w-4 h-4" />
-                  <span>Paste</span>
-                </button>
-              </div>
-              {answerKeyUrl.includes('cdn.digialm.com') && (
-                <div className="text-[11px] text-[#1D6FB8] font-bold flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
-                  <span>Link accepted. You can calculate your score now.</span>
-                </div>
-              )}
-              {urlStatusMsg && (
-                <div className="text-[11px] text-[#1D6FB8] font-bold bg-[#EEF5FC] border border-[#BFD9F2] rounded-xl px-3 py-2">
-                  {urlStatusMsg}
-                </div>
-              )}
-
-              {/* Chrome Mobile / Locked Portal 1-Tap Bookmarklet Helper */}
-              <div className="rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => setShowBookmarklet((v) => !v)}
-                  className="w-full flex items-center justify-between text-[#3D4A57] font-bold cursor-pointer"
-                >
-                  <span>Cannot copy the link from the official portal? Tap for help</span>
-                  {showBookmarklet ? <ChevronUp className="w-3.5 h-3.5 text-[#1D6FB8]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#5B6570]" />}
-                </button>
-                {showBookmarklet && (
-                  <div className="mt-2 pt-2 border-t border-[#DFE3E8] space-y-2 text-[#5B6570] leading-relaxed">
-                    <p>
-                      On the official answer key page, use Chrome Share / Download Page to save the file, then choose Upload .HTML above. Advanced users can save this helper as a bookmark:
-                    </p>
-                    <div className="flex items-center gap-2">
-                      <code className="flex-1 truncate px-2 py-1 rounded bg-white border border-[#DFE3E8] font-mono text-[10px] text-[#1D6FB8]">
-                        {DIGIALM_BOOKMARKLET_CODE}
-                      </code>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(DIGIALM_BOOKMARKLET_CODE);
-                            setCopiedBookmarklet(true);
-                            setTimeout(() => setCopiedBookmarklet(false), 2000);
-                          } catch {
-                            // Ignore
-                          }
-                        }}
-                        className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[#1D6FB8] text-[10px] font-black cursor-pointer shrink-0"
-                      >
-                        {copiedBookmarklet ? 'Copied ✓' : 'Copy Code'}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* MODE 2: OFFLINE HTML UPLOAD OR TEXT PASTE */}
-          {inputTab === 'html' && (
-            <div className="space-y-3">
+        {/* MODE 1: DIRECT ANSWER KEY URL */}
+        {inputTab === 'url' && (
+          <div className="space-y-3">
+            <label className="text-sm font-bold text-[#102A43] block">
+              Official Digialm / TCS iON answer key link
+            </label>
+            <div className="relative">
               <input
-                ref={fileRef}
-                type="file"
-                accept=".html,.htm,.txt"
-                onChange={handleFileUpload}
-                className="hidden"
+                type="url"
+                value={answerKeyUrl}
+                onChange={(e) => handleUrlChange(e.target.value)}
+                onPaste={(e) => {
+                  const text = (e.clipboardData?.getData('text') || '').trim();
+                  const rewritten = normalizeAnswerKeyUrl(text);
+                  if (text && isLikelyAnswerKeyUrl(rewritten) && !isDigialmLoginPortalUrl(rewritten)) {
+                    e.preventDefault();
+                    setAnswerKeyUrl(rewritten);
+                    setUrlStatusMsg('Link pasted. Checking your score and rank...');
+                    handleFetchAndCalculateUrl(rewritten);
+                  }
+                }}
+                placeholder="Paste your answer key link here"
+                className="w-full rounded-xl bg-white border border-[#E8C9B0] focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20 focus:outline-none pl-3.5 pr-24 py-3.5 text-sm text-[#102A43] placeholder-[#7A8794]"
               />
               <button
                 type="button"
-                onClick={() => fileRef.current?.click()}
-                className="w-full py-3 rounded-2xl bg-[#C24E0A] hover:brightness-105 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-[#C24E0A]/20"
+                onClick={handlePasteUrlFromClipboard}
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3.5 py-2 rounded-lg bg-[#EEF5FC] hover:bg-[#DCECF9] text-[#C24E0A] text-sm font-bold inline-flex items-center gap-1 cursor-pointer"
               >
-                <Upload className="w-4 h-4" />
-                <span>{fileName ? `Loaded: ${fileName.slice(0, 28)} (Change)` : 'Upload Saved Digialm .HTML File'}</span>
+                <ClipboardPaste className="w-4 h-4" />
+                <span>Paste</span>
               </button>
-              <textarea
-                rows={4}
-                value={rawInput}
-                onChange={(e) => setRawInput(e.target.value)}
-                placeholder="Or paste the response sheet HTML / text copied from Chrome here..."
-                className="w-full rounded-2xl bg-white border border-[#DFE3E8] focus:border-[#BFD9F2] focus:outline-none p-3 text-xs font-mono text-[#243444]"
-              />
             </div>
-          )}
+            {answerKeyUrl.includes('cdn.digialm.com') && (
+              <div className="text-[11px] text-[#1D6FB8] font-bold flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46] shrink-0" />
+                <span>Link accepted. You can calculate your score now.</span>
+              </div>
+            )}
+            {urlStatusMsg && (
+              <div className="text-[11px] text-[#1D6FB8] font-bold bg-[#EEF5FC] border border-[#BFD9F2] rounded-xl px-3 py-2">
+                {urlStatusMsg}
+              </div>
+            )}
 
-          {/* MODE 3: QUICK MANUAL SCORE RANK CHECK */}
-          {inputTab === 'manual' && (
-            <div className="space-y-3 p-3.5 rounded-2xl bg-white border border-[#DFE3E8]">
-              <div>
-                <label className="text-[11px] font-bold text-[#5B6570] block mb-1">Exam Track</label>
-                <select
-                  value={examPreset}
-                  onChange={(e) => setExamPreset(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-bold text-[#102A43] focus:outline-none focus:border-[#C24E0A]"
-                >
-                  {RANK_EXAM_PRESETS.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label} (Max {p.maxMarks})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label className="text-[11px] font-bold text-[#5B6570] block mb-1">Shift Date / Label</label>
-                  <input
-                    type="text"
-                    value={manualShiftLabel}
-                    onChange={(e) => setManualShiftLabel(e.target.value)}
-                    placeholder="16 Mar 2026 Shift 1"
-                    className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-bold text-[#102A43]"
-                  />
+            {/* Chrome Mobile / Locked Portal 1-Tap Bookmarklet Helper */}
+            <div className="rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setShowBookmarklet((v) => !v)}
+                className="w-full flex items-center justify-between text-[#3D4A57] font-bold cursor-pointer"
+              >
+                <span>Cannot copy the link from the official portal? Tap for help</span>
+                {showBookmarklet ? <ChevronUp className="w-3.5 h-3.5 text-[#1D6FB8]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#5B6570]" />}
+              </button>
+              {showBookmarklet && (
+                <div className="mt-2 pt-2 border-t border-[#DFE3E8] space-y-2 text-[#5B6570] leading-relaxed">
+                  <p>
+                    On the official answer key page, use Chrome Share / Download Page to save the file, then choose Upload .HTML above. Advanced users can save this helper as a bookmark:
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <code className="flex-1 truncate px-2 py-1 rounded bg-white border border-[#DFE3E8] font-mono text-[10px] text-[#1D6FB8]">
+                      {DIGIALM_BOOKMARKLET_CODE}
+                    </code>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(DIGIALM_BOOKMARKLET_CODE);
+                          setCopiedBookmarklet(true);
+                          setTimeout(() => setCopiedBookmarklet(false), 2000);
+                        } catch {
+                          // Ignore
+                        }
+                      }}
+                      className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[#1D6FB8] text-[10px] font-black cursor-pointer shrink-0"
+                    >
+                      {copiedBookmarklet ? 'Copied ✓' : 'Copy Code'}
+                    </button>
+                  </div>
                 </div>
-                <div>
-                  <label className="text-[11px] font-bold text-[#5B6570] block mb-1">
-                    Raw Score (0–{activePresetObj.maxMarks})
-                  </label>
-                  <input
-                    type="number"
-                    step="0.33"
-                    min="0"
-                    max={activePresetObj.maxMarks}
-                    value={manualScoreInput}
-                    onChange={(e) => setManualScoreInput(e.target.value)}
-                    className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-black text-[#1D6FB8]"
-                  />
-                </div>
-              </div>
+              )}
             </div>
-          )}
+          </div>
+        )}
 
-          {/* SUBMIT & RESET */}
-          <div className="flex gap-2.5">
+        {/* MODE 2: OFFLINE HTML UPLOAD OR TEXT PASTE */}
+        {inputTab === 'html' && (
+          <div className="space-y-3">
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".html,.htm,.txt"
+              onChange={handleFileUpload}
+              className="hidden"
+            />
             <button
               type="button"
-              disabled={fetchingUrl}
-              onClick={() => {
-                if (inputTab === 'url') handleFetchAndCalculateUrl();
-                else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
-                else computeManualResult();
-              }}
-              className="flex-1 min-h-[52px] py-3.5 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm"
+              onClick={() => fileRef.current?.click()}
+              className="w-full py-3 rounded-2xl bg-[#C24E0A] hover:brightness-105 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-[#C24E0A]/20"
             >
-              {fetchingUrl
-                ? 'Checking your answer key…'
-                : inputTab === 'manual'
-                ? 'Check My Rank & Cutoff'
-                : 'Check My Score & Rank'}
+              <Upload className="w-4 h-4" />
+              <span>{fileName ? `Loaded: ${fileName.slice(0, 28)} (Change)` : 'Upload Saved Digialm .HTML File'}</span>
             </button>
-            {result && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="px-3.5 py-3 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[#3D4A57] font-bold text-xs cursor-pointer"
-                title="Reset"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-            )}
+            <textarea
+              rows={4}
+              value={rawInput}
+              onChange={(e) => setRawInput(e.target.value)}
+              placeholder="Or paste the response sheet HTML / text copied from Chrome here..."
+              className="w-full rounded-2xl bg-white border border-[#DFE3E8] focus:border-[#BFD9F2] focus:outline-none p-3 text-xs font-mono text-[#243444]"
+            />
           </div>
+        )}
 
-          <details className="group rounded-xl border border-[#DFE3E8] bg-white">
-            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold text-[#102A43] [&::-webkit-details-marker]:hidden">
-              <span>Category &amp; zone</span>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B6570] whitespace-nowrap shrink-0">
-                {category} · {zoneCode || 'Select zone'}
-                <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
-              </span>
-            </summary>
-            <div className="space-y-3 border-t border-[#DFE3E8] p-3">
-              {detectedFromSheet ? (
-                <p className="text-xs font-semibold text-[#1E7A46]">Detected from your answer key: {detectedFromSheet}. Tap to correct if needed.</p>
-              ) : (
-                <p className="text-xs text-[#5B6570]">Your answer key sheet does not contain category or applied zone, so select them once — we will remember them on this device.</p>
-              )}
-          {/* MARKING RULES (Only for URL/HTML modes) */}
-          {inputTab !== 'manual' && (
-            <details className="rounded-2xl border border-[#DFE3E8] bg-white">
-              <summary className="cursor-pointer list-none px-3.5 py-2.5 text-xs font-bold text-[#5B6570] [&::-webkit-details-marker]:hidden">Advanced marking options</summary>
-            <div className="p-3.5 pt-1 space-y-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-[#3D4A57]">Marking rule (official rule is selected):</span>
-                <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-[#DFE3E8]">
-                  {Object.values(MARKING_PRESETS).map((mp) => (
-                    <button
-                      key={mp.id}
-                      type="button"
-                      onClick={() => handleRuleChange(mp.id, countMarkedReview, countBonus)}
-                      className={`px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ${
-                        markingMode === mp.id ? 'bg-[#C24E0A] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
-                      }`}
-                    >
-                      {mp.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-3 text-[11px] text-[#3D4A57]">
-                <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={countMarkedReview}
-                    onChange={(e) => handleRuleChange(markingMode, e.target.checked, countBonus)}
-                    className="accent-[#C24E0A] rounded"
-                  />
-                  <span>Count Marked-for-Review</span>
-                </label>
-                <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={countBonus}
-                    onChange={(e) => handleRuleChange(markingMode, countMarkedReview, e.target.checked)}
-                    className="accent-[#C24E0A] rounded"
-                  />
-                  <span>Award Dropped Bonus</span>
-                </label>
-              </div>
-            </div>
-            </details>
-          )}
-
-          {/* RANK & RESERVATION CONTROLS */}
-          <div className="p-4 rounded-2xl bg-white border border-[#DFE3E8] space-y-3">
-            <div className="text-[11px] font-black uppercase text-[#1D6FB8] tracking-wider flex items-center gap-1.5">
-              <Trophy className="w-3.5 h-3.5" />
-              <span>Your category and zone (for rank and cutoff)</span>
-            </div>
-
+        {/* MODE 3: QUICK MANUAL SCORE RANK CHECK */}
+        {inputTab === 'manual' && (
+          <div className="space-y-3 p-3.5 rounded-2xl bg-white border border-[#DFE3E8]">
             <div>
-              <label className="text-[10px] font-bold text-[#5B6570] block mb-1">Your category</label>
-              <div className="grid grid-cols-5 gap-1">
-                {CUTOFF_CATEGORIES.map((c) => (
+              <label className="text-[11px] font-bold text-[#5B6570] block mb-1">Exam Track</label>
+              <select
+                value={examPreset}
+                onChange={(e) => setExamPreset(e.target.value)}
+                className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-bold text-[#102A43] focus:outline-none focus:border-[#C24E0A]"
+              >
+                {RANK_EXAM_PRESETS.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label} (Max {p.maxMarks})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div>
+                <label className="text-[11px] font-bold text-[#5B6570] block mb-1">Shift Date / Label</label>
+                <input
+                  type="text"
+                  value={manualShiftLabel}
+                  onChange={(e) => setManualShiftLabel(e.target.value)}
+                  placeholder="16 Mar 2026 Shift 1"
+                  className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-bold text-[#102A43]"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] font-bold text-[#5B6570] block mb-1">
+                  Raw Score (0–{activePresetObj.maxMarks})
+                </label>
+                <input
+                  type="number"
+                  step="0.33"
+                  min="0"
+                  max={activePresetObj.maxMarks}
+                  value={manualScoreInput}
+                  onChange={(e) => setManualScoreInput(e.target.value)}
+                  className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-black text-[#1D6FB8]"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* SUBMIT & RESET */}
+        <div className="flex gap-2.5">
+          <button
+            type="button"
+            disabled={fetchingUrl}
+            onClick={() => {
+              if (inputTab === 'url') handleFetchAndCalculateUrl();
+              else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
+              else computeManualResult();
+            }}
+            className="flex-1 min-h-[52px] py-3.5 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm"
+          >
+            {fetchingUrl
+              ? 'Checking your answer key…'
+              : inputTab === 'manual'
+              ? 'Check My Rank & Cutoff'
+              : 'Check My Score & Rank'}
+          </button>
+          {result && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="px-3.5 py-3 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[#3D4A57] font-bold text-xs cursor-pointer"
+              title="Reset"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <details className="group rounded-xl border border-[#DFE3E8] bg-white">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold text-[#102A43] [&::-webkit-details-marker]:hidden">
+            <span>Category &amp; zone</span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B6570] whitespace-nowrap shrink-0">
+              {category} · {zoneCode || 'Select zone'}
+              <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
+            </span>
+          </summary>
+          <div className="space-y-3 border-t border-[#DFE3E8] p-3">
+            {detectedFromSheet ? (
+              <p className="text-xs font-semibold text-[#1E7A46]">Detected from your answer key: {detectedFromSheet}. Tap to correct if needed.</p>
+            ) : (
+              <p className="text-xs text-[#5B6570]">Your answer key sheet does not contain category or applied zone, so select them once — we will remember them on this device.</p>
+            )}
+        {/* MARKING RULES (Only for URL/HTML modes) */}
+        {inputTab !== 'manual' && (
+          <details className="rounded-2xl border border-[#DFE3E8] bg-white">
+            <summary className="cursor-pointer list-none px-3.5 py-2.5 text-xs font-bold text-[#5B6570] [&::-webkit-details-marker]:hidden">Advanced marking options</summary>
+          <div className="p-3.5 pt-1 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-bold text-[#3D4A57]">Marking rule (official rule is selected):</span>
+              <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-[#DFE3E8]">
+                {Object.values(MARKING_PRESETS).map((mp) => (
                   <button
-                    key={c}
+                    key={mp.id}
                     type="button"
-                    onClick={() => setCategory(c)}
-                    className={`py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
-                      category === c
-                        ? 'bg-[#C24E0A] text-white rp-keep-white border-[#1D6FB8]'
-                        : 'bg-white text-[#3D4A57] border-[#DFE3E8] hover:border-[#DFE3E8]'
+                    onClick={() => handleRuleChange(mp.id, countMarkedReview, countBonus)}
+                    className={`px-2 py-1 rounded-lg text-[10px] font-black cursor-pointer ${
+                      markingMode === mp.id ? 'bg-[#C24E0A] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
                     }`}
                   >
-                    {c}
+                    {mp.label}
                   </button>
                 ))}
               </div>
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label className="text-[10px] font-bold text-[#5B6570] block mb-1">Reservation (PwBD / Ex-Servicemen)</label>
-                <select
-                  value={reservation}
-                  onChange={(e) => setReservation(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#DFE3E8] px-2.5 py-2 text-xs font-bold text-[#102A43]"
-                >
-                  {HORIZONTAL_RESERVATIONS.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="text-[10px] font-bold text-[#5B6570] block mb-1">Your RRB zone</label>
-                <select
-                  value={zoneCode}
-                  onChange={(e) => setZoneCode(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#DFE3E8] px-2.5 py-2 text-xs font-bold text-[#102A43]"
-                  aria-label="Select your RRB zone"
-                >
-                  <option value="" disabled>Select your RRB zone</option>
-                  {ZONES_LIST.map((z) => (
-                    <option key={z.code} value={z.code}>
-                      {z.name} ({z.competition})
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div className="flex flex-wrap gap-3 text-[11px] text-[#3D4A57]">
+              <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={countMarkedReview}
+                  onChange={(e) => handleRuleChange(markingMode, e.target.checked, countBonus)}
+                  className="accent-[#C24E0A] rounded"
+                />
+                <span>Count Marked-for-Review</span>
+              </label>
+              <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={countBonus}
+                  onChange={(e) => handleRuleChange(markingMode, countMarkedReview, e.target.checked)}
+                  className="accent-[#C24E0A] rounded"
+                />
+                <span>Award Dropped Bonus</span>
+              </label>
             </div>
+          </div>
+          </details>
+        )}
 
-
-            {activeExamPreset === 'paramedical-2026' && (
-              <div>
-                <label className="text-[10px] font-bold text-[#1D6FB8] block mb-1">
-                  Paramedical post
-                </label>
-                <select
-                  value={paramedicalPostId}
-                  onChange={(e) => setParamedicalPostId(e.target.value)}
-                  className="w-full rounded-xl bg-white border border-[#BFD9F2] px-2.5 py-2 text-xs font-bold text-[#102A43]"
-                >
-                  {PARAMEDICAL_POSTS.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            )}
+        {/* RANK & RESERVATION CONTROLS */}
+        <div className="p-4 rounded-2xl bg-white border border-[#DFE3E8] space-y-3">
+          <div className="text-[11px] font-black uppercase text-[#1D6FB8] tracking-wider flex items-center gap-1.5">
+            <Trophy className="w-3.5 h-3.5" />
+            <span>Your category and zone (for rank and cutoff)</span>
           </div>
 
+          <div>
+            <label className="text-[10px] font-bold text-[#5B6570] block mb-1">Your category</label>
+            <div className="grid grid-cols-5 gap-1">
+              {CUTOFF_CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCategory(c)}
+                  className={`py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
+                    category === c
+                      ? 'bg-[#C24E0A] text-white rp-keep-white border-[#1D6FB8]'
+                      : 'bg-white text-[#3D4A57] border-[#DFE3E8] hover:border-[#DFE3E8]'
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
             </div>
-          </details>
+          </div>
 
-          {parseError && (
-            <div className="p-3 rounded-xl bg-[#FFF1F2] border border-[#F5B8C4] text-xs text-[#BE123C] flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{parseError}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label className="text-[10px] font-bold text-[#5B6570] block mb-1">Reservation (PwBD / Ex-Servicemen)</label>
+              <select
+                value={reservation}
+                onChange={(e) => setReservation(e.target.value)}
+                className="w-full rounded-xl bg-white border border-[#DFE3E8] px-2.5 py-2 text-xs font-bold text-[#102A43]"
+              >
+                {HORIZONTAL_RESERVATIONS.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="text-[10px] font-bold text-[#5B6570] block mb-1">Your RRB zone</label>
+              <select
+                value={zoneCode}
+                onChange={(e) => setZoneCode(e.target.value)}
+                className="w-full rounded-xl bg-white border border-[#DFE3E8] px-2.5 py-2 text-xs font-bold text-[#102A43]"
+                aria-label="Select your RRB zone"
+              >
+                <option value="" disabled>Select your RRB zone</option>
+                {ZONES_LIST.map((z) => (
+                  <option key={z.code} value={z.code}>
+                    {z.name} ({z.competition})
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+
+          {activeExamPreset === 'paramedical-2026' && (
+            <div>
+              <label className="text-[10px] font-bold text-[#1D6FB8] block mb-1">
+                Paramedical post
+              </label>
+              <select
+                value={paramedicalPostId}
+                onChange={(e) => setParamedicalPostId(e.target.value)}
+                className="w-full rounded-xl bg-white border border-[#BFD9F2] px-2.5 py-2 text-xs font-bold text-[#102A43]"
+              >
+                {PARAMEDICAL_POSTS.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
             </div>
           )}
-
-
-          <div className="text-[13px] leading-relaxed text-[#5B6570] flex items-start gap-2">
-            <Lock className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
-            <span>Your data stays private. We never share your response sheet, and your roll number and name stay in your browser only.</span>
-          </div>
         </div>
 
-        {/* RIGHT COLUMN: COMPREHENSIVE SCORE, RANK, 21 RRB ZONES & QUESTION AUDIT */}
-        <div className="lg:col-span-7 space-y-5">
+          </div>
+        </details>
+
+        {parseError && (
+          <div className="p-3 rounded-xl bg-[#FFF1F2] border border-[#F5B8C4] text-xs text-[#BE123C] flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>{parseError}</span>
+          </div>
+        )}
+
+
+        <div className="text-[13px] leading-relaxed text-[#5B6570] flex items-start gap-2">
+          <Lock className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
+          <span>Your data stays private. We never share your response sheet, and your roll number and name stay in your browser only.</span>
+        </div>
+      </div>
+
+      {/* Rank-change khabar: in-app only, probed quietly on revisit */}
+      <RankChangeBanner onRecheck={handleRecheckPrevious} onMoved={() => setPreviousChecks(loadPreviousChecks())} />
+
+      {/* Previous checks: multiple students, remembered on this device */}
+      <div id="previous-checks" className="scroll-mt-20">
+      <PreviousChecks
+        checks={previousChecks}
+        busyId={busyRecheckId}
+        onRecheck={handleRecheckPrevious}
+        onDelete={(id) => setPreviousChecks(deletePreviousCheck(id))}
+        onClearAll={() => setPreviousChecks(clearPreviousChecks())}
+        onRename={(id, nickname) => setPreviousChecks(updatePreviousCheck(id, { nickname }))}
+      />
+      </div>
+
+      {/* SERVICES HUB — every checker service in one organised place.
+          Students check their own result; public data is open to everyone
+          (YouTubers, bloggers, teachers) with no paste and no login. */}
+      {!embeddedInPredictor && (() => {
+        const examQ = `?exam=${activeExamPreset}`;
+        const studentTiles = [
+          { icon: FileCheck2, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Check Score & Rank', desc: 'Paste link — instant marks & shift rank', href: '#check-score', target: 'check-score' },
+          { icon: History, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Previous Checks', desc: previousChecks.length ? `${previousChecks.length} saved on this device — recheck in 1 tap` : 'Your checks save here automatically', href: '#previous-checks', target: previousChecks.length ? 'previous-checks' : 'check-score' },
+          { icon: Swords, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Friend Challenge', desc: result ? 'Share score & compare rank head-to-head' : 'Check first, then challenge a friend', href: '#friend-challenge', target: result ? 'friend-challenge' : 'check-score' },
+          { icon: Flag, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Objection Helper', desc: result ? 'Flag wrong official answers with proof' : 'Available after you check your key', href: '#objection-helper', target: result ? 'objection-helper' : 'check-score' },
+        ];
+        const publicTiles = [
+          { icon: TrendingUp, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Cutoff Predictor', desc: 'Zone & category merit chance', href: `/cutoff-predictor${examQ}`, route: `cutoff-predictor${examQ}` },
+          { icon: BarChart3, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Toppers & Distribution', desc: 'Top 10, percentiles & marks spread', href: '#toppers-distribution', target: 'toppers-distribution' },
+          { icon: SlidersHorizontal, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Shift-wise Analysis', desc: 'Easy vs tough shift normalisation', href: `/shift-wise-marks-analysis${examQ}`, route: `shift-wise-marks-analysis${examQ}` },
+          { icon: Flame, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Toughest Questions', desc: 'Most missed questions — PDF download', href: `/toughest-questions${examQ}`, route: `toughest-questions${examQ}` },
+          { icon: Table2, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Category Cutoff Table', desc: 'UR, OBC, EWS, SC, ST ranges', href: '#category-cutoff', target: 'category-cutoff' },
+          { icon: Download, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Download Reports', desc: 'Free PDF & CSV for creators', href: '#download-reports', target: 'download-reports' },
+        ];
+        const tile = (t) => (
+          <a
+            key={t.title}
+            href={t.href}
+            onClick={(e) => { e.preventDefault(); if (t.route) goRoute(t.route); else scrollToSection(t.target); }}
+            className="rounded-2xl bg-white border border-[#DFE3E8] p-3.5 sm:p-4 shadow-sm hover:border-[#BFD9F2] active:bg-[#F7F9FB] transition-colors block min-w-0"
+          >
+            <span className="flex items-start justify-between gap-2">
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${t.tint}`}>
+                <t.icon className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <ChevronRight className="w-4 h-4 text-[#7A8794] shrink-0 mt-1" aria-hidden="true" />
+            </span>
+            <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{t.title}</span>
+            <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{t.desc}</span>
+          </a>
+        );
+        return (
+          <section aria-label="All answer key services" className="space-y-4">
+            <div>
+              <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">All Services</h3>
+              <p className="text-[13px] text-[#5B6570] mt-0.5">Everything in one place — check your result, or open public data directly.</p>
+            </div>
+            <div className="space-y-2.5">
+              <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">For Students — Check Your Result</h4>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">{studentTiles.map(tile)}</div>
+            </div>
+            <div className="space-y-2.5">
+              <h4 className="text-[11px] font-black uppercase tracking-wider text-[#1E7A46]">Public Data — No Check Needed</h4>
+              <p className="text-[12px] text-[#5B6570] -mt-1">Open for everyone — students, YouTubers, bloggers and teachers. No answer key paste, no login.</p>
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">{publicTiles.map(tile)}</div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* RESULT — glance card, tab bar, grouped sections */}
+
+        <div className="space-y-5">
           {result ? (
             <>
+              {/* RESULT TAB BAR — sticky pill tabs jump to grouped sections */}
+              <div className="sticky top-14 sm:top-16 z-20 -mx-1 px-1 py-2 bg-[#F5F8FC]/95 backdrop-blur-md">
+                <div className="flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Result sections">
+                  {[
+                    { id: 'overview', label: 'Overview', target: 'result-overview' },
+                    { id: 'rank-cutoff', label: 'Rank & Cutoff', target: 'category-cutoff' },
+                    { id: 'analysis', label: 'Analysis', target: 'result-analysis' },
+                    { id: 'share', label: 'Share', target: 'result-share' },
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={resultTab === t.id}
+                      onClick={() => { setResultTab(t.id); scrollToSection(t.target); }}
+                      className={`min-h-[40px] px-4 py-2 rounded-full text-[13px] font-extrabold whitespace-nowrap cursor-pointer transition-colors ${
+                        resultTab === t.id
+                          ? 'bg-[#102A43] text-white rp-keep-white'
+                          : 'bg-white text-[#3D4A57] border border-[#DFE3E8] hover:text-[#102A43]'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
               {/* TOP SCORECARD CARD */}
-              <div className="bg-white border border-[#DFE3E8] rounded-2xl p-4 sm:p-6 shadow-sm space-y-5">
+              <div id="result-overview" className="scroll-mt-32 bg-white border border-[#DFE3E8] rounded-2xl p-4 sm:p-6 shadow-sm space-y-5">
                 {/* Result glance: score, rank and cutoff verdict */}
                 <div className="grid grid-cols-3 gap-2 text-center" aria-label="Result summary">
                   <div className="rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] px-2 py-3 min-w-0">
@@ -2550,6 +2606,30 @@ export default function AnswerKeyCheckerPanel({
                 );
               })()}
 
+              <div className="pt-1">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-[#102A43]">Rank &amp; Cutoff</h3>
+                <p className="text-[12px] text-[#5B6570]">Category-wise expected cutoff for your zone. All India figures are a reference distribution only.</p>
+              </div>
+
+              <div id="category-cutoff" className="scroll-mt-32">
+              {/* Category-wise expected cutoff for own zone; All India reference only,
+                  sample size per row, PDF + CSV for creators. */}
+              <CategoryCutoffTable
+                examPreset={result.examPreset || examPreset}
+                examTitle={result.examTitle}
+                zoneCode={zoneCode}
+                category={category}
+                score={activeMeritScore}
+                maxMarks={activeMeritMax || null}
+              />
+              </div>
+
+              <div id="result-analysis" className="scroll-mt-32 space-y-5">
+              <div className="pt-1">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-[#102A43]">Analysis</h3>
+                <p className="text-[12px] text-[#5B6570]">Where your marks went, what-if scenarios, objection help and your next step.</p>
+              </div>
+
               <WhereMarksWent result={result} />
 
               <WhatIfSimulator
@@ -2558,17 +2638,26 @@ export default function AnswerKeyCheckerPanel({
                 normalisedScore={liveNormEst?.normalizedScore ?? null}
               />
 
+              <div id="objection-helper" className="scroll-mt-32">
               <ObjectionHelper
                 result={result}
                 objectionData={objectionData}
                 onToggleFlag={handleToggleQuestionFlag}
               />
+              </div>
 
               <NextStepPlan
                 result={result}
                 onNavigateRoute={onNavigateRoute}
                 onStartWeakDrill={handleLaunchWeakDrill}
               />
+              </div>
+
+              <div id="result-share" className="scroll-mt-32 space-y-5">
+              <div className="pt-1">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-[#102A43]">Share</h3>
+                <p className="text-[12px] text-[#5B6570]">Share your result card or challenge a friend — name and roll number are never shared.</p>
+              </div>
 
               {/* Privacy-safe mapping: only shareable fields are passed —
                   candidate name and roll number never reach the card. */}
@@ -2587,17 +2676,7 @@ export default function AnswerKeyCheckerPanel({
                 shareUrl={directCheckerUrl}
               />
 
-              {/* Category-wise expected cutoff for own zone; All India reference only,
-                  sample size per row, PDF + CSV for creators. */}
-              <CategoryCutoffTable
-                examPreset={result.examPreset || examPreset}
-                examTitle={result.examTitle}
-                zoneCode={zoneCode}
-                category={category}
-                score={activeMeritScore}
-                maxMarks={activeMeritMax || null}
-              />
-
+              <div id="friend-challenge" className="scroll-mt-32">
               {/* Dost ko challenge: score + rank deep link, no name/roll. */}
               <ChallengeFriendCard
                 score={activeMeritScore}
@@ -2607,6 +2686,13 @@ export default function AnswerKeyCheckerPanel({
                 examTitle={result.examTitle}
                 challengeUrl={shareUrl}
               />
+              </div>
+              </div>
+
+              <div className="pt-1">
+                <h3 className="font-display text-base sm:text-lg font-extrabold text-[#102A43]">More Analysis</h3>
+                <p className="text-[12px] text-[#5B6570]">Compare checks, rank history, shift analytics and question-wise review.</p>
+              </div>
 
               <CompareChecks
                 key={currentCheckId || 'compare-checks'}
@@ -3000,19 +3086,77 @@ export default function AnswerKeyCheckerPanel({
             </div>
           )}
         </div>
-      </div>
 
       <AnswerKeyHowItWorks />
 
-      {/* Marks distribution + top 10 (All India / zone-wise) with free PDF report */}
-      <AnswerKeyDistribution
-        examPreset={activeExamPreset}
-        examLabel={activePresetObj.label}
-        shiftKey={result?.shiftKey || null}
-        cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
-        cutoffZoneCode={zoneCode || null}
-        category={category}
-      />
+      {/* PUBLIC DATA — open to everyone, no answer-key check or login needed.
+          YouTubers, bloggers and teachers can use and download this directly. */}
+      <section id="public-data" aria-label="Public marks data" className="scroll-mt-20 space-y-5">
+        <div>
+          <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">Public Data — No Check Needed</h3>
+          <p className="text-[13px] text-[#5B6570] mt-0.5 max-w-2xl">
+            Toppers, marks distribution and category-wise ranges from students who checked here.
+            Free for everyone to view and download — no answer key paste, no login.
+            Cutoff is decided zone-wise; All India figures are a reference distribution only.
+          </p>
+        </div>
+
+        {/* Marks distribution + top 10 (All India / zone-wise) with free PDF report */}
+        <div id="toppers-distribution" className="scroll-mt-20">
+          <AnswerKeyDistribution
+            examPreset={activeExamPreset}
+            examLabel={activePresetObj.label}
+            shiftKey={result?.shiftKey || null}
+            cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
+            cutoffZoneCode={zoneCode || null}
+            category={category}
+          />
+        </div>
+
+        {/* Public category table (before any check). After a check, the same
+            table with your score highlighted sits in Rank & Cutoff above. */}
+        {!result && !embeddedInPredictor && (
+          <div id="category-cutoff" className="scroll-mt-20">
+            <CategoryCutoffTable
+              examPreset={activeExamPreset}
+              examTitle={activePresetObj.label}
+              zoneCode={zoneCode}
+              category={category}
+              score={null}
+              maxMarks={activePresetObj.maxMarks || null}
+            />
+          </div>
+        )}
+
+        {/* Download reports hub for creators */}
+        <div id="download-reports" className="scroll-mt-20 rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-6 shadow-sm space-y-3">
+          <h4 className="text-sm sm:text-base font-extrabold text-[#102A43] flex items-center gap-2">
+            <Download className="w-4 h-4 text-[#1E7A46]" /> Download Reports — Free PDF &amp; CSV
+          </h4>
+          <p className="text-[12px] text-[#5B6570]">For videos, blogs and classes. Every report shows its sample size, so your audience can judge the data.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {[
+              { title: 'Toppers & distribution PDF', desc: 'Top 10, distribution and category breakdown', href: '#toppers-distribution', target: 'toppers-distribution' },
+              { title: 'Category cutoff PDF & CSV', desc: 'UR, OBC, EWS, SC, ST ranges with sample size', href: '#category-cutoff', target: 'category-cutoff' },
+              { title: 'Shift-wise marks report', desc: 'Shift averages and normalisation estimates', href: `/shift-wise-marks-analysis?exam=${activeExamPreset}`, route: `shift-wise-marks-analysis?exam=${activeExamPreset}` },
+              { title: 'Toughest questions PDF', desc: 'Most missed questions from every shift', href: `/toughest-questions?exam=${activeExamPreset}`, route: `toughest-questions?exam=${activeExamPreset}` },
+            ].map((d) => (
+              <a
+                key={d.title}
+                href={d.href}
+                onClick={(e) => { e.preventDefault(); if (d.route) goRoute(d.route); else scrollToSection(d.target); }}
+                className="flex items-center justify-between gap-3 rounded-xl border border-[#DFE3E8] px-3.5 py-3 hover:border-[#BFD9F2] active:bg-[#F7F9FB] transition-colors min-w-0"
+              >
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-extrabold text-[#102A43]">{d.title}</span>
+                  <span className="block text-[12px] text-[#5B6570]">{d.desc}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#7A8794] shrink-0" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Marking rule and normalisation, in student language */}
 
