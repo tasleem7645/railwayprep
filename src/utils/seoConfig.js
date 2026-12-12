@@ -1267,6 +1267,9 @@ export const ROUTE_ALIASES = {
   'rrb-alp-study-plan': 'study-plan/rrb-alp',
   'hi/ntpc-study-plan': 'hi/study-plan/rrb-ntpc',
   'hi/alp-study-plan': 'hi/study-plan/rrb-alp',
+  // Guessed short URL for the checker; canonical stays the tools route
+  // (alias is excluded from the sitemap, canonical tag points there).
+  'answer-key-checker': 'tools/rrb-answer-key-calculator',
 };
 
 export function isExamLandingRoute(routeKey = '') {
