@@ -9,6 +9,7 @@ import { initAnalytics } from './analytics';
 import { UPDATE_AVAILABLE_EVENT, runLegacyStorageMigration } from './utils/appUpdate';
 import { initTheme } from './utils/theme';
 import { initAndroidAppUpdateCheck } from './utils/appUpdateCheck';
+import { initAndroidAppAuthCallback } from './utils/androidAppAuth';
 
 // GA4: no-op unless VITE_GA_MEASUREMENT_ID is set at build time AND the
 // user has accepted non-essential cookies (see src/analytics.js).
@@ -58,6 +59,7 @@ window.addEventListener('unhandledrejection', (event) => {
 runLegacyStorageMigration();
 initTheme();
 initAndroidAppUpdateCheck();
+initAndroidAppAuthCallback();
 
 // Register the network-first service worker in production and keep it
 // fresh forever: update checks on load, focus, visibility return and every

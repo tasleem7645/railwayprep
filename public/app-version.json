@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
-  "versionCode": 2,
+  "version": "1.0.2",
+  "versionCode": 3,
   "apkUrl": "/downloads/railwayprep.apk",
-  "sizeBytes": 4567511,
-  "notes": "Fixes a crash on launch in version 1.0.0."
+  "sizeBytes": 4682396,
+  "notes": "Fixes Google sign-in inside the app: sign-in now opens securely in the browser and returns to the app."
 }

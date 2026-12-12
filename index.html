@@ -73,6 +73,53 @@
         if (tc) tc.content = dark ? '#0B1622' : '#102A43';
       } catch (e) {}
     </script>
+    <script>
+      // Android app Google sign-in callback. The app starts OAuth in the
+      // system browser (Google blocks sign-in inside WebViews); Supabase
+      // sends the browser back here with ?appauth=callback&code=... (or,
+      // if that redirect is not allow-listed, to the Site URL with just
+      // ?code=...). Forward the code to the app through its deep link so
+      // the session is created inside the app, where the PKCE verifier
+      // lives. A normal browser login has its verifier in this browser's
+      // storage and is left completely untouched.
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var code = params.get('code');
+          var error = params.get('error') || params.get('error_description');
+          var fromApp = params.get('appauth') === 'callback';
+          if (!fromApp) {
+            if (!code || params.get('type')) return;
+            var hasVerifier = false;
+            try {
+              for (var i = 0; i < localStorage.length; i += 1) {
+                var k = localStorage.key(i) || '';
+                if (k.indexOf('code-verifier') !== -1) { hasVerifier = true; break; }
+              }
+            } catch (e) {}
+            var ref = document.referrer || '';
+            if (hasVerifier || ref.indexOf('supabase.co') === -1) return;
+          }
+          if (!code && !error) return;
+          var deepLink = 'com.railwayprep.app://auth-callback' + window.location.search;
+          window.location.replace(deepLink);
+          // If the app is not installed the deep link goes nowhere; offer
+          // a clear way forward instead of a blank page.
+          setTimeout(function () {
+            if (document.getElementById('rp-app-callback')) return;
+            var box = document.createElement('div');
+            box.id = 'rp-app-callback';
+            box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#F5F8FC;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;text-align:center';
+            box.innerHTML =
+              '<div><h1 style="color:#102A43;font-size:22px;margin:0 0 10px">Almost done</h1>' +
+              '<p style="color:#5B6B7C;font-size:15px;line-height:1.5;margin:0 0 20px">Tap below to finish signing in inside the RailwayPrep app.</p>' +
+              '<a href="' + deepLink + '" style="display:inline-block;background:#C24E0A;color:#fff;font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none">Open RailwayPrep App</a>' +
+              '<p style="margin:18px 0 0"><a href="/" style="color:#1D6FB8;font-weight:700">Continue in browser instead</a></p></div>';
+            document.body.appendChild(box);
+          }, 1600);
+        } catch (e) {}
+      })();
+    </script>
     <style id="rp-critical">
       html{background:#F5F8FC}html.dark{background:#0B1622}
       body{margin:0;background:#F5F8FC;color:#1C2733;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}

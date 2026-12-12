@@ -70,3 +70,21 @@ Not included yet. Firebase Cloud Messaging needs a Firebase project and
 its `google-services.json` in `android/app/`, plus a server sender — that
 requires the owner's Google account, so it is a pending owner step. The
 app works fully without it.
+
+## Google sign-in in the app (v1.0.2)
+
+Google blocks OAuth inside embedded WebViews, so the app opens the
+Supabase Google OAuth page in a Chrome Custom Tab (Capacitor Browser
+plugin) and returns through the `com.railwayprep.app://auth-callback`
+deep link (Capacitor App plugin, intent-filter in AndroidManifest).
+The flow is PKCE: the code verifier stays in the app WebView storage,
+and `src/utils/androidAppAuth.js` exchanges the returned code for a
+session inside the app. Supabase redirects the browser to
+`https://railwayprep.com/?appauth=callback&code=...`; an inline script
+in `index.html` forwards that to the deep link. If the appauth redirect
+is not on the Supabase redirect allow list, Supabase falls back to the
+Site URL with just `?code=...` — the same script detects that (a code
+with no PKCE verifier in the browser storage, arriving from Supabase)
+and forwards it too, so no dashboard change is required. Normal
+browser logins have their verifier in the browser and are untouched.
+Email/password login works in the app as before.

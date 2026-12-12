@@ -25,6 +25,8 @@ import {
 import { trackEvent } from '../analytics';
 import ExamPreferencePicker from './ExamPreferencePicker';
 import { loadExamPreferences, saveExamPreferences, examById } from '../utils/examPreferences';
+import { isAndroidApp } from '../utils/appUpdateCheck';
+import { startGoogleSignInInApp } from '../utils/androidAppAuth';
 
 const isPasswordRecoveryUrl = () => {
   try {
@@ -49,7 +51,13 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  const useGis = useMemo(() => shouldUseGoogleIdentityServices(), []);
+  // Google sign-in cannot run inside the app WebView, so in the Android
+  // app we skip the GIS button and use the browser + deep-link flow.
+  const inAndroidApp = useMemo(() => isAndroidApp(), []);
+  const useGis = useMemo(
+    () => !inAndroidApp && shouldUseGoogleIdentityServices(),
+    [inAndroidApp]
+  );
   const [gisState, setGisState] = useState(() => (useGis ? 'loading' : 'fallback'));
   const googleBtnContainerRef = useRef(null);
   const rawNonceRef = useRef('');
@@ -104,7 +112,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (err) {
       setErrorMsg(
         err?.message ||
-          'Google sign-in failed. Please try again, or use the alternate Google sign-in below.'
+          'Google sign-in failed. Please try again, or log in with your email and password below.'
       );
       setLoading(false);
       try {
@@ -168,6 +176,13 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setErrorMsg('');
     setLoading(true);
     try {
+      if (inAndroidApp) {
+        // Opens Google sign-in in the system browser and returns to the
+        // app through a deep link (see utils/androidAppAuth.js).
+        await startGoogleSignInInApp();
+        setLoading(false);
+        return;
+      }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -343,9 +358,14 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       {gisState === 'ready' && (
         <div className="mt-2 text-center">
           <button type="button" onClick={handleGoogleOAuthFallback} disabled={loading} className="text-[12px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50">
-            Popup blocked or in-app browser? Use alternate Google sign-in
+            Having trouble with the Google button? Use alternate Google sign-in
           </button>
         </div>
+      )}
+      {inAndroidApp && (
+        <p className="mt-2 text-center text-[12.5px] leading-relaxed text-[#5B6B7C]">
+          Google sign-in opens securely in your browser and brings you back to the app.
+        </p>
       )}
       <div className="flex items-center gap-3 my-4" aria-hidden="true">
         <div className="flex-1 h-px bg-[#DCE6F0]" />
