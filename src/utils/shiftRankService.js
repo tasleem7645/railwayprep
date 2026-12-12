@@ -68,6 +68,8 @@ export function buildRankCompareUrl({
   examTitle = '',
   friendScore = null,
   friendAcc = null,
+  friendRank = null,
+  friendMax = null,
   routePath = '/tools/rrb-answer-key-calculator',
   refCode = '',
   origin = 'https://railwayprep.com',
@@ -84,6 +86,13 @@ export function buildRankCompareUrl({
   if (friendAcc !== null && friendAcc !== undefined && Number.isFinite(Number(friendAcc))) {
     sp.set('fa', String(friendAcc));
   }
+  // Challenge-a-friend: rank + max marks only. Name/roll never enter the URL.
+  if (friendRank !== null && friendRank !== undefined && Number.isFinite(Number(friendRank)) && Number(friendRank) > 0) {
+    sp.set('fr', String(Math.round(Number(friendRank))));
+  }
+  if (friendMax !== null && friendMax !== undefined && Number.isFinite(Number(friendMax)) && Number(friendMax) > 0) {
+    sp.set('fm', String(friendMax));
+  }
   if (refCode && String(refCode).trim().length >= 4) {
     sp.set('ref', String(refCode).trim().toUpperCase());
   }
@@ -99,8 +108,12 @@ export function parseRankShareParams(search = '') {
   const faRaw = sp.get('fa');
   const friendScore = fsRaw !== null && Number.isFinite(Number(fsRaw)) ? Number(fsRaw) : null;
   const friendAcc = faRaw !== null && Number.isFinite(Number(faRaw)) ? Number(faRaw) : null;
+  const frRaw = sp.get('fr');
+  const fmRaw = sp.get('fm');
+  const friendRank = frRaw !== null && Number.isFinite(Number(frRaw)) && Number(frRaw) > 0 ? Math.round(Number(frRaw)) : null;
+  const friendMax = fmRaw !== null && Number.isFinite(Number(fmRaw)) && Number(fmRaw) > 0 ? Number(fmRaw) : null;
   if (!exam && !shift && friendScore === null) return null;
-  return { exam, shift, label, friendScore, friendAcc };
+  return { exam, shift, label, friendScore, friendAcc, friendRank, friendMax };
 }
 
 function readLocalShiftScores(shiftKey) {

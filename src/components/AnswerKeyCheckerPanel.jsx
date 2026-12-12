@@ -56,6 +56,10 @@ import NextStepPlan from './answerKey/NextStepPlan';
 import ShareResultCard from './answerKey/ShareResultCard';
 import CompareChecks from './answerKey/CompareChecks';
 import RankHistoryGraph, { appendRankSnapshot } from './answerKey/RankHistoryGraph';
+import CategoryCutoffTable from './answerKey/CategoryCutoffTable';
+import ChallengeFriendCard from './answerKey/ChallengeFriendCard';
+import RankChangeBanner from './answerKey/RankChangeBanner';
+import { rankChangeFromSnapshots, describeRankChange } from '../utils/rankChange';
 import {
   loadPreviousChecks, savePreviousCheck, updatePreviousCheck,
   deletePreviousCheck, clearPreviousChecks, previousCheckId,
@@ -305,6 +309,8 @@ export default function AnswerKeyCheckerPanel({
       setFriendBenchmark({
         score: shared.friendScore,
         acc: shared.friendAcc,
+        rank: shared.friendRank ?? null,
+        maxMarks: shared.friendMax ?? null,
         label: shared.label || 'Friend Shift Score',
       });
     }
@@ -818,6 +824,8 @@ export default function AnswerKeyCheckerPanel({
         examTitle: result.shiftTime || result.examTitle,
         friendScore: activeMeritScore,
         friendAcc: result.meritSummary?.accuracy ?? result.accuracy,
+        friendRank: rankReport?.shiftStats?.overall_rank ?? null,
+        friendMax: activeMeritMax || null,
         routePath: `/${activeRouteSlug}`,
         refCode: profile?.referral_code || '',
       })
@@ -1240,6 +1248,9 @@ export default function AnswerKeyCheckerPanel({
           </div>
         )}
 
+        {/* Rank-change khabar: in-app only, probed quietly on revisit */}
+        <RankChangeBanner onRecheck={handleRecheckPrevious} onMoved={() => setPreviousChecks(loadPreviousChecks())} />
+
         {/* Previous checks: multiple students, remembered on this device */}
         <PreviousChecks
           checks={previousChecks}
@@ -1259,11 +1270,13 @@ export default function AnswerKeyCheckerPanel({
             <Swords className="w-5 h-5 text-[#C24E0A] shrink-0" />
             <div className="text-xs">
               <div className="font-black text-[#C24E0A]">
-                Shiftmate Head-to-Head Challenge: Target {friendBenchmark.score}{' '}
-                {friendBenchmark.acc ? `(${friendBenchmark.acc}% Accuracy)` : ''}
+                Your friend scored {friendBenchmark.score}
+                {friendBenchmark.maxMarks ? `/${friendBenchmark.maxMarks}` : ''}
+                {friendBenchmark.rank ? ` · Live Rank #${friendBenchmark.rank}` : ''}
+                {friendBenchmark.acc ? ` · ${friendBenchmark.acc}% accuracy` : ''}
               </div>
               <div className="text-[11px] text-[#3D4A57]">
-                Enter your Digialm link or score below to see how you compare with your shiftmate.
+                Paste your answer key link below to compare — see who scored more, head-to-head.
               </div>
             </div>
           </div>
@@ -2514,6 +2527,20 @@ export default function AnswerKeyCheckerPanel({
                   what-if, objection helper, next-step plan, share card,
                   compare students, rank history. Merit chance sits with
                   the score/rank glance at the top of the scorecard. */}
+              {(() => {
+                const change = currentCheck ? rankChangeFromSnapshots(currentCheck.history) : null;
+                const fresh = change?.at && Date.now() - change.at < 15 * 60 * 1000;
+                if (!change || !fresh) return null;
+                return (
+                  <div role="status" className="rounded-2xl bg-[#EEF5FC] border border-[#BFD9F2] px-4 py-3 text-sm font-extrabold text-[#102A43]">
+                    {describeRankChange(change)}
+                    <span className="block text-[11.5px] font-semibold text-[#5B6570] mt-0.5">
+                      Rank updates show here when you open RailwayPrep — no notification is sent.
+                    </span>
+                  </div>
+                );
+              })()}
+
               <WhereMarksWent result={result} />
 
               <WhatIfSimulator
@@ -2549,6 +2576,27 @@ export default function AnswerKeyCheckerPanel({
                   percentile: rankReport?.shiftStats?.percentile ?? null,
                 }}
                 shareUrl={directCheckerUrl}
+              />
+
+              {/* Category-wise expected cutoff: All India / own zone,
+                  sample size per row, PDF + CSV for creators. */}
+              <CategoryCutoffTable
+                examPreset={result.examPreset || examPreset}
+                examTitle={result.examTitle}
+                zoneCode={zoneCode}
+                category={category}
+                score={activeMeritScore}
+                maxMarks={activeMeritMax || null}
+              />
+
+              {/* Dost ko challenge: score + rank deep link, no name/roll. */}
+              <ChallengeFriendCard
+                score={activeMeritScore}
+                maxMarks={activeMeritMax || null}
+                rank={rankReport?.shiftStats?.overall_rank ?? null}
+                rankTotal={rankReport?.shiftStats?.total_in_shift ?? null}
+                examTitle={result.examTitle}
+                challengeUrl={shareUrl}
               />
 
               <CompareChecks

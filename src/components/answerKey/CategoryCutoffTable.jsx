@@ -1,0 +1,218 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Table2, Download, FileSpreadsheet, Info } from 'lucide-react';
+import {
+  fetchCategoryCutoffTable,
+  estimateCategoryCutoff,
+  downloadCategoryCutoffCsv,
+  openCategoryCutoffPdf,
+  zoneDisplayName,
+} from '../../utils/categoryCutoff';
+import { RRB_ZONES } from '../../utils/cutoffCalculator';
+
+/**
+ * CategoryCutoffTable — Stitch design "RailwayPrep Answer Key Result
+ * Additions": category-wise expected cutoff (UR/OBC/EWS/SC/ST + PwBD/
+ * Ex-Serviceman) with All India / student's zone toggle, sample size per
+ * row, early-data honesty, PDF + CSV download. Aggregates only.
+ *
+ * Props: examPreset, examTitle, zoneCode (student's own zone, may be ''),
+ * category (highlight row), score (optional, for a vs-range chip),
+ * maxMarks (optional).
+ */
+
+const fmt = (n, d = 1) => (n == null || Number.isNaN(Number(n)) ? '—' : Number(n).toFixed(d));
+
+export default function CategoryCutoffTable({
+  examPreset,
+  examTitle = '',
+  zoneCode = '',
+  category = '',
+  score = null,
+  maxMarks = null,
+}) {
+  const hasZone = Boolean(zoneCode && zoneCode !== 'ALL' && RRB_ZONES.some((z) => z.code === zoneCode));
+  const [scope, setScope] = useState(hasZone ? 'zone' : 'all_india');
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => { setScope(hasZone ? 'zone' : 'all_india'); }, [hasZone, zoneCode]);
+
+  useEffect(() => {
+    let alive = true;
+    setLoading(true);
+    setFailed(false);
+    fetchCategoryCutoffTable({ examPreset, zoneCode: hasZone ? zoneCode : 'ALL' })
+      .then((d) => { if (alive) setData(d); })
+      .catch(() => { if (alive) setFailed(true); })
+      .finally(() => { if (alive) setLoading(false); });
+    return () => { alive = false; };
+  }, [examPreset, zoneCode, hasZone]);
+
+  const scopeZoneCode = scope === 'zone' && hasZone ? zoneCode : 'ALL';
+  const scopeLabel = scope === 'zone' && hasZone ? `RRB ${zoneDisplayName(zoneCode)}` : 'All India';
+
+  const rows = useMemo(() => {
+    const raw = Array.isArray(data?.rows) ? data.rows : [];
+    return raw.map((r) => {
+      const slice = scope === 'zone' && hasZone ? r.zone : r.all_india;
+      return {
+        category: r.category,
+        label: r.label,
+        slice: slice || { n: 0 },
+        estimate: estimateCategoryCutoff({
+          examPreset,
+          zoneCode: scopeZoneCode,
+          category: r.category,
+          slice,
+          maxMarks: maxMarks || data?.max_marks || null,
+        }),
+      };
+    });
+  }, [data, scope, hasZone, examPreset, scopeZoneCode, maxMarks]);
+
+  const totalStudents = rows
+    .filter((r) => !['PwBD', 'EXSM'].includes(r.category))
+    .reduce((sum, r) => sum + Number(r.slice?.n || 0), 0);
+  const isEarly = totalStudents < 30;
+  const myRow = rows.find((r) => r.category === category) || null;
+
+  const onPdf = () => openCategoryCutoffPdf({ examTitle, scopeLabel, rows, totalStudents });
+  const onCsv = () => downloadCategoryCutoffCsv({ examTitle, scopeLabel, rows });
+
+  return (
+    <section aria-label="Category-wise expected cutoff" className="rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-5 space-y-3">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <h3 className="text-base sm:text-lg font-black text-[#102A43] inline-flex items-center gap-2">
+          <Table2 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
+          Category-wise Expected Cutoff
+        </h3>
+        {isEarly && !loading && (
+          <span className="px-2.5 py-1 rounded-full bg-[#EEF5FC] border border-[#BFD9F2] text-[#1D6FB8] text-[11px] font-bold">
+            Early estimate
+          </span>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Cutoff scope">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={scope === 'all_india'}
+          onClick={() => setScope('all_india')}
+          className={`min-h-[40px] px-4 py-2 rounded-full text-[13px] font-extrabold border cursor-pointer transition-colors ${
+            scope === 'all_india'
+              ? 'bg-[#102A43] text-white rp-keep-white border-[#102A43]'
+              : 'bg-[#EEF5FC] text-[#1D6FB8] border-[#BFD9F2]'
+          }`}
+        >
+          All India
+        </button>
+        {hasZone && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={scope === 'zone'}
+            onClick={() => setScope('zone')}
+            className={`min-h-[40px] px-4 py-2 rounded-full text-[13px] font-extrabold border cursor-pointer transition-colors ${
+              scope === 'zone'
+                ? 'bg-[#102A43] text-white rp-keep-white border-[#102A43]'
+                : 'bg-[#EEF5FC] text-[#1D6FB8] border-[#BFD9F2]'
+            }`}
+          >
+            RRB {zoneDisplayName(zoneCode)}
+          </button>
+        )}
+      </div>
+
+      {loading ? (
+        <div className="h-40 rounded-xl rp-shimmer" aria-busy="true" aria-label="Loading category cutoff" />
+      ) : failed ? (
+        <p className="text-[13px] text-[#5B6570] leading-relaxed">
+          Category cutoff data could not be loaded right now. Your score and rank above are unaffected — please try again in a little while.
+        </p>
+      ) : (
+        <>
+          <div className="overflow-x-auto -mx-1 px-1">
+            <table className="w-full text-[13px] sm:text-[13.5px]">
+              <thead>
+                <tr className="text-left text-[10.5px] sm:text-[11px] uppercase tracking-wide text-[#5B6570] border-b border-[#DFE3E8]">
+                  <th className="py-2 pr-1.5 font-bold">Category</th>
+                  <th className="py-2 px-1.5 font-bold">Expected cutoff</th>
+                  <th className="py-2 pl-1.5 font-bold text-right">Students</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => {
+                  const mine = category && r.category === category;
+                  return (
+                    <tr key={r.category} className={`border-b border-[#EEF2F6] ${mine ? 'bg-[#FFF3EA]' : ''}`}>
+                      <td className="py-2.5 pr-1.5 font-extrabold text-[#102A43]">
+                        {r.category === 'UR' ? 'UR' : r.label}
+                        {mine && (
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#C24E0A] text-white rp-keep-white text-[9px] font-black align-middle">
+                            YOU
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-2.5 px-1.5 font-bold text-[#102A43] tabular-nums whitespace-nowrap">
+                        {fmt(r.estimate.low)} – {fmt(r.estimate.high)}
+                        {r.estimate.confidence === 'early' && (
+                          <span className="block text-[10.5px] font-bold text-[#7A8794]">early estimate</span>
+                        )}
+                      </td>
+                      <td className="py-2.5 pl-1.5 text-right text-[#5B6570] font-semibold tabular-nums">
+                        {Number(r.slice?.n || 0).toLocaleString('en-IN')}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {score != null && myRow && (
+            <p className="text-[12.5px] font-bold text-[#102A43] bg-[#F8FAFC] border border-[#DFE3E8] rounded-xl px-3 py-2.5 leading-relaxed">
+              Your score {fmt(score, 2)} vs {category} expected range {fmt(myRow.estimate.low)} – {fmt(myRow.estimate.high)} ({scopeLabel}):
+              {' '}
+              <span className={score >= myRow.estimate.high ? 'text-[#1E7A46]' : score >= myRow.estimate.low ? 'text-[#B45309]' : 'text-[#BE123C]'}>
+                {score >= myRow.estimate.high
+                  ? 'above the estimated range'
+                  : score >= myRow.estimate.low
+                    ? 'inside the estimated range — borderline'
+                    : 'below the estimated range'}
+              </span>
+            </p>
+          )}
+
+          <p className="text-[12px] text-[#5B6570] leading-relaxed inline-flex items-start gap-1.5">
+            <Info className="w-3.5 h-3.5 shrink-0 mt-px text-[#1D6FB8]" aria-hidden="true" />
+            <span>
+              {isEarly
+                ? `Early estimate based on ${totalStudents.toLocaleString('en-IN')} student score${totalStudents === 1 ? '' : 's'} checked so far in this scope, blended with the historical benchmark. Figures will move as more students check.`
+                : `Based on ${totalStudents.toLocaleString('en-IN')} student scores checked in this scope, blended with the historical benchmark.`}
+              {' '}PwBD and Ex-Serviceman are horizontal reservations. This is not the official RRB cutoff.
+            </span>
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={onPdf}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
+            </button>
+            <button
+              type="button"
+              onClick={onCsv}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-white border border-[#102A43] text-[#102A43] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            >
+              <FileSpreadsheet className="w-4 h-4" aria-hidden="true" /> Download CSV
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}

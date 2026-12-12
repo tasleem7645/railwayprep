@@ -25,6 +25,7 @@ import {
 } from '../utils/liveTestSchedule';
 import { useLiveRegistration } from './useLiveRegistration';
 import StreakCard from './StreakCard';
+import RankChangeBanner from './answerKey/RankChangeBanner';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -548,6 +549,10 @@ export default function HomeExactA({
             {dailyCards}
           </div>
         </section>
+
+        {/* Rank-change khabar: renders only when a saved check's rank
+            actually moved; homepage stays exactly as approved otherwise. */}
+        <RankChangeBanner compact onRecheck={() => (onNavigate ? onNavigate({ tab: 'tools/rrb-answer-key-calculator' }) : onSetActiveTab?.('tools/rrb-answer-key-calculator'))} />
 
         {/* Pass Pro banner */}
         <StreakCard studyStreak={studyStreak} user={user} onOpenAuth={onOpenAuth} onClaimed={onStreakClaimed} />

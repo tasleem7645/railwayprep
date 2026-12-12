@@ -25,6 +25,7 @@ import {
   exportMarksAnalysisPdf,
   exportToppersCsv,
 } from '../utils/cutoffPredictor';
+import CategoryCutoffTable from './answerKey/CategoryCutoffTable';
 import PdfLanguageSelector from './PdfLanguageSelector';
 import { getSavedPdfLanguage } from '../utils/bilingualPdf';
 
@@ -376,6 +377,18 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           <Download className="w-4 h-4" aria-hidden="true" /> Shift-wise Report PDF — All Shifts
         </a>
       </section>
+
+      {/* Category-wise expected cutoff — public, no link needed */}
+      <div className="mt-5">
+        <CategoryCutoffTable
+          examPreset={examPreset}
+          examTitle={preset.label}
+          zoneCode={myZone || (viewZoneCode !== 'ALL' ? viewZoneCode : '')}
+          category={category !== 'ALL' ? category : ''}
+          score={marksNum}
+          maxMarks={preset.maxMarks}
+        />
+      </div>
 
       {/* Primary flow: paste answer-key link (same 1-action checker) */}
       <section className="mt-5" aria-label="Paste your answer key link">
