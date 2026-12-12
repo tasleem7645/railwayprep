@@ -132,6 +132,7 @@ const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageVi
 const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
 const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView'), lazy);
 const AiPersonalMockView = lazyWithRetry(() => import('./components/AiPersonalMockView'), lazy);
+const CutoffPredictorView = lazyWithRetry(() => import('./components/CutoffPredictorView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -618,6 +619,10 @@ export default function App() {
     const safeOpts = opts && typeof opts === 'object' ? opts : {};
     if (safeOpts.examId) {
       setActiveExamId(safeOpts.examId);
+    }
+    if (tab === 'cutoff-predictor' && safeOpts.search) {
+      setActiveTab('cutoff-predictor', safeOpts.search);
+      return;
     }
     if (tab === 'pyq-explorer' && safeOpts.search) {
       setActiveTab('pyq-explorer', safeOpts.search);
@@ -2100,6 +2105,14 @@ export default function App() {
               onNavigateTab={handleNavigateFromFooter}
             />
           )}
+          {activeTab === 'cutoff-predictor' && (
+            <>
+              <CutoffPredictorView onNavigateTab={handleNavigateFromFooter} user={session?.user || null} profile={profile} hasPassPro={hasPassPro} onOpenAuth={(msg) => openAuthPrompt(msg || '')} onOpenPassPro={(tab) => openPassProModal(tab)} />
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
           {(activeTab === 'live-tests' || activeTab === 'challenge') && (
             <LiveTestsView
               railwayTests={railwayTests}
@@ -2347,7 +2360,8 @@ export default function App() {
                 onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onOpenPassPro={(tab) => openPassProModal(tab)}
                 onNavigateRoute={(routeKey) => {
-                  setActiveTab(routeKey, '');
+                  const [tab, search] = String(routeKey || '').split('?');
+                  setActiveTab(tab, search ? `?${search}` : '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />

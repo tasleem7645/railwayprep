@@ -3,7 +3,7 @@ import {
   Home, ClipboardList, FileText, BookOpen, Radio, Zap, Trophy, PenLine,
   KeyRound, Wrench, HelpCircle, Newspaper, Megaphone, Gift, Moon,
   Languages, Crown, Headset, Settings, ArrowLeftRight, X, Flag, Flame,
-  CalendarDays, BarChart3, FileDown, Medal, Sparkles,
+  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target,
 } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import {
@@ -403,6 +403,9 @@ export default function SidePanel({
               onClick={() => run(onOpenMistakes)} />
             <Row icon={KeyRound} label="Answer Key Checker" tab="tools/rrb-answer-key-calculator" chip="bg-[#EEF4FB] text-[#102A43]"
               onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })} />
+            <Row icon={Target} label="Cutoff Predictor" tab="cutoff-predictor" chip="bg-[#FFF3EC] text-[#C24E0A]"
+              right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
+              onClick={() => go({ tab: 'cutoff-predictor', search: '' })} />
             <Row icon={Wrench} label="Free Tools" tab="tools" chip="bg-[#EEF4FB] text-[#33506E]"
               onClick={() => go({ tab: 'tools', search: '' })} />
           </nav>

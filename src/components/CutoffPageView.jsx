@@ -251,6 +251,11 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
               </a>
             </li>
             <li>
+              <a href="/cutoff-predictor" onClick={nav('cutoff-predictor')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
+                Cutoff Predictor — check your marks against real student data <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
               <a href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 Zone cutoff &amp; competition explorer tool <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>

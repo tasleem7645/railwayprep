@@ -1783,19 +1783,22 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
         </section>
       </article>`;
-  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard' || route.routeKey === 'ai-personal-mock') {
+  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard' || route.routeKey === 'ai-personal-mock' || route.routeKey === 'cutoff-predictor') {
     const isChallenge = route.routeKey === 'challenge';
     const isLeaderboard = route.routeKey === 'leaderboard';
     const isPersonalMock = route.routeKey === 'ai-personal-mock';
+    const isCutoffPredictor = route.routeKey === 'cutoff-predictor';
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : isLeaderboard ? 'Leaderboard' : isPersonalMock ? 'AI Personal Mock' : 'Live Tests'}</p>
-        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : isLeaderboard ? 'Leaderboard — All India Rank Based on Test Scores' : isPersonalMock ? 'AI Personal Mock Test — Built From Your Weak Topics' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : isLeaderboard ? 'Leaderboard' : isPersonalMock ? 'AI Personal Mock' : isCutoffPredictor ? 'Cutoff Predictor' : 'Live Tests'}</p>
+        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : isLeaderboard ? 'Leaderboard — All India Rank Based on Test Scores' : isPersonalMock ? 'AI Personal Mock Test — Built From Your Weak Topics' : isCutoffPredictor ? 'RRB Cutoff Predictor — Zone & Category Wise Estimated Cutoff' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${isChallenge
           ? '<p>Open the challenge link your friend shared to see their score and attempt the same paper. The score in a challenge link is shared by your friend for a friendly comparison; it is not an official rank.</p>'
           : isLeaderboard
           ? '<p>Every student who attempts a mock test on RailwayPrep is included on the All India leaderboard automatically — there is no separate opt-in. Ranks are based on recorded test scores, and the board updates as new attempts are submitted. Attempt a free mock test to see where you stand.</p>'
+          : isCutoffPredictor
+          ? '<p>Select your exam, RRB zone and category and enter your answer-key marks to see the estimated cutoff range from scores students have actually submitted on RailwayPrep, blended with the historical safe-score benchmark. The sample size is always shown, and small samples are labelled early estimates. You also get the marks distribution (All India, zone and category), the top 10 scores, and a downloadable marks analysis PDF for teachers, bloggers and cutoff analysis. This is an estimate based on RailwayPrep student data, not the official RRB cutoff, which is published only by your zone RRB with the result.</p>'
           : isPersonalMock
           ? '<p>Your AI Personal Mock is built from your own performance: topics where your accuracy is low get more questions, mixed with revision questions from the RailwayPrep question bank. Choose 10, 25 or 50 bilingual Hindi + English questions with +1 / -1/3 marking. It is free for everyone and needs no login; a free account syncs your progress across devices. New here? Your first test is a balanced Diagnostic Mock, and the next one targets your weak topics.</p>'
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>

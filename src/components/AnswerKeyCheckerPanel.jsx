@@ -156,6 +156,8 @@ export default function AnswerKeyCheckerPanel({
   onOpenAuth = null,
   onOpenPassPro = null,
   initialRouteKey = 'tools/rrb-answer-key-calculator',
+  onResultChange = null,
+  embeddedInPredictor = false,
 }) {
   const [inputTab, setInputTab] = useState('url'); // 'url' | 'html' | 'manual'
   const [answerKeyUrl, setAnswerKeyUrl] = useState('');
@@ -178,9 +180,9 @@ export default function AnswerKeyCheckerPanel({
   );
   const [manualShiftLabel, setManualShiftLabel] = useState('16 Mar 2026 Shift 1');
   const [manualScoreInput, setManualScoreInput] = useState('68.67');
-  const [category, setCategory] = useState('UR');
+  const [category, setCategory] = useState(() => { try { return localStorage.getItem('railwayprep_ak_category') || 'UR'; } catch { return 'UR'; } });
   const [reservation, setReservation] = useState('none');
-  const [zoneCode, setZoneCode] = useState('ALL');
+  const [zoneCode, setZoneCode] = useState(() => { try { return localStorage.getItem('railwayprep_ak_zone') || 'ALL'; } catch { return 'ALL'; } });
   const [paramedicalPostId, setParamedicalPostId] = useState('all');
   const [difficultyId, setDifficultyId] = useState('moderate');
   const [copiedTelegramInvite, setCopiedTelegramInvite] = useState(false);
@@ -208,6 +210,24 @@ export default function AnswerKeyCheckerPanel({
   const [objectionDraftKey, setObjectionDraftKey] = useState(null);
   const [copiedObjDraft, setCopiedObjDraft] = useState(null);
   const [friendBenchmark, setFriendBenchmark] = useState(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('railwayprep_ak_category', category);
+      localStorage.setItem('railwayprep_ak_zone', zoneCode);
+    } catch { /* private mode */ }
+  }, [category, zoneCode]);
+
+  useEffect(() => {
+    if (!result || typeof onResultChange !== 'function') return;
+    onResultChange({
+      examPreset: result.examPreset || examPreset,
+      marks: result.meritSummary?.rawScore ?? result.rawScore ?? null,
+      zoneCode,
+      category,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, zoneCode, category]);
   const [shiftComparison, setShiftComparison] = useState(null);
   const [objectionData, setObjectionData] = useState({ counts: {}, userFlagged: [], isLive: false });
   const [showBookmarklet, setShowBookmarklet] = useState(false);
@@ -1545,6 +1565,24 @@ export default function AnswerKeyCheckerPanel({
                     </div>
                   </div>
                 </div>
+
+                {!embeddedInPredictor && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const sp = new URLSearchParams({ exam: activePresetObj.id, zone: zoneCode, category, marks: String(activeMeritScore) });
+                    if (onNavigateRoute) onNavigateRoute(`cutoff-predictor?${sp.toString()}`);
+                    else window.location.href = `/cutoff-predictor?${sp.toString()}`;
+                  }}
+                  className="w-full flex items-center justify-between gap-3 rounded-xl bg-[#102A43] px-4 py-3 text-left text-white cursor-pointer"
+                >
+                  <span>
+                    <span className="block text-[14px] font-extrabold">Cutoff Predictor — will {activeMeritScore} marks clear your zone cutoff?</span>
+                    <span className="block text-[12px] text-[#C9DCEC]">Estimated range from real student scores, distribution and marks analysis PDF.</span>
+                  </span>
+                  <ArrowUpRight className="w-5 h-5 shrink-0" aria-hidden="true" />
+                </button>
+                )}
 
                 {/* Official RRB / Digialm Board Header Banner (extracted directly from sheet) */}
                 {result.examBannerUrl && (

@@ -725,6 +725,17 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'cutoff-predictor',
+    path: '/cutoff-predictor',
+    title: 'RRB Cutoff Predictor — Zone & Category Wise Estimated Cutoff | RailwayPrep PRO',
+    description:
+      'Estimate your RRB NTPC, ALP, Group D and Technician cutoff by zone and category from real answer-key scores submitted by students, with marks distribution, top 10 and a downloadable marks analysis PDF. Free, no login needed.',
+    keywords: 'RRB cutoff predictor, NTPC expected cutoff, ALP cutoff zone wise, Group D cutoff category wise, marks analysis',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
     routeKey: 'hi',
     path: '/hi',
     lang: 'hi',
