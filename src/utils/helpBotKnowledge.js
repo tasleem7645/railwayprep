@@ -10,6 +10,8 @@ export const HELP_TOPICS = [
     keywords: ['pass pro', 'price', 'kitne ka', 'kitna', 'cost', '49', 'plan', 'premium', 'pro lena', 'pro chahiye', 'subscription'],
     answer:
       'Pass Pro is ₹49 for a full year. It unlocks all mock tests and PYQs, removes ads, and raises the AI Saarthi limit to 15 questions a day. There is no auto-debit — you renew only if you choose to.',
+    answerHi:
+      'Pass Pro poore ek saal ke liye sirf 49 rupaye ka hai. Isse saare mock test aur PYQ khul jate hain, ads hat jate hain, aur AI Saarthi ki limit roz 15 sawal ho jati hai. Koi auto-debit nahi hai, renew aapki marzi se hoga.',
     actions: [{ label: 'View Pass Pro', type: 'pass' }, { label: 'Pricing page', route: 'pricing' }],
   },
   {
@@ -18,6 +20,8 @@ export const HELP_TOPICS = [
     keywords: ['payment', 'pay', 'upi', 'utr', 'paisa', 'paise', 'kaise karu payment', 'activate', 'paid', 'qr'],
     answer:
       'Pay by UPI on the Pass Pro screen, then enter your UTR (transaction reference) number there. Your Pass is activated after verification, usually within a few hours. Keep the UTR safe until activation is confirmed.',
+    answerHi:
+      'Pass Pro screen par UPI se payment kijiye, phir wahi apna UTR number daliye. Verification ke baad, aam taur par kuch ghanton mein, aapka Pass activate ho jayega. Activation confirm hone tak UTR sambhal kar rakhiye.',
     actions: [{ label: 'Open Pass Pro payment', type: 'pass' }],
   },
   {
@@ -26,6 +30,8 @@ export const HELP_TOPICS = [
     keywords: ['free test', 'free mock', 'muft', 'bina paise', 'free hai', 'trial', 'demo'],
     answer:
       'Yes — many mock tests, the Daily Quiz, Live Tests and the Answer Key Checker are completely free, and you can start a free mock without logging in. Pass Pro only removes the limits and ads.',
+    answerHi:
+      'Haan, bahut saare mock test, Daily Quiz, Live Test aur Answer Key Checker bilkul free hain. Bina login kiye bhi free mock shuru kar sakte hain. Pass Pro sirf limits aur ads hatata hai.',
     actions: [{ label: 'Start a free mock', route: 'mock-tests' }, { label: 'Daily Quiz', route: 'daily-quiz' }],
   },
   {
@@ -34,6 +40,8 @@ export const HELP_TOPICS = [
     keywords: ['signup', 'sign up', 'login', 'log in', 'account', 'register', 'password', 'forgot', 'otp', 'google login'],
     answer:
       'Tap Log In and continue with Google in one tap, or create a free account with email and password. Choose every exam you are preparing for during sign-up — your homepage will be designed around them. Forgot your password? Use "Forgot password" on the login screen.',
+    answerHi:
+      'Log In par tap karke Google se ek tap mein judiye, ya email aur password se free account banaiye. Sign up ke samay apne saare exam chuniye, homepage unhi ke hisaab se banega. Password bhool gaye hain to login screen par Forgot password use kijiye.',
     actions: [{ label: 'Log in / Sign up', type: 'auth' }],
   },
   {
@@ -42,6 +50,8 @@ export const HELP_TOPICS = [
     keywords: ['answer key', 'checker', 'score check', 'rank check', 'digialm', 'response sheet', 'normalisation', 'normalization', 'cutoff'],
     answer:
       'Open the Answer Key Checker, choose your board, exam and CBT stage, then paste your official answer-key link. Your score, normalised marks, rank and zone-wise cutoff chance appear instantly. Toppers and shift-wise data are public — no link or login needed for those.',
+    answerHi:
+      'Answer Key Checker kholiye, apna board, exam aur CBT stage chuniye, phir apna official answer key link paste kijiye. Aapka score, normalised marks, rank aur zone-wise cutoff chance turant dikhega. Toppers aur shift-wise data sabke liye khula hai, uske liye link ya login nahi chahiye.',
     actions: [{ label: 'Open Answer Key Checker', route: 'tools/rrb-answer-key-calculator' }],
   },
   {
@@ -50,6 +60,8 @@ export const HELP_TOPICS = [
     keywords: ['group test', 'friend', 'dost', 'challenge', 'beat', 'room', 'invite'],
     answer:
       'Create a group room, pick any mock test, and share the invite link on WhatsApp or Telegram. Friends can attempt together at the same time with a countdown, or anytime before the deadline. Everyone sees the group leaderboard, All India ranks, and who has won how many times.',
+    answerHi:
+      'Group room banaiye, koi bhi mock test chuniye, aur invite link WhatsApp ya Telegram par bhejiye. Dost ek hi samay countdown ke saath, ya deadline se pehle kabhi bhi test de sakte hain. Sabko group leaderboard, All India rank aur kaun kitni baar jeeta, ye sab dikhega.',
     actions: [{ label: 'Create a group test', route: 'group-test' }],
   },
   {
@@ -58,6 +70,8 @@ export const HELP_TOPICS = [
     keywords: ['points', 'referral', 'refer', 'earn', 'reward', 'wallet', 'coupon', 'redeem'],
     answer:
       'Earn points from your daily streak, fixing question errors, and referring friends. 100 points redeem for 7 days of PRO (once a month). Coupons can be applied from your account panel. Note: points/referral PRO still shows ads — only paid Pass Pro is ad-free.',
+    answerHi:
+      'Daily streak, galat sawal theek karne aur doston ko bulane se points milte hain. 100 points par 7 din ka PRO milta hai, mahine mein ek baar. Coupon account panel se lag sakta hai. Dhyan dijiye, points ya referral wale PRO mein ads dikhte hain, sirf paid Pass Pro ad-free hai.',
     actions: [{ label: 'View pricing & points', route: 'pricing' }],
   },
   {
@@ -66,6 +80,8 @@ export const HELP_TOPICS = [
     keywords: ['notes', 'note', 'chapter', 'padhai', 'study material', 'ncert', 'formula'],
     answer:
       'Smart Notes are organised subject-wise and chapter-wise, with progress bars and Continue Reading — you resume exactly where you left off. Every chapter also has its PYQ MCQs for practice.',
+    answerHi:
+      'Smart Notes subject-wise aur chapter-wise bane hain, progress bar aur Continue Reading ke saath. Jahan chhoda tha wahi se aage padh sakte hain. Har chapter mein uske PYQ sawal bhi practice ke liye hain.',
     actions: [{ label: 'Open Smart Notes', route: 'notes' }],
   },
   {
@@ -74,6 +90,8 @@ export const HELP_TOPICS = [
     keywords: ['live test', 'live mock', 'timing', 'kab hota', '9 am', 'all india test'],
     answer:
       'The All India Live Mock runs every day from 9 AM to 9 PM IST, rotating between NTPC, ALP, Group D and Technician, plus a daily subject test. Register before it starts, attempt during the window, and see the real leaderboard after.',
+    answerHi:
+      'All India Live Mock roz subah 9 baje se raat 9 baje tak chalta hai, NTPC, ALP, Group D aur Technician bari-bari se aate hain, saath mein roz ka subject test bhi hota hai. Shuru hone se pehle register kijiye, samay ke andar test dijiye, aur baad mein asal leaderboard dekhiye.',
     actions: [{ label: 'Open Live Tests', route: 'live-tests' }],
   },
   {
@@ -82,6 +100,8 @@ export const HELP_TOPICS = [
     keywords: ['refund', 'support', 'help', 'problem', 'issue', 'complaint', 'contact', 'galat', 'error', 'not working', 'kaam nahi'],
     answer:
       'For payment or account problems, send a support ticket below with your UTR or registered email — we reply inside your account. If a question looks wrong, use the report option on that question so it can be fixed and earn you points.',
+    answerHi:
+      'Payment ya account ki samasya ke liye neeche support ticket bhejiye, apne UTR ya registered email ke saath. Jawab aapke account mein milega. Koi sawal galat lage to us sawal par report kijiye, wo theek bhi hoga aur points bhi milenge.',
     actions: [{ label: 'Send a support ticket', type: 'support' }],
   },
   {
@@ -90,6 +110,8 @@ export const HELP_TOPICS = [
     keywords: ['exam date', 'vacancy', 'notification', 'admit card', 'result', 'kab aayega', 'form', 'apply'],
     answer:
       'Vacancy, notification, admit card and result updates for every exam are on the exam pages, with pattern, syllabus and eligibility. Always confirm final dates on the official RRB/SSC website before applying.',
+    answerHi:
+      'Har exam ki vacancy, notification, admit card aur result ki jaankari exam pages par hai, pattern, syllabus aur eligibility ke saath. Form bharne se pehle final date official RRB ya SSC website par zaroor confirm kijiye.',
     actions: [{ label: 'RRB ALP updates', route: 'rrb-alp' }, { label: 'RRB NTPC updates', route: 'rrb-ntpc' }],
   },
 ];
