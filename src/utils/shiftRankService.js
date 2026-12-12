@@ -26,6 +26,13 @@ export const RANK_EXAM_PRESETS = [
   { id: 'tech3-2024', label: 'RRB Technician Grade-III (CEN 02/2024)', examYear: 'tech3-2024', stage: 'CBT', exam: 'RRB Technician Grade III', maxMarks: 100 },
   { id: 'alp-cbt1', label: 'RRB ALP CBT-1 (CEN 01/2024 & 2026)', examYear: 'alp-2026', stage: 'CBT-1', exam: 'RRB ALP', maxMarks: 75 },
   { id: 'cbt2', label: 'RRB ALP CBT-2 Part A (Merit 100 Marks)', examYear: 'cbt2', stage: 'CBT-2', exam: 'RRB ALP CBT-2 Part A', maxMarks: 100 },
+  { id: 'ntpc-grad-cbt2', label: 'RRB NTPC Graduate CBT-2', examYear: 'ntpc-grad-cbt2', stage: 'CBT-2', exam: 'RRB NTPC Graduate', maxMarks: 120 },
+  { id: 'ntpc-ug-cbt2', label: 'RRB NTPC UG CBT-2', examYear: 'ntpc-ug-cbt2', stage: 'CBT-2', exam: 'RRB NTPC UG', maxMarks: 120 },
+  { id: 'tech1-2024', label: 'RRB Technician Grade-I CBT', examYear: 'tech1-2024', stage: 'CBT', exam: 'RRB Technician Grade I', maxMarks: 100 },
+  { id: 'je-cbt1', label: 'RRB JE CBT-1', examYear: 'je-cbt1', stage: 'CBT-1', exam: 'RRB JE', maxMarks: 100 },
+  { id: 'je-cbt2', label: 'RRB JE CBT-2', examYear: 'je-cbt2', stage: 'CBT-2', exam: 'RRB JE', maxMarks: 150 },
+  { id: 'rpf-constable', label: 'RRB RPF Constable CBT', examYear: 'rpf-constable', stage: 'CBT', exam: 'RRB RPF Constable', maxMarks: 120 },
+  { id: 'rpf-si', label: 'RRB RPF Sub-Inspector CBT', examYear: 'rpf-si', stage: 'CBT', exam: 'RRB RPF Sub-Inspector', maxMarks: 120 },
 ];
 
 let rpcUnavailable = false;

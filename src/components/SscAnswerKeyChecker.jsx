@@ -7,6 +7,8 @@ import { loadPreviousChecks, savePreviousCheck, previousCheckId } from '../utils
 import { fetchCutoffPredictor } from '../utils/cutoffPredictor';
 import { getOrCreateAnonDeviceHash } from '../utils/shiftRankService';
 import { supabase } from '../lib/supabaseClient';
+import BoardExamStageSelector from './BoardExamStageSelector';
+import { getStage, detectSelectionFromTitle } from '../utils/checkerBoards';
 
 const ls = (k, d = '') => { try { return localStorage.getItem(k) || d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
@@ -14,7 +16,18 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore 
 export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigateRoute = null }) {
   const [examId, setExamId] = useState(SSC_EXAMS[initialExam] ? initialExam : 'ssc-gd');
   const exam = SSC_EXAMS[examId];
-  const [service, setService] = useState(null); // null = All Services hub
+  // Board → Exam → Stage/Tier compulsory before checking.
+  const [selStage, setSelStage] = useState('');
+  const [pendingMismatch, setPendingMismatch] = useState(null);
+  const selectedStage = getStage('ssc', examId, selStage);
+  const selectionComplete = Boolean(selectedStage);
+  const [service, setService] = useState(() => {
+    try {
+      const open = sessionStorage.getItem('railwayprep_checker_open');
+      sessionStorage.removeItem('railwayprep_checker_open');
+      return open === 'check' ? 'check' : null;
+    } catch { return null; }
+  }); // null = All Services hub
   const [stateCode, setStateCode] = useState(() => ls('railwayprep_ssc_state'));
   const [category, setCategory] = useState(() => ls('railwayprep_ak_category', 'UR'));
   const [area, setArea] = useState(() => ls('railwayprep_ssc_area', 'G'));
@@ -53,34 +66,48 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
     // zone_code carries the state code for SSC presets (exam-scoped rows).
     try {
       const { data, error: err } = await supabase.rpc('submit_answer_key_rank_v2', {
-        p_shift_key: r.shiftKey, p_exam_title: r.examTitle, p_exam_preset: exam.preset,
+        p_shift_key: r.shiftKey, p_exam_title: r.examTitle, p_exam_preset: r.exam.preset,
         p_category: category, p_zone_code: stateCode || 'ALL',
         p_raw_score: r.meritScore, p_norm_score: r.meritScore,
-        p_max_marks: exam.meritMaxMarks, p_accuracy: r.accuracy,
-        p_reservation: examId === 'ssc-gd' ? `${area}-${gender}` : ageGroup,
+        p_max_marks: r.exam.meritMaxMarks, p_accuracy: r.accuracy,
+        p_reservation: r.exam.id === 'ssc-gd' ? `${area}-${gender}` : ageGroup,
         p_device_hash: getOrCreateAnonDeviceHash(),
       });
       if (!err && data) setPool(data);
     } catch { /* local-only fallback: honest early-data state */ }
     import('../utils/toughestQuestions.js')
       .then((m) => m.submitAnswerKeyQuestionStats({
-        result: { questions: r.questions }, examPreset: exam.preset,
-        shiftKey: r.shiftKey, shiftLabel: `${exam.label} ${r.shiftDate} ${r.shiftTime}`.trim(),
+        result: { questions: r.questions }, examPreset: r.exam.preset,
+        shiftKey: r.shiftKey, shiftLabel: `${r.exam.label} ${r.shiftDate} ${r.shiftTime}`.trim(),
       })).catch(() => {});
   }
 
-  function runCheck(html, sample = false) {
+  function runCheck(html, sample = false, opts = {}) {
     setError('');
-    const r = scoreSscSheet(examId, html);
+    if (!selectionComplete && !sample && !opts.confirmMismatch) {
+      setError('Pehle Board → Exam → Stage/Tier chunein. Score aur rank usi exam ke rules se taiyaar hoga.');
+      setService('check');
+      return;
+    }
+    const r = scoreSscSheet(opts.examOverride || examId, html);
     if (!r) { setError('Sheet padh nahi paye. Response sheet ki HTML file upload karein ya poora HTML paste karein.'); return; }
+    if (!sample && !opts.confirmMismatch) {
+      const detected = detectSelectionFromTitle(r.examTitle);
+      if (detected && (detected.board !== 'ssc' || detected.examId !== examId)) {
+        setPendingMismatch({ html, detected, sheetTitle: r.examTitle });
+        setService('check');
+        return;
+      }
+    }
+    setPendingMismatch(null);
     setResult(r); setIsSample(sample); setPool(null); setService('result');
     if (!sample) {
       submitPool(r);
-      const id = previousCheckId({ candidateName: r.candidateName, shiftKey: r.shiftKey, examPreset: exam.preset });
+      const id = previousCheckId({ candidateName: r.candidateName, shiftKey: r.shiftKey, examPreset: r.exam.preset });
       setPrevious(savePreviousCheck({
-        id, candidateName: r.candidateName, examPreset: exam.preset, examLabel: exam.label,
+        id, candidateName: r.candidateName, examPreset: r.exam.preset, examLabel: `${r.exam.label} · ${selectedStage?.label || 'CBE'}`,
         shiftKey: r.shiftKey, shiftLabel: `${r.shiftDate} ${r.shiftTime}`.trim(),
-        category, zoneCode: stateCode, score: r.meritScore, maxMarks: exam.meritMaxMarks,
+        category, zoneCode: stateCode, score: r.meritScore, maxMarks: r.exam.meritMaxMarks,
         stateCode, area, gender, ageGroup,
       }));
     }
@@ -171,11 +198,19 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
         <span className="inline-block rounded-full bg-[#FFF1E6] text-[#C24E0A] text-xs font-extrabold px-3 py-1">SSC GD + SSC MTS</span>
         <h2 className="text-2xl font-extrabold text-[#102A43] mt-2">SSC Answer Key Checker</h2>
         <p className="text-sm text-[#486581] mt-1">Upload your response sheet — score, state-wise rank and expected cutoff in seconds. Free, no login.</p>
-        <div className="flex flex-wrap gap-2 mt-3">
-          <button className={chip(false)} onClick={() => onNavigateRoute?.('tools/rrb-answer-key-calculator')}>RRB Exams</button>
-          {Object.values(SSC_EXAMS).map((e) => (
-            <button key={e.id} className={chip(examId === e.id)} onClick={() => { setExamId(e.id); setResult(null); setService(null); }}>{e.label}</button>
-          ))}
+        <div className="mt-3">
+          <BoardExamStageSelector
+            board="ssc" examId={examId} stageId={selStage}
+            onBoard={(b) => {
+              if (b === 'rrb') {
+                try { sessionStorage.setItem('railwayprep_checker_open', 'check'); } catch { /* ignore */ }
+                if (onNavigateRoute) onNavigateRoute('tools/rrb-answer-key-calculator');
+                else window.location.href = '/tools/rrb-answer-key-calculator';
+              }
+            }}
+            onExam={(id) => { setExamId(id); setSelStage(''); setResult(null); setPendingMismatch(null); }}
+            onStage={setSelStage}
+          />
         </div>
         <p className="text-xs text-[#627D98] mt-2">{exam.cutoffNote}</p>
       </header>
@@ -212,14 +247,44 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
           <h3 className="font-extrabold text-[#102A43]">Check Score & Rank — {exam.label}</h3>
           <p className="text-sm text-[#486581]">SSC response sheet login ke andar milti hai (ssc.gov.in). Sheet ki HTML file upload karein ya poora HTML paste karein. Aapka naam aur roll number sirf is phone mein rehta hai, server par nahi jata.</p>
           {sliceFields}
+          {pendingMismatch && (
+            <div className="rounded-2xl border border-[#F0C9A8] bg-[#FEF6E7] p-4 space-y-3" role="alert">
+              <p className="text-sm font-extrabold text-[#92400E]">Sheet aur selection match nahi ho rahe</p>
+              <p className="text-xs leading-relaxed text-[#78350F]">
+                Aapne chuna: <b>{exam.label}</b>. Sheet par likha hai: <b>{pendingMismatch.sheetTitle || 'exam naam nahi mila'}</b>.
+                {pendingMismatch.detected ? ` Sheet se lagta hai ye ${pendingMismatch.detected.exam.label} · ${pendingMismatch.detected.stage.label} hai.` : ''}
+                {' '}Galat selection se score aur rank pool galat ho jayega.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {pendingMismatch.detected?.board === 'ssc' && (
+                  <button className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#102A43] text-white font-bold text-sm"
+                    onClick={() => {
+                      const d = pendingMismatch.detected;
+                      setExamId(d.examId); setSelStage(d.stageId);
+                      runCheck(pendingMismatch.html, false, { confirmMismatch: true, examOverride: d.examId });
+                    }}>
+                    Sheet wala exam chuno — {pendingMismatch.detected.exam.label}
+                  </button>
+                )}
+                <button className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E8C9B0] text-[#102A43] font-bold text-sm"
+                  onClick={() => runCheck(pendingMismatch.html, false, { confirmMismatch: true })}>
+                  Meri selection sahi hai, isi se check karo
+                </button>
+              </div>
+            </div>
+          )}
           <input ref={fileRef} type="file" accept=".html,.htm,.txt" className="hidden" onChange={onFile} />
-          <button onClick={() => fileRef.current?.click()} className="w-full rounded-xl bg-[#C24E0A] text-white font-extrabold py-3">Upload Response Sheet</button>
+          <button disabled={!selectionComplete} onClick={() => fileRef.current?.click()} className="w-full rounded-xl bg-[#C24E0A] disabled:opacity-50 text-white font-extrabold py-3">
+            {selectionComplete ? 'Upload Response Sheet' : 'Pehle Exam + Stage/Tier chunein'}
+          </button>
           <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={4}
             placeholder="Ya response sheet ka HTML yahan paste karein…"
             className="w-full rounded-xl border border-[#D7E2EE] p-3 text-sm" />
           <div className="flex gap-2">
-            <button onClick={() => runCheck(pasteText)} className="flex-1 rounded-xl bg-[#102A43] text-white font-extrabold py-3">Check My Score & Rank</button>
-            <button onClick={() => runCheck(buildSscSampleHtml(examId), true)} className="rounded-xl border border-[#D7E2EE] font-bold px-4">Sample Demo</button>
+            <button disabled={!selectionComplete} onClick={() => runCheck(pasteText)} className="flex-1 rounded-xl bg-[#102A43] disabled:opacity-50 text-white font-extrabold py-3">
+              {selectionComplete ? 'Check My Score & Rank' : 'Pehle Exam + Stage/Tier chunein'}
+            </button>
+            <button onClick={() => { setSelStage('cbe'); runCheck(buildSscSampleHtml(examId), true); }} className="rounded-xl border border-[#D7E2EE] font-bold px-4">Sample Demo</button>
           </div>
           {error && <p className="text-sm font-semibold text-[#B42318]">{error}</p>}
         </section>

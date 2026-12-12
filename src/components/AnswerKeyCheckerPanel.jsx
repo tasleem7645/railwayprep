@@ -65,6 +65,8 @@ import RankHistoryGraph, { appendRankSnapshot } from './answerKey/RankHistoryGra
 import CategoryCutoffTable from './answerKey/CategoryCutoffTable';
 import ChallengeFriendCard from './answerKey/ChallengeFriendCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
+import BoardExamStageSelector from './BoardExamStageSelector';
+import { getStage, selectionFromPreset, detectSelectionFromTitle } from '../utils/checkerBoards';
 import { rankChangeFromSnapshots, describeRankChange } from '../utils/rankChange';
 import {
   loadPreviousChecks, savePreviousCheck, updatePreviousCheck,
@@ -134,6 +136,13 @@ const ROUTE_TO_PRESET = {
   'tools/rrb-technician-je-answer-key-calculator': 'tech3-2024',
 };
 
+// Route prefills the exam only; CBT stage is always chosen by the student.
+const ROUTE_TO_EXAM = {
+  'tools/rrb-paramedical-answer-key-calculator': 'paramedical',
+  'tools/rrb-alp-answer-key-calculator': 'alp',
+  'tools/rrb-group-d-answer-key-calculator': 'group-d',
+};
+
 const QUICK_EXAM_SWITCHER = [
   { route: 'tools/rrb-paramedical-answer-key-calculator', label: 'Paramedical 2026', preset: 'paramedical-2026', badge: 'OUT' },
   { route: 'tools/rrb-ntpc-answer-key-calculator', label: 'NTPC Grad / UG', preset: 'ntpc-grad-2025' },
@@ -201,6 +210,33 @@ export default function AnswerKeyCheckerPanel({
   const [examPreset, setExamPreset] = useState(
     () => ROUTE_TO_PRESET[initialRouteKey] || 'ntpc-grad-2025'
   );
+  // Board → Exam → CBT Stage: compulsory before any check.
+  const [selBoard, setSelBoard] = useState('rrb');
+  const [selExam, setSelExam] = useState(() => ROUTE_TO_EXAM[initialRouteKey] || '');
+  const [selStage, setSelStage] = useState('');
+  const [pendingMismatch, setPendingMismatch] = useState(null);
+  const selectedStage = getStage(selBoard, selExam, selStage);
+  const selectionComplete = Boolean(selBoard && selExam && selStage && selectedStage);
+  const applySelection = (board, examId, stageId) => {
+    setSelBoard(board); setSelExam(examId); setSelStage(stageId);
+    const st = getStage(board, examId, stageId);
+    if (st) { setExamPreset(st.preset); setMarkingMode('rrb_standard'); }
+    setPendingMismatch(null);
+  };
+  const applyPresetSelection = (preset) => {
+    const sel = selectionFromPreset(preset);
+    if (sel && sel.board === 'rrb') applySelection(sel.board, sel.examId, sel.stageId);
+    else if (preset) setExamPreset(preset);
+  };
+  const handleBoardChange = (board) => {
+    if (board === 'ssc') {
+      try { sessionStorage.setItem('railwayprep_checker_open', 'check'); } catch { /* ignore */ }
+      if (onNavigateRoute) onNavigateRoute('tools/ssc-gd-answer-key-calculator');
+      else window.location.href = '/tools/ssc-gd-answer-key-calculator';
+      return;
+    }
+    applySelection(board, '', '');
+  };
   const [manualShiftLabel, setManualShiftLabel] = useState('16 Mar 2026 Shift 1');
   const [manualScoreInput, setManualScoreInput] = useState('68.67');
   const [category, setCategory] = useState(() => { try { return localStorage.getItem('railwayprep_ak_category') || 'UR'; } catch { return 'UR'; } });
@@ -297,6 +333,9 @@ export default function AnswerKeyCheckerPanel({
   useEffect(() => {
     if (ROUTE_TO_PRESET[initialRouteKey]) {
       setExamPreset(ROUTE_TO_PRESET[initialRouteKey]);
+      setSelBoard('rrb');
+      setSelExam(ROUTE_TO_EXAM[initialRouteKey] || '');
+      setSelStage('');
     }
   }, [initialRouteKey]);
 
@@ -315,7 +354,7 @@ export default function AnswerKeyCheckerPanel({
     }
     const shared = parseRankShareParams(window.location.search);
     if (!shared) return;
-    if (shared.exam) setExamPreset(shared.exam);
+    if (shared.exam) applyPresetSelection(shared.exam);
     if (shared.label) setManualShiftLabel(shared.label);
     if (shared.friendScore !== null) {
       setFriendBenchmark({
@@ -357,9 +396,12 @@ export default function AnswerKeyCheckerPanel({
     RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
 
   const [detectedFromSheet, setDetectedFromSheet] = useState('');
-  const applyParsedResult = (parsed, sampleFlag = false, sourceKind = 'html', link = '') => {
+  const applyParsedResult = (parsedIn, sampleFlag = false, sourceKind = 'html', link = '', presetOverride = '') => {
+    // Data is always tagged with the student-selected exam+stage preset,
+    // never the sheet-inferred one, so rank pools never mix.
+    const parsed = { ...parsedIn, examPreset: presetOverride || selectedStage?.preset || parsedIn.examPreset || examPreset };
     setIsSampleDemo(sampleFlag);
-    if (parsed.examPreset) setExamPreset(parsed.examPreset);
+    setExamPreset(parsed.examPreset);
     // Official sheets normally have no category/zone rows; when a variant
     // does, prefill (student can correct with one tap). Otherwise the
     // remembered one-time selection stands.
@@ -419,9 +461,15 @@ export default function AnswerKeyCheckerPanel({
     sourceKind = 'manual',
     mr = countMarkedReview,
     bonus = countBonus,
-    link = ''
+    link = '',
+    opts = {}
   ) => {
     setParseError('');
+    if (!selectionComplete && !opts.presetOverride && sourceKind !== 'sample_demo' && sourceKind !== 'rule_toggle') {
+      setParseError('Pehle Board → Exam → CBT Stage chunein. Score, rank aur cutoff usi exam/stage ke rules se taiyaar hoga.');
+      setActiveService('check');
+      return;
+    }
     const trimmed = String(text || '').trim();
     if (!trimmed) {
       setResult(null);
@@ -436,7 +484,23 @@ export default function AnswerKeyCheckerPanel({
       );
       return;
     }
-    applyParsedResult(parsed, sourceKind === 'sample_demo', sourceKind, link);
+    // Sheet exam/stage vs student selection: warn and confirm on mismatch.
+    if (!opts.confirmMismatch && sourceKind !== 'sample_demo' && sourceKind !== 'rule_toggle') {
+      const detected = detectSelectionFromTitle(parsed.examTitle);
+      const countMismatch = selectedStage && parsed.totalQuestions !== selectedStage.totalQuestions;
+      if ((detected && detected.stage.preset !== selectedStage?.preset) || countMismatch) {
+        setPendingMismatch({
+          text: trimmed, mode, sourceKind, mr, bonus, link,
+          sheetTitle: parsed.examTitle || '',
+          sheetQuestions: parsed.totalQuestions,
+          detected,
+        });
+        setActiveService('check');
+        return;
+      }
+    }
+    setPendingMismatch(null);
+    applyParsedResult(parsed, sourceKind === 'sample_demo', sourceKind, link, opts.presetOverride || '');
   };
 
   const handleUrlChange = (val) => {
@@ -472,6 +536,10 @@ export default function AnswerKeyCheckerPanel({
         return;
       }
       if (isLikelyAnswerKeyUrl(rewritten)) {
+        if (!selectionComplete) {
+          setParseError('Link mil gaya. Pehle Board → Exam → CBT Stage chunein, phir Check dabayein.');
+          return;
+        }
         setUrlStatusMsg('Link pasted. Checking your score and rank...');
         handleFetchAndCalculateUrl(rewritten);
       }
@@ -480,8 +548,13 @@ export default function AnswerKeyCheckerPanel({
     }
   };
 
-  const handleFetchAndCalculateUrl = async (urlOverride) => {
+  const handleFetchAndCalculateUrl = async (urlOverride, fetchOpts = {}) => {
     setParseError('');
+    if (!selectionComplete && !fetchOpts.presetOverride) {
+      setParseError('Pehle Board → Exam → CBT Stage chunein. Score, rank aur cutoff usi exam/stage ke rules se taiyaar hoga.');
+      setActiveService('check');
+      return;
+    }
     const norm = normalizeAnswerKeyUrl(urlOverride || answerKeyUrl);
     setAnswerKeyUrl(norm);
     if (isDigialmLoginPortalUrl(norm)) {
@@ -503,7 +576,7 @@ export default function AnswerKeyCheckerPanel({
       setRawInput(html);
       setFileName('Fetched via Official URL');
       setUrlStatusMsg('Fetched & parsed successfully!');
-      evaluateHtmlInput(html, markingMode, 'url_proxy_fetch', countMarkedReview, countBonus, norm);
+      evaluateHtmlInput(html, markingMode, 'url_proxy_fetch', countMarkedReview, countBonus, norm, fetchOpts.presetOverride ? { confirmMismatch: true, presetOverride: fetchOpts.presetOverride } : {});
     } catch (err) {
       setUrlStatusMsg('');
       const msg =
@@ -519,7 +592,11 @@ export default function AnswerKeyCheckerPanel({
   };
 
   const computeManualResult = () => {
-    const maxMarks = activePresetObj.maxMarks || 100;
+    if (!selectionComplete) {
+      setParseError('Pehle Board → Exam → CBT Stage chunein. Rank usi exam/stage ke pool se milega.');
+      return;
+    }
+    const maxMarks = selectedStage.maxMarks || activePresetObj.maxMarks || 100;
     const parsedNum = Number.parseFloat(manualScoreInput);
     if (!Number.isFinite(parsedNum) || parsedNum < 0 || parsedNum > maxMarks) {
       setParseError(`Please enter a valid score between 0 and ${maxMarks}.`);
@@ -741,14 +818,16 @@ export default function AnswerKeyCheckerPanel({
       '../utils/answerKeySamples'
     );
     if (isParamedicalView) {
+      applySelection('rrb', 'paramedical', 'cbt');
       setFileName('RRB_Paramedical_2026_Sample_Sheet.html');
       setRawInput(SAMPLE_PARAMEDICAL_RESPONSE_HTML);
-      evaluateHtmlInput(SAMPLE_PARAMEDICAL_RESPONSE_HTML, markingMode, 'sample_demo');
+      evaluateHtmlInput(SAMPLE_PARAMEDICAL_RESPONSE_HTML, markingMode, 'sample_demo', countMarkedReview, countBonus, '', { presetOverride: 'paramedical-2026' });
       return;
     }
+    applySelection('rrb', 'alp', 'cbt1');
     setFileName('RRB_ALP_Sample_Response_Sheet.html');
     setRawInput(SAMPLE_RRB_RESPONSE_HTML);
-    evaluateHtmlInput(SAMPLE_RRB_RESPONSE_HTML, markingMode, 'sample_demo');
+    evaluateHtmlInput(SAMPLE_RRB_RESPONSE_HTML, markingMode, 'sample_demo', countMarkedReview, countBonus, '', { presetOverride: 'alp-cbt1' });
   };
 
   const handleRestoreHistory = async (histItem) => {
@@ -756,7 +835,7 @@ export default function AnswerKeyCheckerPanel({
     setIsSampleDemo(false);
     currentCheckRef.current = null;
     setCurrentCheckId(null);
-    if (histItem.examPreset) setExamPreset(histItem.examPreset);
+    if (histItem.examPreset) applyPresetSelection(histItem.examPreset);
     setResult(histItem);
     if ((!histItem.questions || !histItem.questions.length) && histItem.hasIndexedQuestions) {
       const fullSheet = await loadFullHistorySheet(histItem.shiftKey);
@@ -772,7 +851,7 @@ export default function AnswerKeyCheckerPanel({
     setActiveService('check');
     setParseError('');
     setIsSampleDemo(false);
-    if (check.examPreset) setExamPreset(check.examPreset);
+    if (check.examPreset) applyPresetSelection(check.examPreset);
     if (check.category) setCategory(check.category);
     if (check.zoneCode && isValidZone(check.zoneCode)) setZoneCode(check.zoneCode);
     setBusyRecheckId(check.id);
@@ -780,7 +859,7 @@ export default function AnswerKeyCheckerPanel({
       if (check.link) {
         setInputTab('url');
         setAnswerKeyUrl(check.link);
-        await handleFetchAndCalculateUrl(check.link);
+        await handleFetchAndCalculateUrl(check.link, check.examPreset ? { presetOverride: check.examPreset } : {});
       } else {
         // Uploaded-sheet check: restore the saved sheet from this device.
         const fullSheet = await loadFullHistorySheet(check.id)
@@ -1206,6 +1285,13 @@ export default function AnswerKeyCheckerPanel({
           </div>
         </div>
 
+        <BoardExamStageSelector
+          board={selBoard} examId={selExam} stageId={selStage}
+          onBoard={handleBoardChange}
+          onExam={(examId) => applySelection(selBoard, examId, '')}
+          onStage={(stageId) => applySelection(selBoard, selExam, stageId)}
+        />
+
         {/* Dedicated Exam Calculator Quick Links */}
         <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-3 border-t border-[#DFE3E8] overflow-x-auto no-scrollbar -mx-1 px-1">
           <span className="text-[10px] font-black uppercase text-[#5B6570] mr-1 shrink-0">Exam Shortcuts:</span>
@@ -1216,6 +1302,8 @@ export default function AnswerKeyCheckerPanel({
                 key={item.route}
                 type="button"
                 onClick={() => {
+                  const sel = selectionFromPreset(item.preset);
+                  if (sel) applySelection(sel.board, sel.examId, '');
                   setExamPreset(item.preset);
                   onNavigateRoute?.(item.route);
                 }}
@@ -1459,6 +1547,10 @@ export default function AnswerKeyCheckerPanel({
                   if (text && isLikelyAnswerKeyUrl(rewritten) && !isDigialmLoginPortalUrl(rewritten)) {
                     e.preventDefault();
                     setAnswerKeyUrl(rewritten);
+                    if (!selectionComplete) {
+                      setParseError('Link mil gaya. Pehle Board → Exam → CBT Stage chunein, phir Check dabayein — score usi exam/stage ke rules se banega.');
+                      return;
+                    }
                     setUrlStatusMsg('Link pasted. Checking your score and rank...');
                     handleFetchAndCalculateUrl(rewritten);
                   }
@@ -1559,19 +1651,10 @@ export default function AnswerKeyCheckerPanel({
         {/* MODE 3: QUICK MANUAL SCORE RANK CHECK */}
         {inputTab === 'manual' && (
           <div className="space-y-3 p-3.5 rounded-2xl bg-white border border-[#DFE3E8]">
-            <div>
-              <label className="text-[11px] font-bold text-[#5B6570] block mb-1">Exam Track</label>
-              <select
-                value={examPreset}
-                onChange={(e) => setExamPreset(e.target.value)}
-                className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-bold text-[#102A43] focus:outline-none focus:border-[#C24E0A]"
-              >
-                {RANK_EXAM_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label} (Max {p.maxMarks})
-                  </option>
-                ))}
-              </select>
+            <div className="rounded-xl bg-[#EEF5FC] border border-[#BFD9F2] px-3 py-2 text-xs font-bold text-[#102A43]">
+              {selectionComplete
+                ? `${activePresetObj.label} · Max ${selectedStage.maxMarks} marks`
+                : 'Upar Board → Exam → CBT Stage chunein — rank usi pool se milega.'}
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
@@ -1586,13 +1669,13 @@ export default function AnswerKeyCheckerPanel({
               </div>
               <div>
                 <label className="text-[11px] font-bold text-[#5B6570] block mb-1">
-                  Raw Score (0–{activePresetObj.maxMarks})
+                  Raw Score (0–{selectedStage?.maxMarks || activePresetObj.maxMarks})
                 </label>
                 <input
                   type="number"
                   step="0.33"
                   min="0"
-                  max={activePresetObj.maxMarks}
+                  max={selectedStage?.maxMarks || activePresetObj.maxMarks}
                   value={manualScoreInput}
                   onChange={(e) => setManualScoreInput(e.target.value)}
                   className="w-full rounded-xl bg-white border border-[#DFE3E8] px-3 py-2 text-xs font-black text-[#1D6FB8]"
@@ -1602,11 +1685,43 @@ export default function AnswerKeyCheckerPanel({
           </div>
         )}
 
+        {pendingMismatch && (
+          <div className="rounded-2xl border border-[#F0C9A8] bg-[#FEF6E7] p-4 space-y-3" role="alert">
+            <p className="text-sm font-extrabold text-[#92400E]">Sheet aur selection match nahi ho rahe</p>
+            <p className="text-xs leading-relaxed text-[#78350F]">
+              Aapne chuna: <b>{activePresetObj.label}</b> ({selectedStage?.totalQuestions} questions).
+              Sheet par likha hai: <b>{pendingMismatch.sheetTitle || 'exam naam nahi mila'}</b> ({pendingMismatch.sheetQuestions} questions).
+              {pendingMismatch.detected ? ` Sheet se lagta hai ye ${pendingMismatch.detected.exam.label} · ${pendingMismatch.detected.stage.label} hai.` : ''}
+              {' '}Galat selection se score aur rank pool galat ho jayega.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {pendingMismatch.detected && pendingMismatch.detected.board === 'rrb' && (
+                <button type="button" className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#102A43] text-white rp-keep-white text-sm font-bold cursor-pointer"
+                  onClick={() => {
+                    const d = pendingMismatch.detected;
+                    applySelection(d.board, d.examId, d.stageId);
+                    const pm = pendingMismatch;
+                    setTimeout(() => evaluateHtmlInput(pm.text, pm.mode, pm.sourceKind, pm.mr, pm.bonus, pm.link, { confirmMismatch: true, presetOverride: d.stage.preset }), 0);
+                  }}>
+                  Sheet wala exam chuno — {pendingMismatch.detected.exam.label} {pendingMismatch.detected.stage.label}
+                </button>
+              )}
+              <button type="button" className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E8C9B0] text-[#102A43] text-sm font-bold cursor-pointer"
+                onClick={() => {
+                  const pm = pendingMismatch;
+                  evaluateHtmlInput(pm.text, pm.mode, pm.sourceKind, pm.mr, pm.bonus, pm.link, { confirmMismatch: true });
+                }}>
+                Meri selection sahi hai, isi se check karo
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* SUBMIT & RESET */}
         <div className="flex gap-2.5">
           <button
             type="button"
-            disabled={fetchingUrl}
+            disabled={fetchingUrl || !selectionComplete}
             onClick={() => {
               if (inputTab === 'url') handleFetchAndCalculateUrl();
               else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
@@ -1616,6 +1731,8 @@ export default function AnswerKeyCheckerPanel({
           >
             {fetchingUrl
               ? 'Checking your answer key…'
+              : !selectionComplete
+              ? 'Pehle Exam + CBT Stage chunein'
               : inputTab === 'manual'
               ? 'Check My Rank & Cutoff'
               : 'Check My Score & Rank'}
