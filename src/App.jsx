@@ -2882,8 +2882,11 @@ export default function App() {
           />
         )}
 
-        {idleWidgetsReady && (
-          <AiSaarthiWidget
+        {/* AI Saarthi renders immediately on load (not idle-gated like the
+            cookie banner) so help is visible from the first paint. It
+            minimises to an icon while a test, Pass Pro or auth is open. */}
+        <AiSaarthiWidget
+            minimised={Boolean(activeTest || isPassProOpen || isAuthModalOpen)}
             user={session?.user || null}
             lang={selectedLang}
             activeTab={_activeTab}
@@ -2896,8 +2899,7 @@ export default function App() {
               setMistakeInitialSubject(filter || 'due');
               setIsMistakeModalOpen(true);
             }}
-          />
-        )}
+        />
       </Suspense>
 
       {appToast && (

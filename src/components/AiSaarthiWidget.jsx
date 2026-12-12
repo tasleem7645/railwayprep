@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
-import { Bot, GripVertical } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const AiSaarthiDrawer = lazyWithRetry(() => import('./AiSaarthiDrawer'), lazy);
 
-const POS_STORAGE_KEY = 'railwayprep_saarthi_pos_v1';
+// v2: intentionally drops v1 positions, which could strand the pill behind
+// the bottom nav/sidebar after switching between mobile and desktop widths.
+const POS_STORAGE_KEY = 'railwayprep_saarthi_pos_v2';
 const DRAG_THRESHOLD_PX = 5;
 const KEY_STEP_PX = 20;
 
@@ -17,7 +19,7 @@ const preloadDrawer = () => {
  * Lightweight floating AI Saarthi launcher that defers KaTeX and AI chat dependencies
  * until the user opens the chat drawer.
  */
-export default function AiSaarthiWidget(props) {
+export default function AiSaarthiWidget({ minimised = false, ...props }) {
   const [open, setOpen] = useState(false);
   const [pillPos, setPillPos] = useState(() => {
     try {
@@ -38,6 +40,15 @@ export default function AiSaarthiWidget(props) {
   const announceTimerRef = useRef(null);
 
   useEffect(() => () => clearTimeout(announceTimerRef.current), []);
+
+  // When a test / Pass Pro / auth surface opens, collapse an open panel to
+  // the icon-only launcher. Opening Saarthi *during* those surfaces (from
+  // the icon) still works: this only fires on the minimised transition.
+  const wasMinimisedRef = useRef(minimised);
+  useEffect(() => {
+    if (minimised && !wasMinimisedRef.current) setOpen(false);
+    wasMinimisedRef.current = minimised;
+  }, [minimised]);
 
   // While the drawer is open, cookie/PWA prompts fade out (see index.css).
   useEffect(() => {
@@ -107,15 +118,17 @@ export default function AiSaarthiWidget(props) {
             setDrawerPos(clamped);
           }
         } else if (pillPos) {
-          setDrawerPos(clampToViewport(pillPos.x - Math.max(0, w - 165), pillPos.y - Math.max(0, h - 52), w, h));
+          setDrawerPos(clampToViewport(pillPos.x - Math.max(0, w - 196), pillPos.y - Math.max(0, h - 56), w, h));
         }
       }
     };
     const raf = requestAnimationFrame(syncBounds);
     window.addEventListener('resize', syncBounds);
+    window.addEventListener('orientationchange', syncBounds);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', syncBounds);
+      window.removeEventListener('orientationchange', syncBounds);
     };
   }, [open, pillPos, drawerPos, clampToViewport, stackTick]);
 
@@ -250,7 +263,7 @@ export default function AiSaarthiWidget(props) {
     );
     const next = corners[(currentIdx + 1) % corners.length];
     setDrawerPos(next);
-    const pillNext = clampToViewport(next.x + Math.max(0, w - 165), next.y + Math.max(0, h - 52), 160, 48);
+    const pillNext = clampToViewport(next.x + Math.max(0, w - 196), next.y + Math.max(0, h - 56), 196, 56);
     setPillPos(pillNext);
     try {
       localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(pillNext));
@@ -273,6 +286,7 @@ export default function AiSaarthiWidget(props) {
           type="button"
           style={{
             ...pillStyle,
+            backgroundImage: 'linear-gradient(135deg, #163A5F 0%, #102A43 55%, #0B1E33 100%)',
             touchAction: 'none',
             WebkitUserSelect: 'none',
             userSelect: 'none',
@@ -292,8 +306,8 @@ export default function AiSaarthiWidget(props) {
               const estH = Math.min(Math.round(window.innerHeight * 0.72), 460);
               setDrawerPos(
                 clampToViewport(
-                  pillPos.x - Math.max(0, estW - 160),
-                  pillPos.y - Math.max(0, estH - 48),
+                  pillPos.x - Math.max(0, estW - 196),
+                  pillPos.y - Math.max(0, estH - 56),
                   estW,
                   estH
                 )
@@ -306,14 +320,30 @@ export default function AiSaarthiWidget(props) {
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
-          className={`rp-ai-pill fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden min-h-[48px] pl-3.5 pr-3.5 sm:pl-3 sm:pr-4 py-2.5 rounded-full bg-[var(--rp-surface)] text-[var(--rp-text)] font-semibold text-[14px] shadow-[0_2px_8px_rgba(16,42,67,0.14)] border border-[var(--rp-border)] flex items-center gap-2 select-none ${
-            isDragging ? 'cursor-grabbing ring-2 ring-[#C24E0A]/50 transition-none' : 'cursor-grab'
+          className={`rp-ai-pill rp-navy-chrome rp-keep-white fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden rounded-full text-white border border-white/15 shadow-[0_10px_28px_rgba(11,30,51,0.45),0_2px_8px_rgba(11,30,51,0.35)] flex items-center select-none ${
+            minimised
+              ? 'w-[52px] h-[52px] justify-center'
+              : 'min-h-[56px] pl-2 pr-4 py-2 gap-2.5'
+          } ${
+            isDragging ? 'cursor-grabbing ring-2 ring-[#F59E0B]/70 transition-none' : 'cursor-grab hover:shadow-[0_14px_34px_rgba(11,30,51,0.5),0_2px_8px_rgba(11,30,51,0.35)]'
           }`}
         >
-          <GripVertical className="hidden sm:block w-3.5 h-3.5 text-[#9AA5B1] shrink-0" />
-          <Bot className="w-5 h-5 text-[#C24E0A] shrink-0" />
-          <span className="rp-ai-pill-label">AI Saarthi</span>
-          <span className="inline-block px-1.5 py-0.5 rounded-sm bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-bold">24×7</span>
+          <span style={{ backgroundImage: 'linear-gradient(135deg, #F97316, #C24E0A)' }} className="relative flex w-10 h-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+            <Sparkles className="w-5 h-5 text-white" aria-hidden="true" />
+            <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#102A43]" />
+            </span>
+          </span>
+          {!minimised && (
+            <span className="flex flex-col items-start leading-tight">
+              <span className="rp-ai-pill-label flex items-center gap-1.5 text-[15px] font-extrabold tracking-tight">
+                AI Saarthi
+                <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">24×7</span>
+              </span>
+              <span className="text-[11px] font-medium text-sky-100/85">Ask anything</span>
+            </span>
+          )}
         </button>
       </>
     );
@@ -326,8 +356,8 @@ export default function AiSaarthiWidget(props) {
       </div>
       <Suspense
         fallback={
-          <div className="fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-5 z-[var(--rp-z-ai)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] shadow-[0_2px_8px_rgba(16,42,67,0.14)] p-4 flex items-center gap-3 text-[13px] font-semibold text-[var(--rp-text)]">
-            <span className="w-4 h-4 rounded-full border-2 border-[#C24E0A] border-t-transparent animate-spin" />
+          <div className="fixed bottom-[calc(var(--rp-ai-bottom)+64px)] md:bottom-[84px] right-3 sm:right-5 z-[var(--rp-z-ai)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-2xl bg-[#102A43] border border-white/15 shadow-[0_16px_40px_rgba(11,30,51,0.45)] p-4 flex items-center gap-3 text-[13px] font-semibold text-white">
+            <span className="w-4 h-4 rounded-full border-2 border-amber-300 border-t-transparent animate-spin" />
             <span>Loading RailwayPrep AI Saarthi...</span>
           </div>
         }

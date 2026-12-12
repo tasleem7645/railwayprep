@@ -83,7 +83,7 @@ export default function FocusPomodoroWidget({ onClose }) {
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="fixed bottom-[calc(var(--rp-ai-bottom,80px)+52px)] md:bottom-[76px] right-3 sm:right-5 z-[var(--rp-z-ai,41)] w-[min(16rem,calc(100vw-24px))] rounded-3xl bg-white/95 backdrop-blur-md border border-[#E3EAF2] p-4 shadow-[0_8px_32px_rgba(16,42,67,0.16)] space-y-2.5">
+    <div className="fixed bottom-[calc(var(--rp-ai-bottom,80px)+64px)] md:bottom-[84px] right-3 sm:right-5 z-[var(--rp-z-ai,60)] w-[min(16rem,calc(100vw-24px))] rounded-3xl bg-white/95 backdrop-blur-md border border-[#E3EAF2] p-4 shadow-[0_8px_32px_rgba(16,42,67,0.16)] space-y-2.5">
       <div className="flex items-center justify-between text-xs">
         <span className="font-extrabold text-[#102A43] flex items-center gap-1.5">
           <Timer className="w-4 h-4 text-[#C24E0A]" />

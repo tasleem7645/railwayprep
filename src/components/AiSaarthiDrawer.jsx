@@ -15,6 +15,7 @@ import {
   MicOff,
   Copy,
   Check,
+  MapPin,
 } from 'lucide-react';
 import { trackEvent } from '../utils/googleServices';
 import {
@@ -31,6 +32,12 @@ import {
   syncSaarthiMemoryFromCloud,
 } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
+import {
+  EXAM_CATALOG,
+  EXAM_PREFERENCES_EVENT,
+  examById,
+  loadExamPreferences,
+} from '../utils/examPreferences';
 import AiFeedbackBar from './AiFeedbackBar';
 
 const DEFAULT_WELCOME_MSG = {
@@ -43,12 +50,160 @@ const DEFAULT_WELCOME_MSG = {
   actions: [],
 };
 
-const BASE_QUICK_PROMPTS = [
-  'Explain the SI unit of force',
-  'NTPC exam pattern in short',
-  'Trick for train speed questions',
-  'Make a 7-day revision plan',
-];
+// Exam landing routes -> display label (checker routes resolve via catalog).
+const EXAM_LANDING_LABELS = {
+  'rrb-alp': 'RRB ALP',
+  'rrb-ntpc': 'RRB NTPC',
+  'rrb-group-d': 'RRB Group D',
+  'rrb-technician': 'RRB Technician',
+  'rrb-je': 'RRB JE',
+  'rrb-rpf': 'RPF SI & Constable',
+};
+
+/**
+ * Page-aware Saarthi context: where the student is, which exam to
+ * personalise for (the page's exam first, else their first chosen exam),
+ * and suggestion chips that match the page. Recomputed whenever the
+ * route or exam preferences change.
+ */
+function buildPageContext(activeTab, examLabels) {
+  const tab = String(activeTab || 'home');
+  const firstExam = examLabels[0] || 'RRB ALP';
+  const checkerExam = EXAM_CATALOG.find((e) => e.checker === tab);
+  const landingExam = EXAM_LANDING_LABELS[tab];
+
+  if (tab.includes('answer-key') || tab.includes('checker') || tab === 'shift-wise-marks-analysis' || tab === 'cutoff-predictor') {
+    const exam = checkerExam?.label || firstExam;
+    return {
+      pageLabel: 'Answer Key Checker',
+      exam,
+      prompts: [
+        `What rank can I expect in ${exam} with my score?`,
+        'How does normalisation change my marks?',
+        'What does the zone-wise cutoff mean for selection?',
+        `How do I raise an objection in the ${exam} answer key?`,
+      ],
+    };
+  }
+  if (landingExam) {
+    return {
+      pageLabel: `${landingExam} exam page`,
+      exam: landingExam,
+      prompts: [
+        `${landingExam} syllabus in short, subject-wise`,
+        `${landingExam} exam pattern, marking and negative marking`,
+        `What is a safe score / expected cutoff for ${landingExam}?`,
+        `Make a preparation plan for ${landingExam}`,
+      ],
+    };
+  }
+  if (tab === 'notes' || tab.startsWith('notes/') || tab === 'super-coaching' || tab === 'syllabus') {
+    return {
+      pageLabel: tab === 'super-coaching' ? 'Super Coaching' : 'Smart Notes',
+      exam: firstExam,
+      prompts: [
+        'Explain this chapter in simple words with examples',
+        `Make a 7-day revision plan for ${firstExam}`,
+        'Give me PYQ-style practice questions from this topic',
+        'What are the most important formulas to revise?',
+      ],
+    };
+  }
+  if (tab === 'mock-tests' || tab === 'pyq-explorer' || tab === 'ai-personal-mock' || tab === 'toughest-questions' || tab === 'challenge') {
+    return {
+      pageLabel: 'Mock Tests',
+      exam: firstExam,
+      prompts: [
+        `How do I find and fix my weak topics for ${firstExam}?`,
+        'How can I improve my mock test score?',
+        'Time management strategy for the CBT exam',
+        'Trick for train speed and time-work questions',
+      ],
+    };
+  }
+  if (tab === 'pricing') {
+    return {
+      pageLabel: 'Pass Pro pricing',
+      exam: firstExam,
+      prompts: [
+        'What benefits do I get with Pass Pro?',
+        'How do I redeem points for Pass Pro days?',
+        'Is Pass Pro worth it for my preparation?',
+        `Make a study plan for ${firstExam} with Pass Pro`,
+      ],
+    };
+  }
+  if (tab.includes('daily-quiz') || tab.includes('current-affairs')) {
+    return {
+      pageLabel: tab.includes('current-affairs') ? 'Current Affairs' : 'Daily Quiz',
+      exam: firstExam,
+      prompts: [
+        "Explain today's current affairs in short",
+        `Ask me 5 GK questions for ${firstExam}`,
+        'Important static GK topics for railway exams',
+        'How do I remember current affairs for the exam?',
+      ],
+    };
+  }
+  if (tab === 'live-tests') {
+    return {
+      pageLabel: 'Live Tests',
+      exam: firstExam,
+      prompts: [
+        'How do live test ranks and leaderboards work?',
+        `How should I prepare before a ${firstExam} live test?`,
+        'How do I analyse my live test result?',
+        'Time management strategy for the CBT exam',
+      ],
+    };
+  }
+  if (tab === 'group-test') {
+    return {
+      pageLabel: 'Group Test',
+      exam: firstExam,
+      prompts: [
+        'How does the group test / friend challenge work?',
+        `Challenge plan: beat my friend in ${firstExam} mocks`,
+        'How can I improve my mock test score?',
+        'Trick for percentage and ratio questions',
+      ],
+    };
+  }
+  if (tab === 'tools' || tab.startsWith('tools/')) {
+    return {
+      pageLabel: 'Student Tools',
+      exam: firstExam,
+      prompts: [
+        'Which RailwayPrep tool should I use for my doubt?',
+        'How do I check my answer key score and rank?',
+        `Am I eligible for ${firstExam}? Explain the criteria`,
+        'Explain the SI unit of force with an example',
+      ],
+    };
+  }
+  if (tab === 'leaderboard') {
+    return {
+      pageLabel: 'Leaderboard',
+      exam: firstExam,
+      prompts: [
+        'How is the leaderboard rank calculated?',
+        `What score do toppers get in ${firstExam} mocks?`,
+        'How can I improve my mock test score?',
+        'Make a 7-day revision plan',
+      ],
+    };
+  }
+  return {
+    pageLabel: 'Home',
+    exam: firstExam,
+    prompts: [
+      `Make a preparation plan for ${firstExam}`,
+      `${firstExam} exam pattern in short`,
+      'Trick for train speed questions',
+      'Make a 7-day revision plan',
+    ],
+  };
+}
 
 export default function AiSaarthiDrawer({
   user = null,
@@ -83,6 +238,31 @@ export default function AiSaarthiDrawer({
   const [speakingIdx, setSpeakingIdx] = useState(null);
   const [listening, setListening] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState(null);
+  const [examIds, setExamIds] = useState(() => loadExamPreferences());
+
+  useEffect(() => {
+    const onPrefs = (e) => {
+      const ids = e?.detail?.examIds;
+      setExamIds(Array.isArray(ids) ? ids : loadExamPreferences());
+    };
+    window.addEventListener(EXAM_PREFERENCES_EVENT, onPrefs);
+    return () => window.removeEventListener(EXAM_PREFERENCES_EVENT, onPrefs);
+  }, []);
+
+  const examLabels = useMemo(
+    () => examIds.map((id) => examById(id)?.label).filter(Boolean),
+    [examIds]
+  );
+  const pageContext = useMemo(
+    () => buildPageContext(activeTab, examLabels),
+    [activeTab, examLabels]
+  );
+  const welcomeText = useMemo(() => {
+    const preparing = examLabels.length
+      ? ` You are preparing for ${examLabels.join(', ')}.`
+      : '';
+    return `Hello! I am AI Saarthi, your RailwayPrep study tutor. I can see you are on the ${pageContext.pageLabel} page.${preparing} Ask me anything — a doubt, a shortcut, a revision plan or your expected rank.`;
+  }, [pageContext, examLabels]);
 
   const chatScrollRef = useRef(null);
   const stopVoiceRef = useRef(null);
@@ -122,18 +302,16 @@ export default function AiSaarthiDrawer({
   }, [messages, loading]);
 
   const quickPrompts = useMemo(() => {
-    const telemetry = getSaarthiTelemetryContext({ activeTab });
-    const list = [...BASE_QUICK_PROMPTS];
-    if (telemetry?.weakTopics?.[0]?.topic) {
-      list[2] = `Practice drill on my weak topic: ${telemetry.weakTopics[0].topic}`;
-    }
+    const list = [...pageContext.prompts];
     if (String(activeTab || '').includes('cbat')) {
-      list.unshift('How do I score T-score 42 or more in CBAT?');
-    } else if (String(activeTab || '').includes('answer-key')) {
-      list.unshift('Explain RRB normalisation and objection rules');
+      list[0] = 'How do I score T-score 42 or more in CBAT?';
+    }
+    const telemetry = getSaarthiTelemetryContext({ activeTab });
+    if (telemetry?.weakTopics?.[0]?.topic && pageContext.pageLabel !== 'Pass Pro pricing') {
+      list[3] = `Practice drill on my weak topic: ${telemetry.weakTopics[0].topic}`;
     }
     return list.slice(0, 4);
-  }, [activeTab]);
+  }, [activeTab, pageContext]);
 
   const handleActionClick = (action) => {
     if (!action) return;
@@ -210,7 +388,15 @@ export default function AiSaarthiDrawer({
     setLoading(true);
 
     try {
-      const appContext = getSaarthiTelemetryContext({ activeTab });
+      const appContext = {
+        ...getSaarthiTelemetryContext({ activeTab }),
+        page: activeTab,
+        pageLabel: pageContext.pageLabel,
+        examPreferences: examLabels,
+        context: `The student is currently on the ${pageContext.pageLabel} page of RailwayPrep${
+          examLabels.length ? ` and is preparing for ${examLabels.join(', ')}` : ''
+        }. Tailor the answer to this page and exam where relevant.`,
+      };
       const data = await invokeAiMentorStream(
         {
           mode: 'saarthi_chat',
@@ -272,22 +458,22 @@ export default function AiSaarthiDrawer({
     : undefined;
 
   const quotaPill = quotaInfo
-    ? `${quotaInfo.remaining_fresh} of ${quotaInfo.fresh_limit} left today`
-    : '2 free / day';
+    ? `${quotaInfo.remaining_fresh}/${quotaInfo.fresh_limit} left today`
+    : '2 free/day';
 
   return (
     <div
       ref={containerRef}
       style={drawerStyle}
-      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+52px)] md:bottom-[76px] right-3 sm:right-5 z-[var(--rp-z-ai,41)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-[#F5F8FC] border border-[#DCE6F0] shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-160px)] ${
-        isDragging ? 'ring-2 ring-[#C24E0A]/60' : 'animate-fade-in'
+      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+64px)] md:bottom-[84px] right-3 sm:right-5 z-[var(--rp-z-ai,60)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-[#F5F8FC] border border-[#DCE6F0] shadow-[0_24px_56px_rgba(11,30,51,0.38)] overflow-hidden flex flex-col max-h-[calc(100dvh-172px)] ${
+        isDragging ? 'ring-2 ring-[#F59E0B]/70' : 'animate-fade-in'
       }`}
     >
-      {/* Header */}
-      <div className="px-3.5 py-3 bg-white border-b border-[#E3EAF2] flex items-center gap-2.5">
+      {/* Header — navy gradient (Stitch Option A), drag handle is the avatar */}
+      <div style={{ backgroundImage: 'linear-gradient(135deg, #163A5F 0%, #102A43 55%, #0B1E33 100%)' }} className="rp-navy-chrome rp-keep-white px-3.5 py-3 text-white flex items-center gap-2.5">
         <button
           type="button"
-          style={{ touchAction: 'none', WebkitUserSelect: 'none', userSelect: 'none' }}
+          style={{ backgroundImage: 'linear-gradient(135deg, #F97316, #C24E0A)', touchAction: 'none', WebkitUserSelect: 'none', userSelect: 'none' }}
           onPointerDown={(e) => startPointerDrag(e, 'drawer')}
           onPointerMove={movePointerDrag}
           onPointerUp={endPointerDrag}
@@ -296,17 +482,26 @@ export default function AiSaarthiDrawer({
           onKeyDown={(e) => handleDragKeyDown(e, 'drawer')}
           aria-label="Drag AI Saarthi panel. Use arrow keys to move."
           title="Drag to move AI Saarthi"
-          className={`w-10 h-10 rounded-full bg-[#102A43] text-white flex items-center justify-center shrink-0 ${
+          className={`relative w-11 h-11 rounded-full text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] flex items-center justify-center shrink-0 ${
             isDragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
         >
-          <Sparkles className="w-4.5 h-4.5" />
+          <Sparkles className="w-5 h-5" />
+          <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#102A43]" />
+          </span>
         </button>
         <div className="min-w-0 flex-1">
-          <div className="text-[15px] font-extrabold text-[#102A43] leading-tight truncate">AI Saarthi</div>
-          <div className="text-[11px] text-[#5B6B7C] leading-tight truncate">Your AI study tutor</div>
+          <div className="flex items-center gap-1.5 text-[15px] font-extrabold leading-tight truncate">
+            AI Saarthi
+            <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">24×7</span>
+          </div>
+          <div className="text-[11px] text-sky-100/85 leading-tight truncate">
+            Online · Ask anything
+          </div>
         </div>
-        <span className="px-2.5 py-1 rounded-full bg-[#EAF2FB] text-[#102A43] text-[11px] font-bold whitespace-nowrap shrink-0">
+        <span className="px-2.5 py-1 rounded-full bg-white/12 border border-white/15 text-white text-[11px] font-bold whitespace-nowrap shrink-0">
           {quotaPill}
         </span>
         <button
@@ -316,14 +511,30 @@ export default function AiSaarthiDrawer({
             onClose();
           }}
           aria-label="Close AI Saarthi"
-          className="min-w-[36px] min-h-[36px] rounded-full text-[#5B6B7C] hover:bg-[#EEF3F9] hover:text-[#102A43] flex items-center justify-center cursor-pointer shrink-0"
+          className="min-w-[36px] min-h-[36px] rounded-full text-sky-100 hover:bg-white/12 hover:text-white flex items-center justify-center cursor-pointer shrink-0"
         >
           <X className="w-4.5 h-4.5" />
         </button>
       </div>
 
+      {/* Context banner: current page + chosen exams */}
+      <div className="px-3.5 py-2 bg-[#EAF2FB] border-b border-[#DCE6F0] flex items-center gap-1.5">
+        <MapPin className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" aria-hidden="true" />
+        <p className="text-[11.5px] font-semibold text-[#33506E] leading-snug truncate">
+          You are on <span className="text-[#102A43] font-bold">{pageContext.pageLabel}</span>
+          {examLabels.length > 0 ? (
+            <>
+              {' '}· Preparing for{' '}
+              <span className="text-[#102A43] font-bold">{examLabels.join(', ')}</span>
+            </>
+          ) : (
+            <> · Answers are tailored to this page</>
+          )}
+        </p>
+      </div>
+
       {/* Daily limit strip + panel utilities */}
-      <div className="px-3.5 py-1.5 bg-[#EAF2FB] flex items-center justify-between gap-2">
+      <div className="px-3.5 py-1.5 bg-white border-b border-[#E3EAF2] flex items-center justify-between gap-2">
         <p className="text-[11px] text-[#33506E] truncate">
           Free: 2 questions/day · Pass Pro: 15/day
         </p>
@@ -359,7 +570,7 @@ export default function AiSaarthiDrawer({
 
       <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 custom-scrollbar">
         <div>
-          <p className="text-[11px] font-bold text-[#5B6B7C] mb-2">Try asking</p>
+          <p className="text-[11px] font-bold text-[#5B6B7C] mb-2">Suggested for this page</p>
           <div className="grid grid-cols-2 gap-1.5">
             {quickPrompts.map((qp) => (
               <button
@@ -385,6 +596,8 @@ export default function AiSaarthiDrawer({
           >
             {m.role === 'user' ? (
               <div>{m.text}</div>
+            ) : idx === 0 ? (
+              <AiFormattedText text={welcomeText} />
             ) : m.text ? (
               <AiFormattedText text={m.text} />
             ) : (
@@ -519,7 +732,7 @@ export default function AiSaarthiDrawer({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={listening ? 'Listening… please speak' : 'Ask your doubt…'}
+              placeholder={listening ? 'Listening… please speak' : 'Ask anything — doubts, plans, shortcuts…'}
               className="flex-1 min-w-0 min-h-[44px] px-4 py-2.5 rounded-full bg-[#F5F8FC] border border-[#DCE6F0] text-[13px] text-[#102A43] placeholder-[#8CA0B5] focus:outline-none focus:border-[#C24E0A]"
             />
             {isSpeechRecognitionSupported() && (

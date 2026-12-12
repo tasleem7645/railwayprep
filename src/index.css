@@ -126,7 +126,9 @@
   line-gap-override: 0%;
 }
 
-/* Floating-element stack (mobile): bottom nav < AI pill < PWA < cookie < drawer/modals.
+/* Floating-element stack (mobile): bottom nav < PWA < cookie < drawer < AI Saarthi < modals.
+   AI Saarthi sits above the cookie banner/bottom nav so it is never buried,
+   but below modals (z-70) so test/auth/Pass Pro surfaces stay on top.
    Cookie/PWA components publish their measured heights as --rp-cookie-h /
    --rp-pwa-h on <html>; every offset below derives from those, so the stack
    reflows instead of overlapping when several prompts are present. */
@@ -134,12 +136,12 @@
   --rp-safe-bottom: env(safe-area-inset-bottom, 0px);
   --rp-z-bottomnav: 30;
   --rp-z-header: 40;
-  --rp-z-ai: 41;
+  --rp-z-ai: 60;
   --rp-z-pwa: 44;
   --rp-z-cookie: 45;
   --rp-z-drawer: 50;
   --rp-bottomnav-h: calc(59px + var(--rp-safe-bottom));
-  --rp-ai-pill-h: 48px;
+  --rp-ai-pill-h: 56px;
   --rp-float-gap: 8px;
   --rp-cookie-h: 0px;
   --rp-pwa-h: 0px;
