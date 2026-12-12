@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import { BookOpen, CalendarDays, ChevronRight, FileText, Gauge, Info, Play, Scale, Target, TrendingDown, TrendingUp } from 'lucide-react';
+import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid, competitionTone } from './VisualBits';
 import { CUTOFF_CATEGORIES, RRB_ZONES, getCutoffBenchmark } from '../utils/cutoffCalculator';
 import {
   buildBreadcrumbListSchema,
@@ -168,10 +169,25 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
 
         {page.tracks.map((track) => {
           const trackBench = getCutoffBenchmark(track.test, 'ALL'); // label/note only — no All India cutoff is shown
+          const zoneRows = RRB_ZONES.filter((z) => z.code !== 'ALL').map((zone) => ({
+            zone,
+            bench: getCutoffBenchmark(track.test, zone.code),
+          }));
+          const urValues = zoneRows.map((r) => r.bench.cutoffs.UR).filter((v) => typeof v === 'number');
+          const highest = zoneRows.reduce((a, b) => (b.bench.cutoffs.UR > a.bench.cutoffs.UR ? b : a), zoneRows[0]);
+          const lowest = zoneRows.reduce((a, b) => (b.bench.cutoffs.UR < a.bench.cutoffs.UR ? b : a), zoneRows[0]);
+          const maxMarks = track.test.maxMarks || trackBench.maxMarks || 100;
           return (
             <section key={track.label} className="mt-9">
-              <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{track.label}</h2>
-              <p className="mt-1 text-[14px] text-[#5B6570]">{trackBench.label}. {trackBench.note}</p>
+              <SectionHeading icon={Target} eyebrow="Expected benchmark — estimate, not official cutoff" title={track.label} sub={`${trackBench.label}. ${trackBench.note}`} />
+              <div className="mt-4">
+                <StatGrid>
+                  <StatCard icon={TrendingUp} tone="red" label="Highest UR benchmark" value={`${highest.bench.cutoffs.UR} / ${maxMarks}`} sub={highest.zone.name} barValue={highest.bench.cutoffs.UR} barMax={maxMarks} />
+                  <StatCard icon={TrendingDown} tone="green" label="Lowest UR benchmark" value={`${lowest.bench.cutoffs.UR} / ${maxMarks}`} sub={lowest.zone.name} barValue={lowest.bench.cutoffs.UR} barMax={maxMarks} />
+                  <StatCard icon={Gauge} tone="orange" label="Zone-to-zone UR gap" value={`${(Math.max(...urValues) - Math.min(...urValues)).toFixed(1)} marks`} sub="Why zone choice matters" />
+                  <StatCard icon={Scale} tone="blue" label="Categories shown" value={CUTOFF_CATEGORIES.join(' · ')} sub={`${zoneRows.length} RRB zones compared`} />
+                </StatGrid>
+              </div>
 
               <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Zone-wise expected cutoff benchmark by category</h3>
               <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
@@ -181,23 +197,25 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
                       <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">RRB zone</th>
                       <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">Competition</th>
                       {CUTOFF_CATEGORIES.map((cat) => (
-                        <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
+                        <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">
+                          <Chip tone={cat === 'UR' ? 'orange' : 'blue'}>{cat}</Chip>
+                        </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {RRB_ZONES.filter((z) => z.code !== 'ALL').map((zone) => {
-                      const bench = getCutoffBenchmark(track.test, zone.code);
-                      return (
-                        <tr key={zone.code} className="border-b border-[#EEF1F4] last:border-0 hover:bg-[#F7F9FB]">
-                          <td className="px-3 sm:px-4 py-2.5">{zone.name}</td>
-                          <td className="px-3 sm:px-4 py-2.5 text-[#3D4A57]">{zone.competition}</td>
-                          {CUTOFF_CATEGORIES.map((cat) => (
-                            <td key={cat} className="px-3 sm:px-4 py-2.5 text-right tabular-nums">{bench.cutoffs[cat]}</td>
-                          ))}
-                        </tr>
-                      );
-                    })}
+                    {zoneRows.map(({ zone, bench }) => (
+                      <tr key={zone.code} className="border-b border-[#EEF1F4] last:border-0 hover:bg-[#F7F9FB]">
+                        <td className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">{zone.name}</td>
+                        <td className="px-3 sm:px-4 py-2.5"><Chip tone={competitionTone(zone.competition)}>{zone.competition}</Chip></td>
+                        {CUTOFF_CATEGORIES.map((cat) => (
+                          <td key={cat} className={`px-3 sm:px-4 py-2.5 text-right tabular-nums ${cat === 'UR' ? 'font-extrabold text-[#102A43]' : 'text-[#3D4A57]'}`}>
+                            {bench.cutoffs[cat]}
+                            {cat === 'UR' && <MiniBar value={bench.cutoffs[cat]} max={maxMarks} tone={competitionTone(zone.competition)} className="mt-1.5 ml-auto w-16" />}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
@@ -205,45 +223,51 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
           );
         })}
 
+        <section className="mt-9">
+          <SectionHeading
+            icon={Info}
+            eyebrow="How to use these benchmarks"
+            title="Reading the table without fooling yourself"
+            sub="Original preparation guidance. These benchmarks are calibrated estimates for setting a target — they are not official cutoffs and not previous-year official figures."
+          />
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[
+              { icon: Target, tone: 'orange', title: 'Set your target above the line', body: 'Find your zone and category row, then aim a few marks above that benchmark in full mock tests. The margin covers a harder shift, normalisation movement and exam-day mistakes.' },
+              { icon: Scale, tone: 'blue', title: 'Normalisation changes raw marks', body: 'RRB exams run in multiple shifts, so raw scores are normalised before shortlisting. A raw score near the benchmark in an easy shift may normalise lower — judge yourself on consistent mock performance, not one paper.' },
+              { icon: Gauge, tone: 'green', title: 'Zone choice is a real decision', body: 'The gap between the highest and lowest UR benchmarks above shows how much competition differs by zone. Choose a zone you can genuinely join and stay in, and prepare to that zone\u2019s benchmark.' },
+            ].map((card) => (
+              <div key={card.title} className={`${SEO_CARD} p-4`}>
+                <Chip tone={card.tone} icon={card.icon}>{card.title}</Chip>
+                <p className="mt-2.5 text-[14px] text-[#3D4A57] leading-relaxed">{card.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className={`mt-3 ${SEO_CARD} p-4 sm:p-5`}>
+            <h3 className="text-[16px] font-bold text-[#102A43]">A simple weekly routine to reach the safe score</h3>
+            <ol className="mt-2.5 space-y-2 text-[15px] text-[#3D4A57] leading-relaxed list-decimal pl-5">
+              <li>Take two full mock tests a week in real exam timing and note your score against your zone benchmark each time.</li>
+              <li>After every mock, revise the topics behind your wrong and skipped questions before attempting the next test.</li>
+              <li>Use topic-wise previous-year questions for weak subjects, and the daily quiz to keep General Awareness current.</li>
+              <li>Once your mock scores stay above the benchmark consistently, shift to speed: fewer guesses, cleaner attempt order.</li>
+            </ol>
+          </div>
+        </section>
+
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Reach the safe score</h2>
-          <ul className="mt-3 space-y-2.5 text-[15px]">
-            <li>
-              <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                {page.examLink.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/mock-tests" onClick={nav('mock-tests')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Full CBT mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Today&apos;s daily quiz (10 questions) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/cutoff-predictor" onClick={nav('cutoff-predictor')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Cutoff Predictor — check your marks against real student data <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Zone cutoff &amp; competition explorer tool <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <LinkTile href={page.examLink.href} onClick={nav(page.examLink.route)} icon={BookOpen} tone="navy" title={page.examLink.label} />
+            <LinkTile href="/mock-tests" onClick={nav('mock-tests')} icon={Play} tone="orange" title="Full CBT mock tests" />
+            <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
+            <LinkTile href="/daily-quiz" onClick={nav('daily-quiz')} icon={CalendarDays} tone="green" title="Today's daily quiz (10 questions)" />
+            <LinkTile href="/cutoff-predictor" onClick={nav('cutoff-predictor')} icon={Gauge} tone="amber" title="Cutoff Predictor — check your marks against real student data" />
+            <LinkTile href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} icon={Scale} tone="blue" title="Zone cutoff & competition explorer tool" />
+          </div>
           <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">Other exams&apos; cutoff benchmarks</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {OTHER_CUTOFF_LINKS.filter((l) => l.route !== routeKey).map((l) => (
               <li key={l.route}>
-                <a href={l.href} onClick={nav(l.route)} className="font-semibold text-[#1D6FB8] hover:underline">{l.label}</a>
+                <a href={l.href} onClick={nav(l.route)} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">{l.label}</a>
               </li>
             ))}
           </ul>

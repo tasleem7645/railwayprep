@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowRight, ChevronRight, ExternalLink, Play } from 'lucide-react';
+import { BookOpen, Briefcase, CalendarDays, ChevronRight, ExternalLink, Eye, FileText, GraduationCap, IndianRupee, Layers, Play, Route, Scale, Users } from 'lucide-react';
+import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid } from './VisualBits';
 import {
   MEDICAL_VISION_NOTES,
   NTPC_POSTS,
@@ -41,6 +42,11 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
     ['Selection stages', post.selection],
   ];
 
+  const sameCyclePosts = NTPC_POSTS.filter((p) => p.cen === post.cen);
+  const cycleVacancies = sameCyclePosts.reduce((sum, p) => sum + p.vacancies, 0);
+  const vacancyRank = [...sameCyclePosts].sort((a, b) => b.vacancies - a.vacancies).findIndex((p) => p.slug === post.slug) + 1;
+  const selectionSteps = (post.selectionShort || '').split(' → ').filter(Boolean);
+
   return (
     <div className={SEO_PAGE}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
@@ -55,7 +61,12 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
         <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">
           {ntpcPostTitle(post)}
         </h1>
-        <p className="mt-2 text-[13px] text-[#5B6570]">Last updated: {NTPC_POST_LAST_UPDATED}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Chip tone="orange" icon={Briefcase}>{post.department}</Chip>
+          <Chip tone="navy">{post.cen}</Chip>
+          <Chip tone="blue" icon={Layers}>Pay Level {post.level}</Chip>
+          <Chip tone="green" icon={CalendarDays}>Last updated: {NTPC_POST_LAST_UPDATED}</Chip>
+        </div>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
           {post.name} is a Level {post.level} post under {post.cen} ({post.cycleLabel}) with{' '}
           {post.vacancies.toLocaleString('en-IN')} vacancies and initial pay of ₹
@@ -86,10 +97,31 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
           </a>
         </div>
 
+        <div className="mt-6">
+          <StatGrid>
+            <StatCard icon={Users} tone="orange" label="Vacancies" value={post.vacancies.toLocaleString('en-IN')} sub={cycleVacancies > post.vacancies ? `${Math.round((post.vacancies / cycleVacancies) * 100)}% of ${post.cen} posts tracked here · #${vacancyRank} by vacancy count` : undefined} barValue={post.vacancies} barMax={cycleVacancies} />
+            <StatCard icon={IndianRupee} tone="green" label="Initial pay / month" value={`₹${post.initialPay.toLocaleString('en-IN')}`} sub={`Pay scale ₹${post.payScale}`} />
+            <StatCard icon={Layers} tone="navy" label="Pay level" value={`Level ${post.level}`} sub={post.department} />
+            <StatCard icon={Eye} tone="blue" label="Medical standard" value={post.medical} sub="Vision rule below — check before preferring" />
+          </StatGrid>
+        </div>
+
+        {selectionSteps.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Selection stages">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#102A43] mr-1">
+              <Route className="w-4 h-4 text-[#B34A08]" aria-hidden="true" /> Selection:
+            </span>
+            {selectionSteps.map((step, i) => (
+              <span key={step} className="inline-flex items-center gap-1.5">
+                <Chip tone={i === 0 ? 'orange' : 'navy'}>{step}</Chip>
+                {i < selectionSteps.length - 1 && <span className="text-[#5B6570]" aria-hidden="true">→</span>}
+              </span>
+            ))}
+          </div>
+        )}
+
         <section className="mt-9">
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
-            {post.name} — vacancy, salary and eligibility summary
-          </h2>
+          <SectionHeading icon={Scale} eyebrow="At a glance" title={`${post.name} — vacancy, salary and eligibility summary`} />
           <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
             <table className="w-full min-w-[340px] text-[15px]">
               <tbody>
@@ -104,15 +136,15 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-[15px] text-[#3D4A57] leading-relaxed">
-            {MEDICAL_VISION_NOTES[post.medical]} Check your vision against this standard before
+          <div className="mt-3 border border-l-[6px] border-[#C7DCEC] border-l-[#1D6FB8] bg-[#EAF2F8] rounded-2xl px-4 py-3 text-[15px] text-[#24425E] leading-relaxed">
+            <strong className="text-[#102A43]">Medical standard {post.medical}:</strong> {MEDICAL_VISION_NOTES[post.medical]} Check your vision against this standard before
             giving this post a high preference, because failing the medical standard at the final
             stage means losing the post even after clearing the CBT.
-          </p>
+          </div>
         </section>
 
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
-          <h2 className="text-[20px] font-bold text-[#102A43]">What does a {post.name} actually do?</h2>
+          <SectionHeading icon={Briefcase} eyebrow="Job profile" title={`What does a ${post.name} actually do?`} />
           {post.jobProfile.map((para) => (
             <p key={para.slice(0, 40)} className="mt-3 text-[15px] text-[#3D4A57] leading-relaxed max-w-3xl">
               {para}
@@ -121,7 +153,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
         </section>
 
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
-          <h2 className="text-[20px] font-bold text-[#102A43]">Who should prefer this post?</h2>
+          <SectionHeading icon={Scale} eyebrow="Preference guidance" title="Who should prefer this post?" />
           <p className="mt-3 text-[15px] text-[#3D4A57] leading-relaxed max-w-3xl">{post.prefer}</p>
           <p className="mt-3 text-[15px] text-[#3D4A57] leading-relaxed max-w-3xl">
             Preference order should reflect the job you actually want, your medical standard and
@@ -131,8 +163,38 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
           </p>
         </section>
 
+        {sameCyclePosts.length > 1 && (
+          <section className="mt-9">
+            <SectionHeading
+              icon={Users}
+              eyebrow={post.cen}
+              title="Vacancies compared with other posts in this cycle"
+              sub="Tracked vacancy counts for the posts in this recruitment. More vacancies generally means a wider shortlist, but cutoff also depends on how many candidates prefer the post."
+            />
+            <div className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
+              {[...sameCyclePosts].sort((a, b) => b.vacancies - a.vacancies).map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/${p.slug}`}
+                  onClick={nav(p.slug)}
+                  aria-current={p.slug === post.slug ? 'page' : undefined}
+                  className={`block px-4 py-3 hover:bg-[#F7F9FB] ${p.slug === post.slug ? 'bg-[#FFF3EC]' : ''}`}
+                >
+                  <span className="flex items-baseline justify-between gap-3 text-[15px]">
+                    <span className={`font-semibold ${p.slug === post.slug ? 'text-[#B34A08]' : 'text-[#102A43]'}`}>
+                      {p.name}{p.slug === post.slug ? ' (this post)' : ''}
+                    </span>
+                    <strong className="tabular-nums text-[#102A43] shrink-0">{p.vacancies.toLocaleString('en-IN')}</strong>
+                  </span>
+                  <MiniBar value={p.vacancies} max={Math.max(...sameCyclePosts.map((x) => x.vacancies))} tone={p.slug === post.slug ? 'orange' : 'blue'} className="mt-2" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="mt-9">
-          <h2 className="text-[20px] font-bold text-[#102A43]">{post.name} FAQs</h2>
+          <SectionHeading icon={FileText} eyebrow="Common questions" title={`${post.name} FAQs`} />
           <div className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
             {post.faqs.map((faq) => (
               <details key={faq.q} className="px-4 sm:px-5 py-3.5">
@@ -145,34 +207,18 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
 
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Start your preparation here</h2>
-          <ul className="mt-3 space-y-2.5 text-[15px]">
-            <li>
-              <a href="/mock-tests?exam=ntpc-grad" onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                NTPC mock tests — free mock test, no login required <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/notes" onClick={nav('notes')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Maths, Reasoning and General Awareness notes <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/rrb-ntpc" onClick={nav('rrb-ntpc')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                RRB NTPC pattern, syllabus &amp; mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <LinkTile href="/mock-tests?exam=ntpc-grad" onClick={nav('mock-tests')} icon={Play} tone="orange" title="NTPC mock tests — free mock test, no login required" />
+            <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
+            <LinkTile href="/notes" onClick={nav('notes')} icon={BookOpen} tone="green" title="Maths, Reasoning and General Awareness notes" />
+            <LinkTile href="/rrb-ntpc" onClick={nav('rrb-ntpc')} icon={GraduationCap} tone="navy" title="RRB NTPC pattern, syllabus & mock tests" />
+          </div>
 
           <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">RRB NTPC updates</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {EXAM_INFO_KINDS.map((k) => (
               <li key={k.kind}>
-                <a href={`/${examInfoRouteKey(NTPC_EXAM, k.kind)}`} onClick={nav(examInfoRouteKey(NTPC_EXAM, k.kind))} className="font-semibold text-[#1D6FB8] hover:underline">
+                <a href={`/${examInfoRouteKey(NTPC_EXAM, k.kind)}`} onClick={nav(examInfoRouteKey(NTPC_EXAM, k.kind))} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
                   RRB NTPC {k.label}
                 </a>
               </li>
@@ -183,7 +229,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {NTPC_POSTS.filter((p) => p.slug !== post.slug).map((p) => (
               <li key={p.slug}>
-                <a href={`/${p.slug}`} onClick={nav(p.slug)} className="font-semibold text-[#1D6FB8] hover:underline">
+                <a href={`/${p.slug}`} onClick={nav(p.slug)} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
                   {p.name}
                 </a>
               </li>

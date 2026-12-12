@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronRight, Play, Printer } from 'lucide-react';
+import { BookOpen, CalendarDays, CheckCircle2, ChevronRight, FileText, Gauge, GraduationCap, ListChecks, Play, Printer, Scale, Target, Timer } from 'lucide-react';
+import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid } from './VisualBits';
 import { PYQ_PAPERS, getPyqPaper, pyqPaperRouteKey } from '../data/examInfoData';
-import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
+import { SEO_PAGE, SEO_CARD } from './SeoTemplateShell';
 
 // Individual previous-year paper pages. Questions are lazy-loaded from the
 // existing repo question JSON for that shift; only a free preview (first 10
@@ -62,6 +63,13 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
   };
 
   const preview = (questions || []).slice(0, 10);
+  const sectionParts = String(paper.sectionSummary || '')
+    .split('|')
+    .map((part) => {
+      const m = part.trim().match(/^(.*?)\s+(\d+)$/);
+      return m ? { name: m[1].trim(), count: Number(m[2]) } : { name: part.trim(), count: null };
+    })
+    .filter((part) => part.name);
   const sameExamPapers = PYQ_PAPERS.filter((p) => p.examKey === paper.examKey && p.slug !== paper.slug);
 
   return (
@@ -83,28 +91,36 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           begin with a free mock test without logging in.
         </p>
 
-        <div className={`mt-4 ${SEO_TABLE_WRAP}`}>
-          <table className="w-full min-w-[340px] text-[15px]">
-            <tbody>
-              <tr className="border-b border-[#EEF1F4]">
-                <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] w-44">Exam</th>
-                <td className="px-4 py-2.5">{paper.examLabel} ({paper.cen})</td>
-              </tr>
-              <tr className="border-b border-[#EEF1F4]">
-                <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43]">Shift</th>
-                <td className="px-4 py-2.5">{paper.shiftLabel}</td>
-              </tr>
-              <tr className="border-b border-[#EEF1F4]">
-                <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43]">Questions</th>
-                <td className="px-4 py-2.5">{paper.totalQuestions} questions · {paper.durationMinutes} minutes · +1 / −0.33 marking</td>
-              </tr>
-              <tr>
-                <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43]">Sections</th>
-                <td className="px-4 py-2.5">{paper.sectionSummary}</td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="mt-5">
+          <StatGrid>
+            <StatCard icon={ListChecks} tone="orange" label="Questions" value={paper.totalQuestions} sub={`${paper.examLabel} (${paper.cen})`} />
+            <StatCard icon={Timer} tone="blue" label="Duration" value={`${paper.durationMinutes} min`} sub={paper.shiftLabel} />
+            <StatCard icon={Scale} tone="green" label="Marking" value="+1 / −0.33" sub="Per correct / wrong answer" />
+            <StatCard icon={Gauge} tone="navy" label="Time per question" value={`${Math.round((paper.durationMinutes * 60) / paper.totalQuestions)} sec`} sub="Average pace to finish" />
+          </StatGrid>
         </div>
+
+        {sectionParts.length > 0 && (
+          <section className={`mt-4 ${SEO_CARD} p-4 sm:p-5`}>
+            <h2 className="text-[16px] font-bold text-[#102A43]">Section weightage in this paper</h2>
+            <ul className="mt-3 space-y-3">
+              {sectionParts.map((part) => (
+                <li key={part.name} className="text-[14px]">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-semibold text-[#102A43]">{part.name}</span>
+                    {part.count !== null && (
+                      <span className="tabular-nums text-[#5B6570] shrink-0">
+                        <strong className="text-[#102A43]">{part.count}</strong> of {paper.totalQuestions} ({Math.round((part.count / paper.totalQuestions) * 100)}%)
+                      </span>
+                    )}
+                  </span>
+                  {part.count !== null && <MiniBar value={part.count} max={paper.totalQuestions} tone="blue" className="mt-1.5" />}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[13px] text-[#5B6570]">Sections: {paper.sectionSummary}</p>
+          </section>
+        )}
 
         <div className="mt-5 flex flex-wrap gap-2.5">
           <a
@@ -124,9 +140,13 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
         </div>
 
         <section className="mt-9">
-          <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">
-            First 10 questions of the paper — with answers
-          </h2>
+          <SectionHeading
+            icon={FileText}
+            eyebrow="Free preview"
+            title="First 10 questions of the paper — with answers"
+            sub={`Showing 10 of ${paper.totalQuestions} questions. Attempt the full paper as a timed mock for the complete experience.`}
+          />
+          <MiniBar value={10} max={paper.totalQuestions} tone="orange" className="mt-3 max-w-xs" />
           {questions === null && !loadError && (
             <p className="mt-3 text-[15px] text-[#5B6570]">Loading questions…</p>
           )}
@@ -141,20 +161,37 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
               const correct = typeof q?.correctIndex === 'number' ? q.correctIndex : null;
               return (
                 <li key={q?.id ?? index} className={`${SEO_CARD} px-4 py-4 sm:p-5`}>
-                  <p className="text-[13px] font-semibold text-[#5B6570]">
-                    Q{index + 1}{q?.section ? ` · ${q.section}` : ''}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-[10px] bg-[#102A43] text-white text-[13px] font-extrabold">Q{index + 1}</span>
+                    {q?.section && <Chip tone="blue">{q.section}</Chip>}
+                  </div>
                   <p className="mt-1.5 text-[15px] font-medium text-[#1C2733] leading-relaxed">
                     {questionText(q?.question, 'en')}
                   </p>
                   {questionText(q?.question, 'hi') && questionText(q?.question, 'hi') !== questionText(q?.question, 'en') && (
                     <p className="mt-1 text-[14px] text-[#3D4A57] leading-relaxed">{questionText(q?.question, 'hi')}</p>
                   )}
-                  <ol className="mt-2.5 space-y-1.5 text-[15px] text-[#3D4A57] list-none">
+                  <ol className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[15px] list-none">
                     {optionsEn.map((opt, oi) => (
-                      <li key={oi} className={oi === correct ? 'font-semibold text-[#1E7A46]' : ''}>
-                        {OPTION_LETTERS[oi] || oi + 1}. {typeof opt === 'string' ? opt : questionText(opt, 'en')}
-                        {oi === correct ? ' ✓' : ''}
+                      <li
+                        key={oi}
+                        className={`flex items-start gap-2 rounded-xl border px-3 py-2.5 leading-snug ${
+                          oi === correct
+                            ? 'bg-[#E6F4EA] border-[#BFE3CC] font-semibold text-[#14532D]'
+                            : 'bg-[#F7F9FB] border-[#E3EAF2] text-[#3D4A57]'
+                        }`}
+                      >
+                        <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[12px] font-extrabold shrink-0 ${oi === correct ? 'bg-[#1E7A46] text-white' : 'bg-white border border-[#C3CCD4] text-[#102A43]'}`}>
+                          {OPTION_LETTERS[oi] || oi + 1}
+                        </span>
+                        <span className="min-w-0 break-words">
+                          {typeof opt === 'string' ? opt : questionText(opt, 'en')}
+                          {oi === correct && (
+                            <span className="inline-flex items-center gap-1 ml-1.5 text-[#1E7A46]">
+                              <CheckCircle2 className="w-4 h-4" aria-hidden="true" /> Correct
+                            </span>
+                          )}
+                        </span>
                       </li>
                     ))}
                   </ol>
@@ -180,35 +217,52 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           )}
         </section>
 
+        <section className="mt-9">
+          <SectionHeading
+            icon={Target}
+            eyebrow="How to use this paper"
+            title="Turn one previous-year paper into a full revision cycle"
+            sub="Original study guidance for this paper — the questions above are from the shift named at the top of this page."
+          />
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[
+              { icon: Timer, tone: 'orange', title: 'Attempt it like the real exam', body: `Sit for the full ${paper.durationMinutes} minutes without pausing, with +1 / −0.33 marking in mind. Guesswork that feels free in practice costs real marks in the CBT.` },
+              { icon: ListChecks, tone: 'blue', title: 'Analyse section by section', body: 'Compare your section scores with the weightage bars above. The section where you lost the most marks — not the one you enjoy most — should get your next study sessions.' },
+              { icon: BookOpen, tone: 'green', title: 'Revise the topics behind mistakes', body: 'For every wrong or skipped question, note the topic and revise it from notes and topic-wise PYQs before your next paper. One paper analysed well beats three papers attempted blindly.' },
+            ].map((card) => (
+              <div key={card.title} className={`${SEO_CARD} p-4`}>
+                <Chip tone={card.tone} icon={card.icon}>{card.title}</Chip>
+                <p className="mt-2.5 text-[14px] text-[#3D4A57] leading-relaxed">{card.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
+            {[
+              { q: 'Is this the complete paper?', a: `This page shows the first 10 of ${paper.totalQuestions} questions with answers as a free preview. The complete paper, with timer, negative marking and result analysis, is available as the timed mock test linked above.` },
+              { q: 'How should I judge my score on this paper?', a: 'Judge it against consistency, not a single attempt: repeat full papers in exam timing and watch whether your score and accuracy hold across shifts. Official cutoffs are published only by the zone RRBs with the result.' },
+              { q: 'What should I practise after this paper?', a: 'Attempt another shift of the same exam from the list below, then use topic-wise previous-year questions for the subjects where you lost marks.' },
+            ].map((faq) => (
+              <details key={faq.q} className="px-4 sm:px-5 py-3.5">
+                <summary className="text-[15px] font-semibold text-[#102A43] cursor-pointer marker:text-[#B34A08]">{faq.q}</summary>
+                <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Continue practising</h2>
-          <ul className="mt-3 space-y-2.5 text-[15px]">
-            <li>
-              <a href={paper.mockHref} onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                All {paper.examLabel} timed mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={`/${paper.landingRoute}`} onClick={nav(paper.landingRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                {paper.examLabel} pattern &amp; syllabus <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Today&apos;s daily quiz (10 questions) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <LinkTile href={paper.mockHref} onClick={nav('mock-tests')} icon={Play} tone="orange" title={`All ${paper.examLabel} timed mock tests`} />
+            <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
+            <LinkTile href={`/${paper.landingRoute}`} onClick={nav(paper.landingRoute)} icon={GraduationCap} tone="navy" title={`${paper.examLabel} pattern & syllabus`} />
+            <LinkTile href="/daily-quiz" onClick={nav('daily-quiz')} icon={CalendarDays} tone="green" title="Today's daily quiz (10 questions)" />
+          </div>
           <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">More {paper.examLabel} papers</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {sameExamPapers.map((p) => (
               <li key={p.slug}>
-                <a href={`/${pyqPaperRouteKey(p)}`} onClick={nav(pyqPaperRouteKey(p))} className="font-semibold text-[#1D6FB8] hover:underline">
+                <a href={`/${pyqPaperRouteKey(p)}`} onClick={nav(pyqPaperRouteKey(p))} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
                   {p.shiftLabel} paper
                 </a>
               </li>

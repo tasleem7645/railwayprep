@@ -26,6 +26,7 @@ import {
   injectPageJsonLd,
 } from '../utils/seoConfig';
 import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
+import { MiniBar, StatCard, StatGrid, competitionTone } from './VisualBits';
 
 const ZONE_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
@@ -369,8 +370,11 @@ export default function RrbZonePageView({
                       <td className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">{row.label}</td>
                       <td className="px-3 sm:px-4 py-2.5 text-right tabular-nums text-[#3D4A57]">{row.maxMarks}</td>
                       {CUTOFF_CATEGORIES.map((cat) => (
-                        <td key={cat} className="px-3 sm:px-4 py-2.5 text-right tabular-nums font-semibold">
+                        <td key={cat} className={`px-3 sm:px-4 py-2.5 text-right tabular-nums font-semibold ${cat === 'UR' ? 'text-[#102A43]' : 'text-[#3D4A57]'}`}>
                           {row.cutoffs?.[cat]}
+                          {cat === 'UR' && typeof row.cutoffs?.[cat] === 'number' && (
+                            <MiniBar value={row.cutoffs[cat]} max={row.maxMarks || 100} tone="orange" className="mt-1.5 ml-auto w-16" />
+                          )}
                         </td>
                       ))}
                       <td className="px-3 sm:px-4 py-2.5 text-right font-semibold">
@@ -597,6 +601,15 @@ export default function RrbZonePageView({
           आधिकारिक वेबसाइट लिंक और अपेक्षित कटऑफ देखें।
         </p>
 
+        <div className="mt-6">
+          <StatGrid>
+            <StatCard icon={Building2} tone="navy" label="RRB zones" value={RRB_ZONE_SEO_ENTRIES.length} sub="Official website link for each" />
+            <StatCard icon={Target} tone="red" label="Very High competition" value={RRB_ZONE_SEO_ENTRIES.filter((z) => z.competition === 'Very High').length} sub="Highest expected benchmarks" />
+            <StatCard icon={Target} tone="green" label="Low competition" value={RRB_ZONE_SEO_ENTRIES.filter((z) => z.competition === 'Low').length} sub="Lowest expected benchmarks" />
+            <StatCard icon={BellRing} tone="orange" label="Showing" value={filteredDirectory.length} sub={tierFilter === 'All' ? 'All competition tiers' : `${tierFilter} tier`} />
+          </StatGrid>
+        </div>
+
         <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2 text-[14px]">
             {['All', 'Very High', 'High', 'Moderate', 'Low'].map((tier) => (
@@ -652,13 +665,16 @@ export default function RrbZonePageView({
                 <div className="text-[13px] font-mono text-[#1D6FB8] break-all">{z.officialUrl}</div>
               </div>
 
-              <div className="pt-3 border-t border-[#EEF1F4] flex items-center justify-between text-[14px]">
+              <div className="pt-3 border-t border-[#EEF1F4]">
+                <MiniBar value={z.expectedCutoff} max={Math.max(...RRB_ZONE_SEO_ENTRIES.map((x) => x.expectedCutoff || 0), 1)} tone={competitionTone(z.competition)} className="mb-2.5" />
+                <div className="flex items-center justify-between text-[14px]">
                 <span className="text-[#3D4A57]">
                   Safe baseline: <strong className="text-[#1E7A46]">{z.expectedCutoff}+</strong>
                 </span>
                 <span className="font-semibold text-[#1D6FB8] inline-flex items-center gap-1">
                   View zone <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </span>
+                </div>
               </div>
             </a>
           ))}

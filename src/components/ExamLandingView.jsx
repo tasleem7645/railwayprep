@@ -9,6 +9,10 @@ import {
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS, getPyqTopicBySlug } from '../data/pyqTopicsData';
 import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import TelegramCta from './TelegramCta';
+import {
+  KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
+  buildPreparationStrategy, stageKeyFacts,
+} from './ExamVisuals';
 
 // Canonical exam landing pages (/rrb-ntpc, /rrb-alp). All pattern / syllabus
 // facts come from railwaySyllabusData.js — nothing is invented here.
@@ -465,6 +469,12 @@ const LABELS = {
     practiceTopicAnalysed: (count, avg) => `${count} PYQs analysed · ~${avg}/shift`,
     practiceStart: 'Open subject practice set',
     practiceMore: 'More practice resources',
+    strategy: 'Preparation strategy', eligibility: 'Eligibility & key details',
+    cutoffTitle: 'Cutoff & score checking',
+    age: 'Age limit', pay: 'Pay scale', vacancies: 'Vacancies',
+    medical: 'Medical standard', notification: 'Notification',
+    selectionStagesCount: (n) => `${n} selection stages`,
+    verifyEligibility: 'Eligibility, age relaxation and post-wise requirements can change with each notification — always confirm them in the latest official RRB notification for your zone before applying.',
     disclaimer: 'RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Always verify the latest notification, dates and eligibility on the official RRB website for your zone.',
   },
   hi: {
@@ -482,6 +492,12 @@ const LABELS = {
     practiceTopicAnalysed: (count, avg) => `${count} PYQ विश्लेषित · ~${avg}/शिफ्ट`,
     practiceStart: 'विषय प्रैक्टिस सेट खोलें',
     practiceMore: 'और अभ्यास संसाधन',
+    strategy: 'तैयारी की रणनीति', eligibility: 'योग्यता और मुख्य जानकारी',
+    cutoffTitle: 'कटऑफ और स्कोर जाँच',
+    age: 'आयु सीमा', pay: 'वेतनमान', vacancies: 'रिक्तियाँ',
+    medical: 'मेडिकल मानक', notification: 'अधिसूचना',
+    selectionStagesCount: (n) => `${n} चयन चरण`,
+    verifyEligibility: 'योग्यता, आयु छूट और पदवार आवश्यकताएँ हर अधिसूचना के साथ बदल सकती हैं — आवेदन से पहले अपने ज़ोन की नवीनतम आधिकारिक RRB अधिसूचना में इन्हें हमेशा ज़रूर जाँचें।',
     disclaimer: 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है और भारतीय रेल या रेलवे भर्ती बोर्डों से संबद्ध नहीं है। नवीनतम अधिसूचना, तिथियाँ और योग्यता हमेशा अपने ज़ोन की आधिकारिक RRB वेबसाइट पर ज़रूर जाँचें।',
   },
 };
@@ -562,6 +578,18 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
   const exams = page.syllabusIds
     .map((id) => RAILWAY_SYLLABUS.find((e) => e.id === id))
     .filter(Boolean);
+  const heroExam = exams[0];
+  const heroFacts = heroExam
+    ? [
+        ...stageKeyFacts((heroExam.stages || [])[0] || {}, lang),
+        ...((heroExam.pipeline || []).length
+          ? [{ label: L.selectionStagesCount(heroExam.pipeline.length) }]
+          : []),
+      ]
+    : [];
+  const heroJourney = lang === 'hi' && page.stagesHi
+    ? page.stagesHi.map(([title, desc], i) => ({ step: i + 1, title, desc }))
+    : (heroExam?.pipeline || []);
 
   // FAQPage + BreadcrumbList JSON-LD matching the visible FAQ section and
   // breadcrumb below (the static generator emits the same schema).
@@ -607,10 +635,11 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             <a href={counterpart.href} onClick={nav(counterpart.route)} className="font-semibold text-[#C24E0A] hover:underline">{counterpart.label}</a>
           </p>
         )}
-        <div className="mt-2 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-6 sm:p-9">
-          <span aria-hidden="true" className="block w-10 h-1 rounded-full bg-[#C24E0A] mb-4" />
-          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-[#102A43] leading-tight">{page.heading}</h1>
-          <p className="mt-3 text-base sm:text-[17px] text-[#3D4A57] leading-relaxed max-w-3xl">{page.intro}</p>
+        <div className="mt-2 rounded-2xl bg-[#102A43] shadow-[0_8px_28px_rgba(16,42,67,0.22)] p-6 sm:p-9">
+          <span aria-hidden="true" className="block w-10 h-1 rounded-full bg-[#F08A3C] mb-4" />
+          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-white leading-tight">{page.heading}</h1>
+          <p className="mt-3 text-base sm:text-[17px] text-[#D7E3F0] leading-relaxed max-w-3xl">{page.intro}</p>
+          <KeyFactChips facts={heroFacts} className="mt-5" />
 
           <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
           {page.mockLinks.map((link, i) => (
@@ -621,7 +650,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               className={
                 i === 0
                   ? 'inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-[#C24E0A] text-white text-[15px] font-bold hover:bg-[#A84308] transition-colors'
-                  : 'inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-white border border-[#E1E9F1] text-[#102A43] text-[15px] font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors'
+                  : 'inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-white/10 border border-white/30 text-white text-[15px] font-semibold hover:bg-white/20 transition-colors'
               }
             >
               <Play className="w-4 h-4" aria-hidden="true" />
@@ -631,13 +660,19 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
           <a
             href="/pyq-explorer"
             onClick={nav('pyq-explorer')}
-            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-white border border-[#E1E9F1] text-[#102A43] text-[15px] font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-white/10 border border-white/30 text-white text-[15px] font-semibold hover:bg-white/20 transition-colors"
           >
             <BookOpen className="w-4 h-4" aria-hidden="true" />
             {L.pyq}
           </a>
           </div>
         </div>
+
+        {heroJourney.length > 0 && (
+          <section className="mt-6 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] px-4 sm:px-6 py-5" aria-label={L.stages}>
+            <StageJourney steps={heroJourney} showDetails={false} />
+          </section>
+        )}
 
         {/* Answer-key notice — highlighted so candidates spot it immediately */}
         <section className="mt-6 rounded-2xl border border-l-4 border-[#E1E9F1] border-l-[#C24E0A] bg-white shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-7" aria-label={page.answerKey.label}>
@@ -738,76 +773,101 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               </p>
             )}
 
+            <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.eligibility}</h3>
+            <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                [L.qualification.replace(/:\s*$/, ''), exam.qualification],
+                [L.age, exam.ageLimit],
+                [L.pay, exam.payScale],
+                [L.vacancies, exam.totalVacancies],
+                [L.medical, exam.medicalStandard],
+                [L.notification, exam.notificationNo],
+              ].filter(([, value]) => value).map(([label, value]) => (
+                <div key={label} className="rounded-2xl border border-[#E1E9F1] bg-[#F5F8FC] px-4 py-3.5">
+                  <dt className="text-[12px] font-bold uppercase tracking-wide text-[#5B6570]">{label}</dt>
+                  <dd className="mt-1 text-[15px] font-semibold text-[#102A43] leading-relaxed break-words">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-[13.5px] text-[#5B6570] leading-relaxed">{L.verifyEligibility}</p>
+
             <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.pattern}</h3>
             <div className="mt-4 space-y-5">
-              {(exam.stages || []).map((stage) => (
-                <div key={stage.stageName} className="border border-[#E1E9F1] rounded-2xl overflow-hidden bg-white">
-                  <div className="px-5 py-4 bg-[#F5F8FC] border-b border-[#E1E9F1]">
-                    <p className="text-base font-bold text-[#102A43]">{stage.stageName}</p>
-                    <p className="text-sm text-[#5B6570] mt-1">
-                      {stage.duration} · {stage.totalQuestions} questions · {stage.marking}
-                    </p>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[520px] text-[15px]">
-                      <thead>
-                        <tr className="border-b border-[#E1E9F1] text-left">
-                          <th scope="col" className="px-5 py-3 text-[13px] font-bold uppercase tracking-wide text-[#5B6570]">{L.subject}</th>
-                          <th scope="col" className="px-3 sm:px-5 py-3 text-[13px] font-bold uppercase tracking-wide text-[#5B6570] text-right whitespace-nowrap">{L.questions}</th>
-                          <th scope="col" className="px-3 sm:px-5 py-3 text-[13px] font-bold uppercase tracking-wide text-[#5B6570] text-right whitespace-nowrap">{L.marks}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {(stage.table || []).map((row) => (
-                          <tr key={row.subject} className="border-b border-[#E1E9F1] last:border-0">
-                            <td className="px-5 py-3 break-words">{trSubject(row.subject, lang)}</td>
-                            <td className="px-3 sm:px-5 py-3 text-right tabular-nums whitespace-nowrap">{row.questions}</td>
-                            <td className="px-3 sm:px-5 py-3 text-right tabular-nums whitespace-nowrap">{row.marks}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+              {(exam.stages || []).map((stage, stageIndex) => (
+                <StageCard
+                  key={stage.stageName}
+                  stage={stage}
+                  index={stageIndex}
+                  lang={lang}
+                  subjectLabel={(name) => trSubject(name, lang)}
+                />
               ))}
             </div>
 
             <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.syllabus}</h3>
-            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-              {(exam.subjectBreakdown || []).map((subject) => (
-                <div key={subject.subject} className="border border-[#E1E9F1] bg-[#F5F8FC] rounded-2xl p-5">
-                  <h4 className="text-base font-bold text-[#102A43]">{trSubject(subject.subject, lang)}</h4>
-                  <ul className="mt-3 space-y-2 text-[15px] text-[#3D4A57] leading-relaxed list-disc pl-5">
-                    {(subject.topics || []).map((topic) => (
-                      <li key={topic}>{topic}</li>
-                    ))}
-                  </ul>
-                </div>
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              {(exam.subjectBreakdown || []).map((subject, subjectIndex) => (
+                <SyllabusSubjectCard
+                  key={subject.subject}
+                  subject={subject}
+                  index={subjectIndex}
+                  lang={lang}
+                  subjectLabel={(name) => trSubject(name, lang)}
+                  defaultOpen={subjectIndex === 0}
+                />
               ))}
             </div>
 
             {((lang === 'hi' && page.stagesHi) || (exam.pipeline || []).length > 0) && (
               <>
                 <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.stages}</h3>
-                <ol className="mt-4 border border-[#E1E9F1] bg-[#F5F8FC] rounded-2xl divide-y divide-[#E1E9F1] overflow-hidden">
-                  {lang === 'hi' && page.stagesHi
-                    ? page.stagesHi.map(([title, desc], i) => (
-                        <li key={title} className="px-5 py-4 text-[15px] leading-relaxed">
-                          <span className="font-semibold text-[#102A43]">{i + 1}. {title}</span>
-                          <span className="text-[#3D4A57]"> — {desc}</span>
-                        </li>
-                      ))
-                    : exam.pipeline.map((step) => (
-                        <li key={step.step} className="px-5 py-4 text-[15px] leading-relaxed">
-                          <span className="font-semibold text-[#102A43]">{step.step}. {step.title}</span>
-                          <span className="text-[#3D4A57]"> — {step.desc}</span>
-                        </li>
-                      ))}
-                </ol>
+                <div className="mt-4">
+                  <StageJourney
+                    showStepper={false}
+                    steps={lang === 'hi' && page.stagesHi
+                      ? page.stagesHi.map(([title, desc], i) => ({ step: i + 1, title, desc }))
+                      : exam.pipeline}
+                  />
+                </div>
               </>
             )}
+
+            <h3 className="mt-8 text-lg font-bold text-[#102A43]">{L.strategy}</h3>
+            <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {buildPreparationStrategy(exam, lang, (name) => trSubject(name, lang)).map((point, i) => (
+                <div key={point.title} className="rounded-2xl border border-[#E1E9F1] bg-[#F5F8FC] p-5">
+                  <p className="flex items-start gap-2.5 text-[15px] font-bold text-[#102A43] leading-snug">
+                    <span className="shrink-0 w-6 h-6 rounded-full bg-[#C24E0A] text-white text-[12px] font-extrabold flex items-center justify-center">{i + 1}</span>
+                    {point.title}
+                  </p>
+                  <p className="mt-2 text-[14.5px] text-[#3D4A57] leading-relaxed">{point.body}</p>
+                </div>
+              ))}
+            </div>
           </section>
         ))}
+
+        <section className="mt-6 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-8" aria-label={L.cutoffTitle}>
+          <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.cutoffTitle}</h2>
+          <p className="mt-3 text-[15px] text-[#3D4A57] leading-relaxed max-w-3xl">
+            {lang === 'hi'
+              ? 'कटऑफ हर ज़ोन, श्रेणी और पद के अनुसार अलग होता है और प्रश्नपत्र की कठिनाई व रिक्तियों पर निर्भर करता है, इसलिए किसी एक संख्या को अंतिम कटऑफ न मानें। परीक्षा के बाद आंसर की से अपना स्कोर जाँचें और अपेक्षित कटऑफ बेंचमार्क से तुलना करके अपनी स्थिति समझें।'
+              : 'Cutoffs differ by zone, category and post, and they depend on paper difficulty and the number of vacancies — so never treat any single number as the final cutoff. After your exam, check your score from the answer key and compare it with the expected cutoff benchmarks to understand where you stand.'}
+          </p>
+          <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            {page.cutoff && (
+              <a href={page.cutoff.href} onClick={nav(page.cutoff.route)} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-[#102A43] text-white text-[15px] font-bold hover:bg-[#1B3A5C] transition-colors">
+                {page.cutoff.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+            <a href={page.answerKey.href} onClick={nav(page.answerKey.route)} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-white border border-[#E1E9F1] text-[#102A43] text-[15px] font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors">
+              <FileCheck2 className="w-4 h-4" aria-hidden="true" /> {page.answerKey.label}
+            </a>
+            <a href="/tools" onClick={nav('tools')} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-white border border-[#E1E9F1] text-[#102A43] text-[15px] font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors">
+              {L.tools}
+            </a>
+          </div>
+        </section>
 
         <section className="mt-6 border border-[#E1E9F1] bg-white rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-8">
           <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#102A43]"><span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#C24E0A] shrink-0" />{L.start}</h2>
@@ -923,6 +983,15 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
           </p>
         </section>
       </div>
+      <QuickActionBar
+        lang={lang}
+        actions={[
+          { key: 'mock', href: page.mockLinks[0].href, onClick: nav('mock-tests', { year: page.mockLinks[0].track }) },
+          { key: 'pyq', href: '/pyq-explorer', onClick: nav('pyq-explorer') },
+          { key: 'notes', href: '/notes', onClick: nav('notes') },
+          { key: 'checker', href: page.answerKey.href, onClick: nav(page.answerKey.route) },
+        ]}
+      />
     </div>
   );
 }

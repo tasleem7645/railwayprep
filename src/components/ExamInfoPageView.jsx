@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronRight, ExternalLink, Play } from 'lucide-react';
+import { ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays, ChevronRight, ClipboardCheck, ExternalLink, FileText, GraduationCap, IdCard, Landmark, ListChecks, Megaphone, Play, Route, Stethoscope, Target, Users, Wallet } from 'lucide-react';
+import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid, StepList } from './VisualBits';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
 import {
   EXAM_INFO_EXAMS,
@@ -115,6 +116,24 @@ function formatDateKey(key) {
     .trim();
 }
 
+const KIND_ICONS = {
+  vacancy: Briefcase,
+  notification: Megaphone,
+  'apply-online': ClipboardCheck,
+  'application-status': FileText,
+  'exam-date': CalendarDays,
+  'city-intimation-slip': Landmark,
+  'admit-card': IdCard,
+  result: BadgeCheck,
+};
+
+// First number in a tracked vacancy string, for the summary card only;
+// the full tracked string stays in the table below.
+function firstNumber(text) {
+  const m = String(text || '').replace(/,/g, '').match(/\d+/);
+  return m ? Number(m[0]).toLocaleString('en-IN') : null;
+}
+
 export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
   const page = getExamInfoPage(routeKey);
   const [notices, setNotices] = useState([]);
@@ -165,7 +184,13 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
         <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">
           {exam.name} {heading}
         </h1>
-        <p className="mt-2 text-[13px] text-[#5B6570]">Last updated: {EXAM_INFO_LAST_UPDATED}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <Chip tone="orange" icon={KIND_ICONS[kind] || FileText}>{label}</Chip>
+          {cens.map((cen) => (
+            <Chip key={cen} tone="navy">{cen}</Chip>
+          ))}
+          <Chip tone="blue" icon={CalendarDays}>Last updated: {EXAM_INFO_LAST_UPDATED}</Chip>
+        </div>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
           {guidance.intro(exam)}
         </p>
@@ -190,7 +215,23 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
 
         {entries.map((entry) => (
           <section key={entry.id} className="mt-9">
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{entry.name}</h2>
+            <SectionHeading icon={Landmark} eyebrow={exam.name} title={entry.name} />
+            <div className="mt-4">
+              <StatGrid>
+                {firstNumber(entry.totalVacancies) && (
+                  <StatCard icon={Users} tone="orange" label="Vacancies (tracked)" value={firstNumber(entry.totalVacancies)} sub="Full breakup in the table below" />
+                )}
+                {entry.payScale && (
+                  <StatCard icon={Wallet} tone="green" label="Pay level" value={entry.payScale.split('•')[0].trim()} sub={entry.payScale.split('•')[1]?.trim()} />
+                )}
+                {entry.ageLimit && (
+                  <StatCard icon={CalendarDays} tone="blue" label="Age limit" value={entry.ageLimit.split('(')[0].trim()} sub={entry.ageLimit.match(/\(([^)]+)\)/)?.[1]} />
+                )}
+                {Array.isArray(entry.pipeline) && entry.pipeline.length > 0 && (
+                  <StatCard icon={Route} tone="navy" label="Selection stages" value={entry.pipeline.length} sub={entry.pipeline.map((st) => st.type).filter(Boolean).join(' → ') || undefined} />
+                )}
+              </StatGrid>
+            </div>
             <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
               <table className="w-full min-w-[340px] text-[15px]">
                 <tbody>
@@ -253,7 +294,10 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
                           <td className="px-4 py-2.5">{row.post}</td>
                           <td className="px-4 py-2.5 text-[#3D4A57]">{row.dept}</td>
                           <td className="px-4 py-2.5 text-[#3D4A57]">{row.level}</td>
-                          <td className="px-4 py-2.5 text-right tabular-nums font-semibold">{row.vacancies}</td>
+                          <td className="px-4 py-2.5 text-right tabular-nums font-semibold">
+                            {row.vacancies}
+                            <MiniBar value={Number(String(row.vacancies).replace(/[^0-9]/g, '')) || 0} max={Math.max(...entry.postsList.map((r) => Number(String(r.vacancies).replace(/[^0-9]/g, '')) || 0), 1)} tone="orange" className="mt-1.5 ml-auto w-24" />
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -287,27 +331,79 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
 
             {Array.isArray(entry.pipeline) && entry.pipeline.length > 0 && (
               <>
-                <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Selection stages</h3>
-                <ol className="mt-3 space-y-2.5 text-[15px] list-none">
-                  {entry.pipeline.map((step) => (
-                    <li key={step.step} className={`${SEO_CARD} px-4 py-3`}>
-                      <strong className="text-[#102A43]">{step.step}. {step.title}</strong>
-                      <span className="text-[#3D4A57]"> — {step.desc}</span>
-                    </li>
+                <h3 className="mt-7 text-[17px] font-bold text-[#102A43] flex items-center gap-2">
+                  <Route className="w-5 h-5 text-[#B34A08]" aria-hidden="true" /> Selection stages
+                </h3>
+                <div className={`mt-3 ${SEO_CARD} p-4 sm:p-5`}>
+                  <StepList steps={entry.pipeline.map((step) => ({ title: step.title, desc: step.desc }))} />
+                </div>
+              </>
+            )}
+            {Array.isArray(entry.stages) && entry.stages.length > 0 && (
+              <>
+                <h3 className="mt-7 text-[17px] font-bold text-[#102A43] flex items-center gap-2">
+                  <Target className="w-5 h-5 text-[#B34A08]" aria-hidden="true" /> Exam pattern at a glance
+                </h3>
+                <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {entry.stages.map((stage) => (
+                    <div key={stage.stageName} className={`${SEO_CARD} p-4`}>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <Chip tone="navy">{typeof stage.totalQuestions === 'number' ? `${stage.totalQuestions} questions` : stage.totalQuestions}</Chip>
+                        <Chip tone="blue">{stage.duration}</Chip>
+                        {stage.totalMarks && <Chip tone="orange">{typeof stage.totalMarks === 'number' ? `${stage.totalMarks} marks` : stage.totalMarks}</Chip>}
+                      </div>
+                      <h4 className="mt-2.5 text-[15px] font-bold text-[#102A43] leading-snug">{stage.stageName}</h4>
+                      {Array.isArray(stage.table) && (
+                        <ul className="mt-3 space-y-2.5">
+                          {stage.table.map((row) => (
+                            <li key={row.subject} className="text-[13.5px]">
+                              <span className="flex items-baseline justify-between gap-3">
+                                <span className="text-[#3D4A57] leading-snug">{row.subject}</span>
+                                <strong className="text-[#102A43] tabular-nums shrink-0">{typeof row.questions === 'number' ? `${row.questions} Qs` : row.questions}</strong>
+                              </span>
+                              {typeof row.questions === 'number' && typeof stage.totalQuestions === 'number' && (
+                                <MiniBar value={row.questions} max={stage.totalQuestions} tone="blue" className="mt-1" />
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {stage.marking && <p className="mt-3 text-[13px] text-[#5B6570]">Marking: {stage.marking}</p>}
+                      {stage.passPercentage && <p className="mt-1 text-[13px] text-[#5B6570]">Qualifying: {stage.passPercentage}</p>}
+                    </div>
                   ))}
-                </ol>
+                </div>
+              </>
+            )}
+
+            {Array.isArray(entry.subjectBreakdown) && entry.subjectBreakdown.length > 0 && (
+              <>
+                <h3 className="mt-7 text-[17px] font-bold text-[#102A43] flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#B34A08]" aria-hidden="true" /> Syllabus subjects — what to study
+                </h3>
+                <p className="mt-1.5 text-[14px] text-[#5B6570]">Tap a subject to see its tracked topic list. Confirm the final syllabus in the official notification.</p>
+                <div className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
+                  {entry.subjectBreakdown.map((subject) => (
+                    <details key={subject.subject} className="px-4 sm:px-5 py-3.5">
+                      <summary className="text-[15px] font-semibold text-[#102A43] cursor-pointer marker:text-[#B34A08]">{subject.subject}</summary>
+                      <ul className="mt-2.5 space-y-1.5 text-[14px] text-[#3D4A57] leading-relaxed list-disc pl-5">
+                        {(subject.topics || []).map((topic) => (
+                          <li key={topic}>{topic}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  ))}
+                </div>
               </>
             )}
           </section>
         ))}
 
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
-          <h2 className="text-[20px] font-bold text-[#102A43]">{guidance.stepsTitle}</h2>
-          <ol className="mt-3 space-y-2.5 text-[15px] text-[#3D4A57] list-decimal pl-5">
-            {guidance.steps.map((step) => (
-              <li key={step} className="leading-relaxed">{step}</li>
-            ))}
-          </ol>
+          <SectionHeading icon={ListChecks} eyebrow="Step by step" title={guidance.stepsTitle} />
+          <div className="mt-4">
+            <StepList steps={guidance.steps.map((step) => ({ desc: step }))} />
+          </div>
           <p className="mt-4 text-[15px]">
             <a href="/tools/rrb-admit-card-links" onClick={nav('tools/rrb-admit-card-links')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
               All 21 official RRB website links <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -315,9 +411,30 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
           </p>
         </section>
 
+        <section className="mt-9">
+          <SectionHeading
+            icon={GraduationCap}
+            eyebrow="Preparation strategy"
+            title={`How to prepare for ${exam.name} while you wait`}
+            sub="General study guidance from RailwayPrep — not an official notice. Dates, vacancies and eligibility are final only in the official notification."
+          />
+          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[
+              { icon: BookOpen, tone: 'blue', title: '1. Cover the syllabus subjects', body: 'Work through the subject list above topic by topic, starting with the sections that carry the most questions in the pattern. Short daily revision beats one long weekly session for formulae and facts.' },
+              { icon: Target, tone: 'orange', title: '2. Practise in exam timing', body: 'Attempt full mock tests in the real paper duration, then review every wrong and skipped question the same day. Track accuracy subject-wise so weak topics get the next study slot.' },
+              { icon: Stethoscope, tone: 'green', title: '3. Check eligibility early', body: 'Match your qualification, age and medical standard against the summary table on this page before choosing your zone and post preferences — a mismatch found at document verification cannot be fixed later.' },
+            ].map((card) => (
+              <div key={card.title} className={`${SEO_CARD} p-4`}>
+                <Chip tone={card.tone} icon={card.icon}>{card.title}</Chip>
+                <p className="mt-2.5 text-[14px] text-[#3D4A57] leading-relaxed">{card.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {matchedNotices.length > 0 && (
           <section className="mt-9">
-            <h2 className="text-[20px] font-bold text-[#102A43]">Latest official notices we tracked</h2>
+            <SectionHeading icon={BellRing} eyebrow="Official notices" title="Latest official notices we tracked" />
             <ul className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
               {matchedNotices.map((notice) => (
                 <li key={notice.uid} className="px-4 py-3 text-[15px]">
@@ -335,41 +452,21 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
 
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Start your preparation here</h2>
-          <ul className="mt-3 space-y-2.5 text-[15px]">
-            <li>
-              <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                {exam.name} pattern, syllabus &amp; mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={exam.mockHref} onClick={nav('mock-tests')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                {exam.mockLabel} — free mock test, no login required <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/pyq-explorer" onClick={nav('pyq-explorer')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Topic-wise previous-year questions (PYQs) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href="/daily-quiz" onClick={nav('daily-quiz')} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                Today&apos;s daily quiz (10 questions) <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </li>
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <LinkTile href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} icon={BookOpen} tone="navy" title={`${exam.name} pattern, syllabus & mock tests`} />
+            <LinkTile href={exam.mockHref} onClick={nav('mock-tests')} icon={Play} tone="orange" title={`${exam.mockLabel} — free mock test, no login required`} />
+            <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
+            <LinkTile href="/daily-quiz" onClick={nav('daily-quiz')} icon={CalendarDays} tone="green" title="Today's daily quiz (10 questions)" />
             {exam.cutoffRoute && (
-              <li>
-                <a href={`/${exam.cutoffRoute}`} onClick={nav(exam.cutoffRoute)} className="inline-flex items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline">
-                  {exam.name} expected cutoff benchmarks <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </li>
+              <LinkTile href={`/${exam.cutoffRoute}`} onClick={nav(exam.cutoffRoute)} icon={Target} tone="amber" title={`${exam.name} expected cutoff benchmarks`} />
             )}
-          </ul>
+          </div>
 
           <h3 className="mt-5 text-[15px] font-bold text-[#102A43]">More {exam.name} pages</h3>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {EXAM_INFO_KINDS.filter((k) => k.kind !== kind).map((k) => (
               <li key={k.kind}>
-                <a href={`/${examInfoRouteKey(exam, k.kind)}`} onClick={nav(examInfoRouteKey(exam, k.kind))} className="font-semibold text-[#1D6FB8] hover:underline">
+                <a href={`/${examInfoRouteKey(exam, k.kind)}`} onClick={nav(examInfoRouteKey(exam, k.kind))} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
                   {exam.name} {k.label}
                 </a>
               </li>
@@ -382,7 +479,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
               <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
                 {NTPC_POSTS.map((post) => (
                   <li key={post.slug}>
-                    <a href={`/${post.slug}`} onClick={nav(post.slug)} className="font-semibold text-[#1D6FB8] hover:underline">
+                    <a href={`/${post.slug}`} onClick={nav(post.slug)} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
                       {post.name}
                     </a>
                   </li>
@@ -395,7 +492,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-[15px]">
             {EXAM_INFO_EXAMS.filter((e) => e.key !== exam.key).map((e) => (
               <li key={e.key}>
-                <a href={`/${examInfoRouteKey(e, kind)}`} onClick={nav(examInfoRouteKey(e, kind))} className="font-semibold text-[#1D6FB8] hover:underline">
+                <a href={`/${examInfoRouteKey(e, kind)}`} onClick={nav(examInfoRouteKey(e, kind))} className="inline-block px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] font-semibold text-[#102A43] hover:border-[#102A43]">
                   {e.name} {label}
                 </a>
               </li>

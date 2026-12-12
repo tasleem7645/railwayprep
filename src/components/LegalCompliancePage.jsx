@@ -17,6 +17,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { getLegalPolicySections, getPublicBusinessMeta } from '../data/legalPoliciesContent';
+import { Chip } from './VisualBits';
 
 const NAV_ITEMS = [
   { key: 'about', href: '/about-us', label: 'About Us', icon: Info },
@@ -121,6 +122,11 @@ export default function LegalCompliancePage({
             {policy.title}
           </h1>
           <p className="text-[13.5px] sm:text-[15px] text-[#5B6B7C]">{policy.subtitle}</p>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            <Chip tone="blue" icon={FileText}>{policy.sections.length} sections</Chip>
+            <Chip tone="green" icon={Clock}>Support response: {meta.responseSla}</Chip>
+            <Chip tone="orange" icon={Mail}>{meta.supportEmail}</Chip>
+          </div>
         </header>
 
         {policy.alertBanner && (
@@ -135,10 +141,26 @@ export default function LegalCompliancePage({
           </div>
         )}
 
+        {policy.sections.length > 1 && (
+          <nav aria-label="On this page" className="flex flex-wrap gap-1.5">
+            {policy.sections.map((sec, i) => (
+              <a
+                key={sec.heading}
+                href={`#policy-section-${i + 1}`}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F5F8FC] border border-[#DFE3E8] text-[12px] font-semibold text-[#102A43] hover:border-[#102A43]"
+              >
+                <span className="inline-flex items-center justify-center w-4.5 h-4.5 rounded-full bg-[#102A43] text-white text-[10px] font-extrabold">{i + 1}</span>
+                {sec.heading.replace(/^\d+[.)]\s*/, '')}
+              </a>
+            ))}
+          </nav>
+        )}
+
         <div className="space-y-6">
-          {policy.sections.map((sec) => (
-            <section key={sec.heading} className="space-y-2">
-              <h2 className="text-[15px] sm:text-[17px] font-extrabold text-[#102A43]">
+          {policy.sections.map((sec, secIndex) => (
+            <section key={sec.heading} id={`policy-section-${secIndex + 1}`} className="space-y-2 scroll-mt-24 border-l-[3px] border-[#E3EAF2] pl-4 sm:pl-5">
+              <h2 className="flex items-center gap-2.5 text-[15px] sm:text-[17px] font-extrabold text-[#102A43]">
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-[9px] bg-[#102A43] text-white text-[12px] font-extrabold shrink-0">{secIndex + 1}</span>
                 {sec.heading}
               </h2>
               <div className="space-y-2.5 text-[13.5px] sm:text-[15px] text-[#33475C] leading-relaxed">

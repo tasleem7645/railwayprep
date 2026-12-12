@@ -1,11 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { RAILWAY_SYLLABUS } from '../data/railwaySyllabusData';
-import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
-import { buildSyllabusPipelineInfographic } from '../data/infographics/portalInfographicsData';
-import { 
-  FileText, Clock, Award, CheckCircle2, AlertTriangle, 
-  Sparkles, Play, ChevronRight, BookOpen, Layers, ShieldCheck,
-  Eye, Activity, Users, ArrowRight, BellRing, Calendar, Wrench,
+import {
+  KeyFactChips, QuickActionBar, StageCard, StageJourney, SyllabusSubjectCard,
+  buildPreparationStrategy, stageKeyFacts,
+} from './ExamVisuals';
+
+// Existing answer-key checker / cutoff routes per exam (same routes the exam
+// landing pages link to); exams without a dedicated page use the generic
+// checker and tools hub.
+const CHECKER_HREFS = {
+  'rrb-alp': '/tools/rrb-alp-answer-key-calculator',
+  'rrb-ntpc-grad': '/tools/rrb-ntpc-answer-key-calculator',
+  'rrb-ntpc-ug': '/tools/rrb-ntpc-answer-key-calculator',
+  'rrb-group-d': '/tools/rrb-group-d-answer-key-calculator',
+  'rrb-technician': '/tools/rrb-technician-je-answer-key-calculator',
+  'rrb-je': '/tools/rrb-technician-je-answer-key-calculator',
+};
+const CUTOFF_HREFS = {
+  'rrb-alp': '/rrb-alp-cutoff',
+  'rrb-ntpc-grad': '/rrb-ntpc-cutoff',
+  'rrb-ntpc-ug': '/rrb-ntpc-cutoff',
+  'rrb-group-d': '/rrb-group-d-cutoff',
+  'rrb-technician': '/rrb-technician-cutoff',
+};
+import {
+  CheckCircle2, Sparkles, Play, BookOpen, Layers,
+  Eye, Activity, ArrowRight, Calendar, Wrench,
   GraduationCap, Scale, Stethoscope, BrainCircuit
 } from 'lucide-react';
 
@@ -76,6 +96,15 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
           <div>
             <div className="text-xs text-[#5B6B7C] font-bold uppercase tracking-wider">{activeExam.notificationNo}</div>
             <h3 className="text-xl sm:text-2xl font-black text-[#102A43] mt-1">{activeExam.name}</h3>
+            <KeyFactChips
+              className="mt-3"
+              facts={[
+                ...stageKeyFacts((activeExam.stages || [])[0] || {}),
+                ...((activeExam.pipeline || []).length
+                  ? [{ label: `${activeExam.pipeline.length} selection stages` }]
+                  : []),
+              ]}
+            />
             {activeExam.payScale && (
               <div className="text-xs text-[#5B6B7C] mt-1 font-medium">
                 Pay Scale: <span className="text-[#102A43] font-bold">{activeExam.payScale}</span> • Age Limit: <span className="text-[#102A43] font-bold">{activeExam.ageLimit}</span>
@@ -147,39 +176,14 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
       </div>
 
       {/* Step-by-Step Selection Pipeline Stepper (CBT1 -> CBT2 -> Psycho/Typing -> DV -> Medical -> Final) */}
-      <div className="mb-10 space-y-5">
-        <InfographicTemplateSVG
-          spec={buildSyllabusPipelineInfographic(activeExam)}
-          lang="en"
-          badgeLabel={`${activeExam.shortName} Visual Pipeline`}
-        />
-
+      <div className="mb-10">
         <div className="flex items-center gap-2 mb-4">
           <Activity className="w-4 h-4 text-[#1D6FB8]" />
-          <h3 className="text-lg font-black text-[#102A43]">Official Selection Pipeline & Stages</h3>
+          <h3 className="text-lg font-black text-[#102A43]">Official Selection Pipeline &amp; Stages</h3>
           <span className="text-xs text-[#5B6B7C] font-medium">(Stage-by-stage qualifying criteria)</span>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {activeExam.pipeline.map((p, idx) => (
-            <div 
-              key={idx}
-              className="p-4 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="w-6 h-6 rounded-full bg-[#102A43] text-white font-black text-xs flex items-center justify-center">
-                    {p.step}
-                  </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#F7F9FB] text-[#1D6FB8]">
-                    {p.type}
-                  </span>
-                </div>
-                <h4 className="text-sm font-bold text-[#102A43] mb-1">{p.title}</h4>
-                <p className="text-xs text-[#5B6B7C] leading-relaxed">{p.desc}</p>
-              </div>
-            </div>
-          ))}
+        <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-4 sm:px-6 py-5">
+          <StageJourney steps={activeExam.pipeline} />
         </div>
       </div>
 
@@ -191,54 +195,12 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
           <div className="pb-3 border-b border-[#E3EAF2]">
             <h3 className="text-lg font-black text-[#102A43] flex items-center gap-2">
               <Layers className="w-4 h-4 text-[#1D6FB8]" />
-              <span>Exam Pattern & Subject Weightage Tables</span>
+              <span>Exam Pattern &amp; Subject Weightage</span>
             </h3>
           </div>
 
           {activeExam.stages.map((stage, sIdx) => (
-            <div key={sIdx} className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)]">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#E3EAF2]">
-                <div>
-                  <h4 className="text-base font-bold text-[#102A43]">
-                    {stage.stageName}
-                  </h4>
-                  {stage.passPercentage && (
-                    <div className="text-[11px] text-[#C24E0A] font-semibold mt-0.5">
-                      Min Pass: {stage.passPercentage}
-                    </div>
-                  )}
-                </div>
-                <div className="flex items-center gap-3 text-xs text-[#5B6B7C] shrink-0">
-                  <span className="flex items-center gap-1 font-semibold text-[#102A43]">
-                    <Clock className="w-3.5 h-3.5 text-[#1D6FB8]" /> {stage.duration}
-                  </span>
-                  <span>•</span>
-                  <span className="text-[#102A43] font-bold">{stage.totalQuestions} Questions</span>
-                </div>
-              </div>
-
-              {/* Table */}
-              <div className="mt-4 overflow-x-auto max-w-full">
-                <table className="w-full min-w-[560px] text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-[#E3EAF2] text-[#5B6B7C]">
-                      <th className="pb-2.5 font-bold uppercase tracking-wider">Subject / Section</th>
-                      <th className="pb-2.5 font-bold uppercase tracking-wider text-center">Questions</th>
-                      <th className="pb-2.5 font-bold uppercase tracking-wider text-right">Marks / Criteria</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#E3EAF2]">
-                    {stage.table.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-[#F7F9FB]">
-                        <td className="py-2.5 font-medium text-[#102A43]">{row.subject}</td>
-                        <td className="py-2.5 text-center font-bold text-[#102A43]">{row.questions}</td>
-                        <td className="py-2.5 text-right font-bold text-[#102A43]">{row.marks}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <StageCard key={stage.stageName} stage={stage} index={sIdx} />
           ))}
 
           {/* Trade Mapping for CBT-2 Part-B if available */}
@@ -469,19 +431,14 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
               <span className="text-[11px] text-[#5B6B7C] font-bold">100% CBSE / DGT Match</span>
             </div>
 
-            <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-[70vh] overflow-y-auto pr-1">
               {activeExam.subjectBreakdown.map((sb, sbIdx) => (
-                <div key={sbIdx} className="p-4 rounded-2xl bg-[#F7F9FB] border border-[#E3EAF2]">
-                  <h5 className="text-xs font-bold text-[#102A43] mb-2">{sb.subject}</h5>
-                  <ul className="space-y-1.5 text-xs text-[#102A43]">
-                    {sb.topics.map((t, tIdx) => (
-                      <li key={tIdx} className="flex items-start gap-2 leading-relaxed">
-                        <span className="text-[#5B6B7C] mt-0.5">•</span>
-                        <span>{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <SyllabusSubjectCard
+                  key={sb.subject}
+                  subject={sb}
+                  index={sbIdx}
+                  defaultOpen={sbIdx === 0}
+                />
               ))}
             </div>
 
@@ -496,6 +453,54 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
 
       </div>
 
+      {/* Preparation strategy derived from this exam's pattern/syllabus data */}
+      <section className="mt-10" aria-label="Preparation strategy">
+        <h3 className="text-lg font-black text-[#102A43]">Preparation Strategy — {activeExam.shortName}</h3>
+        <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {buildPreparationStrategy(activeExam).map((point, i) => (
+            <div key={point.title} className="rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-5">
+              <p className="flex items-start gap-2.5 text-[15px] font-bold text-[#102A43] leading-snug">
+                <span className="shrink-0 w-6 h-6 rounded-full bg-[#C24E0A] text-white text-[12px] font-extrabold flex items-center justify-center">{i + 1}</span>
+                {point.title}
+              </p>
+              <p className="mt-2 text-[14.5px] text-[#3D4A57] leading-relaxed">{point.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Cutoff & score checking — honest note, existing pages only */}
+      <section className="mt-6 rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-5 sm:p-6" aria-label="Cutoff and score checking">
+        <h3 className="text-lg font-black text-[#102A43]">Cutoff &amp; Score Checking</h3>
+        <p className="mt-2 text-[14.5px] text-[#3D4A57] leading-relaxed max-w-3xl">
+          Cutoffs differ by zone, category and post, and they depend on paper difficulty and the
+          number of vacancies — so never treat any single number as the final cutoff. After your
+          exam, check your score from the official answer key and compare it with the expected
+          cutoff benchmarks to understand where you stand.
+        </p>
+        <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          {CUTOFF_HREFS[activeExam.id] && (
+            <a href={CUTOFF_HREFS[activeExam.id]} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-[#102A43] text-white text-sm font-bold hover:bg-[#1B3A5C] transition-colors">
+              Expected cutoff benchmarks <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          )}
+          <a href={CHECKER_HREFS[activeExam.id] || '/tools/rrb-answer-key-calculator'} className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-white border border-[#E3EAF2] text-[#102A43] text-sm font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors">
+            Answer key score checker
+          </a>
+          <a href="/tools" className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-[10px] bg-white border border-[#E3EAF2] text-[#102A43] text-sm font-semibold hover:border-[#C24E0A]/60 hover:text-[#C24E0A] transition-colors">
+            Free aspirant tools
+          </a>
+        </div>
+      </section>
+
+      <QuickActionBar
+        actions={[
+          { key: 'mock', onClick: () => onStartMock() },
+          { key: 'pyq', href: '/pyq-explorer' },
+          { key: 'notes', href: '/notes' },
+          { key: 'checker', href: CHECKER_HREFS[activeExam.id] || '/tools/rrb-answer-key-calculator' },
+        ]}
+      />
     </div>
   );
 }

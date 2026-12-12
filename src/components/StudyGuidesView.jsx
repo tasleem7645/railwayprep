@@ -3,12 +3,29 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  CalendarDays,
+  CheckCircle2,
   Clock,
   FileText,
+  Layers,
   Lightbulb,
+  ListChecks,
   Play,
   Search,
 } from 'lucide-react';
+import { Chip, StatCard, StatGrid } from './VisualBits';
+
+// Colour-coding per guide category (presentation only).
+const CATEGORY_TONES = {
+  'Exam Blueprint': 'navy',
+  'Formulas & Notes': 'orange',
+  'Maths Mastery': 'blue',
+  'NCERT Science': 'green',
+  'Cutoff & Strategy': 'amber',
+  'General Awareness': 'blue',
+  'Reasoning Mastery': 'orange',
+};
+const categoryTone = (cat) => CATEGORY_TONES[cat] || 'navy';
 import { getAllStudyGuides, getStudyGuideBySlug } from '../data/studyGuidesData';
 import { trackEvent } from '../utils/googleServices';
 import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
@@ -131,6 +148,26 @@ export default function StudyGuidesView({
           </div>
         </header>
 
+        <StatGrid cols={3}>
+          <StatCard icon={Layers} tone={categoryTone(activeGuide.category)} label="Category" value={activeGuide.category} />
+          <StatCard icon={ListChecks} tone="orange" label="Sections in this guide" value={activeGuide.sections.length} sub="Use the contents list below to jump" />
+          <StatCard icon={Clock} tone="blue" label="Reading time" value={activeGuide.readTime} sub={`Updated ${activeGuide.updatedAt}`} />
+        </StatGrid>
+
+        <nav aria-label="Guide contents" className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-4 sm:p-5">
+          <h2 className="text-[13px] font-black uppercase tracking-wider text-[#102A43]">In this guide</h2>
+          <ol className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 list-none">
+            {activeGuide.sections.map((sec, i) => (
+              <li key={sec.heading}>
+                <a href={`#guide-section-${i + 1}`} className="inline-flex items-start gap-2 text-[14px] font-semibold text-[#1D6FB8] hover:underline">
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#102A43] text-white text-[11px] font-extrabold shrink-0 mt-0.5">{i + 1}</span>
+                  {sec.heading}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
         {/* Guide Visual Infographic */}
         {guideInfographic && (
           <InfographicTemplateSVG
@@ -142,13 +179,15 @@ export default function StudyGuidesView({
 
         {/* Guide Sections */}
         <div className="space-y-6">
-          {activeGuide.sections.map((sec) => (
+          {activeGuide.sections.map((sec, secIndex) => (
             <section
               key={sec.heading}
-              className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-5 sm:p-7 space-y-4"
+              id={`guide-section-${secIndex + 1}`}
+              className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-5 sm:p-7 space-y-4 scroll-mt-24"
             >
-              <h2 className="text-lg sm:text-xl font-black text-[#102A43] tracking-tight">
-                {sec.heading}
+              <h2 className="flex items-start gap-3 text-lg sm:text-xl font-black text-[#102A43] tracking-tight">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-[10px] bg-[#C24E0A] text-white text-[13px] font-extrabold shrink-0">{secIndex + 1}</span>
+                <span className="pt-0.5">{sec.heading}</span>
               </h2>
 
               {sec.paragraphs?.length > 0 && (
@@ -162,9 +201,12 @@ export default function StudyGuidesView({
               )}
 
               {sec.bullets?.length > 0 && (
-                <ul className="space-y-2 text-[13.5px] sm:text-[15px] text-[#33475C] leading-relaxed list-disc pl-5">
+                <ul className="space-y-2 text-[13.5px] sm:text-[15px] text-[#33475C] leading-relaxed list-none">
                   {sec.bullets.map((b, idx) => (
-                    <li key={idx}>{b}</li>
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4.5 h-4.5 text-[#1E7A46] shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
                   ))}
                 </ul>
               )}
@@ -197,7 +239,7 @@ export default function StudyGuidesView({
               )}
 
               {sec.callout && (
-                <div className="p-3.5 rounded-2xl bg-[#F7F9FB] border border-[#E3EAF2] text-xs text-[#102A43] flex items-start gap-2.5">
+                <div className="p-3.5 rounded-2xl bg-[#FFF3EC] border border-l-[5px] border-[#F0C9A8] border-l-[#C24E0A] text-[13px] text-[#5C3312] flex items-start gap-2.5">
                   <Lightbulb className="w-4 h-4 text-[#C24E0A] shrink-0 mt-0.5" />
                   <span className="leading-relaxed font-medium">{sec.callout}</span>
                 </div>
@@ -261,9 +303,7 @@ export default function StudyGuidesView({
                 className="p-4 rounded-2xl bg-[#F7F9FB] border border-[#E3EAF2] hover:border-[#C9DCEC] transition-colors flex flex-col justify-between gap-2 group"
               >
                 <div>
-                  <span className="text-[10px] font-black uppercase text-[#1D6FB8]">
-                    {rel.category}
-                  </span>
+                  <Chip tone={categoryTone(rel.category)}>{rel.category}</Chip>
                   <div className="text-xs sm:text-sm font-bold text-[#102A43] group-hover:text-[#1D6FB8] mt-1 line-clamp-2">
                     {rel.title}
                   </div>
@@ -326,6 +366,13 @@ export default function StudyGuidesView({
         </div>
       </header>
 
+      <StatGrid>
+        <StatCard icon={BookOpen} tone="navy" label="Study guides" value={allGuides.length} sub="Syllabi, formulas and strategy" />
+        <StatCard icon={Layers} tone="orange" label="Categories" value={categories.length - 1} sub={categories.slice(1, 4).join(' · ')} />
+        <StatCard icon={ListChecks} tone="blue" label="Guide sections" value={allGuides.reduce((sum, g) => sum + (g.sections?.length || 0), 0)} sub="Across all guides" />
+        <StatCard icon={CalendarDays} tone="green" label="Showing" value={filteredGuides.length} sub={selectedCategory === 'All' ? 'All categories' : selectedCategory} />
+      </StatGrid>
+
       {filteredGuides.length === 0 && (
         <div className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-5 py-10 text-center">
           <p className="text-[15px] font-extrabold text-[#102A43]">No guides match your search</p>
@@ -345,9 +392,7 @@ export default function StudyGuidesView({
           >
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#F7F9FB] border border-[#E3EAF2] text-[#1D6FB8] text-[10px] font-black uppercase">
-                  {g.category}
-                </span>
+                <Chip tone={categoryTone(g.category)}>{g.category}</Chip>
                 <span className="text-[11px] text-[#5B6B7C] font-semibold flex items-center gap-1">
                   <Clock className="w-3 h-3" /> {g.readTime}
                 </span>
@@ -360,7 +405,7 @@ export default function StudyGuidesView({
               </p>
             </div>
             <div className="pt-2 border-t border-[#E3EAF2] flex items-center justify-between text-xs font-bold text-[#1D6FB8]">
-              <span>Read Full Guide</span>
+              <span>Read Full Guide · {g.sections?.length || 0} sections</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </a>
