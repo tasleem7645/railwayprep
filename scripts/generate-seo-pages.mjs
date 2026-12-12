@@ -1727,8 +1727,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       mainInner = `
         <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
           <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb" style="color:#1D6FB8;">RRB Zones</a> › ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})</p>
-          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Official Website, Notices &amp; Expected Cutoff</h1>
-          <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. This page links to its official website, lists the latest notices matched to this zone, and shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and Group D so you can set a preparation target.</p>
+          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Vacancy, Admit Card, Result, Cutoff &amp; Free Mock Tests</h1>
+          <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. This page links to its official website for vacancy, admit card and result updates, lists the latest notices matched to this zone, shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and Group D, and links free bilingual mock tests and PYQs so you can start practising without login.</p>
           <p>
             <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#102A43;color:#ffffff;">Open Official ${escapeHtml(zone.code)} Website</a>
             <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Attempt a Free CBT Mock</a>
@@ -1747,6 +1747,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
               <li><a href="/rrb-alp" style="color:#1D6FB8;">ALP pattern &amp; syllabus</a> · <a href="/mock-tests?exam=alp" style="color:#1D6FB8;">ALP mock tests</a> · <a href="/rrb-alp-cutoff" style="color:#1D6FB8;">ALP expected cutoff</a></li>
               <li><a href="/rrb-group-d" style="color:#1D6FB8;">Group D pattern &amp; syllabus</a> · <a href="/mock-tests?exam=groupd" style="color:#1D6FB8;">Group D mock tests</a> · <a href="/rrb-group-d-cutoff" style="color:#1D6FB8;">Group D expected cutoff</a></li>
               <li><a href="/pyq-explorer" style="color:#1D6FB8;">Topic-wise previous-year questions (PYQs)</a> · <a href="/daily-quiz" style="color:#1D6FB8;">Today's daily quiz (10 questions)</a></li>
+              <li><a href="/tools/rrb-admit-card-links" style="color:#1D6FB8;">Admit card download links for all 21 zones</a> · <a href="/cutoff-predictor" style="color:#1D6FB8;">Cutoff predictor from real answer-key scores</a></li>
             </ul>
           </section>
           <section style="margin-top:22px;">
