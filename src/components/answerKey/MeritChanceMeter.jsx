@@ -70,7 +70,7 @@ const BANDS = {
     label: 'Low chance',
     chip: 'bg-[#FFF1F2] text-[#BE123C]',
     bar: 'bg-[#BE123C]',
-    summary: 'Your score is below the expected cutoff estimate for this zone and category. Check other zones below, and use the next-step plan to close the gap for the next attempt.',
+    summary: 'Your score is below the expected cutoff estimate for this zone and category. Use the next-step plan to close the gap for the next attempt.',
   },
 };
 
@@ -193,7 +193,7 @@ export default function MeritChanceMeter({
           {rankLoading
             ? 'Checking your score against the expected cutoff estimate…'
             : !zoneCode
-              ? 'Select your RRB zone and category above to see your estimated chance of clearing the expected cutoff.'
+              ? 'Select your RRB zone above to see your estimated chance. Cutoff is decided zone-wise in RRB recruitment, so no All India verdict is shown.'
               : 'The expected cutoff estimate for your zone and category is not available yet, so no chance estimate is shown rather than guessing one.'}
         </p>
       </section>
@@ -219,7 +219,7 @@ export default function MeritChanceMeter({
           </h3>
           <p className="mt-1 text-sm text-[#5B6570]">
             Estimated chance of clearing the expected {category} cutoff
-            {estimate.zoneName ? ` for ${estimate.zoneName}` : ''}.
+            {estimate.zoneName ? ` for RRB ${estimate.zoneName} (your zone)` : ''}. Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only.
           </p>
         </div>
         <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-bold ${band.chip}`}>

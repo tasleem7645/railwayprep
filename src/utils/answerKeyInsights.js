@@ -530,30 +530,9 @@ export function simulateWhatIf(
     };
   }
 
-  // Zone verdicts across all RRB benchmarks in the rank report.
-  let zones = null;
-  const benchmarks = Array.isArray(rankReport?.allZoneBenchmarks)
-    ? rankReport.allZoneBenchmarks.filter((z) => z && Number.isFinite(Number(z.cutoff)))
-    : [];
-  if (benchmarks.length > 0) {
-    const statusAt = (score, z) =>
-      evaluateCutoffStatus(score, Number(z.cutoff), scope.maxMarks).status;
-    const safeNow = benchmarks.filter((z) => statusAt(currentNormalised, z) === 'safe');
-    const safeProjected = benchmarks.filter(
-      (z) => statusAt(projectedNormalised, z) === 'safe'
-    );
-    zones = {
-      total: benchmarks.length,
-      safeNow: safeNow.length,
-      safeProjected: safeProjected.length,
-      borderlineProjected: benchmarks.filter(
-        (z) => statusAt(projectedNormalised, z) === 'borderline'
-      ).length,
-      newlySafe: safeProjected
-        .filter((z) => statusAt(currentNormalised, z) !== 'safe')
-        .map((z) => z.name || z.code),
-    };
-  }
+  // Cutoff is decided in the student's own zone only, so the simulator
+  // never reports "safe in N other zones" as a selection signal.
+  const zones = null;
 
   // Break-even: smallest single-lever change that reaches the cutoff.
   let breakEven = null;

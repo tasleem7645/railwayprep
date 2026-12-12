@@ -1252,13 +1252,12 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         <p style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:12px 16px;color:#7A3E0A;">These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB notice for the real cutoff.</p>
         ${cp.tracks.map((track) => {
-          const allIndia = getCutoffBenchmark(track.test, 'ALL');
+          const trackBench = getCutoffBenchmark(track.test, 'ALL'); // label/note only
           return `<section style="margin-top:26px;">
           <h2 style="color:#102A43;">${escapeHtml(track.label)}</h2>
-          <p style="color:#3D4A57;">${escapeHtml(allIndia.label)}. ${escapeHtml(allIndia.note)}</p>
-          <h3 style="color:#102A43;">All-India expected benchmark by category</h3>
-          ${tbl(['Category', ...CUTOFF_CATEGORIES], [[`Expected safe score / ${allIndia.maxMarks}`, ...CUTOFF_CATEGORIES.map((c) => allIndia.cutoffs[c])]])}
-          <h3 style="color:#102A43;">Zone-wise expected benchmark</h3>
+          <p style="color:#3D4A57;">${escapeHtml(trackBench.label)}. ${escapeHtml(trackBench.note)}</p>
+          <p>Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only.</p>
+          <h3 style="color:#102A43;">Zone-wise expected cutoff benchmark by category</h3>
           ${tbl(['RRB zone', 'Competition', ...CUTOFF_CATEGORIES], RRB_ZONES.filter((z) => z.code !== 'ALL').map((zone) => {
             const bench = getCutoffBenchmark(track.test, zone.code);
             return [zone.name, zone.competition, ...CUTOFF_CATEGORIES.map((c) => bench.cutoffs[c])];

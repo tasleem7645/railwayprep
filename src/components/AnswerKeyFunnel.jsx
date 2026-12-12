@@ -77,7 +77,7 @@ export default function AnswerKeyFunnel({
           Score <strong className="text-[#1C2733]">{Number(score).toFixed(2)} / {maxMarks}</strong>
           {result.accuracy != null && <> · Accuracy <strong className="text-[#1C2733]">{result.accuracy}%</strong></>}
           {threshold != null && (
-            <> · Expected {category} cutoff benchmark (estimate, not official):{' '}
+            <> · Expected {category} zone cutoff estimate (not official):{' '}
               <strong className="text-[#1C2733]">{threshold}</strong>
               {Number(score) >= Number(threshold) ? ' — your score is at or above this estimate.' : ' — your score is below this estimate.'}
             </>

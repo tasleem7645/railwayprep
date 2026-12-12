@@ -653,7 +653,8 @@ export default function AnswerKeyCheckerPanel({
   }, [liveNormEst?.normalizedScore, rankReport, category, zoneCode, result, isSampleDemo]);
 
   const liveNormCutoffEval = useMemo(() => {
-    if (!rankReport || !liveNormEst) return rankReport?.normCutoffEval || null;
+    if (!rankReport?.hasZoneCutoff || rankReport.threshold == null) return null;
+    if (!liveNormEst) return rankReport?.normCutoffEval || null;
     return evaluateCutoffStatus(
       liveNormEst.normalizedScore,
       rankReport.threshold,
@@ -869,12 +870,13 @@ export default function AnswerKeyCheckerPanel({
       rankReport?.shiftStats?.overall_rank && rankReport?.shiftStats?.total_in_shift > 0
         ? `🏆 Shift Rank: *#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}* (${rankReport.shiftStats.percentile}%ile)\n`
         : '';
-    const verdictStr =
-      rankReport?.normCutoffEval?.status === 'safe'
-        ? `✅ Safe Zone (${category} Cutoff Exceeded!)`
+    const verdictStr = !zoneCode
+      ? `📍 Select your RRB zone for the zone cutoff estimate (cutoff is zone-wise)`
+      : rankReport?.normCutoffEval?.status === 'safe'
+        ? `✅ Above expected ${category} zone cutoff estimate`
         : rankReport?.normCutoffEval?.status === 'borderline'
-        ? `⚡ Borderline (${category} Target Zone)`
-        : `📊 Target Benchmark Check`;
+        ? `⚡ Borderline vs expected ${category} zone cutoff estimate`
+        : `📊 Below expected ${category} zone cutoff estimate`;
 
     const text = `🎯 *RRB Shift Rank & Normalized Score (RailwayPrep PRO)*\nExam: ${result.examTitle}\nRaw Score: *${result.rawScore}* / ${result.totalQuestions} (Norm Est: *${normScore}*)\n${rankStr}${verdictStr}\n\nCheck your rank and percentile for this shift with your answer key link or score:\n${shareUrl}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
@@ -898,7 +900,7 @@ export default function AnswerKeyCheckerPanel({
       rankReport?.shiftStats?.overall_rank && rankReport?.shiftStats?.total_in_shift > 0
         ? `#${rankReport.shiftStats.overall_rank} / ${rankReport.shiftStats.total_in_shift}`
         : 'Fresh Shift';
-    const cutoffEvalObj = liveNormCutoffEval || rankReport?.normCutoffEval;
+    const cutoffEvalObj = zoneCode ? (liveNormCutoffEval || rankReport?.normCutoffEval) : null;
     const cStatus = cutoffEvalObj?.status || 'borderline';
     const deltaVal = cutoffEvalObj?.delta;
     const deltaStr = Number.isFinite(Number(deltaVal))
@@ -906,8 +908,9 @@ export default function AnswerKeyCheckerPanel({
         ? `+${deltaVal}`
         : `${deltaVal}`
       : '';
-    const cText =
-      cStatus === 'safe'
+    const cText = !zoneCode
+      ? `Norm ${normScore} (select zone for cutoff)`
+      : cStatus === 'safe'
         ? `Norm ${normScore} (Safe ${deltaStr})`
         : cStatus === 'borderline'
         ? `Norm ${normScore} (Borderline ${deltaStr})`
@@ -941,7 +944,7 @@ export default function AnswerKeyCheckerPanel({
       timeTakenText: result.shiftTime || result.shiftDate || 'Official Shift',
       percentile: pct,
       rankLabel: rankLbl,
-      cutoffBadge: `${category} • ${rankReport?.cutoffBenchmark?.zone?.code || 'ALL'}`,
+      cutoffBadge: zoneCode ? `${category} • RRB ${zoneCode} zone cutoff (est.)` : `${category} • Zone not selected`,
       cutoffText: cText,
       cutoffStatus: cStatus,
       studentName: includeNameOnPng
@@ -1094,9 +1097,6 @@ export default function AnswerKeyCheckerPanel({
     ? previousChecks.find((c) => c.id === currentCheckId) || null
     : null;
 
-  const safeZonesCount = useMemo(() => {
-    return (rankReport?.allZoneBenchmarks || []).filter((z) => z.status === 'safe').length;
-  }, [rankReport]);
 
   return (
     <div className="space-y-5">
@@ -1116,7 +1116,7 @@ export default function AnswerKeyCheckerPanel({
                   : 'RRB Answer Key Checker — Score, Rank and Cutoff'}
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#5B6570] mt-1.5 leading-relaxed">Paste your answer key link — score and All India rank in seconds.</p>
+            <p className="text-sm sm:text-base text-[#5B6570] mt-1.5 leading-relaxed">Paste your answer key link — score, shift rank and your zone cutoff estimate in seconds. Cutoff is decided zone-wise; All India rank is for comparison only.</p>
             <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-2">
               <div className="hidden sm:inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#DFE3E8] text-xs">
                 <span className="text-[10px] font-bold uppercase text-[#1D6FB8]">Direct Link:</span>
@@ -1710,7 +1710,7 @@ export default function AnswerKeyCheckerPanel({
                     </div>
                   </div>
                   <div className="rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-2 py-3 min-w-0">
-                    <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Cutoff Estimate</div>
+                    <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Zone Cutoff Estimate</div>
                     <div className={`text-[13px] sm:text-base font-extrabold leading-tight pt-1 ${zoneCode && rankReport?.threshold != null ? (activeMeritScore >= rankReport.threshold ? 'text-[#1E7A46]' : 'text-[#BE123C]') : 'text-[#5B6570]'}`}>
                       {!zoneCode ? 'Select zone' : rankReport?.threshold != null ? (activeMeritScore >= rankReport.threshold ? 'Above estimate' : 'Below estimate') : rankLoading ? 'Checking...' : '—'}
                     </div>
@@ -1729,7 +1729,7 @@ export default function AnswerKeyCheckerPanel({
                 {!zoneCode && (
                   <div className="rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] p-3.5 space-y-2.5">
                     <div className="text-sm font-bold text-[#102A43]">Select your RRB zone to see zone rank &amp; cutoff</div>
-                    <p className="text-xs text-[#5B6570]">Railway selection is zone-wise, so choose the one zone you applied from. Your All India rank above is already shown.</p>
+                    <p className="text-xs text-[#5B6570]">Cutoff is decided zone-wise in RRB recruitment, so choose the one zone you applied from. All India rank is for comparison only and does not decide selection.</p>
                     <div className="flex flex-wrap gap-1.5">
                       {ZONES_LIST.map((z) => (
                         <button key={z.code} type="button" onClick={() => setZoneCode(z.code)} className="min-h-[36px] px-2.5 py-1.5 rounded-full bg-white border border-[#E8C9B0] text-xs font-bold text-[#102A43] cursor-pointer">
@@ -1959,7 +1959,7 @@ export default function AnswerKeyCheckerPanel({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[11px] font-black uppercase text-[#1D6FB8] flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5" />
-                        <span>Your rank</span>
+                        <span>Your rank — zone rank is selection-relevant, All India is comparison only</span>
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <div className="inline-flex rounded-lg bg-white border border-[#DFE3E8] p-0.5 text-[10px] font-bold">
@@ -2115,10 +2115,15 @@ export default function AnswerKeyCheckerPanel({
                     )}
 
                     {/* Target Zone Cutoff Verdict + Expand 21 Zones Toggle */}
+                    {!zoneCode || !rankReport.hasZoneCutoff ? (
+                      <p className="pt-2.5 border-t border-[#DFE3E8] text-[12px] font-semibold text-[#7A3E0A]">
+                        Select your RRB zone above to see your zone cutoff verdict. Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only.
+                      </p>
+                    ) : (
                     <div className="pt-2.5 border-t border-[#DFE3E8] flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="text-[10px] text-[#5B6570]">
-                          {rankReport.cutoffBenchmark.zone.name} ({category}{reservation !== 'none' ? ` + ${reservation.toUpperCase()}` : ''}) Safe Benchmark: <strong className="text-[#102A43]">{rankReport.threshold}</strong>
+                          RRB {rankReport.cutoffBenchmark.zone.name} — your zone ({category}{reservation !== 'none' ? ` + ${reservation.toUpperCase()}` : ''}) expected cutoff estimate: <strong className="text-[#102A43]">{rankReport.threshold}</strong>
                         </div>
                         <div className="text-xs font-black mt-0.5 flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-[#1D6FB8] shrink-0" />
@@ -2128,20 +2133,20 @@ export default function AnswerKeyCheckerPanel({
                             if (effEval.status === 'safe') {
                               return (
                                 <span className="text-[#1E7A46]">
-                                  Safe Zone (+{effEval.delta} Above Cutoff After Norm.)
+                                  Above your zone cutoff estimate (+{effEval.delta} after normalisation)
                                 </span>
                               );
                             }
                             if (effEval.status === 'borderline') {
                               return (
                                 <span className="text-[#C24E0A]">
-                                  Borderline ({effEval.delta} vs Cutoff — Target CBT-2 Boost)
+                                  Borderline vs your zone cutoff estimate ({effEval.delta} marks)
                                 </span>
                               );
                             }
                             return (
                               <span className="text-[#BE123C]">
-                                {Math.abs(effEval.delta)} Marks Short ({effScore} Norm Est)
+                                {Math.abs(effEval.delta)} marks below your zone cutoff estimate ({effScore} normalised est.)
                               </span>
                             );
                           })()}
@@ -2154,14 +2159,15 @@ export default function AnswerKeyCheckerPanel({
                         className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-black text-[#1D6FB8] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <MapPin className="w-3.5 h-3.5" />
-                        <span>Safe in {safeZonesCount}/21 RRBs</span>
+                        <span>Other zones (reference only)</span>
                         {showAllZones ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </button>
                     </div>
+                    )}
 
                     <AiInlineActionCard
                       title="What your score means"
-                      subtitle="Based on your score and the expected cutoff for your zone"
+                      subtitle={zoneCode ? "Based on your score and the expected cutoff for your zone" : "Select your RRB zone for a zone cutoff verdict — cutoff is decided zone-wise"}
                       buttonLabel="Get AI Verdict & Strategy"
                       payloadBuilder={() => ({
                         mode: 'answer_key_advisor',
@@ -2169,10 +2175,10 @@ export default function AnswerKeyCheckerPanel({
                           exam: result.examTitle,
                           category,
                           reservation,
-                          zone: rankReport?.cutoffBenchmark?.zone?.name,
+                          zone: zoneCode ? rankReport?.cutoffBenchmark?.zone?.name : null,
                           rawMarks: result.rawScore,
                           normalizedEst: liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore,
-                          threshold: rankReport?.threshold,
+                          threshold: zoneCode ? rankReport?.threshold : null,
                           accuracy: result.accuracy,
                           wrongCount: result.wrongCount,
                         },
@@ -2184,8 +2190,10 @@ export default function AnswerKeyCheckerPanel({
                     />
 
                     {/* All 21 RRB Zones Matrix */}
-                    {showAllZones && (
-                      <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-60 overflow-y-auto pr-1 text-[11px]">
+                    {showAllZones && zoneCode && (
+                      <div className="pt-2 space-y-1.5">
+                        <p className="text-[10.5px] text-[#5B6570]">Reference only — selection uses your own zone ({zoneCode}), not these figures.</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-60 overflow-y-auto pr-1 text-[11px]">
                         {(rankReport.allZoneBenchmarks || []).map((z) => (
                           <div
                             key={z.code}
@@ -2205,6 +2213,7 @@ export default function AnswerKeyCheckerPanel({
                             </span>
                           </div>
                         ))}
+                      </div>
                       </div>
                     )}
                   </div>
@@ -2578,7 +2587,7 @@ export default function AnswerKeyCheckerPanel({
                 shareUrl={directCheckerUrl}
               />
 
-              {/* Category-wise expected cutoff: All India / own zone,
+              {/* Category-wise expected cutoff for own zone; All India reference only,
                   sample size per row, PDF + CSV for creators. */}
               <CategoryCutoffTable
                 examPreset={result.examPreset || examPreset}
@@ -3000,7 +3009,8 @@ export default function AnswerKeyCheckerPanel({
         examPreset={activeExamPreset}
         examLabel={activePresetObj.label}
         shiftKey={result?.shiftKey || null}
-        cutoffEstimate={rankReport?.threshold ?? null}
+        cutoffEstimate={zoneCode ? (rankReport?.threshold ?? null) : null}
+        cutoffZoneCode={zoneCode || null}
         category={category}
       />
 

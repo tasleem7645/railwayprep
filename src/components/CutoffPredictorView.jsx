@@ -322,7 +322,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         {error && <p className="mt-3 text-[13.5px] font-semibold text-[#B42318]">{error}</p>}
 
         <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <TopList title="Top 10 — All India" rows={data?.top10_all_india} />
+          <TopList title="Top 10 — All India (comparison only)" rows={data?.top10_all_india} />
           <TopList title={viewZoneCode === 'ALL' ? 'Top 10 — Zone (pick a zone in Zone view)' : `Top 10 — ${viewZone.name}`} rows={data?.top10_zone} />
           <TopList title={category === 'ALL' ? 'Top 10 — Category (select above)' : `Top 10 — ${category}`} rows={data?.top10_category} />
         </div>
@@ -331,7 +331,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Marks range distribution
         </h3>
         <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Distribution slice">
-          {[['all_india', 'All India'], ['zone', viewZoneCode === 'ALL' ? 'Zone view' : `Zone (${viewZoneCode})`], ['category', 'Category'], ['selected', 'Zone + Category']].map(([key, label]) => (
+          {[['all_india', 'All India (reference)'], ['zone', viewZoneCode === 'ALL' ? 'Zone view' : `Zone (${viewZoneCode})`], ['category', 'Category'], ['selected', 'Zone + Category']].map(([key, label]) => (
             <button key={key} type="button" role="tab" aria-selected={distTab === key} onClick={() => setDistTab(key)}
               className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${distTab === key ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'}`}>
               {label}
@@ -383,7 +383,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         <CategoryCutoffTable
           examPreset={examPreset}
           examTitle={preset.label}
-          zoneCode={myZone || (viewZoneCode !== 'ALL' ? viewZoneCode : '')}
+          zoneCode={myZone}
           category={category !== 'ALL' ? category : ''}
           score={marksNum}
           maxMarks={preset.maxMarks}
@@ -467,7 +467,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             </h2>
             <p className="mt-1.5 text-[14px] leading-relaxed text-[#5B6570]">
               RRB cutoff and merit are decided zone-wise, so your prediction needs your own zone.
-              All India above is only a toppers and distribution view — it is not your zone cutoff.
+              Cutoff is decided zone-wise in RRB recruitment; All India rank above is for comparison only and is not your zone cutoff.
               Tap your zone{marksNum !== null ? ' and your verdict appears here' : ''}:
             </p>
             <div className="mt-4 flex flex-wrap gap-2">

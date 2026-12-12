@@ -26,6 +26,7 @@ export default function AnswerKeyDistribution({
   examLabel,
   shiftKey = null,
   cutoffEstimate = null,
+  cutoffZoneCode = null,
   category = 'UR',
 }) {
   const [scope, setScope] = useState('all'); // 'all' | 'zone'
@@ -93,10 +94,15 @@ export default function AnswerKeyDistribution({
       scopeLabel,
       distribution,
       top10,
-      // The cutoff estimate passed in is for the student's own category;
-      // only show it when the report scope matches that category.
+      // The cutoff estimate is for the student's own zone + category.
+      // Cutoff is zone-wise, so it is included only when this report's
+      // scope is exactly that zone (never on an All India report).
       cutoffEstimate:
-        selectedCategory === 'ALL' || selectedCategory === category ? cutoffEstimate : null,
+        cutoffZoneCode && scope === 'zone' && zoneCode === cutoffZoneCode &&
+        (selectedCategory === 'ALL' || selectedCategory === category)
+          ? cutoffEstimate
+          : null,
+      cutoffZoneCode,
       category: selectedCategory === 'ALL' ? category : selectedCategory,
       categoryLabel,
     });
@@ -115,7 +121,7 @@ export default function AnswerKeyDistribution({
             How many students scored how much?
           </h3>
           <p className="mt-1 text-sm text-[#5B6570]">
-            Marks of students who checked their answer key here. Use it to judge the expected cutoff and merit.
+            Marks of students who checked their answer key here. All India is a reference view — cutoff and merit are decided zone-wise.
           </p>
         </div>
         <button
@@ -131,7 +137,7 @@ export default function AnswerKeyDistribution({
       <div className="flex flex-wrap items-center gap-2">
         <div className="inline-flex rounded-lg border border-[#DFE3E8] p-1" role="tablist" aria-label="Distribution scope">
           {[
-            ['all', 'All India'],
+            ['all', 'All India (reference)'],
             ['zone', 'Zone-wise'],
           ].map(([id, label]) => (
             <button

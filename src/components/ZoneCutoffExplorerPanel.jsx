@@ -130,7 +130,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
               <th className="py-3 px-2.5 sm:px-4">RRB Zone</th>
               <th className="py-3 px-2.5 sm:px-4">Competition Tier</th>
               <th className="py-3 px-2.5 sm:px-4">Safe Benchmark ({category})</th>
-              <th className="py-3 px-2.5 sm:px-4">vs All-India Avg</th>
+              <th className="py-3 px-2.5 sm:px-4">vs zone average (reference)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/80 bg-slate-950/50">

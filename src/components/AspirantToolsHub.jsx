@@ -179,8 +179,8 @@ export default function AspirantToolsHub({
   const getSafeScoreStatus = () => {
     const numScore = parseFloat(rawScore);
     const benchmark = examPreset === 'alp' ? 48 : 68;
-    if (numScore >= benchmark) return { label: 'Safe Zone — start CBT-2 preparation', color: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]' };
-    if (numScore >= benchmark - 8) return { label: 'Borderline Zone — depends on normalisation', color: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]' };
+    if (numScore >= benchmark) return { label: 'Above the general preparation benchmark — check your zone cutoff in the Cutoff Predictor', color: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]' };
+    if (numScore >= benchmark - 8) return { label: 'Near the general preparation benchmark — your zone cutoff may differ', color: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]' };
     return { label: 'Need Improvement — practise more mock tests', color: 'text-[#B42318] bg-[#FBEDEB] border-[#EFC4C0]' };
   };
 
@@ -676,6 +676,7 @@ export default function AspirantToolsHub({
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{getSafeScoreStatus().label}</span>
                 </div>
+                <p className="mt-2 text-[11px] text-[#68707A]">General preparation benchmark only. Cutoff is decided zone-wise in RRB recruitment.</p>
               </div>
 
               {/* Breakdown Grid */}

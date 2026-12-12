@@ -69,9 +69,10 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
     .join('');
 
   const normScore = rankReport?.normEst?.normalizedScore ?? result.rawScore;
-  const zoneLine = rankReport
-    ? `${esc(rankReport.cutoffBenchmark?.zone?.name || 'All-India')} (${esc(category)} Cutoff Benchmark: ${rankReport.threshold})`
-    : '';
+  // Zone-wise only: no zone selected = no cutoff figure in the PDF.
+  const zoneLine = rankReport?.hasZoneCutoff && rankReport.threshold != null
+    ? `RRB ${esc(rankReport.cutoffBenchmark?.zone?.name || '')} — your zone (${esc(category)} expected zone cutoff estimate: ${rankReport.threshold}). Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only.`
+    : 'Select your RRB zone on RailwayPrep to see your zone cutoff estimate. Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only.';
 
   const html = `<!doctype html>
 <html lang="en">
@@ -129,7 +130,7 @@ export function exportAnswerKeyCleanPdf({ result, rankReport, category = 'UR' })
     <div class="kpi"><div class="l">R / W / NA</div><div class="v">${result.correct} / ${result.wrong} / ${result.unattempted}</div></div>
   </div>
 
-  ${zoneLine ? `<p style="margin:0 0 12px;font-size:11px;"><strong>Zone Calibration:</strong> ${zoneLine}</p>` : ''}
+  ${zoneLine ? `<p style="margin:0 0 12px;font-size:11px;"><strong>Zone cutoff:</strong> ${zoneLine}</p>` : ''}
 
   ${
     sectionsHtml
@@ -181,6 +182,7 @@ export function exportAnswerKeyDistributionPdf({
   distribution = null,
   top10 = [],
   cutoffEstimate = null,
+  cutoffZoneCode = null,
   category = 'UR',
   categoryLabel = null,
 } = {}) {
@@ -270,7 +272,7 @@ export function exportAnswerKeyDistributionPdf({
   <div class="kpi-row">
     <div class="kpi"><div class="l">Students checked here</div><div class="v">${participants.toLocaleString('en-IN')}</div></div>
     <div class="kpi"><div class="l">Maximum marks</div><div class="v">${esc(maxMarks)}</div></div>
-    <div class="kpi"><div class="l">Expected ${esc(categoryLabel || category)} cutoff (estimate)</div><div class="v">${cutoffEstimate != null ? esc(cutoffEstimate) : '—'}</div></div>
+    <div class="kpi"><div class="l">${cutoffEstimate != null && cutoffZoneCode ? `Expected ${esc(categoryLabel || category)} zone cutoff — RRB ${esc(cutoffZoneCode)} (estimate)` : 'Zone cutoff estimate'}</div><div class="v">${cutoffEstimate != null ? esc(cutoffEstimate) : '—'}</div></div>
   </div>
 
   ${smallSample}
@@ -292,7 +294,7 @@ export function exportAnswerKeyDistributionPdf({
     <thead><tr><th>Category</th><th style="text-align:center">Students checked</th><th style="text-align:center">Top score</th><th style="text-align:center">Average score</th></tr></thead>
     <tbody>${categoryRows || '<tr><td colspan="4">No category data yet.</td></tr>'}</tbody>
   </table>
-  <p>Category figures count students who selected that category while checking here. PwBD and Ex-Serviceman are horizontal reservations, so their students also appear in their main category. Expected cutoff depends on zone, category and normalisation — treat any cutoff figure in this report as an estimate from this sample, not an official RRB cutoff.</p>
+  <p>Category figures count students who selected that category while checking here. PwBD and Ex-Serviceman are horizontal reservations, so their students also appear in their main category. Cutoff is decided zone-wise in RRB recruitment; All India figures in this report are for comparison only. Treat any zone cutoff figure as an estimate from this sample, not an official RRB cutoff.</p>
 
   <p>Teachers, bloggers and YouTubers may use this report for cutoff and merit analysis with credit to RailwayPrep.</p>
 

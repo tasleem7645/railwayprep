@@ -22,9 +22,10 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
   const [selectedZoneCode, setSelectedZoneCode] = useState(() => {
     try {
       const saved = localStorage.getItem('railwayprep_user_rrb_zone');
-      return RRB_ZONES.some((z) => z.code === saved) ? saved : 'ALL';
+      // Cutoff is zone-wise: a stored ALL is not a student's zone.
+      return RRB_ZONES.some((z) => z.code === saved && z.code !== 'ALL') ? saved : '';
     } catch {
-      return 'ALL';
+      return '';
     }
   });
 
@@ -43,7 +44,9 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
     } catch {}
   }, [selectedZoneCode]);
 
-  const benchmark = getCutoffBenchmark(test, selectedZoneCode);
+  const hasZone = Boolean(selectedZoneCode);
+  const benchmark = getCutoffBenchmark(test, hasZone ? selectedZoneCode : 'ALL');
+  const needsZone = benchmark.mode !== 'qualifying' && !hasZone;
   const normEst = estimateNormalizedScore(finalScore, benchmark.maxMarks, difficultyId);
   const evaluatedScore = useNormalized && benchmark.mode !== 'qualifying'
     ? normEst.normalizedScore
@@ -58,8 +61,8 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
 
   const statusConfig = {
     safe: {
-      badge: benchmark.mode === 'qualifying' ? 'QUALIFIED (35%+) ✓' : 'SAFE ZONE ✓',
-      text: `+${delta} marks above RRB ${benchmark.zone.name} (${selectedCategory}) cutoff`,
+      badge: benchmark.mode === 'qualifying' ? 'QUALIFIED (35%+) ✓' : 'ABOVE ZONE CUTOFF EST. ✓',
+      text: `+${delta} marks above the expected RRB ${benchmark.zone.name} (${selectedCategory}) zone cutoff estimate`,
       boxClass: 'border-emerald-500/40 bg-gradient-to-br from-emerald-950/35 via-slate-900/90 to-slate-900',
       badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
       barClass: 'bg-gradient-to-r from-teal-500 to-emerald-400',
@@ -67,7 +70,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
     },
     borderline: {
       badge: 'BORDERLINE',
-      text: `${delta} marks short of RRB ${benchmark.zone.name} (${selectedCategory}) cutoff`,
+      text: `${delta} marks short of the expected RRB ${benchmark.zone.name} (${selectedCategory}) zone cutoff estimate`,
       boxClass: 'border-amber-500/40 bg-gradient-to-br from-amber-950/30 via-slate-900/90 to-slate-900',
       badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
       barClass: 'bg-gradient-to-r from-amber-500 to-yellow-400',
@@ -75,7 +78,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
     },
     below: {
       badge: 'NEEDS BOOST',
-      text: `${delta} marks below RRB ${benchmark.zone.name} (${selectedCategory}) cutoff`,
+      text: `${delta} marks below the expected RRB ${benchmark.zone.name} (${selectedCategory}) zone cutoff estimate`,
       boxClass: 'border-rose-500/35 bg-gradient-to-br from-rose-950/25 via-slate-900/90 to-slate-900',
       badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
       barClass: 'bg-gradient-to-r from-rose-500 to-amber-500',
@@ -92,7 +95,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
             <Target className="w-4 h-4 text-teal-400" />
             <h3 className="text-sm font-black text-white">RRB Zone Selection & Cutoff Predictor</h3>
             <span className={`px-2 py-0.5 rounded-full border text-[10px] font-black uppercase ${statusConfig.badgeClass}`}>
-              {statusConfig.badge}
+              {needsZone ? 'SELECT YOUR ZONE' : statusConfig.badge}
             </span>
           </div>
           <p className="text-[11px] text-slate-400 mt-0.5">{benchmark.label}</p>
@@ -128,9 +131,10 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
               onChange={(e) => setSelectedZoneCode(e.target.value)}
               className="bg-transparent text-white font-bold text-xs flex-1 min-w-0 w-full outline-none cursor-pointer"
             >
-              {RRB_ZONES.map((z) => (
+              <option value="" disabled className="bg-slate-900">Select your RRB zone</option>
+              {RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => (
                 <option key={z.code} value={z.code} className="bg-slate-900">
-                  {z.code === 'ALL' ? z.name : `RRB ${z.name} (${z.competition})`}
+                  {`RRB ${z.name} (${z.competition})`}
                 </option>
               ))}
             </select>
@@ -171,6 +175,13 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
         </div>
       )}
 
+      {needsZone ? (
+        <p className="text-[12px] leading-relaxed text-slate-300">
+          Select your RRB zone above to see your zone cutoff estimate. Cutoff is decided
+          zone-wise in RRB recruitment; All India rank is for comparison only.
+        </p>
+      ) : (
+      <>
       {/* Progress Meter Gauge */}
       <div className="space-y-2 pt-1">
         <div className="flex items-center justify-between text-xs font-bold">
@@ -281,6 +292,9 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
           );
         })}
       </div>
+
+      </>
+      )}
 
       <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
         <ShieldCheck className="w-3.5 h-3.5 text-teal-500/70 shrink-0" />

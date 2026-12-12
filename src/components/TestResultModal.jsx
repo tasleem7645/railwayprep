@@ -1814,19 +1814,28 @@ export default function TestResultModal({
             return 'UR';
           }
         })();
-        const bench = getCutoffBenchmark(test);
+        const savedZone = (() => {
+          try {
+            const z = localStorage.getItem('railwayprep_user_rrb_zone');
+            return z && z !== 'ALL' ? z : '';
+          } catch { return ''; }
+        })();
+        const bench = getCutoffBenchmark(test, savedZone || 'ALL');
+        const needsZone = bench.mode !== 'qualifying' && !savedZone;
         const catTarget = bench.cutoffs[savedCat] ?? bench.cutoffs.UR;
         const evalRes = evaluateCutoffStatus(finalScore, catTarget, bench.maxMarks);
-        const cutoffBadge =
-          evalRes.status === 'safe'
+        const cutoffBadge = needsZone
+          ? 'SELECT YOUR RRB ZONE'
+          : evalRes.status === 'safe'
             ? bench.mode === 'qualifying'
               ? 'QUALIFIED (35%+) ✓'
-              : `${savedCat} SAFE ZONE ✓`
+              : `${savedCat} ABOVE ZONE CUTOFF EST. ✓`
             : evalRes.status === 'borderline'
             ? `${savedCat} BORDERLINE`
             : `${savedCat} NEEDS BOOST`;
-        const cutoffShort =
-          evalRes.status === 'safe'
+        const cutoffShort = needsZone
+          ? 'Cutoff is zone-wise'
+          : evalRes.status === 'safe'
             ? `+${evalRes.delta} above ${catTarget}`
             : `${evalRes.delta} vs ${catTarget}`;
 

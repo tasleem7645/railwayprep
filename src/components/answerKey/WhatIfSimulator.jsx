@@ -337,6 +337,13 @@ export default function WhatIfSimulator({
         </p>
       )}
 
+      {!cutoff && (
+        <p className="text-[11px] font-semibold text-[#7A3E0A] bg-[#FFF7EF] border border-[#F0C9A8] rounded-xl px-3 py-2.5 leading-snug">
+          Select your RRB zone above to see the cutoff verdict for your zone and category.
+          Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only.
+        </p>
+      )}
+
       {/* Rank estimate / honest fallback */}
       {rankEstimate ? (
         <p className="text-[11px] text-[#3D4A57] leading-snug flex items-start gap-1.5">
@@ -357,8 +364,8 @@ export default function WhatIfSimulator({
           {!sim.hasRankReport
             ? 'Rank and cutoff comparison will appear once your shift rank is loaded. The score change above is exact under your marking scheme.'
             : sim.distributionIsEstimated
-              ? 'A projected rank is not shown yet because this shift does not have enough checked students for a real score distribution. The score and cutoff verdict above use your exact marking scheme and the estimated cutoff benchmark.'
-              : 'A projected rank needs more checked students in your shift. The score and cutoff verdict above use your exact marking scheme and the estimated cutoff benchmark.'}
+              ? 'A projected rank is not shown yet because this shift does not have enough checked students for a real score distribution.'
+              : 'A projected rank needs more checked students in your shift.'}
         </p>
       )}
     </section>

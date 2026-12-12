@@ -94,13 +94,21 @@ export function zoneDisplayName(code) {
  * rows: [{ category, label, estimate: {low, high, sampleSize, confidence},
  *          slice: {n, avg, median, top} }]
  */
-export function downloadCategoryCutoffCsv({ examTitle, scopeLabel, rows }) {
+export function downloadCategoryCutoffCsv({ examTitle, scopeLabel, rows, referenceOnly = false }) {
   const lines = [
-    `RailwayPrep Category-wise Expected Cutoff — ${examTitle || 'RRB Exam'} (${scopeLabel})`,
-    'Estimate from student-submitted answer-key scores on railwayprep.com. Not the official RRB cutoff.',
+    referenceOnly
+      ? `RailwayPrep Category-wise Marks — All India Reference Distribution — ${examTitle || 'RRB Exam'}`
+      : `RailwayPrep Category-wise Expected Zone Cutoff — ${examTitle || 'RRB Exam'} (${scopeLabel})`,
+    'Cutoff is decided zone-wise in RRB recruitment; All India figures are for comparison only. Estimate from student-submitted answer-key scores on railwayprep.com. Not the official RRB cutoff.',
     '',
-    'Category,Expected cutoff low,Expected cutoff high,Students checked,Average score,Median score,Top score,Confidence',
-    ...rows.map((r) => [
+    referenceOnly
+      ? 'Category,Students checked,Average score,Median score,Top score'
+      : 'Category,Expected zone cutoff low,Expected zone cutoff high,Students checked,Average score,Median score,Top score,Confidence',
+    ...rows.map((r) => referenceOnly ? [
+      r.label,
+      r.estimate.sampleSize,
+      fmt(r.slice?.avg, 2), fmt(r.slice?.median, 2), fmt(r.slice?.top, 2),
+    ].join(',') : [
       r.label,
       fmt(r.estimate.low), fmt(r.estimate.high),
       r.estimate.sampleSize,
@@ -112,24 +120,24 @@ export function downloadCategoryCutoffCsv({ examTitle, scopeLabel, rows }) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `railwayprep-category-cutoff-${(examTitle || 'rrb').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`;
+  a.download = `railwayprep-${referenceOnly ? 'category-marks-reference' : 'category-zone-cutoff'}-${(examTitle || 'rrb').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
-export function openCategoryCutoffPdf({ examTitle, scopeLabel, rows, totalStudents }) {
+export function openCategoryCutoffPdf({ examTitle, scopeLabel, rows, totalStudents, referenceOnly = false }) {
   const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const bodyRows = rows.map((r) => `
     <tr>
       <td><strong>${esc(r.label)}</strong></td>
-      <td class="num"><strong>${fmt(r.estimate.low)} – ${fmt(r.estimate.high)}</strong></td>
+      ${referenceOnly ? '' : `<td class="num"><strong>${fmt(r.estimate.low)} – ${fmt(r.estimate.high)}</strong></td>`}
       <td class="num">${r.estimate.sampleSize.toLocaleString('en-IN')}</td>
       <td class="num">${fmt(r.slice?.avg, 2)}</td>
       <td class="num">${fmt(r.slice?.top, 2)}</td>
-      <td>${r.estimate.confidence === 'early' ? 'Early estimate' : esc(r.estimate.confidence)}</td>
+      ${referenceOnly ? '' : `<td>${r.estimate.confidence === 'early' ? 'Early estimate' : esc(r.estimate.confidence)}</td>`}
     </tr>`).join('');
   const html = `<!doctype html><html><head><meta charset="utf-8">
-<title>Category-wise Expected Cutoff — ${esc(examTitle || 'RRB Exam')} | RailwayPrep</title>
+<title>${referenceOnly ? 'Category-wise Marks — All India Reference' : 'Category-wise Expected Zone Cutoff'} — ${esc(examTitle || 'RRB Exam')} | RailwayPrep</title>
 <style>
   body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#102A43;margin:32px;}
   h1{font-size:20px;margin:0 0 4px;} .sub{color:#5B6570;font-size:12.5px;margin:0 0 18px;}
@@ -142,13 +150,13 @@ export function openCategoryCutoffPdf({ examTitle, scopeLabel, rows, totalStuden
   @media print{body{margin:14mm;}}
 </style></head><body>
 <p class="brand">RailwayPrep · railwayprep.com</p>
-<h1>Category-wise Expected Cutoff — ${esc(examTitle || 'RRB Exam')}</h1>
+<h1>${referenceOnly ? 'Category-wise Marks — All India Reference Distribution' : 'Category-wise Expected Zone Cutoff'} — ${esc(examTitle || 'RRB Exam')}</h1>
 <p class="sub">${esc(scopeLabel)} · ${Number(totalStudents || 0).toLocaleString('en-IN')} student scores checked · ${esc(dateStr)}</p>
 <table>
-  <thead><tr><th>Category</th><th class="num">Expected cutoff range</th><th class="num">Students checked</th><th class="num">Average</th><th class="num">Top score</th><th>Confidence</th></tr></thead>
+  <thead><tr><th>Category</th>${referenceOnly ? '' : '<th class="num">Expected zone cutoff range</th>'}<th class="num">Students checked</th><th class="num">Average</th><th class="num">Top score</th>${referenceOnly ? '' : '<th>Confidence</th>'}</tr></thead>
   <tbody>${bodyRows}</tbody>
 </table>
-<p class="note">Expected cutoff is an estimate blended from student-submitted answer-key scores on RailwayPrep and the historical benchmark for this exam. Sample sizes are shown per category; small samples are early estimates and will move as more students check. PwBD and Ex-Serviceman are horizontal reservations, so their students also appear in their main category. This is not the official RRB cutoff — the official cutoff is published only by your zone RRB with the result. Teachers, bloggers and YouTubers may use this table for cutoff analysis with credit to RailwayPrep.</p>
+<p class="note">${referenceOnly ? 'This All India table is a reference distribution only, not a cutoff. Cutoff is decided zone-wise in RRB recruitment; select your RRB zone on RailwayPrep for your zone cutoff estimate. ' : 'Expected zone cutoff is an estimate blended from student-submitted answer-key scores on RailwayPrep and the historical benchmark for this exam. Sample sizes are shown per category; small samples are early estimates and will move as more students check. PwBD and Ex-Serviceman are horizontal reservations, so their students also appear in their main category. This is not the official RRB cutoff — the official cutoff is published only by your zone RRB with the result. Teachers, bloggers and YouTubers may use this table for cutoff analysis with credit to RailwayPrep.'}</p>
 <script>window.onload=function(){setTimeout(function(){window.print();},250);};</script>
 </body></html>`;
   const win = window.open('', '_blank');

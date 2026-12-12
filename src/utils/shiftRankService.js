@@ -366,28 +366,28 @@ export function computeMultiDimRankMatrix({
   const zoneTitle = zoneUpper === 'ALL' ? 'All-India' : zoneName || zoneUpper;
 
   const rawCards = [
-    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examRawRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
+    mkRow({ key: 'overall', label: 'All India rank (comparison only)', iconType: 'trophy', accent: 'rose', rank: examRawRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
     mkRow({ key: 'shift', label: 'Shift rank', iconType: 'clock', accent: 'sky', rank: sRank, outOf: sTotal, scope: 'shift', isExactLive: true }),
     mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examRawCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
-    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examRawZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift })] : []),
+    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank — ${zoneTitle} (selection-relevant)`, iconType: 'pin', accent: 'emerald', rank: examRawZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift })] : []),
     mkRow({ key: 'shift_category', label: 'Shift category rank', iconType: 'grid', accent: 'indigo', rank: sCatRank, outOf: sCatTotal, scope: 'shift', isExactLive: true }),
     ...(zoneUpper !== 'ALL' ? [
       mkRow({ key: 'shift_zone', label: 'Shift zone rank', iconType: 'grid', accent: 'teal', rank: sZoneRank, outOf: sZoneTotal, scope: 'shift', isExactLive: true }),
       mkRow({ key: 'shift_category_zone', label: 'Shift category zone rank', iconType: 'grid', accent: 'violet', rank: sCatZoneRank, outOf: sCatZoneTotal, scope: 'shift', isExactLive: true }),
-      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examRawCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
+      mkRow({ key: 'category_zone', label: 'Zone + category rank (selection-relevant)', iconType: 'grid', accent: 'cyan', rank: examRawCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4 || !hasMultiShift }),
     ] : []),
   ].filter((c) => c.rank !== null && c.outOf > 0);
 
   const normCards = [
-    mkRow({ key: 'overall', label: 'Overall rank', iconType: 'trophy', accent: 'rose', rank: examNormRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawRank }),
+    mkRow({ key: 'overall', label: 'All India rank (comparison only)', iconType: 'trophy', accent: 'rose', rank: examNormRank, outOf: examTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawRank }),
     mkRow({ key: 'shift', label: 'Shift rank', iconType: 'clock', accent: 'sky', rank: sRank, outOf: sTotal, scope: 'shift', isExactLive: true }),
     mkRow({ key: 'category', label: `Category rank (${catUpper})`, iconType: 'tag', accent: 'amber', rank: examNormCatRank, outOf: examCatTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawCatRank }),
-    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank (${zoneTitle})`, iconType: 'pin', accent: 'emerald', rank: examNormZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawZoneRank })] : []),
+    ...(zoneUpper !== 'ALL' ? [mkRow({ key: 'zone', label: `Zone rank — ${zoneTitle} (selection-relevant)`, iconType: 'pin', accent: 'emerald', rank: examNormZoneRank, outOf: examZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawZoneRank })] : []),
     mkRow({ key: 'shift_category', label: 'Shift category rank', iconType: 'grid', accent: 'indigo', rank: sCatRank, outOf: sCatTotal, scope: 'shift', isExactLive: true }),
     ...(zoneUpper !== 'ALL' ? [
       mkRow({ key: 'shift_zone', label: 'Shift zone rank', iconType: 'grid', accent: 'teal', rank: sZoneRank, outOf: sZoneTotal, scope: 'shift', isExactLive: true }),
       mkRow({ key: 'shift_category_zone', label: 'Shift category zone rank', iconType: 'grid', accent: 'violet', rank: sCatZoneRank, outOf: sCatZoneTotal, scope: 'shift', isExactLive: true }),
-      mkRow({ key: 'category_zone', label: 'Category zone rank', iconType: 'grid', accent: 'cyan', rank: examNormCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawCatZoneRank }),
+      mkRow({ key: 'category_zone', label: 'Zone + category rank (selection-relevant)', iconType: 'grid', accent: 'cyan', rank: examNormCatZoneRank, outOf: examCatZoneTotal, scope: hasMultiShift ? 'exam' : 'shift', isExactLive: useSqlV4, rawRefRank: examRawCatZoneRank }),
     ] : []),
   ].filter((c) => c.rank !== null && c.outOf > 0);
 
@@ -511,15 +511,18 @@ export async function fetchShiftRankAndPrediction({
       .catch(() => {});
   }
   const testDesc = getPresetMeta(examPreset, maxMarks);
-  const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode, postId);
+  // RRB cutoff/merit is decided zone-wise. Without one specific zone there
+  // is NO personal cutoff threshold — never substitute an All-India average.
+  const hasZoneCutoff = Boolean(zoneCode && zoneCode !== 'ALL' && RRB_ZONES.some((z) => z.code === zoneCode));
+  const cutoffBenchmark = getCutoffBenchmark(testDesc, hasZoneCutoff ? zoneCode : 'ALL', postId);
   const resMeta = HORIZONTAL_RESERVATIONS.find((r) => r.id === reservation) || HORIZONTAL_RESERVATIONS[0];
   const baseThreshold = cutoffBenchmark.cutoffs[category] ?? cutoffBenchmark.cutoffs.UR;
-  const threshold = Number(
+  const threshold = hasZoneCutoff ? Number(
     Math.max(testDesc.maxMarks * 0.25, baseThreshold + testDesc.maxMarks * resMeta.offsetRatio).toFixed(2)
-  );
+  ) : null;
   const normEst = estimateNormalizedScore(rawScore, testDesc.maxMarks, difficultyId);
-  const rawCutoffEval = evaluateCutoffStatus(rawScore, threshold, testDesc.maxMarks);
-  const normCutoffEval = evaluateCutoffStatus(normEst.normalizedScore, threshold, testDesc.maxMarks);
+  const rawCutoffEval = hasZoneCutoff ? evaluateCutoffStatus(rawScore, threshold, testDesc.maxMarks) : null;
+  const normCutoffEval = hasZoneCutoff ? evaluateCutoffStatus(normEst.normalizedScore, threshold, testDesc.maxMarks) : null;
 
   const allZoneBenchmarks = RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => {
     const zb = getCutoffBenchmark(testDesc, z.code, postId);
@@ -654,6 +657,7 @@ export async function fetchShiftRankAndPrediction({
     multidimStats,
     distribution,
     cutoffBenchmark,
+    hasZoneCutoff,
     threshold,
     rawCutoffEval,
     normCutoffEval,

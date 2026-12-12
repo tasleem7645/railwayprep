@@ -161,41 +161,19 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
         <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">{page.heading}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">{page.intro}</p>
         <p className="mt-3 border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF3EC] rounded-2xl px-4 py-3 text-[14px] font-medium text-[#7A3E0A] leading-relaxed">
-          These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official
+          Cutoff is decided zone-wise in RRB recruitment; All India rank is for comparison only. These are <strong>expected zone benchmarks (estimates)</strong> for setting a preparation target — not official
           RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB
           notice for the real cutoff.
         </p>
 
         {page.tracks.map((track) => {
-          const allIndia = getCutoffBenchmark(track.test, 'ALL');
+          const trackBench = getCutoffBenchmark(track.test, 'ALL'); // label/note only — no All India cutoff is shown
           return (
             <section key={track.label} className="mt-9">
               <h2 className="text-[20px] sm:text-[22px] font-bold text-[#102A43]">{track.label}</h2>
-              <p className="mt-1 text-[14px] text-[#5B6570]">{allIndia.label}. {allIndia.note}</p>
+              <p className="mt-1 text-[14px] text-[#5B6570]">{trackBench.label}. {trackBench.note}</p>
 
-              <h3 className="mt-5 text-[17px] font-bold text-[#102A43]">All-India expected benchmark by category</h3>
-              <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
-                <table className="w-full min-w-[560px] text-[15px]">
-                  <thead>
-                    <tr className="border-b border-[#DFE3E8] bg-[#F5F8FC] text-left">
-                      <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">Category</th>
-                      {CUTOFF_CATEGORIES.map((cat) => (
-                        <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td className="px-3 sm:px-4 py-2.5">Expected safe score / {allIndia.maxMarks}</td>
-                      {CUTOFF_CATEGORIES.map((cat) => (
-                        <td key={cat} className="px-3 sm:px-4 py-2.5 text-right tabular-nums font-semibold">{allIndia.cutoffs[cat]}</td>
-                      ))}
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Zone-wise expected benchmark</h3>
+              <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Zone-wise expected cutoff benchmark by category</h3>
               <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
                 <table className="w-full text-[15px] min-w-[640px]">
                   <thead>

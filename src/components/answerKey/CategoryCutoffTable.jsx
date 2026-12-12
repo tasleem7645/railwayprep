@@ -10,10 +10,11 @@ import {
 import { RRB_ZONES } from '../../utils/cutoffCalculator';
 
 /**
- * CategoryCutoffTable — Stitch design "RailwayPrep Answer Key Result
- * Additions": category-wise expected cutoff (UR/OBC/EWS/SC/ST + PwBD/
- * Ex-Serviceman) with All India / student's zone toggle, sample size per
- * row, early-data honesty, PDF + CSV download. Aggregates only.
+ * CategoryCutoffTable — category-wise expected cutoff for the student's
+ * own RRB zone (UR/OBC/EWS/SC/ST + PwBD/Ex-Serviceman). RRB cutoff is
+ * decided zone-wise, so the All India view is a reference distribution
+ * only: it shows average/median/top and never a cutoff range or verdict.
+ * Sample size per row, early-data honesty, PDF + CSV. Aggregates only.
  *
  * Props: examPreset, examTitle, zoneCode (student's own zone, may be ''),
  * category (highlight row), score (optional, for a vs-range chip),
@@ -31,12 +32,12 @@ export default function CategoryCutoffTable({
   maxMarks = null,
 }) {
   const hasZone = Boolean(zoneCode && zoneCode !== 'ALL' && RRB_ZONES.some((z) => z.code === zoneCode));
-  const [scope, setScope] = useState(hasZone ? 'zone' : 'all_india');
+  const [scope, setScope] = useState(hasZone ? 'zone' : 'reference');
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => { setScope(hasZone ? 'zone' : 'all_india'); }, [hasZone, zoneCode]);
+  useEffect(() => { setScope(hasZone ? 'zone' : 'reference'); }, [hasZone, zoneCode]);
 
   useEffect(() => {
     let alive = true;
@@ -50,7 +51,8 @@ export default function CategoryCutoffTable({
   }, [examPreset, zoneCode, hasZone]);
 
   const scopeZoneCode = scope === 'zone' && hasZone ? zoneCode : 'ALL';
-  const scopeLabel = scope === 'zone' && hasZone ? `RRB ${zoneDisplayName(zoneCode)}` : 'All India';
+  const isReference = !(scope === 'zone' && hasZone);
+  const scopeLabel = isReference ? 'All India (reference distribution only)' : `RRB ${zoneDisplayName(zoneCode)} (your zone)`;
 
   const rows = useMemo(() => {
     const raw = Array.isArray(data?.rows) ? data.rows : [];
@@ -77,15 +79,15 @@ export default function CategoryCutoffTable({
   const isEarly = totalStudents < 30;
   const myRow = rows.find((r) => r.category === category) || null;
 
-  const onPdf = () => openCategoryCutoffPdf({ examTitle, scopeLabel, rows, totalStudents });
-  const onCsv = () => downloadCategoryCutoffCsv({ examTitle, scopeLabel, rows });
+  const onPdf = () => openCategoryCutoffPdf({ examTitle, scopeLabel, rows, totalStudents, referenceOnly: isReference });
+  const onCsv = () => downloadCategoryCutoffCsv({ examTitle, scopeLabel, rows, referenceOnly: isReference });
 
   return (
     <section aria-label="Category-wise expected cutoff" className="rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-5 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-base sm:text-lg font-black text-[#102A43] inline-flex items-center gap-2">
           <Table2 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
-          Category-wise Expected Cutoff
+          {isReference ? 'Category-wise Marks — All India Reference' : `Category-wise Expected Cutoff — RRB ${zoneDisplayName(zoneCode)}`}
         </h3>
         {isEarly && !loading && (
           <span className="px-2.5 py-1 rounded-full bg-[#EEF5FC] border border-[#BFD9F2] text-[#1D6FB8] text-[11px] font-bold">
@@ -94,20 +96,12 @@ export default function CategoryCutoffTable({
         )}
       </div>
 
+      <p className="text-[12.5px] text-[#5B6570] leading-relaxed">
+        Cutoff is decided zone-wise in RRB recruitment; All India rank and marks are for comparison only.
+        {hasZone ? ' Your zone is selected by default.' : ' Select your RRB zone above to see your zone cutoff.'}
+      </p>
+
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Cutoff scope">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={scope === 'all_india'}
-          onClick={() => setScope('all_india')}
-          className={`min-h-[40px] px-4 py-2 rounded-full text-[13px] font-extrabold border cursor-pointer transition-colors ${
-            scope === 'all_india'
-              ? 'bg-[#102A43] text-white rp-keep-white border-[#102A43]'
-              : 'bg-[#EEF5FC] text-[#1D6FB8] border-[#BFD9F2]'
-          }`}
-        >
-          All India
-        </button>
         {hasZone && (
           <button
             type="button"
@@ -120,9 +114,22 @@ export default function CategoryCutoffTable({
                 : 'bg-[#EEF5FC] text-[#1D6FB8] border-[#BFD9F2]'
             }`}
           >
-            RRB {zoneDisplayName(zoneCode)}
+            RRB {zoneDisplayName(zoneCode)} — your zone cutoff
           </button>
         )}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={isReference}
+          onClick={() => setScope('reference')}
+          className={`min-h-[40px] px-4 py-2 rounded-full text-[13px] font-extrabold border cursor-pointer transition-colors ${
+            isReference
+              ? 'bg-[#102A43] text-white rp-keep-white border-[#102A43]'
+              : 'bg-[#EEF5FC] text-[#1D6FB8] border-[#BFD9F2]'
+          }`}
+        >
+          All India (reference only)
+        </button>
       </div>
 
       {loading ? (
@@ -138,7 +145,7 @@ export default function CategoryCutoffTable({
               <thead>
                 <tr className="text-left text-[10.5px] sm:text-[11px] uppercase tracking-wide text-[#5B6570] border-b border-[#DFE3E8]">
                   <th className="py-2 pr-1.5 font-bold">Category</th>
-                  <th className="py-2 px-1.5 font-bold">Expected cutoff</th>
+                  <th className="py-2 px-1.5 font-bold">{isReference ? 'Average · Median · Top (reference)' : 'Expected zone cutoff'}</th>
                   <th className="py-2 pl-1.5 font-bold text-right">Students</th>
                 </tr>
               </thead>
@@ -156,9 +163,15 @@ export default function CategoryCutoffTable({
                         )}
                       </td>
                       <td className="py-2.5 px-1.5 font-bold text-[#102A43] tabular-nums whitespace-nowrap">
-                        {fmt(r.estimate.low)} – {fmt(r.estimate.high)}
-                        {r.estimate.confidence === 'early' && (
-                          <span className="block text-[10.5px] font-bold text-[#7A8794]">early estimate</span>
+                        {isReference ? (
+                          <>{fmt(r.slice?.avg)} · {fmt(r.slice?.median)} · {fmt(r.slice?.top)}</>
+                        ) : (
+                          <>
+                            {fmt(r.estimate.low)} – {fmt(r.estimate.high)}
+                            {r.estimate.confidence === 'early' && (
+                              <span className="block text-[10.5px] font-bold text-[#7A8794]">early estimate</span>
+                            )}
+                          </>
                         )}
                       </td>
                       <td className="py-2.5 pl-1.5 text-right text-[#5B6570] font-semibold tabular-nums">
@@ -171,9 +184,9 @@ export default function CategoryCutoffTable({
             </table>
           </div>
 
-          {score != null && myRow && (
+          {!isReference && score != null && myRow && (
             <p className="text-[12.5px] font-bold text-[#102A43] bg-[#F8FAFC] border border-[#DFE3E8] rounded-xl px-3 py-2.5 leading-relaxed">
-              Your score {fmt(score, 2)} vs {category} expected range {fmt(myRow.estimate.low)} – {fmt(myRow.estimate.high)} ({scopeLabel}):
+              Your score {fmt(score, 2)} vs {category} expected zone range {fmt(myRow.estimate.low)} – {fmt(myRow.estimate.high)} ({scopeLabel}):
               {' '}
               <span className={score >= myRow.estimate.high ? 'text-[#1E7A46]' : score >= myRow.estimate.low ? 'text-[#B45309]' : 'text-[#BE123C]'}>
                 {score >= myRow.estimate.high
@@ -188,9 +201,11 @@ export default function CategoryCutoffTable({
           <p className="text-[12px] text-[#5B6570] leading-relaxed inline-flex items-start gap-1.5">
             <Info className="w-3.5 h-3.5 shrink-0 mt-px text-[#1D6FB8]" aria-hidden="true" />
             <span>
-              {isEarly
-                ? `Early estimate based on ${totalStudents.toLocaleString('en-IN')} student score${totalStudents === 1 ? '' : 's'} checked so far in this scope, blended with the historical benchmark. Figures will move as more students check.`
-                : `Based on ${totalStudents.toLocaleString('en-IN')} student scores checked in this scope, blended with the historical benchmark.`}
+              {isReference
+                ? `Reference distribution from ${totalStudents.toLocaleString('en-IN')} student score${totalStudents === 1 ? '' : 's'} checked across all zones. This is not a cutoff — select your RRB zone to see your zone cutoff estimate.`
+                : isEarly
+                  ? `Early zone estimate based on ${totalStudents.toLocaleString('en-IN')} student score${totalStudents === 1 ? '' : 's'} checked so far in your zone, blended with the historical benchmark. Figures will move as more students check.`
+                  : `Based on ${totalStudents.toLocaleString('en-IN')} student scores checked in your zone, blended with the historical benchmark.`}
               {' '}PwBD and Ex-Serviceman are horizontal reservations. This is not the official RRB cutoff.
             </span>
           </p>

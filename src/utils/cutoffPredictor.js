@@ -143,7 +143,7 @@ export function exportMarksAnalysisPdf({ examLabel, zoneLabel, categoryLabel, ma
 <h1>${esc(examLabel)}</h1>
 <p>${esc(zoneLabel)} · ${esc(categoryLabel)}${marks !== null && marks !== '' ? ` · ${L('Your marks', 'आपके अंक')}: <strong>${esc(marks)}</strong>` : ''}<br/>
 ${L(`Generated on ${today} · Based on ${data.slices?.all_india?.n ?? 0} student score(s) submitted on RailwayPrep for this exam.`, `${today} को तैयार · इस परीक्षा के लिए RailwayPrep पर जमा ${data.slices?.all_india?.n ?? 0} छात्रों के अंकों पर आधारित।`)}</p>
-${range ? `<h2>${L('Estimated cutoff range', 'अनुमानित कटऑफ सीमा')}</h2><p class="range">${range.low} – ${range.high} ${L('marks', 'अंक')}</p>
+${range ? `<h2>${L('Estimated zone cutoff range', 'अनुमानित ज़ोन कटऑफ सीमा')}</h2><p class="range">${range.low} – ${range.high} ${L('marks', 'अंक')}</p>
 <p class="note">${L(`Estimate based on RailwayPrep student data (sample in selected slice: ${range.sampleSize}) blended with the historical benchmark (${range.benchmark}). This is not the official RRB cutoff, which is published only by your zone RRB with the result.`, `यह अनुमान RailwayPrep के छात्र डेटा (चयनित समूह में नमूना: ${range.sampleSize}) और ऐतिहासिक मानक (${range.benchmark}) पर आधारित है। यह आधिकारिक RRB कटऑफ नहीं है — वह केवल आपके ज़ोन RRB द्वारा परिणाम के साथ जारी होता है।`)}</p>` : ''}
 <h2>${L('Marks distribution (selected slice)', 'अंक वितरण (चयनित समूह)')}</h2>
 <table><tr><th>${L('Marks range', 'अंक सीमा')}</th><th style="text-align:right">${L('Students', 'छात्र')}</th><th style="text-align:right">${L('Share', 'हिस्सा')}</th></tr>${distRows || `<tr><td colspan="3">${L('No data yet', 'अभी डेटा नहीं है')}</td></tr>`}</table>
@@ -151,7 +151,7 @@ ${range ? `<h2>${L('Estimated cutoff range', 'अनुमानित कटऑ
 <table><tr><th>${L('Category', 'श्रेणी')}</th><th style="text-align:right">${L('Students', 'छात्र')}</th><th style="text-align:right">${L('Average', 'औसत')}</th><th style="text-align:right">${L('Median', 'माध्यिका')}</th><th style="text-align:right">${L('Top', 'शीर्ष')}</th></tr>${catRows}</table>
 <h2>${L('Zone breakdown', 'ज़ोन-वार विवरण')}</h2>
 <table><tr><th>${L('Zone', 'ज़ोन')}</th><th style="text-align:right">${L('Students', 'छात्र')}</th><th style="text-align:right">${L('Average', 'औसत')}</th><th style="text-align:right">${L('Top', 'शीर्ष')}</th></tr>${zoneRows || `<tr><td colspan="4">${L('No data yet', 'अभी डेटा नहीं है')}</td></tr>`}</table>
-<h2>${L('Top 10 — All India', 'टॉप 10 — अखिल भारतीय')}</h2>
+<h2>${L('Top 10 — All India (comparison only)', 'टॉप 10 — अखिल भारतीय (केवल तुलना हेतु)')}</h2>
 <table><tr><th>#</th><th>${L('Student', 'छात्र')}</th><th style="text-align:right">${L('Score', 'अंक')}</th><th style="text-align:right">${L('Accuracy', 'सटीकता')}</th><th>${L('Category', 'श्रेणी')}</th><th>${L('Zone', 'ज़ोन')}</th></tr>${topRows(data.top10_all_india) || `<tr><td colspan="6">${L('No data yet', 'अभी डेटा नहीं है')}</td></tr>`}</table>
 ${(data.top10_zone || []).length ? `<h2>${L('Top 10', 'टॉप 10')} — ${esc(zoneLabel)}</h2>
 <table><tr><th>#</th><th>${L('Student', 'छात्र')}</th><th style="text-align:right">${L('Score', 'अंक')}</th><th style="text-align:right">${L('Accuracy', 'सटीकता')}</th><th>${L('Category', 'श्रेणी')}</th><th>${L('Zone', 'ज़ोन')}</th></tr>${topRows(data.top10_zone)}</table>` : ''}
@@ -183,7 +183,7 @@ export function exportToppersCsv({ examLabel, examPreset, zoneLabel, categoryLab
   row('Category', categoryLabel);
   row('Date', today);
   row('Students in sample (All India)', data.slices?.all_india?.n ?? 0);
-  row('Note', 'Estimate from student-submitted answer-key scores on railwayprep.com. Not the official RRB cutoff.');
+  row('Note', 'Cutoff is decided zone-wise in RRB recruitment; All India figures are for comparison only. Estimate from student-submitted answer-key scores on railwayprep.com. Not the official RRB cutoff.');
   row('');
   const distSection = (title, buckets) => {
     row(title);
@@ -191,7 +191,7 @@ export function exportToppersCsv({ examLabel, examPreset, zoneLabel, categoryLab
     (buckets || []).forEach((b) => row(b.label, b.count, Number(b.share_pct || 0).toFixed(1)));
     row('');
   };
-  distSection('Marks distribution — All India', data.distributions?.all_india);
+  distSection('Marks distribution — All India (reference only)', data.distributions?.all_india);
   distSection('Marks distribution — Selected zone', data.distributions?.zone);
   distSection('Marks distribution — Selected category', data.distributions?.category);
   const topSection = (title, list) => {
@@ -200,7 +200,7 @@ export function exportToppersCsv({ examLabel, examPreset, zoneLabel, categoryLab
     (list || []).forEach((t) => row(t.rank, t.display_name || `Student #${t.rank}`, Number(t.raw_score).toFixed(2), t.accuracy ?? '', t.category || '', t.zone_code || ''));
     row('');
   };
-  topSection('Top 10 — All India', data.top10_all_india);
+  topSection('Top 10 — All India (comparison only)', data.top10_all_india);
   topSection(`Top 10 — ${zoneLabel}`, data.top10_zone);
   topSection(`Top 10 — ${categoryLabel}`, data.top10_category);
   row('Category breakdown');

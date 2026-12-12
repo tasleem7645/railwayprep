@@ -360,7 +360,7 @@ export default function RrbZonePageView({
                     {CUTOFF_CATEGORIES.map((cat) => (
                       <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
                     ))}
-                    <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">vs All-India</th>
+                    <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">vs zone average (reference)</th>
                   </tr>
                 </thead>
                 <tbody>
