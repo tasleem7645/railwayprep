@@ -11,18 +11,19 @@ import {
   isRegisteredForLive, registerForLive, unregisterForLive,
 } from '../utils/liveTestSchedule';
 import { useLiveCatalog } from './useLiveCatalog';
+import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 
-const DARK_KEY = 'railwayprep_sidepanel_dark_v1';
 
 /**
  * Side panel Design A (Stitch, user-approved) with Design B touches:
  * progress ring mini-card + soft coloured icon chips. Compact list rows,
  * every feature from the old panel kept, Option A light premium colours.
- * Hamburger opens this panel on all pages. Dark toggle styles the drawer
- * itself (site design is light-only) and persists the choice.
+ * Hamburger opens this panel on all pages. Dark toggle applies the
+ * site-wide dark theme (whole website) and persists the choice.
  */
 export default function SidePanel({
-  open,
+  variant = 'drawer',
+  open = true,
   onClose,
   activeTab = 'home',
   user = null,
@@ -43,14 +44,18 @@ export default function SidePanel({
   onStartMock,
   loadingTestId = null,
 }) {
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem(DARK_KEY) === '1'; } catch { return false; }
-  });
+  const [dark, setDark] = useState(() => getStoredTheme() === 'dark');
+  useEffect(() => {
+    const onTheme = (e) => setDark(e.detail?.theme === 'dark');
+    window.addEventListener(THEME_EVENT, onTheme);
+    return () => window.removeEventListener(THEME_EVENT, onTheme);
+  }, []);
+  const isDesktop = variant === 'desktop';
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [, setRegTick] = useState(0);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (isDesktop || !open) return undefined;
     setNowMs(Date.now());
     const t = setInterval(() => setNowMs(Date.now()), 30000);
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -62,17 +67,15 @@ export default function SidePanel({
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [open, onClose]);
+  }, [open, onClose, isDesktop]);
 
-  const toggleDark = () => setDark((d) => {
-    try { localStorage.setItem(DARK_KEY, d ? '0' : '1'); } catch {}
-    return !d;
-  });
+  const toggleDark = () => setTheme(dark ? 'light' : 'dark');
 
-  const go = (action) => { onClose(); onNavigate?.(action); };
-  const run = (fn) => { onClose(); fn?.(); };
+  const closePanel = () => { if (!isDesktop) onClose(); };
+  const go = (action) => { closePanel(); onNavigate?.(action); };
+  const run = (fn) => { closePanel(); fn?.(); };
   const askDoubt = () => {
-    onClose();
+    closePanel();
     window.dispatchEvent(new CustomEvent('railwayprep:open-ai-saarthi'));
   };
   const openAccount = () => run(user ? onOpenDashboard : onOpenAuth);
@@ -212,35 +215,19 @@ export default function SidePanel({
   const ringR = 26;
   const ringC = 2 * Math.PI * ringR;
 
-  return (
-    <div
-      className={`fixed inset-0 z-[var(--rp-z-drawer)] print:hidden ${open ? '' : 'pointer-events-none'}`}
-      aria-hidden={!open}
-    >
-      <button
-        type="button"
-        aria-label="Close side panel"
-        onClick={onClose}
-        tabIndex={open ? 0 : -1}
-        className={`absolute inset-0 bg-[#041024]/55 transition-opacity duration-300 cursor-pointer ${open ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label="RailwayPrep menu"
-        className={`absolute left-0 top-0 bottom-0 w-[88vw] max-w-[350px] sm:max-w-[400px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.3)] transition-transform duration-300 ${t.panel} ${open ? 'translate-x-0' : '-translate-x-full'}`}
-      >
+  const panelContent = (
+    <>
         <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 pt-3.5 pb-4">
           {/* Profile header */}
           <div className="relative rounded-2xl bg-[#0A2340] text-white rp-keep-dark px-4 pt-4 pb-4">
-            <button
+            {!isDesktop && (<button
               type="button"
               onClick={onClose}
               aria-label="Close side panel"
               className="absolute right-3 top-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20"
             >
               <X className="w-4 h-4" aria-hidden="true" />
-            </button>
+            </button>)}
             <div className="flex items-center gap-3 pr-9">
               <div className="relative shrink-0">
                 <div className="w-12 h-12 rounded-full bg-[#33506E] border border-white/25 flex items-center justify-center text-[15px] font-extrabold">
@@ -572,7 +559,7 @@ export default function SidePanel({
                 type="button"
                 role="switch"
                 aria-checked={dark}
-                aria-label="Dark theme for side panel"
+                aria-label="Dark theme for whole website"
                 onClick={toggleDark}
                 className={`ml-auto relative w-[48px] h-[28px] rounded-full transition-colors cursor-pointer shrink-0 ${dark ? 'bg-[#1D6FB8]' : 'bg-[#CBD8EC]'}`}
               >
@@ -617,6 +604,39 @@ export default function SidePanel({
             </button>
           </div>
         </div>
+    </>
+  );
+
+  if (isDesktop) {
+    return (
+      <aside
+        aria-label="RailwayPrep menu"
+        className={`rp-desktop-sidebar hidden lg:flex sticky top-0 h-screen w-[300px] shrink-0 flex-col border-r border-[#E3EAF2] print:hidden ${t.panel}`}
+      >
+        {panelContent}
+      </aside>
+    );
+  }
+
+  return (
+    <div
+      className={`fixed inset-0 z-[var(--rp-z-drawer)] print:hidden lg:hidden ${open ? '' : 'pointer-events-none'}`}
+      aria-hidden={!open}
+    >
+      <button
+        type="button"
+        aria-label="Close side panel"
+        onClick={onClose}
+        tabIndex={open ? 0 : -1}
+        className={`absolute inset-0 bg-[#041024]/55 transition-opacity duration-300 cursor-pointer ${open ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="RailwayPrep menu"
+        className={`absolute left-0 top-0 bottom-0 w-[88vw] max-w-[350px] sm:max-w-[400px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.3)] transition-transform duration-300 ${t.panel} ${open ? 'translate-x-0' : '-translate-x-full'}`}
+      >
+        {panelContent}
       </aside>
     </div>
   );

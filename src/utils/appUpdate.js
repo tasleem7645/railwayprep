@@ -79,8 +79,6 @@ export function runLegacyStorageMigration() {
     ].forEach((k) => localStorage.removeItem(k));
     localStorage.setItem(STORAGE_MIGRATION_KEY, String(STORAGE_MIGRATION_VERSION));
   } catch {}
-  try {
-    document.documentElement.dataset.theme = 'light';
-    document.documentElement.classList.remove('dark');
-  } catch {}
+  // Theme itself is owned by src/utils/theme.js (site-wide light/dark);
+  // this migration only clears pre-redesign legacy keys above.
 }

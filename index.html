@@ -7,18 +7,26 @@
     <meta name="description" content="Practice 1,075+ bilingual RRB ALP, NTPC, Group D, Technician &amp; ITI Trade CBT mock tests, 21,483+ solved PYQs with negative marking analytics, and NCERT Class 9-10 Science visual labs." />
     <meta name="keywords" content="RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway" />
     <meta name="robots" content="index, follow" />
-    <meta name="color-scheme" content="only light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#102A43" />
     <script>
+      // Apply the stored site-wide theme before first paint (no flash).
+      // Default is light Option A; dark only when the student chose it.
       try {
-        ['railwayprep_theme_v1','railwayprep_theme','theme','rp_theme'].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});
-        document.documentElement.classList.remove('dark');
-        var theme = 'light';
-        document.documentElement.dataset.theme = theme;
+        var saved = null;
+        try { saved = localStorage.getItem('railwayprep_theme_v2'); } catch (e) {}
+        if (saved !== 'dark' && saved !== 'light') {
+          try { saved = localStorage.getItem('railwayprep_sidepanel_dark_v1') === '1' ? 'dark' : 'light'; } catch (e) { saved = 'light'; }
+        }
+        var dark = saved === 'dark';
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        document.documentElement.style.backgroundColor = dark ? '#0B1622' : '#F5F8FC';
         var m = document.querySelector('meta[name="color-scheme"]');
-        if (m) m.content = 'only light';
+        if (m) m.content = dark ? 'dark' : 'light';
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.content = '#102A43';
+        if (tc) tc.content = dark ? '#0B1622' : '#102A43';
       } catch (e) {}
     </script>
     <link rel="canonical" href="https://railwayprep.com/" />

@@ -697,6 +697,23 @@ export const SEO_ROUTES = [
     excludeFromSitemap: true,
   },
   {
+    // Leaderboard landing: generated as a static app shell (like challenge)
+    // so Cloudflare serves /leaderboard directly instead of redirecting to
+    // home via a _redirects rewrite to /index.html. Kept out of the sitemap
+    // and marked noindex — ranks are live app data, not search content.
+    routeKey: 'leaderboard',
+    path: '/leaderboard',
+    title: 'Leaderboard — All India Rank Based on Test Scores | RailwayPrep PRO',
+    description:
+      'All India leaderboard ranked by best mock test score on RailwayPrep. Every student who attempts a test is included automatically.',
+    keywords: 'RRB mock test leaderboard, all India rank railway test',
+    changefreq: 'daily',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+  {
     routeKey: 'hi',
     path: '/hi',
     lang: 'hi',
@@ -1075,23 +1092,13 @@ export const SEO_ROUTES = [
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 
 // App-only routes: real SPA screens that are deliberately NOT in SEO_ROUTES,
-// so the static generator emits no page for them (page count unchanged) and
-// they stay out of the sitemap. They resolve in the SPA and are noindex.
-// Direct loads reach the SPA via public/404.html, which forwards these to
-// '/#<route>'.
-export const APP_ONLY_ROUTES = {
-  leaderboard: {
-    routeKey: 'leaderboard',
-    path: '/leaderboard',
-    title: 'Leaderboard — All India Rank Based on Test Scores | RailwayPrep PRO',
-    description:
-      'All India leaderboard ranked by best mock test score on RailwayPrep. Every student who attempts a test is included automatically.',
-    keywords: 'RRB mock test leaderboard, all India rank railway test',
-    ogType: 'website',
-    noindex: true,
-    excludeFromSitemap: true,
-  },
-};
+// so the static generator emits no page for them and they stay out of the
+// sitemap. They resolve in the SPA and are noindex. Direct loads reach the
+// SPA via public/404.html, which forwards these to '/#<route>'.
+// (Leaderboard used to live here; it now has a generated static shell in
+// SEO_ROUTES above because the _redirects rewrite to /index.html made
+// Cloudflare clean-URL redirect /leaderboard to the home page.)
+export const APP_ONLY_ROUTES = {};
 
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to
 // 404 (no static page was generated and the SPA resolver fell back to home);

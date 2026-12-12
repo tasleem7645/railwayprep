@@ -1623,3 +1623,926 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root .rp-tool-a.rp-tool-a button[class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):hover,
 :root .rp-tool-a.rp-tool-a a[class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):hover { background-color: #b34a08; }
 :root .rp-tool-a select { max-width: 100%; min-width: 0; }
+/* generated arbitrary-colour dark mapping */
+:root.dark [class~="ring-[#BFDCCB]"] {
+  --tw-ring-color: #263A4F;
+}
+:root.dark [class~="focus:ring-[#DCEBFA]"]:focus {
+  --tw-ring-color: #2A4C6F;
+}
+:root.dark [class~="ring-[#C9DCEC]"] {
+  --tw-ring-color: #2A4F6F;
+}
+:root.dark [class~="ring-[#102A43]"] {
+  --tw-ring-color: #2C74B9;
+}
+:root.dark [class~="ring-[#F3D9C8]"] {
+  --tw-ring-color: #6F452A;
+}
+:root.dark [class~="focus:ring-[#1D6FB8]/30"]:focus {
+  --tw-ring-color: color-mix(in srgb, #1F78C6 30%, transparent);
+}
+:root.dark [class~="focus:ring-[#C24E0A]/15"]:focus {
+  --tw-ring-color: color-mix(in srgb, #DA580B 15%, transparent);
+}
+:root.dark [class~="focus:ring-[#C24E0A]/20"]:focus,
+:root.dark [class~="ring-[#C24E0A]/20"] {
+  --tw-ring-color: color-mix(in srgb, #DA580B 20%, transparent);
+}
+:root.dark [class~="focus:ring-[#C24E0A]/25"]:focus {
+  --tw-ring-color: color-mix(in srgb, #DA580B 25%, transparent);
+}
+:root.dark [class~="ring-[#C24E0A]/50"] {
+  --tw-ring-color: color-mix(in srgb, #DA580B 50%, transparent);
+}
+:root.dark [class~="ring-[#C24E0A]/60"] {
+  --tw-ring-color: color-mix(in srgb, #DA580B 60%, transparent);
+}
+:root.dark [class~="bg-[#0A2340]"],
+:root.dark [class~="hover:bg-[#0A2340]"]:hover {
+  background-color: #0A2340;
+}
+:root.dark [class~="bg-[#0A2438]"] {
+  background-color: #0A2438;
+}
+:root.dark [class~="bg-[#0B1526]"] {
+  background-color: #0B1526;
+}
+:root.dark [class~="bg-[#0B2A3F]"] {
+  background-color: #0B2A3F;
+}
+:root.dark [class~="hover:bg-[#0D2238]"]:hover {
+  background-color: #0D2238;
+}
+:root.dark [class~="bg-[#102A43]"] {
+  background-color: #102A43;
+}
+:root.dark [class~="bg-[#F2F4F7]"],
+:root.dark [class~="bg-[#F6F8F9]"],
+:root.dark [class~="bg-[#F7F8F9]"],
+:root.dark [class~="bg-[#F7F8FA]"],
+:root.dark [class~="hover:bg-[#F2F4F7]"]:hover,
+:root.dark [class~="hover:bg-[#F6F8F9]"]:hover,
+:root.dark [class~="hover:bg-[#F7F8FA]"]:hover {
+  background-color: #122334;
+}
+:root.dark [class~="hover:bg-[#155A94]"]:hover {
+  background-color: #155A94;
+}
+:root.dark [class~="bg-[#F6F8FC]"] {
+  background-color: #162239;
+}
+:root.dark [class~="bg-[#EAF2FF]"] {
+  background-color: #162339;
+}
+:root.dark [class~="bg-[#F5F8FC]"],
+:root.dark [class~="hover:bg-[#F5F8FC]"]:hover {
+  background-color: #162539;
+}
+:root.dark [class~="bg-[#EAF2FB]"],
+:root.dark [class~="bg-[#EEF3F9]"],
+:root.dark [class~="bg-[#EEF4FB]"],
+:root.dark [class~="hover:bg-[#EAF0F7]"]:hover,
+:root.dark [class~="hover:bg-[#EEF3F9]"]:hover,
+:root.dark [class~="hover:bg-[#EEF4FB]"]:hover {
+  background-color: #162639;
+}
+:root.dark [class~="bg-[#E3EEF9]"],
+:root.dark [class~="bg-[#EAF1F8]"],
+:root.dark [class~="bg-[#EEF4FA]"],
+:root.dark [class~="bg-[#EEF5FC]"],
+:root.dark [class~="bg-[#EFF5FB]"],
+:root.dark [class~="bg-[#F2F6FA]"],
+:root.dark [class~="bg-[#F7FAFD]"],
+:root.dark [class~="hover:bg-[#EEF5FC]"]:hover,
+:root.dark [class~="hover:bg-[#EFF5FB]"]:hover,
+:root.dark [class~="hover:bg-[#F2F6FA]"]:hover,
+:root.dark [class~="hover:bg-[#F2F7FC]"]:hover,
+:root.dark [class~="hover:bg-[#F7FAFD]"]:hover {
+  background-color: #162839;
+}
+:root.dark [class~="bg-[#EAF2F8]"],
+:root.dark [class~="hover:bg-[#EAF2F8]"]:hover {
+  background-color: #162A39;
+}
+:root.dark [class~="bg-[#050811]"],
+:root.dark [class~="bg-[#0E1626]"],
+:root.dark [class~="bg-[#16223A]"],
+:root.dark [class~="bg-[#1A2947]"],
+:root.dark [class~="bg-[#1E2C47]"],
+:root.dark [class~="bg-[#26324A]"],
+:root.dark [class~="bg-[#33475C]"],
+:root.dark [class~="bg-[#33506E]"],
+:root.dark [class~="hover:bg-[#1A2947]"]:hover,
+:root.dark [class~="hover:bg-[#1B3A5C]"]:hover {
+  background-color: #16324E;
+}
+:root.dark [class~="bg-[#16324F]"] {
+  background-color: #16324F;
+}
+:root.dark [class~="bg-[#EAF7EF]"] {
+  background-color: #163923;
+}
+:root.dark [class~="bg-[#E7F8EE]"] {
+  background-color: #163924;
+}
+:root.dark [class~="bg-[#ECFDF5]"],
+:root.dark [class~="hover:bg-[#ECFDF5]"]:hover {
+  background-color: #163929;
+}
+:root.dark [class~="hover:bg-[#166534]"]:hover {
+  background-color: #166534;
+}
+:root.dark [class~="bg-[#EEF3F8]"],
+:root.dark [class~="hover:bg-[#EEF3F8]"]:hover {
+  background-color: #172838;
+}
+:root.dark [class~="hover:bg-[#185C99]"]:hover {
+  background-color: #185C99;
+}
+:root.dark [class~="bg-[#2EE59D]"] {
+  background-color: #18BF7D;
+}
+:root.dark [class~="bg-[#EEF2F7]"] {
+  background-color: #192636;
+}
+:root.dark [class~="bg-[#F4F7FA]"] {
+  background-color: #192836;
+}
+:root.dark [class~="bg-[#DCE8F5]"] {
+  background-color: #19324D;
+}
+:root.dark [class~="bg-[#DCEBFA]"] {
+  background-color: #19334D;
+}
+:root.dark [class~="bg-[#EAF5EE]"] {
+  background-color: #193624;
+}
+:root.dark [class~="hover:bg-[#DCECF9]"]:hover {
+  background-color: #19364D;
+}
+:root.dark [class~="hover:bg-[#DCEBF6]"]:hover {
+  background-color: #19374D;
+}
+:root.dark [class~="bg-[#E0F2F7]"] {
+  background-color: #19414D;
+}
+:root.dark [class~="bg-[#C9F5D6]"] {
+  background-color: #194D29;
+}
+:root.dark [class~="bg-[#B9F5D3]"] {
+  background-color: #194D30;
+}
+:root.dark [class~="bg-[#F7F9FB]"],
+:root.dark [class~="hover:bg-[#F7F9FB]"]:hover {
+  background-color: #1A2835;
+}
+:root.dark [class~="hover:bg-[#E8ECF0]"]:hover {
+  background-color: #1A2E42;
+}
+:root.dark [class~="bg-[#D9F2E3]"] {
+  background-color: #1A4C2E;
+}
+:root.dark [class~="bg-[#EFEDFB]"] {
+  background-color: #1B1639;
+}
+:root.dark [class~="bg-[#EEF2F6]"],
+:root.dark [class~="hover:bg-[#EEF2F6]"]:hover {
+  background-color: #1B2834;
+}
+:root.dark [class~="bg-[#CBD8EC]"] {
+  background-color: #1B2E4B;
+}
+:root.dark [class~="bg-[#EEF6F1]"] {
+  background-color: #1B3424;
+}
+:root.dark [class~="bg-[#DFF2E4]"] {
+  background-color: #1D4929;
+}
+:root.dark [class~="bg-[#1D6FB8]"],
+:root.dark [class~="hover:bg-[#1D6FB8]"]:hover {
+  background-color: #1D6FB8;
+}
+:root.dark [class~="bg-[#1E7A46]"],
+:root.dark [class~="hover:bg-[#1E7A46]"]:hover {
+  background-color: #1E7A46;
+}
+:root.dark [class~="bg-[#ECE7FA]"] {
+  background-color: #1F1639;
+}
+:root.dark [class~="bg-[#DCE6F0]"] {
+  background-color: #1F3347;
+}
+:root.dark [class~="bg-[#B9D2EC]"] {
+  background-color: #1F446B;
+}
+:root.dark [class~="bg-[#E6F4EA]"] {
+  background-color: #1F472A;
+}
+:root.dark [class~="bg-[#E3EAF2]"] {
+  background-color: #203246;
+}
+:root.dark [class~="hover:bg-[#E1E9F1]"]:hover {
+  background-color: #203346;
+}
+:root.dark [class~="bg-[#E2F2E8]"] {
+  background-color: #20462E;
+}
+:root.dark [class~="hover:bg-[#DCE5EE]"]:hover {
+  background-color: #213345;
+}
+:root.dark [class~="bg-[#F3EEFC]"] {
+  background-color: #221639;
+}
+:root.dark [class~="bg-[#E7F3EC]"],
+:root.dark [class~="hover:bg-[#E7F3EC]"]:hover {
+  background-color: #224430;
+}
+:root.dark [class~="hover:bg-[#E2E9F0]"]:hover {
+  background-color: #233343;
+}
+:root.dark [class~="bg-[#B9C4CE]"] {
+  background-color: #243A50;
+}
+:root.dark [class~="bg-[#E4E9EF]"] {
+  background-color: #263240;
+}
+:root.dark [class~="bg-[#E8EDF1]"] {
+  background-color: #27343F;
+}
+:root.dark [class~="bg-[#C9D6E2]"] {
+  background-color: #30465A;
+}
+:root.dark [class~="bg-[#FDECEC]"],
+:root.dark [class~="bg-[#FDF0F0]"] {
+  background-color: #391616;
+}
+:root.dark [class~="bg-[#FFF1F2]"],
+:root.dark [class~="hover:bg-[#FFE4E6]"]:hover,
+:root.dark [class~="hover:bg-[#FFF1F2]"]:hover {
+  background-color: #391618;
+}
+:root.dark [class~="bg-[#FDF0EF]"] {
+  background-color: #391816;
+}
+:root.dark [class~="bg-[#FDECEA]"] {
+  background-color: #391916;
+}
+:root.dark [class~="bg-[#FBE3E0]"],
+:root.dark [class~="bg-[#FBEDEB]"],
+:root.dark [class~="bg-[#FDF0EE]"],
+:root.dark [class~="hover:bg-[#FBEDEB]"]:hover {
+  background-color: #391A16;
+}
+:root.dark [class~="bg-[#FFF3EC]"],
+:root.dark [class~="bg-[#FFF7F2]"],
+:root.dark [class~="hover:bg-[#FFEFE5]"]:hover,
+:root.dark [class~="hover:bg-[#FFF3EC]"]:hover,
+:root.dark [class~="hover:bg-[#FFF7F2]"]:hover {
+  background-color: #392316;
+}
+:root.dark [class~="bg-[#FFF0E6]"],
+:root.dark [class~="bg-[#FFF1E8]"] {
+  background-color: #392416;
+}
+:root.dark [class~="bg-[#FFF3EA]"],
+:root.dark [class~="hover:bg-[#FFF3EA]"]:hover {
+  background-color: #392516;
+}
+:root.dark [class~="bg-[#FFF7F0]"],
+:root.dark [class~="bg-[#FFF9F4]"] {
+  background-color: #392616;
+}
+:root.dark [class~="bg-[#FFF3E8]"],
+:root.dark [class~="hover:bg-[#FFF3E8]"]:hover {
+  background-color: #392716;
+}
+:root.dark [class~="bg-[#FFF7EF]"] {
+  background-color: #392816;
+}
+:root.dark [class~="bg-[#FFF7E0]"] {
+  background-color: #393016;
+}
+:root.dark [class~="bg-[#3A2412]"] {
+  background-color: #3A2412;
+}
+:root.dark [class~="bg-[#FFE3D3]"] {
+  background-color: #4D2C19;
+}
+:root.dark [class~="bg-[#FFE8D9]"],
+:root.dark [class~="hover:bg-[#FFE8D9]"]:hover {
+  background-color: #4D2E19;
+}
+:root.dark [class~="bg-[#FDE8D7]"],
+:root.dark [class~="bg-[#FDEBDD]"],
+:root.dark [class~="hover:bg-[#FDEBDD]"]:hover,
+:root.dark [class~="hover:bg-[#FFE8D6]"]:hover {
+  background-color: #4D3019;
+}
+:root.dark [class~="bg-[#FFF1D6]"] {
+  background-color: #4D3B19;
+}
+:root.dark [class~="bg-[#5B4CAD]"] {
+  background-color: #5B4CAD;
+}
+:root.dark [class~="bg-[#F5C6A5]"] {
+  background-color: #6B3E1F;
+}
+:root.dark [class~="bg-[#A84308]"],
+:root.dark [class~="hover:bg-[#A84308]"]:hover {
+  background-color: #A84308;
+}
+:root.dark [class~="bg-[#B3261E]"] {
+  background-color: #B3261E;
+}
+:root.dark [class~="hover:bg-[#B34A08]"]:hover {
+  background-color: #B34A08;
+}
+:root.dark [class~="bg-[#B42318]"] {
+  background-color: #B42318;
+}
+:root.dark [class~="bg-[#C24E0A]"] {
+  background-color: #C24E0A;
+}
+:root.dark [class~="bg-[#D92D20]"] {
+  background-color: #D92D20;
+}
+:root.dark [class~="bg-[#041024]/55"] {
+  background-color: color-mix(in srgb, #041024 55%, transparent);
+}
+:root.dark [class~="hover:bg-[#102A43]/25"]:hover {
+  background-color: color-mix(in srgb, #102A43 25%, transparent);
+}
+:root.dark [class~="bg-[#102A43]/45"] {
+  background-color: color-mix(in srgb, #102A43 45%, transparent);
+}
+:root.dark [class~="backdrop:bg-[#102A43]/50"],
+:root.dark [class~="bg-[#102A43]/50"] {
+  background-color: color-mix(in srgb, #102A43 50%, transparent);
+}
+:root.dark [class~="bg-[#102A43]/55"] {
+  background-color: color-mix(in srgb, #102A43 55%, transparent);
+}
+:root.dark [class~="bg-[#102A43]/60"] {
+  background-color: color-mix(in srgb, #102A43 60%, transparent);
+}
+:root.dark [class~="bg-[#F5F8FC]/95"] {
+  background-color: color-mix(in srgb, #162539 95%, transparent);
+}
+:root.dark [class~="bg-[#1D6FB8]/10"] {
+  background-color: color-mix(in srgb, #1D6FB8 10%, transparent);
+}
+:root.dark [class~="hover:bg-[#1D6FB8]/15"]:hover {
+  background-color: color-mix(in srgb, #1D6FB8 15%, transparent);
+}
+:root.dark [class~="bg-[#1D6FB8]/20"] {
+  background-color: color-mix(in srgb, #1D6FB8 20%, transparent);
+}
+:root.dark [class~="hover:bg-[#1D6FB8]/25"]:hover {
+  background-color: color-mix(in srgb, #1D6FB8 25%, transparent);
+}
+:root.dark [class~="hover:bg-[#1D6FB8]/30"]:hover {
+  background-color: color-mix(in srgb, #1D6FB8 30%, transparent);
+}
+:root.dark [class~="bg-[#1E7A46]/10"] {
+  background-color: color-mix(in srgb, #1E7A46 10%, transparent);
+}
+:root.dark [class~="bg-[#E3EAF2]/70"] {
+  background-color: color-mix(in srgb, #203246 70%, transparent);
+}
+:root.dark [class~="bg-[#E3EAF2]/80"] {
+  background-color: color-mix(in srgb, #203246 80%, transparent);
+}
+:root.dark [class~="bg-[#C24E0A]/10"] {
+  background-color: color-mix(in srgb, #C24E0A 10%, transparent);
+}
+:root.dark [class~="bg-[#C24E0A]/15"],
+:root.dark [class~="hover:bg-[#C24E0A]/15"]:hover {
+  background-color: color-mix(in srgb, #C24E0A 15%, transparent);
+}
+:root.dark [class~="bg-[#D92D20]/10"] {
+  background-color: color-mix(in srgb, #D92D20 10%, transparent);
+}
+:root.dark [class~="hover:bg-[#D92D20]/15"]:hover {
+  background-color: color-mix(in srgb, #D92D20 15%, transparent);
+}
+:root.dark [class~="border-[#1D6FB8]"],
+:root.dark [class~="focus:border-[#1D6FB8]"]:focus,
+:root.dark [class~="hover:border-[#1D6FB8]"]:hover {
+  border-color: #1F78C6;
+}
+:root.dark [class~="border-[#B9C4CE]"],
+:root.dark [class~="border-[#BFDCCB]"],
+:root.dark [class~="border-[#C3CCD4]"],
+:root.dark [class~="border-[#C9D1D9]"],
+:root.dark [class~="border-[#DFE3E8]"],
+:root.dark [class~="border-[#E3D9CF]"],
+:root.dark [class~="border-[#EEF1F4]"],
+:root.dark [class~="divide-[#DFE3E8]"] > :not([hidden]) ~ :not([hidden]),
+:root.dark [class~="divide-[#EEF1F4]"] > :not([hidden]) ~ :not([hidden]),
+:root.dark [class~="hover:border-[#B9C4CE]"]:hover,
+:root.dark [class~="hover:border-[#B9C4CF]"]:hover,
+:root.dark [class~="hover:border-[#BFDCCB]"]:hover,
+:root.dark [class~="hover:border-[#C3CCD4]"]:hover,
+:root.dark [class~="hover:border-[#DFE3E8]"]:hover {
+  border-color: #263A4F;
+}
+:root.dark [class~="border-[#C9DDF5]"],
+:root.dark [class~="divide-[#EEF3F9]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #2A496F;
+}
+:root.dark [class~="border-[#DCEBFA]"] {
+  border-color: #2A4C6F;
+}
+:root.dark [class~="border-[#B9D2EA]"],
+:root.dark [class~="border-[#BFD9F2]"],
+:root.dark [class~="focus:border-[#BFD9F2]"]:focus,
+:root.dark [class~="hover:border-[#BFD9F2]"]:hover {
+  border-color: #2A4D6F;
+}
+:root.dark [class~="border-[#C9DCEC]"],
+:root.dark [class~="focus:border-[#C9DCEC]"]:focus,
+:root.dark [class~="hover:border-[#C9DCEC]"]:hover {
+  border-color: #2A4F6F;
+}
+:root.dark [class~="border-[#C7DCEC]"] {
+  border-color: #2A516F;
+}
+:root.dark [class~="border-[#A8D8E8]"] {
+  border-color: #2A5E6F;
+}
+:root.dark [class~="border-[#A7E8C5]"] {
+  border-color: #2A6F4A;
+}
+:root.dark [class~="border-[#BFE6CC]"] {
+  border-color: #2B6E41;
+}
+:root.dark [class~="border-[#D7E3EF]"] {
+  border-color: #2C4C6D;
+}
+:root.dark [class~="border-[#102A43]"],
+:root.dark [class~="focus:border-[#102A43]"]:focus,
+:root.dark [class~="hover:border-[#102A43]"]:hover {
+  border-color: #2C74B9;
+}
+:root.dark [class~="border-[#D6E2EE]"] {
+  border-color: #2D4C6C;
+}
+:root.dark [class~="border-[#CBE9D6]"] {
+  border-color: #2D6C44;
+}
+:root.dark [class~="border-[#1E7A46]"],
+:root.dark [class~="hover:border-[#1E7A46]"]:hover {
+  border-color: #2DB86A;
+}
+:root.dark [class~="border-[#D7E2EE]"] {
+  border-color: #2E4B6B;
+}
+:root.dark [class~="border-[#C9D8E8]"],
+:root.dark [class~="border-[#DCE6F0]"],
+:root.dark [class~="hover:border-[#C9D8E8]"]:hover {
+  border-color: #2E4C6B;
+}
+:root.dark [class~="border-[#EDF2F7]"],
+:root.dark [class~="divide-[#EDF2F7]"] > :not([hidden]) ~ :not([hidden]),
+:root.dark [class~="lg:border-[#EDF2F7]"] {
+  border-color: #2F4C6A;
+}
+:root.dark [class~="border-[#BFE3CC]"] {
+  border-color: #2F6A44;
+}
+:root.dark [class~="border-[#DCE6EF]"] {
+  border-color: #304E69;
+}
+:root.dark [class~="divide-[#EEF2F7]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #314968;
+}
+:root.dark [class~="border-[#D7E1EC]"],
+:root.dark [class~="border-[#E3EAF2]"],
+:root.dark [class~="divide-[#E3EAF2]"] > :not([hidden]) ~ :not([hidden]),
+:root.dark [class~="hover:border-[#E3EAF2]"]:hover,
+:root.dark [class~="lg:border-[#E3EAF2]"] {
+  border-color: #314B68;
+}
+:root.dark [class~="border-[#E1E9F1]"],
+:root.dark [class~="divide-[#E1E9F1]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #314C68;
+}
+:root.dark [class~="border-[#A9D6BC]"] {
+  border-color: #316848;
+}
+:root.dark [class~="border-[#DFE7EF]"] {
+  border-color: #334C66;
+}
+:root.dark [class~="border-[#E4EAF1]"] {
+  border-color: #344B65;
+}
+:root.dark [class~="border-[#D6D0F5]"],
+:root.dark [class~="hover:border-[#D6D0F5]"]:hover {
+  border-color: #352A6F;
+}
+:root.dark [class~="border-[#B9C9DA]"],
+:root.dark [class~="border-[#EEF2F6]"],
+:root.dark [class~="hover:border-[#B9C9DA]"]:hover {
+  border-color: #354C64;
+}
+:root.dark [class~="border-[#C9D6E2]"],
+:root.dark [class~="hover:border-[#C9D6E2]"]:hover {
+  border-color: #354D64;
+}
+:root.dark [class~="border-[#CFC3F2]"] {
+  border-color: #3C2A6F;
+}
+:root.dark [class~="border-[#26324A]"],
+:root.dark [class~="divide-[#26324A]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #4E6698;
+}
+:root.dark [class~="border-[#33475C]"] {
+  border-color: #527294;
+}
+:root.dark [class~="border-[#F3C2C2]"],
+:root.dark [class~="border-[#F3D2D2]"] {
+  border-color: #6F2A2A;
+}
+:root.dark [class~="border-[#F5B8C4]"] {
+  border-color: #6F2A38;
+}
+:root.dark [class~="border-[#E5B4B0]"] {
+  border-color: #6F2F2A;
+}
+:root.dark [class~="border-[#EFC4C0]"],
+:root.dark [class~="hover:border-[#EFC4C0]"]:hover {
+  border-color: #6F302A;
+}
+:root.dark [class~="border-[#F3D9C8]"],
+:root.dark [class~="border-[#F5C6A8]"],
+:root.dark [class~="hover:border-[#F5C6A8]"]:hover {
+  border-color: #6F452A;
+}
+:root.dark [class~="border-[#F5C6A5]"],
+:root.dark [class~="border-[#F5CDB2]"] {
+  border-color: #6F462A;
+}
+:root.dark [class~="border-[#F0D9C8]"] {
+  border-color: #6F472A;
+}
+:root.dark [class~="border-[#F3C9A8]"],
+:root.dark [class~="hover:border-[#F3C9A8]"]:hover {
+  border-color: #6F482A;
+}
+:root.dark [class~="border-[#E8C9B0]"] {
+  border-color: #6F492A;
+}
+:root.dark [class~="border-[#F0C9A8]"],
+:root.dark [class~="hover:border-[#F0C9A8]"]:hover {
+  border-color: #6F4A2A;
+}
+:root.dark [class~="border-[#F0D3A8]"] {
+  border-color: #6F532A;
+}
+:root.dark [class~="border-[#F0D29A]"] {
+  border-color: #6F572A;
+}
+:root.dark [class~="border-[#C0392B]"] {
+  border-color: #C0392B;
+}
+:root.dark [class~="border-[#B3261E]"] {
+  border-color: #C52A21;
+}
+:root.dark [class~="border-[#B42318]"] {
+  border-color: #CA271B;
+}
+:root.dark [class~="border-[#BE123C]"] {
+  border-color: #D21442;
+}
+:root.dark [class~="border-[#D92D20]"] {
+  border-color: #D92D20;
+}
+:root.dark [class~="border-[#C24E0A]"],
+:root.dark [class~="focus-within:border-[#C24E0A]"],
+:root.dark [class~="focus:border-[#C24E0A]"]:focus,
+:root.dark [class~="hover:border-[#C24E0A]"]:hover {
+  border-color: #DA580B;
+}
+:root.dark [class~="border-[#1D6FB8]/40"] {
+  border-color: color-mix(in srgb, #1F78C6 40%, transparent);
+}
+:root.dark [class~="border-[#1E7A46]/40"] {
+  border-color: color-mix(in srgb, #2DB86A 40%, transparent);
+}
+:root.dark [class~="border-[#E3EAF2]/80"] {
+  border-color: color-mix(in srgb, #314B68 80%, transparent);
+}
+:root.dark [class~="border-[#D92D20]/40"] {
+  border-color: color-mix(in srgb, #D92D20 40%, transparent);
+}
+:root.dark [class~="border-[#C24E0A]/40"],
+:root.dark [class~="hover:border-[#C24E0A]/40"]:hover {
+  border-color: color-mix(in srgb, #DA580B 40%, transparent);
+}
+:root.dark [class~="border-[#C24E0A]/45"] {
+  border-color: color-mix(in srgb, #DA580B 45%, transparent);
+}
+:root.dark [class~="border-[#C24E0A]/50"],
+:root.dark [class~="hover:border-[#C24E0A]/50"]:hover {
+  border-color: color-mix(in srgb, #DA580B 50%, transparent);
+}
+:root.dark [class~="hover:border-[#C24E0A]/60"]:hover {
+  border-color: color-mix(in srgb, #DA580B 60%, transparent);
+}
+:root.dark [class~="text-[#0E7C9B]"] {
+  color: #60D1F1;
+}
+:root.dark [class~="text-[#06351F]"] {
+  color: #63EDAD;
+}
+:root.dark [class~="text-[#2EE59D]"] {
+  color: #65ECB7;
+}
+:root.dark [class~="text-[#5EEAD4]"] {
+  color: #66EBD6;
+}
+:root.dark .group:hover [class~="group-hover:text-[#1D6FB8]"],
+:root.dark [class~="hover:text-[#1D6FB8]"]:hover,
+:root.dark [class~="text-[#1D6FB8]"] {
+  color: #69ACE7;
+}
+:root.dark [class~="text-[#14532D]"] {
+  color: #73DD9D;
+}
+:root.dark [class~="hover:text-[#1E7A46]"]:hover,
+:root.dark [class~="text-[#1E7A46]"] {
+  color: #74DDA1;
+}
+:root.dark [class~="text-[#5B4CAD]"] {
+  color: #8779D8;
+}
+:root.dark [class~="text-[#9FB8CC]"] {
+  color: #8DBADE;
+}
+:root.dark [class~="text-[#6D4FC2]"] {
+  color: #9179D8;
+}
+:root.dark [class~="text-[#5B3FA8]"] {
+  color: #9279D8;
+}
+:root.dark [class~="decoration-[#B9C4CE]"] {
+  color: #B9C4CE;
+}
+:root.dark [class~="placeholder-[#68707A]"]::placeholder,
+:root.dark [class~="placeholder:text-[#5B6570]"],
+:root.dark [class~="placeholder:text-[#5B6B7C]"],
+:root.dark [class~="placeholder:text-[#68707A]"],
+:root.dark [class~="text-[#4A5A6A]"],
+:root.dark [class~="text-[#5B6570]"],
+:root.dark [class~="text-[#5B6B7B]"],
+:root.dark [class~="text-[#5B6B7C]"],
+:root.dark [class~="text-[#68707A]"],
+:root.dark [class~="text-[#B9C9DA]"] {
+  color: #B9C9DA;
+}
+:root.dark [class~="text-[#C7D3E0]"] {
+  color: #C7D3E0;
+}
+:root.dark [class~="text-[#C9D6E2]"] {
+  color: #C9D6E2;
+}
+:root.dark [class~="text-[#C9DCEC]"] {
+  color: #C9DCEC;
+}
+:root.dark [class~="placeholder-[#7A8794]"]::placeholder,
+:root.dark [class~="placeholder-[#8CA0B5]"]::placeholder,
+:root.dark [class~="placeholder:text-[#8A97A5]"],
+:root.dark [class~="placeholder:text-[#8CA0B5]"],
+:root.dark [class~="text-[#7A8794]"],
+:root.dark [class~="text-[#7A8A99]"],
+:root.dark [class~="text-[#8A94A0]"],
+:root.dark [class~="text-[#8CA0B5]"],
+:root.dark [class~="text-[#98A2AD]"],
+:root.dark [class~="text-[#9AA5B1]"] {
+  color: #D7E3EE;
+}
+:root.dark [class~="text-[#7B241C]"] {
+  color: #DF7B72;
+}
+:root.dark [class~="text-[#9B2226]"] {
+  color: #E07174;
+}
+:root.dark [class~="text-[#7A271A]"] {
+  color: #E17F70;
+}
+:root.dark [class~="hover:text-[#B3261E]"]:hover,
+:root.dark [class~="text-[#B3261E]"] {
+  color: #E6716A;
+}
+:root.dark .group:hover [class~="group-hover:text-[#102A43]"],
+:root.dark [class~="hover:text-[#102A43]"]:hover,
+:root.dark [class~="hover:text-[#1C2733]"]:hover,
+:root.dark [class~="hover:text-[#243444]"]:hover,
+:root.dark [class~="hover:text-[#243B53]"]:hover,
+:root.dark [class~="text-[#102A43]"],
+:root.dark [class~="text-[#1C2733]"],
+:root.dark [class~="text-[#243444]"],
+:root.dark [class~="text-[#243B53]"],
+:root.dark [class~="text-[#33475C]"],
+:root.dark [class~="text-[#33506E]"],
+:root.dark [class~="text-[#3D4A57]"] {
+  color: #E8F0F8;
+}
+:root.dark [class~="text-[#D92D20]"] {
+  color: #E97168;
+}
+:root.dark [class~="text-[#7A3A12]"] {
+  color: #E99968;
+}
+:root.dark [class~="hover:text-[#B42318]"]:hover,
+:root.dark [class~="text-[#B42318]"] {
+  color: #EB6F66;
+}
+:root.dark [class~="hover:text-[#BE123C]"]:hover,
+:root.dark [class~="text-[#BE123C]"] {
+  color: #F06184;
+}
+:root.dark [class~="text-[#7A3E0A]"] {
+  color: #F2A35F;
+}
+:root.dark [class~="text-[#F5C6A5]"] {
+  color: #F5C6A5;
+}
+:root.dark [class~="text-[#7A2E06]"] {
+  color: #F6905A;
+}
+:root.dark .group:hover [class~="group-hover:text-[#C24E0A]"],
+:root.dark [class~="hover:text-[#A84308]"]:hover,
+:root.dark [class~="hover:text-[#C24E0A]"]:hover,
+:root.dark [class~="text-[#C24E0A]"] {
+  color: #F6945A;
+}
+:root.dark .group:hover [class~="group-hover:text-[#B34A08]"],
+:root.dark [class~="hover:text-[#B34A08]"]:hover,
+:root.dark [class~="marker:text-[#B34A08]"],
+:root.dark [class~="text-[#B34A08]"] {
+  color: #F6975A;
+}
+:root.dark [class~="hover:text-[#B34700]"]:hover,
+:root.dark [class~="text-[#B34700]"] {
+  color: #F6985A;
+}
+:root.dark [class~="text-[#8A3D06]"] {
+  color: #F69B5A;
+}
+:root.dark [class~="text-[#8A4B00]"] {
+  color: #F6AF5A;
+}
+:root.dark [class~="text-[#9A6200]"] {
+  color: #F6BE5A;
+}
+:root.dark [class~="text-[#8A5A00]"] {
+  color: #F6C05A;
+}
+:root.dark [class~="text-[#FF9E5E]"] {
+  color: #F7A066;
+}
+:root.dark [class~="text-[#FFB27A]"] {
+  color: #F8B381;
+}
+:root.dark [class~="text-[#FFB38A]"] {
+  color: #FFB38A;
+}
+:root.dark [class~="text-[#C24E0A]/80"] {
+  color: color-mix(in srgb, #F6945A 80%, transparent);
+}
+:root.dark [class~="text-[#C24E0A]/90"] {
+  color: color-mix(in srgb, #F6945A 90%, transparent);
+}
+:root.dark [class~="fill-[#1D6FB8]"] {
+  fill: #69ACE7;
+}
+:root.dark [class~="fill-[#C24E0A]"] {
+  fill: #F6945A;
+}
+:root.dark [class~="fill-[#B34700]"] {
+  fill: #F6985A;
+}
+:root.dark [class~="fill-[#FBEDEB]"] {
+  fill: #FBEDEB;
+}
+:root.dark [class~="stroke-[#E4E9EF]"] {
+  stroke: #E4E9EF;
+}
+:root.dark [class~="stroke-[#26324A]"] {
+  stroke: #E8F0F8;
+}
+/* ============================================================================
+   Site-wide DARK theme (student-chosen; light Option A remains default).
+   Activated by html.dark / data-theme="dark" (src/utils/theme.js, inline
+   script in index.html prevents flash). The Option A light tokens are
+   remapped: page #F5F8FC -> deep navy, white cards -> #122334, navy text ->
+   near-white, hairline borders -> #263A4F. Orange CTAs and green
+   FREE/correct stay recognisable; images/diagrams are never inverted.
+   ============================================================================ */
+:root.dark {
+  color-scheme: dark;
+  --rp-navy: #e8f0f8;
+  --rp-navy-deep: #0a2340;
+  --rp-orange: #e0651a;
+  --rp-orange-hover: #c24e0a;
+  --rp-orange-soft: #3a2412;
+  --rp-link: #6db3e8;
+  --rp-green: #5bd68a;
+  --rp-canvas: #0b1622;
+  --rp-surface: #122334;
+  --rp-surface-elevated: #1a2e42;
+  --rp-border: #263a4f;
+  --rp-border-highlight: rgba(255, 255, 255, 0.06);
+  --rp-text: #e8f0f8;
+  --rp-text-muted: #a9bcd0;
+  --rp-accent: #e0651a;
+  --rp-accent-strong: #f07d2e;
+  --rp-amber: #e0651a;
+  --rp-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --rp-scrollbar-track: #0e1c2b;
+  --rp-scrollbar-thumb: #2c4258;
+}
+:root.dark, :root.dark body { background-color: #0b1622; color: #e8f0f8; }
+:root.dark ::selection { background: #c24e0a; color: #fff; }
+:root.dark :focus-visible { outline-color: #e8f0f8; }
+
+/* Page canvas + white/light surfaces */
+:root.dark [class~="bg-[#F5F8FC]"], :root.dark [class~="bg-[#f5f8fc]"] { background-color: #0b1622; }
+:root.dark [class~="bg-white"], :root.dark [class~="hover:bg-white"]:hover { background-color: #122334; }
+:root.dark [class*="bg-white/"] { background-color: rgba(18, 35, 52, 0.92); }
+:root.dark [class~="bg-slate-50"], :root.dark [class~="bg-gray-50"], :root.dark [class~="bg-zinc-50"],
+:root.dark [class~="bg-neutral-50"], :root.dark [class~="bg-stone-50"] { background-color: #0e1c2b; }
+:root.dark [class~="bg-slate-100"], :root.dark [class~="bg-gray-100"], :root.dark [class~="bg-zinc-100"],
+:root.dark [class~="hover:bg-slate-50"]:hover, :root.dark [class~="hover:bg-slate-100"]:hover,
+:root.dark [class~="hover:bg-gray-50"]:hover, :root.dark [class~="hover:bg-gray-100"]:hover { background-color: #1a2e42; }
+:root.dark [class~="bg-slate-200"], :root.dark [class~="bg-gray-200"] { background-color: #243a50; }
+/* Legacy dark-utility surfaces (light remap turned them white) go back dark */
+:root.dark [class*="bg-slate-7"], :root.dark [class*="bg-slate-8"], :root.dark [class*="bg-slate-9"] { background-color: #122334; }
+:root.dark .fixed.inset-0[class*="bg-slate-9"], :root.dark .fixed.inset-0[class*="bg-black"],
+:root.dark .fixed.inset-0[class*="bg-[#0"] { background-color: rgba(2, 8, 16, 0.68) !important; }
+
+/* Soft tinted callout/badge backgrounds */
+:root.dark [class~="bg-emerald-50"], :root.dark [class~="bg-green-50"], :root.dark [class~="bg-teal-50"],
+:root.dark [class~="bg-emerald-100"], :root.dark [class~="bg-green-100"] { background-color: #0f2e1f; }
+:root.dark [class~="bg-amber-50"], :root.dark [class~="bg-yellow-50"], :root.dark [class~="bg-orange-50"],
+:root.dark [class~="bg-amber-100"], :root.dark [class~="bg-orange-100"] { background-color: #33240f; }
+:root.dark [class~="bg-rose-50"], :root.dark [class~="bg-red-50"], :root.dark [class~="bg-pink-50"],
+:root.dark [class~="bg-rose-100"], :root.dark [class~="bg-red-100"] { background-color: #33161d; }
+:root.dark [class~="bg-blue-50"], :root.dark [class~="bg-sky-50"], :root.dark [class~="bg-indigo-50"],
+:root.dark [class~="bg-violet-50"], :root.dark [class~="bg-purple-50"], :root.dark [class~="bg-cyan-50"],
+:root.dark [class~="bg-blue-100"], :root.dark [class~="bg-sky-100"], :root.dark [class~="bg-indigo-100"] { background-color: #16283f; }
+
+/* Text */
+:root.dark [class~="text-slate-950"], :root.dark [class~="text-slate-900"], :root.dark [class~="text-slate-800"],
+:root.dark [class~="text-slate-700"], :root.dark [class~="text-gray-900"], :root.dark [class~="text-gray-800"],
+:root.dark [class~="text-black"] { color: #e8f0f8; }
+:root.dark [class~="text-slate-600"], :root.dark [class~="text-slate-500"], :root.dark [class~="text-slate-400"],
+:root.dark [class~="text-gray-600"], :root.dark [class~="text-gray-500"] { color: #a9bcd0; }
+:root.dark [class~="text-slate-300"], :root.dark [class~="text-slate-200"], :root.dark [class~="text-slate-100"] { color: #d7e3ee; }
+:root.dark [class~="text-emerald-600"], :root.dark [class~="text-emerald-700"], :root.dark [class~="text-emerald-800"],
+:root.dark [class~="text-green-600"], :root.dark [class~="text-green-700"], :root.dark [class~="text-teal-600"],
+:root.dark [class~="text-teal-700"] { color: #5bd68a; }
+:root.dark [class~="text-red-500"], :root.dark [class~="text-red-600"], :root.dark [class~="text-red-700"],
+:root.dark [class~="text-rose-500"], :root.dark [class~="text-rose-600"], :root.dark [class~="text-rose-700"] { color: #f87171; }
+:root.dark [class~="text-amber-600"], :root.dark [class~="text-amber-700"], :root.dark [class~="text-yellow-600"],
+:root.dark [class~="text-orange-600"], :root.dark [class~="text-orange-700"] { color: #f5a65b; }
+:root.dark [class~="text-blue-600"], :root.dark [class~="text-blue-700"], :root.dark [class~="text-sky-600"],
+:root.dark [class~="text-sky-700"], :root.dark [class~="text-indigo-600"], :root.dark [class~="text-violet-600"] { color: #7db8ec; }
+
+/* Borders / dividers / rings */
+:root.dark [class*="border-slate-"], :root.dark [class*="border-gray-"],
+:root.dark [class~="border-white"] { border-color: #263a4f; }
+:root.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
+:root.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]) { border-color: #263a4f; }
+:root.dark [class*="ring-slate-"], :root.dark [class*="ring-gray-"] { --tw-ring-color: #263a4f; }
+
+/* Gradients: light gradient surfaces become dark cards; navy banners stay */
+:root.dark [class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber) {
+  background-image: none; background-color: #122334;
+}
+:root.dark [class*="bg-gradient-to-"].text-white:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber) {
+  background-color: #0a2340; color: #ffffff;
+}
+
+/* Forms */
+:root.dark input, :root.dark select, :root.dark textarea {
+  background-color: #0e1c2b; color: #e8f0f8; border-color: #2c4258;
+}
+:root.dark input::placeholder, :root.dark textarea::placeholder { color: #7d93a9; }
+:root.dark select option { background-color: #122334; color: #e8f0f8; }
+
+/* Shared scopes */
+:root.dark .rp-tool-a { color: #e8f0f8; }
+:root.dark .rp-tool-a h2, :root.dark .rp-tool-a h3, :root.dark .rp-tool-a h4 { color: #e8f0f8; }
+:root.dark .rp-reader { color: #dbe7f2; }
+:root.dark .rp-reader h1, :root.dark .rp-reader h2, :root.dark .rp-reader h3, :root.dark .rp-reader h4 { color: #e8f0f8; }
+:root.dark .rp-shimmer { background-color: rgba(255, 255, 255, 0.08); }
+:root.dark .rp-footer-wordmark { color: rgba(217, 226, 236, 0.10); }
+:root.dark .katex { color: inherit; }
+:root.dark table th { background-color: #16283f; color: #e8f0f8; }
+:root.dark table td, :root.dark table th { border-color: #263a4f; }
+:root.dark .shadow-2xl, :root.dark .shadow-xl, :root.dark .shadow-lg, :root.dark .shadow-md, :root.dark .shadow-sm, :root.dark .shadow {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+}

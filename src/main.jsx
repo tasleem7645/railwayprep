@@ -7,6 +7,7 @@ import './index.css';
 import { isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { initAnalytics } from './analytics';
 import { UPDATE_AVAILABLE_EVENT, runLegacyStorageMigration } from './utils/appUpdate';
+import { initTheme } from './utils/theme';
 
 // GA4: no-op unless VITE_GA_MEASUREMENT_ID is set at build time AND the
 // user has accepted non-essential cookies (see src/analytics.js).
@@ -42,9 +43,10 @@ window.addEventListener('unhandledrejection', (event) => {
   }
 });
 
-// Light-only design: clear any legacy stored dark preference on every load
-// (old browsers/profiles may still carry it) and pin the theme attribute.
+// Clear pre-redesign legacy theme keys, then apply the student's stored
+// site-wide theme (light Option A by default, dark when chosen).
 runLegacyStorageMigration();
+initTheme();
 
 // Register the network-first service worker in production and keep it
 // fresh forever: update checks on load, focus, visibility return and every

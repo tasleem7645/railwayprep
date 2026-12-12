@@ -63,6 +63,7 @@ import {
   toolSubTabToRouteKey,
 } from './utils/seoConfig';
 import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
+import { getStoredTheme, setTheme, THEME_EVENT } from './utils/theme';
 import { isNtpcPostRoute } from './data/ntpcPostData';
 import {
   getNcertSeoBySlug,
@@ -664,6 +665,19 @@ export default function App() {
   // persists it as the target goal so tests/links stay filtered to it.
   const [isExploreOpen, setIsExploreOpen] = useState(false);
   const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
+  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(() => {
+    try { return localStorage.getItem('railwayprep_desktop_sidebar_v1') !== '0'; } catch { return true; }
+  });
+  const handleOpenMenu = () => {
+    if (typeof window !== 'undefined' && window.innerWidth >= 1024) {
+      setDesktopSidebarOpen((v) => {
+        try { localStorage.setItem('railwayprep_desktop_sidebar_v1', v ? '0' : '1'); } catch {}
+        return !v;
+      });
+    } else {
+      setIsSidePanelOpen(true);
+    }
+  };
   const handleNavAction = (action) => {
     if (!action?.tab) return;
     if (action.examId) {
@@ -716,8 +730,13 @@ export default function App() {
       localStorage.setItem('railwayprep_lang_pref_v1', cleanLang);
     } catch {}
   };
-  const [theme] = useState('light');
-  const toggleTheme = () => {}; // Light-only design (dark toggle removed for consistent new look)
+  const [theme, setThemeState] = useState(() => getStoredTheme());
+  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
+  useEffect(() => {
+    const onTheme = (e) => setThemeState(e.detail?.theme === 'dark' ? 'dark' : 'light');
+    window.addEventListener(THEME_EVENT, onTheme);
+    return () => window.removeEventListener(THEME_EVENT, onTheme);
+  }, []);
   const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
   const [idleWidgetsReady, setIdleWidgetsReady] = useState(false);
 
@@ -1822,7 +1841,31 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F5F8FC] text-[#1C2733]">
+      <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733]">
+      {desktopSidebarOpen && (
+        <SidePanel
+          variant="desktop"
+          activeTab={activeTab}
+          user={session?.user || null}
+          profile={profile}
+          hasPassPro={hasPassPro}
+          selectedLang={selectedLang}
+          setSelectedLang={setSelectedLang}
+          onNavigate={handleNavAction}
+          onOpenAuth={() => openAuthPrompt('')}
+          onOpenDashboard={() => setIsDashboardOpen(true)}
+          onOpenPassPro={(tab) => openPassProModal(tab || null)}
+          onOpenMistakes={() => setIsMistakeModalOpen(true)}
+          attemptSummaries={attemptSummaries}
+          studyStreak={studyStreak}
+          savedSessions={savedSessions}
+          railwayTests={railwayTests}
+          onResumeTest={handleResumeTest}
+          onStartMock={handleStartMock}
+          loadingTestId={loadingTestId}
+        />
+      )}
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -1845,9 +1888,10 @@ export default function App() {
         onInstallApp={handleInstallPwa}
         onToggleFocusTimer={() => setFocusTimerOpen((prev) => !prev)}
         theme={theme}
+        onToggleTheme={toggleTheme}
         onOpenSearch={() => setIsQuickSearchOpen(true)}
         onNavigate={handleNavAction}
-        onOpenMenu={() => setIsSidePanelOpen(true)}
+        onOpenMenu={handleOpenMenu}
       />
 
       {/* Main Content Areas */}
@@ -2291,6 +2335,7 @@ export default function App() {
           onNavigateTab={handleNavigateFromFooter}
         />
       </Suspense>
+      </div>
 
       {/* Permanent instant updates: auto-refresh on new deploy, deferred
           while a test, payment, login or result flow is open. */}

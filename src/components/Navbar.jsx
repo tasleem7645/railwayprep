@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Languages, Menu, Search } from 'lucide-react';
+import { Bell, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
 
 // Stitch Option A light header (user-approved reference pic):
 // logo + RailwayPrep | Mock Tests PYQs Notes Live Tests Tools Pricing |
@@ -28,6 +28,8 @@ export default function Navbar({
   onOpenSearch = null,
   onNavigate = null,
   onOpenMenu = null,
+  theme = 'light',
+  onToggleTheme = null,
 }) {
   const go = (tab) => {
     if (onNavigate) onNavigate({ tab });
@@ -45,8 +47,8 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenMenu}
-              aria-label="Open menu"
-              className="lg:hidden min-w-[40px] min-h-[44px] -ml-1 flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
+              aria-label="Toggle side panel"
+              className="min-w-[40px] min-h-[44px] -ml-1 flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -75,7 +77,7 @@ export default function Navbar({
             </span>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 xl:gap-2 ml-4 xl:ml-7">
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:gap-2 ml-4 xl:ml-7">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.tab}
@@ -125,6 +127,19 @@ export default function Navbar({
             >
               <Bell className="w-5 h-5" aria-hidden="true" />
             </button>
+
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                aria-pressed={theme === 'dark'}
+                title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+                className="hidden sm:flex min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
+              >
+                {theme === 'dark' ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
+              </button>
+            )}
 
             <button
               type="button"

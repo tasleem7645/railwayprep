@@ -1783,15 +1783,18 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
         </section>
       </article>`;
-  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge') {
+  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard') {
     const isChallenge = route.routeKey === 'challenge';
+    const isLeaderboard = route.routeKey === 'leaderboard';
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : 'Live Tests'}</p>
-        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : isLeaderboard ? 'Leaderboard' : 'Live Tests'}</p>
+        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : isLeaderboard ? 'Leaderboard — All India Rank Based on Test Scores' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${isChallenge
           ? '<p>Open the challenge link your friend shared to see their score and attempt the same paper. The score in a challenge link is shared by your friend for a friendly comparison; it is not an official rank.</p>'
+          : isLeaderboard
+          ? '<p>Every student who attempts a mock test on RailwayPrep is included on the All India leaderboard automatically — there is no separate opt-in. Ranks are based on recorded test scores, and the board updates as new attempts are submitted. Attempt a free mock test to see where you stand.</p>'
           : `<p>Every day one full-length paper from the RailwayPrep test bank becomes the All-India Live Test, rotating across RRB NTPC, RRB ALP, RRB Group D and RRB Technician. The live window is <strong>9:00 AM to 9:00 PM IST</strong>. Submit during the window to appear on that day\u2019s live leaderboard with your rank and percentile; after the window closes, the same paper stays available as a practice test with full solutions. A subject live test runs alongside the full mock. Registration for a reminder is free, and the test can be started without login in Hindi and English.</p>
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
