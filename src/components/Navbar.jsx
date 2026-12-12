@@ -43,7 +43,7 @@ export default function Navbar({
     link.match.some((t) => activeTab === t || String(activeTab).startsWith(`${t}/`));
 
   return (
-    <header className="sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 backdrop-blur border-b border-[#E4EAF1]">
+    <header className="rp-app-header sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 backdrop-blur border-b border-[#E4EAF1]">
       <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8">
         <div className="flex items-center gap-2 sm:gap-3 h-14 sm:h-16 min-w-0">
           {onOpenMenu && (

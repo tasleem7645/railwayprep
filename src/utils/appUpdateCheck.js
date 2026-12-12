@@ -8,6 +8,20 @@
 
 const APP_VERSION_KEY = 'railwayprep_android_app_version';
 
+// True when this page is running inside the RailwayPrep Android app
+// (it loads the site with ?app=android&appv=<version>; the version is
+// remembered so in-app navigation without the query still counts).
+export function isAndroidApp() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app') === 'android') return true;
+    return Boolean(localStorage.getItem(APP_VERSION_KEY));
+  } catch {
+    return false;
+  }
+}
+
 function compareVersions(a, b) {
   const pa = String(a).split('.').map((n) => parseInt(n, 10) || 0);
   const pb = String(b).split('.').map((n) => parseInt(n, 10) || 0);
@@ -26,6 +40,10 @@ export function initAndroidAppUpdateCheck() {
     }
     const installed = localStorage.getItem(APP_VERSION_KEY);
     if (!installed) return; // Not the Android app; nothing to check.
+
+    // Mark app mode so CSS can keep the header and drawer clear of the
+    // phone status bar (the app WebView draws edge-to-edge).
+    document.documentElement.classList.add('rp-android-app');
 
     fetch('/app-version.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))

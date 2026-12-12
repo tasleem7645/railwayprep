@@ -2548,3 +2548,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark .shadow-2xl, :root.dark .shadow-xl, :root.dark .shadow-lg, :root.dark .shadow-md, :root.dark .shadow-sm, :root.dark .shadow {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
 }
+
+
+/* Android app (direct APK) safe area: the app WebView draws edge-to-edge,
+   so the phone status bar (time, network, battery) would overlap the
+   sticky header and the side drawer. In app mode only (html.rp-android-app,
+   set from the ?app=android marker), push them below the status bar.
+   env(safe-area-inset-top) is used when the WebView reports it; the 32px
+   floor covers WebViews that report 0. Browser layout is untouched. */
+html.rp-android-app .rp-app-header {
+  padding-top: max(env(safe-area-inset-top, 0px), 32px);
+}
+html.rp-android-app .rp-app-drawer {
+  padding-top: max(env(safe-area-inset-top, 0px), 32px);
+}

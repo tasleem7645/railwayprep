@@ -3,7 +3,7 @@ import {
   Home, ClipboardList, FileText, BookOpen, Radio, Zap, Trophy, PenLine,
   KeyRound, Wrench, HelpCircle, Newspaper, Megaphone, Gift, Moon,
   Languages, Crown, Headset, Settings, ArrowLeftRight, X, Flag, Flame,
-  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target, Users, ShieldCheck, Send } from 'lucide-react';
+  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target, Users, ShieldCheck, Send, Smartphone } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import {
   createLiveTestPayload, formatCountdown, getLiveTestSchedule,
@@ -16,6 +16,7 @@ import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
+import { isAndroidApp } from '../utils/appUpdateCheck';
 
 
 /**
@@ -627,6 +628,11 @@ export default function SidePanel({
             </div>
             <Row icon={Crown} label="Promo - Pass Pro ₹49/year" tab="pricing" chip="bg-[#FFF7E0] text-[#8A5A00]"
               onClick={() => go({ tab: 'pricing', search: '' })} />
+            {!isAndroidApp() && (
+              <Row icon={Smartphone} label="Download Android App" chip="bg-[#E7F8EE] text-[#14532D]"
+                right={<span className="ml-auto text-[11.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#E7F8EE] text-[#14532D] whitespace-nowrap">FREE</span>}
+                onClick={() => { window.location.href = '/app'; }} />
+            )}
             <Row icon={Headset} label="Support" tab="contact-us" chip="bg-[#EEF4FB] text-[#33506E]"
               onClick={() => go({ tab: 'contact-us', search: '' })} />
             <Row icon={Settings} label="Settings" chip="bg-[#EEF4FB] text-[#33506E]"
@@ -693,7 +699,7 @@ export default function SidePanel({
         role="dialog"
         aria-modal="true"
         aria-label="RailwayPrep menu"
-        className={`absolute left-0 top-0 bottom-0 w-[88vw] max-w-[350px] sm:max-w-[400px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.3)] transition-transform duration-300 ${t.panel} ${open ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`rp-app-drawer absolute left-0 top-0 bottom-0 w-[88vw] max-w-[350px] sm:max-w-[400px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.3)] transition-transform duration-300 ${t.panel} ${open ? 'translate-x-0' : '-translate-x-full'}`}
       >
         {panelContent}
       </aside>

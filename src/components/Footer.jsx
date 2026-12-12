@@ -1,5 +1,6 @@
 import React from 'react';
-import { Send } from 'lucide-react';
+import { Send, Smartphone } from 'lucide-react';
+import { isAndroidApp } from '../utils/appUpdateCheck';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
 // Stitch Option A light footer (user-approved reference pic):
@@ -93,6 +94,15 @@ export default function Footer({ onNavigateTab }) {
               Focused mock tests, previous year papers, and rank analytics built
               exclusively for Indian Railway Recruitment Board aspirants.
             </p>
+            {!isAndroidApp() && (
+              <a
+                href="/app"
+                className="mt-4 mr-2 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#102A43] text-[13px] font-bold text-white hover:bg-[#0A2340] transition-colors"
+              >
+                <Smartphone className="w-4 h-4" aria-hidden="true" />
+                Download Android App
+              </a>
+            )}
             {community?.telegramChannelUrl && (
               <a
                 href={community.telegramChannelUrl}
