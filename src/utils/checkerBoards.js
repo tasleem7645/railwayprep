@@ -73,8 +73,30 @@ export const CHECKER_BOARDS = [
           cutoffBasis: 'State × Category × Age Group',
           note: 'Merit is Session-II only; Session-I is qualifying.' },
       ] },
-      { id: 'ssc-cgl', label: 'SSC CGL', comingSoon: true, stages: [] },
-      { id: 'ssc-chsl', label: 'SSC CHSL', comingSoon: true, stages: [] },
+      { id: 'ssc-cgl', label: 'SSC CGL', route: 'tools/ssc-cgl-answer-key-calculator', stages: [
+        { id: 'tier1', label: 'Tier-I (Qualifying)', preset: 'ssc-cgl-tier1-2026', totalQuestions: 100, maxMarks: 200,
+          positive: 2, negative: 0.5, markingLabel: '+2 / -0.50',
+          cutoffBasis: 'Category × Post List (All India)',
+          note: 'Tier-I is qualifying/shortlisting only; final merit is Tier-II out of 390.' },
+        { id: 'tier2', label: 'Tier-II Paper-I (Merit /390)', preset: 'ssc-cgl-tier2-2026', totalQuestions: 150, maxMarks: 390,
+          positive: 3, negative: 1, markingLabel: '+3 / -1',
+          cutoffBasis: 'Category × Post (All India)',
+          note: 'Merit is Section-I + Section-II (390). Computer Knowledge and DEST are qualifying only.' },
+        { id: 'tier2-jso', label: 'Tier-II Paper-I + Paper-II JSO/SI (Merit /590)', preset: 'ssc-cgl-tier2-jso-2026', totalQuestions: 250, maxMarks: 590,
+          positive: 3, negative: 1, markingLabel: 'Paper-I +3 / -1 · Paper-II +2 / -0.50',
+          cutoffBasis: 'Category × Post (All India)',
+          note: 'JSO/SI merit is 390 + Paper-II Statistics 200 = 590.' },
+      ] },
+      { id: 'ssc-chsl', label: 'SSC CHSL', route: 'tools/ssc-chsl-answer-key-calculator', stages: [
+        { id: 'tier1', label: 'Tier-I (Qualifying)', preset: 'ssc-chsl-tier1-2026', totalQuestions: 100, maxMarks: 200,
+          positive: 2, negative: 0.5, markingLabel: '+2 / -0.50',
+          cutoffBasis: 'Category × Post Group (All India)',
+          note: 'Tier-I is shortlisting only; final merit is Tier-II out of 360.' },
+        { id: 'tier2', label: 'Tier-II (Merit /360)', preset: 'ssc-chsl-tier2-2026', totalQuestions: 135, maxMarks: 360,
+          positive: 3, negative: 1, markingLabel: '+3 / -1',
+          cutoffBasis: 'Category × Department (All India)',
+          note: 'Merit is Section-I + Section-II (360). Computer Knowledge and Typing/Skill are qualifying only.' },
+      ] },
     ],
   },
   { id: 'banking', label: 'Banking (IBPS / SBI)', shortLabel: 'Banking', comingSoon: true, exams: [] },
@@ -113,7 +135,13 @@ export function detectSelectionFromTitle(title = '') {
     const exam = getExam(board, examId);
     return stage ? { board, examId, stageId, stage, exam } : null;
   };
-  if (/ssc|staff selection/.test(t) || /\bgd constable\b|general duty/.test(t) || /\bmts\b|multi.?tasking|havaldar/.test(t)) {
+  if (/ssc|staff selection|combined graduate|combined higher secondary/.test(t) || /\bgd constable\b|general duty/.test(t) || /\bmts\b|multi.?tasking|havaldar/.test(t)) {
+    const tier2 = /tier\s*-?\s*(ii|2)\b/.test(t);
+    if (/\bcgl\b|combined graduate/.test(t)) {
+      if (tier2 && /jso|statistical investigator|paper\s*-?\s*(ii|2)\b/.test(t)) return pick('ssc', 'ssc-cgl', 'tier2-jso');
+      return pick('ssc', 'ssc-cgl', tier2 ? 'tier2' : 'tier1');
+    }
+    if (/\bchsl\b|combined higher secondary|higher secondary.*(ldc|deo|10\+2)/.test(t)) return pick('ssc', 'ssc-chsl', tier2 ? 'tier2' : 'tier1');
     if (/\bmts\b|multi.?tasking|havaldar/.test(t)) return pick('ssc', 'ssc-mts', 'cbe');
     if (/\bgd\b|general duty|constable/.test(t)) return pick('ssc', 'ssc-gd', 'cbe');
     return null;

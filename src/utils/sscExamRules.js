@@ -1,4 +1,4 @@
-// SSC GD + SSC MTS answer-key rules — config-driven so CGL/CHSL/Steno/JE
+// SSC GD + SSC MTS + SSC CGL + SSC CHSL answer-key rules — config-driven so CGL/CHSL/Steno/JE
 // can be added later without touching the checker UI.
 // Rules verified 2026-12-12 from official SSC notices (see
 // rea-analysis/exam-patterns/REPORT.md). Do not hard-code by exam name in UI.
@@ -54,7 +54,100 @@ export const SSC_EXAMS = {
       { match: /english/i, name: 'Session-II — English Language & Comprehension', questions: 25, positive: 3, negative: 1, merit: true, session: 'II' },
     ],
   },
+
+  'ssc-cgl': {
+    id: 'ssc-cgl', preset: 'ssc-cgl-tier1-2026', label: 'SSC CGL',
+    route: '/tools/ssc-cgl-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Category × Post List (All India; no region/state cutoff)',
+    cutoffNote: 'SSC CGL cutoff is category-wise and post-list-wise (List-1 JSO, List-2 Statistical Investigator, List-3 all other posts) on an All-India basis. There is no region or state cutoff. Tier-I is qualifying/shortlisting only; final merit is Tier-II Paper-I Section-I + Section-II out of 390 (590 for JSO/SI with Paper-II). Computer Knowledge and DEST are qualifying only.',
+    fields: ['category', 'postGroup'],
+    postGroups: [
+      ['list3', 'List-3 — All other posts'],
+      ['list1-jso', 'List-1 — Junior Statistical Officer (JSO)'],
+      ['list2-si', 'List-2 — Statistical Investigator Gr-II'],
+    ],
+    stages: {
+      tier1: {
+        stageId: 'tier1', stageLabel: 'Tier-I (Qualifying)', preset: 'ssc-cgl-tier1-2026',
+        totalQuestions: 100, meritMaxMarks: 200, meritNote: 'Tier-I score (qualifying/shortlisting only; not counted in final merit)',
+        sections: [
+          { match: /reasoning|intelligence/i, name: 'General Intelligence & Reasoning', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+          { match: /general awareness|awareness/i, name: 'General Awareness', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+          { match: /quantitative|quant/i, name: 'Quantitative Aptitude', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+          { match: /english/i, name: 'English Comprehension', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+        ],
+      },
+      tier2: {
+        stageId: 'tier2', stageLabel: 'Tier-II Paper-I (Merit /390)', preset: 'ssc-cgl-tier2-2026',
+        totalQuestions: 150, meritMaxMarks: 390, meritNote: 'Final merit score — Section-I + Section-II only (Computer Knowledge is qualifying; DEST is a separate qualifying test)',
+        sections: [
+          { match: /math/i, name: 'Section-I — Mathematical Abilities', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /reasoning|intelligence/i, name: 'Section-I — Reasoning & General Intelligence', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /english/i, name: 'Section-II — English Language & Comprehension', questions: 45, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /general awareness|awareness/i, name: 'Section-II — General Awareness', questions: 25, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /computer/i, name: 'Section-III — Computer Knowledge (Qualifying)', questions: 20, positive: 3, negative: 1, merit: false, group: 'Computer Knowledge (Qualifying)' },
+        ],
+      },
+      'tier2-jso': {
+        stageId: 'tier2-jso', stageLabel: 'Tier-II Paper-I + Paper-II JSO/SI (Merit /590)', preset: 'ssc-cgl-tier2-jso-2026',
+        totalQuestions: 250, meritMaxMarks: 590, meritNote: 'JSO/SI merit score — Paper-I Section-I + Section-II (390) + Paper-II Statistics (200). Computer Knowledge and DEST are qualifying only.',
+        sections: [
+          { match: /math(?!.*statistic)|mathematical abilities/i, name: 'Section-I — Mathematical Abilities', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /reasoning|intelligence/i, name: 'Section-I — Reasoning & General Intelligence', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /english/i, name: 'Section-II — English Language & Comprehension', questions: 45, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /general awareness|awareness/i, name: 'Section-II — General Awareness', questions: 25, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /computer/i, name: 'Section-III — Computer Knowledge (Qualifying)', questions: 20, positive: 3, negative: 1, merit: false, group: 'Computer Knowledge (Qualifying)' },
+          { match: /statistic/i, name: 'Paper-II — Statistics', questions: 100, positive: 2, negative: 0.5, merit: true, group: 'Paper-II Statistics' },
+        ],
+      },
+    },
+  },
+  'ssc-chsl': {
+    id: 'ssc-chsl', preset: 'ssc-chsl-tier1-2026', label: 'SSC CHSL',
+    route: '/tools/ssc-chsl-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Category × Post Group / Department (All India; no state cutoff)',
+    cutoffNote: 'SSC CHSL cutoff is category-wise and post-group/department-wise (LDC/JSA, DEO Science stream, DEO other stream) on an All-India basis. There is no state cutoff. Tier-I is shortlisting only; final merit is Tier-II Section-I + Section-II out of 360. Computer Knowledge and the Typing/Skill Test are qualifying only.',
+    fields: ['category', 'postGroup'],
+    postGroups: [
+      ['ldc-jsa', 'LDC / JSA'],
+      ['deo-science', 'DEO (Science stream)'],
+      ['deo-other', 'DEO (other stream) / DEO Grade A'],
+    ],
+    stages: {
+      tier1: {
+        stageId: 'tier1', stageLabel: 'Tier-I (Qualifying)', preset: 'ssc-chsl-tier1-2026',
+        totalQuestions: 100, meritMaxMarks: 200, meritNote: 'Tier-I score (shortlisting only; not counted in final merit)',
+        sections: [
+          { match: /english/i, name: 'English Language', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+          { match: /reasoning|intelligence/i, name: 'General Intelligence', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+          { match: /quantitative|quant/i, name: 'Quantitative Aptitude', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+          { match: /general awareness|awareness/i, name: 'General Awareness', questions: 25, positive: 2, negative: 0.5, merit: true, group: 'Tier-I' },
+        ],
+      },
+      tier2: {
+        stageId: 'tier2', stageLabel: 'Tier-II (Merit /360)', preset: 'ssc-chsl-tier2-2026',
+        totalQuestions: 135, meritMaxMarks: 360, meritNote: 'Final merit score — Section-I + Section-II only (Computer Knowledge and Typing/Skill Test are qualifying)',
+        sections: [
+          { match: /math/i, name: 'Section-I — Mathematical Abilities', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /reasoning|intelligence/i, name: 'Section-I — Reasoning & General Intelligence', questions: 30, positive: 3, negative: 1, merit: true, group: 'Section-I' },
+          { match: /english/i, name: 'Section-II — English Language & Comprehension', questions: 40, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /general awareness|awareness/i, name: 'Section-II — General Awareness', questions: 20, positive: 3, negative: 1, merit: true, group: 'Section-II' },
+          { match: /computer/i, name: 'Section-III — Computer Knowledge (Qualifying)', questions: 15, positive: 3, negative: 1, merit: false, group: 'Computer Knowledge (Qualifying)' },
+        ],
+      },
+    },
+  },
 };
+
+// Stage-aware config: GD/MTS are single-stage; CGL/CHSL stages carry
+// their own sections, merit maximum and pool preset so Tier-I and
+// Tier-II data never mix.
+export function getSscStageConfig(examId, stageId) {
+  const exam = SSC_EXAMS[examId];
+  if (!exam) return null;
+  const stage = exam.stages?.[stageId] || null;
+  return stage ? { ...exam, ...stage, stageId, sections: stage.sections } : { ...exam, stageId: stageId || 'cbe', stageLabel: exam.stageLabel || 'CBE' };
+}
 
 function sectionRuleFor(exam, sectionName, index) {
   const byName = exam.sections.find((s) => s.match.test(sectionName || ''));
@@ -67,8 +160,8 @@ function sectionRuleFor(exam, sectionName, index) {
 
 // Parse an SSC response sheet (Eduquity login download / cbexams / Digialm
 // HTML, or pasted HTML/text) and score it with the exam's exact marking.
-export function scoreSscSheet(examId, rawInput) {
-  const exam = SSC_EXAMS[examId];
+export function scoreSscSheet(examId, rawInput, stageId) {
+  const exam = getSscStageConfig(examId, stageId);
   if (!exam) return null;
   const parsed = parseRrbAnswerKey(rawInput, { positivePerCorrect: 1, negativePerWrong: 0 });
   if (!parsed || !parsed.questions?.length) return null;
@@ -97,11 +190,20 @@ export function scoreSscSheet(examId, rawInput) {
   });
 
   const sections = [...secMap.values()];
+  const groupMap = new Map();
+  for (const s of sections) {
+    const rule = exam.sections.find((x) => x.name === s.name);
+    const g = rule?.group || s.name;
+    if (!groupMap.has(g)) groupMap.set(g, { name: g, score: 0, maxMarks: 0, merit: s.merit });
+    const row = groupMap.get(g);
+    row.score = Number((row.score + s.score).toFixed(2)); row.maxMarks += s.maxMarks;
+  }
+  const groups = [...groupMap.values()];
   const sessionScore = (sess) => sections.filter((s) => s.session === sess)
     .reduce((a, s) => ({ score: a.score + s.score, max: a.max + s.maxMarks }), { score: 0, max: 0 });
 
   return {
-    exam, parsed, questions, sections,
+    exam, parsed, questions, sections, groups, stageId: exam.stageId, stageLabel: exam.stageLabel || '', meritNote: exam.meritNote || '',
     candidateName: parsed.candidateName || '',
     examTitle: parsed.examTitle || exam.label,
     shiftDate: parsed.shiftDate || '', shiftTime: parsed.shiftTime || '',
@@ -133,8 +235,8 @@ export function equipercentileEstimate(score, maxMarks, poolPercentile) {
 }
 
 // Labelled sample sheet (Digialm/Eduquity-style) for demo/testing.
-export function buildSscSampleHtml(examId) {
-  const exam = SSC_EXAMS[examId];
+export function buildSscSampleHtml(examId, stageId) {
+  const exam = getSscStageConfig(examId, stageId);
   let qn = 0;
   const secs = exam.sections.map((s) => {
     const qs = Array.from({ length: s.questions }, () => {
@@ -156,5 +258,5 @@ export function buildSscSampleHtml(examId) {
     `<tr><td>Test Center Name</td><td>Sample Centre</td></tr>` +
     `<tr><td>Test Date</td><td>10/02/2026</td></tr>` +
     `<tr><td>Test Time</td><td>9:00 AM - 10:00 AM</td></tr>` +
-    `<tr><td>Test Name</td><td>${exam.label} Sample Shift</td></tr></table></div>${secs}</body></html>`;
+    `<tr><td>Test Name</td><td>${exam.label} ${exam.stageLabel || ''} Sample Shift</td></tr></table></div>${secs}</body></html>`;
 }

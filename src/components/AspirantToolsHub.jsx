@@ -388,7 +388,7 @@ export default function AspirantToolsHub({
       {showToolPanel && activeTool === 'answer-key' && String(initialRouteKey || '').includes('ssc-') && (
         <Suspense fallback={ToolPanelSkeleton}>
           <SscAnswerKeyChecker
-            initialExam={String(initialRouteKey).includes('ssc-mts') ? 'ssc-mts' : 'ssc-gd'}
+            initialExam={['ssc-mts','ssc-cgl','ssc-chsl'].find((k) => String(initialRouteKey).includes(k)) || 'ssc-gd'}
             onNavigateRoute={onNavigateRoute}
           />
         </Suspense>

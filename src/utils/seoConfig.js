@@ -116,6 +116,32 @@ export const TOOL_SUBROUTES = [
     ogType: 'website',
   },
   {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-cgl-answer-key-calculator',
+    path: '/tools/ssc-cgl-answer-key-calculator',
+    title: 'SSC CGL Answer Key Checker 2026 — Tier-I & Tier-II Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC CGL response sheet to check Tier-I score (+2 / -0.50, qualifying) and Tier-II merit marks out of 390 (JSO/SI 590), sectional qualifying status, category and post-list-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC CGL answer key checker, SSC CGL score calculator, SSC CGL Tier 2 marks 390, SSC CGL rank predictor, SSC CGL cutoff',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-chsl-answer-key-calculator',
+    path: '/tools/ssc-chsl-answer-key-calculator',
+    title: 'SSC CHSL Answer Key Checker 2026 — Tier-I & Tier-II Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC CHSL response sheet to check Tier-I score (+2 / -0.50, qualifying) and Tier-II merit marks out of 360, computer and typing qualifying status, category and post-group-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC CHSL answer key checker, SSC CHSL score calculator, SSC CHSL Tier 2 marks 360, SSC CHSL rank predictor, SSC CHSL cutoff',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
     subTab: 'calculator',
     routeKey: 'tools/rrb-score-calculator',
     path: '/tools/rrb-score-calculator',
