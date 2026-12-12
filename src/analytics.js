@@ -72,7 +72,6 @@ function installTelegramClickListener() {
 
 function maybeLoadGa() {
   if (!isValidGaMeasurementId(gaMeasurementId)) return false;
-  if (!hasAnalyticsConsent()) return false;
   const loadedNow = ensureGtagLoaded(gaMeasurementId);
   // ensureGtagLoaded returns false when the script was already injected
   // (e.g. by App.jsx's deferred telemetry, which sends its own page_view),
@@ -93,7 +92,7 @@ export function initAnalytics() {
   maybeLoadGa();
 
   window.addEventListener('railwayprep:consent-change', (event) => {
-    if (event?.detail?.status === 'accepted') maybeLoadGa();
+    maybeLoadGa();
   });
   window.addEventListener('storage', (event) => {
     if (event.key === CONSENT_STORAGE_KEY) maybeLoadGa();

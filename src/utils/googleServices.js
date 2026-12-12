@@ -74,9 +74,10 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
 export function ensureGtagLoaded(gaId = '') {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   if (!isValidGaMeasurementId(gaId)) return false;
-  // Central consent gate: every caller (src/analytics.js, App.jsx deferred
-  // telemetry) is blocked until the user accepts non-essential cookies.
-  if (!hasAnalyticsConsent()) return false;
+  // Google Consent Mode (advanced): gtag loads for everyone, but storage
+  // stays denied until the visitor accepts non-essential cookies. Denied
+  // visitors send only cookieless, anonymised pings so GA4 active-user
+  // counts are not limited to the minority who tap Accept.
 
   if (!window.dataLayer) window.dataLayer = [];
   if (typeof window.gtag !== 'function') {
@@ -90,7 +91,13 @@ export function ensureGtagLoaded(gaId = '') {
       'script[data-rp-gtag="1"], script[src*="googletagmanager.com/gtag/js"]'
     )
   ) {
-    // Already injected via static HTML <head> (which fires initial page_view automatically)
+    const granted = hasAnalyticsConsent() ? 'granted' : 'denied';
+    window.gtag('consent', 'update', {
+      analytics_storage: granted,
+      ad_storage: granted,
+      ad_user_data: granted,
+      ad_personalization: granted,
+    });
     return false;
   }
 
@@ -100,6 +107,14 @@ export function ensureGtagLoaded(gaId = '') {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
   document.head.appendChild(s);
 
+  const granted = hasAnalyticsConsent() ? 'granted' : 'denied';
+  window.gtag('consent', 'default', {
+    analytics_storage: granted,
+    ad_storage: granted,
+    ad_user_data: granted,
+    ad_personalization: granted,
+    wait_for_update: 500,
+  });
   window.gtag('js', new Date());
   window.gtag('config', gaId, { send_page_view: false, anonymize_ip: true });
   return true;
@@ -108,7 +123,6 @@ export function ensureGtagLoaded(gaId = '') {
 export function trackPageView(pagePath, pageTitle, gaId = '') {
   try {
     if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-    if (!hasAnalyticsConsent()) return;
     if (gaId && !isValidGaMeasurementId(gaId)) return;
     window.gtag('event', 'page_view', {
       page_path: pagePath || window.location.pathname,
@@ -139,9 +153,7 @@ export function ensureClarityLoaded(clarityId = '') {
 export function trackEvent(eventName, params = {}) {
   try {
     if (typeof window === 'undefined') return;
-    // Don't queue events in dataLayer before consent — they would otherwise
-    // be sent retroactively if the user accepts later in the session.
-    if (!hasAnalyticsConsent()) return;
+    // Consent Mode handles storage: denied = cookieless ping only.
     if (typeof window.gtag !== 'function') {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() {
