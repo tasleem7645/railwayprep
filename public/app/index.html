@@ -8,50 +8,6 @@
 <link rel="canonical" href="https://railwayprep.com/app" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#102A43" />
-    <!-- GA4 early capture: load gtag.js in <head> so the initial page_view
-         is queued on HTML parse, before the React bundle downloads. Search
-         visitors who bounce within seconds on prerendered pages are counted
-         instead of being lost while the bundle loads. Consent Mode default
-         mirrors src/utils/googleServices.js readConsentPrefs(): storage is
-         denied unless the visitor previously accepted. The bundle detects
-         this script (data-rp-gtag) and does not resend the initial
-         page_view; it only sends consent updates and route-change views.
-         Keep the ID in sync with the VITE_GA_MEASUREMENT_ID fallback in
-         src/analytics.js / src/config/monetizationConfig.js. -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <script async data-rp-gtag="1" src="https://www.googletagmanager.com/gtag/js?id=G-QZ0E3GB70N"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      window.gtag = gtag;
-      (function () {
-        var analytics = 'denied';
-        var ads = 'denied';
-        try {
-          var saved = JSON.parse(window.localStorage.getItem('railwayprep_cookie_consent_v1') || 'null');
-          if (saved && saved.prefs) {
-            analytics = saved.prefs.analytics ? 'granted' : 'denied';
-            ads = saved.prefs.ads ? 'granted' : 'denied';
-          } else if (saved && saved.status === 'accepted') {
-            analytics = 'granted';
-            ads = 'granted';
-          }
-        } catch (e) {}
-        gtag('consent', 'default', {
-          analytics_storage: analytics,
-          ad_storage: ads,
-          ad_user_data: ads,
-          ad_personalization: ads,
-          wait_for_update: 500
-        });
-      })();
-      gtag('js', new Date());
-      gtag('config', 'G-QZ0E3GB70N', { send_page_view: false, anonymize_ip: true });
-      gtag('event', 'page_view', {
-        page_path: window.location.pathname + window.location.search,
-        page_title: document.title
-      });
-    </script>
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F5F8FC;color:#1C2733}
   .wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
@@ -77,7 +33,9 @@
 <body>
 <div class="wrap">
   <div class="card">
+    <p style="margin:0 0 14px;text-align:left"><a href="https://railwayprep.com/" style="color:#1D4E79;font-weight:800;text-decoration:none">&larr; Back to RailwayPrep</a></p>
     <img class="logo" src="/logo.jpg" alt="RailwayPrep logo" />
+    <div id="inAppNote" style="display:none;background:#EAF2FA;border-radius:12px;padding:12px 14px;margin:14px 0;text-align:left;line-height:1.6;color:#102A43"></div>
     <h1>Get the RailwayPrep App</h1>
     <p class="sub">Free for Android phones. 1,075+ RRB mock tests, 21,483+ solved PYQs,
       smart notes, daily quiz and the answer key checker — in one app.</p>
@@ -141,6 +99,39 @@
       if (v.apkUrl) document.getElementById('downloadBtn').href = v.apkUrl;
     })
     .catch(function () {});
+
+  // If this page opened inside the Android app, say so clearly, give a
+  // way back home, and make the download button actually work there:
+  // v1.0.3+ downloads in-app via the native bridge; older apps have no
+  // WebView download handler, so we point at the www host, which the app
+  // opens in the phone browser where the APK downloads normally.
+  (function () {
+    var inApp = false;
+    try {
+      inApp = new URLSearchParams(location.search).get('app') === 'android'
+        || Boolean(localStorage.getItem('railwayprep_android_app_version'))
+        || Boolean(window.RailwayPrepNative);
+    } catch (e) {}
+    if (!inApp) return;
+    var note = document.getElementById('inAppNote');
+    note.style.display = 'block';
+    note.innerHTML = '<strong>You are already using the RailwayPrep app.</strong> '
+      + 'Updating is optional &mdash; your tests, notes and quiz already update '
+      + 'automatically. To go back, tap <strong>Back to RailwayPrep</strong> above '
+      + 'or press your phone back button.';
+    var btn = document.getElementById('downloadBtn');
+    btn.addEventListener('click', function (e) {
+      if (window.RailwayPrepNative && window.RailwayPrepNative.downloadUpdate) {
+        e.preventDefault();
+        btn.textContent = 'Downloading update…';
+        window.RailwayPrepNative.downloadUpdate(
+          new URL(btn.getAttribute('href'), location.origin).href);
+      } else {
+        e.preventDefault();
+        location.href = 'https://www.railwayprep.com/downloads/railwayprep.apk';
+      }
+    });
+  })();
 
   // PWA install option when the browser offers it.
   var deferredPrompt = null;
