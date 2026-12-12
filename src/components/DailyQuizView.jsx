@@ -18,6 +18,7 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import TelegramCta from './TelegramCta';
 import ContinueTestsSection from './ContinueTestsSection';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
+import CmsPublished from './CmsPublished';
 import {
   getSavedSession,
   saveSavedSession,
@@ -185,6 +186,7 @@ export default function DailyQuizView({
         </p>
       </div>
 
+      <CmsPublished kinds={['daily_quiz', 'notification']} />
       {section === null ? (
         <>
           <ServiceHub

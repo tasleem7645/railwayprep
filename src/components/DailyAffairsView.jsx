@@ -7,6 +7,7 @@ import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
 import AiInlineActionCard from './AiInlineActionCard';
 import TelegramCta from './TelegramCta';
+import CmsPublished from './CmsPublished';
 
 export default function DailyAffairsView({
   user = null,
@@ -135,6 +136,7 @@ export default function DailyAffairsView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-7 sm:space-y-9">
+      <CmsPublished kinds={['current_affairs', 'notification']} />
       {/* Header — Option A light premium */}
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
