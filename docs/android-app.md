@@ -43,6 +43,19 @@ keystore or students will have to uninstall before updating.
 4. Update `public/app-version.json` (version, versionCode, sizeBytes).
 5. Commit and deploy; students on the old version see the update banner.
 
+## Version 1.0.1 crash fix
+
+Version 1.0.0 crashed on launch ("RailwayPrep keeps stopping"). The manual
+build had packed the Kotlin-multiplatform metadata jars of
+`androidx.collection` (and missed `viewpager`, `dynamicanimation`, `window`,
+`listenablefuture`, and emoji2's `libs/repackaged.jar`), so classes such as
+`androidx.collection.LruCache`/`ArrayMap` were absent from the dex and
+AppCompat died during activity creation. 1.0.1 adds the `-jvm` variant and
+the missing libraries; verify with a dex missing-class check before release
+(only the optional `androidx.window.extensions`/`sidecar` OEM interfaces may
+remain absent, as in a normal Gradle build). `scripts/build-android-apk-manual.sh`
+is the manual build used when Gradle cannot reach Maven.
+
 A ready-made GitHub Actions workflow is kept at
 `.github/workflows/build-android-apk.yml` in the maintainer checkout. It
 could not be pushed through the GitHub connector (the integration has no

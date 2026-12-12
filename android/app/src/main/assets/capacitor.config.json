@@ -1,0 +1,22 @@
+{
+	"appId": "com.railwayprep.app",
+	"appName": "RailwayPrep",
+	"webDir": "app-www",
+	"server": {
+		"url": "https://railwayprep.com/?app=android&appv=1.0.1",
+		"cleartext": false,
+		"androidScheme": "https"
+	},
+	"android": {
+		"backgroundColor": "#102A43"
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 1200,
+			"launchAutoHide": true,
+			"backgroundColor": "#102A43",
+			"androidScaleType": "CENTER_CROP",
+			"showSpinner": false
+		}
+	}
+}
