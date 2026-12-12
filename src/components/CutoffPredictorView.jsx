@@ -38,14 +38,35 @@ const LABEL = 'block text-[12px] font-extrabold tracking-[0.08em] uppercase text
 const SELECT =
   'w-full rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-3 py-2.5 text-[15px] font-semibold text-[#102A43] outline-none focus:border-[#C24E0A]';
 
+// "All India" is only a toppers/distribution VIEW. A student's own zone is
+// always one specific RRB zone — never ALL.
+const SPECIFIC_ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
+const isSpecificZone = (code) => SPECIFIC_ZONES.some((z) => z.code === code);
+// Shared with the Answer Key Checker so the student's zone is remembered.
+const ZONE_STORAGE_KEY = 'railwayprep_ak_zone';
+
+function storedMyZone() {
+  try {
+    const z = localStorage.getItem(ZONE_STORAGE_KEY);
+    return isSpecificZone(z) ? z : ''; // a stored ALL is not a student's zone
+  } catch {
+    return '';
+  }
+}
+
 function initialParams() {
-  const fallback = { exam: 'ntpc-grad-2025', zone: 'ALL', category: 'ALL', marks: '' };
+  const fallback = { exam: 'ntpc-grad-2025', zone: 'ALL', myZone: '', category: 'ALL', marks: '' };
   if (typeof window === 'undefined') return fallback;
   try {
     const sp = new URLSearchParams(window.location.search || '');
+    const urlZone = sp.get('zone');
+    const myZone = isSpecificZone(urlZone) ? urlZone : storedMyZone();
     return {
       exam: RANK_EXAM_PRESETS.some((p) => p.id === sp.get('exam')) ? sp.get('exam') : fallback.exam,
-      zone: sp.get('zone') || 'ALL',
+      // Toppers/distribution view zone: ALL is a valid view. Defaults to the
+      // student's own zone when one is already known.
+      zone: urlZone === 'ALL' || isSpecificZone(urlZone) ? urlZone : myZone || 'ALL',
+      myZone,
       category: sp.get('category') || 'ALL',
       marks: sp.get('marks') || '',
     };
@@ -113,7 +134,11 @@ function TopList({ title, rows }) {
 export default function CutoffPredictorView({ onNavigateTab, user = null, profile = null, hasPassPro = false, onOpenAuth = null, onOpenPassPro = null }) {
   const [init] = useState(initialParams);
   const [examPreset, setExamPreset] = useState(init.exam);
-  const [zoneCode, setZoneCode] = useState(init.zone);
+  // View zone for toppers/distribution (ALL = All India view, allowed).
+  const [viewZoneCode, setViewZoneCode] = useState(init.zone);
+  // The student's own RRB zone for personal rank/cutoff ('' = not chosen yet).
+  const [myZone, setMyZone] = useState(init.myZone);
+  const [personalData, setPersonalData] = useState(null);
   const [category, setCategory] = useState(init.category);
   const [marks, setMarks] = useState(init.marks);
   const [data, setData] = useState(null);
@@ -124,9 +149,18 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   const verdictRef = useRef(null);
   const scrolledForRef = useRef('');
 
+  const chooseMyZone = (code) => {
+    if (!isSpecificZone(code)) return;
+    setMyZone(code);
+    setViewZoneCode(code); // keep the toppers zone view in sync with their zone
+    try { localStorage.setItem(ZONE_STORAGE_KEY, code); } catch { /* storage unavailable */ }
+  };
+
   const handleCheckerResult = ({ examPreset: presetId, marks: score, zoneCode: z, category: c }) => {
     if (presetId && RANK_EXAM_PRESETS.some((p) => p.id === presetId)) setExamPreset(presetId);
-    if (z) setZoneCode(z);
+    // Only a specific zone can become the student's zone — never ALL.
+    if (isSpecificZone(z)) chooseMyZone(z);
+    else if (myZone) { try { localStorage.setItem(ZONE_STORAGE_KEY, myZone); } catch { /* ignore */ } }
     if (c) setCategory(c);
     if (score !== null && score !== undefined && Number.isFinite(Number(score))) {
       setMarks(String(score));
@@ -140,7 +174,8 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   };
 
   const preset = RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
-  const zone = RRB_ZONES.find((z) => z.code === zoneCode) || RRB_ZONES[0];
+  const viewZone = RRB_ZONES.find((z) => z.code === viewZoneCode) || RRB_ZONES[0];
+  const myZoneObj = SPECIFIC_ZONES.find((z) => z.code === myZone) || null;
   const marksNum = marks === '' ? null : Number(marks);
 
   useEffect(() => {
@@ -148,28 +183,41 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
     setLoading(true);
     setError('');
     const t = setTimeout(() => {
-      fetchCutoffPredictor({ examPreset, zoneCode, category, marks: marksNum })
+      fetchCutoffPredictor({ examPreset, zoneCode: viewZoneCode, category, marks: marksNum })
         .then((d) => { if (alive) setData(d); })
-        .catch(() => { if (alive) setError('Live student data could not be loaded right now. The benchmark estimate below still works — please retry in a minute.'); })
+        .catch(() => { if (alive) setError('Live student data could not be loaded right now. Please retry in a minute.'); })
         .finally(() => { if (alive) setLoading(false); });
     }, 250);
     return () => { alive = false; clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [examPreset, zoneCode, category, marks]);
+  }, [examPreset, viewZoneCode, category, marks]);
 
+  // Personal prediction always uses the student's own zone. When they browse
+  // a different toppers view zone, fetch their zone's slice separately so the
+  // verdict never silently becomes the view zone's (or All India's) cutoff.
+  useEffect(() => {
+    if (!myZone || myZone === viewZoneCode) { setPersonalData(null); return undefined; }
+    let alive = true;
+    const t = setTimeout(() => {
+      fetchCutoffPredictor({ examPreset, zoneCode: myZone, category, marks: marksNum })
+        .then((d) => { if (alive) setPersonalData(d); })
+        .catch(() => { if (alive) setPersonalData(null); });
+    }, 250);
+    return () => { alive = false; clearTimeout(t); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [examPreset, myZone, viewZoneCode, category, marks]);
+
+  const personalSource = myZone ? (myZone === viewZoneCode ? data : personalData) : null;
   const slice = useMemo(() => {
-    if (!data?.slices) return null;
-    if (zoneCode !== 'ALL' && category !== 'ALL') return data.slices.zone_category;
-    if (zoneCode !== 'ALL') return data.slices.zone;
-    if (category !== 'ALL') return data.slices.category;
-    return data.slices.all_india;
-  }, [data, zoneCode, category]);
+    if (!personalSource?.slices) return null;
+    return category !== 'ALL' ? personalSource.slices.zone_category : personalSource.slices.zone;
+  }, [personalSource, category]);
 
   const range = useMemo(
-    () => estimateCutoffRange({ examPreset, zoneCode, category, slice }),
-    [examPreset, zoneCode, category, slice]
+    () => (myZone ? estimateCutoffRange({ examPreset, zoneCode: myZone, category, slice }) : null),
+    [examPreset, myZone, category, slice]
   );
-  const position = cutoffPosition(marksNum, range);
+  const position = range ? cutoffPosition(marksNum, range) : null;
   const totalStudents = Number(data?.slices?.all_india?.n || 0);
   const distBuckets = data?.distributions?.[distTab] || [];
 
@@ -177,17 +225,21 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
     if (onNavigateTab) { e.preventDefault(); onNavigateTab(tab); }
   };
   const [copied, setCopied] = useState(false);
-  const zoneLabel = zoneCode === 'ALL' ? 'All India' : `${zone.name} (${zone.code})`;
+  const zoneLabel = viewZoneCode === 'ALL' ? 'All India (view)' : `${viewZone.name} (${viewZone.code})`;
+  const myZoneLabel = myZoneObj ? `${myZoneObj.name} (${myZoneObj.code})` : '';
   const categoryLabel = category === 'ALL' ? 'All categories' : category;
   const shareUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/cutoff-predictor?exam=${examPreset}&zone=${zoneCode}&category=${category}#toppers`
+    ? `${window.location.origin}/cutoff-predictor?exam=${examPreset}&zone=${viewZoneCode}&category=${category}#toppers`
     : 'https://railwayprep.com/cutoff-predictor#toppers';
   const topScore = data?.top10_all_india?.[0]?.raw_score;
   const shareText = `${preset.label} — All India toppers and marks distribution (${totalStudents} student scores on RailwayPrep${topScore != null ? `, top score ${Number(topScore).toFixed(2)}` : ''}). See zone/category toppers and download the full analysis:`;
   const copyShare = async () => {
     try { await navigator.clipboard.writeText(`${shareText} ${shareUrl}`); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
   };
-  const downloadPdf = () => exportMarksAnalysisPdf({ examLabel: preset.label, zoneLabel, categoryLabel, marks: marksNum, range, data });
+  // PDF carries the personal range only when a zone is chosen (range is null
+  // otherwise, so no All-India figure is presented as the student's cutoff).
+  const pdfData = myZone ? personalSource : data;
+  const downloadPdf = () => exportMarksAnalysisPdf({ examLabel: preset.label, zoneLabel: myZone ? myZoneLabel : zoneLabel, categoryLabel, marks: marksNum, range, data: pdfData });
   const downloadCsv = () => exportToppersCsv({ examLabel: preset.label, examPreset, zoneLabel, categoryLabel, data });
 
   return (
@@ -203,7 +255,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         </h1>
         <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-[#3D4A57] max-w-3xl">
           Paste your official response-sheet link below — your score is calculated automatically and
-          your estimated cutoff range appears right here, from scores students have actually submitted
+          your estimated cutoff range for your own RRB zone appears right here, from scores students have actually submitted
           on RailwayPrep, with the sample size shown honestly. This is an estimate,{' '}
           <strong>not the official RRB cutoff</strong>.
         </p>
@@ -236,13 +288,14 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             </select>
           </div>
           <div>
-            <label htmlFor="tp-zone" className={LABEL}>RRB Zone</label>
-            <select id="tp-zone" className={SELECT} value={zoneCode} onChange={(e) => setZoneCode(e.target.value)}>
-              <option value="ALL">All Zones (All India)</option>
-              {RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => (
+            <label htmlFor="tp-zone" className={LABEL}>Zone view — toppers &amp; distribution</label>
+            <select id="tp-zone" className={SELECT} value={viewZoneCode} onChange={(e) => setViewZoneCode(e.target.value)}>
+              <option value="ALL">All Zones — All India view</option>
+              {SPECIFIC_ZONES.map((z) => (
                 <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
               ))}
             </select>
+            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">View only. Your own rank &amp; cutoff use your RRB zone, selected below.</p>
           </div>
           <div>
             <label htmlFor="tp-cat" className={LABEL}>Category</label>
@@ -259,7 +312,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
 
         <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
           <TopList title="Top 10 — All India" rows={data?.top10_all_india} />
-          <TopList title={zoneCode === 'ALL' ? 'Top 10 — Zone (select a zone above)' : `Top 10 — ${zone.name}`} rows={data?.top10_zone} />
+          <TopList title={viewZoneCode === 'ALL' ? 'Top 10 — Zone (pick a zone in Zone view)' : `Top 10 — ${viewZone.name}`} rows={data?.top10_zone} />
           <TopList title={category === 'ALL' ? 'Top 10 — Category (select above)' : `Top 10 — ${category}`} rows={data?.top10_category} />
         </div>
 
@@ -267,7 +320,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Marks range distribution
         </h3>
         <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Distribution slice">
-          {[['all_india', 'All India'], ['zone', 'Zone'], ['category', 'Category'], ['selected', 'Zone + Category']].map(([key, label]) => (
+          {[['all_india', 'All India'], ['zone', viewZoneCode === 'ALL' ? 'Zone view' : `Zone (${viewZoneCode})`], ['category', 'Category'], ['selected', 'Zone + Category']].map(([key, label]) => (
             <button key={key} type="button" role="tab" aria-selected={distTab === key} onClick={() => setDistTab(key)}
               className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${distTab === key ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'}`}>
               {label}
@@ -281,7 +334,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2.5">
-          <button type="button" disabled={!data} onClick={downloadPdf}
+          <button type="button" disabled={!pdfData} onClick={downloadPdf}
             className="inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50">
             <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
           </button>
@@ -332,11 +385,21 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         </h2>
         <p className="mt-1.5 text-[14px] text-[#5B6570]">
           {fromAnswerKey
-            ? 'Your score, zone and category are filled in from your answer key. Adjust anything below to compare.'
-            : 'Select exam, zone and category and type your marks — the same prediction, without the link.'}
+            ? 'Your score is filled in from your answer key. Confirm your own RRB zone below — your cutoff is decided zone-wise.'
+            : 'Type your marks and select your own RRB zone — the same prediction, without the link. All India above is only a toppers view, never your zone.'}
         </p>
 
-        <div className="mt-6 max-w-sm">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+          <div>
+            <label htmlFor="cp-my-zone" className={LABEL}>Your RRB Zone *</label>
+            <select id="cp-my-zone" className={SELECT} value={myZone} onChange={(e) => chooseMyZone(e.target.value)} required>
+              <option value="" disabled>Select your RRB zone</option>
+              {SPECIFIC_ZONES.map((z) => (
+                <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">Cutoff and merit are zone-wise, so one specific zone is required. Remembered on this device.</p>
+          </div>
           <div>
             <label htmlFor="cp-marks" className={LABEL}>Your Marks (of {preset.maxMarks})</label>
             <input
@@ -351,7 +414,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
               value={marks}
               onChange={(e) => setMarks(e.target.value)}
             />
-            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">Exam, zone and category are selected in the Toppers section above.</p>
+            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">Exam and category are selected in the Toppers section above.</p>
           </div>
         </div>
         <p className="mt-3 text-[13px] text-[#5B6570]">
@@ -365,10 +428,32 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
 
       {/* Verdict */}
       <section ref={verdictRef} className={`${CARD} mt-5 p-6 sm:p-8 scroll-mt-24`} aria-live="polite">
+        {!myZone ? (
+          <div>
+            <h2 className="flex items-center gap-2 text-[20px] font-extrabold text-[#102A43]">
+              <MapPin className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
+              Select your RRB zone to see zone rank &amp; cutoff
+            </h2>
+            <p className="mt-1.5 text-[14px] leading-relaxed text-[#5B6570]">
+              RRB cutoff and merit are decided zone-wise, so your prediction needs your own zone.
+              All India above is only a toppers and distribution view — it is not your zone cutoff.
+              Tap your zone{marksNum !== null ? ' and your verdict appears here' : ''}:
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SPECIFIC_ZONES.map((z) => (
+                <button key={z.code} type="button" onClick={() => chooseMyZone(z.code)}
+                  className="rounded-full border border-[#C3CCD4] bg-[#FFFFFF] px-3.5 py-2 text-[13px] font-bold text-[#102A43] hover:border-[#C24E0A] hover:text-[#B34A08]">
+                  {z.name} <span className="font-semibold text-[#5B6570]">({z.code})</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+        <>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[12px] font-extrabold tracking-[0.1em] uppercase text-[#5B6570]">
-              Estimated cutoff range · {zoneCode === 'ALL' ? 'All India' : zone.name} · {category === 'ALL' ? 'All categories' : category}
+              Estimated cutoff range · Your zone: {myZoneObj.name} ({myZoneObj.code}) · {category === 'ALL' ? 'All categories' : category}
             </p>
             <p className="mt-1 text-[34px] sm:text-[42px] font-extrabold text-[#102A43] leading-none tabular-nums">
               {range.low} – {range.high}
@@ -403,6 +488,8 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             Estimate based on RailwayPrep student data, not the official RRB cutoff.
           </p>
         </div>
+        </>
+        )}
 
         {loading && (
           <p className="mt-3 inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#5B6570]">
@@ -414,10 +501,10 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         {data?.slices && (
           <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[
-              ['All India', data.slices.all_india],
-              ['Your zone', data.slices.zone],
+              ['All India (view)', data.slices.all_india],
+              ...(myZone && personalSource?.slices ? [[`Your zone — ${myZoneObj.name}`, personalSource.slices.zone]] : []),
               ['Your category', data.slices.category],
-              ['Zone + category', data.slices.zone_category],
+              ...(myZone && personalSource?.slices ? [['Your zone + category', personalSource.slices.zone_category]] : []),
             ].map(([label, s]) => (
               <div key={label} className="rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] p-3.5">
                 <p className="text-[11.5px] font-extrabold tracking-wide uppercase text-[#5B6570]">{label}</p>
@@ -437,7 +524,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
 
         <button
           type="button"
-          disabled={!data}
+          disabled={!pdfData}
           onClick={downloadPdf}
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-5 py-3 text-[15px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50"
         >

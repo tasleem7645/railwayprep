@@ -193,7 +193,7 @@ const DEFAULT_CAT_SHARES = { UR: 0.38, OBC: 0.32, EWS: 0.11, SC: 0.13, ST: 0.06 
 export function computeCrowdTcsNormalization({
   rawScore = 0,
   maxMarks = 100,
-  difficultyId = 'moderate',
+  difficultyId = 'auto',
   shiftStats = null,
   examShifts = null,
 }) {
@@ -236,7 +236,7 @@ export function computeCrowdTcsNormalization({
   return {
     ...baseEst,
     method: 'difficulty_est',
-    methodLabel: `${baseEst.difficulty?.label || 'Moderate'} Est.`,
+    methodLabel: 'Automatic — updates as students check',
   };
 }
 
@@ -480,7 +480,7 @@ export async function fetchShiftRankAndPrediction({
   maxMarks = 100,
   accuracy = 0,
   isSampleDemo = false,
-  difficultyId = 'moderate',
+  difficultyId = 'auto',
 }) {
   const testDesc = getPresetMeta(examPreset, maxMarks);
   const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode, postId);

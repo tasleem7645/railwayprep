@@ -152,9 +152,19 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
   };
 }
 
-export function estimateNormalizedScore(rawScore, maxMarks = 75, difficultyId = 'moderate') {
+export function estimateNormalizedScore(rawScore, maxMarks = 75, difficultyId = 'auto') {
   const safeMax = Math.max(1, Number(maxMarks || 75));
   const safeRaw = Math.max(0, Number(rawScore || 0));
+  // Automatic: students never judge shift difficulty. Without enough
+  // submitted shift data there is no invented boost — normalised = raw.
+  // computeCrowdTcsNormalization replaces this once real shift data exists.
+  if (!difficultyId || difficultyId === 'auto') {
+    return {
+      normalizedScore: Number(Math.min(safeMax, safeRaw).toFixed(2)),
+      boost: 0,
+      difficulty: { id: 'auto', label: 'Automatic (from student data)', bonusRatio: 0, badge: 'Auto' },
+    };
+  }
   const lvl = SHIFT_DIFFICULTY_LEVELS.find((l) => l.id === difficultyId) || SHIFT_DIFFICULTY_LEVELS[1];
   // Scale bonus gently so scores near top saturate cleanly under maxMarks
   const headroom = Math.max(0, 1 - safeRaw / safeMax);

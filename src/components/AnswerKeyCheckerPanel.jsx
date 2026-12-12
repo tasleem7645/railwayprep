@@ -54,7 +54,6 @@ import {
 import {
   CUTOFF_CATEGORIES,
   RRB_ZONES,
-  SHIFT_DIFFICULTY_LEVELS,
   PARAMEDICAL_POSTS,
   getParamedicalMinimumQualifying,
   evaluateCutoffStatus,
@@ -92,7 +91,8 @@ import { lazyWithRetry } from '../utils/chunkRecovery';
 
 const AnswerKeyVisualAnalytics = lazyWithRetry(() => import('./AnswerKeyVisualAnalytics'), lazy);
 
-const ZONES_LIST = RRB_ZONES;
+const ZONES_LIST = RRB_ZONES.filter((z) => z.code !== 'ALL');
+const isValidZone = (code) => ZONES_LIST.some((z) => z.code === code);
 
 const OPTION_LABELS = { 1: 'A / 1', 2: 'B / 2', 3: 'C / 3', 4: 'D / 4' };
 
@@ -182,9 +182,9 @@ export default function AnswerKeyCheckerPanel({
   const [manualScoreInput, setManualScoreInput] = useState('68.67');
   const [category, setCategory] = useState(() => { try { return localStorage.getItem('railwayprep_ak_category') || 'UR'; } catch { return 'UR'; } });
   const [reservation, setReservation] = useState('none');
-  const [zoneCode, setZoneCode] = useState(() => { try { return localStorage.getItem('railwayprep_ak_zone') || 'ALL'; } catch { return 'ALL'; } });
+  const [zoneCode, setZoneCode] = useState(() => { try { const z = localStorage.getItem('railwayprep_ak_zone'); return isValidZone(z) ? z : ''; } catch { return ''; } });
   const [paramedicalPostId, setParamedicalPostId] = useState('all');
-  const [difficultyId, setDifficultyId] = useState('moderate');
+  const difficultyId = 'auto'; // shift difficulty is estimated from student data, never asked
   const [copiedTelegramInvite, setCopiedTelegramInvite] = useState(false);
 
   // Telemetry + Addon Panels
@@ -214,7 +214,8 @@ export default function AnswerKeyCheckerPanel({
   useEffect(() => {
     try {
       localStorage.setItem('railwayprep_ak_category', category);
-      localStorage.setItem('railwayprep_ak_zone', zoneCode);
+      if (isValidZone(zoneCode)) localStorage.setItem('railwayprep_ak_zone', zoneCode);
+      else localStorage.removeItem('railwayprep_ak_zone');
     } catch { /* private mode */ }
   }, [category, zoneCode]);
 
@@ -479,7 +480,7 @@ export default function AnswerKeyCheckerPanel({
       examPreset: result.examPreset || examPreset,
       category,
       reservation,
-      zoneCode,
+      zoneCode: zoneCode || 'ALL',
       postId: (result.examPreset || examPreset) === 'paramedical-2026' ? paramedicalPostId : 'all',
       rawScore: activeMeritScore,
       maxMarks: activeMeritMax || activePresetObj.maxMarks,
@@ -941,10 +942,10 @@ export default function AnswerKeyCheckerPanel({
   return (
     <div className="space-y-5">
       {/* TOP EXAM TRACK SWITCHER + VISUAL STEP WORKFLOW */}
-      <div className="rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-6 shadow-sm space-y-4">
+      <div className="rounded-2xl bg-white border border-[#DFE3E8] p-3.5 sm:p-6 shadow-sm space-y-3 sm:space-y-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7E8C5] text-[#1E7A46] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mb-2 whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
+            <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] border border-[#A7E8C5] text-[#1E7A46] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mb-2 whitespace-nowrap max-w-full overflow-hidden text-ellipsis">
               <Sparkles className="w-3.5 h-3.5" />
               <span>FREE · Score, rank &amp; cutoff</span>
             </div>
@@ -956,10 +957,8 @@ export default function AnswerKeyCheckerPanel({
                   : 'RRB Answer Key Checker — Score, Rank and Cutoff'}
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#5B6570] mt-1.5 leading-relaxed">
-              Paste your RRB answer key link and see your score and All India rank instantly. Marks after negative marking and the expected cutoff for your zone are included.
-            </p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <p className="text-sm sm:text-base text-[#5B6570] mt-1.5 leading-relaxed">Paste your answer key link — score and All India rank in seconds.</p>
+            <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-2">
               <div className="hidden sm:inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#DFE3E8] text-xs">
                 <span className="text-[10px] font-bold uppercase text-[#1D6FB8]">Direct Link:</span>
                 <code className="font-mono text-[11px] sm:text-xs font-semibold text-[#1D6FB8] select-all">
@@ -987,7 +986,7 @@ export default function AnswerKeyCheckerPanel({
               <button
                 type="button"
                 onClick={handleLoadSample}
-                className="px-3.5 py-2 rounded-xl bg-[#FFF3EA] hover:bg-[#FFF3EA] border border-[#F0C9A8] text-[#C24E0A] text-xs font-bold flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+                className="hidden sm:flex px-3.5 py-2 rounded-xl bg-[#FFF3EA] hover:bg-[#FFF3EA] border border-[#F0C9A8] text-[#C24E0A] text-xs font-bold items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Try Sample Shift Demo</span>
@@ -1021,7 +1020,7 @@ export default function AnswerKeyCheckerPanel({
         </div>
 
         {/* Dedicated Exam Calculator Quick Links */}
-        <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-2 border-t border-[#DFE3E8] overflow-x-auto no-scrollbar">
+        <div className="hidden sm:flex flex-nowrap sm:flex-wrap items-center gap-2 pt-2 border-t border-[#DFE3E8] overflow-x-auto no-scrollbar">
           <span className="text-[10px] font-black uppercase text-[#5B6570] mr-1 shrink-0">Exam Shortcuts:</span>
           {QUICK_EXAM_SWITCHER.map((item) => {
             const isCurr = initialRouteKey === item.route || examPreset === item.preset;
@@ -1349,18 +1348,50 @@ export default function AnswerKeyCheckerPanel({
             </div>
           )}
 
-          <details key={result ? 'details-result' : 'details-new'} open={Boolean(result)} className="group rounded-xl border border-[#DFE3E8] bg-white">
+          {/* SUBMIT & RESET */}
+          <div className="flex gap-2.5">
+            <button
+              type="button"
+              disabled={fetchingUrl}
+              onClick={() => {
+                if (inputTab === 'url') handleFetchAndCalculateUrl();
+                else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
+                else computeManualResult();
+              }}
+              className="flex-1 min-h-[52px] py-3.5 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm"
+            >
+              {fetchingUrl
+                ? 'Checking your answer key…'
+                : inputTab === 'manual'
+                ? 'Check My Rank & Cutoff'
+                : 'Check My Score & Rank'}
+            </button>
+            {result && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="px-3.5 py-3 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[#3D4A57] font-bold text-xs cursor-pointer"
+                title="Reset"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <details className="group rounded-xl border border-[#DFE3E8] bg-white">
             <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-bold text-[#102A43] [&::-webkit-details-marker]:hidden">
-              <span>Add details (optional) — Category, Zone</span>
+              <span>Category &amp; zone</span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B6570] whitespace-nowrap shrink-0">
-                {category} · {zoneCode === 'ALL' ? 'All India' : zoneCode}
+                {category} · {zoneCode || 'Select zone'}
                 <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
               </span>
             </summary>
             <div className="space-y-3 border-t border-[#DFE3E8] p-3">
           {/* MARKING RULES (Only for URL/HTML modes) */}
           {inputTab !== 'manual' && (
-            <div className="p-3.5 rounded-2xl bg-white border border-[#DFE3E8] space-y-2.5">
+            <details className="rounded-2xl border border-[#DFE3E8] bg-white">
+              <summary className="cursor-pointer list-none px-3.5 py-2.5 text-xs font-bold text-[#5B6570] [&::-webkit-details-marker]:hidden">Advanced marking options</summary>
+            <div className="p-3.5 pt-1 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-[#3D4A57]">Marking rule (official rule is selected):</span>
                 <div className="flex flex-wrap items-center gap-1 bg-white p-1 rounded-xl border border-[#DFE3E8]">
@@ -1399,6 +1430,7 @@ export default function AnswerKeyCheckerPanel({
                 </label>
               </div>
             </div>
+            </details>
           )}
 
           {/* RANK & RESERVATION CONTROLS */}
@@ -1449,30 +1481,18 @@ export default function AnswerKeyCheckerPanel({
                   value={zoneCode}
                   onChange={(e) => setZoneCode(e.target.value)}
                   className="w-full rounded-xl bg-white border border-[#DFE3E8] px-2.5 py-2 text-xs font-bold text-[#102A43]"
+                  aria-label="Select your RRB zone"
                 >
+                  <option value="" disabled>Select your RRB zone</option>
                   {ZONES_LIST.map((z) => (
                     <option key={z.code} value={z.code}>
-                      {z.code === 'ALL' ? 'All-India Average' : `${z.name} (${z.competition})`}
+                      {z.name} ({z.competition})
                     </option>
                   ))}
                 </select>
               </div>
             </div>
 
-            <div>
-              <label className="text-[10px] font-bold text-[#5B6570] block mb-1">How tough was your shift? (optional)</label>
-              <select
-                value={difficultyId}
-                onChange={(e) => setDifficultyId(e.target.value)}
-                className="w-full rounded-xl bg-white border border-[#DFE3E8] px-2.5 py-2 text-xs font-bold text-[#102A43]"
-              >
-                {SHIFT_DIFFICULTY_LEVELS.map((lvl) => (
-                  <option key={lvl.id} value={lvl.id}>
-                    {lvl.label} ({lvl.badge})
-                  </option>
-                ))}
-              </select>
-            </div>
 
             {activeExamPreset === 'paramedical-2026' && (
               <div>
@@ -1504,35 +1524,6 @@ export default function AnswerKeyCheckerPanel({
             </div>
           )}
 
-          {/* SUBMIT & RESET */}
-          <div className="flex gap-2.5">
-            <button
-              type="button"
-              disabled={fetchingUrl}
-              onClick={() => {
-                if (inputTab === 'url') handleFetchAndCalculateUrl();
-                else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
-                else computeManualResult();
-              }}
-              className="flex-1 min-h-[52px] py-3.5 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm"
-            >
-              {fetchingUrl
-                ? 'Checking your answer key…'
-                : inputTab === 'manual'
-                ? 'Check My Rank & Cutoff'
-                : 'Check My Score & Rank'}
-            </button>
-            {result && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="px-3.5 py-3 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[#3D4A57] font-bold text-xs cursor-pointer"
-                title="Reset"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-            )}
-          </div>
 
           <div className="text-[13px] leading-relaxed text-[#5B6570] flex items-start gap-2">
             <Lock className="w-4 h-4 text-[#1E7A46] shrink-0 mt-0.5" />
@@ -1560,17 +1551,31 @@ export default function AnswerKeyCheckerPanel({
                   </div>
                   <div className="rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-2 py-3 min-w-0">
                     <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Cutoff Estimate</div>
-                    <div className={`text-[13px] sm:text-base font-extrabold leading-tight pt-1 ${rankReport?.threshold != null ? (activeMeritScore >= rankReport.threshold ? 'text-[#1E7A46]' : 'text-[#BE123C]') : 'text-[#5B6570]'}`}>
-                      {rankReport?.threshold != null ? (activeMeritScore >= rankReport.threshold ? 'Above estimate' : 'Below estimate') : rankLoading ? 'Checking...' : '—'}
+                    <div className={`text-[13px] sm:text-base font-extrabold leading-tight pt-1 ${zoneCode && rankReport?.threshold != null ? (activeMeritScore >= rankReport.threshold ? 'text-[#1E7A46]' : 'text-[#BE123C]') : 'text-[#5B6570]'}`}>
+                      {!zoneCode ? 'Select zone' : rankReport?.threshold != null ? (activeMeritScore >= rankReport.threshold ? 'Above estimate' : 'Below estimate') : rankLoading ? 'Checking...' : '—'}
                     </div>
                   </div>
                 </div>
+
+                {!zoneCode && (
+                  <div className="rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] p-3.5 space-y-2.5">
+                    <div className="text-sm font-bold text-[#102A43]">Select your RRB zone to see zone rank &amp; cutoff</div>
+                    <p className="text-xs text-[#5B6570]">Railway selection is zone-wise, so choose the one zone you applied from. Your All India rank above is already shown.</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ZONES_LIST.map((z) => (
+                        <button key={z.code} type="button" onClick={() => setZoneCode(z.code)} className="min-h-[36px] px-2.5 py-1.5 rounded-full bg-white border border-[#E8C9B0] text-xs font-bold text-[#102A43] cursor-pointer">
+                          {z.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {!embeddedInPredictor && (
                 <button
                   type="button"
                   onClick={() => {
-                    const sp = new URLSearchParams({ exam: activePresetObj.id, zone: zoneCode, category, marks: String(activeMeritScore) });
+                    const sp = new URLSearchParams({ exam: activePresetObj.id, ...(zoneCode ? { zone: zoneCode } : {}), category, marks: String(activeMeritScore) });
                     if (onNavigateRoute) onNavigateRoute(`cutoff-predictor?${sp.toString()}`);
                     else window.location.href = `/cutoff-predictor?${sp.toString()}`;
                   }}
