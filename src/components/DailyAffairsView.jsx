@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Newspaper, CheckCircle2, XCircle, ArrowRight, Calendar, Zap } from 'lucide-react';
+import { Newspaper, CheckCircle2, XCircle, ArrowRight, Calendar, Zap, Archive, ClipboardList, Layers, Target, TrainFront } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
 import { getVisibleDailyQuizzes } from '../data/dailyQuizzesData';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
@@ -24,12 +25,21 @@ export default function DailyAffairsView({
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
   });
   const nav = (e, route) => {
-    if (!onNavigateTab) return;
+    if (!onNavigateTab) {
+      if (e.currentTarget?.tagName === 'BUTTON') window.location.assign(`/${route}`);
+      return;
+    }
     e.preventDefault();
     onNavigateTab(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const [selectedTag, setSelectedTag] = useState('All');
+  // Hub landing first; a tile opens exactly one section with a back bar.
+  const [section, setSection] = useState(null); // 'today' | 'quiz' | 'practice' | 'archive' | 'railway' | 'topics' | 'more'
+  const openSection = (next) => {
+    setSection(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const [quizAnswers, setQuizAnswers] = useState({});
 
   const tags = ['All', ...new Set(entries.map((c) => c.tag))];
@@ -61,6 +71,60 @@ export default function DailyAffairsView({
 
   const { community } = MONETIZATION_CONFIG;
   const featuredQuiz = getVisibleDailyQuizzes()[0] || null;
+
+  const datedEntries = entries.filter((e) => e.date);
+  const todayEntries = entries.filter((e) => e.date === todayIso);
+  const latestDated = datedEntries[0] || null;
+  const railwayEntries = entries.filter((e) => /railway/i.test(e.tag || ''));
+  const archiveMonths = datedEntries.reduce((groups, entry) => {
+    const label = new Date(`${entry.date}T00:00:00+05:30`).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+      month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+    });
+    const group = groups.find((g) => g.label === label);
+    if (group) group.entries.push(entry);
+    else groups.push({ label, entries: [entry] });
+    return groups;
+  }, []);
+
+  const renderCapsule = (cap) => (
+    <article
+      key={cap.id}
+      className="min-w-0 p-5 sm:p-6 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43] text-[10px] font-black uppercase tracking-wide">
+          {cap.tag}
+        </span>
+        <span className="text-[11px] font-bold text-[#5B6570] text-right break-words">{cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}</span>
+      </div>
+      <div>
+        <h2 className="text-[17px] sm:text-lg font-bold text-[#102A43] leading-snug break-words">{hi ? cap.titleHi : cap.titleEn}</h2>
+        <p className="text-[13px] text-[#5B6570] font-medium mt-1 leading-relaxed break-words">{hi ? cap.titleEn : cap.titleHi}</p>
+      </div>
+      <ul className="space-y-2.5 text-[13px] text-[#1C2733] leading-relaxed">
+        {(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points).map((pt, i) => (
+          <li key={i} className="flex items-start gap-2.5">
+            <span className="text-[#C24E0A] font-black shrink-0" aria-hidden="true">•</span>
+            <span className="min-w-0 break-words">{pt}</span>
+          </li>
+        ))}
+      </ul>
+      <AiInlineActionCard
+        title="AI Expected Exam Angle"
+        buttonLabel="Expected 1-Mark MCQ"
+        payloadBuilder={() => ({
+          mode: 'concept_help',
+          topic: `Current Affairs: ${cap.tag}`,
+          conceptTitle: cap.titleEn,
+          conceptSnippet: (cap.points || []).join(' | '),
+        })}
+        user={user}
+        onOpenAuth={onOpenAuth}
+        onOpenPassPro={onOpenPassPro}
+        compact
+      />
+    </article>
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-7 sm:space-y-9">
@@ -99,38 +163,133 @@ export default function DailyAffairsView({
             ? 'RRB NTPC, ALP, Group D व Technician के लिए रेल, विज्ञान, ISRO और संविधान के सबसे ज़रूरी रिवीज़न बुलेट्स + तुरंत 5 MCQ अभ्यास।'
             : 'High-yield GK revision bullets on railways, science, ISRO and the Constitution for RRB NTPC, ALP, Group D & Technician, plus instant 5-MCQ practice.'}
         </p>
-        {!hasTodayEntry && (
-          <p className="text-sm mt-3 px-4 py-3 rounded-xl border border-[#F0C9A8] bg-[#FFF7EF] text-[#7A3E0A] leading-relaxed">
-            {hi
-              ? 'आज का नया कैप्सूल अभी जोड़ा नहीं गया है — नीचे हाई-यील्ड रिवीज़न कैप्सूल हैं जो RRB पेपरों में बार-बार आते हैं। रोज़ के अपडेट Telegram चैनल पर मिलते हैं।'
-              : "Today's new capsule has not been added yet — below are the high-yield revision capsules that repeat in RRB papers. Daily updates are posted on our Telegram channel."}
-          </p>
-        )}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-sm font-semibold">
-          <a href="/daily-quiz" onClick={(e) => nav(e, 'daily-quiz')} className="text-[#1D6FB8] hover:underline">{hi ? 'डेली क्विज़' : 'Daily quiz'}</a>
-          <a href="/mock-tests" onClick={(e) => nav(e, 'mock-tests')} className="text-[#1D6FB8] hover:underline">{hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a>
-          <a href="/pyq/indian-polity" onClick={(e) => nav(e, 'pyq/indian-polity')} className="text-[#1D6FB8] hover:underline">{hi ? 'राजव्यवस्था PYQ' : 'Indian Polity PYQs'}</a>
-          <a href="/pyq/awards-sports-books" onClick={(e) => nav(e, 'pyq/awards-sports-books')} className="text-[#1D6FB8] hover:underline">{hi ? 'पुरस्कार-खेल PYQ' : 'Awards & Sports PYQs'}</a>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 mt-5">
-          {tags.map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setSelectedTag(t)}
-              className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border transition-colors ${
-                selectedTag === t
-                  ? 'bg-[#102A43] text-white border-[#102A43]'
-                  : 'bg-white border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
       </div>
 
+      {section === null ? (
+        <ServiceHub
+          title={hi ? 'सभी सेवाएँ' : 'All Services'}
+          subtitle={hi ? 'आज के अफेयर्स, डेली क्विज़, अभ्यास या रिवीज़न कैप्सूल चुनें।' : "Choose today's affairs, the daily quiz, practice or revision capsules."}
+          ariaLabel={hi ? 'करंट अफेयर्स सेवाएँ' : 'Current affairs services'}
+          groups={[
+            {
+              label: hi ? 'आज' : 'Today',
+              tiles: [
+                {
+                  icon: Newspaper, tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+                  title: hi ? 'आज के करंट अफेयर्स' : "Today's Affairs",
+                  desc: hasTodayEntry
+                    ? (hi ? `${todayLabel} का कैप्सूल` : `Capsule for ${todayLabel}`)
+                    : latestDated
+                      ? (hi ? `नवीनतम कैप्सूल · ${formatEntryDate(latestDated, lang)}` : `Latest capsule · ${formatEntryDate(latestDated, lang)}`)
+                      : (hi ? 'हाई-यील्ड रिवीज़न कैप्सूल' : 'High-yield revision capsules'),
+                  badge: hasTodayEntry ? (hi ? 'नया' : 'New') : undefined,
+                  onClick: () => openSection('today'),
+                },
+                {
+                  icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: hi ? 'डेली क्विज़' : 'Daily Quiz',
+                  desc: featuredQuiz
+                    ? (hi ? `${featuredQuiz.questionsCount} प्रश्न · ${featuredQuiz.durationMins} मिनट · मुफ़्त` : `${featuredQuiz.questionsCount} questions · ${featuredQuiz.durationMins} mins · free`)
+                    : (hi ? 'आज का मुफ़्त क्विज़' : "Today's free quiz"),
+                  badge: 'Free',
+                  onClick: () => (onOpenDailyQuiz ? onOpenDailyQuiz() : openSection('quiz')),
+                },
+                {
+                  icon: Target, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: hi ? '5-MCQ अभ्यास' : '5-MCQ Practice',
+                  desc: hi ? 'विकल्प चुनते ही उत्तर व व्याख्या' : 'Instant answers and explanations',
+                  onClick: () => openSection('practice'),
+                },
+              ],
+            },
+            {
+              label: hi ? 'रिवीज़न कैप्सूल' : 'Revision Capsules',
+              tiles: [
+                {
+                  icon: Archive, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: hi ? 'आर्काइव (महीने अनुसार)' : 'Archive by Month',
+                  desc: hi ? `${datedEntries.length} दिनांकित कैप्सूल` : `${datedEntries.length} dated capsules`,
+                  onClick: () => openSection('archive'),
+                },
+                {
+                  icon: TrainFront, tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+                  title: hi ? 'रेलवे समाचार व GK' : 'Railway News & GK',
+                  desc: hi ? `${railwayEntries.length} रेलवे कैप्सूल` : `${railwayEntries.length} railway capsules`,
+                  onClick: () => openSection('railway'),
+                },
+                {
+                  icon: Layers, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: hi ? 'विषय अनुसार सभी कैप्सूल' : 'All Capsules by Topic',
+                  desc: hi ? `${tags.length - 1} विषय · ${entries.length} कैप्सूल` : `${tags.length - 1} topics · ${entries.length} capsules`,
+                  onClick: () => openSection('topics'),
+                },
+              ],
+            },
+            {
+              label: hi ? 'और अभ्यास' : 'More Practice',
+              tiles: [
+                {
+                  icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: hi ? 'मुफ़्त मॉक टेस्ट' : 'Free Mock Tests',
+                  desc: hi ? 'CBT-पैटर्न रेलवे मॉक टेस्ट' : 'CBT-pattern railway mock tests',
+                  onClick: (e) => nav(e, 'mock-tests'),
+                },
+                {
+                  icon: Target, tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+                  title: hi ? 'और अभ्यास व Telegram' : 'More Practice & Telegram',
+                  desc: hi ? 'PYQ लिंक और रोज़ का GK अपडेट' : 'PYQ links and the daily GK update',
+                  onClick: () => openSection('more'),
+                },
+              ],
+            },
+          ]}
+        />
+      ) : (
+        <ServiceBackBar
+          title={section === 'today' ? (hi ? 'आज के करंट अफेयर्स' : "Today's Affairs") : section === 'quiz' || section === 'practice' ? (hi ? 'डेली क्विज़ अभ्यास' : 'Daily Quiz Practice') : section === 'archive' ? (hi ? 'आर्काइव (महीने अनुसार)' : 'Archive by Month') : section === 'railway' ? (hi ? 'रेलवे समाचार व GK' : 'Railway News & GK') : section === 'topics' ? (hi ? 'विषय अनुसार सभी कैप्सूल' : 'All Capsules by Topic') : (hi ? 'और अभ्यास' : 'More Practice')}
+          backLabel={hi ? 'सभी सेवाएँ' : 'All Services'}
+          onBack={() => openSection(null)}
+        />
+      )}
+
+      {section === 'today' && (
+        <div className="space-y-5">
+          {!hasTodayEntry && (
+            <p className="text-sm px-4 py-3 rounded-xl border border-[#F0C9A8] bg-[#FFF7EF] text-[#7A3E0A] leading-relaxed">
+              {hi
+                ? 'आज का नया कैप्सूल अभी जोड़ा नहीं गया है — नीचे नवीनतम कैप्सूल है। रोज़ के अपडेट Telegram चैनल पर मिलते हैं।'
+                : "Today's new capsule has not been added yet — the latest capsule is below. Daily updates are posted on our Telegram channel."}
+            </p>
+          )}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {(todayEntries.length ? todayEntries : latestDated ? [latestDated] : entries.slice(0, 1)).map((cap) => renderCapsule(cap))}
+          </div>
+        </div>
+      )}
+
+      {section === 'archive' && (
+        <div className="space-y-7">
+          {archiveMonths.length === 0 ? (
+            <p className="text-sm text-[#5B6570]">{hi ? 'आर्काइव में अभी कोई दिनांकित कैप्सूल नहीं है।' : 'No dated capsules in the archive yet.'}</p>
+          ) : archiveMonths.map((group) => (
+            <div key={group.label} className="space-y-4">
+              <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">{group.label}</h2>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                {group.entries.map((cap) => renderCapsule(cap))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {section === 'railway' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {railwayEntries.map((cap) => renderCapsule(cap))}
+        </div>
+      )}
+
+      {section === 'quiz' && (
+        <>
       {/* Daily Quiz card — real format from quiz data (10 questions, 10 minutes), free */}
       {featuredQuiz && (
         <div className="rounded-2xl bg-white border border-[#DFE3E8] border-l-4 border-l-[#C24E0A] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-6">
@@ -157,49 +316,35 @@ export default function DailyAffairsView({
         </div>
       )}
 
-      {/* Capsules Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {visibleCapsules.map((cap) => (
-          <article
-            key={cap.id}
-            className="min-w-0 p-5 sm:p-6 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43] text-[10px] font-black uppercase tracking-wide">
-                {cap.tag}
-              </span>
-              <span className="text-[11px] font-bold text-[#5B6570] text-right break-words">{cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}</span>
-            </div>
-            <div>
-              <h2 className="text-[17px] sm:text-lg font-bold text-[#102A43] leading-snug break-words">{hi ? cap.titleHi : cap.titleEn}</h2>
-              <p className="text-[13px] text-[#5B6570] font-medium mt-1 leading-relaxed break-words">{hi ? cap.titleEn : cap.titleHi}</p>
-            </div>
-            <ul className="space-y-2.5 text-[13px] text-[#1C2733] leading-relaxed">
-              {(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points).map((pt, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <span className="text-[#C24E0A] font-black shrink-0" aria-hidden="true">•</span>
-                  <span className="min-w-0 break-words">{pt}</span>
-                </li>
-              ))}
-            </ul>
-            <AiInlineActionCard
-              title="AI Expected Exam Angle"
-              buttonLabel="Expected 1-Mark MCQ"
-              payloadBuilder={() => ({
-                mode: 'concept_help',
-                topic: `Current Affairs: ${cap.tag}`,
-                conceptTitle: cap.titleEn,
-                conceptSnippet: (cap.points || []).join(' | '),
-              })}
-              user={user}
-              onOpenAuth={onOpenAuth}
-              onOpenPassPro={onOpenPassPro}
-              compact
-            />
-          </article>
-        ))}
-      </div>
+        </>
+      )}
 
+      {section === 'topics' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {tags.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setSelectedTag(t)}
+                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border transition-colors ${
+                  selectedTag === t
+                    ? 'bg-[#102A43] text-white border-[#102A43]'
+                    : 'bg-white border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {visibleCapsules.map((cap) => renderCapsule(cap))}
+          </div>
+        </div>
+      )}
+
+      {section === 'practice' && (
+        <>
       {/* Quick 5 MCQ Practice */}
       <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -267,6 +412,17 @@ export default function DailyAffairsView({
         </div>
       </div>
 
+        </>
+      )}
+
+      {section === 'more' && (
+        <div className="space-y-5">
+          <nav aria-label="More practice" className="rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-6 flex flex-col gap-1 text-[15px]">
+            <a href="/daily-quiz" onClick={(e) => nav(e, 'daily-quiz')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'डेली क्विज़' : 'Daily quiz'}</a>
+            <a href="/mock-tests" onClick={(e) => nav(e, 'mock-tests')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a>
+            <a href="/pyq/indian-polity" onClick={(e) => nav(e, 'pyq/indian-polity')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'राजव्यवस्था PYQ' : 'Indian Polity PYQs'}</a>
+            <a href="/pyq/awards-sports-books" onClick={(e) => nav(e, 'pyq/awards-sports-books')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'पुरस्कार-खेल PYQ' : 'Awards & Sports PYQs'}</a>
+          </nav>
       {/* Telegram + Mock Footer CTA */}
       <div className="space-y-3">
         <TelegramCta
@@ -283,6 +439,8 @@ export default function DailyAffairsView({
           Start Free CBT Mock
         </button>
       </div>
+        </div>
+      )}
     </div>
   );
 }

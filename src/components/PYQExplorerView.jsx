@@ -2,8 +2,11 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Search, Zap, BookOpen, Lock, Check, X,
   ChevronLeft, ChevronRight, Layers, Eye, EyeOff, RotateCcw,
-  Star, Flag, CheckCircle2, Printer
+  Star, Flag, CheckCircle2, Printer, TrainFront, GraduationCap, HardHat,
+  Wrench, Calculator, Brain, FlaskConical, Globe, Flame, Crown,
+  ClipboardList
 } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
@@ -54,6 +57,23 @@ function readDeepLinkFilter() {
   return null;
 }
 
+// Hub tile presentation per exam / subject (exams and papers come from
+// EXAM_HIERARCHY, so tiles always match the PYQ data actually available).
+const EXAM_TILE_META = {
+  'ntpc-grad': { title: 'RRB NTPC Graduate', icon: GraduationCap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'ntpc-ug': { title: 'RRB NTPC Undergraduate', icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  alp: { title: 'RRB ALP', icon: TrainFront, tint: 'bg-[#FFF3EC] text-[#C24E0A]' },
+  groupd: { title: 'RRB Group D', icon: HardHat, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  tech3: { title: 'RRB Technician', icon: Wrench, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+};
+const EXAM_TILE_ORDER = ['ntpc-grad', 'ntpc-ug', 'alp', 'groupd', 'tech3'];
+const SUBJECT_TILES = [
+  { subject: 'Mathematics', title: 'Mathematics', icon: Calculator, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', desc: 'Arithmetic, algebra, geometry & more • Chapter-wise PYQs' },
+  { subject: 'Reasoning & Intelligence', title: 'Reasoning', icon: Brain, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', desc: 'Coding, series, blood relations & more • Chapter-wise PYQs' },
+  { subject: 'General Science', title: 'General Science', icon: FlaskConical, tint: 'bg-[#ECFDF5] text-[#1E7A46]', desc: 'Physics, Chemistry & Biology • Chapter-wise PYQs' },
+  { subject: 'General Awareness & GK', title: 'General Awareness & GK', icon: Globe, tint: 'bg-[#FFF3EC] text-[#C24E0A]', desc: 'Current affairs, polity, history & more • Chapter-wise PYQs' },
+];
+
 export default function PYQExplorerView({
   railwayTests,
   getTestAccess,
@@ -66,6 +86,7 @@ export default function PYQExplorerView({
   onResumeTest,
   onDiscardSavedSession,
   loadingTestId,
+  onNavigateTab = null,
 }) {
   // Level 1: Exam (a hierarchy key, or 'all' for All Exams) &
   // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
@@ -82,6 +103,7 @@ export default function PYQExplorerView({
   // Level 3: Subject -> Level 4: Chapter -> Level 5: Specific Topic + Status + Search
   const [deepLink] = useState(readDeepLinkFilter);
   const pendingDeepLinkRef = useRef(deepLink);
+  const lastLoadScopeRef = useRef(null);
   const [selectedSubject, setSelectedSubject] = useState(deepLink?.subject || 'All');
   const [selectedChapter, setSelectedChapter] = useState(deepLink?.chapter || 'All');
   const [selectedTopic, setSelectedTopic] = useState('All');
@@ -262,17 +284,23 @@ export default function PYQExplorerView({
       : unlockedTests.slice(0, DEFAULT_BATCH_LIMIT);
 
     setLoadingPack(true);
+    const loadScopeKey = `${selectedExamKey}|${selectedYearKey}|${selectedTradeKey}|${loadAllShifts}`;
     if (pendingDeepLinkRef.current) {
-      // First load after a topic deep link: keep the pre-filter instead of
-      // resetting it away; later exam/year changes reset normally.
+      // First load after a topic deep link (or a hub subject tile): keep
+      // the pre-filter instead of resetting it away.
       setSelectedSubject(pendingDeepLinkRef.current.subject);
       setSelectedChapter(pendingDeepLinkRef.current.chapter);
       pendingDeepLinkRef.current = null;
-    } else {
+      setSelectedTopic('All');
+    } else if (lastLoadScopeRef.current !== loadScopeKey) {
+      // Real exam/year/trade scope change resets the taxonomy filter;
+      // a same-scope reload (catalogue still loading) preserves it, so
+      // deep-link and hub subject selections are never wiped mid-load.
       setSelectedSubject('All');
       setSelectedChapter('All');
+      setSelectedTopic('All');
     }
-    setSelectedTopic('All');
+    lastLoadScopeRef.current = loadScopeKey;
     setPage(1);
 
     Promise.all(
@@ -841,6 +869,147 @@ export default function PYQExplorerView({
     topic: topicStepOptions,
   };
 
+  // ---- Section hub (landing) -------------------------------------------
+  // Grouped Checker-style tiles by exam, subject and paper. Exam/paper
+  // tiles open the existing cascading flow for that scope; subject tiles
+  // open the explorer across all exams filtered to that subject (the
+  // pending-filter ref makes the pack loader keep the filter, exactly
+  // like a ?subject= deep link). Deep links still land on content.
+  const hubShiftStats = (years) => {
+    const seen = new Set();
+    let total = 0;
+    let free = 0;
+    railwayTests.forEach((t) => {
+      if (seen.has(t.id) || !years.some((y) => y.filter(t))) return;
+      seen.add(t.id);
+      total++;
+      if (getTestAccess(t) === 'open') free++;
+    });
+    return { total, free };
+  };
+  const openSubjectTile = (subject) => {
+    const scopeAlreadyAll = isAllExams && isAllYears && selectedTradeKey === 'all' && !loadAllShifts;
+    if (!scopeAlreadyAll) pendingDeepLinkRef.current = { subject, chapter: 'All' };
+    setSelectedExamKey('all');
+    setSelectedYearKey('all');
+    setSelectedTradeKey('all');
+    setLoadAllShifts(false);
+    setSelectedSubject(subject);
+    setSelectedChapter('All');
+    setSelectedTopic('All');
+    setSearchQuery('');
+    setStatusFilter('all');
+    userRestartedRef.current = false;
+    setStep('content');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const openPaperTile = (exam, yr) => {
+    setSelectedExamKey(exam.key);
+    setSelectedYearKey(yr.key);
+    if (yr.key === 'alp-cbt2-b') setSelectedTradeKey('all');
+    setLoadAllShifts(false);
+    setSearchQuery('');
+    userRestartedRef.current = false;
+    setStep(yr.key === 'alp-cbt2-b' ? 'trade' : 'subject');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const goToHub = () => {
+    userRestartedRef.current = true;
+    setStep('exam');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const orderedExams = [...EXAM_HIERARCHY].sort((a, b) => {
+    const ia = EXAM_TILE_ORDER.indexOf(a.key);
+    const ib = EXAM_TILE_ORDER.indexOf(b.key);
+    return (ia === -1 ? EXAM_TILE_ORDER.length : ia) - (ib === -1 ? EXAM_TILE_ORDER.length : ib);
+  });
+  const allExamStats = hubShiftStats(allYearDescriptors);
+  const hubGroups = [
+    {
+      label: 'PYQs by Exam',
+      tiles: [
+        ...orderedExams.map((ex) => {
+          const meta = EXAM_TILE_META[ex.key] || {};
+          const stats = hubShiftStats(ex.years);
+          return {
+            icon: meta.icon || Layers,
+            tint: meta.tint,
+            title: meta.title || ex.shortLabel,
+            desc: `${stats.total} previous-year shifts • ${ex.years.length === 1 ? '1 cycle' : `${ex.years.length} cycles`}`,
+            badge: stats.free > 0 ? 'FREE' : undefined,
+            onClick: () => { chooseExamStep(ex.key); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+          };
+        }),
+        {
+          icon: Layers,
+          tint: 'bg-[#EEF4FA] text-[#102A43]',
+          title: 'All Exams',
+          desc: `${allExamStats.total} previous-year shifts • Every exam together`,
+          badge: allExamStats.free > 0 ? 'FREE' : undefined,
+          onClick: () => { chooseExamStep('all'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+        },
+      ],
+    },
+    {
+      label: 'PYQs by Subject',
+      desc: 'Questions from every exam, filtered to one subject. Chapter and topic filters stay available inside.',
+      tiles: SUBJECT_TILES.map((t) => ({
+        icon: t.icon,
+        tint: t.tint,
+        title: t.title,
+        desc: t.desc,
+        onClick: () => openSubjectTile(t.subject),
+      })),
+    },
+    {
+      label: 'PYQs by Paper',
+      tiles: orderedExams.flatMap((ex) =>
+        ex.years.map((yr) => {
+          const meta = EXAM_TILE_META[ex.key] || {};
+          const stats = hubShiftStats([yr]);
+          return {
+            icon: meta.icon || Layers,
+            tint: meta.tint,
+            title: `${ex.shortLabel} ${yr.shortLabel}`,
+            desc: `${stats.total} shifts • ${yr.label}`,
+            badge: stats.free > 0 ? 'FREE' : undefined,
+            onClick: () => openPaperTile(ex, yr),
+          };
+        })
+      ),
+    },
+    {
+      label: 'More Practice',
+      tiles: [
+        onNavigateTab
+          ? {
+              icon: Flame,
+              tint: 'bg-[#FDECEC] text-[#B42318]',
+              title: 'Toughest Questions Mock',
+              desc: 'Toughest 100/150/200 from every shift • Chapter-wise PDF with answers',
+              badge: 'FREE',
+              onClick: () => { onNavigateTab('toughest-questions'); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+            }
+          : {
+              icon: Flame,
+              tint: 'bg-[#FDECEC] text-[#B42318]',
+              title: 'Toughest Questions Mock',
+              desc: 'Toughest 100/150/200 from every shift • Chapter-wise PDF with answers',
+              badge: 'FREE',
+              href: '/toughest-questions',
+            },
+        {
+          icon: Crown,
+          tint: 'bg-[#FFF3EC] text-[#C24E0A]',
+          title: 'Pass Pro',
+          desc: hasPassPro ? 'Your Pass Pro is active • Every shift unlocked' : 'Unlock every locked shift and PYQ • ₹49/year, no auto-debit',
+          badge: hasPassPro ? 'ACTIVE' : 'PRO',
+          onClick: () => onOpenPassPro?.(),
+        },
+      ],
+    },
+  ];
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {(step === 'exam' || step === 'content') && (
@@ -870,15 +1039,45 @@ export default function PYQExplorerView({
             bookmark questions for revision, or start a timed test from your selection.
           </p>
         </div>
+        {step !== 'exam' && (
         <p className="text-sm text-[#5B6570] tabular-nums bg-white border border-[#E3EAF2] rounded-full px-4 py-2 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]" aria-live="polite">
           <b className="text-[#102A43]">{filteredQuestions.length}</b>{' '}
           {filteredQuestions.length === 1 ? 'question' : 'questions'} in your selection
         </p>
+        )}
       </div>
+
+      {/* Landing hub: grouped exam / subject / paper tiles. */}
+      {step === 'exam' && (
+        <div className="space-y-3">
+          {userRestartedRef.current && (
+            <button
+              type="button"
+              onClick={() => setStep('content')}
+              className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-[#C24E0A] hover:text-[#A84308] cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" /> Back to your questions
+            </button>
+          )}
+          <ServiceHub
+            title="All Services"
+            subtitle="Choose an exam, subject or paper to open its previous-year questions."
+            ariaLabel="PYQ services"
+            groups={hubGroups}
+          />
+        </div>
+      )}
 
       {/* Step-by-step selectors: Exam -> Year / Stage -> Trade ->
           Subject -> Chapter -> Specific Topic -> questions. Only the
           current step's options show; the chosen path stays on top. */}
+      {step !== 'exam' && (
+      <>
+      <ServiceBackBar
+        title={selectedSubject !== 'All' ? `${activeExam.shortLabel} • ${selectedSubject}` : `${activeExam.shortLabel} PYQs`}
+        backLabel="All PYQs"
+        onBack={goToHub}
+      />
       <div className="p-4 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4">
         <StepPathBar
           steps={pathSteps}
@@ -1015,6 +1214,8 @@ export default function PYQExplorerView({
         </div>
         )}
       </div>
+      </>
+      )}
 
       {/* Start a test from the current selection (content step) */}
       {step === 'content' && (

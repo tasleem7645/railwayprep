@@ -23,6 +23,7 @@ import {
 } from '../utils/questionTelemetry';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
 import AiInlineActionCard from './AiInlineActionCard';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
 import {
   PROFILE_ZONE_OPTIONS,
@@ -70,6 +71,26 @@ export default function UserDashboardModal({
   const streakInfo = studyStreak || getStudyStreak();
   const isAdmin = isUserAdmin(user);
   const [activeTab, setActiveTab] = useState('profile'); // 'profile' | 'analytics' | 'history' | 'admin'
+  // Hub flow: the dashboard opens on grouped tiles; clicking a tile opens
+  // exactly that section, and the back bar returns to the hub. `dashView`
+  // is null on the hub; `activeTab` still drives the existing data loading.
+  const [dashView, setDashView] = useState(null);
+  const bodyRef = React.useRef(null);
+  const openSection = (key) => {
+    setActiveTab(
+      key === 'tests' ? 'history'
+        : key === 'analytics' || key === 'mistake' || key === 'bookmarks' ? 'analytics'
+        : key === 'admin' ? 'admin'
+        : 'profile'
+    );
+    setDashView(key);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  };
+  const backToHub = () => {
+    setDashView(null);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  };
+  const inDash = (...keys) => keys.includes(dashView);
   const [attempts, setAttempts] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [syncingCloudNow, setSyncingCloudNow] = useState(false);
@@ -372,6 +393,8 @@ export default function UserDashboardModal({
     if (activeTab === 'profile' && user?.id) {
       fetchMyReferrals();
       fetchMyLatestPayment();
+      // Hub tiles and account stats show real test counts.
+      fetchTestHistory();
     }
     if ((activeTab === 'history' || activeTab === 'analytics') && user?.id) {
       fetchTestHistory();
@@ -672,7 +695,7 @@ export default function UserDashboardModal({
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#102A43] text-white rp-keep-white text-[11px] font-bold">{examLabel}</span>
-                <button type="button" onClick={() => setActiveTab('analytics')} className="text-[13px] font-bold text-[#C24E0A] hover:underline cursor-pointer">Change exam</button>
+                <button type="button" onClick={() => openSection('analytics')} className="text-[13px] font-bold text-[#C24E0A] hover:underline cursor-pointer">Change exam</button>
               </div>
               <p className="text-xs text-[#5B6570] truncate max-w-[200px] min-[420px]:max-w-[280px] sm:max-w-none mt-0.5">{user?.email}</p>
             </div>
@@ -687,60 +710,82 @@ export default function UserDashboardModal({
           </button>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 py-3 border-b border-[#DFE3E8] overflow-x-auto no-scrollbar shrink-0">
-          <button
-            onClick={() => setActiveTab('profile')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-              activeTab === 'profile' ? 'bg-[#C24E0A] text-white rp-keep-white' : 'bg-white text-[#5B6570] hover:text-[#102A43] border border-[#DFE3E8]'
-            }`}
-          >
-            <User className="w-3.5 h-3.5" />
-            <span>My Account</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('analytics')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-              activeTab === 'analytics'
-                ? 'bg-[#C24E0A] text-white rp-keep-white shadow-sm'
-                : 'bg-white text-[#3D4A57] border border-[#DFE3E8] hover:text-[#102A43]'
-            }`}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            <span>Weak Topic Radar</span>
-          </button>
-          <button
-            onClick={() => setActiveTab('history')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-              activeTab === 'history' ? 'bg-[#C24E0A] text-white rp-keep-white' : 'bg-white text-[#5B6570] hover:text-[#102A43] border border-[#DFE3E8]'
-            }`}
-          >
-            <Trophy className="w-3.5 h-3.5" />
-            <span>Test History</span>
-          </button>
-          {isAdmin && (
-            <button
-              onClick={() => setActiveTab('admin')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                activeTab === 'admin' ? 'bg-[#C24E0A] text-white rp-keep-white' : 'bg-[#FFF3EA] text-[#C24E0A] border border-[#F0C9A8] hover:bg-[#FFF3EA]'
-              }`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Admin Queue</span>
-              {questionReports.filter((r) => r.status === 'open').length > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white rp-keep-white text-[10px] font-black leading-none">
-                  {questionReports.filter((r) => r.status === 'open').length}
-                </span>
-              )}
-            </button>
-          )}
-        </div>
+        {/* Back bar: shown inside a section, returns to the dashboard hub */}
+        {dashView && (
+          <div className="py-3 border-b border-[#DFE3E8] shrink-0">
+            <ServiceBackBar
+              backLabel="Dashboard"
+              title={{
+                account: 'My Account',
+                tests: 'My Tests',
+                analytics: 'Weak Topic Radar',
+                mistake: 'Mistake Diary',
+                bookmarks: 'Bookmarks',
+                streak: 'Study Streak',
+                points: 'Points, Wallet & Referral',
+                pass: 'Pass Pro & Transactions',
+                settings: 'Settings',
+                admin: 'Admin Queue',
+              }[dashView] || 'Dashboard'}
+              onBack={backToHub}
+            />
+          </div>
+        )}
 
         {/* Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 custom-scrollbar">
-          {/* PROFILE TAB */}
-          {activeTab === 'profile' && (
+        <div ref={bodyRef} className="flex-1 min-h-0 overflow-y-auto overscroll-contain py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] space-y-4 custom-scrollbar">
+          {/* Dashboard hub: grouped tiles, one section per tile */}
+          {!dashView && (
             <div className="space-y-4">
+              <ServiceHub
+                title="Dashboard"
+                subtitle="Your tests, streak, points and account — choose a section."
+                ariaLabel="Dashboard sections"
+                groups={[
+                  {
+                    label: 'Study',
+                    tiles: [
+                      { icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'My Tests', desc: `${analyticsReport.summary.totalMocks} tests attempted · ${analyticsReport.summary.avgAccuracy}% accuracy`, onClick: () => openSection('tests') },
+                      { icon: BarChart3, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Weak Topic Radar', desc: 'Weak topics and performance analytics', onClick: () => openSection('analytics') },
+                      { icon: NotebookPen, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Mistake Diary', desc: `Review ${analyticsReport.summary.activeMistakesCount} wrong ${analyticsReport.summary.activeMistakesCount === 1 ? 'question' : 'questions'}`, onClick: () => openSection('mistake') },
+                      { icon: Bookmark, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Bookmarks', desc: `${bookmarkCount} saved ${bookmarkCount === 1 ? 'question' : 'questions'}`, onClick: () => openSection('bookmarks') },
+                    ],
+                  },
+                  {
+                    label: 'Rewards',
+                    tiles: [
+                      { icon: Flame, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Study Streak', desc: `${streakInfo.activeStreak} ${streakInfo.activeStreak === 1 ? 'day' : 'days'} streak · badges and milestones`, onClick: () => openSection('streak') },
+                      { icon: Wallet, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Points & Referral', desc: `Wallet ₹${getEffectiveWalletBalance(profile, user)} · invite friends, earn free PRO`, onClick: () => openSection('points') },
+                      { icon: Crown, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Pass Pro', desc: hasPassPro ? 'Pass Pro active · receipts and validity' : '₹49/year · all tests and PYQs unlocked', badge: hasPassPro ? 'Active' : undefined, onClick: () => openSection('pass') },
+                    ],
+                  },
+                  {
+                    label: 'Account',
+                    tiles: [
+                      { icon: User, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'My Account', desc: 'Progress, continue learning and AI Personal Mock', onClick: () => openSection('account') },
+                      { icon: Settings, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Settings', desc: 'Leaderboard, alerts, offline pack and sync', onClick: () => openSection('settings') },
+                      ...(isAdmin
+                        ? [{ icon: ShieldCheck, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Admin Queue', desc: 'Payments, users and question reports', badge: questionReports.filter((r) => r.status === 'open').length > 0 ? `${questionReports.filter((r) => r.status === 'open').length} open` : undefined, onClick: () => openSection('admin') }]
+                        : []),
+                    ],
+                  },
+                ]}
+              />
+              <button
+                type="button"
+                onClick={onLogout}
+                className="w-full min-h-[52px] px-4 py-3 rounded-xl bg-white hover:bg-[#FFF1F2] text-[#BE123C] border border-[#BE123C] text-[15px] font-bold flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Logout</span>
+              </button>
+            </div>
+          )}
+
+          {/* PROFILE TAB */}
+          {dashView && activeTab === 'profile' && (
+            <div className="space-y-4">
+              {inDash('pass') && (<>
               <div id="rp-dash-pass" className={`p-4 sm:p-5 rounded-2xl border shadow-sm scroll-mt-4 ${hasPassPro ? 'bg-white border-[#F0C9A8]' : 'bg-white border-[#DFE3E8]'}`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
@@ -802,6 +847,8 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              </>)}
+              {inDash('account') && (<>
               {/* Real study stats */}
               <div className="grid grid-cols-3 gap-2.5" aria-label="Your study statistics">
                 <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-3.5 min-w-0">
@@ -837,7 +884,7 @@ export default function UserDashboardModal({
                   </div>
                   <button
                     type="button"
-                    onClick={() => (latestAttempt ? setActiveTab('history') : onClose())}
+                    onClick={() => (latestAttempt ? openSection('tests') : onClose())}
                     className="min-h-[44px] shrink-0 px-4 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white text-sm font-bold cursor-pointer"
                   >
                     {latestAttempt ? 'Resume' : 'Browse Tests'}
@@ -898,23 +945,25 @@ export default function UserDashboardModal({
 
               {/* Mistake Diary + Bookmarks */}
               <div className="grid grid-cols-2 gap-2.5">
-                <button type="button" onClick={() => setActiveTab('analytics')} className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 text-left cursor-pointer hover:border-[#F0C9A8]">
+                <button type="button" onClick={() => openSection('mistake')} className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 text-left cursor-pointer hover:border-[#F0C9A8]">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF3EA]"><NotebookPen className="w-5 h-5 text-[#C24E0A]" /></span>
                   <span className="mt-2.5 block text-base font-bold text-[#102A43]">Mistake Diary</span>
                   <span className="block text-[13px] text-[#5B6570]">Review {analyticsReport.summary.activeMistakesCount} wrong {analyticsReport.summary.activeMistakesCount === 1 ? 'question' : 'questions'}</span>
                 </button>
-                <button type="button" onClick={() => setActiveTab('analytics')} className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 text-left cursor-pointer hover:border-[#BFD9F2]">
+                <button type="button" onClick={() => openSection('bookmarks')} className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 text-left cursor-pointer hover:border-[#BFD9F2]">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF5FC]"><Bookmark className="w-5 h-5 text-[#33506E]" /></span>
                   <span className="mt-2.5 block text-base font-bold text-[#102A43]">Bookmarks</span>
                   <span className="block text-[13px] text-[#5B6570]">{bookmarkCount} saved {bookmarkCount === 1 ? 'question' : 'questions'}</span>
                 </button>
               </div>
 
+              </>)}
+              {inDash('settings') && (<>
               {/* Settings rows */}
               <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm overflow-hidden" aria-label="Account settings">
                 {[
-                  { icon: ArrowLeftRight, label: 'My Transactions', action: () => scrollToSection('rp-dash-pass') },
-                  { icon: Trophy, label: 'Test History', action: () => setActiveTab('history') },
+                  { icon: ArrowLeftRight, label: 'My Transactions', action: () => openSection('pass') },
+                  { icon: Trophy, label: 'Test History', action: () => openSection('tests') },
                   { icon: Settings, label: 'Leaderboard Settings', action: () => scrollToSection('rp-dash-leaderboard') },
                   { icon: Bell, label: 'Exam Alerts', action: () => scrollToSection('rp-dash-alerts') },
                 ].map((row, i) => (
@@ -987,6 +1036,8 @@ export default function UserDashboardModal({
                 )}
               </div>
 
+              </>)}
+              {inDash('pass') && (<>
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FFF3EA] via-rose-500/10 to-white border border-[#F0C9A8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">
@@ -1013,6 +1064,8 @@ export default function UserDashboardModal({
                 </div>
               )}
 
+              </>)}
+              {inDash('points') && (<>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-4 rounded-2xl bg-white border border-[#DFE3E8]">
                   <div className="flex items-center justify-between text-[#5B6570]">
@@ -1056,6 +1109,8 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              </>)}
+              {inDash('streak') && (<>
               <StreakCard studyStreak={streakInfo} user={user} />
 
               {/* Study Streak & Aspirant Milestone Badges */}
@@ -1102,6 +1157,8 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              </>)}
+              {inDash('settings') && (<>
               {/* Offline Train Travel Mode + Official Exam Alert Push */}
               <div id="rp-dash-alerts" className="grid grid-cols-1 sm:grid-cols-2 gap-3 scroll-mt-4">
                 <div className="p-4 rounded-2xl bg-white border border-[#DFE3E8] shadow-sm flex flex-col justify-between gap-3">
@@ -1170,6 +1227,8 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              </>)}
+              {inDash('points') && (<>
               {/* Direct Referral Link Generator & Share Section */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#BFD9F2] space-y-3">
                 <div className="flex items-start justify-between gap-2">
@@ -1272,6 +1331,8 @@ export default function UserDashboardModal({
                 )}
               </div>
 
+              </>)}
+              {inDash('settings') && (<>
               {/* Multi-Device Cloud Study Sync Card */}
               {(() => {
                 const payload = getLocalCloudPayload();
@@ -1383,6 +1444,8 @@ export default function UserDashboardModal({
                 )}
               </div>
 
+              </>)}
+              {inDash('account', 'settings') && (<>
               <div className="pt-1">
                 <button
                   onClick={onLogout}
@@ -1392,11 +1455,12 @@ export default function UserDashboardModal({
                   <span>Logout</span>
                 </button>
               </div>
+              </>)}
             </div>
           )}
 
           {/* ANALYTICS & WEAK TOPIC RADAR TAB */}
-          {activeTab === 'analytics' && (
+          {dashView && activeTab === 'analytics' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1766,7 +1830,7 @@ export default function UserDashboardModal({
           )}
 
           {/* HISTORY TAB */}
-          {activeTab === 'history' && (
+          {dashView && activeTab === 'history' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-[#102A43]">Completed Mock Tests ({attempts.length})</h3>
@@ -1832,7 +1896,7 @@ export default function UserDashboardModal({
           )}
 
           {/* ADMIN TAB */}
-          {activeTab === 'admin' && isAdmin && (
+          {dashView && activeTab === 'admin' && isAdmin && (
             <div className="space-y-4">
               {/* Admin Sub-Tabs: Payment Approvals vs Users CRM vs Question Error Queue */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8]">

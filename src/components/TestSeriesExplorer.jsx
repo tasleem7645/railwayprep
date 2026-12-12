@@ -7,7 +7,9 @@ import {
   Brain,
   CheckCircle2,
   Play,
-  Sparkles, Flame } from 'lucide-react';
+  Sparkles, Flame, TrainFront, GraduationCap, HardHat, Wrench, Layers,
+  Radio, Crown, ShieldCheck, Landmark, ClipboardList } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import TestCard from './TestCard';
 import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import ContinueTestsSection from './ContinueTestsSection';
@@ -40,6 +42,17 @@ const dedupeItems = (items) => {
   });
 };
 
+
+// Hub tile presentation per exam key (data exams come from examStats;
+// JE / RPF / Station Master have syllabus data only, no test catalogue yet).
+const EXAM_TILE_META = {
+  'ntpc-grad': { title: 'RRB NTPC Graduate', icon: GraduationCap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'ntpc-ug': { title: 'RRB NTPC Undergraduate', icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  alp: { title: 'RRB ALP', icon: TrainFront, tint: 'bg-[#FFF3EC] text-[#C24E0A]' },
+  groupd: { title: 'RRB Group D', icon: HardHat, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  tech3: { title: 'RRB Technician', icon: Wrench, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+};
+const EXAM_TILE_ORDER = ['ntpc-grad', 'ntpc-ug', 'alp', 'groupd', 'tech3'];
 
 export default function TestSeriesExplorer({
   railwayTests = [],
@@ -876,8 +889,134 @@ export default function TestSeriesExplorer({
     (d) => stepDefs.findIndex((x) => x.key === d.key) < stepIndex
   );
 
-  const renderStepFlow = () => (
+  // ---- Section hub (landing) -------------------------------------------
+  // Grouped Checker-style tiles. Exam tiles open that exam's existing
+  // cascading stage/type/year flow; a deep link (?exam=) still lands
+  // directly on the content step, with the back bar returning here.
+  const navTile = (tab, href, tile) =>
+    onNavigateTab
+      ? { ...tile, onClick: () => { onNavigateTab(tab); window.scrollTo({ top: 0, behavior: 'smooth' }); } }
+      : { ...tile, href };
+  const orderedExams = [...examStats].sort((a, b) => {
+    const ia = EXAM_TILE_ORDER.indexOf(a.key);
+    const ib = EXAM_TILE_ORDER.indexOf(b.key);
+    return (ia === -1 ? EXAM_TILE_ORDER.length : ia) - (ib === -1 ? EXAM_TILE_ORDER.length : ib);
+  });
+  const hubGroups = [
+    {
+      label: 'Railway Exams',
+      tiles: [
+        ...orderedExams.map((e) => {
+          const meta = EXAM_TILE_META[e.key] || {};
+          const total = examCounts.get(e.key)?.total ?? e.totalCount;
+          const free = examCounts.get(e.key)?.free ?? e.freeCount;
+          const attempted = annotatedCatalog.filter(
+            (x) => x.meta?.examKey === e.key && attemptSummaries[x.test.id]
+          ).length;
+          return {
+            icon: meta.icon || Layers,
+            tint: meta.tint,
+            title: meta.title || e.shortTitle,
+            desc: [
+              `${total} tests`,
+              free > 0 ? `${free} free` : null,
+              attempted > 0 ? `${attempted} completed` : null,
+              'Hindi & English',
+            ].filter(Boolean).join(' • '),
+            badge: free > 0 ? 'FREE' : undefined,
+            onClick: () => chooseExamStep(e.key),
+          };
+        }),
+        {
+          icon: Layers,
+          tint: 'bg-[#EEF4FA] text-[#102A43]',
+          title: 'All Exams',
+          desc: `${allExamItems.length} tests${allExamFreeCount > 0 ? ` • ${allExamFreeCount} free` : ''} • Every exam track together`,
+          badge: allExamFreeCount > 0 ? 'FREE' : undefined,
+          onClick: () => chooseExamStep('all'),
+        },
+      ],
+    },
+    {
+      label: 'More Practice',
+      tiles: [
+        navTile('toughest-questions', '/toughest-questions', {
+          icon: Flame,
+          tint: 'bg-[#FDECEC] text-[#B42318]',
+          title: 'Toughest Questions Mock',
+          desc: 'Toughest 100/150/200 from every shift • Chapter-wise PDF with answers',
+          badge: 'FREE',
+        }),
+        navTile('ai-personal-mock', '/ai-personal-mock', {
+          icon: Sparkles,
+          tint: 'bg-[#F3EEFC] text-[#5B3FA8]',
+          title: 'AI Personal Mock',
+          desc: 'Built from your weak topics • Free',
+          badge: 'FREE',
+        }),
+        navTile('live-tests', '/live-tests', {
+          icon: Radio,
+          tint: 'bg-[#FDECEC] text-[#B42318]',
+          title: 'Live Tests',
+          desc: 'Daily All-India live test, 9 AM–9 PM IST • Live rank & leaderboard',
+          badge: 'FREE',
+        }),
+        {
+          icon: Crown,
+          tint: 'bg-[#FFF3EC] text-[#C24E0A]',
+          title: 'Pass Pro',
+          desc: isPaidPro ? 'Your Pass Pro is active • Every test unlocked' : 'Unlock every test and PYQ • ₹49/year, no auto-debit',
+          badge: isPaidPro ? 'ACTIVE' : 'PRO',
+          onClick: () => onOpenPassPro?.(),
+        },
+      ],
+    },
+    ...(UPCOMING_SYLLABUS_EXAMS.length
+      ? [{
+          label: 'More Railway Exams',
+          desc: 'Syllabus and practice for upcoming exams. Full mock test series will be added as papers are released.',
+          tiles: UPCOMING_SYLLABUS_EXAMS.map((u) => ({
+            icon: /RPF/i.test(u.title) ? ShieldCheck : Landmark,
+            tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+            title: u.title,
+            desc: u.tag,
+            onClick: () => onOpenSyllabus?.(u.examId),
+          })),
+        }]
+      : []),
+  ];
+
+  const goToHub = () => {
+    restartSteps();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const renderStepFlow = () =>
+    step === 'exam' ? (
+      <div className="space-y-3">
+        {hasExamScope && userRestartedRef.current && (
+          <button
+            type="button"
+            onClick={() => setStep('content')}
+            className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-bold text-[#C24E0A] hover:text-[#A84308] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to {selectedExam ? selectedExam.shortTitle : 'All Exams'} tests
+          </button>
+        )}
+        <ServiceHub
+          title="All Services"
+          subtitle="Choose an exam to open its mock tests, or pick a practice service."
+          ariaLabel="Mock test services"
+          groups={hubGroups}
+        />
+      </div>
+    ) : (
     <div className="space-y-3">
+      <ServiceBackBar
+        title={selectedExam ? `${selectedExam.shortTitle} Mock Tests` : 'All Exams Mock Tests'}
+        backLabel="All Mock Tests"
+        onBack={goToHub}
+      />
       <StepPathBar
         steps={pathSteps}
         onBack={
@@ -898,7 +1037,7 @@ export default function TestSeriesExplorer({
         />
       )}
     </div>
-  );
+    );
 
   const renderTabs = () => (
     <div className="flex gap-1.5 p-1.5 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)]" role="tablist" aria-label="Test sections">
@@ -1010,63 +1149,6 @@ export default function TestSeriesExplorer({
         {hasExamScope && step === 'content' && !searchQuery.trim() && renderTabs()}
       </div>
 
-      {/* Toughest Questions entry point */}
-      <a
-        href="/toughest-questions"
-        onClick={(e) => {
-          if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
-            e.preventDefault();
-            onNavigateTab('toughest-questions');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        className="flex items-center gap-4 rounded-2xl bg-white border border-[#F3C6C6] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4 sm:p-5 hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
-      >
-        <span className="shrink-0 inline-flex w-11 h-11 rounded-lg items-center justify-center bg-[#FDECEC] text-[#B42318]">
-          <Flame className="w-5 h-5" aria-hidden="true" />
-        </span>
-        <span className="flex-1 min-w-0">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className="text-[16px] font-bold text-[#102A43]">Toughest Questions Mock</span>
-            <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>
-          </span>
-          <span className="mt-0.5 block text-[13px] text-[#5B6570] leading-relaxed">
-            Toughest 100/150/200 from every shift • Chapter-wise PDF with answers
-          </span>
-        </span>
-        <ChevronRight className="shrink-0 w-5 h-5 text-[#9AA5B1]" aria-hidden="true" />
-      </a>
-
-      {/* AI Personal Mock entry point */}
-      <a
-        href="/ai-personal-mock"
-        onClick={(e) => {
-          if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
-            e.preventDefault();
-            onNavigateTab('ai-personal-mock');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-        className="flex items-center gap-4 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4 sm:p-5 hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
-      >
-        <span className="shrink-0 inline-flex w-11 h-11 rounded-lg items-center justify-center bg-[#F3EEFC] text-[#5B3FA8]">
-          <Sparkles className="w-5 h-5" aria-hidden="true" />
-        </span>
-        <span className="flex-1 min-w-0">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className="text-[16px] font-bold text-[#102A43]">AI Personal Mock</span>
-            <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>
-          </span>
-          <span className="mt-0.5 block text-[13px] text-[#5B6570] leading-relaxed">
-            Built from your weak topics • Free
-          </span>
-        </span>
-        <span className="hidden sm:inline-flex shrink-0 min-h-[44px] px-5 rounded-lg bg-[#C24E0A] hover:bg-[#A84308] text-white text-[14px] font-bold items-center justify-center gap-2">
-          Build My Mock <ChevronRight className="w-4 h-4" aria-hidden="true" />
-        </span>
-        <ChevronRight className="sm:hidden shrink-0 w-5 h-5 text-[#9AA5B1]" aria-hidden="true" />
-      </a>
-
       {(step === 'exam' || step === 'content' || searchQuery.trim()) && (
         <ContinueTestsSection
           savedSessions={savedSessions}
@@ -1143,28 +1225,6 @@ export default function TestSeriesExplorer({
             </div>
           )}
 
-          {/* Syllabus & Prep List Rows */}
-          <div className="rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] divide-y divide-[#E1E9F1] overflow-hidden">
-            <div className="px-5 sm:px-6 pt-5 pb-3 text-xs font-bold uppercase tracking-wider text-[#5B6570]">
-              Syllabus &amp; Other Railway Exams
-            </div>
-            {UPCOMING_SYLLABUS_EXAMS.map((u) => (
-              <button
-                key={u.examId}
-                type="button"
-                onClick={() => onOpenSyllabus?.(u.examId)}
-                className="w-full px-5 sm:px-6 py-4 hover:bg-[#F5F8FC] flex items-center justify-between gap-3 text-left cursor-pointer group transition-colors"
-              >
-                <div>
-                  <div className="text-sm sm:text-base font-bold text-[#102A43] group-hover:text-[#C24E0A]">
-                    {u.title}
-                  </div>
-                  <div className="text-[13px] text-[#5B6570] mt-0.5">{u.tag}</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-[#5B6570] group-hover:text-[#C24E0A] shrink-0" />
-              </button>
-            ))}
-          </div>
           </div>
         ) : null
       ) : activeMode === 'cbat' ? (

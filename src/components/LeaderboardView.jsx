@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, Download, Info, LogIn, Trophy } from 'lucide-react';
+import { Award, CalendarDays, CalendarRange, ClipboardList, Download, Info, LogIn, MapPin, Radio, Trophy, Users } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { exportLeaderboardPdf } from '../utils/leaderboardPdfExport';
 import {
   PROFILE_ZONE_OPTIONS,
@@ -137,6 +138,11 @@ function RankRow({ row }) {
 }
 
 export default function LeaderboardView({ user = null, profile = null, attemptSummaries = {}, onOpenAuth, onNavigateTab }) {
+  // Hub flow: landing shows leaderboard tiles; clicking one opens exactly
+  // that board, and the back bar returns to the hub. `view` is null on the
+  // hub, 'board' for an RPC-backed ranking, 'per-test' for the per-test
+  // leaderboard explainer (that board itself lives on each result screen).
+  const [view, setView] = useState(null);
   const [tab, setTab] = useState('all-india');
   const [period, setPeriod] = useState('weekly');
   const [rows, setRows] = useState(null); // null = loading
@@ -172,6 +178,17 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
     setCategoryFilter(value);
   };
 
+  const openBoard = (nextTab, nextPeriod) => {
+    setTab(nextTab);
+    if (nextPeriod) setPeriod(nextPeriod);
+    setView('board');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const backToHub = () => {
+    setView(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   useEffect(() => {
     const el = podiumRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
@@ -181,7 +198,7 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [rows, tab]);
+  }, [rows, tab, view]);
 
   useEffect(() => {
     let cancelled = false;
@@ -274,11 +291,74 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
             Leaderboard
           </h1>
           <p className="mt-1 text-[14.5px] sm:text-[16px] text-[#5B6B7C]">
-            {scopeLabel} rank based on test scores
+            {view === 'board'
+              ? `${scopeLabel} rank based on test scores`
+              : 'Choose a leaderboard to see real student ranks'}
           </p>
         </div>
       </header>
 
+      {view === null && (
+        <div className="mt-5">
+          <ServiceHub
+            title="All Leaderboards"
+            subtitle="Every student is included automatically — only first name and score are shown."
+            ariaLabel="All leaderboards"
+            groups={[
+              {
+                label: 'Rankings',
+                tiles: [
+                  { icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'All India', desc: 'Overall ranking across all RRB zones', badge: 'Live', onClick: () => openBoard('all-india', 'weekly') },
+                  { icon: MapPin, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Zone-wise', desc: 'Rank within your RRB zone', onClick: () => openBoard('zone') },
+                  { icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Category-wise', desc: 'UR, OBC, EWS, SC and ST rankings', onClick: () => openBoard('category') },
+                ],
+              },
+              {
+                label: 'By Period',
+                tiles: [
+                  { icon: CalendarRange, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Weekly', desc: 'Best scores in the last 7 days', onClick: () => openBoard('all-india', 'weekly') },
+                  { icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: "Today's Ranks", desc: 'Best scores recorded today', onClick: () => openBoard('all-india', 'daily') },
+                ],
+              },
+              {
+                label: 'More Ranks',
+                tiles: [
+                  { icon: ClipboardList, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Per-Test Leaderboard', desc: 'Rank for every mock and PYQ test', onClick: () => { setView('per-test'); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+                  { icon: Radio, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Live Test Ranks', desc: 'Daily live test standings', badge: 'Live', onClick: () => onNavigateTab?.('live-tests') },
+                  { icon: Award, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Answer-Key Toppers', desc: 'Marks distribution and top 10, free PDF', badge: 'Free', onClick: () => onNavigateTab?.('cutoff-predictor') },
+                ],
+              },
+            ]}
+          />
+        </div>
+      )}
+
+      {view === 'per-test' && (
+        <div className="mt-5 space-y-4">
+          <ServiceBackBar backLabel="All Leaderboards" onBack={backToHub} />
+          <section aria-label="Per-test leaderboard" className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] px-5 py-7 text-center">
+            <p className="text-[17px] font-extrabold text-[#102A43]">Every test has its own leaderboard</p>
+            <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-[#5B6B7C]">
+              Submit any mock test or PYQ paper and that test&rsquo;s leaderboard is shown right after
+              your result, with your rank among everyone who attempted the same test. Inclusion is
+              automatic — no opt-in needed.
+            </p>
+            <button
+              type="button"
+              onClick={() => onNavigateTab?.('mock-tests')}
+              className="mt-4 min-h-[44px] px-5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer"
+            >
+              Start a Mock Test
+            </button>
+          </section>
+        </div>
+      )}
+
+      {view === 'board' && (
+      <>
+      <div className="mt-5">
+        <ServiceBackBar backLabel="All Leaderboards" onBack={backToHub} />
+      </div>
       <a
         href="/cutoff-predictor#toppers"
         onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('cutoff-predictor'); } }}
@@ -522,6 +602,8 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
           </div>
         )}
       </section>
+      </>
+      )}
     </div>
   );
 }

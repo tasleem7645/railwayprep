@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { CalendarDays, Radio, Trophy } from 'lucide-react';
+import { BookOpen, CalendarDays, HelpCircle, ListChecks, Radio, Trophy } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import LiveTestCard from './LiveTestCard';
 import TelegramCta from './TelegramCta';
 import { getLiveTestSchedule, formatLiveWindow } from '../utils/liveTestSchedule';
@@ -14,6 +15,12 @@ import { useLiveCatalog } from './useLiveCatalog';
  */
 export default function LiveTestsView({ railwayTests = [], onStartMock, onNavigateTab, loadingTestId = null }) {
   const [nowMs, setNowMs] = useState(() => Date.now());
+  // Hub landing first; a tile opens exactly one section with a back bar.
+  const [section, setSection] = useState(null); // 'today' | 'subject' | 'upcoming' | 'leaderboard' | 'how' | 'faq'
+  const openSection = (next) => {
+    setSection(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   useEffect(() => {
     const t = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(t);
@@ -58,31 +65,86 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
         </p>
       </header>
 
-      {!catalogReady || !schedule ? (
+      {section === null ? (
+        <div className="mt-8">
+          <ServiceHub
+            title="All Services"
+            subtitle={`Choose a live-test service. Today's live window is ${formatLiveWindow()} IST.`}
+            ariaLabel="Live test services"
+            groups={[
+              {
+                label: 'Live Tests',
+                tiles: [
+                  { icon: Radio, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: "Today's Live Mock", desc: schedule?.today?.full?.baseTest?.title || 'Full-length All-India live paper with real rank', badge: schedule?.today?.state === 'live' ? 'Live' : undefined, onClick: () => openSection('today') },
+                  { icon: BookOpen, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Subject Test', desc: schedule?.today?.subject?.baseTest?.title || "Today's focused subject live test", badge: schedule?.today?.state === 'live' ? 'Live' : undefined, onClick: () => openSection('subject') },
+                  { icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Upcoming Tests', desc: 'Next 3 days — register for a reminder', onClick: () => openSection('upcoming') },
+                  { icon: Trophy, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Leaderboard & Results', desc: "Yesterday's final leaderboard and rank", onClick: () => openSection('leaderboard') },
+                ],
+              },
+              {
+                label: 'Guide',
+                tiles: [
+                  { icon: ListChecks, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'How It Works', desc: 'Window, marking, rank and review explained', onClick: () => openSection('how') },
+                  { icon: HelpCircle, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Frequently Asked Questions', desc: 'Common questions about live tests', onClick: () => openSection('faq') },
+                ],
+              },
+            ]}
+          />
+        </div>
+      ) : (
+        <div className="mt-8">
+          <ServiceBackBar
+            title={section === 'today' ? "Today's Live Mock" : section === 'subject' ? 'Subject Test' : section === 'upcoming' ? 'Upcoming Tests' : section === 'leaderboard' ? 'Leaderboard & Results' : section === 'how' ? 'How It Works' : 'Frequently Asked Questions'}
+            onBack={() => openSection(null)}
+          />
+        </div>
+      )}
+
+      {section !== null && section !== 'how' && section !== 'faq' && (!catalogReady || !schedule ? (
         <div className="mt-8 rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 text-[14px] text-[#5B6570]" role="status">
           Loading today&rsquo;s live test…
         </div>
       ) : (
         <>
-          <section aria-label="Today's live tests" className="mt-10 space-y-4">
+          {section === 'today' && (
+          <section aria-label="Today's live mock" className="mt-6 space-y-4">
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
-              Today&rsquo;s Live Tests
+              Today&rsquo;s Live Mock
             </h2>
-            {schedule.today.full && (
+            {schedule.today.full ? (
               <LiveTestCard slot={schedule.today.full} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
-            )}
-            {schedule.today.subject && (
-              <LiveTestCard slot={schedule.today.subject} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
+            ) : (
+              <p className="text-[13px] text-[#5B6570]">No live mock is scheduled for today.</p>
             )}
             {schedule.today.state === 'closed' && (
               <p className="text-[13px] text-[#5B6570]">
                 Today&rsquo;s live window has closed. You can still attempt the paper as practice, or
-                register for tomorrow&rsquo;s live test below.
+                register for tomorrow&rsquo;s live test from Upcoming Tests.
               </p>
             )}
           </section>
+          )}
 
-          <section aria-label="Upcoming live tests" className="mt-12 space-y-4">
+          {section === 'subject' && (
+          <section aria-label="Today's subject test" className="mt-6 space-y-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
+              Today&rsquo;s Subject Test
+            </h2>
+            {schedule.today.subject ? (
+              <LiveTestCard slot={schedule.today.subject} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} />
+            ) : (
+              <p className="text-[13px] text-[#5B6570]">No subject test is scheduled for today.</p>
+            )}
+            {schedule.today.state === 'closed' && (
+              <p className="text-[13px] text-[#5B6570]">
+                Today&rsquo;s live window has closed. You can still attempt the paper as practice.
+              </p>
+            )}
+          </section>
+          )}
+
+          {section === 'upcoming' && (
+          <section aria-label="Upcoming live tests" className="mt-6 space-y-4">
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
               Upcoming — Register for a Reminder
@@ -104,8 +166,10 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
               )}
             </div>
           </section>
+          )}
 
-          <section aria-label="Yesterday's closed live test" className="mt-12 space-y-4">
+          {section === 'leaderboard' && (
+          <section aria-label="Yesterday's closed live test" className="mt-6 space-y-4">
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><Trophy className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
               Yesterday&rsquo;s Live Test — Final Leaderboard
@@ -120,10 +184,12 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
               />
             )}
           </section>
+          )}
         </>
-      )}
+      ))}
 
-      <section aria-label="How the live test works" className="mt-12 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
+      {section === 'how' && (
+      <section aria-label="How the live test works" className="mt-6 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
         <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">How it works</h2>
         <ol className="mt-3 space-y-2 text-[14px] leading-relaxed text-[#3D4A57] list-decimal pl-5">
           <li>Register free for tomorrow&rsquo;s test, or start today&rsquo;s test inside the {formatLiveWindow()} IST window.</li>
@@ -154,7 +220,9 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
           subtitle="Join the RailwayPrep Telegram channel free for the live-test reminder, daily quiz and exam updates."
         />
       </section>
+      )}
 
+      {section === 'faq' && (
       <section aria-label="Live test FAQs" className="mt-6 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
         <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">Frequently asked questions</h2>
         <div className="mt-3 divide-y divide-[#EDF2F7]">
@@ -171,6 +239,7 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
           this platform.
         </p>
       </section>
+      )}
     </div>
     </div>
   );

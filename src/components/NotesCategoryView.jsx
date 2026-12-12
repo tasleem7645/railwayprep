@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
-import { ArrowRight, ChevronRight } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { BookOpen, ChevronRight, ClipboardList, FileDown, HelpCircle, Layers, Target, Zap } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import {
   NOTES_CATEGORIES,
   getNotesCategoryBySlug,
@@ -16,6 +17,13 @@ import { SEO_PAGE, SEO_CARD } from './SeoTemplateShell';
 // from src/data/notesCategoriesData.js, derived from real repo content.
 export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
   const cat = getNotesCategoryBySlug(slug);
+  // Hub landing first; a tile opens exactly one section with a back bar.
+  const [section, setSection] = useState(null); // 'notes' | 'pyqs' | 'others' | 'faq'
+  useEffect(() => { setSection(null); }, [slug]);
+  const openSection = (next) => {
+    setSection(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     if (!cat) return undefined;
@@ -34,7 +42,11 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
   const others = NOTES_CATEGORIES.filter((c) => c.slug !== cat.slug);
 
   const nav = (e, route) => {
-    if (!onNavigateTab || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!onNavigateTab) {
+      if (e.currentTarget?.tagName === 'BUTTON') window.location.assign(`/${route}`);
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     onNavigateTab(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -57,31 +69,46 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         </h1>
         <p className="text-[15px] text-[var(--rp-text-muted)] mt-2">{cat.nameHi} · {cat.count} study items</p>
         <p className="text-[15px] leading-relaxed text-[var(--rp-text)] mt-3">{cat.blurb}</p>
-        <div className="flex flex-col min-[430px]:flex-row min-[430px]:flex-wrap gap-2.5 mt-5">
-          <a
-            href="/mock-tests"
-            onClick={(e) => nav(e, 'mock-tests')}
-            className="min-h-[48px] justify-center px-5 py-2.5 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[15px] inline-flex items-center gap-1.5 text-center"
-          >
-            Free mock tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </a>
-          <a
-            href="/free-pdfs"
-            onClick={(e) => nav(e, 'free-pdfs')}
-            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-[10px] bg-white border border-[#C3CCD4] hover:border-[#102A43] transition-colors text-[#102A43] font-bold text-[15px] text-center"
-          >
-            Free formula PDF sheets
-          </a>
-          <a
-            href="/daily-quiz"
-            onClick={(e) => nav(e, 'daily-quiz')}
-            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-[10px] bg-white border border-[#C3CCD4] hover:border-[#102A43] transition-colors text-[#102A43] font-bold text-[15px] text-center"
-          >
-            Daily quiz
-          </a>
-        </div>
       </header>
 
+      {section === null ? (
+        <ServiceHub
+          title="All Services"
+          subtitle={`Choose what you want to open for ${cat.name}.`}
+          ariaLabel={`${cat.name} notes services`}
+          groups={[
+            {
+              label: 'Study',
+              tiles: [
+                { icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Notes & Guides', desc: `${cat.count} study items for ${cat.name}`, badge: 'Free', onClick: () => openSection('notes') },
+                { icon: Target, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: `Practise ${cat.name} PYQs`, desc: 'Previous-year questions by topic and exam', onClick: () => openSection('pyqs') },
+              ],
+            },
+            {
+              label: 'More Practice',
+              tiles: [
+                { icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Free Mock Tests', desc: 'Full CBT-pattern railway mock tests', onClick: (e) => nav(e, 'mock-tests') },
+                { icon: FileDown, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Free Formula PDFs', desc: 'Printable formula and revision sheets', onClick: (e) => nav(e, 'free-pdfs') },
+                { icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Daily Quiz', desc: 'Today’s free bilingual railway quiz', onClick: (e) => nav(e, 'daily-quiz') },
+                { icon: Layers, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Other Subject Notes', desc: 'Maths, Science, Reasoning and GK notes', onClick: () => openSection('others') },
+              ],
+            },
+            {
+              label: 'Help',
+              tiles: [
+                { icon: HelpCircle, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Frequently Asked Questions', desc: `Common questions about ${cat.name} notes`, onClick: () => openSection('faq') },
+              ],
+            },
+          ]}
+        />
+      ) : (
+        <ServiceBackBar
+          title={section === 'notes' ? `All ${cat.name} Notes & Guides` : section === 'pyqs' ? `Practise ${cat.name} PYQs` : section === 'others' ? 'Other Subject Notes' : 'Frequently Asked Questions'}
+          onBack={() => openSection(null)}
+        />
+      )}
+
+      {section === 'notes' && (
       <section aria-label={`${cat.name} study items`}>
         <h2 className="text-[19px] font-extrabold text-[#102A43]">All {cat.name} notes &amp; guides ({cat.count})</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
@@ -98,7 +125,9 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
           ))}
         </div>
       </section>
+      )}
 
+      {section === 'pyqs' && (
       <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
         <h2 className="text-[19px] font-extrabold text-[#102A43]">Practise {cat.name} PYQs</h2>
         <div className="flex flex-wrap gap-2 mt-3">
@@ -108,7 +137,12 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
             </a>
           ))}
         </div>
-        <h3 className="text-[15px] font-bold text-[#102A43] mt-5">Other subject notes</h3>
+      </section>
+      )}
+
+      {section === 'others' && (
+      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
+        <h2 className="text-[19px] font-extrabold text-[#102A43]">Other subject notes</h2>
         <div className="flex flex-wrap gap-2 mt-2">
           {others.map((c) => (
             <a key={c.slug} href={c.path} onClick={(e) => nav(e, c.routeKey)} className="inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E3EAF2] text-[#1D6FB8] font-semibold text-[14px] hover:border-[#102A43] transition-colors">
@@ -117,7 +151,9 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
           ))}
         </div>
       </section>
+      )}
 
+      {section === 'faq' && (
       <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
         <h2 className="text-[19px] font-extrabold text-[#102A43]">Frequently asked questions</h2>
         <div className="mt-3 divide-y divide-[#EEF1F4]">
@@ -129,6 +165,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
           ))}
         </div>
       </section>
+      )}
       </div>
     </div>
   );

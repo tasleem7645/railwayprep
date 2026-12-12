@@ -2,9 +2,12 @@ import React, { useState, useEffect, Suspense, lazy } from 'react';
 import {
   Calculator, Scale, GraduationCap,
   Calendar, CheckCircle2, ArrowRight, Share2,
-  Zap, Copy, Check
+  Zap, Copy, Check, ClipboardCheck, TrendingUp, BarChart3, Flame,
+  MapPinned, Camera, ChartColumn, BookOpen, Layers, BookMarked,
+  ListChecks, Eye, FileCheck2, Brain, IdCard, ImagePlus, FileWarning,
+  Wallet, CalendarDays
 } from 'lucide-react';
-import { StepPathBar, StepOptions } from './navigation/CascadeSelector';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -41,11 +44,38 @@ const ToolPanelSkeleton = (
 
 const ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
 
-const TOOL_CATEGORIES = [
-  { id: 'rank', label: 'Score & Rank', sub: 'Answer key, cutoff and score tools' },
-  { id: 'study', label: 'AI & Study Tools', sub: 'Doubt solving, PYQ analysis and revision' },
-  { id: 'medical', label: 'Medical & Document Verification', sub: 'Vision, DV dates and CBAT practice' },
-  { id: 'forms', label: 'Forms & Utilities', sub: 'Application, eligibility and salary tools' },
+const TOOL_ICONS = {
+  'answer-key': { icon: ClipboardCheck, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'cutoff-predictor': { icon: TrendingUp, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
+  'shift-wise-analysis': { icon: BarChart3, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'toughest-questions': { icon: Flame, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
+  'cutoff-explorer': { icon: MapPinned, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  calculator: { icon: Calculator, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  normalization: { icon: Scale, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+  'age-salary': { icon: Wallet, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  eligibility: { icon: GraduationCap, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
+  'photo-doubt': { icon: Camera, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+  'pyq-weightage': { icon: ChartColumn, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'ncert-quiz': { icon: BookOpen, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  flashcards: { icon: Layers, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
+  cheatsheets: { icon: BookMarked, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'syllabus-tracker': { icon: ListChecks, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  psycho: { icon: Brain, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+  'medical-eye': { icon: Eye, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'dv-checker': { icon: FileCheck2, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
+  'admit-links': { icon: IdCard, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
+  'photo-resizer': { icon: ImagePlus, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
+  'rejection-checker': { icon: FileWarning, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
+  calendar: { icon: CalendarDays, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+};
+
+// Hub groups shown on the tools landing. Every tool appears exactly once;
+// clicking a tile opens exactly that tool (its own route, as before).
+const TOOL_HUB_GROUPS = [
+  { label: 'Answer Key & Cutoff', keys: ['answer-key', 'cutoff-predictor', 'shift-wise-analysis', 'toughest-questions', 'cutoff-explorer'] },
+  { label: 'Calculators', keys: ['calculator', 'normalization', 'age-salary', 'eligibility'] },
+  { label: 'Practice & Study Tools', keys: ['photo-doubt', 'pyq-weightage', 'ncert-quiz', 'flashcards', 'cheatsheets', 'syllabus-tracker', 'psycho'] },
+  { label: 'Medical, Forms & Utilities', keys: ['medical-eye', 'dv-checker', 'admit-links', 'photo-resizer', 'rejection-checker', 'calendar'] },
 ];
 
 const TOOL_TABS = [
@@ -75,10 +105,6 @@ const TOOL_TABS = [
 
 const toolByKey = (key) => TOOL_TABS.find((t) => t.key === key) || null;
 const toolsInCategory = (catId) => TOOL_TABS.filter((t) => t.cat === catId);
-const categoryLabel = (catId) => TOOL_CATEGORIES.find((c) => c.id === catId)?.label || '';
-// All tools grouped by category (category order, then tool order within it),
-// used when 'All Categories' is selected.
-const ALL_TOOLS_GROUPED = TOOL_CATEGORIES.flatMap((c) => toolsInCategory(c.id));
 // How-it-works steps and the honesty note shown under every tool panel
 // (Answer Key Checker carries its own guide, so it is excluded below).
 const TOOL_GUIDE = {
@@ -122,29 +148,20 @@ export default function AspirantToolsHub({
   const [activeTool, setActiveTool] = useState(() =>
     isDirectToolRoute ? initialTool || 'calculator' : null
   );
-  const [toolCat, setToolCat] = useState(() =>
-    isDirectToolRoute ? toolByKey(initialTool)?.cat || null : null
-  );
-  // Step-by-step selector flow: 'category' -> 'tool' -> 'content' (tool
-  // panel). Only the current step's options are visible; earlier choices
-  // collapse into the path bar. A direct tool route lands on 'content'.
-  const [toolStep, setToolStep] = useState(() =>
-    isDirectToolRoute ? 'content' : 'category'
-  );
+  // Hub flow: the tools landing shows grouped tiles; clicking a tile opens
+  // exactly that tool, and the back bar returns to the hub. A direct tool
+  // route (?/tools/...) opens that tool directly, never the hub.
+  const [hubOpen, setHubOpen] = useState(() => !isDirectToolRoute);
 
-  // Keep the cascade in sync with the route: a direct tool route preselects
-  // its category and tool, while the tools hub starts the cascade fresh.
+  // Keep the view in sync with the route: a direct tool route opens its
+  // tool, while the tools route shows the hub.
   useEffect(() => {
     if (isDirectToolRoute) {
       setActiveTool(initialTool || 'calculator');
-      // Preserve an explicit 'All Categories' choice across the route change
-      // that selecting a tool triggers, so the full tool list stays available.
-      setToolCat((prev) => (prev === 'all' ? 'all' : toolByKey(initialTool)?.cat || null));
-      setToolStep('content');
+      setHubOpen(false);
     } else {
       setActiveTool(null);
-      setToolCat(null);
-      setToolStep('category');
+      setHubOpen(true);
     }
   }, [initialTool, initialRouteKey, isDirectToolRoute]);
 
@@ -239,35 +256,14 @@ export default function AspirantToolsHub({
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
-  const isAllCategories = toolCat === 'all';
-  const selectedCategory = isAllCategories
-    ? { id: 'all', label: 'All Categories' }
-    : TOOL_CATEGORIES.find((c) => c.id === toolCat) || null;
   const selectedTool = toolByKey(activeTool);
-  const categoryTools = isAllCategories
-    ? ALL_TOOLS_GROUPED
-    : toolCat
-      ? toolsInCategory(toolCat)
-      : [];
 
-  // Step 1: choosing a category hides the category list and shows only
-  // that category's tools in step 2; 'All Categories' shows every tool,
-  // grouped and labelled by category. Re-choosing the same category (via
-  // Back / Change) keeps the current tool ticked in step 2.
-  const selectCategory = (catId) => {
-    if (catId !== toolCat) {
-      setToolCat(catId);
-      setActiveTool(null);
-    }
-    setToolStep('tool');
-  };
-
-  // Step 2: choosing a tool hides the tool list, opens its panel as the
-  // content step and moves to its route.
+  // Choosing a tile opens exactly that tool and moves to its route.
   const selectTool = (toolKey) => {
     const tool = toolByKey(toolKey);
     if (!tool) return;
-    // Shift-wise Analysis is its own indexable page, not a hub panel.
+    // Shift-wise Analysis and Toughest Questions are their own indexable
+    // pages, not hub panels.
     if (toolKey === 'shift-wise-analysis' && onNavigateRoute) {
       onNavigateRoute('shift-wise-marks-analysis');
       trackEvent('tool_use', { tool_name: toolKey });
@@ -278,20 +274,22 @@ export default function AspirantToolsHub({
       trackEvent('tool_use', { tool_name: toolKey });
       return;
     }
-    // Keep 'All Categories' if that is how the tool was found.
-    setToolCat((prev) => (prev === 'all' ? 'all' : tool.cat));
     setActiveTool(toolKey);
-    setToolStep('content');
+    setHubOpen(false);
     onSelectTool?.(toolKey);
     trackEvent('tool_use', { tool_name: toolKey });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Effective step, guarded so a later step never shows without its parent
-  // choice (e.g. no category yet, or content with no tool selected).
-  const step = !toolCat ? 'category'
-    : toolStep === 'content' && !activeTool ? 'tool'
-    : toolStep;
-  const showToolPanel = step === 'content' && Boolean(activeTool);
+  // Back bar: return to the tools hub and its route.
+  const backToHub = () => {
+    setActiveTool(null);
+    setHubOpen(true);
+    if (isDirectToolRoute) onNavigateRoute?.('tools');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const showToolPanel = !hubOpen && Boolean(activeTool);
 
   return (
     <div className="bg-[#F5F8FC] text-[#1C2733]">
@@ -316,74 +314,36 @@ export default function AspirantToolsHub({
           <p className="text-[15px] leading-relaxed text-[#3D4A57] mt-2 max-w-3xl">
             {showToolPanel && selectedTool
               ? selectedTool.desc
-              : `Select a category — or All Categories — then choose a tool. All ${TOOL_TABS.length} tools are free to use.`}
+              : `Choose a tool below. All ${TOOL_TABS.length} tools are free to use.`}
           </p>
         )}
       </div>
 
-      {/* Step-by-step selector: Category -> Tool -> tool panel. Choosing
-          an option hides that step's list and shows only the next step;
-          chosen steps stay in the path bar with Back / Change. */}
-      {!(showToolPanel && activeTool === 'answer-key') && (
-      <section aria-label="Select a tool" className="space-y-3 [&>div]:rounded-2xl [&>div]:border-[#E3EAF2] [&>div]:shadow-[0_4px_18px_rgba(16,42,67,0.06)] [&_button]:rounded-[10px]">
-        {step !== 'category' && (
-          <StepPathBar
-            steps={[
-              selectedCategory
-                ? { label: 'Category', value: selectedCategory.label, onClick: () => setToolStep('category') }
-                : null,
-              step === 'content' && selectedTool
-                ? { label: 'Tool', value: selectedTool.label, onClick: () => setToolStep('tool') }
-                : null,
-            ].filter(Boolean)}
-            onBack={() => setToolStep(step === 'content' ? 'tool' : 'category')}
-            onChange={() => setToolStep('category')}
-          />
-        )}
-
-        {step === 'category' && (
-          <StepOptions
-            label="Select Category"
-            stepNumber={1}
-            totalSteps={2}
-            options={[
-              {
-                key: 'all',
-                label: 'All Categories',
-                sub: 'Every tool, grouped by category',
-                count: TOOL_TABS.length,
-                selected: isAllCategories,
-                onSelect: () => selectCategory('all'),
-              },
-              ...TOOL_CATEGORIES.map((c) => ({
-                key: c.id,
-                label: c.label,
-                sub: c.sub,
-                count: toolsInCategory(c.id).length,
-                selected: c.id === toolCat,
-                onSelect: () => selectCategory(c.id),
-              })),
-            ]}
-          />
-        )}
-
-        {step === 'tool' && (
-          <StepOptions
-            label="Select Tool"
-            stepNumber={2}
-            totalSteps={2}
-            options={categoryTools.map((t) => ({
-              key: t.key,
-              label: t.label,
-              // Under All Categories each tool is labelled with its category.
-              sub: isAllCategories ? `${categoryLabel(t.cat)} · ${t.desc}` : t.desc,
-              selected: t.key === activeTool,
-              onSelect: () => selectTool(t.key),
-            }))}
-          />
-        )}
-      </section>
-      )}
+      {/* Tools hub: grouped tiles. Clicking a tile opens exactly that
+          tool; the back bar returns here. Direct tool routes skip the hub. */}
+      {hubOpen ? (
+        <ServiceHub
+          title="All Tools"
+          subtitle="Answer key, cutoff, calculators and practice tools — all free."
+          ariaLabel="All aspirant tools"
+          groups={TOOL_HUB_GROUPS.map((g) => ({
+            label: g.label,
+            tiles: g.keys.map((key) => {
+              const t = toolByKey(key);
+              return {
+                icon: TOOL_ICONS[key]?.icon,
+                tint: TOOL_ICONS[key]?.tint,
+                title: t.label,
+                desc: t.desc,
+                badge: 'Free',
+                onClick: () => selectTool(key),
+              };
+            }),
+          }))}
+        />
+      ) : showToolPanel && selectedTool ? (
+        <ServiceBackBar backLabel="All Tools" onBack={backToHub} />
+      ) : null}
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
       {showToolPanel && activeTool === 'answer-key' && /up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (

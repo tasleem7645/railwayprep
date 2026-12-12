@@ -9,7 +9,11 @@ import {
   ArrowRight,
   ChevronDown,
   Zap,
+  CircleHelp,
+  GitCompareArrows,
+  Coins,
 } from 'lucide-react';
+import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationConfig';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
@@ -58,6 +62,17 @@ export default function PricingPageView({
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasDirectUpi = Boolean(payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId));
   const [openFaq, setOpenFaq] = useState(0);
+  // Hub flow: landing shows plan tiles; clicking one opens exactly that
+  // section, and the back bar returns to the hub. Buy flow is unchanged.
+  const [section, setSection] = useState(null); // null | 'pass-pro' | 'free' | 'earn' | 'compare' | 'faqs'
+  const openSection = (key) => {
+    setSection(key);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const backToHub = () => {
+    setSection(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     trackEvent('pricing_view', { has_pass_pro: hasPassPro });
@@ -93,6 +108,34 @@ export default function PricingPageView({
         </p>
       </header>
 
+      {section === null ? (
+        <ServiceHub
+          title="Plans & Pricing"
+          subtitle="Start free, earn free PRO, or upgrade — one-time payment, no auto-renewal."
+          ariaLabel="Plans and pricing sections"
+          groups={[
+            {
+              label: 'Plans',
+              tiles: [
+                { icon: Crown, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Pass Pro', desc: `All tests, PYQs and labs for ₹${payments.passProPrice}/year`, badge: hasPassPro ? 'Active' : 'Most Popular', onClick: () => openSection('pass-pro') },
+                { icon: Sparkles, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Free Access', desc: 'Shift 1 of every exam and NCERT notes, ₹0 forever', badge: 'Free', onClick: () => openSection('free') },
+                { icon: Gift, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Earn Free Pro', desc: 'Referral invites and contribution points', badge: 'Free', onClick: () => openSection('earn') },
+              ],
+            },
+            {
+              label: 'Details',
+              tiles: [
+                { icon: GitCompareArrows, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Compare Features', desc: 'Free account vs Pass Pro, feature by feature', onClick: () => openSection('compare') },
+                { icon: CircleHelp, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'FAQs', desc: 'Billing, delivery, refunds and free PRO answers', onClick: () => openSection('faqs') },
+              ],
+            },
+          ]}
+        />
+      ) : (
+        <ServiceBackBar backLabel="Plans & Pricing" onBack={backToHub} />
+      )}
+
+      {section === 'pass-pro' && (<>
       {/* Pass Pro hero plan — navy banner, as on the homepage */}
       <section aria-label="RailwayPrep Pass Pro" className="relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9">
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-10 items-center">
@@ -204,9 +247,11 @@ export default function PricingPageView({
           ))}
         </div>
       </section>
+      </>)}
 
-      {/* Free + Referral plans */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+      {/* Free plan */}
+      {section === 'free' && (
+      <div className="grid grid-cols-1 gap-5 items-stretch max-w-2xl">
         <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -244,6 +289,12 @@ export default function PricingPageView({
           </button>
         </div>
 
+      </div>
+      )}
+
+      {/* Earn Free Pro: referral card + contribution points */}
+      {section === 'earn' && (
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
         <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2">
@@ -283,8 +334,43 @@ export default function PricingPageView({
             Open Referral Tracker
           </button>
         </div>
+        <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570] inline-flex items-center gap-1.5">
+                <Coins className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
+                Contribution Points
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#E7F3EC] text-[10.5px] font-extrabold tracking-wide text-[#1E7A46]">FREE</span>
+            </div>
+            <h2 className="text-lg font-extrabold tracking-tight text-[#102A43] mt-2">Earn Points, Get PRO</h2>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums">
+              <span className="text-[32px] font-extrabold tracking-tight text-[#102A43]">100 points</span>
+              <span className="text-[13px] text-[#5B6570]">= 7 days of PRO</span>
+            </div>
+            <p className="text-[13.5px] text-[#5B6570] leading-6 mt-2">
+              Report and fix question errors to earn contribution points. Points PRO unlocks all mocks
+              and PYQs for 7 days, redeemable once a month; ads are shown on points PRO — only paid
+              Pass Pro is ad-free.
+            </p>
+            <ul className="mt-5 space-y-2.5 text-[13.5px] leading-5 text-[#1C2733]">
+              {[
+                '100 points redeem 7 days of PRO, once a month',
+                'All mocks and PYQs unlocked during points PRO',
+                'Daily study streaks also earn points',
+              ].map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-[18px] h-[18px] text-[#C24E0A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
+      )}
 
+      {section === 'compare' && (<>
       {/* Pass Pro value: Free plan vs Pass Pro */}
       <PassProValueSection
         placement="pricing"
@@ -373,7 +459,10 @@ export default function PricingPageView({
         </div>
       </section>
 
+      </>)}
+
       {/* FAQs */}
+      {section === 'faqs' && (
       <section>
         <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] mb-4">Billing &amp; Subscription FAQs</h2>
         <div className="bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_4px_18px_rgba(16,42,67,0.06)] divide-y divide-[#EDF2F7] overflow-hidden">
@@ -399,6 +488,7 @@ export default function PricingPageView({
           })}
         </div>
       </section>
+      )}
     </div>
     </div>
   );
