@@ -240,7 +240,7 @@ export default function RrbZonePageView({
 
           <header className="mt-3">
             <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">
-              {activeZone.name} ({activeZone.code}) — Official Website, Notices &amp; Expected Cutoff
+              {activeZone.name} ({activeZone.code}) — Vacancy, Admit Card, Result, Cutoff &amp; Free Mock Tests
             </h1>
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-[#3D4A57]">
               <span className="inline-flex items-center gap-1.5">
@@ -254,9 +254,10 @@ export default function RrbZonePageView({
             </div>
             <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
               {activeZone.name} is the Railway Recruitment Board for {activeZone.railwayZone} covering{' '}
-              {activeZone.states}. This page links to its official website, lists the latest notices matched to
-              this zone, and shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and
-              Group D so you can set a preparation target. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
+              {activeZone.states}. This page links to its official website for vacancy, admit card and result
+              updates, lists the latest notices matched to this zone, shows category-wise expected safe-score
+              benchmarks for ALP, NTPC, Technician and Group D, and links free bilingual mock tests and PYQs so
+              you can start practising without login. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
               और अपेक्षित कटऑफ बेंचमार्क नीचे दिए गए हैं।
             </p>
 
