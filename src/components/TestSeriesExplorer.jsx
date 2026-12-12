@@ -12,6 +12,7 @@ import TestCard from './TestCard';
 import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import ContinueTestsSection from './ContinueTestsSection';
 import AdBanner from './AdBanner';
+import PassProBanner from './PassProBanner';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
 import { TEST_COUNT_LABEL } from '../constants';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -1370,6 +1371,7 @@ export default function TestSeriesExplorer({
           )}
         </div>
       )}
+      <PassProBanner variant="compact" onOpenPassPro={onOpenPassPro} hide={isPaidPro} />
       <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} onOpenPdfModal={onOpenPdfModal} hideAds={isPaidPro} />
     </div>
     </div>

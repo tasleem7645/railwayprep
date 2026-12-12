@@ -26,6 +26,8 @@ import {
 import { useLiveRegistration } from './useLiveRegistration';
 import StreakCard from './StreakCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
+import HomeBannerCarousel from './HomeBannerCarousel';
+import PassProBanner from './PassProBanner';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -357,6 +359,18 @@ export default function HomeExactA({
           />
         </section>
 
+        {/* Rotating highlight banners */}
+        <HomeBannerCarousel
+          onOpenTab={openTab}
+          onStartFree={() => {
+            if (onNavigate) {
+              onNavigate(exam.testSearch
+                ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
+                : { tab: exam.landing, examId: exam.id });
+            } else openTab('mock-tests');
+          }}
+        />
+
         {/* Choose your railway exam */}
         <section aria-label="Choose your railway exam">
           <div className="flex items-end justify-between gap-3 mb-4">
@@ -557,40 +571,7 @@ export default function HomeExactA({
         {/* Pass Pro banner */}
         <StreakCard studyStreak={studyStreak} user={user} onOpenAuth={onOpenAuth} onClaimed={onStreakClaimed} />
 
-        <section aria-label="Pass Pro" className="relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9">
-          <Award className="lg:hidden absolute top-5 right-5 w-8 h-8 text-[#F5C6A5]" aria-hidden="true" />
-          <div className="lg:flex lg:items-center lg:gap-10">
-            <div className="flex-1 min-w-0">
-              <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-white text-[10.5px] font-extrabold tracking-[0.12em]">
-                ALL-ACCESS ANNUAL PLAN
-              </span>
-              <h2 className="mt-3.5 text-[26px] sm:text-[30px] font-extrabold leading-tight" style={{ color: '#FFFFFF' }}>
-                Pass Pro — ₹49/year
-              </h2>
-              <ul className="mt-3.5 space-y-2 text-[14.5px] text-white/90">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
-                  Unlock all 1,075+ Mock Tests &amp; 21,483+ PYQs
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
-                  Detailed bilingual solutions &amp; weak-topic analysis
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
-                  Zero ads with paid Pass Pro
-                </li>
-              </ul>
-            </div>
-            <button
-              type="button"
-              onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="mt-6 lg:mt-0 w-full lg:w-auto shrink-0 min-h-[52px] px-8 rounded-lg bg-white text-[#102A43] text-[15.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer hover:bg-[#FFF3EC] transition-colors touch-manipulation"
-            >
-              Unlock Pass Pro <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
-          </div>
-        </section>
+        <PassProBanner variant="large" onOpenPassPro={onOpenPassPro} />
       </div>
     </div>
   );

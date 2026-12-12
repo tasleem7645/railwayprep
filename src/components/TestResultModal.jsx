@@ -16,6 +16,7 @@ import {
   shareChallengeOnWhatsApp,
 } from '../utils/challengeLinkHelper';
 import AdBanner from './AdBanner';
+import PassProBanner from './PassProBanner';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
@@ -925,6 +926,7 @@ export default function TestResultModal({
         </section>
 
         {/* High-Converting Monetization / AdSlot */}
+        <div className="mb-6"><PassProBanner variant="light" onOpenPassPro={onOpenPassPro} hide={hideAds} /></div>
         <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
 
         {/* Tab Switcher: Overview vs Live Leaderboard vs Detailed Solutions */}
