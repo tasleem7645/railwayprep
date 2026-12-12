@@ -294,9 +294,20 @@ export default function AnswerKeyCheckerPanel({
   const activePresetObj =
     RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
 
+  const [detectedFromSheet, setDetectedFromSheet] = useState('');
   const applyParsedResult = (parsed, sampleFlag = false, sourceKind = 'html') => {
     setIsSampleDemo(sampleFlag);
     if (parsed.examPreset) setExamPreset(parsed.examPreset);
+    // Official sheets normally have no category/zone rows; when a variant
+    // does, prefill (student can correct with one tap). Otherwise the
+    // remembered one-time selection stands.
+    const detected = [];
+    if (parsed.detectedCategory) { setCategory(parsed.detectedCategory); detected.push(`Category ${parsed.detectedCategory}`); }
+    if (parsed.detectedZoneCode && isValidZone(parsed.detectedZoneCode)) {
+      setZoneCode(parsed.detectedZoneCode);
+      detected.push(`Zone ${RRB_ZONES.find((z) => z.code === parsed.detectedZoneCode)?.name || parsed.detectedZoneCode}`);
+    }
+    setDetectedFromSheet(detected.join(' · '));
     setResult(parsed);
     if (!sampleFlag && parsed.format === 'digialm_html') {
       const updatedHist = saveAnswerKeyHistoryEntry(parsed);
@@ -1387,6 +1398,11 @@ export default function AnswerKeyCheckerPanel({
               </span>
             </summary>
             <div className="space-y-3 border-t border-[#DFE3E8] p-3">
+              {detectedFromSheet ? (
+                <p className="text-xs font-semibold text-[#1E7A46]">Detected from your answer key: {detectedFromSheet}. Tap to correct if needed.</p>
+              ) : (
+                <p className="text-xs text-[#5B6570]">Your answer key sheet does not contain category or applied zone, so select them once — we will remember them on this device.</p>
+              )}
           {/* MARKING RULES (Only for URL/HTML modes) */}
           {inputTab !== 'manual' && (
             <details className="rounded-2xl border border-[#DFE3E8] bg-white">

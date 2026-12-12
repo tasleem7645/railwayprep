@@ -344,6 +344,42 @@ function splitDigialmQuestionBlocks(html) {
   return tokens;
 }
 
+// Official Digialm/TCS response sheets normally contain only Roll Number,
+// Candidate Name, Test Center, Test Date/Time and Test Name — category and
+// applied RRB zone are NOT in the sheet, so the student selects them once
+// and the checker remembers them. Some Eduquity/other variants do print
+// Category / Zone / Post rows; when present we detect them for prefill.
+const ZONE_NAME_TO_CODE = [
+  [/prayagraj|allahabad/i, 'PRYJ'], [/chandigarh/i, 'CDG'], [/patna/i, 'PNBE'],
+  [/ajmer/i, 'AII'], [/kolkata/i, 'KOAA'], [/ranchi/i, 'RNC'],
+  [/ahmedabad/i, 'ADI'], [/secunderabad/i, 'SC'], [/chennai/i, 'MAS'],
+  [/mumbai/i, 'BB'], [/bilaspur/i, 'BSP'], [/bengaluru|bangalore/i, 'SBC'],
+  [/bhopal/i, 'BPL'], [/gorakhpur/i, 'GKP'], [/bhubaneswar/i, 'BBS'],
+  [/malda/i, 'MLDT'], [/muzaffarpur/i, 'MFP'], [/thiruvananthapuram|trivandrum/i, 'TVC'],
+  [/jammu|srinagar/i, 'SXR'], [/siliguri/i, 'SGUJ'], [/guwahati/i, 'GHY'],
+];
+
+export function normalizeDetectedCategory(raw = '') {
+  const v = String(raw || '').trim().toUpperCase();
+  if (!v) return '';
+  if (/^(UR|GENERAL|GEN|UNRESERVED)/.test(v)) return 'UR';
+  if (/^OBC/.test(v)) return 'OBC';
+  if (/^EWS/.test(v)) return 'EWS';
+  if (/^SC\b|^SCHEDULED CASTE/.test(v)) return 'SC';
+  if (/^ST\b|^SCHEDULED TRIBE/.test(v)) return 'ST';
+  return '';
+}
+
+export function normalizeDetectedZone(raw = '') {
+  const v = String(raw || '').trim();
+  if (!v) return '';
+  const codeMatch = v.toUpperCase().match(/\b(PRYJ|CDG|PNBE|AII|KOAA|RNC|ADI|MAS|BB|BSP|SBC|BPL|GKP|BBS|MLDT|MFP|TVC|SXR|SGUJ|GHY)\b/);
+  if (codeMatch) return codeMatch[1];
+  if (/\bSC\b/.test(v.toUpperCase()) && /secunderabad|zone/i.test(v)) return 'SC';
+  const hit = ZONE_NAME_TO_CODE.find(([re]) => re.test(v));
+  return hit ? hit[1] : '';
+}
+
 function extractMainInfoFields(rawHtml, sourceOrigin = 'https://cdn.digialm.com') {
   const info = {
     rollNumber: '',
@@ -354,6 +390,9 @@ function extractMainInfoFields(rawHtml, sourceOrigin = 'https://cdn.digialm.com'
     shiftTime: '',
     examBannerUrl: '',
     examOrgTitle: '',
+    detectedCategory: '',
+    detectedZoneCode: '',
+    postName: '',
   };
 
   const panelMatch = rawHtml.match(/<div\b[^>]*class=["'][^"']*main-info-pnl[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
@@ -393,7 +432,14 @@ function extractMainInfoFields(rawHtml, sourceOrigin = 'https://cdn.digialm.com'
       info.candidateName = v.slice(0, 60);
     } else if (k.includes('center') || k.includes('centre') || k.includes('venue') || k.includes('केंद्र')) {
       info.venue = v.slice(0, 80);
-    } else if (k.includes('test name') || k.includes('exam name') || k.includes('subject') || k.includes('post name') || k.includes('परीक्षा का नाम')) {
+    } else if (k.includes('category') || k.includes('श्रेणी') || k.includes('वर्ग')) {
+      info.detectedCategory = normalizeDetectedCategory(v);
+    } else if ((k.includes('rrb') && k.includes('zone')) || k === 'zone' || k.includes('applied zone') || k.includes('रेलवे भर्ती बोर्ड')) {
+      // Only an explicit applied-zone row counts; test centre city is NOT the applied zone.
+      info.detectedZoneCode = normalizeDetectedZone(v);
+    } else if (k.includes('post name') || k === 'post' || k.includes('पद का नाम')) {
+      info.postName = v.slice(0, 120);
+    } else if (k.includes('test name') || k.includes('exam name') || k.includes('subject') || k.includes('परीक्षा का नाम')) {
       info.examTitle = v.slice(0, 120);
     } else if (k.includes('test date') || k.includes('exam date') || k.includes('तिथि') || /^\d{2}\/\d{2}\/\d{4}$/.test(v)) {
       info.shiftDate = v.slice(0, 40);
@@ -667,6 +713,9 @@ function parsePlainResponseText(rawText, positivePerCorrect, negativePerWrong, o
     examTitle: 'Pasted RRB Response Text',
     shiftDate: '',
     shiftTime: '',
+    detectedCategory: normalizeDetectedCategory((clean.match(/Category\s*:\s*([A-Za-z ]+)/i) || [])[1] || ''),
+    detectedZoneCode: normalizeDetectedZone((clean.match(/(?:RRB\s*Zone|Applied\s*Zone)\s*:\s*([^\n]+)/i) || [])[1] || ''),
+    postName: '',
     shiftKey: 'rrb_pasted_response_shift',
     examPreset: inferExamPreset(clean.slice(0, 400)),
     ...summary,
