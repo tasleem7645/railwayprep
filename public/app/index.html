@@ -8,6 +8,50 @@
 <link rel="canonical" href="https://railwayprep.com/app" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#102A43" />
+    <!-- GA4 early capture: load gtag.js in <head> so the initial page_view
+         is queued on HTML parse, before the React bundle downloads. Search
+         visitors who bounce within seconds on prerendered pages are counted
+         instead of being lost while the bundle loads. Consent Mode default
+         mirrors src/utils/googleServices.js readConsentPrefs(): storage is
+         denied unless the visitor previously accepted. The bundle detects
+         this script (data-rp-gtag) and does not resend the initial
+         page_view; it only sends consent updates and route-change views.
+         Keep the ID in sync with the VITE_GA_MEASUREMENT_ID fallback in
+         src/analytics.js / src/config/monetizationConfig.js. -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <script async data-rp-gtag="1" src="https://www.googletagmanager.com/gtag/js?id=G-QZ0E3GB70N"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      (function () {
+        var analytics = 'denied';
+        var ads = 'denied';
+        try {
+          var saved = JSON.parse(window.localStorage.getItem('railwayprep_cookie_consent_v1') || 'null');
+          if (saved && saved.prefs) {
+            analytics = saved.prefs.analytics ? 'granted' : 'denied';
+            ads = saved.prefs.ads ? 'granted' : 'denied';
+          } else if (saved && saved.status === 'accepted') {
+            analytics = 'granted';
+            ads = 'granted';
+          }
+        } catch (e) {}
+        gtag('consent', 'default', {
+          analytics_storage: analytics,
+          ad_storage: ads,
+          ad_user_data: ads,
+          ad_personalization: ads,
+          wait_for_update: 500
+        });
+      })();
+      gtag('js', new Date());
+      gtag('config', 'G-QZ0E3GB70N', { send_page_view: false, anonymize_ip: true });
+      gtag('event', 'page_view', {
+        page_path: window.location.pathname + window.location.search,
+        page_title: document.title
+      });
+    </script>
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F5F8FC;color:#1C2733}
   .wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
