@@ -2645,6 +2645,7 @@ export default function App() {
       {idleWidgetsReady && (
         <Suspense fallback={null}>
           <CookieConsentBanner
+            suppressed={!!activeTest}
             onOpenPrivacy={() => {
               setActiveTab('privacy-policy');
               window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -6,15 +6,32 @@
 // means no gtag script and no analytics events.
 export const CONSENT_STORAGE_KEY = 'railwayprep_cookie_consent_v1';
 
-export function hasAnalyticsConsent() {
+export function readConsentPrefs() {
   try {
-    if (typeof window === 'undefined') return false;
+    if (typeof window === 'undefined') return null;
     const raw = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (!raw) return false;
-    return JSON.parse(raw)?.status === 'accepted';
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (saved?.prefs) {
+      return {
+        preferences: !!saved.prefs.preferences,
+        analytics: !!saved.prefs.analytics,
+        ads: !!saved.prefs.ads,
+      };
+    }
+    const all = saved?.status === 'accepted';
+    return { preferences: all, analytics: all, ads: all };
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function hasAnalyticsConsent() {
+  return !!readConsentPrefs()?.analytics;
+}
+
+export function hasAdsConsent() {
+  return !!readConsentPrefs()?.ads;
 }
 
 export function isValidAdSensePublisherId(pubId = '') {
@@ -55,7 +72,7 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
   }
   accountMeta.setAttribute('content', pubId);
 
-  if (!hasAnalyticsConsent()) return false;
+  if (!hasAdsConsent()) return false;
 
   const existing = document.head.querySelector(
     'script[data-rp-adsense="1"], script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
@@ -91,12 +108,14 @@ export function ensureGtagLoaded(gaId = '') {
       'script[data-rp-gtag="1"], script[src*="googletagmanager.com/gtag/js"]'
     )
   ) {
-    const granted = hasAnalyticsConsent() ? 'granted' : 'denied';
+    const prefs = readConsentPrefs();
+    const analytics = prefs?.analytics ? 'granted' : 'denied';
+    const ads = prefs?.ads ? 'granted' : 'denied';
     window.gtag('consent', 'update', {
-      analytics_storage: granted,
-      ad_storage: granted,
-      ad_user_data: granted,
-      ad_personalization: granted,
+      analytics_storage: analytics,
+      ad_storage: ads,
+      ad_user_data: ads,
+      ad_personalization: ads,
     });
     return false;
   }
@@ -107,12 +126,14 @@ export function ensureGtagLoaded(gaId = '') {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
   document.head.appendChild(s);
 
-  const granted = hasAnalyticsConsent() ? 'granted' : 'denied';
+  const prefs = readConsentPrefs();
+  const analytics = prefs?.analytics ? 'granted' : 'denied';
+  const ads = prefs?.ads ? 'granted' : 'denied';
   window.gtag('consent', 'default', {
-    analytics_storage: granted,
-    ad_storage: granted,
-    ad_user_data: granted,
-    ad_personalization: granted,
+    analytics_storage: analytics,
+    ad_storage: ads,
+    ad_user_data: ads,
+    ad_personalization: ads,
     wait_for_update: 500,
   });
   window.gtag('js', new Date());

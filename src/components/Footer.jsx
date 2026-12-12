@@ -131,6 +131,13 @@ export default function Footer({ onNavigateTab }) {
             © {new Date().getFullYear()} RailwayPrep. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:ml-auto">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('railwayprep:open-cookie-settings'))}
+              className="text-[12px] font-semibold text-[#5B6B7B] hover:text-[#C24E0A] transition-colors cursor-pointer"
+            >
+              Cookie Settings
+            </button>
             {LEGAL_LINKS.map((link) => (
               <a
                 key={link.label}
