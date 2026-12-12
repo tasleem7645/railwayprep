@@ -143,6 +143,7 @@ const NotFoundView = lazyWithRetry(() => import('./components/NotFoundView'), la
 const FreeToolsContributionView = lazyWithRetry(() => import('./components/FreeToolsContributionView'), lazy);
 const ReachExpansionView = lazyWithRetry(() => import('./components/ReachExpansionView'), lazy);
 const EmbedDailyQuiz = lazyWithRetry(() => import('./components/EmbedDailyQuiz'), lazy);
+const AdminPanel = lazyWithRetry(() => import('./components/AdminPanel'), lazy);
 
 // Free-tools / contribution pages and reach-expansion pages have their own
 // views; they must win over the generic tools hub (tools/*) so these URLs
@@ -2150,6 +2151,9 @@ export default function App() {
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
+          )}
+          {activeTab === 'admin' && (
+            <AdminPanel user={session?.user || null} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'leaderboard' && (
             <LeaderboardView

@@ -13,6 +13,7 @@ import {
   Trophy,
   Users,
 } from 'lucide-react';
+import { supabase } from '../lib/supabaseClient';
 
 // Professional homepage banner system (Stitch design, Option A light premium):
 // one clean rotating banner — eyebrow, short headline, one supporting line,
@@ -112,22 +113,38 @@ const SLIDES = [
 ];
 
 export default function HomeBannerPro({ onOpenTab, onOpenPassPro }) {
+  const [adminSlide, setAdminSlide] = useState(null);
+  const [announcement, setAnnouncement] = useState('');
+  useEffect(() => {
+    let alive = true;
+    supabase.from('site_settings').select('key,value').in('key', ['home_banner', 'announcement'])
+      .then(({ data }) => {
+        if (!alive || !data) return;
+        const map = Object.fromEntries(data.map((x) => [x.key, x.value]));
+        if (map.home_banner?.active && map.home_banner?.title) {
+          setAdminSlide({ id: 'admin', eyebrow: 'Announcement', title: map.home_banner.title, desc: map.announcement?.text || 'Latest update from RailwayPrep', cta: 'Open', icon: Sparkles, tab: 'mock-tests' });
+        }
+        if (map.announcement?.active) setAnnouncement(map.announcement.text || '');
+      }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const slides = adminSlide ? [adminSlide, ...SLIDES] : SLIDES;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const touchX = useRef(null);
 
   const go = useCallback(
-    (i) => setIndex(((i % SLIDES.length) + SLIDES.length) % SLIDES.length),
+    (i) => setIndex(((i % slides.length) + slides.length) % slides.length),
     [],
   );
 
   useEffect(() => {
     if (paused) return undefined;
-    const t = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), 5000);
+    const t = setInterval(() => setIndex((i) => (i + 1) % slides.length), 5000);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, slides.length]);
 
-  const slide = SLIDES[index];
+  const slide = slides[Math.min(index, slides.length - 1)];
   const Icon = slide.icon;
 
   return (
@@ -142,6 +159,7 @@ export default function HomeBannerPro({ onOpenTab, onOpenPassPro }) {
         touchX.current = null;
       }}
     >
+      {announcement ? <div className="mb-3 rounded-2xl bg-[#102A43] px-5 py-3 text-sm font-bold text-white">{announcement}</div> : null}
       <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_10px_30px_rgba(16,42,67,0.08)] px-5 py-5 sm:px-7 sm:py-6">
         <div key={slide.id} className="flex items-center gap-4 sm:gap-6">
           <div className="min-w-0 flex-1">
@@ -171,7 +189,7 @@ export default function HomeBannerPro({ onOpenTab, onOpenPassPro }) {
         </div>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex items-center gap-1.5" role="tablist" aria-label="Banners">
-            {SLIDES.map((s, i) => (
+            {slides.map((s, i) => (
               <button
                 key={s.id}
                 type="button"

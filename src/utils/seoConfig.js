@@ -1519,7 +1519,9 @@ export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 // (Leaderboard used to live here; it now has a generated static shell in
 // SEO_ROUTES above because the _redirects rewrite to /index.html made
 // Cloudflare clean-URL redirect /leaderboard to the home page.)
-export const APP_ONLY_ROUTES = {};
+export const APP_ONLY_ROUTES = {
+  admin: { routeKey: 'admin', path: '/admin', title: 'Admin Panel | RailwayPrep PRO', description: 'RailwayPrep admin panel and CMS.', keywords: '', noindex: true },
+};
 
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to
 // 404 (no static page was generated and the SPA resolver fell back to home);
