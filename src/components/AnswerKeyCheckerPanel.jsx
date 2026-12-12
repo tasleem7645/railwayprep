@@ -48,6 +48,14 @@ import AiInlineActionCard from './AiInlineActionCard';
 import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
 import AnswerKeyDistribution from './AnswerKeyDistribution';
 import PreviousChecks from './PreviousChecks';
+import MeritChanceMeter from './answerKey/MeritChanceMeter';
+import WhereMarksWent from './answerKey/WhereMarksWent';
+import WhatIfSimulator from './answerKey/WhatIfSimulator';
+import ObjectionHelper from './answerKey/ObjectionHelper';
+import NextStepPlan from './answerKey/NextStepPlan';
+import ShareResultCard from './answerKey/ShareResultCard';
+import CompareChecks from './answerKey/CompareChecks';
+import RankHistoryGraph, { appendRankSnapshot } from './answerKey/RankHistoryGraph';
 import {
   loadPreviousChecks, savePreviousCheck, updatePreviousCheck,
   deletePreviousCheck, clearPreviousChecks, previousCheckId,
@@ -213,6 +221,7 @@ export default function AnswerKeyCheckerPanel({
   const [previousChecks, setPreviousChecks] = useState(() => loadPreviousChecks());
   const [busyRecheckId, setBusyRecheckId] = useState(null);
   const currentCheckRef = useRef(null); // { id, link } of the check on screen
+  const [currentCheckId, setCurrentCheckId] = useState(null); // state mirror of currentCheckRef.id for rendering
   const [mistakeSaveFeedback, setMistakeSaveFeedback] = useState(null);
   const [expandedQKey, setExpandedQKey] = useState(null);
   const [objectionDraftKey, setObjectionDraftKey] = useState(null);
@@ -351,6 +360,7 @@ export default function AnswerKeyCheckerPanel({
         examPreset: parsed.examPreset || examPreset,
       });
       currentCheckRef.current = { id: checkId, link };
+      setCurrentCheckId(checkId);
       const updatedHist = saveAnswerKeyHistoryEntry(parsed, checkId);
       setSavedHistory(updatedHist);
       setPreviousChecks(savePreviousCheck({
@@ -372,6 +382,7 @@ export default function AnswerKeyCheckerPanel({
       }));
     } else {
       currentCheckRef.current = null;
+      setCurrentCheckId(null);
     }
     trackEvent('answer_key_check', { exam_preset: parsed.examPreset || examPreset, source_kind: sourceKind });
     trackEvent('answer_key_parsed', {
@@ -497,6 +508,8 @@ export default function AnswerKeyCheckerPanel({
     }
     setParseError('');
     setIsSampleDemo(false);
+    currentCheckRef.current = null;
+    setCurrentCheckId(null);
     const label = String(manualShiftLabel || '').trim() || 'Official Shift 1';
     const shiftKey = buildShiftKey(`${activePresetObj.exam} ${label}`);
     setResult({
@@ -619,11 +632,13 @@ export default function AnswerKeyCheckerPanel({
     setPreviousChecks((prev) => {
       const existing = prev.find((x) => x.id === cur.id);
       if (!existing) return prev;
-      if (existing.normalised === normalised && existing.rank === rank && existing.category === category && existing.zoneCode === zoneCode) return prev;
+      const rankTotal = rankReport?.shiftStats?.total_in_shift ?? existing.rankTotal ?? null;
+      if (existing.normalised === normalised && existing.rank === rank && existing.rankTotal === rankTotal && existing.category === category && existing.zoneCode === zoneCode) return prev;
       return updatePreviousCheck(cur.id, {
-        normalised, rank,
-        rankTotal: rankReport?.shiftStats?.total_in_shift ?? existing.rankTotal ?? null,
-        category, zoneCode,
+        normalised, rank, rankTotal, category, zoneCode,
+        // Accumulate rank history (deduped + capped in appendRankSnapshot)
+        // so RankHistoryGraph can show how the live rank moves over time.
+        history: appendRankSnapshot(existing, { rank, rankTotal, normalised }),
       });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -717,6 +732,8 @@ export default function AnswerKeyCheckerPanel({
   const handleRestoreHistory = async (histItem) => {
     setParseError('');
     setIsSampleDemo(false);
+    currentCheckRef.current = null;
+    setCurrentCheckId(null);
     if (histItem.examPreset) setExamPreset(histItem.examPreset);
     setResult(histItem);
     if ((!histItem.questions || !histItem.questions.length) && histItem.hasIndexedQuestions) {
@@ -747,6 +764,7 @@ export default function AnswerKeyCheckerPanel({
           || await loadFullHistorySheet(check.shiftKey);
         if (fullSheet?.questions?.length || fullSheet?.rawScore != null) {
           currentCheckRef.current = { id: check.id, link: '' };
+          setCurrentCheckId(check.id);
           setResult(fullSheet);
           setPreviousChecks(savePreviousCheck({ ...check, checkedAt: Date.now() }));
         } else {
@@ -767,6 +785,8 @@ export default function AnswerKeyCheckerPanel({
     setResult(null);
     setRankReport(null);
     setIsSampleDemo(false);
+    currentCheckRef.current = null;
+    setCurrentCheckId(null);
     setParseError('');
     if (fileRef.current) fileRef.current.value = '';
   };
@@ -1059,6 +1079,10 @@ export default function AnswerKeyCheckerPanel({
       return true;
     });
   }, [result, qFilter, qSearch]);
+
+  const currentCheck = currentCheckId
+    ? previousChecks.find((c) => c.id === currentCheckId) || null
+    : null;
 
   const safeZonesCount = useMemo(() => {
     return (rankReport?.allZoneBenchmarks || []).filter((z) => z.status === 'safe').length;
@@ -1677,6 +1701,15 @@ export default function AnswerKeyCheckerPanel({
                     </div>
                   </div>
                 </div>
+
+                <MeritChanceMeter
+                  result={result}
+                  rankReport={zoneCode ? rankReport : null}
+                  category={category}
+                  zoneCode={zoneCode}
+                  normalisedScore={liveNormEst?.normalizedScore ?? null}
+                  rankLoading={rankLoading}
+                />
 
                 {!zoneCode && (
                   <div className="rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] p-3.5 space-y-2.5">
@@ -2459,7 +2492,58 @@ export default function AnswerKeyCheckerPanel({
                 </div>
               </div>
 
-              {/* VISUAL ANALYTICS, HISTOGRAM, SHIFT COMPARISON, WHAT-IF & M_ij NORMALIZATION */}
+              {/* UNIQUE RESULT INSIGHTS (Stitch order): where marks went,
+                  what-if, objection helper, next-step plan, share card,
+                  compare students, rank history. Merit chance sits with
+                  the score/rank glance at the top of the scorecard. */}
+              <WhereMarksWent result={result} />
+
+              <WhatIfSimulator
+                result={result}
+                rankReport={rankReport}
+                normalisedScore={liveNormEst?.normalizedScore ?? null}
+              />
+
+              <ObjectionHelper
+                result={result}
+                objectionData={objectionData}
+                onToggleFlag={handleToggleQuestionFlag}
+              />
+
+              <NextStepPlan
+                result={result}
+                onNavigateRoute={onNavigateRoute}
+                onStartWeakDrill={handleLaunchWeakDrill}
+              />
+
+              {/* Privacy-safe mapping: only shareable fields are passed —
+                  candidate name and roll number never reach the card. */}
+              <ShareResultCard
+                result={{
+                  examTitle: result.examTitle,
+                  score: activeMeritScore,
+                  maxMarks: activeMeritMax,
+                  normalised: liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? null,
+                  rank: rankReport?.shiftStats?.overall_rank ?? null,
+                  rankTotal: rankReport?.shiftStats?.total_in_shift ?? null,
+                  category,
+                  zoneCode,
+                  percentile: rankReport?.shiftStats?.percentile ?? null,
+                }}
+                shareUrl={directCheckerUrl}
+              />
+
+              <CompareChecks
+                key={currentCheckId || 'compare-checks'}
+                checks={previousChecks}
+                defaultSelectedIds={currentCheck
+                  ? [currentCheck.id, ...previousChecks.filter((c) => c.id !== currentCheck.id).slice(0, 1).map((c) => c.id)]
+                  : undefined}
+              />
+
+              {currentCheck && <RankHistoryGraph check={currentCheck} />}
+
+              {/* VISUAL ANALYTICS, HISTOGRAM, SHIFT COMPARISON & M_ij NORMALIZATION */}
               <Suspense fallback={<div className="h-64 rounded-3xl rp-shimmer" aria-busy="true" />}>
                 <AnswerKeyVisualAnalytics
                   result={result}

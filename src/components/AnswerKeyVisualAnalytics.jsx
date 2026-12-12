@@ -6,12 +6,10 @@ import {
   CheckCircle2,
   Compass,
   Flame,
-  SlidersHorizontal,
   Sparkles,
   Zap,
   ArrowRight,
 } from 'lucide-react';
-import { estimateNormalizedScore, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 
 const NEXT_STAGE_GUIDES = {
   'ntpc-grad-2025': {
@@ -100,44 +98,9 @@ export default function AnswerKeyVisualAnalytics({
 }) {
   const activeMax = Number(result?.meritSummary?.maxMarks || result?.maxMarks || result?.totalQuestions || 100);
   const maxMarks = activeMax;
-  const wrongCount = Number(result?.wrong || 0);
-  const correctCount = Number(result?.correct || 0);
-  const bonusCount = Number(result?.bonus || 0);
   const negPenalty = Number(result?.negativePenalty || 0);
   const negPerWrong = Number(result?.negativePerWrong ?? 1 / 3);
   const rawScore = Number(result?.meritSummary?.rawScore ?? result?.rawScore ?? 0);
-
-  // 1. Interactive "What-If Wrong Guess Eliminator + Objection Bonus Gain" Simulator
-  const [skipWrongPct, setSkipWrongPct] = useState(50);
-  const [objectionBonusQs, setObjectionBonusQs] = useState(0);
-
-  const whatIf = useMemo(() => {
-    const skippedWrong = Math.round((wrongCount * skipWrongPct) / 100);
-    const remainingWrong = Math.max(0, wrongCount - skippedWrong);
-    const savedMarks = Number((skippedWrong * negPerWrong).toFixed(2));
-    const bonusGainMarks = Number((Math.min(wrongCount, objectionBonusQs) * (1 + negPerWrong) + Math.max(0, objectionBonusQs - wrongCount) * 1).toFixed(2));
-    const projectedRaw = Number(Math.min(maxMarks, rawScore + savedMarks + bonusGainMarks).toFixed(2));
-    const evalAtt = correctCount + remainingWrong;
-    const projectedAcc = evalAtt > 0 ? Number(((correctCount / evalAtt) * 100).toFixed(1)) : 0;
-    const projectedNorm = estimateNormalizedScore(projectedRaw, maxMarks, difficultyId).normalizedScore;
-
-    const currSafe = (rankReport?.allZoneBenchmarks || []).filter((z) => z.status === 'safe').length;
-    const projSafe = (rankReport?.allZoneBenchmarks || []).filter(
-      (z) => evaluateCutoffStatus(projectedNorm, z.cutoff, maxMarks).status === 'safe'
-    ).length;
-
-    return {
-      skippedWrong,
-      remainingWrong,
-      savedMarks,
-      bonusGainMarks,
-      projectedRaw,
-      projectedAcc,
-      projectedNorm,
-      currSafe,
-      projSafe,
-    };
-  }, [wrongCount, skipWrongPct, objectionBonusQs, negPerWrong, maxMarks, rawScore, correctCount, difficultyId, rankReport]);
 
   // 2. Official RRB M_ij Normalization Formula Simulator (auto-seeded from live shift & global data)
   const seededShiftMean =
@@ -370,84 +333,6 @@ export default function AnswerKeyVisualAnalytics({
                 })}
               </tbody>
             </table>
-          </div>
-        </div>
-      )}
-
-      {/* 2. WHAT-IF WRONG-GUESS ELIMINATOR SIMULATOR */}
-      {wrongCount > 0 && (
-        <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#1D6FB8]" />
-                <span>Negative-Marking &ldquo;What-If&rdquo; Score Potential Simulator</span>
-              </h3>
-              <p className="text-[11px] text-[#5B6570] mt-0.5">
-                See how your marks and the RRB zones you clear would change with fewer guessed (wrong) answers.
-              </p>
-            </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-xs font-black text-[#1D6FB8]">
-              Without Any Wrong Penalty: {Number((correctCount + bonusCount).toFixed(2))} Marks
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-[#3D4A57]">
-                  Simulate Skipping Wrong Attempts: <strong className="text-[#1D6FB8]">{skipWrongPct}%</strong> ({whatIf.skippedWrong} wrong skipped)
-                </span>
-                <span className="text-[#1E7A46] font-black">+{whatIf.savedMarks} Marks Saved</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                step="10"
-                value={skipWrongPct}
-                onChange={(e) => setSkipWrongPct(Number(e.target.value))}
-                className="w-full accent-[#C24E0A] cursor-pointer"
-              />
-            </div>
-
-            <div className="space-y-1.5 pt-2 border-t border-[#DFE3E8]">
-              <div className="flex items-center justify-between text-xs font-bold">
-                <span className="text-[#3D4A57]">
-                  Final Key Objection Bonus Gain: <strong className="text-[#C24E0A]">{objectionBonusQs} Disputed Qs</strong>
-                </span>
-                <span className="text-[#C24E0A] font-black">+{whatIf.bonusGainMarks} Marks Boost</span>
-              </div>
-              <input
-                type="range"
-                min="0"
-                max="5"
-                step="1"
-                value={objectionBonusQs}
-                onChange={(e) => setObjectionBonusQs(Number(e.target.value))}
-                className="w-full accent-amber-400 cursor-pointer"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2.5 text-center text-xs">
-            <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8]">
-              <div className="text-[10px] text-[#5B6570]">Projected Raw</div>
-              <div className="text-base font-black text-[#102A43]">{whatIf.projectedRaw}</div>
-              <div className="text-[10px] text-[#1E7A46] font-bold">vs {rawScore} actual</div>
-            </div>
-            <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8]">
-              <div className="text-[10px] text-[#5B6570]">Projected Accuracy</div>
-              <div className="text-base font-black text-[#C24E0A]">{whatIf.projectedAcc}%</div>
-              <div className="text-[10px] text-[#5B6570]">Only {whatIf.remainingWrong} wrong</div>
-            </div>
-            <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8]">
-              <div className="text-[10px] text-[#5B6570]">Safe RRBs (Norm.)</div>
-              <div className="text-base font-black text-[#1D6FB8]">{whatIf.projSafe} / 21</div>
-              <div className="text-[10px] text-[#1E7A46] font-bold">
-                {whatIf.projSafe > whatIf.currSafe ? `+${whatIf.projSafe - whatIf.currSafe} extra zones!` : 'Current tier'}
-              </div>
-            </div>
           </div>
         </div>
       )}
