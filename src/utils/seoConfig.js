@@ -259,6 +259,214 @@ export const TOOL_SUBROUTES = [
     ogType: 'website',
   },
   {
+    subTab: 'answer-key',
+    routeKey: 'tools/up-police-constable-answer-key-checker',
+    path: '/tools/up-police-constable-answer-key-checker',
+    title: 'UP Police Constable Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Enter correct/wrong counts from the official UP Police Constable key to check raw marks out of 300 (no negative marking in the 2025 cycle), category-wise live rank and expected cutoff. Free, no login.',
+    keywords:
+      'UP Police Constable Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/up-police-si-answer-key-checker',
+    path: '/tools/up-police-si-answer-key-checker',
+    title: 'UP Police SI Answer Key Checker 2026 — Score, Sectional Gate & Cutoff | RailwayPrep',
+    description:
+      'Check UP Police Sub-Inspector written marks out of 400 (+2.5, no negative), 35% sectional qualifying gate, 50% aggregate rule and category-wise rank. Free, no login.',
+    keywords:
+      'UP Police SI Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ctet-answer-key-checker',
+    path: '/tools/ctet-answer-key-checker',
+    title: 'CTET Answer Key Checker 2026 — Paper I & II Score and Pass Marks | RailwayPrep',
+    description:
+      'Enter correct answers to check CTET Paper I and Paper II score out of 150, 90/150 pass verdict and section-wise marks. No negative marking. Free, no login.',
+    keywords:
+      'CTET Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ibps-po-score-estimator',
+    path: '/tools/ibps-po-score-estimator',
+    title: 'IBPS PO Score Estimator 2026 — Prelims & Mains Attempts Calculator | RailwayPrep',
+    description:
+      'Estimate IBPS PO Prelims and Mains score from attempts and accuracy with sectional cutoff rules and category-wise rank. Unofficial estimate — IBPS publishes no answer key before the result.',
+    keywords:
+      'IBPS PO Score Estimator 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ibps-clerk-score-estimator',
+    path: '/tools/ibps-clerk-score-estimator',
+    title: 'IBPS Clerk Score Estimator 2026 — State-wise Prelims & Mains Calculator | RailwayPrep',
+    description:
+      'Estimate IBPS Clerk (CSA) Prelims and Mains score from attempts with sectional cutoff and state-wise category rank. Unofficial estimate, free, no login.',
+    keywords:
+      'IBPS Clerk Score Estimator 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/sbi-po-score-estimator',
+    path: '/tools/sbi-po-score-estimator',
+    title: 'SBI PO Score Estimator 2026 — Prelims & Mains Attempts Calculator | RailwayPrep',
+    description:
+      'Estimate SBI PO Prelims and Mains objective score from attempts and accuracy with sectional rules and category-wise rank. Unofficial estimate, free, no login.',
+    keywords:
+      'SBI PO Score Estimator 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/sbi-clerk-score-estimator',
+    path: '/tools/sbi-clerk-score-estimator',
+    title: 'SBI Clerk Score Estimator 2026 — State-wise Prelims & Mains Calculator | RailwayPrep',
+    description:
+      'Estimate SBI Clerk (Junior Associates) Prelims and Mains score from attempts with state-wise category rank. Unofficial estimate, free, no login.',
+    keywords:
+      'SBI Clerk Score Estimator 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rbi-assistant-score-estimator',
+    path: '/tools/rbi-assistant-score-estimator',
+    title: 'RBI Assistant Score Estimator 2026 — Prelims & Mains Calculator | RailwayPrep',
+    description:
+      'Estimate RBI Assistant Prelims and Mains score from attempts and accuracy with sectional cutoff and office-wise category rank. Unofficial estimate, free, no login.',
+    keywords:
+      'RBI Assistant Score Estimator 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/upsc-prelims-answer-key-checker',
+    path: '/tools/upsc-prelims-answer-key-checker',
+    title: 'UPSC Prelims Answer Key Checker 2026 — GS-I Score & CSAT Qualifying | RailwayPrep',
+    description:
+      'Check UPSC Civil Services Prelims GS Paper I marks out of 200 (+2 / -0.67) and CSAT qualifying verdict at 33% (66/200), category-wise rank. Free, no login.',
+    keywords:
+      'UPSC Prelims Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/bihar-police-constable-answer-key-checker',
+    path: '/tools/bihar-police-constable-answer-key-checker',
+    title: 'Bihar Police Constable Answer Key Checker 2026 — Written Score & PET Guidance | RailwayPrep',
+    description:
+      'Check Bihar Police Constable written marks out of 100 and 30% qualifying verdict. Written is qualifying only; final merit is PET. Free, no login.',
+    keywords:
+      'Bihar Police Constable Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/mp-police-constable-answer-key-checker',
+    path: '/tools/mp-police-constable-answer-key-checker',
+    title: 'MP Police Constable Answer Key Checker 2026 — CBT Score & Rank | RailwayPrep',
+    description:
+      'Check MP Police Constable CBT marks out of 100 (no negative marking), category-wise live rank and normalised shortlist guidance. Free, no login.',
+    keywords:
+      'MP Police Constable Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/rajasthan-police-constable-answer-key-checker',
+    path: '/tools/rajasthan-police-constable-answer-key-checker',
+    title: 'Rajasthan Police Constable Answer Key Checker 2026 — Score & District Cutoff | RailwayPrep',
+    description:
+      'Check Rajasthan Police Constable written marks out of 150 (+1 / -0.25), qualifying verdict and district/category/gender-wise rank. Free, no login.',
+    keywords:
+      'Rajasthan Police Constable Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/upsssc-pet-answer-key-checker',
+    path: '/tools/upsssc-pet-answer-key-checker',
+    title: 'UPSSSC PET Answer Key Checker 2026 — Raw Score Calculator | RailwayPrep',
+    description:
+      'Check UPSSSC PET raw marks out of 100 (+1 / -0.25) and screening score guidance. Official score is normalised and valid for 3 years. Free, no login.',
+    keywords:
+      'UPSSSC PET Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/upsssc-lekhpal-answer-key-checker',
+    path: '/tools/upsssc-lekhpal-answer-key-checker',
+    title: 'UPSSSC Lekhpal Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Check UPSSSC Lekhpal main exam marks out of 100 (+1 / -0.25), section-wise marks and category-wise live rank. Free, no login.',
+    keywords:
+      'UPSSSC Lekhpal Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/bssc-answer-key-checker',
+    path: '/tools/bssc-answer-key-checker',
+    title: 'BSSC Inter Level & CGL Answer Key Checker 2026 — Score out of 600 | RailwayPrep',
+    description:
+      'Check Bihar SSC Inter Level and CGL Prelims and Mains Paper-2 marks out of 600 (+4 / -1) with category-wise rank. Free, no login.',
+    keywords:
+      'BSSC Inter Level & CGL Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/dsssb-answer-key-checker',
+    path: '/tools/dsssb-answer-key-checker',
+    title: 'DSSSB Answer Key Checker 2026 — PRT, TGT & PGT Score and Cutoff | RailwayPrep',
+    description:
+      'Check DSSSB PRT/TGT marks out of 200 and PGT marks out of 300 (+1 / -0.25), subject-section qualifying gate and post-code category rank. Free, no login.',
+    keywords:
+      'DSSSB Answer Key Checker 2026, score calculator, rank predictor, expected cutoff, answer key',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
     subTab: 'calculator',
     routeKey: 'tools/rrb-score-calculator',
     path: '/tools/rrb-score-calculator',

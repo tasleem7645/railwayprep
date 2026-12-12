@@ -3,6 +3,9 @@
 // always use the selected exam+stage rules (pools never mix).
 // RRB marking: +1 / -1/3 in every CBT stage below; cutoff zone-wise.
 // SSC rules live in sscExamRules.js; stage config here mirrors them.
+// UP Police / CTET / Banking / UPSC / State rules live in moreExamRules.js.
+
+import { MORE_EXAMS } from './moreExamRules.js';
 
 const rrbStage = (id, label, preset, totalQuestions, note = '', extra = {}) => ({
   id, label, preset, totalQuestions, maxMarks: totalQuestions,
@@ -180,9 +183,34 @@ export const CHECKER_BOARDS = [
       ] },
     ],
   },
-  { id: 'banking', label: 'Banking (IBPS / SBI)', shortLabel: 'Banking', comingSoon: true, exams: [] },
-  { id: 'upsc', label: 'UPSC / State Exams', shortLabel: 'UPSC', comingSoon: true, exams: [] },
+  // Boards below are config-driven from moreExamRules.js (manual entry /
+  // estimator). Exam/stage lists are injected by moreBoards() to avoid a
+  // circular import; see MORE_BOARDS export at the bottom of this file.
+  { id: 'up-police', label: 'UP Police', shortLabel: 'UP Police', route: 'tools/up-police-constable-answer-key-checker', exams: [] },
+  { id: 'ctet', label: 'CTET', shortLabel: 'CTET', route: 'tools/ctet-answer-key-checker', exams: [] },
+  { id: 'banking', label: 'Banking (IBPS / SBI / RBI)', shortLabel: 'Banking', route: 'tools/ibps-po-score-estimator', exams: [] },
+  { id: 'upsc', label: 'UPSC', shortLabel: 'UPSC', route: 'tools/upsc-prelims-answer-key-checker', exams: [] },
+  { id: 'state', label: 'State Exams', shortLabel: 'State', route: 'tools/bihar-police-constable-answer-key-checker', exams: [] },
 ];
+
+// Inject more-exams boards (manual entry / estimator) from moreExamRules.
+for (const board of CHECKER_BOARDS) {
+  if (board.exams.length) continue;
+  board.exams = Object.values(MORE_EXAMS)
+    .filter((e) => e.board === board.id)
+    .map((e) => ({
+      id: e.id, label: e.label, route: e.route.replace(/^\//, ''),
+      stages: e.stages.map((s) => ({
+        id: s.id, label: s.label, preset: s.preset,
+        totalQuestions: s.sections.reduce((a, x) => a + x.questions, 0),
+        maxMarks: s.meritMax,
+        markingLabel: s.sections.length === 1
+          ? `+${s.sections[0].marksPerQ} / -${+s.sections[0].negativePerWrong.toFixed(2)}`
+          : 'Section-wise marking (see result)',
+        cutoffBasis: s.cutoffBasis, note: s.note,
+      })),
+    }));
+}
 
 export function getBoard(boardId) {
   return CHECKER_BOARDS.find((b) => b.id === boardId) || null;

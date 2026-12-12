@@ -12,7 +12,7 @@ export default function BoardExamStageSelector({
   const examObj = getExam(board, examId);
   const stageObj = getStage(board, examId, stageId);
   const complete = Boolean(boardObj && examObj && stageObj);
-  const stageLabel = board === 'ssc' ? 'Stage / Tier' : 'CBT Stage';
+  const stageLabel = board === 'rrb' ? 'CBT Stage' : 'Stage / Tier';
 
   const selectCls = (filled) =>
     `w-full min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#C24E0A]/25 ${
@@ -99,7 +99,7 @@ export default function BoardExamStageSelector({
       ) : (
         <p className="text-xs font-semibold text-[#B45309]">
           {!boardObj
-            ? 'Select your board first — Railway (RRB) or SSC.'
+            ? 'Select your board first — Railway, SSC, UP Police, CTET, Banking, UPSC or State Exams.'
             : !examObj
               ? 'Now select your exam. Your score will be calculated using the rules for that exam.'
               : `Now select the ${stageLabel.toLowerCase()}. Each stage has its own rules and rank pool.`}

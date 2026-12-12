@@ -232,10 +232,18 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
           <BoardExamStageSelector
             board="ssc" examId={examId} stageId={selStage}
             onBoard={(b) => {
-              if (b === 'rrb') {
+              const routes = {
+                rrb: 'tools/rrb-answer-key-calculator',
+                'up-police': 'tools/up-police-constable-answer-key-checker',
+                ctet: 'tools/ctet-answer-key-checker',
+                banking: 'tools/ibps-po-score-estimator',
+                upsc: 'tools/upsc-prelims-answer-key-checker',
+                state: 'tools/bihar-police-constable-answer-key-checker',
+              };
+              if (routes[b]) {
                 try { sessionStorage.setItem('railwayprep_checker_open', 'check'); } catch { /* ignore */ }
-                if (onNavigateRoute) onNavigateRoute('tools/rrb-answer-key-calculator');
-                else window.location.href = '/tools/rrb-answer-key-calculator';
+                if (onNavigateRoute) onNavigateRoute(routes[b]);
+                else window.location.href = `/${routes[b]}`;
               }
             }}
             onExam={(id) => { setExamId(id); setSelStage(''); setResult(null); setPendingMismatch(null); }}

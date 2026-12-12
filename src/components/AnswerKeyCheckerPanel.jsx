@@ -229,10 +229,18 @@ export default function AnswerKeyCheckerPanel({
     else if (preset) setExamPreset(preset);
   };
   const handleBoardChange = (board) => {
-    if (board === 'ssc') {
+    const routes = {
+      ssc: 'tools/ssc-gd-answer-key-calculator',
+      'up-police': 'tools/up-police-constable-answer-key-checker',
+      ctet: 'tools/ctet-answer-key-checker',
+      banking: 'tools/ibps-po-score-estimator',
+      upsc: 'tools/upsc-prelims-answer-key-checker',
+      state: 'tools/bihar-police-constable-answer-key-checker',
+    };
+    if (routes[board]) {
       try { sessionStorage.setItem('railwayprep_checker_open', 'check'); } catch { /* ignore */ }
-      if (onNavigateRoute) onNavigateRoute('tools/ssc-gd-answer-key-calculator');
-      else window.location.href = '/tools/ssc-gd-answer-key-calculator';
+      if (onNavigateRoute) onNavigateRoute(routes[board]);
+      else window.location.href = `/${routes[board]}`;
       return;
     }
     applySelection(board, '', '');

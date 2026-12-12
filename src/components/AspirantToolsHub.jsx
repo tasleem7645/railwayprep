@@ -13,6 +13,7 @@ import { PYQ_COUNT_LABEL } from '../constants';
 const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
 const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
 const SscAnswerKeyChecker = lazyWithRetry(() => import('./SscAnswerKeyChecker'), lazy);
+const MoreExamsChecker = lazyWithRetry(() => import('./MoreExamsChecker'), lazy);
 const PhotoSignatureResizerPanel = lazyWithRetry(() => import('./PhotoSignatureResizerPanel'), lazy);
 const AgeSalaryCalculatorPanel = lazyWithRetry(() => import('./AgeSalaryCalculatorPanel'), lazy);
 const RapidFlashcardsPanel = lazyWithRetry(() => import('./RapidFlashcardsPanel'), lazy);
@@ -385,6 +386,15 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
+      {showToolPanel && activeTool === 'answer-key' && /up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (
+        <Suspense fallback={ToolPanelSkeleton}>
+          <MoreExamsChecker
+            initialBoard={String(initialRouteKey).includes('up-police') ? 'up-police' : String(initialRouteKey).includes('ctet') ? 'ctet' : /ibps-|sbi-|rbi-assistant/.test(String(initialRouteKey)) ? 'banking' : String(initialRouteKey).includes('upsc-') ? 'upsc' : 'state'}
+            initialExam={({'up-police-constable':'up-police-constable','up-police-si':'up-police-si','ctet':'ctet','ibps-po':'ibps-po','ibps-clerk':'ibps-clerk','sbi-po':'sbi-po','sbi-clerk':'sbi-clerk','rbi-assistant':'rbi-assistant','upsc-prelims':'upsc-cse-prelims','bihar-police-constable':'bihar-police-constable','mp-police-constable':'mp-police-constable','rajasthan-police-constable':'rajasthan-police-constable','upsssc-pet':'upsssc-pet','upsssc-lekhpal':'upsssc-lekhpal','bssc':'bssc-inter-cgl','dsssb':'dsssb-teacher'})[Object.keys({'up-police-constable':1,'up-police-si':1,'ctet':1,'ibps-po':1,'ibps-clerk':1,'sbi-po':1,'sbi-clerk':1,'rbi-assistant':1,'upsc-prelims':1,'bihar-police-constable':1,'mp-police-constable':1,'rajasthan-police-constable':1,'upsssc-pet':1,'upsssc-lekhpal':1,'bssc':1,'dsssb':1}).find((k) => String(initialRouteKey).includes(k))] || ''}
+            onNavigateRoute={onNavigateRoute}
+          />
+        </Suspense>
+      )}
       {showToolPanel && activeTool === 'answer-key' && String(initialRouteKey || '').includes('ssc-') && (
         <Suspense fallback={ToolPanelSkeleton}>
           <SscAnswerKeyChecker
@@ -393,7 +403,7 @@ export default function AspirantToolsHub({
           />
         </Suspense>
       )}
-      {showToolPanel && activeTool === 'answer-key' && !String(initialRouteKey || '').includes('ssc-') && (
+      {showToolPanel && activeTool === 'answer-key' && !String(initialRouteKey || '').includes('ssc-') && !/up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AnswerKeyCheckerPanel
             onStartMock={onStartMock}
