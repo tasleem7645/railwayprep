@@ -53,3 +53,6 @@
 /rrb-alp-study-plan /study-plan/rrb-alp 301
 /hi/ntpc-study-plan /hi/study-plan/rrb-ntpc 301
 /hi/alp-study-plan /hi/study-plan/rrb-alp 301
+
+# App-only leaderboard route (noindex, not in sitemap)
+/leaderboard /index.html 200
