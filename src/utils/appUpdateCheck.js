@@ -1,8 +1,14 @@
 // Android app update check + in-app update banner.
 //
 // The RailwayPrep Android app (direct APK from railwayprep.com/app) loads
-// this website with ?app=android&appv=<version>. We remember that version,
-// then compare it with /app-version.json. If a newer APK exists we show a
+// this website with ?app=android&appv=<version>. The installed version is
+// read from the native bridge (window.RailwayPrepNative.appVersion(), app
+// v1.0.3+) whenever available, because the appv marker / remembered version
+// can be stale: after an in-place update Android may resume the existing
+// WebView page without reloading it, so the old version stayed remembered
+// and the banner kept showing for the version already installed. The
+// marker is only a fallback for older apps. We compare the installed
+// version with /app-version.json; if a newer APK exists we show a
 // dismissible banner. Updating is always optional: the app keeps working
 // on the old version, and website content (tests, notes, quiz) already
 // updates instantly because it loads live from railwayprep.com.
@@ -24,11 +30,37 @@ const DISMISS_KEY = 'railwayprep_update_dismissed_for';
 export function isAndroidApp() {
   if (typeof window === 'undefined') return false;
   try {
+    if (window.RailwayPrepNative && window.RailwayPrepNative.appVersion) return true;
     const params = new URLSearchParams(window.location.search);
     if (params.get('app') === 'android') return true;
     return Boolean(localStorage.getItem(APP_VERSION_KEY));
   } catch {
     return false;
+  }
+}
+
+// The version actually installed on the phone. Native bridge first
+// (always truthful), then the appv launch marker, then the remembered
+// version for older apps.
+function getInstalledVersion() {
+  try {
+    if (window.RailwayPrepNative && window.RailwayPrepNative.appVersion) {
+      const native = String(window.RailwayPrepNative.appVersion() || '').trim();
+      if (/^\d+(\.\d+)*$/.test(native)) {
+        localStorage.setItem(APP_VERSION_KEY, native);
+        return native;
+      }
+    }
+  } catch {}
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app') === 'android' && params.get('appv')) {
+      localStorage.setItem(APP_VERSION_KEY, params.get('appv'));
+      return params.get('appv');
+    }
+    return localStorage.getItem(APP_VERSION_KEY);
+  } catch {
+    return null;
   }
 }
 
@@ -41,25 +73,44 @@ function compareVersions(a, b) {
   return 0;
 }
 
+let resumeListenerAdded = false;
+
 export function initAndroidAppUpdateCheck() {
   if (typeof window === 'undefined') return;
   try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('app') === 'android' && params.get('appv')) {
-      localStorage.setItem(APP_VERSION_KEY, params.get('appv'));
-    }
-    const installed = localStorage.getItem(APP_VERSION_KEY);
-    if (!installed) return; // Not the Android app; nothing to check.
+    if (!getInstalledVersion()) return; // Not the Android app.
 
     // Mark app mode so CSS can keep the header and drawer clear of the
     // phone status bar (the app WebView draws edge-to-edge).
     document.documentElement.classList.add('rp-android-app');
 
+    // After an in-place update Android may resume this same page without
+    // reloading it, so re-check whenever the app comes back to the front:
+    // the native version will have changed and any stale banner is removed.
+    if (!resumeListenerAdded) {
+      resumeListenerAdded = true;
+      const recheck = () => {
+        if (document.visibilityState === 'hidden') return;
+        initAndroidAppUpdateCheck();
+      };
+      document.addEventListener('visibilitychange', recheck);
+      window.addEventListener('pageshow', recheck);
+      window.addEventListener('focus', recheck);
+    }
+
+    const installed = getInstalledVersion();
     fetch('/app-version.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((latest) => {
         if (!latest || !latest.version) return;
-        if (compareVersions(latest.version, installed) <= 0) return;
+        if (compareVersions(latest.version, installed) <= 0) {
+          // Already on the latest (or a newer) version: never show the
+          // banner, remove a stale one, and clear the remembered dismiss.
+          const stale = document.getElementById('rp-app-update-banner');
+          if (stale) stale.remove();
+          try { localStorage.removeItem(DISMISS_KEY); } catch {}
+          return;
+        }
         if (localStorage.getItem(DISMISS_KEY) === latest.version) return;
         if (document.getElementById('rp-app-update-banner')) return;
 
