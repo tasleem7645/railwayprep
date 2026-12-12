@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
+import AdminAddons from './AdminAddons';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] bg-white px-3.5 py-3 text-sm text-[#102A43] outline-none focus:border-[#C24E0A]';
 const btnCls = 'min-h-[44px] rounded-full bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50';
@@ -181,12 +182,25 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 { icon: BarChart3, title: 'Answer Key Data', desc: 'Entries by exam overview', badge: `${stats?.answer_key_entries ?? 0}`, onClick: () => open('akdata') },
                 { icon: Settings, title: 'Site Settings', desc: 'Banner and announcement control', onClick: () => open('settings') },
               ]},
+              { label: 'Growth & Control — Sequence', color: 'text-[#7C3AED]', tiles: [
+                { icon: Bell, title: '1. Send Notification', desc: 'All students or exam segment', onClick: () => open('notify') },
+                { icon: Megaphone, title: '2. Telegram Post', desc: 'Compose and queue channel post', onClick: () => open('telegram') },
+                { icon: BookOpen, title: '3. Question Bank Manager', desc: 'Search, edit, chapter counts', onClick: () => open('qbank') },
+                { icon: BarChart3, title: '4. Live Students & Revenue', desc: 'Live now and today earnings', onClick: () => open('live') },
+                { icon: Sparkles, title: '5. Mock Test Builder', desc: 'Create custom mock tests', onClick: () => open('builder') },
+                { icon: CalendarDays, title: '5. Banner Scheduler', desc: 'Schedule offer banners', onClick: () => open('banners') },
+                { icon: Gift, title: '5. Coupons & Offers', desc: 'Free days, points, discount codes', onClick: () => open('coupons') },
+                { icon: Users, title: '6. Student Profiles', desc: 'Tests, points and payments', onClick: () => open('student') },
+                { icon: Flag, title: '6. Support Inbox', desc: 'Reply to student questions', onClick: () => open('support') },
+                { icon: Crown, title: '6. Leaderboard Control', desc: 'Exclude or restore students', onClick: () => open('leaderboard') },
+                { icon: ClipboardList, title: '6. Daily Report & Backup', desc: 'Activity log and data export', onClick: () => open('report') },
+              ]},
             ]}
           />
         </>
       )}
 
-      {view && <ServiceBackBar title={{ cms: 'Content CMS', users: 'Users', payments: 'Payments / UTR Verify', reports: 'Question Reports', contributions: 'Contributions', akdata: 'Answer Key Data', settings: 'Site Settings' }[view]} onBack={() => setView(null)} backLabel="Admin Home" />}
+      {view && <ServiceBackBar title={{ cms: 'Content CMS', users: 'Users', payments: 'Payments / UTR Verify', reports: 'Question Reports', contributions: 'Contributions', akdata: 'Answer Key Data', settings: 'Site Settings', notify: 'Send Notification', telegram: 'Telegram Post', qbank: 'Question Bank Manager', live: 'Live Students & Revenue', builder: 'Mock Test Builder', banners: 'Banner Scheduler', coupons: 'Coupons & Offers', student: 'Student Profiles', support: 'Support Inbox', leaderboard: 'Leaderboard Control', report: 'Daily Report & Backup' }[view]} onBack={() => setView(null)} backLabel="Admin Home" />}
 
       {view === 'cms' && (
         <section className="grid lg:grid-cols-2 gap-4 items-start">
@@ -302,6 +316,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             <p className="text-[12px] text-[#5B6570]">Stored in the database. The homepage banner reads this setting when present; otherwise the designed default slides are used.</p>
           </div>
         </section>
+      )}
+      {['notify','telegram','qbank','live','builder','banners','coupons','student','support','leaderboard','report'].includes(view) && (
+        <AdminAddons view={view} user={user} profiles={profiles} reports={reports} stats={stats} setMsg={setMsg} />
       )}
     </main>
   );

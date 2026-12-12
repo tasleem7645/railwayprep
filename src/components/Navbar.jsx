@@ -1,5 +1,6 @@
 import React from 'react';
-import { Bell, Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
+import NotificationBell from './NotificationBell';
 
 // Stitch Option A light header (user-approved reference pic):
 // logo + RailwayPrep | Mock Tests PYQs Notes Live Tests Tools Pricing |
@@ -133,14 +134,7 @@ export default function Navbar({
               </button>
             )}
 
-            <button
-              type="button"
-              onClick={() => go('live-tests')}
-              aria-label="Live test notifications"
-              className="hidden min-[480px]:flex lg:hidden min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
-            >
-              <Bell className="w-5 h-5" aria-hidden="true" />
-            </button>
+            <NotificationBell user={user} profile={profile} />
 
             {onToggleTheme && (
               <button

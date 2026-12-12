@@ -1,0 +1,86 @@
+import React, { useEffect, useState } from 'react';
+import { Bell } from 'lucide-react';
+import { supabase } from '../lib/supabaseClient';
+
+export default function NotificationBell({ user = null, profile = null }) {
+  const [open, setOpen] = useState(false);
+  const [items, setItems] = useState([]);
+  const [reads, setReads] = useState(new Set());
+  const [coupon, setCoupon] = useState('');
+  const [support, setSupport] = useState({ subject: '', message: '' });
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => {
+    if (!user) return undefined;
+    let alive = true;
+    const prefs = profile?.exam_preferences || [];
+    supabase.from('admin_notifications').select('*').eq('active', true)
+      .order('created_at', { ascending: false }).limit(50)
+      .then(({ data }) => {
+        if (!alive) return;
+        setItems((data || []).filter((n) => n.segment === 'all' || prefs.includes(n.segment)));
+      });
+    supabase.from('notification_reads').select('notification_id').eq('user_id', user.id)
+      .then(({ data }) => { if (alive) setReads(new Set((data || []).map((r) => r.notification_id))); });
+    const beat = () => supabase.rpc('heartbeat', { p_page: window.location.pathname }).then(() => {}, () => {});
+    beat();
+    const t = setInterval(beat, 60000);
+    return () => { alive = false; clearInterval(t); };
+  }, [user, profile]);
+
+  if (!user) return null;
+  const unread = items.filter((n) => !reads.has(n.id)).length;
+
+  const markAll = async () => {
+    const rows = items.filter((n) => !reads.has(n.id)).map((n) => ({ user_id: user.id, notification_id: n.id }));
+    if (rows.length) await supabase.from('notification_reads').upsert(rows);
+    setReads(new Set(items.map((n) => n.id)));
+  };
+
+  return (
+    <div className="relative shrink-0">
+      <button type="button" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}
+        onClick={() => { setOpen(!open); if (!open) markAll(); }}
+        className="relative min-w-[40px] min-h-[44px] flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer">
+        <Bell className="w-5 h-5" />
+        {unread > 0 && <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24E0A] text-white text-[10px] font-black flex items-center justify-center">{unread}</span>}
+      </button>
+      {open && (
+        <div className="absolute right-0 top-12 z-50 w-[min(92vw,360px)] max-h-[75vh] overflow-auto rounded-2xl bg-white border border-[#DFE3E8] shadow-xl p-4 space-y-3">
+          <h2 className="font-extrabold text-[#102A43]">Notifications</h2>
+          {items.map((n) => (
+            <a key={n.id} href={n.link || '#'} onClick={(e) => { if (!n.link) e.preventDefault(); }}
+              className="block rounded-xl bg-[#F7FAFC] border border-[#E4EAF1] p-3">
+              <p className="font-bold text-sm text-[#102A43]">{n.title}</p>
+              <p className="text-[13px] text-[#5B6570]">{n.body}</p>
+              <p className="text-[11px] text-[#7A8794]">{new Date(n.created_at).toLocaleString('en-IN')}</p>
+            </a>))}
+          {!items.length && <p className="text-sm text-[#5B6570]">No notifications yet.</p>}
+          <div className="border-t border-[#E4EAF1] pt-3 space-y-2">
+            <p className="font-bold text-sm text-[#102A43]">Have a coupon?</p>
+            <div className="flex gap-2">
+              <input className="flex-1 min-w-0 rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" placeholder="Coupon code" value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} />
+              <button className="rounded-full bg-[#C24E0A] px-4 text-sm font-extrabold text-white cursor-pointer" disabled={!coupon}
+                onClick={async () => {
+                  const { data, error } = await supabase.rpc('redeem_coupon', { p_code: coupon });
+                  setMsg(error ? error.message : `Coupon applied: ${data.kind} ${data.value}. Refresh to see benefits.`);
+                }}>Apply</button>
+            </div>
+          </div>
+          <div className="border-t border-[#E4EAF1] pt-3 space-y-2">
+            <p className="font-bold text-sm text-[#102A43]">Need help?</p>
+            <input className="w-full rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" placeholder="Subject" value={support.subject} onChange={(e) => setSupport({ ...support, subject: e.target.value })} />
+            <textarea className="w-full rounded-xl border border-[#DFE3E8] px-3 py-2 text-sm" rows={3} placeholder="Your question" value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} />
+            <button className="rounded-full bg-[#102A43] px-4 py-2 text-sm font-extrabold text-white cursor-pointer" disabled={!support.subject || !support.message}
+              onClick={async () => {
+                const { error } = await supabase.from('support_tickets').insert({ user_id: user.id, email: user.email, subject: support.subject, message: support.message });
+                setMsg(error ? error.message : 'Support request sent. Reply will appear here in admin response.');
+                if (!error) setSupport({ subject: '', message: '' });
+              }}>Send to Support</button>
+          </div>
+          {msg && <p className="text-[13px] font-bold text-[#102A43]">{msg}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
