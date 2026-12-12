@@ -50,6 +50,7 @@ const TOOL_TABS = [
   { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', desc: 'Response sheet score, shift rank and cutoff estimate' },
   { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', desc: 'Estimated cutoff from real student scores, zone & category wise' },
   { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
+  { key: 'toughest-questions', cat: 'rank', label: 'Toughest Questions', desc: 'Toughest 100/150/200 questions from every shift, chapter-wise PDF and mock' },
   { key: 'cutoff-explorer', cat: 'rank', label: 'Zone Cutoff Explorer', desc: 'Zone-wise cutoff and competition explorer' },
   { key: 'calculator', cat: 'rank', label: 'Score & Negative Marking Calculator', desc: 'Raw score with negative marking and accuracy' },
   { key: 'normalization', cat: 'rank', label: 'Normalization Predictor', desc: 'Estimated normalized score by shift difficulty' },
@@ -267,6 +268,11 @@ export default function AspirantToolsHub({
     // Shift-wise Analysis is its own indexable page, not a hub panel.
     if (toolKey === 'shift-wise-analysis' && onNavigateRoute) {
       onNavigateRoute('shift-wise-marks-analysis');
+      trackEvent('tool_use', { tool_name: toolKey });
+      return;
+    }
+    if (toolKey === 'toughest-questions' && onNavigateRoute) {
+      onNavigateRoute('toughest-questions');
       trackEvent('tool_use', { tool_name: toolKey });
       return;
     }

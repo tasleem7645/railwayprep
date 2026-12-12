@@ -134,6 +134,7 @@ const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView
 const AiPersonalMockView = lazyWithRetry(() => import('./components/AiPersonalMockView'), lazy);
 const CutoffPredictorView = lazyWithRetry(() => import('./components/CutoffPredictorView'), lazy);
 const ShiftWiseAnalysisView = lazyWithRetry(() => import('./components/ShiftWiseAnalysisView'), lazy);
+const ToughestQuestionsView = lazyWithRetry(() => import('./components/ToughestQuestionsView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -627,6 +628,10 @@ export default function App() {
     }
     if (tab === 'shift-wise-marks-analysis') {
       setActiveTab('shift-wise-marks-analysis', safeOpts.search || '');
+      return;
+    }
+    if (tab === 'toughest-questions') {
+      setActiveTab('toughest-questions', safeOpts.search || '');
       return;
     }
     if (tab === 'pyq-explorer' && safeOpts.search) {
@@ -1655,6 +1660,14 @@ export default function App() {
   };
 
 
+  const handleLaunchCustomMock = (test) => {
+    if (!test?.questions?.length) return;
+    setIsDashboardOpen(false);
+    setActiveSavedSession(getSavedSession(test.id));
+    setActiveTest(test);
+    trackEvent('launch_toughest_mock', { size: test.questions.length, test_id: test.id });
+  };
+
   const handleLaunchPersonalMock = async (size = 25) => {
     if (launchingPersonalMock) return;
     setLaunchingPersonalMock(true);
@@ -2121,6 +2134,20 @@ export default function App() {
           {activeTab === 'shift-wise-marks-analysis' && (
             <>
               <ShiftWiseAnalysisView onNavigateTab={handleNavigateFromFooter} />
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {activeTab === 'toughest-questions' && (
+            <>
+              <ToughestQuestionsView
+                railwayTests={railwayTests}
+                ensureCatalog={ensureFullCatalogLoaded}
+                onStartCustomMock={handleLaunchCustomMock}
+                onStartShiftMock={handleStartMock}
+                onNavigateTab={handleNavigateFromFooter}
+              />
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>

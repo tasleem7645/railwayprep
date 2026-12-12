@@ -481,7 +481,22 @@ export async function fetchShiftRankAndPrediction({
   accuracy = 0,
   isSampleDemo = false,
   difficultyId = 'auto',
+  questionStatsResult = null,
+  shiftLabel = '',
 }) {
+  // Toughest Questions crowd data: anonymised per-question
+  // correct/wrong/skipped counts (no name/roll/link). Fire-and-forget;
+  // server counts each device once per shift.
+  if (questionStatsResult && !isSampleDemo && shiftKey) {
+    import('./toughestQuestions.js')
+      .then((m) => m.submitAnswerKeyQuestionStats({
+        result: questionStatsResult,
+        examPreset,
+        shiftKey,
+        shiftLabel: shiftLabel || examTitle || '',
+      }))
+      .catch(() => {});
+  }
   const testDesc = getPresetMeta(examPreset, maxMarks);
   const cutoffBenchmark = getCutoffBenchmark(testDesc, zoneCode, postId);
   const resMeta = HORIZONTAL_RESERVATIONS.find((r) => r.id === reservation) || HORIZONTAL_RESERVATIONS[0];

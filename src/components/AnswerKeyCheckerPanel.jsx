@@ -572,6 +572,8 @@ export default function AnswerKeyCheckerPanel({
       accuracy: result.meritSummary?.accuracy ?? result.accuracy,
       isSampleDemo,
       difficultyId,
+      questionStatsResult: result,
+      shiftLabel: [result.examTitle, result.shiftLabel].filter(Boolean).join(' · '),
     })
       .then((rep) => {
         if (alive) setRankReport(rep);
@@ -1757,6 +1759,22 @@ export default function AnswerKeyCheckerPanel({
                     <span className="block text-[12px] text-[#5B6570]">Shift average marks and estimated normalisation change from real student scores. Your shift is highlighted.</span>
                   </span>
                   <ArrowUpRight className="w-5 h-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    const sp = new URLSearchParams({ exam: activePresetObj.id });
+                    if (onNavigateRoute) onNavigateRoute(`toughest-questions?${sp.toString()}`);
+                    else window.location.href = `/toughest-questions?${sp.toString()}`;
+                  }}
+                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#F3C6C6] bg-[#FDF2F2] px-4 py-3 text-left cursor-pointer"
+                >
+                  <span>
+                    <span className="block text-[14px] font-extrabold text-[#102A43]">Toughest questions from every shift — download or attempt as mock</span>
+                    <span className="block text-[12px] text-[#5B6570]">Chapter-wise and topic-wise, with the % of students who got each question correct. PDF with answers, free.</span>
+                  </span>
+                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#B42318]" aria-hidden="true" />
                 </button>
 
                 {/* Official RRB / Digialm Board Header Banner (extracted directly from sheet) */}

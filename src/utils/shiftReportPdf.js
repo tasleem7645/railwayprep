@@ -340,6 +340,9 @@ export function buildShiftReportPdf({ examLabel, data, shifts, dateLabel }) {
   return { pdf: buildPdf(pages), pageCount: pages.length };
 }
 
+/** Shared low-level PDF primitives for other direct-download reports. */
+export const PDF_PRIMITIVES = { PdfPage, buildPdf, PAGE_W, PAGE_H, MARGIN, CONTENT_W, NAVY, ORANGE, GREY, LIGHT_BG, BORDER, TEAL, RED, AMBER };
+
 /** One-tap direct PDF download (no print dialog, no login). */
 export function downloadShiftReportPdf({ examLabel, examPreset, data, shifts }) {
   if (typeof window === 'undefined' || !data) return false;

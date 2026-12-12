@@ -496,6 +496,10 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43]">
             Cutoff Predictor
           </a>
+          <a href={`/toughest-questions?exam=${examPreset}`} onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('toughest-questions', { search: `?exam=${examPreset}` }); } }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F3C6C6] bg-[#FDF2F2] px-4 py-2.5 text-[14px] font-extrabold text-[#B42318]">
+            Toughest Questions PDF & Mock
+          </a>
         </div>
       </section>
     </div>

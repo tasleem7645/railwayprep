@@ -409,6 +409,9 @@ export default function SidePanel({
             <Row icon={BarChart3} label="Shift-wise Analysis" tab="shift-wise-marks-analysis" chip="bg-[#E0F2F1] text-[#0F766E]"
               right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
               onClick={() => go({ tab: 'shift-wise-marks-analysis', search: '' })} />
+            <Row icon={Flame} label="Toughest Questions" tab="toughest-questions" chip="bg-[#FDECEC] text-[#B42318]"
+              right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
+              onClick={() => go({ tab: 'toughest-questions', search: '' })} />
             <Row icon={Wrench} label="Free Tools" tab="tools" chip="bg-[#EEF4FB] text-[#33506E]"
               onClick={() => go({ tab: 'tools', search: '' })} />
           </nav>

@@ -747,6 +747,17 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'toughest-questions',
+    path: '/toughest-questions',
+    title: 'RRB Toughest Questions from Every Shift — Chapter-wise PDF & Mock | RailwayPrep PRO',
+    description:
+      'Toughest 100, 150 and 200 questions from every RRB NTPC, ALP, Group D and Technician shift, chapter-wise and topic-wise, with the % of students who got each question correct. Free PDF download with answers and shift mentioned, plus a timed toughest mock.',
+    keywords: 'RRB toughest questions, toughest questions every shift, NTPC ALP Group D tough questions PDF, chapter wise toughest PYQ, shift wise mock',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
     routeKey: 'hi',
     path: '/hi',
     lang: 'hi',

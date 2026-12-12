@@ -7,8 +7,7 @@ import {
   Brain,
   CheckCircle2,
   Play,
-  Sparkles,
-} from 'lucide-react';
+  Sparkles, Flame } from 'lucide-react';
 import TestCard from './TestCard';
 import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import ContinueTestsSection from './ContinueTestsSection';
@@ -1009,6 +1008,33 @@ export default function TestSeriesExplorer({
         {!searchQuery.trim() && renderStepFlow()}
         {hasExamScope && step === 'content' && !searchQuery.trim() && renderTabs()}
       </div>
+
+      {/* Toughest Questions entry point */}
+      <a
+        href="/toughest-questions"
+        onClick={(e) => {
+          if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
+            e.preventDefault();
+            onNavigateTab('toughest-questions');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
+        className="flex items-center gap-4 rounded-2xl bg-white border border-[#F3C6C6] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4 sm:p-5 hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
+      >
+        <span className="shrink-0 inline-flex w-11 h-11 rounded-lg items-center justify-center bg-[#FDECEC] text-[#B42318]">
+          <Flame className="w-5 h-5" aria-hidden="true" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="text-[16px] font-bold text-[#102A43]">Toughest Questions Mock</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>
+          </span>
+          <span className="mt-0.5 block text-[13px] text-[#5B6570] leading-relaxed">
+            Toughest 100/150/200 from every shift • Chapter-wise PDF with answers
+          </span>
+        </span>
+        <ChevronRight className="shrink-0 w-5 h-5 text-[#9AA5B1]" aria-hidden="true" />
+      </a>
 
       {/* AI Personal Mock entry point */}
       <a
