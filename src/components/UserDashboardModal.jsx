@@ -23,6 +23,12 @@ import {
 } from '../utils/questionTelemetry';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
 import AiInlineActionCard from './AiInlineActionCard';
+import {
+  PROFILE_ZONE_OPTIONS,
+  PROFILE_CATEGORY_OPTIONS,
+  PROFILE_GENDER_OPTIONS,
+  PREFER_NOT_TO_SAY,
+} from '../utils/profileLeaderboardOptions';
 import { trackEvent } from '../analytics';
 import {
   exportIncomeProofCsv,
@@ -72,6 +78,45 @@ export default function UserDashboardModal({
   useEffect(() => {
     setLeaderboardVisible(profile?.leaderboard_opt_in !== false);
   }, [profile?.leaderboard_opt_in]);
+
+  // Zone / category / gender for zone-wise and category-wise leaderboards.
+  // Stored on the student's own profile row; 'prefer_not_to_say' (or unset)
+  // keeps the student out of filtered rankings. Gender is never displayed.
+  const [profileFields, setProfileFields] = useState({
+    rrb_zone: profile?.rrb_zone || '',
+    category: profile?.category || '',
+    gender: profile?.gender || '',
+  });
+  const [profileFieldsSaving, setProfileFieldsSaving] = useState('');
+  const [profileFieldsNote, setProfileFieldsNote] = useState('');
+
+  useEffect(() => {
+    setProfileFields({
+      rrb_zone: profile?.rrb_zone || '',
+      category: profile?.category || '',
+      gender: profile?.gender || '',
+    });
+  }, [profile?.rrb_zone, profile?.category, profile?.gender]);
+
+  const handleProfileFieldChange = async (field, value) => {
+    if (!user?.id || profileFieldsSaving) return;
+    const previous = profileFields[field];
+    setProfileFields((prev) => ({ ...prev, [field]: value }));
+    setProfileFieldsSaving(field);
+    setProfileFieldsNote('');
+    const { error } = await supabase
+      .from('profiles')
+      .update({ [field]: value || null })
+      .eq('id', user.id);
+    if (error) {
+      setProfileFields((prev) => ({ ...prev, [field]: previous }));
+      setProfileFieldsNote('Could not save. Please try again.');
+    } else {
+      setProfileFieldsNote('Saved.');
+      if (onRefreshProfile) onRefreshProfile();
+    }
+    setProfileFieldsSaving('');
+  };
 
   const handleToggleLeaderboard = async () => {
     if (!user?.id || leaderboardSaving) return;
@@ -872,6 +917,41 @@ export default function UserDashboardModal({
                     }`}
                   />
                 </button>
+              </div>
+
+              <div className="p-4 rounded-2xl shadow-sm bg-white border border-[#DFE3E8]" aria-label="Leaderboard profile settings">
+                <div className="text-sm font-bold text-[#102A43]">Your Zone, Category and Gender</div>
+                <p className="text-xs text-[#5B6570] mt-0.5">
+                  Used only for zone-wise and category-wise leaderboard rankings. Only your first name
+                  and score are ever shown; gender is never displayed. Choose “Prefer not to say” to stay
+                  out of a filtered ranking.
+                </p>
+                <div className="mt-3 space-y-3">
+                  {[
+                    { field: 'rrb_zone', label: 'Select RRB Zone', placeholder: 'Select your RRB zone', options: PROFILE_ZONE_OPTIONS },
+                    { field: 'category', label: 'Select Category', placeholder: 'Select your category', options: PROFILE_CATEGORY_OPTIONS },
+                    { field: 'gender', label: 'Select Gender', placeholder: 'Select your gender', options: PROFILE_GENDER_OPTIONS },
+                  ].map(({ field, label, placeholder, options }) => (
+                    <label key={field} className="block">
+                      <span className="text-[13px] font-bold text-[#33506E]">{label}</span>
+                      <select
+                        value={profileFields[field]}
+                        disabled={Boolean(profileFieldsSaving)}
+                        onChange={(e) => handleProfileFieldChange(field, e.target.value)}
+                        className="mt-1.5 block min-h-[48px] w-full rounded-xl border border-[#DCE6F0] bg-white px-3.5 text-[15px] font-semibold text-[#102A43] cursor-pointer disabled:opacity-60"
+                      >
+                        <option value="">{placeholder}</option>
+                        {options.map((o) => (
+                          <option key={o.value} value={o.value}>{o.label}</option>
+                        ))}
+                        <option value={PREFER_NOT_TO_SAY}>Prefer not to say</option>
+                      </select>
+                    </label>
+                  ))}
+                </div>
+                {profileFieldsNote && (
+                  <p className="mt-2.5 text-xs font-semibold text-[#33506E]" role="status">{profileFieldsNote}</p>
+                )}
               </div>
 
               {showExpiryWarning && (

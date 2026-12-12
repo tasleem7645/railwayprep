@@ -21,10 +21,8 @@ import {
   createLiveTestPayload,
   formatCountdown,
   getLiveTestSchedule,
-  isRegisteredForLive,
-  registerForLive,
-  unregisterForLive,
 } from '../utils/liveTestSchedule';
+import { useLiveRegistration } from './useLiveRegistration';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -204,16 +202,20 @@ export default function HomeExactA({
       ? schedule.upcoming[0]?.full
       : schedule.today.full
     : null;
-  const [registered, setRegistered] = useState(false);
-  useEffect(() => { setRegistered(isRegisteredForLive(slot?.liveTestId)); }, [slot?.liveTestId]);
+  const {
+    registered,
+    source: registrationSource,
+    counts: liveCounts,
+    busy: registrationBusy,
+    toggle: toggleRegistration,
+  } = useLiveRegistration(slot?.liveTestId, { dateKey: slot?.dateKey, label: slot?.label });
 
   const exam = examFromGoal(selectedGoal);
   const openTab = (tab) => { onSetActiveTab?.(tab, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const startLive = () => { if (slot) onStartMock?.(createLiveTestPayload(slot)); };
   const toggleRegister = () => {
     if (!slot) return;
-    if (registered) { unregisterForLive(slot.liveTestId); setRegistered(false); }
-    else { registerForLive(slot.liveTestId, { dateKey: slot.dateKey, label: slot.label }); setRegistered(true); }
+    toggleRegistration();
   };
 
   const popular = useMemo(() => {
@@ -404,7 +406,7 @@ export default function HomeExactA({
               </h2>
               <p className="mt-1.5 text-[13.5px] text-[#5B6570] tabular-nums">
                 {slot
-                  ? `${slot.state === 'upcoming' ? 'Tomorrow' : 'Today'}, 9 AM – 9 PM · ${slot.baseTest?.totalQuestions || 100} Qs · ${slot.baseTest?.durationMinutes || 90} Mins${slot.state === 'live' ? ' · Bilingual (English & Hindi)' : ''}`
+                  ? `${slot.state === 'upcoming' ? 'Tomorrow' : 'Today'}, 9 AM – 9 PM · ${slot.baseTest?.totalQuestions || 100} Qs · ${slot.baseTest?.durationMinutes || 90} Mins${slot.state === 'live' ? ' · Bilingual (English & Hindi)' : ''}${slot.state === 'upcoming' && liveCounts?.registrations > 0 ? ` · ${liveCounts.registrations.toLocaleString('en-IN')} registered` : ''}`
                   : 'Loading today’s live test…'}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -415,7 +417,7 @@ export default function HomeExactA({
                   </span>
                 )}
                 {slot?.state === 'upcoming' ? (
-                  <button type="button" onClick={toggleRegister} className={`min-h-[46px] px-6 rounded-lg ${ORANGE} text-white text-[14.5px] font-bold inline-flex items-center gap-2 cursor-pointer touch-manipulation`}>
+                  <button type="button" onClick={toggleRegister} disabled={registrationBusy} aria-pressed={registered} className={`min-h-[46px] px-6 rounded-lg ${ORANGE} text-white text-[14.5px] font-bold inline-flex items-center gap-2 cursor-pointer touch-manipulation disabled:opacity-60`}>
                     {registered ? 'Registered ✓' : 'Register / Remind Me'}
                   </button>
                 ) : (
@@ -429,6 +431,13 @@ export default function HomeExactA({
                   </button>
                 )}
               </div>
+              {slot?.state === 'upcoming' && registered && (
+                <p className="mt-2.5 text-[12.5px] text-[#5B6570]">
+                  {registrationSource === 'server'
+                    ? 'You are registered — saved to your account for any device. Reminder updates are shared on the RailwayPrep Telegram channel.'
+                    : 'Registered on this device. Log in to keep your registration across devices; reminder updates are shared on the RailwayPrep Telegram channel.'}
+                </p>
+              )}
             </div>
             <TrainArt className="hidden md:block w-[210px] shrink-0 opacity-90" />
           </div>

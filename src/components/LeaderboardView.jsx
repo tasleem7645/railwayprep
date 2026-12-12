@@ -1,37 +1,23 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Download, Info, LogIn, Trophy } from 'lucide-react';
 import { exportLeaderboardPdf } from '../utils/leaderboardPdfExport';
+import {
+  PROFILE_ZONE_OPTIONS,
+  PROFILE_CATEGORY_OPTIONS,
+  zoneLabel,
+  isSharedValue,
+} from '../utils/profileLeaderboardOptions';
 
 /**
  * /leaderboard — Stitch Option A design.
  *
- * Data: the existing anon-readable `get_leaderboard(p_period, p_limit)` RPC
- * (rank, first name, target exam, best score %, best accuracy, attempts).
- * It carries no zone/category and no "is me" flag, so:
- *  - Zone-wise / Category tabs filter real rows only when the RPC returns
- *    those fields; until then they show an honest notice (sample rows are
- *    shown, clearly labelled, only when there is no real data at all).
- *  - "Your Rank" never guesses a rank from a first-name match. Guests get a
- *    login prompt; signed-in students see their own best local score.
- * Sample rows are labelled everywhere and are never exported to PDF.
+ * Data: `get_leaderboard(p_period, p_limit, p_zone, p_category, p_gender)`
+ * (rank, first name, target exam, best score %, best accuracy, attempts,
+ * zone/category when the student chose to share them, is_me). Filtering is
+ * done by the RPC; null filter = All India. No sample rows: an empty
+ * selection shows an honest empty state. Zone/Category tabs default to the
+ * signed-in student's own profile values when set.
  */
-
-const SAMPLE_ROWS = [
-  { rank: 1, name: 'Student B', zone: 'RRB Patna', category: 'OBC', score: 94.0, accuracy: 95 },
-  { rank: 2, name: 'Student A', zone: 'RRB Mumbai', category: 'UR', score: 91.5, accuracy: 92 },
-  { rank: 3, name: 'Student C', zone: 'RRB Kolkata', category: 'EWS', score: 89.0, accuracy: 90 },
-  { rank: 4, name: 'Student D', zone: 'RRB Chennai', category: 'SC', score: 87.5, accuracy: 89 },
-  { rank: 5, name: 'Student E', zone: 'RRB Allahabad', category: 'UR', score: 86.0, accuracy: 88 },
-  { rank: 6, name: 'Student F', zone: 'RRB Secunderabad', category: 'OBC', score: 84.5, accuracy: 87 },
-  { rank: 7, name: 'Student G', zone: 'RRB Bhopal', category: 'ST', score: 83.0, accuracy: 86 },
-  { rank: 8, name: 'Student H', zone: 'RRB Ahmedabad', category: 'UR', score: 81.5, accuracy: 85 },
-].map((r) => ({
-  ...r,
-  isSample: true,
-  sub: r.zone,
-  scoreDisplay: `${r.score.toFixed(1)}/100`,
-  attempts: null,
-}));
 
 const TABS = [
   ['all-india', 'All India'],
@@ -39,7 +25,7 @@ const TABS = [
   ['category', 'Category'],
 ];
 
-const CATEGORIES = ['UR', 'OBC', 'EWS', 'SC', 'ST'];
+const CATEGORIES = PROFILE_CATEGORY_OPTIONS.map((c) => c.value);
 
 function initials(name = '') {
   const parts = String(name).trim().split(/\s+/).filter(Boolean);
@@ -50,30 +36,21 @@ function initials(name = '') {
 
 function normalizeRow(r) {
   const pct = r.best_score_pct != null ? Number(r.best_score_pct) : null;
+  const zone = zoneLabel(r.rrb_zone);
+  const subParts = [r.target_exam || 'Railway aspirant', zone, r.category || null].filter(Boolean);
   return {
     rank: Number(r.rank),
     name: r.display_name || 'Student',
-    sub: r.target_exam || 'Railway aspirant',
-    zone: r.zone || r.rrb_zone || null,
+    sub: subParts.join(' · '),
+    zone: r.rrb_zone || null,
     category: r.category || null,
     score: pct,
     scoreDisplay: pct != null ? `${pct.toFixed(1)}%` : '—',
     accuracy: r.best_accuracy != null ? Number(r.best_accuracy) : null,
     attempts: r.attempts != null ? Number(r.attempts) : null,
+    isMe: Boolean(r.is_me),
     isSample: false,
   };
-}
-
-function SampleBadge({ dark = false }) {
-  return (
-    <span
-      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${
-        dark ? 'bg-white/15 text-white' : 'bg-[#DCEBFA] text-[#33506E]'
-      }`}
-    >
-      Sample preview
-    </span>
-  );
 }
 
 function PodiumCard({ row, first = false }) {
@@ -125,7 +102,7 @@ function PodiumCard({ row, first = false }) {
 
 function RankRow({ row }) {
   return (
-    <li className="flex items-center gap-3 sm:gap-4 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-4 py-3.5 sm:px-5">
+    <li className={`flex items-center gap-3 sm:gap-4 rounded-3xl bg-white border shadow-[0_2px_10px_rgba(16,42,67,0.04)] px-4 py-3.5 sm:px-5 ${row.isMe ? 'border-[#C24E0A]' : 'border-[#E3EAF2]'}`}>
       <span className="w-6 shrink-0 text-center text-[16px] font-extrabold text-[#5B6B7C] tabular-nums">
         {row.rank}
       </span>
@@ -136,7 +113,10 @@ function RankRow({ row }) {
         {initials(row.name)}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15.5px] sm:text-[17px] font-extrabold text-[#102A43] truncate">{row.name}</span>
+        <span className="block text-[15.5px] sm:text-[17px] font-extrabold text-[#102A43] truncate">
+          {row.name}
+          {row.isMe && <span className="ml-2 align-middle text-[11px] font-bold text-[#C24E0A]">YOU</span>}
+        </span>
         <span className="block text-[12.5px] sm:text-[13.5px] text-[#5B6B7C] truncate">
           {row.sub}
           {row.attempts != null ? ` · ${row.attempts} ${row.attempts === 1 ? 'test' : 'tests'}` : ''}
@@ -156,18 +136,41 @@ function RankRow({ row }) {
   );
 }
 
-export default function LeaderboardView({ user = null, attemptSummaries = {}, onOpenAuth, onNavigateTab }) {
+export default function LeaderboardView({ user = null, profile = null, attemptSummaries = {}, onOpenAuth, onNavigateTab }) {
   const [tab, setTab] = useState('all-india');
   const [period, setPeriod] = useState('weekly');
   const [rows, setRows] = useState(null); // null = loading
   const [failed, setFailed] = useState(false);
-  const [zoneFilter, setZoneFilter] = useState('all');
-  const [categoryFilter, setCategoryFilter] = useState('all');
+  // Zone/Category tabs default to the student's own profile values.
+  const [zoneFilter, setZoneFilter] = useState(() =>
+    isSharedValue(profile?.rrb_zone) ? profile.rrb_zone : 'all'
+  );
+  const [categoryFilter, setCategoryFilter] = useState(() =>
+    isSharedValue(profile?.category) ? profile.category : 'all'
+  );
+  const filtersTouchedRef = useRef(false);
   const [pdfNote, setPdfNote] = useState('');
   // Your Rank sticks only after the podium has scrolled past, so it never
   // covers the top-3 scores on first paint.
   const [rankStuck, setRankStuck] = useState(false);
   const podiumRef = useRef(null);
+
+  // Profile may load after first paint; adopt its zone/category as the
+  // default filters until the student changes a filter manually.
+  useEffect(() => {
+    if (filtersTouchedRef.current) return;
+    if (isSharedValue(profile?.rrb_zone)) setZoneFilter(profile.rrb_zone);
+    if (isSharedValue(profile?.category)) setCategoryFilter(profile.category);
+  }, [profile?.rrb_zone, profile?.category]);
+
+  const chooseZone = (value) => {
+    filtersTouchedRef.current = true;
+    setZoneFilter(value);
+  };
+  const chooseCategory = (value) => {
+    filtersTouchedRef.current = true;
+    setCategoryFilter(value);
+  };
 
   useEffect(() => {
     const el = podiumRef.current;
@@ -185,7 +188,15 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
     setRows(null);
     setFailed(false);
     import('../lib/supabaseClient')
-      .then(({ supabase }) => supabase.rpc('get_leaderboard', { p_period: period, p_limit: 50 }))
+      .then(({ supabase }) =>
+        supabase.rpc('get_leaderboard', {
+          p_period: period,
+          p_limit: 50,
+          p_zone: tab === 'zone' && zoneFilter !== 'all' ? zoneFilter : null,
+          p_category: tab === 'category' && categoryFilter !== 'all' ? categoryFilter : null,
+          p_gender: null,
+        })
+      )
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
@@ -204,38 +215,11 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
     return () => {
       cancelled = true;
     };
-  }, [period]);
+  }, [period, tab, zoneFilter, categoryFilter]);
 
   const loading = rows === null;
-  const isSample = !loading && rows.length === 0;
-  const sourceRows = isSample ? SAMPLE_ROWS : rows || [];
-
-  const hasZoneData = sourceRows.some((r) => r.zone);
-  const hasCategoryData = sourceRows.some((r) => r.category);
-  const zones = useMemo(
-    () => [...new Set(sourceRows.map((r) => r.zone).filter(Boolean))].sort(),
-    [sourceRows]
-  );
-
-  const visibleRows = useMemo(() => {
-    let list = sourceRows;
-    if (tab === 'zone' && hasZoneData && zoneFilter !== 'all') {
-      list = list.filter((r) => r.zone === zoneFilter);
-    }
-    if (tab === 'category' && hasCategoryData && categoryFilter !== 'all') {
-      list = list.filter((r) => r.category === categoryFilter);
-    }
-    // Re-rank within a filtered view; All India keeps the RPC rank.
-    if (tab !== 'all-india' && (zoneFilter !== 'all' || categoryFilter !== 'all')) {
-      list = list.map((r, i) => ({ ...r, rank: i + 1 }));
-    }
-    return list;
-  }, [sourceRows, tab, hasZoneData, hasCategoryData, zoneFilter, categoryFilter]);
-
-  const tabUnavailable =
-    !loading &&
-    !isSample &&
-    ((tab === 'zone' && !hasZoneData) || (tab === 'category' && !hasCategoryData));
+  const visibleRows = rows || [];
+  const myRow = visibleRows.find((r) => r.isMe) || null;
 
   const podium = visibleRows.slice(0, 3);
   const rest = visibleRows.slice(3);
@@ -261,7 +245,7 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
     tab === 'zone'
       ? zoneFilter === 'all'
         ? 'Zone-wise'
-        : zoneFilter
+        : zoneLabel(zoneFilter) || zoneFilter
       : tab === 'category'
         ? categoryFilter === 'all'
           ? 'Category-wise'
@@ -269,8 +253,8 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
         : 'All India';
 
   const handleDownloadPdf = () => {
-    if (isSample || visibleRows.length === 0) {
-      setPdfNote('PDF download will be available once real ranks are recorded — sample data is never exported.');
+    if (visibleRows.length === 0) {
+      setPdfNote('PDF download will be available once ranks are recorded for this selection.');
       return;
     }
     const ok = exportLeaderboardPdf({ rows: visibleRows, scopeLabel, periodLabel });
@@ -290,10 +274,9 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
             Leaderboard
           </h1>
           <p className="mt-1 text-[14.5px] sm:text-[16px] text-[#5B6B7C]">
-            All India rank based on test scores
+            {scopeLabel} rank based on test scores
           </p>
         </div>
-        {isSample && <SampleBadge />}
       </header>
 
       {/* Scope tabs */}
@@ -339,32 +322,32 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
           ))}
         </div>
 
-        {tab === 'zone' && hasZoneData && (
+        {tab === 'zone' && (
           <label className="flex items-center gap-2 text-[13px] font-semibold text-[#5B6B7C]">
             Zone
             <select
               value={zoneFilter}
-              onChange={(e) => setZoneFilter(e.target.value)}
+              onChange={(e) => chooseZone(e.target.value)}
               className="min-h-[38px] rounded-full border border-[#DCE6F0] bg-white px-3 text-[13px] font-bold text-[#102A43] cursor-pointer"
             >
               <option value="all">All Zones</option>
-              {zones.map((z) => (
-                <option key={z} value={z}>
-                  {z}
+              {PROFILE_ZONE_OPTIONS.map((z) => (
+                <option key={z.value} value={z.value}>
+                  {z.label}
                 </option>
               ))}
             </select>
           </label>
         )}
 
-        {tab === 'category' && hasCategoryData && (
+        {tab === 'category' && (
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Category filter">
             {['all', ...CATEGORIES].map((c) => (
               <button
                 key={c}
                 type="button"
                 aria-pressed={categoryFilter === c}
-                onClick={() => setCategoryFilter(c)}
+                onClick={() => chooseCategory(c)}
                 className={`min-h-[38px] px-3 rounded-full border text-[13px] font-bold cursor-pointer ${
                   categoryFilter === c
                     ? 'bg-[#102A43] border-[#102A43] text-white'
@@ -378,14 +361,9 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
         )}
       </div>
 
-      {isSample && (
-        <p className="mt-4 rounded-2xl bg-[#EAF2FB] border border-[#DCEBFA] px-4 py-3 text-[13.5px] leading-relaxed text-[#33506E]">
-          {failed
-            ? 'Live ranks could not be loaded right now, so a sample preview is shown below. '
-            : period === 'daily'
-              ? 'No scored attempts yet today, so a sample preview is shown below. '
-              : 'No scored attempts yet this week, so a sample preview is shown below. '}
-          Attempt a mock test and your real rank will appear here — every student is included automatically.
+      {failed && !loading && (
+        <p className="mt-4 rounded-2xl bg-[#EAF2FB] border border-[#DCEBFA] px-4 py-3 text-[13.5px] leading-relaxed text-[#33506E]" role="status">
+          Live ranks could not be loaded right now. Please try again shortly.
         </p>
       )}
 
@@ -400,28 +378,28 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
           <div className="h-[76px] rounded-3xl rp-shimmer" />
           <p className="text-center text-[13.5px] text-[#5B6B7C]">Loading leaderboard…</p>
         </div>
-      ) : tabUnavailable ? (
-        <div className="mt-6 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] px-5 py-7 text-center">
-          <p className="text-[17px] font-extrabold text-[#102A43]">
-            {tab === 'zone' ? 'Zone-wise ranks are coming soon' : 'Category-wise ranks are coming soon'}
-          </p>
-          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-[#5B6B7C]">
-            {tab === 'zone'
-              ? 'Zone-wise ranking needs each student’s RRB zone, which student profiles do not store yet. The All India ranking below is live and based on real test scores.'
-              : 'Category-wise ranking needs each student’s category (UR, OBC, EWS, SC, ST), which student profiles do not store yet. The All India ranking below is live and based on real test scores.'}
-          </p>
-          <button
-            type="button"
-            onClick={() => setTab('all-india')}
-            className="mt-4 min-h-[44px] px-5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer"
-          >
-            View All India Leaderboard
-          </button>
-        </div>
       ) : visibleRows.length === 0 ? (
-        <p className="mt-6 rounded-3xl bg-white border border-[#E3EAF2] px-5 py-7 text-center text-[14.5px] text-[#5B6B7C]">
-          No students in this selection yet. Try “All” to see the full ranking.
-        </p>
+        <div className="mt-6 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] px-5 py-7 text-center">
+          <p className="text-[17px] font-extrabold text-[#102A43]">No ranks in this selection yet</p>
+          <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-[#5B6B7C]">
+            {failed
+              ? 'The leaderboard could not be loaded. Please check your connection and try again.'
+              : tab === 'zone' && zoneFilter !== 'all'
+                ? `No student from ${scopeLabel} has a scored attempt ${period === 'daily' ? 'today' : 'this week'} yet. Students appear here after setting their RRB zone in Dashboard settings and attempting a mock test.`
+                : tab === 'category' && categoryFilter !== 'all'
+                  ? `No ${categoryFilter} category student has a scored attempt ${period === 'daily' ? 'today' : 'this week'} yet. Students appear here after setting their category in Dashboard settings and attempting a mock test.`
+                  : `No scored attempts ${period === 'daily' ? 'today' : 'this week'} yet. Attempt a mock test and your real rank will appear here — every student is included automatically.`}
+          </p>
+          {(tab !== 'all-india') && (
+            <button
+              type="button"
+              onClick={() => setTab('all-india')}
+              className="mt-4 min-h-[44px] px-5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer"
+            >
+              View All India Leaderboard
+            </button>
+          )}
+        </div>
       ) : (
         <>
           {/* Top-3 podium: #2, #1, #3 */}
@@ -445,7 +423,9 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
         <Info className="mt-0.5 w-5 h-5 shrink-0 text-[#33506E]" aria-hidden="true" />
         <span>
           Every test also has its own leaderboard shown right after you submit. Ranks here are based on
-          your best mock test score {period === 'daily' ? 'today' : 'in the last 7 days'}.
+          your best mock test score {period === 'daily' ? 'today' : 'in the last 7 days'}. Set your RRB
+          zone and category in Dashboard settings to appear in those rankings — only your first name
+          and score are shown.
         </span>
       </p>
 
@@ -468,36 +448,36 @@ export default function LeaderboardView({ user = null, attemptSummaries = {}, on
         aria-label="Your rank"
         className={`${rankStuck ? 'sticky bottom-[128px] md:bottom-[80px] z-30' : 'relative'} mt-4 rounded-3xl bg-[#102A43] text-white shadow-[0_14px_34px_rgba(16,42,67,0.32)] px-5 py-4`}
       >
-        {isSample ? (
-          <div className="flex items-end justify-between gap-3">
-            <div className="min-w-0">
-              <p className="flex flex-wrap items-center gap-2 text-[16px] font-bold">
-                Your Rank <SampleBadge dark />
-              </p>
-              <p className="mt-0.5 text-[30px] leading-none font-extrabold text-[#FFB38A] tabular-nums">#1,248</p>
-            </div>
-            <div className="text-right shrink-0">
-              <p className="text-[17px] font-extrabold tabular-nums">72.5/100</p>
-              <p className="text-[13.5px] font-semibold text-[#5EEAD4] tabular-nums">84% accuracy</p>
-            </div>
-          </div>
-        ) : user ? (
+        {user ? (
           <div className="flex items-end justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[16px] font-bold">Your Rank</p>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-[#C9DCEC]">
-                {myBest
-                  ? 'You are included automatically — find your name in the list above after your next test.'
-                  : 'Attempt a mock test to appear on this leaderboard.'}
-              </p>
+              {myRow ? (
+                <p className="mt-0.5 text-[30px] leading-none font-extrabold text-[#FFB38A] tabular-nums">
+                  #{myRow.rank}
+                  <span className="ml-2 align-middle text-[13px] font-semibold text-[#C9DCEC]">{scopeLabel}</span>
+                </p>
+              ) : (
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[#C9DCEC]">
+                  {tab === 'zone' && !isSharedValue(profile?.rrb_zone)
+                    ? 'Set your RRB zone in Dashboard settings to see your zone-wise rank.'
+                    : tab === 'category' && !isSharedValue(profile?.category)
+                      ? 'Set your category in Dashboard settings to see your category-wise rank.'
+                      : myBest
+                        ? 'You are included automatically — your rank appears here after a scored attempt in this selection.'
+                        : 'Attempt a mock test to appear on this leaderboard.'}
+                </p>
+              )}
             </div>
-            {myBest ? (
+            {myRow || myBest ? (
               <div className="text-right shrink-0">
                 <p className="text-[11px] font-bold uppercase tracking-wide text-[#9FB8CC]">Your best score</p>
-                <p className="text-[22px] leading-tight font-extrabold tabular-nums">{myBest.pct.toFixed(1)}%</p>
-                {myBest.accuracy != null && (
+                <p className="text-[22px] leading-tight font-extrabold tabular-nums">
+                  {myRow ? myRow.scoreDisplay : `${myBest.pct.toFixed(1)}%`}
+                </p>
+                {(myRow?.accuracy ?? myBest?.accuracy) != null && (
                   <p className="text-[13px] font-semibold text-[#5EEAD4] tabular-nums">
-                    {myBest.accuracy.toFixed(0)}% accuracy
+                    {Number(myRow?.accuracy ?? myBest.accuracy).toFixed(0)}% accuracy
                   </p>
                 )}
               </div>

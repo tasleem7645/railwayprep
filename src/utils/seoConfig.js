@@ -497,7 +497,7 @@ export const LIVE_TEST_FAQS = [
   },
   {
     q: 'How do I get a reminder for the next live test?',
-    a: 'Tap Register / Remind Me on the live test card to save your registration on this device, and join the RailwayPrep Telegram channel for a daily reminder before the window opens. Registration is free.',
+    a: 'Tap Register / Remind Me on the live test card. If you are logged in, your registration is saved to your account and is available on any device; as a guest it is saved on this device. Join the RailwayPrep Telegram channel for a daily reminder before the window opens. Registration is free.',
   },
   {
     q: 'How is my live rank calculated?',

@@ -2000,6 +2000,7 @@ export default function App() {
           {activeTab === 'leaderboard' && (
             <LeaderboardView
               user={session?.user || null}
+              profile={profile}
               attemptSummaries={attemptSummaries}
               onOpenAuth={(msg) => openAuthPrompt(msg || '')}
               onNavigateTab={handleNavigateFromFooter}
@@ -2260,7 +2261,7 @@ export default function App() {
           )}
 
           {isFreeToolsRouteKey(activeTab) && (
-            <FreeToolsContributionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+            <FreeToolsContributionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} onOpenAuth={() => openAuthPrompt('')} />
           )}
 
           {isReachRouteKey(activeTab) && (

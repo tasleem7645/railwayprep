@@ -8,8 +8,8 @@ import {
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import {
   createLiveTestPayload, formatCountdown, getLiveTestSchedule,
-  isRegisteredForLive, registerForLive, unregisterForLive,
 } from '../utils/liveTestSchedule';
+import { useLiveRegistration } from './useLiveRegistration';
 import { useLiveCatalog } from './useLiveCatalog';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 
@@ -21,6 +21,36 @@ import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
  * Hamburger opens this panel on all pages. Dark toggle applies the
  * site-wide dark theme (whole website) and persists the choice.
  */
+/**
+ * Register / Remind button for one live slot. Logged-in students register on
+ * the server (available on any device); guests register on this device.
+ */
+function LiveRegisterButton({ slot, enabled, className, registeredClassName, label, registeredLabel, showCount = false, countClassName = '' }) {
+  const { registered, counts, busy, toggle } = useLiveRegistration(
+    slot?.liveTestId,
+    { dateKey: slot?.dateKey, label: slot?.label },
+    { enabled }
+  );
+  return (
+    <>
+      {showCount && counts?.registrations > 0 && (
+        <span className={countClassName}>
+          {counts.registrations.toLocaleString('en-IN')} registered
+        </span>
+      )}
+      <button
+        type="button"
+        onClick={toggle}
+        disabled={busy}
+        aria-pressed={registered}
+        className={registered && registeredClassName ? registeredClassName : className}
+      >
+        {registered ? registeredLabel : label}
+      </button>
+    </>
+  );
+}
+
 export default function SidePanel({
   variant = 'drawer',
   open = true,
@@ -52,7 +82,6 @@ export default function SidePanel({
   }, []);
   const isDesktop = variant === 'desktop';
   const [nowMs, setNowMs] = useState(() => Date.now());
-  const [, setRegTick] = useState(0);
 
   useEffect(() => {
     if (isDesktop || !open) return undefined;
@@ -141,13 +170,6 @@ export default function SidePanel({
       when: schedule?.today?.state === 'closed' ? 'Tomorrow' : 'Today',
     });
   }
-  const toggleRemind = (slot) => {
-    if (!slot) return;
-    if (isRegisteredForLive(slot.liveTestId)) unregisterForLive(slot.liveTestId);
-    else registerForLive(slot.liveTestId, { dateKey: slot.dateKey, label: slot.label });
-    setRegTick((n) => n + 1);
-  };
-
   const badges = [
     { icon: Medal, label: 'Top 100', earned: real && attempts.some((a) => a.rank && a.rank <= 100), color: 'text-[#C24E0A] bg-[#FFF3EC]' },
     { icon: Flame, label: '7-Day Streak', earned: (studyStreak?.currentStreak || 0) >= 7, color: 'text-[#1E7A46] bg-[#E7F8EE]' },
@@ -334,13 +356,21 @@ export default function SidePanel({
               >
                 Start Now
               </button>
+            ) : liveSlot ? (
+              <LiveRegisterButton
+                slot={liveSlot}
+                enabled={isDesktop || open}
+                label="Register / Remind Me"
+                registeredLabel="Registered - Tap to Cancel"
+                className="mt-3 w-full min-h-[44px] rounded-xl bg-[#102A43] hover:bg-[#0A2340] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation disabled:opacity-60"
+              />
             ) : (
               <button
                 type="button"
-                onClick={() => (liveSlot ? toggleRemind(liveSlot) : go({ tab: 'live-tests', search: '' }))}
+                onClick={() => go({ tab: 'live-tests', search: '' })}
                 className="mt-3 w-full min-h-[44px] rounded-xl bg-[#102A43] hover:bg-[#0A2340] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
               >
-                {liveSlot && isRegisteredForLive(liveSlot.liveTestId) ? 'Registered - Tap to Cancel' : 'Register / Remind Me'}
+                Register / Remind Me
               </button>
             )}
           </section>
@@ -439,17 +469,16 @@ export default function SidePanel({
                     <p className={`flex-1 min-w-0 text-[13.5px] font-semibold leading-snug ${t.rowText}`}>
                       {slot.label} - {when}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => toggleRemind(slot)}
-                      className={`shrink-0 min-h-[36px] px-3 rounded-full border text-[12px] font-bold cursor-pointer touch-manipulation ${
-                        isRegisteredForLive(slot.liveTestId)
-                          ? 'bg-[#E7F8EE] border-[#BFE6CC] text-[#14532D]'
-                          : dark ? 'border-[#33475C] text-slate-200' : 'border-[#C9D6E2] text-[#102A43]'
-                      }`}
-                    >
-                      {isRegisteredForLive(slot.liveTestId) ? 'Reminder Set' : 'Remind Me'}
-                    </button>
+                    <LiveRegisterButton
+                      slot={slot}
+                      enabled={isDesktop || open}
+                      label="Remind Me"
+                      registeredLabel="Registered"
+                      showCount
+                      countClassName={`shrink-0 text-[11px] tabular-nums ${t.muted}`}
+                      className={`shrink-0 min-h-[36px] px-3 rounded-full border text-[12px] font-bold cursor-pointer touch-manipulation disabled:opacity-60 ${dark ? 'border-[#33475C] text-slate-200' : 'border-[#C9D6E2] text-[#102A43]'}`}
+                      registeredClassName="shrink-0 min-h-[36px] px-3 rounded-full border text-[12px] font-bold cursor-pointer touch-manipulation disabled:opacity-60 bg-[#E7F8EE] border-[#BFE6CC] text-[#14532D]"
+                    />
                   </div>
                 ))}
               </div>

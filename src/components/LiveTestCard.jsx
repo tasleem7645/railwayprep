@@ -6,10 +6,8 @@ import {
   formatLiveDate,
   formatLiveWindow,
   getLiveAttemptLocal,
-  isRegisteredForLive,
-  registerForLive,
-  unregisterForLive,
 } from '../utils/liveTestSchedule';
+import { useLiveRegistration } from './useLiveRegistration';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
 
@@ -28,16 +26,18 @@ export default function LiveTestCard({
   compact = false,
   showDate = false,
 }) {
-  const [registered, setRegistered] = useState(() => isRegisteredForLive(slot?.liveTestId));
+  const {
+    registered,
+    source: registrationSource,
+    counts,
+    busy: registrationBusy,
+    toggle: toggleRegistration,
+  } = useLiveRegistration(slot?.liveTestId, { dateKey: slot?.dateKey, label: slot?.label });
   const [stats, setStats] = useState(null);
   const [showToppers, setShowToppers] = useState(false);
 
   const liveTestId = slot?.liveTestId;
   const state = slot?.state;
-
-  useEffect(() => {
-    setRegistered(isRegisteredForLive(liveTestId));
-  }, [liveTestId]);
 
   // Real participants / toppers for live and closed slots.
   useEffect(() => {
@@ -61,7 +61,13 @@ export default function LiveTestCard({
   if (!slot?.baseTest) return null;
   const test = slot.baseTest;
   const localAttempt = getLiveAttemptLocal(liveTestId);
-  const participants = stats?.total_participants != null ? Number(stats.total_participants) : null;
+  const participants =
+    stats?.total_participants != null
+      ? Number(stats.total_participants)
+      : counts?.attempts != null
+        ? counts.attempts
+        : null;
+  const registrations = counts?.registrations != null ? counts.registrations : null;
   const toppers = Array.isArray(stats?.toppers) ? stats.toppers : [];
   const countdownMs =
     state === 'upcoming'
@@ -72,20 +78,10 @@ export default function LiveTestCard({
   const isLoading = loadingTestId === liveTestId || loadingTestId === test.id;
 
   const handleRegister = async () => {
-    if (registered) {
-      unregisterForLive(liveTestId);
-      setRegistered(false);
-      return;
+    if (!registered) {
+      trackEvent('live_test_register', { live_test_id: liveTestId, date: slot.dateKey });
     }
-    registerForLive(liveTestId, { dateKey: slot.dateKey, label: slot.label });
-    setRegistered(true);
-    trackEvent('live_test_register', { live_test_id: liveTestId, date: slot.dateKey });
-    // Optional browser notification permission — only on explicit tap.
-    try {
-      if ('Notification' in window && Notification.permission === 'default') {
-        await Notification.requestPermission();
-      }
-    } catch {}
+    await toggleRegistration();
   };
 
   const startLive = () => {
@@ -165,6 +161,12 @@ export default function LiveTestCard({
               Be among the first to attempt
             </span>
           ))}
+        {state === 'upcoming' && registrations != null && registrations > 0 && (
+          <span className="inline-flex items-center gap-1.5 tabular-nums">
+            <Users className="w-3.5 h-3.5 text-[#102A43]" aria-hidden="true" />
+            {registrations.toLocaleString('en-IN')} student{registrations === 1 ? '' : 's'} registered
+          </span>
+        )}
         {localAttempt && (
           <span className="inline-flex items-center gap-1.5 font-bold text-[#102A43]">
             <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -211,6 +213,7 @@ export default function LiveTestCard({
             <button
               type="button"
               onClick={handleRegister}
+              disabled={registrationBusy}
               aria-pressed={registered}
               className={`flex-1 sm:flex-none justify-center min-h-[52px] px-6 py-3 rounded-[10px] font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation ${
                 registered
@@ -258,7 +261,9 @@ export default function LiveTestCard({
 
       {state === 'upcoming' && registered && (
         <p className="mt-2 text-[12px] text-[#5B6570]">
-          Registration saved on this device. Join the Telegram channel above for a reminder before the window opens.
+          {registrationSource === 'server'
+            ? 'You are registered. Your registration is saved to your account, so it is available on any device. Join the Telegram channel above for a reminder before the window opens.'
+            : 'Registration saved on this device. Log in to keep it across devices, and join the Telegram channel above for a reminder before the window opens.'}
         </p>
       )}
       {state === 'closed' && (

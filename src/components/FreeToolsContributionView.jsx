@@ -150,7 +150,123 @@ const CONTRIBUTION_TYPES = [
   ['Naya sawal','Submit a new question','नया प्रश्न भेजें'],
   ['Notes','Submit notes','नोट्स भेजें'],
 ];
-function Contribute({lang,nav}) {
+const REASON_LABELS = {
+  contribution_award: ['Contribution approved','योगदान स्वीकृत'],
+  redeem_pro_7d: ['Redeemed: 7 days PRO','रिडीम किया गया: 7 दिन PRO'],
+};
+function defaultAwardPoints(issueType='') {
+  if (issueType.includes('Notes')) return 30;
+  if (issueType.includes('Naya sawal')) return 20;
+  return 10;
+}
+function PointsPanel({lang,onOpenAuth}) {
+  const hi = lang==='hi';
+  const [state,setState]=useState('loading'); // loading | guest | ready | error
+  const [balance,setBalance]=useState(0); const [history,setHistory]=useState([]);
+  const [isAdmin,setIsAdmin]=useState(false); const [pending,setPending]=useState([]);
+  const [awardPts,setAwardPts]=useState({}); const [busy,setBusy]=useState('');
+  const [msg,setMsg]=useState(''); const [err,setErr]=useState('');
+  async function load() {
+    try {
+      const {data:{user}}=await supabase.auth.getUser();
+      if (!user) { setState('guest'); return; }
+      const [{data:bal,error:balErr},{data:rows},{data:prof}] = await Promise.all([
+        supabase.rpc('get_my_points_balance'),
+        supabase.from('points_ledger').select('delta,reason,created_at').order('created_at',{ascending:false}).limit(8),
+        supabase.from('profiles').select('is_admin').eq('id',user.id).maybeSingle(),
+      ]);
+      if (balErr) throw balErr;
+      setBalance(bal?.balance ?? 0); setHistory(rows||[]);
+      const admin = Boolean(prof?.is_admin); setIsAdmin(admin);
+      if (admin) {
+        const {data:reports}=await supabase.from('question_reports')
+          .select('id,reporter_id,reporter_email,issue_type,question_preview,created_at')
+          .like('issue_type','Contribution:%').eq('status','open')
+          .order('created_at',{ascending:true}).limit(20);
+        setPending(reports||[]);
+      }
+      setState('ready');
+    } catch(e) { setState('error'); }
+  }
+  useEffect(()=>{ load(); },[]);
+  async function redeem() {
+    setBusy('redeem'); setMsg(''); setErr('');
+    const {data,error}=await supabase.rpc('redeem_points');
+    if (error) {
+      setErr(hi?'रिडीम नहीं हो सका। कृपया पुनः प्रयास करें।':'Redemption could not be completed. Please try again.');
+    } else {
+      const until=data?.pass_pro_expires_at?new Date(data.pass_pro_expires_at).toLocaleDateString(hi?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
+      setMsg(hi?`सफल रहा। 7 दिन का PRO सक्रिय कर दिया गया है${until?`, ${until} तक वैध`:''}।`:`Success. 7 days of PRO has been activated${until?`, valid until ${until}`:''}.`);
+      await load();
+    }
+    setBusy('');
+  }
+  async function award(report) {
+    const pts=awardPts[report.id] ?? defaultAwardPoints(report.issue_type);
+    setBusy(report.id); setMsg(''); setErr('');
+    const {error}=await supabase.rpc('award_contribution_points',{p_report_id:report.id,p_points:pts});
+    if (error) setErr(error.message);
+    else { setMsg(`Approved. ${pts} points awarded.`); setPending(p=>p.filter(r=>r.id!==report.id)); }
+    setBusy('');
+  }
+  const pct=Math.min(100,Math.round((balance/100)*100));
+  return <section className={card} aria-label={hi?'आपके पॉइंट':'Your points'}>
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 className="font-black text-[#102A43] text-lg">{hi?'आपके पॉइंट':'Your Points'}</h2>
+        <p className="text-sm text-[#3D4A57]">{hi?'100 पॉइंट = 7 दिन PRO। पॉइंट केवल प्रशासनिक स्वीकृति के बाद दिए जाते हैं।':'100 points = 7 days PRO. Points are awarded only after admin approval.'}</p>
+      </div>
+      {state==='ready' && <p className="text-3xl font-black text-[#102A43]">{balance} <span className="text-sm font-bold text-[#5B6570]">/ 100</span></p>}
+    </div>
+    {state==='loading' && <p className="text-sm text-[#5B6570]">{hi?'पॉइंट लोड हो रहे हैं…':'Loading your points…'}</p>}
+    {state==='guest' && <div className="space-y-3">
+      <p className="text-sm text-[#3D4A57]">{hi?'पॉइंट अर्जित करने और रिडीम करने के लिए कृपया पहले लॉगिन करें, ताकि स्वीकृत योगदान पर पॉइंट आपके खाते में जोड़े जा सकें।':'Please log in first to earn and redeem points, so points for an approved contribution can be credited to your account.'}</p>
+      {onOpenAuth && <button onClick={()=>onOpenAuth()} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi?'लॉगिन करें':'Log In'}</button>}
+    </div>}
+    {state==='error' && <p className="text-sm text-[#B3261E]">{hi?'आपके पॉइंट लोड नहीं हो सके। कृपया पृष्ठ पुनः लोड करें।':'Your points could not be loaded. Please reload the page.'}</p>}
+    {state==='ready' && <>
+      <div className="h-2.5 rounded-full bg-[#E3EAF2] overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100">
+        <div className="h-full bg-[#C24E0A] rounded-full" style={{width:`${pct}%`}} />
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <button onClick={redeem} disabled={balance<100||busy==='redeem'}
+          className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black disabled:bg-[#D8DEE6] disabled:text-[#5B6570] disabled:cursor-not-allowed">
+          {busy==='redeem'?(hi?'रिडीम हो रहा है…':'Redeeming…'):(hi?'100 पॉइंट रिडीम करें — 7 दिन PRO':'Redeem 100 Points — 7 Days PRO')}
+        </button>
+        {balance<100 && <p className="text-sm text-[#5B6570]">{hi?`रिडीम करने के लिए ${100-balance} पॉइंट और चाहिए।`:`${100-balance} more points needed to redeem.`}</p>}
+      </div>
+      {history.length>0 && <div>
+        <h3 className="font-bold text-[#102A43] text-sm">{hi?'हाल की गतिविधि':'Recent activity'}</h3>
+        <ul className="mt-2 divide-y divide-[#E3EAF2] text-sm">
+          {history.map((h,i)=><li key={i} className="py-2 flex justify-between gap-3">
+            <span className="text-[#3D4A57]">{(REASON_LABELS[h.reason]||[h.reason,h.reason])[hi?1:0]}<span className="text-[#5B6570]"> • {new Date(h.created_at).toLocaleDateString(hi?'hi-IN':'en-IN')}</span></span>
+            <span className={h.delta>0?'font-black text-[#1E7A46]':'font-black text-[#B34A08]'}>{h.delta>0?'+':''}{h.delta}</span>
+          </li>)}
+        </ul>
+      </div>}
+    </>}
+    {msg && <p className="text-sm font-bold text-[#1E7A46]">{msg}</p>}
+    {err && <p className="text-sm font-bold text-[#B3261E]">{err}</p>}
+    {isAdmin && <div className="border-t border-[#E3EAF2] pt-4 space-y-3">
+      <h3 className="font-black text-[#102A43]">Admin: Pending Contributions ({pending.length})</h3>
+      {pending.length===0 && <p className="text-sm text-[#5B6570]">No contributions are waiting for review.</p>}
+      {pending.map(r=><div key={r.id} className="rounded-xl bg-[#EFF5FB] p-3 space-y-2 text-sm">
+        <p className="text-[#3D4A57]"><b className="text-[#102A43]">{r.issue_type.replace('Contribution: ','')}</b> • {r.reporter_id?(r.reporter_email||'Logged-in contributor'):'Guest (cannot receive points)'}<br/>{r.question_preview||''}</p>
+        <div className="flex flex-wrap gap-2 items-center">
+          <select className="rounded-lg border border-[#C9DCEC] bg-white px-2 py-2 text-[#1C2733]" value={awardPts[r.id] ?? defaultAwardPoints(r.issue_type)}
+            onChange={e=>setAwardPts(p=>({...p,[r.id]:Number(e.target.value)}))}>
+            {[10,20,30].map(n=><option key={n} value={n}>{n} points</option>)}
+          </select>
+          <button disabled={busy===r.id||!r.reporter_id} onClick={()=>award(r)}
+            className="px-3 py-2 rounded-lg bg-[#1E7A46] text-white font-bold disabled:bg-[#D8DEE6] disabled:text-[#5B6570] disabled:cursor-not-allowed">
+            {busy===r.id?'Approving…':'Approve & Award Points'}
+          </button>
+        </div>
+      </div>)}
+    </div>}
+  </section>;
+}
+function Contribute({lang,nav,onOpenAuth}) {
   const hi = lang==='hi';
   const [type,setType]=useState('Galat sawal sudhar'); const [title,setTitle]=useState(''); const [details,setDetails]=useState(''); const [contact,setContact]=useState('');
   const [msg,setMsg]=useState(''); const [busy,setBusy]=useState(false);
@@ -184,6 +300,7 @@ function Contribute({lang,nav}) {
     'The names of the best contributors each week will be published here and on Telegram.',
   ];
   return <div className="space-y-5">
+    <PointsPanel lang={lang} onOpenAuth={onOpenAuth} />
     <div className="grid sm:grid-cols-2 gap-3">
       {rewardCards.map(([enTitle,hiTitle,enPoints,hiPoints])=>
       <div key={enTitle} className="rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4"><p className="font-black text-[#102A43]">{hi?hiTitle:enTitle}</p><p className="text-[#B34A08] font-bold text-sm">{hi?hiPoints:enPoints} ({hi?'समीक्षा के बाद':'after review'})</p></div>)}
@@ -242,7 +359,7 @@ const TITLES={
  'tools/railway-salary-calculator':['Railway Salary Calculator','रेलवे वेतन कैलकुलेटर'],'tools/railway-marks-normalisation-calculator':['Marks & Normalisation Calculator','अंक और नॉर्मलाइज़ेशन कैलकुलेटर'],
  'tools/rrb-zone-finder':['RRB Zone Finder','अपना RRB ज़ोन खोजें'],'tools/railway-typing-test':['Railway Typing Test + CBAT','रेलवे टाइपिंग टेस्ट + CBAT'],
  'contribute':['Improve Questions, Earn Points','प्रश्न सुधारें, पॉइंट अर्जित करें'],'open-question-bank':['Open Question Bank','खुला प्रश्न बैंक']};
-export default function FreeToolsContributionView({routeKey,onNavigateTab}) {
+export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpenAuth}) {
   const lang=String(routeKey).startsWith('hi/')?'hi':'en';
   const hi = lang==='hi';
   const key=String(routeKey).replace(/^hi\//,'');
@@ -260,7 +377,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab}) {
     {key==='tools/railway-marks-normalisation-calculator' && <Marks lang={lang} nav={nav} />}
     {key==='tools/rrb-zone-finder' && <Zone lang={lang} nav={nav} />}
     {key==='tools/railway-typing-test' && <Typing lang={lang} nav={nav} />}
-    {key==='contribute' && <Contribute lang={lang} nav={nav} />}
+    {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
   </main>;
 }
