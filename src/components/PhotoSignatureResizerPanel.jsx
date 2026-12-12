@@ -67,7 +67,7 @@ export default function PhotoSignatureResizerPanel() {
         within_range: res.withinRange,
       });
     } catch (err) {
-      setErrorMsg(err?.message || 'इमेज प्रोसेस करने में समस्या आई।');
+      setErrorMsg(err?.message || 'Something went wrong while processing the image.');
     } finally {
       setBusy(false);
     }
@@ -103,7 +103,7 @@ export default function PhotoSignatureResizerPanel() {
       runCompression(img);
     };
     img.onerror = () => {
-      setErrorMsg('कृपया मान्य JPG / PNG / WebP इमेज चुनें।');
+      setErrorMsg('Please choose a valid JPG, PNG or WebP image.');
     };
     img.src = url;
   };
@@ -112,7 +112,7 @@ export default function PhotoSignatureResizerPanel() {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 20 * 1024 * 1024) {
-      setErrorMsg('फ़ाइल 20 MB से छोटी होनी चाहिए।');
+      setErrorMsg('The file must be smaller than 20 MB.');
       return;
     }
     const objUrl = URL.createObjectURL(file);
@@ -136,7 +136,7 @@ export default function PhotoSignatureResizerPanel() {
     ctx.fillStyle = grad;
     ctx.fillRect(40, 40, 820, 1020);
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = '#102a43';
     ctx.beginPath();
     ctx.arc(450, 390, 155, 0, Math.PI * 2);
     ctx.fill();
@@ -145,7 +145,7 @@ export default function PhotoSignatureResizerPanel() {
     ctx.ellipse(450, 820, 260, 210, 0, Math.PI, 0, false);
     ctx.fill();
 
-    ctx.fillStyle = '#0d9488';
+    ctx.fillStyle = '#c24e0a';
     ctx.font = 'bold 42px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('SAMPLE RRB ASPIRANT PHOTO', 450, 1005);
@@ -194,7 +194,7 @@ export default function PhotoSignatureResizerPanel() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="rp-tool-a grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       {/* Left: Presets & Upload Controls */}
       <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -204,7 +204,7 @@ export default function PhotoSignatureResizerPanel() {
               <span>RRB Photo &amp; Signature KB Resizer</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              रेलवे भर्ती फॉर्म के अनुसार फोटो (20–50 KB) व सिग्नेचर (10–40 KB) बिल्कुल सटीक .JPG साइज में तैयार करें — 100% ऑफ़लाइन और सुरक्षित।
+              Prepare your photo (20-50 KB) and signature (10-40 KB) in the exact JPG size required for the railway application form. Processing is fully offline and private.
             </p>
           </div>
           <button
@@ -239,7 +239,7 @@ export default function PhotoSignatureResizerPanel() {
         </div>
 
         <p className="text-[11px] text-slate-400 bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2">
-          <strong className="text-teal-300">नियम:</strong> {activePreset.note}
+          <strong className="text-teal-300">Rule:</strong> {activePreset.note}
         </p>
 
         {/* Custom Dimensions Box */}
@@ -357,7 +357,7 @@ export default function PhotoSignatureResizerPanel() {
       </div>
 
       {/* Right: Output Preview & Download */}
-      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-5">
+      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-5">
         {outputInfo && sourceInfo ? (
           <>
             <div className="flex items-center justify-between gap-2">
@@ -416,7 +416,7 @@ export default function PhotoSignatureResizerPanel() {
             <ImageIcon className="w-10 h-10 text-teal-400/70 mx-auto" />
             <div className="text-sm font-black text-white">Ready JPEG Preview Appears Here</div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              अपनी फ़ोटो या सिग्नेचर चुनें (या <strong>Try Sample Photo</strong> दबाएँ) — आपकी इमेज कहीं अपलोड नहीं होती, सब कुछ आपके डिवाइस में प्रोसेस होता है।
+              Choose your photo or signature, or tap <strong>Try Sample Photo</strong>. Your image is never uploaded; everything is processed on your device.
             </p>
           </div>
         )}

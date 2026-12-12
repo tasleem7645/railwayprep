@@ -377,8 +377,8 @@ export default function SidePanel({
             <Row icon={Zap} label="Daily Quiz" tab="daily-quiz" chip="bg-[#E7F8EE] text-[#1E7A46]"
               right={<span className="ml-auto text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-[#E7F8EE] text-[#14532D]">Today</span>}
               onClick={() => go({ tab: 'daily-quiz', search: '' })} />
-            <Row icon={Trophy} label="Leaderboard" tab="live-tests" chip="bg-[#FFF7E0] text-[#8A5A00]"
-              onClick={() => go({ tab: 'live-tests', search: '' })} />
+            <Row icon={Trophy} label="Leaderboard" tab="leaderboard" chip="bg-[#FFF7E0] text-[#8A5A00]"
+              onClick={() => go({ tab: 'leaderboard', search: '' })} />
             <Row icon={PenLine} label="Mistake Diary" chip="bg-[#F3EEFC] text-[#5B3FA8]"
               onClick={() => run(onOpenMistakes)} />
             <Row icon={KeyRound} label="Answer Key Checker" tab="tools/rrb-answer-key-calculator" chip="bg-[#EEF4FB] text-[#102A43]"

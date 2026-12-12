@@ -7,60 +7,60 @@ import { PYQ_COUNT_LABEL } from '../constants.js';
 
 const THEMES = {
   dark: {
-    bgStops: ['#070B18', '#091124', '#050811'],
-    outerStroke: 'rgba(20, 184, 166, 0.28)',
+    bgStops: ['#0D2238', '#102A43', '#0D2238'],
+    outerStroke: 'rgba(255, 255, 255, 0.18)',
     brandTitle: '#FFFFFF',
-    brandSub: '#2DD4BF',
-    boxFill: 'rgba(15, 23, 42, 0.88)',
-    boxStroke: 'rgba(148, 163, 184, 0.22)',
-    metricFill: 'rgba(15, 23, 42, 0.90)',
-    metricStroke: 'rgba(51, 65, 85, 0.80)',
-    chipFill: 'rgba(2, 6, 23, 0.85)',
-    chipStroke: 'rgba(45, 212, 191, 0.25)',
-    chipText: '#E2E8F0',
+    brandSub: '#F0A868',
+    boxFill: 'rgba(255, 255, 255, 0.06)',
+    boxStroke: 'rgba(255, 255, 255, 0.16)',
+    metricFill: 'rgba(255, 255, 255, 0.06)',
+    metricStroke: 'rgba(255, 255, 255, 0.16)',
+    chipFill: 'rgba(255, 255, 255, 0.08)',
+    chipStroke: 'rgba(255, 255, 255, 0.20)',
+    chipText: '#E6EDF4',
     titleText: '#FFFFFF',
-    mutedText: '#94A3B8',
-    subText: '#CBD5E1',
-    heroGrad: ['rgba(13, 148, 136, 0.22)', 'rgba(16, 185, 129, 0.10)'],
-    heroStroke: 'rgba(45, 212, 191, 0.45)',
-    scoreNum: '#5EEAD4',
-    footGrad: ['rgba(16, 185, 129, 0.22)', 'rgba(20, 184, 166, 0.14)'],
-    footStroke: 'rgba(16, 185, 129, 0.45)',
-    urlPillBg: 'rgba(2, 6, 23, 0.72)',
-    urlPillStroke: 'rgba(94, 234, 212, 0.45)',
-    urlText: '#5EEAD4',
-    accentGreen: '#34D399',
-    accentAmber: '#FBBF24',
-    accentPurple: '#C084FC',
-    accentBlue: '#38BDF8',
+    mutedText: '#9FB3C8',
+    subText: '#D9E2EC',
+    heroGrad: ['rgba(194, 78, 10, 0.28)', 'rgba(194, 78, 10, 0.12)'],
+    heroStroke: 'rgba(240, 168, 104, 0.55)',
+    scoreNum: '#FFFFFF',
+    footGrad: ['rgba(255, 255, 255, 0.08)', 'rgba(255, 255, 255, 0.04)'],
+    footStroke: 'rgba(255, 255, 255, 0.20)',
+    urlPillBg: 'rgba(255, 255, 255, 0.08)',
+    urlPillStroke: 'rgba(240, 168, 104, 0.55)',
+    urlText: '#F0A868',
+    accentGreen: '#5FBF8F',
+    accentAmber: '#F0A868',
+    accentPurple: '#C9D8E8',
+    accentBlue: '#9FC3E8',
   },
   light: {
-    bgStops: ['#F8FAFC', '#F1F5F9', '#E2E8F0'],
-    outerStroke: 'rgba(13, 148, 136, 0.35)',
-    brandTitle: '#0F172A',
-    brandSub: '#0F766E',
-    boxFill: 'rgba(255, 255, 255, 0.94)',
-    boxStroke: 'rgba(148, 163, 184, 0.45)',
-    metricFill: 'rgba(255, 255, 255, 0.94)',
-    metricStroke: 'rgba(148, 163, 184, 0.45)',
-    chipFill: '#F1F5F9',
-    chipStroke: 'rgba(13, 148, 136, 0.35)',
-    chipText: '#0F172A',
-    titleText: '#0F172A',
-    mutedText: '#475569',
-    subText: '#334155',
-    heroGrad: ['rgba(13, 148, 136, 0.14)', 'rgba(16, 185, 129, 0.08)'],
-    heroStroke: 'rgba(13, 148, 136, 0.55)',
-    scoreNum: '#0F766E',
-    footGrad: ['rgba(13, 148, 136, 0.14)', 'rgba(16, 185, 129, 0.08)'],
-    footStroke: 'rgba(13, 148, 136, 0.45)',
-    urlPillBg: '#0F172A',
-    urlPillStroke: '#0D9488',
-    urlText: '#5EEAD4',
-    accentGreen: '#059669',
-    accentAmber: '#D97706',
-    accentPurple: '#7C3AED',
-    accentBlue: '#0284C7',
+    bgStops: ['#F5F8FC', '#EFF5FB', '#FFFFFF'],
+    outerStroke: '#E3EAF2',
+    brandTitle: '#102A43',
+    brandSub: '#B34A08',
+    boxFill: '#FFFFFF',
+    boxStroke: '#E3EAF2',
+    metricFill: '#FFFFFF',
+    metricStroke: '#E3EAF2',
+    chipFill: '#EFF5FB',
+    chipStroke: '#C9D8E8',
+    chipText: '#102A43',
+    titleText: '#102A43',
+    mutedText: '#68707A',
+    subText: '#3D4A57',
+    heroGrad: ['#FFF3E8', '#FFFFFF'],
+    heroStroke: '#F3C9A8',
+    scoreNum: '#C24E0A',
+    footGrad: ['#EFF5FB', '#FFFFFF'],
+    footStroke: '#C9D8E8',
+    urlPillBg: '#102A43',
+    urlPillStroke: '#102A43',
+    urlText: '#FFFFFF',
+    accentGreen: '#1E7A46',
+    accentAmber: '#B34A08',
+    accentPurple: '#102A43',
+    accentBlue: '#102A43',
   },
 };
 
@@ -142,7 +142,7 @@ export async function generateScoreCardImage({
   normBoost = null,
   sections = [],
   markingLabel = 'Official RRB +1 / -0.33 Rule',
-  cardTheme = 'dark',
+  cardTheme = 'light',
   includeQr = true,
   qualifyingNote = '',
   maskedRoll = '',
@@ -165,14 +165,14 @@ export async function generateScoreCardImage({
 
   if (cardTheme !== 'light') {
     const glow1 = ctx.createRadialGradient(180, 180, 20, 180, 180, 420);
-    glow1.addColorStop(0, 'rgba(20, 184, 166, 0.22)');
-    glow1.addColorStop(1, 'rgba(20, 184, 166, 0)');
+    glow1.addColorStop(0, 'rgba(194, 78, 10, 0.20)');
+    glow1.addColorStop(1, 'rgba(194, 78, 10, 0)');
     ctx.fillStyle = glow1;
     ctx.fillRect(0, 0, W, H);
 
     const glow2 = ctx.createRadialGradient(900, 1100, 20, 900, 1100, 460);
-    glow2.addColorStop(0, 'rgba(245, 158, 11, 0.16)');
-    glow2.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    glow2.addColorStop(0, 'rgba(194, 78, 10, 0.14)');
+    glow2.addColorStop(1, 'rgba(194, 78, 10, 0)');
     ctx.fillStyle = glow2;
     ctx.fillRect(0, 0, W, H);
   }
@@ -193,7 +193,7 @@ export async function generateScoreCardImage({
     ctx.restore();
   } else {
     drawRoundedRect(ctx, 76, 74, 82, 82, 20);
-    ctx.fillStyle = '#14B8A6';
+    ctx.fillStyle = '#C24E0A';
     ctx.fill();
   }
 
@@ -204,9 +204,9 @@ export async function generateScoreCardImage({
 
   const nameWidth = ctx.measureText('RailwayPrep').width;
   drawRoundedRect(ctx, 180 + nameWidth + 14, 82, 76, 34, 8);
-  ctx.fillStyle = cardTheme === 'light' ? '#FEF3C7' : 'rgba(245, 158, 11, 0.22)';
+  ctx.fillStyle = cardTheme === 'light' ? '#FFF3E8' : 'rgba(194, 78, 10, 0.25)';
   ctx.fill();
-  ctx.fillStyle = cardTheme === 'light' ? '#B45309' : '#FCD34D';
+  ctx.fillStyle = cardTheme === 'light' ? '#B34A08' : '#F0A868';
   ctx.font = '800 20px sans-serif';
   ctx.fillText('PRO', 180 + nameWidth + 30, 106);
 
@@ -220,28 +220,28 @@ export async function generateScoreCardImage({
 
   // Top-right badge (Streak or Verified Official Key pill)
   if (streakDays >= 1) {
-    const streakLabel = `🔥 ${streakDays} Day Streak`;
+    const streakLabel = `${streakDays} Day Streak`;
     ctx.font = '800 22px sans-serif';
     const sw = ctx.measureText(streakLabel).width + 40;
     drawRoundedRect(ctx, W - 76 - sw, 86, sw, 48, 24);
-    ctx.fillStyle = cardTheme === 'light' ? '#FEF3C7' : 'rgba(245, 158, 11, 0.16)';
+    ctx.fillStyle = cardTheme === 'light' ? '#FFF3E8' : 'rgba(194, 78, 10, 0.20)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+    ctx.strokeStyle = 'rgba(194, 78, 10, 0.55)';
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = cardTheme === 'light' ? '#B45309' : '#FCD34D';
+    ctx.fillStyle = cardTheme === 'light' ? '#B34A08' : '#F0A868';
     ctx.fillText(streakLabel, W - 76 - sw + 20, 118);
   } else if (isAnswerKey) {
     const badgeLbl = '✓ VERIFIED KEY';
     ctx.font = '800 18px sans-serif';
     const sw = ctx.measureText(badgeLbl).width + 32;
     drawRoundedRect(ctx, W - 76 - sw, 88, sw, 44, 22);
-    ctx.fillStyle = cardTheme === 'light' ? '#D1FAE5' : 'rgba(16, 185, 129, 0.16)';
+    ctx.fillStyle = cardTheme === 'light' ? '#E7F3EC' : 'rgba(30, 122, 70, 0.25)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+    ctx.strokeStyle = 'rgba(30, 122, 70, 0.55)';
     ctx.lineWidth = 2;
     ctx.stroke();
-    ctx.fillStyle = cardTheme === 'light' ? '#047857' : '#6EE7B7';
+    ctx.fillStyle = cardTheme === 'light' ? '#1E7A46' : '#5FBF8F';
     ctx.fillText(badgeLbl, W - 76 - sw + 16, 116);
   }
 
@@ -342,15 +342,15 @@ export async function generateScoreCardImage({
   const pillColor =
     cardTheme === 'light'
       ? cutoffStatus === 'safe'
-        ? { bg: '#D1FAE5', border: '#059669', text: '#065F46' }
+        ? { bg: '#E7F3EC', border: '#1E7A46', text: '#1E7A46' }
         : cutoffStatus === 'borderline'
-        ? { bg: '#FEF3C7', border: '#D97706', text: '#92400E' }
-        : { bg: '#FFE4E6', border: '#E11D48', text: '#9F1239' }
+        ? { bg: '#FFF3E8', border: '#C24E0A', text: '#B34A08' }
+        : { bg: '#FBEDEB', border: '#B42318', text: '#B42318' }
       : cutoffStatus === 'safe'
-      ? { bg: 'rgba(16, 185, 129, 0.25)', border: '#10B981', text: '#6EE7B7' }
+      ? { bg: 'rgba(30, 122, 70, 0.30)', border: '#5FBF8F', text: '#5FBF8F' }
       : cutoffStatus === 'borderline'
-      ? { bg: 'rgba(245, 158, 11, 0.22)', border: '#F59E0B', text: '#FCD34D' }
-      : { bg: 'rgba(244, 63, 94, 0.22)', border: '#F43F5E', text: '#FDA4AF' };
+      ? { bg: 'rgba(194, 78, 10, 0.30)', border: '#F0A868', text: '#F0A868' }
+      : { bg: 'rgba(180, 35, 24, 0.30)', border: '#E88A82', text: '#E88A82' };
 
   const verdictLabel = [cutoffBadge || 'SCORECARD', cutoffText || ''].filter(Boolean).join('  •  ');
   const maxPillInnerW = W - 260;
@@ -474,8 +474,8 @@ export async function generateScoreCardImage({
   drawFittedText(
     ctx,
     isAnswerKey
-      ? '🚂 Check RRB Answer Key & Shift Rank Free!'
-      : '🚂 Can You Beat My Score in This Shift?',
+      ? 'Check RRB Answer Key and Shift Rank Free'
+      : 'Can You Beat My Score in This Shift?',
     textCenter,
     footY + 46,
     textMaxW,
@@ -512,7 +512,7 @@ export async function generateScoreCardImage({
   if (includeQr) {
     const qrX = W - 76 - 24 - qrSize;
     const qrY = footY + 16;
-    drawQrCodeOnCanvas(ctx, `https://${displayUrl}`, qrX, qrY, qrSize, '#0F172A', '#FFFFFF');
+    drawQrCodeOnCanvas(ctx, `https://${displayUrl}`, qrX, qrY, qrSize, '#102A43', '#FFFFFF');
     ctx.textAlign = 'center';
     ctx.fillStyle = T.brandSub;
     ctx.font = '800 13px sans-serif';

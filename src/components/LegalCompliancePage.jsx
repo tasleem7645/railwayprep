@@ -66,7 +66,7 @@ export default function LegalCompliancePage({
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, 'home')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 hover:text-teal-300 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#33506E] hover:text-[#C24E0A] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Home</span>
@@ -75,7 +75,7 @@ export default function LegalCompliancePage({
         <a
           href="/pricing"
           onClick={(e) => handleLinkClick(e, 'pricing')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFF3EC] border border-[#F3C9A8] text-[#C24E0A] text-xs font-bold hover:bg-[#FDEBDD] transition-colors"
         >
           <Crown className="w-3.5 h-3.5" />
           <span>View Plans & Pricing (₹{meta.passProPrice}/Yr)</span>
@@ -85,7 +85,7 @@ export default function LegalCompliancePage({
       {/* Policy Navigation Tabs (Real Crawlable Anchor Links) */}
       <nav
         aria-label="Compliance and Policy Pages"
-        className="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-slate-900/80 border border-slate-800"
+        className="flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)]"
       >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -99,8 +99,8 @@ export default function LegalCompliancePage({
               onClick={(e) => handleLinkClick(e, targetRoute)}
               className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all ${
                 isActive
-                  ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-500/20'
-                  : 'bg-slate-950/80 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700'
+                  ? 'bg-[#102A43] text-white shadow-[0_2px_10px_rgba(16,42,67,0.18)]'
+                  : 'bg-[#F7F9FB] border border-[#E3EAF2] text-[#33506E] hover:text-[#102A43] hover:border-[#C9DCEC]'
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -111,25 +111,25 @@ export default function LegalCompliancePage({
       </nav>
 
       {/* Main Policy Document Card */}
-      <article className="rounded-3xl bg-[#0B1120] border border-slate-800 p-6 sm:p-10 shadow-2xl space-y-6">
-        <header className="pb-5 border-b border-slate-800/80 space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[11px] font-bold">
+      <article className="rounded-3xl bg-white border border-[#E3EAF2] p-6 sm:p-10 shadow-[0_8px_32px_rgba(16,42,67,0.10)] space-y-6">
+        <header className="pb-5 border-b border-[#E3EAF2] space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DCEBFA] border border-[#C9DCEC] text-[#33506E] text-[11px] font-bold">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>{meta.brandName} Compliance Center</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          <h1 className="text-[26px] sm:text-[34px] font-extrabold text-[#102A43] tracking-tight leading-tight">
             {policy.title}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400">{policy.subtitle}</p>
+          <p className="text-[13.5px] sm:text-[15px] text-[#5B6B7C]">{policy.subtitle}</p>
         </header>
 
         {policy.alertBanner && (
-          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-amber-200 space-y-1.5">
-            <div className="flex items-center gap-2 font-black text-sm text-amber-300">
+          <div className="p-4 rounded-2xl bg-[#FFF3EC] border border-[#F3C9A8] text-[#8A3D06] space-y-1.5">
+            <div className="flex items-center gap-2 font-extrabold text-sm text-[#8A3D06]">
               <AlertTriangle className="w-4 h-4 shrink-0" />
               <span>{policy.alertBanner.title}</span>
             </div>
-            <p className="text-xs leading-relaxed text-amber-100/90">
+            <p className="text-[13px] leading-relaxed text-[#8A3D06]">
               {policy.alertBanner.body}
             </p>
           </div>
@@ -138,10 +138,10 @@ export default function LegalCompliancePage({
         <div className="space-y-6">
           {policy.sections.map((sec) => (
             <section key={sec.heading} className="space-y-2">
-              <h2 className="text-sm sm:text-base font-extrabold text-teal-300">
+              <h2 className="text-[15px] sm:text-[17px] font-extrabold text-[#102A43]">
                 {sec.heading}
               </h2>
-              <div className="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <div className="space-y-2.5 text-[13.5px] sm:text-[15px] text-[#33475C] leading-relaxed">
                 {sec.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
@@ -152,30 +152,30 @@ export default function LegalCompliancePage({
 
         {/* Rich Support & Grievance Cards on Contact Page */}
         {policy.key === 'contact' && (
-          <div className="pt-4 border-t border-slate-800 space-y-6">
+          <div className="pt-4 border-t border-[#E3EAF2] space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-teal-400 font-bold text-xs">
+              <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] space-y-1.5">
+                <div className="flex items-center gap-2 text-[#1D6FB8] font-bold text-xs">
                   <Mail className="w-4 h-4" />
                   <span>Official Support Email</span>
                 </div>
                 <a
                   href={`mailto:${meta.supportEmail}`}
-                  className="block text-sm font-mono font-bold text-white hover:text-teal-300 break-all"
+                  className="block text-sm font-mono font-bold text-[#102A43] hover:text-[#1D6FB8] break-all"
                 >
                   {meta.supportEmail}
                 </a>
-                <p className="text-[11px] text-slate-400 flex items-center gap-1">
+                <p className="text-[11px] text-[#5B6B7C] flex items-center gap-1">
                   <Clock className="w-3 h-3" /> {meta.responseSla}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-sky-400 font-bold text-xs">
+              <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] space-y-1.5">
+                <div className="flex items-center gap-2 text-[#1D6FB8] font-bold text-xs">
                   <Send className="w-4 h-4" />
                   <span>Telegram Updates & Help</span>
                 </div>
-                <div className="text-sm font-mono font-bold text-white">
+                <div className="text-sm font-mono font-bold text-[#102A43]">
                   {meta.telegramChannelName}
                 </div>
                 <div className="flex flex-wrap gap-3 pt-0.5 text-[11px]">
@@ -183,7 +183,7 @@ export default function LegalCompliancePage({
                     href={meta.telegramChannelUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sky-400 hover:underline font-bold inline-flex items-center gap-1"
+                    className="text-[#1D6FB8] hover:underline font-bold inline-flex items-center gap-1"
                   >
                     Channel <ExternalLink className="w-3 h-3" />
                   </a>
@@ -191,30 +191,30 @@ export default function LegalCompliancePage({
                     href={meta.telegramGroupUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sky-300 hover:underline font-bold inline-flex items-center gap-1"
+                    className="text-[#1D6FB8] hover:underline font-bold inline-flex items-center gap-1"
                   >
                     Doubt Group <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-1.5">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-xs">
+              <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] space-y-1.5">
+                <div className="flex items-center gap-2 text-[#C24E0A] font-bold text-xs">
                   <Building2 className="w-4 h-4" />
                   <span>Grievance & Operating Hours</span>
                 </div>
-                <div className="text-xs font-semibold text-white">
+                <div className="text-xs font-semibold text-[#102A43]">
                   {meta.grievanceOfficerName}
                 </div>
-                <p className="text-[11px] text-slate-400">{meta.supportHours}</p>
+                <p className="text-[11px] text-[#5B6B7C]">{meta.supportHours}</p>
                 {meta.supportPhone && (
-                  <p className="text-[11px] text-slate-200 flex items-center gap-1 font-mono">
-                    <Phone className="w-3 h-3 text-teal-400" /> {meta.supportPhone}
+                  <p className="text-[11px] text-[#102A43] flex items-center gap-1 font-mono">
+                    <Phone className="w-3 h-3 text-[#1D6FB8]" /> {meta.supportPhone}
                   </p>
                 )}
                 {meta.registeredAddress && (
-                  <p className="text-[11px] text-slate-300 flex items-start gap-1">
-                    <MapPin className="w-3 h-3 text-teal-400 shrink-0 mt-0.5" />{' '}
+                  <p className="text-[11px] text-[#33475C] flex items-start gap-1">
+                    <MapPin className="w-3 h-3 text-[#1D6FB8] shrink-0 mt-0.5" />{' '}
                     <span>{meta.registeredAddress}</span>
                   </p>
                 )}
@@ -224,25 +224,25 @@ export default function LegalCompliancePage({
             {/* Direct Support Ticket Composer */}
             <form
               onSubmit={handleContactMailto}
-              className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3"
+              className="p-5 rounded-2xl bg-[#F7F9FB] border border-[#E3EAF2] space-y-3"
             >
-              <h3 className="text-sm font-black text-white">
+              <h3 className="text-sm font-black text-[#102A43]">
                 Send a Support / Payment Query
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[#5B6B7C]">
                 Fill your query details below to launch your email client addressed to{' '}
-                <span className="text-teal-300 font-mono">{meta.supportEmail}</span>.
+                <span className="text-[#1D6FB8] font-mono">{meta.supportEmail}</span>.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                  <label className="block text-[11px] font-bold text-[#5B6B7C] mb-1">
                     Topic
                   </label>
                   <select
                     value={ticketTopic}
                     onChange={(e) => setTicketTopic(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-teal-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#DCE6F0] text-[13px] text-[#102A43] focus:outline-none focus:border-[#1D6FB8] focus:ring-2 focus:ring-[#DCEBFA]"
                   >
                     <option value="Pass Pro Activation / Payment Query">Pass Pro Activation / Payment</option>
                     <option value="Refund Request">Refund / Duplicate Debit</option>
@@ -252,7 +252,7 @@ export default function LegalCompliancePage({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                  <label className="block text-[11px] font-bold text-[#5B6B7C] mb-1">
                     Registered Account Email
                   </label>
                   <input
@@ -261,11 +261,11 @@ export default function LegalCompliancePage({
                     value={ticketEmail}
                     onChange={(e) => setTicketEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#DCE6F0] text-[13px] text-[#102A43] placeholder:text-[#8A97A5] focus:outline-none focus:border-[#1D6FB8] focus:ring-2 focus:ring-[#DCEBFA]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                  <label className="block text-[11px] font-bold text-[#5B6B7C] mb-1">
                     Payment / Order ID (Optional)
                   </label>
                   <input
@@ -273,13 +273,13 @@ export default function LegalCompliancePage({
                     value={ticketRef}
                     onChange={(e) => setTicketRef(e.target.value)}
                     placeholder="pay_... or order_..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#DCE6F0] text-[13px] text-[#102A43] placeholder:text-[#8A97A5] focus:outline-none focus:border-[#1D6FB8] focus:ring-2 focus:ring-[#DCEBFA]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                <label className="block text-[11px] font-bold text-[#5B6B7C] mb-1">
                   Describe Your Issue
                 </label>
                 <textarea
@@ -288,13 +288,13 @@ export default function LegalCompliancePage({
                   value={ticketMsg}
                   onChange={(e) => setTicketMsg(e.target.value)}
                   placeholder="Share details of your query so we can resolve it quickly..."
-                  className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#DCE6F0] text-[13px] text-[#102A43] placeholder:text-[#8A97A5] focus:outline-none focus:border-[#1D6FB8] focus:ring-2 focus:ring-[#DCEBFA]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-xs inline-flex items-center gap-2 cursor-pointer shadow-lg"
+                className="px-5 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-extrabold text-xs inline-flex items-center gap-2 cursor-pointer shadow-lg"
               >
                 <Mail className="w-3.5 h-3.5" />
                 <span>Compose Support Email</span>
@@ -304,10 +304,10 @@ export default function LegalCompliancePage({
         )}
 
         {/* Helpful Action Bar */}
-        <footer className="pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-[11px] text-slate-400">
+        <footer className="pt-5 border-t border-[#E3EAF2]/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-[11px] text-[#5B6B7C]">
             Questions about our policies? Email{' '}
-            <a href={`mailto:${meta.supportEmail}`} className="text-teal-300 hover:underline font-mono">
+            <a href={`mailto:${meta.supportEmail}`} className="text-[#1D6FB8] hover:underline font-mono">
               {meta.supportEmail}
             </a>
           </p>
@@ -315,7 +315,7 @@ export default function LegalCompliancePage({
             <a
               href="/mock-tests"
               onClick={(e) => handleLinkClick(e, 'mock-tests')}
-              className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-[#F7F9FB] border border-[#DCE6F0] text-[#102A43] text-xs font-bold"
             >
               Browse Mock Tests
             </a>
@@ -323,9 +323,9 @@ export default function LegalCompliancePage({
               <button
                 type="button"
                 onClick={onOpenPassPro}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Crown className="w-3.5 h-3.5 fill-slate-950" />
+                <Crown className="w-3.5 h-3.5 fill-white" />
                 <span>Explore Pass Pro (₹{meta.passProPrice})</span>
               </button>
             )}

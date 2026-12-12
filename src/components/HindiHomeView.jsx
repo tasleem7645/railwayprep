@@ -43,7 +43,7 @@ export default function HindiHomeView({ onNavigateTab }) {
   };
 
   return (
-    <div className="bg-white text-[#1C2733]">
+    <div className="bg-[#F5F8FC] text-[#1C2733]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <p className="mb-2 text-[14px] text-[#5B6570]">
           <span className="font-semibold text-[#102A43]">हिंदी</span>
@@ -58,13 +58,27 @@ export default function HindiHomeView({ onNavigateTab }) {
           मॉक टेस्ट एक ही जगह। प्रश्न हल करते समय आप हिंदी और English के बीच भाषा बदल सकते हैं।
         </p>
 
+        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums" aria-label="RailwayPrep की सामग्री">
+          {[
+            ['1,075+', 'द्विभाषी CBT मॉक टेस्ट'],
+            ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
+            ['₹49/वर्ष', 'Pass Pro — एकमुश्त भुगतान'],
+            ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
+          ].map(([value, label]) => (
+            <div key={label} className="min-w-0 rounded-2xl border border-[#E3EAF2] bg-white p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+              <div className="text-[20px] font-extrabold tracking-tight text-[#102A43]">{value}</div>
+              <div className="mt-0.5 text-[13px] leading-snug text-[#5B6570]">{label}</div>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
           {CARDS.map((card) => (
             <a
               key={card.route}
               href={card.href}
               onClick={nav(card.route)}
-              className={`block min-w-0 border border-[#DFE3E8] rounded-lg p-4 sm:p-5 hover:border-[#102A43] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7EF]' : ''}`}
+              className={`block min-w-0 border border-[#E3EAF2] rounded-2xl p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C24E0A] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7F0]' : ''}`}
             >
               <span className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-[#102A43] break-words">
                 {card.route === 'hi/daily-quiz'
@@ -80,7 +94,7 @@ export default function HindiHomeView({ onNavigateTab }) {
           ))}
         </div>
 
-        <section className="mt-8 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
+        <section className="mt-8 border border-[#E3EAF2] rounded-2xl bg-white p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
           <h2 className="text-[18px] font-bold text-[#102A43]">अभ्यास शुरू करें</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
@@ -97,6 +111,16 @@ export default function HindiHomeView({ onNavigateTab }) {
             <li>
               <a href="/syllabus" onClick={nav('syllabus')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
                 पूरा सिलेबस और चयन चरण <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href="/live-tests" onClick={nav('live-tests')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
+                दैनिक अखिल भारतीय लाइव टेस्ट (प्रातः 9 – सायं 9 बजे) <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a href="/pricing" onClick={nav('pricing')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
+                Pass Pro — ₹49/वर्ष, एकमुश्त भुगतान, कोई ऑटो-डेबिट नहीं <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
           </ul>

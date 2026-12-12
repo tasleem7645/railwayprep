@@ -81,7 +81,7 @@ export default function RapidFlashcardsPanel({
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="rp-tool-a max-w-4xl mx-auto space-y-6">
       {/* Header + Progress Bar */}
       <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-7 shadow-xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -91,7 +91,7 @@ export default function RapidFlashcardsPanel({
               <span>Railway Rapid Memory Flashcards</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
-              18 रेलवे ज़ोन मुख्यालय, SI मात्रक, रासायनिक सूत्र, विटामिन और संविधान के प्रमुख अनुच्छेद — 1 टैप में रिवीज़न।
+              Railway zone headquarters, SI units, chemical formulas, vitamins and key Constitution articles — rapid revision in one tap.
             </p>
           </div>
           <div className="text-right">
@@ -132,7 +132,7 @@ export default function RapidFlashcardsPanel({
 
       {/* Main Interactive Card */}
       {currentCard && (
-        <div className="bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/35 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-teal-500/35 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
           <div className="flex items-center justify-between text-xs text-slate-400 font-bold">
             <span>
               Card {safeIdx + 1} of {deck.length} • {currentCard.category.toUpperCase()}
@@ -232,8 +232,8 @@ export default function RapidFlashcardsPanel({
 
           <AiInlineActionCard
             key={currentCard.id}
-            title="✨ AI Memory Hook & Exam Trap Check"
-            subtitle="Is card ko 1 second mein yaad rakhne ki funny Hinglish trick + 1 expected RRB MCQ"
+            title="AI Memory Hook and Exam Trap Check"
+            subtitle="A memory trick for this card, plus one expected RRB MCQ"
             buttonLabel="Get AI Memory Hook"
             payloadBuilder={() => ({
               mode: 'flashcard_mnemonic',

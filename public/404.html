@@ -3,44 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content="noindex, follow" />
     <title>Page Not Found | RailwayPrep PRO</title>
     <script>
+      // Hand unknown URLs to the SPA, which renders the Option A 404 page
+      // (NotFoundView) instead of falling back to the home page. App-only
+      // screens without a static page (leaderboard, embed quiz) reach the
+      // SPA the same way, with the query string preserved for the widget.
+      // Known routes have generated static HTML, so they normally never
+      // arrive here; if one does, the SPA hash resolver renders it.
       if (!window.location.pathname.startsWith('/assets/')) {
         var cleanPath = window.location.pathname.replace(/\.html$/i, '').replace(/^\/+|\/+$/g, '').toLowerCase();
-        var validRoutes = [
-          'home', 'mock-tests', 'pyq-explorer', 'super-coaching', 'syllabus',
-          'daily-quiz', 'books', 'tools', 'free-pdfs', 'current-affairs',
-          'notes', 'rrb', 'pricing', 'about-us', 'contact-us',
-          'privacy-policy', 'terms-and-conditions', 'refund-policy', 'shipping-policy', 'disclaimer', 'guides'
-        ];
-        if (validRoutes.indexOf(cleanPath) !== -1 && cleanPath !== 'home') {
-          window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
-        } else if (
-          cleanPath.indexOf('guides/') === 0 ||
-          cleanPath.indexOf('notes/') === 0 ||
-          cleanPath.indexOf('rrb/') === 0 ||
-          cleanPath.indexOf('tools/') === 0
-        ) {
-          window.location.replace('/' + cleanPath + '.html' + (window.location.search || ''));
-        } else if (cleanPath === 'home') {
-          window.location.replace('/' + (window.location.search || ''));
+        var search = window.location.search || '';
+        if (cleanPath === 'home') {
+          window.location.replace('/' + search);
+        } else if (cleanPath) {
+          window.location.replace('/' + search + '#/' + cleanPath);
         }
       }
     </script>
   </head>
-  <body style="background:#070B18;color:#e2e8f0;font-family:sans-serif;text-align:center;padding:48px 20px;">
-    <h1 style="font-size:24px;margin-bottom:8px;">404 — Page Not Found</h1>
-    <p style="color:#94a3b8;font-size:14px;margin-bottom:24px;">
-      Yeh page move ho gaya hai ya मौजूद नहीं है। Neeche diye links se RailwayPrep PRO par wapas jaayein:
-    </p>
-    <nav style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:14px;">
-      <a href="/" style="color:#2dd4bf;font-weight:700;">Home</a>
-      <a href="/mock-tests" style="color:#5eead4;">1,075+ CBT Mocks</a>
-      <a href="/pyq-explorer" style="color:#5eead4;">21,483+ PYQ Bank</a>
-      <a href="/super-coaching" style="color:#5eead4;">Maths &amp; Science Notes</a>
-      <a href="/guides" style="color:#5eead4;">Study Guides</a>
-      <a href="/pricing" style="color:#fbbf24;">Pricing &amp; Plans</a>
-    </nav>
+  <body style="background:#F5F8FC;color:#1C2733;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:48px 20px;margin:0;">
+    <main style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #E3EAF2;border-radius:16px;box-shadow:0 4px 18px rgba(16,42,67,0.06);padding:36px 24px;">
+      <p style="font-size:13px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#B34A08;margin:0 0 10px;">Error 404</p>
+      <h1 style="font-size:28px;line-height:1.2;color:#102A43;margin:0 0 12px;">This page could not be found</h1>
+      <p style="color:#3D4A57;font-size:15px;line-height:1.65;margin:0 0 8px;">
+        The page may have moved, or the link may contain a typing mistake.
+      </p>
+      <p style="color:#3D4A57;font-size:15px;line-height:1.65;margin:0 0 26px;">
+        यह पृष्ठ नहीं मिला। कृपया नीचे दिए गए लिंक से अपनी तैयारी जारी रखें।
+      </p>
+      <nav style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;font-size:15px;">
+        <a href="/" style="color:#ffffff;background:#C24E0A;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;">Home</a>
+        <a href="/mock-tests" style="color:#102A43;background:#ffffff;border:1px solid #C9DCEC;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;">Mock Tests — 1,075+</a>
+        <a href="/pyq-explorer" style="color:#102A43;background:#ffffff;border:1px solid #C9DCEC;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;">PYQs — 21,483+</a>
+        <a href="/super-coaching" style="color:#102A43;background:#ffffff;border:1px solid #C9DCEC;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;">Smart Notes</a>
+        <a href="/live-tests" style="color:#102A43;background:#ffffff;border:1px solid #C9DCEC;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;">Live Tests</a>
+      </nav>
+    </main>
   </body>
 </html>

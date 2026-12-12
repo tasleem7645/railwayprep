@@ -6,6 +6,7 @@ import {
   buildFaqPageSchema,
   injectPageJsonLd,
 } from '../utils/seoConfig';
+import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
 
 // Expected-cutoff benchmark pages. Every number here comes from
 // src/utils/cutoffCalculator.js, which stores calibrated *estimates*
@@ -147,19 +148,19 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
   };
 
   return (
-    <div className="bg-white text-[#1C2733]">
+    <div className={SEO_PAGE}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#5B6570] mb-3">
-          <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
+          <a href="/" onClick={nav('home')} className="hover:text-[#102A43] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="hover:underline">{page.crumb.replace(' Cutoff', '')}</a>
+          <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="hover:text-[#102A43] hover:underline">{page.crumb.replace(' Cutoff', '')}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="text-[#1C2733] font-medium">Expected Cutoff</span>
+          <span className="text-[#102A43] font-semibold">Expected Cutoff</span>
         </nav>
 
-        <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">{page.heading}</h1>
+        <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">{page.heading}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">{page.intro}</p>
-        <p className="mt-3 border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF7EF] rounded-lg px-4 py-3 text-[14px] font-medium text-[#7A3E0A] leading-relaxed">
+        <p className="mt-3 border border-l-[6px] border-[#F0C9A8] border-l-[#C24E0A] bg-[#FFF3EC] rounded-2xl px-4 py-3 text-[14px] font-medium text-[#7A3E0A] leading-relaxed">
           These are <strong>expected benchmarks (estimates)</strong> for setting a preparation target — not official
           RRB cutoffs and not previous-year official figures. Always check your official scorecard and zone RRB
           notice for the real cutoff.
@@ -173,10 +174,10 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
               <p className="mt-1 text-[14px] text-[#5B6570]">{allIndia.label}. {allIndia.note}</p>
 
               <h3 className="mt-5 text-[17px] font-bold text-[#102A43]">All-India expected benchmark by category</h3>
-              <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
+              <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
                 <table className="w-full min-w-[560px] text-[15px]">
                   <thead>
-                    <tr className="border-b border-[#DFE3E8] bg-[#F7F8FA] text-left">
+                    <tr className="border-b border-[#DFE3E8] bg-[#F5F8FC] text-left">
                       <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">Category</th>
                       {CUTOFF_CATEGORIES.map((cat) => (
                         <th key={cat} scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43] text-right">{cat}</th>
@@ -195,10 +196,10 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
               </div>
 
               <h3 className="mt-6 text-[17px] font-bold text-[#102A43]">Zone-wise expected benchmark</h3>
-              <div className="mt-3 border border-[#DFE3E8] rounded-lg overflow-x-auto">
+              <div className={`mt-3 ${SEO_TABLE_WRAP}`}>
                 <table className="w-full text-[15px] min-w-[640px]">
                   <thead>
-                    <tr className="border-b border-[#DFE3E8] bg-[#F7F8FA] text-left">
+                    <tr className="border-b border-[#DFE3E8] bg-[#F5F8FC] text-left">
                       <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">RRB zone</th>
                       <th scope="col" className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">Competition</th>
                       {CUTOFF_CATEGORIES.map((cat) => (
@@ -210,7 +211,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
                     {RRB_ZONES.filter((z) => z.code !== 'ALL').map((zone) => {
                       const bench = getCutoffBenchmark(track.test, zone.code);
                       return (
-                        <tr key={zone.code} className="border-b border-[#EEF1F4] last:border-0">
+                        <tr key={zone.code} className="border-b border-[#EEF1F4] last:border-0 hover:bg-[#F7F9FB]">
                           <td className="px-3 sm:px-4 py-2.5">{zone.name}</td>
                           <td className="px-3 sm:px-4 py-2.5 text-[#3D4A57]">{zone.competition}</td>
                           {CUTOFF_CATEGORIES.map((cat) => (
@@ -226,7 +227,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
           );
         })}
 
-        <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
+        <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Reach the safe score</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
@@ -267,10 +268,10 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
 
         <section className="mt-9">
           <h2 className="text-[20px] font-bold text-[#102A43]">Frequently asked questions</h2>
-          <div className="mt-3 border border-[#DFE3E8] rounded-lg divide-y divide-[#EEF1F4]">
+          <div className={`mt-3 ${SEO_CARD} divide-y divide-[#EEF1F4] overflow-hidden`}>
             {page.faqs.map((faq) => (
-              <details key={faq.q} className="px-4 py-3">
-                <summary className="text-[15px] font-semibold text-[#1C2733] cursor-pointer">{faq.q}</summary>
+              <details key={faq.q} className="px-4 sm:px-5 py-3.5">
+                <summary className="text-[15px] font-semibold text-[#102A43] cursor-pointer marker:text-[#B34A08]">{faq.q}</summary>
                 <p className="mt-2 text-[15px] text-[#3D4A57] leading-relaxed">{faq.a}</p>
               </details>
             ))}

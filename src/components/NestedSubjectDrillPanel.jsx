@@ -14,6 +14,12 @@ import {
   Check,
   X,
   RotateCcw,
+  Calculator,
+  Brain,
+  FlaskConical,
+  Globe,
+  Cog,
+  Wrench,
 } from 'lucide-react';
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
@@ -23,11 +29,11 @@ import QuestionContentRenderer, { OptionContentRenderer, MathText } from './Ques
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 
 const SUBJECT_ICON_MAP = {
-  Mathematics: '📐',
-  'Reasoning & Intelligence': '🧠',
-  'General Science': '🔬',
-  'General Awareness & GK': '🌍',
-  'Basic Science & Engineering': '⚙️',
+  Mathematics: Calculator,
+  'Reasoning & Intelligence': Brain,
+  'General Science': FlaskConical,
+  'General Awareness & GK': Globe,
+  'Basic Science & Engineering': Cog,
 };
 
 const MAX_PROGRESSIVE_SHIFTS = 6;
@@ -235,7 +241,7 @@ export default function NestedSubjectDrillPanel({
 
   if (loading) {
     return (
-      <div className="py-12 px-4 rounded-3xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
+      <div className="rp-tool-a py-12 px-4 rounded-3xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
         <div className="w-7 h-7 border-2 border-teal-400 border-t-transparent rounded-full animate-spin mx-auto" />
         <div className="text-xs font-bold text-slate-300">
           Loading {examTitle} ({yearLabel} • {cbtLabel}) Subjects &amp; Chapters...
@@ -245,7 +251,7 @@ export default function NestedSubjectDrillPanel({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="rp-tool-a space-y-4">
       {/* Contextual Back + Drill Trail Header */}
       <div className="p-3.5 rounded-2xl bg-slate-900/85 border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
@@ -321,13 +327,13 @@ export default function NestedSubjectDrillPanel({
 
       {/* LEVEL 3A: VERTICAL SUBJECT LIST ROWS */}
       {!selectedSubject && (
-        <div className="rounded-3xl bg-[#0B1120] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
+        <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
           <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-black uppercase tracking-wider text-slate-400">
             Choose Subject ({subjectsList.length})
           </div>
           {subjectsList.map((sub) => {
             const pct = sub.solved > 0 ? Math.round((sub.correct / sub.solved) * 100) : null;
-            const icon = SUBJECT_ICON_MAP[sub.name] || (sub.name.startsWith('Part B:') ? '🔧' : '📚');
+            const SubjectIcon = SUBJECT_ICON_MAP[sub.name] || (sub.name.startsWith('Part B:') ? Wrench : BookOpen);
             return (
               <div
                 key={sub.name}
@@ -338,11 +344,11 @@ export default function NestedSubjectDrillPanel({
                   onClick={() => setSelectedSubject(sub.name)}
                   className="flex-1 flex items-center gap-3.5 text-left cursor-pointer group min-w-0"
                 >
-                  <span className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-lg shrink-0">
-                    {icon}
+                  <span className="w-10 h-10 rounded-xl bg-[#EFF5FB] border border-[#E3EAF2] flex items-center justify-center shrink-0">
+                    <SubjectIcon className="w-5 h-5 text-[#102A43]" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-teal-300 transition-colors truncate">
+                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-teal-300 transition-colors break-words">
                       {sub.name}
                     </div>
                     <div className="text-[11px] text-slate-400 mt-0.5">
@@ -416,7 +422,7 @@ export default function NestedSubjectDrillPanel({
             </div>
           )}
 
-          <div className="rounded-3xl bg-[#0B1120] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
+          <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
             <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-black uppercase tracking-wider text-slate-400">
               {selectedSubject} — Choose Chapter ({chaptersList.length})
             </div>
@@ -530,7 +536,7 @@ export default function NestedSubjectDrillPanel({
           </div>
 
           {/* Vertical Topic List Rows */}
-          <div className="rounded-3xl bg-[#0B1120] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
+          <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
             <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-black uppercase tracking-wider text-slate-400">
               Choose Specific Topic ({topicsList.length})
             </div>
@@ -549,7 +555,7 @@ export default function NestedSubjectDrillPanel({
                 >
                   <Layers className="w-4 h-4 text-teal-400 shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-white group-hover:text-teal-300 transition-colors truncate">
+                    <div className="text-sm font-bold text-white group-hover:text-teal-300 transition-colors break-words">
                       {tp.name}
                     </div>
                     <div className="text-[11px] text-slate-400">{tp.count} Questions</div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, ChevronRight, Play, Printer } from 'lucide-react';
 import { PYQ_PAPERS, getPyqPaper, pyqPaperRouteKey } from '../data/examInfoData';
+import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
 
 // Individual previous-year paper pages. Questions are lazy-loaded from the
 // existing repo question JSON for that shift; only a free preview (first 10
@@ -64,17 +65,17 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
   const sameExamPapers = PYQ_PAPERS.filter((p) => p.examKey === paper.examKey && p.slug !== paper.slug);
 
   return (
-    <div className="bg-white text-[#1C2733]">
+    <div className={SEO_PAGE}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#68707A] mb-3 flex-wrap">
-          <a href="/" onClick={nav('home')} className="hover:underline">Home</a>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#5B6570] mb-3 flex-wrap">
+          <a href="/" onClick={nav('home')} className="hover:text-[#102A43] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href={`/${paper.landingRoute}`} onClick={nav(paper.landingRoute)} className="hover:underline">{paper.examLabel}</a>
+          <a href={`/${paper.landingRoute}`} onClick={nav(paper.landingRoute)} className="hover:text-[#102A43] hover:underline">{paper.examLabel}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="text-[#1C2733] font-medium">Previous Year Paper</span>
+          <span className="text-[#102A43] font-semibold">Previous Year Paper</span>
         </nav>
 
-        <h1 className="text-[26px] sm:text-[32px] font-bold text-[#102A43] leading-tight">{paper.title}</h1>
+        <h1 className="text-[26px] sm:text-[32px] font-extrabold tracking-tight text-[#102A43] leading-tight">{paper.title}</h1>
         <p className="mt-3 text-[15px] sm:text-base text-[#3D4A57] leading-relaxed max-w-3xl">
           Read this {paper.examLabel} ({paper.cen}) previous-year paper free of charge: {paper.totalQuestions}{' '}
           questions in a {paper.durationMinutes}-minute paper. The first 10 questions, with answers, are
@@ -82,8 +83,8 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           begin with a free mock test without logging in.
         </p>
 
-        <div className="mt-4 border border-[#DFE3E8] rounded-lg overflow-x-auto">
-          <table className="w-full text-[15px]">
+        <div className={`mt-4 ${SEO_TABLE_WRAP}`}>
+          <table className="w-full min-w-[340px] text-[15px]">
             <tbody>
               <tr className="border-b border-[#EEF1F4]">
                 <th scope="row" className="px-4 py-2.5 text-left font-semibold text-[#102A43] w-44">Exam</th>
@@ -109,14 +110,14 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           <a
             href={paper.mockHref}
             onClick={nav('mock-tests')}
-            className="inline-flex items-center gap-1.5 bg-[#C24E0A] text-white font-semibold text-[15px] px-4 py-2.5 rounded-lg"
+            className="inline-flex items-center gap-1.5 bg-[#C24E0A] hover:bg-[#B34A08] transition-colors text-white font-semibold text-[15px] px-4 py-2.5 rounded-[10px]"
           >
             <Play className="w-4 h-4" aria-hidden="true" /> Take the timed mock test — free, no login required
           </a>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 bg-white text-[#102A43] border border-[#C3CCD4] font-semibold text-[15px] px-4 py-2.5 rounded-lg"
+            className="inline-flex items-center gap-1.5 bg-white text-[#102A43] border border-[#C3CCD4] hover:border-[#102A43] transition-colors font-semibold text-[15px] px-4 py-2.5 rounded-[10px]"
           >
             <Printer className="w-4 h-4" aria-hidden="true" /> Print / save as PDF
           </button>
@@ -127,7 +128,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
             First 10 questions of the paper — with answers
           </h2>
           {questions === null && !loadError && (
-            <p className="mt-3 text-[15px] text-[#68707A]">Loading questions…</p>
+            <p className="mt-3 text-[15px] text-[#5B6570]">Loading questions…</p>
           )}
           {loadError && (
             <p className="mt-3 text-[15px] text-[#3D4A57]">
@@ -139,8 +140,8 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
               const optionsEn = q?.options?.en || q?.options || [];
               const correct = typeof q?.correctIndex === 'number' ? q.correctIndex : null;
               return (
-                <li key={q?.id ?? index} className="border border-[#DFE3E8] rounded-lg px-4 py-4">
-                  <p className="text-[13px] font-semibold text-[#68707A]">
+                <li key={q?.id ?? index} className={`${SEO_CARD} px-4 py-4 sm:p-5`}>
+                  <p className="text-[13px] font-semibold text-[#5B6570]">
                     Q{index + 1}{q?.section ? ` · ${q.section}` : ''}
                   </p>
                   <p className="mt-1.5 text-[15px] font-medium text-[#1C2733] leading-relaxed">
@@ -151,7 +152,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
                   )}
                   <ol className="mt-2.5 space-y-1.5 text-[15px] text-[#3D4A57] list-none">
                     {optionsEn.map((opt, oi) => (
-                      <li key={oi} className={oi === correct ? 'font-semibold text-[#137333]' : ''}>
+                      <li key={oi} className={oi === correct ? 'font-semibold text-[#1E7A46]' : ''}>
                         {OPTION_LETTERS[oi] || oi + 1}. {typeof opt === 'string' ? opt : questionText(opt, 'en')}
                         {oi === correct ? ' ✓' : ''}
                       </li>
@@ -179,7 +180,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           )}
         </section>
 
-        <section className="mt-9 border border-[#DFE3E8] rounded-lg p-4 sm:p-5">
+        <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Continue practising</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>
@@ -215,7 +216,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           </ul>
         </section>
 
-        <p className="mt-6 text-[13px] text-[#68707A] leading-relaxed">
+        <p className="mt-6 text-[13px] text-[#5B6570] leading-relaxed">
           RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the
           Railway Recruitment Boards. Questions are reproduced for practice from previous exam shifts;
           official answer keys are published by the zone RRBs.

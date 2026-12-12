@@ -1074,6 +1074,25 @@ export const SEO_ROUTES = [
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 
+// App-only routes: real SPA screens that are deliberately NOT in SEO_ROUTES,
+// so the static generator emits no page for them (page count unchanged) and
+// they stay out of the sitemap. They resolve in the SPA and are noindex.
+// Direct loads reach the SPA via public/404.html, which forwards these to
+// '/#<route>'.
+export const APP_ONLY_ROUTES = {
+  leaderboard: {
+    routeKey: 'leaderboard',
+    path: '/leaderboard',
+    title: 'Leaderboard — All India Rank Based on Test Scores | RailwayPrep PRO',
+    description:
+      'All India leaderboard ranked by best mock test score on RailwayPrep. Every student who attempts a test is included automatically.',
+    keywords: 'RRB mock test leaderboard, all India rank railway test',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+};
+
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to
 // 404 (no static page was generated and the SPA resolver fell back to home);
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
@@ -1321,6 +1340,9 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
   if (cleanPath && VALID_ROUTE_KEYS.includes(cleanPath)) {
     return cleanPath;
   }
+  if (cleanPath && APP_ONLY_ROUTES[cleanPath]) {
+    return cleanPath;
+  }
   if (cleanPath && ROUTE_ALIASES[cleanPath]) {
     return ROUTE_ALIASES[cleanPath];
   }
@@ -1333,6 +1355,9 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
   if (cleanHash && VALID_ROUTE_KEYS.includes(cleanHash)) {
     return cleanHash;
   }
+  if (cleanHash && APP_ONLY_ROUTES[cleanHash]) {
+    return cleanHash;
+  }
   if (cleanHash && ROUTE_ALIASES[cleanHash]) {
     return ROUTE_ALIASES[cleanHash];
   }
@@ -1341,7 +1366,11 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
 }
 
 export function getSeoMetaForRoute(routeKey) {
-  return SEO_ROUTES.find((r) => r.routeKey === routeKey) || SEO_ROUTES[0];
+  return (
+    SEO_ROUTES.find((r) => r.routeKey === routeKey) ||
+    APP_ONLY_ROUTES[routeKey] ||
+    SEO_ROUTES[0]
+  );
 }
 
 export function applyDocumentSeo(routeKey) {

@@ -7,8 +7,8 @@ import { pickEmbedQuiz } from './EmbedDailyQuiz';
 // - /telegram-daily-question (+ /hi/telegram-daily-question): daily question on Telegram
 // Copy is professional English on English pages and Devanagari Hindi on Hindi pages.
 
-const card = 'rounded-2xl border border-slate-700 bg-slate-900/70 p-5 space-y-4';
-const codeBox = 'w-full rounded-xl border border-slate-600 bg-slate-950 px-3 py-2.5 font-mono text-[12px] leading-relaxed text-slate-200';
+const card = 'rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
+const codeBox = 'w-full rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] px-3 py-2.5 font-mono text-[12px] leading-relaxed text-[#102A43]';
 
 function CopyBlock({ label, code, hi }) {
   const [copied, setCopied] = useState(false);
@@ -20,11 +20,11 @@ function CopyBlock({ label, code, hi }) {
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-bold text-white">{label}</p>
+        <p className="text-sm font-bold text-[#102A43]">{label}</p>
         <button
           type="button"
           onClick={copy}
-          className="rounded-lg bg-[#C24E0A] px-3.5 py-2 text-[13px] font-black text-white hover:bg-[#D9570F]"
+          className="rounded-lg bg-[#C24E0A] px-3.5 py-2 text-[13px] font-black text-white hover:bg-[#B34A08]"
         >
           {copied ? (hi ? 'प्रतिलिपि हो गई ✓' : 'Copied ✓') : (hi ? 'कोड प्रतिलिपि करें' : 'Copy code')}
         </button>
@@ -87,24 +87,24 @@ function WidgetLanding({ lang, nav }) {
   return (
     <div className="space-y-5">
       <section className={card}>
-        <p className="text-slate-200 leading-relaxed">
+        <p className="text-[#3D4A57] leading-relaxed">
           {hi
             ? 'यदि आप रेलवे परीक्षा की तैयारी से जुड़ी वेबसाइट, ब्लॉग या शैक्षणिक पृष्ठ चलाते हैं, तो आप आज की दैनिक प्रश्नोत्तरी अपने पृष्ठ पर निःशुल्क लगा सकते हैं। नीचे दिया गया कोड प्रतिलिपि करके अपने पृष्ठ के HTML में चिपका दें — प्रश्न हर दिन स्वतः बदल जाएँगे, आपको कुछ भी अद्यतन नहीं करना होगा।'
             : 'If you run a website, blog or educational page for railway exam aspirants, you can add today\u2019s daily quiz to your page free of charge. Copy the code below and paste it into your page HTML — the questions update automatically every day, with nothing for you to maintain.'}
         </p>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300">
+        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#3D4A57]">
           {features.map((f) => <li key={f}>{f}</li>)}
         </ul>
       </section>
 
       <section className={card}>
-        <h2 className="text-lg font-black text-white">{hi ? 'लाइव पूर्वावलोकन' : 'Live preview'}</h2>
-        <p className="text-sm text-slate-400">
+        <h2 className="text-lg font-black text-[#102A43]">{hi ? 'लाइव पूर्वावलोकन' : 'Live preview'}</h2>
+        <p className="text-sm text-[#5B6570]">
           {hi
             ? 'यही विजेट आपकी वेबसाइट पर दिखाई देगा। आप यहाँ स्वयं प्रश्न हल करके देख सकते हैं।'
             : 'This is exactly what will appear on your website. You can attempt the questions here to try it.'}
         </p>
-        <div className="rounded-2xl bg-slate-950 p-3">
+        <div className="rounded-2xl bg-[#F5F8FC] p-3">
           <iframe
             src={`/embed/daily-quiz${hi ? '?lang=hi' : ''}`}
             title={hi ? 'रेलवे दैनिक प्रश्नोत्तरी विजेट — पूर्वावलोकन' : 'Railway Daily Quiz widget — preview'}
@@ -115,11 +115,11 @@ function WidgetLanding({ lang, nav }) {
       </section>
 
       <section className={card}>
-        <h2 className="text-lg font-black text-white">{hi ? 'एम्बेड कोड — आकार चुनें' : 'Embed code — choose a size'}</h2>
+        <h2 className="text-lg font-black text-[#102A43]">{hi ? 'एम्बेड कोड — आकार चुनें' : 'Embed code — choose a size'}</h2>
         <div className="space-y-5">
           {sizes.map(([label, code]) => <CopyBlock key={label} label={label} code={code} hi={hi} />)}
         </div>
-        <p className="text-xs leading-relaxed text-slate-400">
+        <p className="text-xs leading-relaxed text-[#5B6570]">
           {hi
             ? 'उन्नत उपयोगकर्ताओं के लिए: विजेट अपनी ऊँचाई आपके पृष्ठ को "railwayprep-embed-height" संदेश द्वारा भेजता है, जिससे आप iframe की ऊँचाई स्वतः समायोजित कर सकते हैं।'
             : 'For advanced users: the widget reports its height to your page through a "railwayprep-embed-height" message, so you can auto-resize the iframe if you wish.'}
@@ -127,18 +127,18 @@ function WidgetLanding({ lang, nav }) {
       </section>
 
       <section className={card}>
-        <h2 className="text-lg font-black text-white">{hi ? 'उपयोग की शर्तें (श्रेय)' : 'Terms of use (attribution)'}</h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300">
+        <h2 className="text-lg font-black text-[#102A43]">{hi ? 'उपयोग की शर्तें (श्रेय)' : 'Terms of use (attribution)'}</h2>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#3D4A57]">
           {terms.map((t) => <li key={t}>{t}</li>)}
         </ul>
         <div className="flex flex-wrap gap-2 pt-1">
           <button onClick={() => nav(hi ? 'hi/open-question-bank' : 'open-question-bank')} className="rounded-xl bg-[#C24E0A] px-4 py-2.5 font-black text-white">
             {hi ? 'खुला प्रश्न बैंक भी देखें' : 'See the Open Question Bank'}
           </button>
-          <button onClick={() => nav(hi ? 'hi/tools/free-railway-tools' : 'tools/free-railway-tools')} className="rounded-xl border border-slate-500 px-4 py-2.5 font-bold text-white">
+          <button onClick={() => nav(hi ? 'hi/tools/free-railway-tools' : 'tools/free-railway-tools')} className="rounded-xl border border-[#C9DCEC] px-4 py-2.5 font-bold text-[#102A43]">
             {hi ? 'मुफ़्त रेलवे टूल्स' : 'Free Railway Tools'}
           </button>
-          <button onClick={() => nav(hi ? 'hi/telegram-daily-question' : 'telegram-daily-question')} className="rounded-xl border border-slate-500 px-4 py-2.5 font-bold text-white">
+          <button onClick={() => nav(hi ? 'hi/telegram-daily-question' : 'telegram-daily-question')} className="rounded-xl border border-[#C9DCEC] px-4 py-2.5 font-bold text-[#102A43]">
             {hi ? 'Telegram पर दैनिक प्रश्न' : 'Daily Question on Telegram'}
           </button>
         </div>
@@ -189,7 +189,7 @@ function TelegramDaily({ lang, nav }) {
   return (
     <div className="space-y-5">
       <section className={card}>
-        <p className="leading-relaxed text-slate-200">
+        <p className="leading-relaxed text-[#3D4A57]">
           {hi
             ? 'रोज़ का अभ्यास याद रखने का सबसे सरल उपाय है कि प्रश्न स्वयं आपके पास आए। हमारे Telegram चैनल पर प्रतिदिन द्विभाषी (हिंदी + अंग्रेज़ी) PYQ प्रश्नोत्तरी पोल प्रकाशित होते हैं — विकल्प चुनते ही सही उत्तर और समाधान दिखाई देता है। जुड़ना पूर्णतः निःशुल्क है।'
             : 'The simplest way to practise every day is to have the question come to you. Our Telegram channel publishes bilingual (Hindi + English) PYQ quiz polls every day — select an option and the correct answer with its solution appears immediately. Joining is completely free.'}
@@ -200,37 +200,37 @@ function TelegramDaily({ lang, nav }) {
             target="_blank"
             rel="noopener noreferrer"
             data-telegram-placement="telegram-daily-question-page"
-            className="rounded-xl bg-[#C24E0A] px-5 py-3 font-black text-white hover:bg-[#D9570F]"
+            className="rounded-xl bg-[#C24E0A] px-5 py-3 font-black text-white hover:bg-[#B34A08]"
           >
             {hi ? `Telegram चैनल से जुड़ें — ${community.telegramChannelName}` : `Join the Telegram channel — ${community.telegramChannelName}`}
           </a>
-          <button onClick={() => nav(hi ? 'hi/daily-quiz' : 'daily-quiz')} className="rounded-xl border border-slate-500 px-4 py-3 font-bold text-white">
+          <button onClick={() => nav(hi ? 'hi/daily-quiz' : 'daily-quiz')} className="rounded-xl border border-[#C9DCEC] px-4 py-3 font-bold text-[#102A43]">
             {hi ? 'आज की दैनिक प्रश्नोत्तरी दें' : 'Attempt today\u2019s daily quiz'}
           </button>
         </div>
       </section>
 
       <section className={card}>
-        <h2 className="text-lg font-black text-white">{hi ? 'दैनिक कार्यक्रम (भारतीय समय)' : 'Daily schedule (Indian Standard Time)'}</h2>
+        <h2 className="text-lg font-black text-[#102A43]">{hi ? 'दैनिक कार्यक्रम (भारतीय समय)' : 'Daily schedule (Indian Standard Time)'}</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-700 text-slate-400">
+              <tr className="border-b border-[#E3EAF2] text-[#5B6570]">
                 <th className="py-2 pr-4 font-bold">{hi ? 'समय' : 'Time'}</th>
                 <th className="py-2 font-bold">{hi ? 'क्या प्रकाशित होता है' : 'What is posted'}</th>
               </tr>
             </thead>
             <tbody>
               {schedule.map(([time, what]) => (
-                <tr key={time} className="border-b border-slate-800 text-slate-200">
-                  <td className="whitespace-nowrap py-2.5 pr-4 font-bold text-orange-300">{time}</td>
+                <tr key={time} className="border-b border-[#EDF2F7] text-[#3D4A57]">
+                  <td className="whitespace-nowrap py-2.5 pr-4 font-bold text-[#B34A08]">{time}</td>
                   <td className="py-2.5">{what}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="text-xs leading-relaxed text-slate-400">
+        <p className="text-xs leading-relaxed text-[#5B6570]">
           {hi
             ? 'यह कार्यक्रम स्वचालित प्रणाली द्वारा संचालित है; किसी दिन तकनीकी कारण से समय में थोड़ा अंतर संभव है।'
             : 'This schedule is run by an automated system; timings may vary slightly on a given day for technical reasons.'}
@@ -239,17 +239,17 @@ function TelegramDaily({ lang, nav }) {
 
       {sample && (
         <section className={card}>
-          <h2 className="text-lg font-black text-white">{hi ? 'आज का नमूना प्रश्न' : 'Sample question from today\u2019s quiz'}</h2>
-          <p className="text-xs font-bold uppercase tracking-wide text-orange-300">{sample.subject}</p>
-          <p className="font-bold leading-relaxed text-white">{sample.text}</p>
+          <h2 className="text-lg font-black text-[#102A43]">{hi ? 'आज का नमूना प्रश्न' : 'Sample question from today\u2019s quiz'}</h2>
+          <p className="text-xs font-bold uppercase tracking-wide text-[#B34A08]">{sample.subject}</p>
+          <p className="font-bold leading-relaxed text-[#102A43]">{sample.text}</p>
           <ol className="grid gap-2 sm:grid-cols-2">
             {sample.options.map((option, i) => (
               <li
                 key={i}
                 className={`rounded-lg border px-3.5 py-2.5 text-sm font-semibold ${
                   revealed && i === sample.correctIndex
-                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-200'
-                    : 'border-slate-700 bg-slate-800 text-slate-200'
+                    ? 'border-emerald-500 bg-emerald-500/10 text-[#1E7A46]'
+                    : 'border-[#E3EAF2] bg-[#EFF5FB] text-[#3D4A57]'
                 }`}
               >
                 <span className="mr-2 font-black text-[#C24E0A]">{'ABCD'[i]}.</span>{option}
@@ -258,15 +258,15 @@ function TelegramDaily({ lang, nav }) {
             ))}
           </ol>
           {!revealed ? (
-            <button onClick={() => setRevealed(true)} className="rounded-xl bg-[#102A43] px-4 py-2.5 text-sm font-black text-white ring-1 ring-slate-600">
+            <button onClick={() => setRevealed(true)} className="rounded-xl bg-[#102A43] px-4 py-2.5 text-sm font-black text-white ring-1 ring-[#C9DCEC]">
               {hi ? 'सही उत्तर देखें' : 'Reveal the correct answer'}
             </button>
           ) : (
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[#3D4A57]">
               {hi
                 ? 'ऐसे ही प्रश्न प्रतिदिन Telegram पर पोल के रूप में मिलते हैं।'
                 : 'Questions like this are posted on Telegram as polls every day.'}{' '}
-              <a href={community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-orange-300 hover:underline">
+              <a href={community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#B34A08] hover:underline">
                 {hi ? 'चैनल से जुड़ें' : 'Join the channel'}
               </a>
             </p>
@@ -275,7 +275,7 @@ function TelegramDaily({ lang, nav }) {
       )}
 
       <section className={card}>
-        <h2 className="text-lg font-black text-white">{hi ? 'हमारे Telegram चैनल और समूह' : 'Our Telegram channels and group'}</h2>
+        <h2 className="text-lg font-black text-[#102A43]">{hi ? 'हमारे Telegram चैनल और समूह' : 'Our Telegram channels and group'}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {channels.map(([name, url, desc]) => (
             <a
@@ -284,16 +284,16 @@ function TelegramDaily({ lang, nav }) {
               target="_blank"
               rel="noopener noreferrer"
               data-telegram-placement="telegram-daily-question-channels"
-              className="rounded-xl border border-slate-700 bg-slate-800 p-4 hover:border-orange-500/60"
+              className="rounded-xl border border-[#E3EAF2] bg-[#EFF5FB] p-4 hover:border-[#C24E0A]"
             >
-              <p className="font-black text-white">{name}</p>
-              <p className="mt-1 text-sm text-slate-300">{desc}</p>
-              <p className="mt-2 text-sm font-bold text-orange-300">{hi ? 'Telegram पर खोलें →' : 'Open on Telegram →'}</p>
+              <p className="font-black text-[#102A43]">{name}</p>
+              <p className="mt-1 text-sm text-[#3D4A57]">{desc}</p>
+              <p className="mt-2 text-sm font-bold text-[#B34A08]">{hi ? 'Telegram पर खोलें →' : 'Open on Telegram →'}</p>
             </a>
           ))}
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
-          <button onClick={() => nav(hi ? 'hi/daily-quiz-widget' : 'daily-quiz-widget')} className="rounded-xl border border-slate-500 px-4 py-2.5 font-bold text-white">
+          <button onClick={() => nav(hi ? 'hi/daily-quiz-widget' : 'daily-quiz-widget')} className="rounded-xl border border-[#C9DCEC] px-4 py-2.5 font-bold text-[#102A43]">
             {hi ? 'अपनी वेबसाइट पर क्विज़ विजेट लगाएँ' : 'Add the quiz widget to your website'}
           </button>
           <button onClick={() => nav('mock-tests')} className="rounded-xl bg-[#C24E0A] px-4 py-2.5 font-black text-white">
@@ -319,7 +319,7 @@ export default function ReachExpansionView({ routeKey, onNavigateTab }) {
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
       <header className="space-y-2">
-        <p className="text-xs font-black tracking-wider text-orange-300">
+        <p className="text-xs font-black tracking-wider text-[#B34A08]">
           RAILWAYPREP PRO • {hi ? 'निःशुल्क • लॉगिन आवश्यक नहीं' : 'FREE • NO LOGIN REQUIRED'}
         </p>
         <h1 className="text-3xl font-black text-[#102A43] sm:text-4xl">{title}</h1>

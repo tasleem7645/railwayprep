@@ -24,7 +24,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="rp-tool-a grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div className="lg:col-span-8 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -33,7 +33,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
               <span>RRB Form Rejection Pre-Check Audit</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              आवेदन जमा करने से पहले इन 8 आधिकारिक CEN नियमों की जाँच करें ताकि आपका फॉर्म फोटो, साइन या दस्तावेज़ त्रुटि से रिजेक्ट न हो।
+              Check these 8 official CEN rules before submitting your application, so your form is not rejected for a photo, signature or document error.
             </p>
           </div>
           <button
@@ -74,7 +74,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
                         : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
                     }`}
                   >
-                    ✓ हाँ, बिल्कुल सही है
+                    ✓ Yes, this is correct
                   </button>
                   <button
                     type="button"
@@ -85,7 +85,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
                         : 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
                     }`}
                   >
-                    ✕ नहीं / संदेह है
+                    ✕ No / Not sure
                   </button>
                 </div>
 
@@ -102,7 +102,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
       </div>
 
       {/* Right Summary Panel */}
-      <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5">
+      <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5">
         <div>
           <div className="text-[11px] font-bold text-teal-300 uppercase tracking-wider">Audit Status</div>
           <div className="text-3xl font-black text-white mt-1">
@@ -118,18 +118,18 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
             <div className="font-black flex items-center gap-1.5 text-emerald-300">
               <CheckCircle2 className="w-4 h-4" /> Form Ready &amp; Safe!
             </div>
-            <p>आपके सभी 8 बुनियादी फॉर्म नियम सही हैं। फाइनल सबमिट से पहले Preview PDF एक बार ज़रूर जाँचें।</p>
+            <p>All 8 basic form rules look correct. Review the preview PDF once more before final submission.</p>
           </div>
         ) : riskItems.length > 0 ? (
           <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-xs text-rose-200 space-y-1">
             <div className="font-black flex items-center gap-1.5 text-rose-300">
               <AlertTriangle className="w-4 h-4" /> {riskItems.length} Rejection Risk(s) Found!
             </div>
-            <p>कृपया लाल हाइलाइट वाले बिंदुओं को फॉर्म सबमिट करने से पहले ठीक करें।</p>
+            <p>Please fix the points highlighted in red before submitting the form.</p>
           </div>
         ) : (
           <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400">
-            सभी 8 प्रश्नों का जवाब देकर अपने फॉर्म की सुरक्षा जाँच पूरी करें।
+            Answer all 8 questions to complete your form safety check.
           </div>
         )}
 

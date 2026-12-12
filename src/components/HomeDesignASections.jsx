@@ -176,7 +176,7 @@ export default function HomeDesignASections({
           className="relative overflow-hidden rounded-3xl bg-[#0A2438] shadow-[0_10px_30px_rgba(10,36,56,0.25)] p-5 sm:p-8"
         >
           <div
-            className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#F06414]/15"
+            className="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#C24E0A]/15"
             aria-hidden="true"
           />
           <div className="relative lg:flex lg:items-center lg:gap-10">

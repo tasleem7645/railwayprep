@@ -56,12 +56,12 @@ export default function AgeSalaryCalculatorPanel() {
       pay_level: payLevelId,
       in_hand: salaryResult.estimatedInHand,
     });
-    const text = `🚂 *Railway In-Hand Salary Estimate (RailwayPrep PRO)*\nPost: ${salaryResult.preset.label}\nBasic Pay: ₹${salaryResult.basicPay.toLocaleString('en-IN')}\nGross Salary: *₹${salaryResult.grossSalary.toLocaleString('en-IN')}*/month\nEst. In-Hand (after NPS): *₹${salaryResult.estimatedInHand.toLocaleString('en-IN')}*/month\n\nCheck Age & Salary here 👇\nhttps://railwayprep.com/tools/rrb-age-salary-calculator`;
+    const text = `*Railway In-Hand Salary Estimate (RailwayPrep)*\nPost: ${salaryResult.preset.label}\nBasic Pay: ₹${salaryResult.basicPay.toLocaleString('en-IN')}\nEstimated Gross Salary: *₹${salaryResult.grossSalary.toLocaleString('en-IN')}*/month\nEstimated In-Hand (after NPS): *₹${salaryResult.estimatedInHand.toLocaleString('en-IN')}*/month\n\nEstimate only. Check your age eligibility and salary here:\nhttps://railwayprep.com/tools/rrb-age-salary-calculator`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="space-y-6">
+    <div className="rp-tool-a space-y-6">
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
@@ -95,6 +95,7 @@ export default function AgeSalaryCalculatorPanel() {
           <span>7th CPC Railway In-Hand Salary</span>
         </button>
       </div>
+      <p className="rp-tool-note text-center">Sample values are shown. Enter your own details to see your result.</p>
 
       {/* SUB-MODE A: AGE ELIGIBILITY CHECKER */}
       {subMode === 'age' && (
@@ -103,16 +104,16 @@ export default function AgeSalaryCalculatorPanel() {
             <div>
               <h2 className="text-lg font-black text-white flex items-center gap-2">
                 <Cake className="w-5 h-5 text-teal-400" />
-                <span>जन्म-तिथि से आयु पात्रता जाँचें</span>
+                <span>Check Age Eligibility from Date of Birth</span>
               </h2>
               <p className="text-xs text-slate-400 mt-1">
-                श्रेणी छूट (OBC +3, SC/ST +5, PwBD) के साथ अपनी सटीक आयु व पात्र रेलवे भर्तियाँ देखें।
+                See your exact age and eligible railway recruitments, including category relaxation (OBC +3 years, SC/ST +5 years, PwBD).
               </p>
             </div>
 
             <div className="space-y-4 text-xs">
               <div>
-                <label className="font-bold text-slate-300 block mb-1.5">Date of Birth (जन्म तिथि)</label>
+                <label className="font-bold text-slate-300 block mb-1.5">Date of Birth</label>
                 <input
                   type="date"
                   value={dob}
@@ -125,7 +126,7 @@ export default function AgeSalaryCalculatorPanel() {
               </div>
 
               <div>
-                <label className="font-bold text-slate-300 block mb-1.5">Cut-off Date (CEN गणना तिथि)</label>
+                <label className="font-bold text-slate-300 block mb-1.5">Cut-off Date (as per CEN notification)</label>
                 <input
                   type="date"
                   value={refDate}
@@ -149,7 +150,7 @@ export default function AgeSalaryCalculatorPanel() {
               </div>
 
               <div>
-                <label className="font-bold text-slate-300 block mb-1.5">Reservation Category (आयु छूट वर्ग)</label>
+                <label className="font-bold text-slate-300 block mb-1.5">Reservation Category (age relaxation)</label>
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
@@ -211,10 +212,10 @@ export default function AgeSalaryCalculatorPanel() {
                 ))}
               </div>
             ) : (
-              <div className="text-xs text-rose-300">कृपया सही जन्म-तिथि और Cut-off दिनांक चुनें।</div>
+              <div className="text-xs text-rose-300">Please choose a valid date of birth and cut-off date.</div>
             )}
             <p className="text-[11px] text-slate-400">
-              *अधिकृत CEN विज्ञापन की आयु-गणना तिथि और विशेष Covid/सरकारी छूट की अंतिम पुष्टि आधिकारिक RRB नोटिफिकेशन से अवश्य करें।
+              Always confirm the age-calculation date and any special relaxation from the official CEN notification issued by RRB.
             </p>
           </div>
         </div>
@@ -230,7 +231,7 @@ export default function AgeSalaryCalculatorPanel() {
                 <span>7th CPC Railway Post Salary &amp; Running Allowance Estimator</span>
               </h2>
               <p className="text-xs text-slate-400 mt-1">
-                ALP, Technician, NTPC Station Master, Goods Guard और Group D की शहर-वार संभावित Gross व In-Hand सैलरी जोड़ें।
+                Estimate the gross and in-hand salary for ALP, Technician, NTPC Station Master, Goods Guard and Group D posts by posting-city class.
               </p>
             </div>
 
@@ -321,7 +322,7 @@ export default function AgeSalaryCalculatorPanel() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-[#0C1322] to-slate-900 border border-amber-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-4">
+          <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-amber-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-4">
             <div className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
               {salaryResult.preset.levelTag} • City {cityClass} ({salaryResult.hraPct}% HRA)
             </div>
@@ -375,7 +376,7 @@ export default function AgeSalaryCalculatorPanel() {
             </button>
 
             <p className="text-[10px] text-slate-400">
-              *अनुमानित 7th CPC गणना (रात्रि ड्यूटी, ओवरटाइम, नेशनल हॉलिडे और विभागीय भत्ते वास्तविक ड्यूटी अनुसार अतिरिक्त हो सकते हैं)।
+              Estimate only, based on 7th CPC pay. Night duty, overtime, national-holiday and departmental allowances may be additional, depending on actual duty and posting.
             </p>
           </div>
         </div>

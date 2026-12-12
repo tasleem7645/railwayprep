@@ -1064,7 +1064,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(route.description)}</p>
         ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Information on this page is summarised from official RRB notifications. Always verify vacancy, dates, eligibility and admit card or result status on the official Railway Recruitment Board website for your zone before applying or travelling.</p>`}
         <p>
-          <a href="${escapeHtml(exam.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Start a free ${escapeHtml(exam.name)} mock test</a>
+          <a href="${escapeHtml(exam.mockHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Start a free ${escapeHtml(exam.name)} mock test</a>
           <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">All 21 RRB zones</a>
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Previous-year questions</a>
         </p>
@@ -1109,7 +1109,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2 style="color:#102A43;">${escapeHtml(post.name)} FAQs</h2>
         ${faqHtml}
         <p>
-          <a href="/mock-tests?exam=ntpc-grad" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Start a free NTPC mock test</a>
+          <a href="/mock-tests?exam=ntpc-grad" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Start a free NTPC mock test</a>
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Previous-year questions</a>
           <a href="/notes" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Study notes</a>
         </p>
@@ -1152,7 +1152,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           ${landing.mockLinks
             .map(
               (l, i) =>
-                `<a href="${escapeHtml(l.href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;${i === 0 ? 'background:#F06414;color:#ffffff;' : 'background:#ffffff;color:#102A43;border:1px solid #C3CCD4;'}">${escapeHtml(l.label)}</a>`
+                `<a href="${escapeHtml(l.href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;${i === 0 ? 'background:#C24E0A;color:#ffffff;' : 'background:#ffffff;color:#102A43;border:1px solid #C3CCD4;'}">${escapeHtml(l.label)}</a>`
             )
             .join('')}
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${L.pyq}</a>
@@ -1168,7 +1168,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             return `<div style="border:1px solid #F0C9A8;background:#ffffff;border-radius:8px;padding:14px;margin-top:12px;">
             <h3 style="color:#102A43;margin:0;">${escapeHtml(trSub(set.subject))} <span style="color:#68707A;font-weight:600;">· ${inExam}</span></h3>
             ${analysed ? `<p style="color:#68707A;font-size:13px;margin:4px 0;">${analysed}</p>` : ''}
-            <p><a href="/pyq-explorer?subject=${set.param}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">${L.practiceStart}</a></p>
+            <p><a href="/pyq-explorer?subject=${set.param}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${L.practiceStart}</a></p>
             ${topics.length ? `<ul>${topics.map((t) => `<li><a href="/pyq-explorer?topic=${t.slug}" style="color:#1D6FB8;">${escapeHtml(landing.lang === 'hi' ? t.nameHi : t.name)}</a> <span style="color:#68707A;">— ${t.count.toLocaleString('en-IN')} ${landing.lang === 'hi' ? 'PYQ विश्लेषित' : 'PYQs analysed'} · ~${t.avgPerShift}/${landing.lang === 'hi' ? 'शिफ्ट' : 'shift'}</span></li>`).join('\n')}</ul>` : ''}
           </div>`;
           }).join('\n')}
@@ -1464,7 +1464,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>${escapeHtml(cat.nameHi)} · ${cat.count} study items</p>
         <p>${escapeHtml(cat.blurb)}</p>
         <p>
-          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Free mock tests</a>
+          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Free mock tests</a>
           <a href="/free-pdfs" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free formula PDF sheets</a>
           <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
         </p>
@@ -1605,7 +1605,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. This page links to its official website, lists the latest notices matched to this zone, and shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and Group D so you can set a preparation target.</p>
           <p>
             <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#102A43;color:#ffffff;">Open Official ${escapeHtml(zone.code)} Website</a>
-            <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Attempt a Free CBT Mock</a>
+            <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Attempt a Free CBT Mock</a>
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
           <ul>
@@ -1796,7 +1796,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h2 style="color:#102A43;">Live Tests FAQs</h2>
         ${LIVE_TEST_FAQS.map((f) => `<h3 style="color:#102A43;">${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p>`).join('')}`}
         <p>
-          <a href="/live-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">Today\u2019s live test</a>
+          <a href="/live-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Today\u2019s live test</a>
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">All mock tests</a>
           <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Daily quiz</a>
         </p>
@@ -2185,7 +2185,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="color:#68707A;margin-top:0;">${escapeHtml(topic.nameHi)} · ${escapeHtml(topic.subject)}</p>
         <p>${escapeHtml(topic.blurb)}</p>
         <p>
-          <a href="/pyq-explorer?topic=${topic.slug}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#F06414;color:#ffffff;">Practice PYQs</a>
+          <a href="/pyq-explorer?topic=${topic.slug}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Practice PYQs</a>
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Free mock tests</a>
           <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Daily quiz</a>
         </p>
@@ -2241,7 +2241,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
         <p>
-          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#F06414;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
+          <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
           <a href="/tools/free-railway-tools" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
           <a href="/rrb" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
         </p>
@@ -2448,7 +2448,9 @@ function replaceOrInsertHeadMeta(
 
 function generateSitemapXml() {
   const today = new Date().toISOString().slice(0, 10);
-  const items = SEO_ROUTES.filter((r) => !r.excludeFromSitemap).map((r) => {
+  const items = SEO_ROUTES.filter(
+    (r) => !r.excludeFromSitemap && !['404', 'not-found', 'embed/daily-quiz'].includes(r.routeKey)
+  ).map((r) => {
     const loc = r.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${r.path}`;
     const alternates = getHreflangAlternates(r.routeKey)
       .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)
@@ -2559,6 +2561,24 @@ async function main() {
       fs.writeFileSync(subIdx, pageHtml, 'utf8');
     }
     generatedCount++;
+  }
+
+  // 404 handling: the static host serves dist/404.html for unknown URLs.
+  // Vite copies public/404.html into dist; re-assert it here so the page
+  // always exists, always carries noindex, and is never added to the
+  // sitemap (see generateSitemapXml). Unknown URLs are handed to the SPA,
+  // which renders the Option A NotFoundView instead of the home page.
+  const notFoundPath = path.join(DIST_DIR, '404.html');
+  const publicNotFoundPath = path.join(PUBLIC_DIR, '404.html');
+  if (fs.existsSync(publicNotFoundPath)) {
+    let notFoundHtml = fs.readFileSync(publicNotFoundPath, 'utf8');
+    if (!/name="robots"[^>]*noindex/i.test(notFoundHtml)) {
+      notFoundHtml = notFoundHtml.replace(
+        /<\/head>/i,
+        '    <meta name="robots" content="noindex, follow" />\n  </head>'
+      );
+    }
+    fs.writeFileSync(notFoundPath, notFoundHtml, 'utf8');
   }
 
   const sitemapXml = generateSitemapXml();

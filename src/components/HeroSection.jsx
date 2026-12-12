@@ -105,7 +105,7 @@ export default function HeroSection({
               <button
                 type="button"
                 onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
-                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#C24E0A] hover:bg-[#D9570F] text-white text-[16px] font-bold cursor-pointer after:absolute after:inset-0 after:content-['']"
+                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[16px] font-bold cursor-pointer after:absolute after:inset-0 after:content-['']"
               >
                 <FileCheck2 className="w-5 h-5" aria-hidden="true" />
                 Check Answer Key
@@ -126,7 +126,7 @@ export default function HeroSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF1F8] text-[#33506E] text-[12.5px] font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#F06414]" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
               Our Goal: Your RRB Selection
             </span>
             <h1 className="mt-4 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold text-[#102A43] leading-[1.12] tracking-tight">

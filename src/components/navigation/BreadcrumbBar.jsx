@@ -8,6 +8,7 @@ const LABELS = {
   'super-coaching': 'Notes',
   notes: 'Notes',
   'live-tests': 'Live Tests',
+  leaderboard: 'Leaderboard',
   'daily-quiz': 'Daily Quiz',
   'hi/daily-quiz': 'Daily Quiz (Hindi)',
   'current-affairs': 'Current Affairs',

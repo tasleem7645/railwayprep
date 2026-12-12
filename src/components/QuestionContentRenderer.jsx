@@ -271,7 +271,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
 
           <div className="my-3 overflow-x-auto rounded-xl border border-slate-700/80 bg-slate-900/90 shadow-md">
             <table className="min-w-full divide-y divide-slate-700/80 text-center text-xs sm:text-sm">
-              <thead className="bg-[#121c31] font-bold text-teal-300">
+              <thead className="bg-[#EFF5FB] font-bold text-[#102A43]">
                 <tr>
                   {headerRow.map((th, i) => (
                     <th key={i} className="px-4 py-2.5 border-r last:border-r-0 border-slate-700/80 uppercase tracking-wider">
@@ -307,7 +307,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
   };
 
   return (
-    <div className={`question-content ${className}`}>
+    <div className={`question-content rp-tool-a ${className}`}>
       {renderFormattedContent(text)}
 
       {image && (
@@ -333,7 +333,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
             className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-teal-300 italic cursor-zoom-in"
           >
             <ZoomIn className="w-3 h-3" />
-            <span>चित्र / आरेख (Official Railway Question Figure • Tap to zoom)</span>
+            <span>Official railway question figure — tap to zoom</span>
           </button>
         </div>
       )}
@@ -341,7 +341,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
       {zoomSrc && (
         <div
           onClick={() => setZoomSrc(null)}
-          className="fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out"
+          className="rp-tool-overlay fixed inset-0 z-[100] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-zoom-out"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -350,7 +350,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
             <button
               type="button"
               onClick={() => setZoomSrc(null)}
-              className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center cursor-pointer hover:bg-slate-700"
+              className="rp-navy-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center cursor-pointer hover:bg-slate-700"
             >
               <X className="w-4 h-4" />
             </button>

@@ -6,6 +6,7 @@ import {
   buildFaqPageSchema,
   injectPageJsonLd,
 } from '../utils/seoConfig';
+import { SEO_PAGE, SEO_CARD_SHELL, SEO_CARD } from './SeoTemplateShell';
 
 // 30-day suggested study plan (/study-plan/rrb-ntpc, /hi/study-plan/rrb-alp…).
 // Checklist progress is saved in localStorage per plan.
@@ -65,7 +66,8 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
     .filter((w) => w.days.length > 0);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className={SEO_PAGE}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[var(--rp-text-muted)]" aria-label="Breadcrumb">
         <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="text-[var(--rp-link)] hover:underline">
           {hi ? 'होम' : 'Home'}
@@ -98,14 +100,14 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
         <p className="text-[14px] text-[var(--rp-text-muted)] mt-2">{hi ? plan.patternHi : plan.patternEn}</p>
 
         <div className="flex flex-wrap items-center gap-2.5 mt-5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-[13px] font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-[13px] font-bold">
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             {hi ? `${doneCount}/30 दिन पूरे` : `${doneCount}/30 days done`}
           </span>
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[44px] px-4 py-2 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[14px] inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
+            className="min-h-[44px] px-4 py-2 rounded-[10px] bg-white border border-[#C3CCD4] hover:border-[#102A43] transition-colors text-[#102A43] font-bold text-[14px] inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
           >
             <Printer className="w-4 h-4" aria-hidden="true" />
             {hi ? 'चेकलिस्ट प्रिंट करें' : 'Print checklist'}
@@ -113,7 +115,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
           <a
             href={hi ? '/daily-quiz' : '/daily-quiz'}
             onClick={nav('daily-quiz')}
-            className="min-h-[44px] px-4 py-2 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white font-bold text-[14px] inline-flex items-center justify-center gap-1.5 text-center"
+            className="min-h-[44px] px-4 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[14px] inline-flex items-center justify-center gap-1.5 text-center"
           >
             {hi ? 'आज का डेली क्विज़' : "Today's daily quiz"} <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -148,7 +150,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
               return (
                 <article
                   key={d.day}
-                  className={`min-w-0 p-4 rounded-lg bg-white border ${isDone ? 'border-[#BFDCCB]' : 'border-[var(--rp-border)]'}`}
+                  className={`min-w-0 p-4 ${SEO_CARD_SHELL} ${isDone ? 'border-[#BFDCCB]' : 'border-[#E3EAF2]'}`}
                 >
                   <label className="flex items-start gap-2.5 cursor-pointer">
                     <input
@@ -191,19 +193,20 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
         </section>
       ))}
 
-      <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
         <h2 className="text-[19px] font-extrabold text-[#102A43]">
           {hi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently asked questions'}
         </h2>
-        <div className="mt-3 divide-y divide-[var(--rp-border)]">
+        <div className="mt-3 divide-y divide-[#EEF1F4]">
           {faqs.map((f) => (
             <details key={f.q} className="py-3">
-              <summary className="font-bold text-[15px] text-[var(--rp-text)] cursor-pointer">{f.q}</summary>
+              <summary className="font-bold text-[15px] text-[#102A43] cursor-pointer marker:text-[#B34A08]">{f.q}</summary>
               <p className="text-[15px] text-[var(--rp-text-muted)] mt-2 leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 }

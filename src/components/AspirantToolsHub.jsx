@@ -73,6 +73,29 @@ const categoryLabel = (catId) => TOOL_CATEGORIES.find((c) => c.id === catId)?.la
 // All tools grouped by category (category order, then tool order within it),
 // used when 'All Categories' is selected.
 const ALL_TOOLS_GROUPED = TOOL_CATEGORIES.flatMap((c) => toolsInCategory(c.id));
+// How-it-works steps and the honesty note shown under every tool panel
+// (Answer Key Checker carries its own guide, so it is excluded below).
+const TOOL_GUIDE = {
+  'cutoff-explorer': { steps: ['Select your exam and category.', 'Compare safe-target benchmarks across all 21 RRB zones.', 'Use the zone figures to set your target score.'], note: 'Benchmarks are based on historical normalised cutoffs and are guidance only. Always confirm the final cutoff from the official RRB notification.' },
+  calculator: { steps: ['Choose your exam preset.', 'Enter total, attempted and correct answers.', 'Your raw score is calculated with -0.33 negative marking.'], note: 'Sample values are shown. Enter your own numbers. The final score depends on the official answer key and normalisation.' },
+  normalization: { steps: ['Enter your raw score.', 'Select how difficult your shift was.', 'See the estimated normalised score for your zone.'], note: 'This is an estimate only. RRB normalisation uses the official percentile formula across all shifts, so the final normalised score can differ.' },
+  'photo-doubt': { steps: ['Upload or capture a clear photo of the question.', 'Rotate or crop it if needed, then solve.', 'Review the step-by-step solution and playable MCQ.'], note: 'AI-generated solutions can contain errors. Always verify the final answer against your book or the official answer key.' },
+  'pyq-weightage': { steps: ['Select your exam.', 'See chapter-wise weightage from previous-year questions.', 'Practise the most repeated questions first.'], note: 'Weightage is calculated from previous-year papers and indicates trends only; the upcoming paper can differ.' },
+  'ncert-quiz': { steps: ['Choose an NCERT chapter.', 'Attempt the linked railway PYQs.', 'Review explanations for every question.'], note: 'Questions are previous-year railway questions linked to NCERT chapters for revision.' },
+  flashcards: { steps: ['Open a flashcard deck.', 'Recall the answer before flipping the card.', 'Mark cards you know and revise the rest again.'], note: 'Flashcards cover frequently asked facts and formulas for rapid revision.' },
+  cheatsheets: { steps: ['Choose a subject.', 'Search for a formula or topic.', 'Copy the formula for your revision notes.'], note: 'Formula sheets are a revision aid. Confirm units and conditions from your textbook before the exam.' },
+  'syllabus-tracker': { steps: ['Select your exam.', 'Tick off chapters as you complete them.', 'Track coverage against subject weightage.'], note: 'Progress is saved on this device only. Always match the syllabus with the official CEN notification.' },
+  'medical-eye': { steps: ['Complete the colour-vision plates.', 'Complete the Landolt-C direction check at arm\'s length.', 'Compare your result with the A-1 and A-2 standards.'], note: 'This is a practice screening only, not a medical verdict. The official RRB medical examination decides fitness.' },
+  'dv-checker': { steps: ['Select your category.', 'Enter the form closing date and certificate issue date.', 'Check validity and prepare the DV folder checklist.'], note: 'Certificate rules follow the CEN notification. Always confirm crucial dates and annexure formats from the official notification.' },
+  psycho: { steps: ['Choose a single battery or the full 5-battery test.', 'Attempt each timed battery without pausing.', 'Review your T-scores and drill tips.'], note: 'Practice scores are indicative only. A minimum T-Score of 42 in every battery is required in the official CBAT.' },
+  'admit-links': { steps: ['Find your RRB zone in the directory.', 'Open the official RRB website for your zone.', 'Download your e-call letter from the official portal only.'], note: 'Use only official .gov.in or .nic.in RRB websites. Never pay any website for an admit card.' },
+  'photo-resizer': { steps: ['Choose a photo or signature preset.', 'Upload your image; it is processed on your device.', 'Download the resized JPG in the required KB size.'], note: 'Your image is never uploaded. Confirm the exact photo and signature specifications from the official CEN notification.' },
+  'rejection-checker': { steps: ['Answer the 8 form-rule questions honestly.', 'Fix every point highlighted in red.', 'Review the preview PDF before final submission.'], note: 'This checklist covers common rejection reasons only. The official CEN instructions remain final.' },
+  'age-salary': { steps: ['Enter your date of birth and choose your category.', 'Check age eligibility for each recruitment.', 'Switch to Salary to estimate in-hand pay by post and city class.'], note: 'Salary figures are estimates based on 7th CPC pay; actual pay depends on posting city and allowances. Always confirm eligibility and pay details from the official RRB notification.' },
+  eligibility: { steps: ['Select your highest qualification.', 'Select your trade or engineering branch.', 'See the posts and medical standards you are eligible for.'], note: 'Eligibility follows the CEN notification for each recruitment. Confirm qualification and trade requirements from the official notification before applying.' },
+  calendar: { steps: ['Find your exam in the calendar.', 'Note the selection stages and expected dates.', 'Start mock tests for the upcoming stage.'], note: 'Dates are indicative and can change. Always confirm the schedule from the official RRB notification.' },
+};
+
 
 export default function AspirantToolsHub({
   onStartMock,
@@ -150,9 +173,9 @@ export default function AspirantToolsHub({
   const getSafeScoreStatus = () => {
     const numScore = parseFloat(rawScore);
     const benchmark = examPreset === 'alp' ? 48 : 68;
-    if (numScore >= benchmark) return { label: 'Safe Zone (CBT-2 की तैयारी शुरू करें)', color: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]' };
-    if (numScore >= benchmark - 8) return { label: 'Borderline Zone (नॉर्मलाइजेशन पर निर्भर)', color: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]' };
-    return { label: 'Need Improvement (मॉक टेस्ट प्रैक्टिस बढ़ाएं)', color: 'text-[#B42318] bg-[#FBEDEB] border-[#EFC4C0]' };
+    if (numScore >= benchmark) return { label: 'Safe Zone — start CBT-2 preparation', color: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]' };
+    if (numScore >= benchmark - 8) return { label: 'Borderline Zone — depends on normalisation', color: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]' };
+    return { label: 'Need Improvement — practise more mock tests', color: 'text-[#B42318] bg-[#FBEDEB] border-[#EFC4C0]' };
   };
 
   // Tool 2: Normalization State
@@ -204,7 +227,7 @@ export default function AspirantToolsHub({
       exam: examPreset,
       raw_score: Number(rawScore) || 0,
     });
-    const text = `🎯 *RailwayPrep Score Report*\nExam: ${examPreset.toUpperCase()}\nRaw Score: *${rawScore}* / ${totalQuestions}\nAccuracy: *${accuracy}%* (${correct} Correct, ${incorrect} Wrong)\nCheck your score here: https://railwayprep.com`;
+    const text = `*RailwayPrep Score Report*\nExam: ${examPreset.toUpperCase()}\nRaw Score: *${rawScore}* / ${totalQuestions}\nAccuracy: *${accuracy}%* (${correct} correct, ${incorrect} wrong)\nCheck your score here: https://railwayprep.com`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -490,7 +513,7 @@ export default function AspirantToolsHub({
                   <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><Calculator className="w-5 h-5 text-[#102A43]" /></span>
                   <span>Railway Raw Score Calculator</span>
                 </h3>
-                <p className="text-xs text-[#68707A] mt-0.5">रेलवे भर्ती बोर्ड (-0.33) निगेटिव मार्किंग के साथ शुद्ध अंक निकालें</p>
+                <p className="text-xs text-[#68707A] mt-0.5">Calculate your net score with RRB negative marking of -0.33 per wrong answer.</p>
               </div>
               <div className="flex gap-1.5 bg-white p-1 rounded-[10px] border border-[#E3EAF2] text-xs">
                 {['alp', 'tech', 'ntpc'].map((p) => (
@@ -510,7 +533,7 @@ export default function AspirantToolsHub({
             <div className="space-y-5">
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1.5">
-                  <span className="text-[#1C2733]">कुल प्रश्न (Total Questions)</span>
+                  <span className="text-[#1C2733]">Total Questions</span>
                   <span className="text-[#102A43]">{totalQuestions} Qs</span>
                 </div>
                 <input
@@ -525,7 +548,7 @@ export default function AspirantToolsHub({
 
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1.5">
-                  <span className="text-[#1C2733]">हल किए गए सवाल (Attempted)</span>
+                  <span className="text-[#1C2733]">Attempted</span>
                   <span className="text-[#102A43]">{attempted} / {totalQuestions}</span>
                 </div>
                 <input
@@ -544,7 +567,7 @@ export default function AspirantToolsHub({
 
               <div>
                 <div className="flex justify-between text-xs font-bold mb-1.5">
-                  <span className="text-[#1C2733]">सही उत्तर (Correct Answers - +1.00 Marks)</span>
+                  <span className="text-[#1C2733]">Correct Answers (+1.00 mark each)</span>
                   <span className="text-[#1E7A46] font-semibold">{correct}</span>
                 </div>
                 <input
@@ -596,7 +619,7 @@ export default function AspirantToolsHub({
 
               {/* Category Selection */}
               <div>
-                <span className="text-xs text-[#68707A] block mb-2 font-medium">आपकी श्रेणी (Category):</span>
+                <span className="text-xs text-[#68707A] block mb-2 font-medium">Your Category:</span>
                 <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
                   {['UR', 'OBC', 'EWS', 'SC', 'ST'].map(cat => (
                     <button
@@ -619,6 +642,7 @@ export default function AspirantToolsHub({
             <div>
               <div className="text-center pb-6 border-b border-[#E3EAF2]">
                 <span className="text-xs text-[#68707A] uppercase tracking-widest font-semibold">Final Calculated Raw Score</span>
+                <span className="rp-sample-tag ml-2 align-middle">Sample values</span>
                 <div className="text-[40px] leading-tight font-extrabold tracking-tight text-[#102A43] mt-2 tabular-nums">
                   {rawScore}
                 </div>
@@ -681,12 +705,12 @@ export default function AspirantToolsHub({
               <span>RRB Percentile Normalization Predictor</span>
             </h3>
             <p className="text-xs text-[#68707A] mb-6">
-              रेलवे के आधिकारिक पर्सेंटाइल फॉर्मूले के आधार पर अपनी शिफ्ट की डिफ़िकल्टी के अनुसार अनुमानित नॉर्मलाइज्ड स्कोर जानें।
+              Estimate your normalised score from your shift difficulty, based on the RRB percentile approach.
             </p>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#1C2733] block mb-2">आपका रॉ स्कोर (Raw Marks):</label>
+                <label className="text-xs font-bold text-[#1C2733] block mb-2">Your Raw Score (marks):</label>
                 <input
                   type="number"
                   step="0.1"
@@ -697,12 +721,12 @@ export default function AspirantToolsHub({
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#1C2733] block mb-2">आपकी शिफ्ट का स्तर (Shift Difficulty):</label>
+                <label className="text-xs font-bold text-[#1C2733] block mb-2">Your Shift Difficulty:</label>
                 <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 sm:gap-3">
                   {[
-                    { id: 'tough', label: 'कठिन (Tough)', boost: '+5 से +8 अंक' },
-                    { id: 'moderate', label: 'मध्यम (Moderate)', boost: '+2 से +4 अंक' },
-                    { id: 'easy', label: 'आसान (Easy)', boost: '+0 से +1 अंक' }
+                    { id: 'tough', label: 'Tough', boost: 'About +5 to +8 marks' },
+                    { id: 'moderate', label: 'Moderate', boost: 'About +2 to +4 marks' },
+                    { id: 'easy', label: 'Easy', boost: 'About +0 to +1 mark' }
                   ].map(lvl => (
                     <button
                       key={lvl.id}
@@ -721,7 +745,7 @@ export default function AspirantToolsHub({
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#1C2733] block mb-2">चयनित रेलवे ज़ोन (Selected RRB Zone):</label>
+                <label className="text-xs font-bold text-[#1C2733] block mb-2">Selected RRB Zone:</label>
                 <select
                   value={selectedZone}
                   onChange={(e) => setSelectedZone(e.target.value)}
@@ -729,7 +753,7 @@ export default function AspirantToolsHub({
                 >
                   {ZONES.map(z => (
                     <option key={z.name} value={z.name}>
-                      RRB {z.name} (अनुमानित कट-ऑफ: ~{z.expectedCutoff} | प्रतिस्पर्धा: {z.competition})
+                      RRB {z.name} (estimated cutoff: ~{z.expectedCutoff} | competition: {z.competition})
                     </option>
                   ))}
                 </select>
@@ -738,12 +762,13 @@ export default function AspirantToolsHub({
           </div>
 
           <div className="lg:col-span-5 bg-white border border-[#E3EAF2] rounded-2xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(16,42,67,0.06)] text-center">
-            <span className="text-xs text-[#68707A] uppercase tracking-widest font-semibold">Estimated Normalized Score</span>
+            <span className="text-xs text-[#68707A] uppercase tracking-widest font-semibold">Estimated Normalised Score</span>
+            <span className="rp-sample-tag ml-2 align-middle">Sample values</span>
             <div className="text-[40px] leading-tight font-extrabold tracking-tight text-[#102A43] my-3 tabular-nums">
               {calculateNormalizedScore()}
             </div>
             <p className="text-xs text-[#68707A] mb-6">
-              आपके रॉ स्कोर ({normRaw}) में शिफ्ट डिफ़िकल्टी के अनुसार ~{(calculateNormalizedScore() - normRaw).toFixed(1)} अंक की सामान्य वृद्धि अनुमानित है।
+              An increase of about {(calculateNormalizedScore() - normRaw).toFixed(1)} marks over your raw score ({normRaw}) is estimated for this shift difficulty.
             </p>
 
             <div className="p-4 rounded-2xl bg-[#F5F8FC] text-left space-y-2.5 text-xs">
@@ -758,7 +783,7 @@ export default function AspirantToolsHub({
               <div className="flex justify-between">
                 <span className="text-[#68707A]">CBT-2 Selection Probability:</span>
                 <span className={`font-bold ${calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'text-[#1E7A46]' : 'text-[#B34A08]'}`}>
-                  {calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'High Chance (सुरक्षित)' : 'Borderline (मेहनत जारी रखें)'}
+                  {calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'High Chance' : 'Borderline'}
                 </span>
               </div>
             </div>
@@ -771,15 +796,15 @@ export default function AspirantToolsHub({
         <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(16,42,67,0.06)] max-w-4xl mx-auto">
           <h3 className="text-xl font-extrabold tracking-tight text-[#102A43] flex items-center gap-2.5 mb-2">
             <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><GraduationCap className="w-5 h-5 text-[#102A43]" /></span>
-            <span>ALP एवं Technician पोस्ट व ट्रेड एलिजिबिलिटी विज़ार्ड</span>
+            <span>ALP and Technician Post and Trade Eligibility</span>
           </h3>
           <p className="text-xs text-[#68707A] mb-6">
-            अपनी शैक्षणिक योग्यता और ट्रेड का चयन करें — जानें आप किन-किन रेलवे पदों और मेडिकल स्टैंडर्ड के लिए पात्र हैं।
+            Select your qualification and trade to see which railway posts and medical standards you are eligible for.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
             <div>
-              <label className="text-xs font-bold text-[#1C2733] block mb-2">आपकी उच्चतम योग्यता (Highest Qualification):</label>
+              <label className="text-xs font-bold text-[#1C2733] block mb-2">Your Highest Qualification:</label>
               <div className="space-y-2">
                 {[
                   { id: 'iti', label: '10th + ITI (NCVT / SCVT Recognized)' },
@@ -804,7 +829,7 @@ export default function AspirantToolsHub({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-[#1C2733] block mb-2">ट्रेड / इंजीनियरिंग शाखा (Trade / Branch):</label>
+              <label className="text-xs font-bold text-[#1C2733] block mb-2">Trade / Engineering Branch:</label>
               <div className="space-y-2">
                 {[
                   { id: 'electrician', label: 'Electrician / Wireman / Electronics' },
@@ -834,14 +859,14 @@ export default function AspirantToolsHub({
           <div className="p-5 sm:p-6 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <h4 className="text-sm font-bold text-[#1C2733] mb-3 flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#C24E0A]" />
-              <span>आपके लिए पात्र रेलवे पद (Eligible Railway Positions):</span>
+              <span>Railway Posts You Are Eligible For:</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2]">
                 <span className="font-semibold text-[#102A43] block">Assistant Loco Pilot (RRB ALP)</span>
                 <span className="text-[#68707A] text-[11px] mt-1 block">
-                  पात्रता: {userEdu !== '12pcm' && userEdu !== 'graduate' ? '✓ 100% Eligible' : '✕ Not Eligible (ITI/Diploma/B.Tech required)'}
+                  Eligibility: {userEdu !== '12pcm' && userEdu !== 'graduate' ? '✓ Eligible' : '✕ Not eligible (ITI, Diploma or B.Tech required)'}
                 </span>
                 <span className="text-[10px] text-[#B34A08] block mt-1">Medical Standard: A-1 (6/6 Distance Vision without glasses)</span>
               </div>
@@ -877,10 +902,10 @@ export default function AspirantToolsHub({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex gap-2 overflow-x-auto pb-1">
               {[
-                { id: 'physics', label: 'भौतिक विज्ञान (Physics)' },
-                { id: 'chemistry', label: 'रसायन विज्ञान (Chemistry)' },
-                { id: 'maths', label: 'गणित शॉर्टकट (Maths)' },
-                { id: 'reasoning', label: 'तर्कशक्ति नियम (Reasoning)' }
+                { id: 'physics', label: 'Physics' },
+                { id: 'chemistry', label: 'Chemistry' },
+                { id: 'maths', label: 'Maths Shortcuts' },
+                { id: 'reasoning', label: 'Reasoning Rules' }
               ].map(sub => (
                 <button
                   key={sub.id}
@@ -986,7 +1011,7 @@ export default function AspirantToolsHub({
             <span>Railway Recruitment Board (RRB) 2025–2026 Exam Calendar</span>
           </h3>
           <p className="text-xs text-[#68707A] mb-6">
-            रेलवे भर्ती बोर्ड द्वारा जारी नवीनतम परीक्षा समय-सारणी, आवेदन तिथियां एवं आगामी शिफ्ट्स।
+            Latest Railway Recruitment Board exam schedule, application dates and upcoming stages.
           </p>
 
           <div className="space-y-4">
@@ -1025,7 +1050,7 @@ export default function AspirantToolsHub({
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-sm text-[#1C2733]">{ev.exam}</span>
                   </div>
-                  <div className="text-xs text-[#68707A] mt-1">चयन प्रक्रिया: {ev.stages}</div>
+                  <div className="text-xs text-[#68707A] mt-1">Selection process: {ev.stages}</div>
                   <div className="text-xs text-[#102A43] font-mono mt-0.5">{ev.dates}</div>
                 </div>
 
@@ -1046,6 +1071,49 @@ export default function AspirantToolsHub({
         </div>
       )}
 
+
+      {/* How it works + related tools (Stitch tools-inner template).
+          Answer Key Checker carries its own guide, so it is excluded. */}
+      {showToolPanel && selectedTool && activeTool !== 'answer-key' && TOOL_GUIDE[activeTool] && (
+        <>
+          <section aria-label="How it works" className="bg-white border border-[#E3EAF2] rounded-2xl p-5 sm:p-7 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+            <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#102A43]">How it works</h2>
+            <ol className="mt-4 space-y-3.5">
+              {TOOL_GUIDE[activeTool].steps.map((stepText, i) => (
+                <li key={i} className="flex items-start gap-3 text-[14px] leading-relaxed text-[#1C2733]">
+                  <span className="rp-howto-step-num">{i + 1}</span>
+                  <span className="pt-0.5">{stepText}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="rp-tool-note mt-4 pt-4 border-t border-[#E3EAF2]">{TOOL_GUIDE[activeTool].note}</p>
+          </section>
+
+          <section aria-label="Related tools">
+            <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#102A43]">Related tools</h2>
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[...toolsInCategory(selectedTool.cat).filter((t) => t.key !== activeTool),
+                ...TOOL_TABS.filter((t) => t.cat !== selectedTool.cat && t.key !== activeTool)]
+                .slice(0, 4)
+                .map((t) => (
+                  <button
+                    key={t.key}
+                    type="button"
+                    onClick={() => selectTool(t.key)}
+                    className="bg-white border border-[#E3EAF2] rounded-2xl p-4 text-left shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C9D8E8] cursor-pointer flex items-center gap-3 min-w-0"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[14px] font-bold text-[#102A43]">{t.label}</span>
+                      <span className="block text-xs text-[#68707A] mt-0.5">{t.desc}</span>
+                    </span>
+                    <span className="rp-free-badge shrink-0">FREE</span>
+                    <ArrowRight className="w-4 h-4 text-[#68707A] shrink-0" />
+                  </button>
+                ))}
+            </div>
+          </section>
+        </>
+      )}
 
     </div>
     </div>

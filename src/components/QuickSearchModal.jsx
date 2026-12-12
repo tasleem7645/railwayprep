@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Search,
   X,
-  ArrowRight,
+  ChevronRight,
   FileCheck2,
   BookOpen,
   MapPin,
@@ -11,6 +11,9 @@ import {
   Sparkles,
   Bookmark,
   Compass,
+  Clock,
+  TrendingUp,
+  TrainFront,
 } from 'lucide-react';
 import { TOOL_SUBROUTES, SEO_ROUTES } from '../utils/seoConfig';
 import { NCERT_SEO_CHAPTERS, RRB_ZONE_SEO_ENTRIES } from '../data/seoExpansionData';
@@ -51,6 +54,32 @@ const QUERY_SYNONYMS = {
   aaj: 'daily today',
 };
 
+const RECENT_KEY = 'railwayprep_recent_searches';
+const TRENDING_TERMS = [
+  'NTPC CBT 1 mock test',
+  'Answer Key Checker',
+  'Railway salary calculator',
+  'Current affairs today',
+];
+const GROUP_ORDER = ['Exams', 'Tests', 'Notes', 'Tools'];
+
+function loadRecentSearches() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === 'string' && x.trim()).slice(0, 6) : [];
+  } catch {
+    return [];
+  }
+}
+
+function groupForRoute(routeKey) {
+  const k = String(routeKey || '').replace(/^hi\//, '');
+  if (/^(tools|pricing|about-us|contact-us)/.test(k)) return 'Tools';
+  if (/mock|live-test|daily-quiz|pyq|challenge/.test(k)) return 'Tests';
+  if (/notes|free-pdf|guide|syllabus|study|super-coaching|books|current-affairs|ncert/.test(k)) return 'Notes';
+  return 'Exams';
+}
+
 export default function QuickSearchModal({
   isOpen,
   onClose,
@@ -61,6 +90,7 @@ export default function QuickSearchModal({
 }) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [recentSearches, setRecentSearches] = useState(loadRecentSearches);
   const inputRef = useRef(null);
 
   useEffect(() => {
@@ -89,11 +119,11 @@ export default function QuickSearchModal({
       items.push({
         id: `tool:${t.routeKey}`,
         category: 'Tool',
+        group: 'Tools',
         title: t.title.replace(/\s*\|\s*RailwayPrep PRO$/i, ''),
         subtitle: t.description.slice(0, 95) + '...',
         keywords: `${t.keywords || ''} ${t.path}`,
         icon: t.routeKey.includes('answer-key') ? FileCheck2 : t.routeKey.includes('photo-doubt') ? Sparkles : Wrench,
-        accent: 'text-teal-400 bg-teal-500/15 border-teal-500/30',
         action: () => onSelectTab(t.routeKey),
       });
     });
@@ -105,11 +135,11 @@ export default function QuickSearchModal({
         items.push({
           id: `guide:${g.slug}`,
           category: 'Guide',
+        group: 'Notes',
           title: g.title,
-          subtitle: g.description?.slice(0, 95) || 'Official Railway Study Guide',
+          subtitle: g.description?.slice(0, 95) || 'Railway exam study guide',
           keywords: `${g.keywords || ''} ${g.slug}`,
           icon: Compass,
-          accent: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
           action: () => onSelectTab(`guides/${g.slug}`),
         });
       });
@@ -118,13 +148,13 @@ export default function QuickSearchModal({
     // 3. 26 NCERT Class 9 & 10 Science Chapters
     NCERT_SEO_CHAPTERS.forEach((ch) => {
       items.push({
-        id: `ncert:${ch.slug}`,
+          id: `ncert:${ch.slug}`,
         category: `${ch.classLabel} ${ch.subjectLabel}`,
+        group: 'Notes',
         title: `Ch ${ch.chapterNumber}: ${ch.titleEn} (${ch.titleHi})`,
-        subtitle: `${ch.pyqHits}+ RRB PYQs • Bilingual Visual Notes & Quiz`,
+        subtitle: `${ch.classLabel} ${ch.subjectLabel} · Bilingual notes and quiz`,
         keywords: `${ch.keywords} ${ch.slug} ncert science`,
         icon: BookOpen,
-        accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
         action: () => onSelectTab(`notes/${ch.slug}`),
       });
     });
@@ -132,13 +162,13 @@ export default function QuickSearchModal({
     // 4. 21 RRB Zones
     RRB_ZONE_SEO_ENTRIES.forEach((z) => {
       items.push({
-        id: `rrb:${z.slug}`,
+          id: `rrb:${z.slug}`,
         category: `RRB ${z.code}`,
-        title: `${z.name} (${z.code}) — Cutoff & Notices`,
+        group: 'Exams',
+        title: `${z.name} (${z.code}) — Cutoff and Notices`,
         subtitle: `${z.railwayZone} • ${z.states} • Competition: ${z.competition}`,
         keywords: `${z.keywords} ${z.states} ${z.slug}`,
         icon: MapPin,
-        accent: 'text-amber-400 bg-amber-500/15 border-amber-500/30',
         action: () => onSelectTab(`rrb/${z.slug}`),
       });
     });
@@ -149,11 +179,11 @@ export default function QuickSearchModal({
       items.push({
         id: `route:${r.routeKey}`,
         category: 'Section',
+        group: groupForRoute(r.routeKey),
         title: r.title.replace(/\s*\|\s*RailwayPrep PRO$/i, ''),
         subtitle: r.description.slice(0, 95) + '...',
         keywords: `${r.keywords || ''} ${r.path} ${aliasesFor(r.routeKey)}`,
         icon: CheckSquare,
-        accent: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30',
         action: () => onSelectTab(r.routeKey),
       });
     });
@@ -163,11 +193,11 @@ export default function QuickSearchModal({
       items.push({
         id: `pyq-topic:${t.slug}`,
         category: 'Topic PYQs',
+        group: 'Tests',
         title: `${t.name} PYQs (${t.count.toLocaleString('en-IN')})`,
         subtitle: `${t.nameHi} · about ${t.avgPerShift} questions per shift`,
         keywords: `${t.name} ${t.nameHi} ${t.subject} pyq previous year questions purane sawal ${t.slug}`,
         icon: BookOpen,
-        accent: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
         action: () => onSelectTab('pyq-explorer', { search: `?topic=${t.slug}` }),
       });
     });
@@ -175,11 +205,11 @@ export default function QuickSearchModal({
       items.push({
         id: `notes-cat:${c.slug}`,
         category: 'Subject Notes',
+        group: 'Notes',
         title: `${c.name} Notes (${c.count} items)`,
         subtitle: `${c.nameHi} notes · Hindi + English`,
         keywords: `${c.name} ${c.nameHi} notes nots pdf ${c.slug}`,
         icon: BookOpen,
-        accent: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
         action: () => onSelectTab(c.routeKey),
       });
     });
@@ -189,17 +219,30 @@ export default function QuickSearchModal({
       items.push({
         id: `test:${test.id}`,
         category: test.stage || test.exam || 'CBT Mock',
+        group: 'Tests',
+        free: Boolean(test.isFreeDemo) || /free/i.test(test.badge || ''),
         title: test.title,
-        subtitle: `${test.totalQuestions} Qs • ${test.durationMinutes} Min • ${test.shiftTime || 'Official Pattern'}`,
+        subtitle: `${test.totalQuestions} questions · ${test.durationMinutes} minutes`,
         keywords: `${test.exam || ''} ${test.subTitle || ''} ${test.badge || ''} ${test.trade || ''}`,
         icon: CheckSquare,
-        accent: 'text-teal-400 bg-teal-500/15 border-teal-500/30',
         action: () => onStartMock(test),
       });
     });
 
+    // 7. Mistake Diary (also shown in curated picks below)
+    items.push({
+      id: 'action:mistakes',
+      category: 'Revision',
+      group: 'Tools',
+      title: 'Mistake Diary',
+      subtitle: 'Revise wrong answers with spaced repetition',
+      keywords: 'mistake diary notebook galti revision wrong answers spaced repetition',
+      icon: Bookmark,
+      action: () => onOpenMistakes?.(),
+    });
+
     return items;
-  }, [railwayTests, onSelectTab, onStartMock]);
+  }, [railwayTests, onSelectTab, onStartMock, onOpenMistakes]);
 
   const curatedFeatured = useMemo(() => {
     const picks = [
@@ -210,16 +253,8 @@ export default function QuickSearchModal({
       searchIndex.find((x) => x.id === 'tool:tools/alp-cbat-psycho-test'),
       searchIndex.find((x) => x.id === 'route:super-coaching'),
       searchIndex.find((x) => x.id === 'route:pyq-explorer'),
-      {
-        id: 'action:mistakes',
-        category: 'Revision',
-        title: 'गलती डायरी (Mistake Notebook & Spaced Repetition)',
-        subtitle: 'Revise wrong mock questions via Day 1 → 3 → 7 → 21 CBT Re-Test',
-        icon: Bookmark,
-        accent: 'text-rose-400 bg-rose-500/15 border-rose-500/30',
-        action: () => onOpenMistakes?.(),
-      },
-      searchIndex.find((x) => x.id.startsWith('test:')),
+      searchIndex.find((x) => x.id === 'action:mistakes'),
+      searchIndex.find((x) => x.id.startsWith('test:') && x.free) || searchIndex.find((x) => x.id.startsWith('test:')),
     ].filter(Boolean);
     return picks;
   }, [searchIndex, onOpenMistakes]);
@@ -257,133 +292,232 @@ export default function QuickSearchModal({
     setSelectedIndex(0);
   }, [query]);
 
+  // Group-ordered view of the same results, so keyboard order matches the screen.
+  const displayResults = useMemo(
+    () =>
+      GROUP_ORDER.flatMap((g) => results.filter((r) => (r.group || 'Exams') === g)),
+    [results]
+  );
+
   if (!isOpen) return null;
+
+  const rememberSearch = (term) => {
+    const t = String(term || '').trim();
+    if (!t) return;
+    setRecentSearches((prev) => {
+      const next = [t, ...prev.filter((x) => x.toLowerCase() !== t.toLowerCase())].slice(0, 6);
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const handleSelectItem = (item) => {
     if (!item) return;
+    rememberSearch(query);
     onClose();
     item.action?.();
   };
 
   const handleInputKeyDown = (e) => {
-    if (results.length === 0) return;
+    if (displayResults.length === 0) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev + 1) % results.length);
+      setSelectedIndex((prev) => (prev + 1) % displayResults.length);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setSelectedIndex((prev) => (prev - 1 + results.length) % results.length);
+      setSelectedIndex((prev) => (prev - 1 + displayResults.length) % displayResults.length);
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      handleSelectItem(results[selectedIndex]);
+      handleSelectItem(displayResults[selectedIndex]);
     }
   };
 
+  const queryActive = query.trim().length > 0;
+
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center pt-[4dvh] sm:pt-[12vh] px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-4 overscroll-contain"
+      className="fixed inset-0 z-[70] flex items-start justify-center pt-[3dvh] sm:pt-[10vh] px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-4 overscroll-contain"
       role="dialog"
       aria-modal="true"
-      aria-label="Global RailwayPrep Search"
+      aria-label="Search RailwayPrep"
     >
       <div
-        className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#102A43]/45 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl overflow-hidden">
-        {/* Search Input Header */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
-          <Search className="w-4 h-4 text-teal-400 shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleInputKeyDown}
-            placeholder="Search mocks, NTPC syllabus Hindi, cutoff, notes, PYQ topics..."
-            className="w-full min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-slate-400 focus:outline-none"
-            role="combobox"
-            aria-expanded="true"
-            aria-controls="quick-search-results"
-            aria-activedescendant={results[selectedIndex] ? `quick-search-${results[selectedIndex].id}` : undefined}
-            aria-label="Search RailwayPrep"
-          />
+      <div className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-3xl bg-[#F5F8FC] border border-[#DCE6F0] shadow-2xl overflow-hidden">
+        {/* Search box + Cancel (single close affordance) */}
+        <div className="flex items-center gap-2.5 px-3.5 py-3 bg-white border-b border-[#E3EAF2]">
+          <div className="flex-1 min-w-0 flex items-center gap-2 px-3.5 rounded-2xl bg-[#F5F8FC] border border-[#DCE6F0] focus-within:border-[#C24E0A]">
+            <Search className="w-4.5 h-4.5 text-[#5B6B7C] shrink-0" />
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={handleInputKeyDown}
+              placeholder="Search tests, notes, tools…"
+              className="w-full min-w-0 min-h-[44px] bg-transparent text-base sm:text-sm font-semibold text-[#102A43] placeholder:font-normal placeholder:text-[#8CA0B5] focus:outline-none"
+              role="combobox"
+              aria-expanded="true"
+              aria-controls="quick-search-results"
+              aria-activedescendant={displayResults[selectedIndex] ? `quick-search-${displayResults[selectedIndex].id}` : undefined}
+              aria-label="Search RailwayPrep"
+              style={{ outline: 'none', boxShadow: 'none' }}
+            />
+            {queryActive && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search text"
+                className="min-w-[32px] min-h-[32px] rounded-full text-[#5B6B7C] hover:bg-[#EEF3F9] flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-mono font-bold cursor-pointer shrink-0 flex items-center gap-1"
-            aria-label="Close search"
+            className="min-h-[44px] px-1 text-sm font-bold text-[#C24E0A] cursor-pointer shrink-0"
           >
-            <span>ESC</span>
-            <X className="w-3 h-3" />
+            Cancel
           </button>
         </div>
 
-        {/* Results List */}
-        <div id="quick-search-results" role="listbox" aria-label="Search results" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-2 space-y-1">
-          <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            {query.trim() ? `Matches (${results.length})` : 'Quick Jump Destinations'}
-          </div>
+        <div id="quick-search-results" role="listbox" aria-label="Search results" className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 py-3 space-y-4">
+          {!queryActive && recentSearches.length > 0 && (
+            <section>
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-[15px] font-extrabold text-[#102A43]">Recent searches</h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRecentSearches([]);
+                    try {
+                      localStorage.removeItem(RECENT_KEY);
+                    } catch {}
+                  }}
+                  className="text-xs font-bold text-[#5B6B7C] hover:text-[#C24E0A] cursor-pointer"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {recentSearches.map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setQuery(term)}
+                    className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
+                  >
+                    <Clock className="w-3.5 h-3.5 text-[#5B6B7C]" />
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
 
-          {results.length === 0 ? (
-            <div className="py-10 px-4 text-center">
-              <p className="text-sm font-semibold text-slate-300">
-                No direct matches for &ldquo;{query}&rdquo;
+          {!queryActive && (
+            <section>
+              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-2">Trending</h3>
+              <div className="flex flex-wrap gap-1.5">
+                {TRENDING_TERMS.map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setQuery(term)}
+                    className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
+                  >
+                    <TrendingUp className="w-3.5 h-3.5 text-[#C24E0A]" />
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {displayResults.length === 0 ? (
+            <div className="py-10 px-4 text-center bg-white rounded-2xl border border-[#E3EAF2]">
+              <p className="text-sm font-bold text-[#102A43]">
+                No matches for &ldquo;{query}&rdquo;
               </p>
-              <p className="text-xs text-slate-400 mt-1">
-                Try searching &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;Answer Key&rdquo;, &ldquo;Cell&rdquo;, &ldquo;Prayagraj&rdquo;, or &ldquo;CBAT&rdquo;.
+              <p className="text-xs text-[#5B6B7C] mt-1">
+                Try &ldquo;ALP&rdquo;, &ldquo;NTPC&rdquo;, &ldquo;Answer Key&rdquo;, &ldquo;Percentage notes&rdquo; or &ldquo;CBAT&rdquo;.
               </p>
             </div>
           ) : (
-            results.map((item, idx) => {
-              const Icon = item.icon || Search;
-              const isSelected = idx === selectedIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onMouseEnter={() => setSelectedIndex(idx)}
-                  onClick={() => handleSelectItem(item)}
-                  className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-teal-500/15 border border-teal-500/35'
-                      : 'border border-transparent hover:bg-slate-800/70'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${item.accent}`}>
-                      <Icon className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">
-                          {item.category}
-                        </span>
-                        <span className="text-xs sm:text-sm font-bold text-white truncate">
-                          {item.title}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-slate-400 truncate mt-0.5">
-                        {item.subtitle}
-                      </p>
+            <>
+              <p className="text-xs font-bold text-[#5B6B7C]">
+                {queryActive ? `Results for '${query.trim()}'` : 'Popular on RailwayPrep'}
+              </p>
+              {GROUP_ORDER.map((group) => {
+                const groupItems = displayResults
+                  .map((item, idx) => ({ item, idx }))
+                  .filter(({ item }) => (item.group || 'Exams') === group);
+                if (groupItems.length === 0) return null;
+                return (
+                  <section key={group} className="bg-white rounded-2xl border border-[#E3EAF2] shadow-sm px-3.5 py-3">
+                    <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-[#102A43] mb-1">
+                      {group}
+                    </h3>
+                    <div className="divide-y divide-[#EEF3F9]">
+                      {groupItems.map(({ item, idx }) => {
+                        const Icon = item.icon || (group === 'Exams' ? TrainFront : Search);
+                        const isSelected = idx === selectedIndex;
+                        return (
+                          <button
+                            key={item.id}
+                            id={`quick-search-${item.id}`}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            onMouseEnter={() => setSelectedIndex(idx)}
+                            onClick={() => handleSelectItem(item)}
+                            className={`w-full text-left py-2.5 px-1.5 -mx-1.5 rounded-xl flex items-center gap-3 cursor-pointer ${
+                              isSelected ? 'bg-[#FFF3EC]' : 'hover:bg-[#F5F8FC]'
+                            }`}
+                          >
+                            <span className="w-10 h-10 rounded-full bg-[#EAF2FB] text-[#102A43] flex items-center justify-center shrink-0">
+                              <Icon className="w-4.5 h-4.5" />
+                            </span>
+                            <span className="flex-1 min-w-0">
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span className="text-sm font-bold text-[#102A43] truncate">{item.title}</span>
+                                {item.free && (
+                                  <span className="px-2 py-0.5 rounded-full bg-[#DFF2E4] text-[#1E7A46] text-[10px] font-extrabold tracking-wide shrink-0">
+                                    FREE
+                                  </span>
+                                )}
+                              </span>
+                              <span className="block text-xs text-[#5B6B7C] truncate mt-0.5">{item.subtitle}</span>
+                            </span>
+                            <ChevronRight className="w-4 h-4 text-[#8CA0B5] shrink-0" />
+                          </button>
+                        );
+                      })}
                     </div>
-                  </div>
-                  <ArrowRight className={`w-4 h-4 shrink-0 ${isSelected ? 'text-teal-400' : 'text-slate-400'}`} />
-                </button>
-              );
-            })
+                  </section>
+                );
+              })}
+            </>
           )}
         </div>
 
-        {/* Footer Shortcut Legend */}
-        <div className="px-4 py-2 border-t border-slate-800 bg-slate-950/60 hidden min-[420px]:flex items-center justify-between gap-2 text-[10px] text-slate-400 shrink-0">
-          <div className="flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↑↓</kbd> Navigate</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-800 font-mono">↵</kbd> Open</span>
+        <div className="px-3.5 pb-3.5 pt-1 bg-[#F5F8FC] shrink-0">
+          <p className="hidden sm:flex items-center justify-center gap-3 text-[10px] text-[#8CA0B5] pb-2">
+            <span>↑↓ Navigate</span>
+            <span>↵ Open</span>
+            <span>Esc Close</span>
+          </p>
+          <div className="rounded-2xl bg-[#102A43] text-white text-center text-[13px] font-bold px-4 py-3">
+            Search across 1,075+ tests and 21,483+ PYQs
           </div>
-          <span>RailwayPrep Instant Spotlight</span>
         </div>
       </div>
     </div>

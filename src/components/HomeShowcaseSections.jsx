@@ -56,7 +56,7 @@ const SUPER_NOTES_PREVIEW = [
     subject: 'Railway Static GK & CA',
     badge: 'High Yield',
     desc: '21 RRB Zones Hub Wheel, Railway History 1853→Kavach timeline, Articles & Vande Bharat updates.',
-    accentIcon: 'text-[#D3540E] bg-[#FFE8D9] border-[#F5C6A5]',
+    accentIcon: 'text-[#B34A08] bg-[#FFE8D9] border-[#F5C6A5]',
   },
 ];
 
@@ -231,7 +231,7 @@ export default function HomeShowcaseSections({
   ].filter(Boolean);
 
   const quickActions = [
-    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-[#D3540E] bg-[#FFE8D9] border-[#F5C6A5]', onClick: () => onOpenTab('daily-quiz') },
+    { label: 'Free Quizzes', badge: 'FREE', icon: Zap, color: 'text-[#B34A08] bg-[#FFE8D9] border-[#F5C6A5]', onClick: () => onOpenTab('daily-quiz') },
     { label: 'Topic PYQs', badge: '21K+', icon: Search, color: 'text-[#1D6FB8] bg-[#E3EEF9] border-[#B9D2EA]', onClick: () => onOpenTab('pyq-explorer') },
     { label: 'Solved PDFs', badge: 'PDF', icon: FileText, color: 'text-[#1E7A46] bg-[#E2F2E8] border-[#A9D6BC]', onClick: onOpenPdfModal },
     { label: 'गलती डायरी', badge: 'SM-2', icon: Bookmark, color: 'text-[#9A6200] bg-[#FFF1D6] border-[#F0D29A]', onClick: onOpenMistakes },

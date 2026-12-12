@@ -89,7 +89,7 @@ export default function ContinueTestsSection({
                   type="button"
                   disabled={Boolean(loadingTestId)}
                   onClick={() => onResumeTest?.(s.testId)}
-                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#D9570F] disabled:opacity-60 text-white font-bold text-[13px] flex items-center gap-1.5 cursor-pointer text-center"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] disabled:opacity-60 text-white font-bold text-[13px] flex items-center gap-1.5 cursor-pointer text-center"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>{loading ? 'Loading…' : 'Resume Test'}</span>

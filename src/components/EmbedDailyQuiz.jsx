@@ -193,7 +193,7 @@ export default function EmbedDailyQuiz() {
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="mt-3 w-full rounded-lg bg-[#C24E0A] px-4 py-3 text-sm font-black text-white hover:bg-[#D9570F] sm:w-auto"
+            className="mt-3 w-full rounded-lg bg-[#C24E0A] px-4 py-3 text-sm font-black text-white hover:bg-[#B34A08] sm:w-auto"
           >
             {t.start}
           </button>
@@ -263,7 +263,7 @@ export default function EmbedDailyQuiz() {
               href={`${SITE_URL}/daily-quiz?utm_source=embed_widget&utm_medium=iframe`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D9570F]"
+              className="rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-black text-white hover:bg-[#B34A08]"
             >
               {t.fullQuiz}
             </a>

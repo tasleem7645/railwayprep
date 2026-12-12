@@ -177,7 +177,7 @@ export default function ExploreSheet({
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-10 h-10 rounded-lg bg-[#F06414] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-lg bg-[#C24E0A] flex items-center justify-center shrink-0">
                 <Compass className="w-5 h-5 text-white" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -203,7 +203,7 @@ export default function ExploreSheet({
             onClick={() => { onClose(); onOpenSearch?.(); }}
             className="mt-4 w-full min-h-[52px] px-4 flex items-center gap-3 rounded-lg bg-white text-left cursor-pointer touch-manipulation"
           >
-            <Search className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
+            <Search className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
             <span className="text-[15.5px] text-[#5B6570]">
               Search mock tests, notes, chapters and tools…
             </span>
@@ -344,7 +344,7 @@ export default function ExploreSheet({
             }}
             className="min-h-[56px] px-3.5 py-2.5 flex items-center gap-2.5 text-left bg-white border border-[#DFE3E8] rounded-lg cursor-pointer touch-manipulation min-w-0"
           >
-            <LogIn className="w-5 h-5 text-[#F06414] shrink-0" aria-hidden="true" />
+            <LogIn className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">
               <span className="block text-[15px] font-bold text-[#1C2733] leading-snug truncate">
                 {user ? 'My Dashboard' : 'Login / Sign Up'}

@@ -278,13 +278,28 @@ export default function LiveTestCard({
               {toppers.slice(0, 10).map((t) => (
                 <li
                   key={t.rank}
-                  className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-[10px] bg-[#F5F8FC] text-[13px]"
+                  className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl text-[13px] ${
+                    Number(t.rank) === 1
+                      ? 'border-2 border-[#C24E0A] bg-[#FFF9F4]'
+                      : 'border border-[#E3EAF2] bg-white'
+                  }`}
                 >
-                  <span className="min-w-0 flex items-center gap-2">
-                    <strong className="text-[#102A43] shrink-0">#{t.rank}</strong>
-                    <span className="font-semibold text-[#1C2733] truncate">{t.display_name}</span>
+                  <span className="min-w-0 flex items-center gap-2.5">
+                    <strong className="w-5 shrink-0 text-center text-[#5B6B7C] tabular-nums">{t.rank}</strong>
+                    <span
+                      className={`flex w-8 h-8 shrink-0 items-center justify-center rounded-full text-[11px] font-extrabold ${
+                        Number(t.rank) === 1 ? 'bg-[#C24E0A] text-white' : 'bg-[#EAF2FB] text-[#102A43]'
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {String(t.display_name || 'S').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'S'}
+                    </span>
+                    <span className="font-bold text-[#102A43] truncate">{t.display_name}</span>
+                    {t.is_me && (
+                      <span className="px-1.5 py-0.5 rounded bg-[#C24E0A] text-white text-[10px] font-bold uppercase shrink-0">You</span>
+                    )}
                   </span>
-                  <strong className="text-[#102A43] tabular-nums shrink-0">
+                  <strong className={`tabular-nums shrink-0 ${Number(t.rank) === 1 ? 'text-[#C24E0A]' : 'text-[#102A43]'}`}>
                     {t.score}/{t.total_marks}
                   </strong>
                 </li>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Printer, Download, BookOpen, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { FileText, Printer, Download, BookOpen, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { FREE_PDF_PACKS, buildFreePdfSheetHtml } from '../utils/freePdfBuilder';
 import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
 import { getNcertSlugByChapterId } from '../data/seoExpansionData';
@@ -57,18 +57,15 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10 min-w-0">
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
-          <Sparkles className="w-3.5 h-3.5 text-[var(--rp-link)]" />
-          <span>100% Free Printable Study Notes &amp; Formula Sheets</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
+          <span className="px-1.5 py-0.5 rounded bg-[#1E7A46] text-white text-[10px] font-black uppercase">Free</span>
+          <span>Printable Study Notes &amp; Formula Sheets</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--rp-text)] tracking-tight">
-          Free Railway Formula &amp;{' '}
-          <span className="text-[var(--rp-link)]">
-            NCERT Revision PDFs
-          </span>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
+          Free Railway Formula &amp; NCERT Revision PDFs
         </h1>
         <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2">
-          Physics सूत्र, Chemistry अभिक्रियाएँ, Maths शॉर्टकट्स, 18 Railway Zones और NCERT Class 9–10 प्रैक्टिस बुकलेट 1 क्लिक में प्रिंट/सेव करें।
+          Print or save Physics formulae, Chemistry reactions, Maths shortcuts, railway general knowledge and NCERT Class 9–10 revision sheets in one click. No login required.
         </p>
       </div>
 
@@ -80,7 +77,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
             className="rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] hover:border-[var(--rp-link)] transition-colors flex flex-col justify-between overflow-hidden group"
           >
             <div>
-              <button type="button" onClick={() => handlePrintSheet(pack.id)} aria-label={pack.title} className="rp-keep-dark relative aspect-[16/8] overflow-hidden bg-[#0B1120] border-b border-[var(--rp-border)] block w-full cursor-pointer touch-manipulation text-left">
+              <button type="button" onClick={() => handlePrintSheet(pack.id)} aria-label={pack.title} className="relative aspect-[16/8] overflow-hidden bg-[#F7F9FB] border-b border-[var(--rp-border)] block w-full cursor-pointer touch-manipulation text-left">
                 <img
                   src={PACK_COVERS[pack.id] || '/images/pdf-gk.webp'}
                   alt={pack.title}
@@ -91,10 +88,10 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                 />
                 <span className="absolute inset-0 pointer-events-none" aria-hidden="true" />
                 <span className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/15 text-[#7FB3E0] text-[10px] font-black uppercase">
+                  <span className="px-2.5 py-0.5 rounded-md bg-white/95 border border-[#DFE3E8] text-[#B34A08] text-[10px] font-black uppercase">
                     {pack.badge}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-md bg-slate-950/85 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white">
+                  <span className="px-2.5 py-0.5 rounded-md bg-white/95 border border-[#DFE3E8] text-[11px] font-bold text-[#102A43]">
                     {pack.topicCount} Topics / Cards
                   </span>
                 </span>
@@ -110,7 +107,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               <button
                 type="button"
                 onClick={() => handlePrintSheet(pack.id)}
-                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-lg bg-[#C24E0A] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print / Save A4 PDF</span>
@@ -142,11 +139,11 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-black text-[var(--rp-text)] flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[var(--rp-link)]" />
+              <BookOpen className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               <span>26 NCERT Class 9 &amp; 10 Chapter Notes &amp; Printable A4 Readers</span>
             </h2>
             <p className="text-xs text-[var(--rp-text-muted)] mt-1">
-              किसी भी अध्याय को चुनकर Visual Studio व Printable Revision नोट्स खोलें।
+              Select any chapter to open its visual notes and printable A4 revision reader.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
@@ -155,7 +152,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                 key={s}
                 type="button"
                 onClick={() => setSubjectFilter(s)}
-                className={`px-3 py-1.5 rounded-lg font-bold capitalize cursor-pointer border ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-md font-bold capitalize cursor-pointer border ${
                   subjectFilter === s
                     ? 'bg-[#102A43] text-white border-[#102A43] font-black'
                     : 'bg-[var(--rp-surface-elevated)] border-[var(--rp-border)] text-[var(--rp-text)]'
@@ -184,19 +181,19 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                     onOpenSuperCoaching?.();
                   }
                 }}
-                className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[var(--rp-border)] hover:border-[var(--rp-link)] text-left transition-colors cursor-pointer flex flex-col justify-between gap-2"
+                className="p-4 rounded-lg bg-white hover:bg-[#F7F9FB] border border-[var(--rp-border)] hover:border-[#C3CCD4] text-left transition-colors cursor-pointer flex flex-col justify-between gap-2"
               >
                 <div>
                   <div className="flex items-center justify-between text-[10px] font-bold text-[var(--rp-text-muted)] uppercase">
                     <span>{ch.classId === 'class9' ? 'Class 9' : 'Class 10'} • {ch.subjectId}</span>
-                    <span className="text-[var(--rp-amber)]">{ch.pyqHits} PYQs Mapped</span>
+                    <span className="text-[#B34A08]">{ch.pyqHits} PYQs Mapped</span>
                   </div>
                   <div className="font-bold text-xs sm:text-sm text-[var(--rp-text)] mt-1 line-clamp-2">
                     {ch.title.en}
                   </div>
                   <div className="text-[11px] text-[var(--rp-text-muted)] mt-0.5 line-clamp-1">{ch.title.hi}</div>
                 </div>
-                <div className="text-[11px] font-bold text-[var(--rp-link)] flex items-center gap-1 pt-1">
+                <div className="text-[11px] font-bold text-[#C24E0A] flex items-center gap-1 pt-1">
                   <FileText className="w-3.5 h-3.5" /> Open Interactive Notes &amp; PDF <ArrowRight className="w-3 h-3" />
                 </div>
               </a>
@@ -206,17 +203,17 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* Bottom CTA */}
-      <div className="p-4 sm:p-6 rounded-lg bg-[#FFF7F2] border-2 border-[#C24E0A]/50 shadow-[0_2px_10px_rgba(194,78,10,0.12)] flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 sm:p-6 rounded-lg bg-[#FFF7F2] border border-[#F0C9A8] flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h3 className="text-base sm:text-lg font-black text-[var(--rp-text)]">नोट्स पढ़ लिए? अब असली CBT शिफ्ट मॉक में खुद को परखें!</h3>
-          <p className="text-xs text-[var(--rp-text)] mt-0.5">1,075+ द्विभाषी मॉक टेस्ट व 21,483+ हल PYQ के साथ तुरंत तैयारी जाँचें।</p>
+          <h3 className="text-base sm:text-lg font-black text-[#102A43]">Finished revising? Test yourself in a real CBT shift mock.</h3>
+          <p className="text-xs text-[#5B6570] mt-0.5">Check your preparation instantly with 1,075+ bilingual mock tests and 21,483+ solved PYQs.</p>
         </div>
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#D9570F] text-white font-black text-sm cursor-pointer"
+          className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-sm cursor-pointer"
         >
-          Attempt Free CBT Mock →
+          Attempt Free CBT Mock
         </button>
       </div>
     </div>

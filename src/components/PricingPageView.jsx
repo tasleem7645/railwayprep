@@ -61,10 +61,9 @@ export default function PricingPageView({
   useEffect(() => {
     trackEvent('pricing_view', { has_pass_pro: hasPassPro });
   }, []);
-  const expressPlan = payments.plans?.cbat_express_15d || { price: 19, regularPrice: 99, validityDays: 15 };
-  const annualPlan = payments.plans?.pass_pro_annual || { price: payments.passProPrice, regularPrice: payments.passProRegularPrice, validityDays: payments.passProValidityDays };
-  const mahaPlan = payments.plans?.maha_pack_vip || { price: 149, regularPrice: 999, validityDays: 365 };
-  const offPct = (plan) => Math.round((1 - plan.price / plan.regularPrice) * 100);
+  const expressPlan = payments.plans?.cbat_express_15d || { price: 19, validityDays: 15 };
+  const annualPlan = payments.plans?.pass_pro_annual || { price: payments.passProPrice, validityDays: payments.passProValidityDays };
+  const mahaPlan = payments.plans?.maha_pack_vip || { price: 149, validityDays: 365 };
 
   const handleLink = (e, routeKey) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateRoute) {
@@ -105,9 +104,7 @@ export default function PricingPageView({
               Pass Pro — ₹{payments.passProPrice}/year
             </h2>
             <p className="mt-1.5 text-[13.5px] text-white/80 tabular-nums">
-              <span className="line-through">₹{payments.passProRegularPrice}</span>
-              <span className="font-bold text-[#F5C6A5]"> · {offPct(annualPlan)}% OFF</span>
-              {' '}· Validity {annualPlan.validityDays} days · One-time payment, no auto-renewal
+              Validity {annualPlan.validityDays} days · One-time payment · No auto-renewal · No hidden charges
             </p>
             <p className="mt-3 text-[14px] leading-relaxed text-white/85">
               Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
@@ -151,8 +148,8 @@ export default function PricingPageView({
                   <span className="block text-xs text-[#5B6570]">Validity {expressPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block text-[15px] font-bold text-[#102A43]">₹{expressPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{expressPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-bold text-[#C24E0A]">{offPct(expressPlan)}% OFF</span>
+                  <span className="block text-[15px] font-bold text-[#102A43]">₹{expressPlan.price}</span>
+                  <span className="block text-[11px] font-semibold text-[#5B6570]">One-time payment</span>
                 </span>
               </button>
               <div className="flex items-center gap-3 px-4 py-3.5 bg-[#FFF7F0]" aria-current="true">
@@ -162,8 +159,8 @@ export default function PricingPageView({
                   <span className="block text-xs text-[#5B6570]">Validity {annualPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block text-[15px] font-bold text-[#102A43]">₹{annualPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{annualPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-bold text-[#C24E0A]">{offPct(annualPlan)}% OFF</span>
+                  <span className="block text-[15px] font-bold text-[#102A43]">₹{annualPlan.price}</span>
+                  <span className="block text-[11px] font-semibold text-[#5B6570]">One-time payment</span>
                 </span>
               </div>
               <button
@@ -177,8 +174,8 @@ export default function PricingPageView({
                   <span className="block text-xs text-[#5B6570]">Validity {mahaPlan.validityDays} days</span>
                 </span>
                 <span className="text-right shrink-0">
-                  <span className="block text-[15px] font-bold text-[#102A43]">₹{mahaPlan.price} <span className="text-xs font-normal text-[#5B6570] line-through">₹{mahaPlan.regularPrice}</span></span>
-                  <span className="block text-[11px] font-bold text-[#C24E0A]">{offPct(mahaPlan)}% OFF</span>
+                  <span className="block text-[15px] font-bold text-[#102A43]">₹{mahaPlan.price}</span>
+                  <span className="block text-[11px] font-semibold text-[#5B6570]">One-time payment</span>
                 </span>
               </button>
             </div>

@@ -34,18 +34,18 @@ function Share({text,path}) {
 }
 function Cta({nav,lang,shareText,path}) {
   const hi = lang==='hi';
-  return <section className="rounded-2xl border border-orange-500/40 bg-orange-500/10 p-5 space-y-3">
-    <h2 className="text-xl font-black text-white">{hi?'अब मुफ़्त मॉक टेस्ट दें':'Start a Free Mock Test'}</h2>
-    <p className="text-sm text-slate-300">{hi?'बिना लॉगिन पहला मॉक टेस्ट शुरू करें। यदि आपको यह उपयोगी लगे, तो PRO केवल ₹49 में पूरे एक वर्ष के लिए उपलब्ध है, सभी परीक्षाओं के साथ और बिना किसी ऑटो-डेबिट के।':'Start your first mock test without logging in. If you find it useful, PRO is available for just ₹49 for a full year, covering all exams, with no auto-debit.'}</p>
+  return <section className="rounded-2xl border border-[#F3C9A8] bg-[#FFF7F0] p-5 space-y-3">
+    <h2 className="text-xl font-black text-[#102A43]">{hi?'अब मुफ़्त मॉक टेस्ट दें':'Start a Free Mock Test'}</h2>
+    <p className="text-sm text-[#3D4A57]">{hi?'बिना लॉगिन पहला मॉक टेस्ट शुरू करें। यदि आपको यह उपयोगी लगे, तो PRO केवल ₹49 में पूरे एक वर्ष के लिए उपलब्ध है, सभी परीक्षाओं के साथ और बिना किसी ऑटो-डेबिट के।':'Start your first mock test without logging in. If you find it useful, PRO is available for just ₹49 for a full year, covering all exams, with no auto-debit.'}</p>
     <div className="flex flex-wrap gap-2">
       <button onClick={()=>nav('mock-tests')} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi?'मुफ़्त मॉक टेस्ट शुरू करें':'Start a Free Mock Test'}</button>
-      <button onClick={()=>nav('pricing')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'PRO ₹49/वर्ष देखें':'View PRO at ₹49/year'}</button>
+      <button onClick={()=>nav('pricing')} className="px-4 py-2.5 rounded-xl border border-[#C9DCEC] text-[#102A43] font-bold">{hi?'PRO ₹49/वर्ष देखें':'View PRO at ₹49/year'}</button>
     </div>
     {shareText && <Share text={shareText} path={path} />}
   </section>;
 }
-const inp = 'w-full rounded-xl border border-slate-600 bg-slate-900 px-3 py-2.5 text-white';
-const card = 'rounded-2xl border border-slate-700 bg-slate-900/70 p-5 space-y-4';
+const inp = 'w-full rounded-xl border border-[#C9DCEC] bg-white px-3 py-2.5 text-[#1C2733]';
+const card = 'rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
 
 const EDU = [['10th','Class 10 pass',1],['12th','Class 12 pass',2],['iti','Class 10 + ITI',3],['diploma','Diploma / Engineering',4],['graduate','Graduate',5],['btech','B.Tech / B.Sc (Engg/Science)',6]];
 const EDU_REQ = {
@@ -61,16 +61,16 @@ function Eligibility({lang,nav}) {
   const eduLevel = EDU.find(e=>e[0]===edu)?.[2]||1;
   return <div className="space-y-5"><div className={card}>
     <div className="grid sm:grid-cols-3 gap-3">
-      <label className="text-sm text-slate-300">{hi?'जन्म तिथि (DOB)':'Date of Birth (DOB)'}<input type="date" className={inp} value={dob} onChange={e=>setDob(e.target.value)} /></label>
-      <label className="text-sm text-slate-300">{hi?'शिक्षा':'Education'}<select className={inp} value={edu} onChange={e=>setEdu(e.target.value)}>{EDU.map(e=><option key={e[0]} value={e[0]}>{e[1]}</option>)}</select></label>
-      <label className="text-sm text-slate-300">{hi?'श्रेणी':'Category'}<select className={inp} value={cat} onChange={e=>setCat(e.target.value)}>{AGE_RELAXATION_CATEGORIES.map(c=><option key={c.id} value={c.id}>{c.label} (+{c.years} {hi?'वर्ष':'years'})</option>)}</select></label>
+      <label className="text-sm text-[#3D4A57]">{hi?'जन्म तिथि (DOB)':'Date of Birth (DOB)'}<input type="date" className={inp} value={dob} onChange={e=>setDob(e.target.value)} /></label>
+      <label className="text-sm text-[#3D4A57]">{hi?'शिक्षा':'Education'}<select className={inp} value={edu} onChange={e=>setEdu(e.target.value)}>{EDU.map(e=><option key={e[0]} value={e[0]}>{e[1]}</option>)}</select></label>
+      <label className="text-sm text-[#3D4A57]">{hi?'श्रेणी':'Category'}<select className={inp} value={cat} onChange={e=>setCat(e.target.value)}>{AGE_RELAXATION_CATEGORIES.map(c=><option key={c.id} value={c.id}>{c.label} (+{c.years} {hi?'वर्ष':'years'})</option>)}</select></label>
     </div>
-    <p className="text-xs text-slate-400">{hi?`आयु की गणना 1 जुलाई 2026 की तिथि के अनुसार की गई है। अंतिम अद्यतन: ${UPDATED}। यह केवल मार्गदर्शन है — आवेदन करने से पहले आधिकारिक अधिसूचना से पुष्टि अवश्य करें।`:`Age is calculated as on 1 July 2026. Last updated: ${UPDATED}. This is guidance only — please confirm the details in the official notification before applying.`}</p>
-    {res && <div className="space-y-2"><p className="font-bold text-white">{hi?`आपकी आयु: ${res.age.years} वर्ष ${res.age.months} माह ${res.age.days} दिन`:`Your age: ${res.age.years} years ${res.age.months} months ${res.age.days} days`}</p>
+    <p className="text-xs text-[#5B6570]">{hi?`आयु की गणना 1 जुलाई 2026 की तिथि के अनुसार की गई है। अंतिम अद्यतन: ${UPDATED}। यह केवल मार्गदर्शन है — आवेदन करने से पहले आधिकारिक अधिसूचना से पुष्टि अवश्य करें।`:`Age is calculated as on 1 July 2026. Last updated: ${UPDATED}. This is guidance only — please confirm the details in the official notification before applying.`}</p>
+    {res && <div className="space-y-2"><p className="font-bold text-[#102A43]">{hi?`आपकी आयु: ${res.age.years} वर्ष ${res.age.months} माह ${res.age.days} दिन`:`Your age: ${res.age.years} years ${res.age.months} months ${res.age.days} days`}</p>
       {res.rows.map(r=>{const req=EDU_REQ[r.exam]||[1,'']; const ok=r.status==='eligible'&&eduLevel>=req[0];
-        return <div key={r.exam} className="flex flex-wrap justify-between gap-2 rounded-xl bg-slate-800 p-3 text-sm">
-          <span className="text-slate-200"><b>{r.exam}</b> — {r.post}<br/><span className="text-slate-400">{hi?'आवश्यक शिक्षा':'Required'}: {req[1]} • {hi?'आयु':'Age'} {r.minAge}–{r.allowedMax} {hi?'वर्ष':'years'}</span></span>
-          <span className={ok?'text-emerald-300 font-black':'text-amber-300 font-bold'}>{ok?(hi?'✓ आप पात्र प्रतीत होते हैं':'✓ Likely eligible'):r.status!=='eligible'?(r.status==='underage'?(hi?'आयु न्यूनतम सीमा से कम है':'Below the minimum age'):(hi?'आयु अधिकतम सीमा से अधिक है':'Above the maximum age')):(hi?'शिक्षा संबंधी आवश्यकता पूरी नहीं होती':'Education requirement not met')}</span>
+        return <div key={r.exam} className="flex flex-wrap justify-between gap-2 rounded-xl bg-[#EFF5FB] p-3 text-sm">
+          <span className="text-[#3D4A57]"><b>{r.exam}</b> — {r.post}<br/><span className="text-[#5B6570]">{hi?'आवश्यक शिक्षा':'Required'}: {req[1]} • {hi?'आयु':'Age'} {r.minAge}–{r.allowedMax} {hi?'वर्ष':'years'}</span></span>
+          <span className={ok?'text-[#1E7A46] font-black':'text-[#B34A08] font-bold'}>{ok?(hi?'✓ आप पात्र प्रतीत होते हैं':'✓ Likely eligible'):r.status!=='eligible'?(r.status==='underage'?(hi?'आयु न्यूनतम सीमा से कम है':'Below the minimum age'):(hi?'आयु अधिकतम सीमा से अधिक है':'Above the maximum age')):(hi?'शिक्षा संबंधी आवश्यकता पूरी नहीं होती':'Education requirement not met')}</span>
         </div>;})}
     </div>}
   </div><Cta nav={nav} lang={lang} path="/tools/railway-eligibility-checker" shareText="I checked my railway exam eligibility on RailwayPrep. You can check yours without logging in:" /></div>;
@@ -82,16 +82,16 @@ function Salary({lang,nav}) {
   const fmt=n=>'₹'+Number(n||0).toLocaleString('en-IN');
   return <div className="space-y-5"><div className={card}>
     <div className="grid sm:grid-cols-3 gap-3">
-      <label className="text-sm text-slate-300">{hi?'पद / वेतन स्तर':'Post / Pay Level'}<select className={inp} value={level} onChange={e=>setLevel(e.target.value)}>{RAILWAY_PAY_LEVELS.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
-      <label className="text-sm text-slate-300">{hi?'शहर (HRA श्रेणी)':'City (HRA class)'}<select className={inp} value={city} onChange={e=>setCity(e.target.value)}><option value="X">{hi?'X — बड़ा शहर':'X — Large city'}</option><option value="Y">{hi?'Y — मध्यम आकार का शहर':'Y — Medium-sized city'}</option><option value="Z">{hi?'Z — छोटा शहर / गाँव':'Z — Small town / village'}</option></select></label>
-      <label className="text-sm text-slate-300">DA %<input type="number" className={inp} value={da} onChange={e=>setDa(e.target.value)} /></label>
+      <label className="text-sm text-[#3D4A57]">{hi?'पद / वेतन स्तर':'Post / Pay Level'}<select className={inp} value={level} onChange={e=>setLevel(e.target.value)}>{RAILWAY_PAY_LEVELS.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+      <label className="text-sm text-[#3D4A57]">{hi?'शहर (HRA श्रेणी)':'City (HRA class)'}<select className={inp} value={city} onChange={e=>setCity(e.target.value)}><option value="X">{hi?'X — बड़ा शहर':'X — Large city'}</option><option value="Y">{hi?'Y — मध्यम आकार का शहर':'Y — Medium-sized city'}</option><option value="Z">{hi?'Z — छोटा शहर / गाँव':'Z — Small town / village'}</option></select></label>
+      <label className="text-sm text-[#3D4A57]">DA %<input type="number" className={inp} value={da} onChange={e=>setDa(e.target.value)} /></label>
     </div>
-    <div className="rounded-xl bg-slate-800 p-4 space-y-1 text-sm text-slate-200">
-      <p className="text-2xl font-black text-white">{hi?'अनुमानित इन-हैंड वेतन':'Estimated in-hand salary'}: {fmt(r.estimatedInHand)}/{hi?'माह':'month'}</p>
+    <div className="rounded-xl bg-[#EFF5FB] p-4 space-y-1 text-sm text-[#3D4A57]">
+      <p className="text-2xl font-black text-[#102A43]">{hi?'अनुमानित इन-हैंड वेतन':'Estimated in-hand salary'}: {fmt(r.estimatedInHand)}/{hi?'माह':'month'}</p>
       <p>Basic {fmt(r.basicPay)} • DA {fmt(r.daAmount)} • HRA {fmt(r.hraAmount)} • Transport {fmt(r.transportAllowance)}{r.runningAllowance?` • ${hi?'रनिंग भत्ता (अनुमानित)':'Running allowance (estimate)'} ${fmt(r.runningAllowance)}`:''}</p>
       <p>{hi?'अनुमानित सकल वेतन':'Estimated gross salary'} {fmt(r.grossSalary)} • {hi?'NPS / कटौती (अनुमानित)':'NPS / deductions (estimate)'} {fmt((r.npsDeduction||0)+(r.miscDeductions||0))}</p>
     </div>
-    <p className="text-xs text-slate-400">{hi?`यह 7वें केंद्रीय वेतन आयोग की सामान्य गणना पर आधारित अनुमान है, आधिकारिक वेतन नहीं। वास्तविक राशि नियुक्ति स्थान, शहर, DA और कटौतियों के अनुसार बदल सकती है। अंतिम अद्यतन: ${UPDATED}।`:`This is an estimate based on the general 7th CPC calculation, not an official salary figure. The actual amount may vary with posting, city, DA and deductions. Last updated: ${UPDATED}.`}</p>
+    <p className="text-xs text-[#5B6570]">{hi?`यह 7वें केंद्रीय वेतन आयोग की सामान्य गणना पर आधारित अनुमान है, आधिकारिक वेतन नहीं। वास्तविक राशि नियुक्ति स्थान, शहर, DA और कटौतियों के अनुसार बदल सकती है। अंतिम अद्यतन: ${UPDATED}।`:`This is an estimate based on the general 7th CPC calculation, not an official salary figure. The actual amount may vary with posting, city, DA and deductions. Last updated: ${UPDATED}.`}</p>
   </div><Cta nav={nav} lang={lang} path="/tools/railway-salary-calculator" shareText={`The estimated in-hand salary for Railway ${r.preset.label} is ${fmt(r.estimatedInHand)} per month. Calculate the estimate for your post:`} /></div>;
 }
 function Marks({lang,nav}) {
@@ -101,13 +101,13 @@ function Marks({lang,nav}) {
   const lo=Math.max(0,raw-2), hiRange=Math.min(total,raw+4); const acc=(Number(c)+Number(w))?Math.round(100*Number(c)/(Number(c)+Number(w))):0;
   return <div className="space-y-5"><div className={card}>
     <div className="grid grid-cols-3 gap-3">
-      {[[hi?'सही उत्तर':'Correct answers',c,setC],[hi?'गलत उत्तर':'Incorrect answers',w,setW],[hi?'छोड़े गए प्रश्न':'Unattempted questions',s,setS]].map(([l,v,f])=><label key={l} className="text-sm text-slate-300">{l}<input type="number" min="0" className={inp} value={v} onChange={e=>f(e.target.value)} /></label>)}
+      {[[hi?'सही उत्तर':'Correct answers',c,setC],[hi?'गलत उत्तर':'Incorrect answers',w,setW],[hi?'छोड़े गए प्रश्न':'Unattempted questions',s,setS]].map(([l,v,f])=><label key={l} className="text-sm text-[#3D4A57]">{l}<input type="number" min="0" className={inp} value={v} onChange={e=>f(e.target.value)} /></label>)}
     </div>
-    <div className="rounded-xl bg-slate-800 p-4 text-slate-200 space-y-1">
-      <p className="text-2xl font-black text-white">Raw score: {raw.toFixed(2)} / {total}</p>
+    <div className="rounded-xl bg-[#EFF5FB] p-4 text-[#3D4A57] space-y-1">
+      <p className="text-2xl font-black text-[#102A43]">Raw score: {raw.toFixed(2)} / {total}</p>
       <p>{hi?'सटीकता':'Accuracy'}: {acc}% • {hi?'ऋणात्मक अंकन: प्रत्येक गलत उत्तर पर −1/3':'Negative marking: −1/3 for each incorrect answer'}</p>
       <p>{hi?'नॉर्मलाइज़ेशन के बाद अनुमानित सीमा':'Estimated range after normalisation'}: <b>{lo.toFixed(1)} – {hiRange.toFixed(1)}</b></p>
-      <p className="text-xs text-slate-400">{hi?'नॉर्मलाइज़ेशन शिफ्ट की कठिनाई पर निर्भर करता है; सभी शिफ्टों के आँकड़ों के बिना कोई भी निश्चित अंक या रैंक नहीं बता सकता। इसलिए हम अनुमानित सीमा देते हैं, कोई भ्रामक रैंक नहीं।':'Normalisation depends on the difficulty of each shift. Without data from all shifts, no one can state an exact score or rank, so we provide an estimated range rather than a misleading rank.'}</p>
+      <p className="text-xs text-[#5B6570]">{hi?'नॉर्मलाइज़ेशन शिफ्ट की कठिनाई पर निर्भर करता है; सभी शिफ्टों के आँकड़ों के बिना कोई भी निश्चित अंक या रैंक नहीं बता सकता। इसलिए हम अनुमानित सीमा देते हैं, कोई भ्रामक रैंक नहीं।':'Normalisation depends on the difficulty of each shift. Without data from all shifts, no one can state an exact score or rank, so we provide an estimated range rather than a misleading rank.'}</p>
     </div>
   </div><Cta nav={nav} lang={lang} path="/tools/railway-marks-normalisation-calculator" shareText={`My railway raw score is ${raw.toFixed(1)}/${total}. Calculate your score without logging in:`} /></div>;
 }
@@ -116,12 +116,12 @@ function Zone({lang,nav}) {
   const hi = lang==='hi';
   const [slug,setSlug]=useState('gorakhpur'); const z=RRB_ZONE_SEO_ENTRIES.find(x=>x.slug===slug);
   return <div className="space-y-5"><div className={card}>
-    <label className="text-sm text-slate-300">{hi?'अपना राज्य / क्षेत्र चुनें':'Select your state / region'}<select className={inp} value={slug} onChange={e=>setSlug(e.target.value)}>{STATES.map(([l,s])=><option key={s+l} value={s}>{l}</option>)}</select></label>
-    {z && <div className="rounded-xl bg-slate-800 p-4 space-y-2 text-slate-200">
-      <p className="text-xl font-black text-white">{z.name}</p><p className="text-sm">{z.railwayZone} • {z.states}</p>
+    <label className="text-sm text-[#3D4A57]">{hi?'अपना राज्य / क्षेत्र चुनें':'Select your state / region'}<select className={inp} value={slug} onChange={e=>setSlug(e.target.value)}>{STATES.map(([l,s])=><option key={s+l} value={s}>{l}</option>)}</select></label>
+    {z && <div className="rounded-xl bg-[#EFF5FB] p-4 space-y-2 text-[#3D4A57]">
+      <p className="text-xl font-black text-[#102A43]">{z.name}</p><p className="text-sm">{z.railwayZone} • {z.states}</p>
       <div className="flex flex-wrap gap-2"><button onClick={()=>nav(z.routeKey)} className="px-3 py-2 rounded-lg bg-[#C24E0A] text-white font-bold text-sm">{hi?'इस ज़ोन का पृष्ठ देखें':'View this zone page'}</button>
-      <a href={z.officialUrl} target="_blank" rel="noreferrer" className="px-3 py-2 rounded-lg border border-slate-500 text-white text-sm font-bold">{hi?'आधिकारिक वेबसाइट':'Official website'}</a></div>
-      <p className="text-xs text-slate-400">{hi?'ज़ोन का चयन आपका निर्णय है; आवेदन में केवल एक RRB चुनें और आधिकारिक अधिसूचना अवश्य पढ़ें।':'Choosing a zone is your decision. Select only one RRB in your application and read the official notification carefully.'}</p>
+      <a href={z.officialUrl} target="_blank" rel="noreferrer" className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi?'आधिकारिक वेबसाइट':'Official website'}</a></div>
+      <p className="text-xs text-[#5B6570]">{hi?'ज़ोन का चयन आपका निर्णय है; आवेदन में केवल एक RRB चुनें और आधिकारिक अधिसूचना अवश्य पढ़ें।':'Choosing a zone is your decision. Select only one RRB in your application and read the official notification carefully.'}</p>
     </div>}
   </div><Cta nav={nav} lang={lang} path="/tools/rrb-zone-finder" shareText="Find your RRB zone without logging in:" /></div>;
 }
@@ -134,12 +134,12 @@ function Typing({lang,nav}) {
   const correct=[...text].filter((ch,i)=>ch===PASSAGE[i]).length;
   const wpm=secs?Math.round((correct/5)/(secs/60)):0; const acc=text.length?Math.round(100*correct/text.length):100;
   return <div className="space-y-5"><div className={card}>
-    <p className="rounded-xl bg-slate-800 p-4 text-slate-200 leading-relaxed">{PASSAGE}</p>
+    <p className="rounded-xl bg-[#EFF5FB] p-4 text-[#3D4A57] leading-relaxed">{PASSAGE}</p>
     <textarea disabled={done} rows={4} className={inp} placeholder={hi?'यहाँ टाइप करना शुरू करें — समय स्वतः प्रारंभ हो जाएगा (60 सेकंड)':'Start typing here — the timer will begin automatically (60 seconds)'} value={text}
       onChange={e=>{ if(!start) setStart(Date.now()); setText(e.target.value.slice(0,PASSAGE.length)); if(e.target.value.length>=PASSAGE.length) setDone(true); }} />
-    <p className="text-white font-bold">{hi?'गति':'Speed'}: {wpm} WPM • {hi?'सटीकता':'Accuracy'}: {acc}% {done?(hi?'• समय समाप्त / पूर्ण':'• Time ended / completed'):''}</p>
-    <button onClick={()=>{setText('');setStart(null);setDone(false);}} className="px-3 py-2 rounded-lg border border-slate-500 text-white text-sm font-bold">{hi?'पुनः प्रयास करें':'Try again'}</button>
-    <p className="text-xs text-slate-400">{hi?'ALP CBAT की तैयारी के लिए हमारा मुफ़्त सिमुलेटर भी उपलब्ध है: ':'Our free simulator for ALP CBAT preparation is also available: '}<button className="underline text-orange-300" onClick={()=>nav('tools/alp-cbat-psycho-test')}>{hi?'CBAT साइको टेस्ट खोलें':'Open the CBAT Psycho Test'}</button></p>
+    <p className="text-[#102A43] font-bold">{hi?'गति':'Speed'}: {wpm} WPM • {hi?'सटीकता':'Accuracy'}: {acc}% {done?(hi?'• समय समाप्त / पूर्ण':'• Time ended / completed'):''}</p>
+    <button onClick={()=>{setText('');setStart(null);setDone(false);}} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold">{hi?'पुनः प्रयास करें':'Try again'}</button>
+    <p className="text-xs text-[#5B6570]">{hi?'ALP CBAT की तैयारी के लिए हमारा मुफ़्त सिमुलेटर भी उपलब्ध है: ':'Our free simulator for ALP CBAT preparation is also available: '}<button className="underline text-[#B34A08]" onClick={()=>nav('tools/alp-cbat-psycho-test')}>{hi?'CBAT साइको टेस्ट खोलें':'Open the CBAT Psycho Test'}</button></p>
   </div><Cta nav={nav} lang={lang} path="/tools/railway-typing-test" shareText={`My typing speed is ${wpm} WPM with ${acc}% accuracy. Take the test without logging in:`} /></div>;
 }
 // Contribution type values are submitted to the backend (issue_type), so they
@@ -186,22 +186,22 @@ function Contribute({lang,nav}) {
   return <div className="space-y-5">
     <div className="grid sm:grid-cols-2 gap-3">
       {rewardCards.map(([enTitle,hiTitle,enPoints,hiPoints])=>
-      <div key={enTitle} className="rounded-2xl border border-slate-700 bg-slate-900/70 p-4"><p className="font-black text-white">{hi?hiTitle:enTitle}</p><p className="text-orange-300 font-bold text-sm">{hi?hiPoints:enPoints} ({hi?'समीक्षा के बाद':'after review'})</p></div>)}
+      <div key={enTitle} className="rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4"><p className="font-black text-[#102A43]">{hi?hiTitle:enTitle}</p><p className="text-[#B34A08] font-bold text-sm">{hi?hiPoints:enPoints} ({hi?'समीक्षा के बाद':'after review'})</p></div>)}
     </div>
-    <div className={card}><h2 className="font-black text-white text-lg">{hi?'पॉइंट कैसे कार्य करते हैं':'How points work'}</h2>
-      <ul className="list-disc pl-5 text-sm text-slate-300 space-y-1">
+    <div className={card}><h2 className="font-black text-[#102A43] text-lg">{hi?'पॉइंट कैसे कार्य करते हैं':'How points work'}</h2>
+      <ul className="list-disc pl-5 text-sm text-[#3D4A57] space-y-1">
         {pointRules.map(rule=><li key={rule}>{rule}</li>)}
       </ul>
-      <div className="rounded-xl bg-slate-800 p-4 text-sm text-slate-300"><b className="text-white">{hi?'इस सप्ताह के शीर्ष योगदानकर्ता:':'Top contributors this week:'}</b> {hi?'अभी कोई नहीं है — आप पहले योगदानकर्ता बन सकते हैं। हम कोई काल्पनिक नाम प्रकाशित नहीं करते।':'There are none yet — you could be the first contributor. We do not publish invented names.'}</div>
+      <div className="rounded-xl bg-[#EFF5FB] p-4 text-sm text-[#3D4A57]"><b className="text-[#102A43]">{hi?'इस सप्ताह के शीर्ष योगदानकर्ता:':'Top contributors this week:'}</b> {hi?'अभी कोई नहीं है — आप पहले योगदानकर्ता बन सकते हैं। हम कोई काल्पनिक नाम प्रकाशित नहीं करते।':'There are none yet — you could be the first contributor. We do not publish invented names.'}</div>
     </div>
     <form onSubmit={submit} className={card}>
-      <h2 className="font-black text-white text-lg">{hi?'योगदान भेजें':'Submit a contribution'}</h2>
+      <h2 className="font-black text-[#102A43] text-lg">{hi?'योगदान भेजें':'Submit a contribution'}</h2>
       <select className={inp} value={type} onChange={e=>setType(e.target.value)}>{CONTRIBUTION_TYPES.map(([value,enLabel,hiLabel])=><option key={value} value={value}>{hi?hiLabel:enLabel}</option>)}</select>
       <input required className={inp} placeholder={hi?'प्रश्न / नोट्स का संक्षिप्त शीर्षक':'Short title for the question / notes'} value={title} onChange={e=>setTitle(e.target.value)} />
       <textarea required rows={5} className={inp} placeholder={hi?'संपूर्ण विवरण लिखें: प्रश्न, सही उत्तर, व्याख्या सहित समाधान, और यदि ज्ञात हो तो परीक्षा/शिफ्ट':'Write the full details: the question, the correct answer, an explained solution, and the exam/shift if known'} value={details} onChange={e=>setDetails(e.target.value)} />
       <input className={inp} placeholder={hi?'नाम / ईमेल (पॉइंट के लिए, वैकल्पिक)':'Name / email (for points, optional)'} value={contact} onChange={e=>setContact(e.target.value)} />
       <button disabled={busy} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{busy?(hi?'भेजा जा रहा है…':'Submitting…'):(hi?'योगदान भेजें':'Submit contribution')}</button>
-      {msg && <p className="text-sm text-emerald-300">{msg}</p>}
+      {msg && <p className="text-sm text-[#1E7A46]">{msg}</p>}
     </form>
     <Cta nav={nav} lang={lang} path="/contribute" shareText="Help improve questions on RailwayPrep, earn points and gain PRO access days:" />
   </div>;
@@ -211,28 +211,28 @@ function OpenBank({lang,nav}) {
   const snippet='<a href="https://railwayprep.com/pyq-explorer">Railway PYQ — RailwayPrep PRO</a>';
   return <div className="space-y-5"><div className={card}>
     {hi
-      ? <p className="text-slate-200">शिक्षक, ब्लॉग और Telegram चैनल संचालक हमारे खुले PYQ पृष्ठ अपने विद्यार्थियों के साथ साझा कर सकते हैं। शर्त केवल यह है: <b className="text-white">RailwayPrep PRO का नाम और लिंक</b> साथ रहे, प्रश्न-उत्तर में कोई परिवर्तन न किया जाए, और यह न कहा जाए कि यह आधिकारिक RRB वेबसाइट है।</p>
-      : <p className="text-slate-200">Teachers, blogs and Telegram channel owners may share our open PYQ pages with their students. The only conditions are that the <b className="text-white">RailwayPrep PRO name and link</b> remain in place, the questions and answers are not altered, and it is not presented as an official RRB website.</p>}
+      ? <p className="text-[#3D4A57]">शिक्षक, ब्लॉग और Telegram चैनल संचालक हमारे खुले PYQ पृष्ठ अपने विद्यार्थियों के साथ साझा कर सकते हैं। शर्त केवल यह है: <b className="text-[#102A43]">RailwayPrep PRO का नाम और लिंक</b> साथ रहे, प्रश्न-उत्तर में कोई परिवर्तन न किया जाए, और यह न कहा जाए कि यह आधिकारिक RRB वेबसाइट है।</p>
+      : <p className="text-[#3D4A57]">Teachers, blogs and Telegram channel owners may share our open PYQ pages with their students. The only conditions are that the <b className="text-[#102A43]">RailwayPrep PRO name and link</b> remain in place, the questions and answers are not altered, and it is not presented as an official RRB website.</p>}
     <div className="flex flex-wrap gap-2">
       <button onClick={()=>nav('pyq-explorer')} className="px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black">{hi?'PYQ बैंक खोलें':'Open PYQ Bank'}</button>
-      <button onClick={()=>nav('contribute')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'प्रश्न का योगदान दें':'Contribute a Question'}</button>
-      <button onClick={()=>nav(hi?'hi/daily-quiz-widget':'daily-quiz-widget')} className="px-4 py-2.5 rounded-xl border border-slate-500 text-white font-bold">{hi?'दैनिक प्रश्नोत्तरी विजेट लगाएँ':'Embed the Daily Quiz Widget'}</button>
+      <button onClick={()=>nav('contribute')} className="px-4 py-2.5 rounded-xl border border-[#C9DCEC] text-[#102A43] font-bold">{hi?'प्रश्न का योगदान दें':'Contribute a Question'}</button>
+      <button onClick={()=>nav(hi?'hi/daily-quiz-widget':'daily-quiz-widget')} className="px-4 py-2.5 rounded-xl border border-[#C9DCEC] text-[#102A43] font-bold">{hi?'दैनिक प्रश्नोत्तरी विजेट लगाएँ':'Embed the Daily Quiz Widget'}</button>
     </div>
-    <label className="text-sm text-slate-300 block">{hi?'अपनी वेबसाइट पर लगाने के लिए लिंक कोड':'Link code to add to your website'}<textarea readOnly rows={2} className={inp} value={snippet} onFocus={e=>e.target.select()} /></label>
-    <p className="text-xs text-slate-400">{hi?'विद्यार्थियों द्वारा भेजे गए नोट्स और प्रश्न समीक्षा के बाद ही खुले बैंक में योगदानकर्ता के नाम सहित शामिल किए जाएँगे।':'Notes and questions submitted by students will be added to the open bank only after review, with the contributor’s name.'}</p>
+    <label className="text-sm text-[#3D4A57] block">{hi?'अपनी वेबसाइट पर लगाने के लिए लिंक कोड':'Link code to add to your website'}<textarea readOnly rows={2} className={inp} value={snippet} onFocus={e=>e.target.select()} /></label>
+    <p className="text-xs text-[#5B6570]">{hi?'विद्यार्थियों द्वारा भेजे गए नोट्स और प्रश्न समीक्षा के बाद ही खुले बैंक में योगदानकर्ता के नाम सहित शामिल किए जाएँगे।':'Notes and questions submitted by students will be added to the open bank only after review, with the contributor’s name.'}</p>
   </div><Cta nav={nav} lang={lang} path="/open-question-bank" shareText="Use open railway PYQs with credit and a link:" /></div>;
 }
 function Hub({lang,nav}) {
   const hi = lang==='hi';
   return <div className="space-y-5">
     <div className="grid sm:grid-cols-2 gap-3">{TOOLS.map(([route,en,hiTitle,enDesc,hiDesc])=>
-      <button key={route} onClick={()=>nav(hi?`hi/${route}`:route)} className="text-left rounded-2xl border border-slate-700 bg-slate-900/70 p-5 hover:border-orange-500/60">
-        <p className="font-black text-white text-lg">{hi?hiTitle:en}</p><p className="text-sm text-slate-300 mt-1">{hi?hiDesc:enDesc}</p>
-        <p className="text-orange-300 font-bold text-sm mt-2">{hi?'मुफ़्त टूल खोलें →':'Open free tool →'}</p></button>)}
+      <button key={route} onClick={()=>nav(hi?`hi/${route}`:route)} className="text-left rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 hover:border-[#C24E0A]">
+        <p className="font-black text-[#102A43] text-lg">{hi?hiTitle:en}</p><p className="text-sm text-[#3D4A57] mt-1">{hi?hiDesc:enDesc}</p>
+        <p className="text-[#B34A08] font-bold text-sm mt-2">{hi?'मुफ़्त टूल खोलें →':'Open free tool →'}</p></button>)}
     </div>
-    <div className={card}><h2 className="font-black text-white">{hi?'अन्य मुफ़्त टूल्स':'More free tools'}</h2>
+    <div className={card}><h2 className="font-black text-[#102A43]">{hi?'अन्य मुफ़्त टूल्स':'More free tools'}</h2>
       <div className="flex flex-wrap gap-2">{[['tools/rrb-answer-key-calculator','Answer Key Checker'],['tools/alp-cbat-psycho-test','CBAT Simulator'],['tools/rrb-photo-signature-resizer','Photo Resizer'],['tools/rrb-admit-card-links','Admit Card Links'],['daily-quiz','Daily Quiz']].map(([r,l])=>
-      <button key={r} onClick={()=>nav(r)} className="px-3 py-2 rounded-lg border border-slate-600 text-slate-200 text-sm font-bold">{l}</button>)}</div>
+      <button key={r} onClick={()=>nav(r)} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#3D4A57] text-sm font-bold">{l}</button>)}</div>
     </div>
     <Cta nav={nav} lang={lang} path="/tools/free-railway-tools" shareText="Free tools for railway exam preparation — eligibility, salary, marks, zone finder and typing test, all without logging in:" />
   </div>;
@@ -250,9 +250,9 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab}) {
   const title=(TITLES[key]||TITLES['tools/free-railway-tools'])[hi?1:0];
   return <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
     <header className="space-y-2">
-      <p className="text-xs font-black tracking-wider text-orange-300">RAILWAYPREP PRO • {hi?'मुफ़्त टूल • लॉगिन आवश्यक नहीं':'FREE TOOL • NO LOGIN REQUIRED'}</p>
-      <h1 className="text-3xl sm:text-4xl font-black text-white">{title}</h1>
-      <p className="text-slate-300 text-sm">{hi?'अंतिम अद्यतन':'Last updated'}: {UPDATED} • Hindi + English • <button className="underline text-orange-300 font-bold" onClick={()=>nav(hi?key:`hi/${key}`)}>{hi?'View in English':'हिंदी में देखें'}</button></p>
+      <p className="text-xs font-black tracking-wider text-[#B34A08]">RAILWAYPREP PRO • {hi?'मुफ़्त टूल • लॉगिन आवश्यक नहीं':'FREE TOOL • NO LOGIN REQUIRED'}</p>
+      <h1 className="text-3xl sm:text-4xl font-black text-[#102A43]">{title}</h1>
+      <p className="text-[#3D4A57] text-sm">{hi?'अंतिम अद्यतन':'Last updated'}: {UPDATED} • Hindi + English • <button className="underline text-[#B34A08] font-bold" onClick={()=>nav(hi?key:`hi/${key}`)}>{hi?'View in English':'हिंदी में देखें'}</button></p>
     </header>
     {key==='tools/free-railway-tools' && <Hub lang={lang} nav={nav} />}
     {key==='tools/railway-eligibility-checker' && <Eligibility lang={lang} nav={nav} />}

@@ -10,6 +10,7 @@ import {
   buildFaqPageSchema,
   injectPageJsonLd,
 } from '../utils/seoConfig';
+import { SEO_PAGE, SEO_CARD } from './SeoTemplateShell';
 
 // Topic-wise PYQ landing page (/pyq/<slug>). Counts come from
 // PYQ_WEIGHTAGE_STATS via src/data/pyqTopicsData.js — analysed from
@@ -59,7 +60,8 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className={SEO_PAGE}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[var(--rp-text-muted)]" aria-label="Breadcrumb">
         <a href="/" onClick={(e) => nav(e, 'home')} className="text-[var(--rp-link)] hover:underline">Home</a>
         <ChevronRight className="w-3.5 h-3.5" />
@@ -78,21 +80,21 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
           <a
             href={`/pyq-explorer?topic=${topic.slug}`}
             onClick={(e) => nav(e, 'pyq-explorer', { search: `?topic=${topic.slug}` })}
-            className="min-h-[48px] justify-center px-5 py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#D3540E] text-white font-bold text-[15px] inline-flex items-center gap-1.5 text-center"
+            className="min-h-[48px] justify-center px-5 py-2.5 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[15px] inline-flex items-center gap-1.5 text-center"
           >
             Practice PYQs <ArrowRight className="w-4 h-4" />
           </a>
           <a
             href="/mock-tests"
             onClick={(e) => nav(e, 'mock-tests')}
-            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[15px] text-center"
+            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-[10px] bg-white border border-[#C3CCD4] hover:border-[#102A43] transition-colors text-[#102A43] font-bold text-[15px] text-center"
           >
             Free mock tests
           </a>
           <a
             href="/daily-quiz"
             onClick={(e) => nav(e, 'daily-quiz')}
-            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white border border-[var(--rp-border)] text-[#102A43] font-bold text-[15px] text-center"
+            className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-[10px] bg-white border border-[#C3CCD4] hover:border-[#102A43] transition-colors text-[#102A43] font-bold text-[15px] text-center"
           >
             Daily quiz
           </a>
@@ -100,17 +102,17 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
       </header>
 
       <section className="grid grid-cols-3 gap-2 sm:gap-4" aria-label="Topic weightage">
-        <div className="min-w-0 p-3 sm:p-5 rounded-lg bg-white border border-[var(--rp-border)] text-center sm:text-left">
+        <div className={`min-w-0 p-3 sm:p-5 ${SEO_CARD} text-center sm:text-left`}>
           <div className="text-[20px] sm:text-[28px] font-extrabold text-[#102A43] tabular-nums break-all">{topic.count.toLocaleString('en-IN')}</div>
           <p className="text-[11px] sm:text-[13px] leading-snug text-[var(--rp-text-muted)] mt-1 break-words">
             questions from this topic in {PYQ_ANALYSED_SHIFTS} analysed official RRB shift papers
           </p>
         </div>
-        <div className="min-w-0 p-3 sm:p-5 rounded-lg bg-white border border-[var(--rp-border)] text-center sm:text-left">
+        <div className={`min-w-0 p-3 sm:p-5 ${SEO_CARD} text-center sm:text-left`}>
           <div className="text-[20px] sm:text-[28px] font-extrabold text-[#102A43] tabular-nums break-all">~{topic.avgPerShift}</div>
           <p className="text-[11px] sm:text-[13px] leading-snug text-[var(--rp-text-muted)] mt-1 break-words">average questions per shift from this topic</p>
         </div>
-        <div className="min-w-0 p-3 sm:p-5 rounded-lg bg-white border border-[var(--rp-border)] text-center sm:text-left">
+        <div className={`min-w-0 p-3 sm:p-5 ${SEO_CARD} text-center sm:text-left`}>
           <div className="text-[20px] sm:text-[28px] font-extrabold text-[#102A43] tabular-nums break-all">{topic.pctInSubject}%</div>
           <p className="text-[11px] sm:text-[13px] leading-snug text-[var(--rp-text-muted)] mt-1 break-words">
             share of all {topic.subject} questions in the analysed papers
@@ -119,7 +121,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
       </section>
 
       {topic.subtopics.length > 0 && (
-        <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+        <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
           <h2 className="text-[19px] font-extrabold text-[#102A43]">Most repeated subtopics</h2>
           <ul className="mt-3 space-y-2 text-[15px] text-[var(--rp-text)]">
             {topic.subtopics.map((s) => (
@@ -136,13 +138,13 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
         </section>
       )}
 
-      <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
         <h2 className="text-[19px] font-extrabold text-[#102A43]">Exam relevance</h2>
         <p className="text-[15px] leading-relaxed text-[var(--rp-text)] mt-2">
           {topic.subject} is asked in RRB NTPC, ALP, Group D, Technician and RPF CBT papers. See the
           pattern and syllabus for your exam, then practise this topic chapter-wise before full mocks.
         </p>
-        <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-[15px]">
+        <div className="flex flex-wrap gap-2 mt-4">
           {[
             ['/rrb-ntpc', 'rrb-ntpc', 'RRB NTPC'],
             ['/rrb-alp', 'rrb-alp', 'RRB ALP'],
@@ -150,7 +152,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
             ['/rrb-technician', 'rrb-technician', 'RRB Technician'],
             ['/current-affairs', 'current-affairs', 'Current affairs & GK'],
           ].map(([href, route, label]) => (
-            <a key={href} href={href} onClick={(e) => nav(e, route)} className="text-[var(--rp-link)] font-semibold hover:underline">
+            <a key={href} href={href} onClick={(e) => nav(e, route)} className="inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E3EAF2] text-[#1D6FB8] font-semibold text-[14px] hover:border-[#102A43] transition-colors">
               {label}
             </a>
           ))}
@@ -165,7 +167,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
               key={t.slug}
               href={t.path}
               onClick={(e) => nav(e, t.routeKey)}
-              className="min-w-0 p-4 rounded-lg bg-white border border-[var(--rp-border)] hover:border-[#C24E0A] block break-words"
+              className={`min-w-0 p-4 ${SEO_CARD} hover:border-[#C24E0A] block break-words`}
             >
               <div className="font-bold text-[15px] text-[#102A43] leading-snug">{t.name}</div>
               <div className="text-[13px] text-[var(--rp-text-muted)] mt-1">
@@ -176,17 +178,18 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
         </div>
       </section>
 
-      <section className="p-4 sm:p-6 rounded-lg bg-white border border-[var(--rp-border)]">
+      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
         <h2 className="text-[19px] font-extrabold text-[#102A43]">Frequently asked questions</h2>
-        <div className="mt-3 divide-y divide-[var(--rp-border)]">
+        <div className="mt-3 divide-y divide-[#EEF1F4]">
           {faqs.map((f) => (
             <details key={f.q} className="py-3">
-              <summary className="font-bold text-[15px] text-[var(--rp-text)] cursor-pointer">{f.q}</summary>
+              <summary className="font-bold text-[15px] text-[#102A43] cursor-pointer marker:text-[#B34A08]">{f.q}</summary>
               <p className="text-[15px] text-[var(--rp-text-muted)] mt-2 leading-relaxed">{f.a}</p>
             </details>
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 }

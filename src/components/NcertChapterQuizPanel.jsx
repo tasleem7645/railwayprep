@@ -103,7 +103,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
               className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-300 inline-flex items-center gap-1 cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-teal-400" />
-              <span>{lang === 'hi' ? 'हिन्दी' : 'English'}</span>
+              <span>{lang === 'hi' ? 'Hindi' : 'English'}</span>
             </button>
             <span className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-black">
               Score: {correctCount} / {answeredCount}
@@ -151,7 +151,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
 
             {isAnswered && solText && (
               <div className="p-3.5 rounded-2xl bg-slate-950 border border-teal-500/30 text-xs text-teal-200">
-                💡 {solText}
+                {solText}
               </div>
             )}
 
@@ -187,14 +187,14 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
             </div>
           </>
         ) : (
-          <div className="py-10 text-center text-xs text-slate-400">इस अध्याय के प्रश्न उपलब्ध नहीं हो सके।</div>
+          <div className="py-10 text-center text-xs text-slate-400">Questions for this chapter are not available right now.</div>
         )}
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+    <div className="rp-tool-a bg-slate-900/70 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -202,7 +202,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
             <span>NCERT Class 9 &amp; 10 Interactive Chapter PYQ Quizzer (26 Chapters)</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            हर NCERT अध्याय से जुड़े 10 सत्यापित रेलवे PYQ तुरंत हल करें (624+ विज्ञान प्रश्न, 100% मुफ़्त)।
+            Practise 10 verified railway PYQs linked to each NCERT chapter (624+ Science questions, completely free).
           </p>
         </div>
 
@@ -269,7 +269,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
               <div className="font-bold text-xs sm:text-sm text-white mt-1 line-clamp-2">{ch.title.en}</div>
               <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{ch.title.hi}</div>
             </div>
-            <div className="text-[11px] font-black text-emerald-400 pt-1">
+            <div className="text-[11px] font-black text-[#B34A08] pt-1">
               Start 10-Q Chapter Drill →
             </div>
           </button>
