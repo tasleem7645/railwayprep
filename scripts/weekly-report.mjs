@@ -11,7 +11,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { CURRENT_AFFAIRS_ENTRIES } from '../src/data/currentAffairsData.js';
-import { DAILY_QUIZZES } from '../src/data/dailyQuizzesData.js';
+import { getVisibleDailyQuizzes } from '../src/data/dailyQuizzesData.js';
 import { SEO_ROUTES } from '../src/utils/seoConfig.js';
 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -32,8 +32,9 @@ const dated = CURRENT_AFFAIRS_ENTRIES.filter((e) => e.date);
 const evergreen = CURRENT_AFFAIRS_ENTRIES.filter((e) => !e.date);
 const datedThisWeek = dated.filter((e) => e.date >= weekAgo && e.date <= today);
 const latest = dated.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
-const liveQuizzes = DAILY_QUIZZES.filter((q) => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
-const archiveQuizzes = DAILY_QUIZZES.filter((q) => q.tag === 'ARCHIVE');
+const visibleQuizzes = getVisibleDailyQuizzes(today);
+const liveQuizzes = visibleQuizzes.filter((q) => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
+const archiveQuizzes = visibleQuizzes.filter((q) => q.tag === 'ARCHIVE');
 
 console.log(`# RailwayPrep weekly report — week ending ${today} (IST)`);
 console.log('');

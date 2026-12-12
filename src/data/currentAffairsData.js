@@ -13,6 +13,37 @@
 
 export const CURRENT_AFFAIRS_ENTRIES = [
   {
+    id: 'ca-2026-12-12',
+    date: '2026-12-12',
+    tag: 'Daily Current Affairs',
+    titleEn: '12 December 2026: IRFC Maharatna Status, Rail Seva Puraskar, PNG Conclave & Trade Talks',
+    titleHi: '12 दिसंबर 2026: IRFC को महरत्न दर्जा, रेल सेवा पुरस्कार, PNG कॉन्क्लेव और व्यापार वार्ता',
+    points: [
+      'Railways: Indian Railway Finance Corporation (IRFC) became the first Railway PSU to receive Maharatna status and India’s 15th Maharatna; the approval was given on 10 December and disclosed on 11 December 2026.',
+      'Railways (12 Dec): The 71st Ati Vishisht Rail Seva Puraskar ceremony was held at the Rajasthan International Centre, Jaipur, where Railway Minister Ashwini Vaishnaw presented the awards (PIB).',
+      'Railways (11 Dec): At the Indian Railways PNG Transition Conclave, nearly 3 lakh domestic PNG connections were identified, backed by about ₹200 crore in deposits (PIB).',
+      'Railways: 1.75 lakh tonnes of essential commodities have been transported to Mizoram through the Bairabi–Sairang rail link.',
+      'India and the World (11 Dec): India and the Czech Republic elevated their relationship to a Strategic Partnership in Prague, including a Letter of Intent on railway industry cooperation.',
+      'Trade: The third round of India–Israel Free Trade Agreement negotiations concluded in Jerusalem (6–9 December).',
+      'Economy: India and the Asian Development Bank signed loan agreements totalling $366.1 million for projects in Karnataka, Nagaland and Sikkim.',
+      'Inland Waterways: Under the Jalvahak scheme, a 35% incentive is offered for cargo movement on National Waterways NW-1 (Ganga), NW-2 (Brahmaputra) and NW-16 (Barak).',
+      'Awards: Dholavira in Gujarat was recognised as the Best Tourism Village 2026 by UN Tourism.',
+      'Important Day: National Energy Conservation Day is observed on 14 December.',
+    ],
+    pointsHi: [
+      'रेलवे: इंडियन रेलवे फाइनेंस कॉरपोरेशन (IRFC) महरत्न दर्जा पाने वाला पहला रेलवे PSU और भारत का 15वाँ महरत्न बना; मंज़ूरी 10 दिसंबर को मिली और 11 दिसंबर 2026 को घोषित हुई।',
+      'रेलवे (12 दिसंबर): 71वाँ अति विशिष्ट रेल सेवा पुरस्कार समारोह राजस्थान इंटरनेशनल सेंटर, जयपुर में हुआ, जहाँ रेल मंत्री अश्विनी वैष्णव ने पुरस्कार प्रदान किए (PIB)।',
+      'रेलवे (11 दिसंबर): भारतीय रेल PNG ट्रांज़िशन कॉन्क्लेव में लगभग 3 लाख घरेलू PNG कनेक्शन चिन्हित किए गए, जिनके लिए लगभग ₹200 करोड़ की जमा राशि है (PIB)।',
+      'रेलवे: बैराबी–सैरांग रेल लिंक से मिज़ोरम तक 1.75 लाख टन आवश्यक वस्तुएँ पहुँचाई गई हैं।',
+      'भारत और विश्व (11 दिसंबर): भारत और चेक गणराज्य ने प्राग में अपने संबंधों को रणनीतिक साझेदारी तक बढ़ाया, जिसमें रेलवे उद्योग सहयोग पर आशय पत्र भी शामिल है।',
+      'व्यापार: भारत–इज़राइल मुक्त व्यापार समझौता वार्ता का तीसरा दौर यरूशलेम में संपन्न हुआ (6–9 दिसंबर)।',
+      'अर्थव्यवस्था: भारत और एशियाई विकास बैंक ने कर्नाटक, नागालैंड और सिक्किम की परियोजनाओं के लिए कुल 366.1 मिलियन डॉलर के ऋण समझौतों पर हस्ताक्षर किए।',
+      'अंतर्देशीय जलमार्ग: जलवाहक योजना के तहत राष्ट्रीय जलमार्ग NW-1 (गंगा), NW-2 (ब्रह्मपुत्र) और NW-16 (बराक) पर माल ढुलाई के लिए 35% प्रोत्साहन दिया जाता है।',
+      'पुरस्कार: गुजरात के धोलावीरा को UN टूरिज़्म द्वारा बेस्ट टूरिज़्म विलेज 2026 के रूप में मान्यता मिली।',
+      'महत्वपूर्ण दिवस: राष्ट्रीय ऊर्जा संरक्षण दिवस 14 दिसंबर को मनाया जाता है।',
+    ],
+  },
+  {
     id: 'ca-2026-12-11',
     date: '2026-12-11',
     tag: 'Daily Current Affairs',

@@ -5,7 +5,7 @@ import {
   Check, X, Flame, Calendar, Share2, Globe, Play, Swords, Send
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
+import { getVisibleDailyQuizzes, istTodayIso } from '../data/dailyQuizzesData';
 import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { recordMockTopicStats } from '../utils/topicPerformance';
@@ -122,7 +122,7 @@ export default function DailyQuizView({
     const saved = getSavedSession(sessionId);
     const quiz =
       saved?.testSnapshot ||
-      DAILY_QUIZZES.find((q) => dailyQuizSessionId(q.id) === sessionId);
+      getVisibleDailyQuizzes().find((q) => dailyQuizSessionId(q.id) === sessionId);
     if (!quiz) return;
     setRunnerSavedSession(saved);
     setActiveQuiz(quiz);
@@ -135,8 +135,15 @@ export default function DailyQuizView({
   }, [resumeQuizId]);
 
   const hi = lang === 'hi';
-  const todayQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
-  const archiveQuizzes = DAILY_QUIZZES.filter(q => q.tag === 'ARCHIVE');
+  // Dated sets rotate by IST date: today's set first (TODAY LIVE), past
+  // dated sets in Archive, future sets hidden. See dailyQuizzesData.js.
+  const visibleQuizzes = getVisibleDailyQuizzes();
+  const todayIso = istTodayIso();
+  const todayQuizzes = visibleQuizzes.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
+  const archiveQuizzes = visibleQuizzes.filter(q => q.tag === 'ARCHIVE');
+  const quizDateLabel = (quiz) => quiz.date
+    ? new Date(`${quiz.date}T00:00:00+05:30`).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
+    : null;
   const featuredQuiz = todayQuizzes[0] || null;
   const streakDays = studyStreak ? studyStreak.activeStreak : streakData.streak;
   const caPreview = getCurrentAffairsEntries().slice(0, 3);
@@ -166,7 +173,7 @@ export default function DailyQuizView({
               <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[11px] font-black uppercase tracking-wide">Free</span>
             </div>
             <p className="text-sm sm:text-[15px] font-semibold text-[#5B6570] mt-1.5">
-              {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}
               {featuredQuiz && (
                 <> · {featuredQuiz.questionsCount} {hi ? 'प्रश्न' : 'Questions'} · {featuredQuiz.durationMins} {hi ? 'मिनट' : 'Mins'} · {featuredQuiz.maxMarks} {hi ? 'अंक' : 'Marks'} (+1.0, −0.33)</>
               )}
@@ -177,8 +184,8 @@ export default function DailyQuizView({
 
         <p className="text-sm text-[#3D4A57] mt-3 max-w-2xl leading-relaxed">
           {hi
-            ? 'विज्ञान के न्यूमेरिकल, अंकगणित के शॉर्टकट और रेलवे GK के चुने हुए प्रश्न। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
-            : 'Handpicked questions covering Science numericals, Arithmetic shortcuts and Railway GK. Free, bilingual (Hindi + English), with instant solutions.'}
+            ? 'आज के करंट अफेयर्स, रेलवे GK, विज्ञान के न्यूमेरिकल और अंकगणित के शॉर्टकट के चुने हुए प्रश्न। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
+            : 'Handpicked questions covering today’s current affairs, Railway GK, Science numericals and Arithmetic shortcuts. Free, bilingual (Hindi + English), with instant solutions.'}
         </p>
 
         <p className="mt-3 text-sm">
@@ -272,6 +279,11 @@ export default function DailyQuizView({
                     {quiz.tag}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[10px] font-black uppercase tracking-wide">Free</span>
+                  {quiz.date && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-black uppercase tracking-wide">
+                      {quiz.date === todayIso ? (hi ? 'आज नया' : 'New today') : quizDateLabel(quiz)}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="text-lg font-bold text-[#102A43] leading-snug mb-1 break-words">
@@ -334,6 +346,9 @@ export default function DailyQuizView({
                     {quiz.tag}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[10px] font-black uppercase tracking-wide">Free</span>
+                  {quiz.date && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#5B6570] text-[10px] font-black uppercase tracking-wide">{quizDateLabel(quiz)}</span>
+                  )}
                 </div>
 
                 <h3 className="text-lg font-bold text-[#102A43] leading-snug mb-1 break-words">
@@ -757,7 +772,7 @@ function RapidQuizRunnerModal({
               <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-[#F7F9FB] border border-[#DFE3E8] text-center">
                 <div>
                   <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Score</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-[#C24E0A] mt-0.5">{score} <span className="text-xs text-[#5B6570]">/ 10</span></div>
+                  <div className="text-lg sm:text-xl font-black break-all text-[#C24E0A] mt-0.5">{score} <span className="text-xs text-[#5B6570]">/ {questions.length}</span></div>
                 </div>
                 <div>
                   <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Accuracy</div>

@@ -1,4 +1,33 @@
-export const DAILY_QUIZZES = [
+// Daily quiz pool for /daily-quiz (and the embed widget).
+//
+// PIPELINE — HOW TOMORROW'S QUIZ APPEARS
+// ---------------------------------------
+// 1. Dated sets live in datedDailyQuizzes.js, one per day, each with
+//    id 'daily-YYYY-MM-DD' and date 'YYYY-MM-DD' (IST). A set may be
+//    committed in advance: getVisibleDailyQuizzes() below hides it until
+//    00:00 IST on its date, shows it FIRST with tag TODAY LIVE on that
+//    date, and moves it to ARCHIVE automatically from the next day.
+//    Sets for 12–19 Dec 2026 are already scheduled this way.
+// 2. To publish a fresh set, append it in datedDailyQuizzes.js (full
+//    instructions in that file's header) and add the matching entry in
+//    currentAffairsData.js. No UI or tagging change is needed.
+// 3. The undated subject sets below (Science / Maths / Reasoning / GK /
+//    CBT-2) are the evergreen pool: they stay listed under TODAY LIVE /
+//    CBT-2 SPECIAL below the dated set, with two ARCHIVE sets. Do not
+//    edit their tags to simulate a new day — add a dated set instead.
+// 4. Streaks: completing any set (dated or subject) records local stats
+//    and, for logged-in students, a test_attempts row with
+//    test_id `daily_quiz_<quiz id>` — see DailyQuizView.saveStats. New
+//    dated ids therefore work with the streak with no extra wiring.
+// 5. Verify before publishing: node scripts/check-daily-content.mjs
+//    (optionally with a YYYY-MM-DD date to preview a future day).
+//
+// Consumers must use getVisibleDailyQuizzes() — never render DAILY_QUIZZES
+// directly, or future-dated sets would leak before their date.
+
+import { DATED_DAILY_QUIZZES } from './datedDailyQuizzes.js';
+
+const SUBJECT_QUIZZES = [
   {
     "id": "daily-science-today",
     "title": "Daily Science Rapid Speed Quiz",
@@ -2338,3 +2367,38 @@ export const DAILY_QUIZZES = [
     ]
   }
 ];
+
+// Raw pool, including future-dated sets. Rendering code must use
+// getVisibleDailyQuizzes() instead (see header).
+export const DAILY_QUIZZES = [...DATED_DAILY_QUIZZES, ...SUBJECT_QUIZZES];
+
+export function istTodayIso(now = new Date()) {
+  return now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
+}
+
+// Quizzes visible on the given IST date, with effective tags applied:
+// today's dated set first (TODAY LIVE), then the evergreen subject sets,
+// then past dated sets newest-first (ARCHIVE) ahead of the old archive.
+// Future-dated sets are excluded entirely.
+export function getVisibleDailyQuizzes(dateIso = istTodayIso()) {
+  const dated = DATED_DAILY_QUIZZES.filter((quiz) => quiz.date <= dateIso).map((quiz) => ({
+    ...quiz,
+    tag: quiz.date === dateIso ? 'TODAY LIVE' : 'ARCHIVE',
+  }));
+  const todayDated = dated.filter((quiz) => quiz.date === dateIso);
+  const pastDated = dated
+    .filter((quiz) => quiz.date < dateIso)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const liveSubjects = SUBJECT_QUIZZES.filter(
+    (quiz) => quiz.tag === 'TODAY LIVE' || quiz.tag === 'CBT-2 SPECIAL'
+  );
+  const archiveSubjects = SUBJECT_QUIZZES.filter((quiz) => quiz.tag === 'ARCHIVE');
+  return [...todayDated, ...liveSubjects, ...pastDated, ...archiveSubjects];
+}
+
+// Dated sets still scheduled after the given IST date (for freshness checks).
+export function getScheduledDailyQuizzes(dateIso = istTodayIso()) {
+  return DATED_DAILY_QUIZZES.filter((quiz) => quiz.date > dateIso)
+    .slice()
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+}

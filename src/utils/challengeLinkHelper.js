@@ -155,7 +155,8 @@ export async function resolveChallengePayloadAsync(paramObj) {
     };
   }
   const mod = await import('../data/dailyQuizzesData.js');
-  const quizzes = mod.DAILY_QUIZZES || [];
+  // Visible pool only: future-dated sets must not resolve via challenge links.
+  const quizzes = mod.getVisibleDailyQuizzes ? mod.getVisibleDailyQuizzes() : mod.DAILY_QUIZZES || [];
   const quiz = quizzes.find((q) => q.id === paramObj.quizId) || quizzes[0];
   if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) return null;
   const safeIdx = paramObj.qIndex % quiz.questions.length;

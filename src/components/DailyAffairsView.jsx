@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Newspaper, CheckCircle2, XCircle, ArrowRight, Calendar, Zap } from 'lucide-react';
 import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
-import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
+import { getVisibleDailyQuizzes } from '../data/dailyQuizzesData';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
 import AiInlineActionCard from './AiInlineActionCard';
@@ -37,10 +37,11 @@ export default function DailyAffairsView({
     selectedTag === 'All' ? true : c.tag === selectedTag
   );
 
-  // Extract 5 bilingual practice MCQs cleanly from verified DAILY_QUIZZES static bank
+  // Extract 5 bilingual practice MCQs from today's visible quiz pool
+  // (dated set for today first; future-dated sets stay hidden).
   const quickMcqs = useMemo(() => {
     const out = [];
-    for (const qz of DAILY_QUIZZES) {
+    for (const qz of getVisibleDailyQuizzes()) {
       for (const item of qz.questions || []) {
         out.push({ quizTitle: qz.title, ...item });
         if (out.length >= 5) return out;
@@ -59,7 +60,7 @@ export default function DailyAffairsView({
   };
 
   const { community } = MONETIZATION_CONFIG;
-  const featuredQuiz = DAILY_QUIZZES[0] || null;
+  const featuredQuiz = getVisibleDailyQuizzes()[0] || null;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-7 sm:space-y-9">

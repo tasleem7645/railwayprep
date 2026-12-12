@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { DAILY_QUIZZES } from '../data/dailyQuizzesData';
+import { getVisibleDailyQuizzes, istTodayIso } from '../data/dailyQuizzesData';
 
 // Lightweight embeddable daily-quiz widget served at /embed/daily-quiz.
 // Designed to run inside an <iframe> on third-party websites:
@@ -20,8 +20,13 @@ function istDayIndex() {
 }
 
 export function pickEmbedQuiz() {
-  const today = DAILY_QUIZZES.filter((q) => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
-  const pool = today.length ? today : DAILY_QUIZZES.filter((q) => q.tag === 'ARCHIVE');
+  const visible = getVisibleDailyQuizzes();
+  // Prefer the dated set published for today (IST) so embeds stay fresh;
+  // otherwise rotate through the evergreen live pool once a day.
+  const datedToday = visible.find((q) => q.date === istTodayIso());
+  if (datedToday) return datedToday;
+  const today = visible.filter((q) => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
+  const pool = today.length ? today : visible.filter((q) => q.tag === 'ARCHIVE');
   if (!pool.length) return null;
   return pool[istDayIndex() % pool.length];
 }
@@ -39,7 +44,7 @@ const TEXT = {
     accuracy: 'Accuracy',
     correctCount: 'correct',
     playAgain: 'Play again',
-    fullQuiz: 'Attempt the full 10-question daily quiz',
+    fullQuiz: 'Attempt the full daily quiz',
     freeMocks: 'Free railway mock tests',
     poweredBy: 'Powered by',
     noQuiz: 'Today\u2019s quiz is being prepared. Meanwhile, practise with free railway mock tests and previous-year questions.',
