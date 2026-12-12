@@ -24,6 +24,7 @@ import {
   getLiveTestSchedule,
 } from '../utils/liveTestSchedule';
 import { useLiveRegistration } from './useLiveRegistration';
+import StreakCard from './StreakCard';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -186,6 +187,9 @@ export default function HomeExactA({
   onOpenExam,
   onNavigate,
   getTestAccess,
+  user = null,
+  onOpenAuth = null,
+  onStreakClaimed = null,
 }) {
   const [nowMs, setNowMs] = useState(() => Date.now());
   useEffect(() => {
@@ -546,6 +550,8 @@ export default function HomeExactA({
         </section>
 
         {/* Pass Pro banner */}
+        <StreakCard studyStreak={studyStreak} user={user} onOpenAuth={onOpenAuth} onClaimed={onStreakClaimed} />
+
         <section aria-label="Pass Pro" className="relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9">
           <Award className="lg:hidden absolute top-5 right-5 w-8 h-8 text-[#F5C6A5]" aria-hidden="true" />
           <div className="lg:flex lg:items-center lg:gap-10">

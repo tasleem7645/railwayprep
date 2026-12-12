@@ -53,7 +53,7 @@ export default function DailyQuizView({
     return { streak: 0, totalSolved: 0, accuracy: 0, lastAttemptDate: null };
   });
 
-  const saveStats = (newCorrect, total) => {
+  const saveStats = (newCorrect, total, detail = null) => {
     try {
       const today = new Date().toDateString();
       const yesterday = new Date(Date.now() - 86400000).toDateString();
@@ -80,6 +80,27 @@ export default function DailyQuizView({
       localStorage.setItem('railwayprep_quiz_stats', JSON.stringify(updated));
       if (onRecordStudy) {
         onRecordStudy({ questionsCount: total, accuracy: Math.round(sessionAcc) });
+      }
+      // Record the daily quiz on the server for logged-in students so it
+      // counts toward the server-verified streak (test_attempts, IST day).
+      if (user?.id && detail?.quiz) {
+        const wrong = detail.wrong || 0;
+        const attempted = newCorrect + wrong;
+        import('../lib/supabaseClient')
+          .then(({ supabase }) => supabase.from('test_attempts').insert({
+            user_id: user.id,
+            test_id: `daily_quiz_${detail.quiz.id}`,
+            test_title: detail.quiz.title || 'Daily Railway Quiz',
+            score: Math.round((newCorrect - wrong * 0.33) * 100) / 100,
+            total_marks: detail.quiz.maxMarks || total,
+            correct_count: newCorrect,
+            wrong_count: wrong,
+            unattempted_count: Math.max(0, total - attempted),
+            accuracy: attempted > 0 ? Math.round((newCorrect / attempted) * 1000) / 10 : 0,
+            time_taken_seconds: Math.max(0, detail.timeTakenSeconds || 0),
+            answers_json: detail.answers || {},
+          }))
+          .catch(() => {});
       }
       trackEvent('daily_quiz_complete', {
         questions_count: total,
@@ -584,7 +605,12 @@ function RapidQuizRunnerModal({
     });
 
     if (onFinishQuiz) {
-      onFinishQuiz(correct, questions.length);
+      onFinishQuiz(correct, questions.length, {
+        quiz,
+        wrong,
+        answers,
+        timeTakenSeconds: Math.max(0, (quiz.durationMins || 10) * 60 - timeLeft),
+      });
     }
 
     // Track per-topic accuracy in local analytics radar

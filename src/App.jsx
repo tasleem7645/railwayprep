@@ -18,6 +18,7 @@ import { captureSentryException, ensureSentryLoaded } from './utils/sentryTracke
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
 import { FEATURED_HOME_TESTS, loadFullRailwayTests } from './data/featuredHomeTests';
 import { getStudyStreak, recordStudyActivity } from './utils/studyStreak';
+import { fetchServerStreak, mergeServerStreak } from './utils/serverStreak';
 import { normalizeMistakeCategory } from './utils/mistakeTestBuilder';
 import {
   loadSavedSessions,
@@ -814,6 +815,12 @@ export default function App() {
   const savedSession = savedSessions[0] || null;
   const [pendingRefCode, setPendingRefCode] = useState('');
   const [studyStreak, setStudyStreak] = useState(() => getStudyStreak());
+  const [serverStreak, setServerStreak] = useState(null);
+  const refreshServerStreak = useCallback(async () => {
+    const data = await fetchServerStreak();
+    if (data) setServerStreak(data);
+    return data;
+  }, []);
   const [cloudSyncState, setCloudSyncState] = useState({ status: 'idle', syncedAt: null });
   const [reopeningAttemptId, setReopeningAttemptId] = useState(null);
   const [launchingWeakTopicKey, setLaunchingWeakTopicKey] = useState(null);
@@ -1148,6 +1155,14 @@ export default function App() {
       if (timer) clearTimeout(timer);
       window.removeEventListener(STUDY_SYNC_EVENT, handleStudyChange);
     };
+  }, [session?.user?.id]);
+
+  // Server-verified streak (from recorded attempts) for logged-in students.
+  useEffect(() => {
+    if (!session?.user?.id) { setServerStreak(null); return undefined; }
+    let cancelled = false;
+    fetchServerStreak().then((data) => { if (!cancelled && data) setServerStreak(data); });
+    return () => { cancelled = true; };
   }, [session?.user?.id]);
 
   const handleLogout = async () => {
@@ -1509,6 +1524,7 @@ export default function App() {
             console.warn('Cloud test attempt sync notice:', attemptInsertError);
           } else {
             setTestResult((prev) => (prev ? { ...prev, attemptSyncedAt: Date.now() } : prev));
+            refreshServerStreak();
           }
         }
       } catch (e) {
@@ -1889,6 +1905,8 @@ export default function App() {
     );
   }
 
+  const displayStreak = mergeServerStreak(studyStreak, session?.user ? serverStreak : null);
+
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733]">
@@ -1907,7 +1925,7 @@ export default function App() {
           onOpenPassPro={(tab) => openPassProModal(tab || null)}
           onOpenMistakes={() => setIsMistakeModalOpen(true)}
           attemptSummaries={attemptSummaries}
-          studyStreak={studyStreak}
+          studyStreak={displayStreak}
           savedSessions={savedSessions}
           railwayTests={railwayTests}
           onResumeTest={handleResumeTest}
@@ -1931,7 +1949,7 @@ export default function App() {
         user={session?.user || null}
         profile={profile}
         hasPassPro={hasPassPro}
-        studyStreak={studyStreak}
+        studyStreak={displayStreak}
         onOpenAuth={() => openAuthPrompt('')}
         onOpenDashboard={() => setIsDashboardOpen(true)}
         canInstallApp={Boolean(deferredInstallPrompt)}
@@ -1972,7 +1990,7 @@ export default function App() {
             <HomePageView
               selectedGoal={selectedGoal}
               onSelectGoal={setSelectedGoal}
-              studyStreak={studyStreak}
+              studyStreak={displayStreak}
               attemptSummaries={attemptSummaries}
               railwayTests={railwayTests}
               savedSession={savedSession}
@@ -1989,6 +2007,9 @@ export default function App() {
               onOpenPassPro={openPassProModal}
               onOpenPdfModal={() => setIsPdfModalOpen(true)}
               onOpenMistakes={() => setIsMistakeModalOpen(true)}
+              user={session?.user || null}
+              onOpenAuth={(msg) => openAuthPrompt(msg || '')}
+              onStreakClaimed={refreshServerStreak}
               onOpenMegaResult={handleOpenMegaResult}
               onOpenSearch={() => setIsQuickSearchOpen(true)}
               onSetNotesHubMode={setNotesInitialHubMode}
@@ -2211,8 +2232,8 @@ export default function App() {
                 onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)} 
                 onOpenMistakes={() => setIsMistakeModalOpen(true)}
-                onRecordStudy={(payload) => setStudyStreak(recordStudyActivity(payload))}
-                studyStreak={studyStreak}
+                onRecordStudy={(payload) => { setStudyStreak(recordStudyActivity(payload)); setTimeout(() => refreshServerStreak(), 1200); }}
+                studyStreak={displayStreak}
               />
             </>
           )}
@@ -2447,7 +2468,7 @@ export default function App() {
         onOpenPassPro={(tab) => openPassProModal(tab || null)}
         onOpenMistakes={() => setIsMistakeModalOpen(true)}
         attemptSummaries={attemptSummaries}
-        studyStreak={studyStreak}
+        studyStreak={displayStreak}
         savedSessions={savedSessions}
         railwayTests={railwayTests}
         onResumeTest={handleResumeTest}
@@ -2542,7 +2563,7 @@ export default function App() {
             user={session?.user || null}
             profile={profile}
             hasPassPro={hasPassPro}
-            studyStreak={studyStreak}
+            studyStreak={displayStreak}
             onClose={() => setTestResult(null)}
             onNextMock={() => {
               setTestResult(null);
@@ -2620,7 +2641,7 @@ export default function App() {
             user={session.user}
             profile={profile}
             hasPassPro={hasPassPro}
-            studyStreak={studyStreak}
+            studyStreak={displayStreak}
             cloudSyncState={cloudSyncState}
             onCloudSyncUpdated={(nextState) => {
               setCloudSyncState(nextState);

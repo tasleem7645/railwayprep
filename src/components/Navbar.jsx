@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Bell, Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
 
 // Stitch Option A light header (user-approved reference pic):
 // logo + RailwayPrep | Mock Tests PYQs Notes Live Tests Tools Pricing |
@@ -28,6 +28,7 @@ export default function Navbar({
   onOpenSearch = null,
   onNavigate = null,
   onOpenMenu = null,
+  studyStreak = null,
   theme = 'light',
   onToggleTheme = null,
 }) {
@@ -117,6 +118,19 @@ export default function Navbar({
                   <Search className="w-5 h-5" aria-hidden="true" />
                 </button>
               </>
+            )}
+
+            {user && (studyStreak?.activeStreak || 0) > 0 && (
+              <button
+                type="button"
+                onClick={onOpenDashboard}
+                aria-label={`${studyStreak.activeStreak}-day study streak`}
+                title="Daily study streak"
+                className="flex items-center gap-1 h-10 px-2.5 rounded-[10px] bg-[#FFF3EA] border border-[#F0C9A8] text-[13px] font-extrabold text-[#B34A08] tabular-nums cursor-pointer touch-manipulation shrink-0"
+              >
+                <Flame className="w-4 h-4 fill-[#C24E0A] text-[#C24E0A]" aria-hidden="true" />
+                {studyStreak.activeStreak}
+              </button>
             )}
 
             <button

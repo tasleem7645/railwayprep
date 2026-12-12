@@ -23,6 +23,7 @@ import {
 } from '../utils/questionTelemetry';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
 import AiInlineActionCard from './AiInlineActionCard';
+import StreakCard from './StreakCard';
 import {
   PROFILE_ZONE_OPTIONS,
   PROFILE_CATEGORY_OPTIONS,
@@ -1055,6 +1056,8 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              <StreakCard studyStreak={streakInfo} user={user} />
+
               {/* Study Streak & Aspirant Milestone Badges */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#F0C9A8] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1072,7 +1075,7 @@ export default function UserDashboardModal({
                       </span>
                     ) : (
                       <span className="text-[10px] text-[#C24E0A]/80 font-semibold">
-                        (7-day streak earns a milestone badge)
+                        (7-day streak = 20 points, 30-day = 100 points)
                       </span>
                     )}
                   </div>
