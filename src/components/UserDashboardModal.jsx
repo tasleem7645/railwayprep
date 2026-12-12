@@ -34,6 +34,7 @@ import StreakCard from './StreakCard';
 import { ScoreGraph, FriendsPanel, PointsPassExtras, SettingsExtras } from './UserPanelExtras';
 import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
+import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
 import ExamPreferencePicker from './ExamPreferencePicker';
 import { loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, examById } from '../utils/examPreferences';
@@ -119,6 +120,7 @@ export default function UserDashboardModal({
   onNavigateTab = null
 }) {
   const streakInfo = studyStreak || getStudyStreak();
+  const contributorPanel = useMyContributorPanel(user?.id || profile?.id);
   const isAdmin = isUserAdmin(user);
   const [activeTab, setActiveTab] = useState('profile'); // 'profile' | 'analytics' | 'history' | 'admin'
   // Hub flow: the dashboard opens on grouped tiles; clicking a tile opens
@@ -776,6 +778,7 @@ export default function UserDashboardModal({
               <div className="flex flex-wrap items-center gap-2 min-w-0">
                 <h2 className="font-display text-xl font-extrabold text-[#102A43] truncate max-w-[170px] min-[420px]:max-w-[240px] sm:max-w-none">{displayName}</h2>
                 <PassTypeBadge profile={hasPassPro ? { ...profile, plan_key: profile?.plan_key || myLatestPayment?.plan_key } : { pass_type: 'free' }} />
+                <ContributorRoleBadge role={contributorPanel?.role} badge={contributorPanel?.badge} short />
                 {isAdmin && (
                   <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] text-[#1D6FB8] border border-[#BFD9F2] text-[10px] font-black">
                     ADMIN

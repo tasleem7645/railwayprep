@@ -1,6 +1,7 @@
 import React from 'react';
 import { Trophy, Users, TrendingUp, Award, RefreshCw, LogIn, Share2, Crown } from 'lucide-react';
 import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
+import ContributorRoleBadge, { ContributorRoleLegend } from './ContributorRoleBadge';
 import { passTypeFromKey } from '../utils/passType';
 
 export default function ShiftLeaderboardTab({
@@ -94,6 +95,7 @@ export default function ShiftLeaderboardTab({
                 {pinned ? 'Your rank' : entry.display_name}
               </span>
               <PassTypeBadge passType={passType.key} short />
+              <ContributorRoleBadge role={entry.contributor_role} badge={entry.contributor_badge} short />
               {(entry.is_me || pinned) && (
                 <span className="px-1.5 py-0.5 rounded-[4px] bg-[#C24E0A] text-white text-[10px] font-bold uppercase">
                   You
@@ -224,7 +226,7 @@ export default function ShiftLeaderboardTab({
           </div>
         )}
 
-        <PassTypeLegend compact />
+        <div className="space-y-3"><ContributorRoleLegend compact /><PassTypeLegend compact /></div>
         {/* WhatsApp Challenge Friends CTA */}
         <div className="pt-1 flex justify-end">
           <a

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import ContributorRoleBadge from './ContributorRoleBadge';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] bg-white px-3.5 py-3 text-sm text-[#102A43] outline-none focus:border-[#C24E0A]';
 const btnCls = 'min-h-[44px] rounded-full bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50';
@@ -57,13 +58,30 @@ export default function ShiftQuestionAdmin({ setMsg }) {
               <p className="text-[11px] font-black uppercase text-[#C24E0A]">
                 {it.exam} • {it.exam_date} • {it.shift} • {it.subject}{it.topic ? ` • ${it.topic}` : ''} • {it.status}
               </p>
-              <p className="text-[12px] text-[#5B6570]">By {it.display_name} • {new Date(it.created_at).toLocaleString('en-IN')}</p>
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B6570]">By <strong className="text-[#33506E]">{it.display_name}</strong><ContributorRoleBadge role={it.contributor_role} badge={it.contributor_badge} short /> • {new Date(it.created_at).toLocaleString('en-IN')}</p>
             </div>
             <textarea className={inputCls} rows={2} value={e.question ?? it.question_text} onChange={(ev) => set({ question: ev.target.value })} />
             <textarea className={inputCls} rows={4} placeholder="Options, one per line"
               value={e.options ?? (it.options || []).join('\n')} onChange={(ev) => set({ options: ev.target.value })} />
             {it.photo_data && <img src={it.photo_data} alt="Submitted question" className="max-h-56 rounded-xl border border-[#DFE3E8]" />}
             {it.explanation && <p className="text-[13px] text-[#33506E]">{it.explanation}</p>}
+            {(it.pre_reviews || []).length > 0 && (
+              <div className="rounded-2xl border border-[#99F6E4] bg-[#F0FDF9] p-3">
+                <p className="text-[12px] font-black uppercase text-[#0F766E]">Trusted pre-reviews</p>
+                <div className="mt-2 space-y-2">
+                  {it.pre_reviews.map((review, index) => (
+                    <div key={index} className="rounded-xl bg-white border border-[#CCFBF1] px-3 py-2.5 text-[13px] text-[#33506E]">
+                      <span className="flex flex-wrap items-center gap-1.5 font-extrabold text-[#102A43]">
+                        {review.reviewer_name}
+                        <ContributorRoleBadge role={review.reviewer_role} short />
+                        <span className="rounded-full bg-[#CCFBF1] px-2 py-0.5 text-[10px] font-black uppercase text-[#115E59]">{String(review.action).replaceAll('_', ' ')}</span>
+                      </span>
+                      {review.note ? <span className="mt-1 block">{review.note}</span> : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {it.status === 'pending' || it.status === 'duplicate' ? (
               <div className="flex flex-wrap items-center gap-2">
                 <select className={inputCls + ' !w-auto'} value={e.correct ?? (it.correct_option ?? '')} onChange={(ev) => set({ correct: ev.target.value })}>

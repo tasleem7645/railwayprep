@@ -14,6 +14,7 @@ import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { isUserAdmin } from '../lib/supabaseClient';
 import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
+import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
 
 
@@ -181,6 +182,7 @@ export default function SidePanel({
   const anyBadge = badges.some((b) => b.earned);
 
   const displayName = profile?.full_name || user?.email?.split('@')[0] || '';
+  const contributorPanel = useMyContributorPanel(user?.id || profile?.id);
   const initials = (displayName || 'RP').split(/\s+/).slice(0, 2)
     .map((w) => w.charAt(0).toUpperCase()).join('');
 
@@ -267,7 +269,7 @@ export default function SidePanel({
                   {user ? displayName : 'Guest Student'}
                 </p>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                  <PassTypeBadge profile={hasPassPro ? profile : { pass_type: 'free' }} />
+                  <PassTypeBadge profile={hasPassPro ? profile : { pass_type: 'free' }} /><ContributorRoleBadge role={contributorPanel?.role} badge={contributorPanel?.badge} short />
                   <span className="text-[11px] font-bold text-[#B9C9DA]">{hasPassPro ? 'Member' : 'Account'}</span>
                 </div>
                 <p className="text-[12px] text-[#B9C9DA] leading-snug mt-1">Goal: Your RRB Selection</p>

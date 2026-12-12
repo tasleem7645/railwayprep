@@ -18,6 +18,7 @@ import {
 import AdBanner from './AdBanner';
 import PassProBanner from './PassProBanner';
 import PassTypeBadge from './PassTypeBadge';
+import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
@@ -67,6 +68,7 @@ export default function TestResultModal({
   
   // Tabs: 'overview' | 'leaderboard' | 'solutions'
   const [activeTab, setActiveTab] = useState('overview');
+  const contributorPanel = useMyContributorPanel(user?.id || profile?.id);
   const [isShareCardOpen, setIsShareCardOpen] = useState(false);
 
   // Real-Time Shift Leaderboard State
@@ -928,7 +930,7 @@ export default function TestResultModal({
 
         {/* High-Converting Monetization / AdSlot */}
         <div className="mb-6">
-          <div className="mb-2 flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wide text-[#5B6B7C]">Your Pass <PassTypeBadge profile={hasPassPro ? profile : { pass_type: 'free' }} /></div>
+          <div className="mb-2 flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-wide text-[#5B6B7C]">Your Pass <PassTypeBadge profile={hasPassPro ? profile : { pass_type: 'free' }} /><ContributorRoleBadge role={contributorPanel?.role} badge={contributorPanel?.badge} short /></div>
           <PassProBanner variant="light" onOpenPassPro={onOpenPassPro} hide={hideAds} profile={profile} />
         </div>
         <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />

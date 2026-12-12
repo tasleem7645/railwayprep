@@ -12,6 +12,7 @@ import {
 } from '../utils/groupTest';
 import { FEATURED_HOME_TESTS, loadFullRailwayTests } from '../data/featuredHomeTests';
 import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
+import ContributorRoleBadge from './ContributorRoleBadge';
 import { passTypeFromKey } from '../utils/passType';
 
 /**
@@ -29,9 +30,9 @@ const initials = (n = '?') => n.trim().split(/\s+/).map((w) => w[0]).slice(0, 2)
 const DEMO = {
   room: { code: 'RP-DEMO42', test_title: 'RRB NTPC CBT-1 Full Mock Test 01', test_exam: 'RRB NTPC', mode: 'live', status: 'live', total_questions: 100, duration_minutes: 90, max_marks: 100, starts_at: null, deadline_at: null },
   members: [
-    { id: 'm1', display_name: 'You', is_host: true, ready: true, pass_type: 'pass_pro_annual' },
-    { id: 'm2', display_name: 'Aman', is_host: false, ready: true, pass_type: 'maha_pack_vip' },
-    { id: 'm3', display_name: 'Priya', is_host: false, ready: true, pass_type: 'points' },
+    { id: 'm1', display_name: 'You', is_host: true, ready: true, pass_type: 'pass_pro_annual', contributor_role: 'question_star', contributor_badge: 'Question Star' },
+    { id: 'm2', display_name: 'Aman', is_host: false, ready: true, pass_type: 'maha_pack_vip', contributor_role: 'trusted_contributor', contributor_badge: 'Shift Hero' },
+    { id: 'm3', display_name: 'Priya', is_host: false, ready: true, pass_type: 'points', contributor_role: 'contributor', contributor_badge: 'Active Contributor' },
     { id: 'm4', display_name: 'Rahul', is_host: false, ready: false, pass_type: 'free' },
   ],
   attempts: [
@@ -44,9 +45,9 @@ const DEMO = {
     { id: 'x2', member_id: 'm3', display_name: 'Priya', body: 'Maths section was tricky', reactions: { '👏': ['m2'] }, created_at: new Date().toISOString() },
   ],
   all_time: [
-    { identity: 'i2', display_name: 'Aman', pass_type: 'maha_pack_vip', played: 6, wins: 3, best_score: 82, avg_accuracy: 86 },
-    { identity: 'i1', display_name: 'You', pass_type: 'pass_pro_annual', played: 6, wins: 2, best_score: 79.5, avg_accuracy: 83 },
-    { identity: 'i3', display_name: 'Priya', pass_type: 'points', played: 5, wins: 1, best_score: 74, avg_accuracy: 80 },
+    { identity: 'i2', display_name: 'Aman', pass_type: 'maha_pack_vip', contributor_role: 'trusted_contributor', contributor_badge: 'Shift Hero', played: 6, wins: 3, best_score: 82, avg_accuracy: 86 },
+    { identity: 'i1', display_name: 'You', pass_type: 'pass_pro_annual', contributor_role: 'question_star', contributor_badge: 'Question Star', played: 6, wins: 2, best_score: 79.5, avg_accuracy: 83 },
+    { identity: 'i3', display_name: 'Priya', pass_type: 'points', contributor_role: 'contributor', contributor_badge: 'Active Contributor', played: 5, wins: 1, best_score: 74, avg_accuracy: 80 },
   ],
   room_winners: [
     { identity: 'i1', display_name: 'You' }, { identity: 'i2', display_name: 'Aman' },
@@ -55,9 +56,9 @@ const DEMO = {
   ],
 };
 const DEMO_AI = [
-  { member_id: 'm2', display_name: 'Aman', pass_type: 'maha_pack_vip', score: 78.5, ai_rank: 142, ai_total: 5210, percentile: 97.3 },
-  { member_id: 'm1', display_name: 'You', pass_type: 'pass_pro_annual', score: 72, ai_rank: 386, ai_total: 5210, percentile: 92.6 },
-  { member_id: 'm3', display_name: 'Priya', pass_type: 'points', score: 65.5, ai_rank: 812, ai_total: 5210, percentile: 84.4 },
+  { member_id: 'm2', display_name: 'Aman', pass_type: 'maha_pack_vip', contributor_role: 'trusted_contributor', contributor_badge: 'Shift Hero', score: 78.5, ai_rank: 142, ai_total: 5210, percentile: 97.3 },
+  { member_id: 'm1', display_name: 'You', pass_type: 'pass_pro_annual', contributor_role: 'question_star', contributor_badge: 'Question Star', score: 72, ai_rank: 386, ai_total: 5210, percentile: 92.6 },
+  { member_id: 'm3', display_name: 'Priya', pass_type: 'points', contributor_role: 'contributor', contributor_badge: 'Active Contributor', score: 65.5, ai_rank: 812, ai_total: 5210, percentile: 84.4 },
 ];
 
 export default function GroupTestView({ railwayTests = [], ensureCatalog, onStartMock, profile, onNavigateTab }) {
@@ -301,7 +302,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                         <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">
                           {passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}
                           {m.display_name}{m.id === membership?.memberId ? ' (You)' : ''}
-                          <PassTypeBadge passType={passType.key} short />
+                          <PassTypeBadge passType={passType.key} short /><ContributorRoleBadge role={m.contributor_role} badge={m.contributor_badge} short />
                           {m.is_host && <span className="text-[10.5px] font-extrabold bg-[#FFF3EC] text-[#C24E0A] px-2 py-0.5 rounded-full">HOST</span>}
                         </span>
                       </span>
@@ -355,7 +356,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                 <div className="mt-3 rounded-2xl bg-[#FFF7E0] border border-[#F3DF9E] p-4 text-center">
                   <Crown className="w-8 h-8 mx-auto text-[#B8860B]" />
                   <p className="font-black text-[#0B2A5B] text-[18px]">{memberById[winner.member_id]?.display_name} wins this round!</p>
-                  <div className="mt-2 flex justify-center"><PassTypeBadge passType={memberById[winner.member_id]?.pass_type || 'free'} /></div>
+                  <div className="mt-2 flex flex-wrap justify-center gap-1.5"><PassTypeBadge passType={memberById[winner.member_id]?.pass_type || 'free'} /><ContributorRoleBadge role={memberById[winner.member_id]?.contributor_role} badge={memberById[winner.member_id]?.contributor_badge} short /></div>
                   <p className="text-[13px] text-[#627D98]">Score {winner.score} · Accuracy {winner.accuracy}% · {fmtTime(winner.time_taken_seconds)}</p>
                 </div>
               )}
@@ -368,7 +369,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                     {attempts.map((a, i) => { const passType = passTypeFromKey(memberById[a.member_id]?.pass_type); return (
                       <tr key={a.member_id} className={`border-t border-[#EDF2F7] ${passType.rowClass} ${a.member_id === membership?.memberId ? 'font-bold outline outline-2 outline-[#C24E0A]' : ''}`}>
                         <td className="py-2.5 pr-2 font-black text-[#0B2A5B]">#{i + 1}{i === 0 && attempts.length >= 2 ? ' 👑' : ''}</td>
-                        <td className="py-2.5 pr-2"><span className="flex flex-wrap items-center gap-1.5">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{memberById[a.member_id]?.display_name || 'Friend'}<PassTypeBadge passType={passType.key} short /></span></td>
+                        <td className="py-2.5 pr-2"><span className="flex flex-wrap items-center gap-1.5">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{memberById[a.member_id]?.display_name || 'Friend'}<PassTypeBadge passType={passType.key} short /><ContributorRoleBadge role={memberById[a.member_id]?.contributor_role} badge={memberById[a.member_id]?.contributor_badge} short /></span></td>
                         <td className="py-2.5 pr-2 font-extrabold">{a.score}</td>
                         <td className="py-2.5 pr-2">{a.accuracy}%</td>
                         <td className="py-2.5">{fmtTime(a.time_taken_seconds)}</td>
@@ -394,7 +395,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                       <li key={r.member_id} className={`rounded-2xl border p-3.5 ${passType.rowClass} ${r.member_id === membership?.memberId ? 'ring-2 ring-[#C24E0A]' : ''}`}>
                         <div className="flex items-center gap-3">
                           <span className={`w-9 h-9 rounded-full font-extrabold flex items-center justify-center text-[13px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(r.display_name)}</span>
-                          <span className="flex flex-1 flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}<PassTypeBadge passType={passType.key} short /></span>
+                          <span className="flex flex-1 flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}<PassTypeBadge passType={passType.key} short /><ContributorRoleBadge role={r.contributor_role || memberById[r.member_id]?.contributor_role} badge={r.contributor_badge || memberById[r.member_id]?.contributor_badge} short /></span>
                           <span className="text-right">
                             <span className="block font-black text-[#0B2A5B]">AI Rank #{r.ai_rank}</span>
                             <span className="text-[12px] text-[#627D98]">{r.score} marks · {r.percentile} percentile</span>
@@ -487,7 +488,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                           <span className="font-black text-[#0B2A5B]">#{i + 1}</span>
                           <span className={`w-9 h-9 rounded-full font-extrabold flex items-center justify-center text-[13px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(p.display_name)}</span>
                           <span className="flex-1 min-w-0">
-                            <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{p.display_name}<PassTypeBadge passType={passType.key} short /></span>
+                            <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{p.display_name}<PassTypeBadge passType={passType.key} short /><ContributorRoleBadge role={p.contributor_role} badge={p.contributor_badge} short /></span>
                             <span className="block text-[12.5px] text-[#627D98]">Played {p.played} · Best {p.best_score} · Avg accuracy {p.avg_accuracy}%</span>
                           </span>
                           <span className="text-right">
@@ -524,7 +525,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                 {(data?.messages || []).map((msg) => (
                   <li key={msg.id} className={msg.member_id === membership?.memberId ? 'text-right' : ''}>
                     <span className={`inline-block max-w-[85%] rounded-2xl px-3.5 py-2.5 text-left ${msg.member_id === membership?.memberId ? 'bg-[#0B2A5B] text-white' : 'bg-[#EEF3F9] text-[#102A43]'}`}>
-                      <span className="block text-[11.5px] font-extrabold opacity-75">{msg.display_name}</span>
+                      <span className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-extrabold opacity-90">{msg.display_name}<ContributorRoleBadge role={msg.contributor_role || memberById[msg.member_id]?.contributor_role} short /></span>
                       <span className="text-[14.5px]">{msg.body}</span>
                     </span>
                     <span className="flex gap-1 mt-1 flex-wrap" style={{ justifyContent: msg.member_id === membership?.memberId ? 'flex-end' : 'flex-start' }}>

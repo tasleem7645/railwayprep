@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Award, Camera, ClipboardList, Crown, Gift, PenLine, Send, Trophy, Users } from 'lucide-react';
+import { Award, Camera, ClipboardCheck, ClipboardList, Crown, Gift, PenLine, Send, ShieldCheck, Trophy, Users } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
+import ContributorRoleBadge, { ContributorRoleLegend } from './ContributorRoleBadge';
+import { ContributorDashboardPanel, TrustedReviewPanel } from './ContributorPanels';
 
 const EXAMS = ['RRB ALP', 'RRB NTPC Graduate', 'RRB NTPC Undergraduate', 'RRB Group D', 'RRB Technician', 'RRB JE', 'RPF Constable', 'RPF SI', 'SSC GD', 'SSC MTS', 'SSC CGL', 'SSC CHSL', 'UP Police Constable', 'CTET', 'Banking', 'Other'];
 const SUBJECTS = ['Maths', 'Reasoning', 'General Science', 'General Awareness', 'Current Affairs', 'English', 'Hindi', 'Technical / Trade', 'Computer', 'Other'];
@@ -13,14 +15,14 @@ const todayIst = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0
 
 const DEMO_TESTS = [{ exam: 'RRB ALP', exam_date: todayIst(), shift: 'Shift 1', questions: 42, with_answer: 38, contributors: 17, attempts: 126 }];
 const DEMO_CONTRIB = [
-  { name: 'Aman Kumar', approved: 28, points: 280, badge: 'Shift Hero', shifts_helped: 4 },
-  { name: 'Priya Singh', approved: 12, points: 120, badge: 'Question Star', shifts_helped: 2 },
-  { name: 'Rahul Verma', approved: 6, points: 60, badge: 'Active Contributor', shifts_helped: 1 },
+  { name: 'Aman Kumar', approved: 28, points: 280, badge: 'Shift Hero', contributor_role: 'trusted_contributor', shifts_helped: 4 },
+  { name: 'Priya Singh', approved: 12, points: 120, badge: 'Question Star', contributor_role: 'question_star', shifts_helped: 2 },
+  { name: 'Rahul Verma', approved: 6, points: 60, badge: 'Active Contributor', contributor_role: 'contributor', shifts_helped: 1 },
 ];
 
 export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }) {
   const isDemo = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1';
-  const [view, setView] = useState(null); // submit | tests | contributors | mine | attempt
+  const [view, setView] = useState(() => new URLSearchParams(window.location.search).get('view')); // submit | tests | contributors | mine | roles | trusted | attempt
   const [tests, setTests] = useState(isDemo ? DEMO_TESTS : []);
   const [contributors, setContributors] = useState(isDemo ? DEMO_CONTRIB : []);
   const [mine, setMine] = useState(null);
@@ -90,7 +92,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
   const openTest = async (t) => {
     setActiveTest(t); setView('attempt'); setResult(null); setAnswers({}); setBoard([]);
     if (isDemo) {
-      setQuestions([{ id: 'd1', subject: 'Maths', topic: 'Percentage', question_text: 'Sample preview question: What is 15% of 200?', options: ['20', '30', '40', '50'], correct_option: 1, contributor: 'Aman Kumar' }]);
+      setQuestions([{ id: 'd1', subject: 'Maths', topic: 'Percentage', question_text: 'Sample preview question: What is 15% of 200?', options: ['20', '30', '40', '50'], correct_option: 1, contributor: 'Aman Kumar', contributor_role: 'trusted_contributor', contributor_badge: 'Shift Hero' }]);
       setStartedAt(Date.now()); return;
     }
     const { data } = await supabase.rpc('get_expected_test_questions', { p_exam: t.exam, p_exam_date: t.exam_date, p_shift: t.shift });
@@ -123,7 +125,9 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
     { icon: ClipboardList, title: 'Expected Tests', desc: 'Attempt memory-based tests built from student questions', badge: `${tests.length} shifts`, onClick: () => setView('tests') },
     { icon: Trophy, title: 'Contributor Leaderboard', desc: 'Top students helping others on exam day', onClick: () => setView('contributors') },
     { icon: Gift, title: 'My Rewards & Badge', desc: mine ? `${mine.badge} • ${mine.points_earned} points earned` : 'Points, credit and badge progress', onClick: () => setView('mine') },
-  ], [tests.length, mine]);
+    { icon: ShieldCheck, title: 'My Role & Future Panel', desc: mine?.role_label ? `${mine.role_label} • persistent role, badges and next milestone` : 'Contributor to Shift Hero, Trusted and Moderator Candidate path', badge: mine?.role_label || 'ROLE', highlight: true, onClick: () => setView('roles') },
+    ...((isDemo || mine?.can_pre_review) ? [{ icon: ClipboardCheck, title: 'Trusted Review Panel', desc: 'Pre-review pending questions and report duplicates for admin', badge: 'TRUSTED', onClick: () => setView('trusted') }] : []),
+  ], [tests.length, mine, isDemo]);
 
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
@@ -132,7 +136,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
         <h1 className="font-display text-2xl sm:text-3xl font-black mt-1">Shift Questions & Expected Tests {isDemo && <span className="align-middle text-[12px] bg-[#FFF3EC] text-[#C24E0A] px-2.5 py-1 rounded-full">Sample preview</span>}</h1>
         <p className="text-sm text-[#C9D6E4] mt-2 max-w-2xl">
           Gave your exam today? Send the questions you remember from your shift. Approved questions earn you
-          <strong className="text-white"> points, name credit and badges</strong> — and together they build an
+          <strong className="text-white"> points, name credit, persistent badges and community roles</strong> — and together they build an
           <strong className="text-white"> Expected Test</strong> for the next shift students.
         </p>
         <p className="text-[12px] text-[#9FB3C8] mt-2">Memory-based student contributions only. This is not an official paper and questions may differ from the original.</p>
@@ -153,11 +157,21 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
               ))}
             </div>
             <p className="text-[13px] text-[#5B6570] mt-3">Every approved question earns points (100 points = 7 days of Pass Pro) and your name is credited on the Expected Test.</p>
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {[['contributor','1 approved'],['question_star','10 approved'],['shift_hero','25 approved'],['trusted_contributor','Admin granted'],['community_moderator_candidate','Admin granted']].map(([role, detail]) => (
+                <div key={role} className="rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-3 py-2.5">
+                  <ContributorRoleBadge role={role} short />
+                  <p className="mt-1.5 text-[12px] font-semibold text-[#5B6570]">{detail}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-[13px] text-[#5B6570] mt-3">Roles stay with your account for future exams. Trusted contributors can pre-review and report duplicates; final approval always remains with admin.</p>
           </section>
+          <ContributorRoleLegend />
         </>
       )}
 
-      {view && <ServiceBackBar title={{ submit: 'Send Shift Questions', tests: 'Expected Tests', contributors: 'Contributor Leaderboard', mine: 'My Rewards & Badge', attempt: activeTest ? `Expected Test — ${activeTest.exam} ${activeTest.shift}` : 'Expected Test' }[view]} onBack={() => setView(view === 'attempt' ? 'tests' : null)} />}
+      {view && <ServiceBackBar title={{ submit: 'Send Shift Questions', tests: 'Expected Tests', contributors: 'Contributor Leaderboard', mine: 'My Rewards & Badge', roles: 'My Role & Future Panel', trusted: 'Trusted Review Panel', attempt: activeTest ? `Expected Test — ${activeTest.exam} ${activeTest.shift}` : 'Expected Test' }[view]} onBack={() => setView(view === 'attempt' ? 'tests' : null)} />}
 
       {view === 'submit' && (
         <section className={cardCls + ' space-y-3'}>
@@ -241,7 +255,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
                 })}
               </div>
               {result && q.explanation && <p className="text-[13px] text-[#33506E] mt-2">{q.explanation}</p>}
-              <p className="text-[12px] text-[#7A8794] mt-2">Contributed by {q.contributor}</p>
+              <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px] text-[#7A8794]">Contributed by <strong className="text-[#33506E]">{q.contributor}</strong><ContributorRoleBadge role={q.contributor_role} badge={q.contributor_badge} short /></p>
             </div>
           ))}
           {!questions.length && <div className={cardCls}><p className="text-sm text-[#5B6570]">Questions are being reviewed. Please check again shortly.</p></div>}
@@ -259,7 +273,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
               <div className="mt-3 space-y-2">
                 {board.map((b, i) => (
                   <div key={i} className="flex items-center justify-between gap-3 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-3.5 py-2.5 text-sm">
-                    <span className="font-bold text-[#102A43]">#{i + 1} {b.name}{i === 0 && <Crown className="inline w-4 h-4 ml-1 text-[#B45309]" />}</span>
+                    <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">#{i + 1} {b.name}{i === 0 && <Crown className="inline w-4 h-4 text-[#B45309]" />}<ContributorRoleBadge role={b.contributor_role} badge={b.contributor_badge} short /></span>
                     <span className="font-extrabold text-[#C24E0A]">{b.score}/{b.total_questions}</span>
                   </div>
                 ))}
@@ -275,7 +289,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
           <div className="mt-3 space-y-2">
             {contributors.map((c, i) => (
               <div key={i} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-3.5 py-2.5 text-sm">
-                <span className="font-bold text-[#102A43]">#{i + 1} {c.name}{i === 0 && <Crown className="inline w-4 h-4 ml-1 text-[#B45309]" />}</span>
+                <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">#{i + 1} {c.name}{i === 0 && <Crown className="inline w-4 h-4 text-[#B45309]" />}<ContributorRoleBadge role={c.contributor_role} badge={c.badge} short /></span>
                 <span className="text-[#5B6570]">{c.approved} questions • {c.shifts_helped} shifts</span>
                 <span className="rounded-full bg-[#FFF3EC] text-[#C24E0A] text-[11px] font-black px-2.5 py-1">{c.badge} • {c.points} pts</span>
               </div>
@@ -285,13 +299,19 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null }
         </section>
       )}
 
+      {view === 'roles' && (
+        <ContributorDashboardPanel profile={profile} demo={isDemo} onOpenTrusted={() => setView('trusted')} />
+      )}
+
+      {view === 'trusted' && <TrustedReviewPanel demo={isDemo} />}
+
       {view === 'mine' && (
         <section className="space-y-3">
           {!profile && <div className={cardCls}><p className="text-sm text-[#5B6570]">Sign in to see your points, badge and submissions.</p><button className={btnCls + ' mt-3'} onClick={() => onOpenAuth?.()}>Sign In</button></div>}
           {profile && mine && (
             <>
               <div className="grid grid-cols-3 gap-3">
-                {[['Badge', mine.badge], ['Approved', mine.approved], ['Points Earned', mine.points_earned]].map(([l, v]) => (
+                {[['Role', mine.role_label || 'Student'], ['Badge', mine.badge], ['Points Earned', mine.points_earned]].map(([l, v]) => (
                   <div key={l} className={cardCls + ' text-center'}><p className="text-[11px] font-black uppercase text-[#C24E0A]">{l}</p><p className="font-black text-[#102A43] mt-1">{v}</p></div>
                 ))}
               </div>

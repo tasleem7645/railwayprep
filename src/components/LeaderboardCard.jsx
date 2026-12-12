@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Crown, Trophy } from 'lucide-react';
 import PassTypeBadge from './PassTypeBadge';
+import ContributorRoleBadge from './ContributorRoleBadge';
 import { passTypeFromKey } from '../utils/passType';
 
 // Automatic leaderboard: every student with a scored attempt is included.
@@ -127,7 +128,7 @@ export default function LeaderboardCard({ limit = 10 }) {
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-1.5 font-extrabold text-[#102A43]">
                   {passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}
-                  <span className="truncate">{r.display_name}</span><PassTypeBadge passType={passType.key} short />
+                  <span className="truncate">{r.display_name}</span><PassTypeBadge passType={passType.key} short /><ContributorRoleBadge role={r.contributor_role} badge={r.contributor_badge} short />
                 </span>
                 <span className="block text-[12.5px] text-[#5B6B7C] truncate">
                   {r.target_exam || 'Railway aspirant'} · {r.attempts} {Number(r.attempts) === 1 ? 'test' : 'tests'}

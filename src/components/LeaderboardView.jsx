@@ -3,6 +3,7 @@ import { Award, CalendarDays, CalendarRange, ClipboardList, Crown, Download, Inf
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { exportLeaderboardPdf } from '../utils/leaderboardPdfExport';
 import PassTypeBadge, { PassTypeLegend } from './PassTypeBadge';
+import ContributorRoleBadge, { ContributorRoleLegend } from './ContributorRoleBadge';
 import { passTypeFromKey } from '../utils/passType';
 import {
   PROFILE_ZONE_OPTIONS,
@@ -47,6 +48,8 @@ function normalizeRow(r) {
     attempts: r.attempts != null ? Number(r.attempts) : null,
     isMe: Boolean(r.is_me),
     passType: passTypeFromKey(r.pass_type),
+    contributorRole: r.contributor_role,
+    contributorBadge: r.contributor_badge,
     isSample: false,
   };
 }
@@ -80,7 +83,7 @@ function PodiumCard({ row, first = false }) {
       <p className="mt-2.5 flex items-center justify-center gap-1 text-[15px] sm:text-[17px] font-extrabold text-[#102A43] truncate">
         {row.passType.vip && <Crown className={`h-4 w-4 shrink-0 ${row.passType.accentClass}`} aria-label="VIP pass" />}{row.name}
       </p>
-      <div className="mt-1.5 flex justify-center"><PassTypeBadge passType={row.passType.key} short /></div>
+      <div className="mt-1.5 flex flex-wrap justify-center gap-1"><PassTypeBadge passType={row.passType.key} short /><ContributorRoleBadge role={row.contributorRole} badge={row.contributorBadge} short /></div>
       <p className="mt-1.5 text-[12px] sm:text-[13px] text-[#5B6B7C] truncate">{row.sub}</p>
       <div className="my-3 border-t border-[#DCE6F0]" aria-hidden="true" />
       <p
@@ -116,6 +119,7 @@ function RankRow({ row }) {
           {row.passType.vip && <Crown className={`h-4 w-4 shrink-0 ${row.passType.accentClass}`} aria-label="VIP pass" />}
           <span className="truncate">{row.name}</span>
           <PassTypeBadge passType={row.passType.key} short />
+          <ContributorRoleBadge role={row.contributorRole} badge={row.contributorBadge} short />
           {row.isMe && <span className="text-[11px] font-bold text-[#C24E0A]">YOU</span>}
         </span>
         <span className="block text-[12.5px] sm:text-[13.5px] text-[#5B6B7C] truncate">
@@ -527,7 +531,7 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
         </>
       )}
 
-      <div className="mt-5"><PassTypeLegend compact /></div>
+      <div className="mt-5 space-y-3"><ContributorRoleLegend /><PassTypeLegend compact /></div>
       <p className="mt-4 flex items-start gap-2.5 rounded-2xl bg-[#EAF2FB] px-4 py-3.5 text-[13.5px] sm:text-[14.5px] leading-relaxed text-[#33506E]">
         <Info className="mt-0.5 w-5 h-5 shrink-0 text-[#33506E]" aria-hidden="true" />
         <span>

@@ -8,6 +8,7 @@ import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import AdminAddons from './AdminAddons';
 import ShiftQuestionAdmin from './ShiftQuestionAdmin';
+import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] bg-white px-3.5 py-3 text-sm text-[#102A43] outline-none focus:border-[#C24E0A]';
@@ -273,6 +274,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 { icon: Flag, title: 'Question Error Queue', desc: 'Resolve reported question errors', badge: `${pc.report ?? stats?.open_reports ?? 0} open`, urgency: urgencyOf('report'), onClick: () => open('reports') },
                 { icon: Sparkles, title: 'Contributions', desc: 'Approve and award points', badge: `${pc.contribution ?? stats?.open_contributions ?? 0} open`, urgency: urgencyOf('contribution'), onClick: () => open('contributions') },
                 { icon: ClipboardList, title: 'Shift Questions Review', desc: 'Exam-day questions, approve, reward, build Expected Test', badge: `${pc.shift_question ?? 0} pending`, urgency: urgencyOf('shift_question'), highlight: Number(pc.shift_question) > 0, onClick: () => open('shiftquestions') },
+                { icon: ShieldCheck, title: 'Contributor Roles', desc: 'Grant Trusted and Moderator Candidate roles', badge: 'ROLES', onClick: () => open('roles') },
                 { icon: BarChart3, title: 'Answer Key Data', desc: 'Entries by exam overview', badge: `${stats?.answer_key_entries ?? 0}`, onClick: () => open('akdata') },
                 { icon: Settings, title: 'Site Settings', desc: 'Banner and announcement control', onClick: () => open('settings') },
               ]},
@@ -294,7 +296,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         </>
       )}
 
-      {view && <ServiceBackBar title={{ cms: 'Content CMS', users: 'Users CRM', payments: 'UPI Approvals', ledger: 'Income & CRM Exports', reports: 'Question Error Queue', contributions: 'Contributions', shiftquestions: 'Shift Questions Review', akdata: 'Answer Key Data', settings: 'Site Settings', notify: 'Send Notification', telegram: 'Telegram Post', qbank: 'Question Bank Manager', live: 'Live Students & Revenue', builder: 'Mock Test Builder', banners: 'Banner Scheduler', coupons: 'Coupons & Offers', student: 'Student Profiles', support: 'Support Inbox', leaderboard: 'Leaderboard Control', report: 'Daily Report & Backup' }[view]} onBack={() => setView(null)} backLabel="Admin Home" />}
+      {view && <ServiceBackBar title={{ cms: 'Content CMS', users: 'Users CRM', payments: 'UPI Approvals', ledger: 'Income & CRM Exports', reports: 'Question Error Queue', contributions: 'Contributions', shiftquestions: 'Shift Questions Review', roles: 'Contributor Roles & Future Moderators', akdata: 'Answer Key Data', settings: 'Site Settings', notify: 'Send Notification', telegram: 'Telegram Post', qbank: 'Question Bank Manager', live: 'Live Students & Revenue', builder: 'Mock Test Builder', banners: 'Banner Scheduler', coupons: 'Coupons & Offers', student: 'Student Profiles', support: 'Support Inbox', leaderboard: 'Leaderboard Control', report: 'Daily Report & Backup' }[view]} onBack={() => setView(null)} backLabel="Admin Home" />}
 
       {view === 'cms' && (
         <section className="grid lg:grid-cols-2 gap-4 items-start">
@@ -433,6 +435,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         </section>
       )}
       {view === 'shiftquestions' && <ShiftQuestionAdmin setMsg={setMsg} />}
+      {view === 'roles' && <AdminRoleManagementPanel setMsg={setMsg} />}
       {['notify','telegram','qbank','live','builder','banners','coupons','student','support','leaderboard','report'].includes(view) && (
         <AdminAddons view={view} user={user} profiles={profiles} reports={reports} stats={stats} setMsg={setMsg} />
       )}
