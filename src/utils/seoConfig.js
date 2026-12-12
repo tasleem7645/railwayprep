@@ -1069,6 +1069,17 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'shift-questions',
+    path: '/shift-questions',
+    title: 'Exam Day Shift Questions & Expected Test — Send Remembered Questions, Earn Rewards | RailwayPrep PRO',
+    description:
+      'Gave your RRB, SSC or other government exam today? Send the questions you remember from your shift, earn points, name credit and contributor badges, and attempt the memory-based Expected Test built by students for the next shift. Not an official paper.',
+    keywords: 'exam day shift questions, expected test, memory based questions, RRB shift questions today, SSC shift questions, send exam questions earn points',
+    changefreq: 'daily',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
     // Friend-challenge landing: generated so shared links open directly on
     // static hosting, but kept out of the sitemap and marked noindex —
     // challenge URLs carry a personal score and are not search content.

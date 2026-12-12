@@ -3,8 +3,7 @@ import {
   Home, ClipboardList, FileText, BookOpen, Radio, Zap, Trophy, PenLine,
   KeyRound, Wrench, HelpCircle, Newspaper, Megaphone, Gift, Moon,
   Languages, Crown, Headset, Settings, ArrowLeftRight, X, Flag, Flame,
-  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target, Users, ShieldCheck,
-} from 'lucide-react';
+  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target, Users, ShieldCheck, Send } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import {
   createLiveTestPayload, formatCountdown, getLiveTestSchedule,
@@ -403,6 +402,9 @@ export default function SidePanel({
             <Row icon={Users} label="Friends Group Test" tab="group-test" chip="bg-[#E7F8EE] text-[#1E7A46]"
               right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
               onClick={() => go({ tab: 'group-test', search: '' })} />
+            <Row icon={Send} label="Shift Questions & Expected Test" tab="shift-questions" chip="bg-[#FFF3EC] text-[#C24E0A]"
+              right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#C24E0A] text-white">EARN</span>}
+              onClick={() => go({ tab: 'shift-questions', search: '' })} />
             <Row icon={Zap} label="Daily Quiz" tab="daily-quiz" chip="bg-[#E7F8EE] text-[#1E7A46]"
               right={<span className="ml-auto text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-[#E7F8EE] text-[#14532D]">Today</span>}
               onClick={() => go({ tab: 'daily-quiz', search: '' })} />

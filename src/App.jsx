@@ -132,6 +132,7 @@ const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageVi
 const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
 const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
 const GroupTestView = lazyWithRetry(() => import('./components/GroupTestView'), lazy);
+const ShiftQuestionsView = lazyWithRetry(() => import('./components/ShiftQuestionsView'), lazy);
 const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView'), lazy);
 const AiPersonalMockView = lazyWithRetry(() => import('./components/AiPersonalMockView'), lazy);
 const CutoffPredictorView = lazyWithRetry(() => import('./components/CutoffPredictorView'), lazy);
@@ -2254,6 +2255,9 @@ export default function App() {
               profile={profile}
               onNavigateTab={handleNavigateFromFooter}
             />
+          )}
+          {activeTab === 'shift-questions' && (
+            <ShiftQuestionsView profile={profile} onOpenAuth={() => openAuthPrompt('')} />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
