@@ -45,6 +45,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [checked, setChecked] = useState(Boolean(userProp));
   const [view, setView] = useState(null);
   const [stats, setStats] = useState(null);
+  const [pending, setPending] = useState(null);
   const [profiles, setProfiles] = useState([]);
   const [payments, setPayments] = useState([]);
   const [reports, setReports] = useState([]);
@@ -68,8 +69,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
   const load = useCallback(async () => {
     if (!admin) return;
-    const [s, p, pay, r, c, set] = await Promise.all([
+    const [s, pend, p, pay, r, c, set] = await Promise.all([
       supabase.rpc('admin_dashboard_stats'),
+      supabase.rpc('admin_pending_summary'),
       supabase.from('profiles').select('*').order('created_at', { ascending: false }).limit(500),
       supabase.from('pass_pro_payments').select('*').order('created_at', { ascending: false }).limit(500),
       supabase.from('question_reports').select('*').order('created_at', { ascending: false }).limit(200),
@@ -77,6 +79,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       supabase.from('site_settings').select('*'),
     ]);
     if (!s.error) setStats(s.data);
+    if (!pend.error) setPending(pend.data);
     if (!p.error) setProfiles(p.data || []);
     if (!pay.error) setPayments(pay.data || []);
     if (!r.error) setReports(r.data || []);
@@ -121,6 +124,22 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const open = (v) => { setView(v); window.scrollTo({ top: 0 }); };
   const contributions = reports.filter((r) => String(r.issue_type || '').startsWith('Contribution:'));
   const openReports = reports.filter((r) => !String(r.issue_type || '').startsWith('Contribution:'));
+  const pc = pending?.counts || {};
+  const kindView = { payment: 'payments', report: 'reports', contribution: 'contributions', support: 'support', telegram: 'telegram', banner_expiring: 'banners', coupon_expiring: 'coupons' };
+  const kindLabel = { payment: 'UPI Payments', report: 'Question Reports', contribution: 'Contributions', support: 'Support Tickets', telegram: 'Telegram Queue', banner_expiring: 'Banners Expiring', coupon_expiring: 'Coupons Expiring' };
+  const urgencyOf = (kind) => {
+    const items = (pending?.items || []).filter((i) => i.kind === kind);
+    if (items.some((i) => i.urgency === 'critical')) return 'critical';
+    if (items.some((i) => i.urgency === 'urgent') || Number(pc[kind]) > 0) return 'urgent';
+    return undefined;
+  };
+  const ageLabel = (item) => {
+    const h = Number(item.age_hours || 0);
+    if (item.kind.endsWith('_expiring')) return h >= -1 ? 'Expires within 1 hour' : `Expires in ${Math.abs(Math.round(h))}h`;
+    if (h < 1) return 'Just now';
+    if (h < 24) return `${Math.round(h)}h old`;
+    return `${Math.floor(h / 24)}d ${Math.round(h % 24)}h old`;
+  };
 
   const saveCms = () => act('cms', async () => {
     let body;
@@ -178,6 +197,48 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
       {msg ? <div className="rounded-2xl border border-[#F3D9C8] bg-[#FFF7EF] px-4 py-3 text-sm font-bold text-[#102A43]">{msg}</div> : null}
 
+      {!view && pending && (
+        Number(pending.total) > 0 ? (
+          <section aria-label="Pending work needing attention" className={`rounded-2xl border-2 p-4 shadow-sm ${Number(pending.critical) > 0 ? 'border-[#B42318] bg-[#FFF5F4] ring-2 ring-[#F6CFCB]' : 'border-[#B45309] bg-[#FFFBEB] ring-2 ring-[#F3E2B8]'}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className={`font-display text-lg font-black ${Number(pending.critical) > 0 ? 'text-[#B42318]' : 'text-[#B45309]'}`}>
+                ⚠ Needs Attention — {pending.total} pending
+              </h2>
+              <span className="text-[12px] font-extrabold text-[#5B6570]">
+                {Number(pending.critical) > 0 ? `${pending.critical} critical • ` : ''}{Number(pending.urgent) > 0 ? `${pending.urgent} urgent • ` : ''}oldest first
+              </span>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {Object.entries(pc).filter(([, n]) => Number(n) > 0).map(([kind, n]) => (
+                <button key={kind} onClick={() => open(kindView[kind])}
+                  className={`min-h-[40px] rounded-full px-3 py-2 text-[12px] font-extrabold text-white cursor-pointer ${urgencyOf(kind) === 'critical' ? 'bg-[#B42318] animate-pulse' : 'bg-[#B45309]'}`}>
+                  {kindLabel[kind]}: {n}
+                </button>
+              ))}
+            </div>
+            <div className="mt-3 space-y-2">
+              {(pending.items || []).slice(0, 5).map((item) => (
+                <button key={`${item.kind}-${item.ref}`} onClick={() => open(kindView[item.kind])}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl bg-white/80 border border-[#E8D9CF] px-3.5 py-2.5 text-left cursor-pointer">
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-extrabold text-[#102A43]">{item.title}</span>
+                    {item.detail ? <span className="block truncate text-[12px] text-[#5B6570]">{item.detail}</span> : null}
+                  </span>
+                  <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-black uppercase ${item.urgency === 'critical' ? 'bg-[#B42318] text-white' : item.urgency === 'urgent' ? 'bg-[#B45309] text-white' : 'bg-[#EEF2F6] text-[#33506E]'}`}>
+                    {ageLabel(item)}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-2.5 text-[12px] font-semibold text-[#5B6570]">New pending work also sends a notification to your bell. A pending summary arrives daily at 9:00 AM IST.</p>
+          </section>
+        ) : (
+          <section className="rounded-2xl border border-[#BFE3CD] bg-[#F2FBF5] px-4 py-3 text-sm font-extrabold text-[#1E7A46]">
+            ✓ All clear — no pending payments, reports, support tickets or queued posts.
+          </section>
+        )
+      )}
+
       {!view && (
         <>
           <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -202,27 +263,27 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               ]},
               { label: 'Users & Revenue', color: 'text-[#1E7A46]', tiles: [
                 { icon: Users, title: 'Users CRM', desc: 'Registered aspirants, Pass Pro and points', badge: `${profiles.length}`, onClick: () => open('users') },
-                { icon: Wallet, title: 'UPI Approvals', desc: 'Verify UTR and approve or reject payments', badge: `${stats?.pending_payments ?? 0} pending`, highlight: Number(stats?.pending_payments) > 0, onClick: () => open('payments') },
+                { icon: Wallet, title: 'UPI Approvals', desc: 'Verify UTR and approve or reject payments', badge: `${pc.payment ?? stats?.pending_payments ?? 0} pending`, urgency: urgencyOf('payment'), highlight: Number(pc.payment) > 0, onClick: () => open('payments') },
                 { icon: Gift, title: 'Points', desc: 'Adjust student points', onClick: () => open('users') },
                 { icon: Crown, title: 'Pass Pro', desc: 'Grant or revoke Pass Pro', onClick: () => open('users') },
                 { icon: Download, title: 'Income & CRM Exports', desc: 'Google Sheet sync, income proof, users CRM, ITR PDF', onClick: () => open('ledger') },
               ]},
               { label: 'Quality & Data', color: 'text-[#1D6FB8]', tiles: [
-                { icon: Flag, title: 'Question Error Queue', desc: 'Resolve reported question errors', badge: `${stats?.open_reports ?? 0} open`, onClick: () => open('reports') },
-                { icon: Sparkles, title: 'Contributions', desc: 'Approve and award points', badge: `${stats?.open_contributions ?? 0} open`, onClick: () => open('contributions') },
+                { icon: Flag, title: 'Question Error Queue', desc: 'Resolve reported question errors', badge: `${pc.report ?? stats?.open_reports ?? 0} open`, urgency: urgencyOf('report'), onClick: () => open('reports') },
+                { icon: Sparkles, title: 'Contributions', desc: 'Approve and award points', badge: `${pc.contribution ?? stats?.open_contributions ?? 0} open`, urgency: urgencyOf('contribution'), onClick: () => open('contributions') },
                 { icon: BarChart3, title: 'Answer Key Data', desc: 'Entries by exam overview', badge: `${stats?.answer_key_entries ?? 0}`, onClick: () => open('akdata') },
                 { icon: Settings, title: 'Site Settings', desc: 'Banner and announcement control', onClick: () => open('settings') },
               ]},
               { label: 'Growth & Control — Sequence', color: 'text-[#7C3AED]', tiles: [
                 { icon: Bell, title: '1. Send Notification', desc: 'All students or exam segment', onClick: () => open('notify') },
-                { icon: Megaphone, title: '2. Telegram Post', desc: 'Compose and queue channel post', onClick: () => open('telegram') },
+                { icon: Megaphone, title: '2. Telegram Post', desc: 'Compose and queue channel post', badge: Number(pc.telegram) > 0 ? `${pc.telegram} queued` : undefined, urgency: urgencyOf('telegram'), onClick: () => open('telegram') },
                 { icon: BookOpen, title: '3. Question Bank Manager', desc: 'Search, edit, chapter counts', onClick: () => open('qbank') },
                 { icon: BarChart3, title: '4. Live Students & Revenue', desc: 'Live now and today earnings', onClick: () => open('live') },
                 { icon: Sparkles, title: '5. Mock Test Builder', desc: 'Create custom mock tests', onClick: () => open('builder') },
-                { icon: CalendarDays, title: '5. Banner Scheduler', desc: 'Schedule offer banners', onClick: () => open('banners') },
-                { icon: Gift, title: '5. Coupons & Offers', desc: 'Free days, points, discount codes', onClick: () => open('coupons') },
+                { icon: CalendarDays, title: '5. Banner Scheduler', desc: 'Schedule offer banners', badge: Number(pc.banner_expiring) > 0 ? `${pc.banner_expiring} expiring` : undefined, urgency: urgencyOf('banner_expiring'), onClick: () => open('banners') },
+                { icon: Gift, title: '5. Coupons & Offers', desc: 'Free days, points, discount codes', badge: Number(pc.coupon_expiring) > 0 ? `${pc.coupon_expiring} expiring` : undefined, urgency: urgencyOf('coupon_expiring'), onClick: () => open('coupons') },
                 { icon: Users, title: '6. Student Profiles', desc: 'Tests, points and payments', onClick: () => open('student') },
-                { icon: Flag, title: '6. Support Inbox', desc: 'Reply to student questions', onClick: () => open('support') },
+                { icon: Flag, title: '6. Support Inbox', desc: 'Reply to student questions', badge: Number(pc.support) > 0 ? `${pc.support} open` : undefined, urgency: urgencyOf('support'), onClick: () => open('support') },
                 { icon: Crown, title: '6. Leaderboard Control', desc: 'Exclude or restore students', onClick: () => open('leaderboard') },
                 { icon: ClipboardList, title: '6. Daily Report & Backup', desc: 'Activity log and data export', onClick: () => open('report') },
               ]},

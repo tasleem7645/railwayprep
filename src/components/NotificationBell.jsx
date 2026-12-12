@@ -60,10 +60,11 @@ export default function NotificationBell({ user = null, profile = null }) {
           <h2 className="font-extrabold text-[#102A43]">Notifications</h2>
           {personal.map((n) => (
             <a key={n.id} href={n.link || '#'} onClick={(e) => { if (!n.link) e.preventDefault(); }}
-              className={`block rounded-xl border p-3 ${n.kind === 'group_attempt' ? 'bg-[#FFF7F0] border-[#F3C9A8]' : 'bg-[#F7FAFC] border-[#E4EAF1]'}`}>
-              <p className="font-bold text-sm text-[#102A43]">{n.title}</p>
+              className={`block rounded-xl border p-3 ${n.kind === 'admin_pending' ? 'bg-[#FFF5F4] border-2 border-[#B42318]' : n.kind === 'group_attempt' ? 'bg-[#FFF7F0] border-[#F3C9A8]' : 'bg-[#F7FAFC] border-[#E4EAF1]'}`}>
+              <p className="font-bold text-sm text-[#102A43]">{n.kind === 'admin_pending' ? '⚠ ' : ''}{n.title}</p>
               <p className="text-[13px] text-[#5B6570]">{n.body}</p>
               {n.kind === 'group_attempt' && <p className="text-[13px] font-extrabold text-[#C24E0A] mt-1">Attempt the same test →</p>}
+              {n.kind === 'admin_pending' && <p className="text-[13px] font-extrabold text-[#B42318] mt-1">Open Admin Panel →</p>}
               <p className="text-[11px] text-[#7A8794]">{new Date(n.created_at).toLocaleString('en-IN')}</p>
             </a>))}
           {items.map((n) => (
