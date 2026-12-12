@@ -815,7 +815,7 @@ export default function UserDashboardModal({
                 pass: 'Pass Pro & Transactions',
                 settings: 'Settings',
                 exams: 'My Exams',
-                admin: 'Admin Queue',
+                admin: 'Admin Panel & CMS',
               }[dashView] || 'Dashboard'}
               onBack={backToHub}
             />
@@ -856,7 +856,7 @@ export default function UserDashboardModal({
                       { icon: Target, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'My Exams', desc: examPrefs.length ? examPrefs.map((id) => examById(id)?.label).filter(Boolean).join(', ') : 'Choose your exams to personalise your homepage', badge: examPrefs.length ? String(examPrefs.length) : undefined, onClick: () => openSection('exams') },
                       { icon: Settings, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Settings', desc: 'Leaderboard, alerts, offline pack and sync', onClick: () => openSection('settings') },
                       ...(isAdmin
-                        ? [{ icon: ShieldCheck, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Admin Queue', desc: 'Payments, users and question reports', badge: questionReports.filter((r) => r.status === 'open').length > 0 ? `${questionReports.filter((r) => r.status === 'open').length} open` : undefined, onClick: () => openSection('admin') }]
+                        ? [{ icon: ShieldCheck, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Admin Panel & CMS', desc: 'All admin services — users, payments, content, notifications and reports', badge: 'ADMIN', highlight: true, onClick: () => { onClose?.(); if (onNavigateTab) onNavigateTab('admin'); else window.location.assign('/admin'); } }]
                         : []),
                     ],
                   },
@@ -2038,7 +2038,7 @@ export default function UserDashboardModal({
               {/* Admin Sub-Tabs: Payment Approvals vs Users CRM vs Question Error Queue */}
               <div className="space-y-3 pb-2 border-b border-[#DFE3E8]">
                 <OptionTiles
-                  label="Admin Queue"
+                  label="Admin Panel"
                   ariaLabel="Admin sections"
                   value={adminSubTab}
                   onChange={setAdminSubTab}

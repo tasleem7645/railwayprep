@@ -2,11 +2,12 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3, Bell, BookOpen, CalendarDays, CheckCircle2, ClipboardList, Crown,
   Flag, Gift, LayoutDashboard, Megaphone, Newspaper, Search, Settings, ShieldCheck,
-  Sparkles, Users, Wallet, XCircle,
+  Sparkles, Users, Wallet, XCircle, Download, Printer, RefreshCw, Send,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import AdminAddons from './AdminAddons';
+import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] bg-white px-3.5 py-3 text-sm text-[#102A43] outline-none focus:border-[#C24E0A]';
 const btnCls = 'min-h-[44px] rounded-full bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50';
@@ -55,6 +56,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [cmsForm, setCmsForm] = useState({ id: null, kind: 'current_affairs', title: '', body: '', status: 'draft', publish_date: '' });
   const [announcement, setAnnouncement] = useState('');
   const [bannerTitle, setBannerTitle] = useState('');
+  const [syncingSheets, setSyncingSheets] = useState(false);
+  const [connectingBot, setConnectingBot] = useState(false);
 
   const admin = isUserAdmin(user);
 
@@ -135,6 +138,33 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     if (error) throw error;
   }, 'Settings saved and live.');
 
+  const fnError = async (error) => {
+    try { const body = await error?.context?.json?.(); return body?.error || body?.message || error.message; }
+    catch { return error?.message || 'Request failed'; }
+  };
+  const syncSheets = async () => {
+    if (syncingSheets) return; setSyncingSheets(true); setMsg('');
+    try {
+      const { data, error } = await supabase.functions.invoke('sheets-sync', { body: { mode: 'full_sync' } });
+      if (error) throw new Error(await fnError(error));
+      if (data?.configured === false) setMsg('Google Sheet sync is not configured yet. Use Income Proof CSV or ITR / Bank Proof PDF below.');
+      else if (data?.ok) setMsg(`Google Sheet synced (${data.sheet_response?.payments_synced ?? payments.length} payments + ${data.sheet_response?.users_synced ?? profiles.length} users).`);
+      else setMsg(`Google Sheet sync notice: ${data?.error || 'Please check the sheet webhook setting.'}`);
+    } catch (e) { setMsg(`Google Sheet sync failed: ${e.message}`); }
+    finally { setSyncingSheets(false); }
+  };
+  const activateTelegramBot = async () => {
+    if (connectingBot) return; setConnectingBot(true); setMsg('');
+    try {
+      const { data, error } = await supabase.functions.invoke('telegram-notify', { body: { mode: 'register_webhook' } });
+      if (error) throw new Error(await fnError(error));
+      if (data?.setup_needed) setMsg('Telegram admin bot setup is pending in server settings. The Telegram Post queue remains available.');
+      else if (data?.ok) setMsg(`Telegram Admin Bot @${data.bot_username || 'AdminBot'} activated. Send /pending or /stats in Telegram.`);
+      else setMsg(`Telegram bot setup notice: ${data?.error || data?.telegram_response?.description || 'Please check server settings.'}`);
+    } catch (e) { setMsg(`Telegram bot activation failed: ${e.message}`); }
+    finally { setConnectingBot(false); }
+  };
+
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6 space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
@@ -171,13 +201,14 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 { icon: Bell, title: 'Notifications', desc: 'Create notification content', onClick: () => { setCmsForm((f) => ({ ...f, kind: 'notification' })); open('cms'); } },
               ]},
               { label: 'Users & Revenue', color: 'text-[#1E7A46]', tiles: [
-                { icon: Users, title: 'Users', desc: 'Search, Pass Pro and points', badge: `${profiles.length}`, onClick: () => open('users') },
-                { icon: Wallet, title: 'Payments / UTR Verify', desc: 'Approve or reject UPI payments', badge: `${stats?.pending_payments ?? 0} pending`, highlight: Number(stats?.pending_payments) > 0, onClick: () => open('payments') },
+                { icon: Users, title: 'Users CRM', desc: 'Registered aspirants, Pass Pro and points', badge: `${profiles.length}`, onClick: () => open('users') },
+                { icon: Wallet, title: 'UPI Approvals', desc: 'Verify UTR and approve or reject payments', badge: `${stats?.pending_payments ?? 0} pending`, highlight: Number(stats?.pending_payments) > 0, onClick: () => open('payments') },
                 { icon: Gift, title: 'Points', desc: 'Adjust student points', onClick: () => open('users') },
                 { icon: Crown, title: 'Pass Pro', desc: 'Grant or revoke Pass Pro', onClick: () => open('users') },
+                { icon: Download, title: 'Income & CRM Exports', desc: 'Google Sheet sync, income proof, users CRM, ITR PDF', onClick: () => open('ledger') },
               ]},
               { label: 'Quality & Data', color: 'text-[#1D6FB8]', tiles: [
-                { icon: Flag, title: 'Question Reports', desc: 'Resolve student reports', badge: `${stats?.open_reports ?? 0} open`, onClick: () => open('reports') },
+                { icon: Flag, title: 'Question Error Queue', desc: 'Resolve reported question errors', badge: `${stats?.open_reports ?? 0} open`, onClick: () => open('reports') },
                 { icon: Sparkles, title: 'Contributions', desc: 'Approve and award points', badge: `${stats?.open_contributions ?? 0} open`, onClick: () => open('contributions') },
                 { icon: BarChart3, title: 'Answer Key Data', desc: 'Entries by exam overview', badge: `${stats?.answer_key_entries ?? 0}`, onClick: () => open('akdata') },
                 { icon: Settings, title: 'Site Settings', desc: 'Banner and announcement control', onClick: () => open('settings') },
@@ -200,7 +231,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         </>
       )}
 
-      {view && <ServiceBackBar title={{ cms: 'Content CMS', users: 'Users', payments: 'Payments / UTR Verify', reports: 'Question Reports', contributions: 'Contributions', akdata: 'Answer Key Data', settings: 'Site Settings', notify: 'Send Notification', telegram: 'Telegram Post', qbank: 'Question Bank Manager', live: 'Live Students & Revenue', builder: 'Mock Test Builder', banners: 'Banner Scheduler', coupons: 'Coupons & Offers', student: 'Student Profiles', support: 'Support Inbox', leaderboard: 'Leaderboard Control', report: 'Daily Report & Backup' }[view]} onBack={() => setView(null)} backLabel="Admin Home" />}
+      {view && <ServiceBackBar title={{ cms: 'Content CMS', users: 'Users CRM', payments: 'UPI Approvals', ledger: 'Income & CRM Exports', reports: 'Question Error Queue', contributions: 'Contributions', akdata: 'Answer Key Data', settings: 'Site Settings', notify: 'Send Notification', telegram: 'Telegram Post', qbank: 'Question Bank Manager', live: 'Live Students & Revenue', builder: 'Mock Test Builder', banners: 'Banner Scheduler', coupons: 'Coupons & Offers', student: 'Student Profiles', support: 'Support Inbox', leaderboard: 'Leaderboard Control', report: 'Daily Report & Backup' }[view]} onBack={() => setView(null)} backLabel="Admin Home" />}
 
       {view === 'cms' && (
         <section className="grid lg:grid-cols-2 gap-4 items-start">
@@ -243,7 +274,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             <div key={p.id} className={cardCls}>
               <div className="flex flex-wrap justify-between gap-3">
                 <div className="min-w-0"><h3 className="font-extrabold text-[#102A43] truncate">{p.full_name || 'Student'}</h3><p className="text-[13px] text-[#5B6570] break-all">{p.email}</p>
-                <p className="text-[12px] text-[#5B6570]">Exams: {(p.exam_preferences || []).join(', ') || p.target_exam || 'Not selected'} • {p.is_pass_pro ? `Pass Pro until ${p.pass_pro_expires_at ? new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN') : 'active'}` : 'Free'}</p></div>
+                <p className="text-[12px] text-[#5B6570]">Exams: {(p.exam_preferences || []).join(', ') || p.target_exam || 'Not selected'} • Plan: {p.pass_pro_plan || (p.is_pass_pro ? 'Pass Pro' : 'Free')}{p.is_pass_pro && p.pass_pro_expires_at ? ` until ${new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}` : ''} • Ref: {p.referral_code || '-'} ({p.referral_count || 0} invites) • Joined: {formatIstDateTime(p.created_at)}</p></div>
                 <div className="flex flex-wrap gap-2">
                   <button className={ghostCls} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_grant_pass', { p_user_id: p.id, p_days: 365 }); if (error) throw error; }, 'Pass Pro granted for 1 year.')}>Grant 1 Year</button>
                   <button className={ghostCls} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_grant_pass', { p_user_id: p.id, p_days: -3650 }); if (error) throw error; }, 'Pass Pro revoked.')}>Revoke</button>
@@ -314,6 +345,27 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             <input className={inputCls} placeholder="Banner headline" value={bannerTitle} onChange={(e) => setBannerTitle(e.target.value)} />
             <button className={btnCls} onClick={() => saveSetting('home_banner', { title: bannerTitle, active: Boolean(bannerTitle.trim()) })}>Save Banner</button>
             <p className="text-[12px] text-[#5B6570]">Stored in the database. The homepage banner reads this setting when present; otherwise the designed default slides are used.</p>
+          </div>
+        </section>
+      )}
+      {view === 'ledger' && (
+        <section className="space-y-4">
+          <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <Stat label="Settled Income" value={`₹${payments.filter((x) => x.status === 'approved').reduce((sum, x) => sum + Number(x.amount || 0), 0).toLocaleString('en-IN')}`} />
+            <Stat label="Approved Transactions" value={payments.filter((x) => x.status === 'approved').length} />
+            <Stat label="Registered Users" value={profiles.length} />
+            <Stat label="Paid Users" value={profiles.filter((x) => x.pass_pro_plan === 'paid').length} />
+          </section>
+          <div className={cardCls + ' space-y-3'}>
+            <h2 className="font-extrabold text-[#102A43]">Income Proof & Users CRM</h2>
+            <p className="text-sm text-[#5B6570]">Sync the ledger to Google Sheet, or download income proof, the registered-users CRM and the ITR / bank statement PDF.</p>
+            <div className="flex flex-wrap gap-2">
+              <button className={btnCls} disabled={syncingSheets} onClick={syncSheets}><RefreshCw className={`inline w-4 h-4 mr-1 ${syncingSheets ? 'animate-spin' : ''}`} />{syncingSheets ? 'Syncing Sheet…' : 'Sync to Google Sheet'}</button>
+              <button className={ghostCls} onClick={() => exportIncomeProofCsv(payments, profiles)}><Download className="inline w-4 h-4 mr-1" />Income Proof CSV</button>
+              <button className={ghostCls} onClick={() => exportUsersCrmCsv(profiles)}><Download className="inline w-4 h-4 mr-1" />Users CRM CSV</button>
+              <button className={ghostCls} disabled={connectingBot} onClick={activateTelegramBot}><Send className="inline w-4 h-4 mr-1" />{connectingBot ? 'Activating Bot…' : 'Activate Telegram Bot'}</button>
+              <button className={ghostCls} onClick={() => printIncomeProofStatementPdf({ payments, profiles })}><Printer className="inline w-4 h-4 mr-1" />ITR / Bank Proof PDF</button>
+            </div>
           </div>
         </section>
       )}

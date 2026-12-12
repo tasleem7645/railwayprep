@@ -3,7 +3,7 @@ import {
   Home, ClipboardList, FileText, BookOpen, Radio, Zap, Trophy, PenLine,
   KeyRound, Wrench, HelpCircle, Newspaper, Megaphone, Gift, Moon,
   Languages, Crown, Headset, Settings, ArrowLeftRight, X, Flag, Flame,
-  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target, Users,
+  CalendarDays, BarChart3, FileDown, Medal, Sparkles, Target, Users, ShieldCheck,
 } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import {
@@ -12,6 +12,7 @@ import {
 import { useLiveRegistration } from './useLiveRegistration';
 import { useLiveCatalog } from './useLiveCatalog';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
+import { isUserAdmin } from '../lib/supabaseClient';
 
 
 /**
@@ -553,6 +554,11 @@ export default function SidePanel({
           {/* More */}
           <SectionLabel>More</SectionLabel>
           <nav aria-label="More" className={`rounded-2xl border overflow-hidden divide-y ${t.card} ${t.divider}`}>
+            {isUserAdmin(user) && (
+              <Row icon={ShieldCheck} label="Admin Panel & CMS" tab="admin" chip="bg-[#FFF3EC] text-[#C24E0A]"
+                right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34A08]">ADMIN</span>}
+                onClick={() => go({ tab: 'admin', search: '' })} />
+            )}
             <div className="flex items-center gap-3 px-3.5 py-2 min-h-[46px]">
               <span className="w-8 h-8 rounded-lg bg-[#EEF4FB] text-[#33506E] flex items-center justify-center shrink-0">
                 <HelpCircle className="w-[18px] h-[18px]" aria-hidden="true" />
