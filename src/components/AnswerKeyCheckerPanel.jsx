@@ -44,6 +44,7 @@ import {
   Send,
   Stethoscope,
   ChevronRight,
+  ArrowLeft,
   BarChart3,
   Table2,
   Flag,
@@ -227,6 +228,10 @@ export default function AnswerKeyCheckerPanel({
   const [qSearch, setQSearch] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [resultTab, setResultTab] = useState('overview');
+  // Page starts at All Services; each tile opens exactly that service.
+  // Embedded (Cutoff Predictor) keeps the checker open directly.
+  const [activeService, setActiveService] = useState(() => (embeddedInPredictor ? 'check' : null));
+  const [pendingScroll, setPendingScroll] = useState(null);
   const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
   const [previousChecks, setPreviousChecks] = useState(() => loadPreviousChecks());
   const [busyRecheckId, setBusyRecheckId] = useState(null);
@@ -304,6 +309,7 @@ export default function AnswerKeyCheckerPanel({
       const cdn = normalizeAnswerKeyUrl(directKeyUrl);
       setAnswerKeyUrl(cdn);
       setInputTab('url');
+      setActiveService('check');
       prefetchAnswerKeyHtml(cdn);
       return;
     }
@@ -321,6 +327,7 @@ export default function AnswerKeyCheckerPanel({
       });
     }
     setInputTab('url');
+    setActiveService('check');
   }, []);
 
   const getParserOptions = (
@@ -762,6 +769,7 @@ export default function AnswerKeyCheckerPanel({
   // One-tap recheck of a saved student: saved link + category/zone prefilled,
   // fresh rank/normalised against the latest student data. Nothing to refill.
   const handleRecheckPrevious = async (check) => {
+    setActiveService('check');
     setParseError('');
     setIsSampleDemo(false);
     if (check.examPreset) setExamPreset(check.examPreset);
@@ -1113,14 +1121,60 @@ export default function AnswerKeyCheckerPanel({
     if (onNavigateRoute) onNavigateRoute(route);
     else window.location.href = `/${route}`;
   };
-  // Deep links like /tools/rrb-answer-key-calculator#toppers-distribution
+  const openService = (service, target = null) => {
+    // Friend/objection live inside the result: with a result, open the
+    // check view and scroll to that section; without one, their own
+    // check-first view explains the one step needed.
+    if ((service === 'friend' || service === 'objection') && result) {
+      setActiveService('check');
+      setPendingScroll(service === 'friend' ? 'friend-challenge' : 'objection-helper');
+    } else {
+      setActiveService(service);
+      setPendingScroll(target);
+    }
+    try { window.history.replaceState(null, '', `#${service}`); } catch { /* ignore */ }
+    if (!target) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* ignore */ } }
+  };
+  const backToServices = () => {
+    setActiveService(null);
+    setPendingScroll(null);
+    try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* ignore */ }
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* ignore */ }
+  };
   useEffect(() => {
-    const id = window.location.hash.replace('#', '');
-    const known = ['check-score', 'previous-checks', 'toppers-distribution', 'category-cutoff', 'download-reports', 'public-data'];
-    if (!known.includes(id)) return undefined;
-    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 350);
+    if (!pendingScroll) return undefined;
+    const t = setTimeout(() => {
+      document.getElementById(pendingScroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setPendingScroll(null);
+    }, 120);
     return () => clearTimeout(t);
+  }, [pendingScroll, activeService, result]);
+  // Deep links like /tools/rrb-answer-key-calculator#toppers-distribution
+  // open that service directly; ?url= / friend links open check (above).
+  useEffect(() => {
+    if (embeddedInPredictor) return;
+    const id = window.location.hash.replace('#', '');
+    const map = {
+      'check-score': 'check', check: 'check',
+      'previous-checks': 'previous', previous: 'previous',
+      'friend-challenge': 'friend', friend: 'friend',
+      'objection-helper': 'objection', objection: 'objection',
+      'toppers-distribution': 'toppers', toppers: 'toppers',
+      'category-cutoff': 'category', category: 'category',
+      'download-reports': 'reports', reports: 'reports',
+    };
+    if (map[id]) setActiveService(map[id]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const SERVICE_TITLES = {
+    check: 'Check Score & Rank', previous: 'Previous Checks',
+    friend: 'Friend Challenge', objection: 'Objection Helper',
+    toppers: 'Toppers & Distribution', category: 'Category Cutoff Table',
+    reports: 'Download Reports',
+  };
+  const showCheck = embeddedInPredictor || activeService === 'check';
+  const showPrevious = embeddedInPredictor || activeService === 'previous';
+  const showPublic = embeddedInPredictor || ['toppers', 'category', 'reports'].includes(activeService);
 
 
   return (
@@ -1142,7 +1196,7 @@ export default function AnswerKeyCheckerPanel({
             Cutoff is decided zone-wise; All India rank is for comparison only.
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold">
-            <button type="button" onClick={handleLoadSample} className="text-[#C24E0A] hover:underline cursor-pointer inline-flex items-center gap-1 py-1">
+            <button type="button" onClick={() => { setActiveService('check'); handleLoadSample(); }} className="text-[#C24E0A] hover:underline cursor-pointer inline-flex items-center gap-1 py-1">
               <Sparkles className="w-3.5 h-3.5" /> Try a sample shift demo
             </button>
             <button type="button" onClick={handleCopyCheckerUrl} className="text-[#1D6FB8] hover:underline cursor-pointer inline-flex items-center gap-1 py-1">
@@ -1224,8 +1278,93 @@ export default function AnswerKeyCheckerPanel({
 
       </div>
 
+      {/* SERVICES HUB — every checker service in one organised place.
+          Students check their own result; public data is open to everyone
+          (YouTubers, bloggers, teachers) with no paste and no login. */}
+      {!embeddedInPredictor && activeService === null && (() => {
+        const examQ = `?exam=${activeExamPreset}`;
+        const studentTiles = [
+          { icon: FileCheck2, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Check Score & Rank', desc: 'Paste link — instant marks & shift rank', href: '#check', service: 'check' },
+          { icon: History, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Previous Checks', desc: previousChecks.length ? `${previousChecks.length} saved on this device — recheck in 1 tap` : 'Your checks save here automatically', href: '#previous', service: 'previous' },
+          { icon: Swords, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Friend Challenge', desc: result ? 'Share score & compare rank head-to-head' : 'Check first, then challenge a friend', href: '#friend', service: 'friend' },
+          { icon: Flag, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Objection Helper', desc: result ? 'Flag wrong official answers with proof' : 'Available after you check your key', href: '#objection', service: 'objection' },
+        ];
+        const publicTiles = [
+          { icon: TrendingUp, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Cutoff Predictor', desc: 'Zone & category merit chance', href: `/cutoff-predictor${examQ}`, route: `cutoff-predictor${examQ}` },
+          { icon: BarChart3, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Toppers & Distribution', desc: 'Top 10, percentiles & marks spread', href: '#toppers', service: 'toppers' },
+          { icon: SlidersHorizontal, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Shift-wise Analysis', desc: 'Easy vs tough shift normalisation', href: `/shift-wise-marks-analysis${examQ}`, route: `shift-wise-marks-analysis${examQ}` },
+          { icon: Flame, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Toughest Questions', desc: 'Most missed questions — PDF download', href: `/toughest-questions${examQ}`, route: `toughest-questions${examQ}` },
+          { icon: Table2, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Category Cutoff Table', desc: 'UR, OBC, EWS, SC, ST ranges', href: '#category', service: 'category' },
+          { icon: Download, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Download Reports', desc: 'Free PDF & CSV for creators', href: '#reports', service: 'reports' },
+        ];
+        const tile = (t) => (
+          <a
+            key={t.title}
+            href={t.href}
+            onClick={(e) => { e.preventDefault(); if (t.route) goRoute(t.route); else openService(t.service); }}
+            className="rounded-2xl bg-white border border-[#DFE3E8] p-3.5 sm:p-4 shadow-sm hover:border-[#BFD9F2] active:bg-[#F7F9FB] transition-colors block min-w-0"
+          >
+            <span className="flex items-start justify-between gap-2">
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${t.tint}`}>
+                <t.icon className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <ChevronRight className="w-4 h-4 text-[#7A8794] shrink-0 mt-1" aria-hidden="true" />
+            </span>
+            <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{t.title}</span>
+            <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{t.desc}</span>
+          </a>
+        );
+        return (
+          <section aria-label="All answer key services" className="space-y-4">
+            <div>
+              <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">All Services</h3>
+              <p className="text-[13px] text-[#5B6570] mt-0.5">Everything in one place — check your result, or open public data directly.</p>
+            </div>
+            <div className="space-y-2.5">
+              <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">For Students — Check Your Result</h4>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">{studentTiles.map(tile)}</div>
+            </div>
+            <div className="space-y-2.5">
+              <h4 className="text-[11px] font-black uppercase tracking-wider text-[#1E7A46]">Public Data — No Check Needed</h4>
+              <p className="text-[12px] text-[#5B6570] -mt-1">Open for everyone — students, YouTubers, bloggers and teachers. No answer key paste, no login.</p>
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">{publicTiles.map(tile)}</div>
+            </div>
+          </section>
+        );
+      })()}
+
+      {/* Back to All Services — clear from every opened service */}
+      {!embeddedInPredictor && activeService && (
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={backToServices} className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DFE3E8] px-4 py-2 text-sm font-extrabold text-[#102A43] shadow-sm cursor-pointer active:bg-[#F7F9FB]">
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" /> All Services
+          </button>
+          <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43] truncate">{SERVICE_TITLES[activeService]}</h3>
+        </div>
+      )}
+
+      {/* Friend / Objection before any check: one clear step */}
+      {!embeddedInPredictor && (activeService === 'friend' || activeService === 'objection') && !result && (
+        <div className="bg-white border border-[#DFE3E8] rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-sm">
+          {activeService === 'friend'
+            ? <Swords className="w-12 h-12 text-[#C24E0A] mx-auto" aria-hidden="true" />
+            : <Flag className="w-12 h-12 text-[#BE123C] mx-auto" aria-hidden="true" />}
+          <div className="text-base sm:text-lg font-black text-[#102A43]">
+            {activeService === 'friend' ? 'Check your score first, then challenge a friend' : 'Check your answer key first'}
+          </div>
+          <p className="text-xs sm:text-sm text-[#5B6570] max-w-md mx-auto leading-relaxed">
+            {activeService === 'friend'
+              ? 'Paste your answer key link to get your score and rank, then share it and compare head-to-head with your friend.'
+              : 'The Objection Helper lists questionable and dropped questions from your own paper, with copy-ready objection text.'}
+          </p>
+          <button type="button" onClick={() => openService('check')} className="min-h-[52px] px-6 py-3.5 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm">
+            Check My Score &amp; Rank
+          </button>
+        </div>
+      )}
+
       {/* FRIEND VS-BATTLE CHALLENGE BANNER (When opened via ?fs= friend rank share URL) */}
-      {friendBenchmark && (
+      {showCheck && friendBenchmark && (
         <div className="rounded-2xl bg-white border border-[#F0C9A8] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <Swords className="w-5 h-5 text-[#C24E0A] shrink-0" />
@@ -1258,6 +1397,7 @@ export default function AnswerKeyCheckerPanel({
       )}
 
       {/* PASTE CARD — 1-action check (paste auto-checks) */}
+      {showCheck && (
       <div id="check-score" className="scroll-mt-20 bg-white border border-[#DFE3E8] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
         {/* 3 Input Modes */}
         <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-black">
@@ -1650,10 +1790,26 @@ export default function AnswerKeyCheckerPanel({
         </div>
       </div>
 
+      )}
+
       {/* Rank-change khabar: in-app only, probed quietly on revisit */}
+      {showPrevious && (
+      <>
       <RankChangeBanner onRecheck={handleRecheckPrevious} onMoved={() => setPreviousChecks(loadPreviousChecks())} />
 
       {/* Previous checks: multiple students, remembered on this device */}
+      {!previousChecks.length && !embeddedInPredictor && (
+        <div className="bg-white border border-[#DFE3E8] rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-sm">
+          <History className="w-12 h-12 text-[#1D6FB8] mx-auto" aria-hidden="true" />
+          <div className="text-base sm:text-lg font-black text-[#102A43]">No previous checks yet</div>
+          <p className="text-xs sm:text-sm text-[#5B6570] max-w-md mx-auto leading-relaxed">
+            Every check saves here automatically with the student name and exam — yours, a friend&apos;s or a family member&apos;s. Recheck the latest rank in 1 tap, nothing to fill again.
+          </p>
+          <button type="button" onClick={() => openService('check')} className="min-h-[52px] px-6 py-3.5 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm">
+            Check My Score &amp; Rank
+          </button>
+        </div>
+      )}
       <div id="previous-checks" className="scroll-mt-20">
       <PreviousChecks
         checks={previousChecks}
@@ -1664,64 +1820,12 @@ export default function AnswerKeyCheckerPanel({
         onRename={(id, nickname) => setPreviousChecks(updatePreviousCheck(id, { nickname }))}
       />
       </div>
-
-      {/* SERVICES HUB — every checker service in one organised place.
-          Students check their own result; public data is open to everyone
-          (YouTubers, bloggers, teachers) with no paste and no login. */}
-      {!embeddedInPredictor && (() => {
-        const examQ = `?exam=${activeExamPreset}`;
-        const studentTiles = [
-          { icon: FileCheck2, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Check Score & Rank', desc: 'Paste link — instant marks & shift rank', href: '#check-score', target: 'check-score' },
-          { icon: History, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Previous Checks', desc: previousChecks.length ? `${previousChecks.length} saved on this device — recheck in 1 tap` : 'Your checks save here automatically', href: '#previous-checks', target: previousChecks.length ? 'previous-checks' : 'check-score' },
-          { icon: Swords, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Friend Challenge', desc: result ? 'Share score & compare rank head-to-head' : 'Check first, then challenge a friend', href: '#friend-challenge', target: result ? 'friend-challenge' : 'check-score' },
-          { icon: Flag, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Objection Helper', desc: result ? 'Flag wrong official answers with proof' : 'Available after you check your key', href: '#objection-helper', target: result ? 'objection-helper' : 'check-score' },
-        ];
-        const publicTiles = [
-          { icon: TrendingUp, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Cutoff Predictor', desc: 'Zone & category merit chance', href: `/cutoff-predictor${examQ}`, route: `cutoff-predictor${examQ}` },
-          { icon: BarChart3, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Toppers & Distribution', desc: 'Top 10, percentiles & marks spread', href: '#toppers-distribution', target: 'toppers-distribution' },
-          { icon: SlidersHorizontal, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Shift-wise Analysis', desc: 'Easy vs tough shift normalisation', href: `/shift-wise-marks-analysis${examQ}`, route: `shift-wise-marks-analysis${examQ}` },
-          { icon: Flame, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Toughest Questions', desc: 'Most missed questions — PDF download', href: `/toughest-questions${examQ}`, route: `toughest-questions${examQ}` },
-          { icon: Table2, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Category Cutoff Table', desc: 'UR, OBC, EWS, SC, ST ranges', href: '#category-cutoff', target: 'category-cutoff' },
-          { icon: Download, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Download Reports', desc: 'Free PDF & CSV for creators', href: '#download-reports', target: 'download-reports' },
-        ];
-        const tile = (t) => (
-          <a
-            key={t.title}
-            href={t.href}
-            onClick={(e) => { e.preventDefault(); if (t.route) goRoute(t.route); else scrollToSection(t.target); }}
-            className="rounded-2xl bg-white border border-[#DFE3E8] p-3.5 sm:p-4 shadow-sm hover:border-[#BFD9F2] active:bg-[#F7F9FB] transition-colors block min-w-0"
-          >
-            <span className="flex items-start justify-between gap-2">
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${t.tint}`}>
-                <t.icon className="w-5 h-5" aria-hidden="true" />
-              </span>
-              <ChevronRight className="w-4 h-4 text-[#7A8794] shrink-0 mt-1" aria-hidden="true" />
-            </span>
-            <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{t.title}</span>
-            <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{t.desc}</span>
-          </a>
-        );
-        return (
-          <section aria-label="All answer key services" className="space-y-4">
-            <div>
-              <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">All Services</h3>
-              <p className="text-[13px] text-[#5B6570] mt-0.5">Everything in one place — check your result, or open public data directly.</p>
-            </div>
-            <div className="space-y-2.5">
-              <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">For Students — Check Your Result</h4>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">{studentTiles.map(tile)}</div>
-            </div>
-            <div className="space-y-2.5">
-              <h4 className="text-[11px] font-black uppercase tracking-wider text-[#1E7A46]">Public Data — No Check Needed</h4>
-              <p className="text-[12px] text-[#5B6570] -mt-1">Open for everyone — students, YouTubers, bloggers and teachers. No answer key paste, no login.</p>
-              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">{publicTiles.map(tile)}</div>
-            </div>
-          </section>
-        );
-      })()}
+      </>
+      )}
 
       {/* RESULT — glance card, tab bar, grouped sections */}
 
+        {showCheck && (
         <div className="space-y-5">
           {result ? (
             <>
@@ -3087,10 +3191,13 @@ export default function AnswerKeyCheckerPanel({
           )}
         </div>
 
-      <AnswerKeyHowItWorks />
+        )}
+
+      {!embeddedInPredictor && activeService === null && <AnswerKeyHowItWorks />}
 
       {/* PUBLIC DATA — open to everyone, no answer-key check or login needed.
           YouTubers, bloggers and teachers can use and download this directly. */}
+      {showPublic && (
       <section id="public-data" aria-label="Public marks data" className="scroll-mt-20 space-y-5">
         <div>
           <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">Public Data — No Check Needed</h3>
@@ -3102,6 +3209,7 @@ export default function AnswerKeyCheckerPanel({
         </div>
 
         {/* Marks distribution + top 10 (All India / zone-wise) with free PDF report */}
+        {(embeddedInPredictor || activeService === 'toppers') && (
         <div id="toppers-distribution" className="scroll-mt-20">
           <AnswerKeyDistribution
             examPreset={activeExamPreset}
@@ -3112,23 +3220,25 @@ export default function AnswerKeyCheckerPanel({
             category={category}
           />
         </div>
+        )}
 
         {/* Public category table (before any check). After a check, the same
             table with your score highlighted sits in Rank & Cutoff above. */}
-        {!result && !embeddedInPredictor && (
+        {(embeddedInPredictor ? !result : activeService === 'category') && (
           <div id="category-cutoff" className="scroll-mt-20">
             <CategoryCutoffTable
               examPreset={activeExamPreset}
               examTitle={activePresetObj.label}
               zoneCode={zoneCode}
               category={category}
-              score={null}
+              score={result ? activeMeritScore : null}
               maxMarks={activePresetObj.maxMarks || null}
             />
           </div>
         )}
 
         {/* Download reports hub for creators */}
+        {(embeddedInPredictor || activeService === 'reports') && (
         <div id="download-reports" className="scroll-mt-20 rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-6 shadow-sm space-y-3">
           <h4 className="text-sm sm:text-base font-extrabold text-[#102A43] flex items-center gap-2">
             <Download className="w-4 h-4 text-[#1E7A46]" /> Download Reports — Free PDF &amp; CSV
@@ -3144,7 +3254,7 @@ export default function AnswerKeyCheckerPanel({
               <a
                 key={d.title}
                 href={d.href}
-                onClick={(e) => { e.preventDefault(); if (d.route) goRoute(d.route); else scrollToSection(d.target); }}
+                onClick={(e) => { e.preventDefault(); if (d.route) goRoute(d.route); else if (embeddedInPredictor) scrollToSection(d.target); else openService(d.target === 'toppers-distribution' ? 'toppers' : 'category'); }}
                 className="flex items-center justify-between gap-3 rounded-xl border border-[#DFE3E8] px-3.5 py-3 hover:border-[#BFD9F2] active:bg-[#F7F9FB] transition-colors min-w-0"
               >
                 <span className="min-w-0">
@@ -3156,10 +3266,14 @@ export default function AnswerKeyCheckerPanel({
             ))}
           </div>
         </div>
+        )}
       </section>
+      )}
 
       {/* Marking rule and normalisation, in student language */}
 
+      {(embeddedInPredictor || activeService === null) && (
+      <>
       <section className="rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-6 shadow-sm space-y-5">
         <div className="space-y-1.5">
           <h3 className="text-base sm:text-lg font-black text-[#102A43]">
@@ -3257,6 +3371,8 @@ export default function AnswerKeyCheckerPanel({
           })}
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }
