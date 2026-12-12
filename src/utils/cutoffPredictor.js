@@ -164,3 +164,60 @@ ${(data.top10_zone || []).length ? `<h2>Top 10 — ${esc(zoneLabel)}</h2>
   win.document.close();
   return true;
 }
+
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** One-tap CSV: distribution + toppers + breakdowns. No login needed. */
+export function exportToppersCsv({ examLabel, examPreset, zoneLabel, categoryLabel, data }) {
+  if (typeof window === 'undefined' || !data) return false;
+  const today = new Date().toISOString().slice(0, 10);
+  const lines = [];
+  const row = (...cells) => lines.push(cells.map(csvCell).join(','));
+  row('RailwayPrep — Toppers and Marks Distribution');
+  row('Exam', examLabel);
+  row('Zone', zoneLabel);
+  row('Category', categoryLabel);
+  row('Date', today);
+  row('Students in sample (All India)', data.slices?.all_india?.n ?? 0);
+  row('Note', 'Estimate from student-submitted answer-key scores on railwayprep.com. Not the official RRB cutoff.');
+  row('');
+  const distSection = (title, buckets) => {
+    row(title);
+    row('Marks range', 'Students', 'Share %');
+    (buckets || []).forEach((b) => row(b.label, b.count, Number(b.share_pct || 0).toFixed(1)));
+    row('');
+  };
+  distSection('Marks distribution — All India', data.distributions?.all_india);
+  distSection('Marks distribution — Selected zone', data.distributions?.zone);
+  distSection('Marks distribution — Selected category', data.distributions?.category);
+  const topSection = (title, list) => {
+    row(title);
+    row('Rank', 'Student', 'Score', 'Accuracy %', 'Category', 'Zone');
+    (list || []).forEach((t) => row(t.rank, t.display_name || `Student #${t.rank}`, Number(t.raw_score).toFixed(2), t.accuracy ?? '', t.category || '', t.zone_code || ''));
+    row('');
+  };
+  topSection('Top 10 — All India', data.top10_all_india);
+  topSection(`Top 10 — ${zoneLabel}`, data.top10_zone);
+  topSection(`Top 10 — ${categoryLabel}`, data.top10_category);
+  row('Category breakdown');
+  row('Category', 'Students', 'Average', 'Median', 'Top');
+  (data.category_breakdown || []).forEach((c) => row(c.label || c.category, c.n, c.avg ?? '', c.median ?? '', c.top ?? ''));
+  row('');
+  row('Zone breakdown');
+  row('Zone', 'Students', 'Average', 'Top');
+  (data.zone_breakdown || []).forEach((z) => row(z.zone_code, z.n, z.avg ?? '', z.top ?? ''));
+
+  const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `railwayprep-toppers-marks-distribution-${examPreset}-${today}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return true;
+}

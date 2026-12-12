@@ -9,6 +9,9 @@ import {
   Target,
   Trophy,
   Users,
+  Share2,
+  FileSpreadsheet,
+  Check,
 } from 'lucide-react';
 import { CUTOFF_CATEGORIES, RRB_ZONES } from '../utils/cutoffCalculator';
 import { lazyWithRetry } from '../utils/chunkRecovery';
@@ -20,6 +23,7 @@ import {
   estimateCutoffRange,
   cutoffPosition,
   exportMarksAnalysisPdf,
+  exportToppersCsv,
 } from '../utils/cutoffPredictor';
 
 /**
@@ -115,7 +119,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [distTab, setDistTab] = useState('selected');
+  const [distTab, setDistTab] = useState('all_india');
   const [fromAnswerKey, setFromAnswerKey] = useState(false);
   const verdictRef = useRef(null);
   const scrolledForRef = useRef('');
@@ -172,6 +176,19 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   const nav = (tab) => (e) => {
     if (onNavigateTab) { e.preventDefault(); onNavigateTab(tab); }
   };
+  const [copied, setCopied] = useState(false);
+  const zoneLabel = zoneCode === 'ALL' ? 'All India' : `${zone.name} (${zone.code})`;
+  const categoryLabel = category === 'ALL' ? 'All categories' : category;
+  const shareUrl = typeof window !== 'undefined'
+    ? `${window.location.origin}/cutoff-predictor?exam=${examPreset}&zone=${zoneCode}&category=${category}#toppers`
+    : 'https://railwayprep.com/cutoff-predictor#toppers';
+  const topScore = data?.top10_all_india?.[0]?.raw_score;
+  const shareText = `${preset.label} — All India toppers and marks distribution (${totalStudents} student scores on RailwayPrep${topScore != null ? `, top score ${Number(topScore).toFixed(2)}` : ''}). See zone/category toppers and download the full analysis:`;
+  const copyShare = async () => {
+    try { await navigator.clipboard.writeText(`${shareText} ${shareUrl}`); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard unavailable */ }
+  };
+  const downloadPdf = () => exportMarksAnalysisPdf({ examLabel: preset.label, zoneLabel, categoryLabel, marks: marksNum, range, data });
+  const downloadCsv = () => exportToppersCsv({ examLabel: preset.label, examPreset, zoneLabel, categoryLabel, data });
 
   return (
     <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
@@ -190,6 +207,103 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           on RailwayPrep, with the sample size shown honestly. This is an estimate,{' '}
           <strong>not the official RRB cutoff</strong>.
         </p>
+        <a href="#toppers" className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
+          <Trophy className="w-4 h-4" aria-hidden="true" /> View toppers &amp; marks distribution — no link needed
+        </a>
+      </section>
+
+      {/* Public toppers + distribution — visible directly, no link/marks needed */}
+      <section id="toppers" className={`${CARD} mt-5 p-5 sm:p-6 scroll-mt-24`} aria-label="Toppers and marks distribution">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-[20px] font-extrabold text-[#102A43]">
+              <Trophy className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Toppers &amp; Marks Distribution
+            </h2>
+            <p className="mt-1 text-[13.5px] text-[#5B6570]">
+              Directly from answer-key scores students submitted — no link or login needed.
+              {loading ? ' Loading…' : ` Based on ${totalStudents} student score(s) for this exam.`}
+              {totalStudents > 0 && totalStudents < 30 ? ' Early data — figures will sharpen as more students submit.' : ''}
+            </p>
+          </div>
+          <span className="px-3 py-1.5 rounded-full bg-[#E7F8EE] text-[#14532D] text-[12px] font-extrabold">FREE · No login</span>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label htmlFor="tp-exam" className={LABEL}>Exam</label>
+            <select id="tp-exam" className={SELECT} value={examPreset} onChange={(e) => setExamPreset(e.target.value)}>
+              {RANK_EXAM_PRESETS.map((p) => (<option key={p.id} value={p.id}>{p.label}</option>))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="tp-zone" className={LABEL}>RRB Zone</label>
+            <select id="tp-zone" className={SELECT} value={zoneCode} onChange={(e) => setZoneCode(e.target.value)}>
+              <option value="ALL">All Zones (All India)</option>
+              {RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => (
+                <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="tp-cat" className={LABEL}>Category</label>
+            <select id="tp-cat" className={SELECT} value={category} onChange={(e) => setCategory(e.target.value)}>
+              <option value="ALL">All Categories</option>
+              {CUTOFF_CATEGORIES.map((c) => (
+                <option key={c} value={c}>{c === 'UR' ? 'General (UR)' : c}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {error && <p className="mt-3 text-[13.5px] font-semibold text-[#B42318]">{error}</p>}
+
+        <div className="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <TopList title="Top 10 — All India" rows={data?.top10_all_india} />
+          <TopList title={zoneCode === 'ALL' ? 'Top 10 — Zone (select a zone above)' : `Top 10 — ${zone.name}`} rows={data?.top10_zone} />
+          <TopList title={category === 'ALL' ? 'Top 10 — Category (select above)' : `Top 10 — ${category}`} rows={data?.top10_category} />
+        </div>
+
+        <h3 className="mt-6 flex items-center gap-2 text-[17px] font-extrabold text-[#102A43]">
+          <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Marks range distribution
+        </h3>
+        <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Distribution slice">
+          {[['all_india', 'All India'], ['zone', 'Zone'], ['category', 'Category'], ['selected', 'Zone + Category']].map(([key, label]) => (
+            <button key={key} type="button" role="tab" aria-selected={distTab === key} onClick={() => setDistTab(key)}
+              className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${distTab === key ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 overflow-x-auto">
+          <div className="min-w-[320px]">
+            <DistributionChart buckets={distBuckets} marks={marks} maxMarks={data?.max_marks || preset.maxMarks} />
+          </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          <button type="button" disabled={!data} onClick={downloadPdf}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50">
+            <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
+          </button>
+          <button type="button" disabled={!data} onClick={downloadCsv}
+            className="inline-flex items-center gap-2 rounded-xl border border-[#C3CCD4] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43] disabled:opacity-50">
+            <FileSpreadsheet className="w-4 h-4" aria-hidden="true" /> Download CSV
+          </button>
+          <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`} target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#128C4B] px-4 py-2.5 text-[14px] font-extrabold text-white">
+            <Share2 className="w-4 h-4" aria-hidden="true" /> WhatsApp
+          </a>
+          <a href={`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#1D6FB8] px-4 py-2.5 text-[14px] font-extrabold text-white">
+            <Share2 className="w-4 h-4" aria-hidden="true" /> Telegram
+          </a>
+          <button type="button" onClick={copyShare}
+            className="inline-flex items-center gap-2 rounded-xl border border-[#C3CCD4] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43]">
+            {copied ? <Check className="w-4 h-4" aria-hidden="true" /> : <Share2 className="w-4 h-4" aria-hidden="true" />}
+            {copied ? 'Copied' : 'Copy link'}
+          </button>
+        </div>
+        <p className="mt-2 text-[12.5px] text-[#5B6570]">PDF and CSV include distribution, toppers and breakdowns — useful for teachers, bloggers and cutoff analysis.</p>
       </section>
 
       {/* Primary flow: paste answer-key link (same 1-action checker) */}
@@ -222,35 +336,9 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             : 'Select exam, zone and category and type your marks — the same prediction, without the link.'}
         </p>
 
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-6 max-w-sm">
           <div>
-            <label htmlFor="cp-exam" className={LABEL}>1 · Exam</label>
-            <select id="cp-exam" className={SELECT} value={examPreset} onChange={(e) => setExamPreset(e.target.value)}>
-              {RANK_EXAM_PRESETS.map((p) => (
-                <option key={p.id} value={p.id}>{p.label}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="cp-zone" className={LABEL}>2 · RRB Zone</label>
-            <select id="cp-zone" className={SELECT} value={zoneCode} onChange={(e) => setZoneCode(e.target.value)}>
-              <option value="ALL">All Zones (All India)</option>
-              {RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => (
-                <option key={z.code} value={z.code}>{z.name} ({z.code})</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="cp-cat" className={LABEL}>3 · Category</label>
-            <select id="cp-cat" className={SELECT} value={category} onChange={(e) => setCategory(e.target.value)}>
-              <option value="ALL">All Categories</option>
-              {CUTOFF_CATEGORIES.map((c) => (
-                <option key={c} value={c}>{c === 'UR' ? 'General (UR)' : c}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="cp-marks" className={LABEL}>4 · Your Marks (of {preset.maxMarks})</label>
+            <label htmlFor="cp-marks" className={LABEL}>Your Marks (of {preset.maxMarks})</label>
             <input
               id="cp-marks"
               type="number"
@@ -263,6 +351,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
               value={marks}
               onChange={(e) => setMarks(e.target.value)}
             />
+            <p className="mt-1.5 text-[12.5px] text-[#5B6570]">Exam, zone and category are selected in the Toppers section above.</p>
           </div>
         </div>
         <p className="mt-3 text-[13px] text-[#5B6570]">
@@ -349,14 +438,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         <button
           type="button"
           disabled={!data}
-          onClick={() => exportMarksAnalysisPdf({
-            examLabel: preset.label,
-            zoneLabel: zoneCode === 'ALL' ? 'All India' : `${zone.name} (${zone.code})`,
-            categoryLabel: category === 'ALL' ? 'All categories' : category,
-            marks: marksNum,
-            range,
-            data,
-          })}
+          onClick={downloadPdf}
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-5 py-3 text-[15px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50"
         >
           <Download className="w-4.5 h-4.5" aria-hidden="true" />
@@ -365,39 +447,6 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         <p className="mt-2 text-[12.5px] text-[#5B6570]">
           Distribution, top 10 and category breakdown — useful for teachers, bloggers and cutoff analysis.
         </p>
-      </section>
-
-      {/* Distribution */}
-      <section className={`${CARD} mt-5 p-5 sm:p-6`}>
-        <h2 className="flex items-center gap-2 text-[18px] font-extrabold text-[#102A43]">
-          <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> How many students scored how much
-        </h2>
-        <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Distribution slice">
-          {[
-            ['selected', 'Selected slice'],
-            ['all_india', 'All India'],
-            ['zone', 'Zone'],
-            ['category', 'Category'],
-          ].map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={distTab === key}
-              onClick={() => setDistTab(key)}
-              className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${
-                distTab === key
-                  ? 'bg-[#102A43] text-white border-[#102A43]'
-                  : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="mt-4">
-          <DistributionChart buckets={distBuckets} marks={marks} maxMarks={data?.max_marks || preset.maxMarks} />
-        </div>
       </section>
 
       {/* Category + zone breakdown */}
@@ -459,15 +508,6 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             <p className="mt-3 text-[14px] text-[#5B6570]">No zone data submitted for this exam yet.</p>
           )}
         </section>
-      </div>
-
-      {/* Top 10 */}
-      <div className="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <TopList title="Top 10 — All India" rows={data?.top10_all_india} />
-        <TopList
-          title={zoneCode === 'ALL' ? 'Top 10 — your zone (select a zone)' : `Top 10 — ${zone.name}`}
-          rows={data?.top10_zone}
-        />
       </div>
 
       <section className={`${CARD} mt-5 p-5 sm:p-6`}>

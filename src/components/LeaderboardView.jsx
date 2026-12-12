@@ -279,6 +279,18 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
         </div>
       </header>
 
+      <a
+        href="/cutoff-predictor#toppers"
+        onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('cutoff-predictor'); } }}
+        className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#E3EAF2] bg-white px-4 py-3 shadow-[0_2px_10px_rgba(16,42,67,0.05)]"
+      >
+        <span className="text-[14.5px] font-bold text-[#102A43]">
+          Answer-key toppers &amp; marks distribution
+          <span className="block text-[12.5px] font-semibold text-[#5B6B7C]">All India, zone and category top 10 — view and download free</span>
+        </span>
+        <span className="shrink-0 rounded-xl bg-[#C24E0A] px-3.5 py-2 text-[13px] font-extrabold text-white">View</span>
+      </a>
+
       {/* Scope tabs */}
       <div
         className="mt-5 grid grid-cols-3 gap-1 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-1.5"
