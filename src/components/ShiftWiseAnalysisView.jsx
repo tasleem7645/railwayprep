@@ -20,6 +20,8 @@ import {
 } from '../utils/shiftAnalysis';
 import { loadPreviousChecks } from '../utils/previousChecks';
 import { downloadShiftReportPdf } from '../utils/shiftReportPdf';
+import PdfLanguageSelector from './PdfLanguageSelector';
+import { getSavedPdfLanguage } from '../utils/bilingualPdf';
 
 /**
  * Shift-wise Marks Analysis — per-shift average marks, Easy / Moderate /
@@ -72,6 +74,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [retryKey, setRetryKey] = useState(0);
+  const [pdfLanguage, setPdfLanguage] = useState(getSavedPdfLanguage);
   const ownShiftRef = useRef(null);
   const scrolledRef = useRef(false);
 
@@ -443,9 +446,12 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
               paginated table, methodology and disclaimer. Free, no login needed — for
               students, teachers, bloggers and creators.
             </p>
+          <div className="mt-4">
+            <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} />
+          </div>
           <div className="mt-4 flex flex-wrap gap-2.5">
             <button type="button" disabled={!data}
-              onClick={() => downloadShiftReportPdf({ examLabel: preset.label, examPreset, data, shifts })}
+              onClick={() => downloadShiftReportPdf({ examLabel: preset.label, examPreset, data, shifts, language: pdfLanguage })}
               className="inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50">
               <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
             </button>

@@ -18,6 +18,9 @@ import { loadTestQuestions } from '../data/testQuestionLoader.js';
 import { classifyQuestionTaxonomy } from './pyqTaxonomy.js';
 import { getOrCreateAnonDeviceHash, RANK_EXAM_PRESETS } from './shiftRankService.js';
 import { PDF_PRIMITIVES } from './shiftReportPdf.js';
+import {
+  CanvasPdfPage, buildCanvasPdfBlob, ensurePdfFonts, pdfLabel, pdfLanguageFileTag, downloadBlob,
+} from './bilingualPdf.js';
 
 export const TOUGHNESS_COUNTS = [100, 150, 200];
 const MAX_FALLBACK_SHIFTS = 16;
@@ -258,16 +261,17 @@ export function toughestCsv(items, examLabel) {
   const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = [
     [`RailwayPrep Toughest Questions — ${examLabel}`],
-    ['Rank', 'Subject', 'Chapter', 'Topic', 'Shift', 'Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Correct Answer', '% Correct', '% Wrong', '% Skipped', 'Students (sample)', 'Source'],
+    ['Rank', 'Subject', 'Chapter', 'Topic', 'Shift', 'Question (English)', 'Question (Hindi)', 'Option A (English)', 'Option B (English)', 'Option C (English)', 'Option D (English)', 'Option A (Hindi)', 'Option B (Hindi)', 'Option C (Hindi)', 'Option D (Hindi)', 'Correct Answer', '% Correct', '% Wrong', '% Skipped', 'Students (sample)', 'Source'],
     ...items.map((it) => [
-      it.rank, it.subject, it.chapter, it.topic, it.shiftLabel, it.questionEn,
+      it.rank, it.subject, it.chapter, it.topic, it.shiftLabel, it.questionEn, it.questionHi || '',
       it.optionsEn[0] || '', it.optionsEn[1] || '', it.optionsEn[2] || '', it.optionsEn[3] || '',
-      it.correctIndex == null ? '' : `${OPTION_LETTERS[it.correctIndex]}. ${it.optionsEn[it.correctIndex] || ''}`,
+      it.optionsHi?.[0] || '', it.optionsHi?.[1] || '', it.optionsHi?.[2] || '', it.optionsHi?.[3] || '',
+      it.correctIndex == null ? '' : `${OPTION_LETTERS[it.correctIndex]}. ${it.optionsEn[it.correctIndex] || it.optionsHi?.[it.correctIndex] || ''}`,
       pctText(it.pctCorrect), pctText(it.pctWrong), pctText(it.pctSkipped), it.sampleN,
       it.source === 'answer-key' ? 'Answer-key student data' : 'PYQ bank (early data)',
     ]),
   ];
-  return rows.map((r) => r.map(esc).join(',')).join('\n');
+  return '\ufeff' + rows.map((r) => r.map(esc).join(',')).join('\n');
 }
 
 export function downloadTextFile(content, filename, type = 'text/csv') {
@@ -284,61 +288,86 @@ export function downloadTextFile(content, filename, type = 'text/csv') {
   return true;
 }
 
-/** Chapter/topic-wise PDF: headings, shift + % correct/wrong/skipped per question, answer key at end. */
-export function buildToughestPdf({ examLabel, items, sourceNote }) {
+/**
+ * Chapter/topic-wise PDF: headings, shift + % correct/wrong/skipped per
+ * question, answer key at end. language: 'en' (vector), 'hi' or 'both'
+ * (canvas-rendered so Devanagari shapes correctly). Both = English line
+ * then Hindi line for every question and option. Where a Hindi version
+ * is not available for a question, the English text is shown and the
+ * intro says so honestly.
+ */
+export function buildToughestPdf({ examLabel, items, sourceNote, sourceNoteHi = '', language = 'en', pageFactory = null, finalize = null }) {
   const { PdfPage, buildPdf, PAGE_H, MARGIN, CONTENT_W, NAVY, ORANGE, GREY, LIGHT_BG, BORDER, RED, AMBER, TEAL } = PDF_PRIMITIVES;
+  const L = (en, hi) => pdfLabel(language, en, hi);
+  const newPage = pageFactory || (() => new PdfPage());
   const pages = [];
-  let page = new PdfPage();
+  let page = newPage();
   pages.push(page);
   let y = MARGIN;
   const ensure = (h) => {
     if (y + h > PAGE_H - 48) {
-      page = new PdfPage();
+      page = newPage();
       pages.push(page);
       y = MARGIN;
     }
   };
+  const missingHi = language !== 'en' && items.some((it) => !it.questionHi);
   page.rect(MARGIN, y, CONTENT_W, 64, NAVY);
   page.text('RailwayPrep PRO', MARGIN + 14, y + 10, { size: 11, bold: true, color: [1, 1, 1] });
-  page.text(`Toughest ${items.length} Questions`, MARGIN + 14, y + 28, { size: 17, bold: true, color: [1, 1, 1] });
+  page.text(L(`Toughest ${items.length} Questions`, `सबसे कठिन ${items.length} प्रश्न`), MARGIN + 14, y + 28, { size: 17, bold: true, color: [1, 1, 1] });
   page.text(examLabel, MARGIN + 14, y + 48, { size: 10, color: [0.85, 0.9, 0.97] });
   y += 76;
   y = page.wrapped(
-    `${sourceNote} Arranged chapter-wise and topic-wise, toughest first in each topic. ` +
-    'Each question shows its shift and the % of students who got it correct, wrong or skipped it. ' +
-    'Answers are in the answer key at the end.',
+    L(
+      `${sourceNote} Arranged chapter-wise and topic-wise, toughest first in each topic. Each question shows its shift and the % of students who got it correct, wrong or skipped it. Answers are in the answer key at the end.`,
+      `${sourceNoteHi} अध्याय-वार और विषय-वार क्रम में, हर विषय में सबसे कठिन प्रश्न पहले। हर प्रश्न के साथ उसकी शिफ्ट और सही / गलत / छोड़े गए छात्रों का % दिया है। उत्तर अंत में उत्तर-कुंजी में हैं।`,
+    ) + (missingHi ? L('', ' जिन प्रश्नों का हिंदी रूप उपलब्ध नहीं है, वहाँ अंग्रेज़ी प्रश्न दिया गया है।') : ''),
     MARGIN, y, CONTENT_W, { size: 9, leading: 12.5 },
   ) + 10;
 
   const bandColor = { tough: RED, moderate: AMBER, easy: TEAL, early: GREY };
+  // Text blocks for one question/option in the chosen language(s).
+  const blocks = (en, hi) => {
+    if (language === 'en') return [en || hi];
+    if (language === 'hi') return [hi || en];
+    return hi && en && hi !== en ? [en, hi] : [en || hi];
+  };
   for (const group of groupToughest(items)) {
     ensure(34);
     page.rect(MARGIN, y, CONTENT_W, 22, LIGHT_BG);
-    page.text(`${group.subject}  (${group.count} questions)`, MARGIN + 10, y + 6, { size: 11, bold: true, color: NAVY });
+    page.text(`${group.subject}  (${group.count} ${L('questions', 'प्रश्न')})`, MARGIN + 10, y + 6, { size: 11, bold: true, color: NAVY });
     y += 30;
     for (const ch of group.chapters) {
       ensure(26);
-      page.text(`Chapter: ${ch.chapter} (${ch.count})`, MARGIN, y, { size: 10.5, bold: true, color: ORANGE });
+      page.text(`${L('Chapter', 'अध्याय')}: ${ch.chapter} (${ch.count})`, MARGIN, y, { size: 10.5, bold: true, color: ORANGE });
       y += 16;
       for (const tp of ch.topics) {
         ensure(22);
-        page.text(`Topic: ${tp.topic}`, MARGIN + 6, y, { size: 9.5, bold: true, color: GREY });
+        page.text(`${L('Topic', 'विषय')}: ${tp.topic}`, MARGIN + 6, y, { size: 9.5, bold: true, color: GREY });
         y += 14;
         for (const it of tp.questions) {
           ensure(70);
           const band = difficultyBand(it);
           page.text(`Q${it.rank}.`, MARGIN + 6, y, { size: 9.5, bold: true, color: bandColor[band.key] });
-          y = page.wrapped(it.questionEn || it.questionHi, MARGIN + 34, y, CONTENT_W - 34, { size: 9.5, leading: 12.5, color: NAVY });
-          const opts = it.optionsEn.length ? it.optionsEn : it.optionsHi;
-          opts.forEach((opt, i) => {
-            ensure(13);
-            y = page.wrapped(`${OPTION_LETTERS[i]}. ${opt}`, MARGIN + 34, y + 1, CONTENT_W - 34, { size: 9, leading: 11.5 });
+          blocks(it.questionEn, it.questionHi).forEach((text, bi) => {
+            ensure(26);
+            y = page.wrapped(text, MARGIN + 34, y, CONTENT_W - 34, {
+              size: 9.5, leading: 13, color: bi === 0 ? NAVY : GREY,
+            });
           });
+          const optCount = Math.max(it.optionsEn.length, it.optionsHi?.length || 0);
+          for (let i = 0; i < optCount; i += 1) {
+            blocks(it.optionsEn[i] || '', it.optionsHi?.[i] || '').forEach((text, bi) => {
+              ensure(13);
+              y = page.wrapped(bi === 0 ? `${OPTION_LETTERS[i]}. ${text}` : text, MARGIN + 34, y + 1, CONTENT_W - 34, {
+                size: 9, leading: 12, color: bi === 0 ? GREY : [0.55, 0.6, 0.65],
+              });
+            });
+          }
           ensure(14);
-          page.text(
-            `Shift: ${it.shiftLabel}  |  Correct ${pctText(it.pctCorrect)}  Wrong ${pctText(it.pctWrong)}  Skipped ${pctText(it.pctSkipped)}  |  Sample: ${it.sampleN} students`,
-            MARGIN + 34, y + 2, { size: 8, color: GREY },
-          );
+          const meta = `${L('Shift', 'शिफ्ट')}: ${it.shiftLabel}  |  ${L('Correct', 'सही')} ${pctText(it.pctCorrect)}  ${L('Wrong', 'गलत')} ${pctText(it.pctWrong)}  ${L('Skipped', 'छोड़े')} ${pctText(it.pctSkipped)}  |  ${L('Sample', 'नमूना')}: ${it.sampleN} ${L('students', 'छात्र')}`;
+          const metaSize = Math.min(8, 8 * ((CONTENT_W - 34) / Math.max(1, page.measure(meta, 8))));
+          page.text(meta, MARGIN + 34, y + 2, { size: Math.max(6.5, metaSize), color: GREY });
           y += 18;
           page.line(MARGIN, y - 6, MARGIN + CONTENT_W, BORDER, 0.5);
         }
@@ -348,7 +377,7 @@ export function buildToughestPdf({ examLabel, items, sourceNote }) {
 
   ensure(40);
   page.rect(MARGIN, y, CONTENT_W, 22, NAVY);
-  page.text('Answer Key', MARGIN + 10, y + 6, { size: 11, bold: true, color: [1, 1, 1] });
+  page.text(L('Answer Key', 'उत्तर-कुंजी'), MARGIN + 10, y + 6, { size: 11, bold: true, color: [1, 1, 1] });
   y += 32;
   const perRow = 5;
   for (let i = 0; i < items.length; i += perRow) {
@@ -362,24 +391,36 @@ export function buildToughestPdf({ examLabel, items, sourceNote }) {
   }
   ensure(30);
   y = page.wrapped(
-    'Percentages come from students who checked their answer key or attempted these questions on RailwayPrep; ' +
-    'sample size is shown with every question. This is practice material, not an official RRB publication.',
-    MARGIN, y + 8, CONTENT_W, { size: 8.5, leading: 11.5 },
+    L(
+      'Percentages come from students who checked their answer key or attempted these questions on RailwayPrep; sample size is shown with every question. This is practice material, not an official RRB publication.',
+      'प्रतिशत उन छात्रों से हैं जिन्होंने RailwayPrep पर अपनी उत्तर-कुंजी जाँची या ये प्रश्न हल किए; हर प्रश्न के साथ नमूना आकार दिया है। यह अभ्यास सामग्री है, आधिकारिक RRB प्रकाशन नहीं।',
+    ),
+    MARGIN, y + 8, CONTENT_W, { size: 8.5, leading: 12 },
   );
 
   pages.forEach((p, i) => {
     p.line(MARGIN, PAGE_H - 34, MARGIN + CONTENT_W);
-    p.text(`RailwayPrep | ${examLabel} | Toughest Questions`, MARGIN, PAGE_H - 30, { size: 8, color: GREY });
-    p.text(`Page ${i + 1} of ${pages.length}`, MARGIN + CONTENT_W, PAGE_H - 30, { size: 8, color: GREY, align: 'right' });
+    p.text(`RailwayPrep | ${examLabel} | ${L('Toughest Questions', 'सबसे कठिन प्रश्न')}`, MARGIN, PAGE_H - 30, { size: 8, color: GREY });
+    p.text(L(`Page ${i + 1} of ${pages.length}`, `पृष्ठ ${i + 1} / ${pages.length}`), MARGIN + CONTENT_W, PAGE_H - 30, { size: 8, color: GREY, align: 'right' });
   });
-  return { pdf: buildPdf(pages), pageCount: pages.length };
+  return { pdf: finalize ? finalize(pages) : buildPdf(pages), pageCount: pages.length };
 }
 
-export function downloadToughestPdf({ examLabel, examPreset, items, sourceNote }) {
+export async function downloadToughestPdf({ examLabel, examPreset, items, sourceNote, sourceNoteHi = '', language = 'en' }) {
   if (typeof window === 'undefined' || !items?.length) return false;
-  const { pdf } = buildToughestPdf({ examLabel, items, sourceNote });
   const today = new Date().toISOString().slice(0, 10);
-  return downloadTextFile(pdf, `railwayprep-toughest-${items.length}-questions-${examPreset}-${today}.pdf`, 'application/pdf');
+  const filename = `railwayprep-toughest-${items.length}-questions-${examPreset}-${pdfLanguageFileTag(language)}-${today}.pdf`;
+  if (language === 'en') {
+    const { pdf } = buildToughestPdf({ examLabel, items, sourceNote, sourceNoteHi, language });
+    return downloadBlob(new Blob([pdf], { type: 'application/pdf' }), filename);
+  }
+  await ensurePdfFonts();
+  const { pdf } = buildToughestPdf({
+    examLabel, items, sourceNote, sourceNoteHi, language,
+    pageFactory: () => new CanvasPdfPage(),
+    finalize: (pages) => buildCanvasPdfBlob(pages),
+  });
+  return downloadBlob(pdf, filename);
 }
 
 /** Timed CBT mock from a toughest set (chapter/topic filter applied by caller). */

@@ -7,6 +7,8 @@ import {
   buildFallbackToughest, catalogShiftTests, groupToughest, difficultyBand,
   toughestCsv, downloadTextFile, downloadToughestPdf, buildToughestMockTest,
 } from '../utils/toughestQuestions';
+import PdfLanguageSelector from './PdfLanguageSelector';
+import { getSavedPdfLanguage } from '../utils/bilingualPdf';
 
 /**
  * Toughest Questions — toughest 100/150/200 questions from every shift,
@@ -55,6 +57,7 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
   const [revealed, setRevealed] = useState({});
   const [shown, setShown] = useState(30);
   const [error, setError] = useState('');
+  const [pdfLanguage, setPdfLanguage] = useState(getSavedPdfLanguage);
 
   const exam = TOUGHEST_EXAMS.find((p) => p.id === examPreset) || TOUGHEST_EXAMS[0];
   const shiftTests = useMemo(() => catalogShiftTests(catalog, examPreset), [catalog, examPreset]);
@@ -119,6 +122,9 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
   const sourceNote = source === 'answer-key'
     ? 'Ranked by real answer-key data submitted by students on RailwayPrep.'
     : 'Early data: from official PYQ shift papers on RailwayPrep, ranked by student attempt data where available. Answer-key toughness data is building with every check.';
+  const sourceNoteHi = source === 'answer-key'
+    ? 'RailwayPrep पर छात्रों द्वारा जमा वास्तविक उत्तर-कुंजी डेटा के आधार पर क्रमबद्ध।'
+    : 'प्रारंभिक डेटा: RailwayPrep पर उपलब्ध आधिकारिक PYQ शिफ्ट पेपरों से, जहाँ उपलब्ध हो वहाँ छात्र प्रयास डेटा के आधार पर क्रमबद्ध। हर जाँच के साथ उत्तर-कुंजी डेटा बढ़ रहा है।';
 
   const startMock = () => {
     if (!filtered.length || !onStartCustomMock) return;
@@ -193,15 +199,16 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
         </div>
       </section>
 
+      <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} />
       <section className="grid sm:grid-cols-3 gap-3">
         <button
           type="button" disabled={!filtered.length}
-          onClick={() => downloadToughestPdf({ examLabel: exam.label, examPreset, items: filtered, sourceNote })}
+          onClick={() => downloadToughestPdf({ examLabel: exam.label, examPreset, items: filtered, sourceNote, sourceNoteHi, language: pdfLanguage })}
           className="rounded-2xl bg-[#102A43] text-white p-4 text-left cursor-pointer disabled:opacity-50"
         >
           <Download className="w-5 h-5 mb-1.5" />
           <span className="block font-extrabold text-[15px]">Download PDF — {filtered.length} Questions</span>
-          <span className="block text-[12px] text-[#C9DCEC]">With answers, shift and % correct on every question</span>
+          <span className="block text-[12px] text-[#C9DCEC]">With answers, shift and % correct — in {pdfLanguage === 'hi' ? 'हिंदी' : pdfLanguage === 'both' ? 'English + हिंदी' : 'English'}</span>
         </button>
         <button
           type="button" disabled={!filtered.length}

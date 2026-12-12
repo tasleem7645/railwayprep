@@ -110,7 +110,8 @@ const fmt = (v, d = 1) => (v === null || v === undefined || !Number.isFinite(Num
  * Marks-analysis PDF (print window → Save as PDF): distribution, top 10,
  * category breakdown, sample size, date and disclaimer. Client-side only.
  */
-export function exportMarksAnalysisPdf({ examLabel, zoneLabel, categoryLabel, marks, range, data }) {
+export function exportMarksAnalysisPdf({ examLabel, zoneLabel, categoryLabel, marks, range, data, language = 'en' }) {
+  const L = (en, hi) => (language === 'hi' ? hi : language === 'both' ? `${en} / ${hi}` : en);
   if (typeof window === 'undefined' || !data) return false;
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const dist = data.distributions?.selected || data.distributions?.all_india || [];
@@ -129,32 +130,32 @@ export function exportMarksAnalysisPdf({ examLabel, zoneLabel, categoryLabel, ma
     .join('');
 
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8" />
-<title>${esc(examLabel)} Marks Analysis — RailwayPrep</title>
+<title>${esc(examLabel)} ${L('Marks Analysis', 'अंक विश्लेषण')} — RailwayPrep</title>
 <style>
-  body{font-family:Arial,Helvetica,sans-serif;color:#1C2733;margin:32px;font-size:13px;line-height:1.55}
+  body{font-family:'Noto Sans Devanagari Variable','Noto Sans Devanagari',Arial,Helvetica,sans-serif;color:#1C2733;margin:32px;font-size:13px;line-height:1.55}
   h1{color:#102A43;font-size:20px;margin:0 0 4px} h2{color:#102A43;font-size:15px;margin:22px 0 8px}
   .brand{color:#C24E0A;font-weight:800;letter-spacing:.04em;font-size:12px;text-transform:uppercase}
   table{width:100%;border-collapse:collapse;margin:6px 0} th,td{border:1px solid #DFE3E8;padding:6px 8px;text-align:left}
   th{background:#F5F8FC;color:#102A43} .note{color:#5B6570;font-size:12px}
   .range{font-size:18px;font-weight:800;color:#102A43}
 </style></head><body>
-<p class="brand">RailwayPrep — Marks Analysis</p>
+<p class="brand">RailwayPrep — ${L('Marks Analysis', 'अंक विश्लेषण')}</p>
 <h1>${esc(examLabel)}</h1>
-<p>${esc(zoneLabel)} · ${esc(categoryLabel)}${marks !== null && marks !== '' ? ` · Your marks: <strong>${esc(marks)}</strong>` : ''}<br/>
-Generated on ${today} · Based on ${data.slices?.all_india?.n ?? 0} student score(s) submitted on RailwayPrep for this exam.</p>
-${range ? `<h2>Estimated cutoff range</h2><p class="range">${range.low} – ${range.high} marks</p>
-<p class="note">Estimate based on RailwayPrep student data (sample in selected slice: ${range.sampleSize}) blended with the historical benchmark (${range.benchmark}). This is <strong>not</strong> the official RRB cutoff, which is published only by your zone RRB with the result.</p>` : ''}
-<h2>Marks distribution (selected slice)</h2>
-<table><tr><th>Marks range</th><th style="text-align:right">Students</th><th style="text-align:right">Share</th></tr>${distRows || '<tr><td colspan="3">No data yet</td></tr>'}</table>
-<h2>Category breakdown</h2>
-<table><tr><th>Category</th><th style="text-align:right">Students</th><th style="text-align:right">Average</th><th style="text-align:right">Median</th><th style="text-align:right">Top</th></tr>${catRows}</table>
-<h2>Zone breakdown</h2>
-<table><tr><th>Zone</th><th style="text-align:right">Students</th><th style="text-align:right">Average</th><th style="text-align:right">Top</th></tr>${zoneRows || '<tr><td colspan="4">No data yet</td></tr>'}</table>
-<h2>Top 10 — All India</h2>
-<table><tr><th>#</th><th>Student</th><th style="text-align:right">Score</th><th style="text-align:right">Accuracy</th><th>Category</th><th>Zone</th></tr>${topRows(data.top10_all_india) || '<tr><td colspan="6">No data yet</td></tr>'}</table>
-${(data.top10_zone || []).length ? `<h2>Top 10 — ${esc(zoneLabel)}</h2>
-<table><tr><th>#</th><th>Student</th><th style="text-align:right">Score</th><th style="text-align:right">Accuracy</th><th>Category</th><th>Zone</th></tr>${topRows(data.top10_zone)}</table>` : ''}
-<p class="note" style="margin-top:24px">RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Figures are estimates from student-submitted answer-key scores on railwayprep.com and change as more students submit. Official cutoffs are published only by your zone RRB.</p>
+<p>${esc(zoneLabel)} · ${esc(categoryLabel)}${marks !== null && marks !== '' ? ` · ${L('Your marks', 'आपके अंक')}: <strong>${esc(marks)}</strong>` : ''}<br/>
+${L(`Generated on ${today} · Based on ${data.slices?.all_india?.n ?? 0} student score(s) submitted on RailwayPrep for this exam.`, `${today} को तैयार · इस परीक्षा के लिए RailwayPrep पर जमा ${data.slices?.all_india?.n ?? 0} छात्रों के अंकों पर आधारित।`)}</p>
+${range ? `<h2>${L('Estimated cutoff range', 'अनुमानित कटऑफ सीमा')}</h2><p class="range">${range.low} – ${range.high} ${L('marks', 'अंक')}</p>
+<p class="note">${L(`Estimate based on RailwayPrep student data (sample in selected slice: ${range.sampleSize}) blended with the historical benchmark (${range.benchmark}). This is not the official RRB cutoff, which is published only by your zone RRB with the result.`, `यह अनुमान RailwayPrep के छात्र डेटा (चयनित समूह में नमूना: ${range.sampleSize}) और ऐतिहासिक मानक (${range.benchmark}) पर आधारित है। यह आधिकारिक RRB कटऑफ नहीं है — वह केवल आपके ज़ोन RRB द्वारा परिणाम के साथ जारी होता है।`)}</p>` : ''}
+<h2>${L('Marks distribution (selected slice)', 'अंक वितरण (चयनित समूह)')}</h2>
+<table><tr><th>${L('Marks range', 'अंक सीमा')}</th><th style="text-align:right">${L('Students', 'छात्र')}</th><th style="text-align:right">${L('Share', 'हिस्सा')}</th></tr>${distRows || `<tr><td colspan="3">${L('No data yet', 'अभी डेटा नहीं है')}</td></tr>`}</table>
+<h2>${L('Category breakdown', 'श्रेणी-वार विवरण')}</h2>
+<table><tr><th>${L('Category', 'श्रेणी')}</th><th style="text-align:right">${L('Students', 'छात्र')}</th><th style="text-align:right">${L('Average', 'औसत')}</th><th style="text-align:right">${L('Median', 'माध्यिका')}</th><th style="text-align:right">${L('Top', 'शीर्ष')}</th></tr>${catRows}</table>
+<h2>${L('Zone breakdown', 'ज़ोन-वार विवरण')}</h2>
+<table><tr><th>${L('Zone', 'ज़ोन')}</th><th style="text-align:right">${L('Students', 'छात्र')}</th><th style="text-align:right">${L('Average', 'औसत')}</th><th style="text-align:right">${L('Top', 'शीर्ष')}</th></tr>${zoneRows || `<tr><td colspan="4">${L('No data yet', 'अभी डेटा नहीं है')}</td></tr>`}</table>
+<h2>${L('Top 10 — All India', 'टॉप 10 — अखिल भारतीय')}</h2>
+<table><tr><th>#</th><th>${L('Student', 'छात्र')}</th><th style="text-align:right">${L('Score', 'अंक')}</th><th style="text-align:right">${L('Accuracy', 'सटीकता')}</th><th>${L('Category', 'श्रेणी')}</th><th>${L('Zone', 'ज़ोन')}</th></tr>${topRows(data.top10_all_india) || `<tr><td colspan="6">${L('No data yet', 'अभी डेटा नहीं है')}</td></tr>`}</table>
+${(data.top10_zone || []).length ? `<h2>${L('Top 10', 'टॉप 10')} — ${esc(zoneLabel)}</h2>
+<table><tr><th>#</th><th>${L('Student', 'छात्र')}</th><th style="text-align:right">${L('Score', 'अंक')}</th><th style="text-align:right">${L('Accuracy', 'सटीकता')}</th><th>${L('Category', 'श्रेणी')}</th><th>${L('Zone', 'ज़ोन')}</th></tr>${topRows(data.top10_zone)}</table>` : ''}
+<p class="note" style="margin-top:24px">${L('RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Figures are estimates from student-submitted answer-key scores on railwayprep.com and change as more students submit. Official cutoffs are published only by your zone RRB.', 'RailwayPrep एक स्वतंत्र अभ्यास पोर्टल है, भारतीय रेल या रेलवे भर्ती बोर्ड से संबद्ध नहीं है। आंकड़े railwayprep.com पर छात्रों द्वारा जमा अंकों के अनुमान हैं और अधिक छात्रों के जमा करने पर बदलते हैं। आधिकारिक कटऑफ केवल आपके ज़ोन RRB द्वारा जारी होता है।')}</p>
 <script>window.onload=function(){window.print()}<\/script>
 </body></html>`;
 

@@ -25,6 +25,8 @@ import {
   exportMarksAnalysisPdf,
   exportToppersCsv,
 } from '../utils/cutoffPredictor';
+import PdfLanguageSelector from './PdfLanguageSelector';
+import { getSavedPdfLanguage } from '../utils/bilingualPdf';
 
 /**
  * Cutoff Predictor — estimated cutoff range from real answer-key scores
@@ -225,6 +227,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
     if (onNavigateTab) { e.preventDefault(); onNavigateTab(tab); }
   };
   const [copied, setCopied] = useState(false);
+  const [pdfLanguage, setPdfLanguage] = useState(getSavedPdfLanguage);
   const zoneLabel = viewZoneCode === 'ALL' ? 'All India (view)' : `${viewZone.name} (${viewZone.code})`;
   const myZoneLabel = myZoneObj ? `${myZoneObj.name} (${myZoneObj.code})` : '';
   const categoryLabel = category === 'ALL' ? 'All categories' : category;
@@ -239,7 +242,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   // PDF carries the personal range only when a zone is chosen (range is null
   // otherwise, so no All-India figure is presented as the student's cutoff).
   const pdfData = myZone ? personalSource : data;
-  const downloadPdf = () => exportMarksAnalysisPdf({ examLabel: preset.label, zoneLabel: myZone ? myZoneLabel : zoneLabel, categoryLabel, marks: marksNum, range, data: pdfData });
+  const downloadPdf = () => exportMarksAnalysisPdf({ examLabel: preset.label, zoneLabel: myZone ? myZoneLabel : zoneLabel, categoryLabel, marks: marksNum, range, data: pdfData, language: pdfLanguage });
   const downloadCsv = () => exportToppersCsv({ examLabel: preset.label, examPreset, zoneLabel, categoryLabel, data });
 
   return (
@@ -340,7 +343,10 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <div className="mt-6">
+          <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2.5">
           <button type="button" disabled={!pdfData} onClick={downloadPdf}
             className="inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50">
             <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
