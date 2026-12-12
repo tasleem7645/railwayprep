@@ -133,6 +133,7 @@ const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), 
 const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView'), lazy);
 const AiPersonalMockView = lazyWithRetry(() => import('./components/AiPersonalMockView'), lazy);
 const CutoffPredictorView = lazyWithRetry(() => import('./components/CutoffPredictorView'), lazy);
+const ShiftWiseAnalysisView = lazyWithRetry(() => import('./components/ShiftWiseAnalysisView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -622,6 +623,10 @@ export default function App() {
     }
     if (tab === 'cutoff-predictor' && safeOpts.search) {
       setActiveTab('cutoff-predictor', safeOpts.search);
+      return;
+    }
+    if (tab === 'shift-wise-marks-analysis') {
+      setActiveTab('shift-wise-marks-analysis', safeOpts.search || '');
       return;
     }
     if (tab === 'pyq-explorer' && safeOpts.search) {
@@ -2108,6 +2113,14 @@ export default function App() {
           {activeTab === 'cutoff-predictor' && (
             <>
               <CutoffPredictorView onNavigateTab={handleNavigateFromFooter} user={session?.user || null} profile={profile} hasPassPro={hasPassPro} onOpenAuth={(msg) => openAuthPrompt(msg || '')} onOpenPassPro={(tab) => openPassProModal(tab)} />
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              </div>
+            </>
+          )}
+          {activeTab === 'shift-wise-marks-analysis' && (
+            <>
+              <ShiftWiseAnalysisView onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>

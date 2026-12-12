@@ -259,9 +259,16 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           on RailwayPrep, with the sample size shown honestly. This is an estimate,{' '}
           <strong>not the official RRB cutoff</strong>.
         </p>
-        <a href="#toppers" className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
-          <Trophy className="w-4 h-4" aria-hidden="true" /> View toppers &amp; marks distribution — no link needed
-        </a>
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          <a href="#toppers" className="inline-flex items-center gap-1.5 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
+            <Trophy className="w-4 h-4" aria-hidden="true" /> View toppers &amp; marks distribution — no link needed
+          </a>
+          <a href={`/shift-wise-marks-analysis?exam=${examPreset}`}
+            onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('shift-wise-marks-analysis', { search: `?exam=${examPreset}` }); } }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-4 py-2.5 text-[14px] font-extrabold text-[#102A43]">
+            <BarChart3 className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> Shift-wise Analysis — easy or tough shift?
+          </a>
+        </div>
       </section>
 
       {/* Public toppers + distribution — visible directly, no link/marks needed */}

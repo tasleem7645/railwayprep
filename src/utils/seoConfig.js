@@ -736,6 +736,17 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'shift-wise-marks-analysis',
+    path: '/shift-wise-marks-analysis',
+    title: 'RRB Shift-wise Marks Analysis — Easy, Tough Shift & Normalisation Estimate | RailwayPrep PRO',
+    description:
+      'See shift-wise average marks for RRB NTPC, ALP, Group D and Technician from real answer-key scores submitted by students: which shift was easy, moderate or tough, and how many marks may increase after normalisation. Free, no login, sample size always shown.',
+    keywords: 'RRB shift wise marks analysis, shift average marks, easy tough shift, normalisation marks increase, NTPC ALP shift analysis',
+    changefreq: 'daily',
+    priority: '0.92',
+    ogType: 'website',
+  },
+  {
     routeKey: 'hi',
     path: '/hi',
     lang: 'hi',

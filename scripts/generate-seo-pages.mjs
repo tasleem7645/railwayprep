@@ -1783,20 +1783,23 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>रोज़ का छोटा अभ्यास गणना की गति बढ़ाता है और नेगेटिव मार्किंग की छोटी गलतियाँ घटाता है। डेली क्विज़ या मॉक टेस्ट पूरा करने से आपकी स्टडी स्ट्रीक बनी रहती है। प्रश्न हिंदी और English दोनों में उपलब्ध हैं और हल तुरंत मिलता है।</p>
         </section>
       </article>`;
-  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard' || route.routeKey === 'ai-personal-mock' || route.routeKey === 'cutoff-predictor') {
+  } else if (route.routeKey === 'live-tests' || route.routeKey === 'challenge' || route.routeKey === 'leaderboard' || route.routeKey === 'ai-personal-mock' || route.routeKey === 'cutoff-predictor' || route.routeKey === 'shift-wise-marks-analysis') {
     const isChallenge = route.routeKey === 'challenge';
     const isLeaderboard = route.routeKey === 'leaderboard';
     const isPersonalMock = route.routeKey === 'ai-personal-mock';
     const isCutoffPredictor = route.routeKey === 'cutoff-predictor';
+    const isShiftAnalysis = route.routeKey === 'shift-wise-marks-analysis';
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
-        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : isLeaderboard ? 'Leaderboard' : isPersonalMock ? 'AI Personal Mock' : isCutoffPredictor ? 'Cutoff Predictor' : 'Live Tests'}</p>
-        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : isLeaderboard ? 'Leaderboard — All India Rank Based on Test Scores' : isPersonalMock ? 'AI Personal Mock Test — Built From Your Weak Topics' : isCutoffPredictor ? 'RRB Cutoff Predictor — Zone & Category Wise Estimated Cutoff' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
+        <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › ${isChallenge ? 'Friend Challenge' : isLeaderboard ? 'Leaderboard' : isPersonalMock ? 'AI Personal Mock' : isCutoffPredictor ? 'Cutoff Predictor' : isShiftAnalysis ? 'Shift-wise Marks Analysis' : 'Live Tests'}</p>
+        <h1 style="color:#102A43;">${isChallenge ? 'Friend Challenge — Beat My Score' : isLeaderboard ? 'Leaderboard — All India Rank Based on Test Scores' : isPersonalMock ? 'AI Personal Mock Test — Built From Your Weak Topics' : isCutoffPredictor ? 'RRB Cutoff Predictor — Zone & Category Wise Estimated Cutoff' : isShiftAnalysis ? 'RRB Shift-wise Marks Analysis — Easy, Tough Shift & Normalisation Estimate' : 'Daily All-India Live Test — Free Railway Mock with Live Rank'}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${isChallenge
           ? '<p>Open the challenge link your friend shared to see their score and attempt the same paper. The score in a challenge link is shared by your friend for a friendly comparison; it is not an official rank.</p>'
           : isLeaderboard
           ? '<p>Every student who attempts a mock test on RailwayPrep is included on the All India leaderboard automatically — there is no separate opt-in. Ranks are based on recorded test scores, and the board updates as new attempts are submitted. Attempt a free mock test to see where you stand.</p>'
+          : isShiftAnalysis
+          ? '<p>Select your exam to compare average marks across every shift, from answer-key scores students have actually submitted on RailwayPrep. Each shift shows the number of students in the sample, average, median and top marks, the share scoring above 60% marks, and an Easy, Moderate or Tough difficulty label based on how its average compares with the overall average. The estimated normalised average and expected marks change after normalisation use the crowd TCS formula and appear only when the sample is large enough; small samples are marked Early data. Download the full shift table as PDF or CSV for cutoff and merit-list analysis. This is an estimate based on RailwayPrep student data, not the official RRB normalisation, which is calculated by the Railway Recruitment Boards across all candidates and published with the result.</p>'
           : isCutoffPredictor
           ? '<p>Select your exam, RRB zone and category and enter your answer-key marks to see the estimated cutoff range from scores students have actually submitted on RailwayPrep, blended with the historical safe-score benchmark. The sample size is always shown, and small samples are labelled early estimates. You also get the marks distribution (All India, zone and category), the top 10 scores, and a downloadable marks analysis PDF for teachers, bloggers and cutoff analysis. This is an estimate based on RailwayPrep student data, not the official RRB cutoff, which is published only by your zone RRB with the result.</p>'
           : isPersonalMock

@@ -406,6 +406,9 @@ export default function SidePanel({
             <Row icon={Target} label="Cutoff Predictor" tab="cutoff-predictor" chip="bg-[#FFF3EC] text-[#C24E0A]"
               right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
               onClick={() => go({ tab: 'cutoff-predictor', search: '' })} />
+            <Row icon={BarChart3} label="Shift-wise Analysis" tab="shift-wise-marks-analysis" chip="bg-[#E0F2F1] text-[#0F766E]"
+              right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
+              onClick={() => go({ tab: 'shift-wise-marks-analysis', search: '' })} />
             <Row icon={Wrench} label="Free Tools" tab="tools" chip="bg-[#EEF4FB] text-[#33506E]"
               onClick={() => go({ tab: 'tools', search: '' })} />
           </nav>

@@ -1710,6 +1710,22 @@ export default function AnswerKeyCheckerPanel({
                 </button>
                 )}
 
+                <button
+                  type="button"
+                  onClick={() => {
+                    const sp = new URLSearchParams({ exam: activePresetObj.id, ...(result.shiftKey ? { shift: result.shiftKey } : {}) });
+                    if (onNavigateRoute) onNavigateRoute(`shift-wise-marks-analysis?${sp.toString()}`);
+                    else window.location.href = `/shift-wise-marks-analysis?${sp.toString()}`;
+                  }}
+                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#C3CCD4] bg-white px-4 py-3 text-left cursor-pointer"
+                >
+                  <span>
+                    <span className="block text-[14px] font-extrabold text-[#102A43]">See shift-wise analysis — was your shift easy or tough?</span>
+                    <span className="block text-[12px] text-[#5B6570]">Shift average marks and estimated normalisation change from real student scores. Your shift is highlighted.</span>
+                  </span>
+                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
+                </button>
+
                 {/* Official RRB / Digialm Board Header Banner (extracted directly from sheet) */}
                 {result.examBannerUrl && (
                   <div className="p-2.5 rounded-2xl bg-white border border-[#DFE3E8] shadow-inner flex items-center justify-center overflow-hidden">

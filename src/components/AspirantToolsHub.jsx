@@ -49,6 +49,7 @@ const TOOL_CATEGORIES = [
 const TOOL_TABS = [
   { key: 'answer-key', cat: 'rank', label: 'Answer Key Checker', desc: 'Response sheet score, shift rank and cutoff estimate' },
   { key: 'cutoff-predictor', cat: 'rank', label: 'Cutoff Predictor', desc: 'Estimated cutoff from real student scores, zone & category wise' },
+  { key: 'shift-wise-analysis', cat: 'rank', label: 'Shift-wise Marks Analysis', desc: 'Shift average marks, easy/tough shift and normalisation estimate' },
   { key: 'cutoff-explorer', cat: 'rank', label: 'Zone Cutoff Explorer', desc: 'Zone-wise cutoff and competition explorer' },
   { key: 'calculator', cat: 'rank', label: 'Score & Negative Marking Calculator', desc: 'Raw score with negative marking and accuracy' },
   { key: 'normalization', cat: 'rank', label: 'Normalization Predictor', desc: 'Estimated normalized score by shift difficulty' },
@@ -79,6 +80,7 @@ const ALL_TOOLS_GROUPED = TOOL_CATEGORIES.flatMap((c) => toolsInCategory(c.id));
 // (Answer Key Checker carries its own guide, so it is excluded below).
 const TOOL_GUIDE = {
   'cutoff-predictor': { steps: ['Select your exam, RRB zone and category.', 'Enter your answer-key marks to see the estimated cutoff range and your position.', 'Download the marks analysis PDF with distribution and top 10.'], note: 'Estimate based on RailwayPrep student-submitted scores, not the official RRB cutoff. Sample size is always shown.' },
+  'shift-wise-analysis': { steps: ['Select your exam.', 'Compare average marks across shifts to see which shift was easy, moderate or tough.', 'Download the shift table PDF/CSV with the estimated normalisation change.'], note: 'Estimate based on RailwayPrep student-submitted scores, not official RRB normalisation. Sample size is always shown; small samples are marked Early data.' },
   'cutoff-explorer': { steps: ['Select your exam and category.', 'Compare safe-target benchmarks across all 21 RRB zones.', 'Use the zone figures to set your target score.'], note: 'Benchmarks are based on historical normalised cutoffs and are guidance only. Always confirm the final cutoff from the official RRB notification.' },
   calculator: { steps: ['Choose your exam preset.', 'Enter total, attempted and correct answers.', 'Your raw score is calculated with -0.33 negative marking.'], note: 'Sample values are shown. Enter your own numbers. The final score depends on the official answer key and normalisation.' },
   normalization: { steps: ['Enter your raw score.', 'Select how difficult your shift was.', 'See the estimated normalised score for your zone.'], note: 'This is an estimate only. RRB normalisation uses the official percentile formula across all shifts, so the final normalised score can differ.' },
@@ -262,6 +264,12 @@ export default function AspirantToolsHub({
   const selectTool = (toolKey) => {
     const tool = toolByKey(toolKey);
     if (!tool) return;
+    // Shift-wise Analysis is its own indexable page, not a hub panel.
+    if (toolKey === 'shift-wise-analysis' && onNavigateRoute) {
+      onNavigateRoute('shift-wise-marks-analysis');
+      trackEvent('tool_use', { tool_name: toolKey });
+      return;
+    }
     // Keep 'All Categories' if that is how the tool was found.
     setToolCat((prev) => (prev === 'all' ? 'all' : tool.cat));
     setActiveTool(toolKey);
