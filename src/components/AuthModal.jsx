@@ -10,6 +10,9 @@ import {
   Gift,
   Eye,
   EyeOff,
+  ChevronDown,
+  ShieldCheck,
+  ArrowLeft,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import {
@@ -38,6 +41,9 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [refCode, setRefCode] = useState('');
+  const [showRef, setShowRef] = useState(false);
+  const [goalBoard, setGoalBoard] = useState('RRB');
+  const [goalExam, setGoalExam] = useState('RRB ALP');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -59,6 +65,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const pendingRef = localStorage.getItem('railwayprep_pending_ref');
       if (pendingRef) {
         setRefCode(pendingRef);
+        setShowRef(true);
         setMode((prev) => (prev === 'reset' ? prev : 'signup'));
       }
     } catch (e) {}
@@ -201,11 +208,14 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             data: {
               full_name: fullName.trim(),
               referred_by_code: refCode.trim() ? refCode.trim().toUpperCase() : null,
+              exam_goal: goalExam,
+              exam_board: goalBoard,
             },
             emailRedirectTo: window.location.origin,
           },
         });
         if (error) throw error;
+        try { localStorage.setItem('railwayprep_exam_goal', JSON.stringify({ board: goalBoard, exam: goalExam })); } catch {}
         trackEvent('sign_up', { method: 'email' });
         if (data?.session) {
           if (onAuthSuccess) onAuthSuccess(data.session);
@@ -298,312 +308,224 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const labelClass = 'block text-[14px] font-bold text-[#102A43] mb-1.5';
   const iconClass = 'w-5 h-5 text-[#5B6B7C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
 
+  const goalExams = {
+    RRB: ['RRB ALP', 'NTPC', 'Group D', 'Technician', 'JE'],
+    SSC: ['SSC GD', 'SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC JE'],
+    Other: ['UP Police', 'CTET', 'Banking', 'UPSC', 'State Exams'],
+  };
+  const pwScore = !password ? 0 : (password.length >= 8 ? 1 : 0) + (/[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 1 : 0) + (password.length >= 12 || /[^A-Za-z0-9]/.test(password) ? 1 : 0);
+  const pwLabel = ['', 'Weak', 'Good', 'Strong'][pwScore] || '';
+  const googleSlot = (mode === 'login' || mode === 'signup') && (
+    <>
+      <div
+        ref={googleBtnContainerRef}
+        className={
+          gisState === 'ready'
+            ? `w-full flex justify-center min-h-[44px] ${loading ? 'opacity-60 pointer-events-none' : ''}`
+            : 'w-full h-0 overflow-hidden'
+        }
+      />
+      {gisState !== 'ready' && (
+        <button
+          type="button"
+          onClick={handleGoogleOAuthFallback}
+          disabled={loading}
+          className="w-full min-h-[50px] rounded-2xl bg-white hover:bg-[#F7FAFD] text-[#102A43] border border-[#DCE6F0] font-extrabold text-[15.5px] flex items-center justify-center gap-3 transition-colors cursor-pointer disabled:opacity-60"
+        >
+          <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+      )}
+      {gisState === 'ready' && (
+        <div className="mt-2 text-center">
+          <button type="button" onClick={handleGoogleOAuthFallback} disabled={loading} className="text-[12px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50">
+            Popup blocked or in-app browser? Use alternate Google sign-in
+          </button>
+        </div>
+      )}
+      <div className="flex items-center gap-3 my-4" aria-hidden="true">
+        <div className="flex-1 h-px bg-[#DCE6F0]" />
+        <span className="text-[13px] font-semibold text-[#8CA0B5]">or continue with email</span>
+        <div className="flex-1 h-px bg-[#DCE6F0]" />
+      </div>
+    </>
+  );
+
   return (
     <div className="fixed inset-0 z-[70] bg-[#102A43]/50 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-      <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-[#F7FAFD] border border-[#E3EAF2] rounded-[28px] p-4 sm:p-7 shadow-[0_24px_60px_rgba(16,42,67,0.28)] relative my-auto">
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] transition-colors cursor-pointer"
-          aria-label="Close login modal"
-        >
+      <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white border border-[#E3EAF2] rounded-[28px] p-4 sm:p-7 shadow-[0_24px_60px_rgba(16,42,67,0.28)] relative my-auto">
+        <button onClick={onClose} className="absolute top-3 right-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] transition-colors cursor-pointer" aria-label="Close login modal">
           <X className="w-5 h-5" />
         </button>
+        {(mode === 'forgot' || mode === 'reset') && (
+          <button type="button" onClick={() => switchMode('login')} className="absolute top-3 left-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] cursor-pointer" aria-label="Back to login">
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+        )}
 
-        {/* Header */}
         <div className="text-center">
-          <img
-            src="/logo.webp"
-            alt="RailwayPrep PRO"
-            width="52"
-            height="52"
-            className="w-[52px] h-[52px] rounded-full object-cover mx-auto border border-[#E3EAF2] bg-white"
-          />
-          <p className="mt-2 text-[17px] font-extrabold tracking-tight text-[#102A43]">
-            RailwayPrep <span className="text-[#C24E0A]">PRO</span>
-          </p>
+          <div className="flex items-center justify-center gap-2">
+            <img src="/logo.webp" alt="RailwayPrep PRO" width="40" height="40" className="w-10 h-10 rounded-xl object-cover border border-[#E3EAF2] bg-white" />
+            <p className="text-[19px] font-extrabold tracking-tight text-[#102A43]">RailwayPrep <span className="text-[#C24E0A]">PRO</span></p>
+          </div>
           <h2 className="mt-3 text-[25px] sm:text-[28px] leading-tight font-extrabold tracking-tight text-[#102A43]">
-            {mode === 'login'
-              ? 'Welcome to RailwayPrep'
-              : mode === 'signup'
-                ? 'Create Your Free Account'
-                : mode === 'forgot'
-                  ? 'Reset Your Password'
-                  : 'Set a New Password'}
+            {mode === 'login' ? 'Welcome Back' : mode === 'signup' ? 'Create Your Free Account' : mode === 'forgot' ? 'Reset Your Password' : 'Set a New Password'}
           </h2>
-          <p className="mx-auto mt-2 max-w-[340px] text-[14px] leading-relaxed text-[#5B6B7C]">
-            {initialMessage ||
-              (mode === 'forgot'
-                ? 'Enter your registered email address and we will send you a secure reset link.'
-                : mode === 'reset'
-                  ? 'Choose a new password for your RailwayPrep account.'
-                  : 'Prepare for RRB NTPC, ALP, Group D, Technician & JE')}
+          <p className="mx-auto mt-1.5 max-w-[340px] text-[14px] leading-relaxed text-[#5B6B7C]">
+            {initialMessage || (mode === 'forgot' ? 'Enter your registered email address and we will send you a secure reset link.' : mode === 'reset' ? 'Choose a new password for your RailwayPrep account.' : 'Prepare for RRB, SSC and other government exams')}
           </p>
-          {mode === 'signup' && (
-            <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAF2FB] text-[#33506E] text-[12px] font-bold">
-              <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Welcome gift: ₹10 Study Wallet credit towards Pass Pro, plus Shifts 2 &amp; 3 free.</span>
-            </div>
-          )}
-          {refCode && mode === 'signup' && (
-            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E7F8EE] text-[#14532D] text-[12px] font-bold">
-              <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Invite code {refCode} applied — Shifts 2 &amp; 3 unlock after sign-up.</span>
-            </div>
-          )}
         </div>
 
-        <div className="mt-5 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_6px_24px_rgba(16,42,67,0.06)] p-4 sm:p-6">
-          {/* Login / Sign Up tabs */}
+        <div className="mt-5">
+          {googleSlot}
+          {(mode === 'forgot' || mode === 'reset') && (
+            <div ref={googleBtnContainerRef} className="w-full h-0 overflow-hidden" />
+          )}
+
           {(mode === 'login' || mode === 'signup') && (
-            <div
-              className="grid grid-cols-2 gap-1 p-1.5 rounded-2xl bg-[#EAF2FB] mb-4"
-              role="tablist"
-              aria-label="Login or sign up"
-            >
-              {[
-                ['login', 'Login'],
-                ['signup', 'Sign Up'],
-              ].map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === value}
-                  onClick={() => switchMode(value)}
-                  className={`min-h-[42px] rounded-xl text-[15.5px] font-extrabold cursor-pointer transition ${
-                    mode === value
-                      ? 'bg-white text-[#102A43] shadow-[0_2px_8px_rgba(16,42,67,0.10)]'
-                      : 'text-[#5B6B7C] hover:text-[#102A43]'
-                  }`}
-                >
-                  {label}
-                </button>
+            <div className="grid grid-cols-2 gap-1 p-1.5 rounded-2xl bg-[#EAF2FB] mb-4" role="tablist" aria-label="Login or sign up">
+              {[['login', 'Login'], ['signup', 'Sign Up']].map(([value, label]) => (
+                <button key={value} type="button" role="tab" aria-selected={mode === value} onClick={() => switchMode(value)} className={`min-h-[42px] rounded-xl text-[15.5px] font-extrabold cursor-pointer transition ${mode === value ? 'bg-white text-[#102A43] shadow-[0_2px_8px_rgba(16,42,67,0.10)]' : 'text-[#5B6B7C] hover:text-[#102A43]'}`}>{label}</button>
               ))}
             </div>
           )}
 
           {errorMsg && (
             <div className="mb-4 p-3.5 rounded-2xl bg-[#FDF0F0] border border-[#F3D2D2] text-[#B42318] text-[13px] leading-relaxed flex items-start gap-2" role="alert">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{errorMsg}</span>
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" /><span>{errorMsg}</span>
             </div>
           )}
-
           {successMsg && (
             <div className="mb-4 p-3.5 rounded-2xl bg-[#E7F8EE] border border-[#CBE9D6] text-[#14532D] text-[13px] leading-relaxed flex items-start gap-2" role="status">
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{successMsg}</span>
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" /><span>{successMsg}</span>
             </div>
           )}
 
-          {/* Email form */}
-          <form
-            onSubmit={mode === 'forgot' ? handleForgotPassword : mode === 'reset' ? handleResetPassword : handleEmailAuth}
-            className="space-y-3.5"
-          >
+          <form onSubmit={mode === 'forgot' ? handleForgotPassword : mode === 'reset' ? handleResetPassword : handleEmailAuth} className="space-y-3.5">
             {mode === 'signup' && (
-              <>
-                <div>
-                  <label htmlFor="auth-full-name" className={labelClass}>Full Name</label>
-                  <div className="relative">
-                    <User className={iconClass} aria-hidden="true" />
-                    <input
-                      id="auth-full-name"
-                      type="text"
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your full name"
-                      autoComplete="name"
-                      required
-                      className={inputClass}
-                    />
-                  </div>
+              <div>
+                <label htmlFor="auth-full-name" className={labelClass}>Full Name</label>
+                <div className="relative">
+                  <User className={iconClass} aria-hidden="true" />
+                  <input id="auth-full-name" type="text" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your full name" autoComplete="name" required className={inputClass} />
                 </div>
-                <div>
-                  <label htmlFor="auth-ref-code" className={labelClass}>Referral Code <span className="font-semibold text-[#8CA0B5]">(Optional)</span></label>
-                  <div className="relative">
-                    <Gift className={iconClass} aria-hidden="true" />
-                    <input
-                      id="auth-ref-code"
-                      type="text"
-                      value={refCode}
-                      onChange={(e) => setRefCode(e.target.value.toUpperCase())}
-                      placeholder="Referral code (optional)"
-                      className={`${inputClass} font-mono uppercase`}
-                    />
-                  </div>
-                </div>
-              </>
+              </div>
             )}
-
             {mode !== 'reset' && (
               <div>
                 <label htmlFor="auth-email" className={labelClass}>Email</label>
                 <div className="relative">
                   <Mail className={iconClass} aria-hidden="true" />
-                  <input
-                    id="auth-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    autoComplete="email"
-                    required
-                    className={inputClass}
-                  />
+                  <input id="auth-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" required className={inputClass} />
                 </div>
               </div>
             )}
-
             {mode !== 'forgot' && (
               <div>
-                <label htmlFor="auth-password" className={labelClass}>
-                  {mode === 'reset' ? 'New Password' : 'Password'}
-                </label>
+                <label htmlFor="auth-password" className={labelClass}>{mode === 'reset' ? 'New Password' : 'Password'}</label>
                 <div className="relative">
                   <Lock className={iconClass} aria-hidden="true" />
-                  <input
-                    id="auth-password"
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={mode === 'login' ? 'Enter your password' : 'Minimum 8 characters'}
-                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                    minLength={6}
-                    required
-                    className={`${inputClass} pr-12`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    aria-pressed={showPassword}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#5B6B7C] hover:text-[#102A43] hover:bg-[#F2F6FA] transition-colors cursor-pointer"
-                  >
+                  <input id="auth-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={mode === 'login' ? 'Enter your password' : 'Minimum 8 characters'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} minLength={6} required className={`${inputClass} pr-12`} />
+                  <button type="button" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#5B6B7C] hover:text-[#102A43] hover:bg-[#F2F6FA] transition-colors cursor-pointer">
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
+                {mode !== 'login' && (
+                  <>
+                    <div className="mt-2 flex items-center gap-2" aria-hidden="true">
+                      {[1, 2, 3].map((i) => (
+                        <span key={i} className={`h-1.5 flex-1 rounded-full ${pwScore >= i ? (pwScore === 1 ? 'bg-[#B42318]' : pwScore === 2 ? 'bg-[#B45309]' : 'bg-[#0F766E]') : 'bg-[#E3EAF2]'}`} />
+                      ))}
+                      {pwLabel && <span className="text-[12px] font-bold text-[#5B6B7C]">{pwLabel}</span>}
+                    </div>
+                    <p className="mt-1.5 text-[12.5px] text-[#5B6B7C]">Minimum 8 characters with letters and numbers</p>
+                  </>
+                )}
               </div>
             )}
 
             {mode === 'login' && (
               <div className="text-right -mt-1">
-                <button
-                  type="button"
-                  onClick={() => switchMode('forgot')}
-                  className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer"
-                >
-                  Forgot password?
-                </button>
+                <button type="button" onClick={() => switchMode('forgot')} className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer">Forgot password?</button>
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full min-h-[50px] rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-extrabold text-[16px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
-            >
-              {loading
-                ? 'Please wait…'
-                : mode === 'login'
-                  ? 'Login'
-                  : mode === 'signup'
-                    ? 'Create Free Account'
-                    : mode === 'forgot'
-                      ? 'Send Password Reset Link'
-                      : 'Set New Password'}
+            {mode === 'signup' && (
+              <>
+                <div>
+                  <p className={labelClass}>Your Exam Goal <span className="font-semibold text-[#8CA0B5]">(Optional)</span></p>
+                  <div className="flex flex-wrap gap-2">
+                    {Object.keys(goalExams).map((b) => (
+                      <button key={b} type="button" onClick={() => { setGoalBoard(b); setGoalExam(goalExams[b][0]); }} className={`min-h-[36px] px-3.5 rounded-full text-[13px] font-extrabold cursor-pointer border transition ${goalBoard === b ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>{b}</button>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {goalExams[goalBoard].map((ex) => (
+                      <button key={ex} type="button" onClick={() => setGoalExam(ex)} className={`min-h-[36px] px-3.5 rounded-full text-[13px] font-extrabold cursor-pointer border transition ${goalExam === ex ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>{ex}</button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <button type="button" onClick={() => setShowRef((v) => !v)} aria-expanded={showRef} className="flex items-center gap-1.5 text-[14px] font-bold text-[#33506E] cursor-pointer">
+                    Have a referral code? <span className="font-semibold text-[#8CA0B5]">(Optional)</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform ${showRef ? 'rotate-180' : ''}`} aria-hidden="true" />
+                  </button>
+                  {showRef && (
+                    <div className="relative mt-2">
+                      <Gift className={iconClass} aria-hidden="true" />
+                      <input id="auth-ref-code" type="text" value={refCode} onChange={(e) => setRefCode(e.target.value.toUpperCase())} placeholder="Referral code (optional)" className={`${inputClass} font-mono uppercase`} />
+                    </div>
+                  )}
+                  {refCode && (
+                    <p className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E7F8EE] text-[#14532D] text-[12px] font-bold">
+                      <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" /> Invite code {refCode} applied — Shifts 2 &amp; 3 unlock after sign-up.
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-start gap-2.5 rounded-2xl bg-[#FFF1E8] border border-[#F5CDB2] px-4 py-3">
+                  <Gift className="w-5 h-5 shrink-0 text-[#C24E0A] mt-0.5" aria-hidden="true" />
+                  <p className="text-[13.5px] leading-snug font-bold text-[#7A3A08]">Welcome gift: ₹10 Study Wallet credit towards Pass Pro, plus Shifts 2 &amp; 3 free.</p>
+                </div>
+
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-2 text-[13px] font-semibold text-[#33506E]">
+                  {['Free mock tests', 'All India rank', 'Daily quiz & streak', 'Smart notes'].map((b) => (
+                    <li key={b} className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 shrink-0 text-[#0F766E]" aria-hidden="true" />{b}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            <button type="submit" disabled={loading} className="w-full min-h-[52px] rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-extrabold text-[16px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60">
+              {loading ? 'Please wait…' : mode === 'login' ? 'Login' : mode === 'signup' ? 'Create Free Account' : mode === 'forgot' ? 'Send Password Reset Link' : 'Set New Password'}
             </button>
           </form>
 
           {(mode === 'forgot' || mode === 'reset') && (
             <div className="mt-4 text-center">
-              <button
-                type="button"
-                onClick={() => switchMode('login')}
-                className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer"
-              >
-                Back to Login
-              </button>
+              <button type="button" onClick={() => switchMode('login')} className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer">Back to Login</button>
             </div>
           )}
-
-          {/* GIS button mount point: always in the DOM so the Google button
-              can initialise even when the modal opens in reset/forgot mode. */}
-          <div
-            ref={googleBtnContainerRef}
-            className={
-              gisState === 'ready' && (mode === 'login' || mode === 'signup')
-                ? `w-full flex justify-center min-h-[44px] mt-5 ${loading ? 'opacity-60 pointer-events-none' : ''}`
-                : 'w-full h-0 overflow-hidden'
-            }
-          />
-
-          {/* Google sign-in (real GIS button on railwayprep.com, OAuth fallback elsewhere) */}
-          {(mode === 'login' || mode === 'signup') && (
-            <>
-              <div className="flex items-center gap-3 my-4" aria-hidden="true">
-                <div className="flex-1 h-px bg-[#DCE6F0]" />
-                <span className="text-[13px] font-semibold text-[#8CA0B5]">or</span>
-                <div className="flex-1 h-px bg-[#DCE6F0]" />
-              </div>
-
-
-              {gisState !== 'ready' && (
-                <button
-                  type="button"
-                  onClick={handleGoogleOAuthFallback}
-                  disabled={loading}
-                  className="w-full min-h-[50px] rounded-2xl bg-white hover:bg-[#F7FAFD] text-[#102A43] border border-[#DCE6F0] font-extrabold text-[15.5px] flex items-center justify-center gap-3 transition-colors cursor-pointer disabled:opacity-60"
-                >
-                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
-                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
-                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
-                  </svg>
-                  <span>Continue with Google</span>
-                </button>
-              )}
-
-              {gisState === 'ready' && (
-                <div className="mt-2.5 text-center">
-                  <button
-                    type="button"
-                    onClick={handleGoogleOAuthFallback}
-                    disabled={loading}
-                    className="text-[12px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50"
-                  >
-                    Popup blocked or in-app browser? Use alternate Google sign-in
-                  </button>
-                </div>
-              )}
-
-              <p className="mt-3 text-center text-[13px] text-[#5B6B7C]">
-                Free account · Sync progress across devices
-              </p>
-            </>
-          )}
         </div>
 
-        {/* Pass Pro strip */}
-        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#FFF1E8] border border-[#F5CDB2] px-4 py-3.5">
-          <Award className="w-6 h-6 shrink-0 text-[#C24E0A]" aria-hidden="true" />
-          <p className="text-[14px] leading-snug font-extrabold text-[#102A43]">
-            Pass Pro — ₹49/year — All mock tests, PYQs and notes
-          </p>
-        </div>
-
-        <p className="mt-5 text-center text-[13px] leading-relaxed text-[#5B6B7C]">
-          By continuing, you agree to our{' '}
-          <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">
-            Terms
-          </a>{' '}
-          &amp;{' '}
-          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">
-            Privacy Policy
-          </a>
-          .
+        <p className="mt-4 flex items-start justify-center gap-1.5 text-center text-[13px] leading-relaxed text-[#5B6B7C]">
+          <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-[#0F766E]" aria-hidden="true" />
+          <span>Your data stays private. No spam, ever. By continuing, you agree to our{' '}
+            <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">Terms</a>{' '}and{' '}
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">Privacy Policy</a>.
+          </span>
         </p>
+
+        <div className="mt-4 flex items-center justify-center gap-2 border-t border-[#E3EAF2] pt-4">
+          <Award className="w-5 h-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
+          <p className="text-[14px] font-extrabold text-[#102A43]">Pass Pro ₹49/year — all tests and PYQs</p>
+        </div>
       </div>
     </div>
   );
