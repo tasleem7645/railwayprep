@@ -28,6 +28,7 @@ import StreakCard from './StreakCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
 import HomeBannerCarousel from './HomeBannerCarousel';
 import PassProBanner from './PassProBanner';
+import HomeBannerImages from './HomeBannerImages';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -358,6 +359,9 @@ export default function HomeExactA({
             loadingTestId={loadingTestId}
           />
         </section>
+
+        {/* Rotating banner images */}
+        <HomeBannerImages onOpenTab={openTab} onOpenPassPro={onOpenPassPro} />
 
         {/* Rotating highlight banners */}
         <HomeBannerCarousel
