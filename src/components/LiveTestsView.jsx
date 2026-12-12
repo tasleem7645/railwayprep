@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, CalendarDays, HelpCircle, ListChecks, Radio, Trophy } from 'lucide-react';
+import { BookOpen, CalendarDays, HelpCircle, ListChecks, Radio, Trophy, Users } from 'lucide-react';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import LiveTestCard from './LiveTestCard';
 import TelegramCta from './TelegramCta';
@@ -84,6 +84,7 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
                   { icon: BookOpen, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Subject Test', desc: schedule?.today?.subject?.baseTest?.title || "Today's focused subject live test", badge: schedule?.today?.state === 'live' ? 'Live' : undefined, onClick: () => openSection('subject') },
                   { icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Upcoming Tests', desc: 'Next 3 days — register for a reminder', onClick: () => openSection('upcoming') },
                   { icon: Trophy, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Leaderboard & Results', desc: "Yesterday's final leaderboard and rank", onClick: () => openSection('leaderboard') },
+                  { icon: Users, tint: 'bg-[#E7F8EE] text-[#1E7A46]', title: 'Friends Group Test', desc: 'Create a private room, invite friends, compare every detail', badge: 'FREE', onClick: () => onNavigateTab?.('group-test') },
                 ],
               },
               {

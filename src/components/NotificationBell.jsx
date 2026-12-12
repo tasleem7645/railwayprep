@@ -5,6 +5,7 @@ import { supabase } from '../lib/supabaseClient';
 export default function NotificationBell({ user = null, profile = null }) {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState([]);
+  const [personal, setPersonal] = useState([]);
   const [reads, setReads] = useState(new Set());
   const [coupon, setCoupon] = useState('');
   const [support, setSupport] = useState({ subject: '', message: '' });
@@ -20,6 +21,9 @@ export default function NotificationBell({ user = null, profile = null }) {
         if (!alive) return;
         setItems((data || []).filter((n) => n.segment === 'all' || prefs.includes(n.segment)));
       });
+    supabase.from('user_notifications').select('*').eq('user_id', user.id)
+      .order('created_at', { ascending: false }).limit(30)
+      .then(({ data }) => { if (alive) setPersonal(data || []); });
     supabase.from('notification_reads').select('notification_id').eq('user_id', user.id)
       .then(({ data }) => { if (alive) setReads(new Set((data || []).map((r) => r.notification_id))); });
     const beat = () => supabase.rpc('heartbeat', { p_page: window.location.pathname }).then(() => {}, () => {});
@@ -29,8 +33,14 @@ export default function NotificationBell({ user = null, profile = null }) {
   }, [user, profile]);
 
   if (!user) return null;
-  const unread = items.filter((n) => !reads.has(n.id)).length;
+  const unread = items.filter((n) => !reads.has(n.id)).length + personal.filter((n) => !n.read_at).length;
 
+  const markPersonalRead = async () => {
+    const ids = personal.filter((n) => !n.read_at).map((n) => n.id);
+    if (!ids.length) return;
+    await supabase.from('user_notifications').update({ read_at: new Date().toISOString() }).in('id', ids);
+    setPersonal((prev) => prev.map((n) => ({ ...n, read_at: n.read_at || new Date().toISOString() })));
+  };
   const markAll = async () => {
     const rows = items.filter((n) => !reads.has(n.id)).map((n) => ({ user_id: user.id, notification_id: n.id }));
     if (rows.length) await supabase.from('notification_reads').upsert(rows);
@@ -40,7 +50,7 @@ export default function NotificationBell({ user = null, profile = null }) {
   return (
     <div className="relative shrink-0">
       <button type="button" aria-label={`Notifications${unread ? `, ${unread} unread` : ''}`}
-        onClick={() => { setOpen(!open); if (!open) markAll(); }}
+        onClick={() => { setOpen(!open); if (!open) { markAll(); markPersonalRead(); } }}
         className="relative min-w-[40px] min-h-[44px] flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer">
         <Bell className="w-5 h-5" />
         {unread > 0 && <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24E0A] text-white text-[10px] font-black flex items-center justify-center">{unread}</span>}
@@ -48,6 +58,14 @@ export default function NotificationBell({ user = null, profile = null }) {
       {open && (
         <div className="absolute right-0 top-12 z-50 w-[min(92vw,360px)] max-h-[75vh] overflow-auto rounded-2xl bg-white border border-[#DFE3E8] shadow-xl p-4 space-y-3">
           <h2 className="font-extrabold text-[#102A43]">Notifications</h2>
+          {personal.map((n) => (
+            <a key={n.id} href={n.link || '#'} onClick={(e) => { if (!n.link) e.preventDefault(); }}
+              className={`block rounded-xl border p-3 ${n.kind === 'group_attempt' ? 'bg-[#FFF7F0] border-[#F3C9A8]' : 'bg-[#F7FAFC] border-[#E4EAF1]'}`}>
+              <p className="font-bold text-sm text-[#102A43]">{n.title}</p>
+              <p className="text-[13px] text-[#5B6570]">{n.body}</p>
+              {n.kind === 'group_attempt' && <p className="text-[13px] font-extrabold text-[#C24E0A] mt-1">Attempt the same test →</p>}
+              <p className="text-[11px] text-[#7A8794]">{new Date(n.created_at).toLocaleString('en-IN')}</p>
+            </a>))}
           {items.map((n) => (
             <a key={n.id} href={n.link || '#'} onClick={(e) => { if (!n.link) e.preventDefault(); }}
               className="block rounded-xl bg-[#F7FAFC] border border-[#E4EAF1] p-3">
@@ -55,7 +73,7 @@ export default function NotificationBell({ user = null, profile = null }) {
               <p className="text-[13px] text-[#5B6570]">{n.body}</p>
               <p className="text-[11px] text-[#7A8794]">{new Date(n.created_at).toLocaleString('en-IN')}</p>
             </a>))}
-          {!items.length && <p className="text-sm text-[#5B6570]">No notifications yet.</p>}
+          {!items.length && !personal.length && <p className="text-sm text-[#5B6570]">No notifications yet.</p>}
           <div className="border-t border-[#E4EAF1] pt-3 space-y-2">
             <p className="font-bold text-sm text-[#102A43]">Have a coupon?</p>
             <div className="flex gap-2">

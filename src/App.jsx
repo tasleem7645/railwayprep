@@ -131,6 +131,7 @@ const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageVi
 const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
 const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
 const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
+const GroupTestView = lazyWithRetry(() => import('./components/GroupTestView'), lazy);
 const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView'), lazy);
 const AiPersonalMockView = lazyWithRetry(() => import('./components/AiPersonalMockView'), lazy);
 const CutoffPredictorView = lazyWithRetry(() => import('./components/CutoffPredictorView'), lazy);
@@ -1476,6 +1477,27 @@ export default function App() {
 
     // Record daily consecutive study streak locally for both guests and logged-in students
     setStudyStreak(recordStudyActivity({ questionsCount: test.questions.length, accuracy }));
+    // Friends Group Test: submit this attempt to the private group room.
+    if (test.groupRoom?.memberId) {
+      const subjectStats = {};
+      const questionStatus = test.questions.map((q) => {
+        const sub = q.subject || q.section || 'General';
+        subjectStats[sub] = subjectStats[sub] || { correct: 0, wrong: 0, skipped: 0, total: 0 };
+        subjectStats[sub].total += 1;
+        const ua = answers[q.id];
+        const st = ua === undefined ? 'skipped' : ua === q.correctIndex ? 'correct' : 'wrong';
+        subjectStats[sub][st] += 1;
+        return st;
+      });
+      import('./utils/groupTest')
+        .then((m) => m.submitGroupAttempt(test.groupRoom, {
+          score: rawScore, accuracy, correct: correctCount, wrong: wrongCount,
+          skipped: unattemptedCount, timeTakenSeconds: timeTakenSeconds || 0,
+          answers, subjectStats, questionStatus,
+        }))
+        .then(() => showAppToast('Group result submitted. Open Friends Group Test to see the group leaderboard.'))
+        .catch((e) => showAppToast(`Group submission notice: ${e.message}`));
+    }
     trackEvent('submit_mock_test', { test_id: test.id, raw_score: rawScore, accuracy });
 
     // Record per-topic accuracy for Smart Weak-Topic Radar & Cloud Sync
@@ -2215,6 +2237,15 @@ export default function App() {
               onStartMock={handleStartMock}
               onNavigateTab={handleNavigateFromFooter}
               loadingTestId={loadingTestId}
+            />
+          )}
+          {activeTab === 'group-test' && (
+            <GroupTestView
+              railwayTests={railwayTests}
+              ensureCatalog={ensureFullCatalogLoaded}
+              onStartMock={handleStartMock}
+              profile={profile}
+              onNavigateTab={handleNavigateFromFooter}
             />
           )}
           {activeTab === 'mock-tests' && (

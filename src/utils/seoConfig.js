@@ -1058,6 +1058,17 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   {
+    routeKey: 'group-test',
+    path: '/group-test',
+    title: 'Friends Group Test — Attempt Mock Tests & PYQs Together, Compare Scores | RailwayPrep PRO',
+    description:
+      'Create a private group room, invite friends on WhatsApp or Telegram, attempt any RRB ALP, NTPC, Group D mock test or PYQ paper together live or anytime, and compare score, accuracy, All India rank, subject-wise and question-wise performance. Free, guests can join with just a name.',
+    keywords: 'group mock test friends, RRB group test, challenge friends mock test, NTPC ALP group test compare score',
+    changefreq: 'weekly',
+    priority: '0.8',
+    ogType: 'website',
+  },
+  {
     // Friend-challenge landing: generated so shared links open directly on
     // static hosting, but kept out of the sitemap and marked noindex —
     // challenge URLs carry a personal score and are not search content.
