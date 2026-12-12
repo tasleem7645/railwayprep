@@ -19,8 +19,14 @@ const ORANGE = [0.761, 0.306, 0.039]; // #C24E0A
 const GREY = [0.357, 0.396, 0.439]; // #5B6570
 const LIGHT_BG = [0.961, 0.973, 0.988]; // #F5F8FC
 const BORDER = [0.886, 0.918, 0.949]; // #E3EAF2
-const TEAL = [0.059, 0.463, 0.431];
-const RED = [0.706, 0.137, 0.094];
+const TEAL = [0.059, 0.463, 0.431]; // Easy
+const RED = [0.706, 0.137, 0.094]; // Tough
+const AMBER = [0.706, 0.325, 0.035]; // Moderate #B45309
+const GREEN_DARK = [0.078, 0.325, 0.176]; // positive change
+const DIFF_BG = {
+  tough: [0.992, 0.925, 0.925], moderate: [0.996, 0.953, 0.780],
+  easy: [0.878, 0.949, 0.945], early: [0.933, 0.945, 0.957],
+};
 
 function ascii(str = '') {
   return String(str ?? '')
@@ -136,20 +142,21 @@ function buildPdf(pages) {
 }
 
 const COLUMNS = [
-  { key: 'label', title: 'Shift', width: 138, align: 'left' },
-  { key: 'n', title: 'Students', width: 50, align: 'right' },
-  { key: 'avg', title: 'Average', width: 52, align: 'right' },
-  { key: 'median', title: 'Median', width: 48, align: 'right' },
-  { key: 'top', title: 'Top', width: 40, align: 'right' },
-  { key: 'difficulty', title: 'Difficulty', width: 62, align: 'left' },
-  { key: 'normAvg', title: 'Normalised', width: 58, align: 'right' },
-  { key: 'change', title: 'Change', width: 67, align: 'right' },
+  { key: 'rank', title: 'Rank', width: 34, align: 'center' },
+  { key: 'label', title: 'Shift', width: 104, align: 'left' },
+  { key: 'n', title: 'Students', width: 44, align: 'right' },
+  { key: 'avg', title: 'Average', width: 48, align: 'right' },
+  { key: 'median', title: 'Median', width: 44, align: 'right' },
+  { key: 'top', title: 'Top', width: 36, align: 'right' },
+  { key: 'difficulty', title: 'Difficulty', width: 60, align: 'left' },
+  { key: 'normAvg', title: 'Normalised', width: 54, align: 'right' },
+  { key: 'change', title: 'Change', width: 91, align: 'right' },
 ];
 
 function difficultyColor(key) {
   if (key === 'easy') return TEAL;
   if (key === 'tough') return RED;
-  if (key === 'moderate') return ORANGE;
+  if (key === 'moderate') return AMBER;
   return GREY;
 }
 
@@ -183,7 +190,10 @@ function deltaText(norm) {
  */
 export function buildShiftReportPdf({ examLabel, data, shifts, dateLabel }) {
   const overall = data?.overall || {};
-  const list = Array.isArray(shifts) ? shifts : [];
+  const list = [...(Array.isArray(shifts) ? shifts : [])].sort((a, b) =>
+    (Number(a.avg ?? Infinity) - Number(b.avg ?? Infinity)) ||
+    String(a.sortKey || '').localeCompare(String(b.sortKey || '')));
+  list.forEach((s, i) => { s.toughnessRank = s.toughnessRank ?? i + 1; });
   const firm = list.filter((s) => s.difficulty?.key !== 'early');
   const easiest = firm.length >= 2 ? [...firm].sort((a, b) => Number(b.avg) - Number(a.avg))[0] : null;
   const toughest = firm.length >= 2 ? [...firm].sort((a, b) => Number(a.avg) - Number(b.avg))[0] : null;
@@ -235,7 +245,18 @@ export function buildShiftReportPdf({ examLabel, data, shifts, dateLabel }) {
     MARGIN, y, CONTENT_W, { size: 9.5, leading: 13.5, color: GREY },
   ) + 10;
 
-  page.text(`All shifts (${list.length})`, MARGIN, y, { size: 13, bold: true, color: NAVY });
+  // Colour-code legend
+  const legend = [['tough', 'Tough = red'], ['moderate', 'Moderate = amber'], ['easy', 'Easy = teal'], ['early', 'Early data = grey']];
+  let lx = MARGIN;
+  legend.forEach(([key, label]) => {
+    page.rect(lx, y, 10, 10, DIFF_BG[key]);
+    page.text(label, lx + 14, y + 1, { size: 8.5, bold: true, color: difficultyColor(key) });
+    lx += 14 + textWidth(label, 8.5, true) + 16;
+  });
+  y += 16;
+  y = page.wrapped('Order: toughest shift first (#1, lowest average marks) to easiest last. A tougher shift is expected to gain more marks in normalisation (green +); an easy shift gains little or none (red -).',
+    MARGIN, y, CONTENT_W, { size: 9, leading: 12.5, color: GREY }) + 8;
+  page.text(`All shifts (${list.length}) - toughest to easiest`, MARGIN, y, { size: 13, bold: true, color: NAVY });
   y += 20;
   y = tableHeader(page, y);
 
@@ -251,6 +272,7 @@ export function buildShiftReportPdf({ examLabel, data, shifts, dateLabel }) {
     }
     if (idx % 2 === 1) page.rect(MARGIN, y, CONTENT_W, ROW_H, LIGHT_BG);
     const values = {
+      rank: `#${s.toughnessRank ?? idx + 1}`,
       label: s.label,
       n: `${s.n}`,
       avg: fmt(s.avg),
@@ -263,12 +285,21 @@ export function buildShiftReportPdf({ examLabel, data, shifts, dateLabel }) {
     let x = MARGIN;
     for (const col of COLUMNS) {
       const isDiff = col.key === 'difficulty';
-      page.text(values[col.key], col.align === 'right' ? x + col.width - 5 : x + 5, y + 4.5, {
-        size: 8.5,
-        bold: col.key === 'avg' || isDiff,
-        color: isDiff ? difficultyColor(s.difficulty?.key) : NAVY,
-        align: col.align === 'right' ? 'right' : 'left',
-      });
+      if (isDiff) page.rect(x + 2, y + 2.5, col.width - 6, 12, DIFF_BG[s.difficulty?.key] || DIFF_BG.early);
+      if (col.key === 'rank') page.rect(x + 3, y + 2.5, col.width - 6, 12, DIFF_BG[s.difficulty?.key] || DIFF_BG.early);
+      const changeColor = s.normalisation
+        ? (s.normalisation.deltaHigh > 0 ? GREEN_DARK : s.normalisation.deltaLow < 0 ? RED : AMBER)
+        : GREY;
+      page.text(values[col.key],
+        col.align === 'right' ? x + col.width - 5 : col.align === 'center' ? x + col.width / 2 : x + 5,
+        y + 4.5, {
+          size: 8.5,
+          bold: col.key === 'avg' || isDiff || col.key === 'rank' || col.key === 'change',
+          color: isDiff || col.key === 'rank' || col.key === 'avg'
+            ? difficultyColor(s.difficulty?.key)
+            : col.key === 'change' ? changeColor : NAVY,
+          align: col.align === 'right' ? 'right' : col.align === 'center' ? 'center' : 'left',
+        });
       x += col.width;
     }
     page.line(MARGIN, y + ROW_H, MARGIN + CONTENT_W);

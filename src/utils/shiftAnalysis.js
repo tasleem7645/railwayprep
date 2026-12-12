@@ -144,7 +144,7 @@ export function enrichShifts(data) {
   const shifts = Array.isArray(data?.shifts) ? data.shifts : [];
   const overall = data?.overall || { n: 0, avg: null, median: null, top: null, shift_count: 0 };
   const maxMarks = data?.max_marks != null ? Number(data.max_marks) : null;
-  return shifts.map((s) => ({
+  return rankShifts(shifts.map((s) => ({
     ...s,
     ...parseShiftLabel(s.shift_key, s.exam_title),
     difficulty: shiftDifficulty({
@@ -155,7 +155,30 @@ export function enrichShifts(data) {
       shiftCount: overall.shift_count,
     }),
     normalisation: estimateShiftNormalisation({ shift: s, overall, shifts, maxMarks }),
-  }));
+  })));
+}
+
+/** Colour code used consistently on page, PDF and CSV legend.
+ * Tough = rose/red, Moderate = amber, Easy = teal (not green, which is
+ * reserved for FREE/correct), Early data = grey. */
+export const DIFFICULTY_META = {
+  tough: { label: 'Tough', hex: '#B42318', bg: '#FDECEC', meaning: 'Lowest average marks - hardest shift, biggest normalisation increase expected' },
+  moderate: { label: 'Moderate', hex: '#B45309', bg: '#FEF3C7', meaning: 'Average close to overall - small normalisation change expected' },
+  easy: { label: 'Easy', hex: '#0F766E', bg: '#E0F2F1', meaning: 'Highest average marks - easiest shift, little or no increase expected' },
+  early: { label: 'Early data', hex: '#5B6570', bg: '#EEF1F4', meaning: 'Too few students yet for a firm label' },
+};
+
+/** Toughest first: lowest average first, date as tie-break. */
+export function sortToughestFirst(shifts) {
+  return [...(shifts || [])].sort((a, b) =>
+    (Number(a.avg ?? Infinity) - Number(b.avg ?? Infinity)) ||
+    String(a.sortKey || '').localeCompare(String(b.sortKey || '')));
+}
+
+/** Assign toughness rank (#1 = toughest) in place on enriched shifts. */
+export function rankShifts(shifts) {
+  sortToughestFirst(shifts).forEach((s, i) => { s.toughnessRank = i + 1; });
+  return shifts;
 }
 
 export function formatDeltaRange(norm) {
@@ -186,15 +209,16 @@ export function exportShiftAnalysisPdf({ examLabel, examPreset, data, shifts }) 
   if (typeof window === 'undefined' || !data) return false;
   const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
   const overall = data.overall || {};
-  const rows = (shifts || [])
-    .map((s) => `<tr>
+  const rows = sortToughestFirst(shifts)
+    .map((s, i) => `<tr>
+      <td style="text-align:center;font-weight:800">#${s.toughnessRank ?? i + 1}</td>
       <td>${esc(s.label)}</td>
       <td style="text-align:right">${s.n}</td>
       <td style="text-align:right">${fmt(s.avg)}</td>
       <td style="text-align:right">${fmt(s.median)}</td>
       <td style="text-align:right">${fmt(s.top)}</td>
       <td style="text-align:right">${fmt(s.pct_above_60)}%</td>
-      <td>${esc(s.difficulty?.label || '')}</td>
+      <td><span style="background:${DIFFICULTY_META[s.difficulty?.key]?.bg || '#EEF1F4'};color:${DIFFICULTY_META[s.difficulty?.key]?.hex || '#5B6570'};padding:2px 8px;border-radius:999px;font-weight:800">${esc(s.difficulty?.label || '')}</span></td>
       <td style="text-align:right">${s.normalisation ? fmt(s.normalisation.normAvg) : '—'}</td>
       <td style="text-align:right">${s.normalisation ? esc(formatDeltaRange(s.normalisation)) : 'Early data'}</td>
     </tr>`)
@@ -214,8 +238,9 @@ export function exportShiftAnalysisPdf({ examLabel, examPreset, data, shifts }) 
 <p>Generated on ${today} · Based on ${overall.n ?? 0} student score(s) across ${overall.shift_count ?? 0} shift(s) submitted on RailwayPrep for this exam${data.max_marks ? ` · Max marks ${esc(data.max_marks)}` : ''}.<br/>
 Overall average ${fmt(overall.avg)} · Median ${fmt(overall.median)} · Top score ${fmt(overall.top)}.</p>
 <h2>Shift-wise average, difficulty and normalisation estimate</h2>
-<table><tr><th>Shift</th><th style="text-align:right">Students</th><th style="text-align:right">Average</th><th style="text-align:right">Median</th><th style="text-align:right">Top</th><th style="text-align:right">Above 60%</th><th>Difficulty</th><th style="text-align:right">Est. normalised avg</th><th style="text-align:right">Expected change</th></tr>
-${rows || '<tr><td colspan="9">No submitted scores yet for this exam.</td></tr>'}</table>
+<p class="note">Order: toughest shift first (#1) to easiest last. Colour code: <strong style="color:#B42318">Tough = red</strong>, <strong style="color:#B45309">Moderate = amber</strong>, <strong style="color:#0F766E">Easy = teal</strong>, <strong style="color:#5B6570">Early data = grey</strong>. Lower average = tougher shift = bigger normalisation increase expected.</p>
+<table><tr><th style="text-align:center">Rank</th><th>Shift</th><th style="text-align:right">Students</th><th style="text-align:right">Average</th><th style="text-align:right">Median</th><th style="text-align:right">Top</th><th style="text-align:right">Above 60%</th><th>Difficulty</th><th style="text-align:right">Est. normalised avg</th><th style="text-align:right">Expected change</th></tr>
+${rows || '<tr><td colspan="10">No submitted scores yet for this exam.</td></tr>'}</table>
 <h2>Methodology</h2>
 <p class="note">${esc(METHODOLOGY)}</p>
 <p class="note" style="margin-top:16px">${esc(DISCLAIMER)} RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards. Source: railwayprep.com/shift-wise-marks-analysis?exam=${esc(examPreset || '')}</p>
@@ -250,12 +275,14 @@ export function exportShiftAnalysisCsv({ examLabel, examPreset, data, shifts }) 
   row('Overall average', overall.avg ?? '');
   row('Overall median', overall.median ?? '');
   row('Top score', overall.top ?? '');
+  row('Order', 'Toughest shift first (#1 = toughest, lowest average marks) to easiest last');
+  row('Colour code', 'Tough = red, Moderate = amber, Easy = teal, Early data = grey. Lower average = tougher shift = bigger normalisation increase expected.');
   row('Methodology', METHODOLOGY);
   row('Note', DISCLAIMER);
   row('');
-  row('Shift', 'Shift key', 'Students', 'Average', 'Median', 'P75', 'P90', 'Top', 'Top 10% average', 'Avg accuracy %', 'Above 50% %', 'Above 60% %', 'Above 70% %', 'Difficulty', 'Est. normalised average', 'Expected change low', 'Expected change high');
-  (shifts || []).forEach((s) => row(
-    s.label, s.shift_key, s.n, s.avg ?? '', s.median ?? '', s.p75 ?? '', s.p90 ?? '',
+  row('Toughness rank', 'Shift', 'Shift key', 'Students', 'Average', 'Median', 'P75', 'P90', 'Top', 'Top 10% average', 'Avg accuracy %', 'Above 50% %', 'Above 60% %', 'Above 70% %', 'Difficulty', 'Est. normalised average', 'Expected change low', 'Expected change high');
+  sortToughestFirst(shifts).forEach((s, i) => row(
+    s.toughnessRank ?? i + 1, s.label, s.shift_key, s.n, s.avg ?? '', s.median ?? '', s.p75 ?? '', s.p90 ?? '',
     s.top ?? '', s.top_avg ?? '', s.avg_accuracy ?? '',
     s.pct_above_50 ?? '', s.pct_above_60 ?? '', s.pct_above_70 ?? '',
     s.difficulty?.label || '',

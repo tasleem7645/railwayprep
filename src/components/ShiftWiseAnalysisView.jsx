@@ -37,10 +37,11 @@ const SELECT =
   'w-full rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-3 py-2.5 text-[15px] font-semibold text-[#102A43] outline-none focus:border-[#C24E0A]';
 
 const DIFFICULTY_STYLE = {
-  easy: { badge: 'bg-[#E0F2F1] text-[#0F766E]', bar: 'bg-[#0F766E]', dot: 'bg-[#0F766E]' },
-  moderate: { badge: 'bg-[#FFF3EC] text-[#B34A08]', bar: 'bg-[#C24E0A]', dot: 'bg-[#C24E0A]' },
-  tough: { badge: 'bg-[#FDECEC] text-[#B42318]', bar: 'bg-[#C0392B]', dot: 'bg-[#C0392B]' },
-  early: { badge: 'bg-[#EEF1F4] text-[#5B6570]', bar: 'bg-[#33506E]', dot: 'bg-[#33506E]' },
+  // Colour code: Tough rose/red, Moderate amber, Easy teal, Early grey.
+  easy: { badge: 'bg-[#E0F2F1] text-[#0F766E]', bar: 'bg-[#0F766E]', dot: 'bg-[#0F766E]', text: 'text-[#0F766E]', cell: 'bg-[#E0F2F1] text-[#0F766E]' },
+  moderate: { badge: 'bg-[#FEF3C7] text-[#B45309]', bar: 'bg-[#D97706]', dot: 'bg-[#D97706]', text: 'text-[#B45309]', cell: 'bg-[#FEF3C7] text-[#B45309]' },
+  tough: { badge: 'bg-[#FDECEC] text-[#B42318]', bar: 'bg-[#C0392B]', dot: 'bg-[#C0392B]', text: 'text-[#B42318]', cell: 'bg-[#FDECEC] text-[#B42318]' },
+  early: { badge: 'bg-[#EEF1F4] text-[#5B6570]', bar: 'bg-[#8A97A5]', dot: 'bg-[#8A97A5]', text: 'text-[#5B6570]', cell: 'bg-[#EEF1F4] text-[#5B6570]' },
 };
 
 const fmt = (v, d = 1) =>
@@ -66,7 +67,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [sort, setSort] = useState('date');
+  const [sort, setSort] = useState('tough');
   const [copied, setCopied] = useState(false);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
@@ -262,6 +263,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                 <div key={s.shift_key}>
                   <div className="flex items-baseline justify-between gap-2 text-[13px]">
                     <span className="font-semibold text-[#102A43] truncate">
+                      <span className={`mr-1.5 px-1.5 py-0.5 rounded-md text-[11px] font-extrabold ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span>
                       {s.shortLabel}
                       {ownShiftKeys.has(s.shift_key) && (
                         <span className="ml-2 px-2 py-0.5 rounded-full border border-[#C24E0A] text-[#B34A08] text-[11px] font-extrabold">Your shift</span>
@@ -287,7 +289,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-[12px] text-[#5B6570]">Dashed line = overall average. Number in brackets = students in that shift sample.</p>
+            <p className="mt-3 text-[12px] text-[#5B6570]">Dashed line = overall average. Number in brackets = students in that shift sample. Shifts are arranged <strong>toughest first (#1)</strong> to easiest last — lower average marks means a tougher shift and a bigger normalisation increase expected. <span className="font-bold text-[#B42318]">Red = Tough</span>, <span className="font-bold text-[#B45309]">amber = Moderate</span>, <span className="font-bold text-[#0F766E]">teal = Easy</span>, <span className="font-bold text-[#5B6570]">grey = Early data</span>.</p>
           </section>
 
           <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
@@ -302,7 +304,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             </p>
           </div>
           <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Sort shifts">
-            {[['date', 'Date'], ['easy', 'Easy → Tough'], ['tough', 'Tough → Easy']].map(([key, label]) => (
+            {[['tough', 'Tough → Easy'], ['easy', 'Easy → Tough'], ['date', 'Date']].map(([key, label]) => (
               <button key={key} type="button" role="tab" aria-selected={sort === key} onClick={() => { setSort(key); setPage(1); }}
                 className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${sort === key ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'}`}>
                 {label}
@@ -320,7 +322,10 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                   className={`${CARD} p-5 scroll-mt-24 ${isOwn ? 'border-[#C24E0A] shadow-[0_0_0_1px_#C24E0A]' : ''}`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h3 className="text-[16px] font-extrabold text-[#102A43]">{s.label}</h3>
+                    <h3 className="text-[16px] font-extrabold text-[#102A43]">
+                      <span className={`mr-2 px-2 py-0.5 rounded-lg text-[12px] font-extrabold align-middle ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span>
+                      {s.label}
+                    </h3>
                     <span className="flex flex-wrap gap-1.5">
                       {isOwn && (
                         <span className="px-2.5 py-1 rounded-full border border-[#C24E0A] text-[#B34A08] text-[11.5px] font-extrabold">Your shift</span>
@@ -344,16 +349,16 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                     ].map(([label, value]) => (
                       <div key={label}>
                         <dt className="text-[#5B6570] font-semibold">{label}</dt>
-                        <dd className="mt-0.5 text-[16px] font-extrabold text-[#102A43] tabular-nums">{value}</dd>
+                        <dd className={`mt-0.5 text-[16px] font-extrabold tabular-nums ${label === 'Average' ? DIFFICULTY_STYLE[s.difficulty.key].text : 'text-[#102A43]'}`}>{value}</dd>
                       </div>
                     ))}
                   </dl>
                   {s.normalisation ? (
-                    <div className="mt-4 rounded-xl bg-[#FFF3EC] border border-[#F0C9A8] p-3.5">
+                    <div className={`mt-4 rounded-xl border p-3.5 ${s.normalisation.deltaHigh > 0 ? 'bg-[#E7F8EE] border-[#BFE8CD]' : s.normalisation.deltaLow < 0 ? 'bg-[#FDECEC] border-[#F3C6C6]' : 'bg-[#FEF3C7] border-[#F0D9A8]'}`}>
                       <p className="text-[13.5px] font-extrabold text-[#102A43]">
                         Estimated normalised average: {fmt(s.normalisation.normAvg)}
                       </p>
-                      <p className="mt-0.5 text-[13px] font-semibold text-[#B34A08]">
+                      <p className={`mt-0.5 text-[13px] font-bold ${s.normalisation.deltaHigh > 0 ? 'text-[#14532D]' : s.normalisation.deltaLow < 0 ? 'text-[#B42318]' : 'text-[#B45309]'}`}>
                         Expected change after normalisation: {formatDeltaRange(s.normalisation)}
                         {s.normalisation.deltaHigh < 0 ? ' (may decrease)' : ''}
                       </p>
@@ -390,6 +395,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             <table className="mt-3 w-full text-[13.5px] min-w-[760px]">
               <thead>
                 <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570] [&>th]:sticky [&>th]:top-0 [&>th]:bg-[#FFFFFF] [&>th]:z-10">
+                  <th className="py-2 pr-2 font-bold text-center">Rank</th>
                   <th className="py-2 pr-2 font-bold">Shift</th>
                   <th className="py-2 px-2 font-bold text-right">Students</th>
                   <th className="py-2 px-2 font-bold text-right">Average</th>
@@ -404,12 +410,13 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
               <tbody>
                 {pageShifts.map((s) => (
                   <tr key={s.shift_key} className={`border-b border-[#EEF1F4] last:border-0 ${ownShiftKeys.has(s.shift_key) ? 'bg-[#FFF3EC]' : ''}`}>
+                    <td className="py-2 pr-2 text-center"><span className={`px-2 py-0.5 rounded-lg text-[12px] font-extrabold ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span></td>
                     <td className="py-2 pr-2 font-semibold text-[#102A43]">
                       {s.label}
                       {ownShiftKeys.has(s.shift_key) && <span className="ml-1.5 text-[11px] font-extrabold text-[#B34A08]">Your shift</span>}
                     </td>
                     <td className="py-2 px-2 text-right tabular-nums">{s.n}</td>
-                    <td className="py-2 px-2 text-right tabular-nums font-bold">{fmt(s.avg)}</td>
+                    <td className={`py-2 px-2 text-right tabular-nums font-extrabold ${DIFFICULTY_STYLE[s.difficulty.key].text}`}>{fmt(s.avg)}</td>
                     <td className="py-2 px-2 text-right tabular-nums">{fmt(s.median)}</td>
                     <td className="py-2 px-2 text-right tabular-nums">{fmt(s.top)}</td>
                     <td className="py-2 px-2 text-right tabular-nums">{fmt(s.pct_above_60)}%</td>
@@ -419,7 +426,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                       </span>
                     </td>
                     <td className="py-2 px-2 text-right tabular-nums">{s.normalisation ? fmt(s.normalisation.normAvg) : '—'}</td>
-                    <td className="py-2 pl-2 text-right tabular-nums">{s.normalisation ? formatDeltaRange(s.normalisation) : 'Early data'}</td>
+                    <td className={`py-2 pl-2 text-right tabular-nums font-bold ${s.normalisation ? (s.normalisation.deltaHigh > 0 ? 'text-[#14532D]' : s.normalisation.deltaLow < 0 ? 'text-[#B42318]' : 'text-[#B45309]') : 'text-[#5B6570]'}`}>{s.normalisation ? formatDeltaRange(s.normalisation) : 'Early data'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -474,6 +481,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
           <Info className="w-5 h-5 text-[#33506E]" aria-hidden="true" /> Methodology &amp; honesty note
         </h2>
         <ul className="mt-2.5 space-y-2 text-[14.5px] leading-relaxed text-[#3D4A57] list-disc pl-5">
+          <li>Shifts are arranged <strong>toughest first (#1, lowest average)</strong> to easiest last. Colour code: <strong className="text-[#B42318]">red = Tough</strong>, <strong className="text-[#B45309]">amber = Moderate</strong>, <strong className="text-[#0F766E]">teal = Easy</strong>, <strong className="text-[#5B6570]">grey = Early data</strong>. A tougher shift is expected to gain more marks in normalisation (green +), an easy shift little or none.</li>
           <li>Scores come from students who checked their response sheet in the Answer Key Checker. Only shift aggregates are shown — no names or emails.</li>
           <li>Difficulty compares each shift average with the overall average: <strong>Easy</strong> is at least 3% of max marks above, <strong>Tough</strong> at least 3% below, otherwise <strong>Moderate</strong>. Shifts with fewer than 10 students — or an exam with only one shift so far — are marked <strong>Early data</strong> instead of a firm label.</li>
           <li>The normalisation estimate uses the same crowd TCS formula as the Answer Key Checker (scale clamped between 0.82 and 1.28), so estimated normalised averages move towards the highest shift average. It appears only with at least 2 shifts, 5 students in the shift and 10 students overall.</li>
