@@ -12,6 +12,7 @@ import {
   Flame,
   Newspaper,
   Play,
+  Sparkles,
   Zap,
 } from 'lucide-react';
 import { FEATURED_HOME_TESTS, HOME_EXAM_TEST_COUNTS } from '../data/featuredHomeTests';
@@ -465,6 +466,34 @@ export default function HomeExactA({
               );
             })}
           </div>
+        </section>
+
+        {/* AI Personal Mock — one compact card below the feature cards */}
+        <section aria-label="AI Personal Mock">
+          <button
+            type="button"
+            onClick={() => openTab('ai-personal-mock')}
+            className="w-full text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex items-center gap-4 cursor-pointer hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
+          >
+            <span className="shrink-0 inline-flex w-11 h-11 rounded-lg items-center justify-center bg-[#F3EEFC] text-[#5B3FA8]">
+              <Sparkles className="w-5 h-5" aria-hidden="true" />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="text-[16px] font-bold text-[#102A43]">AI Personal Mock</span>
+                <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>
+              </span>
+              <span className="mt-0.5 block text-[13px] text-[#5B6570] leading-relaxed">
+                Built from your weak topics • Free
+              </span>
+            </span>
+            <span className={`hidden sm:inline-flex shrink-0 min-h-[44px] px-5 rounded-lg ${ORANGE} text-white text-[14px] font-bold items-center justify-center gap-2`}>
+              Build My Mock <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span className="sm:hidden shrink-0 w-9 h-9 rounded-lg bg-[#EEF4FB] inline-flex items-center justify-center">
+              <ArrowRight className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
+            </span>
+          </button>
         </section>
 
         {/* Popular + right column */}

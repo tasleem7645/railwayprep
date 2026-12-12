@@ -714,6 +714,17 @@ export const SEO_ROUTES = [
     excludeFromSitemap: true,
   },
   {
+    routeKey: 'ai-personal-mock',
+    path: '/ai-personal-mock',
+    title: 'AI Personal Mock Test — Built From Your Weak Topics, Free | RailwayPrep PRO',
+    description:
+      'Free personalised RRB mock test built from your weak topics: 10, 25 or 50 bilingual Hindi + English questions selected from your performance, with weak-topic improvement tracking. No login needed.',
+    keywords: 'AI personal mock test railway, weak topic mock test RRB, personalised mock test NTPC ALP Group D',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
     routeKey: 'hi',
     path: '/hi',
     lang: 'hi',

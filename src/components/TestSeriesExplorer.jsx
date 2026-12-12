@@ -7,6 +7,7 @@ import {
   Brain,
   CheckCircle2,
   Play,
+  Sparkles,
 } from 'lucide-react';
 import TestCard from './TestCard';
 import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
@@ -60,6 +61,7 @@ export default function TestSeriesExplorer({
   onOpenNcertNotes,
   onOpenSyllabus,
   onStartTopicQuiz,
+  onNavigateTab = null,
   isPaidPro = false,
   lang = 'hi',
 }) {
@@ -1007,6 +1009,36 @@ export default function TestSeriesExplorer({
         {!searchQuery.trim() && renderStepFlow()}
         {hasExamScope && step === 'content' && !searchQuery.trim() && renderTabs()}
       </div>
+
+      {/* AI Personal Mock entry point */}
+      <a
+        href="/ai-personal-mock"
+        onClick={(e) => {
+          if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
+            e.preventDefault();
+            onNavigateTab('ai-personal-mock');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
+        className="flex items-center gap-4 rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4 sm:p-5 hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
+      >
+        <span className="shrink-0 inline-flex w-11 h-11 rounded-lg items-center justify-center bg-[#F3EEFC] text-[#5B3FA8]">
+          <Sparkles className="w-5 h-5" aria-hidden="true" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="flex flex-wrap items-center gap-2">
+            <span className="text-[16px] font-bold text-[#102A43]">AI Personal Mock</span>
+            <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>
+          </span>
+          <span className="mt-0.5 block text-[13px] text-[#5B6570] leading-relaxed">
+            Built from your weak topics • Free
+          </span>
+        </span>
+        <span className="hidden sm:inline-flex shrink-0 min-h-[44px] px-5 rounded-lg bg-[#C24E0A] hover:bg-[#A84308] text-white text-[14px] font-bold items-center justify-center gap-2">
+          Build My Mock <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        </span>
+        <ChevronRight className="sm:hidden shrink-0 w-5 h-5 text-[#9AA5B1]" aria-hidden="true" />
+      </a>
 
       {(step === 'exam' || step === 'content' || searchQuery.trim()) && (
         <ContinueTestsSection

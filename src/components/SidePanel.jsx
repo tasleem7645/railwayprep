@@ -383,6 +383,9 @@ export default function SidePanel({
             <Row icon={ClipboardList} label="Mock Tests" tab="mock-tests" chip="bg-[#EEF4FB] text-[#102A43]"
               right={countPill(`${TEST_COUNT_LABEL} tests`)}
               onClick={() => go({ tab: 'mock-tests', search: '' })} />
+            <Row icon={Sparkles} label="AI Personal Mock" tab="ai-personal-mock" chip="bg-[#F3EEFC] text-[#5B3FA8]"
+              right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D]">FREE</span>}
+              onClick={() => go({ tab: 'ai-personal-mock', search: '' })} />
             <Row icon={FileText} label="PYQs" tab="pyq-explorer" chip="bg-[#EEF4FB] text-[#33506E]"
               right={countPill(`${PYQ_COUNT_LABEL} questions`)}
               onClick={() => go({ tab: 'pyq-explorer', search: '' })} />

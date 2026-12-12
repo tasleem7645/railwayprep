@@ -196,6 +196,85 @@ export default function TestResultModal({
   });
   const [selectedScenario, setSelectedScenario] = useState(null);
 
+  // AI Personal Mock: before-vs-now accuracy per targeted weak topic, or a
+  // subject breakdown for a Diagnostic Mock. Computed only from this test's
+  // questions (_chapter/_subject) and answers; no leaderboard is involved.
+  const isPersonalMock = Boolean(test.isPersonalMock);
+  const personalMeta = test.personalMockMeta || {};
+  const isDiagnosticMock = isPersonalMock && personalMeta.mode === 'diagnostic';
+  const normalizeTopicText = (raw = '') =>
+    String(raw || '').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ' ').trim();
+  const questionMatchesWeakTopic = (q, weak) => {
+    const topic = normalizeTopicText(weak?.topic);
+    if (!topic) return false;
+    const chapter = normalizeTopicText(q._chapter);
+    if (chapter && (chapter === topic || chapter.includes(topic) || topic.includes(chapter))) return true;
+    return normalizeTopicText(q._topic) === topic;
+  };
+  const personalImprovementRows = isPersonalMock && !isDiagnosticMock
+    ? (Array.isArray(personalMeta.weakTopics) ? personalMeta.weakTopics : [])
+        .slice(0, 8)
+        .map((weak) => {
+          const chapterQuestions = test.questions.filter((q) => questionMatchesWeakTopic(q, weak));
+          const attemptedQuestions = chapterQuestions.filter((q) => answers[q.id] !== undefined);
+          const correct = attemptedQuestions.filter((q) => answers[q.id] === q.correctIndex).length;
+          const currentAccuracy = attemptedQuestions.length > 0
+            ? Math.round((correct / attemptedQuestions.length) * 100)
+            : null;
+          const beforeAccuracy = Math.round(Number(weak.accuracy || 0));
+          return {
+            subject: weak.subject || 'General',
+            topic: weak.topic || 'Topic',
+            beforeAccuracy,
+            beforeTotal: Number(weak.total || 0),
+            inMock: chapterQuestions.length,
+            attempted: attemptedQuestions.length,
+            correct,
+            currentAccuracy,
+            delta: currentAccuracy === null ? null : currentAccuracy - beforeAccuracy,
+          };
+        })
+    : [];
+  const diagnosticSubjectRows = isDiagnosticMock
+    ? Object.values(
+        test.questions.reduce((acc, q) => {
+          const subject = q._subject || q.section || 'General';
+          if (!acc[subject]) acc[subject] = { subject, total: 0, correct: 0, wrong: 0, unattempted: 0 };
+          acc[subject].total += 1;
+          if (answers[q.id] === undefined) acc[subject].unattempted += 1;
+          else if (answers[q.id] === q.correctIndex) acc[subject].correct += 1;
+          else acc[subject].wrong += 1;
+          return acc;
+        }, {})
+      )
+        .map((row) => ({
+          ...row,
+          attempted: row.correct + row.wrong,
+          accuracy: row.correct + row.wrong > 0
+            ? Math.round((row.correct / (row.correct + row.wrong)) * 100)
+            : null,
+        }))
+        .sort((a, b) => (a.accuracy ?? 101) - (b.accuracy ?? 101))
+    : [];
+  const diagnosticTargetTopics = isDiagnosticMock
+    ? Object.values(
+        test.questions.reduce((acc, q) => {
+          if (answers[q.id] === undefined || !q._chapter) return acc;
+          const key = `${q._subject || q.section || 'General'}::${q._chapter}`;
+          if (!acc[key]) {
+            acc[key] = { subject: q._subject || q.section || 'General', topic: q._chapter, attempted: 0, correct: 0 };
+          }
+          acc[key].attempted += 1;
+          if (answers[q.id] === q.correctIndex) acc[key].correct += 1;
+          return acc;
+        }, {})
+      )
+        .map((row) => ({ ...row, accuracy: Math.round((row.correct / row.attempted) * 100) }))
+        .filter((row) => row.accuracy < 100)
+        .sort((a, b) => a.accuracy - b.accuracy || b.attempted - a.attempted)
+        .slice(0, 5)
+    : [];
+
   const jumpToQuestionInSolutions = (questionId) => {
     setSolutionFilter('all');
     setSelectedSection('All');
@@ -207,7 +286,9 @@ export default function TestResultModal({
   // Stable topic quizzes have a fixed ID, so their attempts aggregate into
   // a per-quiz leaderboard. Other custom quizzes are one-off drills.
   const isStableTopicQuiz = String(test.id || '').startsWith('pyq_topic_stable_');
-  const showLeaderboard = !test.isCustomTopicQuiz || isStableTopicQuiz;
+  // Personal mocks are recorded for the student's own history only and
+  // never join a leaderboard (enforced in the database RPCs as well).
+  const showLeaderboard = !test.isPersonalMock && (!test.isCustomTopicQuiz || isStableTopicQuiz);
 
   const fetchLeaderboard = async () => {
     setLoadingLeaderboard(true);
@@ -545,7 +626,9 @@ export default function TestResultModal({
             </div>
             <div className="text-[10px] text-[#68707A] font-medium mt-0.5">
               {!showLeaderboard
-                ? 'Practice quiz — no leaderboard'
+                ? isPersonalMock
+                  ? 'Personal mock — saved to your history, no leaderboard'
+                  : 'Practice quiz — no leaderboard'
                 : displayPercentile
                 ? liveRank
                   ? `Rank #${liveRank} of ${totalParticipants} students`
@@ -568,6 +651,134 @@ export default function TestResultModal({
             <div className="text-[10px] text-[#68707A] font-medium mt-0.5">Avg ~{Math.round(timeTakenSeconds / test.questions.length)}s / question</div>
           </div>
         </div>
+
+        {/* AI Personal Mock: weak-topic improvement / diagnostic breakdown */}
+        {isPersonalMock && (
+          <section
+            aria-label={isDiagnosticMock ? 'Diagnostic subject breakdown' : 'Weak-topic improvement'}
+            className="mb-6 rounded-2xl border border-[#F0C9A8] bg-white p-4 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] sm:p-5"
+          >
+            <h3 className="text-[15px] font-extrabold text-[#102A43] flex items-center gap-2">
+              <Target className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
+              <span>{isDiagnosticMock ? 'Diagnostic Breakdown' : 'Weak-Topic Improvement'}</span>
+            </h3>
+            {isDiagnosticMock ? (
+              <>
+                <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
+                  Your subject-wise accuracy in this diagnostic mock, weakest first.
+                </p>
+                <div className="mt-3 space-y-2.5">
+                  {diagnosticSubjectRows.map((row) => (
+                    <div key={row.subject} className="rounded-[12px] border border-[#E3EAF2] bg-[#F5F8FC] px-3.5 py-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <span className="text-[13px] font-bold text-[#1C2733]">{row.subject}</span>
+                        <span className="text-[12px] font-semibold text-[#5B6570] tabular-nums">
+                          {row.accuracy === null ? 'Not attempted' : `${row.accuracy}% accuracy`}
+                          {' · '}{row.correct} correct / {row.wrong} wrong
+                          {row.unattempted > 0 ? ` / ${row.unattempted} skipped` : ''}
+                        </span>
+                      </div>
+                      <span className="mt-2 block h-1.5 w-full rounded-full bg-[#E4E9EF] overflow-hidden">
+                        <span
+                          className={`block h-full rounded-full ${(row.accuracy ?? 0) >= 75 ? 'bg-[#1E7A46]' : (row.accuracy ?? 0) >= 50 ? 'bg-[#102A43]' : 'bg-[#C24E0A]'}`}
+                          style={{ width: `${row.accuracy ?? 0}%` }}
+                        />
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-[13px] leading-5 text-[#1C2733] bg-[#FFF3E8] border border-[#F3C9A8] rounded-[12px] px-3.5 py-2.5">
+                  <strong>Your next Personal Mock will target these topics</strong>
+                  {diagnosticTargetTopics.length > 0 ? (
+                    <>
+                      {': '}
+                      {diagnosticTargetTopics
+                        .map((t) => `${t.topic} (${t.subject}, ${t.accuracy}%)`)
+                        .join(' · ')}
+                      {'. It will be built automatically from this result.'}
+                    </>
+                  ) : (
+                    ' based on this diagnostic result.'
+                  )}
+                </p>
+              </>
+            ) : personalImprovementRows.length > 0 ? (
+              <>
+                <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
+                  Accuracy on each targeted weak topic before this mock, compared with your
+                  accuracy on that chapter in this mock.
+                </p>
+                <div className="mt-3 space-y-2.5">
+                  {personalImprovementRows.map((row) => (
+                    <div
+                      key={`${row.subject}::${row.topic}`}
+                      className="rounded-[12px] border border-[#E3EAF2] bg-[#F5F8FC] px-3.5 py-3"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <span className="text-[13px] font-bold text-[#1C2733]">
+                          {row.topic}
+                          <span className="ml-2 text-[11px] font-semibold text-[#68707A]">{row.subject}</span>
+                        </span>
+                        {row.delta === null ? (
+                          <span className="text-[12px] font-semibold text-[#68707A]">
+                            {row.inMock === 0 ? 'Not covered in this mock' : 'Not attempted in this mock'}
+                          </span>
+                        ) : (
+                          <span
+                            className={`text-[12px] font-bold tabular-nums ${
+                              row.delta > 0 ? 'text-[#1E7A46]' : row.delta < 0 ? 'text-[#B42318]' : 'text-[#68707A]'
+                            }`}
+                          >
+                            {row.delta > 0 ? `▲ +${row.delta}` : row.delta < 0 ? `▼ ${row.delta}` : 'No change'}
+                            {row.delta !== 0 ? ' pts' : ''}
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-2 grid grid-cols-2 gap-3 text-[12px] tabular-nums">
+                        <div>
+                          <div className="font-semibold text-[#68707A]">
+                            Before · {row.beforeAccuracy}%
+                            {row.beforeTotal > 0 ? ` (${row.beforeTotal} answered)` : ''}
+                          </div>
+                          <span className="mt-1.5 block h-1.5 w-full rounded-full bg-[#E4E9EF] overflow-hidden">
+                            <span className="block h-full rounded-full bg-[#68707A]" style={{ width: `${Math.min(100, Math.max(0, row.beforeAccuracy))}%` }} />
+                          </span>
+                        </div>
+                        <div>
+                          <div className="font-semibold text-[#102A43]">
+                            This mock · {row.currentAccuracy === null ? '—' : `${row.currentAccuracy}%`}
+                            {row.attempted > 0 ? ` (${row.correct}/${row.attempted} correct)` : ''}
+                          </div>
+                          <span className="mt-1.5 block h-1.5 w-full rounded-full bg-[#E4E9EF] overflow-hidden">
+                            <span
+                              className={`block h-full rounded-full ${(row.currentAccuracy ?? 0) >= 75 ? 'bg-[#1E7A46]' : (row.currentAccuracy ?? 0) >= 50 ? 'bg-[#102A43]' : 'bg-[#C24E0A]'}`}
+                              style={{ width: `${row.currentAccuracy ?? 0}%` }}
+                            />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
+                This mock was built from your recent performance. Your next Personal Mock will
+                keep targeting the topics where your accuracy is lowest.
+              </p>
+            )}
+            {wrongCount > 0 && onOpenMistakes && (
+              <button
+                type="button"
+                onClick={onOpenMistakes}
+                className="mt-3 inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-[10px] border border-[#EFC4C0] bg-[#FBEDEB] px-4 py-2.5 text-sm font-bold text-[#B42318] hover:bg-[#FBEDEB] cursor-pointer"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                {`Re-attempt wrong questions (${wrongCount}) in Mistake Diary`}
+              </button>
+            )}
+          </section>
+        )}
 
         {/* Primary next step for learning, directly under the score and
             before any share/Telegram ask. */}

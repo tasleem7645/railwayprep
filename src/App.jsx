@@ -130,6 +130,7 @@ const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageVi
 const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
 const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
 const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView'), lazy);
+const AiPersonalMockView = lazyWithRetry(() => import('./components/AiPersonalMockView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
@@ -817,6 +818,7 @@ export default function App() {
   const [reopeningAttemptId, setReopeningAttemptId] = useState(null);
   const [launchingWeakTopicKey, setLaunchingWeakTopicKey] = useState(null);
   const [launchingAdaptive, setLaunchingAdaptive] = useState(false);
+  const [launchingPersonalMock, setLaunchingPersonalMock] = useState(false);
   const [mistakeInitialSubject, setMistakeInitialSubject] = useState('all');
   const [railwayTests, setRailwayTests] = useState(FEATURED_HOME_TESTS);
   const railwayTestsRef = useRef(FEATURED_HOME_TESTS);
@@ -1479,6 +1481,7 @@ export default function App() {
     const isStableTopicQuiz = testIdStr.startsWith('pyq_topic_stable_');
     const isEphemeralQuiz =
       !isStableTopicQuiz &&
+      !test.isPersonalMock &&
       (test.isCustomTopicQuiz ||
         test.isMistakeReTest ||
         testIdStr.startsWith('pyq_topic_') ||
@@ -1616,6 +1619,53 @@ export default function App() {
       } catch (e) {}
     }
     handleStartMock(test);
+  };
+
+
+  const handleLaunchPersonalMock = async (size = 25) => {
+    if (launchingPersonalMock) return;
+    setLaunchingPersonalMock(true);
+    try {
+      const [{ buildPersonalMock, getPersonalMockProfile }, fullCatalog] = await Promise.all([
+        import('./utils/personalMockBuilder'),
+        ensureFullCatalogLoaded(),
+      ]);
+      const personalTest = await buildPersonalMock({
+        railwayTests: fullCatalog,
+        getTestAccess,
+        size: [10, 25, 50].includes(Number(size)) ? Number(size) : 25,
+        profile: getPersonalMockProfile(),
+      });
+      if (!personalTest) {
+        showAppToast('Questions for your personal mock could not be loaded. Please try again.');
+        return;
+      }
+      setIsDashboardOpen(false);
+      setActiveSavedSession(getSavedSession(personalTest.id));
+      setActiveTest(personalTest);
+      trackEvent('launch_personal_mock', {
+        size: personalTest.questions?.length || size,
+        mode: personalTest.personalMockMeta?.mode || 'personal',
+      });
+      if (session?.user?.id) {
+        try {
+          const sb = await getSupabase();
+          await sb.from('personal_mock_sessions').insert({
+            user_id: session.user.id,
+            test_id: personalTest.id,
+            mode: personalTest.personalMockMeta?.mode || 'personal',
+            size: personalTest.questions?.length || size,
+            weak_topics: personalTest.personalMockMeta?.weakTopics || [],
+            subject_mix: personalTest.personalMockMeta?.subjectMix || {},
+          });
+        } catch (e) {}
+      }
+    } catch (err) {
+      console.error('Failed to build personal mock:', err);
+      showAppToast('We could not generate your personal mock. Please try again.');
+    } finally {
+      setLaunchingPersonalMock(false);
+    }
   };
 
   const handleLaunchWeakTopicDrill = (weakItem) => {
@@ -1932,6 +1982,7 @@ export default function App() {
               publicStats={publicStats}
               isPaidPro={isPaidPro}
               onStartMock={handleStartMock}
+              onNavigateTab={handleNavigateFromFooter}
               onResumeTest={handleResumeTest}
               onDiscardSavedSession={handleDiscardSavedSession}
               onViewAttemptResult={handleViewAttemptResult}
@@ -2002,6 +2053,16 @@ export default function App() {
               user={session?.user || null}
               profile={profile}
               attemptSummaries={attemptSummaries}
+              onOpenAuth={(msg) => openAuthPrompt(msg || '')}
+              onNavigateTab={handleNavigateFromFooter}
+            />
+          )}
+          {activeTab === 'ai-personal-mock' && (
+            <AiPersonalMockView
+              user={session?.user || null}
+              profile={profile}
+              launching={launchingPersonalMock}
+              onStartPersonalMock={handleLaunchPersonalMock}
               onOpenAuth={(msg) => openAuthPrompt(msg || '')}
               onNavigateTab={handleNavigateFromFooter}
             />
@@ -2570,6 +2631,7 @@ export default function App() {
             onLaunchWeakTopicDrill={handleLaunchWeakTopicDrill}
             onLaunchWeakMiniMock={handleLaunchWeakMiniMock}
             onLaunchAdaptiveMock={handleLaunchAdaptiveMock}
+            onNavigateTab={handleNavigateFromFooter}
             launchingWeakTopicKey={launchingWeakTopicKey}
             launchingAdaptive={launchingAdaptive}
             onClose={() => setIsDashboardOpen(false)}
