@@ -13,6 +13,12 @@ import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
 import { RAILWAY_TESTS } from '../data/mockTestData';
 import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
+import ProgressBar from './ProgressBar';
+import { pctOf, chaptersReadingProgress, revisionDueChapters } from '../utils/progressSummary';
+import { loadReadingProgressMap } from '../utils/readingProgress';
+import { loadAttemptSummaries } from '../utils/testAttemptTracker';
+import { MATHS_CHAPTER_CATALOG } from '../data/maths/mathsCatalog';
+import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
 import { pushStudyStateToCloud, getLocalCloudPayload } from '../utils/cloudStudySync';
 import { readAllSpeedProfiles } from '../utils/speedAnalytics';
 import {
@@ -728,6 +734,29 @@ export default function UserDashboardModal({
   const examLabel = EXAM_TRACK_OPTIONS.find((e) => e.id === adaptiveExam)?.label || 'All RRB Mix';
   const latestAttempt = attempts[0] || null;
   const bookmarkCount = (() => { try { return Object.keys(loadPyqProgress()?.bookmarks || {}).length; } catch { return 0; } })();
+  // Overall progress (real data only): tests completed across account +
+  // this device, notes chapters read, PYQ accuracy, revision due.
+  const overallProgress = (() => {
+    const doneTestIds = new Set();
+    (attempts || []).forEach((a) => { if (a?.test_id && OFFICIAL_TEST_IDS.has(a.test_id)) doneTestIds.add(a.test_id); });
+    Object.keys(loadAttemptSummaries()).forEach((id) => { if (OFFICIAL_TEST_IDS.has(id)) doneTestIds.add(id); });
+    const readingMap = loadReadingProgressMap();
+    const mathsNotes = chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, readingMap);
+    const scienceNotes = chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, readingMap);
+    const pyqAttempts = Object.values(loadPyqProgress()?.attempts || {});
+    const pyqCorrect = pyqAttempts.filter((a) => a?.isCorrect).length;
+    return {
+      testsDone: doneTestIds.size,
+      testsTotal: RAILWAY_TESTS.length,
+      testsPct: pctOf(doneTestIds.size, RAILWAY_TESTS.length),
+      mathsNotes,
+      scienceNotes,
+      pyqAttempted: pyqAttempts.length,
+      pyqCorrect,
+      pyqAccuracy: pyqAttempts.length ? Math.round((pyqCorrect / pyqAttempts.length) * 100) : 0,
+      revisionDue: revisionDueChapters(readingMap, Date.now(), 99).length,
+    };
+  })();
   const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
@@ -1002,6 +1031,45 @@ export default function UserDashboardModal({
               {/* Subject progress (real data only) */}
               <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 space-y-3">
                 <div className="text-base font-bold text-[#102A43]">My Progress</div>
+                <div className="space-y-3" aria-label="Overall progress">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="font-medium text-[#243444]">Mock Tests Completed</span>
+                      <span className="font-bold text-[#102A43] tabular-nums">{overallProgress.testsDone} of {overallProgress.testsTotal} • {overallProgress.testsPct}%</span>
+                    </div>
+                    <ProgressBar pct={overallProgress.testsPct} className="mt-1" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="font-medium text-[#243444]">Maths Notes</span>
+                      <span className="font-bold text-[#102A43] tabular-nums">{overallProgress.mathsNotes?.label}</span>
+                    </div>
+                    <ProgressBar pct={overallProgress.mathsNotes?.pct || 0} className="mt-1" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="font-medium text-[#243444]">NCERT Science Notes</span>
+                      <span className="font-bold text-[#102A43] tabular-nums">{overallProgress.scienceNotes?.label}</span>
+                    </div>
+                    <ProgressBar pct={overallProgress.scienceNotes?.pct || 0} className="mt-1" />
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-sm">
+                      <span className="font-medium text-[#243444]">PYQ Accuracy</span>
+                      <span className="font-bold text-[#102A43] tabular-nums">
+                        {overallProgress.pyqAttempted > 0
+                          ? `${overallProgress.pyqCorrect} of ${overallProgress.pyqAttempted} correct • ${overallProgress.pyqAccuracy}%`
+                          : 'Not started yet'}
+                      </span>
+                    </div>
+                    <ProgressBar pct={overallProgress.pyqAccuracy} className="mt-1" />
+                  </div>
+                  {overallProgress.revisionDue > 0 && (
+                    <p className="text-[13px] font-bold text-[#B34700]">
+                      {overallProgress.revisionDue} {overallProgress.revisionDue === 1 ? 'chapter is' : 'chapters are'} due for revision in Smart Notes.
+                    </p>
+                  )}
+                </div>
                 {analyticsReport.subjectStats.length > 0 ? (
                   analyticsReport.subjectStats.slice(0, 4).map((sub, i) => (
                     <div key={sub.subject}>

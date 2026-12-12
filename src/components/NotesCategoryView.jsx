@@ -12,6 +12,11 @@ import {
   injectPageJsonLd,
 } from '../utils/seoConfig';
 import { SEO_PAGE, SEO_CARD } from './SeoTemplateShell';
+import ContinueReadingCard from './ContinueReadingCard';
+import { loadReadingProgressMap } from '../utils/readingProgress';
+import { chapterTileProgress, chaptersReadingProgress } from '../utils/progressSummary';
+import { MATHS_CHAPTER_CATALOG } from '../data/maths/mathsCatalog';
+import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
 
 // Subject notes landing page (/notes/<slug>). Item lists and counts come
 // from src/data/notesCategoriesData.js, derived from real repo content.
@@ -40,6 +45,13 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
   }, [cat]);
 
   if (!cat) return null;
+  const progressMap = loadReadingProgressMap();
+  const subjectProgress =
+    cat.slug === 'maths'
+      ? chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap)
+      : cat.slug === 'science'
+        ? chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap)
+        : null;
   const faqs = notesCategoryFaqs(cat);
   const others = NOTES_CATEGORIES.filter((c) => c.slug !== cat.slug);
 
@@ -73,7 +85,10 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         tint: meta.tint,
         title: item.title,
         desc: item.subtitle,
-        badge: 'Free',
+        badge: item.chapterId && progressMap[`${item.hub}:${item.chapterId}`]?.completed ? 'Completed' : 'Free',
+        progress: item.chapterId
+          ? chapterTileProgress(progressMap[`${item.hub}:${item.chapterId}`] || null)
+          : null,
         onClick: (e) => nav(e, item.route),
       });
     });
@@ -99,6 +114,16 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         <p className="text-[15px] leading-relaxed text-[var(--rp-text)] mt-3">{cat.blurb}</p>
       </header>
 
+      <div className="empty:hidden">
+        <ContinueReadingCard
+          onContinue={() => {
+            try { sessionStorage.setItem('rp_resume_reading_open', '1'); } catch {}
+            if (onNavigateTab) onNavigateTab('super-coaching');
+            else window.location.assign('/super-coaching');
+          }}
+        />
+      </div>
+
       {section === null ? (
         <ServiceHub
           title="All Services"
@@ -108,7 +133,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
             {
               label: 'Study',
               tiles: [
-                { icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Notes & Guides', desc: `${cat.count} study items for ${cat.name}`, badge: 'Free', onClick: () => openSection('notes') },
+                { icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Notes & Guides', desc: `${cat.count} study items for ${cat.name}`, badge: 'Free', progress: subjectProgress, onClick: () => openSection('notes') },
                 { icon: Target, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: `Practise ${cat.name} PYQs`, desc: 'Previous-year questions by topic and exam', onClick: () => openSection('pyqs') },
               ],
             },

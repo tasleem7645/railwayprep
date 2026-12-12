@@ -30,11 +30,16 @@ export function saveReadingProgress(entry) {
   if (!entry?.key) return;
   const map = loadReadingProgressMap();
   const prev = map[entry.key] || {};
-  const completed = Boolean(entry.completed || prev.completed);
+  // completedOverride lets a student explicitly un-mark a chapter;
+  // ordinary scroll saves never clear a completed chapter.
+  const completed =
+    entry.completedOverride !== undefined
+      ? Boolean(entry.completedOverride)
+      : Boolean(entry.completed || prev.completed);
   map[entry.key] = {
     ...entry,
     completed,
-    completedAt: entry.completedAt || prev.completedAt || (completed ? Date.now() : undefined),
+    completedAt: completed ? entry.completedAt || prev.completedAt || Date.now() : undefined,
     progressPct: completed ? Math.max(entry.progressPct || 0, 100) : entry.progressPct,
     updatedAt: Date.now(),
   };

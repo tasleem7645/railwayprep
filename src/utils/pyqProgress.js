@@ -69,3 +69,71 @@ export function togglePyqBookmark(uid) {
   persistProgress(next);
   return next;
 }
+
+/**
+ * Chapter PYQ practice (notes readers) reuses this same store, so
+ * attempts/bookmarks sync to the account through pyq_progress_json
+ * exactly like PYQ Explorer progress. UIDs are namespaced per chapter.
+ */
+export function chapterPyqUid(hub, chapterId, questionId) {
+  return `chapter:${hub}:${chapterId}:${questionId}`;
+}
+
+export function loadChapterPyqAnswers(hub, chapterId, questionIds = []) {
+  const { attempts } = loadPyqProgress();
+  const answers = {};
+  questionIds.forEach((qid) => {
+    const entry = attempts[chapterPyqUid(hub, chapterId, qid)];
+    if (entry && entry.pickedOpt !== undefined && entry.pickedOpt !== null) {
+      answers[qid] = entry.pickedOpt;
+    }
+  });
+  return answers;
+}
+
+export function saveChapterPyqAnswer(hub, chapterId, question, pickedOpt, meta = {}) {
+  return savePyqAttempt(
+    chapterPyqUid(hub, chapterId, question.id),
+    pickedOpt,
+    pickedOpt === question.correctIndex,
+    { subject: meta.subject, chapter: meta.chapter || chapterId, topic: meta.topic }
+  );
+}
+
+export function clearChapterPyqAnswers(hub, chapterId, questionIds = []) {
+  const cur = loadPyqProgress();
+  const nextAttempts = { ...cur.attempts };
+  questionIds.forEach((qid) => delete nextAttempts[chapterPyqUid(hub, chapterId, qid)]);
+  persistProgress({ ...cur, attempts: nextAttempts });
+}
+
+export function isChapterPyqBookmarked(hub, chapterId, questionId, bookmarks = null) {
+  const map = bookmarks || loadPyqProgress().bookmarks;
+  return Boolean(map[chapterPyqUid(hub, chapterId, questionId)]);
+}
+
+export function toggleChapterPyqBookmark(hub, chapterId, questionId) {
+  return togglePyqBookmark(chapterPyqUid(hub, chapterId, questionId));
+}
+
+/**
+ * Per-chapter PYQ stats from stored attempts, for weak-chapter
+ * highlighting on notes tiles. Key: `${hub}:${chapterId}`.
+ */
+export function chapterPyqStatsByChapter() {
+  const { attempts } = loadPyqProgress();
+  const stats = {};
+  Object.entries(attempts).forEach(([uid, entry]) => {
+    const parts = uid.split(':');
+    if (parts[0] !== 'chapter' || parts.length < 4) return;
+    const key = `${parts[1]}:${parts[2]}`;
+    if (!stats[key]) stats[key] = { attempted: 0, correct: 0 };
+    stats[key].attempted += 1;
+    if (entry?.isCorrect) stats[key].correct += 1;
+  });
+  Object.values(stats).forEach((s) => {
+    s.accuracy = s.attempted ? Math.round((s.correct / s.attempted) * 100) : 0;
+    s.weak = s.attempted >= 3 && s.accuracy < 60;
+  });
+  return stats;
+}

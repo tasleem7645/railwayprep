@@ -14,7 +14,10 @@ import { MathText } from './QuestionContentRenderer';
 import AdBanner from './AdBanner';
 import AiInlineActionCard from './AiInlineActionCard';
 import ContinueReadingCard from './ContinueReadingCard';
-import { getLatestReadingProgress, loadReadingProgressMap } from '../utils/readingProgress';
+import RevisionDueCard from './RevisionDueCard';
+import { chaptersReadingProgress, chapterTileProgress } from '../utils/progressSummary';
+import { chapterPyqStatsByChapter } from '../utils/pyqProgress';
+import { getLatestReadingProgress, loadReadingProgressMap, saveReadingProgress } from '../utils/readingProgress';
 import ImportantPointsView from './ImportantPointsView';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { countImportantPoints } from '../utils/importantPoints';
@@ -219,7 +222,18 @@ export default function SuperCoachingView({
 
   const openChapterFromProgress = (entry) => {
     if (!entry) return;
-    if (entry.hub === 'maths') {
+    if (entry.hub === 'shortcut') {
+      const note = SUPER_COACHING_DATA.find((n) => n.id === entry.chapterId);
+      if (note) {
+        setHubMode('shortcuts');
+        setSelectedSubject(note.subject);
+        setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA');
+        setActiveNote(note);
+        setNotesStep('content');
+        setNoteReaderOpen(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } else if (entry.hub === 'maths') {
       const target = MATHS_CHAPTER_CATALOG.find((c) => c.id === entry.chapterId);
       if (target) { setHubMode('maths'); setNotesStep('content'); handleOpenMathsChapter(target); }
     } else {
@@ -241,16 +255,23 @@ export default function SuperCoachingView({
 
   const chapterProgress = (hub, chapterId) => progressMap[`${hub}:${chapterId}`] || null;
 
-  // Real subject progress: average read % across live chapters only.
-  const subjectProgress = (hub, catalog) => {
-    const live = catalog.filter((c) => c.status === 'live');
-    if (!live.length) return 0;
-    const total = live.reduce((sum, ch) => {
-      const entry = chapterProgress(hub, ch.id);
-      return sum + (entry?.completed ? 100 : Math.min(100, Math.max(0, entry?.progressPct || 0)));
-    }, 0);
-    return Math.round(total / live.length);
+
+  // Tile progress objects (real reading data) for every notes level.
+  const pyqStatsByChapter = chapterPyqStatsByChapter();
+  const chapterTileProgressWithPyq = (hub, ch) => {
+    if (ch.status !== 'live') return null;
+    const base = chapterTileProgress(chapterProgress(hub, ch.id));
+    const stats = pyqStatsByChapter[`${hub}:${ch.id}`];
+    if (stats?.weak) {
+      return { ...base, note: `Weak chapter \u2022 PYQ accuracy ${stats.accuracy}% (${stats.correct}/${stats.attempted} correct) \u2014 revise this chapter` };
+    }
+    if (stats?.attempted > 0) {
+      return { ...base, note: `Chapter PYQs: ${stats.attempted} attempted \u2022 ${stats.correct} correct` };
+    }
+    return base;
   };
+  const notesProgress = (notes) =>
+    chaptersReadingProgress('shortcut', notes.map((n) => ({ id: n.id, status: 'live' })), progressMap);
 
   // Checker-tile badge for a chapter: real status / reading progress.
   const chapterBadge = (hub, ch, revised) => {
@@ -382,6 +403,7 @@ export default function SuperCoachingView({
       title: ch.title[catalogLang],
       desc: `Chapter ${ch.chapterNumber}${track ? ` \u2022 ${track}` : ''} \u2022 ${ch.pyqHits}+ PYQs \u2022 ${ch.tagline[catalogLang]}`,
       badge: chapterBadge('maths', ch, Boolean(mathsRevisedMap[ch.id])),
+      progress: chapterTileProgressWithPyq('maths', ch),
       onClick: () => handleOpenMathsChapter(ch),
     };
   };
@@ -393,6 +415,7 @@ export default function SuperCoachingView({
       title: ch.title[catalogLang],
       desc: `${classShortLabel(ch.classId)} \u2022 Chapter ${ch.chapterNumber}${branch ? ` \u2022 ${branch}` : ''} \u2022 ${ch.pyqHits}+ PYQs \u2022 ${ch.activitiesCount} activities`,
       badge: chapterBadge('ncert', ch, Boolean(revisedMap[ch.id])),
+      progress: chapterTileProgressWithPyq('ncert', ch),
       onClick: () => handleOpenNcertChapter(ch),
     };
   };
@@ -401,8 +424,17 @@ export default function SuperCoachingView({
     tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
     title: note.title,
     desc: `${note.subject} \u2022 ${note.category} \u2022 ${note.points.length} key points \u2022 ${note.readTime}`,
-    badge: note.badge,
+    badge: progressMap[`shortcut:${note.id}`]?.completed ? 'Completed' : note.badge,
+    progress: chapterTileProgress(progressMap[`shortcut:${note.id}`] || null),
     onClick: () => {
+      const prev = progressMap[`shortcut:${note.id}`];
+      if (!prev?.completed) {
+        saveReadingProgress({
+          key: `shortcut:${note.id}`, hub: 'shortcut', chapterId: note.id,
+          title: note.title, sectionId: note.id, sectionTitle: note.category,
+          scrollY: 0, progressPct: prev?.progressPct || 0,
+        });
+      }
       setHubMode('shortcuts');
       setSelectedSubject(note.subject);
       setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA');
@@ -612,10 +644,12 @@ export default function SuperCoachingView({
                   );
                 }
 
-                const mathsProgress = subjectProgress('maths', MATHS_CHAPTER_CATALOG);
-                const ncertProgress = subjectProgress('ncert', NCERT_CHAPTER_CATALOG);
                 return (
                   <div className="space-y-4">
+                    <div className="empty:hidden">
+                      <ContinueReadingCard onContinue={openChapterFromProgress} />
+                    </div>
+                    <RevisionDueCard onOpenChapter={openChapterFromProgress} />
                     <ServiceHub
                       title="All Subjects"
                       subtitle="Select a subject, then its class or track, then open a chapter. Chapter notes are in Hindi and English."
@@ -624,25 +658,22 @@ export default function SuperCoachingView({
                         {
                           label: 'Study by Subject',
                           tiles: [
-                            { icon: Calculator, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Maths', desc: `${mathsLive} of ${MATHS_CHAPTER_CATALOG.length} chapters live${mathsProgress > 0 ? ` · ${mathsProgress}% read` : ''}`, onClick: goMaths },
-                            { icon: FlaskConical, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'NCERT Science', desc: `Class 9-10 · ${ncertLive} of ${NCERT_CHAPTER_CATALOG.length} chapters live${ncertProgress > 0 ? ` · ${ncertProgress}% read` : ''}`, onClick: goNcert },
-                            { icon: Brain, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Reasoning', desc: `Methods and practice notes · ${reasoningNotes.length} ${reasoningNotes.length === 1 ? 'note' : 'notes'}`, onClick: goReasoning },
-                            { icon: Globe, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'General Awareness', desc: `GK, polity, economy and current affairs · ${gaNotes.length} ${gaNotes.length === 1 ? 'note' : 'notes'}`, onClick: goGa },
+                            { icon: Calculator, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Maths', desc: `${mathsLive} of ${MATHS_CHAPTER_CATALOG.length} chapters live`, progress: chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap), onClick: goMaths },
+                            { icon: FlaskConical, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'NCERT Science', desc: `Class 9-10 · ${ncertLive} of ${NCERT_CHAPTER_CATALOG.length} chapters live`, progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap), onClick: goNcert },
+                            { icon: Brain, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Reasoning', desc: `Methods and practice notes · ${reasoningNotes.length} ${reasoningNotes.length === 1 ? 'note' : 'notes'}`, progress: notesProgress(reasoningNotes), onClick: goReasoning },
+                            { icon: Globe, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'General Awareness', desc: `GK, polity, economy and current affairs · ${gaNotes.length} ${gaNotes.length === 1 ? 'note' : 'notes'}`, progress: notesProgress(gaNotes), onClick: goGa },
                           ],
                         },
                         {
                           label: 'Quick Revision',
                           tiles: [
                             { icon: Layers, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'All Subjects', desc: 'Browse every chapter and note together', onClick: goAll },
-                            { icon: Sigma, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Formula & Shortcut Vault', desc: `All formulas and shortcuts in one place · ${SUPER_COACHING_DATA.length} notes`, onClick: goVault },
+                            { icon: Sigma, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Formula & Shortcut Vault', desc: `All formulas and shortcuts in one place · ${SUPER_COACHING_DATA.length} notes`, progress: notesProgress(SUPER_COACHING_DATA), onClick: goVault },
                             { icon: Bookmark, tint: 'bg-[#DCE8F5] text-[#102A43]', title: 'My Important Points', desc: `${importantCount} saved for revision`, onClick: goImportant },
                           ],
                         },
                       ]}
                     />
-                    <div className="empty:hidden">
-                      <ContinueReadingCard onContinue={openChapterFromProgress} />
-                    </div>
                   </div>
                 );
               })()}
@@ -659,6 +690,7 @@ export default function SuperCoachingView({
                         icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Tracks',
                         desc: `${MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length} of ${MATHS_CHAPTER_CATALOG.length} chapters live \u2022 Every track together`,
                         badge: mathsTrackFilter === 'all' ? 'Selected' : 'Free',
+                        progress: chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, progressMap),
                         onClick: () => { setMathsTrackFilter('all'); setNotesStep('content'); },
                       }],
                     },
@@ -670,6 +702,7 @@ export default function SuperCoachingView({
                           icon: Calculator, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: trk.shortLabel.en,
                           desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${trk.label.en}`,
                           badge: mathsTrackFilter === trk.id ? 'Selected' : undefined,
+                          progress: chaptersReadingProgress('maths', chapters, progressMap),
                           onClick: () => { setMathsTrackFilter(trk.id); setNotesStep('content'); },
                         };
                       }),
@@ -690,6 +723,7 @@ export default function SuperCoachingView({
                         icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Classes',
                         desc: `${NCERT_CHAPTER_CATALOG.filter((c) => c.status === 'live').length} of ${NCERT_CHAPTER_CATALOG.length} chapters live \u2022 Class 9 and Class 10 together`,
                         badge: selectedClass === 'all' ? 'Selected' : 'Free',
+                        progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, progressMap),
                         onClick: () => { setSelectedClass('all'); setNotesStep('branch'); },
                       }],
                     },
@@ -701,6 +735,7 @@ export default function SuperCoachingView({
                           icon: BookOpen, tint: 'bg-[#DCE8F5] text-[#102A43]', title: cls.label.en,
                           desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${cls.bookTitle.en}`,
                           badge: selectedClass === cls.id ? 'Selected' : undefined,
+                          progress: chaptersReadingProgress('ncert', chapters, progressMap),
                           onClick: () => { setSelectedClass(cls.id); setNotesStep('branch'); },
                         };
                       }),
@@ -721,6 +756,7 @@ export default function SuperCoachingView({
                         icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Categories',
                         desc: `${SUPER_COACHING_DATA.length} formula and shortcut notes \u2022 Every subject together`,
                         badge: selectedSubject === 'All' ? 'Selected' : 'Free',
+                        progress: notesProgress(SUPER_COACHING_DATA),
                         onClick: () => { setSelectedSubject('All'); setNoteReaderOpen(false); setNotesStep('content'); },
                       }],
                     },
@@ -732,6 +768,7 @@ export default function SuperCoachingView({
                         title: sub,
                         desc: `${SUPER_COACHING_DATA.filter((n) => n.subject === sub).length} formula and shortcut notes`,
                         badge: selectedSubject === sub ? 'Selected' : undefined,
+                        progress: notesProgress(SUPER_COACHING_DATA.filter((n) => n.subject === sub)),
                         onClick: () => { setSelectedSubject(sub); setNoteReaderOpen(false); setNotesStep('content'); },
                       })),
                     },
@@ -751,6 +788,7 @@ export default function SuperCoachingView({
                         icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Branches',
                         desc: `${NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.status === 'live').length} of ${NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length} chapters live \u2022 Biology, Physics and Chemistry`,
                         badge: subjectFilter === 'all' ? 'Selected' : 'Free',
+                        progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG.filter(inSelectedClass), progressMap),
                         onClick: () => { setSubjectFilter('all'); setNotesStep('content'); },
                       }],
                     },
@@ -764,6 +802,7 @@ export default function SuperCoachingView({
                           title: sub.shortLabel.en,
                           desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${sub.description.en}`,
                           badge: subjectFilter === sub.id ? 'Selected' : undefined,
+                          progress: chaptersReadingProgress('ncert', chapters, progressMap),
                           onClick: () => { setSubjectFilter(sub.id); setNotesStep('content'); },
                         };
                       }),
@@ -958,6 +997,82 @@ export default function SuperCoachingView({
                     </p>
                   </div>
                 ))}
+              </div>
+
+              {/* Chapter completion + PYQ practice for this note */}
+              <div className="mt-8 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] p-4">
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[14px] font-extrabold text-[#102A43]">
+                      {progressMap[`shortcut:${activeNote.id}`]?.completed ? 'Chapter completed' : 'Finished this chapter?'}
+                    </p>
+                    <p className="text-[12.5px] text-[#5B6570]">
+                      {progressMap[`shortcut:${activeNote.id}`]?.completed
+                        ? 'Marked as done. It will appear in Revision Due after 7 days.'
+                        : 'Mark it as done to track your notes progress and revision.'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-pressed={Boolean(progressMap[`shortcut:${activeNote.id}`]?.completed)}
+                    onClick={() => {
+                      const done = Boolean(progressMap[`shortcut:${activeNote.id}`]?.completed);
+                      saveReadingProgress({
+                        key: `shortcut:${activeNote.id}`, hub: 'shortcut', chapterId: activeNote.id,
+                        title: activeNote.title, sectionId: activeNote.id, sectionTitle: activeNote.category,
+                        scrollY: 0, progressPct: done ? 0 : 100, completedOverride: !done,
+                        completedAt: done ? undefined : Date.now(),
+                      });
+                      setProgressMap(loadReadingProgressMap());
+                    }}
+                    className={`shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-5 rounded-[10px] text-sm font-extrabold cursor-pointer touch-manipulation ${
+                      progressMap[`shortcut:${activeNote.id}`]?.completed
+                        ? 'bg-[#1E7A46] text-white'
+                        : 'bg-white border border-[#1E7A46] text-[#1E7A46]'
+                    }`}
+                  >
+                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                    {progressMap[`shortcut:${activeNote.id}`]?.completed ? 'Done' : 'Mark as Done'}
+                  </button>
+                </div>
+                <ServiceHub
+                  title="Chapter PYQs"
+                  subtitle="Practise previous-year questions for this chapter, with answer checking and explanations."
+                  ariaLabel="Chapter PYQ practice"
+                  groups={[{
+                    label: 'PYQ Practice',
+                    tiles: (
+                      activeNote.subject === 'Reasoning'
+                        ? [
+                            { label: 'Analogy & Classification PYQs', route: 'pyq/analogy-classification' },
+                            { label: 'Series & Missing Numbers PYQs', route: 'pyq/series-missing-numbers' },
+                            { label: 'Coding-Decoding PYQs', route: 'pyq/coding-decoding' },
+                            { label: 'Blood Relations & Direction PYQs', route: 'pyq/blood-relations-direction' },
+                          ]
+                        : activeNote.subject === 'Static GK & CA'
+                          ? [
+                              { label: 'Indian Polity PYQs', route: 'pyq/indian-polity' },
+                              { label: 'Awards, Sports & Books PYQs', route: 'pyq/awards-sports-books' },
+                              { label: 'Economy, Banking & Schemes PYQs', route: 'pyq/economy-banking-schemes' },
+                              { label: 'Science, Tech & Computers PYQs', route: 'pyq/science-tech-computers' },
+                            ]
+                          : activeNote.subject === 'Mathematics'
+                            ? [
+                                { label: 'Number System PYQs', route: 'pyq/number-system' },
+                                { label: 'Ratio & Mixture PYQs', route: 'pyq/ratio-proportion-mixture' },
+                                { label: 'Trigonometry PYQs', route: 'pyq/trigonometry' },
+                              ]
+                            : [{ label: 'Science, Tech & Computers PYQs', route: 'pyq/science-tech-computers' }]
+                    ).map((l) => ({
+                      icon: Zap,
+                      tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                      title: l.label,
+                      desc: 'Chapter-wise previous-year questions with solutions',
+                      badge: 'Free',
+                      onClick: () => (onNavigateTab ? onNavigateTab(l.route) : window.location.assign(`/${l.route}`)),
+                    })),
+                  }]}
+                />
               </div>
 
               <div className="mt-8 p-5 sm:p-6 rounded-2xl bg-[#102A43] flex flex-col sm:flex-row items-center justify-between gap-4">

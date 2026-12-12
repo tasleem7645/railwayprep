@@ -2,12 +2,13 @@ import React, { useState, useMemo, useRef, lazy, Suspense } from 'react';
 import {
   ArrowLeft, Crown, Sparkles, BookOpen, FlaskConical, Table2,
   Lightbulb, Zap, CheckCircle2, Printer, Maximize2, X,
-  Award, HelpCircle, RotateCcw, ChevronDown, ChevronUp, Play, Layers, Globe,
+  Award, HelpCircle, ChevronDown, ChevronUp, Play, Layers, Globe,
   GitBranch, Star, AlertTriangle, BarChart3, Bookmark, Check
 } from 'lucide-react';
 import { MathText, RichFormatText as RichHighlightText } from '../QuestionContentRenderer';
 import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner, useTopicNav, TopicNavBar, TopicPrevNext } from '../ReaderEnhancements';
 import ChapterNextSteps from '../ChapterNextSteps';
+import { useChapterPyq, ChapterPyqProgressBar, ChapterPyqBookmarkButton } from '../ChapterPyqProgress';
 import { setImportantPoint, cleanSnippet } from '../../utils/importantPoints';
 import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
 import ProFeatureGate from './ProFeatureGate';
@@ -86,7 +87,6 @@ export default function NcertProReader({
   const [expandedInText, setExpandedInText] = useState({});
   const [expandedEx, setExpandedEx] = useState({});
   const [flippedCards, setFlippedCards] = useState({});
-  const [pyqAnswers, setPyqAnswers] = useState({});
   const [activityPredictions, setActivityPredictions] = useState({});
   const [revisedMap, setRevisedMap] = useState(() => loadStorageMap(REVISION_STORAGE_KEY));
   const [masteryMap, setMasteryMap] = useState(() => loadStorageMap(MASTERY_STORAGE_KEY));
@@ -108,6 +108,11 @@ export default function NcertProReader({
   );
 
   const pyqLookup = useMemo(() => new Map((chapterData.pyqBank || []).map((q) => [q.id, q])), [chapterData.pyqBank]);
+  const chapterPyq = useChapterPyq('ncert', chapterData.id, chapterData.pyqBank || [], {
+    subject: 'General Science',
+    chapter: pickLocalized(chapterData.title, 'en') || chapterData.id,
+  });
+  const pyqAnswers = chapterPyq.answers;
   const isRevised = Boolean(revisedMap[chapterData.id]);
 
   const totalBlocks = useMemo(
@@ -217,14 +222,7 @@ export default function NcertProReader({
   const showExercisesAndCards = activeSubTab === 'all' || activeSubTab === 'exercises';
   const showPyqs = activeSubTab === 'all' || activeSubTab === 'pyqs';
 
-  const pyqStats = useMemo(() => {
-    const answered = Object.keys(pyqAnswers).length;
-    const correct = Object.entries(pyqAnswers).filter(([qid, optIdx]) => {
-      const q = pyqLookup.get(qid) ?? pyqLookup.get(Number(qid));
-      return q?.correctIndex === optIdx;
-    }).length;
-    return { answered, correct };
-  }, [pyqAnswers, pyqLookup]);
+  const pyqStats = chapterPyq.stats;
 
   return (
     <div ref={readerRootRef} className={`space-y-6 pb-56 md:pb-44 print:hidden ${reader.readerClassName}`} style={reader.readerStyle}>
@@ -703,7 +701,7 @@ export default function NcertProReader({
                                   return (
                                     <button
                                       key={oIdx}
-                                      onClick={() => setPyqAnswers((prev) => ({ ...prev, [pq.id]: oIdx }))}
+                                      onClick={() => chapterPyq.answer(pq, oIdx)}
                                       className={`px-3 py-2 rounded-xl border text-left text-xs sm:text-sm transition-all cursor-pointer ${cls}`}
                                     >
                                       <span className="font-extrabold mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>
@@ -1096,26 +1094,13 @@ export default function NcertProReader({
             </button>
           </div>
 
-          <ProFeatureGate
-            hasPassPro={hasPassPro}
-            onOpenPassPro={onOpenPassPro}
-            lang={lang}
-            featureTitle={{ en: `All ${(chapterData.pyqBank || []).length} Chapter PYQ CBT Practice Set`, hi: `अध्याय के सभी ${(chapterData.pyqBank || []).length} रेलवे PYQs अनलॉक करें` }}
-          >
-            {pyqStats.answered > 0 && (
-              <div className="mb-4 p-3 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] flex items-center justify-between text-sm">
-                <span className="font-bold text-[#102A43]">
-                  {lang === 'hi' ? `स्कोर: ${pyqStats.correct} / ${pyqStats.answered} सही` : `Score: ${pyqStats.correct} / ${pyqStats.answered} Correct`}
-                </span>
-                <button onClick={() => setPyqAnswers({})} className="inline-flex items-center gap-1 text-[#5B6570] hover:text-[#102A43] font-bold cursor-pointer">
-                  <RotateCcw className="w-4 h-4" />
-                  <span>{lang === 'hi' ? 'रीसेट' : 'Reset'}</span>
-                </button>
-              </div>
-            )}
-
+          <ChapterPyqProgressBar stats={pyqStats} onReset={chapterPyq.reset} lang={lang} />
+          {(() => {
+            const bank = chapterData.pyqBank || [];
+            const freeCount = hasPassPro ? bank.length : Math.min(5, bank.length);
+            const renderList = (list, offset) => (
             <div className="space-y-4">
-              {(chapterData.pyqBank || []).map((pq, idx) => {
+              {list.map((pq, idx) => {
                 const picked = pyqAnswers[pq.id];
                 const isAnswered = picked !== undefined;
                 return (
@@ -1124,7 +1109,14 @@ export default function NcertProReader({
                       <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">
                         {pq.examTag}
                       </span>
-                      <span className="text-xs text-[#5B6570] font-bold">PYQ #{idx + 1}</span>
+                      <span className="inline-flex items-center gap-2">
+                        <span className="text-xs text-[#5B6570] font-bold">PYQ #{offset + idx + 1}</span>
+                        <ChapterPyqBookmarkButton
+                          bookmarked={chapterPyq.isBookmarked(pq.id)}
+                          onToggle={() => chapterPyq.toggleBookmark(pq.id)}
+                          lang={lang}
+                        />
+                      </span>
                     </div>
                     <p className="text-sm sm:text-base font-bold text-[#102A43] leading-relaxed">
                       <MathText text={pickLocalized(pq.question, lang)} />
@@ -1142,7 +1134,7 @@ export default function NcertProReader({
                         return (
                           <button
                             key={oIdx}
-                            onClick={() => setPyqAnswers((prev) => ({ ...prev, [pq.id]: oIdx }))}
+                            onClick={() => chapterPyq.answer(pq, oIdx)}
                             className={`px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-sm transition-all cursor-pointer ${cls}`}
                           >
                             <span className="font-extrabold mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>
@@ -1160,7 +1152,30 @@ export default function NcertProReader({
                 );
               })}
             </div>
-          </ProFeatureGate>
+            );
+            return (
+              <>
+                {bank.length > 0 && !hasPassPro && (
+                  <p className="text-[13px] font-bold text-[#33506E]">
+                    {lang === 'hi'
+                      ? `पहले ${freeCount} अध्याय PYQ मुफ़्त अभ्यास के लिए उपलब्ध हैं।`
+                      : `First ${freeCount} chapter PYQs are free to practise with explanations.`}
+                  </p>
+                )}
+                {renderList(bank.slice(0, freeCount), 0)}
+                {bank.length > freeCount && (
+                  <ProFeatureGate
+                    hasPassPro={hasPassPro}
+                    onOpenPassPro={onOpenPassPro}
+                    lang={lang}
+                    featureTitle={{ en: `Remaining ${bank.length - freeCount} Chapter PYQs`, hi: `शेष ${bank.length - freeCount} अध्याय PYQs अनलॉक करें` }}
+                  >
+                    {renderList(bank.slice(freeCount), freeCount)}
+                  </ProFeatureGate>
+                )}
+              </>
+            );
+          })()}
         </div>
       )}
 

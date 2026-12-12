@@ -1,20 +1,37 @@
 import React, { useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { getLatestReadingProgress, clearReadingProgress } from '../utils/readingProgress';
+import ProgressBar from './ProgressBar';
+
+const HUB_LABELS = { maths: 'Maths', ncert: 'NCERT Science', shortcut: 'Smart Notes' };
 
 /**
- * "Continue Reading" retention card — shown only when the student has
- * actually read part of a notes chapter before. Real progress only,
- * no sample or invented data. Option A light premium style.
+ * "Continue Reading" retention card (Stitch Study & Practice Hub design) —
+ * shown only when the student has actually read part of a notes chapter
+ * before. Real progress only, no sample or invented data. Used on the
+ * homepage and the notes hub; resuming reopens the exact chapter and the
+ * reader restores the saved section/scroll position.
  */
 export default function ContinueReadingCard({ onContinue }) {
   const [entry, setEntry] = useState(() => getLatestReadingProgress());
   if (!entry) return null;
 
-  const pct = Math.min(100, Math.max(0, entry.progressPct || 0));
+  const pct = Math.min(100, Math.max(0, Math.round(entry.progressPct || 0)));
+  const hubLabel = HUB_LABELS[entry.hub];
 
   return (
-    <div className="relative rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-4 sm:p-5">
+    <section
+      aria-label="Continue reading"
+      className="relative rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-4 sm:p-5"
+    >
+      <div className="flex items-center gap-2 pr-8">
+        <p className="text-[11px] font-black uppercase tracking-[0.12em] text-[#C24E0A]">Continue Reading</p>
+        {hubLabel ? (
+          <span className="shrink-0 rounded-full bg-[#EEF4FB] text-[#33506E] text-[11px] font-bold px-2 py-0.5">
+            {hubLabel}
+          </span>
+        ) : null}
+      </div>
       <button
         type="button"
         aria-label="Dismiss continue reading"
@@ -23,41 +40,32 @@ export default function ContinueReadingCard({ onContinue }) {
       >
         <X className="w-4 h-4" aria-hidden="true" />
       </button>
-      <p className="text-[13px] font-bold text-[#5B6570]">Continue Reading</p>
-      <div className="mt-1.5 flex items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <p className="text-[17px] sm:text-lg font-extrabold text-[#102A43] leading-snug break-words">
-            <button
-              type="button"
-              onClick={() => onContinue?.(entry)}
-              className="text-left cursor-pointer touch-manipulation hover:underline"
-            >
-              {entry.title}
-            </button>
-          </p>
-          {entry.sectionTitle && (
-            <p className="text-[13px] text-[#5B6570] mt-0.5 break-words">
-              Last section: {entry.sectionTitle}
-            </p>
-          )}
-          <div className="mt-2.5 flex items-center gap-2.5">
-            <div className="flex-1 h-2 rounded-full bg-[#DCE8F5] overflow-hidden" aria-hidden="true">
-              <div className="h-full rounded-full bg-[#C24E0A]" style={{ width: `${Math.max(4, pct)}%` }} />
-            </div>
-            {pct > 0 && (
-              <span className="text-[13px] font-extrabold text-[#102A43] tabular-nums">{pct}%</span>
-            )}
-          </div>
-        </div>
+      <p className="mt-1.5 text-[17px] sm:text-lg font-extrabold text-[#102A43] leading-snug break-words">
         <button
           type="button"
           onClick={() => onContinue?.(entry)}
-          className="shrink-0 inline-flex items-center gap-1.5 min-h-[52px] px-5 rounded-[12px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-[15px] font-extrabold cursor-pointer touch-manipulation transition-colors"
+          className="text-left cursor-pointer touch-manipulation hover:underline"
         >
-          Resume
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          {entry.title}
         </button>
+      </p>
+      {entry.sectionTitle && (
+        <p className="text-[13px] text-[#5B6570] mt-0.5 break-words">
+          Last section: {entry.sectionTitle}
+        </p>
+      )}
+      <div className="mt-3 flex items-center gap-3">
+        <ProgressBar pct={pct} className="flex-1" />
+        <span className="shrink-0 text-[13px] font-extrabold text-[#102A43] tabular-nums">{pct}% read</span>
       </div>
-    </div>
+      <button
+        type="button"
+        onClick={() => onContinue?.(entry)}
+        className="mt-3.5 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 min-h-[50px] px-6 rounded-[12px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-[15px] font-extrabold cursor-pointer touch-manipulation transition-colors"
+      >
+        Resume
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </button>
+    </section>
   );
 }

@@ -2,11 +2,12 @@ import React, { useState, useMemo, useRef } from 'react';
 import {
   ArrowLeft, Crown, Sparkles, BookOpen, Table2,
   Zap, CheckCircle2, Printer, Layers, Globe, AlertTriangle, Play,
-  RotateCcw, ChevronDown, ChevronUp, Compass, Filter, Target, Download, ExternalLink, ArrowUpRight, Bookmark
+  ChevronDown, ChevronUp, Compass, Filter, Target, Download, ExternalLink, ArrowUpRight, Bookmark
 } from 'lucide-react';
 import { MathText, RichFormatText } from '../QuestionContentRenderer';
 import { useReaderEnhancements, FontSizeControl, ResumeReadingBanner, useTopicNav, TopicNavBar, TopicPrevNext } from '../ReaderEnhancements';
 import ChapterNextSteps from '../ChapterNextSteps';
+import { useChapterPyq, ChapterPyqProgressBar, ChapterPyqBookmarkButton } from '../ChapterPyqProgress';
 import { setImportantPoint, isImportantPoint, cleanSnippet } from '../../utils/importantPoints';
 import { notifyStudyStateChanged } from '../../utils/studySyncEvents';
 import MultiMethodSolutionBox from '../MultiMethodSolutionBox';
@@ -62,7 +63,6 @@ export default function MathsProReader({
   const [levelFilter, setLevelFilter] = useState('all');
   const [selectedTypeId, setSelectedTypeId] = useState('all');
   const [highlightedId, setHighlightedId] = useState(null);
-  const [pyqAnswers, setPyqAnswers] = useState({});
   const [openSolutions, setOpenSolutions] = useState({});
   const [flippedCards, setFlippedCards] = useState({});
   const [showPdfModal, setShowPdfModal] = useState(false);
@@ -121,14 +121,13 @@ export default function MathsProReader({
     () => new Map((chapterData.pyqBank || []).map((q) => [q.id, q])),
     [chapterData.pyqBank]
   );
+  const chapterPyq = useChapterPyq('maths', chapterData.id, chapterData.pyqBank || [], {
+    subject: 'Mathematics',
+    chapter: chapterData.title?.en || chapterData.id,
+  });
+  const pyqAnswers = chapterPyq.answers;
 
-  const pyqStats = useMemo(() => {
-    const answered = Object.keys(pyqAnswers).length;
-    const correct = Object.entries(pyqAnswers).filter(
-      ([qid, optIdx]) => pyqMap.get(qid)?.correctIndex === optIdx
-    ).length;
-    return { answered, correct };
-  }, [pyqAnswers, pyqMap]);
+  const pyqStats = chapterPyq.stats;
 
   const jumpToElement = (elId, { switchTab, pyqType } = {}) => {
     if (switchTab) setActiveSubTab(switchTab);
@@ -779,23 +778,7 @@ export default function MathsProReader({
             </div>
           </div>
 
-          {pyqStats.answered > 0 && (
-            <div className="p-3 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] flex items-center justify-between text-xs sm:text-sm">
-              <span className="font-bold text-[#102A43]">
-                {isHi
-                  ? `लाइव स्कोर: ${pyqStats.correct} / ${pyqStats.answered} सही`
-                  : `Live Score: ${pyqStats.correct} / ${pyqStats.answered} Correct`}
-              </span>
-              <button
-                type="button"
-                onClick={() => setPyqAnswers({})}
-                className="inline-flex items-center gap-1 text-[#5B6570] hover:text-[#102A43] font-bold cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{isHi ? 'रीसेट' : 'Reset'}</span>
-              </button>
-            </div>
-          )}
+          <ChapterPyqProgressBar stats={pyqStats} onReset={chapterPyq.reset} lang={lang} />
 
           <div className="space-y-6">
             {chapterData.typeWiseGroups
@@ -840,8 +823,15 @@ export default function MathsProReader({
                               <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">
                                 {pq.examTag}
                               </span>
-                              <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${levelBadge.cls}`}>
-                                {levelBadge.txt}
+                              <span className="inline-flex items-center gap-2">
+                                <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${levelBadge.cls}`}>
+                                  {levelBadge.txt}
+                                </span>
+                                <ChapterPyqBookmarkButton
+                                  bookmarked={chapterPyq.isBookmarked(pq.id)}
+                                  onToggle={() => chapterPyq.toggleBookmark(pq.id)}
+                                  lang={lang}
+                                />
                               </span>
                             </div>
 
@@ -863,7 +853,7 @@ export default function MathsProReader({
                                   <button
                                     key={oIdx}
                                     type="button"
-                                    onClick={() => setPyqAnswers((prev) => ({ ...prev, [pq.id]: oIdx }))}
+                                    onClick={() => chapterPyq.answer(pq, oIdx)}
                                     className={`px-3.5 py-2.5 rounded-xl border text-left text-sm transition-all cursor-pointer ${cls}`}
                                   >
                                     <span className="font-extrabold mr-1.5">{String.fromCharCode(65 + oIdx)}.</span>

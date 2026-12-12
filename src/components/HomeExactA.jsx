@@ -25,6 +25,7 @@ import {
 } from '../utils/liveTestSchedule';
 import { useLiveRegistration } from './useLiveRegistration';
 import StreakCard from './StreakCard';
+import ContinueReadingCard from './ContinueReadingCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
 import PassProBanner from './PassProBanner';
 import HomeBannerPro from './HomeBannerPro';
@@ -338,6 +339,17 @@ export default function HomeExactA({
             </button>
           </section>
         )}
+        {/* Continue Reading: exact chapter/topic where the student left
+            off (real reading progress only; hidden when none). */}
+        <div className="empty:hidden">
+          <ContinueReadingCard
+            onContinue={() => {
+              try { sessionStorage.setItem('rp_resume_reading_open', '1'); } catch {}
+              onSetNotesHubMode?.('home');
+              openTab('super-coaching');
+            }}
+          />
+        </div>
         <section aria-label="Your study shortcuts" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           {(() => {
             let last = null; let bookmarks = 0;

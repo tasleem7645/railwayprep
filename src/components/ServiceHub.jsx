@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft, ChevronRight } from 'lucide-react';
+import ProgressBar from './ProgressBar';
 
 /**
  * Checker-style service hub used across every section landing.
@@ -7,7 +8,10 @@ import { ArrowLeft, ChevronRight } from 'lucide-react';
  * grouped tiles (icon, title, one line); clicking a tile opens
  * exactly that service; a back bar returns to the hub.
  *
- * groups: [{ label, color?, desc?, tiles: [{ icon, tint, title, desc, badge?, onClick?, href? }] }]
+ * groups: [{ label, color?, desc?, tiles: [{ icon, tint, title, desc, badge?, onClick?, href?,
+ *   progress?: { pct, label, tone?, note? } }] }]
+ * Tiles with progress show a real progress bar under the description
+ * (0% renders an honest empty track with its label).
  */
 export function ServiceHub({ title = 'All Services', subtitle, groups = [], ariaLabel }) {
   const tile = (t) => {
@@ -27,6 +31,12 @@ export function ServiceHub({ title = 'All Services', subtitle, groups = [], aria
           ) : null}
         </span>
         <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{t.desc}</span>
+        {t.progress ? (
+          <ProgressBar pct={t.progress.pct} label={t.progress.label} tone={t.progress.tone} className="mt-2.5" />
+        ) : null}
+        {t.progress?.note ? (
+          <span className="block mt-0.5 text-[11px] leading-snug font-semibold text-[#33506E]">{t.progress.note}</span>
+        ) : null}
       </>
     );
     const cls = t.highlight

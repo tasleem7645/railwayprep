@@ -34,6 +34,8 @@ export const NOTES_CATEGORIES = [
       'Railway Maths notes built around the chapters that repeat in RRB papers: live Maths Mastery chapters with multi-method solved PYQs, plus printable formula and shortcut sheets.',
     items: [
       ...liveMathsChapters.map((c) => ({
+        chapterId: c.id,
+        hub: 'maths',
         title: c.title.en,
         subtitle: `${c.title.hi} · ${c.pyqHits}+ PYQ hits mapped`,
         href: '/super-coaching',
@@ -61,6 +63,8 @@ export const NOTES_CATEGORIES = [
       'NCERT Class 9 and 10 Physics, Chemistry and Biology chapter notes mapped to RRB PYQs, with bilingual revision and printable formula sheets.',
     items: [
       ...NCERT_SEO_CHAPTERS.map((c) => ({
+        chapterId: c.chapterId,
+        hub: 'ncert',
         title: `${c.classLabel} ${c.subjectLabel} Ch ${c.chapterNumber}: ${c.titleEn}`,
         subtitle: `${c.titleHi} · ${c.pyqHits}+ RRB PYQs mapped`,
         href: c.path,

@@ -25,6 +25,11 @@ import PassProBanner from './PassProBanner';
 import { CBT2_PART_B_TRADES } from '../data/tradeCatalogMeta';
 import { TEST_COUNT_LABEL } from '../constants';
 import { lazyWithRetry } from '../utils/chunkRecovery';
+import { testBucketProgress, chaptersReadingProgress } from '../utils/progressSummary';
+import { loadReadingProgressMap } from '../utils/readingProgress';
+import { MATHS_CHAPTER_CATALOG } from '../data/maths/mathsCatalog';
+import { NCERT_CHAPTER_CATALOG } from '../data/ncert/ncertCatalog';
+import ProgressBar from './ProgressBar';
 
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
 import {
@@ -118,6 +123,7 @@ const optionTile = (opt) => ({
   title: opt.title || opt.label,
   desc: tileDesc(opt),
   badge: opt.badge || (opt.freeCount > 0 ? 'FREE' : undefined),
+  progress: opt.progress || null,
   onClick: opt.onSelect,
 });
 
@@ -350,6 +356,9 @@ export default function TestSeriesExplorer({
       : null;
 
   const freeCountOf = (items) => items.filter((i) => isGuestDemoTest(i.test)).length;
+  // Real completion progress for any tile bucket, from attempt history
+  // (local + cloud-hydrated summaries). 0 attempts = honest 0%.
+  const bucketProgress = (items) => testBucketProgress(items, attemptSummaries);
 
   // Rows in a mixed scope carry an exam/stage/year/type tag so combined
   // lists stay readable.
@@ -890,6 +899,7 @@ export default function TestSeriesExplorer({
       ...STAGE_TILE_META.all,
       selected: cbtKey === 'all',
       count: examYearItems.length, freeCount: freeCountOf(examYearItems),
+      progress: bucketProgress(examYearItems),
       onSelect: () => chooseStageStep('all'),
     },
     ...stageOptions.map((st) => ({
@@ -907,12 +917,32 @@ export default function TestSeriesExplorer({
       selected: st.key === cbtKey,
       count: st.isCbatSimulator ? null : st.totalCount,
       freeCount: st.isCbatSimulator ? null : st.freeCount,
+      progress: st.isCbatSimulator
+        ? null
+        : bucketProgress(
+            (() => {
+              let items = examYearItems.filter((i) => i.meta.cbtKey === st.key);
+              if (yearKey !== 'all' && items.length === 0) {
+                items = dedupeItems(
+                  annotatedCatalog.filter(
+                    (i) => (isAllExams || i.meta?.examKey === selectedExam?.key) && i.meta?.cbtKey === st.key
+                  )
+                );
+              }
+              return items;
+            })()
+          ),
       onSelect: () => chooseStageStep(st),
     })),
   ];
   const typeTileOptions = (onSelectType) =>
     typeOptions.map((t) => ({
       ...t,
+      progress:
+        t.key === 'all' ? bucketProgress(scopedItems)
+        : t.key === 'full' ? bucketProgress(fullItems)
+        : t.key === 'sectional' ? bucketProgress(sectionalItems)
+        : null,
       detail: t.sub,
       ...(TYPE_TILE_META[t.key] || { icon: Layers, tint: TILE_TINTS[0] }),
       selected: t.key === activeMode && tab === 'mock',
@@ -925,6 +955,7 @@ export default function TestSeriesExplorer({
       icon: CalendarRange, tint: TILE_TINTS[0],
       selected: yearKey === 'all',
       count: examStageItems.length, freeCount: freeCountOf(examStageItems),
+      progress: bucketProgress(examStageItems),
       onSelect: () => chooseYearStep('all'),
     },
     ...yearOptions.map((yr, i) => ({
@@ -933,6 +964,7 @@ export default function TestSeriesExplorer({
       icon: CalendarDays, tint: TILE_TINTS[i % TILE_TINTS.length],
       selected: yr.key === yearKey,
       count: yr.totalCount, freeCount: yr.freeCount,
+      progress: bucketProgress(examStageItems.filter((i) => i.meta.yearKey === yr.key)),
       onSelect: () => chooseYearStep(yr.key),
     })),
   ];
@@ -943,6 +975,7 @@ export default function TestSeriesExplorer({
       ...SUBJECT_TILE_META.all,
       selected: !activeSectionKey,
       count: subjectBaseItems.length, freeCount: freeCountOf(subjectBaseItems),
+      progress: bucketProgress(subjectBaseItems),
       onSelect: () => chooseSubjectStep(null),
     },
     ...availableSectionals.map((sec) => ({
@@ -952,6 +985,7 @@ export default function TestSeriesExplorer({
       ...(SUBJECT_TILE_META[sec.key] || SUBJECT_TILE_META.general),
       selected: activeSectionKey === sec.key,
       count: sec.count, freeCount: sec.freeCount,
+      progress: bucketProgress(sectionalItems.filter((i) => (i.meta.sectionKey || 'general') === sec.key)),
       onSelect: () => chooseSubjectStep(sec.key),
     })),
   ];
@@ -962,6 +996,7 @@ export default function TestSeriesExplorer({
       icon: LayoutGrid, tint: TILE_TINTS[0],
       selected: !activeTradeKey,
       count: tradeBaseItems.length, freeCount: freeCountOf(tradeBaseItems),
+      progress: bucketProgress(tradeBaseItems),
       onSelect: () => chooseTradeStep(null),
     },
     ...CBT2_PART_B_TRADES.map((tr, i) => {
@@ -973,6 +1008,7 @@ export default function TestSeriesExplorer({
         icon: Wrench, tint: TILE_TINTS[i % TILE_TINTS.length],
         selected: activeTradeKey === tr.key,
         count: items.length, freeCount: freeCountOf(items),
+        progress: bucketProgress(items),
         onSelect: () => chooseTradeStep(tr.key),
       };
     }).filter((o) => o.count > 0),
@@ -1038,6 +1074,9 @@ export default function TestSeriesExplorer({
             ].filter(Boolean).join(' • '),
             badge: resumeHere ? 'RESUME' : free > 0 ? 'FREE' : undefined,
             highlight: resumeHere,
+            progress: bucketProgress(
+              dedupeItems(annotatedCatalog.filter((x) => x.meta?.examKey === e.key))
+            ),
             onClick: () => chooseExamStep(e.key),
           };
         }),
@@ -1047,6 +1086,7 @@ export default function TestSeriesExplorer({
           title: 'All Exams',
           desc: `${allExamItems.length} tests${allExamFreeCount > 0 ? ` • ${allExamFreeCount} free` : ''} • Every exam track together`,
           badge: allExamFreeCount > 0 ? 'FREE' : undefined,
+          progress: bucketProgress(allExamItems),
           onClick: () => chooseExamStep('all'),
         },
       ],
@@ -1228,6 +1268,7 @@ export default function TestSeriesExplorer({
               tint: TILE_TINTS[0],
               title: 'Maths Notes',
               desc: 'Chapter-wise notes with solved previous-year questions',
+              progress: chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, loadReadingProgressMap()),
               onClick: () => onOpenNcertNotes('maths'),
             },
             {
@@ -1235,6 +1276,7 @@ export default function TestSeriesExplorer({
               tint: TILE_TINTS[2],
               title: 'NCERT Science Notes',
               desc: 'Class 9 and 10 Science notes, chapter by chapter',
+              progress: chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, loadReadingProgressMap()),
               onClick: () => onOpenNcertNotes('ncert'),
             },
           ],
@@ -1526,6 +1568,20 @@ export default function TestSeriesExplorer({
               </div>
             </div>
           )}
+          {(() => {
+            const sel = bucketProgress(baseItems);
+            if (!sel) return null;
+            return (
+              <div className="rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4" aria-label="Your progress in this selection">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[13px] font-extrabold text-[#102A43]">Your Progress</p>
+                  <p className="text-[13px] font-bold text-[#5B6570] tabular-nums">{sel.label}</p>
+                </div>
+                <ProgressBar pct={sel.pct} className="mt-2" />
+                {sel.note ? <p className="mt-1.5 text-[12px] font-semibold text-[#33506E]">{sel.note}</p> : null}
+              </div>
+            );
+          })()}
           {renderFilterChips()}
           <p className="text-sm text-[#5B6570] font-semibold tabular-nums">
             Showing {Math.min(visibleCount, sortedDisplayedItems.length)} of {sortedDisplayedItems.length} Tests
