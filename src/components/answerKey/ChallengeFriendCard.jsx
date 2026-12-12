@@ -21,7 +21,7 @@ export default function ChallengeFriendCard({ score, maxMarks, rank, rankTotal, 
   const rankLine = rank ? `, Live Rank #${rank}${rankTotal ? ` of ${Number(rankTotal).toLocaleString('en-IN')} checked` : ''}` : '';
   const headline = `My score ${fmt(score)}${maxMarks ? `/${maxMarks}` : ''}${rankLine}. Can you beat it?`;
   const shareText = [
-    `🎯 ${examTitle || 'RRB Exam'} — mera score ${fmt(score)}${maxMarks ? `/${maxMarks}` : ''}${rank ? `, live rank #${rank}` : ''}. Tum apna check karo!`,
+    `${examTitle || 'RRB Exam'} — my score is ${fmt(score)}${maxMarks ? `/${maxMarks}` : ''}${rank ? `, live rank #${rank}` : ''}. Check your own score and compare.`,
     'Paste your answer key link and compare your score & rank free:',
     challengeUrl,
   ].join('\n');

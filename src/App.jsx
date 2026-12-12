@@ -1133,7 +1133,7 @@ export default function App() {
 
         const { data } = sb.auth.onAuthStateChange((event, newSession) => {
           if (event === 'PASSWORD_RECOVERY') {
-            setAuthModalMessage('Naya password set karein.');
+            setAuthModalMessage('Set a new password.');
             setIsAuthModalOpen(true);
           }
           setSession(newSession);
@@ -1362,7 +1362,7 @@ export default function App() {
     }
     const access = getTestAccess(test);
     if (access === 'login_required') {
-      openAuthPrompt('🎁 Free Account Offer: 10 sec mein Student Login karke sabhi Shifts 2 & 3 FREE unlock karein!');
+      openAuthPrompt('Free Account Offer: log in in 10 seconds to unlock Shifts 2 and 3 free.');
       return;
     }
     if (access === 'pass_pro_required') {
@@ -2005,7 +2005,7 @@ export default function App() {
                 <span>🎁 Friend Invite Applied! Free Account Login par Shifts 2 & 3 turant unlock honge.</span>
               </div>
               <button
-                onClick={() => openAuthPrompt(`🎁 Invite Code ${pendingRefCode} Applied! 1-Click Google Login se Shifts 2 & 3 Free Unlock karein:`)}
+                onClick={() => openAuthPrompt(`Invite code ${pendingRefCode} applied. Use one-click Google login to unlock Shifts 2 and 3 free:`)}
                 className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer transition-all"
               >
                 Claim Free Account →

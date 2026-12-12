@@ -466,7 +466,7 @@ export default function AnswerKeyCheckerPanel({
   ) => {
     setParseError('');
     if (!selectionComplete && !opts.presetOverride && sourceKind !== 'sample_demo' && sourceKind !== 'rule_toggle') {
-      setParseError('Pehle Board → Exam → CBT Stage chunein. Score, rank aur cutoff usi exam/stage ke rules se taiyaar hoga.');
+      setParseError('Please select Board, Exam and CBT Stage first. Your score, rank and cutoff will be calculated using the rules for that exam and stage.');
       setActiveService('check');
       return;
     }
@@ -537,7 +537,7 @@ export default function AnswerKeyCheckerPanel({
       }
       if (isLikelyAnswerKeyUrl(rewritten)) {
         if (!selectionComplete) {
-          setParseError('Link mil gaya. Pehle Board → Exam → CBT Stage chunein, phir Check dabayein.');
+          setParseError('Link received. Please select Board, Exam and CBT Stage first, then tap Check.');
           return;
         }
         setUrlStatusMsg('Link pasted. Checking your score and rank...');
@@ -551,7 +551,7 @@ export default function AnswerKeyCheckerPanel({
   const handleFetchAndCalculateUrl = async (urlOverride, fetchOpts = {}) => {
     setParseError('');
     if (!selectionComplete && !fetchOpts.presetOverride) {
-      setParseError('Pehle Board → Exam → CBT Stage chunein. Score, rank aur cutoff usi exam/stage ke rules se taiyaar hoga.');
+      setParseError('Please select Board, Exam and CBT Stage first. Your score, rank and cutoff will be calculated using the rules for that exam and stage.');
       setActiveService('check');
       return;
     }
@@ -593,7 +593,7 @@ export default function AnswerKeyCheckerPanel({
 
   const computeManualResult = () => {
     if (!selectionComplete) {
-      setParseError('Pehle Board → Exam → CBT Stage chunein. Rank usi exam/stage ke pool se milega.');
+      setParseError('Please select Board, Exam and CBT Stage first. Your rank will be calculated within that exam and stage pool.');
       return;
     }
     const maxMarks = selectedStage.maxMarks || activePresetObj.maxMarks || 100;
@@ -1550,7 +1550,7 @@ export default function AnswerKeyCheckerPanel({
                     e.preventDefault();
                     setAnswerKeyUrl(rewritten);
                     if (!selectionComplete) {
-                      setParseError('Link mil gaya. Pehle Board → Exam → CBT Stage chunein, phir Check dabayein — score usi exam/stage ke rules se banega.');
+                      setParseError('Link received. Please select Board, Exam and CBT Stage first, then tap Check. Your score will be calculated using the rules for that exam and stage.');
                       return;
                     }
                     setUrlStatusMsg('Link pasted. Checking your score and rank...');
@@ -1656,7 +1656,7 @@ export default function AnswerKeyCheckerPanel({
             <div className="rounded-xl bg-[#EEF5FC] border border-[#BFD9F2] px-3 py-2 text-xs font-bold text-[#102A43]">
               {selectionComplete
                 ? `${activePresetObj.label} · Max ${selectedStage.maxMarks} marks`
-                : 'Upar Board → Exam → CBT Stage chunein — rank usi pool se milega.'}
+                : 'Select Board, Exam and CBT Stage above. Your rank will be calculated within that pool.'}
             </div>
             <div className="grid grid-cols-2 gap-2.5">
               <div>
@@ -1689,12 +1689,12 @@ export default function AnswerKeyCheckerPanel({
 
         {pendingMismatch && (
           <div className="rounded-2xl border border-[#F0C9A8] bg-[#FEF6E7] p-4 space-y-3" role="alert">
-            <p className="text-sm font-extrabold text-[#92400E]">Sheet aur selection match nahi ho rahe</p>
+            <p className="text-sm font-extrabold text-[#92400E]">Your sheet and selection do not match</p>
             <p className="text-xs leading-relaxed text-[#78350F]">
               Aapne chuna: <b>{activePresetObj.label}</b> ({selectedStage?.totalQuestions} questions).
-              Sheet par likha hai: <b>{pendingMismatch.sheetTitle || 'exam naam nahi mila'}</b> ({pendingMismatch.sheetQuestions} questions).
-              {pendingMismatch.detected ? ` Sheet se lagta hai ye ${pendingMismatch.detected.exam.label} · ${pendingMismatch.detected.stage.label} hai.` : ''}
-              {' '}Galat selection se score aur rank pool galat ho jayega.
+              The sheet is titled: <b>{pendingMismatch.sheetTitle || 'exam name not found'}</b> ({pendingMismatch.sheetQuestions} questions).
+              {pendingMismatch.detected ? ` This appears to be ${pendingMismatch.detected.exam.label} · ${pendingMismatch.detected.stage.label}.` : ''}
+              {' '}An incorrect selection will produce an incorrect score and rank pool.
             </p>
             <div className="flex flex-wrap gap-2">
               {pendingMismatch.detected && pendingMismatch.detected.board === 'rrb' && (
@@ -1705,7 +1705,7 @@ export default function AnswerKeyCheckerPanel({
                     const pm = pendingMismatch;
                     setTimeout(() => evaluateHtmlInput(pm.text, pm.mode, pm.sourceKind, pm.mr, pm.bonus, pm.link, { confirmMismatch: true, presetOverride: d.stage.preset }), 0);
                   }}>
-                  Sheet wala exam chuno — {pendingMismatch.detected.exam.label} {pendingMismatch.detected.stage.label}
+                  Use the exam on the sheet — {pendingMismatch.detected.exam.label} {pendingMismatch.detected.stage.label}
                 </button>
               )}
               <button type="button" className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E8C9B0] text-[#102A43] text-sm font-bold cursor-pointer"
@@ -1713,7 +1713,7 @@ export default function AnswerKeyCheckerPanel({
                   const pm = pendingMismatch;
                   evaluateHtmlInput(pm.text, pm.mode, pm.sourceKind, pm.mr, pm.bonus, pm.link, { confirmMismatch: true });
                 }}>
-                Meri selection sahi hai, isi se check karo
+                My selection is correct — check with this selection
               </button>
             </div>
           </div>
@@ -1734,7 +1734,7 @@ export default function AnswerKeyCheckerPanel({
             {fetchingUrl
               ? 'Checking your answer key…'
               : !selectionComplete
-              ? 'Pehle Exam + CBT Stage chunein'
+              ? 'Select Exam and CBT Stage First'
               : inputTab === 'manual'
               ? 'Check My Rank & Cutoff'
               : 'Check My Score & Rank'}
@@ -2179,7 +2179,7 @@ export default function AnswerKeyCheckerPanel({
                           <div className="rounded-xl bg-white border border-[#DFE3E8] px-2 py-3">
                             <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Part A — Merit</div>
                             <div className="text-xl font-extrabold text-[#102A43] tabular-nums">{ms.rawScore}<span className="text-xs font-semibold text-[#5B6570]"> / {ms.maxMarks}</span></div>
-                            <div className="text-[11px] text-[#5B6570]">Rank &amp; zone cutoff isi se banta hai</div>
+                            <div className="text-[11px] text-[#5B6570]">Rank and zone cutoff are based on this score</div>
                           </div>
                           <div className="rounded-xl bg-white border border-[#DFE3E8] px-2 py-3">
                             <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Part B — Qualifying (Trade)</div>
@@ -2188,15 +2188,15 @@ export default function AnswerKeyCheckerPanel({
                           </div>
                         </div>
                         {passed ? (
-                          <p className="text-sm font-extrabold text-[#1E7A46]">Part B QUALIFIED ✓ — Part A merit aage chalegi, next stage ke liye eligible ho.</p>
+                          <p className="text-sm font-extrabold text-[#1E7A46]">Part B QUALIFIED ✓ — Your Part A merit will be considered, and you are eligible for the next stage.</p>
                         ) : (
                           <>
-                            <p className="text-sm font-extrabold text-[#BE123C]">Part B NOT QUALIFIED — Part A merit kitni bhi ho, next stage ke liye disqualified mana jayega. Upar ki rank/cutoff sirf reference ke liye hai.</p>
+                            <p className="text-sm font-extrabold text-[#BE123C]">Part B NOT QUALIFIED — Regardless of your Part A merit score, you will be treated as disqualified for the next stage. The rank and cutoff above are shown for reference only.</p>
                             <p className="text-xs text-[#5B6570]">
-                              Qualifying se sirf <strong className="text-[#BE123C]">{ms.qualifyingShortfall} marks</strong> kam hain.
+                              You are only <strong className="text-[#BE123C]">{ms.qualifyingShortfall} marks</strong> below the qualifying mark.
                               {ms.qualifyingNearMiss
-                                ? <> Result time par agar kuch questions dropped/ignored hote hain to qualify hone ka chance ban sakta hai: bonus-to-all mile to lagbhag <strong>{ms.droppedBonusNeeded} dropped question(s)</strong>, aur questions total se ignore/remove hue to lagbhag <strong>{ms.droppedIgnoredNeeded} question(s)</strong> se threshold paar ho sakta hai. Ye sirf estimate hai — final faisla RRB ke official result/normalisation par hoga, guarantee nahi.</>
-                                : <> Dropped/ignored questions se itna gap pura hona mushkil hai (bonus-to-all par lagbhag {ms.droppedBonusNeeded} questions chahiye honge) — final faisla phir bhi RRB ke official result par hi hoga.</>}
+                                ? <> If some questions are dropped or ignored when the result is declared, you may still qualify: approximately <strong>{ms.droppedBonusNeeded} dropped question(s)</strong> with bonus marks for all candidates, or approximately <strong>{ms.droppedIgnoredNeeded} question(s)</strong> removed from the total, could take you past the threshold. This is an estimate only. The final decision will rest on the official RRB result and normalisation, and no outcome is guaranteed.</>
+                                : <> Dropped or ignored questions are unlikely to close a gap of this size (approximately {ms.droppedBonusNeeded} questions would be needed with bonus marks for all candidates). The final decision will rest on the official RRB result.</>}
                             </p>
                           </>
                         )}

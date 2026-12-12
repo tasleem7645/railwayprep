@@ -109,7 +109,7 @@ export function scoreSscSheet(examId, rawInput) {
     totalQuestions: questions.length,
     expectedQuestions: exam.totalQuestions,
     countWarning: questions.length !== exam.totalQuestions
-      ? `Sheet mein ${questions.length} questions mile, ${exam.label} mein ${exam.totalQuestions} hote hain. Score isi sheet ke hisaab se hai — sahi sheet upload karein.`
+      ? `The sheet contains ${questions.length} questions, while ${exam.label} has ${exam.totalQuestions}. The score is based on this sheet. Please upload the correct sheet.`
       : '',
     meritScore: Number(Math.max(0, meritScore).toFixed(2)),
     meritMaxMarks: exam.meritMaxMarks,

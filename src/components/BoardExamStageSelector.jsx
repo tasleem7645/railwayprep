@@ -99,10 +99,10 @@ export default function BoardExamStageSelector({
       ) : (
         <p className="text-xs font-semibold text-[#B45309]">
           {!boardObj
-            ? 'Pehle board chunein — Railway (RRB) ya SSC.'
+            ? 'Select your board first — Railway (RRB) or SSC.'
             : !examObj
-              ? 'Ab apna exam chunein — score usi exam ke rules se banega.'
-              : `Ab ${stageLabel.toLowerCase()} chunein — har stage ke rules aur rank pool alag hote hain.`}
+              ? 'Now select your exam. Your score will be calculated using the rules for that exam.'
+              : `Now select the ${stageLabel.toLowerCase()}. Each stage has its own rules and rank pool.`}
         </p>
       )}
     </div>

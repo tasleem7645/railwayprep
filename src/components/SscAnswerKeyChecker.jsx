@@ -85,12 +85,12 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
   function runCheck(html, sample = false, opts = {}) {
     setError('');
     if (!selectionComplete && !sample && !opts.confirmMismatch) {
-      setError('Pehle Board → Exam → Stage/Tier chunein. Score aur rank usi exam ke rules se taiyaar hoga.');
+      setError('Please select Board, Exam and Stage/Tier first. Your score and rank will be calculated using the rules for that exam.');
       setService('check');
       return;
     }
     const r = scoreSscSheet(opts.examOverride || examId, html);
-    if (!r) { setError('Sheet padh nahi paye. Response sheet ki HTML file upload karein ya poora HTML paste karein.'); return; }
+    if (!r) { setError('The sheet could not be read. Please upload the response sheet HTML file or paste the complete HTML.'); return; }
     if (!sample && !opts.confirmMismatch) {
       const detected = detectSelectionFromTitle(r.examTitle);
       if (detected && (detected.board !== 'ssc' || detected.examId !== examId)) {
@@ -118,7 +118,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
     if (!f) return;
     const text = await f.text();
     if (/<[a-z][\s\S]*>/i.test(text)) runCheck(text);
-    else setError('PDF se text nahi mila. SSC login se response sheet ki HTML file save karke upload karein, ya HTML paste karein.');
+    else setError('No text could be extracted from the PDF. Please save the response sheet HTML file from your SSC login and upload it, or paste the HTML.');
   }
 
   const nccBonus = examId === 'ssc-gd' ? (exam.nccBonus[ncc] || 0) : 0;
@@ -126,7 +126,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
   const normEst = result ? equipercentileEstimate(result.meritScore + nccBonus, exam.meritMaxMarks, percentile) : null;
   const qualPct = qualifyingPct(category);
   const shareText = result
-    ? `Mera ${exam.label} score ${result.meritScore}/${exam.meritMaxMarks} hai (${sliceLabel}). Tum apna answer key check karo: https://railwayprep.com${exam.route}`
+    ? `My ${exam.label} score is ${result.meritScore}/${exam.meritMaxMarks} (${sliceLabel}). Check your answer key: https://railwayprep.com${exam.route}`
     : '';
 
   const tiles = [
@@ -245,15 +245,15 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       {service === 'check' && (
         <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
           <h3 className="font-extrabold text-[#102A43]">Check Score & Rank — {exam.label}</h3>
-          <p className="text-sm text-[#486581]">SSC response sheet login ke andar milti hai (ssc.gov.in). Sheet ki HTML file upload karein ya poora HTML paste karein. Aapka naam aur roll number sirf is phone mein rehta hai, server par nahi jata.</p>
+          <p className="text-sm text-[#486581]">The SSC response sheet is available inside your login at ssc.gov.in. Upload the sheet HTML file or paste the complete HTML. Your name and roll number stay on this device and are never sent to our server.</p>
           {sliceFields}
           {pendingMismatch && (
             <div className="rounded-2xl border border-[#F0C9A8] bg-[#FEF6E7] p-4 space-y-3" role="alert">
-              <p className="text-sm font-extrabold text-[#92400E]">Sheet aur selection match nahi ho rahe</p>
+              <p className="text-sm font-extrabold text-[#92400E]">Your sheet and selection do not match</p>
               <p className="text-xs leading-relaxed text-[#78350F]">
-                Aapne chuna: <b>{exam.label}</b>. Sheet par likha hai: <b>{pendingMismatch.sheetTitle || 'exam naam nahi mila'}</b>.
-                {pendingMismatch.detected ? ` Sheet se lagta hai ye ${pendingMismatch.detected.exam.label} · ${pendingMismatch.detected.stage.label} hai.` : ''}
-                {' '}Galat selection se score aur rank pool galat ho jayega.
+                You selected: <b>{exam.label}</b>. The sheet is titled: <b>{pendingMismatch.sheetTitle || 'exam name not found'}</b>.
+                {pendingMismatch.detected ? ` This appears to be ${pendingMismatch.detected.exam.label} · ${pendingMismatch.detected.stage.label}.` : ''}
+                {' '}An incorrect selection will produce an incorrect score and rank pool.
               </p>
               <div className="flex flex-wrap gap-2">
                 {pendingMismatch.detected?.board === 'ssc' && (
@@ -263,26 +263,26 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
                       setExamId(d.examId); setSelStage(d.stageId);
                       runCheck(pendingMismatch.html, false, { confirmMismatch: true, examOverride: d.examId });
                     }}>
-                    Sheet wala exam chuno — {pendingMismatch.detected.exam.label}
+                    Use the exam on the sheet — {pendingMismatch.detected.exam.label}
                   </button>
                 )}
                 <button className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E8C9B0] text-[#102A43] font-bold text-sm"
                   onClick={() => runCheck(pendingMismatch.html, false, { confirmMismatch: true })}>
-                  Meri selection sahi hai, isi se check karo
+                  My selection is correct — check with this selection
                 </button>
               </div>
             </div>
           )}
           <input ref={fileRef} type="file" accept=".html,.htm,.txt" className="hidden" onChange={onFile} />
           <button disabled={!selectionComplete} onClick={() => fileRef.current?.click()} className="w-full rounded-xl bg-[#C24E0A] disabled:opacity-50 text-white font-extrabold py-3">
-            {selectionComplete ? 'Upload Response Sheet' : 'Pehle Exam + Stage/Tier chunein'}
+            {selectionComplete ? 'Upload Response Sheet' : 'Select Exam and Stage/Tier First'}
           </button>
           <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={4}
-            placeholder="Ya response sheet ka HTML yahan paste karein…"
+            placeholder="Or paste the response sheet HTML here…"
             className="w-full rounded-xl border border-[#D7E2EE] p-3 text-sm" />
           <div className="flex gap-2">
             <button disabled={!selectionComplete} onClick={() => runCheck(pasteText)} className="flex-1 rounded-xl bg-[#102A43] disabled:opacity-50 text-white font-extrabold py-3">
-              {selectionComplete ? 'Check My Score & Rank' : 'Pehle Exam + Stage/Tier chunein'}
+              {selectionComplete ? 'Check My Score & Rank' : 'Select Exam and Stage/Tier First'}
             </button>
             <button onClick={() => { setSelStage('cbe'); runCheck(buildSscSampleHtml(examId), true); }} className="rounded-xl border border-[#D7E2EE] font-bold px-4">Sample Demo</button>
           </div>
@@ -292,7 +292,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
 
       {service === 'result' && result && (
         <section className="space-y-4">
-          {isSample && <p className="text-xs font-extrabold text-[#B45309] bg-[#FEF6E7] rounded-xl px-3 py-2">Sample preview — ye demo sheet hai, asal result nahi.</p>}
+          {isSample && <p className="text-xs font-extrabold text-[#B45309] bg-[#FEF6E7] rounded-xl px-3 py-2">Sample preview — this is a demonstration sheet, not an actual result.</p>}
           {result.countWarning && <p className="text-sm font-semibold text-[#B45309]">{result.countWarning}</p>}
           <div className="bg-[#102A43] text-white rounded-2xl p-5">
             <p className="text-xs font-bold opacity-80">{exam.label} · {sliceLabel}</p>
@@ -300,26 +300,26 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
             <p className="text-sm opacity-90 mt-1">
               Merit score{examId === 'ssc-mts' ? ' (Session-II only)' : ''} · Correct {result.meritCorrect} · Wrong {result.meritWrong} · Skipped {result.meritSkipped} · Accuracy {result.accuracy}%
             </p>
-            {nccBonus > 0 && <p className="text-sm mt-1">NCC bonus +{nccBonus} → {(result.meritScore + nccBonus).toFixed(2)} (normalised marks par judta hai)</p>}
+            {nccBonus > 0 && <p className="text-sm mt-1">NCC bonus +{nccBonus} → {(result.meritScore + nccBonus).toFixed(2)} (added to the normalised marks)</p>}
             {normEst != null
-              ? <p className="text-sm mt-1">Normalised estimate (equipercentile, crowd data): <b>{normEst}</b> — estimate hai, official SSC normalised marks nahi.</p>
-              : <p className="text-sm mt-1 opacity-80">Normalised estimate ke liye aur students ka data chahiye — SSC equipercentile method se normalisation karta hai, exact marks ek sheet se nahi nikalte.</p>}
+              ? <p className="text-sm mt-1">Normalised estimate (equipercentile, crowd data): <b>{normEst}</b> — this is an estimate, not the official SSC normalised score.</p>
+              : <p className="text-sm mt-1 opacity-80">More student data is needed for a normalised estimate. SSC uses the equipercentile method, so exact normalised marks cannot be derived from a single sheet.</p>}
             {pool?.rank || pool?.shift_rank
               ? <p className="text-sm mt-1">Live rank among students who checked here: <b>#{pool.rank || pool.shift_rank}</b></p>
-              : <p className="text-sm mt-1 opacity-80">Live rank: early data — jaise-jaise students check karenge, state/category rank yahan dikhega.</p>}
+              : <p className="text-sm mt-1 opacity-80">Live rank: early data. As more students check their scores, the state and category rank will appear here.</p>}
           </div>
 
           {result.sessionI && (
             <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Session-I (Qualifying Only)</h4>
-              <p className="text-sm text-[#486581] mt-1">{result.sessionI.score}/{result.sessionI.max} · Qualifying chahiye {qualPct}% = {(result.sessionI.max * qualPct / 100).toFixed(1)} marks ({category}) — <b>{result.sessionI.score >= result.sessionI.max * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. Session-I ke marks merit mein nahi judte.</p>
+              <p className="text-sm text-[#486581] mt-1">{result.sessionI.score}/{result.sessionI.max} · Qualifying mark: {qualPct}% = {(result.sessionI.max * qualPct / 100).toFixed(1)} marks ({category}) — <b>{result.sessionI.score >= result.sessionI.max * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. Session-I marks are not counted in the merit score.</p>
               <p className="text-sm text-[#486581] mt-1">Session-II qualifying: {qualPct}% = {(150 * qualPct / 100).toFixed(1)}/150 — <b>{result.meritScore >= 150 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b></p>
             </div>
           )}
           {examId === 'ssc-gd' && (
             <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Minimum Qualifying</h4>
-              <p className="text-sm text-[#486581] mt-1">{category} ke liye {qualPct}% = {(160 * qualPct / 100).toFixed(0)}/160 — <b>{result.meritScore >= 160 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. Ye floor hai, asal cutoff state/area/gender/category se banta hai.</p>
+              <p className="text-sm text-[#486581] mt-1">For {category}: {qualPct}% = {(160 * qualPct / 100).toFixed(0)}/160 — <b>{result.meritScore >= 160 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. This is the qualifying floor; the actual cutoff is decided by state, area, gender and category.</p>
             </div>
           )}
 
@@ -352,7 +352,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       {service === 'previous' && (
         <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
           <h3 className="font-extrabold text-[#102A43]">Previous Checks</h3>
-          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">Abhi koi check saved nahi hai. Pehle score check karein — naam aur exam ke saath yahan yaad rahega.</p>}
+          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">No checks are saved yet. Check your score first and it will be remembered here with the name and exam.</p>}
           {previous.map((p) => (
             <div key={p.id} className="flex justify-between py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
               <span><b className="text-[#102A43]">{p.nickname || p.candidateName || 'Student'}</b>
@@ -367,12 +367,12 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
         <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
           <h3 className="font-extrabold text-[#102A43]">{service === 'challenge' ? 'Friend Challenge' : 'Objection Helper'}</h3>
           {service === 'objection' ? (
-            <p className="text-sm text-[#486581]">SSC objection sirf ssc.gov.in login se hota hai, <b>₹50 per question</b>, aam taur par 3–5 din ki window mein. Galat sawal ka number, sahi jawab aur saboot taiyaar rakhein. Final answer key par objection nahi hota. Pehle score check karein, phir galat sawalon ki list result mein milegi.</p>
+            <p className="text-sm text-[#486581]">SSC objections can be submitted only through your ssc.gov.in login, at <b>₹50 per question</b>, usually within a 3–5 day window. Keep the question number, the correct answer and supporting evidence ready. Objections are not accepted against the final answer key. Check your score first; the list of incorrect questions will then appear in your result.</p>
           ) : (
-            <p className="text-sm text-[#486581]">Pehle apna score check karein, phir result se dost ko challenge bhejein — dost apna check karke tulna karega.</p>
+            <p className="text-sm text-[#486581]">Check your score first, then challenge a friend from your result. Your friend can check their own score and compare.</p>
           )}
           <button onClick={() => setService(result ? 'result' : 'check')} className="rounded-xl bg-[#C24E0A] text-white font-extrabold px-5 py-3">
-            {result ? 'Result par wapas' : 'Check Score & Rank'}
+            {result ? 'Back to Result' : 'Check Score & Rank'}
           </button>
         </section>
       )}
@@ -380,15 +380,15 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       {service === 'public' && (
         <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
           <h3 className="font-extrabold text-[#102A43]">State-wise Cutoff & Toppers — {exam.label}</h3>
-          <p className="text-sm text-[#486581]">Bina answer key check kiye, bina login — students, YouTubers, bloggers aur teachers ke liye. {exam.cutoffNote}</p>
+          <p className="text-sm text-[#486581]">No answer-key check and no login required — for students, YouTubers, bloggers and teachers. {exam.cutoffNote}</p>
           {sliceFields}
-          {!stateCode && <p className="text-sm font-semibold text-[#B45309]">Apna state chunein — cutoff state-wise banta hai, All-India cutoff nahi dikhayenge.</p>}
-          {publicData?.error && <p className="text-sm text-[#486581]">Data abhi load nahi ho paya. Thodi der baad phir dekhein.</p>}
+          {!stateCode && <p className="text-sm font-semibold text-[#B45309]">Select your state. The cutoff is decided state-wise, so no All-India cutoff is shown.</p>}
+          {publicData?.error && <p className="text-sm text-[#486581]">The data could not be loaded. Please try again shortly.</p>}
           {publicData && !publicData.error && (
             <div className="text-sm text-[#243B53] space-y-2">
               <p>Students checked ({sliceLabel}): <b>{publicData.slice?.n ?? publicData.n ?? 0}</b></p>
               {(publicData.slice?.n ?? publicData.n ?? 0) < 30
-                ? <p className="font-semibold text-[#B45309]">Early data — pakka cutoff estimate ke liye aur students ka check karna zaroori hai. Banawati number nahi dikhayenge.</p>
+                ? <p className="font-semibold text-[#B45309]">Early data — more students need to check their scores before a reliable cutoff estimate is possible. We do not display invented figures.</p>
                 : <p>Average marks: <b>{publicData.slice?.avg ?? '—'}</b> · Top score: <b>{publicData.slice?.top ?? '—'}</b></p>}
               {Array.isArray(publicData.top10) && publicData.top10.length > 0 && (
                 <div>{publicData.top10.slice(0, 10).map((t, i) => (

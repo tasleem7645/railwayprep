@@ -346,8 +346,8 @@ export default function UserDashboardModal({
           await reg.showNotification('RailwayPrep Exam & SM-2 Alerts Enabled ✓', {
             body:
               dueCount > 0
-                ? `21-RRB Notices live milenge + Aaj ke ${dueCount} Due Mistakes revision ke liye ready hain!`
-                : '21-RRB Official Notices, Answer Keys aur Daily Quiz updates live milenge.',
+                ? `Get live updates from all 21 RRBs, plus ${dueCount} due mistakes ready for revision today.`
+                : 'Get live official notices, answer keys and Daily Quiz updates from all 21 RRBs.',
             icon: '/icons/icon-192.png',
           });
         }
@@ -515,7 +515,7 @@ export default function UserDashboardModal({
         throw new Error(detail);
       }
       if (data?.configured === false) {
-        setAdminMsg('ℹ️ Supabase me GSHEETS_WEBHOOK_URL secret abhi set nahi hai. Tab tak niche Export CSV / ITR Statement PDF 1-click me download karein!');
+        setAdminMsg('The GSHEETS_WEBHOOK_URL secret is not set in Supabase yet. Until then, download the Export CSV or ITR Statement PDF below in one click.');
       } else if (data?.ok) {
         const sr = data.sheet_response || {};
         setAdminMsg(`✅ Google Sheet synced! (${sr.payments_synced ?? payments.length} payments + ${sr.users_synced ?? allProfiles.length} users updated)`);
@@ -542,9 +542,9 @@ export default function UserDashboardModal({
         throw new Error(detail);
       }
       if (data?.setup_needed === 'TELEGRAM_ADMIN_BOT_TOKEN') {
-        setAdminMsg('ℹ️ Supabase Secrets mein TELEGRAM_ADMIN_BOT_TOKEN (naya private Admin Bot token) aur TELEGRAM_ADMIN_CHAT_ID add karein, phir dobara dabayein.');
+        setAdminMsg('Add TELEGRAM_ADMIN_BOT_TOKEN (the new private Admin Bot token) and TELEGRAM_ADMIN_CHAT_ID in Supabase Secrets, then try again.');
       } else if (data?.ok) {
-        setAdminMsg(`🤖 Telegram Admin Bot @${data.bot_username || 'AdminBot'} 24x7 Webhook Activated! Ab Telegram mein /pending ya /stats bhejein.`);
+        setAdminMsg(`Telegram Admin Bot @${data.bot_username || 'AdminBot'} webhook activated. Send /pending or /stats in Telegram.`);
       } else {
         setAdminMsg(`⚠️ Bot webhook setup error: ${data?.error || data?.telegram_response?.description || 'Check secrets'}`);
       }
@@ -1216,7 +1216,7 @@ export default function UserDashboardModal({
 
                     <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`🚂 Bhai Railway ALP / NTPC / Group D ke 1,075+ mock tests real TCS iON CBT interface mein FREE practice karne ke liye mere invite link se join karo 👇\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`Practise 1,075+ free Railway ALP, NTPC and Group D mock tests in a real TCS iON CBT-style interface. Join using my invite link:\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
@@ -2117,7 +2117,7 @@ export default function UserDashboardModal({
                     <div className="py-10 text-center text-xs text-[#5B6570]">Loading question reports...</div>
                   ) : questionReports.filter((r) => reportFilter === 'all' || r.status === 'open').length === 0 ? (
                     <div className="py-10 text-center rounded-2xl bg-white border border-[#DFE3E8] text-xs text-[#5B6570]">
-                      Koi {reportFilter === 'open' ? 'open ' : ''}question error report nahi hai. Sab clean hai!
+                      There are no {reportFilter === 'open' ? 'open ' : ''}question error reports. Everything is clear.
                     </div>
                   ) : (
                     <div className="space-y-2.5">
