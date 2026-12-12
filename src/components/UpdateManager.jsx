@@ -103,7 +103,7 @@ export default function UpdateManager({ critical = false }) {
     <div
       role="status"
       aria-live="polite"
-      className="fixed left-3 right-3 sm:left-auto sm:right-5 bottom-[var(--rp-pwa-bottom)] sm:bottom-[76px] z-[var(--rp-z-pwa)] sm:max-w-sm print:hidden rounded-lg bg-[#102A43] border border-[#F06414] shadow-[0_8px_28px_rgba(16,42,67,0.28)] p-3.5 flex items-center gap-3"
+      className="fixed left-3 right-3 sm:left-auto sm:right-5 bottom-[var(--rp-pwa-bottom)] sm:bottom-[76px] z-[var(--rp-z-pwa)] sm:max-w-sm print:hidden rounded-lg bg-[#102A43] border border-[#C24E0A] shadow-[0_8px_28px_rgba(16,42,67,0.28)] p-3.5 flex items-center gap-3"
     >
       <div className="min-w-0 flex-1">
         <div className="text-[14px] font-bold text-white">New version available</div>
@@ -116,7 +116,7 @@ export default function UpdateManager({ critical = false }) {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="shrink-0 min-h-[42px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-sm font-semibold cursor-pointer touch-manipulation"
+        className="shrink-0 min-h-[42px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white text-sm font-semibold cursor-pointer touch-manipulation"
       >
         Refresh
       </button>

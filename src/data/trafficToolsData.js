@@ -135,43 +135,43 @@ export const SYLLABUS_TRACKER_EXAMS = [
 export const FORM_REJECTION_CHECKS = [
   {
     id: 'plain_bg_photo',
-    question: 'क्या आपकी पासपोर्ट फ़ोटो सादे सफ़ेद/हल्के बैकग्राउंड (Plain Light Background) में बिना चश्मे (No Goggles/Dark Glasses) व बिना टोपी के स्पष्ट चेहरा दिखाती है?',
-    fixTip: 'चश्मे, सेल्फ़ी या रंगीन/अँधेरे बैकग्राउंड वाली फ़ोटो RRB स्क्रीनिंग में सीधे रिजेक्ट कर दी जाती है।',
+    question: 'Does your passport photo show your face clearly against a plain white or light background, without glasses, dark goggles or a cap?',
+    fixTip: 'Photos with glasses, selfies, or a coloured or dark background are rejected directly in RRB screening.',
   },
   {
     id: 'photo_kb_size',
-    question: 'क्या आपकी फ़ोटो JPEG/JPG फ़ॉर्मेट में आधिकारिक साइज़ सीमा (20 KB – 50 KB या विज्ञापन अनुसार 30–70 KB) के भीतर है?',
-    fixTip: 'गलत फ़ाइल फॉर्मेट या साइज सीमा से बाहर होने पर अपलोड फ़ेल या अमान्य रेंडर हो सकता है। ऊपर Photo Resizer से सही KB बनाएँ।',
+    question: 'Is your photo in JPEG/JPG format and within the official size limit (20-50 KB, or 30-70 KB as stated in the notification)?',
+    fixTip: 'A wrong file format or a size outside the limit can fail the upload or render as invalid. Use the Photo Resizer tool to get the exact KB size.',
   },
   {
     id: 'running_signature',
-    question: 'क्या आपका सिग्नेचर सादे सफ़ेद कागज़ पर काले पेन से रनिंग हैंड में है (सभी अक्षर CAPITAL BLOCK LETTERS में तो नहीं हैं)?',
-    fixTip: 'RRB नियमों के अनुसार ALL CAPITAL LETTERS में लिखा गया सिग्नेचर अमान्य (Invalid) माना जाता है।',
+    question: 'Is your signature in running hand with a black pen on plain white paper (not in all CAPITAL BLOCK LETTERS)?',
+    fixTip: 'Under RRB rules, a signature written in ALL CAPITAL LETTERS is treated as invalid.',
   },
   {
     id: 'signature_kb_size',
-    question: 'क्या सिग्नेचर की इमेज क्रॉप होकर बिल्कुल साफ़ है और 10 KB – 40 KB JPEG रेंज में है?',
-    fixTip: 'धुँधले, कटे हुए या छाया वाले सिग्नेचर से Admit Card/DV पर वेरिफ़िकेशन रुक सकता है।',
+    question: 'Is the signature image cropped cleanly and within the 10-40 KB JPEG range?',
+    fixTip: 'A blurred, cropped-out or shadowed signature can stop verification at the admit-card or document-verification stage.',
   },
   {
     id: 'single_rrb_zone',
-    question: 'क्या आपने एक CEN विज्ञापन के तहत केवल 1 ही RRB ज़ोन में एक ही आवेदन जमा किया है?',
-    fixTip: 'एक ही व्यक्ति द्वारा एक से अधिक RRB ज़ोन में फॉर्म भरने पर सभी आवेदन रद्द (Debar/Reject) किए जा सकते हैं।',
+    question: 'Have you submitted only one application, to only one RRB zone, under this CEN notification?',
+    fixTip: 'If the same candidate applies to more than one RRB zone, all applications can be rejected and the candidate debarred.',
   },
   {
     id: 'name_dob_match',
-    question: 'क्या आवेदन में भरा नाम, पिता का नाम और जन्म-तिथि बिल्कुल आपकी 10वीं (Matriculation) मार्कशीट से अक्षरशः मेल खाती है?',
-    fixTip: 'स्पेलिंग या जन्म-तिथि में मामूली अंतर भी आगे Document Verification में भारी समस्या लाता है।',
+    question: 'Do the name, father\'s name and date of birth in your application match your Class 10 (matriculation) marksheet exactly, letter by letter?',
+    fixTip: 'Even a small difference in spelling or date of birth causes serious problems later at document verification.',
   },
   {
     id: 'central_category_cert',
-    question: 'यदि आपने OBC-NCL, EWS या SC/ST आरक्षण चुना है, तो क्या आपके पास निर्धारित कट-ऑफ़ से पहले का Central Govt (भारत सरकार) प्रारूप प्रमाणपत्र है?',
-    fixTip: 'केवल राज्य सरकार वाला OBC प्रमाणपत्र रेलवे की केंद्रीय भर्ती (DV) में स्वीकार नहीं होता।',
+    question: 'If you selected OBC-NCL, EWS or SC/ST reservation, do you have a Central Government format certificate issued before the prescribed cut-off?',
+    fixTip: 'A State Government OBC certificate alone is not accepted in central railway recruitment at document verification.',
   },
   {
     id: 'qualification_complete',
-    question: 'क्या फॉर्म की अंतिम तिथि (Closing Date) तक आपकी आवश्यक डिग्री / ITI / डिप्लोमा का अंतिम परिणाम घोषित हो चुका था?',
-    fixTip: 'Appearing छात्र आमतौर पर पात्र नहीं होते — अंतिम तिथि तक उत्तीर्ण मार्कशीट आवश्यक होती है।',
+    question: 'Was the final result of your required degree, ITI or diploma declared on or before the application closing date?',
+    fixTip: 'Candidates who are still appearing are usually not eligible; the passed marksheet is required by the closing date.',
   },
 ];
 

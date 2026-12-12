@@ -7,7 +7,14 @@ import {
   Printer, Bookmark, Flag, Send, Swords
 } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
-import { buildCbtChallengeUrl } from '../utils/challengeLinkHelper';
+import {
+  buildCbtChallengeUrl,
+  buildChallengeShareMessage,
+  copyChallengeLink,
+  formatChallengeTime,
+  shareChallengeOnTelegram,
+  shareChallengeOnWhatsApp,
+} from '../utils/challengeLinkHelper';
 import AdBanner from './AdBanner';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
@@ -279,40 +286,72 @@ export default function TestResultModal({
 
   const activeReviewQ = filteredQuestions[reviewIndex] || filteredQuestions[0] || test.questions[0];
 
-  const handleShareChallenge = () => {
-    const name =
-      profile?.full_name ||
-      user?.user_metadata?.full_name ||
-      (user?.email ? user.email.split('@')[0] : 'Aspirant');
+  const [challengerName, setChallengerName] = useState(() => {
+    try {
+      return (
+        localStorage.getItem('railwayprep_challenger_name') ||
+        profile?.full_name ||
+        user?.user_metadata?.full_name ||
+        (user?.email ? user.email.split('@')[0] : 'A RailwayPrep student')
+      );
+    } catch {
+      return profile?.full_name || 'A RailwayPrep student';
+    }
+  });
+  const [copyFeedback, setCopyFeedback] = useState('');
+
+  const buildMyChallenge = () => {
+    const name = (challengerName || '').trim() || 'A RailwayPrep student';
+    try {
+      localStorage.setItem('railwayprep_challenger_name', name);
+    } catch {}
+    // Challenge the same paper: for live/mega payloads the catalog id is the
+    // base paper, so the friend's link always resolves to a real test.
     const url = buildCbtChallengeUrl({
-      testId: test.id,
+      testId: test.baseTestId || test.id,
       testTitle: test.title,
       score: finalScore,
       maxMarks: test.maxMarks,
       accuracy,
       challengerName: name,
+      timeTakenSeconds,
     });
-    const msg = `I scored ${finalScore}/${test.maxMarks} (${accuracy}% accuracy) on "${test.title}" on RailwayPrep. Try the same test and see if you can beat my score: ${url}`;
-    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    const message = buildChallengeShareMessage({
+      challengerName: name,
+      score: finalScore,
+      maxMarks: test.maxMarks,
+      accuracy,
+      testTitle: test.title,
+      url,
+    });
+    return { url, message };
+  };
+
+  const handleShareChallenge = () => {
+    const { message } = buildMyChallenge();
+    shareChallengeOnWhatsApp(message);
   };
 
   const handleShareTelegram = () => {
-    const msg = `I scored ${finalScore}/${test.maxMarks} (${accuracy}% accuracy) on "${test.title}" on RailwayPrep. Try a free CBT mock test:`;
-    window.open(
-      `https://t.me/share/url?url=${encodeURIComponent('https://railwayprep.com/mock-tests')}&text=${encodeURIComponent(msg)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
+    const { url, message } = buildMyChallenge();
+    shareChallengeOnTelegram(url, message);
+  };
+
+  const handleCopyChallenge = async () => {
+    const { url } = buildMyChallenge();
+    const ok = await copyChallengeLink(url);
+    setCopyFeedback(ok ? 'Challenge link copied ✓' : 'Copy failed — long-press the link to copy');
+    window.setTimeout(() => setCopyFeedback(''), 3000);
   };
 
   return (
     <div className="fixed inset-0 z-[70] bg-[#102A43]/60 overflow-y-auto overscroll-contain p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-6 flex justify-center select-none">
-      <div className="w-full max-w-5xl min-w-0 bg-[#F2F4F7] text-[#1C2733] border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-6 my-auto">
+      <div className="w-full max-w-5xl min-w-0 bg-[#F5F8FC] text-[#1C2733] border border-[#E3EAF2] rounded-2xl shadow-[0_8px_32px_rgba(16,42,67,0.18)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-7 my-auto">
         
         {/* Top Header Card */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#DFE3E8]">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-md bg-[#EAF2F8] text-[#102A43] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-[10px] bg-[#EEF3F9] border border-[#E3EAF2] text-[#102A43] flex items-center justify-center shrink-0">
               <Trophy className="w-5 h-5" />
             </div>
             <div>
@@ -326,7 +365,7 @@ export default function TestResultModal({
                 </span>
                 <span className="text-xs text-[#68707A]">{test.shiftDate || 'Official Paper'}</span>
               </div>
-              <h2 className="text-lg font-bold text-[#102A43] mt-0.5 break-words">{test.title}</h2>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A43] tracking-tight mt-1 break-words">{test.title}</h2>
             </div>
           </div>
 
@@ -338,7 +377,7 @@ export default function TestResultModal({
                   layoutMode: 'solved',
                 })
               }
-              className="min-h-[44px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
+              className="min-h-[44px] px-3 py-2 rounded-[10px] justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1D6FB8] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#DFE3E8]"
               title="Generate A4 Bilingual Solved Paper PDF"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -347,85 +386,155 @@ export default function TestResultModal({
             {onOpenMistakes && wrongCount > 0 && (
               <button
                 onClick={onOpenMistakes}
-                className="min-h-[44px] px-3 py-2 rounded-md justify-center text-center bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
+                className="min-h-[44px] px-3 py-2 rounded-[10px] justify-center text-center bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border border-[#EFC4C0]"
                 title="Open Saved Mistake Notebook"
               >
                 <Bookmark className="w-3.5 h-3.5 fill-[#FBEDEB]" />
-                <span>गलतियाँ दोहराएँ ({wrongCount})</span>
+                <span>Review mistakes ({wrongCount})</span>
               </button>
             )}
             <button
               onClick={onRetake}
-              className="min-h-[44px] px-3 py-2 rounded-md justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              className="min-h-[44px] px-3 py-2 rounded-[10px] justify-center text-center bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Retake</span>
             </button>
             <button
               onClick={onClose}
-              className="col-span-2 order-first sm:order-none min-h-[44px] px-4 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+              className="col-span-2 order-first sm:order-none min-h-[44px] px-4 rounded-[10px] bg-[#102A43] hover:bg-[#1B3A5C] text-white text-[13px] font-semibold transition-colors cursor-pointer"
             >
               Exit to Tests
             </button>
           </div>
         </div>
 
-        {/* Optional 1-vs-1 Friend Duel Result Banner */}
-        {test.challengedBy && (
-          <div
-            className={`mt-5 p-4 rounded-lg border flex flex-wrap items-center justify-between gap-3 ${
-              Number(finalScore) > Number(test.challengedBy.score || 0)
-                ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]'
-                : Number(finalScore) === Number(test.challengedBy.score || 0)
-                ? 'bg-[#FFF3E8] border-[#F3C9A8] text-[#B34A08]'
-                : 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]'
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              <Swords className="w-5 h-5 text-[#B34A08] shrink-0" />
-              <div className="text-xs sm:text-sm">
-                <div className="font-bold">
-                  {Number(finalScore) > Number(test.challengedBy.score || 0)
-                    ? `Duel Won! You beat ${test.challengedBy.challengerName}!`
-                    : Number(finalScore) === Number(test.challengedBy.score || 0)
-                    ? `Tie Match with ${test.challengedBy.challengerName}!`
-                    : `Close Duel! ${test.challengedBy.challengerName} leads by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks`}
-                </div>
-                <div className="text-[11px] opacity-85">
-                  You: <b>{finalScore}/{test.maxMarks} ({accuracy}%)</b> vs {test.challengedBy.challengerName}:{' '}
-                  <b>{test.challengedBy.score}/{test.challengedBy.maxMarks} ({test.challengedBy.accuracy}%)</b>
+        {/* Daily Live Test strip: rank comes only from recorded attempts */}
+        {test.isLiveDaily && (
+          <div className="mt-5 p-4 sm:p-5 rounded-2xl border border-[#F0C9A8] bg-white shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Trophy className="w-5 h-5 text-[#B42318] shrink-0" aria-hidden="true" />
+              <div className="text-[13px] text-[#3D4A57]">
+                <div className="font-bold text-[#102A43]">Daily All-India Live Test submitted</div>
+                <div>
+                  {displayPercentile
+                    ? `Live rank ${liveRank ? `#${liveRank}` : ''} · ${displayPercentile} percentile among ${totalParticipants} recorded attempts.`
+                    : hasLiveLeaderboard
+                      ? `Among the first ${totalParticipants} recorded attempt${totalParticipants === 1 ? '' : 's'} on today's live test. Percentile appears after 10 attempts.`
+                      : 'Your live rank will appear here once recorded attempts are available. Log in with a free account to record your rank against your name.'}
                 </div>
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab('leaderboard')}
+              className="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[#102A43] hover:bg-[#1B3A5C] text-white font-bold text-[13px] cursor-pointer touch-manipulation"
+            >
+              View Live Leaderboard
+            </button>
           </div>
+        )}
+
+        {/* Friend Challenge comparison: both scores, accuracy and time */}
+        {test.challengedBy && (
+          <section
+            aria-label="Friend challenge result"
+            className={`mt-5 p-4 sm:p-5 rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] border ${
+              Number(finalScore) > Number(test.challengedBy.score || 0)
+                ? 'bg-[#E7F3EC] border-[#BFDCCB]'
+                : Number(finalScore) === Number(test.challengedBy.score || 0)
+                ? 'bg-[#FFF3E8] border-[#F3C9A8]'
+                : 'bg-[#FBEDEB] border-[#EFC4C0]'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              <Swords className="w-5 h-5 text-[#B34A08] shrink-0" aria-hidden="true" />
+              <h3 className="font-bold text-[15px] text-[#102A43]">
+                {Number(finalScore) > Number(test.challengedBy.score || 0)
+                  ? `You win! You beat ${test.challengedBy.challengerName} by ${(Number(finalScore) - Number(test.challengedBy.score || 0)).toFixed(2)} marks`
+                  : Number(finalScore) === Number(test.challengedBy.score || 0)
+                  ? `It is a tie with ${test.challengedBy.challengerName}!`
+                  : `${test.challengedBy.challengerName} wins by ${(Number(test.challengedBy.score || 0) - Number(finalScore)).toFixed(2)} marks — challenge back!`}
+              </h3>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="p-3.5 rounded-[12px] bg-white border border-[#E3EAF2] text-center">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">You</div>
+                <div className="text-[22px] font-bold text-[#102A43] tabular-nums">
+                  {finalScore} <span className="text-xs font-normal text-[#68707A]">/ {test.maxMarks}</span>
+                </div>
+                <div className="text-[12px] text-[#5B6570] tabular-nums">
+                  {accuracy}% accuracy{formatChallengeTime(timeTakenSeconds) ? ` · ${formatChallengeTime(timeTakenSeconds)}` : ''}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-[12px] bg-white border border-[#E3EAF2] text-center">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] truncate">
+                  {test.challengedBy.challengerName}
+                </div>
+                <div className="text-[22px] font-bold text-[#102A43] tabular-nums">
+                  {test.challengedBy.score} <span className="text-xs font-normal text-[#68707A]">/ {test.challengedBy.maxMarks}</span>
+                </div>
+                <div className="text-[12px] text-[#5B6570] tabular-nums">
+                  {test.challengedBy.accuracy}% accuracy
+                  {formatChallengeTime(test.challengedBy.timeTakenSeconds)
+                    ? ` · ${formatChallengeTime(test.challengedBy.timeTakenSeconds)}`
+                    : ''}
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={handleShareChallenge}
+                className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-[13px] cursor-pointer flex items-center gap-1.5 touch-manipulation transition-colors"
+              >
+                <Share2 className="w-4 h-4" aria-hidden="true" /> Share Result on WhatsApp
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyChallenge}
+                className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-[10px] bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+              >
+                Challenge Back / Another Friend
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('solutions')}
+                className="flex-1 sm:flex-none justify-center min-h-[48px] px-4 py-2.5 rounded-[10px] bg-white hover:bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-[13px] cursor-pointer touch-manipulation"
+              >
+                View Solutions
+              </button>
+            </div>
+            {copyFeedback && <p className="mt-2 text-[12.5px] font-semibold text-[#1E7A46]" role="status">{copyFeedback}</p>}
+          </section>
         )}
 
         {/* 4 Key Stat Badges */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
-          <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+          <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">Total Score</div>
-            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">
+            <div className="text-[26px] leading-tight font-extrabold text-[#102A43] mt-1 tabular-nums">
               {finalScore} <span className="text-xs text-[#68707A] font-normal">/ {test.maxMarks}</span>
             </div>
             <div className="text-[10px] text-[#1D6FB8] font-medium mt-0.5">With -0.33 negative marking</div>
           </div>
 
-          <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+          <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">Accuracy</div>
-            <div className="text-[22px] leading-tight font-bold text-[#1E7A46] mt-1 tabular-nums">{accuracy}%</div>
-            <div className="text-[10px] text-[#1E7A46] font-medium mt-0.5">{correctCount} Correct • {wrongCount} Wrong</div>
+            <div className="text-[26px] leading-tight font-extrabold text-[#102A43] mt-1 tabular-nums">{accuracy}%</div>
+            <div className="text-[11px] font-semibold mt-0.5"><span className="text-[#1E7A46]">{correctCount} Correct</span><span className="text-[#68707A]"> • {wrongCount} Wrong</span></div>
           </div>
 
-          <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+          <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center gap-1.5">
               <span>{displayPercentile ? 'Live Percentile' : 'Leaderboard'}</span>
               {hasLiveLeaderboard && (
-                <span className="px-1.5 py-0.2 rounded bg-[#E7F3EC] text-[#1E7A46] text-[9px] font-bold uppercase">
+                <span className="px-1.5 py-0.5 rounded-full bg-[#B42318] text-white text-[9px] font-bold uppercase tracking-wide">
                   LIVE
                 </span>
               )}
             </div>
-            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">
+            <div className="text-[26px] leading-tight font-extrabold text-[#102A43] mt-1 tabular-nums">
               {displayPercentile
                 ? `${displayPercentile}%ile`
                 : hasLiveLeaderboard && liveRank
@@ -453,9 +562,9 @@ export default function TestResultModal({
             </div>
           </div>
 
-          <div className="p-3.5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
+          <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A]">Time Taken</div>
-            <div className="text-[22px] leading-tight font-bold text-[#102A43] mt-1 tabular-nums">{formatTime(timeTakenSeconds)}</div>
+            <div className="text-[26px] leading-tight font-extrabold text-[#102A43] mt-1 tabular-nums">{formatTime(timeTakenSeconds)}</div>
             <div className="text-[10px] text-[#68707A] font-medium mt-0.5">Avg ~{Math.round(timeTakenSeconds / test.questions.length)}s / question</div>
           </div>
         </div>
@@ -464,9 +573,9 @@ export default function TestResultModal({
             before any share/Telegram ask. */}
         <section
           aria-label="What to do next"
-          className="mb-6 rounded-lg border border-[#DFE3E8] bg-white p-4 shadow-[0_1px_2px_rgba(16,42,67,0.06)] sm:p-5"
+          className="mb-6 rounded-2xl border border-[#E3EAF2] bg-white p-4 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] sm:p-5"
         >
-          <h3 className="text-[15px] font-bold text-[#102A43]">What to do next</h3>
+          <h3 className="text-[15px] font-extrabold text-[#102A43]">What to do next</h3>
           <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
             {wrongCount > 0
               ? `Review your ${wrongCount} wrong answer${wrongCount === 1 ? '' : 's'} first — that is where the next marks come from.`
@@ -482,7 +591,7 @@ export default function TestResultModal({
                   setReviewIndex(0);
                   setActiveTab('solutions');
                 }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
               >
                 <Eye className="h-4 w-4" aria-hidden="true" />
                 {`Review wrong answers (${wrongCount})`}
@@ -491,7 +600,7 @@ export default function TestResultModal({
               <button
                 type="button"
                 onClick={() => (onNextMock ? onNextMock() : onClose())}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 Next mock
@@ -500,7 +609,7 @@ export default function TestResultModal({
             {!weakInsight.insufficient && weakInsight.weakest[0]?.pyqLink ? (
               <a
                 href={weakInsight.weakest[0].pyqLink.href}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
               >
                 <Target className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {`Practise weakest topic: ${weakInsight.weakest[0].chapter}`}
@@ -514,7 +623,7 @@ export default function TestResultModal({
                   setReviewIndex(0);
                   setActiveTab('solutions');
                 }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#C9DCEC] bg-[#EAF2F8] px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#DCEBF6] cursor-pointer"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 Review all solutions
@@ -524,7 +633,7 @@ export default function TestResultModal({
               <button
                 type="button"
                 onClick={() => (onNextMock ? onNextMock() : onClose())}
-                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 Next mock
@@ -538,23 +647,35 @@ export default function TestResultModal({
             they now have one prominent, labelled home (no duplicates). */}
         <section
           aria-label="Share your result"
-          className="mb-6 rounded-lg border border-[#F0C9A8] bg-white p-4 shadow-[0_1px_2px_rgba(16,42,67,0.06)] sm:p-5"
+          className="mb-6 rounded-2xl border border-[#F0C9A8] bg-white p-4 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] sm:p-5"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-[15px] font-bold text-[#102A43]">Share your result</h3>
+            <h3 className="text-[15px] font-extrabold text-[#102A43]">Share your result</h3>
             <p className="text-[13px] tabular-nums text-[#5B6570]">
               Score <strong className="text-[#102A43]">{finalScore} / {test.maxMarks}</strong>
               {' · '}Accuracy <strong className="text-[#102A43]">{accuracy}%</strong>
             </p>
           </div>
           <p className="mt-1 text-[13px] leading-5 text-[#5B6570]">
-            Send your score card to friends, or challenge them to take the same test.
+            Challenge a friend to attempt the same test and beat your score — the link carries your
+            score, accuracy and time taken.
           </p>
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <label className="mt-3 flex flex-col gap-1 text-[12px] font-semibold text-[#5B6570]">
+            Your name on the challenge
+            <input
+              type="text"
+              value={challengerName}
+              onChange={(e) => setChallengerName(e.target.value.slice(0, 40))}
+              maxLength={40}
+              className="min-h-[44px] rounded-[10px] border border-[#C3CCD4] bg-white px-3 py-2 text-sm font-semibold text-[#102A43] outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/25"
+              placeholder="A RailwayPrep student"
+            />
+          </label>
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setIsShareCardOpen(true)}
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-[#FFF3E8] px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFE8D6] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#F3C9A8] bg-[#FFF3E8] px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFE8D6] cursor-pointer"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               Share score card
@@ -562,20 +683,28 @@ export default function TestResultModal({
             <button
               type="button"
               onClick={handleShareChallenge}
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#F3C9A8] bg-white px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFF3E8] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#F3C9A8] bg-white px-4 py-2.5 text-sm font-bold text-[#B34A08] hover:bg-[#FFF3E8] cursor-pointer"
             >
               <Swords className="h-4 w-4" aria-hidden="true" />
-              Challenge a friend
+              Challenge on WhatsApp
             </button>
             <button
               type="button"
               onClick={handleShareTelegram}
-              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-md border border-[#C9DCEC] bg-white px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#EAF2F8] cursor-pointer"
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#C9DCEC] bg-white px-4 py-2.5 text-sm font-bold text-[#1D6FB8] hover:bg-[#EAF2F8] cursor-pointer"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
-              Share on Telegram
+              Challenge on Telegram
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyChallenge}
+              className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[10px] border border-[#C3CCD4] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F6F8F9] cursor-pointer"
+            >
+              Copy challenge link
             </button>
           </div>
+          {copyFeedback && <p className="mt-2 text-[12.5px] font-semibold text-[#1E7A46]" role="status">{copyFeedback}</p>}
           <TelegramCta
             placement="test-result"
             className="mt-3"
@@ -588,12 +717,12 @@ export default function TestResultModal({
         <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
 
         {/* Tab Switcher: Overview vs Live Leaderboard vs Detailed Solutions */}
-        <div className="flex border-b border-[#DFE3E8] mb-6 overflow-x-auto no-scrollbar">
+        <div className="flex bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] px-2 mb-6 overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('overview')}
             className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'overview'
-                ? 'border-[#F06414] text-[#102A43]'
+                ? 'border-[#C24E0A] text-[#102A43]'
                 : 'border-transparent text-[#68707A] hover:text-[#102A43]'
             }`}
           >
@@ -605,14 +734,14 @@ export default function TestResultModal({
               onClick={() => setActiveTab('leaderboard')}
               className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
                 activeTab === 'leaderboard'
-                  ? 'border-[#F06414] text-[#102A43]'
+                  ? 'border-[#C24E0A] text-[#102A43]'
                   : 'border-transparent text-[#68707A] hover:text-[#102A43]'
               }`}
             >
               <Trophy className="w-4 h-4" />
               <span>Live Leaderboard</span>
               {hasLiveLeaderboard && (
-                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#FFF3E8] text-[#B34A08] text-[10px] font-bold">
+                <span className="px-1.5 py-0.5 rounded-[8px] bg-[#FFF3E8] text-[#B34A08] text-[10px] font-bold">
                   {totalParticipants}
                 </span>
               )}
@@ -622,7 +751,7 @@ export default function TestResultModal({
             onClick={() => setActiveTab('solutions')}
             className={`min-h-[44px] px-4 sm:px-5 py-2.5 text-xs font-bold border-b-2 transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
               activeTab === 'solutions'
-                ? 'border-[#F06414] text-[#102A43]'
+                ? 'border-[#C24E0A] text-[#102A43]'
                 : 'border-transparent text-[#68707A] hover:text-[#102A43]'
             }`}
           >
@@ -633,13 +762,13 @@ export default function TestResultModal({
 
         {/* TAB CONTENT 1: OVERVIEW, CUTOFF METER & SECTION BREAKDOWN */}
         {activeTab === 'overview' && (
-          <div className="space-y-4">
+          <div className="space-y-5">
             {/* Expected Cutoff Meter */}
             <ExpectedCutoffCard test={test} finalScore={finalScore} />
 
             {/* Section Breakdown Table */}
-            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
-              <h3 className="text-sm font-bold text-[#1C2733] mb-3 flex items-center gap-2">
+            <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
+              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-3 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#1D6FB8]" />
                 <span>Section-Wise Performance Breakdown</span>
               </h3>
@@ -669,8 +798,8 @@ export default function TestResultModal({
                           <td className="py-3 text-center text-[#68707A]">{stats.unattempted}</td>
                           <td className="py-3 text-center font-semibold text-[#1C2733]">
                             <span className="tabular-nums">{secAcc}%</span>
-                            <span className="block mx-auto mt-1 h-1 w-16 rounded-[4px] bg-[#E4E9EF] overflow-hidden">
-                              <span className="block h-full rounded-full bg-[#102A43]" style={{ width: `${secAcc}%` }} />
+                            <span className="block mx-auto mt-1.5 h-1.5 w-16 rounded-full bg-[#E4E9EF] overflow-hidden">
+                              <span className={`block h-full rounded-full ${secAcc >= 75 ? 'bg-[#1E7A46]' : secAcc >= 50 ? 'bg-[#102A43]' : 'bg-[#C24E0A]'}`} style={{ width: `${secAcc}%` }} />
                             </span>
                           </td>
                           <td className="py-3 text-right font-bold text-[#1D6FB8]">+{secMarks}</td>
@@ -683,9 +812,9 @@ export default function TestResultModal({
             </div>
 
             {/* Advanced analysis: guess analysis, likely error reasons, what-if */}
-            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
-              <h3 className="text-sm font-bold text-[#1C2733] mb-1 flex items-center gap-2">
-                <Target className="w-4 h-4 text-[#F06414]" />
+            <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
+              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-1 flex items-center gap-2">
+                <Target className="w-4 h-4 text-[#C24E0A]" />
                 <span>Guess Analysis — Did Guessing Help or Hurt?</span>
               </h3>
               {!advanced.guessAnalysis.hasConfidenceData ? (
@@ -697,7 +826,7 @@ export default function TestResultModal({
               ) : (
                 <>
                   <div className="grid grid-cols-2 gap-3 mt-3">
-                    <div className="p-3 rounded-md bg-[#E7F3EC] border border-[#BFDCCB]">
+                    <div className="p-3.5 rounded-[12px] bg-[#E7F3EC] border border-[#BFDCCB]">
                       <div className="text-[11px] font-bold uppercase tracking-wide text-[#1E7A46]">Sure answers</div>
                       <div className="text-lg font-bold text-[#102A43] mt-0.5 tabular-nums">
                         {advanced.guessAnalysis.sure.accuracy ?? '—'}%
@@ -708,7 +837,7 @@ export default function TestResultModal({
                         {advanced.guessAnalysis.sure.netMarks >= 0 ? '+' : ''}{advanced.guessAnalysis.sure.netMarks} marks
                       </div>
                     </div>
-                    <div className="p-3 rounded-md bg-[#FFF3E8] border border-[#F3C9A8]">
+                    <div className="p-3.5 rounded-[12px] bg-[#FFF3E8] border border-[#F3C9A8]">
                       <div className="text-[11px] font-bold uppercase tracking-wide text-[#B34A08]">Marked guesses</div>
                       <div className="text-lg font-bold text-[#102A43] mt-0.5 tabular-nums">
                         {advanced.guessAnalysis.guess.accuracy ?? '—'}%
@@ -721,7 +850,7 @@ export default function TestResultModal({
                     </div>
                   </div>
                   {advanced.guessAnalysis.advice && (
-                    <p className="mt-3 text-[13px] leading-5 text-[#1C2733] bg-[#F7F9FB] border border-[#DFE3E8] rounded-md px-3 py-2.5">
+                    <p className="mt-3 text-[13px] leading-5 text-[#1C2733] bg-[#F5F8FC] border border-[#E3EAF2] rounded-[12px] px-3.5 py-2.5">
                       {advanced.guessAnalysis.advice}
                     </p>
                   )}
@@ -744,7 +873,7 @@ export default function TestResultModal({
                   </p>
                   <div className="mt-3 space-y-2.5">
                     {advanced.errorReasons.map((cat) => (
-                      <div key={cat.id} className="p-3 rounded-md border border-[#DFE3E8] bg-white">
+                      <div key={cat.id} className="p-3.5 rounded-[12px] border border-[#E3EAF2] bg-[#F5F8FC]">
                         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                           <span className="text-[13px] font-bold text-[#1C2733]">{cat.label}</span>
                           <span className="text-[11px] font-bold text-[#B42318] tabular-nums">
@@ -758,7 +887,7 @@ export default function TestResultModal({
                               key={item.id}
                               type="button"
                               onClick={() => jumpToQuestionInSolutions(item.id)}
-                              className="min-h-[36px] px-2.5 rounded-md bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#102A43] border border-[#DFE3E8] text-[11px] font-bold cursor-pointer tabular-nums"
+                              className="min-h-[36px] px-2.5 rounded-[8px] bg-white hover:bg-[#EEF3F9] text-[#102A43] border border-[#D7E1EC] text-[11px] font-bold cursor-pointer tabular-nums"
                             >
                               Q.{item.qNo}
                             </button>
@@ -791,9 +920,9 @@ export default function TestResultModal({
                           type="button"
                           onClick={() => setSelectedScenario(isSelected ? null : scenario.id)}
                           aria-pressed={isSelected}
-                          className={`min-h-[44px] text-left p-3 rounded-md border transition-colors cursor-pointer ${
+                          className={`min-h-[44px] text-left p-3.5 rounded-[12px] border transition-colors cursor-pointer ${
                             isSelected
-                              ? 'border-[#F06414] bg-[#FFF3E8]'
+                              ? 'border-[#C24E0A] bg-[#FFF3E8]'
                               : 'border-[#DFE3E8] bg-white hover:bg-[#F7F9FB]'
                           }`}
                         >
@@ -824,7 +953,7 @@ export default function TestResultModal({
                     })}
                   </div>
                   {selectedScenario && (
-                    <p className="mt-2.5 text-[12px] leading-5 text-[#5B6570] bg-[#F7F9FB] border border-[#DFE3E8] rounded-md px-3 py-2.5">
+                    <p className="mt-2.5 text-[12px] leading-5 text-[#5B6570] bg-[#F5F8FC] border border-[#E3EAF2] rounded-[12px] px-3.5 py-2.5">
                       {advanced.whatIf.find((s) => s.id === selectedScenario)?.note}
                     </p>
                   )}
@@ -833,29 +962,29 @@ export default function TestResultModal({
             </div>
 
             {/* Weak-topic insight from this attempt's actual answers */}
-            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)]">
-              <h3 className="text-sm font-bold text-[#1C2733] mb-1 flex items-center gap-2">
+            <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
+              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-1 flex items-center gap-2">
                 <Target className="w-4 h-4 text-[#B42318]" />
-                <span>कमज़ोर विषय (Weak Topics) — इस टेस्ट से</span>
+                <span>Weak Topics from This Test</span>
               </h3>
               {weakInsight.insufficient ? (
                 <p className="text-xs text-[#68707A] leading-relaxed">
                   {weakInsight.attemptedTotal < 10
-                    ? `Sirf ${weakInsight.attemptedTotal} sawal attempt hue — kamzor topic pakadne ke liye kam se kam 10 sawal attempt karein. Ek full mock ke baad yahan sabse kam accuracy wale chapters dikhenge.`
-                    : 'Is test mein koi chapter aisa nahi jisme 2+ sawal galat hue hon — ya to accuracy achhi hai, ya galtiyan alag-alag chapters mein bikhri hain. Galti diary mein wrong sawal dohra lein.'}
+                    ? `Only ${weakInsight.attemptedTotal} questions were attempted — attempt at least 10 questions to identify weak topics. After a full mock, your lowest-accuracy chapters will appear here.`
+                    : 'No chapter in this test has 2 or more wrong answers — either your accuracy is strong, or the mistakes are spread across chapters. Revise the wrong questions in your mistake diary.'}
                 </p>
               ) : (
                 <>
                   <p className="text-[11px] text-[#68707A] mb-3">
-                    Sabse kam accuracy wale chapters pehle — notes padhein, phir usi topic ke PYQ solve karein.
+                    Lowest-accuracy chapters first — read the notes, then solve PYQs from the same topic.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {weakInsight.weakest.map((w) => (
-                      <div key={`${w.subject}::${w.chapter}`} className="p-3 rounded-md bg-[#FBEDEB] border border-[#EFC4C0]">
+                      <div key={`${w.subject}::${w.chapter}`} className="p-3.5 rounded-[12px] bg-[#FBEDEB] border border-[#EFC4C0]">
                         <div className="text-[11px] font-semibold text-[#68707A]">{w.subject}</div>
                         <div className="text-[13px] font-bold text-[#1C2733] leading-snug mt-0.5">{w.chapter}</div>
                         <div className="text-[11px] text-[#B42318] font-semibold mt-1 tabular-nums">
-                          {w.accuracy}% accuracy · {w.correct} sahi / {w.wrong} galat ({w.attempted} attempt)
+                          {w.accuracy}% accuracy · {w.correct} correct / {w.wrong} wrong ({w.attempted} attempted)
                         </div>
                         <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[12px]">
                           {w.notesLink && (
@@ -871,10 +1000,10 @@ export default function TestResultModal({
             </div>
 
             {/* Speed & Silly-Mistake Analytics ("You vs Ideal Benchmark") */}
-            <div className="p-5 rounded-lg bg-white border border-[#C9DCEC] space-y-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#1C2733] flex items-center gap-2">
+                  <h3 className="text-[15px] font-extrabold text-[#102A43] flex items-center gap-2">
                     <Clock className="w-4 h-4 text-[#1D6FB8]" />
                     <span>Per-Question Speed & Silly-Mistake Radar (You vs Ideal Pace)</span>
                   </h3>
@@ -883,32 +1012,32 @@ export default function TestResultModal({
                   </p>
                 </div>
                 {speedReport.hasRealTiming && (
-                  <div className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white border border-[#DFE3E8] text-[#1C2733]">
+                  <div className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F5F8FC] border border-[#E3EAF2] text-[#1C2733]">
                     Tracked: <span className="text-[#1D6FB8]">{formatShortSec(speedReport.totalTrackedSec)}</span>
                   </div>
                 )}
               </div>
 
               {!speedReport.hasRealTiming ? (
-                <div className="p-3.5 rounded-md bg-white border border-[#DFE3E8] text-xs text-[#68707A]">
-                  Is purane saved attempt mein per-question timing record nahi thi — naye CBT mocks submit karne par har sawal ka speed aur silly-mistake breakdown yahan automatic dikhega.
+                <div className="p-3.5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] text-xs text-[#68707A]">
+                  Per-question timing was not recorded for this saved attempt. Submit a new CBT mock and the speed and silly-mistake breakdown for every question will appear here automatically.
                 </div>
               ) : (
                 <>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
+                    <div className="p-3.5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2]">
                       <div className="text-[11px] text-[#68707A] font-semibold">Avg Speed (Right Qs)</div>
                       <div className="text-lg font-bold text-[#1E7A46] mt-0.5">{formatShortSec(speedReport.avgCorrectSec)}</div>
                     </div>
-                    <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
+                    <div className="p-3.5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2]">
                       <div className="text-[11px] text-[#68707A] font-semibold">Avg Speed (Wrong Qs)</div>
                       <div className="text-lg font-bold text-[#B42318] mt-0.5">{formatShortSec(speedReport.avgWrongSec)}</div>
                     </div>
-                    <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
+                    <div className="p-3.5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2]">
                       <div className="text-[11px] text-[#68707A] font-semibold">Time Wasted (Wrong/Skip)</div>
                       <div className="text-lg font-bold text-[#B34A08] mt-0.5">{formatShortSec(speedReport.wastedTimeSec)}</div>
                     </div>
-                    <div className="p-3 rounded-md bg-white border border-[#DFE3E8]">
+                    <div className="p-3.5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2]">
                       <div className="text-[11px] text-[#68707A] font-semibold">Superfast Right</div>
                       <div className="text-lg font-bold text-[#1D6FB8] mt-0.5">{speedReport.buckets.superfastRight.length} Qs</div>
                     </div>
@@ -921,7 +1050,7 @@ export default function TestResultModal({
                     speedReport.buckets.superfastRight.length > 0) && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                       {speedReport.buckets.rushMistakes.length > 0 && (
-                        <div className="p-3.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] space-y-2">
+                        <div className="p-3.5 rounded-[12px] bg-[#FBEDEB] border border-[#EFC4C0] space-y-2">
                           <div className="font-bold text-[#B42318] flex items-center justify-between">
                             <span>Speed / Silly Mistakes (&le;12s Wrong)</span>
                             <span>{speedReport.buckets.rushMistakes.length} Qs</span>
@@ -932,7 +1061,7 @@ export default function TestResultModal({
                                 key={item.id}
                                 type="button"
                                 onClick={() => jumpToQuestionInSolutions(item.id)}
-                                className="px-2 py-1 rounded-lg bg-[#FBEDEB] hover:bg-[#FBEDEB] text-[#B42318] border border-[#EFC4C0] text-[11px] font-bold cursor-pointer"
+                                className="px-2 py-1 rounded-[8px] bg-white hover:bg-[#FBEDEB] text-[#B42318] border border-[#EFC4C0] text-[11px] font-bold cursor-pointer"
                               >
                                 Q.{item.qNo} ({item.seconds}s)
                               </button>
@@ -942,7 +1071,7 @@ export default function TestResultModal({
                       )}
 
                       {speedReport.buckets.overtimeTraps.length > 0 && (
-                        <div className="p-3.5 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] space-y-2">
+                        <div className="p-3.5 rounded-[12px] bg-[#FFF3E8] border border-[#F3C9A8] space-y-2">
                           <div className="font-bold text-[#B34A08] flex items-center justify-between">
                             <span>Time-Waster Traps (Slow Wrong)</span>
                             <span>{speedReport.buckets.overtimeTraps.length} Qs</span>
@@ -953,7 +1082,7 @@ export default function TestResultModal({
                                 key={item.id}
                                 type="button"
                                 onClick={() => jumpToQuestionInSolutions(item.id)}
-                                className="px-2 py-1 rounded-lg bg-[#FFF3E8] hover:bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8] text-[11px] font-bold cursor-pointer"
+                                className="px-2 py-1 rounded-[8px] bg-white hover:bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8] text-[11px] font-bold cursor-pointer"
                               >
                                 Q.{item.qNo} ({formatShortSec(item.seconds)})
                               </button>
@@ -963,7 +1092,7 @@ export default function TestResultModal({
                       )}
 
                       {speedReport.buckets.sunkCostSkips.length > 0 && (
-                        <div className="p-3.5 rounded-md bg-white border border-[#DFE3E8] space-y-2">
+                        <div className="p-3.5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] space-y-2">
                           <div className="font-bold text-[#1C2733] flex items-center justify-between">
                             <span>Sunk-Cost Skips (&ge;45s Skipped)</span>
                             <span>{speedReport.buckets.sunkCostSkips.length} Qs</span>
@@ -974,7 +1103,7 @@ export default function TestResultModal({
                                 key={item.id}
                                 type="button"
                                 onClick={() => jumpToQuestionInSolutions(item.id)}
-                                className="px-2 py-1 rounded-lg bg-[#EEF2F6] hover:bg-[#E2E9F0] text-[#1C2733] border border-[#DFE3E8] text-[11px] font-bold cursor-pointer"
+                                className="px-2 py-1 rounded-[8px] bg-white hover:bg-[#EEF3F9] text-[#1C2733] border border-[#DFE3E8] text-[11px] font-bold cursor-pointer"
                               >
                                 Q.{item.qNo} ({formatShortSec(item.seconds)})
                               </button>
@@ -984,7 +1113,7 @@ export default function TestResultModal({
                       )}
 
                       {speedReport.buckets.superfastRight.length > 0 && (
-                        <div className="p-3.5 rounded-md bg-[#E7F3EC] border border-[#BFDCCB] space-y-2">
+                        <div className="p-3.5 rounded-[12px] bg-[#E7F3EC] border border-[#BFDCCB] space-y-2">
                           <div className="font-bold text-[#1E7A46] flex items-center justify-between">
                             <span>Superfast Accuracy Wins</span>
                             <span>{speedReport.buckets.superfastRight.length} Qs</span>
@@ -995,7 +1124,7 @@ export default function TestResultModal({
                                 key={item.id}
                                 type="button"
                                 onClick={() => jumpToQuestionInSolutions(item.id)}
-                                className="px-2 py-1 rounded-lg bg-[#E7F3EC] hover:bg-[#E7F3EC] text-[#1E7A46] border border-[#BFDCCB] text-[11px] font-bold cursor-pointer"
+                                className="px-2 py-1 rounded-[8px] bg-white hover:bg-[#E7F3EC] text-[#1E7A46] border border-[#BFDCCB] text-[11px] font-bold cursor-pointer"
                               >
                                 Q.{item.qNo} ({item.seconds}s)
                               </button>
@@ -1016,19 +1145,19 @@ export default function TestResultModal({
                         {speedReport.sectionSpeed.map((s) => {
                           const barCls =
                             s.paceStatus === 'slow'
-                              ? 'bg-[#F06414]'
+                              ? 'bg-[#C24E0A]'
                               : s.paceStatus === 'fast'
                               ? 'bg-[#1E7A46]'
                               : 'bg-[#102A43]';
                           return (
-                            <div key={s.section} className="p-2.5 rounded-md bg-white border border-[#DFE3E8] space-y-1.5 text-[11px]">
+                            <div key={s.section} className="p-3 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] space-y-1.5 text-[11px]">
                               <div className="flex items-center justify-between gap-2">
                                 <span className="font-bold text-[#1C2733] truncate">{s.section}</span>
                                 <span className="text-[#1C2733] font-semibold shrink-0">
                                   {formatShortSec(s.totalSec)} ({s.sharePct}%) • ~{s.avgSec}s/Q
                                 </span>
                               </div>
-                              <div className="h-1.5 w-full rounded-[4px] bg-[#EEF2F6] overflow-hidden">
+                              <div className="h-1.5 w-full rounded-full bg-[#E4E9EF] overflow-hidden">
                                 <div
                                   className={`h-full rounded-full ${barCls}`}
                                   style={{ width: `${Math.max(8, Math.min(100, s.sharePct))}%` }}
@@ -1046,7 +1175,7 @@ export default function TestResultModal({
 
             <AiInlineActionCard
               title="AI Weakness Coach & 7-Day Recovery Plan"
-              subtitle="Aapke score, -0.33 errors aur speed timing ke basis par personalized strategy"
+              subtitle="A personalised strategy based on your score, negative-marking errors and speed timing"
               buttonLabel="Generate 7-Day AI Plan"
               payloadBuilder={() => ({
                 mode: 'test_recovery',
@@ -1079,16 +1208,16 @@ export default function TestResultModal({
             />
 
             {/* Quick Action to jump to Solutions */}
-            <div className="p-4 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] flex flex-wrap items-center justify-between gap-4">
+            <div className="p-4 sm:p-5 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h4 className="text-sm font-bold text-[#1C2733]">Review All Questions with Step-by-Step Solutions</h4>
+                <h4 className="text-[15px] font-extrabold text-[#102A43]">Review All Questions with Step-by-Step Solutions</h4>
                 <p className="text-xs text-[#68707A] mt-0.5">
                   Check the answer key, your chosen answers, and bilingual explanations for all {test.questions.length} questions.
                 </p>
               </div>
               <button
                 onClick={() => setActiveTab('solutions')}
-                className="h-[38px] px-5 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] transition-colors flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-semibold text-[13px] transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <span>Open Detailed Solutions</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1117,7 +1246,7 @@ export default function TestResultModal({
           <div className="space-y-5">
             
             {/* Top Review Controls: Filters & Review Language Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-lg bg-white border border-[#DFE3E8]">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
               
               {/* Status Filter Chips */}
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -1134,7 +1263,7 @@ export default function TestResultModal({
                   <button
                     key={f.key}
                     onClick={() => { setSolutionFilter(f.key); setReviewIndex(0); }}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
+                    className={`min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       solutionFilter === f.key
                         ? 'bg-[#102A43] text-white font-semibold'
                         : 'bg-white border border-[#DFE3E8] text-[#1C2733] hover:bg-[#F7F9FB]'
@@ -1150,7 +1279,7 @@ export default function TestResultModal({
                 <span className="text-xs text-[#68707A]">View Solution in:</span>
                 <button
                   onClick={() => setReviewLang(reviewLang === 'hi' ? 'en' : 'hi')}
-                  className="px-3 py-1.5 rounded-lg bg-[#EEF2F6] hover:bg-[#E2E9F0] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-xs flex items-center gap-1.5 transition-colors"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-full bg-[#EEF3F9] hover:bg-[#E2E9F0] border border-[#C9DCEC] text-[#1D6FB8] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Globe className="w-3.5 h-3.5 text-[#1D6FB8]" />
                   <span>{reviewLang === 'hi' ? 'हिंदी' : 'English'}</span>
@@ -1159,7 +1288,7 @@ export default function TestResultModal({
             </div>
 
             {/* Horizontal Question Quick Jump Bar */}
-            <div className="p-3 rounded-lg bg-white border border-[#DFE3E8]">
+            <div className="p-3 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
                 {filteredQuestions.map((q, idx) => {
                   const userAns = answers[q.id];
@@ -1176,7 +1305,7 @@ export default function TestResultModal({
                     <button
                       key={q.id}
                       onClick={() => setReviewIndex(idx)}
-                      className={`w-8 h-8 rounded-lg text-xs font-bold shrink-0 border transition-all ${colorClass} ${
+                      className={`w-8 h-8 rounded-[8px] text-xs font-bold shrink-0 border transition-all cursor-pointer ${colorClass} ${
                         isSelected ? 'ring-2 ring-[#102A43] ring-offset-1' : 'hover:opacity-80'
                       }`}
                       title={`Q.${q.shiftQuestionNo || q.id} - ${isCorrect ? 'Correct' : isAttempted ? 'Incorrect' : 'Unattempted'}`}
@@ -1196,15 +1325,15 @@ export default function TestResultModal({
               const isAttempted = userAns !== undefined;
 
               return (
-                <div className="p-4 sm:p-5 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-5">
+                <div className="p-4 sm:p-6 bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-5">
                   
                   {/* Question Header & Status Badge */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#DFE3E8]">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3 py-1 rounded-md bg-[#EAF2F8] text-[#1D6FB8] font-bold text-xs">
+                      <span className="px-3 py-1 rounded-[10px] bg-[#EAF2F8] text-[#1D6FB8] font-bold text-xs">
                         Question {activeReviewQ.shiftQuestionNo || activeReviewQ.id}
                       </span>
-                      <span className="px-2.5 py-1 rounded-md bg-[#EEF2F6] text-[#1C2733] text-xs font-medium">
+                      <span className="px-2.5 py-1 rounded-[10px] bg-[#EEF2F6] text-[#1C2733] text-xs font-medium">
                         {activeReviewQ.section}
                       </span>
                       {activeReviewQ.topic && (
@@ -1213,7 +1342,7 @@ export default function TestResultModal({
                         </span>
                       )}
                       {activeReviewQ.isPredictedNew && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-[10px] bg-[#FFF3E8] border border-[#F3C9A8] text-[#B34A08] text-[10px] font-bold">
                           2026 Unseen Pattern
                         </span>
                       )}
@@ -1222,7 +1351,7 @@ export default function TestResultModal({
                         const cStat = crowdMap[tUid];
                         if (!cStat?.badgeText) return null;
                         return (
-                          <span className="px-2.5 py-0.5 rounded-md bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] text-[10px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-[10px] bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] text-[10px] font-bold">
                             {cStat.badgeText}
                           </span>
                         );
@@ -1242,7 +1371,7 @@ export default function TestResultModal({
                             ? 'bg-[#FFF3E8] text-[#B34A08] border-[#F3C9A8]'
                             : 'bg-[#EAF2F8] text-[#1D6FB8] border-[#C9DCEC]';
                         return (
-                          <span className={`px-2.5 py-1 rounded-md border text-[11px] font-bold flex items-center gap-1 ${toneCls}`}>
+                          <span className={`px-2.5 py-1 rounded-[10px] border text-[11px] font-bold flex items-center gap-1 ${toneCls}`}>
                             <Clock className="w-3 h-3" />
                             <span>
                               {formatShortSec(qSpeed.seconds)} / {formatShortSec(qSpeed.idealSeconds)} • {qSpeed.label}
@@ -1255,17 +1384,17 @@ export default function TestResultModal({
                     {/* Result Badge + Report Error Button */}
                     <div className="flex items-center gap-2">
                       {isCorrect ? (
-                        <span className="px-3 py-1 rounded-[4px] bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-xs font-bold flex items-center gap-1.5">
+                        <span className="px-3 py-1 rounded-[8px] bg-[#E7F3EC] border border-[#BFDCCB] text-[#1E7A46] text-xs font-bold flex items-center gap-1.5">
                           <Check className="w-3.5 h-3.5 font-bold" />
                           <span>Correct (+{test.positiveMarks} Mark)</span>
                         </span>
                       ) : isAttempted ? (
-                        <span className="px-3 py-1 rounded-[4px] bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] text-xs font-bold flex items-center gap-1.5">
+                        <span className="px-3 py-1 rounded-[8px] bg-[#FBEDEB] border border-[#EFC4C0] text-[#B42318] text-xs font-bold flex items-center gap-1.5">
                           <X className="w-3.5 h-3.5 font-bold" />
                           <span>Incorrect (-{test.negativeMarks} Mark)</span>
                         </span>
                       ) : (
-                        <span className="px-3 py-1 rounded-[4px] bg-[#EEF2F6] border border-[#DFE3E8] text-[#68707A] text-xs font-medium flex items-center gap-1.5">
+                        <span className="px-3 py-1 rounded-[8px] bg-[#EEF2F6] border border-[#DFE3E8] text-[#68707A] text-xs font-medium flex items-center gap-1.5">
                           <span>Not Attempted (0.0 Marks)</span>
                         </span>
                       )}
@@ -1287,11 +1416,11 @@ export default function TestResultModal({
                                 : String(activeReviewQ.question || ''),
                           })
                         }
-                        className="px-2.5 py-1 rounded-[4px] bg-[#EEF2F6] hover:bg-[#FFF3E8] border border-[#DFE3E8] hover:border-[#F3C9A8] text-[#1C2733] hover:text-[#B34A08] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-2.5 py-1 rounded-[8px] bg-[#EEF2F6] hover:bg-[#FFF3E8] border border-[#DFE3E8] hover:border-[#F3C9A8] text-[#1C2733] hover:text-[#B34A08] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                         title="Report answer key / diagram / typo issue"
                       >
                         <Flag className="w-3 h-3" />
-                        <span>Report galti</span>
+                        <span>Report an issue</span>
                       </button>
                     </div>
                   </div>
@@ -1312,7 +1441,7 @@ export default function TestResultModal({
                       const isUserSelected = userAns === optIdx;
                       const letter = String.fromCharCode(65 + optIdx);
 
-                      let containerClass = "p-3.5 rounded-md border flex items-center justify-between gap-3 text-sm ";
+                      let containerClass = "p-3.5 sm:p-4 rounded-[12px] border flex items-center justify-between gap-3 text-sm ";
 
                       if (isOfficialCorrect) {
                         // Official Correct Answer: Vibrant Emerald
@@ -1328,7 +1457,7 @@ export default function TestResultModal({
                       return (
                         <div key={optIdx} className={containerClass}>
                           <div className="flex items-center gap-3">
-                            <span className={`w-6 h-6 rounded-[4px] flex items-center justify-center font-bold text-xs shrink-0 ${
+                            <span className={`w-6 h-6 rounded-[8px] flex items-center justify-center font-bold text-xs shrink-0 ${
                               isOfficialCorrect 
                                 ? 'bg-[#1E7A46] text-white' 
                                 : isUserSelected 
@@ -1364,7 +1493,7 @@ export default function TestResultModal({
                   </div>
 
                   {/* DETAILED SOLUTION & EXPLANATION BOX (Prepared for user add-ons) */}
-                  <div className="p-4 rounded-lg bg-[#F7F9FB] border border-[#DFE3E8] space-y-3">
+                  <div className="p-4 sm:p-5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-[#1D6FB8] font-bold text-sm">
                         <Zap className="w-4 h-4" />
@@ -1374,7 +1503,7 @@ export default function TestResultModal({
                         href={MONETIZATION_CONFIG.community.telegramGroupUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAF2F8] hover:bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] text-[11px] font-bold transition-colors"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF2F8] hover:bg-[#EAF2F8] border border-[#C9DCEC] text-[#1D6FB8] text-[11px] font-bold transition-colors"
                       >
                         <Send className="w-3 h-3" />
                         <span>Discuss Doubt in Group</span>
@@ -1440,7 +1569,7 @@ export default function TestResultModal({
                     <button
                       onClick={() => setReviewIndex(Math.max(0, reviewIndex - 1))}
                       disabled={reviewIndex === 0}
-                      className="h-[38px] px-4 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] disabled:opacity-30 disabled:cursor-not-allowed text-[13px] font-semibold text-[#102A43] transition-colors cursor-pointer"
+                      className="min-h-[48px] px-4 rounded-[10px] bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] disabled:opacity-30 disabled:cursor-not-allowed text-[13px] font-semibold text-[#102A43] transition-colors cursor-pointer"
                     >
                       ← Previous Question
                     </button>
@@ -1450,7 +1579,7 @@ export default function TestResultModal({
                     <button
                       onClick={() => setReviewIndex(Math.min(filteredQuestions.length - 1, reviewIndex + 1))}
                       disabled={reviewIndex === filteredQuestions.length - 1}
-                      className="h-[38px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] disabled:opacity-30 disabled:cursor-not-allowed text-[13px] font-semibold text-white transition-colors cursor-pointer"
+                      className="min-h-[48px] px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-30 disabled:cursor-not-allowed text-[13px] font-semibold text-white transition-colors cursor-pointer"
                     >
                       Next Question →
                     </button>

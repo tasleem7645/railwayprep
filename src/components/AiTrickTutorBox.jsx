@@ -133,7 +133,7 @@ export default function AiTrickTutorBox({
 
       if (data?.configured === false) {
         const fallbackText = fallbackHint
-          ? `💡 **Quick Hint (Built-in):**\n${fallbackHint}\n\n(This feature is being set up. Please try again shortly for a personalised AI explanation.)`
+          ? `**Quick Hint:**\n${fallbackHint}\n\n(This feature is being set up. Please try again shortly for a personalised AI explanation.)`
           : 'This feature is being set up. Please try again shortly.';
         setResponsesByMode((prev) => ({
           ...prev,
@@ -337,7 +337,7 @@ export default function AiTrickTutorBox({
   ];
 
   return (
-    <div className="pt-2 space-y-2.5">
+    <div className="rp-tool-a pt-2 space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           {modeTabs.map((tab) => {
@@ -423,11 +423,11 @@ export default function AiTrickTutorBox({
             <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
               {activeEntry.cached ? (
                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">
-                  {activeEntry.fuzzyCached ? '⚡ Smart Matched Cache' : '⚡ Instant Cached Bank'}
+                  {activeEntry.fuzzyCached ? 'Smart matched (cached)' : 'Instant (cached)'}
                 </span>
               ) : (
                 <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200">
-                  ✨ {activeEntry.model}
+                  {activeEntry.model}
                 </span>
               )}
               {activeEntry.remainingFresh !== null && (
@@ -458,7 +458,7 @@ export default function AiTrickTutorBox({
                 }`}
               >
                 {speaking ? <Square className="w-3 h-3 fill-amber-200" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
-                <span>{speaking ? 'Stop Audio' : lang === 'en' ? 'Listen' : 'सुनें'}</span>
+                <span>{speaking ? 'Stop Audio' : 'Listen'}</span>
               </button>
               <button
                 type="button"
@@ -500,10 +500,10 @@ export default function AiTrickTutorBox({
           {twinData && (
             <div className="p-3 rounded-xl bg-slate-950/90 border border-teal-500/40 space-y-2">
               <div className="text-[11px] font-black text-teal-300 flex items-center justify-between">
-                <span>🧪 15-Sec Concept Check (Same Trick, New Numbers)</span>
+                <span>15-Second Concept Check (same trick, new numbers)</span>
                 {twinSelected !== null && (
                   <span className={twinSelected === twinData.correctIndex ? 'text-emerald-300' : 'text-rose-300'}>
-                    {twinSelected === twinData.correctIndex ? '✅ Concept Locked!' : '❌ Saved to SM-2 Diary'}
+                    {twinSelected === twinData.correctIndex ? 'Correct — concept locked' : 'Incorrect — saved to your Mistake Diary'}
                   </span>
                 )}
               </div>
@@ -546,7 +546,7 @@ export default function AiTrickTutorBox({
             <div className="p-3.5 rounded-xl bg-slate-950/95 border border-amber-400/45 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] font-black text-amber-300">
-                  ⚡ Next-Exam 2026/27 Unseen Variant ({variantData.difficulty || 'hard'})
+                  Next-exam 2026/27 unseen variant ({variantData.difficulty || 'hard'})
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button

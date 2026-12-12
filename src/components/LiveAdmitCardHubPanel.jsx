@@ -47,17 +47,17 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
   });
 
   return (
-    <div className="space-y-8">
+    <div className="rp-tool-a space-y-8">
       {/* Live Notice & Admit Card Links Feed */}
       <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <BellRing className="w-5 h-5 text-rose-400" />
+              <BellRing className="w-5 h-5 text-[#C24E0A]" />
               <span>Live RRB Admit Card, E-Call Letter &amp; Official Notice Links</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              21 आधिकारिक RRB बोर्ड से सीधे अपडेटेड ई-कॉल लेटर, DV शेड्यूल, और रिजल्ट लिंक (ऑटो-सिंक {updatedAt ? updatedAt.slice(0, 10) : 'Live'})।
+              Updated e-call letter, document-verification schedule and result links from all 21 official RRB boards (last synced: {updatedAt ? updatedAt.slice(0, 10) : 'Live'}).
             </p>
           </div>
           <button
@@ -78,7 +78,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
               onClick={() => setFilterCat(cat)}
               className={`px-3.5 py-1.5 rounded-xl font-bold cursor-pointer border ${
                 filterCat === cat
-                  ? 'bg-rose-500 text-white border-rose-400 font-black'
+                  ? 'bg-[#C24E0A] text-white border-[#C24E0A] font-black'
                   : 'bg-slate-950 border-slate-800 text-slate-300 hover:text-white'
               }`}
             >
@@ -129,7 +129,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
           </div>
         ) : (
           <div className="p-4 sm:p-6 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400 text-center">
-            आधिकारिक नोटिस लोड हो रहे हैं — या नीचे दी गई 21 आधिकारिक RRB वेबसाइट्स सूची से सीधे अपना ज़ोन खोलें।
+            Official notices are loading. You can also open your zone directly from the list of 21 official RRB websites below.
           </div>
         )}
       </div>
@@ -142,7 +142,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
               <Globe className="w-5 h-5 text-teal-400" />
               <span>All 21 Official RRB Regional Websites Directory</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">नकली वेबसाइटों से बचें — सीधे आधिकारिक .gov.in / .nic.in पोर्टल या <a href="/rrb" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb'); }} className="text-teal-300 font-bold hover:underline">Zone Cutoff &amp; Notices Hub →</a> खोलें:</p>
+            <p className="text-xs text-slate-400 mt-0.5">Avoid fake websites — use only the official .gov.in / .nic.in portals, or open the <a href="/rrb" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb'); }} className="text-teal-300 font-bold hover:underline">Zone Cutoff and Notices Hub</a>:</p>
           </div>
           <div className="relative w-full sm:w-64">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -184,7 +184,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute })
                       e.preventDefault();
                       onNavigateRoute?.(zoneSeo.routeKey);
                     }}
-                    className="text-[10px] font-bold text-emerald-400 hover:underline pt-1 border-t border-slate-800/80"
+                    className="text-[10px] font-bold text-[#B34A08] hover:underline pt-1 border-t border-slate-800/80"
                   >
                     View {z.code} Safe Cutoff &amp; Zone Notices →
                   </a>

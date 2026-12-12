@@ -62,7 +62,7 @@ export default function AdBanner({
   // House Study Promo Unit (Displayed before AdSense slots go live or when Pass Pro promo is active)
   if (slot === 'result') {
     return (
-      <div className={`p-4 rounded-lg bg-[#FFF7F2] border-2 border-[#F06414]/45 my-4 shadow-[0_2px_10px_rgba(240,100,20,0.10)] ${className}`}>
+      <div className={`p-4 rounded-lg bg-[#FFF7F2] border-2 border-[#C24E0A]/45 my-4 shadow-[0_2px_10px_rgba(194,78,10,0.10)] ${className}`}>
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-start sm:items-center gap-3 min-w-0">
             <button type="button" onClick={onOpenPassPro} aria-label="Unlock Pass Pro" className="w-10 h-10 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] flex items-center justify-center shrink-0 cursor-pointer touch-manipulation">
@@ -89,7 +89,7 @@ export default function AdBanner({
             <button
               type="button"
               onClick={onOpenPassPro}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-md bg-[#C24E0A] hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
             >
               <Crown className="w-3.5 h-3.5" />
               <span>Unlock Pass Pro (₹{payments.passProPrice})</span>
@@ -101,7 +101,7 @@ export default function AdBanner({
   }
 
   return (
-    <div className={`w-full p-3 sm:p-4 rounded-lg bg-[#FFF7F2] border-2 border-[#F06414]/45 my-4 shadow-[0_2px_10px_rgba(240,100,20,0.10)] ${className}`}>
+    <div className={`w-full p-3 sm:p-4 rounded-lg bg-[#FFF7F2] border-2 border-[#C24E0A]/45 my-4 shadow-[0_2px_10px_rgba(194,78,10,0.10)] ${className}`}>
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0">
           <button type="button" onClick={onOpenPdfModal} aria-label="Download solved shift PDFs" className="w-9 h-9 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] flex items-center justify-center shrink-0 cursor-pointer touch-manipulation">
@@ -125,7 +125,7 @@ export default function AdBanner({
             <button
               type="button"
               onClick={onOpenPdfModal}
-              className="flex-1 sm:flex-none min-h-[44px] justify-center text-center px-3.5 py-2 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+              className="flex-1 sm:flex-none min-h-[44px] justify-center text-center px-3.5 py-2 rounded-md bg-[#C24E0A] hover:opacity-90 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download Solved Shift PDFs</span>

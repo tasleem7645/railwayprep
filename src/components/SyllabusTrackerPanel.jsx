@@ -58,7 +58,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="rp-tool-a space-y-8">
       <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -67,7 +67,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
               <span>Interactive Chapter Weightage &amp; Syllabus Tracker</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              अपनी परीक्षा चुनें, विषयवार मार्क्स वेटेज देखें और पूरे हो चुके अध्याय टिक करें (प्रोग्रेस आपके फोन में सेव रहेगी)।
+              Choose your exam, see subject-wise marks weightage and tick off completed chapters. Your progress is saved on this device.
             </p>
           </div>
 

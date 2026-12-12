@@ -110,8 +110,8 @@ export default function ShareScoreCardModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="max-w-lg w-full bg-[#090D1A] border border-teal-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl relative my-auto">
+    <div className="rp-tool-a rp-tool-overlay fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="max-w-lg w-full bg-white border border-[#E3EAF2] rounded-3xl p-5 sm:p-6 shadow-2xl relative my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
@@ -120,7 +120,7 @@ export default function ShareScoreCardModal({
         </button>
 
         <div className="mb-4 pr-8">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-black uppercase mb-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF5FB] text-[#102A43] border border-[#C9D8E8] text-[10px] font-black uppercase mb-1.5">
             <Sparkles className="w-3 h-3" />
             <span>WhatsApp Status & Telegram Ready</span>
           </div>

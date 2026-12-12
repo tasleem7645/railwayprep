@@ -122,13 +122,13 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
   }[mixType];
 
   return (
-    <div className="my-5 rounded-2xl border border-teal-500/30 bg-slate-900/85 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#C9DCEC] bg-[#F5F8FC] p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-teal-300">
+          <span className="inline-block rounded-full bg-[#EEF3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#102A43]">
             {hi ? 'इंटरैक्टिव मिश्रण, टिंडल व पृथक्करण लैब (NCERT 5.1–5.5)' : 'Interactive Mixture, Tyndall & Separation Lab (NCERT 5.1–5.5)'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'कण आकार-टिंडल स्कैनर, सांद्रता (% m/m, m/v, v/v) व पृथक्करण चयनकर्ता' : 'Tyndall Particle Scanner, Concentration Calculator & Separation Matcher'}
           </h4>
         </div>
@@ -143,7 +143,7 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-teal-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -165,7 +165,7 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setMixType(b.id)}
                 className={`rounded-lg px-3 py-1 text-xs font-bold ${
-                  mixType === b.id ? 'bg-purple-400 text-slate-950' : 'bg-slate-800 text-slate-300'
+                  mixType === b.id ? 'bg-purple-400 text-[#102A43]' : 'bg-[#E3EAF2] text-[#5B6570]'
                 }`}
               >
                 {b.label}
@@ -174,20 +174,20 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
             <button
               type="button"
               onClick={() => setLaserOn(!laserOn)}
-              className={`ml-auto rounded-lg px-2.5 py-1 text-xs font-bold ${laserOn ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300'}`}
+              className={`ml-auto rounded-lg px-2.5 py-1 text-xs font-bold ${laserOn ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {laserOn ? (hi ? '🔦 लेसर चालू' : '🔦 Laser ON') : (hi ? 'लेसर बंद' : 'Laser OFF')}
             </button>
             <button
               type="button"
               onClick={() => setSettled(!settled)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold ${settled ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-amber-300'}`}
+              className={`rounded-lg px-2.5 py-1 text-xs font-bold ${settled ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#B34700]'}`}
             >
               {settled ? (hi ? '⏳ 30 मिनट शांत रखा' : '⏳ Stood 30 min') : (hi ? 'ताजा विलोडित' : 'Freshly Stirred')}
             </button>
           </div>
 
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950/90 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="18" y="68" width="64" height="26" rx="6" fill="#be123c" stroke="#fb7185" strokeWidth="1.5" />
             <text x="50" y="84" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#ffffff">LASER</text>
             {laserOn && <line x1="82" y1="81" x2="210" y2="81" stroke="#f43f5e" strokeWidth="3.5" />}
@@ -250,29 +250,29 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
                 key={p.id}
                 type="button"
                 onClick={() => { setMode(p.id); setSoluteG(p.s); setSolventG(p.v); }}
-                className={`rounded-lg px-2.5 py-1 font-bold ${mode === p.id ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+                className={`rounded-lg px-2.5 py-1 font-bold ${mode === p.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
               >
                 {p.label}
               </button>
             ))}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{mode === 'vv' ? (hi ? 'विलेय आयतन (mL)' : 'Solute Vol (mL)') : (hi ? 'विलेय द्रव्यमान (g)' : 'Solute Mass (g)')}</span>
-                <span className="text-cyan-300">{soluteG}</span>
+                <span className="text-[#102A43]">{soluteG}</span>
               </div>
               <input type="range" min="1" max="100" step="1" value={soluteG} onChange={(e) => setSoluteG(+e.target.value)} className="mt-1 w-full accent-cyan-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{mode === 'mm' ? (hi ? 'जल विलायक (g)' : 'Water Solvent (g)') : (hi ? 'कुल विलयन आयतन (mL)' : 'Solution Vol (mL)')}</span>
-                <span className="text-amber-300">{solventG}</span>
+                <span className="text-[#B34700]">{solventG}</span>
               </div>
               <input type="range" min="50" max="500" step="10" value={solventG} onChange={(e) => setSolventG(+e.target.value)} className="mt-1 w-full accent-amber-400" />
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'KNO₃ 80°C→शीतलन ताप' : 'Cool 80°C Sat. KNO₃ to'}</span>
                 <span className="text-purple-300">{kno3Temp} °C</span>
               </div>
@@ -280,20 +280,20 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
             </label>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'कुल विलयन हर' : 'Denominator'}</div>
-              <div className="text-sm text-amber-300">{totalMix} {mode === 'mm' ? 'g' : 'mL'}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'कुल विलयन हर' : 'Denominator'}</div>
+              <div className="text-sm text-[#B34700]">{totalMix} {mode === 'mm' ? 'g' : 'mL'}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'सांद्रता (%)' : 'Concentration'}</div>
-              <div className="text-sm text-emerald-300">{pct}% {mode === 'mm' ? 'm/m' : mode === 'mv' ? 'm/v' : 'v/v'}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'सांद्रता (%)' : 'Concentration'}</div>
+              <div className="text-sm text-[#1E7A46]">{pct}% {mode === 'mm' ? 'm/m' : mode === 'mv' ? 'm/v' : 'v/v'}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? `KNO₃ विलेयता @${kno3Temp}°C` : `KNO₃ @ ${kno3Temp}°C`}</div>
-              <div className="text-sm text-cyan-300">{kno3Sat} g / 100g</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? `KNO₃ विलेयता @${kno3Temp}°C` : `KNO₃ @ ${kno3Temp}°C`}</div>
+              <div className="text-sm text-[#102A43]">{kno3Sat} g / 100g</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'क्रिस्टल अवक्षेप (80°C से)' : 'Crystals Precipitated'}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'क्रिस्टल अवक्षेप (80°C से)' : 'Crystals Precipitated'}</div>
               <div className="text-sm text-purple-300">{kno3CrystalOut} g</div>
             </div>
           </div>
@@ -309,21 +309,21 @@ export function MixturesSeparationLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setSepId(m.id)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                  sepId === m.id ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  sepId === m.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
                 }`}
               >
                 {hi ? m.hi : m.en}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-amber-500/30 bg-slate-950/75 p-3">
+          <div className="rounded-xl border border-[#F5C6A8] bg-[#F5F8FC] p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-sm font-extrabold text-amber-300">{hi ? activeSep.methodHi : activeSep.methodEn}</div>
-              <span className="rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[11px] font-bold text-teal-300">
+              <div className="text-sm font-extrabold text-[#B34700]">{hi ? activeSep.methodHi : activeSep.methodEn}</div>
+              <span className="rounded-full bg-[#EEF3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#102A43]">
                 {hi ? activeSep.badgeHi : activeSep.badgeEn}
               </span>
             </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-200">{hi ? activeSep.ruleHi : activeSep.ruleEn}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#243B53]">{hi ? activeSep.ruleHi : activeSep.ruleEn}</p>
           </div>
         </div>
       )}

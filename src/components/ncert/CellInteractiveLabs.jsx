@@ -58,9 +58,9 @@ export function MicroscopeScaleExplorerSVG({ lang = 'hi' }) {
   };
 
   return (
-    <div className="rounded-2xl border border-cyan-500/30 bg-[#080D1B] p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl border border-[#C9DCEC] bg-white p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-cyan-300 font-black text-xs sm:text-sm">
+        <div className="flex items-center gap-2 text-[#102A43] font-extrabold text-xs sm:text-sm">
           <Microscope className="w-4 h-4" />
           <span>
             {lang === 'hi'
@@ -68,7 +68,7 @@ export function MicroscopeScaleExplorerSVG({ lang = 'hi' }) {
               : 'Resolution Scale & Light Microscope Lab (Fig 2.1 & 2.2)'}
           </span>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-bold text-cyan-300">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] border border-[#C9DCEC] text-[10px] font-bold text-[#102A43]">
           {lang === 'hi' ? 'नेत्र सीमा: 0.1 mm @ 25 cm' : 'Eye Limit: 0.1 mm @ 25 cm'}
         </span>
       </div>
@@ -76,22 +76,22 @@ export function MicroscopeScaleExplorerSVG({ lang = 'hi' }) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         {/* Logarithmic Size Scale (Fig 2.1) */}
         <div className="lg:col-span-6 space-y-2">
-          <div className="text-[11px] font-bold text-slate-300">
+          <div className="text-[11px] font-bold text-[#5B6570]">
             {lang === 'hi' ? 'आमाप पैमाना (1 km -> 0.1 nm) एवं दृश्यता सीमा:' : 'Visibility Scale (Macro -> Nano):'}
           </div>
           {scaleItems.map((item, i) => (
-            <div key={i} className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between gap-2">
+            <div key={i} className="p-2 rounded-xl bg-white border border-[#E3EAF2] flex items-center justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-[10px] font-mono font-bold text-amber-300">{item.size}</div>
-                <div className="text-[11px] font-semibold text-slate-200 truncate">{item[lang]}</div>
+                <div className="text-[10px] font-mono font-bold text-[#B34700]">{item.size}</div>
+                <div className="text-[11px] font-semibold text-[#243B53] truncate">{item[lang]}</div>
               </div>
               <span
-                className={`shrink-0 text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
+                className={`shrink-0 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
                   item.zone === 'eye'
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    ? 'bg-[#E7F3EC] text-[#1E7A46] border-[#BFDCCB]'
                     : item.zone === 'light'
-                    ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
-                    : 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+                    ? 'bg-[#EEF3F9] text-[#102A43] border-[#C9DCEC]'
+                    : 'bg-[#EFEDFB] text-[#5B4CAD] border-[#D6D0F5]'
                 }`}
               >
                 {item.zone === 'eye'
@@ -111,7 +111,7 @@ export function MicroscopeScaleExplorerSVG({ lang = 'hi' }) {
         </div>
 
         {/* Interactive Compound Microscope SVG + Live Magnification Calc */}
-        <div className="lg:col-span-6 bg-slate-950/70 rounded-2xl border border-slate-800 p-3 space-y-3">
+        <div className="lg:col-span-6 bg-[#F5F8FC] rounded-2xl border border-[#E3EAF2] p-3 space-y-3">
           <svg viewBox="0 0 320 230" className="w-full h-48 mx-auto">
             <defs>
               <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
@@ -198,35 +198,35 @@ export function MicroscopeScaleExplorerSVG({ lang = 'hi' }) {
           </svg>
 
           {/* Interactive Detail + Magnification Simulator */}
-          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-            <div className="font-bold text-cyan-300">{microscopeParts[selectedPart][lang]}</div>
-            <p className="text-[11px] text-slate-300 mt-0.5">{microscopeParts[selectedPart].desc[lang]}</p>
+          <div className="p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-xs">
+            <div className="font-bold text-[#102A43]">{microscopeParts[selectedPart][lang]}</div>
+            <p className="text-[11px] text-[#5B6570] mt-0.5">{microscopeParts[selectedPart].desc[lang]}</p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-cyan-950/30 border border-cyan-500/30">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC]">
             <div className="flex items-center gap-2 text-[11px]">
-              <span className="text-slate-300">{lang === 'hi' ? 'आवर्धन कैलकुलेटर:' : 'Magnification:'}</span>
+              <span className="text-[#5B6570]">{lang === 'hi' ? 'आवर्धन कैलकुलेटर:' : 'Magnification:'}</span>
               <select
                 value={eyepiece}
                 onChange={(e) => setEyepiece(Number(e.target.value))}
-                className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white font-bold"
+                className="bg-[#F5F8FC] border border-[#E3EAF2] rounded-lg px-2 py-1 text-[#102A43] font-bold"
               >
                 <option value={5}>5X Eye</option>
                 <option value={10}>10X Eye</option>
                 <option value={15}>15X Eye</option>
               </select>
-              <span className="text-cyan-400 font-black">×</span>
+              <span className="text-[#102A43] font-extrabold">×</span>
               <select
                 value={objective}
                 onChange={(e) => setObjective(Number(e.target.value))}
-                className="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white font-bold"
+                className="bg-[#F5F8FC] border border-[#E3EAF2] rounded-lg px-2 py-1 text-[#102A43] font-bold"
               >
                 <option value={10}>10X Obj</option>
                 <option value={40}>40X Obj</option>
                 <option value={100}>100X Obj</option>
               </select>
             </div>
-            <div className="px-3 py-1 rounded-lg bg-cyan-500 text-slate-950 font-black text-xs">
+            <div className="px-3 py-1 rounded-lg bg-[#C24E0A] text-white font-extrabold text-xs">
               = {eyepiece * objective}X Total
             </div>
           </div>
@@ -299,9 +299,9 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
   const active = tonicityCopy[tonicity];
 
   return (
-    <div className="rounded-2xl border border-teal-500/35 bg-[#080E1E] p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl border border-[#C9DCEC] bg-white p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-teal-300 font-black text-xs sm:text-sm">
+        <div className="flex items-center gap-2 text-[#102A43] font-extrabold text-xs sm:text-sm">
           <Droplets className="w-4 h-4" />
           <span>
             {lang === 'hi'
@@ -310,11 +310,11 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
           </span>
         </div>
 
-        <div className="flex rounded-xl bg-slate-900 p-1 border border-slate-800 text-[11px] font-bold">
+        <div className="flex rounded-xl bg-[#F5F8FC] p-1 border border-[#E3EAF2] text-[11px] font-bold">
           <button
             onClick={() => setMode('osmosis')}
             className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${
-              mode === 'osmosis' ? 'bg-teal-500 text-slate-950' : 'text-slate-300 hover:text-white'
+              mode === 'osmosis' ? 'bg-[#C24E0A] text-white' : 'text-[#5B6570] hover:text-[#102A43]'
             }`}
           >
             {lang === 'hi' ? 'परासरण सिम्युलेटर' : 'Osmosis Lab'}
@@ -322,7 +322,7 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
           <button
             onClick={() => setMode('bilayer')}
             className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${
-              mode === 'bilayer' ? 'bg-teal-500 text-slate-950' : 'text-slate-300 hover:text-white'
+              mode === 'bilayer' ? 'bg-[#C24E0A] text-white' : 'text-[#5B6570] hover:text-[#102A43]'
             }`}
           >
             {lang === 'hi' ? 'तरल-मोजेक (7-10 nm)' : 'Fluid-Mosaic Bilayer'}
@@ -340,8 +340,8 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
                   onClick={() => setCellKind(k)}
                   className={`flex-1 py-2 rounded-xl text-xs font-bold border cursor-pointer transition-all ${
                     cellKind === k
-                      ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
-                      : 'bg-slate-900 border-slate-800 text-slate-400'
+                      ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]'
+                      : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
                   }`}
                 >
                   {k === 'plant'
@@ -364,10 +364,10 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
                 <button
                   key={btn.key}
                   onClick={() => setTonicity(btn.key)}
-                  className={`py-2 px-2 rounded-xl text-[11px] font-black border cursor-pointer transition-all ${
+                  className={`py-2 px-2 rounded-xl text-[11px] font-extrabold border cursor-pointer transition-all ${
                     tonicity === btn.key
-                      ? 'bg-teal-500 text-slate-950 border-teal-300 shadow-md shadow-teal-900/50'
-                      : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
+                      ? 'bg-[#C24E0A] text-white border-[#C9DCEC] shadow-md shadow-teal-900/50'
+                      : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#C9DCEC]'
                   }`}
                 >
                   {btn[lang]}
@@ -375,16 +375,16 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
               ))}
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
-              <div className="text-xs font-black" style={{ color: active.color }}>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-1.5">
+              <div className="text-xs font-extrabold" style={{ color: active.color }}>
                 {active.title[lang]}
               </div>
-              <div className="text-[11px] font-mono text-amber-300">{active.rule[lang]}</div>
-              <p className="text-xs text-slate-200 leading-relaxed">{active.effect[cellKind][lang]}</p>
+              <div className="text-[11px] font-mono text-[#B34700]">{active.rule[lang]}</div>
+              <p className="text-xs text-[#243B53] leading-relaxed">{active.effect[cellKind][lang]}</p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 bg-slate-950/75 rounded-2xl border border-slate-800 p-3">
+          <div className="lg:col-span-7 bg-[#F5F8FC] rounded-2xl border border-[#E3EAF2] p-3">
             <svg viewBox="0 0 380 210" className="w-full h-52 mx-auto">
               {/* External Beaker Fluid */}
               <rect x="20" y="15" width="340" height="180" rx="18" fill="#0B162D" stroke={active.color} strokeOpacity="0.4" strokeWidth="2" />
@@ -481,7 +481,7 @@ export function OsmosisBilayerSimulatorSVG({ lang = 'hi' }) {
         </div>
       ) : (
         /* Tab 2: Fluid-Mosaic Lipid Bilayer Model (Fig 2.7) */
-        <div className="bg-slate-950/75 rounded-2xl border border-slate-800 p-4 space-y-3">
+        <div className="bg-[#F5F8FC] rounded-2xl border border-[#E3EAF2] p-4 space-y-3">
           <svg viewBox="0 0 540 190" className="w-full h-48 mx-auto">
             <text x="270" y="18" textAnchor="middle" fill="#5EEAD4" fontSize="11" fontWeight="bold">
               {lang === 'hi'
@@ -613,9 +613,9 @@ export function InteractiveCellExplorerSVG({ lang = 'hi' }) {
   const activeInfo = organelleDb[selectedOrg] || organelleDb.mitochondria;
 
   return (
-    <div className="rounded-2xl border border-emerald-500/35 bg-[#080F1D] p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl border border-[#BFDCCB] bg-white p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-emerald-300 font-black text-xs sm:text-sm">
+        <div className="flex items-center gap-2 text-[#1E7A46] font-extrabold text-xs sm:text-sm">
           <Layers className="w-4 h-4" />
           <span>
             {lang === 'hi'
@@ -633,10 +633,10 @@ export function InteractiveCellExplorerSVG({ lang = 'hi' }) {
             <button
               key={t.id}
               onClick={() => setCellType(t.id)}
-              className={`px-3 py-1 rounded-xl text-[11px] font-black cursor-pointer transition-all ${
+              className={`px-3 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer transition-all ${
                 cellType === t.id
-                  ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-900/50'
-                  : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600'
+                  ? 'bg-[#1E7A46] text-white shadow-md shadow-emerald-900/50'
+                  : 'bg-[#F5F8FC] text-[#5B6570] border border-[#E3EAF2] hover:border-[#C9DCEC]'
               }`}
             >
               {t[lang]}
@@ -647,7 +647,7 @@ export function InteractiveCellExplorerSVG({ lang = 'hi' }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
         {/* Interactive Vector SVG Canvas */}
-        <div className="lg:col-span-7 bg-slate-950/80 rounded-2xl border border-slate-800 p-3">
+        <div className="lg:col-span-7 bg-[#F5F8FC] rounded-2xl border border-[#E3EAF2] p-3">
           {cellType === 'plant' && (
             <svg viewBox="0 0 380 260" className="w-full h-60 mx-auto">
               {/* Rigid Cell Wall */}
@@ -828,19 +828,19 @@ export function InteractiveCellExplorerSVG({ lang = 'hi' }) {
 
         {/* Live Organelle Inspector Drawer */}
         <div className="lg:col-span-5 space-y-2.5">
-          <div className="p-3.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 space-y-2">
+          <div className="p-3.5 rounded-2xl bg-[#F5F8FC] border border-[#BFDCCB] space-y-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+              <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43] border border-[#C9DCEC]">
                 {activeInfo.mem[lang]}
               </span>
               {activeInfo.ownDna && (
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">
                   {lang === 'hi' ? '🧬 स्वयं का DNA' : '🧬 Own DNA'}
                 </span>
               )}
             </div>
-            <h4 className="text-sm font-black text-white">{activeInfo.name[lang]}</h4>
-            <p className="text-xs text-slate-300 leading-relaxed">{activeInfo.desc[lang]}</p>
+            <h4 className="text-sm font-extrabold text-[#102A43]">{activeInfo.name[lang]}</h4>
+            <p className="text-xs text-[#5B6570] leading-relaxed">{activeInfo.desc[lang]}</p>
           </div>
 
           {/* Quick Tap Buttons */}
@@ -857,8 +857,8 @@ export function InteractiveCellExplorerSVG({ lang = 'hi' }) {
                   onClick={() => setSelectedOrg(key)}
                   className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer border transition-colors ${
                     selectedOrg === key
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-300'
-                      : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
+                      ? 'bg-[#1E7A46] text-white border-[#BFDCCB]'
+                      : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#C9DCEC]'
                   }`}
                 >
                   {item.name[lang].split('(')[0].trim()}
@@ -900,9 +900,9 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
   ];
 
   return (
-    <div className="rounded-2xl border border-violet-500/35 bg-[#090D1F] p-4 sm:p-5 space-y-3.5">
+    <div className="rounded-2xl border border-[#D6D0F5] bg-white p-4 sm:p-5 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-violet-300 font-black text-xs sm:text-sm">
+        <div className="flex items-center gap-2 text-[#5B4CAD] font-extrabold text-xs sm:text-sm">
           <GitBranch className="w-4 h-4" />
           <span>
             {lang === 'hi'
@@ -914,7 +914,7 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setAutoPlay((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-300 border border-violet-500/30 text-[11px] font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFEDFB] text-[#5B4CAD] border border-[#D6D0F5] text-[11px] font-bold cursor-pointer"
           >
             {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
             <span>{autoPlay ? (lang === 'hi' ? 'रोकें' : 'Pause') : lang === 'hi' ? 'चलाएं' : 'Play'}</span>
@@ -924,7 +924,7 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
               setAutoPlay(false);
               setStep((s) => (s + 1) % 3);
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 border border-slate-700 text-[11px] font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F5F8FC] text-[#5B6570] border border-[#E3EAF2] text-[11px] font-bold cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>{lang === 'hi' ? 'अगला चरण' : 'Next Step'}</span>
@@ -934,8 +934,8 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {/* MITOSIS PANEL */}
-        <div className="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
-          <div className="text-center text-xs font-black text-emerald-300 mb-2">
+        <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+          <div className="text-center text-xs font-extrabold text-[#1E7A46] mb-2">
             {lang === 'hi' ? 'समसूत्री विभाजन (Mitosis • कायिक)' : 'Mitosis (2 Identical 2n Cells)'}
           </div>
           <svg viewBox="0 0 240 130" className="w-full h-32 mx-auto">
@@ -978,8 +978,8 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
         </div>
 
         {/* MEIOSIS PANEL */}
-        <div className="p-3 rounded-xl bg-slate-950/75 border border-slate-800">
-          <div className="text-center text-xs font-black text-violet-300 mb-2">
+        <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+          <div className="text-center text-xs font-extrabold text-[#5B4CAD] mb-2">
             {lang === 'hi' ? 'अर्धसूत्री विभाजन (Meiosis • 4 युग्मक n)' : 'Meiosis (4 Haploid Gametes • Half DNA)'}
           </div>
           <svg viewBox="0 0 240 130" className="w-full h-32 mx-auto">
@@ -1021,7 +1021,7 @@ export function MitosisMeiosisAnimatorSVG({ lang = 'hi' }) {
         </div>
       </div>
 
-      <div className="p-2.5 rounded-xl bg-violet-950/35 border border-violet-500/30 text-xs text-violet-100 font-medium text-center">
+      <div className="p-2.5 rounded-xl bg-[#EFEDFB] border border-[#D6D0F5] text-xs text-[#5B4CAD] font-medium text-center">
         {captions[step][lang]}
       </div>
     </div>

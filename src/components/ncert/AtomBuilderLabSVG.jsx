@@ -31,9 +31,9 @@ export function AtomBuilderLabSVG({ lang = 'hi' }) {
   const shellColors = ['#34d399', '#38bdf8', '#fbbf24'];
 
   return (
-    <div className="rounded-2xl border border-cyan-500/30 bg-[#080E1D] p-4 sm:p-5 space-y-4">
+    <div className="rounded-2xl border border-[#C9DCEC] bg-white p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-cyan-300 font-black text-xs sm:text-sm">
+        <div className="flex items-center gap-2 text-[#102A43] font-extrabold text-xs sm:text-sm">
           <Atom className="w-4 h-4" />
           <span>
             {hi
@@ -41,7 +41,7 @@ export function AtomBuilderLabSVG({ lang = 'hi' }) {
               : 'Interactive Bohr 2-D Atom & Valency Builder (Z = 1 to 18)'}
           </span>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-[10px] font-bold text-cyan-200">
+        <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] border border-[#C9DCEC] text-[10px] font-bold text-[#102A43]">
           {hi ? 'कोश नियम: 2n² & अष्टक (8)' : 'Rule: 2n² & Outer Octet'}
         </span>
       </div>
@@ -55,8 +55,8 @@ export function AtomBuilderLabSVG({ lang = 'hi' }) {
             onClick={() => setSelectedZ(item.z)}
             className={`px-2 py-1.5 rounded-lg border text-center transition ${
               item.z === el.z
-                ? 'bg-cyan-500 text-slate-950 border-cyan-300 font-black'
-                : 'bg-slate-900/90 border-slate-700 text-slate-300 hover:border-cyan-400/50 font-bold'
+                ? 'bg-[#C24E0A] text-white border-[#C9DCEC] font-extrabold'
+                : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#C9DCEC] font-bold'
             }`}
           >
             <div className="text-[9px] opacity-75">{item.z}</div>
@@ -67,7 +67,7 @@ export function AtomBuilderLabSVG({ lang = 'hi' }) {
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         {/* Bohr concentric orbital SVG */}
-        <div className="md:col-span-6 rounded-xl bg-slate-950/90 border border-slate-800 p-3 flex justify-center">
+        <div className="md:col-span-6 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] p-3 flex justify-center">
           <svg viewBox="0 0 240 240" className="w-56 h-56">
             <circle cx="120" cy="120" r="22" fill="#b45309" stroke="#fbbf24" strokeWidth="2.5" />
             <text x="120" y="116" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="900">
@@ -96,31 +96,31 @@ export function AtomBuilderLabSVG({ lang = 'hi' }) {
 
         {/* Properties panel */}
         <div className="md:col-span-6 space-y-2.5">
-          <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
-            <div className="text-base font-black text-white">
+          <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+            <div className="text-base font-extrabold text-[#102A43]">
               {el.name[hi ? 'hi' : 'en']} ({el.sym})
             </div>
-            <div className="text-xs font-bold text-cyan-300 mt-0.5">
+            <div className="text-xs font-bold text-[#102A43] mt-0.5">
               {hi ? `संकेतन: ^${el.z + el.n}_${el.z}${el.sym}` : `Notation: Mass A=${el.z + el.n}, Z=${el.z}`}
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[10px] text-slate-400 font-bold">{hi ? 'प्रोटॉन / इलेक्ट्रॉन (Z)' : 'Protons / Electrons (Z)'}</div>
-              <div className="text-base font-black text-emerald-300">{el.z}</div>
+            <div className="p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[10px] text-[#5B6570] font-bold">{hi ? 'प्रोटॉन / इलेक्ट्रॉन (Z)' : 'Protons / Electrons (Z)'}</div>
+              <div className="text-base font-extrabold text-[#1E7A46]">{el.z}</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[10px] text-slate-400 font-bold">{hi ? 'न्यूट्रॉन (A − Z)' : 'Neutrons (n⁰)'}</div>
-              <div className="text-base font-black text-amber-300">{el.n}</div>
+            <div className="p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[10px] text-[#5B6570] font-bold">{hi ? 'न्यूट्रॉन (A − Z)' : 'Neutrons (n⁰)'}</div>
+              <div className="text-base font-extrabold text-[#B34700]">{el.n}</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[10px] text-slate-400 font-bold">{hi ? 'विन्यास (K, L, M)' : 'Config (K, L, M)'}</div>
-              <div className="text-base font-black text-cyan-300">{el.shells.join(', ')}</div>
+            <div className="p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[10px] text-[#5B6570] font-bold">{hi ? 'विन्यास (K, L, M)' : 'Config (K, L, M)'}</div>
+              <div className="text-base font-extrabold text-[#102A43]">{el.shells.join(', ')}</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-800">
-              <div className="text-[10px] text-slate-400 font-bold">{hi ? 'संयोजकता (Valency)' : 'Valency'}</div>
-              <div className="text-base font-black text-violet-300">{el.val}</div>
+            <div className="p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
+              <div className="text-[10px] text-[#5B6570] font-bold">{hi ? 'संयोजकता (Valency)' : 'Valency'}</div>
+              <div className="text-base font-extrabold text-[#5B4CAD]">{el.val}</div>
             </div>
           </div>
         </div>

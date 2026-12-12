@@ -92,10 +92,10 @@ export function MetalsReactivityMetallurgyLabSVG({ lang = 'hi' }) {
   const selAlloy = ALLOYS.find((a) => a.key === alloyKey) || ALLOYS[0];
 
   return (
-    <div className="rounded-3xl bg-[#070E1D] border border-cyan-500/35 p-4 sm:p-6 space-y-4">
+    <div className="rounded-2xl bg-white border border-[#C9DCEC] p-4 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm sm:text-base font-black text-cyan-300 flex items-center gap-2">
-          <FlaskConical className="w-4 h-4 text-amber-400" />
+        <div className="text-sm sm:text-base font-extrabold text-[#102A43] flex items-center gap-2">
+          <FlaskConical className="w-4 h-4 text-[#B34700]" />
           <span>{hi ? 'इंटरैक्टिव धातु-अधातु, सक्रियता, थर्मिट & मिश्रातु प्रयोगशाला' : 'Interactive Metals, Reactivity Series, Thermite & Alloys Lab'}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -108,8 +108,8 @@ export function MetalsReactivityMetallurgyLabSVG({ lang = 'hi' }) {
               key={b.id}
               type="button"
               onClick={() => setTab(b.id)}
-              className={`px-3 py-1 rounded-xl text-xs font-black border cursor-pointer transition-all ${
-                tab === b.id ? 'bg-cyan-400 text-slate-950 border-cyan-200' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-cyan-500/50'
+              className={`px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                tab === b.id ? 'bg-[#C24E0A] text-white border-[#C9DCEC]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#C9DCEC]'
               }`}
             >
               {hi ? b.hi : b.en}
@@ -126,26 +126,26 @@ export function MetalsReactivityMetallurgyLabSVG({ lang = 'hi' }) {
                 key={item.sym}
                 type="button"
                 onClick={() => setMetalIdx(idx)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  idx === metalIdx ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-amber-400/50'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  idx === metalIdx ? 'bg-[#C24E0A] text-white border-[#F5C6A8]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2] hover:border-[#F5C6A8]'
                 }`}
               >
                 {item.sym} ({hi ? item.hi : item.en})
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
-            <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
-              <div className="text-[11px] font-black text-cyan-300 uppercase mb-1">{hi ? 'जल / भाप अभिक्रिया' : 'Water / Steam Action'}</div>
-              <div className="text-sm font-bold text-white">{selMetal.water[hi ? 'hi' : 'en']}</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2]">
+            <div className="p-3 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC]">
+              <div className="text-[11px] font-extrabold text-[#102A43] uppercase mb-1">{hi ? 'जल / भाप अभिक्रिया' : 'Water / Steam Action'}</div>
+              <div className="text-sm font-bold text-[#102A43]">{selMetal.water[hi ? 'hi' : 'en']}</div>
             </div>
-            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
-              <div className="text-[11px] font-black text-amber-300 uppercase mb-1">{hi ? 'अम्ल / विशिष्ट NCERT तथ्य' : 'Acid / Exam Trap Fact'}</div>
-              <div className="text-sm font-bold text-white">{selMetal.acid[hi ? 'hi' : 'en']}</div>
+            <div className="p-3 rounded-xl bg-[#FFF3EC] border border-[#F5C6A8]">
+              <div className="text-[11px] font-extrabold text-[#B34700] uppercase mb-1">{hi ? 'अम्ल / विशिष्ट NCERT तथ्य' : 'Acid / Exam Trap Fact'}</div>
+              <div className="text-sm font-bold text-[#102A43]">{selMetal.acid[hi ? 'hi' : 'en']}</div>
             </div>
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-              <div className="text-[11px] font-black text-emerald-300 uppercase mb-1">{hi ? 'निष्कर्षण विधि (3.4)' : 'Metallurgy Method'}</div>
-              <div className="text-sm font-bold text-white">{selMetal.extract[hi ? 'hi' : 'en']}</div>
+            <div className="p-3 rounded-xl bg-[#E7F3EC] border border-[#BFDCCB]">
+              <div className="text-[11px] font-extrabold text-[#1E7A46] uppercase mb-1">{hi ? 'निष्कर्षण विधि (3.4)' : 'Metallurgy Method'}</div>
+              <div className="text-sm font-bold text-[#102A43]">{selMetal.extract[hi ? 'hi' : 'en']}</div>
             </div>
           </div>
         </div>
@@ -159,31 +159,31 @@ export function MetalsReactivityMetallurgyLabSVG({ lang = 'hi' }) {
                 key={k}
                 type="button"
                 onClick={() => setMetMode(k)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  metMode === k ? 'bg-emerald-400 text-slate-950 border-emerald-200' : 'bg-slate-900 text-slate-300 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  metMode === k ? 'bg-[#1E7A46] text-white border-[#BFDCCB]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? v.hi : v.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/35 space-y-2">
-            <div className="flex items-center gap-2 text-amber-300 text-xs sm:text-sm font-black">
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#BFDCCB] space-y-2">
+            <div className="flex items-center gap-2 text-[#B34700] text-xs sm:text-sm font-extrabold">
               <Flame className="w-4 h-4 shrink-0" />
               <span>{hi ? selMet.hi : selMet.en}</span>
             </div>
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs sm:text-sm text-cyan-200 font-bold overflow-x-auto">
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] font-mono text-xs sm:text-sm text-[#102A43] font-bold overflow-x-auto">
               {selMet.eq}
             </div>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{selMet.note[hi ? 'hi' : 'en']}</p>
+            <p className="text-xs sm:text-sm text-[#243B53] leading-relaxed">{selMet.note[hi ? 'hi' : 'en']}</p>
           </div>
         </div>
       )}
 
       {tab === 'rust_alloy' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-2.5">
-            <div className="text-xs font-black text-rose-300 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-2.5">
+            <div className="text-xs font-extrabold text-[#B42318] flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4" />
               <span>{hi ? 'क्रियाकलाप 3.14 (जंग परीक्षण नलियाँ A / B / C)' : 'Activity 3.14 Rust Test Tubes (Tap A / B / C)'}</span>
             </div>
@@ -193,23 +193,23 @@ export function MetalsReactivityMetallurgyLabSVG({ lang = 'hi' }) {
                   key={id}
                   type="button"
                   onClick={() => setTube(id)}
-                  className={`flex-1 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                    tube === id ? 'bg-rose-500 text-white border-rose-300' : 'bg-slate-900 text-slate-300 border-slate-700'
+                  className={`flex-1 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                    tube === id ? 'bg-[#B42318] text-white border-[#EFC4C0]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2]'
                   }`}
                 >
                   {hi ? `परखनली ${id}` : `Tube ${id}`}
                 </button>
               ))}
             </div>
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-200">
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-xs sm:text-sm text-[#243B53]">
               {tube === 'A' && (hi ? '🔴 नली A (जल + वायु दोनों): लोहे की कीलों पर जंग लगता है क्योंकि ऑक्सीजन और नमी दोनों मौजूद हैं!' : '🔴 Tube A (Water + Air): Iron nails RUST because both O₂ and moisture are present!')}
               {tube === 'B' && (hi ? '🟢 नली B (उबला आसुत जल + 1 mL तेल): तेल हवा को पानी में घुलने से रोकता है → केवल जल होने से जंग नहीं लगता!' : '🟢 Tube B (Boiled distilled H₂O + 1 mL oil): Oil blocks dissolved O₂ → Water alone causes NO rust!')}
               {tube === 'C' && (hi ? '🟢 नली C (शुष्क वायु + निर्जल CaCl₂): निर्जल CaCl₂ नमी सोख लेता है (शुष्क कर्मक) → केवल वायु में जंग नहीं लगता!' : '🟢 Tube C (Anhydrous CaCl₂ drying agent): Absorbs all moisture → Dry air alone causes NO rust!')}
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 space-y-2.5">
-            <div className="text-xs font-black text-amber-300 flex items-center gap-1.5">
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-2.5">
+            <div className="text-xs font-extrabold text-[#B34700] flex items-center gap-1.5">
               <Layers className="w-4 h-4" />
               <span>{hi ? 'मिश्रातु संग्राहक (Alloys + Amalagam + 22K)' : 'Alloy Mixer (Composition + Exam Edge)'}</span>
             </div>
@@ -219,17 +219,17 @@ export function MetalsReactivityMetallurgyLabSVG({ lang = 'hi' }) {
                   key={a.key}
                   type="button"
                   onClick={() => setAlloyKey(a.key)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-black border cursor-pointer ${
-                    alloyKey === a.key ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900 text-slate-300 border-slate-700'
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border cursor-pointer ${
+                    alloyKey === a.key ? 'bg-[#C24E0A] text-white border-[#F5C6A8]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2]'
                   }`}
                 >
                   {hi ? a.name.hi : a.name.en}
                 </button>
               ))}
             </div>
-            <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
-              <div className="text-xs font-black text-emerald-300">{selAlloy.mix}</div>
-              <div className="text-xs sm:text-sm text-slate-200">{selAlloy.desc[hi ? 'hi' : 'en']}</div>
+            <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] space-y-1">
+              <div className="text-xs font-extrabold text-[#1E7A46]">{selAlloy.mix}</div>
+              <div className="text-xs sm:text-sm text-[#243B53]">{selAlloy.desc[hi ? 'hi' : 'en']}</div>
             </div>
           </div>
         </div>

@@ -100,8 +100,8 @@ export default function PassProValueSection({
           </div>
 
           {/* Pass Pro */}
-          <div className="relative rounded-lg border-2 border-[#F06414] bg-[#FFF9F4] p-4 sm:p-5">
-            <span className="absolute -top-2.5 left-4 rounded bg-[#F06414] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+          <div className="relative rounded-lg border-2 border-[#C24E0A] bg-[#FFF9F4] p-4 sm:p-5">
+            <span className="absolute -top-2.5 left-4 rounded bg-[#C24E0A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
               Recommended
             </span>
             <h3 className="mt-1 text-[15px] font-semibold text-[#102A43]">Pass Pro</h3>
@@ -131,7 +131,7 @@ export default function PassProValueSection({
           <button
             type="button"
             onClick={handle('get_pass_pro', onGetPassPro)}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-[#F06414] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md bg-[#C24E0A] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
           >
             Get Pass Pro — ₹{passProPrice} / year
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -31,10 +31,10 @@ export function ReproductionModesAnatomyLabSVG({ lang = 'hi' }) {
   const [huIdx, setHuIdx] = useState(2);
 
   return (
-    <div className="rounded-3xl bg-[#070E1D] border border-emerald-500/35 p-4 sm:p-6 space-y-4">
+    <div className="rounded-2xl bg-white border border-[#BFDCCB] p-4 sm:p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm sm:text-base font-black text-emerald-300 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-amber-400" />
+        <div className="text-sm sm:text-base font-extrabold text-[#1E7A46] flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-[#B34700]" />
           <span>{hi ? 'इंटरैक्टिव प्रजनन प्रयोगशाला: अलैंगिक 6 विधियाँ, पुष्प-बीज व मानव स्वास्थ्य' : 'Interactive Reproduction Lab: 6 Asexual Modes, Flower/Seed & Human Health'}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -47,8 +47,8 @@ export function ReproductionModesAnatomyLabSVG({ lang = 'hi' }) {
               key={b.id}
               type="button"
               onClick={() => setTab(b.id)}
-              className={`px-3 py-1 rounded-xl text-xs font-black border cursor-pointer transition-all ${
-                tab === b.id ? 'bg-emerald-400 text-slate-950 border-emerald-200' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-500/50'
+              className={`px-3 py-1 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                tab === b.id ? 'bg-[#1E7A46] text-white border-[#BFDCCB]' : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#BFDCCB]'
               }`}
             >
               {hi ? b.hi : b.en}
@@ -65,17 +65,17 @@ export function ReproductionModesAnatomyLabSVG({ lang = 'hi' }) {
                 key={c.key}
                 type="button"
                 onClick={() => setAsIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === asIdx ? 'bg-cyan-400 text-slate-950 border-cyan-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === asIdx ? 'bg-[#C24E0A] text-white border-[#C9DCEC]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? c.hi : c.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-cyan-500/35 space-y-1.5">
-            <div className="text-xs sm:text-sm font-black text-cyan-300">{hi ? ASEXUAL_CARDS[asIdx].hi : ASEXUAL_CARDS[asIdx].en}</div>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{ASEXUAL_CARDS[asIdx].desc[hi ? 'hi' : 'en']}</p>
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#C9DCEC] space-y-1.5">
+            <div className="text-xs sm:text-sm font-extrabold text-[#102A43]">{hi ? ASEXUAL_CARDS[asIdx].hi : ASEXUAL_CARDS[asIdx].en}</div>
+            <p className="text-xs sm:text-sm text-[#243B53] leading-relaxed">{ASEXUAL_CARDS[asIdx].desc[hi ? 'hi' : 'en']}</p>
           </div>
         </div>
       )}
@@ -88,17 +88,17 @@ export function ReproductionModesAnatomyLabSVG({ lang = 'hi' }) {
                 key={c.k}
                 type="button"
                 onClick={() => setFlIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === flIdx ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === flIdx ? 'bg-[#C24E0A] text-white border-[#F5C6A8]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? c.hi : c.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-amber-500/35 space-y-1.5">
-            <div className="text-xs sm:text-sm font-black text-amber-300">{hi ? FLOWER_PARTS[flIdx].hi : FLOWER_PARTS[flIdx].en}</div>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{FLOWER_PARTS[flIdx].fn[hi ? 'hi' : 'en']}</p>
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#F5C6A8] space-y-1.5">
+            <div className="text-xs sm:text-sm font-extrabold text-[#B34700]">{hi ? FLOWER_PARTS[flIdx].hi : FLOWER_PARTS[flIdx].en}</div>
+            <p className="text-xs sm:text-sm text-[#243B53] leading-relaxed">{FLOWER_PARTS[flIdx].fn[hi ? 'hi' : 'en']}</p>
           </div>
         </div>
       )}
@@ -111,17 +111,17 @@ export function ReproductionModesAnatomyLabSVG({ lang = 'hi' }) {
                 key={c.k}
                 type="button"
                 onClick={() => setHuIdx(i)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
-                  i === huIdx ? 'bg-rose-400 text-slate-950 border-rose-200' : 'bg-slate-900 text-slate-200 border-slate-700'
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
+                  i === huIdx ? 'bg-[#B42318] text-white border-[#EFC4C0]' : 'bg-[#F5F8FC] text-[#243B53] border-[#E3EAF2]'
                 }`}
               >
                 {hi ? c.hi : c.en}
               </button>
             ))}
           </div>
-          <div className="p-4 rounded-2xl bg-slate-950/85 border border-rose-500/35 space-y-1.5">
-            <div className="text-xs sm:text-sm font-black text-rose-300">{hi ? HUMAN_CHECK[huIdx].hi : HUMAN_CHECK[huIdx].en}</div>
-            <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{HUMAN_CHECK[huIdx].note[hi ? 'hi' : 'en']}</p>
+          <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-[#EFC4C0] space-y-1.5">
+            <div className="text-xs sm:text-sm font-extrabold text-[#B42318]">{hi ? HUMAN_CHECK[huIdx].hi : HUMAN_CHECK[huIdx].en}</div>
+            <p className="text-xs sm:text-sm text-[#243B53] leading-relaxed">{HUMAN_CHECK[huIdx].note[hi ? 'hi' : 'en']}</p>
           </div>
         </div>
       )}

@@ -107,7 +107,7 @@ export default function EmbedDailyQuiz() {
   const muted = dark ? 'text-slate-400' : 'text-[#68707A]';
   const optionBase = dark
     ? 'border-slate-700 bg-slate-900 hover:border-orange-400'
-    : 'border-[#DFE3E8] bg-white hover:border-[#F06414]';
+    : 'border-[#DFE3E8] bg-white hover:border-[#C24E0A]';
 
   const attribution = (
     <footer className={`mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[12px] ${dark ? 'border-slate-700' : 'border-[#DFE3E8]'}`}>
@@ -117,7 +117,7 @@ export default function EmbedDailyQuiz() {
           href={`${SITE_URL}/daily-quiz?utm_source=embed_widget&utm_medium=iframe`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-black text-[#F06414] hover:underline"
+          className="font-black text-[#C24E0A] hover:underline"
         >
           RailwayPrep PRO
         </a>{' '}
@@ -156,7 +156,7 @@ export default function EmbedDailyQuiz() {
           href={`${SITE_URL}/mock-tests?utm_source=embed_widget&utm_medium=iframe`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-block rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-black text-white"
+          className="mt-3 inline-block rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-black text-white"
         >
           {t.freeMocks}
         </a>
@@ -193,7 +193,7 @@ export default function EmbedDailyQuiz() {
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="mt-3 w-full rounded-lg bg-[#F06414] px-4 py-3 text-sm font-black text-white hover:bg-[#D9570F] sm:w-auto"
+            className="mt-3 w-full rounded-lg bg-[#C24E0A] px-4 py-3 text-sm font-black text-white hover:bg-[#B34A08] sm:w-auto"
           >
             {t.start}
           </button>
@@ -205,7 +205,7 @@ export default function EmbedDailyQuiz() {
           <div className="flex items-center justify-between gap-3">
             <p className={`text-[12px] font-bold ${muted}`}>{t.questionOf(index + 1, questions.length)}</p>
             <div className={`h-1.5 w-32 overflow-hidden rounded-full ${dark ? 'bg-slate-800' : 'bg-[#E8EDF1]'}`} aria-hidden="true">
-              <div className="h-full bg-[#F06414]" style={{ width: `${((index + (selected !== null ? 1 : 0)) / questions.length) * 100}%` }} />
+              <div className="h-full bg-[#C24E0A]" style={{ width: `${((index + (selected !== null ? 1 : 0)) / questions.length) * 100}%` }} />
             </div>
           </div>
           <p className="mt-2 text-[15px] font-bold leading-relaxed">{questionText}</p>
@@ -224,7 +224,7 @@ export default function EmbedDailyQuiz() {
                   disabled={selected !== null}
                   className={`rounded-lg border px-3.5 py-2.5 text-left text-sm font-semibold transition-colors ${cls}`}
                 >
-                  <span className="mr-2 font-black text-[#F06414]">{'ABCD'[i]}.</span>
+                  <span className="mr-2 font-black text-[#C24E0A]">{'ABCD'[i]}.</span>
                   {option}
                   {selected !== null && isCorrect ? ' ✓' : ''}
                   {selected !== null && isChosen && !isCorrect ? ' ✗' : ''}
@@ -263,7 +263,7 @@ export default function EmbedDailyQuiz() {
               href={`${SITE_URL}/daily-quiz?utm_source=embed_widget&utm_medium=iframe`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-black text-white hover:bg-[#D9570F]"
+              className="rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-black text-white hover:bg-[#B34A08]"
             >
               {t.fullQuiz}
             </a>

@@ -857,7 +857,11 @@ export default function PYQExplorerView({
       {/* Header */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-2xl">
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--rp-text)] tracking-tight">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E3EAF2] text-[11px] font-bold text-[#102A43] shadow-[0_1px_2px_rgba(16,42,67,0.05)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C24E0A]" aria-hidden="true" />
+            Previous Year Questions
+          </span>
+          <h1 className="font-display text-[28px] sm:text-4xl font-extrabold text-[#102A43] tracking-tight mt-3">
             Topic-Wise Railway PYQ Explorer
           </h1>
           <p className="text-sm text-[var(--rp-text-muted)] mt-1.5 leading-relaxed">
@@ -866,8 +870,8 @@ export default function PYQExplorerView({
             bookmark questions for revision, or start a timed test from your selection.
           </p>
         </div>
-        <p className="text-sm text-[var(--rp-text-muted)] tabular-nums" aria-live="polite">
-          <b className="text-[var(--rp-text)]">{filteredQuestions.length}</b>{' '}
+        <p className="text-sm text-[#5B6570] tabular-nums bg-white border border-[#E3EAF2] rounded-full px-4 py-2 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]" aria-live="polite">
+          <b className="text-[#102A43]">{filteredQuestions.length}</b>{' '}
           {filteredQuestions.length === 1 ? 'question' : 'questions'} in your selection
         </p>
       </div>
@@ -875,7 +879,7 @@ export default function PYQExplorerView({
       {/* Step-by-step selectors: Exam -> Year / Stage -> Trade ->
           Subject -> Chapter -> Specific Topic -> questions. Only the
           current step's options show; the chosen path stays on top. */}
-      <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
+      <div className="p-4 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4">
         <StepPathBar
           steps={pathSteps}
           onBack={
@@ -889,8 +893,8 @@ export default function PYQExplorerView({
         />
         {step !== 'content' &&
           (loadingPack && ['subject', 'chapter', 'topic'].includes(step) ? (
-            <div className="py-10 text-center rounded-lg bg-white border border-[#DFE3E8] space-y-3" aria-busy="true">
-              <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="py-10 text-center rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] space-y-3" aria-busy="true">
+              <div className="w-7 h-7 border-2 border-[#C24E0A] border-t-transparent rounded-full animate-spin mx-auto" />
               <div className="text-xs font-bold text-[var(--rp-text)]">
                 Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
               </div>
@@ -916,7 +920,7 @@ export default function PYQExplorerView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search within your selection (e.g. Ohm, LCM, Train)…"
-              className="w-full min-h-[56px] pl-10 pr-9 py-2.5 rounded-lg bg-white border border-[#C9D1D9] focus:border-[#F06414] text-sm text-[var(--rp-text)] placeholder:text-[var(--rp-text-muted)] focus:outline-none"
+              className="w-full min-h-[56px] pl-10 pr-9 py-2.5 rounded-[10px] bg-[#F5F8FC] border border-[#D7E1EC] focus:border-[#C24E0A] focus:bg-white focus:ring-2 focus:ring-[#C24E0A]/20 text-sm text-[#102A43] placeholder:text-[#5B6570] focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
@@ -977,7 +981,7 @@ export default function PYQExplorerView({
                 type="button"
                 disabled={loadingPack}
                 onClick={() => setLoadAllShifts(true)}
-                className="min-h-[36px] px-3 rounded-lg bg-[#1D6FB8]/10 hover:bg-[#1D6FB8]/15 text-[var(--rp-link)] border border-[#1D6FB8]/40 font-bold cursor-pointer"
+                className="min-h-[36px] px-3 rounded-[10px] bg-[#EAF2F8] hover:bg-[#DCEBF6] text-[var(--rp-link)] border border-[#1D6FB8]/40 font-bold cursor-pointer"
               >
                 Load all {unlockedTests.length} unlocked shifts
               </button>
@@ -993,7 +997,7 @@ export default function PYQExplorerView({
                 <button
                   type="button"
                   onClick={() => onOpenAuth('Log in free to unlock more shifts in this pack.')}
-                  className="min-h-[36px] px-3 rounded-lg bg-white border border-[#1D6FB8] text-[var(--rp-link)] font-bold cursor-pointer"
+                  className="min-h-[36px] px-3 rounded-[10px] bg-white border border-[#1D6FB8] text-[var(--rp-link)] font-bold cursor-pointer"
                 >
                   Log in free
                 </button>
@@ -1001,7 +1005,7 @@ export default function PYQExplorerView({
                 <button
                   type="button"
                   onClick={onOpenPassPro}
-                  className="min-h-[36px] px-3 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold cursor-pointer"
+                  className="min-h-[36px] px-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white font-bold cursor-pointer"
                 >
                   Unlock all with Pass Pro
                 </button>
@@ -1014,7 +1018,7 @@ export default function PYQExplorerView({
 
       {/* Start a test from the current selection (content step) */}
       {step === 'content' && (
-      <div className="p-4 sm:p-5 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] flex flex-col lg:flex-row lg:items-end gap-3">
+      <div className="p-4 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-col lg:flex-row lg:items-end gap-3">
         <div className="w-full sm:w-52 shrink-0">
           <CascadeSelector
             id="quiz-size"
@@ -1034,7 +1038,7 @@ export default function PYQExplorerView({
           type="button"
           disabled={filteredQuestions.length === 0 || loadingPack}
           onClick={() => handleLaunchTopicQuiz()}
-          className="min-h-[56px] px-5 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+          className="min-h-[56px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
         >
           <Zap className="w-4 h-4 fill-white" />
           <span>
@@ -1045,7 +1049,7 @@ export default function PYQExplorerView({
           type="button"
           disabled={filteredQuestions.length === 0 || loadingPack}
           onClick={handleExportChapterPdf}
-          className="min-h-[56px] px-5 rounded-lg bg-white hover:bg-[var(--rp-canvas)] text-[var(--rp-link)] border border-[var(--rp-border)] hover:border-[#1D6FB8] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+          className="min-h-[56px] px-5 rounded-[10px] bg-white hover:bg-[#F5F8FC] text-[var(--rp-link)] border border-[var(--rp-border)] hover:border-[#1D6FB8] font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
         >
           <Printer className="w-4 h-4" />
           <span>Export PDF (up to 50 questions)</span>
@@ -1065,7 +1069,7 @@ export default function PYQExplorerView({
                   taxonomyAndSearchMatched.filter((q) => progress.attempts[q._uid] && !progress.attempts[q._uid].isCorrect)
                 )
               }
-              className="min-h-[40px] px-3 rounded-lg bg-[#D92D20]/10 hover:bg-[#D92D20]/15 text-[#D92D20] border border-[#D92D20]/40 font-bold cursor-pointer"
+              className="min-h-[40px] px-3 rounded-[10px] bg-[#D92D20]/10 hover:bg-[#D92D20]/15 text-[#D92D20] border border-[#D92D20]/40 font-bold cursor-pointer"
             >
               Re-test {scopeStats.wrong} incorrect
             </button>
@@ -1078,7 +1082,7 @@ export default function PYQExplorerView({
                   taxonomyAndSearchMatched.filter((q) => Boolean(progress.bookmarks[q._uid]))
                 )
               }
-              className="min-h-[40px] px-3 rounded-lg bg-[#F06414]/10 hover:bg-[#F06414]/15 text-[var(--rp-amber)] border border-[#F06414]/40 font-bold cursor-pointer"
+              className="min-h-[40px] px-3 rounded-[10px] bg-[#FFF3EC] hover:bg-[#C24E0A]/15 text-[var(--rp-amber)] border border-[#C24E0A]/40 font-bold cursor-pointer"
             >
               Test {scopeStats.starred} bookmarked
             </button>
@@ -1089,14 +1093,14 @@ export default function PYQExplorerView({
 
       {/* INLINE QUESTION PRACTICE FEED (content step) */}
       {step === 'content' && (loadingPack ? (
-        <div className="py-16 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
-          <div className="w-7 h-7 border-2 border-[#F06414] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="py-16 text-center rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-3">
+          <div className="w-7 h-7 border-2 border-[#C24E0A] border-t-transparent rounded-full animate-spin mx-auto" />
           <div className="text-xs font-bold text-[var(--rp-text)]">
             Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
           </div>
         </div>
       ) : pagedQuestions.length === 0 ? (
-        <div className="py-14 px-4 text-center rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-3">
+        <div className="py-14 px-4 text-center rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-3">
           <BookOpen className="w-8 h-8 text-[var(--rp-text-muted)] mx-auto" />
           <div className="text-sm font-bold text-[var(--rp-text)]">No questions match your selection</div>
           <p className="text-xs text-[var(--rp-text-muted)]">
@@ -1111,7 +1115,7 @@ export default function PYQExplorerView({
               setSelectedTopic('All');
               setStatusFilter('all');
             }}
-            className="px-4 py-2 rounded-lg bg-[#F06414] hover:bg-[#D3540E] text-white rp-keep-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset selection</span>
@@ -1132,25 +1136,25 @@ export default function PYQExplorerView({
             return (
               <div
                 key={q._uid}
-                className="p-5 sm:p-6 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] space-y-4"
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4"
               >
                 {/* Header Badges + Bookmark Star + Provenance */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--rp-border)]">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#102A43] text-white rp-keep-white font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#102A43] text-white rp-keep-white font-bold">
                       Q.{qNum}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[var(--rp-text)] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] border border-[#E3EAF2] text-[var(--rp-text)] font-semibold">
                       {q._subject}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#F06414]/10 text-[var(--rp-amber)] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[var(--rp-amber)] font-semibold">
                       {q._chapter}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md bg-[#1D6FB8]/10 text-[var(--rp-link)] font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EAF2F8] text-[var(--rp-link)] font-semibold">
                       {q._topic}
                     </span>
                     {crowdMap[q._uid]?.badgeText && (
-                      <span className="px-2 py-0.5 rounded-md bg-[#D92D20]/10 border border-[#D92D20]/40 text-[#D92D20] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FBEDEB] border border-[#D92D20]/40 text-[#D92D20] font-bold">
                         {crowdMap[q._uid].badgeText}
                       </span>
                     )}
@@ -1164,13 +1168,13 @@ export default function PYQExplorerView({
                       type="button"
                       onClick={() => setProgress(togglePyqBookmark(q._uid))}
                       title={isStarred ? 'Remove Bookmark' : 'Star for Revision'}
-                      className={`p-1.5 rounded-lg border cursor-pointer transition-colors ${
+                      className={`p-1.5 rounded-[8px] border cursor-pointer transition-colors ${
                         isStarred
-                          ? 'bg-[#F06414]/10 border-[#F06414] text-[var(--rp-amber)]'
+                          ? 'bg-[#C24E0A]/10 border-[#C24E0A] text-[var(--rp-amber)]'
                           : 'bg-[var(--rp-canvas)] border-[var(--rp-border)] text-[var(--rp-text-muted)] hover:text-[var(--rp-amber)]'
                       }`}
                     >
-                      <Star className={`w-3.5 h-3.5 ${isStarred ? 'fill-[#F06414]' : ''}`} />
+                      <Star className={`w-3.5 h-3.5 ${isStarred ? 'fill-[#C24E0A]' : ''}`} />
                     </button>
                   </div>
                 </div>
@@ -1195,16 +1199,16 @@ export default function PYQExplorerView({
                     const letter = String.fromCharCode(65 + optIdx);
 
                     let cls =
-                      'p-3 rounded-lg border text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-all cursor-pointer ';
+                      'p-3.5 rounded-[10px] border text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition-all cursor-pointer ';
                     if (!hasAnswered) {
                       cls +=
-                        'bg-[var(--rp-surface)] border-[var(--rp-border)] hover:border-[#1D6FB8] hover:bg-[var(--rp-surface-elevated)] text-[var(--rp-text)]';
+                        'bg-white border-[#D7E1EC] hover:border-[#102A43] hover:bg-[#F5F8FC] text-[#1C2733]';
                     } else if (isCorrect) {
                       cls += 'bg-[#1E7A46]/10 border-[#1E7A46] text-[var(--rp-text)] font-semibold';
                     } else if (isPicked) {
                       cls += 'bg-[#D92D20]/10 border-[#D92D20] text-[var(--rp-text)] font-semibold';
                     } else {
-                      cls += 'bg-[var(--rp-surface-elevated)] border-[var(--rp-border)] text-[var(--rp-text-muted)]';
+                      cls += 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]';
                     }
 
                     return (
@@ -1221,7 +1225,7 @@ export default function PYQExplorerView({
                                 ? 'bg-[#1E7A46] text-white rp-keep-white'
                                 : hasAnswered && isPicked
                                 ? 'bg-[#D92D20] text-white rp-keep-white'
-                                : 'bg-[var(--rp-canvas)] border border-[var(--rp-border)] text-[var(--rp-text-muted)]'
+                                : 'bg-[#EEF3F9] border border-[#E3EAF2] text-[#5B6570]'
                             }`}
                           >
                             {letter}
@@ -1285,7 +1289,7 @@ export default function PYQExplorerView({
                 </div>
 
                 {isSolShown && (
-                  <div className="p-4 rounded-lg bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] space-y-2">
+                  <div className="p-4 sm:p-5 rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] space-y-2">
                     {q.solution && <MultiMethodSolutionBox solution={q.solution} lang={lang} compact />}
                     <AiTrickTutorBox
                       question={
@@ -1319,7 +1323,7 @@ export default function PYQExplorerView({
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between p-4 rounded-lg bg-[var(--rp-surface)] border border-[var(--rp-border)] text-xs">
+            <div className="flex items-center justify-between p-4 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-xs">
               <button
                 type="button"
                 disabled={page === 1}
@@ -1327,7 +1331,7 @@ export default function PYQExplorerView({
                   setPage((p) => Math.max(1, p - 1));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="px-4 py-2 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] disabled:opacity-40 text-[var(--rp-text)] font-bold flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 rounded-[10px] bg-[#F5F8FC] hover:bg-[#EAF0F7] disabled:opacity-40 text-[var(--rp-text)] font-bold flex items-center gap-1 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Previous</span>
@@ -1342,7 +1346,7 @@ export default function PYQExplorerView({
                   setPage((p) => Math.min(totalPages, p + 1));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="px-4 py-2 rounded-lg bg-[#102A43] hover:bg-[#1B3A5C] disabled:opacity-40 text-white rp-keep-white font-bold flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-40 text-white rp-keep-white font-bold flex items-center gap-1 cursor-pointer"
               >
                 <span>Next</span>
                 <ChevronRight className="w-4 h-4" />

@@ -171,7 +171,7 @@ export default function PyqWeightageAnalyzerPanel({
     const url = buildChallengeUrl('repeat', idx);
     const stem = (item.question?.hi || item.question?.en || '').slice(0, 120);
     trackEvent('challenge_share', { quiz_id: 'repeat', q_index: idx, channel: 'repeated_pyq_whatsapp' });
-    const msg = `🔥 *Railway Repeated PYQ Challenge (${item.repeatCount}× Shifts)!*\nक्या तुम यह ${item.chapter} वाला सवाल 30 सेकंड में सॉल्व कर सकते हो? 🚂\n\n"${stem}..."\n\n👇 यहाँ क्लिक करके अभी उत्तर चेक करें:\n${url}`;
+    const msg = `*Railway Repeated PYQ Challenge (${item.repeatCount}x Shifts)*\nCan you solve this ${item.chapter} question in 30 seconds?\n\n"${stem}..."\n\nCheck the answer here:\n${url}`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -215,7 +215,7 @@ export default function PyqWeightageAnalyzerPanel({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="rp-tool-a space-y-6">
       {/* HERO HEADER + KPI STATS */}
       <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/35 border border-slate-800 p-4 sm:p-7 shadow-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -228,7 +228,7 @@ export default function PyqWeightageAnalyzerPanel({
               RRB Exam Weightage, Trend Radar &amp; Top Repeated PYQs Analyzer
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
-              {PYQ_COUNT_LABEL} आधिकारिक रेलवे CBT प्रश्नों (NTPC Grad 2025/2026, NTPC UG, Group D, Technician Gr-III &amp; ALP) का चैप्टर-वाइज वेटेज और बार-बार दोहराए गए प्रश्न।
+              Chapter-wise weightage and most repeated questions from {PYQ_COUNT_LABEL} official Railway CBT questions (NTPC Graduate 2025/2026, NTPC UG, Group D, Technician Grade III and ALP).
             </p>
           </div>
 
@@ -450,7 +450,7 @@ export default function PyqWeightageAnalyzerPanel({
                                 TIER_STYLES[ch.tier] || TIER_STYLES.CORE
                               }`}
                             >
-                              {ch.tier === 'MUST DO' && '🔥 '}
+                              {ch.tier === 'MUST DO' && 'Must Do: '}
                               {ch.tier}
                             </span>
                           </div>
@@ -675,7 +675,7 @@ export default function PyqWeightageAnalyzerPanel({
                 className="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-extrabold text-slate-200 inline-flex items-center gap-1.5 self-start cursor-pointer"
               >
                 <Globe className="w-3.5 h-3.5 text-teal-400" />
-                <span>Language: {lang === 'hi' ? 'हिन्दी (HI)' : 'English (EN)'}</span>
+                <span>Language: {lang === 'hi' ? 'Hindi (HI)' : 'English (EN)'}</span>
               </button>
             </div>
 
@@ -762,7 +762,7 @@ export default function PyqWeightageAnalyzerPanel({
                           #{idx + 1}
                         </span>
                         <span className={`px-2.5 py-0.5 rounded-lg border text-[10px] font-black ${meta.cls}`}>
-                          🔁 {meta.short} ({item.repeatCount}× Shifts)
+                          Repeated: {meta.short} ({item.repeatCount} shifts)
                         </span>
                         <span className="px-2.5 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-bold text-teal-300">
                           {item.chapter}
@@ -837,7 +837,7 @@ export default function PyqWeightageAnalyzerPanel({
                     {/* Viral Challenge Friend Footer */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/70 text-[11px]">
                       <span className="text-slate-400 font-semibold">
-                        दोस्त को यह {item.repeatCount}× Repeated PYQ चैलेंज भेजें:
+                        Challenge a friend with this {item.repeatCount}x repeated PYQ:
                       </span>
                       <div className="flex items-center gap-2">
                         <button

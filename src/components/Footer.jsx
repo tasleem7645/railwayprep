@@ -1,524 +1,157 @@
 import React from 'react';
-import {
-  FileText,
-  Send,
-  AlertCircle,
-  Bookmark,
-  CheckSquare,
-  Crown,
-  Mail,
-  Info,
-  BarChart3,
-  ArrowUpRight,
-} from 'lucide-react';
+import { Send } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
-export default function Footer({
-  onOpenPassPro,
-  onOpenLegalModal,
-  onOpenMistakes,
-  onNavigateTab,
-}) {
-  const { community, payments } = MONETIZATION_CONFIG;
+// Stitch Option A light footer (user-approved reference pic):
+// brand column + Exams / Practice / Company / Support, copyright row.
+const COLUMNS = [
+  {
+    title: 'Exams',
+    links: [
+      { label: 'RRB NTPC', tab: 'rrb-ntpc', href: '/rrb-ntpc' },
+      { label: 'RRB ALP', tab: 'rrb-alp', href: '/rrb-alp' },
+      { label: 'RRB Group D', tab: 'rrb-group-d', href: '/rrb-group-d' },
+      { label: 'RPF & JE', tab: 'rrb-rpf', href: '/rrb-rpf' },
+    ],
+  },
+  {
+    title: 'Practice',
+    links: [
+      { label: 'Mock Tests', tab: 'mock-tests', href: '/mock-tests' },
+      { label: 'Previous Year Papers', tab: 'pyq-explorer', href: '/pyq-explorer' },
+      { label: 'Live All-India Tests', tab: 'live-tests', href: '/live-tests' },
+      { label: 'Daily Quiz', tab: 'daily-quiz', href: '/daily-quiz' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About Us', tab: 'about-us', href: '/about-us' },
+      { label: 'Pass Pro', tab: 'pricing', href: '/pricing' },
+      { label: 'Editorial Policy', tab: 'guides', href: '/guides' },
+      { label: 'Careers', tab: 'about-us', href: '/about-us' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Help Center', tab: 'contact-us', href: '/contact-us' },
+      { label: 'Contact Us', tab: 'contact-us', href: '/contact-us' },
+      { label: 'Privacy Policy', tab: 'privacy-policy', href: '/privacy-policy' },
+      { label: 'Terms of Use', tab: 'terms-and-conditions', href: '/terms-and-conditions' },
+    ],
+  },
+];
 
-  const handleNav = (tab, filter = null) => {
-    if (onNavigateTab) {
-      onNavigateTab(tab, filter);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+const LEGAL_LINKS = [
+  { label: 'Disclaimer', tab: 'disclaimer', href: '/disclaimer' },
+  { label: 'Refund Policy', tab: 'refund-policy', href: '/refund-policy' },
+  { label: 'Shipping Policy', tab: 'shipping-policy', href: '/shipping-policy' },
+  { label: 'Free PDFs', tab: 'free-pdfs', href: '/free-pdfs' },
+  { label: 'Current Affairs', tab: 'current-affairs', href: '/current-affairs' },
+  { label: 'Smart Notes', tab: 'super-coaching', href: '/notes' },
+  { label: 'All RRB Zones', tab: 'rrb', href: '/rrb' },
+];
 
-  const handleAnchorNav = (e, tab, filter = null) => {
+export default function Footer({ onNavigateTab }) {
+  const { community } = MONETIZATION_CONFIG;
+
+  const handleAnchorNav = (e, tab) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
-      handleNav(tab, filter);
+      if (onNavigateTab) {
+        onNavigateTab(tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   };
 
   return (
-    <footer className="rp-site-footer rp-navy-chrome rp-footer-navy print:hidden border-t border-[#0D2238] text-slate-300 text-[14px] relative">
-      <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24 md:pb-9">
-        {/* Top Architectural 4-Column Directory (Balanced Heights per Footer.design) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Col 1: Brand Identity & Status */}
-          <div className="lg:col-span-4 space-y-3.5">
+    <footer className="print:hidden bg-[#EEF3F8] border-t border-[#E1E9F1] text-[#33475C]">
+      <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 md:pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-8 lg:gap-10">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <a
               href="/"
               onClick={(e) => handleAnchorNav(e, 'home')}
-              className="flex items-center gap-2.5 cursor-pointer group w-fit"
+              className="flex items-center gap-2.5 w-fit cursor-pointer"
             >
               <img
                 src="/logo.webp"
-                alt="RailwayPrep PRO"
-                width="36"
-                height="36"
+                alt=""
+                aria-hidden="true"
+                width="34"
+                height="34"
                 loading="lazy"
-                className="w-9 h-9 rounded-lg object-cover border border-white/25 shadow-md "
+                className="w-[34px] h-[34px] rounded-[9px] object-cover shadow-sm"
               />
-              <div>
-                <span className="font-display text-base font-extrabold text-white group-hover:text-white transition-colors block leading-none">
-                  RailwayPrep PRO
-                </span>
-                <span className="text-[10px] font-mono text-slate-400 mt-1 block">
-                  railwayprep.com
-                </span>
-              </div>
+              <span className="font-display text-[17px] font-extrabold tracking-tight text-[#102A43]">
+                RailwayPrep
+              </span>
             </a>
-
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              India&apos;s dedicated computer-based exam simulator, Digialm answer key analyzer, and bilingual NCERT Science revision portal for RRB aspirants.
+            <p className="mt-3.5 text-[13px] leading-relaxed text-[#5B6B7B] max-w-[280px]">
+              Focused mock tests, previous year papers, and rank analytics built
+              exclusively for Indian Railway Recruitment Board aspirants.
             </p>
-
-            {/* Live Portal Status Indicator */}
-            <a href="/rrb" onClick={(e) => handleAnchorNav(e, 'rrb')} className="inline-flex items-center gap-2 min-h-[36px] px-2.5 py-1.5 rounded-md bg-white/5 border border-white/10 text-[12px] text-slate-300 hover:text-white hover:border-white/25 transition-colors">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" aria-hidden="true" />
-              <span>21 RRB zones · 1,075+ CBT mock tests</span>
-            </a>
-
-            <div className="pt-1 flex flex-wrap items-center gap-3">
+            {community?.telegramChannelUrl && (
               <a
-                href="/about-us"
-                onClick={(e) => handleAnchorNav(e, 'about-us')}
-                className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white font-bold transition-colors"
+                href={community.telegramChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-white border border-[#DFE7EF] text-[13px] font-bold text-[#102A43] hover:border-[#C9D6E2] transition-colors"
               >
-                <Info className="w-3.5 h-3.5 text-slate-400" />
-                <span>About Us</span>
+                <Send className="w-4 h-4 text-[#1D6FB8]" aria-hidden="true" />
+                Join Telegram
               </a>
-              <span aria-hidden="true" className="text-slate-500">•</span>
-              <a
-                href="/pricing"
-                onClick={(e) => handleAnchorNav(e, 'pricing')}
-                className="inline-flex items-center gap-1 text-[11px] text-[#FF9E5E] font-bold hover:underline"
-              >
-                <Crown className="w-3.5 h-3.5 text-[#FF9E5E]" />
-                <span>Pass Pro ₹{payments.passProPrice}/Yr</span>
-              </a>
-            </div>
+            )}
           </div>
 
-          {/* Col 2: Exams & Mock Series */}
-          <div className="lg:col-span-2">
-            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-2.5">
-              Exams &amp; Mocks
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="/mock-tests"
-                  onClick={(e) => handleAnchorNav(e, 'mock-tests', { year: 'all' })}
-                  className="hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <CheckSquare className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>1,075+ CBT Mocks</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb-alp"
-                  onClick={(e) => handleAnchorNav(e, 'rrb-alp')}
-                  className="hover:text-white transition-colors block"
-                >
-                  RRB ALP (2026 / 2025)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb-technician"
-                  onClick={(e) => handleAnchorNav(e, 'rrb-technician')}
-                  className="hover:text-white transition-colors block"
-                >
-                  Technician Gr I &amp; III
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb-ntpc"
-                  onClick={(e) => handleAnchorNav(e, 'rrb-ntpc')}
-                  className="hover:text-white transition-colors block"
-                >
-                  RRB NTPC (Grad &amp; UG)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb-group-d"
-                  onClick={(e) => handleAnchorNav(e, 'rrb-group-d')}
-                  className="hover:text-white transition-colors block"
-                >
-                  RRB Group D (Level-1)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb-rpf"
-                  onClick={(e) => handleAnchorNav(e, 'rrb-rpf')}
-                  className="hover:text-white transition-colors block"
-                >
-                  RPF SI &amp; Constable
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb-je"
-                  onClick={(e) => handleAnchorNav(e, 'rrb-je')}
-                  className="hover:text-white transition-colors block"
-                >
-                  RRB JE (Junior Engineer)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/daily-quiz"
-                  onClick={(e) => handleAnchorNav(e, 'daily-quiz')}
-                  className="hover:text-white transition-colors block"
-                >
-                  Daily Quiz (10 Questions)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/pyq-explorer"
-                  onClick={(e) => handleAnchorNav(e, 'pyq-explorer')}
-                  className="hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <span>21,483+ PYQ Bank</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Visual Notes & Guides */}
-          <div className="lg:col-span-3">
-            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-2.5">
-              Study Labs &amp; Guides
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="/super-coaching"
-                  onClick={(e) => handleAnchorNav(e, 'super-coaching')}
-                  className="hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <FileText className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                  <span>Maths &amp; Science Pro Studio</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/notes"
-                  onClick={(e) => handleAnchorNav(e, 'notes')}
-                  className="hover:text-white transition-colors block"
-                >
-                  All 26 NCERT Chapter Notes
-                </a>
-              </li>
-              {[['maths', 'Maths Notes'], ['science', 'Science Notes'], ['reasoning', 'Reasoning Notes'], ['general-awareness', 'General Awareness Notes']].map(([slug, label]) => (
-                <li key={slug}>
-                  <a
-                    href={`/notes/${slug}`}
-                    onClick={(e) => handleAnchorNav(e, `notes/${slug}`)}
-                    className="hover:text-white transition-colors block"
-                  >
-                    {label}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <a
-                  href="/tools/ncert-chapter-quiz"
-                  onClick={(e) => handleAnchorNav(e, 'tools/ncert-chapter-quiz')}
-                  className="hover:text-white transition-colors block"
-                >
-                  NCERT 26 Chapter PYQ Quizzer
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/guides"
-                  onClick={(e) => handleAnchorNav(e, 'guides')}
-                  className="hover:text-white transition-colors block"
-                >
-                  Exam &amp; Formula Study Guides
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/free-pdfs"
-                  onClick={(e) => handleAnchorNav(e, 'free-pdfs')}
-                  className="hover:text-white transition-colors block"
-                >
-                  Free Notes &amp; Formula PDF Hub
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/current-affairs"
-                  onClick={(e) => handleAnchorNav(e, 'current-affairs')}
-                  className="hover:text-white transition-colors block"
-                >
-                  Daily Current Affairs &amp; GK
-                </a>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenMistakes && onOpenMistakes()}
-                  className="hover:text-slate-200 text-left transition-colors cursor-pointer flex items-center gap-1.5 font-semibold text-slate-300"
-                >
-                  <Bookmark className="w-3.5 h-3.5  shrink-0" />
-                  <span>गलती डायरी (Mistake Notebook)</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Smart Aspirant Tools & 21 RRBs */}
-          <div className="lg:col-span-3">
-            <h3 className="font-bold text-white text-[11px] uppercase tracking-wider mb-2.5">
-              Smart Tools &amp; 21 RRBs
-            </h3>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="/tools/rrb-paramedical-answer-key-calculator"
-                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-paramedical-answer-key-calculator')}
-                  className="hover:text-white transition-colors flex items-center gap-1.5 font-semibold text-slate-200"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F06414] shrink-0" />
-                  <span>Paramedical 2026 Answer Key</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tools/rrb-answer-key-calculator"
-                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-answer-key-calculator')}
-                  className="hover:text-white transition-colors block"
-                >
-                  RRB Answer Key Score Checker
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tools/railway-pyq-weightage-repeated"
-                  onClick={(e) => handleAnchorNav(e, 'tools/railway-pyq-weightage-repeated')}
-                  className="hover:text-white transition-colors flex items-center gap-1.5"
-                >
-                  <BarChart3 className="w-3.5 h-3.5 text-[#FF9E5E] shrink-0" />
-                  <span>PYQ Weightage &amp; Top Repeats</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rrb"
-                  onClick={(e) => handleAnchorNav(e, 'rrb')}
-                  className="hover:text-white transition-colors block"
-                >
-                  All 21 RRB Zone Portals &amp; Cutoffs
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tools/rrb-admit-card-links"
-                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-admit-card-links')}
-                  className="hover:text-white transition-colors block"
-                >
-                  Live Admit Card &amp; 21 RRB Links
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tools/rrb-medical-eye-test-simulator"
-                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-medical-eye-test-simulator')}
-                  className="hover:text-white transition-colors block"
-                >
-                  A-1/A-2 Medical Eye &amp; DV Check
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/tools/alp-cbat-psycho-test"
-                  onClick={(e) => handleAnchorNav(e, 'tools/alp-cbat-psycho-test')}
-                  className="hover:text-white transition-colors block"
-                >
-                  ALP CBAT Psycho Simulator
-                </a>
-              </li>
-              <li className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400 pt-0.5">
-                <a
-                  href="/tools/rrb-photo-signature-resizer"
-                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-photo-signature-resizer')}
-                  className="hover:text-white transition-colors"
-                >
-                  Photo Resizer
-                </a>
-                <span aria-hidden="true">•</span>
-                <a
-                  href="/tools/rrb-age-salary-calculator"
-                  onClick={(e) => handleAnchorNav(e, 'tools/rrb-age-salary-calculator')}
-                  className="hover:text-white transition-colors"
-                >
-                  Age &amp; Salary
-                </a>
-                <span aria-hidden="true">•</span>
-                <a
-                  href="/tools/railway-flashcards"
-                  onClick={(e) => handleAnchorNav(e, 'tools/railway-flashcards')}
-                  className="hover:text-white transition-colors"
-                >
-                  Flashcards
-                </a>
-              </li>
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="text-[14.5px] font-extrabold text-[#102A43] mb-3.5">{col.title}</h3>
+              <ul className="space-y-2.5">
+                {col.links.map((link) => (
+                  <li key={`${col.title}-${link.label}`}>
+                    <a
+                      href={link.href}
+                      onClick={(e) => handleAnchorNav(e, link.tab)}
+                      className="text-[13.5px] text-[#5B6B7B] hover:text-[#C24E0A] transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* Community & Support Architectural Action Strip */}
-        <div className="mt-7 p-4 rounded-lg bg-white/5 border border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="font-display text-sm font-bold text-white">
-              Official Community &amp; Aspirant Support Desk
-            </div>
-            <p className="text-xs text-slate-400">
-              Join {community.membersCount} for daily revision quizzes, 21-RRB PDF alerts &amp; direct support at{' '}
-              <a href={`mailto:${community.emailContact}`} className="text-[#7FB3E0] hover:underline font-mono break-all">
-                {community.emailContact}
+        <div className="mt-9 pt-5 border-t border-[#DCE6EF] flex flex-col sm:flex-row sm:items-center gap-3">
+          <p className="text-[12.5px] text-[#7A8A99]">
+            © {new Date().getFullYear()} RailwayPrep. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:ml-auto">
+            {LEGAL_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => handleAnchorNav(e, link.tab)}
+                className="text-[12px] text-[#7A8A99] hover:text-[#C24E0A] transition-colors"
+              >
+                {link.label}
               </a>
-            </p>
+            ))}
           </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <a
-              href={community.telegramAlertsChannelUrl || 'https://t.me/RRB_Alerts_Official'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rp-cta-primary inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 font-bold text-xs"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Alerts ({community.telegramAlertsChannelName || '@RRB_Alerts_Official'})</span>
-            </a>
-            <a
-              href={community.telegramChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold text-xs transition-colors"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Study ({community.telegramChannelName})</span>
-            </a>
-            <a
-              href={community.telegramBotUrl || 'https://t.me/RailwayPrepOfficialBot'}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Notes Bot</span>
-              <ArrowUpRight className="w-3 h-3 opacity-75" />
-            </a>
-            <a
-              href="/contact-us"
-              onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="rp-press inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-md bg-white/5 hover:bg-white/10 border border-white/20 text-slate-200 font-semibold text-xs transition-colors"
-            >
-              <Mail className="w-3.5 h-3.5 text-slate-400" />
-              <span>Contact</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Disclaimer Banner */}
-        <div className="my-6 p-3.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-400 flex items-start gap-3">
-          <AlertCircle className="w-4 h-4 text-[#FF9E5E] shrink-0 mt-0.5" />
-          <p className="leading-relaxed">
-            <strong>Disclaimer:</strong> RailwayPrep PRO is an independent private educational portal. We are{' '}
-            <strong>not affiliated with, associated with, or endorsed by</strong> the Ministry of Railways, Railway Recruitment Boards (RRBs), RDSO, any government organization, or Tata Consultancy Services (TCS / TCS iON). Official notices and recruitment forms should always be verified on government websites (indianrailways.gov.in).
+          <p className="text-[12.5px] text-[#7A8A99] whitespace-nowrap">
+            Available in English &amp; हिन्दी
           </p>
         </div>
 
-        {/* Bottom Copyright & Legal Bar */}
-        <div className="pt-5 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-          <div>
-            © {new Date().getFullYear()} RailwayPrep PRO. All Rights Reserved. Independent Educational Portal for Indian Railway Aspirants.
-          </div>
-          <nav aria-label="Footer legal and support links" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2">
-            <a
-              href="/about-us"
-              onClick={(e) => handleAnchorNav(e, 'about-us')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              About Us
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/pricing"
-              onClick={(e) => handleAnchorNav(e, 'pricing')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors font-semibold text-slate-300"
-            >
-              Pricing (₹{payments.passProPrice})
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/privacy-policy"
-              onClick={(e) => handleAnchorNav(e, 'privacy-policy')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              Privacy Policy
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/terms-and-conditions"
-              onClick={(e) => handleAnchorNav(e, 'terms-and-conditions')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              Terms &amp; Conditions
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/refund-policy"
-              onClick={(e) => handleAnchorNav(e, 'refund-policy')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              Refund Policy
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/shipping-policy"
-              onClick={(e) => handleAnchorNav(e, 'shipping-policy')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              Digital Delivery
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/disclaimer"
-              onClick={(e) => handleAnchorNav(e, 'disclaimer')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              Disclaimer
-            </a>
-            <span aria-hidden="true">•</span>
-            <a
-              href="/contact-us"
-              onClick={(e) => handleAnchorNav(e, 'contact-us')}
-              className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors"
-            >
-              Contact Us
-            </a>
-            {onOpenLegalModal && (
-              <>
-                <span aria-hidden="true">•</span>
-                <button
-                  type="button"
-                  onClick={() => onOpenLegalModal('privacy')}
-                  className="inline-flex items-center min-h-[36px] px-1.5 hover:text-white transition-colors cursor-pointer text-slate-300"
-                >
-                  Quick Policy Viewer
-                </button>
-              </>
-            )}
-          </nav>
-        </div>
-
+        <p className="mt-3 text-[11.5px] leading-relaxed text-[#98A2AD]">
+          RailwayPrep is an independent practice platform and is not affiliated
+          with Indian Railways or any Railway Recruitment Board (RRB). Always
+          verify notifications, dates and results on official RRB websites.
+        </p>
       </div>
     </footer>
   );

@@ -61,10 +61,10 @@ function IsometricBrickCluster({ blocks, highlightLabel }) {
         const p110 = iso(b.x + w, b.y + d, b.z);
         const p100 = iso(b.x + w, b.y, b.z);
 
-        const topFill = isTarget ? '#2dd4bf' : '#64748b';
-        const leftFill = isTarget ? '#0d9488' : '#475569';
-        const rightFill = isTarget ? '#115e59' : '#334155';
-        const stroke = isTarget ? '#f8fafc' : '#0f172a';
+        const topFill = isTarget ? '#f0a868' : '#c9d8e8';
+        const leftFill = isTarget ? '#c24e0a' : '#a9bfd4';
+        const rightFill = isTarget ? '#9a3e08' : '#8299b0';
+        const stroke = isTarget ? '#ffffff' : '#102a43';
 
         const cx = (p001[0] + p111[0]) / 2;
         const cy = (p001[1] + p111[1]) / 2;
@@ -81,7 +81,7 @@ function IsometricBrickCluster({ blocks, highlightLabel }) {
                 textAnchor="middle"
                 fontSize="13"
                 fontWeight="900"
-                fill={isTarget ? '#042f2e' : '#f8fafc'}
+                fill={isTarget ? '#ffffff' : '#102a43'}
               >
                 {b.label}
               </text>
@@ -110,8 +110,8 @@ function SimilarityGlyphSvg({ glyph, size = 76 }) {
     <svg width={size} height={size} viewBox="0 0 100 100" className="mx-auto">
       <polygon
         points={hexPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ')}
-        fill="#0f172a"
-        stroke="#38bdf8"
+        fill="#102a43"
+        stroke="#c24e0a"
         strokeWidth="2.5"
       />
       {(glyph.spokes || []).map((sIdx) => (
@@ -125,14 +125,14 @@ function SimilarityGlyphSvg({ glyph, size = 76 }) {
           strokeWidth="2.5"
         />
       ))}
-      <circle cx={dx} cy={dy} r="5" fill="#fbbf24" />
-      {glyph.inner === 'circle' && <circle cx={cx} cy={cy} r="9" fill="#0f172a" stroke="#2dd4bf" strokeWidth="2.5" />}
-      {glyph.inner === 'square' && <rect x={cx - 8} y={cy - 8} width="16" height="16" fill="#0f172a" stroke="#2dd4bf" strokeWidth="2.5" />}
+      <circle cx={dx} cy={dy} r="5" fill="#c24e0a" />
+      {glyph.inner === 'circle' && <circle cx={cx} cy={cy} r="9" fill="#102a43" stroke="#c24e0a" strokeWidth="2.5" />}
+      {glyph.inner === 'square' && <rect x={cx - 8} y={cy - 8} width="16" height="16" fill="#102a43" stroke="#c24e0a" strokeWidth="2.5" />}
       {glyph.inner === 'triangle' && (
-        <polygon points={`${cx},${cy - 10} ${cx + 9},${cy + 8} ${cx - 9},${cy + 8}`} fill="#0f172a" stroke="#2dd4bf" strokeWidth="2.5" />
+        <polygon points={`${cx},${cy - 10} ${cx + 9},${cy + 8} ${cx - 9},${cy + 8}`} fill="#102a43" stroke="#c24e0a" strokeWidth="2.5" />
       )}
       {glyph.inner === 'diamond' && (
-        <polygon points={`${cx},${cy - 10} ${cx + 9},${cy} ${cx},${cy + 10} ${cx - 9},${cy}`} fill="#0f172a" stroke="#2dd4bf" strokeWidth="2.5" />
+        <polygon points={`${cx},${cy - 10} ${cx + 9},${cy} ${cx},${cy + 10} ${cx - 9},${cy}`} fill="#102a43" stroke="#c24e0a" strokeWidth="2.5" />
       )}
     </svg>
   );
@@ -290,7 +290,7 @@ export default function CbatPsychoSimulator({
 
   if (stage === 'hub') {
     return (
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-4xl mx-auto space-y-6">
+      <div className="rp-tool-a bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-4xl mx-auto space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-xs font-black uppercase mb-2">
@@ -301,7 +301,7 @@ export default function CbatPsychoSimulator({
               Full 5-Battery ALP Psycho (CBAT) Simulator
             </h3>
             <p className="text-xs text-slate-400 mt-1">
-              Har ek battery me kam se kam <b className="text-amber-300">T-Score 42.0</b> laana compulsory hai • Merit me 30% weightage judta hai.
+              A minimum <b className="text-amber-300">T-Score of 42.0</b> in every battery is compulsory, and CBAT carries 30% weightage in the merit list.
             </p>
           </div>
           <button
@@ -344,7 +344,7 @@ export default function CbatPsychoSimulator({
 
   if (stage === 'briefing') {
     return (
-      <div className="bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-2xl mx-auto text-center space-y-5">
+      <div className="rp-tool-a bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-2xl mx-auto text-center space-y-5">
         <div className="inline-flex px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-black">
           Full CBAT Exam • Battery {batteryIdx + 1} of 5
         </div>
@@ -383,7 +383,7 @@ export default function CbatPsychoSimulator({
     const tScore = computeCbatTScore(raw, activeBattery.id);
     const qualified = tScore >= CBAT_MIN_TSCORE;
     return (
-      <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-xl mx-auto text-center space-y-5">
+      <div className="rp-tool-a bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-xl mx-auto text-center space-y-5">
         <div className="text-xs font-bold text-slate-400 uppercase">{activeBattery.name}</div>
         <div className="text-4xl font-black text-teal-300">
           {raw} / {activeBattery.totalItems} Correct
@@ -427,12 +427,12 @@ export default function CbatPsychoSimulator({
   if (stage === 'final_result') {
     const report = evaluateFullCbatResult(batteryScores);
     return (
-      <div className="bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-3xl mx-auto space-y-5">
+      <div className="rp-tool-a bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-3xl mx-auto space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
           <div>
             <div className="text-xs font-bold text-purple-300 uppercase">Stage-3 ALP CBAT Composite Scorecard</div>
             <h3 className="text-2xl font-black text-white mt-0.5">
-              {report.allQualified ? '🎉 ALL 5 BATTERIES QUALIFIED!' : '⚠️ Re-Attempt Needed (1+ Battery < 42)'}
+              {report.allQualified ? 'All 5 batteries qualified' : 'Re-attempt needed (1 or more batteries below 42)'}
             </h3>
           </div>
           <div className="flex items-center gap-3">
@@ -482,8 +482,8 @@ export default function CbatPsychoSimulator({
         </div>
 
         <AiInlineActionCard
-          title="🧠 AI CBAT Psycho Coach (T >= 42 Strategy)"
-          subtitle="Aapke 5-battery T-scores ke hisaab se speed, visual scanning aur memory drill tips"
+          title="AI CBAT Psycho Coach (T-Score 42+ Strategy)"
+          subtitle="Speed, visual scanning and memory drill tips based on your 5-battery T-scores"
           buttonLabel="Get AI CBAT Coaching"
           payloadBuilder={() => ({
             mode: 'cbat_coach',
@@ -537,7 +537,7 @@ export default function CbatPsychoSimulator({
 
   // RUNNING BATTERY UI
   return (
-    <div className="bg-slate-900/75 border border-slate-800 rounded-3xl p-4 sm:p-7 shadow-xl max-w-4xl mx-auto space-y-5">
+    <div className="rp-tool-a bg-slate-900/75 border border-slate-800 rounded-3xl p-4 sm:p-7 shadow-xl max-w-4xl mx-auto space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
         <div>
           <span className="text-[11px] font-bold text-purple-300 uppercase">
@@ -569,7 +569,7 @@ export default function CbatPsychoSimulator({
             <>
               <div className="text-center text-xs text-amber-300 font-bold flex items-center justify-center gap-1.5">
                 <Eye className="w-4 h-4" />
-                <span>In 6 Railway Symbols ki position yaad karein — grid thodi der me empty ho jayegi!</span>
+                <span>Memorise the positions of these 6 railway symbols — the grid will clear in a few seconds.</span>
               </div>
               <div className="grid grid-cols-3 gap-3 p-4 bg-slate-950 rounded-2xl border border-slate-800 max-w-sm mx-auto">
                 {Array.from({ length: 9 }, (_, idx) => {
@@ -604,7 +604,7 @@ export default function CbatPsychoSimulator({
           ) : (
             <>
               <div className="text-center text-xs text-teal-300 font-bold">
-                Har box par tap karke yaad kiye huye symbols select karein:
+                Tap each box to select the symbols you memorised:
               </div>
               <div className="grid grid-cols-3 gap-3 p-4 bg-slate-950 rounded-2xl border border-slate-800 max-w-sm mx-auto">
                 {Array.from({ length: 9 }, (_, idx) => {
@@ -649,7 +649,7 @@ export default function CbatPsychoSimulator({
               <IsometricBrickCluster blocks={p.blocks} highlightLabel={p.askLabel} />
               <div className="flex-1 space-y-3 text-center sm:text-left">
                 <div className="text-xs font-black text-white">
-                  Q.{p.qNo}: Highlighted Brick <span className="px-2 py-0.5 rounded bg-teal-500 text-slate-950">{p.askLabel}</span> kul kitne dusre bricks ko touch kar rahi hai?
+                  Q.{p.qNo}: Highlighted Brick <span className="px-2 py-0.5 rounded bg-teal-500 text-slate-950">{p.askLabel}</span> how many other bricks does it touch?
                 </div>
                 <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                   {p.options.map((cnt) => (

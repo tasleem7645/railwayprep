@@ -59,28 +59,37 @@ export default function ShiftLeaderboardTab({
     },
   ];
 
+  const initials = (name = '') => {
+    const parts = String(name).trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'S';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  };
+
   const renderEntryRow = (entry, { pinned = false } = {}) => {
-    const rankBadge =
-      entry.rank === 1
-        ? 'bg-[#FFF3E8] text-[#B34A08] border-[#F3C9A8]'
-        : entry.rank === 2 || entry.rank === 3
-        ? 'bg-[#EAF2F8] text-[#102A43] border-[#C9DCEC]'
-        : 'bg-[#EEF2F6] text-[#68707A] border-[#DFE3E8]';
 
     return (
       <div
         key={`${pinned ? 'pinned-' : ''}${entry.rank}-${entry.display_name}-${entry.score}`}
-        className={`p-3 rounded-md border flex items-center justify-between gap-3 text-xs ${
+        className={`px-3.5 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs ${
           entry.is_me || pinned
-            ? 'bg-[#FFF3E8] border-[#F3C9A8]'
-            : 'bg-white border-[#DFE3E8]'
+            ? 'bg-[#FFF3E8] border-2 border-[#C24E0A]'
+            : entry.rank === 1
+              ? 'bg-[#FFF9F4] border-2 border-[#C24E0A]'
+              : 'bg-white border border-[#E3EAF2]'
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span
-            className={`w-9 h-8 rounded-md border font-bold flex items-center justify-center shrink-0 tabular-nums ${rankBadge}`}
-          >
+          <span className="w-6 shrink-0 text-center text-[15px] font-extrabold text-[#5B6B7C] tabular-nums">
             {entry.rank}
+          </span>
+          <span
+            className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${
+              entry.rank === 1 ? 'bg-[#C24E0A] text-white' : 'bg-[#EAF2FB] text-[#102A43]'
+            }`}
+            aria-hidden="true"
+          >
+            {initials(entry.display_name)}
           </span>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -88,7 +97,7 @@ export default function ShiftLeaderboardTab({
                 {pinned ? 'Your rank' : entry.display_name}
               </span>
               {(entry.is_me || pinned) && (
-                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F06414] text-white text-[10px] font-bold uppercase">
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#C24E0A] text-white text-[10px] font-bold uppercase">
                   You
                 </span>
               )}
@@ -96,7 +105,7 @@ export default function ShiftLeaderboardTab({
             <div className="text-[11px] text-[#68707A] tabular-nums">
               {entry.accuracy != null && (
                 <>
-                  Accuracy: <b className="text-[#1E7A46]">{entry.accuracy}%</b>
+                  <b className="text-[#1E7A46]">{entry.accuracy}% acc</b>
                   {' • '}
                 </>
               )}
@@ -106,7 +115,7 @@ export default function ShiftLeaderboardTab({
         </div>
 
         <div className="text-right shrink-0">
-          <div className="text-sm font-bold text-[#102A43] tabular-nums">{entry.score}</div>
+          <div className={`text-[15px] font-extrabold tabular-nums ${entry.rank === 1 ? 'text-[#C24E0A]' : 'text-[#102A43]'}`}>{entry.score}</div>
           <div className="text-[10px] text-[#68707A] tabular-nums">
             / {entry.total_marks || test.maxMarks}
           </div>
@@ -122,10 +131,10 @@ export default function ShiftLeaderboardTab({
         {statCards.map(({ icon: Icon, label, value }) => (
           <div
             key={label}
-            className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] text-center"
+            className="p-3.5 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] text-center"
           >
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center justify-center gap-1">
-              <Icon className="w-3.5 h-3.5 text-[#F06414]" />
+              <Icon className="w-3.5 h-3.5 text-[#C24E0A]" />
               <span>{label}</span>
             </div>
             <div className="text-xl font-bold text-[#102A43] mt-1 tabular-nums">{value}</div>
@@ -148,7 +157,7 @@ export default function ShiftLeaderboardTab({
             onClick={() =>
               onOpenAuth('Log in to save your test score and rank on the leaderboard:')
             }
-            className="h-[36px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570F] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="h-[36px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Save Score on Leaderboard</span>
@@ -157,10 +166,10 @@ export default function ShiftLeaderboardTab({
       )}
 
       {/* Leaderboard List Card */}
-      <div className="p-3.5 sm:p-5 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] space-y-4 min-w-0">
+      <div className="p-3.5 sm:p-5 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] space-y-4 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-[#F06414]" />
+            <Trophy className="w-4 h-4 text-[#C24E0A]" />
             <h3 className="text-sm font-bold text-[#102A43]">Live Leaderboard (Top 10)</h3>
           </div>
           <button

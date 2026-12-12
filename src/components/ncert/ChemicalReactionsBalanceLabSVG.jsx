@@ -85,13 +85,13 @@ export function ChemicalReactionsBalanceLabSVG({ lang = 'hi' }) {
   };
 
   return (
-    <div className="my-5 rounded-2xl border border-cyan-500/30 bg-slate-900/85 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#C9DCEC] bg-[#F5F8FC] p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">
+          <span className="inline-block rounded-full bg-[#EEF3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#102A43]">
             {hi ? 'इंटरैक्टिव रासायनिक समीकरण, अवक्षेप व रेडॉक्स लैब (NCERT 1.1–1.3)' : 'Interactive Equation Balancer, Precipitates & Redox Lab (NCERT 1.1–1.3)'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'हिट एंड ट्रायल संतुलन, 6 मुख्य अभिक्रिया परीक्षण व रेडॉक्स डिटेक्टर' : 'Hit-&-Trial Equation Balancer, 6 Reaction Bench Tests & Redox Detector'}
           </h4>
         </div>
@@ -106,7 +106,7 @@ export function ChemicalReactionsBalanceLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -123,25 +123,25 @@ export function ChemicalReactionsBalanceLabSVG({ lang = 'hi' }) {
                 key={item.id}
                 type="button"
                 onClick={() => selectEq(idx)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${eqIdx === idx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${eqIdx === idx ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
               >
                 {hi ? item.labelHi : item.labelEn}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl bg-slate-950/80 p-3 border border-slate-700">
+          <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl bg-[#F5F8FC] p-3 border border-[#E3EAF2]">
             {eq.terms.map((t, i) => {
               const showArrow = i > 0 && t.side === 'R' && eq.terms[i - 1].side === 'L';
               const showPlus = i > 0 && t.side === eq.terms[i - 1].side;
               return (
                 <React.Fragment key={t.f}>
-                  {showArrow && <span className="text-lg font-black text-amber-400">→</span>}
-                  {showPlus && <span className="text-sm font-bold text-slate-400">+</span>}
-                  <div className="flex items-center gap-1 rounded-lg bg-slate-800 px-2 py-1 border border-slate-600">
-                    <button type="button" onClick={() => setCoeffs((p) => p.map((v, j) => (j === i ? Math.max(1, v - 1) : v)))} className="h-5 w-5 rounded bg-slate-700 text-xs font-bold text-white">-</button>
-                    <span className="min-w-[16px] text-center text-sm font-black text-cyan-300">{coeffs[i]}</span>
-                    <button type="button" onClick={() => setCoeffs((p) => p.map((v, j) => (j === i ? Math.min(8, v + 1) : v)))} className="h-5 w-5 rounded bg-slate-700 text-xs font-bold text-white">+</button>
-                    <span className="ml-1 text-xs font-extrabold text-white">{t.f}</span>
+                  {showArrow && <span className="text-lg font-extrabold text-[#B34700]">→</span>}
+                  {showPlus && <span className="text-sm font-bold text-[#5B6570]">+</span>}
+                  <div className="flex items-center gap-1 rounded-lg bg-[#E3EAF2] px-2 py-1 border border-slate-600">
+                    <button type="button" onClick={() => setCoeffs((p) => p.map((v, j) => (j === i ? Math.max(1, v - 1) : v)))} className="h-5 w-5 rounded bg-slate-700 text-xs font-bold text-[#102A43]">-</button>
+                    <span className="min-w-[16px] text-center text-sm font-extrabold text-[#102A43]">{coeffs[i]}</span>
+                    <button type="button" onClick={() => setCoeffs((p) => p.map((v, j) => (j === i ? Math.min(8, v + 1) : v)))} className="h-5 w-5 rounded bg-slate-700 text-xs font-bold text-[#102A43]">+</button>
+                    <span className="ml-1 text-xs font-extrabold text-[#102A43]">{t.f}</span>
                   </div>
                 </React.Fragment>
               );
@@ -152,17 +152,17 @@ export function ChemicalReactionsBalanceLabSVG({ lang = 'hi' }) {
               const l = tally.L[el] || 0;
               const r = tally.R[el] || 0;
               return (
-                <div key={el} className={`rounded-lg p-1.5 border font-bold ${l === r ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300' : 'bg-rose-950/50 border-rose-500/40 text-rose-300'}`}>
+                <div key={el} className={`rounded-lg p-1.5 border font-bold ${l === r ? 'bg-[#E7F3EC] border-[#BFDCCB] text-[#1E7A46]' : 'bg-[#FBEDEB] border-[#EFC4C0] text-[#B42318]'}`}>
                   {el}: LHS {l} | RHS {r}
                 </div>
               );
             })}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className={`font-extrabold ${isBalanced ? 'text-emerald-300' : 'text-amber-300'}`}>
+            <span className={`font-extrabold ${isBalanced ? 'text-[#1E7A46]' : 'text-[#B34700]'}`}>
               {isBalanced ? (hi ? `✅ संतुलित समीकरण! ${eq.ansTextHi}` : `✅ BALANCED! ${eq.ansTextEn}`) : (hi ? 'गुणांक बदलकर दोनों ओर परमाणु संख्या बराबर करें' : 'Adjust leading coefficients until LHS & RHS match')}
             </span>
-            <button type="button" onClick={() => setCoeffs(eq.terms.map((t) => t.target).concat([1, 1]).slice(0, 4))} className="rounded-lg bg-emerald-500/20 px-2.5 py-1 font-bold text-emerald-300 border border-emerald-500/40">
+            <button type="button" onClick={() => setCoeffs(eq.terms.map((t) => t.target).concat([1, 1]).slice(0, 4))} className="rounded-lg bg-[#E7F3EC] px-2.5 py-1 font-bold text-[#1E7A46] border border-[#BFDCCB]">
               {hi ? 'सटीक हल भरें' : 'Auto-Balance'}
             </button>
           </div>
@@ -177,15 +177,15 @@ export function ChemicalReactionsBalanceLabSVG({ lang = 'hi' }) {
                 key={r.id}
                 type="button"
                 onClick={() => setRxnId(r.id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${rxnId === r.id ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${rxnId === r.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
               >
                 {hi ? r.titleHi : r.titleEn}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-cyan-500/30 bg-slate-950/80 p-3 text-xs space-y-1.5">
-            <div className="font-extrabold text-amber-300">{hi ? `प्रकार: ${rxn.typeHi}` : `Type: ${rxn.typeEn}`}</div>
-            <div className="text-slate-200 leading-relaxed">{hi ? rxn.obsHi : rxn.obsEn}</div>
+          <div className="rounded-xl border border-[#C9DCEC] bg-[#F5F8FC] p-3 text-xs space-y-1.5">
+            <div className="font-extrabold text-[#B34700]">{hi ? `प्रकार: ${rxn.typeHi}` : `Type: ${rxn.typeEn}`}</div>
+            <div className="text-[#243B53] leading-relaxed">{hi ? rxn.obsHi : rxn.obsEn}</div>
           </div>
         </div>
       )}
@@ -198,19 +198,19 @@ export function ChemicalReactionsBalanceLabSVG({ lang = 'hi' }) {
                 key={r.id}
                 type="button"
                 onClick={() => setRedoxId(r.id)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${redoxId === r.id ? 'bg-rose-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-bold ${redoxId === r.id ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
               >
                 {r.eq.split('→')[0].trim()}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-rose-500/30 bg-slate-950/80 p-3 text-xs space-y-2">
-            <div className="font-extrabold text-white text-sm">{rd.eq}</div>
+          <div className="rounded-xl border border-[#EFC4C0] bg-[#F5F8FC] p-3 text-xs space-y-2">
+            <div className="font-extrabold text-[#102A43] text-sm">{rd.eq}</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-bold">
-              <div className="rounded-lg bg-rose-950/50 border border-rose-500/40 p-2 text-rose-200">{hi ? `उपचयित (Oxidised): ${rd.ox}` : `Oxidised: ${rd.ox}`}</div>
+              <div className="rounded-lg bg-[#FBEDEB] border border-[#EFC4C0] p-2 text-[#B42318]">{hi ? `उपचयित (Oxidised): ${rd.ox}` : `Oxidised: ${rd.ox}`}</div>
               <div className="rounded-lg bg-sky-950/50 border border-sky-500/40 p-2 text-sky-200">{hi ? `अपचयित (Reduced): ${rd.red}` : `Reduced: ${rd.red}`}</div>
             </div>
-            <div className="text-slate-300">{hi ? rd.noteHi : rd.noteEn}</div>
+            <div className="text-[#5B6570]">{hi ? rd.noteHi : rd.noteEn}</div>
           </div>
         </div>
       )}

@@ -480,6 +480,31 @@ export const NTPC_POST_SEO_ROUTES = NTPC_POSTS.map((post) => ({
 }));
 
 
+// Live Tests page FAQs — shared verbatim by the SPA view, the static body
+// and the FAQPage JSON-LD so all three show identical content.
+export const LIVE_TEST_FAQS = [
+  {
+    q: 'What is the RailwayPrep Daily All-India Live Test?',
+    a: 'Every day one full-length railway CBT paper is selected as the All-India Live Test, rotating across RRB NTPC, ALP, Group D and Technician. The live window is 9:00 AM to 9:00 PM IST. Students who submit during the window appear on that day\u2019s live leaderboard with their rank and percentile.',
+  },
+  {
+    q: 'Is the daily live test free? Do I need to log in?',
+    a: 'Yes, the daily live test is completely free and can be started without login, in Hindi and English. Logging in with a free account additionally saves your attempt to your profile so your live rank is recorded against your name.',
+  },
+  {
+    q: 'What happens if I miss the live window?',
+    a: 'After 9:00 PM IST the live leaderboard for that day is closed, but the same paper remains available as a practice test with full solutions. Practice attempts do not change the closed live leaderboard.',
+  },
+  {
+    q: 'How do I get a reminder for the next live test?',
+    a: 'Tap Register / Remind Me on the live test card to save your registration on this device, and join the RailwayPrep Telegram channel for a daily reminder before the window opens. Registration is free.',
+  },
+  {
+    q: 'How is my live rank calculated?',
+    a: 'Your score uses the official pattern with negative marking (-0.33 per wrong answer). Rank and percentile are calculated only from real recorded attempts on that day\u2019s live test; percentile is shown once at least 10 students have attempted.',
+  },
+];
+
 export const SEO_ROUTES = [
   {
     routeKey: 'home',
@@ -643,6 +668,33 @@ export const SEO_ROUTES = [
     changefreq: 'daily',
     priority: '0.8',
     ogType: 'website',
+  },
+  {
+    routeKey: 'live-tests',
+    path: '/live-tests',
+    title: 'Daily All-India Live Test — Free RRB NTPC, ALP, Group D Mock with Live Rank | RailwayPrep PRO',
+    description:
+      'Attempt today\u2019s free All-India Live Test (9 AM–9 PM IST), rotating daily across RRB NTPC, ALP, Group D and Technician papers. Bilingual Hindi + English, live leaderboard, rank and percentile. No login needed to start.',
+    keywords: 'RRB live test today, daily live mock test railway, NTPC live test, ALP live test, Group D live mock test, all India live test rank',
+    changefreq: 'daily',
+    priority: '0.9',
+    ogType: 'website',
+  },
+  {
+    // Friend-challenge landing: generated so shared links open directly on
+    // static hosting, but kept out of the sitemap and marked noindex —
+    // challenge URLs carry a personal score and are not search content.
+    routeKey: 'challenge',
+    path: '/challenge',
+    title: 'Friend Challenge — Beat My Score | RailwayPrep PRO',
+    description:
+      'A friend has challenged you to attempt the same railway CBT mock test on RailwayPrep and beat their score. Free, bilingual Hindi + English, no login needed to start.',
+    keywords: 'railway mock test challenge, beat my score RRB',
+    changefreq: 'monthly',
+    priority: '0.1',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
   },
   {
     routeKey: 'hi',
@@ -1022,6 +1074,25 @@ export const SEO_ROUTES = [
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
 
+// App-only routes: real SPA screens that are deliberately NOT in SEO_ROUTES,
+// so the static generator emits no page for them (page count unchanged) and
+// they stay out of the sitemap. They resolve in the SPA and are noindex.
+// Direct loads reach the SPA via public/404.html, which forwards these to
+// '/#<route>'.
+export const APP_ONLY_ROUTES = {
+  leaderboard: {
+    routeKey: 'leaderboard',
+    path: '/leaderboard',
+    title: 'Leaderboard — All India Rank Based on Test Scores | RailwayPrep PRO',
+    description:
+      'All India leaderboard ranked by best mock test score on RailwayPrep. Every student who attempts a test is included automatically.',
+    keywords: 'RRB mock test leaderboard, all India rank railway test',
+    ogType: 'website',
+    noindex: true,
+    excludeFromSitemap: true,
+  },
+};
+
 // Canonical exam landing routes. Legacy / guessed URLs for these exams used to
 // 404 (no static page was generated and the SPA resolver fell back to home);
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
@@ -1269,6 +1340,9 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
   if (cleanPath && VALID_ROUTE_KEYS.includes(cleanPath)) {
     return cleanPath;
   }
+  if (cleanPath && APP_ONLY_ROUTES[cleanPath]) {
+    return cleanPath;
+  }
   if (cleanPath && ROUTE_ALIASES[cleanPath]) {
     return ROUTE_ALIASES[cleanPath];
   }
@@ -1281,6 +1355,9 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
   if (cleanHash && VALID_ROUTE_KEYS.includes(cleanHash)) {
     return cleanHash;
   }
+  if (cleanHash && APP_ONLY_ROUTES[cleanHash]) {
+    return cleanHash;
+  }
   if (cleanHash && ROUTE_ALIASES[cleanHash]) {
     return ROUTE_ALIASES[cleanHash];
   }
@@ -1289,7 +1366,11 @@ export function resolveRouteFromLocation(pathname = '/', hash = '') {
 }
 
 export function getSeoMetaForRoute(routeKey) {
-  return SEO_ROUTES.find((r) => r.routeKey === routeKey) || SEO_ROUTES[0];
+  return (
+    SEO_ROUTES.find((r) => r.routeKey === routeKey) ||
+    APP_ONLY_ROUTES[routeKey] ||
+    SEO_ROUTES[0]
+  );
 }
 
 export function applyDocumentSeo(routeKey) {
@@ -1313,6 +1394,7 @@ export function applyDocumentSeo(routeKey) {
     el.setAttribute(attr, val);
   };
 
+  setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow');
   setMeta('meta[name="description"]', 'content', meta.description);
   setMeta('meta[name="keywords"]', 'content', meta.keywords);
   setMeta('meta[property="og:title"]', 'content', meta.title);

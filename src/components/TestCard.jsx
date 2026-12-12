@@ -38,12 +38,12 @@ export default function TestCard({
 
   return (
     <div
-      className="min-w-0 bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3.5 sm:p-4 flex flex-col justify-between group h-full hover:border-[#B9C4CF] transition-colors"
+      className="min-w-0 bg-white border border-[#E1E9F1] rounded-2xl shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-3.5 sm:p-4 flex flex-col justify-between group h-full hover:border-[#B9C4CF] transition-colors"
     >
       <button type="button" onClick={handleCardPrimary} disabled={Boolean(loadingTestId)} aria-label={test.title} className="block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
         <span className="flex justify-between items-center gap-2 mb-2.5">
           <span className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
-            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] max-w-full truncate bg-[#EEF2F6] text-[#102A43] border border-[#DFE3E8]">
+            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] max-w-full truncate bg-[#EEF2F6] text-[#102A43] border border-[#E1E9F1]">
               {test.badge}
             </span>
             {accessStatus === 'open' ? (
@@ -82,7 +82,7 @@ export default function TestCard({
 
         {/* Attempted Score Strip (in addition to the facts above) */}
         {hasAttempt && (
-          <span className="block px-3 py-2.5 rounded-md bg-[#F7F9FB] border border-[#DFE3E8] mt-2.5 space-y-1.5">
+          <span className="block px-3 py-2.5 rounded-md bg-[#F7F9FB] border border-[#E1E9F1] mt-2.5 space-y-1.5">
             <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tabular-nums">
               <span className="font-semibold text-[#102A43]">
                 Score: {attemptSummary.score} / {attemptSummary.totalMarks || test.maxMarks}
@@ -116,7 +116,7 @@ export default function TestCard({
       {/* Action Buttons */}
       {isResumable ? (
         <div className="space-y-1 pt-2.5 mt-3 border-t border-[#EEF2F6]">
-          <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest(test.id)} className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center">
+          <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest(test.id)} className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center">
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>{loadingTestId === test.id ? 'Loading Questions...' : `Resume Test — Question ${(savedSession.currentIndex || 0) + 1}`}</span>
           </button>
@@ -132,7 +132,7 @@ export default function TestCard({
           <button
             type="button"
             onClick={() => onStartMock(test)}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#EAF2F8] border border-[#C7DCEC] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#EAF2F8] border border-[#C7DCEC] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Free Unlock with Login</span>
@@ -143,7 +143,7 @@ export default function TestCard({
           <button
             type="button"
             onClick={onOpenPassPro}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Unlock with Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
@@ -159,7 +159,7 @@ export default function TestCard({
                 ? onViewAttemptResult(test, attemptSummary)
                 : onStartMock(test)
             }
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#EAF2F8] border border-[#C7DCEC] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#EAF2F8] border border-[#C7DCEC] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#1D6FB8] hover:bg-[#DCEBF6] text-center"
           >
             <BarChart3 className="w-3.5 h-3.5" />
             <span>{loadingTestId === test.id ? 'Loading...' : 'View Results'}</span>
@@ -168,7 +168,7 @@ export default function TestCard({
             type="button"
             disabled={Boolean(loadingTestId)}
             onClick={() => onStartMock(test)}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reattempt →</span>
@@ -180,7 +180,7 @@ export default function TestCard({
             type="button"
             disabled={Boolean(loadingTestId)}
             onClick={() => onStartMock(test)}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-md bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center touch-manipulation"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full px-2 rounded-[10px] bg-[#FFF3EC] border border-[#F3D9C8] text-[13px] font-bold cursor-pointer disabled:opacity-60 text-[#B34A08] hover:bg-[#FFE8D9] text-center touch-manipulation"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>{loadingTestId === test.id ? 'Loading Shift...' : 'Start Free Test'}</span>

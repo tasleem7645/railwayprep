@@ -144,9 +144,9 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
   const cyc = getCyclePhase(cycleDay, hi);
 
   return (
-    <div className="my-5 rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/35 p-4 text-slate-100 shadow-lg">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/70">
-        <div className="text-xs sm:text-sm font-extrabold text-emerald-300 tracking-wide">
+    <div className="my-5 rounded-2xl border border-[#BFDCCB] bg-gradient-to-br from-white via-white to-[#A84308] p-4 text-[#243B53] shadow-lg">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E3EAF2]">
+        <div className="text-xs sm:text-sm font-extrabold text-[#1E7A46] tracking-wide">
           {hi ? 'इंटरैक्टिव 3-इन-1 जनन, परागण एवं 28-दिवसीय चक्र लैब (Ch 11)' : 'Interactive 3-in-1 Asexual/Meiosis, Pollination & 28-Day Cycle Lab'}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -160,7 +160,7 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                tab === t.id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#1E7A46] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {hi ? t.hi : t.en}
@@ -178,14 +178,14 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setAsexIdx(i)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                  i === asexIdx ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                  i === asexIdx ? 'bg-[#1E7A46] text-white' : 'bg-[#E3EAF2] text-[#243B53] hover:bg-[#EEF3F9]'
                 }`}
               >
                 {hi ? m.label.hi : m.label.en}
               </button>
             ))}
           </div>
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="20" y="18" width="290" height="72" rx="10" fill="#132238" stroke="#34d399" />
             <text x="165" y="42" textAnchor="middle" fill="#94a3b8" fontSize="11">{hi ? 'कोशिका विभाजन प्रकार' : 'Cell Division Type'}</text>
             <text x="165" y="68" textAnchor="middle" fill="#34d399" fontSize="15" fontWeight="800">{hi ? asex.division.hi : asex.division.en}</text>
@@ -213,14 +213,14 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
                 type="button"
                 onClick={() => setPollIdx(i)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
-                  i === pollIdx ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
+                  i === pollIdx ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#243B53] hover:bg-[#EEF3F9]'
                 }`}
               >
                 {hi ? p.label.hi : p.label.en}
               </button>
             ))}
           </div>
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="24" y="20" width="165" height="68" rx="10" fill="#132238" stroke={poll.fruit ? '#34d399' : '#fb7185'} strokeWidth="2" />
             <text x="106" y="45" textAnchor="middle" fill="#94a3b8" fontSize="11">{hi ? 'फल व बीज निर्माण' : 'Fruit / Seed Formed?'}</text>
             <text x="106" y="72" textAnchor="middle" fill={poll.fruit ? '#34d399' : '#fb7185'} fontSize="18" fontWeight="800">
@@ -241,10 +241,10 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
       {tab === 'human' && (
         <div className="mt-3 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="rounded-xl bg-slate-950/70 p-2.5 border border-slate-800">
-              <div className="flex justify-between font-bold text-rose-300 mb-1">
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="flex justify-between font-bold text-[#B42318] mb-1">
                 <span>{hi ? `मासिक चक्र दिन (1–28): दिन ${cycleDay}` : `Cycle Day (1–28): Day ${cycleDay}`}</span>
-                <button type="button" onClick={() => setCycleDay(14)} className="text-[10px] underline text-amber-300">
+                <button type="button" onClick={() => setCycleDay(14)} className="text-[10px] underline text-[#B34700]">
                   {hi ? 'दिन 14 (अंडोत्सर्ग)' : 'Jump Day 14'}
                 </button>
               </div>
@@ -257,8 +257,8 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
                 className="w-full accent-rose-400"
               />
             </div>
-            <div className="rounded-xl bg-slate-950/70 p-2.5 border border-slate-800">
-              <div className="font-bold text-violet-300 mb-1">{hi ? 'पिता का शुक्राणु गुणसूत्र चुनें (माँ = सदैव X):' : 'Select Father Sperm (Mother Egg = Always X):'}</div>
+            <div className="rounded-xl bg-[#F5F8FC] p-2.5 border border-[#E3EAF2]">
+              <div className="font-bold text-[#5B4CAD] mb-1">{hi ? 'पिता का शुक्राणु गुणसूत्र चुनें (माँ = सदैव X):' : 'Select Father Sperm (Mother Egg = Always X):'}</div>
               <div className="flex gap-2">
                 {['X', 'Y'].map((chr) => (
                   <button
@@ -266,7 +266,7 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
                     type="button"
                     onClick={() => setSpermChr(chr)}
                     className={`flex-1 py-1 rounded-md font-bold text-xs ${
-                      spermChr === chr ? 'bg-violet-400 text-slate-950' : 'bg-slate-800 text-slate-200'
+                      spermChr === chr ? 'bg-[#5B4CAD] text-white' : 'bg-[#E3EAF2] text-[#243B53]'
                     }`}
                   >
                     {hi ? `शुक्राणु ${chr} (23) + अंडाणु X → ${chr === 'X' ? 'XX (बालिका)' : 'XY (बालक)'}` : `Sperm ${chr} + Ovum X → ${chr === 'X' ? 'XX (Girl 46)' : 'XY (Boy 46)'}`}
@@ -276,7 +276,7 @@ export default function ReproductionPollinationCycleLabSVG({ lang = 'hi' }) {
             </div>
           </div>
 
-          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 640 165" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <text x="320" y="26" textAnchor="middle" fill={cyc.color} fontSize="14" fontWeight="800">{cyc.phase}</text>
             <text x="50" y="54" fill="#94a3b8" fontSize="11">{hi ? 'गर्भाशय आस्तर मोटाई:' : 'Uterus Lining:'}</text>
             <rect x="170" y="42" width="240" height="16" rx="6" fill="#1e293b" />

@@ -47,7 +47,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
   };
 
   return (
-    <div className="bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-6">
+    <div className="rp-tool-a bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
@@ -55,7 +55,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
             <span>RRB Zone-Wise Competition &amp; Safe Cutoff Explorer</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            सभी 21 प्रमुख RRB ज़ोन में परीक्षा व श्रेणी के अनुसार कैलिब्रेटेड Safe Target Benchmark की तुलना करें।
+            Compare calibrated safe-target benchmarks across all 21 RRB zones by exam and category.
           </p>
         </div>
 
@@ -124,19 +124,19 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
 
       {/* Responsive Table */}
       <div className="overflow-x-auto max-w-full rounded-2xl border border-slate-800">
-        <table className="w-full min-w-[560px] text-left text-xs">
+        <table className="w-full text-left text-xs">
           <thead className="bg-slate-950 text-slate-400 uppercase text-[10px]">
             <tr>
-              <th className="py-3 px-4">RRB Zone</th>
-              <th className="py-3 px-4">Competition Tier</th>
-              <th className="py-3 px-4">Safe Benchmark ({category})</th>
-              <th className="py-3 px-4">vs All-India Avg</th>
+              <th className="py-3 px-2.5 sm:px-4">RRB Zone</th>
+              <th className="py-3 px-2.5 sm:px-4">Competition Tier</th>
+              <th className="py-3 px-2.5 sm:px-4">Safe Benchmark ({category})</th>
+              <th className="py-3 px-2.5 sm:px-4">vs All-India Avg</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-800/80 bg-slate-950/50">
             {rows.map((r) => (
               <tr key={r.code} className="hover:bg-slate-900/60">
-                <td className="py-3 px-4 font-bold text-white">
+                <td className="py-3 px-2.5 sm:px-4 font-bold text-white">
                   {(() => {
                     const zoneSeo = getRrbZoneSeoByCode(r.code);
                     return zoneSeo ? (
@@ -157,15 +157,15 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
                     );
                   })()}
                 </td>
-                <td className="py-3 px-4">
+                <td className="py-3 px-2.5 sm:px-4">
                   <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${badgeClass(r.competition)}`}>
                     {r.competition}
                   </span>
                 </td>
-                <td className="py-3 px-4 font-black text-emerald-300">
+                <td className="py-3 px-2.5 sm:px-4 font-black text-[#102A43]">
                   {r.benchmark} <span className="text-slate-400 font-normal">/ {r.maxMarks}</span>
                 </td>
-                <td className="py-3 px-4 font-bold">
+                <td className="py-3 px-2.5 sm:px-4 font-bold">
                   {r.delta === 0 ? (
                     <span className="text-slate-400">Baseline (0)</span>
                   ) : r.delta > 0 ? (
@@ -181,7 +181,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
       </div>
 
       <p className="text-[11px] text-slate-400">
-        *नोट: यह तुलना ऐतिहासिक नॉर्मलाइज्ड बेंचमार्क मार्गदर्शन पर आधारित है; अंतिम आधिकारिक कटऑफ़ रिक्तियों व शिफ़्ट कठिनाई अनुसार भिन्न हो सकती है।
+        Note: This comparison is based on historical normalised benchmarks and is guidance only. The final official cutoff can differ with vacancies and shift difficulty; always confirm from the official RRB notification.
       </p>
     </div>
   );

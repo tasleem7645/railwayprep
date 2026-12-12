@@ -76,7 +76,7 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
     const clampedFx = clampX(fx);
 
     return (
-      <svg viewBox="0 0 420 185" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+      <svg viewBox="0 0 420 185" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
         <line x1="12" y1={py} x2="408" y2={py} stroke="#64748b" strokeWidth="1.2" />
         {/* Mirror arc */}
         {mirrorType === 'concave' ? (
@@ -128,7 +128,7 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
     const imgH = lm === null ? 0 : Math.max(-54, Math.min(54, 34 * lm));
 
     return (
-      <svg viewBox="0 0 420 185" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+      <svg viewBox="0 0 420 185" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
         <line x1="12" y1={oy} x2="408" y2={oy} stroke="#64748b" strokeWidth="1.2" />
         {/* Lens shape */}
         {lensType === 'convex' ? (
@@ -165,13 +165,13 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
   };
 
   return (
-    <div className="my-5 rounded-2xl border border-cyan-500/30 bg-slate-900/80 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#C9DCEC] bg-white p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-[11px] font-bold text-cyan-300">
+          <span className="inline-block rounded-full bg-[#EEF3F9] px-2.5 py-0.5 text-[11px] font-bold text-[#102A43]">
             {hi ? 'इंटरैक्टिव प्रकाशिकी व किरण प्रयोगशाला (NCERT 9.2–9.3)' : 'Interactive Optics, Mirror-Lens & Snell Lab (NCERT 9.2–9.3)'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'गोलीय दर्पण व लेंस किरण-आरेख, डाइऑप्टर एवं स्नेल नियम सिम्युलेटर' : 'Live Spherical Mirror/Lens Ray Tracer, Dioptre Power & Snell Refraction Lab'}
           </h4>
         </div>
@@ -186,7 +186,7 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -201,36 +201,36 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
             <button
               type="button"
               onClick={() => setMirrorType('concave')}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${mirrorType === 'concave' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${mirrorType === 'concave' ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {hi ? 'अवतल दर्पण (f < 0)' : 'Concave Mirror (f < 0)'}
             </button>
             <button
               type="button"
               onClick={() => setMirrorType('convex')}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${mirrorType === 'convex' ? 'bg-purple-500 text-white' : 'bg-slate-800 text-slate-300'}`}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${mirrorType === 'convex' ? 'bg-purple-500 text-[#102A43]' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {hi ? 'उत्तल दर्पण (f > 0)' : 'Convex Mirror (f > 0)'}
             </button>
             {mirrorPresets.map((pr, idx) => (
-              <button key={idx} type="button" onClick={pr.fn} className="rounded-lg bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-[11px] font-bold text-amber-300">
+              <button key={idx} type="button" onClick={pr.fn} className="rounded-lg bg-[#E3EAF2] hover:bg-[#EEF3F9] px-2.5 py-1 text-[11px] font-bold text-[#B34700]">
                 {pr.label}
               </button>
             ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <label className="block rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="block rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'फोकस दूरी (f)' : 'Focal Length (f)'}</span>
-                <span className="text-amber-300">{mf} cm (R = {2 * mf} cm)</span>
+                <span className="text-[#B34700]">{mf} cm (R = {2 * mf} cm)</span>
               </div>
               <input type="range" min="10" max="25" step="5" value={mFmag} onChange={(e) => setMFmag(+e.target.value)} className="mt-1 w-full accent-amber-400" />
             </label>
-            <label className="block rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="block rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'बिंब दूरी (u — सदैव बाएँ)' : 'Object Distance (u)'}</span>
-                <span className="text-cyan-300">{mu} cm</span>
+                <span className="text-[#102A43]">{mu} cm</span>
               </div>
               <input type="range" min="5" max="60" step="1" value={mUmag} onChange={(e) => setMUmag(+e.target.value)} className="mt-1 w-full accent-cyan-400" />
             </label>
@@ -239,17 +239,17 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
           {renderMirrorBench()}
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'प्रतिबिंब (v)' : 'Image v'}</div>
-              <div className="text-sm text-rose-300">{mv === null ? '∞' : `${mv.toFixed(1)} cm`}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'प्रतिबिंब (v)' : 'Image v'}</div>
+              <div className="text-sm text-[#B42318]">{mv === null ? '∞' : `${mv.toFixed(1)} cm`}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'आवर्धन (m=-v/u)' : 'Mag m=-v/u'}</div>
-              <div className="text-sm text-emerald-300">{mm === null ? '∞' : `${mm >= 0 ? '+' : ''}${mm.toFixed(2)}`}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'आवर्धन (m=-v/u)' : 'Mag m=-v/u'}</div>
+              <div className="text-sm text-[#1E7A46]">{mm === null ? '∞' : `${mm >= 0 ? '+' : ''}${mm.toFixed(2)}`}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2 col-span-2">
-              <div className="text-slate-400">{hi ? 'प्रतिबिंब प्रकृति व आकार' : 'Image Nature & Size'}</div>
-              <div className="text-sm text-amber-300">
+            <div className="rounded-lg bg-[#E3EAF2] p-2 col-span-2">
+              <div className="text-[#5B6570]">{hi ? 'प्रतिबिंब प्रकृति व आकार' : 'Image Nature & Size'}</div>
+              <div className="text-sm text-[#B34700]">
                 {mv === null
                   ? hi ? 'अनंत पर • अत्यधिक बड़ा' : 'At Infinity • Parallel Beam'
                   : mv < 0
@@ -267,34 +267,34 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
             <button
               type="button"
               onClick={() => setLensType('convex')}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${lensType === 'convex' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${lensType === 'convex' ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {hi ? 'उत्तल लेंस (f > 0, +D)' : 'Convex Lens (f > 0, +D)'}
             </button>
             <button
               type="button"
               onClick={() => setLensType('concave')}
-              className={`rounded-lg px-3 py-1 text-xs font-bold ${lensType === 'concave' ? 'bg-rose-500 text-white' : 'bg-slate-800 text-slate-300'}`}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${lensType === 'concave' ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}
             >
               {hi ? 'अवतल लेंस (f < 0, −D)' : 'Concave Lens (f < 0, −D)'}
             </button>
-            <span className="ml-auto rounded-lg bg-amber-500/20 px-2.5 py-1 text-xs font-extrabold text-amber-300">
+            <span className="ml-auto rounded-lg bg-[#FFF3EC] px-2.5 py-1 text-xs font-extrabold text-[#B34700]">
               P = 100 / f = {lensPowerD >= 0 ? '+' : ''}{lensPowerD.toFixed(2)} D
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <label className="block rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="block rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'लेंस फोकस दूरी (f)' : 'Lens Focal Length (f)'}</span>
-                <span className="text-amber-300">{lf >= 0 ? '+' : ''}{lf} cm</span>
+                <span className="text-[#B34700]">{lf >= 0 ? '+' : ''}{lf} cm</span>
               </div>
               <input type="range" min="10" max="25" step="5" value={lFmag} onChange={(e) => setLFmag(+e.target.value)} className="mt-1 w-full accent-amber-400" />
             </label>
-            <label className="block rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-200">
+            <label className="block rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#243B53]">
                 <span>{hi ? 'बिंब दूरी (u)' : 'Object Distance (u)'}</span>
-                <span className="text-cyan-300">{lu} cm</span>
+                <span className="text-[#102A43]">{lu} cm</span>
               </div>
               <input type="range" min="5" max="50" step="1" value={lUmag} onChange={(e) => setLUmag(+e.target.value)} className="mt-1 w-full accent-cyan-400" />
             </label>
@@ -303,22 +303,22 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
           {renderLensBench()}
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-bold">
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'प्रतिबिंब (v)' : 'Image v'}</div>
-              <div className="text-sm text-rose-300">{lv === null ? '∞' : `${lv >= 0 ? '+' : ''}${lv.toFixed(1)} cm`}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'प्रतिबिंब (v)' : 'Image v'}</div>
+              <div className="text-sm text-[#B42318]">{lv === null ? '∞' : `${lv >= 0 ? '+' : ''}${lv.toFixed(1)} cm`}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2">
-              <div className="text-slate-400">{hi ? 'आवर्धन (m=+v/u)' : 'Mag m=+v/u'}</div>
-              <div className="text-sm text-emerald-300">{lm === null ? '∞' : `${lm >= 0 ? '+' : ''}${lm.toFixed(2)}`}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2">
+              <div className="text-[#5B6570]">{hi ? 'आवर्धन (m=+v/u)' : 'Mag m=+v/u'}</div>
+              <div className="text-sm text-[#1E7A46]">{lm === null ? '∞' : `${lm >= 0 ? '+' : ''}${lm.toFixed(2)}`}</div>
             </div>
-            <div className="rounded-lg bg-slate-800 p-2 col-span-2">
-              <div className="text-slate-400">{hi ? 'संपर्क संयोजन: P = P₁ + P₂' : 'Lens Combination Lab'}</div>
+            <div className="rounded-lg bg-[#E3EAF2] p-2 col-span-2">
+              <div className="text-[#5B6570]">{hi ? 'संपर्क संयोजन: P = P₁ + P₂' : 'Lens Combination Lab'}</div>
               <div className="mt-1 flex items-center justify-center gap-2 text-[11px]">
-                <button type="button" onClick={() => setP1(p1 === 2.0 ? 4.5 : 2.0)} className="rounded bg-slate-700 px-1.5 py-0.5 text-cyan-300">P₁={p1 >= 0 ? '+' : ''}{p1}D</button>
+                <button type="button" onClick={() => setP1(p1 === 2.0 ? 4.5 : 2.0)} className="rounded bg-slate-700 px-1.5 py-0.5 text-[#102A43]">P₁={p1 >= 0 ? '+' : ''}{p1}D</button>
                 <span>+</span>
-                <button type="button" onClick={() => setP2(p2 === -0.25 ? -3.0 : -0.25)} className="rounded bg-slate-700 px-1.5 py-0.5 text-rose-300">P₂={p2}D</button>
+                <button type="button" onClick={() => setP2(p2 === -0.25 ? -3.0 : -0.25)} className="rounded bg-slate-700 px-1.5 py-0.5 text-[#B42318]">P₂={p2}D</button>
                 <span>=</span>
-                <span className="text-amber-300">{netPowerD >= 0 ? '+' : ''}{netPowerD.toFixed(2)} D</span>
+                <span className="text-[#B34700]">{netPowerD >= 0 ? '+' : ''}{netPowerD.toFixed(2)} D</span>
               </div>
             </div>
           </div>
@@ -328,28 +328,28 @@ export function OpticsRayLensLabSVG({ lang = 'hi' }) {
       {tab === 'snell' && (
         <div className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <span className="font-bold text-slate-300">{hi ? 'माध्यम 1 (आपतन)' : 'Medium 1 (Incident)'}</span>
-              <select value={med1Id} onChange={(e) => setMed1Id(e.target.value)} className="mt-1 w-full rounded bg-slate-900 p-1.5 font-bold text-cyan-300 border border-slate-700">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <span className="font-bold text-[#5B6570]">{hi ? 'माध्यम 1 (आपतन)' : 'Medium 1 (Incident)'}</span>
+              <select value={med1Id} onChange={(e) => setMed1Id(e.target.value)} className="mt-1 w-full rounded bg-[#F5F8FC] p-1.5 font-bold text-[#102A43] border border-[#E3EAF2]">
                 {MEDIA_LIST.map((m) => <option key={m.id} value={m.id}>{hi ? m.hi : m.en}</option>)}
               </select>
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <span className="font-bold text-slate-300">{hi ? 'माध्यम 2 (अपवर्तन)' : 'Medium 2 (Refracted)'}</span>
-              <select value={med2Id} onChange={(e) => setMed2Id(e.target.value)} className="mt-1 w-full rounded bg-slate-900 p-1.5 font-bold text-amber-300 border border-slate-700">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <span className="font-bold text-[#5B6570]">{hi ? 'माध्यम 2 (अपवर्तन)' : 'Medium 2 (Refracted)'}</span>
+              <select value={med2Id} onChange={(e) => setMed2Id(e.target.value)} className="mt-1 w-full rounded bg-[#F5F8FC] p-1.5 font-bold text-[#B34700] border border-[#E3EAF2]">
                 {MEDIA_LIST.map((m) => <option key={m.id} value={m.id}>{hi ? m.hi : m.en}</option>)}
               </select>
             </label>
-            <label className="rounded-xl bg-slate-800/70 p-2.5">
-              <div className="flex justify-between font-bold text-slate-300">
+            <label className="rounded-xl bg-[#E3EAF2]/70 p-2.5">
+              <div className="flex justify-between font-bold text-[#5B6570]">
                 <span>{hi ? 'आपतन कोण ∠i' : 'Incident ∠i'}</span>
-                <span className="text-emerald-300">{angleI}°</span>
+                <span className="text-[#1E7A46]">{angleI}°</span>
               </div>
               <input type="range" min="10" max="75" value={angleI} onChange={(e) => setAngleI(+e.target.value)} className="mt-2 w-full accent-emerald-400" />
             </label>
           </div>
 
-          <svg viewBox="0 0 420 170" className="w-full rounded-xl bg-slate-950 border border-slate-800">
+          <svg viewBox="0 0 420 170" className="w-full rounded-xl bg-[#F5F8FC] border border-[#E3EAF2]">
             <rect x="0" y="0" width="420" height="85" fill="#0f172a" />
             <rect x="0" y="85" width="420" height="85" fill="#0c4a6e44" />
             <line x1="210" y1="8" x2="210" y2="162" stroke="#94a3b8" strokeWidth="1.2" strokeDasharray="4 3" />

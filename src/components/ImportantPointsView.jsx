@@ -87,14 +87,14 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
 
   if (!items.length) {
     return (
-      <div className="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 text-center space-y-3">
-        <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-300">
+      <div className="rounded-2xl bg-white border border-[#E3EAF2] p-6 sm:p-8 text-center space-y-3">
+        <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#FFF3EC] border border-[#F5C6A8] text-[#B34700]">
           <Star className="w-6 h-6" />
         </span>
-        <h3 className="text-base sm:text-lg font-black text-white">
+        <h3 className="text-base sm:text-lg font-extrabold text-[#102A43]">
           {isHi ? 'अभी कोई Important Point नहीं है' : 'No important points yet'}
         </h3>
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+        <p className="text-xs sm:text-sm text-[#5B6570] leading-relaxed max-w-md mx-auto">
           {isHi
             ? 'किसी भी अध्याय में पढ़ते समय जो point सबसे ज़रूरी लगे, उसके पास बने “Imp” बटन को दबाएँ। वह point यहाँ इकट्ठा हो जाएगा, ताकि परीक्षा से पहले एक ही जगह से सारा revision हो सके।'
             : 'While reading any chapter, tap the “Imp” button next to a point you must remember. It will collect here, so you can revise everything from one place before the exam.'}
@@ -103,7 +103,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
           <button
             type="button"
             onClick={onBrowseNotes}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F06414] hover:bg-[#D3540E] text-white text-sm font-bold cursor-pointer min-h-[44px]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-bold cursor-pointer min-h-[44px]"
           >
             <BookOpen className="w-4 h-4" />
             {isHi ? 'नोट्स पढ़ना शुरू करें' : 'Start reading notes'}
@@ -115,43 +115,43 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
 
   return (
     <div className="space-y-5">
-      <p className="text-xs sm:text-sm text-slate-300">
+      <p className="text-xs sm:text-sm text-[#5B6570]">
         {isHi
           ? `कुल ${items.length} important point — किसी पर भी टैप करें, वही भाग अध्याय में खुल जाएगा।`
           : `${items.length} important points — tap any one to open that exact part of the chapter.`}
       </p>
       {groups.map((group) => (
-        <div key={group.key} className="rounded-3xl bg-slate-900/55 border border-amber-500/30 p-4 sm:p-6 space-y-3">
-          <h3 className="text-sm sm:text-base font-black text-amber-300 break-words flex items-center gap-2">
-            <Star className="w-4 h-4 shrink-0 fill-amber-300" />
+        <div key={group.key} className="rounded-2xl bg-white border border-[#F5C6A8] p-4 sm:p-6 space-y-3">
+          <h3 className="text-sm sm:text-base font-extrabold text-[#B34700] break-words flex items-center gap-2">
+            <Star className="w-4 h-4 shrink-0 fill-[#B34700]" />
             <span className="min-w-0">{group.chapterTitle}</span>
-            <span className="text-[11px] font-bold text-slate-400 shrink-0">({group.items.length})</span>
+            <span className="text-[11px] font-bold text-[#5B6570] shrink-0">({group.items.length})</span>
           </h3>
           <div className="space-y-2.5">
             {group.items.map((item) => (
               <div
                 key={item.id}
-                className="p-3.5 sm:p-4 rounded-2xl bg-[#080E1E] border border-slate-800 flex items-start gap-3"
+                className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E3EAF2] flex items-start gap-3"
               >
                 <button
                   type="button"
                   onClick={() => onJump?.(item)}
                   className="flex-1 min-w-0 text-left cursor-pointer"
                 >
-                  <span className="block text-sm sm:text-base font-bold text-white break-words">
+                  <span className="block text-sm sm:text-base font-bold text-[#102A43] break-words">
                     {item.title || (isHi ? 'महत्वपूर्ण point' : 'Important point')}
                   </span>
                   {item.sectionTitle && (
-                    <span className="block text-[11px] font-bold text-teal-300 mt-0.5 break-words">
+                    <span className="block text-[11px] font-bold text-[#102A43] mt-0.5 break-words">
                       {item.sectionTitle}
                     </span>
                   )}
                   {item.snippet && (
-                    <span className="block text-xs sm:text-sm text-slate-400 leading-relaxed mt-1 break-words">
+                    <span className="block text-xs sm:text-sm text-[#5B6570] leading-relaxed mt-1 break-words">
                       {item.snippet}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#F06414] mt-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C24E0A] mt-2">
                     {isHi ? 'अध्याय में खोलें' : 'Open in chapter'}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
@@ -161,7 +161,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
                   onClick={() => handleRemove(item)}
                   aria-label={isHi ? 'Important Points से हटाएँ' : 'Remove from important points'}
                   title={isHi ? 'हटाएँ' : 'Remove'}
-                  className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 text-slate-400 hover:text-rose-300 hover:border-rose-500/50 cursor-pointer"
+                  className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] hover:text-[#B42318] hover:border-[#EFC4C0] cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

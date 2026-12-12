@@ -110,7 +110,7 @@ export default function AnswerKeyFunnel({
           shift can check theirs too.
         </p>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button type="button" onClick={onShareWhatsApp} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#D9570E] cursor-pointer">
+          <button type="button" onClick={onShareWhatsApp} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer">
             <Share2 className="h-4 w-4" aria-hidden="true" /> Share result on WhatsApp
           </button>
           <button type="button" onClick={onShareTelegram} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#102A43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#1B3A5C] cursor-pointer">
@@ -126,7 +126,7 @@ export default function AnswerKeyFunnel({
       />
 
       <div className="grid gap-2 sm:grid-cols-2">
-        <a href="/mock-tests" onClick={go('mock-tests')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95">
+        <a href="/mock-tests" onClick={go('mock-tests')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95">
           <Target className="h-4 w-4" /> Take a free mock test
         </a>
         <a href="/daily-quiz" onClick={go('daily-quiz')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]">
@@ -138,8 +138,8 @@ export default function AnswerKeyFunnel({
         <a href="/notes/maths" onClick={go('notes/maths')} className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#DFE3E8] px-3.5 py-2 text-sm font-semibold text-[#102A43] hover:bg-[#F7F9FB]">
           <BookOpen className="h-4 w-4" /> Explore free notes
         </a>
-        <a href="#ak-distribution" className="inline-flex min-h-[44px] w-full sm:w-auto justify-center text-center items-center gap-2 rounded-lg border border-[#F06414]/50 bg-[#FFF7F2] px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#FFEFE5]">
-          <BarChart3 className="h-4 w-4 text-[#F06414]" /> See marks distribution, top 10 &amp; free PDF report
+        <a href="#ak-distribution" className="inline-flex min-h-[44px] w-full sm:w-auto justify-center text-center items-center gap-2 rounded-lg border border-[#C24E0A]/50 bg-[#FFF7F2] px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#FFEFE5]">
+          <BarChart3 className="h-4 w-4 text-[#C24E0A]" /> See marks distribution, top 10 &amp; free PDF report
         </a>
       </div>
 
@@ -170,11 +170,11 @@ export default function AnswerKeyFunnel({
       <p className="text-xs text-[#5B6570]">RailwayPrep is an independent preparation platform and is not affiliated with the Railway Recruitment Boards. Marks are calculated from your own response sheet; the official result and cutoff are published by RRB.</p>
 
       {!hasPassPro && (
-        <div className="rounded-lg border border-[#F06414]/40 bg-[#FFF7F2] p-4">
+        <div className="rounded-lg border border-[#C24E0A]/40 bg-[#FFF7F2] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="inline-flex items-center gap-2 font-bold text-[#102A43]">
-                <Crown className="h-4 w-4 text-[#F06414]" /> Pass Pro — ₹49 for one year
+                <Crown className="h-4 w-4 text-[#C24E0A]" /> Pass Pro — ₹49 for one year
               </div>
               <p className="mt-1 text-sm text-[#5B6570]">
                 All mock tests and previous-year questions unlocked. No auto-debit; activation is manual after UPI payment verification, so it is not instant.
@@ -189,7 +189,7 @@ export default function AnswerKeyFunnel({
                 <button
                   type="button"
                   onClick={() => { trackEvent('answer_key_pro_click', { exam_preset: examPreset }); onOpenPassPro('paid'); }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#F06414] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95 cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95 cursor-pointer"
                 >
                   <Crown className="h-4 w-4" /> Get Pass Pro
                 </button>

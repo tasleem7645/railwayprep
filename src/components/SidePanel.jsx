@@ -1,23 +1,30 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Home, ClipboardList, FileText, BookOpen, CalendarCheck, Trophy, PenLine,
-  KeyRound, Wrench, HelpCircle, Newspaper, Megaphone, IndianRupee, Moon,
-  Languages, Crown, Phone, Settings, ArrowLeftRight, X, Sparkles, LogIn,
+  Home, ClipboardList, FileText, BookOpen, Radio, Zap, Trophy, PenLine,
+  KeyRound, Wrench, HelpCircle, Newspaper, Megaphone, Gift, Moon,
+  Languages, Crown, Headset, Settings, ArrowLeftRight, X, Flag, Flame,
+  CalendarDays, BarChart3, FileDown, Medal, Sparkles,
 } from 'lucide-react';
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
+import {
+  createLiveTestPayload, formatCountdown, getLiveTestSchedule,
+  isRegisteredForLive, registerForLive, unregisterForLive,
+} from '../utils/liveTestSchedule';
+import { useLiveCatalog } from './useLiveCatalog';
 
 const DARK_KEY = 'railwayprep_sidepanel_dark_v1';
 
 /**
- * Left side panel (drawer) opened from the header hamburger.
- * Structure: profile header, Study section, More section, honest-counts
- * footer. Every row navigates to a real page/view through the app's
- * existing navigation handlers. Dark toggle styles the drawer itself
- * (the site design is light-only) and persists the choice.
+ * Side panel Design A (Stitch, user-approved) with Design B touches:
+ * progress ring mini-card + soft coloured icon chips. Compact list rows,
+ * every feature from the old panel kept, Option A light premium colours.
+ * Hamburger opens this panel on all pages. Dark toggle styles the drawer
+ * itself (site design is light-only) and persists the choice.
  */
 export default function SidePanel({
   open,
   onClose,
+  activeTab = 'home',
   user = null,
   profile = null,
   hasPassPro = false,
@@ -28,295 +35,587 @@ export default function SidePanel({
   onOpenDashboard,
   onOpenPassPro,
   onOpenMistakes,
+  attemptSummaries = {},
+  studyStreak = null,
+  savedSessions = [],
+  railwayTests = [],
+  onResumeTest,
+  onStartMock,
+  loadingTestId = null,
 }) {
   const [dark, setDark] = useState(() => {
-    try {
-      return localStorage.getItem(DARK_KEY) === '1';
-    } catch {
-      return false;
-    }
+    try { return localStorage.getItem(DARK_KEY) === '1'; } catch { return false; }
   });
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [, setRegTick] = useState(0);
 
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
+    setNowMs(Date.now());
+    const t = setInterval(() => setNowMs(Date.now()), 30000);
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
+      clearInterval(t);
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prev;
     };
   }, [open, onClose]);
 
-  const toggleDark = () => {
-    setDark((d) => {
-      try {
-        localStorage.setItem(DARK_KEY, d ? '0' : '1');
-      } catch {}
-      return !d;
-    });
-  };
+  const toggleDark = () => setDark((d) => {
+    try { localStorage.setItem(DARK_KEY, d ? '0' : '1'); } catch {}
+    return !d;
+  });
 
-  const go = (action) => {
-    onClose();
-    if (onNavigate) onNavigate(action);
-  };
-  const run = (fn) => {
-    onClose();
-    if (fn) fn();
-  };
-  const goLeaderboard = () => {
-    onClose();
-    if (onNavigate) onNavigate({ tab: 'home', search: '' });
-    // Leaderboard lives on the home page (StudentRetentionHub card).
-    window.setTimeout(() => {
-      document.getElementById('rp-leaderboard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 450);
-  };
+  const go = (action) => { onClose(); onNavigate?.(action); };
+  const run = (fn) => { onClose(); fn?.(); };
   const askDoubt = () => {
     onClose();
     window.dispatchEvent(new CustomEvent('railwayprep:open-ai-saarthi'));
   };
   const openAccount = () => run(user ? onOpenDashboard : onOpenAuth);
 
+  /* ---------- real data: progress / resume / live schedule ---------- */
+  const attempts = useMemo(
+    () => Object.values(attemptSummaries || {}).filter(Boolean)
+      .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)),
+    [attemptSummaries]
+  );
+  const real = attempts.length > 0;
+  const latest = real ? attempts[0] : null;
+  const avgAccuracy = real
+    ? Math.round(attempts.reduce((s, a) => s + (a.accuracy || 0), 0) / attempts.length)
+    : 76;
+  const streak = real || studyStreak?.currentStreak ? studyStreak?.currentStreak || 0 : 12;
+  const bars = real
+    ? attempts.slice(0, 5).reverse()
+      .map((a) => Math.max(10, Math.min(100, ((a.score || 0) / (a.totalMarks || 100)) * 100)))
+    : [38, 48, 44, 72, 88];
+  const latestPct = real ? Math.round(((latest.score || 0) / (latest.totalMarks || 100)) * 100) : 0;
+  const subjects = real
+    ? [
+        { label: 'Accuracy', value: Math.round(latest.accuracy || 0), color: '#1E7A46' },
+        { label: 'Correct answers', value: Math.round(((latest.correctCount || 0) / Math.max(1, (latest.correctCount || 0) + (latest.wrongCount || 0))) * 100), color: '#102A43' },
+        { label: 'Score', value: latestPct, color: '#C24E0A' },
+        { label: 'Target progress', value: Math.min(100, Math.round((latestPct / 80) * 100)), color: '#33506E' },
+      ]
+    : [
+        { label: 'Mathematics', value: 78, color: '#C24E0A' },
+        { label: 'Reasoning', value: 84, color: '#1E7A46' },
+        { label: 'General Science', value: 68, color: '#102A43' },
+        { label: 'General Awareness', value: 72, color: '#33506E' },
+      ];
+
+  const session = (savedSessions || []).find((s) => s?.testId && (s.kind || 'mock') === 'mock');
+  const sessionAnswered = session ? Object.keys(session.answers || {}).length : 0;
+  const sessionTotal = session?.testSnapshot?.totalQuestions
+    || railwayTests.find((t) => t.id === session?.testId)?.totalQuestions || 0;
+  const sessionPct = session && sessionTotal
+    ? Math.min(100, Math.round((sessionAnswered / sessionTotal) * 100)) : 0;
+  const sessionTitle = session?.testTitle || session?.testSnapshot?.title
+    || railwayTests.find((t) => t.id === session?.testId)?.title || '';
+
+  const { tests: catalog, catalogReady } = useLiveCatalog(railwayTests, { eager: open });
+  const schedule = useMemo(
+    () => (catalogReady ? getLiveTestSchedule(catalog, nowMs, 2) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [catalog, catalogReady, Math.floor(nowMs / 60000)]
+  );
+  const liveSlot = schedule?.today?.full
+    ? (schedule.today.state === 'closed' ? schedule.upcoming[0]?.full : schedule.today.full)
+    : null;
+  const upcoming = [];
+  if (schedule?.upcoming?.[0]?.full) {
+    upcoming.push({ slot: schedule.upcoming[0].full, when: 'Tomorrow' });
+  }
+  const subjectSlot = schedule?.today?.state === 'closed'
+    ? schedule?.upcoming?.[0]?.subject : schedule?.today?.subject;
+  if (subjectSlot) {
+    upcoming.push({
+      slot: subjectSlot,
+      when: schedule?.today?.state === 'closed' ? 'Tomorrow' : 'Today',
+    });
+  }
+  const toggleRemind = (slot) => {
+    if (!slot) return;
+    if (isRegisteredForLive(slot.liveTestId)) unregisterForLive(slot.liveTestId);
+    else registerForLive(slot.liveTestId, { dateKey: slot.dateKey, label: slot.label });
+    setRegTick((n) => n + 1);
+  };
+
+  const badges = [
+    { icon: Medal, label: 'Top 100', earned: real && attempts.some((a) => a.rank && a.rank <= 100), color: 'text-[#C24E0A] bg-[#FFF3EC]' },
+    { icon: Flame, label: '7-Day Streak', earned: (studyStreak?.currentStreak || 0) >= 7, color: 'text-[#1E7A46] bg-[#E7F8EE]' },
+    { icon: Sparkles, label: 'Accuracy Star', earned: real && avgAccuracy >= 80, color: 'text-[#102A43] bg-[#EEF4FB]' },
+  ];
+  const anyBadge = badges.some((b) => b.earned);
+
   const displayName = profile?.full_name || user?.email?.split('@')[0] || '';
-  const initials = (displayName || 'RP')
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w.charAt(0).toUpperCase())
-    .join('');
+  const initials = (displayName || 'RP').split(/\s+/).slice(0, 2)
+    .map((w) => w.charAt(0).toUpperCase()).join('');
 
-  const panel = dark ? 'bg-[#10151F] text-slate-100' : 'bg-white text-[#1C2733]';
-  const sectionLabel = dark ? 'text-slate-300' : 'text-[#5B6570]';
-  const rowHover = dark ? 'hover:bg-[#1A2334]' : 'hover:bg-[#EEF4FB]';
-  const iconColor = dark ? 'text-[#FF9E5E]' : 'text-[#102A43]';
-  const muted = dark ? 'text-slate-300' : 'text-[#5B6570]';
-  const border = dark ? 'border-[#26324A]' : 'border-[#DFE3E8]';
+  /* ---------- theme tokens ---------- */
+  const t = dark
+    ? {
+        panel: 'bg-[#0E1626] text-slate-100 rp-keep-dark',
+        card: 'bg-[#16223A] border-[#26324A]',
+        rowText: 'text-slate-100',
+        muted: 'text-slate-400',
+        label: 'text-slate-300',
+        divider: 'divide-[#26324A]',
+        chip: 'bg-[#1E2C47] text-slate-300',
+        barTrack: 'bg-[#26324A]',
+        selected: 'bg-[#3A2412]',
+      }
+    : {
+        panel: 'bg-[#F5F8FC] text-[#1C2733]',
+        card: 'bg-white border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)]',
+        rowText: 'text-[#1C2733]',
+        muted: 'text-[#68707A]',
+        label: 'text-[#102A43]',
+        divider: 'divide-[#EEF2F7]',
+        chip: 'bg-[#EEF4FB] text-[#33506E]',
+        barTrack: 'bg-[#E4E9EF]',
+        selected: 'bg-[#FFF3EC]',
+      };
 
-  const Row = ({ icon: Icon, label, right, onClick }) => (
+  const isActive = (tab) => activeTab === tab || String(activeTab).startsWith(`${tab}/`);
+
+  const Row = ({ icon: Icon, label, chip, right, onClick, tab }) => (
     <button
       type="button"
       onClick={onClick}
-      className={`w-full min-h-[52px] sm:min-h-[60px] sm:max-xl:min-h-[68px] flex items-center gap-3.5 sm:gap-4 sm:max-xl:gap-5 px-5 sm:px-6 sm:max-xl:px-7 py-3 sm:py-4 sm:max-xl:py-5 text-left cursor-pointer transition-colors ${rowHover}`}
+      aria-current={tab && isActive(tab) ? 'page' : undefined}
+      className={`w-full min-h-[46px] flex items-center gap-3 px-3.5 py-2 text-left cursor-pointer transition-colors ${
+        tab && isActive(tab) ? t.selected : dark ? 'hover:bg-[#1A2947]' : 'hover:bg-[#F2F7FC]'
+      }`}
     >
-      <Icon className={`w-6 h-6 sm:w-7 sm:h-7 sm:max-xl:w-8 sm:max-xl:h-8 shrink-0 ${iconColor}`} aria-hidden="true" />
-      <span className={`text-[15.5px] sm:text-[17px] font-bold leading-snug ${dark ? 'text-slate-100' : 'text-[#1C2733]'}`}>{label}</span>
+      <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${chip}`}>
+        <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+      </span>
+      <span className={`text-[14.5px] font-semibold leading-snug ${t.rowText}`}>{label}</span>
       {right}
     </button>
   );
-  const badge = (text) => (
-    <span className={`ml-auto text-[13px] sm:text-[14px] font-bold whitespace-nowrap ${muted}`}>{text}</span>
+  const countPill = (text) => (
+    <span className={`ml-auto text-[11.5px] font-bold whitespace-nowrap px-2 py-0.5 rounded-full ${t.chip}`}>{text}</span>
   );
-  const earn = (text) => (
-    <span className="ml-auto text-[13px] sm:text-[14px] font-extrabold whitespace-nowrap text-[#C24E0A]">{text}</span>
+  const SectionLabel = ({ children }) => (
+    <p className={`px-1 pt-4 pb-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] ${t.label}`}>{children}</p>
   );
+  const SampleTag = () => (
+    <span className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full ${t.chip}`}>Sample preview</span>
+  );
+
+  const ringR = 26;
+  const ringC = 2 * Math.PI * ringR;
 
   return (
     <div
       className={`fixed inset-0 z-[var(--rp-z-drawer)] print:hidden ${open ? '' : 'pointer-events-none'}`}
       aria-hidden={!open}
     >
-      {/* Overlay */}
       <button
         type="button"
         aria-label="Close side panel"
         onClick={onClose}
-        className={`absolute inset-0 bg-[#041024]/55 transition-opacity duration-300 cursor-pointer ${
-          open ? 'opacity-100' : 'opacity-0'
-        }`}
         tabIndex={open ? 0 : -1}
+        className={`absolute inset-0 bg-[#041024]/55 transition-opacity duration-300 cursor-pointer ${open ? 'opacity-100' : 'opacity-0'}`}
       />
-      {/* Drawer */}
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="RailwayPrep menu"
-        className={`absolute left-0 top-0 bottom-0 w-[88vw] max-w-[350px] sm:max-w-[430px] sm:max-xl:w-[90vw] sm:max-xl:max-w-[500px] overflow-y-auto shadow-[20px_0_50px_rgba(0,0,0,0.3)] transition-transform duration-300 ${panel} ${dark ? 'rp-keep-dark' : ''} ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`absolute left-0 top-0 bottom-0 w-[88vw] max-w-[350px] sm:max-w-[400px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.3)] transition-transform duration-300 ${t.panel} ${open ? 'translate-x-0' : '-translate-x-full'}`}
       >
-        {/* Profile header */}
-        <div className="relative bg-gradient-to-br from-[#0A1F44] to-[#16407F] text-white px-5 sm:px-6 sm:max-xl:px-7 pt-6 sm:pt-7 sm:max-xl:pt-8 pb-5 sm:pb-6 sm:max-xl:pb-7">
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close side panel"
-            className="absolute right-3.5 top-3.5 w-9 h-9 sm:w-10 sm:h-10 sm:max-xl:w-12 sm:max-xl:h-12 rounded-full border border-white/40 flex items-center justify-center cursor-pointer hover:bg-white/10"
-          >
-            <X className="w-4.5 h-4.5 sm:w-5 sm:h-5 sm:max-xl:w-6 sm:max-xl:h-6" aria-hidden="true" />
-          </button>
-          <div className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] sm:max-xl:w-20 sm:max-xl:h-20">
-            <div className="w-16 h-16 sm:w-[72px] sm:h-[72px] sm:max-xl:w-20 sm:max-xl:h-20 rounded-2xl flex items-center justify-center text-[22px] sm:text-[25px] sm:max-xl:text-[28px] font-extrabold text-white" style={{ background: 'linear-gradient(135deg,#F06414,#FF9E5E)' }}>
-              {user ? initials : 'RP'}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-3.5 pt-3.5 pb-4">
+          {/* Profile header */}
+          <div className="relative rounded-2xl bg-[#0A2340] text-white rp-keep-dark px-4 pt-4 pb-4">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close side panel"
+              className="absolute right-3 top-3 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <div className="flex items-center gap-3 pr-9">
+              <div className="relative shrink-0">
+                <div className="w-12 h-12 rounded-full bg-[#33506E] border border-white/25 flex items-center justify-center text-[15px] font-extrabold">
+                  {user ? initials : 'RP'}
+                </div>
+                {hasPassPro && (
+                  <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-[#1E7A46] text-white text-[9px] font-extrabold px-1.5 py-px rounded-full">
+                    PASS
+                  </span>
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="text-[16px] font-extrabold leading-tight truncate text-white">
+                  {user ? displayName : 'Guest Student'}
+                </p>
+                <p className="text-[12px] text-[#B9C9DA] leading-snug">
+                  {hasPassPro ? 'Pass Pro Member' : 'Free Account'}
+                  <br />Goal: Your RRB Selection
+                </p>
+              </div>
             </div>
-            {hasPassPro && (
-              <span className="absolute -right-2 -bottom-1.5 bg-white text-[#102A43] text-[10px] sm:max-xl:text-[12px] font-extrabold px-1.5 sm:max-xl:px-2 py-0.5 sm:max-xl:py-1 rounded-md">
-                PASS
-              </span>
-            )}
-          </div>
-          {user ? (
-            <>
-              <div className="mt-3.5 text-[20px] sm:text-[23px] font-extrabold tracking-tight leading-tight truncate">
-                {displayName}
-              </div>
-              <div className="text-[13px] sm:text-[14.5px] font-semibold leading-relaxed" style={{ color: '#C8D7F2' }}>
-                {hasPassPro ? 'Pass Pro Member' : 'Free Account'}
-                <br />
-                Goal: RRB Selection
-              </div>
-              <button
-                type="button"
-                onClick={openAccount}
-                className="mt-2 text-[13.5px] sm:text-[15px] font-extrabold text-[#7DB4FF] hover:underline cursor-pointer"
-              >
-                User Settings
-              </button>
-            </>
-          ) : (
-            <>
-              <div className="mt-3.5 text-[20px] sm:text-[23px] font-extrabold tracking-tight leading-tight">
-                RailwayPrep
-              </div>
-              <div className="text-[13px] sm:text-[14.5px] font-semibold leading-relaxed" style={{ color: '#C8D7F2' }}>
-                Goal: Your RRB Selection
-                <br />
-                Free mock — no card needed
-              </div>
+            {!user && (
               <button
                 type="button"
                 onClick={() => run(onOpenAuth)}
-                className="mt-3 inline-flex items-center gap-1.5 bg-[#F06414] hover:bg-[#D9570D] text-white text-sm sm:text-base font-extrabold px-4 sm:px-5 sm:max-xl:px-6 py-2.5 sm:py-3 sm:max-xl:py-3.5 rounded-lg cursor-pointer"
+                className="mt-3.5 w-full min-h-[44px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
               >
-                <LogIn className="w-4 h-4 sm:max-xl:w-5 sm:max-xl:h-5" aria-hidden="true" /> Login / Start Free
+                Login / Start Free
               </button>
-            </>
-          )}
+            )}
+            <div className="mt-2.5 flex items-center justify-between text-[12px]">
+              <span className="text-[#B9C9DA]">Free mock - no card needed</span>
+              <button
+                type="button"
+                onClick={openAccount}
+                className="font-bold text-[#FFB27A] hover:underline cursor-pointer"
+              >
+                User Settings
+              </button>
+            </div>
+          </div>
+
+          {/* Goal strip */}
+          <div className={`mt-3 rounded-full border px-4 py-2.5 flex items-center justify-center gap-2 ${t.card}`}>
+            <Flag className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
+            <span className={`text-[13.5px] font-bold ${t.label}`}>Our Goal: Your RRB Selection</span>
+          </div>
+
+          {/* Resume / Continue */}
+          <section aria-label="Continue your test" className={`mt-3 rounded-2xl border p-4 ${t.card}`}>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[10.5px] font-extrabold tracking-[0.12em] text-[#C24E0A]">CONTINUE YOUR TEST</p>
+              {!session && <SampleTag />}
+            </div>
+            <h3 className={`mt-1.5 text-[15px] font-bold leading-snug ${t.label}`}>
+              {session ? sessionTitle : 'RRB NTPC Full Mock - 60 of 100 questions'}
+            </h3>
+            {session && (
+              <p className={`mt-0.5 text-[12px] tabular-nums ${t.muted}`}>
+                {sessionAnswered} of {sessionTotal} questions
+              </p>
+            )}
+            <div className={`mt-2.5 h-2 rounded-full overflow-hidden ${t.barTrack}`} role="progressbar"
+              aria-valuenow={session ? sessionPct : 60} aria-valuemin={0} aria-valuemax={100}>
+              <div className="h-full rounded-full bg-[#C24E0A]" style={{ width: `${Math.max(3, session ? sessionPct : 60)}%` }} />
+            </div>
+            <div className="mt-2 flex items-center justify-between">
+              <span className={`text-[12.5px] tabular-nums ${t.muted}`}>{session ? sessionPct : 60}% completed</span>
+              <button
+                type="button"
+                disabled={Boolean(loadingTestId)}
+                onClick={() => (session ? run(() => onResumeTest?.(session.testId)) : go({ tab: 'mock-tests', search: '' }))}
+                className="min-h-[38px] px-4 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold cursor-pointer touch-manipulation disabled:opacity-60"
+              >
+                {session ? 'Resume' : 'Start Free Mock'}
+              </button>
+            </div>
+          </section>
+
+          {/* Live test */}
+          <section aria-label="Live test" className={`mt-3 rounded-2xl border p-4 ${t.card}`}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#B42318] text-white text-[10.5px] font-extrabold tracking-wide">
+                ● LIVE
+              </span>
+              <span className={`text-[12px] tabular-nums ${t.muted}`}>
+                {liveSlot
+                  ? liveSlot.state === 'live'
+                    ? `Ends in ${formatCountdown(liveSlot.endsAtMs - nowMs)}`
+                    : `Starts in ${formatCountdown(liveSlot.startsAtMs - nowMs)}`
+                  : 'Today 9 AM - 9 PM'}
+              </span>
+            </div>
+            <h3 className={`mt-2 text-[15px] font-bold leading-snug ${t.label}`}>
+              {liveSlot ? `All India Live Mock - ${(liveSlot.label || 'RRB').replace(' All-India Live Mock', '')}` : 'All India Live Mock'}
+            </h3>
+            <p className={`mt-0.5 text-[12px] ${t.muted}`}>9 AM - 9 PM IST · All-India ranking</p>
+            {liveSlot?.state === 'live' ? (
+              <button
+                type="button"
+                disabled={Boolean(loadingTestId)}
+                onClick={() => run(() => onStartMock?.(createLiveTestPayload(liveSlot)))}
+                className="mt-3 w-full min-h-[44px] rounded-xl bg-[#102A43] hover:bg-[#0A2340] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation disabled:opacity-60"
+              >
+                Start Now
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => (liveSlot ? toggleRemind(liveSlot) : go({ tab: 'live-tests', search: '' }))}
+                className="mt-3 w-full min-h-[44px] rounded-xl bg-[#102A43] hover:bg-[#0A2340] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
+              >
+                {liveSlot && isRegisteredForLive(liveSlot.liveTestId) ? 'Registered - Tap to Cancel' : 'Register / Remind Me'}
+              </button>
+            )}
+          </section>
+
+          {/* Study */}
+          <SectionLabel>Study</SectionLabel>
+          <nav aria-label="Study" className={`rounded-2xl border overflow-hidden divide-y ${t.card} ${t.divider}`}>
+            <Row icon={Home} label="Home" tab="home" chip="bg-[#FFF3EC] text-[#C24E0A]"
+              onClick={() => go({ tab: 'home', search: '' })} />
+            <Row icon={ClipboardList} label="Mock Tests" tab="mock-tests" chip="bg-[#EEF4FB] text-[#102A43]"
+              right={countPill(`${TEST_COUNT_LABEL} tests`)}
+              onClick={() => go({ tab: 'mock-tests', search: '' })} />
+            <Row icon={FileText} label="PYQs" tab="pyq-explorer" chip="bg-[#EEF4FB] text-[#33506E]"
+              right={countPill(`${PYQ_COUNT_LABEL} questions`)}
+              onClick={() => go({ tab: 'pyq-explorer', search: '' })} />
+            <Row icon={BookOpen} label="Smart Notes" tab="super-coaching" chip="bg-[#E7F8EE] text-[#14532D]"
+              onClick={() => go({ tab: 'super-coaching', hubMode: 'home' })} />
+            <Row icon={Radio} label="Live Tests" tab="live-tests" chip="bg-[#FDECEC] text-[#B42318]"
+              right={<span className="ml-auto text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#B42318] text-white">LIVE</span>}
+              onClick={() => go({ tab: 'live-tests', search: '' })} />
+            <Row icon={Zap} label="Daily Quiz" tab="daily-quiz" chip="bg-[#E7F8EE] text-[#1E7A46]"
+              right={<span className="ml-auto text-[11.5px] font-bold px-2 py-0.5 rounded-full bg-[#E7F8EE] text-[#14532D]">Today</span>}
+              onClick={() => go({ tab: 'daily-quiz', search: '' })} />
+            <Row icon={Trophy} label="Leaderboard" tab="leaderboard" chip="bg-[#FFF7E0] text-[#8A5A00]"
+              onClick={() => go({ tab: 'leaderboard', search: '' })} />
+            <Row icon={PenLine} label="Mistake Diary" chip="bg-[#F3EEFC] text-[#5B3FA8]"
+              onClick={() => run(onOpenMistakes)} />
+            <Row icon={KeyRound} label="Answer Key Checker" tab="tools/rrb-answer-key-calculator" chip="bg-[#EEF4FB] text-[#102A43]"
+              onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })} />
+            <Row icon={Wrench} label="Free Tools" tab="tools" chip="bg-[#EEF4FB] text-[#33506E]"
+              onClick={() => go({ tab: 'tools', search: '' })} />
+          </nav>
+
+          {/* My Progress */}
+          <section aria-label="My progress" className={`mt-3 rounded-2xl border p-4 ${t.card}`}>
+            <div className="flex items-center justify-between gap-2">
+              <p className={`text-[11px] font-extrabold tracking-[0.14em] ${t.label}`}>MY PROGRESS</p>
+              {!real && <SampleTag />}
+            </div>
+            <div className="mt-3 flex items-center gap-4">
+              {/* Progress ring (Design B touch) */}
+              <div className="relative w-[68px] h-[68px] shrink-0" role="img"
+                aria-label={`Accuracy ${avgAccuracy} percent`}>
+                <svg viewBox="0 0 68 68" className="w-full h-full -rotate-90" aria-hidden="true">
+                  <circle cx="34" cy="34" r={ringR} fill="none" strokeWidth="7"
+                    className={dark ? 'stroke-[#26324A]' : 'stroke-[#E4E9EF]'} />
+                  <circle cx="34" cy="34" r={ringR} fill="none" strokeWidth="7" strokeLinecap="round"
+                    stroke="#C24E0A" strokeDasharray={ringC}
+                    strokeDashoffset={ringC - (Math.min(100, avgAccuracy) / 100) * ringC} />
+                </svg>
+                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                  <span className={`text-[16px] font-extrabold leading-none tabular-nums ${t.label}`}>{avgAccuracy}%</span>
+                  <span className={`text-[9px] font-semibold ${t.muted}`}>Accuracy</span>
+                </div>
+              </div>
+              <div className="flex-1 grid grid-cols-2 gap-2 text-center">
+                <div className={`rounded-xl px-2 py-2.5 ${dark ? 'bg-[#1A2947]' : 'bg-[#F2F6FA]'}`}>
+                  <p className="text-[17px] font-extrabold text-[#C24E0A] leading-none tabular-nums">{streak}</p>
+                  <p className={`mt-1 text-[10.5px] font-semibold ${t.muted}`}>Day Streak</p>
+                </div>
+                <div className={`rounded-xl px-2 py-2.5 ${dark ? 'bg-[#1A2947]' : 'bg-[#F2F6FA]'}`}>
+                  <p className={`text-[17px] font-extrabold leading-none tabular-nums ${t.label}`}>{real ? attempts.length : 48}</p>
+                  <p className={`mt-1 text-[10.5px] font-semibold ${t.muted}`}>Tests Attempted</p>
+                </div>
+              </div>
+            </div>
+            <p className={`mt-3.5 text-[11px] font-semibold ${t.muted}`}>Last {bars.length} Mocks Score Trend</p>
+            <div className="mt-1.5 flex items-end gap-1.5 h-9" aria-hidden="true">
+              {bars.map((h, i) => (
+                <div key={i} className={`flex-1 rounded-t ${i === bars.length - 1 ? 'bg-[#C24E0A]' : i === bars.length - 2 ? 'bg-[#102A43]' : dark ? 'bg-[#33475C]' : 'bg-[#C9D6E2]'}`}
+                  style={{ height: `${Math.max(18, h)}%` }} />
+              ))}
+            </div>
+            <div className="mt-3 space-y-2.5">
+              {subjects.map((s) => (
+                <div key={s.label}>
+                  <div className="flex justify-between text-[12px]">
+                    <span className={`font-medium ${t.rowText}`}>{s.label}</span>
+                    <span className={`font-bold tabular-nums ${t.label}`}>{s.value}%</span>
+                  </div>
+                  <div className={`mt-1 h-[5px] rounded-full overflow-hidden ${t.barTrack}`}>
+                    <div className="h-full rounded-full" style={{ width: `${Math.min(100, s.value)}%`, background: s.color }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Upcoming tests */}
+          <section aria-label="Upcoming tests" className={`mt-3 rounded-2xl border p-4 ${t.card}`}>
+            <p className={`text-[11px] font-extrabold tracking-[0.14em] ${t.label}`}>UPCOMING TESTS</p>
+            {upcoming.length ? (
+              <div className={`mt-1 divide-y ${t.divider}`}>
+                {upcoming.map(({ slot, when }) => (
+                  <div key={slot.liveTestId} className="flex items-center gap-2 py-2.5">
+                    <p className={`flex-1 min-w-0 text-[13.5px] font-semibold leading-snug ${t.rowText}`}>
+                      {slot.label} - {when}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => toggleRemind(slot)}
+                      className={`shrink-0 min-h-[36px] px-3 rounded-full border text-[12px] font-bold cursor-pointer touch-manipulation ${
+                        isRegisteredForLive(slot.liveTestId)
+                          ? 'bg-[#E7F8EE] border-[#BFE6CC] text-[#14532D]'
+                          : dark ? 'border-[#33475C] text-slate-200' : 'border-[#C9D6E2] text-[#102A43]'
+                      }`}
+                    >
+                      {isRegisteredForLive(slot.liveTestId) ? 'Reminder Set' : 'Remind Me'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => go({ tab: 'live-tests', search: '' })}
+                className={`mt-2 text-[13.5px] font-semibold cursor-pointer ${t.rowText}`}
+              >
+                Daily All-India Live Mock, 9 AM - 9 PM IST. View schedule
+              </button>
+            )}
+          </section>
+
+          {/* Quick Access */}
+          <SectionLabel>Quick Access</SectionLabel>
+          <div className="grid grid-cols-2 gap-2.5">
+            {[
+              { icon: BookOpen, label: 'Syllabus', chip: 'bg-[#FFF3EC] text-[#C24E0A]', action: { tab: 'syllabus', search: '' } },
+              { icon: BarChart3, label: 'Cutoff', chip: 'bg-[#EEF4FB] text-[#102A43]', action: { tab: 'tools/rrb-cutoff-competition-archive', search: '' } },
+              { icon: CalendarDays, label: 'Study Plan', chip: 'bg-[#E7F8EE] text-[#14532D]', action: { tab: 'study-plan/rrb-ntpc', search: '' } },
+              { icon: FileDown, label: 'Free PDFs', chip: 'bg-[#FDECEC] text-[#B42318]', action: { tab: 'free-pdfs', search: '' } },
+            ].map((q) => (
+              <button
+                key={q.label}
+                type="button"
+                onClick={() => go(q.action)}
+                className={`min-h-[52px] rounded-xl border flex items-center gap-2.5 px-3.5 cursor-pointer touch-manipulation ${t.card}`}
+              >
+                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${q.chip}`}>
+                  <q.icon className="w-[18px] h-[18px]" aria-hidden="true" />
+                </span>
+                <span className={`text-[14px] font-bold ${t.rowText}`}>{q.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Rank Badges */}
+          <section aria-label="Rank badges" className={`mt-3 rounded-2xl border p-4 ${t.card}`}>
+            <div className="flex items-center justify-between gap-2">
+              <p className={`text-[11px] font-extrabold tracking-[0.14em] ${t.label}`}>RANK BADGES</p>
+              {!anyBadge && <SampleTag />}
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2.5">
+              {badges.map((b) => (
+                <div key={b.label}
+                  className={`rounded-xl px-2 py-3 flex flex-col items-center gap-1.5 text-center ${dark ? 'bg-[#1A2947]' : 'bg-[#F2F6FA]'} ${anyBadge && !b.earned ? 'opacity-45' : ''}`}>
+                  <span className={`w-8 h-8 rounded-full flex items-center justify-center ${b.color}`}>
+                    <b.icon className="w-[18px] h-[18px]" aria-hidden="true" />
+                  </span>
+                  <span className={`text-[11.5px] font-bold leading-tight ${t.rowText}`}>{b.label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* More */}
+          <SectionLabel>More</SectionLabel>
+          <nav aria-label="More" className={`rounded-2xl border overflow-hidden divide-y ${t.card} ${t.divider}`}>
+            <div className="flex items-center gap-3 px-3.5 py-2 min-h-[46px]">
+              <span className="w-8 h-8 rounded-lg bg-[#EEF4FB] text-[#33506E] flex items-center justify-center shrink-0">
+                <HelpCircle className="w-[18px] h-[18px]" aria-hidden="true" />
+              </span>
+              <span className={`text-[14.5px] font-semibold ${t.rowText}`}>Doubts</span>
+              <button
+                type="button"
+                onClick={askDoubt}
+                className="ml-auto min-h-[38px] px-3.5 rounded-full bg-[#102A43] hover:bg-[#0A2340] text-white text-[12.5px] font-bold cursor-pointer touch-manipulation whitespace-nowrap"
+              >
+                Ask a Doubt
+              </button>
+            </div>
+            <Row icon={Newspaper} label="Daily Current Affairs" tab="current-affairs" chip="bg-[#EEF4FB] text-[#33506E]"
+              onClick={() => go({ tab: selectedLang === 'hi' ? 'hi/current-affairs' : 'current-affairs', search: '' })} />
+            <Row icon={Megaphone} label="Vacancy, Admit Card and Result" tab="tools/rrb-admit-card-links" chip="bg-[#FFF3EC] text-[#C24E0A]"
+              onClick={() => go({ tab: 'tools/rrb-admit-card-links', search: '' })} />
+            <Row icon={Gift} label="Refer and Earn Points" chip="bg-[#FFF3EC] text-[#C24E0A]"
+              right={<span className="ml-auto text-[11.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34A08] whitespace-nowrap">Start Earning!</span>}
+              onClick={() => run(() => onOpenPassPro?.('referral'))} />
+            <div className="flex items-center gap-3 px-3.5 py-2 min-h-[46px]">
+              <span className="w-8 h-8 rounded-lg bg-[#EEF4FB] text-[#33506E] flex items-center justify-center shrink-0">
+                <Languages className="w-[18px] h-[18px]" aria-hidden="true" />
+              </span>
+              <span className={`text-[14.5px] font-semibold ${t.rowText}`}>Language</span>
+              <span className={`ml-auto inline-flex rounded-full p-0.5 ${dark ? 'bg-[#1A2947]' : 'bg-[#EEF2F7]'}`} role="group" aria-label="Study content language">
+                {['en', 'hi'].map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    aria-pressed={selectedLang === lang}
+                    onClick={() => setSelectedLang?.(lang)}
+                    className={`min-w-[40px] min-h-[34px] px-2.5 rounded-full text-[12.5px] font-extrabold cursor-pointer touch-manipulation ${
+                      selectedLang === lang ? 'bg-[#102A43] text-white' : t.muted
+                    }`}
+                  >
+                    {lang.toUpperCase()}
+                  </button>
+                ))}
+              </span>
+            </div>
+            <div className="flex items-center gap-3 px-3.5 py-2 min-h-[46px]">
+              <span className="w-8 h-8 rounded-lg bg-[#EEF4FB] text-[#33506E] flex items-center justify-center shrink-0">
+                <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
+              </span>
+              <span className={`text-[14.5px] font-semibold ${t.rowText}`}>Dark Theme</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={dark}
+                aria-label="Dark theme for side panel"
+                onClick={toggleDark}
+                className={`ml-auto relative w-[48px] h-[28px] rounded-full transition-colors cursor-pointer shrink-0 ${dark ? 'bg-[#1D6FB8]' : 'bg-[#CBD8EC]'}`}
+              >
+                <span className={`absolute top-[3px] w-[22px] h-[22px] rounded-full bg-white shadow transition-all ${dark ? 'left-[23px]' : 'left-[3px]'}`} />
+              </button>
+            </div>
+            <Row icon={Crown} label="Promo - Pass Pro ₹49/year" tab="pricing" chip="bg-[#FFF7E0] text-[#8A5A00]"
+              onClick={() => go({ tab: 'pricing', search: '' })} />
+            <Row icon={Headset} label="Support" tab="contact-us" chip="bg-[#EEF4FB] text-[#33506E]"
+              onClick={() => go({ tab: 'contact-us', search: '' })} />
+            <Row icon={Settings} label="Settings" chip="bg-[#EEF4FB] text-[#33506E]"
+              onClick={openAccount} />
+            <Row icon={ArrowLeftRight} label="Transactions" chip="bg-[#EEF4FB] text-[#33506E]"
+              onClick={() => (user ? run(onOpenDashboard) : go({ tab: 'pricing', search: '' }))} />
+          </nav>
+
+          {/* Footer counts + journey */}
+          <p className={`mt-4 text-center text-[13px] font-bold ${t.label}`}>
+            {TEST_COUNT_LABEL} Mock Tests, {PYQ_COUNT_LABEL} PYQs
+          </p>
+          <p className={`mt-0.5 text-center text-[12px] ${t.muted}`}>
+            Struggle → Practice → Improve → <span className="text-[#C24E0A] font-bold">Success</span>
+          </p>
         </div>
 
-        {/* Study */}
-        <div className={`px-5 sm:px-6 sm:max-xl:px-7 pt-4 sm:pt-5 sm:max-xl:pt-6 pb-1 text-[11.5px] sm:text-[12.5px] font-extrabold uppercase tracking-[0.12em] ${sectionLabel}`}>
-          Study
-        </div>
-        <Row icon={Home} label="Home" onClick={() => go({ tab: 'home', search: '' })} />
-        <Row
-          icon={ClipboardList}
-          label="Mock Tests"
-          right={badge(TEST_COUNT_LABEL)}
-          onClick={() => go({ tab: 'mock-tests', search: '' })}
-        />
-        <Row
-          icon={FileText}
-          label="PYQs"
-          right={badge(PYQ_COUNT_LABEL)}
-          onClick={() => go({ tab: 'pyq-explorer', search: '' })}
-        />
-        <Row
-          icon={BookOpen}
-          label="Smart Notes"
-          onClick={() => go({ tab: 'super-coaching', hubMode: 'home' })}
-        />
-        <Row
-          icon={CalendarCheck}
-          label="Daily Quiz"
-          right={earn('Today')}
-          onClick={() => go({ tab: 'daily-quiz', search: '' })}
-        />
-        <Row icon={Trophy} label="Leaderboard" onClick={goLeaderboard} />
-        <Row icon={PenLine} label="Mistake Diary" onClick={() => run(onOpenMistakes)} />
-        <Row
-          icon={KeyRound}
-          label="Answer Key Checker"
-          onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })}
-        />
-        <Row icon={Wrench} label="Free Tools" onClick={() => go({ tab: 'tools', search: '' })} />
-
-        {/* More */}
-        <div className={`px-5 sm:px-6 sm:max-xl:px-7 pt-4 sm:pt-5 sm:max-xl:pt-6 pb-1 text-[11.5px] sm:text-[12.5px] font-extrabold uppercase tracking-[0.12em] ${sectionLabel}`}>
-          More
-        </div>
-        <div className="w-full min-h-[52px] sm:min-h-[60px] sm:max-xl:min-h-[68px] flex items-center gap-3.5 sm:gap-4 sm:max-xl:gap-5 px-5 sm:px-6 sm:max-xl:px-7 py-3 sm:py-4 sm:max-xl:py-5">
-          <HelpCircle className={`w-6 h-6 sm:w-7 sm:h-7 sm:max-xl:w-8 sm:max-xl:h-8 shrink-0 ${iconColor}`} aria-hidden="true" />
-          <span className={`text-[15.5px] sm:text-[17px] font-bold ${dark ? 'text-slate-100' : 'text-[#1C2733]'}`}>Doubts</span>
-          <button
-            type="button"
-            onClick={askDoubt}
-            className="ml-auto inline-flex items-center gap-1 bg-[#1D6FB8] hover:bg-[#185C99] text-white text-[13px] sm:text-[14.5px] font-extrabold px-3 sm:px-4 sm:max-xl:px-5 py-2.5 sm:py-3 sm:max-xl:py-3.5 whitespace-nowrap rounded-lg cursor-pointer"
-          >
-            Ask a Doubt <Sparkles className="w-3.5 h-3.5 sm:max-xl:w-[18px] sm:max-xl:h-[18px]" aria-hidden="true" />
-          </button>
-        </div>
-        <Row
-          icon={Newspaper}
-          label="Daily Current Affairs"
-          onClick={() => go({ tab: selectedLang === 'hi' ? 'hi/current-affairs' : 'current-affairs', search: '' })}
-        />
-        <Row
-          icon={Megaphone}
-          label="Vacancy, Admit Card & Result"
-          onClick={() => go({ tab: 'tools/rrb-admit-card-links', search: '' })}
-        />
-        <Row
-          icon={IndianRupee}
-          label="Refer & Earn Points"
-          right={earn('Start Earning!')}
-          onClick={() => go({ tab: 'contribute', search: '' })}
-        />
-        <div className="w-full min-h-[52px] sm:min-h-[60px] sm:max-xl:min-h-[68px] flex items-center gap-3.5 sm:gap-4 sm:max-xl:gap-5 px-5 sm:px-6 sm:max-xl:px-7 py-3 sm:py-4 sm:max-xl:py-5">
-          <Moon className={`w-6 h-6 sm:w-7 sm:h-7 sm:max-xl:w-8 sm:max-xl:h-8 shrink-0 ${iconColor}`} aria-hidden="true" />
-          <span className={`text-[15.5px] sm:text-[17px] font-bold ${dark ? 'text-slate-100' : 'text-[#1C2733]'}`}>Dark Theme</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={dark}
-            aria-label="Dark theme for side panel"
-            onClick={toggleDark}
-            className={`ml-auto relative w-[52px] h-[29px] sm:w-[58px] sm:h-[32px] sm:max-xl:w-[66px] sm:max-xl:h-[36px] rounded-full transition-colors cursor-pointer shrink-0 ${
-              dark ? 'bg-[#1D6FB8]' : 'bg-[#CBD8EC]'
-            }`}
-          >
-            <span
-              className={`absolute top-[3px] w-[23px] h-[23px] sm:w-[26px] sm:h-[26px] sm:max-xl:w-[30px] sm:max-xl:h-[30px] rounded-full bg-white shadow transition-all ${
-                dark ? 'left-[26px] sm:left-[29px] sm:max-xl:left-[33px]' : 'left-[3px]'
-              }`}
-            />
-          </button>
-          <span className={`text-[13px] sm:text-[14px] font-extrabold ${muted}`}>{dark ? 'ON' : 'OFF'}</span>
-        </div>
-        <Row
-          icon={Languages}
-          label="Language"
-          right={badge(selectedLang === 'hi' ? 'Hindi' : 'English')}
-          onClick={() => setSelectedLang && setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
-        />
-        <Row
-          icon={Crown}
-          label="Promo — Pass Pro ₹49/Year"
-          onClick={() => go({ tab: 'pricing', search: '' })}
-        />
-        <Row
-          icon={Phone}
-          label="Support"
-          onClick={() => go({ tab: 'contact-us', search: '' })}
-        />
-        <Row icon={Settings} label="Settings" onClick={openAccount} />
-        <Row
-          icon={ArrowLeftRight}
-          label="Transactions"
-          onClick={() => (user ? run(onOpenDashboard) : go({ tab: 'pricing', search: '' }))}
-        />
-
-        {/* Footer: honest counts only */}
-        <div className={`border-t ${border} mt-3 px-5 sm:px-6 sm:max-xl:px-7 py-4 sm:py-5 sm:max-xl:py-6 text-[14px] sm:text-[15.5px] font-bold leading-[1.9] ${muted}`}>
-          <span className="text-[#C24E0A] font-extrabold">{TEST_COUNT_LABEL}</span> Mock Tests
-          <br />
-          <span className="text-[#C24E0A] font-extrabold">{PYQ_COUNT_LABEL}</span> PYQs
-          <br />
-          Struggle → Practice → Improve →{' '}
-          <span className="text-[#C24E0A] font-extrabold">Success</span>
+        {/* Pass Pro sticky bottom */}
+        <div className={`shrink-0 px-3.5 pb-3.5 pt-2 ${dark ? 'bg-[#0E1626]' : 'bg-[#F5F8FC]'}`}>
+          <div className="rounded-2xl bg-[#0A2340] text-white rp-keep-dark px-4 py-3.5">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-[15.5px] font-extrabold leading-tight text-white">Pass Pro - ₹49/year</p>
+                <p className="mt-0.5 text-[12px] text-[#B9C9DA]">Unlock all mock tests and PYQs</p>
+              </div>
+              <Crown className="w-5 h-5 text-[#FFB27A] shrink-0" aria-hidden="true" />
+            </div>
+            <button
+              type="button"
+              onClick={() => (hasPassPro ? run(onOpenDashboard) : run(() => onOpenPassPro?.()))}
+              className="mt-3 w-full min-h-[44px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
+            >
+              {hasPassPro ? 'Pass Pro Active - View Account' : 'Unlock Pass Pro'}
+            </button>
+          </div>
         </div>
       </aside>
     </div>

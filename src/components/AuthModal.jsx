@@ -4,15 +4,12 @@ import {
   Mail,
   Lock,
   User,
-  LogIn,
-  UserPlus,
   AlertCircle,
+  Award,
   CheckCircle2,
   Gift,
-  ShieldCheck,
   Eye,
   EyeOff,
-  KeyRound,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import {
@@ -97,7 +94,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (err) {
       setErrorMsg(
         err?.message ||
-          'Google sign-in failed. Aap niche diye alternate Google login se bhi try kar sakte hain.'
+          'Google sign-in failed. Please try again, or use the alternate Google sign-in below.'
       );
       setLoading(false);
       try {
@@ -178,9 +175,9 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   // check on signup/reset (min 8 chars, letter + number, common list).
   const validatePassword = (pw) => {
     const common = ['password', 'password123', '12345678', '123456789', 'qwerty123', 'railway123', 'india123', 'admin123'];
-    if (!pw || pw.length < 8) return 'Password kam se kam 8 akshar ka rakhein.';
-    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Password mein akshar aur number dono rakhein, jaise Ram2026@rail.';
-    if (common.includes(pw.toLowerCase())) return 'Ye password bahut aam hai, kuch alag rakhein.';
+    if (!pw || pw.length < 8) return 'Your password must be at least 8 characters long.';
+    if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) return 'Your password must include both letters and numbers, for example Ram2026@rail.';
+    if (common.includes(pw.toLowerCase())) return 'That password is too common. Please choose a different one.';
     return '';
   };
 
@@ -193,7 +190,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     try {
       if (mode === 'signup') {
         if (!fullName.trim()) {
-          throw new Error('कृपया अपना पूरा नाम लिखें (Please enter your full name)');
+          throw new Error('Please enter your full name.');
         }
         const pwError = validatePassword(password);
         if (pwError) throw new Error(pwError);
@@ -215,7 +212,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
           onClose();
         } else {
           setSuccessMsg(
-            '✅ Account ban gaya hai! Apne Gmail inbox mein verification link check karke click karein, ya sidha login karein.'
+            'Your account has been created. Please open the verification link sent to your email inbox, or log in directly.'
           );
         }
       } else {
@@ -240,7 +237,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setErrorMsg('');
     setSuccessMsg('');
     if (!email.trim()) {
-      setErrorMsg('Pehle apna registered email likhein, phir reset link bhejein.');
+      setErrorMsg('Please enter your registered email address first, then request the reset link.');
       return;
     }
     setLoading(true);
@@ -250,10 +247,10 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       });
       if (error) throw error;
       setSuccessMsg(
-        'Password reset link bhej diya gaya hai. Apne email inbox (aur spam folder) mein link kholkar naya password set karein.'
+        'A password reset link has been sent. Open the link in your email inbox (please also check the spam folder) to set a new password.'
       );
     } catch (err) {
-      setErrorMsg(err.message || 'Reset link nahi bheja ja saka. Email check karke dobara try karein.');
+      setErrorMsg(err.message || 'The reset link could not be sent. Please check your email address and try again.');
     } finally {
       setLoading(false);
     }
@@ -273,7 +270,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       const { data, error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       setPassword('');
-      setSuccessMsg('Password update ho gaya hai. Ab aap naye password se login kar sakte hain.');
+      setSuccessMsg('Your password has been updated. You can now log in with your new password.');
       setMode('login');
       if (onAuthSuccess && data?.user) {
         const { data: sessionData } = await supabase.auth.getSession();
@@ -282,7 +279,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     } catch (err) {
       setErrorMsg(
         err.message ||
-          'Password update nahi ho paya. Reset link expire ho sakta hai — naya link mangwayein.'
+          'Your password could not be updated. The reset link may have expired — please request a new one.'
       );
     } finally {
       setLoading(false);
@@ -296,297 +293,317 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setShowPassword(false);
   };
 
-  return (
-    <div className="fixed inset-0 z-[70] bg-[#0D2238]/60 flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
-      <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg p-5 pt-12 sm:p-8 shadow-xl relative my-auto">
-        <div className="hidden" />
+  const inputClass =
+    'w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-[#DCE6F0] text-[15px] text-[#102A43] placeholder:text-[#8CA0B5] focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/15 transition';
+  const labelClass = 'block text-[14px] font-bold text-[#102A43] mb-1.5';
+  const iconClass = 'w-5 h-5 text-[#5B6B7C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
 
+  return (
+    <div className="fixed inset-0 z-[70] bg-[#102A43]/50 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
+      <div className="max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-[#F7FAFD] border border-[#E3EAF2] rounded-[28px] p-4 sm:p-7 shadow-[0_24px_60px_rgba(16,42,67,0.28)] relative my-auto">
         <button
           onClick={onClose}
-          className="absolute top-2.5 right-2.5 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-md bg-[var(--rp-surface)] text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface-elevated)] transition-colors cursor-pointer"
+          className="absolute top-3 right-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] transition-colors cursor-pointer"
           aria-label="Close login modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header */}
-        <div className="text-center mb-6">
+        <div className="text-center">
           <img
             src="/logo.webp"
             alt="RailwayPrep PRO"
-            width="56"
-            height="56"
-            className="w-14 h-14 rounded-md object-cover mx-auto mb-3 border border-[var(--rp-border)]"
+            width="52"
+            height="52"
+            className="w-[52px] h-[52px] rounded-full object-cover mx-auto border border-[#E3EAF2] bg-white"
           />
-          <h2 className="text-xl font-bold text-[var(--rp-text)]">
-            {mode === 'login'
-              ? 'Welcome Back, Aspirant!'
-              : mode === 'signup'
-              ? 'Create Free Student Account'
-              : mode === 'forgot'
-              ? 'Reset Your Password'
-              : 'Set a New Password'}
-          </h2>
-          <p className="text-xs text-[var(--rp-text-muted)] mt-1">
-            {initialMessage || 'Keep your test scores, progress and Pass Pro synced securely in the cloud'}
+          <p className="mt-2 text-[17px] font-extrabold tracking-tight text-[#102A43]">
+            RailwayPrep <span className="text-[#C24E0A]">PRO</span>
           </p>
-          <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)] text-[11px] font-bold">
-            <Gift className="w-3.5 h-3.5 shrink-0" />
-            <span>Welcome gift: ₹10 Study Wallet credit towards Pass Pro checkout, plus Shifts 2 &amp; 3 free.</span>
-          </div>
-          {refCode && (
-            <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--rp-surface-elevated)] text-[#1E7A46] border border-[var(--rp-border)] text-[11px] font-bold">
-              <Gift className="w-3.5 h-3.5" />
+          <h2 className="mt-3 text-[25px] sm:text-[28px] leading-tight font-extrabold tracking-tight text-[#102A43]">
+            {mode === 'login'
+              ? 'Welcome to RailwayPrep'
+              : mode === 'signup'
+                ? 'Create Your Free Account'
+                : mode === 'forgot'
+                  ? 'Reset Your Password'
+                  : 'Set a New Password'}
+          </h2>
+          <p className="mx-auto mt-2 max-w-[340px] text-[14px] leading-relaxed text-[#5B6B7C]">
+            {initialMessage ||
+              (mode === 'forgot'
+                ? 'Enter your registered email address and we will send you a secure reset link.'
+                : mode === 'reset'
+                  ? 'Choose a new password for your RailwayPrep account.'
+                  : 'Prepare for RRB NTPC, ALP, Group D, Technician & JE')}
+          </p>
+          {mode === 'signup' && (
+            <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAF2FB] text-[#33506E] text-[12px] font-bold">
+              <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Welcome gift: ₹10 Study Wallet credit towards Pass Pro, plus Shifts 2 &amp; 3 free.</span>
+            </div>
+          )}
+          {refCode && mode === 'signup' && (
+            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E7F8EE] text-[#14532D] text-[12px] font-bold">
+              <Gift className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>Invite code {refCode} applied — Shifts 2 &amp; 3 unlock after sign-up.</span>
             </div>
           )}
         </div>
 
-        {/* Google Sign-In Section (Branded GIS on railwayprep.com + OAuth Fallback) */}
-        <div className={(mode === 'login' || mode === 'signup') ? 'w-full space-y-2' : 'hidden'}>
+        <div className="mt-5 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_6px_24px_rgba(16,42,67,0.06)] p-4 sm:p-6">
+          {/* Login / Sign Up tabs */}
+          {(mode === 'login' || mode === 'signup') && (
+            <div
+              className="grid grid-cols-2 gap-1 p-1.5 rounded-2xl bg-[#EAF2FB] mb-4"
+              role="tablist"
+              aria-label="Login or sign up"
+            >
+              {[
+                ['login', 'Login'],
+                ['signup', 'Sign Up'],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === value}
+                  onClick={() => switchMode(value)}
+                  className={`min-h-[42px] rounded-xl text-[15.5px] font-extrabold cursor-pointer transition ${
+                    mode === value
+                      ? 'bg-white text-[#102A43] shadow-[0_2px_8px_rgba(16,42,67,0.10)]'
+                      : 'text-[#5B6B7C] hover:text-[#102A43]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {errorMsg && (
+            <div className="mb-4 p-3.5 rounded-2xl bg-[#FDF0F0] border border-[#F3D2D2] text-[#B42318] text-[13px] leading-relaxed flex items-start gap-2" role="alert">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {successMsg && (
+            <div className="mb-4 p-3.5 rounded-2xl bg-[#E7F8EE] border border-[#CBE9D6] text-[#14532D] text-[13px] leading-relaxed flex items-start gap-2" role="status">
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{successMsg}</span>
+            </div>
+          )}
+
+          {/* Email form */}
+          <form
+            onSubmit={mode === 'forgot' ? handleForgotPassword : mode === 'reset' ? handleResetPassword : handleEmailAuth}
+            className="space-y-3.5"
+          >
+            {mode === 'signup' && (
+              <>
+                <div>
+                  <label htmlFor="auth-full-name" className={labelClass}>Full Name</label>
+                  <div className="relative">
+                    <User className={iconClass} aria-hidden="true" />
+                    <input
+                      id="auth-full-name"
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Your full name"
+                      autoComplete="name"
+                      required
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="auth-ref-code" className={labelClass}>Referral Code <span className="font-semibold text-[#8CA0B5]">(Optional)</span></label>
+                  <div className="relative">
+                    <Gift className={iconClass} aria-hidden="true" />
+                    <input
+                      id="auth-ref-code"
+                      type="text"
+                      value={refCode}
+                      onChange={(e) => setRefCode(e.target.value.toUpperCase())}
+                      placeholder="Referral code (optional)"
+                      className={`${inputClass} font-mono uppercase`}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
+
+            {mode !== 'reset' && (
+              <div>
+                <label htmlFor="auth-email" className={labelClass}>Email</label>
+                <div className="relative">
+                  <Mail className={iconClass} aria-hidden="true" />
+                  <input
+                    id="auth-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    required
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+            )}
+
+            {mode !== 'forgot' && (
+              <div>
+                <label htmlFor="auth-password" className={labelClass}>
+                  {mode === 'reset' ? 'New Password' : 'Password'}
+                </label>
+                <div className="relative">
+                  <Lock className={iconClass} aria-hidden="true" />
+                  <input
+                    id="auth-password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={mode === 'login' ? 'Enter your password' : 'Minimum 8 characters'}
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    minLength={6}
+                    required
+                    className={`${inputClass} pr-12`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#5B6B7C] hover:text-[#102A43] hover:bg-[#F2F6FA] transition-colors cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {mode === 'login' && (
+              <div className="text-right -mt-1">
+                <button
+                  type="button"
+                  onClick={() => switchMode('forgot')}
+                  className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer"
+                >
+                  Forgot password?
+                </button>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full min-h-[50px] rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-extrabold text-[16px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60"
+            >
+              {loading
+                ? 'Please wait…'
+                : mode === 'login'
+                  ? 'Login'
+                  : mode === 'signup'
+                    ? 'Create Free Account'
+                    : mode === 'forgot'
+                      ? 'Send Password Reset Link'
+                      : 'Set New Password'}
+            </button>
+          </form>
+
+          {(mode === 'forgot' || mode === 'reset') && (
+            <div className="mt-4 text-center">
+              <button
+                type="button"
+                onClick={() => switchMode('login')}
+                className="text-[13.5px] font-bold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer"
+              >
+                Back to Login
+              </button>
+            </div>
+          )}
+
+          {/* GIS button mount point: always in the DOM so the Google button
+              can initialise even when the modal opens in reset/forgot mode. */}
           <div
             ref={googleBtnContainerRef}
             className={
-              gisState === 'ready'
-                ? `w-full flex justify-center min-h-[44px] ${loading ? 'opacity-60 pointer-events-none' : ''}`
+              gisState === 'ready' && (mode === 'login' || mode === 'signup')
+                ? `w-full flex justify-center min-h-[44px] mt-5 ${loading ? 'opacity-60 pointer-events-none' : ''}`
                 : 'w-full h-0 overflow-hidden'
             }
           />
 
-          {gisState !== 'ready' && (
-            <button
-              type="button"
-              onClick={handleGoogleOAuthFallback}
-              disabled={loading}
-              className="w-full py-3 rounded-md bg-[var(--rp-surface)] hover:bg-[var(--rp-surface-elevated)] text-[var(--rp-text)] border border-[var(--rp-border)] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-60"
-            >
-              <svg className="w-4 h-4" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
-                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
-              </svg>
-              <span>Continue with Google</span>
-            </button>
-          )}
-
-          {gisState === 'ready' && (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={handleGoogleOAuthFallback}
-                disabled={loading}
-                className="text-[11px] text-[#1D6FB8] hover:underline underline underline-offset-2 transition-colors cursor-pointer disabled:opacity-50"
-              >
-                Popup blocked or in-app browser? Use alternate Google sign-in
-              </button>
-            </div>
-          )}
-        </div>
-
-        {(mode === 'login' || mode === 'signup') && (
-        <div className="flex items-center gap-3 my-5">
-          <div className="flex-1 h-px bg-[var(--rp-border)]" />
-          <span className="text-[11px] font-semibold text-[var(--rp-text-muted)] uppercase">or via Email</span>
-          <div className="flex-1 h-px bg-[var(--rp-border)]" />
-        </div>
-        )}
-
-        {/* Mode Toggle */}
-        {(mode === 'login' || mode === 'signup') && (
-        <div className="grid grid-cols-2 gap-1.5 p-1 rounded-md bg-[var(--rp-canvas)] border border-[var(--rp-border)] mb-4 text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => switchMode('login')}
-            className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'login' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
-          >
-            Login (Sign In)
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode('signup')}
-            className={`py-2 rounded-md transition-all cursor-pointer ${mode === 'signup' ? 'bg-[#102A43] text-white' : 'text-[var(--rp-text-muted)] hover:text-[var(--rp-text)]'}`}
-          >
-            New Account
-          </button>
-        </div>
-        )}
-
-        {errorMsg && (
-          <div className="mb-4 p-3 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-rose-600 text-xs flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
-        {successMsg && (
-          <div className="mb-4 p-3 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-[#1E7A46] text-xs flex items-start gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{successMsg}</span>
-          </div>
-        )}
-
-        {/* Email Form */}
-        <form onSubmit={mode === 'forgot' ? handleForgotPassword : mode === 'reset' ? handleResetPassword : handleEmailAuth} className="space-y-3.5">
-          {mode === 'signup' && (
+          {/* Google sign-in (real GIS button on railwayprep.com, OAuth fallback elsewhere) */}
+          {(mode === 'login' || mode === 'signup') && (
             <>
-              <div>
-                <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Full Name</label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Apna pura naam likhein"
-                    autoComplete="name"
-                    required
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
-                  />
-                </div>
+              <div className="flex items-center gap-3 my-4" aria-hidden="true">
+                <div className="flex-1 h-px bg-[#DCE6F0]" />
+                <span className="text-[13px] font-semibold text-[#8CA0B5]">or</span>
+                <div className="flex-1 h-px bg-[#DCE6F0]" />
               </div>
-              <div>
-                <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Referral Code (Optional)</label>
-                <div className="relative">
-                  <Gift className="w-4 h-4 text-[#102A43] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={refCode}
-                    onChange={(e) => setRefCode(e.target.value.toUpperCase())}
-                    placeholder="Referral code likhein (optional)"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal font-mono uppercase focus:outline-none focus:border-[#1D6FB8]"
-                  />
+
+
+              {gisState !== 'ready' && (
+                <button
+                  type="button"
+                  onClick={handleGoogleOAuthFallback}
+                  disabled={loading}
+                  className="w-full min-h-[50px] rounded-2xl bg-white hover:bg-[#F7FAFD] text-[#102A43] border border-[#DCE6F0] font-extrabold text-[15.5px] flex items-center justify-center gap-3 transition-colors cursor-pointer disabled:opacity-60"
+                >
+                  <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
+                  </svg>
+                  <span>Continue with Google</span>
+                </button>
+              )}
+
+              {gisState === 'ready' && (
+                <div className="mt-2.5 text-center">
+                  <button
+                    type="button"
+                    onClick={handleGoogleOAuthFallback}
+                    disabled={loading}
+                    className="text-[12px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50"
+                  >
+                    Popup blocked or in-app browser? Use alternate Google sign-in
+                  </button>
                 </div>
-              </div>
+              )}
+
+              <p className="mt-3 text-center text-[13px] text-[#5B6B7C]">
+                Free account · Sync progress across devices
+              </p>
             </>
           )}
-
-          {mode !== 'reset' && (
-          <div>
-            <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">Email Address</label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Apna email likhein"
-                autoComplete="email"
-                required
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
-              />
-            </div>
-          </div>
-
-          )}
-          {mode !== 'forgot' && (
-          <div>
-            <label className="block text-[11px] font-bold text-[var(--rp-text-muted)] mb-1">
-              {mode === 'reset' ? 'New Password' : 'Password'}
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[var(--rp-text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password likhein (kam se kam 6 characters)"
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                minLength={6}
-                required
-                className="w-full pl-10 pr-11 py-2.5 rounded-md bg-[var(--rp-surface-elevated)] border border-[var(--rp-border)] text-xs text-[var(--rp-text)] placeholder:text-[#9AA5B1] placeholder:font-normal focus:outline-none focus:border-[#1D6FB8]"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                aria-pressed={showPassword}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-md text-[var(--rp-text-muted)] hover:text-[var(--rp-text)] hover:bg-[var(--rp-surface)] transition-colors cursor-pointer"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-          </div>
-          )}
-
-          {mode === 'login' && (
-            <div className="text-right">
-              <button
-                type="button"
-                onClick={() => switchMode('forgot')}
-                className="text-[11px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer"
-              >
-                Forgot password?
-              </button>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full py-3 rounded-md bg-[#F06414] hover:opacity-90 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
-          >
-            {mode === 'login' ? (
-              <LogIn className="w-4 h-4" />
-            ) : mode === 'signup' ? (
-              <UserPlus className="w-4 h-4" />
-            ) : (
-              <KeyRound className="w-4 h-4" />
-            )}
-            <span>
-              {loading
-                ? 'Processing...'
-                : mode === 'login'
-                ? 'Login to Dashboard'
-                : mode === 'signup'
-                ? 'Create Free Account'
-                : mode === 'forgot'
-                ? 'Send Password Reset Link'
-                : 'Set New Password'}
-            </span>
-          </button>
-        </form>
-
-        {(mode === 'forgot' || mode === 'reset') && (
-          <div className="mt-3 text-center">
-            <button
-              type="button"
-              onClick={() => switchMode('login')}
-              className="text-[11px] font-semibold text-[#1D6FB8] hover:underline underline-offset-2 cursor-pointer"
-            >
-              Back to Login
-            </button>
-          </div>
-        )}
-
-        {/* Official HTTPS Domain & Policy Trust Footer */}
-        <div className="mt-5 pt-4 border-t border-[var(--rp-border)] flex flex-col items-center gap-1.5 text-[11px] text-[var(--rp-text-muted)] text-center">
-          <div className="inline-flex items-center gap-1.5 text-[#1E7A46] font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Verified HTTPS Portal • railwayprep.com</span>
-          </div>
-          <div>
-            By continuing, you agree to our{' '}
-            <a
-              href="/privacy-policy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#1D6FB8] hover:underline underline"
-            >
-              Privacy Policy
-            </a>{' '}
-            &amp;{' '}
-            <a
-              href="/terms-and-conditions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#1D6FB8] hover:underline underline"
-            >
-              Terms
-            </a>
-            .
-          </div>
         </div>
+
+        {/* Pass Pro strip */}
+        <div className="mt-4 flex items-center gap-3 rounded-2xl bg-[#FFF1E8] border border-[#F5CDB2] px-4 py-3.5">
+          <Award className="w-6 h-6 shrink-0 text-[#C24E0A]" aria-hidden="true" />
+          <p className="text-[14px] leading-snug font-extrabold text-[#102A43]">
+            Pass Pro — ₹49/year — All mock tests, PYQs and notes
+          </p>
+        </div>
+
+        <p className="mt-5 text-center text-[13px] leading-relaxed text-[#5B6B7C]">
+          By continuing, you agree to our{' '}
+          <a href="/terms-and-conditions" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">
+            Terms
+          </a>{' '}
+          &amp;{' '}
+          <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#33506E] underline underline-offset-2 hover:text-[#102A43]">
+            Privacy Policy
+          </a>
+          .
+        </p>
       </div>
     </div>
   );

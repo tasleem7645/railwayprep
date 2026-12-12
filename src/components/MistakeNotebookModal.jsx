@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  X, Bookmark, CheckCircle2, AlertCircle, Trash2,
-  RefreshCw, BookOpen, ChevronRight, Sparkles, Filter, Check, Zap
+  X, CheckCircle2, Trash2,
+  RefreshCw, Check, Zap, Lightbulb
 } from 'lucide-react';
 import QuestionContentRenderer, { OptionContentRenderer, MathText, AiFormattedText } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
@@ -47,62 +47,6 @@ export default function MistakeNotebookModal({
       if (stored) {
         const parsed = JSON.parse(stored);
         setMistakes(Array.isArray(parsed) ? parsed : []);
-      } else {
-        // Provide sample high-yield common railway pitfalls if completely fresh
-        const initialSample = [
-          {
-            id: 'sample_1',
-            shiftQuestionNo: 2,
-            subject: 'General Science',
-            topic: 'Acids, Bases & Salts',
-            question: {
-              hi: 'वाशिंग सोडा (Washing Soda) को इसकी विरचन प्रक्रिया में प्राप्‍त करने के लिए किस यौगिक को जल के साथ उपचारित (treated) किया जाता है?',
-              en: 'Which compound is treated with water to obtain washing soda in its preparation process?'
-            },
-            options: {
-              hi: [
-                'सोडियम कार्बोनेट को जल के साथ पुनःक्रिस्टलीकरण किया जाता है',
-                'सोडियम बाइकार्बोनेट को जल के साथ उपचारित किया जाता है',
-                'सोडियम हाइड्रॉक्साइड को जल के साथ उपचारित किया जाता है',
-                'सोडियम क्लोराइड को जल के साथ उपचारित किया जाता है'
-              ],
-              en: [
-                'Sodium carbonate is recrystallized with water',
-                'Sodium bicarbonate is treated with water',
-                'Sodium hydroxide is treated with water',
-                'Sodium chloride is treated with water'
-              ]
-            },
-            userAnswerIndex: 1,
-            correctIndex: 0,
-            solution: {
-              hi: 'वाशिंग सोडा (Na₂CO₃·10H₂O) प्राप्त करने के लिए निर्जल सोडियम कार्बोनेट (Soda Ash) का जल में पुनःक्रिस्टलीकरण (Recrystallization) किया जाता है।',
-              en: 'Recrystallization of sodium carbonate gives washing soda: Na₂CO₃ + 10H₂O → Na₂CO₃·10H₂O'
-            }
-          },
-          {
-            id: 'sample_2',
-            shiftQuestionNo: 8,
-            subject: 'Mathematics',
-            topic: 'Speed, Time & Distance',
-            question: {
-              hi: '180 मीटर लंबी एक रेलगाड़ी 54 km/h की चाल से चल रही है। यह एक बिजली के खंभे को कितने सेकंड में पार करेगी?',
-              en: 'A train 180 m long is moving at a speed of 54 km/h. In how many seconds will it cross an electric pole?'
-            },
-            options: {
-              hi: ['10 सेकंड', '12 सेकंड', '15 सेकंड', '18 सेकंड'],
-              en: ['10 seconds', '12 seconds', '15 seconds', '18 seconds']
-            },
-            userAnswerIndex: 0,
-            correctIndex: 1,
-            solution: {
-              hi: 'चाल = 54 × (5/18) = 15 m/s। समय = दूरी / चाल = 180 / 15 = 12 सेकंड।',
-              en: 'Speed = 54 × (5/18) = 15 m/s. Time = Distance / Speed = 180 / 15 = 12 seconds.'
-            }
-          }
-        ];
-        setMistakes(initialSample);
-        localStorage.setItem('railwayprep_mistake_notebook', JSON.stringify(initialSample));
       }
     } catch (e) {
       console.error(e);
@@ -119,7 +63,7 @@ export default function MistakeNotebookModal({
   };
 
   const handleClearAll = () => {
-    if (window.confirm('क्या आप सचमुच सभी सेव किए गए सवाल हटाना चाहते हैं?')) {
+    if (window.confirm('Remove all saved mistakes from your diary?')) {
       setMistakes([]);
       try {
         localStorage.removeItem('railwayprep_mistake_notebook');
@@ -128,6 +72,14 @@ export default function MistakeNotebookModal({
     }
   };
 
+  const FILTER_LABELS = {
+    all: 'All',
+    science: 'Science',
+    math: 'Maths',
+    reasoning: 'Reasoning',
+    ga: 'GA & Current Affairs',
+    other: 'Trade',
+  };
   const srsSummary = useMemo(() => summarizeMistakeSrs(mistakes), [mistakes]);
   const dueMistakes = useMemo(() => mistakes.filter((m) => isMistakeDue(m)), [mistakes]);
 
@@ -179,130 +131,118 @@ export default function MistakeNotebookModal({
     const customQuiz = buildMistakeReTest(pool, filterTag || selectedSubject, limit);
     if (customQuiz) {
       if (filterTag === 'due') {
-        customQuiz.title = `SM-2 Due Revision CBT (${customQuiz.questions.length} Qs)`;
-        customQuiz.subTitle = 'Spaced Repetition Queue (Day 1 → 3 → 7 → 21) • +1 / -1/3 Negative Marking';
+        customQuiz.title = `Due Revision Test (${customQuiz.questions.length} questions)`;
+        customQuiz.subTitle = 'Spaced repetition (Day 1, 3, 7, 21) · +1 / -1/3 marking';
       }
       onStartCustomTest(customQuiz);
     }
   };
 
+  const chipCls = (active) =>
+    `px-3.5 py-2 rounded-full text-[13px] font-bold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
+      active
+        ? 'bg-[#102A43] text-white border-[#102A43]'
+        : 'bg-white text-[#5B6B7C] border-[#E3EAF2] hover:border-[#C9DCEC] hover:text-[#102A43]'
+    }`;
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto overscroll-contain animate-fade-in font-['Plus_Jakarta_Sans',sans-serif]">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col h-[calc(100dvh-1rem)] sm:h-auto sm:max-h-[calc(100dvh-2rem)] overflow-hidden">
-        
-        {/* Modal Header */}
-        <div className="p-4 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/60 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center shadow-lg shrink-0">
-              <Bookmark className="w-5 h-5 fill-rose-500/20" />
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-lg font-black text-white">Smart Mistake Notebook (गलती डायरी)</h3>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/35">
-                  Due Today: {srsSummary.dueCount}
-                </span>
-                {srsSummary.masteredCount > 0 && (
-                  <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35">
-                    Mastered ✓: {srsSummary.masteredCount}
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Spaced Repetition Revision (Day 1 → 3 → 7 → 21): लगातार 2 बार सही हल करते ही सवाल Mastered ✓ हो जाएगा
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:p-4 bg-[#102A43]/45 backdrop-blur-sm overflow-y-auto overscroll-contain animate-fade-in">
+      <div className="bg-[#F5F8FC] border border-[#DCE6F0] rounded-3xl w-full max-w-4xl shadow-2xl flex flex-col h-[calc(100dvh-1rem)] sm:h-auto sm:max-h-[calc(100dvh-2rem)] overflow-hidden">
+
+        {/* Header */}
+        <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3 shrink-0">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h3 className="text-[22px] sm:text-2xl font-extrabold text-[#102A43] leading-tight">Mistake Diary</h3>
+              <p className="text-[13px] text-[#5B6B7C] mt-0.5">
+                Revise every wrong answer until it becomes a mark.
               </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
+                className="min-h-[40px] px-3 rounded-full bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer"
+              >
+                {lang === 'hi' ? 'English' : 'हिंदी'}
+              </button>
+              <button
+                onClick={onClose}
+                aria-label="Close Mistake Diary"
+                className="min-w-[40px] min-h-[40px] rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-bold text-xs border border-slate-700 cursor-pointer"
-            >
-              {lang === 'hi' ? 'English' : 'हिंदी'}
-            </button>
-            <button
-              onClick={onClose}
-              className="min-w-[40px] min-h-[40px] rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer transition-colors shrink-0"
-            >
-              <X className="w-5 h-5" />
-            </button>
+          {/* Stats from real saved data */}
+          <div className="mt-3.5 bg-white rounded-2xl border border-[#E3EAF2] shadow-sm grid grid-cols-3 divide-x divide-[#EEF3F9] py-3">
+            <div className="text-center px-1">
+              <div className="text-xl font-extrabold text-[#102A43]">{mistakes.length}</div>
+              <div className="text-[11px] text-[#5B6B7C] mt-0.5">Mistakes saved</div>
+            </div>
+            <div className="text-center px-1">
+              <div className="text-xl font-extrabold text-[#102A43]">{srsSummary.masteredCount}</div>
+              <div className="text-[11px] text-[#5B6B7C] mt-0.5">Revised</div>
+            </div>
+            <div className="text-center px-1">
+              <div className="text-xl font-extrabold text-[#102A43]">{mistakes.length - srsSummary.masteredCount}</div>
+              <div className="text-[11px] text-[#5B6B7C] mt-0.5">Still to revise</div>
+            </div>
           </div>
         </div>
 
-        {/* Filter Bar + Spaced Repetition Queue Filters */}
-        <div className="px-4 sm:px-6 py-3 border-b border-slate-800/80 shrink-0 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setSelectedSubject('due')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                selectedSubject === 'due'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black'
-                  : 'bg-amber-500/10 border border-amber-500/35 text-amber-300 hover:bg-amber-500/20'
-              }`}
-            >
-              <RefreshCw className="w-3 h-3" />
-              <span>Due Today ({subjectCounts.due})</span>
+        {/* Subject filter chips (horizontal scroll with edge fade) */}
+        <div className="shrink-0 relative">
+          <div className="px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto custom-scrollbar [mask-image:linear-gradient(to_right,black_calc(100%-28px),transparent)]">
+            <button onClick={() => setSelectedSubject('due')} className={chipCls(selectedSubject === 'due')}>
+              Due today ({subjectCounts.due})
             </button>
             {MISTAKE_SUBJECT_FILTERS.filter(
               (f) => f.id === 'all' || (subjectCounts[f.id] || 0) > 0
             ).map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setSelectedSubject(f.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedSubject === f.id
-                    ? 'bg-teal-500 text-slate-950 font-black'
-                    : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-white'
-                }`}
-              >
-                {f.label} ({subjectCounts[f.id] || 0})
+              <button key={f.id} onClick={() => setSelectedSubject(f.id)} className={chipCls(selectedSubject === f.id)}>
+                {FILTER_LABELS[f.id] || f.label} ({subjectCounts[f.id] || 0})
               </button>
             ))}
             {subjectCounts.mastered > 0 && (
+              <button onClick={() => setSelectedSubject('mastered')} className={chipCls(selectedSubject === 'mastered')}>
+                Revised ({subjectCounts.mastered})
+              </button>
+            )}
+            {mistakes.length > 0 && (
               <button
-                onClick={() => setSelectedSubject('mastered')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedSubject === 'mastered'
-                    ? 'bg-emerald-500 text-slate-950 font-black'
-                    : 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20'
-                }`}
+                onClick={handleClearAll}
+                className="ml-auto px-2 py-2 text-xs font-bold text-[#B3261E] flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
               >
-                ✓ Mastered ({subjectCounts.mastered})
+                <Trash2 className="w-3.5 h-3.5" />
+                Clear all
               </button>
             )}
           </div>
-
-          {mistakes.length > 0 && (
-            <button
-              onClick={handleClearAll}
-              className="text-xs text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer font-medium"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>Clear All</span>
-            </button>
-          )}
         </div>
 
-        {/* Question Cards List */}
-        <div className="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:p-6 overflow-y-auto overscroll-contain space-y-6 flex-1 min-h-0">
+        {/* Cards */}
+        <div className="px-4 sm:px-6 pb-[calc(1rem+env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain space-y-3.5 flex-1 min-h-0">
           {mistakes.length > 0 && (
             <div className="space-y-2.5">
               <AiInlineActionCard
-                title="🧠 AI Mistake Pattern Diagnosis"
-                subtitle="Aapki galti diary ke topics dekhkar recurring silly errors aur fix bataayega"
-                buttonLabel="Spot My Mistake Pattern"
+                title="AI Mistake Pattern Check"
+                subtitle="Looks at the subjects and topics in your diary and points out repeat error patterns."
+                buttonLabel="Check my mistake pattern"
+                accentClass="border-[#E3EAF2] bg-white"
+                variant="light"
                 payloadBuilder={() => ({
                   mode: 'test_recovery',
                   testSummary: {
-                    testTitle: 'Mistake Notebook SRS Audit',
+                    testTitle: 'Mistake Diary review',
                     totalSavedMistakes: mistakes.length,
                     dueToday: dueMistakes.length,
                     masteredCount: srsSummary.masteredCount,
                     subjectBreakdown: subjectCounts,
                     topSubjectsAndTopics: mistakes
                       .slice(0, 14)
-                      .map((m) => `${m.subject || 'Subject'}: ${m.topic || 'Question'}${m.srsMastered ? ' (Mastered)' : ''}`),
+                      .map((m) => `${m.subject || 'Subject'}: ${m.topic || 'Question'}${m.srsMastered ? ' (Revised)' : ''}`),
                   },
                 })}
                 lang={lang}
@@ -316,27 +256,32 @@ export default function MistakeNotebookModal({
                   <button
                     type="button"
                     onClick={() => handleLaunchReTest(null, dueMistakes, 'due')}
-                    className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:brightness-115 border border-amber-400/45 text-amber-200 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-full bg-[#FFF3EC] border border-[#F0D9C8] text-[#C24E0A] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Zap className="w-3.5 h-3.5 text-amber-300" />
-                    <span>Launch Due Mistakes CBT ({dueMistakes.length} Qs)</span>
+                    <Zap className="w-3.5 h-3.5" />
+                    <span>Revise due questions ({dueMistakes.length})</span>
                   </button>
                 </div>
               )}
             </div>
           )}
+
           {filteredMistakes.length === 0 ? (
-            <div className="text-center py-12">
-              <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3 opacity-60" />
-              <h4 className="text-base font-bold text-white">
-                {selectedSubject === 'due'
-                  ? 'आज का Spaced Revision Queue पूरा हो गया! 🎉'
-                  : 'कोई गलत सवाल नहीं बचा!'}
+            <div className="text-center py-12 px-4 bg-white rounded-2xl border border-[#E3EAF2]">
+              <CheckCircle2 className="w-11 h-11 text-[#1E7A46] mx-auto mb-3" />
+              <h4 className="text-base font-extrabold text-[#102A43]">
+                {mistakes.length === 0
+                  ? 'No mistakes saved yet'
+                  : selectedSubject === 'due'
+                    ? 'Nothing due for revision today'
+                    : 'No mistakes in this filter'}
               </h4>
-              <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
-                {selectedSubject === 'due'
-                  ? 'Abhi koi due question bacha nahi hai — scheduled mistakes apne agle interval (Day 1/3/7/21) par wapas aayengi.'
-                  : 'जब भी आप कोई नया मॉक टेस्ट देंगे, जो सवाल गलत होंगे वे अपने-आप यहाँ अभ्यास के लिए जुड़ जाएंगे।'}
+              <p className="text-[13px] text-[#5B6B7C] mt-1 max-w-sm mx-auto leading-relaxed">
+                {mistakes.length === 0
+                  ? 'When you take a mock test, the questions you answer wrongly will be saved here automatically for revision.'
+                  : selectedSubject === 'due'
+                    ? 'Scheduled mistakes will come back on their next revision day (Day 1, 3, 7 and 21).'
+                    : 'Try another subject filter to see your saved mistakes.'}
               </p>
             </div>
           ) : (
@@ -357,172 +302,189 @@ export default function MistakeNotebookModal({
               const correctIdx = q.correctIndex ?? 0;
               const userAttempt = reattemptChoice[q.id];
               const srsInfo = formatMistakeSrsStatus(q);
-              const srsBadgeCls =
-                srsInfo.badgeType === 'mastered'
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35'
-                  : srsInfo.badgeType === 'scheduled'
-                  ? 'bg-sky-500/15 text-sky-300 border-sky-500/35'
-                  : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+              const revisedNow = userAttempt !== undefined && userAttempt === correctIdx;
 
               return (
-                <div key={q.id || idx} className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-extrabold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">
-                        Q.{idx + 1}
-                      </span>
-                      <span className="font-bold text-teal-400">{q.subject}</span>
-                      {q.topic && <span className="text-slate-400">• {q.topic}</span>}
-                      <span
-                        title={srsInfo.detail}
-                        className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${srsBadgeCls}`}
-                      >
+                <article key={q.id || idx} className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E3EAF2] shadow-sm space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-[#EAF2FB] text-[#102A43] text-[11px] font-bold">
+                      {q.subject || 'General'}{q.topic ? ` · ${q.topic}` : ''}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span title={srsInfo.detail} className="text-[11px] font-semibold text-[#5B6B7C]">
                         {srsInfo.label}
                       </span>
-                    </div>
-
-                    <button
-                      onClick={() => handleRemoveMistake(q.id)}
-                      className="text-slate-400 hover:text-rose-400 flex items-center gap-1 cursor-pointer text-[11px]"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                      <span>Remove</span>
-                    </button>
+                      <button
+                        onClick={() => handleRemoveMistake(q.id)}
+                        aria-label="Remove this mistake"
+                        className="text-[#8CA0B5] hover:text-[#B3261E] flex items-center gap-1 cursor-pointer text-[11px] font-bold"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Remove
+                      </button>
+                    </span>
                   </div>
 
                   <QuestionContentRenderer
                     text={qText}
                     image={getQuestionImage(q, lang)}
-                    className="text-sm font-semibold text-white leading-relaxed"
+                    className="text-[15px] font-bold text-[#102A43] leading-relaxed"
                   />
 
-                  {/* Options with Re-attempt selection & SRS recording */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    {opts.map((opt, optIdx) => {
-                      const isCorrect = optIdx === correctIdx;
-                      const isUserPrevWrong = optIdx === q.userAnswerIndex;
-                      const isUserReattempt = userAttempt === optIdx;
+                  {opts[q.userAnswerIndex] !== undefined && q.userAnswerIndex !== correctIdx && (
+                    <p className="text-[13px] text-[#5B6B7C] px-1">
+                      Your answer:{' '}
+                      <span className="font-bold text-[#B3261E]">✕ <OptionContentRenderer value={opts[q.userAnswerIndex]} /></span>
+                    </p>
+                  )}
+                  {opts[correctIdx] !== undefined && (
+                    <p className="text-[13px] text-[#102A43] bg-[#E6F4EA] rounded-xl px-3 py-2.5">
+                      Correct answer:{' '}
+                      <span className="font-bold text-[#1E7A46]">✓ <OptionContentRenderer value={opts[correctIdx]} /></span>
+                    </p>
+                  )}
 
-                      let borderClass = 'border-slate-800 bg-slate-900/60 hover:border-slate-700';
-                      if (userAttempt !== undefined) {
-                        if (isCorrect) borderClass = 'border-emerald-500 bg-emerald-500/10 text-emerald-300 font-bold';
-                        else if (isUserReattempt) borderClass = 'border-rose-500 bg-rose-500/10 text-rose-300 font-bold';
-                      } else {
-                        if (isCorrect) borderClass = 'border-emerald-500/40 bg-emerald-500/5 text-emerald-300';
-                        else if (isUserPrevWrong) borderClass = 'border-rose-500/40 bg-rose-500/5 text-rose-300';
-                      }
-
-                      return (
-                        <div
-                          key={optIdx}
-                          onClick={() => handleInlineReattempt(q, optIdx)}
-                          className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${borderClass}`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="w-5 h-5 rounded-full bg-slate-800 text-[10px] font-bold flex items-center justify-center text-slate-300">
+                  <div>
+                    <p className="text-[11px] font-bold text-[#5B6B7C] mb-1.5">
+                      Try again — answer correctly twice in a row to mark it revised
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px]">
+                      {opts.map((opt, optIdx) => {
+                        const isCorrect = optIdx === correctIdx;
+                        const isUserPrevWrong = optIdx === q.userAnswerIndex;
+                        const isUserReattempt = userAttempt === optIdx;
+                        let cls = 'border-[#E3EAF2] bg-white hover:border-[#C9DCEC] text-[#243B53]';
+                        if (userAttempt !== undefined) {
+                          if (isCorrect) cls = 'border-[#1E7A46] bg-[#E6F4EA] text-[#1E7A46] font-bold';
+                          else if (isUserReattempt) cls = 'border-[#E5B4B0] bg-[#FDF0EF] text-[#B3261E] font-bold';
+                        } else if (isUserPrevWrong) {
+                          cls = 'border-[#E5B4B0] bg-[#FDF0EF] text-[#B3261E]';
+                        }
+                        return (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            onClick={() => handleInlineReattempt(q, optIdx)}
+                            className={`p-3 rounded-xl border flex items-center gap-2 text-left cursor-pointer transition-colors ${cls}`}
+                          >
+                            <span className="w-5 h-5 rounded-full bg-[#EEF3F9] text-[10px] font-bold flex items-center justify-center text-[#33506E] shrink-0">
                               {String.fromCharCode(65 + optIdx)}
                             </span>
-                            <OptionContentRenderer value={opt} />
-                          </div>
-
-                          {isCorrect && (
-                            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded-full">
-                              Correct Ans
-                            </span>
-                          )}
-                          {!isCorrect && isUserPrevWrong && userAttempt === undefined && (
-                            <span className="text-[10px] font-bold text-rose-400 bg-rose-500/20 px-2 py-0.5 rounded-full">
-                              Your Mistake
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
+                            <span className="min-w-0"><OptionContentRenderer value={opt} /></span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
-                  {/* Detailed Solution Box */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-                    <span className="font-bold text-amber-300 block mb-2">💡 सही समाधान व व्याख्या (Explanation):</span>
+                  <div className="text-[13px] text-[#33506E] leading-relaxed">
+                    <span className="font-bold text-[#102A43]">Why: </span>
                     {typeof q.solution === 'object' && q.solution !== null ? (
-                      <MultiMethodSolutionBox solution={q.solution} lang={lang} compact />
-                    ) : (
-                      <div className="text-slate-300 leading-relaxed">
-                        <MathText text={sol || 'Official Railway Answer Key solution.'} />
+                      <div className="mt-1.5">
+                        <MultiMethodSolutionBox solution={q.solution} lang={lang} compact />
                       </div>
+                    ) : (
+                      <MathText text={sol || 'See the official answer key explanation for this question.'} />
                     )}
                     {q.aiTrickNote && (
-                      <div className="mt-3 p-3 rounded-xl bg-indigo-950/40 border border-indigo-400/35 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed space-y-2">
+                      <div className="mt-3 p-3 rounded-xl bg-[#F5F8FC] border border-[#E3EAF2] text-[13px] text-[#243B53] whitespace-pre-wrap leading-relaxed space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-black text-indigo-300">
-                            ✨ Saved AI 5-Sec Shortcut Note
-                          </span>
+                          <span className="text-[11px] font-extrabold text-[#102A43]">Saved AI shortcut note</span>
                           <button
                             type="button"
                             onClick={() => speakAiText(q.aiTrickNote, lang)}
                             onDoubleClick={() => stopAiSpeech()}
-                            className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] font-bold text-teal-300 cursor-pointer"
+                            className="px-2 py-0.5 rounded-full bg-white border border-[#E3EAF2] text-[11px] font-bold text-[#33506E] cursor-pointer"
                           >
-                            🔊 सुनें
+                            Listen
                           </button>
                         </div>
                         <AiFormattedText text={q.aiTrickNote} />
                       </div>
                     )}
                   </div>
-                </div>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                    {onStartCustomTest && (
+                      <button
+                        type="button"
+                        onClick={() => handleLaunchReTest(null, [q], normalizeMistakeCategory(q.subject))}
+                        className="px-5 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] cursor-pointer"
+                      >
+                        Revise this topic
+                      </button>
+                    )}
+                    {revisedNow || q.srsMastered ? (
+                      <span className="inline-flex items-center gap-1 text-[13px] font-bold text-[#1E7A46]">
+                        <Check className="w-4 h-4" /> Revised
+                      </span>
+                    ) : (
+                      <span className="text-[12px] text-[#8CA0B5]">
+                        Answer it correctly above to mark it revised.
+                      </span>
+                    )}
+                  </div>
+                </article>
               );
             })
           )}
+
+          {mistakes.length > 0 && (
+            <div className="flex gap-2.5 p-3.5 rounded-2xl bg-[#EAF2FB] text-[13px] text-[#243B53] leading-relaxed">
+              <Lightbulb className="w-4.5 h-4.5 text-[#C24E0A] shrink-0 mt-0.5" />
+              <p>
+                Tip: Revising a mistake soon after the test, and again on its scheduled
+                revision days, can help you remember the correct method.
+              </p>
+            </div>
+          )}
         </div>
 
-        {/* Modal Footer with Spaced Repetition Due CBT & Filtered Re-Test Actions */}
-        <div className="p-4 border-t border-slate-800 bg-slate-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <span className="text-slate-400">
-            SM-2 Tip: <b>Due Today</b> सवालों का Re-Test देने से याददाश्त 3x मज़बूत होती है।
+        {/* Footer actions */}
+        <div className="px-4 sm:px-6 py-3 border-t border-[#E3EAF2] bg-white flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+          <span className="hidden sm:inline text-xs text-[#5B6B7C]">
+            Revision schedule: Day 1, 3, 7 and 21.
           </span>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
             {dueMistakes.length > 0 && selectedSubject !== 'due' && onStartCustomTest && (
               <button
                 type="button"
                 onClick={() => handleLaunchReTest(null, dueMistakes, 'due')}
-                className="px-3.5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/45 text-amber-300 font-black text-xs cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>Revise Due Queue ({dueMistakes.length} Qs)</span>
+                Revise due ({dueMistakes.length})
               </button>
             )}
             {filteredMistakes.length > 10 && onStartCustomTest && (
               <button
                 type="button"
                 onClick={() => handleLaunchReTest(10)}
-                className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs cursor-pointer"
+                className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer"
               >
-                Quick 10 Re-Test
+                Quick 10 re-test
               </button>
             )}
             {filteredMistakes.length > 0 && onStartCustomTest && (
               <button
                 type="button"
                 onClick={() => handleLaunchReTest(null)}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg shadow-amber-950/50 flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
               >
-                <Zap className="w-3.5 h-3.5 fill-slate-950" />
-                <span>
-                  {selectedSubject === 'due'
-                    ? `Start Due Revision CBT (${filteredMistakes.length} Qs)`
-                    : `Start CBT Re-Test (${filteredMistakes.length} Qs)`}
-                </span>
+                <Zap className="w-3.5 h-3.5" />
+                {selectedSubject === 'due'
+                  ? `Start due revision test (${filteredMistakes.length})`
+                  : `Start re-test (${filteredMistakes.length})`}
               </button>
             )}
             <button
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer"
             >
               Close
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );

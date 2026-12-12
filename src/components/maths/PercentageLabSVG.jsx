@@ -155,28 +155,28 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
   }, [passPct, scoredMarks, failedBy]);
 
   return (
-    <div className="rounded-3xl bg-[#070B16] border border-teal-500/35 overflow-hidden shadow-2xl">
+    <div className="rounded-2xl bg-white border border-[#C9DCEC] overflow-hidden shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]">
       {/* Header + 5 Lab Switch Tabs */}
-      <div className="p-4 sm:p-5 bg-gradient-to-r from-[#0A1328] via-[#0B192C] to-[#082124] border-b border-slate-800 space-y-3">
+      <div className="p-4 sm:p-5 bg-gradient-to-r from-white via-white to-white border-b border-[#E3EAF2] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-teal-500/20 border border-teal-400/40 text-teal-300 flex items-center justify-center">
+            <span className="w-8 h-8 rounded-xl bg-[#EEF3F9] border border-[#C9DCEC] text-[#102A43] flex items-center justify-center">
               <Sparkles className="w-4 h-4" />
             </span>
             <div>
-              <h3 className="text-sm sm:text-base font-black text-white">
+              <h3 className="text-sm sm:text-base font-extrabold text-[#102A43]">
                 {isHi
                   ? 'अध्याय 2 इंटरैक्टिव एनिमेटेड लैब्स (5 लाइव प्रतिशत सिम्युलेटर)'
                   : 'Ch 2 Interactive Animated Percentage Simulator (5 Live Labs)'}
               </h3>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-[#5B6570]">
                 {isHi
                   ? 'वैल्यू बदलें और देखें कि भिन्न-रेश्यो, AB नियम, क्रमिक %, Alligation व परीक्षा स्केल कैसे काम करते हैं!'
                   : 'Adjust sliders & presets to visualize Fraction-to-%, AB Balance, Successive Chain & Alligation!'}
               </p>
             </div>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-[10px] font-black text-amber-300 uppercase">
+          <span className="px-2.5 py-1 rounded-full bg-[#FFF3EC] border border-[#F5C6A8] text-[10px] font-extrabold text-[#B34700] uppercase">
             SVG Live Engine
           </span>
         </div>
@@ -192,8 +192,8 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                 onClick={() => setActiveTab(t.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
                   active
-                    ? 'bg-teal-500 text-slate-950 border-teal-300 shadow'
-                    : 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-teal-500/40'
+                    ? 'bg-[#C24E0A] text-white border-[#C9DCEC] shadow'
+                    : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2] hover:border-[#C9DCEC]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -218,10 +218,10 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                       setFracIdx(idx);
                       setCustomBase(f.base);
                     }}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs font-black border cursor-pointer transition-all ${
+                    className={`px-2.5 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
                       fracIdx === idx
-                        ? 'bg-amber-400 text-slate-950 border-amber-200'
-                        : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-amber-400/50'
+                        ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                        : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#F5C6A8]'
                     }`}
                   >
                     {f.num}/{f.den} = {f.pctLabel}
@@ -229,24 +229,24 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                 ))}
               </div>
               <div className="flex items-center gap-2 text-xs">
-                <label className="text-slate-400 font-bold">{isHi ? 'संख्या (N):' : 'Base N:'}</label>
+                <label className="text-[#5B6570] font-bold">{isHi ? 'संख्या (N):' : 'Base N:'}</label>
                 <input
                   type="number"
                   value={customBase}
                   min={1}
                   max={100000}
                   onChange={(e) => setCustomBase(Number(e.target.value) || 0)}
-                  className="w-24 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-teal-500/40 text-white font-black text-center"
+                  className="w-24 px-2.5 py-1.5 rounded-lg bg-[#F5F8FC] border border-[#C9DCEC] text-[#102A43] font-extrabold text-center"
                 />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#050811] border border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <span className="font-black text-teal-300">
+                <span className="font-extrabold text-[#102A43]">
                   {curFrac.pctLabel} {isHi ? 'का' : 'of'} {customBase}
                 </span>
-                <span className="px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 font-black text-emerald-300">
+                <span className="px-3 py-1 rounded-xl bg-[#E7F3EC] border border-[#BFDCCB] font-extrabold text-[#1E7A46]">
                   = ({curFrac.num}/{curFrac.den}) × {customBase} = {fracResult}
                 </span>
               </div>
@@ -286,7 +286,7 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                 })}
               </svg>
 
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-[#5B6570] leading-relaxed">
                 💡{' '}
                 {isHi
                   ? `स्मार्ट ट्रिक: ${customBase} × ${curFrac.pctLabel} को दशमलव में गुणा करने की बजाय सीधे ${curFrac.num}/${curFrac.den} से गुणा करें → तुरंत उत्तर ${fracResult}!`
@@ -299,9 +299,9 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
         {/* TAB 2: AB CONSTANT RULE */}
         {activeTab === 'ab' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white border border-[#E3EAF2] text-xs">
               <div className="space-y-1.5">
-                <div className="font-bold text-slate-300">{isHi ? 'प्रकार (बदलाव)' : 'Direction'}</div>
+                <div className="font-bold text-[#5B6570]">{isHi ? 'प्रकार (बदलाव)' : 'Direction'}</div>
                 <div className="flex gap-2">
                   {[
                     { id: 'inc', hi: '+ वृद्धि (Increase)', en: '+ Increase' },
@@ -311,10 +311,10 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                       key={m.id}
                       type="button"
                       onClick={() => setAbMode(m.id)}
-                      className={`flex-1 py-1.5 px-2 rounded-lg font-black border cursor-pointer ${
+                      className={`flex-1 py-1.5 px-2 rounded-lg font-extrabold border cursor-pointer ${
                         abMode === m.id
-                          ? 'bg-teal-500 text-slate-950 border-teal-300'
-                          : 'bg-slate-950 text-slate-300 border-slate-700'
+                          ? 'bg-[#C24E0A] text-white border-[#C9DCEC]'
+                          : 'bg-[#F5F8FC] text-[#5B6570] border-[#E3EAF2]'
                       }`}
                     >
                       {isHi ? m.hi : m.en}
@@ -324,9 +324,9 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'कीमत / A में % बदलाव:' : 'Price / A Change:'}</span>
-                  <span className="text-amber-300 font-black">{abMode === 'inc' ? '+' : '−'}{abPct}%</span>
+                  <span className="text-[#B34700] font-extrabold">{abMode === 'inc' ? '+' : '−'}{abPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -340,9 +340,9 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'व्यय / बजट सीमा:' : 'Allowed Budget Δ:'}</span>
-                  <span className="text-cyan-300 font-black">{expAllowedPct === 0 ? (isHi ? '0% (स्थिर)' : '0% Fixed') : `+${expAllowedPct}%`}</span>
+                  <span className="text-[#102A43] font-extrabold">{expAllowedPct === 0 ? (isHi ? '0% (स्थिर)' : '0% Fixed') : `+${expAllowedPct}%`}</span>
                 </div>
                 <input
                   type="range"
@@ -356,7 +356,7 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#050811] border border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] space-y-3">
               <svg viewBox="0 0 640 120" className="w-full h-auto block">
                 <rect x="4" y="4" width="632" height="112" rx="10" fill="#0A1120" stroke="#1E293B" />
                 <text x="320" y="25" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#FDE68A">
@@ -374,11 +374,11 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                 </text>
               </svg>
 
-              <div className="text-xs sm:text-sm font-bold text-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="text-xs sm:text-sm font-bold text-[#243B53] flex flex-wrap items-center justify-between gap-2">
                 <span>
-                  {isHi ? '5-सेकंड रेश्यो:' : '5-Sec Ratio:'} <span className="text-amber-300">{abCalc.pFactor} → {abCalc.eTarget}</span>
+                  {isHi ? '5-सेकंड रेश्यो:' : '5-Sec Ratio:'} <span className="text-[#B34700]">{abCalc.pFactor} → {abCalc.eTarget}</span>
                 </span>
-                <span className={`px-3 py-1 rounded-lg font-black ${abCalc.diffPct < 0 ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                <span className={`px-3 py-1 rounded-lg font-extrabold ${abCalc.diffPct < 0 ? 'bg-[#FBEDEB] text-[#B42318]' : 'bg-[#E7F3EC] text-[#1E7A46]'}`}>
                   {isHi ? 'खपत में बदलाव:' : 'Net Qty Change:'} {abCalc.diffPct >= 0 ? '+' : ''}{abCalc.diffPct.toFixed(2)}%
                 </span>
               </div>
@@ -395,10 +395,10 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                   key={p.id}
                   type="button"
                   onClick={() => setSuccIdx(idx)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
                     succIdx === idx
-                      ? 'bg-amber-400 text-slate-950 border-amber-200'
-                      : 'bg-slate-900 border-slate-700 text-slate-300'
+                      ? 'bg-[#C24E0A] text-white border-[#F5C6A8]'
+                      : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570]'
                   }`}
                 >
                   {isHi ? p.title.hi : p.title.en}
@@ -406,14 +406,14 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
               ))}
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#050811] border border-slate-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-black text-teal-300">{curSucc.ratio}</span>
+                <span className="text-xs font-extrabold text-[#102A43]">{curSucc.ratio}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setSuccPlaying((p) => !p)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-500 text-slate-950 text-xs font-black cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#C24E0A] text-white text-xs font-extrabold cursor-pointer"
                   >
                     {succPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                     <span>{succPlaying ? (isHi ? 'रोकें' : 'Pause') : (isHi ? 'चलाएं' : 'Animate')}</span>
@@ -424,7 +424,7 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                       setSuccStep((s) => (s < succValues.length - 1 ? s + 1 : 0));
                       setSuccPlaying(false);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs font-bold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E3EAF2] text-[#243B53] text-xs font-bold cursor-pointer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                     <span>{isHi ? 'अगला स्टेप' : 'Next Step'}</span>
@@ -432,7 +432,7 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                   <button
                     type="button"
                     onClick={() => { setSuccStep(0); setSuccPlaying(true); }}
-                    className="p-1.5 rounded-lg bg-slate-800 text-slate-300 cursor-pointer"
+                    className="p-1.5 rounded-lg bg-[#E3EAF2] text-[#5B6570] cursor-pointer"
                     title="Reset"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
@@ -447,13 +447,13 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                     <div
                       key={idx}
                       className={`p-3 rounded-xl border transition-all ${
-                        active ? 'bg-slate-900 border-teal-400/50' : 'bg-slate-950/40 border-slate-800 opacity-40'
+                        active ? 'bg-[#F5F8FC] border-[#C9DCEC]' : 'bg-[#F5F8FC] border-[#E3EAF2] opacity-40'
                       }`}
                     >
-                      <div className="text-[10px] font-bold text-slate-400">
+                      <div className="text-[10px] font-bold text-[#5B6570]">
                         {idx === 0 ? (isHi ? 'प्रारंभिक (Start)' : 'Initial Value') : `${isHi ? 'चरण' : 'Step'} ${idx} (${sv.pct > 0 ? `+${sv.pct}%` : `${sv.pct}%`})`}
                       </div>
-                      <div className="text-sm sm:text-base font-black text-white mt-0.5">
+                      <div className="text-sm sm:text-base font-extrabold text-[#102A43] mt-0.5">
                         {Number.isInteger(sv.val) ? sv.val.toLocaleString('en-IN') : sv.val.toFixed(2)}
                       </div>
                     </div>
@@ -461,7 +461,7 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
                 })}
               </div>
 
-              <div className="text-xs sm:text-sm font-black text-emerald-300 pt-1">
+              <div className="text-xs sm:text-sm font-extrabold text-[#1E7A46] pt-1">
                 {isHi ? 'अंतिम परिणाम:' : 'Final Net Effect:'} {curSucc.netLabel}
               </div>
             </div>
@@ -471,57 +471,57 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
         {/* TAB 4: INCOME–EXPENDITURE–SAVINGS ALLIGATION */}
         {activeTab === 'inc' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white border border-[#E3EAF2] text-xs">
               <div className="space-y-1">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'व्यय (Expenditure) Δ%:' : 'Expenditure Δ%:'}</span>
-                  <span className="text-blue-300 font-black">+{expChange}%</span>
+                  <span className="text-blue-300 font-extrabold">+{expChange}%</span>
                 </div>
                 <input type="range" min={5} max={35} value={expChange} onChange={(e) => setExpChange(Number(e.target.value))} className="w-full accent-blue-400" />
               </div>
               <div className="space-y-1">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'कुल आय (Income) Δ%:' : 'Total Income Δ%:'}</span>
-                  <span className="text-teal-300 font-black">+{incChange}%</span>
+                  <span className="text-[#102A43] font-extrabold">+{incChange}%</span>
                 </div>
                 <input type="range" min={10} max={45} value={incChange} onChange={(e) => setIncChange(Number(e.target.value))} className="w-full accent-teal-400" />
               </div>
               <div className="space-y-1">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'बचत (Savings) Δ%:' : 'Savings Δ%:'}</span>
-                  <span className="text-amber-300 font-black">+{savChange}%</span>
+                  <span className="text-[#B34700] font-extrabold">+{savChange}%</span>
                 </div>
                 <input type="range" min={15} max={60} value={savChange} onChange={(e) => setSavChange(Number(e.target.value))} className="w-full accent-amber-400" />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#050811] border border-slate-800 space-y-2.5 text-xs sm:text-sm">
+            <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] space-y-2.5 text-xs sm:text-sm">
               {allig.valid ? (
                 <>
-                  <div className="font-black text-teal-300">
+                  <div className="font-extrabold text-[#102A43]">
                     {isHi ? 'Alligation Cross परिणाम (बिना समीकरण):' : 'Alligation Cross Output (Zero Algebra):'}
                   </div>
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div className="p-3 rounded-xl bg-blue-950/30 border border-blue-500/35">
-                      <div className="text-[11px] text-slate-400">{isHi ? 'व्यय अनुपात' : 'Exp Weight'}</div>
-                      <div className="text-base font-black text-blue-300">|{savChange} − {incChange}| = {allig.expW}</div>
+                      <div className="text-[11px] text-[#5B6570]">{isHi ? 'व्यय अनुपात' : 'Exp Weight'}</div>
+                      <div className="text-base font-extrabold text-blue-300">|{savChange} − {incChange}| = {allig.expW}</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-slate-900 border border-teal-500/40 flex flex-col justify-center">
-                      <div className="text-[11px] text-slate-400">{isHi ? 'व्यय : बचत अनुपात' : 'Exp : Sav Ratio'}</div>
-                      <div className="text-base font-black text-white">{allig.expW} : {allig.savW}</div>
+                    <div className="p-3 rounded-xl bg-[#F5F8FC] border border-[#C9DCEC] flex flex-col justify-center">
+                      <div className="text-[11px] text-[#5B6570]">{isHi ? 'व्यय : बचत अनुपात' : 'Exp : Sav Ratio'}</div>
+                      <div className="text-base font-extrabold text-[#102A43]">{allig.expW} : {allig.savW}</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-500/35">
-                      <div className="text-[11px] text-slate-400">{isHi ? 'बचत अनुपात' : 'Sav Weight'}</div>
-                      <div className="text-base font-black text-amber-300">|{incChange} − {expChange}| = {allig.savW}</div>
+                    <div className="p-3 rounded-xl bg-[#FFF3EC] border border-[#F5C6A8]">
+                      <div className="text-[11px] text-[#5B6570]">{isHi ? 'बचत अनुपात' : 'Sav Weight'}</div>
+                      <div className="text-base font-extrabold text-[#B34700]">|{incChange} − {expChange}| = {allig.savW}</div>
                     </div>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 font-black text-emerald-300 text-center">
+                  <div className="p-2.5 rounded-xl bg-[#E7F3EC] border border-[#BFDCCB] font-extrabold text-[#1E7A46] text-center">
                     {isHi ? `बचत प्रतिशत (Savings %) = ${allig.savW} / (${allig.expW} + ${allig.savW}) × 100 = ` : `Savings % = ${allig.savW} / (${allig.expW} + ${allig.savW}) × 100 = `}
                     {allig.savPct}%
                   </div>
                 </>
               ) : (
-                <div className="text-amber-300 font-bold">
+                <div className="text-[#B34700] font-bold">
                   ⚠️ {isHi ? 'नियम: कुल आय बदलाव (Income Δ%) हमेशा व्यय Δ% और बचत Δ% के बीच होना चाहिए!' : 'Alligation Rule: Total Income Δ% must lie strictly between Exp Δ% and Sav Δ%!'}
                 </div>
               )}
@@ -532,37 +532,37 @@ export default function PercentageLabSVG({ lang = 'hi' }) {
         {/* TAB 5: MARKS SCORELINE & PASS-FAIL */}
         {activeTab === 'exam' && (
           <div className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-900/70 border border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white border border-[#E3EAF2] text-xs">
               <div className="space-y-1">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'पास प्रतिशत (Pass %):' : 'Pass %:'}</span>
-                  <span className="text-amber-300 font-black">{passPct}%</span>
+                  <span className="text-[#B34700] font-extrabold">{passPct}%</span>
                 </div>
                 <input type="range" min={25} max={80} step={5} value={passPct} onChange={(e) => setPassPct(Number(e.target.value))} className="w-full accent-amber-400" />
               </div>
               <div className="space-y-1">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'प्राप्त अंक (Scored):' : 'Scored Marks:'}</span>
-                  <span className="text-teal-300 font-black">{scoredMarks}</span>
+                  <span className="text-[#102A43] font-extrabold">{scoredMarks}</span>
                 </div>
                 <input type="range" min={40} max={300} step={10} value={scoredMarks} onChange={(e) => setScoredMarks(Number(e.target.value))} className="w-full accent-teal-400" />
               </div>
               <div className="space-y-1">
-                <div className="flex justify-between font-bold text-slate-300">
+                <div className="flex justify-between font-bold text-[#5B6570]">
                   <span>{isHi ? 'कितने से फेल (Failed by):' : 'Failed By Marks:'}</span>
-                  <span className="text-rose-300 font-black">{failedBy}</span>
+                  <span className="text-[#B42318] font-extrabold">{failedBy}</span>
                 </div>
                 <input type="range" min={10} max={150} step={2} value={failedBy} onChange={(e) => setFailedBy(Number(e.target.value))} className="w-full accent-rose-400" />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#050811] border border-slate-800 space-y-2.5">
-              <div className="text-xs sm:text-sm font-black text-white flex flex-wrap justify-between gap-2">
+            <div className="p-4 rounded-2xl bg-white border border-[#E3EAF2] space-y-2.5">
+              <div className="text-xs sm:text-sm font-extrabold text-[#102A43] flex flex-wrap justify-between gap-2">
                 <span>
                   {isHi ? `पास होने हेतु कुल अंक = ${scoredMarks} + ${failedBy} = ` : `Pass Marks Required = ${scoredMarks} + ${failedBy} = `}
-                  <span className="text-amber-300">{examCalc.reqPassMarks}</span>
+                  <span className="text-[#B34700]">{examCalc.reqPassMarks}</span>
                 </span>
-                <span className="text-emerald-300">
+                <span className="text-[#1E7A46]">
                   {isHi ? `अधिकतम अंक (100%) = (${examCalc.reqPassMarks} ÷ ${passPct}) × 100 ≈ ` : `Max Marks (100%) ≈ `}
                   {examCalc.maxMarks}
                 </span>

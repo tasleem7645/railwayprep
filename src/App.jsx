@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 
 import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
 import ExploreSheet from './components/navigation/ExploreSheet';
+import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import UpdateManager from './components/UpdateManager';
@@ -54,6 +55,8 @@ import {
   extractStudyPlanSlug,
   extractNotesCategorySlug,
   ROUTE_ALIASES,
+  VALID_ROUTE_KEYS,
+  APP_ONLY_ROUTES,
   LEGAL_PAGE_KEYS,
   resolveRouteFromLocation,
   routeKeyToLegalTab,
@@ -124,9 +127,69 @@ const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView')
 const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
 const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
 const NtpcPostPageView = lazyWithRetry(() => import('./components/NtpcPostPageView'), lazy);
+const LiveTestsView = lazyWithRetry(() => import('./components/LiveTestsView'), lazy);
+const LeaderboardView = lazyWithRetry(() => import('./components/LeaderboardView'), lazy);
 const PyqTopicView = lazyWithRetry(() => import('./components/PyqTopicView'), lazy);
 const NotesCategoryView = lazyWithRetry(() => import('./components/NotesCategoryView'), lazy);
 const HindiHomeView = lazyWithRetry(() => import('./components/HindiHomeView'), lazy);
+const NotFoundView = lazyWithRetry(() => import('./components/NotFoundView'), lazy);
+const FreeToolsContributionView = lazyWithRetry(() => import('./components/FreeToolsContributionView'), lazy);
+const ReachExpansionView = lazyWithRetry(() => import('./components/ReachExpansionView'), lazy);
+const EmbedDailyQuiz = lazyWithRetry(() => import('./components/EmbedDailyQuiz'), lazy);
+
+// Free-tools / contribution pages and reach-expansion pages have their own
+// views; they must win over the generic tools hub (tools/*) so these URLs
+// never render the wrong tool or an empty middle. Hindi variants included.
+const FREE_TOOLS_ROUTE_KEYS = [
+  'tools/free-railway-tools', 'tools/railway-eligibility-checker',
+  'tools/railway-salary-calculator', 'tools/railway-marks-normalisation-calculator',
+  'tools/rrb-zone-finder', 'tools/railway-typing-test',
+  'contribute', 'open-question-bank',
+];
+const REACH_ROUTE_KEYS = ['daily-quiz-widget', 'telegram-daily-question'];
+const isFreeToolsRouteKey = (k = '') =>
+  FREE_TOOLS_ROUTE_KEYS.includes(String(k).toLowerCase().replace(/^hi\//, ''));
+const isReachRouteKey = (k = '') =>
+  REACH_ROUTE_KEYS.includes(String(k).toLowerCase().replace(/^hi\//, ''));
+
+// Unknown URLs are a real 404, not a silent home fallback. Known routes,
+// aliases and app-only screens resolve exactly as before; the embeddable
+// daily quiz is an app-only screen with no site chrome. A bare unknown
+// hash on the home page (in-page anchor) still lands on home.
+function resolveAppRoute(pathname = '/', hash = '') {
+  const cleanPath = String(pathname || '/')
+    .replace(/\.html$/i, '')
+    .replace(/^\/+|\/+$/g, '')
+    .toLowerCase();
+  const cleanHash = String(hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+  if (cleanPath === 'embed/daily-quiz' || cleanHash === 'embed/daily-quiz') {
+    return 'embed/daily-quiz';
+  }
+  const isKnown = (k) =>
+    Boolean(k) && (VALID_ROUTE_KEYS.includes(k) || APP_ONLY_ROUTES[k] || ROUTE_ALIASES[k]);
+  if (isKnown(cleanPath)) return resolveRouteFromLocation(pathname, hash);
+  if (isKnown(cleanHash)) return resolveRouteFromLocation(pathname, hash);
+  if (!cleanPath && !String(hash || '').startsWith('#/')) return 'home';
+  return 'not-found';
+}
+
+function applySpecialRouteSeo(routeKey) {
+  if (typeof document === 'undefined') return;
+  if (routeKey === 'not-found') {
+    document.title = 'Page Not Found | RailwayPrep PRO';
+  } else if (routeKey === 'embed/daily-quiz') {
+    document.title = 'Railway Daily Quiz Widget | RailwayPrep PRO';
+  } else {
+    return;
+  }
+  let robots = document.head.querySelector('meta[name="robots"]');
+  if (!robots) {
+    robots = document.createElement('meta');
+    robots.setAttribute('name', 'robots');
+    document.head.appendChild(robots);
+  }
+  robots.setAttribute('content', 'noindex, follow');
+}
 const StudyPlanView = lazyWithRetry(() => import('./components/StudyPlanView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
@@ -154,7 +217,7 @@ function RouteLoadingFallback({ route }) {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-slate-800/90 bg-slate-900/80 p-3.5 space-y-3">
+            <div className="rounded-3xl border border-[#E3EAF2] bg-white shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-3.5 space-y-3">
               <div className="h-10 w-52 rounded-xl rp-shimmer" />
               <div className="aspect-[16/10] sm:aspect-video rounded-2xl rp-shimmer" />
             </div>
@@ -170,14 +233,14 @@ function RouteLoadingFallback({ route }) {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Online Test Series">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs tabular-nums">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCEBFA] border border-[#C9DCEC] text-[#33506E] font-bold text-xs tabular-nums">
             <span>1,075+ Bilingual Railway CBT Tests</span>
           </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
             Railway Online Test Series
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400">
-            Pick your official CEN exam track, filter by CBT stage or ITI trade, or search any shift date instantly.
+          <p className="text-xs sm:text-sm text-[#5B6B7C]">
+            Choose your official CEN exam track, filter by CBT stage or ITI trade, or search any shift date instantly.
           </p>
           <div className="h-11 max-w-xl mx-auto rounded-xl rp-shimmer" />
         </div>
@@ -200,15 +263,15 @@ function RouteLoadingFallback({ route }) {
   if (isToolRoute(route) && route !== 'tools') {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Utility">
-        <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+        <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E3EAF2]">
           <div className="h-5 w-48 rounded-full rp-shimmer" />
           <div className="h-4 w-32 rounded rp-shimmer" />
         </div>
-        <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6 space-y-4">
-          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        <div className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-5 sm:p-6 space-y-4">
+          <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#102A43] tracking-tight">
             {heading}
           </h1>
-          {description && <p className="text-xs sm:text-sm text-slate-400 max-w-3xl">{description}</p>}
+          {description && <p className="text-xs sm:text-sm text-[#5B6B7C] max-w-3xl">{description}</p>}
           <div className="h-24 rounded-xl rp-shimmer" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
@@ -223,9 +286,9 @@ function RouteLoadingFallback({ route }) {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7 min-h-[115vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
         <div className="h-5 w-48 rounded rp-shimmer" />
-        <div className="rounded-3xl bg-slate-900/75 border border-slate-800 p-6 sm:p-8 space-y-4 min-h-[220px]">
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{heading}</h1>
-          {description && <p className="text-xs sm:text-sm text-slate-400 max-w-3xl">{description}</p>}
+        <div className="rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.04)] p-6 sm:p-8 space-y-4 min-h-[220px]">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#102A43] tracking-tight">{heading}</h1>
+          {description && <p className="text-xs sm:text-sm text-[#5B6B7C] max-w-3xl">{description}</p>}
           <div className="flex flex-wrap gap-2.5 pt-2">
             <div className="h-10 w-44 rounded-xl rp-shimmer" />
             <div className="h-10 w-44 rounded-xl rp-shimmer" />
@@ -239,14 +302,14 @@ function RouteLoadingFallback({ route }) {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 min-h-[115vh]" aria-busy="true" aria-label="Loading module">
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/12 border border-teal-500/30 text-teal-300 font-bold text-xs">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#DCEBFA] border border-[#C9DCEC] text-[#33506E] font-bold text-xs">
           <span>RailwayPrep PRO • Interactive Module</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
           {heading}
         </h1>
         {description && (
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5B6B7C] leading-relaxed">
             {description}
           </p>
         )}
@@ -265,12 +328,14 @@ const QuickSearchModal = lazyWithRetry(() => import('./components/QuickSearchMod
 
 // Eagerly fetch active route chunk in parallel on direct loads (keeps homepage & deep links decoupled)
 if (typeof window !== 'undefined') {
-  const initialRoute = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+  const initialRoute = resolveAppRoute(window.location.pathname, window.location.hash);
   if (initialRoute === 'home') {
     import('./components/HomePageView').catch(() => {});
   } else if (initialRoute === 'mock-tests') {
     import('./components/TestSeriesExplorer').catch(() => {});
     loadFullRailwayTests().catch(() => {});
+  } else if (isFreeToolsRouteKey(initialRoute)) {
+    import('./components/FreeToolsContributionView').catch(() => {});
   } else if (isToolRoute(initialRoute)) {
     import('./components/AspirantToolsHub').catch(() => {});
     if (initialRoute.includes('answer-key')) {
@@ -306,6 +371,14 @@ if (typeof window !== 'undefined') {
     import('./components/StudyPlanView').catch(() => {});
   } else if (LEGAL_PAGE_KEYS.includes(initialRoute)) {
     import('./components/LegalCompliancePage').catch(() => {});
+  } else if (isFreeToolsRouteKey(initialRoute)) {
+    import('./components/FreeToolsContributionView').catch(() => {});
+  } else if (isReachRouteKey(initialRoute)) {
+    import('./components/ReachExpansionView').catch(() => {});
+  } else if (initialRoute === 'embed/daily-quiz') {
+    import('./components/EmbedDailyQuiz').catch(() => {});
+  } else if (initialRoute === 'not-found') {
+    import('./components/NotFoundView').catch(() => {});
   }
 }
 
@@ -344,7 +417,7 @@ class ErrorBoundary extends React.Component {
     }
     return (
       <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center">
-        <div className="w-14 h-14 rounded-full bg-[#FFF1E8] text-[#F06414] flex items-center justify-center mb-4 text-2xl font-bold" aria-hidden="true">
+        <div className="w-14 h-14 rounded-full bg-[#FFF1E8] text-[#C24E0A] flex items-center justify-center mb-4 text-2xl font-bold" aria-hidden="true">
           !
         </div>
         <h1 className="text-xl font-bold text-[#102A43]">Something went wrong</h1>
@@ -353,7 +426,7 @@ class ErrorBoundary extends React.Component {
         </p>
         <button
           onClick={() => forceFreshReload({ manual: true })}
-          className="mt-6 px-8 py-3 rounded-lg bg-[#F06414] hover:bg-[#D9550D] text-white font-semibold text-sm cursor-pointer min-h-[44px]"
+          className="mt-6 px-8 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-sm cursor-pointer min-h-[44px]"
         >
           Reload
         </button>
@@ -368,15 +441,32 @@ class ErrorBoundary extends React.Component {
 export default function App() {
   const [_activeTab, _setActiveTab] = useState(() =>
     typeof window !== 'undefined'
-      ? resolveRouteFromLocation(window.location.pathname, window.location.hash)
+      ? resolveAppRoute(window.location.pathname, window.location.hash)
       : 'home'
   );
   const activeTab = _activeTab;
+
+  // In-app toast (replaces native alert): Option A card, auto-dismisses.
+  const [appToast, setAppToast] = useState(null);
+  const appToastTimerRef = useRef(null);
+  const showAppToast = useCallback((message) => {
+    if (appToastTimerRef.current) clearTimeout(appToastTimerRef.current);
+    setAppToast({ id: Date.now(), message });
+    appToastTimerRef.current = setTimeout(() => setAppToast(null), 6000);
+  }, []);
+  const dismissAppToast = useCallback(() => {
+    if (appToastTimerRef.current) clearTimeout(appToastTimerRef.current);
+    setAppToast(null);
+  }, []);
+  useEffect(() => () => {
+    if (appToastTimerRef.current) clearTimeout(appToastTimerRef.current);
+  }, []);
 
   const setActiveTab = (tab, customSearch = undefined) => {
     const cleanTab = tab || 'home';
     _setActiveTab(cleanTab);
     applyDocumentSeo(cleanTab);
+    applySpecialRouteSeo(cleanTab);
     if (typeof window !== 'undefined') {
       const targetPath = cleanTab === 'home' ? '/' : `/${cleanTab}`;
       const nextSearch =
@@ -451,13 +541,14 @@ export default function App() {
   // Sync Clean Path Routing + Legacy Hash Compatibility + Dynamic Document SEO
   useEffect(() => {
     const syncFromBrowserLocation = () => {
-      const resolved = resolveRouteFromLocation(window.location.pathname, window.location.hash);
+      const resolved = resolveAppRoute(window.location.pathname, window.location.hash);
       const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (ROUTE_ALIASES[cleanPath]) {
         window.history.replaceState({ tab: resolved }, '', `/${resolved}${window.location.search || ''}`);
       }
       _setActiveTab(resolved);
       applyDocumentSeo(resolved);
+      applySpecialRouteSeo(resolved);
       const nextChallenge = parseChallengeParam(window.location.search);
       if (nextChallenge) setChallengeParam(nextChallenge);
       if (resolved === 'mock-tests') {
@@ -572,6 +663,7 @@ export default function App() {
   // selector): one navigation action shape everywhere. Choosing an exam
   // persists it as the target goal so tests/links stay filtered to it.
   const [isExploreOpen, setIsExploreOpen] = useState(false);
+  const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
   const handleNavAction = (action) => {
     if (!action?.tab) return;
     if (action.examId) {
@@ -1111,7 +1203,7 @@ export default function App() {
         setActiveTest(hydrated);
       } catch (err) {
         console.error('Failed to load test questions:', err);
-        alert('Test load karne mein problem aayi. Please internet check karke dobara try karein.');
+        showAppToast('We could not load this test. Please check your internet connection and try again.');
       } finally {
         setLoadingTestId(null);
       }
@@ -1187,7 +1279,7 @@ export default function App() {
 
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
-    if (test?.isLiveMegaMock || isGuestDemoTest(test) || hasPassPro || hasActiveStreakBonus()) return 'open';
+    if (test?.isLiveMegaMock || test?.isLiveDaily || test?.isLivePractice || isGuestDemoTest(test) || hasPassPro || hasActiveStreakBonus()) return 'open';
     if (isLoginFreeTest(test)) {
       return session?.user ? 'open' : 'login_required';
     }
@@ -1231,7 +1323,7 @@ export default function App() {
       trackEvent('start_mock_test', { test_id: test.id, exam: test.exam || 'RRB' });
     } catch (err) {
       console.error('Failed to load test questions:', err);
-      alert('Test load karne mein problem aayi. Please internet check karke dobara try karein.');
+      showAppToast('We could not load this test. Please check your internet connection and try again.');
     } finally {
       setLoadingTestId(null);
     }
@@ -1315,6 +1407,22 @@ export default function App() {
           confidence: resultData.confidence || null,
         })
       );
+    }
+
+    // Track Daily All-India Live Test submission locally (score shown on the
+    // live card; the leaderboard itself comes from recorded cloud attempts).
+    if (test.isLiveDaily) {
+      import('./utils/liveTestSchedule')
+        .then((m) =>
+          m.saveLiveAttemptLocal(test.id, {
+            score: rawScore,
+            accuracy,
+            timeTakenSeconds: timeTakenSeconds || 0,
+            answers,
+            questionTimes: resultData.questionTimes || {},
+          })
+        )
+        .catch(() => {});
     }
 
     // Track All-India Live Weekend Mega Mock submission locally for instant rank review
@@ -1403,7 +1511,7 @@ export default function App() {
       setActiveTest(hydrated);
     } catch (err) {
       console.error('Failed to reload test:', err);
-      alert('Test reload karne mein problem aayi.');
+      showAppToast('We could not reload this test. Please try again.');
     } finally {
       setLoadingTestId(null);
     }
@@ -1421,7 +1529,7 @@ export default function App() {
         : null);
     if (!baseTest) {
       setReopeningAttemptId(null);
-      alert('Is attempt ka question paper catalog mein available nahi hai.');
+      showAppToast('The question paper for this attempt is not available in the catalogue.');
       return;
     }
     try {
@@ -1451,7 +1559,7 @@ export default function App() {
       });
     } catch (err) {
       console.error('Failed to reopen historical attempt:', err);
-      alert('Purane test ka solution load karne mein samasya aayi. Dobara try karein.');
+      showAppToast('We could not load the solutions for this earlier test. Please try again.');
     } finally {
       setReopeningAttemptId(null);
     }
@@ -1529,7 +1637,7 @@ export default function App() {
         maxQuestions: 15,
       });
       if (!miniTest) {
-        alert('Is weak topic ke liye abhi questions load nahi ho paaye. Dobara try karein.');
+        showAppToast('Questions for this weak topic could not be loaded right now. Please try again.');
         return;
       }
       setIsDashboardOpen(false);
@@ -1537,7 +1645,7 @@ export default function App() {
       setActiveTest(miniTest);
     } catch (err) {
       console.error('Failed to build weak-topic mini mock:', err);
-      alert('15-Q Mini CBT generate karne mein samasya aayi.');
+      showAppToast('We could not generate the 15-question mini CBT. Please try again.');
     } finally {
       setLaunchingWeakTopicKey(null);
     }
@@ -1605,7 +1713,7 @@ export default function App() {
         gear,
       });
       if (!adaptiveTest) {
-        alert('Adaptive mock generate karne ke liye questions load nahi ho paaye. Dobara try karein.');
+        showAppToast('Questions for the adaptive mock could not be loaded. Please try again.');
         return;
       }
       setIsDashboardOpen(false);
@@ -1618,7 +1726,7 @@ export default function App() {
       });
     } catch (err) {
       console.error('Failed to build adaptive mock:', err);
-      alert('Adaptive AI Mock generate karne mein samasya aayi.');
+      showAppToast('We could not generate the adaptive AI mock. Please try again.');
     } finally {
       setLaunchingAdaptive(false);
     }
@@ -1650,7 +1758,7 @@ export default function App() {
       });
     } catch (err) {
       console.error('Failed to open live mega result:', err);
-      alert('Weekend Mega Test scorecard load karne mein problem aayi.');
+      showAppToast('We could not load the Weekend Mega Test scorecard. Please try again.');
     } finally {
       setReopeningAttemptId(null);
     }
@@ -1700,9 +1808,21 @@ export default function App() {
     };
   }, [showInstallBanner]);
 
+  // Embeddable daily-quiz widget: bare quiz only, no site chrome, so it can
+  // sit inside an iframe on third-party websites.
+  if (activeTab === 'embed/daily-quiz') {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<div className="min-h-[320px] bg-white" aria-busy="true" aria-label="Loading daily quiz" />}>
+          <EmbedDailyQuiz />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[#1C2733]">
+      <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F5F8FC] text-[#1C2733]">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -1727,7 +1847,7 @@ export default function App() {
         theme={theme}
         onOpenSearch={() => setIsQuickSearchOpen(true)}
         onNavigate={handleNavAction}
-        onOpenExplore={() => setIsExploreOpen(true)}
+        onOpenMenu={() => setIsSidePanelOpen(true)}
       />
 
       {/* Main Content Areas */}
@@ -1832,6 +1952,22 @@ export default function App() {
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
+          )}
+          {activeTab === 'leaderboard' && (
+            <LeaderboardView
+              user={session?.user || null}
+              attemptSummaries={attemptSummaries}
+              onOpenAuth={(msg) => openAuthPrompt(msg || '')}
+              onNavigateTab={handleNavigateFromFooter}
+            />
+          )}
+          {(activeTab === 'live-tests' || activeTab === 'challenge') && (
+            <LiveTestsView
+              railwayTests={railwayTests}
+              onStartMock={handleStartMock}
+              onNavigateTab={handleNavigateFromFooter}
+              loadingTestId={loadingTestId}
+            />
           )}
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
@@ -2051,7 +2187,7 @@ export default function App() {
             </>
           )}
 
-          {isToolRoute(activeTab) && (
+          {isToolRoute(activeTab) && !isFreeToolsRouteKey(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
@@ -2077,6 +2213,21 @@ export default function App() {
                 }}
               />
             </>
+          )}
+
+          {isFreeToolsRouteKey(activeTab) && (
+            <FreeToolsContributionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {isReachRouteKey(activeTab) && (
+            <ReachExpansionView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          )}
+
+          {activeTab === 'not-found' && (
+            <NotFoundView
+              onNavigateTab={handleNavigateFromFooter}
+              onOpenSearch={() => setIsQuickSearchOpen(true)}
+            />
           )}
 
           {activeTab === 'pricing' && (
@@ -2173,7 +2324,31 @@ export default function App() {
         }}
       />
 
-      {/* Full-screen Explore selector: exam chips + everything, big buttons */}
+      {/* Side panel (Design A): hamburger opens this on all pages */}
+      <SidePanel
+        open={isSidePanelOpen}
+        onClose={() => setIsSidePanelOpen(false)}
+        activeTab={activeTab}
+        user={session?.user || null}
+        profile={profile}
+        hasPassPro={hasPassPro}
+        selectedLang={selectedLang}
+        setSelectedLang={setSelectedLang}
+        onNavigate={handleNavAction}
+        onOpenAuth={() => openAuthPrompt('')}
+        onOpenDashboard={() => setIsDashboardOpen(true)}
+        onOpenPassPro={(tab) => openPassProModal(tab || null)}
+        onOpenMistakes={() => setIsMistakeModalOpen(true)}
+        attemptSummaries={attemptSummaries}
+        studyStreak={studyStreak}
+        savedSessions={savedSessions}
+        railwayTests={railwayTests}
+        onResumeTest={handleResumeTest}
+        onStartMock={handleStartMock}
+        loadingTestId={loadingTestId}
+      />
+
+      {/* Full-screen Explore selector: bottom-nav centre button */}
       <ExploreSheet
         open={isExploreOpen}
         onClose={() => setIsExploreOpen(false)}
@@ -2212,7 +2387,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => { setShowInstallBanner(false); handleInstallPwa(); }}
-              className="min-h-[42px] px-4 rounded-md bg-[#F06414] hover:bg-[#D9570E] text-white text-sm font-semibold cursor-pointer touch-manipulation"
+              className="min-h-[42px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white text-sm font-semibold cursor-pointer touch-manipulation"
             >
               Install
             </button>
@@ -2441,6 +2616,30 @@ export default function App() {
           />
         )}
       </Suspense>
+
+      {appToast && (
+        <div
+          key={appToast.id}
+          role="status"
+          aria-live="polite"
+          className="fixed left-1/2 -translate-x-1/2 bottom-[calc(var(--rp-bottomnav-h,59px)+14px)] md:bottom-6 z-[90] w-[min(26rem,calc(100vw-24px))] flex items-start gap-3 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_8px_32px_rgba(16,42,67,0.18)] px-4 py-3.5"
+        >
+          <span className="flex w-8 h-8 shrink-0 items-center justify-center rounded-full bg-[#FFF3EC] text-[#C24E0A]" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </span>
+          <p className="min-w-0 flex-1 text-[13.5px] font-semibold leading-relaxed text-[#102A43] pt-1">
+            {appToast.message}
+          </p>
+          <button
+            type="button"
+            onClick={dismissAppToast}
+            aria-label="Dismiss notification"
+            className="shrink-0 min-w-[36px] min-h-[36px] -mr-1.5 -mt-1 flex items-center justify-center rounded-full text-[#5B6B7C] hover:text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      )}
     </div>
     </ErrorBoundary>
   );

@@ -1,63 +1,62 @@
 import React, { useState } from 'react';
-import { BookOpen, ArrowRight, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import { getLatestReadingProgress, clearReadingProgress } from '../utils/readingProgress';
 
 /**
- * "Continue reading" retention card — shown only when the student has
- * actually read part of a notes chapter before. No fake data.
+ * "Continue Reading" retention card — shown only when the student has
+ * actually read part of a notes chapter before. Real progress only,
+ * no sample or invented data. Option A light premium style.
  */
-export default function ContinueReadingCard({ onContinue, lang = 'hi' }) {
+export default function ContinueReadingCard({ onContinue }) {
   const [entry, setEntry] = useState(() => getLatestReadingProgress());
   if (!entry) return null;
 
   const pct = Math.min(100, Math.max(0, entry.progressPct || 0));
-  const isHi = (entry.lang || lang) === 'hi';
 
   return (
-    <div className="relative rounded-2xl border border-teal-600/40 bg-teal-50 p-4 sm:p-5 shadow-sm">
+    <div className="relative rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-4 sm:p-5">
       <button
         type="button"
-        aria-label={isHi ? 'हटाएँ' : 'Dismiss'}
+        aria-label="Dismiss continue reading"
         onClick={() => { clearReadingProgress(entry.key); setEntry(null); }}
-        className="absolute top-2.5 right-2.5 p-1.5 rounded-lg text-slate-500 hover:bg-teal-100 cursor-pointer"
+        className="absolute top-2 right-2 inline-flex items-center justify-center w-9 h-9 rounded-full text-[#5B6570] hover:bg-[#F5F8FC] hover:text-[#102A43] cursor-pointer touch-manipulation"
       >
-        <X className="w-4 h-4" />
+        <X className="w-4 h-4" aria-hidden="true" />
       </button>
-      <div className="flex items-start gap-3 pr-8">
-        <button type="button" onClick={() => onContinue?.(entry)} aria-label={entry.title} className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-600 text-white shrink-0 cursor-pointer touch-manipulation">
-          <BookOpen className="w-5 h-5" aria-hidden="true" />
-        </button>
+      <p className="text-[13px] font-bold text-[#5B6570]">Continue Reading</p>
+      <div className="mt-1.5 flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wide text-teal-700">
-            {isHi ? 'पढ़ना जारी रखें' : 'Continue reading'}
-          </p>
-          <p className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">
-            <button type="button" onClick={() => onContinue?.(entry)} className="text-left cursor-pointer touch-manipulation hover:underline">{entry.title}</button>
-          </p>
-          {entry.sectionTitle && (
-            <p className="text-sm text-slate-600 mt-0.5 break-words">
-              {isHi ? 'अंतिम भाग: ' : 'Last section: '}{entry.sectionTitle}
-            </p>
-          )}
-          <div className="mt-2.5 h-2 rounded-full bg-teal-100 overflow-hidden" aria-hidden="true">
-            <div className="h-full rounded-full bg-teal-600" style={{ width: `${Math.max(4, pct)}%` }} />
-          </div>
-          <div className="mt-2 flex flex-wrap items-center gap-3">
+          <p className="text-[17px] sm:text-lg font-extrabold text-[#102A43] leading-snug break-words">
             <button
               type="button"
               onClick={() => onContinue?.(entry)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F06414] hover:bg-[#D3540E] text-white text-sm font-bold cursor-pointer"
+              className="text-left cursor-pointer touch-manipulation hover:underline"
             >
-              {isHi ? 'वहीं से जारी रखें' : 'Resume reading'}
-              <ArrowRight className="w-4 h-4" />
+              {entry.title}
             </button>
+          </p>
+          {entry.sectionTitle && (
+            <p className="text-[13px] text-[#5B6570] mt-0.5 break-words">
+              Last section: {entry.sectionTitle}
+            </p>
+          )}
+          <div className="mt-2.5 flex items-center gap-2.5">
+            <div className="flex-1 h-2 rounded-full bg-[#DCE8F5] overflow-hidden" aria-hidden="true">
+              <div className="h-full rounded-full bg-[#C24E0A]" style={{ width: `${Math.max(4, pct)}%` }} />
+            </div>
             {pct > 0 && (
-              <span className="text-xs font-bold text-slate-500">
-                {pct}% {isHi ? 'पढ़ा हुआ' : 'read'}
-              </span>
+              <span className="text-[13px] font-extrabold text-[#102A43] tabular-nums">{pct}%</span>
             )}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => onContinue?.(entry)}
+          className="shrink-0 inline-flex items-center gap-1.5 min-h-[52px] px-5 rounded-[12px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-[15px] font-extrabold cursor-pointer touch-manipulation transition-colors"
+        >
+          Resume
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </button>
       </div>
     </div>
   );

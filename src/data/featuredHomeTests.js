@@ -13,6 +13,17 @@ export const HOME_CATALOG_COUNTS = {
   'cbt2-part-b': 30,
 };
 
+// Real per-exam counts from the full catalog (RAILWAY_TESTS in mockTestData.js):
+// NTPC = grad 2025 (144) + grad 2024 (282) + UG 2025 (368); ALP = inline (86)
+// + CBT-2 Part B trades (30); Group D = 52; Technician = 115. RPF/JE have no
+// dedicated mock track yet (PYQ practice sets only), so no count is claimed.
+export const HOME_EXAM_TEST_COUNTS = {
+  ntpc: 794,
+  alp: 116,
+  groupd: 52,
+  technician: 115,
+};
+
 export const FEATURED_HOME_TESTS = [
   {
     id: 'rrb-alp-2026-cbt1-shift1',

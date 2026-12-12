@@ -34,13 +34,13 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
   const urineOut = +(180 * (1 - reabsorbPct / 100)).toFixed(1);
 
   return (
-    <div className="my-5 rounded-2xl border border-emerald-500/30 bg-slate-900/85 p-4 shadow-lg">
+    <div className="my-5 rounded-2xl border border-[#BFDCCB] bg-[#F5F8FC] p-4 shadow-lg">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-block rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300">
+          <span className="inline-block rounded-full bg-[#E7F3EC] px-2.5 py-0.5 text-[11px] font-bold text-[#1E7A46]">
             {hi ? 'इंटरैक्टिव जैव प्रक्रम लैब — रंध्र, ग्लूकोज़ पथ, दोहरा परिसंचरण व नेफ्रॉन' : 'Interactive Life Processes Lab — Stomata, Respiration, Heart & Nephron'}
           </span>
-          <h4 className="mt-1 text-sm font-extrabold text-white">
+          <h4 className="mt-1 text-sm font-extrabold text-[#102A43]">
             {hi ? 'रंध्र पंप, ग्लूकोज़ विखंडन (चित्र 5.8), हृदय परिपथ एवं नेफ्रॉन 180 L पुनरवशोषण' : 'Guard Cell Switch, Pyruvate 3-Path Simulator, Double Circulation & 180L Filtrate'}
           </h4>
         </div>
@@ -55,7 +55,7 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
               type="button"
               onClick={() => setTab(t.id)}
               className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
-                tab === t.id ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                tab === t.id ? 'bg-[#1E7A46] text-white' : 'bg-[#E3EAF2] text-[#5B6570] hover:bg-[#EEF3F9]'
               }`}
             >
               {t.label}
@@ -66,15 +66,15 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
 
       {tab === 'stoma' && (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-950/80 p-3 border border-emerald-500/30">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#F5F8FC] p-3 border border-[#BFDCCB]">
             <div className="text-xs max-w-xl">
-              <div className="font-extrabold text-emerald-300">{hi ? st.labelHi : st.labelEn}</div>
-              <div className="mt-1 text-slate-200">{hi ? st.descHi : st.descEn}</div>
+              <div className="font-extrabold text-[#1E7A46]">{hi ? st.labelHi : st.labelEn}</div>
+              <div className="mt-1 text-[#243B53]">{hi ? st.descHi : st.descEn}</div>
             </div>
             <button
               type="button"
               onClick={() => setStomaOpen(!stomaOpen)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold ${stomaOpen ? 'bg-amber-400 text-slate-950' : 'bg-emerald-400 text-slate-950'}`}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold ${stomaOpen ? 'bg-[#C24E0A] text-white' : 'bg-[#1E7A46] text-white'}`}
             >
               {stomaOpen ? (hi ? 'जल निकालें (बंद करें)' : 'Remove Water (Close)') : (hi ? 'जल भरें (खोलें)' : 'Pump Water (Open)')}
             </button>
@@ -85,12 +85,12 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
               { id: 'muscle', lEn: 'Lack O₂ (Muscle)', lHi: 'अभाव (पेशी क्रैम्प)' },
               { id: 'mito', lEn: 'O₂ Present (Mitochondria)', lHi: 'उपस्थिति (माइटोकॉन्ड्रिया)' },
             ].map((g) => (
-              <button key={g.id} type="button" onClick={() => setGlucosePath(g.id)} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${glucosePath === g.id ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}>
+              <button key={g.id} type="button" onClick={() => setGlucosePath(g.id)} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${glucosePath === g.id ? 'bg-[#C24E0A] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
                 {hi ? g.lHi : g.lEn}
               </button>
             ))}
           </div>
-          <div className="rounded-xl bg-slate-950/75 p-2.5 text-xs border border-amber-500/30 text-amber-200">
+          <div className="rounded-xl bg-[#F5F8FC] p-2.5 text-xs border border-[#F5C6A8] text-[#B34700]">
             {glucosePath === 'yeast' && (hi ? 'ग्लूकोज़ (6C) → पायरूवेट (3C) → इथेनॉल (2C) + CO₂ + कम ऊर्जा (किण्वन — क्र. 5.5)' : 'Glucose (6C) -> Pyruvate (3C, Cytoplasm) -> Ethanol (2C) + CO₂ + low Energy (Yeast Fermentation)')}
             {glucosePath === 'muscle' && (hi ? 'ग्लूकोज़ → पायरूवेट → लैक्टिक अम्ल (3C) + ऊर्जा (अचानक दौड़ने पर मांसपेशियों में ऐंठन/क्रैम्प!)' : 'Glucose -> Pyruvate -> Lactic Acid (3C) + Energy — sudden exercise causes muscle cramps!')}
             {glucosePath === 'mito' && (hi ? 'ग्लूकोज़ → पायरूवेट → CO₂ + H₂O + अधिकतम ATP (30.5 kJ/mol प्रति अंतस्थ फॉस्फेट बंध!)' : 'Glucose -> Pyruvate -> CO₂ + H₂O + MAX ATP inside Mitochondria (NCERT Ex Q4)!')}
@@ -102,12 +102,12 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
         <div className="space-y-3">
           <div className="flex flex-wrap gap-1.5">
             {HEART_ROUTES.map((h) => (
-              <button key={h.id} type="button" onClick={() => setHeartId(h.id)} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${heartId === h.id ? 'bg-rose-400 text-slate-950' : 'bg-slate-800 text-slate-300'}`}>
+              <button key={h.id} type="button" onClick={() => setHeartId(h.id)} className={`rounded-lg px-2.5 py-1 text-xs font-bold ${heartId === h.id ? 'bg-[#B42318] text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
                 {hi ? h.titleHi : h.titleEn}
               </button>
             ))}
           </div>
-          <div className="rounded-xl border border-rose-500/30 bg-slate-950/80 p-3 text-xs leading-relaxed text-slate-200">
+          <div className="rounded-xl border border-[#EFC4C0] bg-[#F5F8FC] p-3 text-xs leading-relaxed text-[#243B53]">
             {hi ? hr.pathHi : hr.pathEn}
           </div>
         </div>
@@ -115,8 +115,8 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
 
       {tab === 'nephron' && (
         <div className="space-y-3">
-          <label className="block rounded-xl bg-slate-800/70 p-2.5 text-xs">
-            <div className="flex justify-between font-bold text-slate-200">
+          <label className="block rounded-xl bg-[#E3EAF2]/70 p-2.5 text-xs">
+            <div className="flex justify-between font-bold text-[#243B53]">
               <span>{hi ? 'वृक्क नलिकाओं द्वारा चयनात्मक पुनरवशोषण % (सामान्य ~99%)' : 'Tubular Selective Reabsorption % of 180 L/day Filtrate'}</span>
               <span className="text-sky-300">{reabsorbPct}%</span>
             </div>
@@ -124,8 +124,8 @@ export function LifeProcessesSystemLabSVG({ lang = 'hi' }) {
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs font-bold">
             <div className="rounded-lg bg-sky-950/60 border border-sky-500/40 p-2 text-sky-200">{hi ? 'प्रारंभिक निस्यंद: 180 L/दिन' : 'Initial Filtrate: 180 L/day'}</div>
-            <div className="rounded-lg bg-emerald-950/60 border border-emerald-500/40 p-2 text-emerald-200">{hi ? `पुनः अवशोषित: ${(180 - urineOut).toFixed(1)} L` : `Reabsorbed: ${(180 - urineOut).toFixed(1)} L`}</div>
-            <div className="rounded-lg bg-amber-950/60 border border-amber-500/40 p-2 text-amber-200">{hi ? `दैनिक मूत्र उत्सर्जन: ${urineOut} L` : `Excreted Urine: ${urineOut} L/day`}</div>
+            <div className="rounded-lg bg-[#E7F3EC] border border-[#BFDCCB] p-2 text-[#1E7A46]">{hi ? `पुनः अवशोषित: ${(180 - urineOut).toFixed(1)} L` : `Reabsorbed: ${(180 - urineOut).toFixed(1)} L`}</div>
+            <div className="rounded-lg bg-[#FFF3EC] border border-[#F5C6A8] p-2 text-[#B34700]">{hi ? `दैनिक मूत्र उत्सर्जन: ${urineOut} L` : `Excreted Urine: ${urineOut} L/day`}</div>
           </div>
         </div>
       )}

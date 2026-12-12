@@ -84,7 +84,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
   }[status];
 
   return (
-    <div className={`p-5 rounded-2xl border ${statusConfig.boxClass} space-y-4`}>
+    <div className={`rp-tool-a p-5 rounded-2xl border ${statusConfig.boxClass} space-y-4`}>
       {/* Header + Category Selector */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -126,7 +126,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
             <select
               value={selectedZoneCode}
               onChange={(e) => setSelectedZoneCode(e.target.value)}
-              className="bg-transparent text-white font-bold text-xs flex-1 outline-none cursor-pointer"
+              className="bg-transparent text-white font-bold text-xs flex-1 min-w-0 w-full outline-none cursor-pointer"
             >
               {RRB_ZONES.map((z) => (
                 <option key={z.code} value={z.code} className="bg-slate-900">
