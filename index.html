@@ -29,6 +29,36 @@
         if (tc) tc.content = dark ? '#0B1622' : '#102A43';
       } catch (e) {}
     </script>
+    <style id="rp-critical">
+      html{background:#F5F8FC}html.dark{background:#0B1622}
+      body{margin:0;background:#F5F8FC;color:#1C2733;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+      html.dark body{background:#0B1622;color:#E6EDF5}
+      .rp-boot{position:fixed;inset:0;z-index:9999;background:#F5F8FC;overflow:hidden;animation:rp-boot-out .5s ease 12s forwards}
+      html.dark .rp-boot{background:#0B1622}
+      .rp-boot-bar{height:60px;background:#fff;border-bottom:1px solid #DFE3E8;display:flex;align-items:center;gap:10px;padding:0 16px}
+      html.dark .rp-boot-bar{background:#102A43;border-color:#1E3A56}
+      .rp-boot-bar img{width:38px;height:38px;border-radius:10px;object-fit:cover}
+      .rp-boot-brand{font-weight:800;color:#102A43;font-size:18px;letter-spacing:-.02em}
+      html.dark .rp-boot-brand{color:#fff}
+      .rp-boot-brand span{color:#C24E0A}
+      .rp-boot-wrap{max-width:960px;margin:0 auto;padding:22px 16px}
+      .rp-boot-hero{background:linear-gradient(135deg,#102A43,#1D4E79);border-radius:16px;padding:24px;color:#fff}
+      .rp-boot-hero b{font-size:20px;display:block}
+      .rp-boot-hero small{color:#C9D8E8}
+      .rp-skel{border-radius:12px;background:linear-gradient(100deg,#E7EDF4 40%,#F7FAFD 50%,#E7EDF4 60%);background-size:200% 100%;animation:rp-shimmer 1.2s infinite}
+      html.dark .rp-skel{background:linear-gradient(100deg,#16283D 40%,#1E3A56 50%,#16283D 60%);background-size:200% 100%}
+      .rp-boot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+      .rp-spin{width:34px;height:34px;margin:22px auto 8px;border-radius:50%;border:4px solid #D8E2EE;border-top-color:#C24E0A;animation:rp-spin .8s linear infinite}
+      .rp-boot-note{text-align:center;color:#5B6B7C;font-size:13px;font-weight:600}
+      html.dark .rp-boot-note{color:#9FB3C8}
+      @keyframes rp-spin{to{transform:rotate(360deg)}}
+      @keyframes rp-shimmer{to{background-position:-200% 0}}
+      @keyframes rp-boot-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+      .rp-seo-fallback main{color:#1C2733!important}
+      .rp-seo-fallback main a{color:#1D6FB8!important}
+      @media(prefers-reduced-motion:reduce){.rp-skel,.rp-spin{animation:none}}
+    </style>
+    <noscript><style>.rp-boot{display:none!important}</style></noscript>
     <link rel="canonical" href="https://railwayprep.com/" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
@@ -58,7 +88,7 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/cabinet-grotesk-800.woff2" crossorigin />
   </head>
   <body class="antialiased selection:bg-teal-500 selection:text-white">
-    <div id="root"></div>
+    <div id="root"><!--RP_ROOT_START--><div class="rp-boot" role="status" aria-label="Loading RailwayPrep"><div class="rp-boot-bar"><img src="/logo.webp" alt="" width="38" height="38" /><div class="rp-boot-brand">Railway<span>Prep</span></div></div><div class="rp-boot-wrap"><div class="rp-boot-hero"><b>Your preparation, loading…</b><small>Mock tests, PYQs, notes and answer key tools</small></div><div class="rp-boot-grid"><div class="rp-skel" style="height:96px"></div><div class="rp-skel" style="height:96px"></div><div class="rp-skel" style="height:96px"></div><div class="rp-skel" style="height:96px"></div></div><div class="rp-spin"></div><div class="rp-boot-note">Loading RailwayPrep…</div></div></div><!--RP_ROOT_END--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
