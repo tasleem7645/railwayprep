@@ -1,0 +1,225 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Trophy, Users, Crown, Gift, Bell, Flame, Moon, Sun, Languages, LifeBuoy, Ticket, Wallet, TrendingUp, Check } from 'lucide-react';
+import { supabase } from '../lib/supabaseClient';
+import { myGroupHistory } from '../utils/groupTest';
+import { getStoredTheme, setTheme } from '../utils/theme';
+
+const card = 'rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4';
+const title = 'text-base font-extrabold text-[#102A43]';
+const sub = 'text-[13px] text-[#5B6570] leading-relaxed';
+const btn = 'min-h-[44px] px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white text-sm font-bold cursor-pointer disabled:opacity-60';
+const ghost = 'min-h-[44px] px-4 rounded-xl bg-white border border-[#DFE3E8] text-sm font-bold text-[#102A43] cursor-pointer disabled:opacity-60';
+const input = 'w-full min-h-[44px] rounded-xl border border-[#DFE3E8] px-3 text-sm text-[#102A43] bg-white';
+
+export function ScoreGraph({ attempts = [] }) {
+  const points = useMemo(() => [...attempts].reverse().slice(-12).map((a) => ({
+    label: a.test_title || 'Test',
+    pct: a.total_marks > 0 ? Math.max(0, Math.min(100, (Number(a.score) / Number(a.total_marks)) * 100)) : Number(a.accuracy) || 0,
+    date: a.created_at,
+  })), [attempts]);
+  if (!points.length) return <div className={card}><div className={title}>Score Graph</div><p className={sub + ' mt-1'}>Attempt a mock test and your score trend will appear here.</p></div>;
+  const max = Math.max(100, ...points.map((p) => p.pct));
+  const coords = points.map((p, i) => `${points.length === 1 ? 150 : (i / (points.length - 1)) * 300},${90 - (p.pct / max) * 80}`).join(' ');
+  const avg = Math.round(points.reduce((s, p) => s + p.pct, 0) / points.length);
+  const best = Math.round(Math.max(...points.map((p) => p.pct)));
+  return (
+    <div className={card} aria-label="Score graph">
+      <div className="flex items-center justify-between gap-2"><div className={title}>Score Graph</div><span className="text-xs font-bold text-[#C24E0A]">Last {points.length} tests</span></div>
+      <div className="mt-2 flex gap-4 text-[13px]"><span>Average <b>{avg}%</b></span><span>Best <b>{best}%</b></span><span>Latest <b>{Math.round(points[points.length - 1].pct)}%</b></span></div>
+      <svg viewBox="0 0 300 100" className="mt-3 w-full h-28" role="img" aria-label={`Score trend average ${avg} percent`}>
+        {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={90 - y * 0.8} y2={90 - y * 0.8} stroke="#E3EAF2" strokeDasharray="3 3" />)}
+        <polyline points={coords} fill="none" stroke="#C24E0A" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        {points.map((p, i) => <circle key={i} cx={points.length === 1 ? 150 : (i / (points.length - 1)) * 300} cy={90 - (p.pct / max) * 80} r="4" fill="#102A43" />)}
+      </svg>
+      <div className="flex justify-between text-[11px] text-[#5B6570]"><span>{points[0].date ? new Date(points[0].date).toLocaleDateString('en-IN') : ''}</span><span>{points[points.length - 1].date ? new Date(points[points.length - 1].date).toLocaleDateString('en-IN') : ''}</span></div>
+    </div>
+  );
+}
+
+export function FriendsPanel({ onNavigateTab, onClose }) {
+  const [history, setHistory] = useState(null);
+  const [rank, setRank] = useState(null);
+  useEffect(() => {
+    let live = true;
+    myGroupHistory().then((d) => live && setHistory(Array.isArray(d) ? d : [])).catch(() => live && setHistory([]));
+    supabase.rpc('get_leaderboard', { p_period: 'weekly', p_limit: 100, p_zone: null, p_category: null, p_gender: null })
+      .then(({ data }) => { if (live) setRank((Array.isArray(data) ? data : []).find((r) => r.is_me) || null); })
+      .catch(() => live && setRank(null));
+    return () => { live = false; };
+  }, []);
+  const wins = (history || []).filter((h) => h.my_rank === 1).length;
+  const go = (tab) => { onClose?.(); onNavigateTab?.(tab); };
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-3 gap-2.5">
+        <div className={card}><Trophy className="w-5 h-5 text-[#C24E0A]" /><div className="mt-2 text-lg font-extrabold">{history === null ? '…' : wins}</div><div className="text-xs text-[#5B6570]">Group Wins</div></div>
+        <div className={card}><Users className="w-5 h-5 text-[#1D6FB8]" /><div className="mt-2 text-lg font-extrabold">{history === null ? '…' : history.length}</div><div className="text-xs text-[#5B6570]">Group Tests</div></div>
+        <div className={card}><TrendingUp className="w-5 h-5 text-[#1E7A46]" /><div className="mt-2 text-lg font-extrabold">{rank ? `#${rank.rank}` : '—'}</div><div className="text-xs text-[#5B6570]">My Weekly Rank</div></div>
+      </div>
+      <div className={card}>
+        <div className={title}>Friends Group Test</div>
+        <p className={sub + ' mt-1'}>Play the same test with friends, compare every detail, and track who has won how many times.</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className={btn} onClick={() => go('group-test')}>Open Group Test</button>
+          <button type="button" className={ghost} onClick={() => go('leaderboard')}>View Leaderboard</button>
+        </div>
+      </div>
+      {history?.length > 0 && (
+        <div className={card}><div className={title}>Recent Group Results</div>
+          <div className="mt-3 space-y-2">{history.slice(0, 5).map((h) => (
+            <div key={h.code} className="flex items-center justify-between gap-3 rounded-xl border border-[#EEF2F6] p-3">
+              <div className="min-w-0"><div className="truncate text-sm font-bold">{h.test_title}</div><div className="text-xs text-[#5B6570]">Winner: {h.winner_name || 'Pending'} · {h.submitted}/{h.members} submitted</div></div>
+              <span className="shrink-0 rounded-full bg-[#FFF3EA] px-2.5 py-1 text-xs font-black text-[#C24E0A]">{h.my_rank ? `Rank #${h.my_rank}` : 'Not attempted'}</span>
+            </div>))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, onOpenPassPro, onClose }) {
+  const [points, setPoints] = useState(null);
+  const [ledger, setLedger] = useState([]);
+  const [payments, setPayments] = useState([]);
+  const [coupon, setCoupon] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const load = async () => {
+    if (!user?.id) return;
+    const [b, l, p] = await Promise.all([
+      supabase.rpc('get_my_points_balance'),
+      supabase.from('points_ledger').select('delta,reason,created_at').order('created_at', { ascending: false }).limit(8),
+      supabase.from('pass_pro_payments').select('id,amount,status,plan_key,created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(8),
+    ]);
+    setPoints(typeof b.data === 'number' ? b.data : b.data?.balance ?? b.data?.points_balance ?? 0);
+    setLedger(l.data || []); setPayments(p.data || []);
+  };
+  useEffect(() => { load(); }, [user?.id]);
+  const expiry = profile?.pass_pro_expires_at ? new Date(profile.pass_pro_expires_at) : null;
+  const daysLeft = expiry ? Math.ceil((expiry.getTime() - Date.now()) / 86400000) : null;
+  const redeemPoints = async () => {
+    setBusy(true); setNote('');
+    const { data, error } = await supabase.rpc('redeem_points');
+    setBusy(false);
+    if (error) setNote(error.message);
+    else { setNote('Points redeemed. 7 days of Pass Pro added.'); load(); onRefreshProfile?.(); }
+    return data;
+  };
+  const redeemCoupon = async () => {
+    if (!coupon.trim()) return;
+    setBusy(true); setNote('');
+    const { data, error } = await supabase.rpc('redeem_coupon', { p_code: coupon.trim() });
+    setBusy(false);
+    if (error) setNote(error.message);
+    else { setNote(data?.message || 'Coupon applied successfully.'); setCoupon(''); load(); onRefreshProfile?.(); }
+  };
+  return (
+    <div className="space-y-4">
+      <div className={card}>
+        <div className="flex items-start justify-between gap-3">
+          <div><div className={title}><Crown className="inline w-5 h-5 text-[#C24E0A] mr-1" />Pass Pro</div>
+          <p className={sub + ' mt-1'}>{hasPassPro && expiry ? `Active until ${expiry.toLocaleDateString('en-IN')} · ${Math.max(0, daysLeft)} days left` : '₹49/year · all tests, PYQs and notes unlocked.'}</p></div>
+          <button type="button" className={btn} onClick={() => { onClose?.(); onOpenPassPro?.(); }}>{hasPassPro ? 'Renew' : 'Get Pass Pro'}</button>
+        </div>
+        {hasPassPro && daysLeft !== null && daysLeft <= 14 && <p className="mt-3 rounded-xl bg-[#FFF3EA] p-3 text-[13px] font-bold text-[#C24E0A]">Your Pass Pro ends in {Math.max(0, daysLeft)} days. Renew early to avoid interruption.</p>}
+      </div>
+      <div className={card}>
+        <div className={title}><Gift className="inline w-5 h-5 text-[#1E7A46] mr-1" />Points Balance: {points === null ? '…' : points}</div>
+        <p className={sub + ' mt-1'}>100 points = 7 days of Pass Pro. Earn points from streaks, contributions and referrals.</p>
+        <button type="button" className={btn + ' mt-3'} disabled={busy || (points ?? 0) < 100} onClick={redeemPoints}>Redeem 100 Points</button>
+        {ledger.length > 0 && <div className="mt-3 space-y-1.5">{ledger.map((r, i) => <div key={i} className="flex justify-between text-[13px]"><span className="text-[#5B6570]">{String(r.reason || 'Points').replaceAll('_', ' ')}</span><b className={r.delta >= 0 ? 'text-[#1E7A46]' : 'text-[#BE123C]'}>{r.delta >= 0 ? '+' : ''}{r.delta}</b></div>)}</div>}
+      </div>
+      <div className={card}>
+        <div className={title}><Ticket className="inline w-5 h-5 text-[#5B3FA8] mr-1" />Coupon Code</div>
+        <div className="mt-3 flex gap-2"><input className={input} value={coupon} onChange={(e) => setCoupon(e.target.value.toUpperCase())} placeholder="Enter coupon code" aria-label="Coupon code" /><button type="button" className={btn} disabled={busy || !coupon.trim()} onClick={redeemCoupon}>Apply</button></div>
+      </div>
+      <div className={card}>
+        <div className={title}><Wallet className="inline w-5 h-5 text-[#1D6FB8] mr-1" />Payment History</div>
+        {payments.length ? <div className="mt-3 space-y-2">{payments.map((p) => <div key={p.id} className="flex justify-between gap-3 text-[13px]"><span>{new Date(p.created_at).toLocaleDateString('en-IN')} · {String(p.plan_key || 'Pass Pro').replaceAll('_', ' ')}</span><b>₹{p.amount} · {p.status}</b></div>)}</div>
+        : <p className={sub + ' mt-1'}>No payments yet. Your Pass Pro payment history will appear here.</p>}
+      </div>
+      {note && <p className="rounded-xl bg-[#EEF5FC] p-3 text-[13px] font-bold text-[#102A43]" role="status">{note}</p>}
+    </div>
+  );
+}
+
+function Toggle({ label, desc, value, onChange }) {
+  return <div className="flex items-center justify-between gap-3 py-2.5 border-b border-[#EEF2F6] last:border-0">
+    <div><div className="text-sm font-bold">{label}</div><div className="text-xs text-[#5B6570]">{desc}</div></div>
+    <button type="button" role="switch" aria-checked={value} aria-label={label} onClick={() => onChange(!value)}
+      className={`relative shrink-0 w-12 h-7 rounded-full cursor-pointer ${value ? 'bg-[#C24E0A]' : 'bg-[#B9C4CE]'}`}>
+      <span className={`absolute top-1 w-5 h-5 rounded-full bg-white shadow transition-all ${value ? 'left-6' : 'left-1'}`} />
+    </button></div>;
+}
+
+export function SettingsExtras({ user, profile, onRefreshProfile }) {
+  const [name, setName] = useState(profile?.full_name || '');
+  const [goal, setGoal] = useState(profile?.daily_goal_questions || 20);
+  const [prefs, setPrefs] = useState(() => ({ friend_attempts: true, live_tests: true, results: true, exam_alerts: true, ...(profile?.notification_prefs || {}) }));
+  const [theme, setThemeState] = useState(getStoredTheme());
+  const [lang, setLang] = useState(() => { try { return localStorage.getItem('railwayprep_lang_pref_v1') === 'en' ? 'en' : 'hi'; } catch { return 'hi'; } });
+  const [tickets, setTickets] = useState([]);
+  const [support, setSupport] = useState({ subject: '', message: '' });
+  const [note, setNote] = useState('');
+  useEffect(() => { setName(profile?.full_name || ''); setGoal(profile?.daily_goal_questions || 20); if (profile?.notification_prefs) setPrefs((p) => ({ ...p, ...profile.notification_prefs })); }, [profile]);
+  const loadTickets = async () => {
+    if (!user?.id) return;
+    const { data } = await supabase.from('support_tickets').select('id,subject,message,status,admin_reply,created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(10);
+    setTickets(data || []);
+  };
+  useEffect(() => { loadTickets(); }, [user?.id]);
+  const saveProfile = async (patch, ok) => {
+    if (!user?.id) return;
+    const { error } = await supabase.from('profiles').update(patch).eq('id', user.id);
+    setNote(error ? 'Could not save. Please try again.' : ok);
+    if (!error) onRefreshProfile?.();
+  };
+  const setPref = (key, value) => { const next = { ...prefs, [key]: value }; setPrefs(next); saveProfile({ notification_prefs: next }, 'Notification preferences saved.'); };
+  const submitSupport = async () => {
+    if (!support.subject.trim() || !support.message.trim()) return;
+    const { error } = await supabase.from('support_tickets').insert({ user_id: user.id, email: user.email, subject: support.subject.trim(), message: support.message.trim() });
+    if (error) setNote('Could not send. Please try again.');
+    else { setNote('Support request sent. The reply will appear here.'); setSupport({ subject: '', message: '' }); loadTickets(); }
+  };
+  return (
+    <div className="space-y-4">
+      <div className={card}><div className={title}>Profile</div>
+        <label className="mt-3 block text-xs font-bold text-[#5B6570]">Full name</label>
+        <div className="mt-1 flex gap-2"><input className={input} value={name} onChange={(e) => setName(e.target.value)} aria-label="Full name" />
+        <button type="button" className={btn} onClick={() => saveProfile({ full_name: name.trim() }, 'Profile saved.')}><Check className="inline w-4 h-4" /> Save</button></div>
+        <p className={sub + ' mt-2'}>Zone, category and gender are in Leaderboard Settings below.</p>
+      </div>
+      <div className={card}><div className={title}><Flame className="inline w-5 h-5 text-[#C24E0A] mr-1" />Daily Goal</div>
+        <p className={sub + ' mt-1'}>Questions to practise every day. Your streak grows when you study daily.</p>
+        <div className="mt-3 grid grid-cols-4 gap-2">{[10, 20, 30, 50].map((g) => (
+          <button key={g} type="button" aria-pressed={goal === g} onClick={() => { setGoal(g); saveProfile({ daily_goal_questions: g }, `Daily goal set to ${g} questions.`); }}
+            className={`min-h-[48px] rounded-xl border font-extrabold cursor-pointer ${goal === g ? 'bg-[#FFF3EA] border-[#C24E0A] text-[#C24E0A]' : 'bg-white border-[#DFE3E8]'}`}>{g}</button>))}
+        </div>
+      </div>
+      <div className={card}><div className={title}><Bell className="inline w-5 h-5 text-[#C24E0A] mr-1" />Notifications</div>
+        <Toggle label="Friend attempts" desc="When a group friend attempts a test — beat him" value={prefs.friend_attempts !== false} onChange={(v) => setPref('friend_attempts', v)} />
+        <Toggle label="Live tests" desc="Daily live test reminders" value={prefs.live_tests !== false} onChange={(v) => setPref('live_tests', v)} />
+        <Toggle label="Results and ranks" desc="Rank changes and result updates" value={prefs.results !== false} onChange={(v) => setPref('results', v)} />
+        <Toggle label="Exam alerts" desc="Vacancy, admit card and answer key notices" value={prefs.exam_alerts !== false} onChange={(v) => setPref('exam_alerts', v)} />
+      </div>
+      <div className={card}><div className={title}>Appearance and Language</div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button type="button" className={ghost} onClick={() => { const t = theme === 'dark' ? 'light' : 'dark'; setTheme(t); setThemeState(t); }}>{theme === 'dark' ? <Sun className="inline w-4 h-4 mr-1" /> : <Moon className="inline w-4 h-4 mr-1" />}{theme === 'dark' ? 'Light Theme' : 'Dark Theme'}</button>
+          <button type="button" className={ghost} onClick={() => { const l = lang === 'hi' ? 'en' : 'hi'; setLang(l); try { localStorage.setItem('railwayprep_lang_pref_v1', l); } catch {} setNote(l === 'hi' ? 'Study content language: Hindi. Refresh a test to apply.' : 'Study content language: English. Refresh a test to apply.'); }}><Languages className="inline w-4 h-4 mr-1" />Content: {lang === 'hi' ? 'Hindi' : 'English'}</button>
+        </div>
+      </div>
+      <div className={card}><div className={title}><LifeBuoy className="inline w-5 h-5 text-[#1D6FB8] mr-1" />Support</div>
+        <input className={input + ' mt-3'} value={support.subject} onChange={(e) => setSupport({ ...support, subject: e.target.value })} placeholder="Subject" aria-label="Support subject" />
+        <textarea className={input + ' mt-2 py-3 min-h-[88px]'} value={support.message} onChange={(e) => setSupport({ ...support, message: e.target.value })} placeholder="Describe your problem" aria-label="Support message" />
+        <button type="button" className={btn + ' mt-2'} disabled={!support.subject.trim() || !support.message.trim()} onClick={submitSupport}>Send Support Request</button>
+        {tickets.length > 0 && <div className="mt-4 space-y-2">{tickets.map((t) => (
+          <div key={t.id} className="rounded-xl border border-[#EEF2F6] p-3"><div className="flex justify-between gap-2"><b className="text-sm">{t.subject}</b><span className="text-xs font-black uppercase text-[#C24E0A]">{t.status}</span></div>
+          <p className="text-[13px] text-[#5B6570] mt-1">{t.message}</p>
+          {t.admin_reply && <p className="mt-2 rounded-lg bg-[#EEF5FC] p-2.5 text-[13px]"><b>Reply:</b> {t.admin_reply}</p>}</div>))}
+        </div>}
+      </div>
+      {note && <p className="rounded-xl bg-[#EEF5FC] p-3 text-[13px] font-bold" role="status">{note}</p>}
+    </div>
+  );
+}

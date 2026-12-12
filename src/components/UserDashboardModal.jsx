@@ -31,6 +31,7 @@ import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paym
 import AiInlineActionCard from './AiInlineActionCard';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
+import { ScoreGraph, FriendsPanel, PointsPassExtras, SettingsExtras } from './UserPanelExtras';
 import ExamPreferencePicker from './ExamPreferencePicker';
 import { loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, examById } from '../utils/examPreferences';
 import {
@@ -815,6 +816,8 @@ export default function UserDashboardModal({
                 pass: 'Pass Pro & Transactions',
                 settings: 'Settings',
                 exams: 'My Exams',
+                friends: 'Friends & Rank',
+                revision: 'Revision Due',
                 admin: 'Admin Panel & CMS',
               }[dashView] || 'Dashboard'}
               onBack={backToHub}
@@ -839,10 +842,21 @@ export default function UserDashboardModal({
                       { icon: BarChart3, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Weak Topic Radar', desc: 'Weak topics and performance analytics', onClick: () => openSection('analytics') },
                       { icon: NotebookPen, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Mistake Diary', desc: `Review ${analyticsReport.summary.activeMistakesCount} wrong ${analyticsReport.summary.activeMistakesCount === 1 ? 'question' : 'questions'}`, onClick: () => openSection('mistake') },
                       { icon: Bookmark, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Bookmarks', desc: `${bookmarkCount} saved ${bookmarkCount === 1 ? 'question' : 'questions'}`, onClick: () => openSection('bookmarks') },
+                      { icon: Target, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'My Exams', desc: examPrefs.length ? examPrefs.map((id) => examById(id)?.label).filter(Boolean).join(', ') : 'Choose your exams to personalise your homepage', badge: examPrefs.length ? String(examPrefs.length) : undefined, onClick: () => openSection('exams') },
+                      { icon: RefreshCw, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Revision Due', desc: overallProgress.revisionDue ? `${overallProgress.revisionDue} chapters due for revision` : 'No revision due — keep reading', badge: overallProgress.revisionDue ? String(overallProgress.revisionDue) : undefined, onClick: () => openSection('revision') },
+                      { icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Progress & Continue', desc: `${overallProgress.testsDone} tests done · continue where you left off`, onClick: () => openSection('account') },
                     ],
                   },
                   {
-                    label: 'Rewards',
+                    label: 'Friends',
+                    tiles: [
+                      { icon: Users, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Friends Group Test', desc: 'Group wins, winner history and my rank', badge: 'FREE', onClick: () => openSection('friends') },
+                      { icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'My Rank', desc: 'Weekly All India leaderboard position', onClick: () => openSection('friends') },
+                      { icon: Gift, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Referral & Points', desc: 'Invite friends, earn points and free PRO', onClick: () => openSection('points') },
+                    ],
+                  },
+                  {
+                    label: 'Points & Pass',
                     tiles: [
                       { icon: Flame, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Study Streak', desc: `${streakInfo.activeStreak} ${streakInfo.activeStreak === 1 ? 'day' : 'days'} streak · badges and milestones`, onClick: () => openSection('streak') },
                       { icon: Wallet, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Points & Referral', desc: `Wallet ₹${getEffectiveWalletBalance(profile, user)} · invite friends, earn free PRO`, onClick: () => openSection('points') },
@@ -850,10 +864,9 @@ export default function UserDashboardModal({
                     ],
                   },
                   {
-                    label: 'Account',
+                    label: 'Settings',
                     tiles: [
                       { icon: User, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'My Account', desc: 'Progress, continue learning and AI Personal Mock', onClick: () => openSection('account') },
-                      { icon: Target, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'My Exams', desc: examPrefs.length ? examPrefs.map((id) => examById(id)?.label).filter(Boolean).join(', ') : 'Choose your exams to personalise your homepage', badge: examPrefs.length ? String(examPrefs.length) : undefined, onClick: () => openSection('exams') },
                       { icon: Settings, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Settings', desc: 'Leaderboard, alerts, offline pack and sync', onClick: () => openSection('settings') },
                       ...(isAdmin
                         ? [{ icon: ShieldCheck, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Admin Panel & CMS', desc: 'All admin services — users, payments, content, notifications and reports', badge: 'ADMIN', highlight: true, onClick: () => { onClose?.(); if (onNavigateTab) onNavigateTab('admin'); else window.location.assign('/admin'); } }]
@@ -876,6 +889,14 @@ export default function UserDashboardModal({
           {/* PROFILE TAB */}
           {dashView && activeTab === 'profile' && (
             <div className="space-y-4">
+              {inDash('friends') && <FriendsPanel onNavigateTab={onNavigateTab} onClose={onClose} />}
+              {inDash('revision') && (
+                <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4">
+                  <div className="text-base font-extrabold text-[#102A43]">Revision Due</div>
+                  <p className="text-[13px] text-[#5B6570] mt-1">{overallProgress.revisionDue ? `${overallProgress.revisionDue} chapters are due for revision. Open Smart Notes to revise them.` : 'No chapter is due for revision yet. Chapters appear here 7 days after you read them.'}</p>
+                  <button type="button" onClick={() => { onClose?.(); onNavigateTab?.('notes'); }} className="mt-3 min-h-[44px] px-4 rounded-xl bg-[#C24E0A] text-white rp-keep-white text-sm font-bold cursor-pointer">Open Smart Notes</button>
+                </div>
+              )}
               {inDash('exams') && (
                 <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DFE3E8] shadow-sm" aria-label="My exam preferences">
                   <div className="text-[16px] font-extrabold text-[#102A43]">My Exams</div>
@@ -1203,6 +1224,7 @@ export default function UserDashboardModal({
 
               </>)}
               {inDash('pass') && (<>
+              <PointsPassExtras user={user} profile={profile} hasPassPro={hasPassPro} onRefreshProfile={onRefreshProfile} onOpenPassPro={onOpenPassPro} onClose={onClose} />
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FFF3EA] via-rose-500/10 to-white border border-[#F0C9A8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">
@@ -1231,6 +1253,7 @@ export default function UserDashboardModal({
 
               </>)}
               {inDash('points') && (<>
+              <PointsPassExtras user={user} profile={profile} hasPassPro={hasPassPro} onRefreshProfile={onRefreshProfile} onOpenPassPro={onOpenPassPro} onClose={onClose} />
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-4 rounded-2xl bg-white border border-[#DFE3E8]">
                   <div className="flex items-center justify-between text-[#5B6570]">
@@ -1324,6 +1347,7 @@ export default function UserDashboardModal({
 
               </>)}
               {inDash('settings') && (<>
+              <SettingsExtras user={user} profile={profile} onRefreshProfile={onRefreshProfile} />
               {/* Offline Train Travel Mode + Official Exam Alert Push */}
               <div id="rp-dash-alerts" className="grid grid-cols-1 sm:grid-cols-2 gap-3 scroll-mt-4">
                 <div className="p-4 rounded-2xl bg-white border border-[#DFE3E8] shadow-sm flex flex-col justify-between gap-3">
@@ -1968,6 +1992,7 @@ export default function UserDashboardModal({
           {/* HISTORY TAB */}
           {dashView && activeTab === 'history' && (
             <div className="space-y-3">
+              <ScoreGraph attempts={attempts} />
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-[#102A43]">Completed Mock Tests ({attempts.length})</h3>
                 <button
