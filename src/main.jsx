@@ -13,6 +13,15 @@ import { initTheme } from './utils/theme';
 // user has accepted non-essential cookies (see src/analytics.js).
 initAnalytics();
 
+// Strip the cache-busting update parameter after an instant-update reload.
+try {
+  const u = new URL(window.location.href);
+  if (u.searchParams.has('_rpupdate')) {
+    u.searchParams.delete('_rpupdate');
+    window.history.replaceState(null, '', u.toString());
+  }
+} catch {}
+
 // Defense-in-depth HTTPS redirect for production domain
 if (
   typeof window !== 'undefined' &&
@@ -66,8 +75,9 @@ if (import.meta.env?.PROD && typeof navigator !== 'undefined' && 'serviceWorker'
       .then((reg) => {
         const checkForUpdate = () => reg.update().catch(() => {});
         checkForUpdate();
-        setInterval(checkForUpdate, 5 * 60 * 1000);
+        setInterval(checkForUpdate, 60 * 1000);
         window.addEventListener('focus', checkForUpdate);
+        window.addEventListener('pageshow', checkForUpdate);
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') checkForUpdate();
         });

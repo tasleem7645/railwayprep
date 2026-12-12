@@ -111,7 +111,7 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate' || url.pathname === '/live_notices_cache.json') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then((res) => {
           if (req.mode === 'navigate' && res && res.ok) {
             const copy = res.clone();

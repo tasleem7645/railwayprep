@@ -13,7 +13,7 @@
 export const BUILD_ID =
   typeof __RP_BUILD_ID__ !== 'undefined' ? __RP_BUILD_ID__ : 'dev';
 
-export const UPDATE_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+export const UPDATE_CHECK_INTERVAL_MS = 60 * 1000;
 export const UPDATE_AVAILABLE_EVENT = 'rp:update-available';
 
 const RELOAD_GUARD_PREFIX = 'rp_update_reloaded_';
@@ -48,7 +48,18 @@ export function reloadOnceForVersion(version) {
     if (sessionStorage.getItem(key)) return false;
     sessionStorage.setItem(key, String(Date.now()));
   } catch {}
-  window.location.reload();
+  // Cache-busting navigation: a plain reload can be answered from the
+  // browser HTTP cache / BFCache with the OLD html+JS, after which the
+  // once-per-version guard blocks any further attempt and the user stays
+  // on the old style. A unique query forces a fresh document; the app
+  // strips the parameter on boot (see main.jsx).
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.set('_rpupdate', version);
+    window.location.replace(url.toString());
+  } catch {
+    window.location.reload();
+  }
   return true;
 }
 

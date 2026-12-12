@@ -71,12 +71,18 @@ export default function UpdateManager({ critical = false }) {
     const onOnline = () => check();
     const onSwUpdate = () => check();
     window.addEventListener('focus', onFocus);
+    window.addEventListener('pageshow', onFocus); // BFCache restore
+    window.addEventListener('popstate', onFocus); // SPA back/forward
+    window.addEventListener('hashchange', onFocus);
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('online', onOnline);
     window.addEventListener(UPDATE_AVAILABLE_EVENT, onSwUpdate);
     return () => {
       clearInterval(interval);
       window.removeEventListener('focus', onFocus);
+      window.removeEventListener('pageshow', onFocus);
+      window.removeEventListener('popstate', onFocus);
+      window.removeEventListener('hashchange', onFocus);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('online', onOnline);
       window.removeEventListener(UPDATE_AVAILABLE_EVENT, onSwUpdate);
@@ -89,7 +95,10 @@ export default function UpdateManager({ critical = false }) {
   useEffect(() => {
     if (critical || !pendingVersion) return undefined;
     const t = setTimeout(() => maybeApply(pendingVersion), 1200);
-    return () => clearTimeout(t);
+    // If apply was deferred only because the user was typing in a search
+    // box, retry until it applies instead of waiting forever invisibly.
+    const retry = setInterval(() => maybeApply(pendingVersion), 4000);
+    return () => { clearTimeout(t); clearInterval(retry); };
   }, [critical, pendingVersion, maybeApply]);
 
   if (!pendingVersion) return null;
@@ -115,7 +124,7 @@ export default function UpdateManager({ critical = false }) {
       </div>
       <button
         type="button"
-        onClick={() => window.location.reload()}
+        onClick={() => { try { sessionStorage.removeItem('rp_update_reloaded_' + pendingVersion); } catch {} reloadOnceForVersion(pendingVersion); }}
         className="shrink-0 min-h-[42px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white text-sm font-semibold cursor-pointer touch-manipulation"
       >
         Refresh
