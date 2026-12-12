@@ -16,10 +16,10 @@ import {
   fetchShiftWiseAnalysis,
   enrichShifts,
   formatDeltaRange,
-  exportShiftAnalysisPdf,
   exportShiftAnalysisCsv,
 } from '../utils/shiftAnalysis';
 import { loadPreviousChecks } from '../utils/previousChecks';
+import { downloadShiftReportPdf } from '../utils/shiftReportPdf';
 
 /**
  * Shift-wise Marks Analysis — per-shift average marks, Easy / Moderate /
@@ -68,6 +68,8 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
   const [error, setError] = useState('');
   const [sort, setSort] = useState('date');
   const [copied, setCopied] = useState(false);
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
   const [retryKey, setRetryKey] = useState(0);
   const ownShiftRef = useRef(null);
   const scrolledRef = useRef(false);
@@ -110,6 +112,15 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
     return sorted;
   }, [data, sort]);
 
+  const PAGE_SIZE = 12;
+  const filteredShifts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return shifts;
+    return shifts.filter((s) => `${s.label} ${s.shortLabel} ${s.difficulty.label}`.toLowerCase().includes(q));
+  }, [shifts, query]);
+  const pageCount = Math.max(1, Math.ceil(filteredShifts.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const pageShifts = filteredShifts.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
   const hasOwnShift = shifts.some((s) => ownShiftKeys.has(s.shift_key));
   useEffect(() => {
     if (!loading && init.shift && hasOwnShift && !scrolledRef.current) {
@@ -247,7 +258,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
               </p>
             )}
             <div className="mt-4 space-y-3" role="img" aria-label={`Bar chart of average marks for ${shifts.length} shift(s)`}>
-              {shifts.map((s) => (
+              {pageShifts.map((s) => (
                 <div key={s.shift_key}>
                   <div className="flex items-baseline justify-between gap-2 text-[13px]">
                     <span className="font-semibold text-[#102A43] truncate">
@@ -279,9 +290,20 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             <p className="mt-3 text-[12px] text-[#5B6570]">Dashed line = overall average. Number in brackets = students in that shift sample.</p>
           </section>
 
-          <div className="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Sort shifts">
+          <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+            <label className="sr-only" htmlFor="swa-search">Search shift</label>
+            <input id="swa-search" type="search" value={query}
+              onChange={(e) => { setQuery(e.target.value); setPage(1); }}
+              placeholder="Search shift by date, time or difficulty..."
+              className="w-full sm:max-w-sm rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-3.5 py-2.5 text-[14px] font-semibold text-[#102A43] outline-none focus:border-[#C24E0A]" />
+            <p className="text-[13px] font-semibold text-[#5B6570]">
+              Showing {pageShifts.length} of {filteredShifts.length} shift(s)
+              {filteredShifts.length !== shifts.length ? ` (filtered from ${shifts.length})` : ''}
+            </p>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2" role="tablist" aria-label="Sort shifts">
             {[['date', 'Date'], ['easy', 'Easy → Tough'], ['tough', 'Tough → Easy']].map(([key, label]) => (
-              <button key={key} type="button" role="tab" aria-selected={sort === key} onClick={() => setSort(key)}
+              <button key={key} type="button" role="tab" aria-selected={sort === key} onClick={() => { setSort(key); setPage(1); }}
                 className={`px-3.5 py-2 rounded-full text-[13px] font-bold border ${sort === key ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-[#FFFFFF] text-[#33506E] border-[#C3CCD4]'}`}>
                 {label}
               </button>
@@ -289,7 +311,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
           </div>
 
           <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {shifts.map((s) => {
+            {pageShifts.map((s) => {
               const isOwn = ownShiftKeys.has(s.shift_key);
               return (
                 <article
@@ -351,13 +373,23 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             })}
           </div>
 
+          {pageCount > 1 && (
+            <nav className="mt-5 flex items-center justify-center gap-2" aria-label="Shift pages">
+              <button type="button" disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}
+                className="rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-3.5 py-2 text-[13px] font-extrabold text-[#102A43] disabled:opacity-40">Previous</button>
+              <span className="text-[13px] font-bold text-[#5B6570]">Page {safePage} of {pageCount}</span>
+              <button type="button" disabled={safePage >= pageCount} onClick={() => setPage(safePage + 1)}
+                className="rounded-xl border border-[#C3CCD4] bg-[#FFFFFF] px-3.5 py-2 text-[13px] font-extrabold text-[#102A43] disabled:opacity-40">Next</button>
+            </nav>
+          )}
+
           <section className={`${CARD} mt-5 p-5 sm:p-6 overflow-x-auto`} aria-label="Shift-wise marks table">
             <h2 className="flex items-center gap-2 text-[17px] font-extrabold text-[#102A43]">
               <Trophy className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Shift table
             </h2>
             <table className="mt-3 w-full text-[13.5px] min-w-[760px]">
               <thead>
-                <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570]">
+                <tr className="border-b border-[#DFE3E8] text-left text-[#5B6570] [&>th]:sticky [&>th]:top-0 [&>th]:bg-[#FFFFFF] [&>th]:z-10">
                   <th className="py-2 pr-2 font-bold">Shift</th>
                   <th className="py-2 px-2 font-bold text-right">Students</th>
                   <th className="py-2 px-2 font-bold text-right">Average</th>
@@ -370,7 +402,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                 </tr>
               </thead>
               <tbody>
-                {shifts.map((s) => (
+                {pageShifts.map((s) => (
                   <tr key={s.shift_key} className={`border-b border-[#EEF1F4] last:border-0 ${ownShiftKeys.has(s.shift_key) ? 'bg-[#FFF3EC]' : ''}`}>
                     <td className="py-2 pr-2 font-semibold text-[#102A43]">
                       {s.label}
@@ -394,9 +426,19 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             </table>
           </section>
 
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <section className={`${CARD} mt-5 p-5 sm:p-6`} aria-label="Download full report">
+            <h2 className="flex items-center gap-2 text-[18px] font-extrabold text-[#102A43]">
+              <Download className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
+              Download Full Report — All {shifts.length} Shift{shifts.length === 1 ? '' : 's'}
+            </h2>
+            <p className="mt-1.5 text-[13.5px] text-[#3D4A57]">
+              Professional PDF with cover summary, easiest/toughest shift, every shift in a
+              paginated table, methodology and disclaimer. Free, no login needed — for
+              students, teachers, bloggers and creators.
+            </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
             <button type="button" disabled={!data}
-              onClick={() => exportShiftAnalysisPdf({ examLabel: preset.label, examPreset, data, shifts })}
+              onClick={() => downloadShiftReportPdf({ examLabel: preset.label, examPreset, data, shifts })}
               className="inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#B34A08] disabled:opacity-50">
               <Download className="w-4 h-4" aria-hidden="true" /> Download PDF
             </button>
@@ -420,9 +462,10 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             </button>
           </div>
           <p className="mt-2 text-[12.5px] text-[#5B6570]">
-            PDF and CSV include the full shift table with sample sizes, methodology and date —
+            PDF and CSV include every shift ({shifts.length}) with sample sizes, methodology and date —
             useful for teachers, bloggers and cutoff analysis videos.
           </p>
+          </section>
         </>
       )}
 

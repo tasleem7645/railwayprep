@@ -364,6 +364,11 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
           </button>
         </div>
         <p className="mt-2 text-[12.5px] text-[#5B6570]">PDF and CSV include distribution, toppers and breakdowns — useful for teachers, bloggers and cutoff analysis.</p>
+        <a href={`/shift-wise-marks-analysis?exam=${examPreset}`}
+          onClick={(e) => { if (onNavigateTab) { e.preventDefault(); onNavigateTab('shift-wise-marks-analysis', { search: `?exam=${examPreset}` }); } }}
+          className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#102A43] px-4 py-2.5 text-[14px] font-extrabold text-white">
+          <Download className="w-4 h-4" aria-hidden="true" /> Shift-wise Report PDF — All Shifts
+        </a>
       </section>
 
       {/* Primary flow: paste answer-key link (same 1-action checker) */}
