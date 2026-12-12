@@ -42,6 +42,11 @@ export default function AdBanner({
 
   if (!adsense.enabled || hideAds) return null;
 
+  // No house-promo placeholder: until a real AdSense unit is configured
+  // (publisher ID + slot), the slot collapses completely — no empty box,
+  // no layout shift. Paid Pass Pro never reaches here (hideAds).
+  if (!shouldRenderAdUnit) return null;
+
   if (shouldRenderAdUnit) {
     return (
       <aside aria-label="Advertisement" className={`w-full overflow-hidden my-4 text-center min-h-[100px] bg-[var(--rp-surface)] border border-[var(--rp-border)] rounded-lg px-3 py-2 ${className}`}>

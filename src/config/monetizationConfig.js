@@ -158,12 +158,19 @@ export const MONETIZATION_CONFIG = {
   adsense: {
     enabled: true,
     publisherId: envAdSensePubId, // Set via VITE_ADSENSE_PUB_ID once AdSense approves railwayprep.com
+    // Slot placement rule: high-dwell pages only (notes reader, result,
+    // daily quiz/current affairs, vacancy/cutoff SEO, homepage below fold,
+    // mock-test list, leaderboard). Never test interface, payment or login.
+    // Shown to everyone except PAID Pass Pro (points/referral PRO sees ads).
     slots: {
       header: envAdSenseSlotHeader,
       headerBanner: envAdSenseSlotHeader,
       result: envAdSenseSlotResult,
       resultPageBanner: envAdSenseSlotResult,
       inFeedNative: envAdSenseSlotInFeed,
+      notes: envAdSenseSlotInFeed,
+      dailyQuiz: envAdSenseSlotInFeed,
+      seoInfo: envAdSenseSlotInFeed,
     },
     fallbackPromo: {
       showFallback: true,

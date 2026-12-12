@@ -193,7 +193,7 @@ function PointsPanel({lang,onOpenAuth}) {
     setBusy('redeem'); setMsg(''); setErr('');
     const {data,error}=await supabase.rpc('redeem_points');
     if (error) {
-      setErr(hi?'रिडीम नहीं हो सका। कृपया पुनः प्रयास करें।':'Redemption could not be completed. Please try again.');
+      setErr(error.message || (hi?'रिडीम नहीं हो सका। कृपया पुनः प्रयास करें।':'Redemption could not be completed. Please try again.'));
     } else {
       const until=data?.pass_pro_expires_at?new Date(data.pass_pro_expires_at).toLocaleDateString(hi?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
       setMsg(hi?`सफल रहा। 7 दिन का PRO सक्रिय कर दिया गया है${until?`, ${until} तक वैध`:''}।`:`Success. 7 days of PRO has been activated${until?`, valid until ${until}`:''}.`);
@@ -214,7 +214,7 @@ function PointsPanel({lang,onOpenAuth}) {
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 className="font-black text-[#102A43] text-lg">{hi?'आपके पॉइंट':'Your Points'}</h2>
-        <p className="text-sm text-[#3D4A57]">{hi?'100 पॉइंट = 7 दिन PRO। पॉइंट केवल प्रशासनिक स्वीकृति के बाद दिए जाते हैं।':'100 points = 7 days PRO. Points are awarded only after admin approval.'}</p>
+        <p className="text-sm text-[#3D4A57]">{hi?'100 पॉइंट = 7 दिन PRO, सभी टेस्ट अनलॉक (विज्ञापन दिखेंगे; केवल पेड Pass Pro विज्ञापन-मुक्त है)। महीने में एक बार रिडीम करें। पॉइंट केवल प्रशासनिक स्वीकृति के बाद दिए जाते हैं।':'100 points = 7 days PRO with all tests unlocked (ads still show; only paid Pass Pro is ad-free). Redeem once a month. Points are awarded only after admin approval.'}</p>
       </div>
       {state==='ready' && <p className="text-3xl font-black text-[#102A43]">{balance} <span className="text-sm font-bold text-[#5B6570]">/ 100</span></p>}
     </div>

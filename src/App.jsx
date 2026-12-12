@@ -875,7 +875,14 @@ export default function App() {
     ensureFullCatalogLoaded,
   ]);
 
-  const isPaidPro = Boolean(hasPassPro && profile?.pass_pro_plan === 'paid');
+  // Ad-free is a PAID-only benefit: paid_until is set only by verified
+  // payment. Points/referral PRO unlocks access but still sees ads.
+  // Legacy paid rows (before paid_until existed) fall back to plan+expiry.
+  const isPaidPro = Boolean(
+    profile?.paid_until
+      ? new Date(profile.paid_until) > new Date()
+      : hasPassPro && profile?.pass_pro_plan === 'paid'
+  );
 
   const openAuthPrompt = (msg = '') => {
     setAuthModalMessage(msg);
@@ -2077,6 +2084,11 @@ export default function App() {
               onOpenAuth={(msg) => openAuthPrompt(msg || '')}
               onNavigateTab={handleNavigateFromFooter}
             />
+          )}
+          {activeTab === 'leaderboard' && (
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+            </div>
           )}
           {activeTab === 'ai-personal-mock' && (
             <AiPersonalMockView

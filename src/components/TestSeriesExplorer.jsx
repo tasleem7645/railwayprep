@@ -1344,6 +1344,7 @@ export default function TestSeriesExplorer({
           )}
         </div>
       )}
+      <AdBanner slot="inFeedNative" onOpenPassPro={onOpenPassPro} onOpenPdfModal={onOpenPdfModal} hideAds={isPaidPro} />
     </div>
     </div>
   );

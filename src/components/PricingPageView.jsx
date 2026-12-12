@@ -23,7 +23,8 @@ const FEATURE_MATRIX = [
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs + Visuals' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads' },
   { name: 'Mistake Notebook SRS & Speed Radar Analytics', free: 'Basic Track', pro: 'Full SRS + Priority Support' },
-  { name: 'Ad-Free Distraction-Free Interface', free: 'Ad-Supported', pro: '100% Ad-Free (Paid VIP)' },
+  { name: 'Ad-Free Interface', free: 'Ad-Supported (free & points PRO)', pro: '100% Ad-Free (Paid Pass Pro only)' },
+  { name: 'Points PRO (100 points = 7 days, once a month)', free: 'All mocks & PYQs unlocked, ads shown', pro: 'Included + ad-free' },
 ];
 
 const PRICING_FAQS = [
@@ -39,7 +40,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Can I unlock Pass Pro without paying?',
-    a: `Yes! Shift 1 of every exam and complete NCERT Science chapter text notes are permanently free. During our launch campaign, inviting ${MONETIZATION_CONFIG.referral.requiredCount} verified friends unlocks a 90-day Pass Pro trial free (first ${MONETIZATION_CONFIG.referral.maxSeats} aspirants).`,
+    a: `Yes! Shift 1 of every exam and complete NCERT Science chapter text notes are permanently free. Inviting ${MONETIZATION_CONFIG.referral.requiredCount} verified friends unlocks a 90-day referral pass (first ${MONETIZATION_CONFIG.referral.maxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
   },
   {
     q: 'What happens if money is deducted and Pass Pro is not activated?',
@@ -107,7 +108,7 @@ export default function PricingPageView({
               Validity {annualPlan.validityDays} days · One-time payment · No auto-renewal · No hidden charges
             </p>
             <p className="mt-3 text-[14px] leading-relaxed text-white/85">
-              Complete bilingual CBT &amp; NCERT Science Vault with zero ads, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
+              Complete bilingual CBT &amp; NCERT Science Vault with zero ads on the paid plan, promo coupons (`RAIL10`), and unlimited A4 PDF downloads.
             </p>
             <ul className="mt-5 space-y-2.5 text-[14.5px] text-white/90">
               {[
@@ -115,7 +116,7 @@ export default function PricingPageView({
                 `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Custom Mini CBTs`,
                 'All 26 NCERT Class 9–10 Animated SVG Science Labs',
                 'Unlimited A4 Bilingual Solved PDF Exports + AI Tutor (Maha Pack)',
-                '100% Ad-Free VIP Reading & Test Mode',
+                '100% Ad-Free with Paid Pass Pro (points/referral PRO keeps ads)',
               ].map((pt) => (
                 <li key={pt} className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 shrink-0 text-[#F5C6A5]" aria-hidden="true" />

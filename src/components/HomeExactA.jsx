@@ -573,7 +573,7 @@ export default function HomeExactA({
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2EE59D]" aria-hidden="true" />
-                  Zero ads during practice sessions
+                  Zero ads with paid Pass Pro
                 </li>
               </ul>
             </div>

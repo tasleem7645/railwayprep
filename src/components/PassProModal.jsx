@@ -498,7 +498,7 @@ export default function PassProModal({
             </div>
             <h2 id="passpro-modal-title" className="text-2xl font-bold text-[#102A43]">Your Pass Pro Is Active</h2>
             <p className="text-xs text-[#3D4A57] leading-relaxed max-w-sm mx-auto">
-              All {TEST_COUNT_LABEL} CBT mock tests, NCERT Science labs and solved PDFs are unlocked on your account ({user?.email}), with an ad-free experience.
+              All {TEST_COUNT_LABEL} CBT mock tests, NCERT Science labs and solved PDFs are unlocked on your account ({user?.email}){profile?.pass_pro_plan === 'paid' ? ', with an ad-free experience' : '. Ads still show on points/referral PRO — paid Pass Pro removes them'}.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
               <button
@@ -604,7 +604,7 @@ export default function PassProModal({
                 RailwayPrep Pass Pro
               </h2>
               <p className="text-[13px] leading-relaxed text-[#3D4A57] mt-1">
-                All {TEST_COUNT_LABEL} mock tests, 21,483+ PYQs, solved PDFs and notes for one year — ad-free.
+                All {TEST_COUNT_LABEL} mock tests, 21,483+ PYQs, solved PDFs and notes for one year. Paid Pass Pro is ad-free; points/referral PRO keeps ads.
               </p>
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
                 <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8] text-[11px] font-bold">
