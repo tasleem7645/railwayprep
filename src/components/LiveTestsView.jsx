@@ -3,7 +3,7 @@ import { BookOpen, CalendarDays, HelpCircle, ListChecks, Radio, Trophy } from 'l
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import LiveTestCard from './LiveTestCard';
 import TelegramCta from './TelegramCta';
-import { getLiveTestSchedule, formatLiveWindow } from '../utils/liveTestSchedule';
+import { getLiveTestSchedule, formatLiveWindow, formatLiveDate } from '../utils/liveTestSchedule';
 import { LIVE_TEST_FAQS, buildFaqPageSchema, buildBreadcrumbListSchema, injectPageJsonLd } from '../utils/seoConfig';
 import { useLiveCatalog } from './useLiveCatalog';
 
@@ -17,7 +17,12 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
   const [nowMs, setNowMs] = useState(() => Date.now());
   // Hub landing first; a tile opens exactly one section with a back bar.
   const [section, setSection] = useState(null); // 'today' | 'subject' | 'upcoming' | 'leaderboard' | 'how' | 'faq'
+  // Nested depth: an upcoming-day / FAQ tile opens exactly that item.
+  const [nestedDay, setNestedDay] = useState(null);
+  const [nestedFaq, setNestedFaq] = useState(null);
   const openSection = (next) => {
+    setNestedDay(null);
+    setNestedFaq(null);
     setSection(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -149,22 +154,29 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
               <span className="w-9 h-9 rounded-[10px] bg-[#EFF5FB] flex items-center justify-center shrink-0"><CalendarDays className="w-5 h-5 text-[#102A43]" aria-hidden="true" /></span>
               Upcoming — Register for a Reminder
             </h2>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              {schedule.upcoming.map(
-                (day) =>
-                  day.full && (
-                    <LiveTestCard
-                      key={day.dateKey}
-                      slot={day.full}
-                      nowMs={nowMs}
-                      onStartMock={onStartMock}
-                      loadingTestId={loadingTestId}
-                      compact
-                      showDate
-                    />
-                  )
-              )}
-            </div>
+            {nestedDay ? (
+              <div className="space-y-4">
+                <ServiceBackBar backLabel="Upcoming Tests" title={nestedDay.full?.label} onBack={() => setNestedDay(null)} />
+                <LiveTestCard slot={nestedDay.full} nowMs={nowMs} onStartMock={onStartMock} loadingTestId={loadingTestId} showDate />
+              </div>
+            ) : (
+              <ServiceHub
+                title="Choose a Day"
+                subtitle="Register for a reminder, or open a day to see its paper."
+                ariaLabel="Upcoming live test days"
+                groups={[{
+                  label: 'Next 3 Days',
+                  tiles: schedule.upcoming.filter((day) => day.full).map((day) => ({
+                    icon: CalendarDays,
+                    tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                    title: day.full.label || 'Live Mock Test',
+                    desc: `${formatLiveDate(day.dateKey)} · ${formatLiveWindow()} IST · ${day.full.baseTest?.title || ''}`,
+                    badge: 'Register',
+                    onClick: () => setNestedDay(day),
+                  })),
+                }]}
+              />
+            )}
           </section>
           )}
 
@@ -197,21 +209,18 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
           <li>Submit to see your score, accuracy, live rank and percentile from real recorded attempts.</li>
           <li>Review solutions, check why marks were lost, and challenge a friend on the same paper.</li>
         </ol>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => onNavigateTab?.('mock-tests')}
-            className="min-h-[48px] px-5 py-2.5 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
-          >
-            All Mock Tests
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateTab?.('daily-quiz')}
-            className="min-h-[48px] px-5 py-2.5 rounded-[10px] bg-white hover:bg-[#EFF5FB] border border-[#D7E2EE] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
-          >
-            Daily Quiz
-          </button>
+        <div className="mt-5">
+          <ServiceHub
+            title="Start Practising"
+            ariaLabel="Practice options"
+            groups={[{
+              label: 'Practice',
+              tiles: [
+                { icon: ListChecks, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'All Mock Tests', desc: 'Full CBT-pattern railway mock tests', badge: 'Free', onClick: () => onNavigateTab?.('mock-tests') },
+                { icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Daily Quiz', desc: "Today's free bilingual quiz with solutions", badge: 'Free', onClick: () => onNavigateTab?.('daily-quiz') },
+              ],
+            }]}
+          />
         </div>
         <TelegramCta
           placement="live-tests"
@@ -225,14 +234,33 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
       {section === 'faq' && (
       <section aria-label="Live test FAQs" className="mt-6 max-w-3xl bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7">
         <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">Frequently asked questions</h2>
-        <div className="mt-3 divide-y divide-[#EDF2F7]">
-          {LIVE_TEST_FAQS.map((faq) => (
-            <details key={faq.q} className="py-3">
-              <summary className="cursor-pointer font-semibold text-[14.5px] text-[#102A43] min-h-[32px]">{faq.q}</summary>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#3D4A57]">{faq.a}</p>
-            </details>
-          ))}
-        </div>
+        {nestedFaq ? (
+          <div className="mt-4 space-y-4">
+            <ServiceBackBar backLabel="All Questions" onBack={() => setNestedFaq(null)} />
+            <div>
+              <h3 className="font-bold text-[15px] text-[#102A43]">{nestedFaq.q}</h3>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-[#3D4A57]">{nestedFaq.a}</p>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-4">
+            <ServiceHub
+              title="Choose a Question"
+              subtitle={`${LIVE_TEST_FAQS.length} common questions about live tests.`}
+              ariaLabel="Live test questions"
+              groups={[{
+                label: 'Questions',
+                tiles: LIVE_TEST_FAQS.map((faq) => ({
+                  icon: HelpCircle,
+                  tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: faq.q,
+                  desc: 'Tap to read the answer',
+                  onClick: () => setNestedFaq(faq),
+                })),
+              }]}
+            />
+          </div>
+        )}
         <p className="mt-4 text-[12.5px] text-[#68707A]">
           RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or
           the Railway Recruitment Boards. Live ranks are calculated only from real recorded attempts on

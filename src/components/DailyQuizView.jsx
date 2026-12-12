@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Zap, Clock, ArrowRight, Trophy,
-  CheckCircle2, XCircle, RotateCcw,
-  Check, X, Flame, Calendar, Share2, Globe, Play, Swords, Send, Newspaper, Target
+  CheckCircle2, XCircle,
+  Check, X, Flame, Calendar, Share2, Globe, Swords, Send, Newspaper, Target
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getVisibleDailyQuizzes, istTodayIso } from '../data/dailyQuizzesData';
@@ -353,83 +353,40 @@ export default function DailyQuizView({
       )}
 
       {section === 'more' && (
-        <nav aria-label="More practice" className="rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-6 flex flex-col gap-1 text-[15px]">
-          <a href="/mock-tests" className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">Full CBT mock tests</a>
-          <a href="/pyq-explorer" className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">Topic-wise PYQs</a>
-          <a href="/rrb-alp" className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">RRB ALP</a>
-          <a href="/rrb-ntpc" className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">RRB NTPC</a>
-          <a href="/rrb-group-d" className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">RRB Group D</a>
-          <a href={MONETIZATION_CONFIG.community.telegramChannelUrl} target="_blank" rel="noopener noreferrer" className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">
-            Daily quiz on Telegram ({MONETIZATION_CONFIG.community.telegramChannelName})
-          </a>
-        </nav>
+        <ServiceHub
+          title={hi ? 'और अभ्यास चुनें' : 'Choose More Practice'}
+          subtitle={hi ? 'मॉक टेस्ट, PYQ और परीक्षा पेज — सब मुफ़्त।' : 'Mock tests, PYQs and exam pages — all free.'}
+          ariaLabel="More practice"
+          groups={[
+            { label: hi ? 'अभ्यास' : 'Practice', tiles: [
+              { icon: Target, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Full CBT Mock Tests', desc: 'TCS-pattern railway mock tests', badge: 'Free', href: '/mock-tests' },
+              { icon: Newspaper, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Topic-wise PYQs', desc: 'Previous-year questions by topic', badge: 'Free', href: '/pyq-explorer' },
+            ]},
+            { label: hi ? 'परीक्षा पेज' : 'Exam Pages', tiles: [
+              { icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'RRB ALP', desc: 'ALP mocks, PYQs and syllabus', href: '/rrb-alp' },
+              { icon: Zap, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'RRB NTPC', desc: 'NTPC mocks, PYQs and syllabus', href: '/rrb-ntpc' },
+              { icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'RRB Group D', desc: 'Group D mocks, PYQs and syllabus', href: '/rrb-group-d' },
+              { icon: Send, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: hi ? 'Telegram पर डेली क्विज़' : 'Daily Quiz on Telegram', desc: MONETIZATION_CONFIG.community.telegramChannelName, href: MONETIZATION_CONFIG.community.telegramChannelUrl },
+            ]},
+          ]}
+        />
       )}
 
       {/* Tab 1: Today's Quizzes */}
-      {section === 'today' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {todayQuizzes.map(quiz => (
-            <div
-              key={quiz.id}
-              className="min-w-0 p-5 sm:p-6 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43] text-[10px] font-black uppercase tracking-wide">
-                    {quiz.tag}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[10px] font-black uppercase tracking-wide">Free</span>
-                  {quiz.date && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#C24E0A] text-[10px] font-black uppercase tracking-wide">
-                      {quiz.date === todayIso ? (hi ? 'आज नया' : 'New today') : quizDateLabel(quiz)}
-                    </span>
-                  )}
-                </div>
-
-                <h3 className="text-lg font-bold text-[#102A43] leading-snug mb-1 break-words">
-                  <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation hover:underline">{quiz.title}</button>
-                </h3>
-                <p className="text-[13px] leading-relaxed text-[#5B6570] line-clamp-2 mb-4 break-words">
-                  {quiz.subTitle}
-                </p>
-
-                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] text-center mb-4 w-full cursor-pointer touch-manipulation">
-                  <span className="block min-w-0">
-                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Questions</span>
-                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.questionsCount} Qs</span>
-                  </span>
-                  <span className="block min-w-0">
-                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Marks</span>
-                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.maxMarks} Marks</span>
-                  </span>
-                  <span className="block min-w-0">
-                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Time</span>
-                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.durationMins} Mins</span>
-                  </span>
-                </button>
-
-                <div className="text-[12px] text-[#3D4A57] space-y-1.5 mb-5">
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" />
-                    <span>Bilingual (English &amp; हिन्दी)</span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" />
-                    <span>Instant scorecard and solution review</span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => openQuiz(quiz)}
-                className="w-full min-h-[48px] py-3 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors"
-              >
-                <Play className="w-4 h-4 fill-white shrink-0" />
-                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Start Daily Quiz'}</span>
-              </button>
-            </div>
-          ))}
-        </div>
+      {section === 'today' && todayQuizzes.length > 0 && (
+        <ServiceHub
+          title={hi ? 'आज के क्विज़' : "Today's Quizzes"}
+          subtitle={hi ? 'द्विभाषी (हिंदी + English) · तुरंत स्कोरकार्ड और हल' : 'Bilingual (Hindi + English) · instant scorecard and solutions'}
+          ariaLabel="Today's Quizzes"
+          groups={[{ label: hi ? 'क्विज़' : 'Quizzes', tiles: todayQuizzes.map((quiz) => ({
+            icon: Zap,
+            tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+            title: quiz.title,
+            desc: `${quiz.questionsCount} ${hi ? 'प्रश्न' : 'questions'} · ${quiz.maxMarks} ${hi ? 'अंक' : 'marks'} · ${quiz.durationMins} ${hi ? 'मिनट' : 'mins'}${quiz.date ? ` · ${quizDateLabel(quiz)}` : ''}`,
+            badge: getSavedSession(dailyQuizSessionId(quiz.id)) ? (hi ? 'जारी रखें' : 'Resume') : 'Free',
+            onClick: () => openQuiz(quiz),
+          })) }]}
+        />
       )}
 
       {section === 'today' && todayQuizzes.length === 0 && (
@@ -437,57 +394,20 @@ export default function DailyQuizView({
       )}
 
       {/* Tab 2: Archive */}
-      {section === 'archive' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {archiveQuizzes.map(quiz => (
-            <div
-              key={quiz.id}
-              className="min-w-0 p-5 sm:p-6 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#5B6570] text-[10px] font-black uppercase tracking-wide">
-                    {quiz.tag}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[10px] font-black uppercase tracking-wide">Free</span>
-                  {quiz.date && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF2F6] text-[#5B6570] text-[10px] font-black uppercase tracking-wide">{quizDateLabel(quiz)}</span>
-                  )}
-                </div>
-
-                <h3 className="text-lg font-bold text-[#102A43] leading-snug mb-1 break-words">
-                  <button type="button" onClick={() => openQuiz(quiz)} className="text-left cursor-pointer touch-manipulation hover:underline">{quiz.title}</button>
-                </h3>
-                <p className="text-[13px] leading-relaxed text-[#5B6570] line-clamp-2 mb-4 break-words">
-                  {quiz.subTitle}
-                </p>
-
-                <button type="button" onClick={() => openQuiz(quiz)} aria-label={quiz.title} className="grid grid-cols-3 gap-2 py-3 px-2 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] text-center mb-4 w-full cursor-pointer touch-manipulation">
-                  <span className="block min-w-0">
-                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Questions</span>
-                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.questionsCount} Qs</span>
-                  </span>
-                  <span className="block min-w-0">
-                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Marks</span>
-                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.maxMarks} Marks</span>
-                  </span>
-                  <span className="block min-w-0">
-                    <span className="block text-[#5B6570] text-[10px] font-semibold break-words">Time</span>
-                    <span className="block font-extrabold text-[#102A43] text-sm mt-0.5">{quiz.durationMins} Mins</span>
-                  </span>
-                </button>
-              </div>
-
-              <button
-                onClick={() => openQuiz(quiz)}
-                className="w-full min-h-[48px] py-3 rounded-xl bg-white hover:bg-[#FFF3EC] text-[#C24E0A] font-black text-sm flex items-center justify-center gap-2 border border-[#C24E0A] cursor-pointer transition-colors"
-              >
-                <RotateCcw className="w-4 h-4 shrink-0" />
-                <span>{getSavedSession(dailyQuizSessionId(quiz.id)) ? `Resume Quiz — Question ${(getSavedSession(dailyQuizSessionId(quiz.id)).currentIndex || 0) + 1}` : 'Re-attempt Past Quiz'}</span>
-              </button>
-            </div>
-          ))}
-        </div>
+      {section === 'archive' && archiveQuizzes.length > 0 && (
+        <ServiceHub
+          title={hi ? 'आर्काइव क्विज़' : 'Archive Quizzes'}
+          subtitle={hi ? 'द्विभाषी (हिंदी + English) · तुरंत स्कोरकार्ड और हल' : 'Bilingual (Hindi + English) · instant scorecard and solutions'}
+          ariaLabel="Archive Quizzes"
+          groups={[{ label: hi ? 'क्विज़' : 'Quizzes', tiles: archiveQuizzes.map((quiz) => ({
+            icon: Zap,
+            tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+            title: quiz.title,
+            desc: `${quiz.questionsCount} ${hi ? 'प्रश्न' : 'questions'} · ${quiz.maxMarks} ${hi ? 'अंक' : 'marks'} · ${quiz.durationMins} ${hi ? 'मिनट' : 'mins'}${quiz.date ? ` · ${quizDateLabel(quiz)}` : ''}`,
+            badge: getSavedSession(dailyQuizSessionId(quiz.id)) ? (hi ? 'जारी रखें' : 'Resume') : 'Free',
+            onClick: () => openQuiz(quiz),
+          })) }]}
+        />
       )}
 
       {section === 'archive' && archiveQuizzes.length === 0 && (
@@ -509,25 +429,18 @@ export default function DailyQuizView({
             {hi ? 'सभी देखें' : 'View all'}
           </a>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {caPreview.map((cap) => (
-            <a
-              key={cap.id}
-              href={hi ? '/hi/current-affairs' : '/current-affairs'}
-              onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'hi/current-affairs' : 'current-affairs'); } }}
-              className="block min-w-0 p-5 rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C24E0A] transition-colors"
-            >
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43] text-[10px] font-black uppercase tracking-wide">{cap.tag}</span>
-              <h3 className="mt-2.5 text-[16px] font-bold text-[#102A43] leading-snug break-words">{hi ? cap.titleHi : cap.titleEn}</h3>
-              <p className="mt-1.5 text-[13px] text-[#5B6570] leading-relaxed line-clamp-2 break-words">
-                {(hi && cap.pointsHi?.length ? cap.pointsHi : cap.points)?.[0]}
-              </p>
-              <p className="mt-2.5 text-[11px] font-bold text-[#5B6570]">
-                {cap.date ? formatEntryDate(cap, lang) : (hi ? `रिवीज़न कैप्सूल · ${cap.dateLabel}` : `Revision capsule · ${cap.dateLabel}`)}
-              </p>
-            </a>
-          ))}
-        </div>
+        <ServiceHub
+          title={hi ? 'नवीनतम कैप्सूल' : 'Latest Capsules'}
+          ariaLabel={hi ? 'करंट अफेयर्स कैप्सूल' : 'Current affairs capsules'}
+          groups={[{ label: hi ? 'कैप्सूल' : 'Capsules', tiles: caPreview.map((cap) => ({
+            icon: Newspaper,
+            tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+            title: hi ? cap.titleHi : cap.titleEn,
+            desc: `${cap.tag} · ${cap.date ? formatEntryDate(cap, lang) : cap.dateLabel}`,
+            badge: cap.tag,
+            href: hi ? '/hi/current-affairs' : '/current-affairs',
+          })) }]}
+        />
       </section>
       )}
 

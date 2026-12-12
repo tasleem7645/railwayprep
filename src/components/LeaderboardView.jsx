@@ -20,12 +20,6 @@ import {
  * signed-in student's own profile values when set.
  */
 
-const TABS = [
-  ['all-india', 'All India'],
-  ['zone', 'Zone-wise'],
-  ['category', 'Category'],
-];
-
 const CATEGORIES = PROFILE_CATEGORY_OPTIONS.map((c) => c.value);
 
 function initials(name = '') {
@@ -134,6 +128,43 @@ function RankRow({ row }) {
         )}
       </span>
     </li>
+  );
+}
+
+/**
+ * Nested checker-style selectable tiles for leaderboard filters:
+ * grouped tiles (icon, title, one line, badge); the selected tile
+ * carries a check badge. Filtering stays one tap, as before.
+ */
+function OptionTiles({ label, options, value, onChange, ariaLabel }) {
+  return (
+    <div className="space-y-2.5">
+      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">{label}</h4>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label={ariaLabel || label}>
+        {options.map((o) => {
+          const Icon = o.icon;
+          const selected = value === o.value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(o.value)}
+              className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors ${selected ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
+            >
+              <span className="flex items-start justify-between gap-2">
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${o.tint || 'bg-[#EEF5FC] text-[#1D6FB8]'}`}>
+                  {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
+                </span>
+                {selected ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span> : o.badge ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span> : null}
+              </span>
+              <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{o.title}</span>
+              <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{o.desc}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -371,85 +402,64 @@ export default function LeaderboardView({ user = null, profile = null, attemptSu
         <span className="shrink-0 rounded-xl bg-[#C24E0A] px-3.5 py-2 text-[13px] font-extrabold text-white">View</span>
       </a>
 
-      {/* Scope tabs */}
-      <div
-        className="mt-5 grid grid-cols-3 gap-1 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-1.5"
-        role="tablist"
-        aria-label="Leaderboard scope"
-      >
-        {TABS.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            role="tab"
-            aria-selected={tab === value}
-            onClick={() => setTab(value)}
-            className={`min-h-[46px] rounded-xl px-2 text-[14.5px] sm:text-[16px] font-bold cursor-pointer transition-colors ${
-              tab === value ? 'bg-[#102A43] text-white' : 'text-[#5B6B7C] hover:text-[#102A43]'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      {/* Period + filters */}
-      <div className="mt-3.5 flex flex-wrap items-center gap-2">
-        <div className="flex rounded-full border border-[#DCE6F0] bg-white overflow-hidden" role="group" aria-label="Leaderboard period">
-          {[
-            ['daily', 'Today'],
-            ['weekly', 'This Week'],
-          ].map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={period === value}
-              onClick={() => setPeriod(value)}
-              className={`min-h-[38px] px-3.5 text-[13px] font-bold cursor-pointer ${
-                period === value ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'text-[#5B6B7C] hover:text-[#102A43]'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
+      {/* Nested filter tiles: scope, period, then zone or category */}
+      <div className="mt-5 space-y-4">
+        <OptionTiles
+          label="Leaderboard Scope"
+          ariaLabel="Leaderboard scope"
+          value={tab}
+          onChange={setTab}
+          options={[
+            { value: 'all-india', icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'All India', desc: 'Overall ranking across all RRB zones', badge: 'Live' },
+            { value: 'zone', icon: MapPin, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Zone-wise', desc: 'Rank within your RRB zone' },
+            { value: 'category', icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Category', desc: 'UR, OBC, EWS, SC and ST rankings' },
+          ]}
+        />
+        <OptionTiles
+          label="Period"
+          ariaLabel="Leaderboard period"
+          value={period}
+          onChange={setPeriod}
+          options={[
+            { value: 'daily', icon: CalendarDays, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Today', desc: 'Best scores recorded today' },
+            { value: 'weekly', icon: CalendarRange, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'This Week', desc: 'Best scores in the last 7 days' },
+          ]}
+        />
         {tab === 'zone' && (
-          <label className="flex items-center gap-2 text-[13px] font-semibold text-[#5B6B7C]">
-            Zone
-            <select
-              value={zoneFilter}
-              onChange={(e) => chooseZone(e.target.value)}
-              className="min-h-[38px] rounded-full border border-[#DCE6F0] bg-white px-3 text-[13px] font-bold text-[#102A43] cursor-pointer"
-            >
-              <option value="all">All Zones</option>
-              {PROFILE_ZONE_OPTIONS.map((z) => (
-                <option key={z.value} value={z.value}>
-                  {z.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <OptionTiles
+            label="RRB Zone"
+            ariaLabel="Zone filter"
+            value={zoneFilter}
+            onChange={chooseZone}
+            options={[
+              { value: 'all', icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'All Zones', desc: 'Every RRB zone together' },
+              ...PROFILE_ZONE_OPTIONS.map((z) => ({
+                value: z.value,
+                icon: MapPin,
+                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                title: z.label,
+                desc: 'Zone-wise ranking',
+              })),
+            ]}
+          />
         )}
-
         {tab === 'category' && (
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Category filter">
-            {['all', ...CATEGORIES].map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={categoryFilter === c}
-                onClick={() => chooseCategory(c)}
-                className={`min-h-[38px] px-3 rounded-full border text-[13px] font-bold cursor-pointer ${
-                  categoryFilter === c
-                    ? 'bg-[#102A43] border-[#102A43] text-white'
-                    : 'bg-white border-[#DCE6F0] text-[#5B6B7C] hover:text-[#102A43]'
-                }`}
-              >
-                {c === 'all' ? 'All' : c}
-              </button>
-            ))}
-          </div>
+          <OptionTiles
+            label="Category"
+            ariaLabel="Category filter"
+            value={categoryFilter}
+            onChange={chooseCategory}
+            options={[
+              { value: 'all', icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'All Categories', desc: 'Every category together' },
+              ...CATEGORIES.map((c) => ({
+                value: c,
+                icon: Users,
+                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                title: c,
+                desc: `${c} category ranking`,
+              })),
+            ]}
+          />
         )}
       </div>
 

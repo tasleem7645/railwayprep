@@ -37,10 +37,17 @@ export default function DailyAffairsView({
   // Hub landing first; a tile opens exactly one section with a back bar.
   const [section, setSection] = useState(null); // 'today' | 'quiz' | 'practice' | 'archive' | 'railway' | 'topics' | 'more'
   const openSection = (next) => {
+    setNestedMonth(null);
+    setNestedCapsule(null);
+    setTopicOpen(false);
     setSection(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const [quizAnswers, setQuizAnswers] = useState({});
+  // Nested depth: a month / topic / capsule tile opens exactly that item.
+  const [nestedMonth, setNestedMonth] = useState(null);
+  const [nestedCapsule, setNestedCapsule] = useState(null);
+  const [topicOpen, setTopicOpen] = useState(false);
 
   const tags = ['All', ...new Set(entries.map((c) => c.tag))];
   const visibleCapsules = entries.filter((c) =>
@@ -268,24 +275,54 @@ export default function DailyAffairsView({
       )}
 
       {section === 'archive' && (
-        <div className="space-y-7">
+        <div className="space-y-5">
           {archiveMonths.length === 0 ? (
             <p className="text-sm text-[#5B6570]">{hi ? 'आर्काइव में अभी कोई दिनांकित कैप्सूल नहीं है।' : 'No dated capsules in the archive yet.'}</p>
-          ) : archiveMonths.map((group) => (
-            <div key={group.label} className="space-y-4">
-              <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43]">{group.label}</h2>
+          ) : nestedMonth ? (
+            <>
+              <ServiceBackBar backLabel={hi ? 'सभी महीने' : 'All Months'} title={nestedMonth.label} onBack={() => setNestedMonth(null)} />
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                {group.entries.map((cap) => renderCapsule(cap))}
+                {nestedMonth.entries.map((cap) => renderCapsule(cap))}
               </div>
-            </div>
-          ))}
+            </>
+          ) : (
+            <ServiceHub
+              title={hi ? 'महीना चुनें' : 'Choose a Month'}
+              subtitle={hi ? `${datedEntries.length} दिनांकित कैप्सूल` : `${datedEntries.length} dated capsules`}
+              ariaLabel={hi ? 'आर्काइव महीने' : 'Archive months'}
+              groups={[{ label: hi ? 'महीने' : 'Months', tiles: archiveMonths.map((group) => ({
+                icon: Archive,
+                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                title: group.label,
+                desc: hi ? `${group.entries.length} कैप्सूल` : `${group.entries.length} ${group.entries.length === 1 ? 'capsule' : 'capsules'}`,
+                badge: String(group.entries.length),
+                onClick: () => setNestedMonth(group),
+              })) }]}
+            />
+          )}
         </div>
       )}
 
       {section === 'railway' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {railwayEntries.map((cap) => renderCapsule(cap))}
-        </div>
+        nestedCapsule ? (
+          <div className="space-y-5">
+            <ServiceBackBar backLabel={hi ? 'रेलवे कैप्सूल' : 'Railway Capsules'} onBack={() => setNestedCapsule(null)} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">{renderCapsule(nestedCapsule)}</div>
+          </div>
+        ) : (
+          <ServiceHub
+            title={hi ? 'कैप्सूल चुनें' : 'Choose a Capsule'}
+            ariaLabel="Revision capsules"
+            groups={[{ label: 'Railway News & GK', tiles: railwayEntries.map((cap) => ({
+              icon: Newspaper,
+              tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+              title: hi ? cap.titleHi : cap.titleEn,
+              desc: `${cap.date ? formatEntryDate(cap, lang) : cap.dateLabel} · ${(cap.points || []).length} ${hi ? 'मुख्य बिंदु' : 'key points'}`,
+              badge: cap.tag,
+              onClick: () => setNestedCapsule(cap),
+            })) }]}
+          />
+        )
       )}
 
       {section === 'quiz' && (
@@ -320,27 +357,31 @@ export default function DailyAffairsView({
       )}
 
       {section === 'topics' && (
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center gap-2">
-            {tags.map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setSelectedTag(t)}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border transition-colors ${
-                  selectedTag === t
-                    ? 'bg-[#102A43] text-white border-[#102A43]'
-                    : 'bg-white border-[#C3CCD4] text-[#3D4A57] hover:border-[#102A43] hover:text-[#102A43]'
-                }`}
-              >
-                {t}
-              </button>
-            ))}
+        topicOpen ? (
+          <div className="space-y-5">
+            <ServiceBackBar backLabel={hi ? 'सभी विषय' : 'All Topics'} title={selectedTag === 'All' ? (hi ? 'सभी कैप्सूल' : 'All Capsules') : selectedTag} onBack={() => setTopicOpen(false)} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {visibleCapsules.map((cap) => renderCapsule(cap))}
+            </div>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {visibleCapsules.map((cap) => renderCapsule(cap))}
-          </div>
-        </div>
+        ) : (
+          <ServiceHub
+            title={hi ? 'विषय चुनें' : 'Choose a Topic'}
+            subtitle={hi ? `${tags.length - 1} विषय · ${entries.length} कैप्सूल` : `${tags.length - 1} topics · ${entries.length} capsules`}
+            ariaLabel={hi ? 'कैप्सूल विषय' : 'Capsule topics'}
+            groups={[{ label: hi ? 'विषय' : 'Topics', tiles: tags.map((t) => {
+              const count = t === 'All' ? entries.length : entries.filter((c) => c.tag === t).length;
+              return {
+                icon: Layers,
+                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                title: t === 'All' ? (hi ? 'सभी कैप्सूल' : 'All Capsules') : t,
+                desc: hi ? `${count} रिवीज़न कैप्सूल` : `${count} revision ${count === 1 ? 'capsule' : 'capsules'}`,
+                badge: String(count),
+                onClick: () => { setSelectedTag(t); setTopicOpen(true); },
+              };
+            }) }]}
+          />
+        )
       )}
 
       {section === 'practice' && (
@@ -417,12 +458,20 @@ export default function DailyAffairsView({
 
       {section === 'more' && (
         <div className="space-y-5">
-          <nav aria-label="More practice" className="rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-6 flex flex-col gap-1 text-[15px]">
-            <a href="/daily-quiz" onClick={(e) => nav(e, 'daily-quiz')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'डेली क्विज़' : 'Daily quiz'}</a>
-            <a href="/mock-tests" onClick={(e) => nav(e, 'mock-tests')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'मुफ़्त मॉक टेस्ट' : 'Free mock tests'}</a>
-            <a href="/pyq/indian-polity" onClick={(e) => nav(e, 'pyq/indian-polity')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'राजव्यवस्था PYQ' : 'Indian Polity PYQs'}</a>
-            <a href="/pyq/awards-sports-books" onClick={(e) => nav(e, 'pyq/awards-sports-books')} className="min-h-[48px] flex items-center font-semibold text-[#1D6FB8] hover:underline">{hi ? 'पुरस्कार-खेल PYQ' : 'Awards & Sports PYQs'}</a>
-          </nav>
+          <ServiceHub
+            title={hi ? 'और अभ्यास चुनें' : 'Choose More Practice'}
+            ariaLabel="More practice"
+            groups={[
+              { label: hi ? 'अभ्यास' : 'Practice', tiles: [
+                { icon: Zap, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: hi ? 'डेली क्विज़' : 'Daily Quiz', desc: hi ? 'आज का मुफ़्त द्विभाषी क्विज़' : "Today's free bilingual quiz", badge: 'Free', onClick: (e) => nav(e, 'daily-quiz') },
+                { icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: hi ? 'मुफ़्त मॉक टेस्ट' : 'Free Mock Tests', desc: hi ? 'CBT-पैटर्न रेलवे मॉक टेस्ट' : 'CBT-pattern railway mock tests', badge: 'Free', onClick: (e) => nav(e, 'mock-tests') },
+              ]},
+              { label: 'PYQs', tiles: [
+                { icon: Target, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: hi ? 'राजव्यवस्था PYQ' : 'Indian Polity PYQs', desc: hi ? 'विषय अनुसार पिछले वर्ष के प्रश्न' : 'Topic-wise previous-year questions', onClick: (e) => nav(e, 'pyq/indian-polity') },
+                { icon: Target, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: hi ? 'पुरस्कार-खेल PYQ' : 'Awards & Sports PYQs', desc: hi ? 'विषय अनुसार पिछले वर्ष के प्रश्न' : 'Topic-wise previous-year questions', onClick: (e) => nav(e, 'pyq/awards-sports-books') },
+              ]},
+            ]}
+          />
       {/* Telegram + Mock Footer CTA */}
       <div className="space-y-3">
         <TelegramCta

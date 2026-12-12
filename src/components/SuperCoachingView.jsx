@@ -16,7 +16,6 @@ import AiInlineActionCard from './AiInlineActionCard';
 import ContinueReadingCard from './ContinueReadingCard';
 import { getLatestReadingProgress, loadReadingProgressMap } from '../utils/readingProgress';
 import ImportantPointsView from './ImportantPointsView';
-import { StepPathBar, StepOptions } from './navigation/CascadeSelector';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { countImportantPoints } from '../utils/importantPoints';
 import InfographicTemplateSVG from './infographics/InfographicTemplateSVG';
@@ -121,6 +120,9 @@ export default function SuperCoachingView({
     return SUPER_COACHING_DATA[0];
   });
   const [showExportModal, setShowExportModal] = useState(false);
+  // Shortcut notes: tiles first; clicking a tile opens that note's reader
+  // with a back bar. Direct Reasoning / GK deep links open the reader.
+  const [noteReaderOpen, setNoteReaderOpen] = useState(() => String(initialHubMode || '').startsWith('shortcuts'));
   const [copiedAll, setCopiedAll] = useState(false);
 
   const isPdfUnlocked = hasPassPro;
@@ -140,7 +142,8 @@ export default function SuperCoachingView({
       } else {
         setVaultFlow(true);
       }
-      // Preselected subject: land on the content step, path bar on top.
+      // Preselected subject: land on the content step, back bar on top.
+      setNoteReaderOpen(true);
       setNotesStep('content');
       return;
     }
@@ -249,29 +252,15 @@ export default function SuperCoachingView({
     return Math.round(total / live.length);
   };
 
-  const renderChapterProgress = (hub, ch) => {
-    if (ch.status !== 'live') return null;
+  // Checker-tile badge for a chapter: real status / reading progress.
+  const chapterBadge = (hub, ch, revised) => {
+    if (loadingChapterId === ch.id) return 'Loading';
+    if (ch.status !== 'live') return 'Coming soon';
+    if (revised) return 'Revised';
     const entry = chapterProgress(hub, ch.id);
-    const pct = entry?.completed ? 100 : Math.min(100, Math.max(0, entry?.progressPct || 0));
-    const started = Boolean(entry && (pct > 0 || entry.sectionId));
-    return (
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px] font-bold">
-          <span className={entry?.completed ? 'text-[#1E7A46]' : started ? 'text-[#C24E0A]' : 'text-[#5B6570]'}>
-            {entry?.completed ? '✓ Completed' : started ? `${pct}% read` : 'Start'}
-          </span>
-          {started && !entry?.completed && entry.sectionTitle && (
-            <span className="text-[#5B6570] truncate max-w-[55%]">{entry.sectionTitle}</span>
-          )}
-        </div>
-        <div className="h-1.5 rounded-full bg-[#E8EDF1] overflow-hidden" aria-hidden="true">
-          <div
-            className={`h-full rounded-full ${entry?.completed ? 'bg-[#1E7A46]' : 'bg-[#C24E0A]'}`}
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-      </div>
-    );
+    if (entry?.completed) return 'Completed';
+    const pct = Math.min(100, Math.max(0, entry?.progressPct || 0));
+    return pct > 0 ? `${pct}% read` : 'Available';
   };
 
   // Next / related live chapter for the chapter-end card.
@@ -381,112 +370,49 @@ export default function SuperCoachingView({
     </div>
   );
 
-  const renderGroupHeading = (label, count) => (
-    <h2 className="text-[15px] font-extrabold text-[#102A43] pt-3 first:pt-0">
-      {label} <span className="text-[12px] font-bold text-[#5B6570]">({count})</span>
-    </h2>
-  );
-
-  const subjectChip = (label) => label ? (
-    <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] text-[#B34700] border border-[#F5C6A8]">{label}</span>
-  ) : null;
-
-  const renderMathsChapterRow = (ch, subjectLabel = null) => {
-    const isLive = ch.status === 'live';
-    const isRev = Boolean(mathsRevisedMap[ch.id]);
+  // ---- Nested checker tiles -------------------------------------------
+  // Chapter and note lists are grouped ServiceHub tiles: icon, title,
+  // one line with the real counts, and a status badge. Clicking a tile
+  // opens exactly that chapter reader / note.
+  const mathsChapterTile = (ch) => {
     const track = MATHS_TRACKS.find((t) => t.id === ch.trackId)?.shortLabel.en;
-    return (
-      <div key={`maths-${ch.id}`} className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C9DCEC] transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="flex-1 min-w-0 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            {subjectChip(subjectLabel)}
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">Chapter {ch.chapterNumber}</span>
-            {track && <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">{track}</span>}
-            <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
-            {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
-            <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
-          </div>
-          <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
-          <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
-          {renderChapterProgress('maths', ch)}
-        </div>
-        {isLive ? (
-          <button
-            type="button"
-            onClick={() => handleOpenMathsChapter(ch)}
-            className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
-          >
-            {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        ) : (
-          <span className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
-            <Lock className="w-4 h-4" /> Coming soon
-          </span>
-        )}
-      </div>
-    );
+    return {
+      icon: Calculator,
+      tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+      title: ch.title[catalogLang],
+      desc: `Chapter ${ch.chapterNumber}${track ? ` \u2022 ${track}` : ''} \u2022 ${ch.pyqHits}+ PYQs \u2022 ${ch.tagline[catalogLang]}`,
+      badge: chapterBadge('maths', ch, Boolean(mathsRevisedMap[ch.id])),
+      onClick: () => handleOpenMathsChapter(ch),
+    };
   };
-
-  const renderNcertChapterRow = (ch, subjectLabel = null) => {
-    const isLive = ch.status === 'live';
-    const isRev = Boolean(revisedMap[ch.id]);
+  const ncertChapterTile = (ch) => {
     const branch = SUBJECT_SECTIONS.find((x) => x.id === ch.subjectId)?.shortLabel.en;
-    return (
-      <div key={`ncert-${ch.id}`} className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C9DCEC] transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="flex-1 min-w-0 space-y-1.5">
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-            {subjectChip(subjectLabel)}
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">{classShortLabel(ch.classId)}</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">Chapter {ch.chapterNumber}</span>
-            {branch && <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] text-[#102A43]">{branch}</span>}
-            <span className={isLive ? 'text-[#1E7A46]' : 'text-[#5B6570]'}>{isLive ? 'Available' : 'Coming soon'}</span>
-            {isRev && <span className="text-[#1E7A46]">✓ Revised</span>}
-            <span className="text-[#5B6570]">{ch.pyqHits}+ PYQs</span>
-          </div>
-          <h3 className="text-[16px] font-extrabold text-[#102A43]">{ch.title[catalogLang]}</h3>
-          <p className="text-[13px] text-[#5B6570] leading-snug">{ch.tagline[catalogLang]}</p>
-          <p className="text-[12px] font-semibold text-[#5B6570]">{ch.activitiesCount} Activities • {ch.figuresCount} Figures • {ch.pages} Pages</p>
-          {renderChapterProgress('ncert', ch)}
-        </div>
-        {isLive ? (
-          <a
-            href={`/notes/${getNcertSlugByChapterId(ch.id) || ch.id}`}
-            onClick={(e) => { e.preventDefault(); handleOpenNcertChapter(ch); }}
-            className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
-          >
-            {loadingChapterId === ch.id ? 'Loading...' : 'Open Notes'}
-            <ChevronRight className="w-4 h-4" />
-          </a>
-        ) : (
-          <span className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#F5F8FC] border border-[#E3EAF2] text-[#5B6570] text-sm font-bold inline-flex items-center gap-1.5">
-            <Lock className="w-4 h-4" /> Coming soon
-          </span>
-        )}
-      </div>
-    );
+    return {
+      icon: SUBJECT_ICONS[ch.subjectId] || FlaskConical,
+      tint: ch.subjectId === 'biology' ? 'bg-[#ECFDF5] text-[#1E7A46]' : ch.subjectId === 'chemistry' ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'bg-[#EEF5FC] text-[#1D6FB8]',
+      title: ch.title[catalogLang],
+      desc: `${classShortLabel(ch.classId)} \u2022 Chapter ${ch.chapterNumber}${branch ? ` \u2022 ${branch}` : ''} \u2022 ${ch.pyqHits}+ PYQs \u2022 ${ch.activitiesCount} activities`,
+      badge: chapterBadge('ncert', ch, Boolean(revisedMap[ch.id])),
+      onClick: () => handleOpenNcertChapter(ch),
+    };
   };
-
-  const renderShortcutNoteRow = (note, subjectLabel) => (
-    <div key={`note-${note.id}`} className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] hover:border-[#C9DCEC] transition-colors p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
-      <div className="flex-1 min-w-0 space-y-1.5">
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
-          {subjectChip(subjectLabel)}
-          <span className="text-[#5B6570] inline-flex items-center gap-1"><Clock className="w-3 h-3" aria-hidden="true" /> {note.readTime}</span>
-        </div>
-        <h3 className="text-[16px] font-extrabold text-[#102A43]">{note.title}</h3>
-        <p className="text-[13px] text-[#5B6570] leading-snug">{note.overview}</p>
-      </div>
-      <button
-        type="button"
-        onClick={() => { setHubMode('shortcuts'); setSelectedSubject(note.subject); setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA'); setActiveNote(note); setSearchQuery(''); setNotesStep('content'); }}
-        className="shrink-0 min-h-[48px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
-      >
-        Open Notes
-        <ChevronRight className="w-4 h-4" />
-      </button>
-    </div>
-  );
+  const shortcutNoteTile = (note) => ({
+    icon: note.subject === 'Reasoning' ? Brain : note.subject === 'Static GK & CA' ? Globe : note.subject === 'Mathematics' ? Calculator : FlaskConical,
+    tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+    title: note.title,
+    desc: `${note.subject} \u2022 ${note.category} \u2022 ${note.points.length} key points \u2022 ${note.readTime}`,
+    badge: note.badge,
+    onClick: () => {
+      setHubMode('shortcuts');
+      setSelectedSubject(note.subject);
+      setVaultFlow(note.subject !== 'Reasoning' && note.subject !== 'Static GK & CA');
+      setActiveNote(note);
+      setSearchQuery('');
+      setNotesStep('content');
+      setNoteReaderOpen(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+  });
 
   // If full Maths Mastery Pro Reader is open
   if (activeMathsData) {
@@ -623,8 +549,6 @@ export default function SuperCoachingView({
           const branchValue = hubMode === 'ncert'
             ? (subjectFilter === 'all' ? 'All Branches' : SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en)
             : null;
-          const hasStep2 = hubMode === 'maths' || hubMode === 'ncert' || (hubMode === 'shortcuts' && vaultFlow);
-          const totalSteps = hubMode === 'ncert' ? 3 : hasStep2 ? 2 : 1;
           // Never show a later step without a subject; Branch is NCERT-only.
           const step = hubMode === 'home' ? 'subject'
             : notesStep === 'branch' && hubMode !== 'ncert' ? 'content'
@@ -632,25 +556,24 @@ export default function SuperCoachingView({
           const goSubject = () => { setNotesStep('subject'); setSearchQuery(''); };
           const goStep2 = () => setNotesStep('classTrack');
           const goBranch = () => setNotesStep('branch');
-          const pathSteps = [
-            step !== 'subject' && subjectLabel
-              ? { label: 'Subject', value: subjectLabel, onClick: goSubject }
-              : null,
-            (step === 'branch' || step === 'content') && step2Value
-              ? { label: step2Label.replace('Select ', ''), value: step2Value, onClick: goStep2 }
-              : null,
-            step === 'content' && branchValue
-              ? { label: 'Branch', value: branchValue, onClick: goBranch }
-              : null,
-          ].filter(Boolean);
+          // Back bar at every nested level: returns to the previous level
+          // (subject -> track/class/category -> branch -> chapters).
+          const backTarget =
+            step === 'branch' ? { label: 'Select Class', onBack: goStep2 }
+            : step === 'content' && hubMode === 'ncert' ? { label: 'Select Branch', onBack: goBranch }
+            : step === 'content' && hubMode === 'maths' ? { label: 'Select Track', onBack: goStep2 }
+            : step === 'content' && hubMode === 'shortcuts' && vaultFlow ? { label: 'Select Category', onBack: goStep2 }
+            : { label: hubMode === 'all' ? 'Smart Notes' : 'All Subjects', onBack: goSubject };
+          const backTitle = [
+            subjectLabel,
+            step === 'classTrack' ? step2Label : (step === 'branch' || step === 'content') ? step2Value : null,
+            step === 'branch' ? 'Select Branch' : step === 'content' ? branchValue : null,
+          ].filter(Boolean).join(' \u2022 ');
 
           return (
             <div className="space-y-3">
               {step !== 'subject' && (
-                <>
-                  <ServiceBackBar title={subjectLabel} backLabel={hubMode === 'all' ? 'Smart Notes' : 'All Subjects'} onBack={goSubject} />
-                  <StepPathBar steps={pathSteps} onChange={goSubject} />
-                </>
+                <ServiceBackBar title={backTitle} backLabel={backTarget.label} onBack={backTarget.onBack} />
               )}
 
               {step === 'subject' && (() => {
@@ -659,7 +582,7 @@ export default function SuperCoachingView({
                 const goNcert = () => { setHubMode('ncert'); setSearchQuery(''); setNotesStep('classTrack'); };
                 const goReasoning = () => (onNavigateTab ? onNavigateTab('notes/reasoning') : (setHubMode('shortcuts'), setSelectedSubject('Reasoning'), setVaultFlow(false), setNotesStep('content')));
                 const goGa = () => (onNavigateTab ? onNavigateTab('notes/general-awareness') : (setHubMode('shortcuts'), setSelectedSubject('Static GK & CA'), setVaultFlow(false), setNotesStep('content')));
-                const goVault = () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setSearchQuery(''); setNotesStep('classTrack'); };
+                const goVault = () => { setHubMode('shortcuts'); setSelectedSubject('All'); setVaultFlow(true); setSearchQuery(''); setNoteReaderOpen(false); setNotesStep('classTrack'); };
                 const goImportant = () => { setHubMode('important'); setSearchQuery(''); setNotesStep('content'); };
                 const mathsLive = MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length;
                 const ncertLive = NCERT_CHAPTER_CATALOG.filter((c) => c.status === 'live').length;
@@ -667,24 +590,24 @@ export default function SuperCoachingView({
                 // Live search across chapters, formulas and topics.
                 if (searchQuery.trim()) {
                   const groups = [
-                    { label: 'Maths', rows: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderMathsChapterRow(ch, 'Maths')) },
-                    { label: 'NCERT Science', rows: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderNcertChapterRow(ch, 'NCERT Science')) },
-                    { label: 'Formulas & Shortcut Notes', rows: SUPER_COACHING_DATA.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, note.subject)) },
-                  ].filter((g) => g.rows.length > 0);
+                    { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map(mathsChapterTile) },
+                    { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map(ncertChapterTile) },
+                    { label: 'Formulas & Shortcut Notes', tiles: SUPER_COACHING_DATA.filter(matchesNoteSearch).map(shortcutNoteTile) },
+                  ].filter((g) => g.tiles.length > 0);
+                  const total = groups.reduce((acc, g) => acc + g.tiles.length, 0);
                   return (
                     <div className="space-y-3">
                       <ServiceBackBar title="Search Results" backLabel="All Subjects" onBack={() => setSearchQuery('')} />
-                      <p className="text-[13px] font-bold text-[#5B6570]">
-                        Search results for &ldquo;{searchQuery.trim()}&rdquo;
-                      </p>
                       {groups.length === 0 ? (
                         <p className="text-sm text-[#5B6570] py-6">No chapter, formula or topic matches your search. Clear the search to browse all subjects.</p>
-                      ) : groups.map((g) => (
-                        <React.Fragment key={g.label}>
-                          {renderGroupHeading(g.label, g.rows.length)}
-                          {g.rows}
-                        </React.Fragment>
-                      ))}
+                      ) : (
+                        <ServiceHub
+                          title="Matching Chapters & Notes"
+                          subtitle={`${total} ${total === 1 ? 'result' : 'results'} for \u201c${searchQuery.trim()}\u201d \u2022 Select one to open it.`}
+                          ariaLabel="Search results"
+                          groups={groups}
+                        />
+                      )}
                     </div>
                   );
                 }
@@ -725,66 +648,126 @@ export default function SuperCoachingView({
               })()}
 
               {step === 'classTrack' && hubMode === 'maths' && (
-                <StepOptions
-                  label="Select Track"
-                  stepNumber={2}
-                  totalSteps={totalSteps}
-                  options={[
-                    { key: 'all', label: 'All Tracks', sub: 'Every Maths chapter together, grouped by track', count: MATHS_CHAPTER_CATALOG.length, selected: mathsTrackFilter === 'all', onSelect: () => { setMathsTrackFilter('all'); setNotesStep('content'); } },
-                    ...MATHS_TRACKS.map((trk) => ({
-                      key: trk.id, label: trk.shortLabel.en, sub: trk.label.en,
-                      count: MATHS_CHAPTER_CATALOG.filter((c) => c.trackId === trk.id).length,
-                      selected: mathsTrackFilter === trk.id,
-                      onSelect: () => { setMathsTrackFilter(trk.id); setNotesStep('content'); },
-                    })),
+                <ServiceHub
+                  title="Select Track"
+                  subtitle="Choose a Maths track to open its chapters."
+                  ariaLabel="Select Maths track"
+                  groups={[
+                    {
+                      label: 'All Tracks',
+                      tiles: [{
+                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Tracks',
+                        desc: `${MATHS_CHAPTER_CATALOG.filter((c) => c.status === 'live').length} of ${MATHS_CHAPTER_CATALOG.length} chapters live \u2022 Every track together`,
+                        badge: mathsTrackFilter === 'all' ? 'Selected' : 'Free',
+                        onClick: () => { setMathsTrackFilter('all'); setNotesStep('content'); },
+                      }],
+                    },
+                    {
+                      label: 'Maths Tracks',
+                      tiles: MATHS_TRACKS.map((trk) => {
+                        const chapters = MATHS_CHAPTER_CATALOG.filter((c) => c.trackId === trk.id);
+                        return {
+                          icon: Calculator, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: trk.shortLabel.en,
+                          desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${trk.label.en}`,
+                          badge: mathsTrackFilter === trk.id ? 'Selected' : undefined,
+                          onClick: () => { setMathsTrackFilter(trk.id); setNotesStep('content'); },
+                        };
+                      }),
+                    },
                   ]}
                 />
               )}
 
               {step === 'classTrack' && hubMode === 'ncert' && (
-                <StepOptions
-                  label="Select Class"
-                  stepNumber={2}
-                  totalSteps={totalSteps}
-                  options={[
-                    { key: 'all', label: 'All Classes', sub: 'Class 9 and Class 10 chapters together', count: NCERT_CHAPTER_CATALOG.length, selected: selectedClass === 'all', onSelect: () => { setSelectedClass('all'); setNotesStep('branch'); } },
-                    ...NCERT_CLASSES.map((cls) => ({
-                      key: cls.id, label: cls.label.en, sub: cls.bookTitle.en,
-                      count: NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id).length,
-                      selected: selectedClass === cls.id,
-                      onSelect: () => { setSelectedClass(cls.id); setNotesStep('branch'); },
-                    })),
+                <ServiceHub
+                  title="Select Class"
+                  subtitle="Choose a class to open its Science branches."
+                  ariaLabel="Select NCERT class"
+                  groups={[
+                    {
+                      label: 'All Classes',
+                      tiles: [{
+                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Classes',
+                        desc: `${NCERT_CHAPTER_CATALOG.filter((c) => c.status === 'live').length} of ${NCERT_CHAPTER_CATALOG.length} chapters live \u2022 Class 9 and Class 10 together`,
+                        badge: selectedClass === 'all' ? 'Selected' : 'Free',
+                        onClick: () => { setSelectedClass('all'); setNotesStep('branch'); },
+                      }],
+                    },
+                    {
+                      label: 'Classes',
+                      tiles: NCERT_CLASSES.map((cls) => {
+                        const chapters = NCERT_CHAPTER_CATALOG.filter((c) => c.classId === cls.id);
+                        return {
+                          icon: BookOpen, tint: 'bg-[#DCE8F5] text-[#102A43]', title: cls.label.en,
+                          desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${cls.bookTitle.en}`,
+                          badge: selectedClass === cls.id ? 'Selected' : undefined,
+                          onClick: () => { setSelectedClass(cls.id); setNotesStep('branch'); },
+                        };
+                      }),
+                    },
                   ]}
                 />
               )}
 
               {step === 'classTrack' && hubMode === 'shortcuts' && (
-                <StepOptions
-                  label="Select Category"
-                  stepNumber={2}
-                  totalSteps={totalSteps}
-                  options={['All', 'General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => ({
-                    key: sub, label: sub === 'All' ? 'All Categories' : sub,
-                    count: sub === 'All' ? SUPER_COACHING_DATA.length : SUPER_COACHING_DATA.filter((n) => n.subject === sub).length,
-                    selected: selectedSubject === sub,
-                    onSelect: () => { setSelectedSubject(sub); setNotesStep('content'); },
-                  }))}
+                <ServiceHub
+                  title="Select Category"
+                  subtitle="Choose a category to open its formula and shortcut notes."
+                  ariaLabel="Select note category"
+                  groups={[
+                    {
+                      label: 'All Categories',
+                      tiles: [{
+                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Categories',
+                        desc: `${SUPER_COACHING_DATA.length} formula and shortcut notes \u2022 Every subject together`,
+                        badge: selectedSubject === 'All' ? 'Selected' : 'Free',
+                        onClick: () => { setSelectedSubject('All'); setNoteReaderOpen(false); setNotesStep('content'); },
+                      }],
+                    },
+                    {
+                      label: 'Categories',
+                      tiles: ['General Science', 'Mathematics', 'Reasoning', 'Static GK & CA'].map((sub) => ({
+                        icon: sub === 'Reasoning' ? Brain : sub === 'Static GK & CA' ? Globe : sub === 'Mathematics' ? Calculator : FlaskConical,
+                        tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                        title: sub,
+                        desc: `${SUPER_COACHING_DATA.filter((n) => n.subject === sub).length} formula and shortcut notes`,
+                        badge: selectedSubject === sub ? 'Selected' : undefined,
+                        onClick: () => { setSelectedSubject(sub); setNoteReaderOpen(false); setNotesStep('content'); },
+                      })),
+                    },
+                  ]}
                 />
               )}
 
               {step === 'branch' && hubMode === 'ncert' && (
-                <StepOptions
-                  label="Select Branch"
-                  stepNumber={3}
-                  totalSteps={totalSteps}
-                  options={[
-                    { key: 'all', label: 'All Branches', sub: 'Biology, Physics and Chemistry', count: NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length, selected: subjectFilter === 'all', onSelect: () => { setSubjectFilter('all'); setNotesStep('content'); } },
-                    ...SUBJECT_SECTIONS.map((sub) => ({
-                      key: sub.id, label: sub.shortLabel.en, sub: sub.description.en,
-                      count: NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id).length,
-                      selected: subjectFilter === sub.id,
-                      onSelect: () => { setSubjectFilter(sub.id); setNotesStep('content'); },
-                    })),
+                <ServiceHub
+                  title="Select Branch"
+                  subtitle={`${selectedClass === 'all' ? 'All Classes' : classShortLabel(selectedClass)} \u2022 Choose a branch to open its chapters.`}
+                  ariaLabel="Select Science branch"
+                  groups={[
+                    {
+                      label: 'All Branches',
+                      tiles: [{
+                        icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', title: 'All Branches',
+                        desc: `${NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.status === 'live').length} of ${NCERT_CHAPTER_CATALOG.filter(inSelectedClass).length} chapters live \u2022 Biology, Physics and Chemistry`,
+                        badge: subjectFilter === 'all' ? 'Selected' : 'Free',
+                        onClick: () => { setSubjectFilter('all'); setNotesStep('content'); },
+                      }],
+                    },
+                    {
+                      label: 'Science Branches',
+                      tiles: SUBJECT_SECTIONS.map((sub) => {
+                        const chapters = NCERT_CHAPTER_CATALOG.filter((c) => inSelectedClass(c) && c.subjectId === sub.id);
+                        return {
+                          icon: SUBJECT_ICONS[sub.id] || FlaskConical,
+                          tint: sub.id === 'biology' ? 'bg-[#ECFDF5] text-[#1E7A46]' : sub.id === 'chemistry' ? 'bg-[#FFF3EC] text-[#C24E0A]' : 'bg-[#EEF5FC] text-[#1D6FB8]',
+                          title: sub.shortLabel.en,
+                          desc: `${chapters.filter((c) => c.status === 'live').length} of ${chapters.length} chapters live \u2022 ${sub.description.en}`,
+                          badge: subjectFilter === sub.id ? 'Selected' : undefined,
+                          onClick: () => { setSubjectFilter(sub.id); setNotesStep('content'); },
+                        };
+                      }),
+                    },
                   ]}
                 />
               )}
@@ -799,18 +782,21 @@ export default function SuperCoachingView({
           {renderSearchBox('Search chapter or topic...')}
           {(() => {
             const groups = [
-              { label: 'Maths', rows: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderMathsChapterRow(ch, 'Maths')) },
-              { label: 'NCERT Science', rows: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map((ch) => renderNcertChapterRow(ch, 'NCERT Science')) },
-              { label: 'Reasoning', rows: reasoningNotes.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, 'Reasoning')) },
-              { label: 'General Awareness', rows: gaNotes.filter(matchesNoteSearch).map((note) => renderShortcutNoteRow(note, 'General Awareness')) },
-            ].filter((g) => g.rows.length > 0);
+              { label: 'Maths Chapters', tiles: MATHS_CHAPTER_CATALOG.filter(matchesChapterSearch).map(mathsChapterTile) },
+              { label: 'NCERT Science Chapters', tiles: NCERT_CHAPTER_CATALOG.filter(matchesChapterSearch).map(ncertChapterTile) },
+              { label: 'Reasoning Notes', tiles: reasoningNotes.filter(matchesNoteSearch).map(shortcutNoteTile) },
+              { label: 'General Awareness Notes', tiles: gaNotes.filter(matchesNoteSearch).map(shortcutNoteTile) },
+            ].filter((g) => g.tiles.length > 0);
             if (groups.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
-            return groups.map((g) => (
-              <React.Fragment key={g.label}>
-                {renderGroupHeading(g.label, g.rows.length)}
-                {g.rows}
-              </React.Fragment>
-            ));
+            const total = groups.reduce((acc, g) => acc + g.tiles.length, 0);
+            return (
+              <ServiceHub
+                title="All Chapters & Notes"
+                subtitle={`${total} chapters and notes \u2022 Select one to open it.`}
+                ariaLabel="All chapters and notes"
+                groups={groups}
+              />
+            );
           })()}
         </div>
       )}
@@ -822,18 +808,22 @@ export default function SuperCoachingView({
             const chapters = MATHS_CHAPTER_CATALOG.filter((ch) =>
               (mathsTrackFilter === 'all' || ch.trackId === mathsTrackFilter) && matchesChapterSearch(ch));
             if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your search. Clear the search to see all chapters.</p>;
-            if (mathsTrackFilter !== 'all') return chapters.map((ch) => renderMathsChapterRow(ch));
-            // All Tracks: group by track so combined chapters stay labelled.
-            return MATHS_TRACKS.map((trk) => {
-              const rows = chapters.filter((ch) => ch.trackId === trk.id);
-              if (rows.length === 0) return null;
-              return (
-                <React.Fragment key={trk.id}>
-                  {renderGroupHeading(trk.shortLabel.en, rows.length)}
-                  {rows.map((ch) => renderMathsChapterRow(ch))}
-                </React.Fragment>
-              );
-            });
+            const live = chapters.filter((ch) => ch.status === 'live').length;
+            // All Tracks: group tiles by track so combined chapters stay labelled.
+            const groups = mathsTrackFilter !== 'all'
+              ? [{ label: `${MATHS_TRACKS.find((t) => t.id === mathsTrackFilter)?.shortLabel.en || 'Maths'} Chapters`, tiles: chapters.map(mathsChapterTile) }]
+              : MATHS_TRACKS.map((trk) => ({
+                  label: `${trk.shortLabel.en} Chapters`,
+                  tiles: chapters.filter((ch) => ch.trackId === trk.id).map(mathsChapterTile),
+                })).filter((g) => g.tiles.length > 0);
+            return (
+              <ServiceHub
+                title="Select Chapter"
+                subtitle={`${live} of ${chapters.length} Maths chapters live \u2022 Select a chapter to open its notes.`}
+                ariaLabel="Select Maths chapter"
+                groups={groups}
+              />
+            );
           })()}
         </div>
       )}
@@ -848,18 +838,30 @@ export default function SuperCoachingView({
               && (subjectFilter === 'all' || ch.subjectId === subjectFilter)
               && matchesChapterSearch(ch));
             if (chapters.length === 0) return <p className="text-sm text-[#5B6570] py-6">No chapter matches your selection. Use Back to change the class or branch, or clear the search.</p>;
-            if (selectedClass !== 'all') return chapters.map((ch) => renderNcertChapterRow(ch));
-            // All Classes: group by class; each row also carries its class tag.
-            return NCERT_CLASSES.map((cls) => {
-              const rows = chapters.filter((ch) => ch.classId === cls.id);
-              if (rows.length === 0) return null;
-              return (
-                <React.Fragment key={cls.id}>
-                  {renderGroupHeading(cls.label.en, rows.length)}
-                  {rows.map((ch) => renderNcertChapterRow(ch))}
-                </React.Fragment>
-              );
-            });
+            const live = chapters.filter((ch) => ch.status === 'live').length;
+            // Group tiles by class (All Classes), else by branch (All Branches).
+            const groups = selectedClass === 'all'
+              ? NCERT_CLASSES.map((cls) => ({
+                  label: `${cls.label.en} Chapters`,
+                  tiles: chapters.filter((ch) => ch.classId === cls.id).map(ncertChapterTile),
+                })).filter((g) => g.tiles.length > 0)
+              : subjectFilter === 'all'
+                ? SUBJECT_SECTIONS.map((sub) => ({
+                    label: `${sub.shortLabel.en} Chapters`,
+                    tiles: chapters.filter((ch) => ch.subjectId === sub.id).map(ncertChapterTile),
+                  })).filter((g) => g.tiles.length > 0)
+                : [{
+                    label: `${classShortLabel(selectedClass)} ${SUBJECT_SECTIONS.find((x) => x.id === subjectFilter)?.shortLabel.en || 'Science'} Chapters`,
+                    tiles: chapters.map(ncertChapterTile),
+                  }];
+            return (
+              <ServiceHub
+                title="Select Chapter"
+                subtitle={`${live} of ${chapters.length} NCERT Science chapters live \u2022 Select a chapter to open its notes.`}
+                ariaLabel="Select NCERT Science chapter"
+                groups={groups}
+              />
+            );
           })()}
         </div>
       )}
@@ -883,47 +885,39 @@ export default function SuperCoachingView({
       {/* ================= MODE 2: CLASSIC SHORTCUT & FORMULA HUB ================= */}
       {hubMode === 'shortcuts' && notesStep === 'content' && (
         <div>
-          <div className="my-5">{renderSearchBox('Search notes or formulas...')}</div>
+          {!noteReaderOpen && <div className="my-5">{renderSearchBox('Search notes or formulas...')}</div>}
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-4 space-y-3">
-              {SUPER_COACHING_DATA.filter((note) => {
-                const matchSub = selectedSubject === 'All' || note.subject === selectedSubject;
-                const matchSearch =
-                  note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                  note.teacher.toLowerCase().includes(searchQuery.toLowerCase());
-                return matchSub && matchSearch;
-              }).map((note) => {
-                const isSelected = activeNote.id === note.id;
-                return (
-                  <button
-                    type="button"
-                    key={note.id}
-                    onClick={() => setActiveNote(note)}
-                    aria-pressed={isSelected}
-                    className={`block w-full text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer touch-manipulation shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] ${
-                      isSelected
-                        ? 'bg-[#102A43] border-[#102A43]'
-                        : 'bg-white border-[#E3EAF2] hover:border-[#C9DCEC] hover:bg-[#F5F8FC]'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between mb-2">
-                      <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isSelected ? 'bg-white/10 text-white' : 'bg-[#EEF3F9] text-[#102A43]'}`}>
-                        {note.teacher} • {note.role}
-                      </span>
-                      <span className={`text-[10px] flex items-center gap-1 ${isSelected ? 'text-[#C9DCEC]' : 'text-[#5B6570]'}`}>
-                        <Clock className="w-3 h-3" aria-hidden="true" /> {note.readTime}
-                      </span>
-                    </span>
-
-                    <span className={`block text-[15px] font-extrabold line-clamp-1 ${isSelected ? 'text-white' : 'text-[#102A43]'}`}>{note.title}</span>
-                    <span className={`block text-xs mt-1 line-clamp-2 leading-relaxed ${isSelected ? 'text-[#C9DCEC]' : 'text-[#5B6570]'}`}>{note.overview}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-8 bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] rounded-2xl p-5 sm:p-8">
+          {!noteReaderOpen ? (() => {
+            const notes = SUPER_COACHING_DATA.filter((note) => {
+              const matchSub = selectedSubject === 'All' || note.subject === selectedSubject;
+              const matchSearch =
+                note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                note.teacher.toLowerCase().includes(searchQuery.toLowerCase());
+              return matchSub && matchSearch;
+            });
+            if (notes.length === 0) return <p className="text-sm text-[#5B6570] py-6">No note matches your search. Clear the search to see all notes.</p>;
+            const groups = selectedSubject === 'All'
+              ? [...new Set(notes.map((n) => n.subject))].map((sub) => ({
+                  label: `${sub} Notes`,
+                  tiles: notes.filter((n) => n.subject === sub).map(shortcutNoteTile),
+                }))
+              : [{ label: `${selectedSubject} Notes`, tiles: notes.map(shortcutNoteTile) }];
+            return (
+              <ServiceHub
+                title="Select Note"
+                subtitle={`${notes.length} formula and shortcut ${notes.length === 1 ? 'note' : 'notes'} \u2022 Select one to open it.`}
+                ariaLabel="Select formula or shortcut note"
+                groups={groups}
+              />
+            );
+          })() : (
+          <div className="space-y-3 mt-5">
+            <ServiceBackBar
+              title={activeNote.title}
+              backLabel="All Notes"
+              onBack={() => { setNoteReaderOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            />
+            <div className="bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] rounded-2xl p-5 sm:p-8">
               <div className="pb-4 border-b border-[#E3EAF2]">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-[#C24E0A] uppercase tracking-[0.08em]">
@@ -982,6 +976,7 @@ export default function SuperCoachingView({
               </div>
             </div>
           </div>
+          )}
         </div>
       )}
 

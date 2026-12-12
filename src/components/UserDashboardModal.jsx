@@ -48,6 +48,44 @@ const maskEmail = (email) => {
   return `${visible}${'*'.repeat(Math.max(2, Math.min(4, name.length - 2)))}@${domain}`;
 };
 
+/**
+ * Nested checker-style selectable tiles for dashboard selectors:
+ * grouped tiles (icon, title, one line, badge); the selected tile
+ * carries a check badge. Selection stays one tap, as before.
+ */
+function OptionTiles({ label, options, value, onChange, ariaLabel }) {
+  return (
+    <div className="space-y-2.5">
+      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">{label}</h4>
+      <div className="grid grid-cols-2 gap-2.5" role="group" aria-label={ariaLabel || label}>
+        {options.map((o) => {
+          const Icon = o.icon;
+          const selected = value === o.value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={selected}
+              disabled={o.disabled}
+              onClick={() => onChange(o.value)}
+              className={`rounded-2xl border p-3.5 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors disabled:opacity-60 ${selected ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
+            >
+              <span className="flex items-start justify-between gap-2">
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${o.tint || 'bg-[#EEF5FC] text-[#1D6FB8]'}`}>
+                  {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
+                </span>
+                {selected ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span> : o.badge ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span> : null}
+              </span>
+              <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43]">{o.title}</span>
+              <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{o.desc}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function UserDashboardModal({
   user,
   profile,
@@ -75,6 +113,8 @@ export default function UserDashboardModal({
   // exactly that section, and the back bar returns to the hub. `dashView`
   // is null on the hub; `activeTab` still drives the existing data loading.
   const [dashView, setDashView] = useState(null);
+  // Nested depth: a profile-field tile opens its option tiles.
+  const [nestedProfileField, setNestedProfileField] = useState(null);
   const bodyRef = React.useRef(null);
   const openSection = (key) => {
     setActiveTab(
@@ -83,6 +123,7 @@ export default function UserDashboardModal({
         : key === 'admin' ? 'admin'
         : 'profile'
     );
+    setNestedProfileField(null);
     setDashView(key);
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
   };
@@ -959,21 +1000,21 @@ export default function UserDashboardModal({
 
               </>)}
               {inDash('settings') && (<>
-              {/* Settings rows */}
-              <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm overflow-hidden" aria-label="Account settings">
-                {[
-                  { icon: ArrowLeftRight, label: 'My Transactions', action: () => openSection('pass') },
-                  { icon: Trophy, label: 'Test History', action: () => openSection('tests') },
-                  { icon: Settings, label: 'Leaderboard Settings', action: () => scrollToSection('rp-dash-leaderboard') },
-                  { icon: Bell, label: 'Exam Alerts', action: () => scrollToSection('rp-dash-alerts') },
-                ].map((row, i) => (
-                  <button key={row.label} type="button" onClick={row.action} className={`flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-left cursor-pointer hover:bg-[#F7F9FB] ${i > 0 ? 'border-t border-[#EEF2F6]' : ''}`}>
-                    <row.icon className="w-5 h-5 text-[#33506E] shrink-0" />
-                    <span className="flex-1 text-[15px] font-medium text-[#243444]">{row.label}</span>
-                    <ChevronRight className="w-4 h-4 text-[#7A8794]" />
-                  </button>
-                ))}
-              </div>
+              <ServiceHub
+                title="Settings"
+                subtitle="Transactions, test history, leaderboard and alerts."
+                ariaLabel="Account settings"
+                groups={[
+                  { label: 'Account', tiles: [
+                    { icon: ArrowLeftRight, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'My Transactions', desc: 'Pass Pro receipts and validity', onClick: () => openSection('pass') },
+                    { icon: Trophy, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Test History', desc: `${attempts.length} completed ${attempts.length === 1 ? 'test' : 'tests'}`, badge: String(attempts.length), onClick: () => openSection('tests') },
+                  ]},
+                  { label: 'Preferences', tiles: [
+                    { icon: Settings, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Leaderboard Settings', desc: 'Name visibility, zone, category and gender', onClick: () => scrollToSection('rp-dash-leaderboard') },
+                    { icon: Bell, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Exam Alerts', desc: 'Offline pack and exam notifications', onClick: () => scrollToSection('rp-dash-alerts') },
+                  ]},
+                ]}
+              />
 
               <div id="rp-dash-leaderboard" className="p-4 rounded-2xl shadow-sm scroll-mt-4 bg-white border border-[#DFE3E8] flex items-center justify-between gap-3">
                 <div>
@@ -1008,28 +1049,49 @@ export default function UserDashboardModal({
                   and score are ever shown; gender is never displayed. Choose “Prefer not to say” to stay
                   out of a filtered ranking.
                 </p>
-                <div className="mt-3 space-y-3">
-                  {[
-                    { field: 'rrb_zone', label: 'Select RRB Zone', placeholder: 'Select your RRB zone', options: PROFILE_ZONE_OPTIONS },
-                    { field: 'category', label: 'Select Category', placeholder: 'Select your category', options: PROFILE_CATEGORY_OPTIONS },
-                    { field: 'gender', label: 'Select Gender', placeholder: 'Select your gender', options: PROFILE_GENDER_OPTIONS },
-                  ].map(({ field, label, placeholder, options }) => (
-                    <label key={field} className="block">
-                      <span className="text-[13px] font-bold text-[#33506E]">{label}</span>
-                      <select
-                        value={profileFields[field]}
-                        disabled={Boolean(profileFieldsSaving)}
-                        onChange={(e) => handleProfileFieldChange(field, e.target.value)}
-                        className="mt-1.5 block min-h-[48px] w-full rounded-xl border border-[#DCE6F0] bg-white px-3.5 text-[15px] font-semibold text-[#102A43] cursor-pointer disabled:opacity-60"
-                      >
-                        <option value="">{placeholder}</option>
-                        {options.map((o) => (
-                          <option key={o.value} value={o.value}>{o.label}</option>
-                        ))}
-                        <option value={PREFER_NOT_TO_SAY}>Prefer not to say</option>
-                      </select>
-                    </label>
-                  ))}
+                <div className="mt-3">
+                  {(() => {
+                    const fields = [
+                      { field: 'rrb_zone', label: 'RRB Zone', icon: Trophy, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', options: PROFILE_ZONE_OPTIONS },
+                      { field: 'category', label: 'Category', icon: Users, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', options: PROFILE_CATEGORY_OPTIONS },
+                      { field: 'gender', label: 'Gender', icon: User, tint: 'bg-[#FFF3EA] text-[#C24E0A]', options: PROFILE_GENDER_OPTIONS },
+                    ];
+                    const active = fields.find((f) => f.field === nestedProfileField);
+                    if (active) {
+                      return (
+                        <div className="space-y-4">
+                          <ServiceBackBar backLabel="All Fields" title={active.label} onBack={() => setNestedProfileField(null)} />
+                          <OptionTiles
+                            label={`Select ${active.label}`}
+                            ariaLabel={`Select ${active.label}`}
+                            value={profileFields[active.field]}
+                            onChange={(value) => { handleProfileFieldChange(active.field, value); setNestedProfileField(null); }}
+                            options={[
+                              ...active.options.map((o) => ({ value: o.value, icon: active.icon, tint: active.tint, title: o.label, desc: `${active.label} for leaderboard rankings`, disabled: Boolean(profileFieldsSaving) })),
+                              { value: PREFER_NOT_TO_SAY, icon: Eye, tint: 'bg-[#EEF2F6] text-[#33506E]', title: 'Prefer not to say', desc: 'Stay out of this filtered ranking', disabled: Boolean(profileFieldsSaving) },
+                            ]}
+                          />
+                        </div>
+                      );
+                    }
+                    return (
+                      <ServiceHub
+                        title="Your Details"
+                        subtitle="Choose a field to update it. Changes save immediately."
+                        ariaLabel="Leaderboard profile fields"
+                        groups={[{ label: 'Profile Fields', tiles: fields.map((f) => ({
+                          icon: f.icon,
+                          tint: f.tint,
+                          title: f.label,
+                          desc: profileFields[f.field] === PREFER_NOT_TO_SAY
+                            ? 'Prefer not to say'
+                            : f.options.find((o) => o.value === profileFields[f.field])?.label || 'Not set yet',
+                          badge: profileFields[f.field] ? 'Set' : undefined,
+                          onClick: () => setNestedProfileField(f.field),
+                        })) }]}
+                      />
+                    );
+                  })()}
                 </div>
                 {profileFieldsNote && (
                   <p className="mt-2.5 text-xs font-semibold text-[#33506E]" role="status">{profileFieldsNote}</p>
@@ -1629,64 +1691,34 @@ export default function UserDashboardModal({
 
                 {onLaunchAdaptiveMock && (
                   <div className="space-y-3">
-                    <div className="space-y-1.5">
-                      <div className="text-[10px] font-bold text-[#5B6570] uppercase tracking-wider">
-                        1. Target Exam Track
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {EXAM_TRACK_OPTIONS.map((ex) => (
-                          <button
-                            key={ex.id}
-                            type="button"
-                            onClick={() => handleSelectTargetExam(ex.id)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
-                              adaptiveExam === ex.id
-                                ? 'bg-[#C24E0A] text-white rp-keep-white border-[#BFD9F2]'
-                                : 'bg-white hover:bg-[#EEF2F6] text-[#3D4A57] border-[#DFE3E8]'
-                            }`}
-                          >
-                            {ex.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                    <OptionTiles
+                      label="1. Target Exam Track"
+                      ariaLabel="Target exam track"
+                      value={adaptiveExam}
+                      onChange={handleSelectTargetExam}
+                      options={EXAM_TRACK_OPTIONS.map((ex) => ({
+                        value: ex.id,
+                        icon: Target,
+                        tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                        title: ex.label,
+                        desc: 'Adaptive mock target exam',
+                      }))}
+                    />
 
-                    <div className="space-y-1.5">
-                      <div className="text-[10px] font-bold text-[#5B6570] uppercase tracking-wider">
-                        2. Difficulty &amp; New-Question Mix (PYQs plus upcoming pattern)
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        {GEAR_LEVEL_OPTIONS.map((g) => {
-                          const active = adaptiveGear === g.id;
-                          const isRec = readinessReport.recommendedGear === g.id;
-                          return (
-                            <button
-                              key={g.id}
-                              type="button"
-                              onClick={() => {
-                                gearTouchedRef.current = true;
-                                setAdaptiveGear(g.id);
-                              }}
-                              className={`p-2.5 rounded-xl border text-left cursor-pointer transition-all ${
-                                active
-                                  ? 'bg-[#EEF5FC] border-[#BFD9F2] text-[#102A43] shadow'
-                                  : 'bg-white hover:bg-white border-[#DFE3E8] text-[#3D4A57]'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between gap-1 text-[11px] font-black">
-                                <span>{g.shortLabel}</span>
-                                {isRec && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#1E7A46] text-[9px]">
-                                    AI Pick
-                                  </span>
-                                )}
-                              </div>
-                              <div className="text-[10px] text-[#5B6570] mt-0.5">{g.desc}</div>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
+                    <OptionTiles
+                      label="2. Difficulty & New-Question Mix"
+                      ariaLabel="Difficulty and new-question mix"
+                      value={adaptiveGear}
+                      onChange={(id) => { gearTouchedRef.current = true; setAdaptiveGear(id); }}
+                      options={GEAR_LEVEL_OPTIONS.map((g) => ({
+                        value: g.id,
+                        icon: Zap,
+                        tint: 'bg-[#FFF3EA] text-[#C24E0A]',
+                        title: g.shortLabel,
+                        desc: g.desc,
+                        badge: readinessReport.recommendedGear === g.id ? 'AI Pick' : undefined,
+                      }))}
+                    />
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                       <span className="text-[11px] text-[#5B6570]">
@@ -1743,13 +1775,14 @@ export default function UserDashboardModal({
                       </span>
                     </div>
                   </div>
-                  <div className="space-y-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {analyticsReport.weakTopics.map((w) => (
                       <div
                         key={`${w.subject}-${w.topic}`}
-                        className="p-3 rounded-xl bg-white border border-[#DFE3E8] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-3.5 flex flex-col justify-between gap-3 min-w-0"
                       >
                         <div className="min-w-0 space-y-1">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF1F2] text-[#BE123C]"><AlertCircle className="w-5 h-5" aria-hidden="true" /></span>
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="px-2 py-0.5 rounded bg-[#FFF1F2] text-[#BE123C] text-[10px] font-bold">
                               {w.subject}
@@ -1814,13 +1847,13 @@ export default function UserDashboardModal({
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Strong Topics Mastery (75%+ Accuracy)</span>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {analyticsReport.strongTopics.map((st) => (
-                      <div
-                        key={`${st.subject}-${st.topic}`}
-                        className="px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7E8C5] text-[11px] text-[#1E7A46] font-bold"
-                      >
-                        {st.topic} <span className="text-[#1E7A46] ml-1">({st.accuracy}%)</span>
+                      <div key={`${st.subject}-${st.topic}`} className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-3.5 min-w-0">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ECFDF5] text-[#1E7A46]"><CheckCircle2 className="w-5 h-5" aria-hidden="true" /></span>
+                        <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43]">{st.topic}</span>
+                        <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{st.subject} · {st.accuracy}% accuracy</span>
+                        <span className="inline-block mt-1.5 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Strong</span>
                       </div>
                     ))}
                   </div>
@@ -1849,7 +1882,7 @@ export default function UserDashboardModal({
                   You have not submitted a mock test yet. Attempt your first mock test to see it here.
                 </div>
               ) : (
-                <div className="space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {attempts.map((a) => {
                     const isOfficialOrMega =
                       OFFICIAL_TEST_IDS.has(a.test_id) ||
@@ -1857,9 +1890,10 @@ export default function UserDashboardModal({
                     const canReopen = Boolean(onReopenAttempt && isOfficialOrMega && a.answers_json);
                     const isOpeningThis = reopeningAttemptId === a.id;
                     return (
-                      <div key={a.id} className="p-4 rounded-2xl bg-white border border-[#DFE3E8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div key={a.id} className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-3.5 flex flex-col justify-between gap-3 min-w-0">
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-[#102A43] truncate">{a.test_title}</div>
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF3EA] text-[#C24E0A]"><Trophy className="w-5 h-5" aria-hidden="true" /></span>
+                          <div className="mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43]">{a.test_title}</div>
                           <div className="text-[11px] text-[#5B6570] mt-0.5">
                             {new Date(a.created_at).toLocaleString('en-IN')} • Accuracy: <b className="text-[#1D6FB8]">{a.accuracy}%</b>
                           </div>
@@ -1899,62 +1933,25 @@ export default function UserDashboardModal({
           {dashView && activeTab === 'admin' && isAdmin && (
             <div className="space-y-4">
               {/* Admin Sub-Tabs: Payment Approvals vs Users CRM vs Question Error Queue */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8]">
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setAdminSubTab('payments')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
-                      adminSubTab === 'payments'
-                        ? 'bg-[#C24E0A] text-white rp-keep-white'
-                        : 'bg-white border border-[#DFE3E8] text-[#3D4A57] hover:text-[#102A43]'
-                    }`}
-                  >
-                    UPI Approvals ({payments.filter((p) => p.status === 'pending').length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAdminSubTab('users')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      adminSubTab === 'users'
-                        ? 'bg-[#C24E0A] text-white rp-keep-white'
-                        : 'bg-white border border-[#DFE3E8] text-[#3D4A57] hover:text-[#102A43]'
-                    }`}
-                  >
-                    <Users className="w-3.5 h-3.5" />
-                    <span>Users CRM ({allProfiles.length})</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAdminSubTab('reports')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      adminSubTab === 'reports'
-                        ? 'bg-rose-500 text-white rp-keep-white'
-                        : 'bg-white border border-[#DFE3E8] text-[#3D4A57] hover:text-[#102A43]'
-                    }`}
-                  >
-                    <Flag className="w-3.5 h-3.5" />
-                    <span>
-                      Question Error Queue ({questionReports.filter((r) => r.status === 'open').length} Open)
-                    </span>
-                  </button>
-                </div>
+              <div className="space-y-3 pb-2 border-b border-[#DFE3E8]">
+                <OptionTiles
+                  label="Admin Queue"
+                  ariaLabel="Admin sections"
+                  value={adminSubTab}
+                  onChange={setAdminSubTab}
+                  options={[
+                    { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'UPI Approvals', desc: 'Payment requests to verify', badge: String(payments.filter((p) => p.status === 'pending').length) },
+                    { value: 'users', icon: Users, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Users CRM', desc: 'Registered aspirants', badge: String(allProfiles.length) },
+                    { value: 'reports', icon: Flag, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Question Error Queue', desc: 'Reported question errors', badge: `${questionReports.filter((r) => r.status === 'open').length} open` },
+                  ]}
+                />
                 <button
                   type="button"
                   onClick={() => (adminSubTab === 'reports' ? fetchAdminReports() : fetchAdminPayments())}
-                  className="p-2 rounded-lg bg-white border border-[#DFE3E8] text-[#3D4A57] hover:text-[#102A43] cursor-pointer"
+                  className="min-h-[44px] px-4 rounded-xl bg-white border border-[#DFE3E8] text-[#3D4A57] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <RefreshCw
-                    className={`w-4 h-4 ${
-                      adminSubTab === 'reports'
-                        ? loadingReports
-                          ? 'animate-spin'
-                          : ''
-                        : loadingPayments
-                        ? 'animate-spin'
-                        : ''
-                    }`}
-                  />
+                  <RefreshCw className={`w-4 h-4 ${(adminSubTab === 'reports' ? loadingReports : loadingPayments) ? 'animate-spin' : ''}`} />
+                  Refresh
                 </button>
               </div>
 
@@ -2153,29 +2150,20 @@ export default function UserDashboardModal({
                     <div>
                       <h3 className="text-sm font-bold text-[#102A43]">Reported Question Error Queue</h3>
                       <p className="text-[11px] text-[#5B6570]">
-                        Students dwara report ki gayi answer key, Hindi translation, aur diagram errors verify karein.
+                        Verify answer-key, Hindi translation and diagram errors reported by students.
                       </p>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      {[
-                        { id: 'open', label: `Open (${questionReports.filter((r) => r.status === 'open').length})` },
-                        { id: 'all', label: `All (${questionReports.length})` },
-                      ].map((f) => (
-                        <button
-                          key={f.id}
-                          type="button"
-                          onClick={() => setReportFilter(f.id)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${
-                            reportFilter === f.id
-                              ? 'bg-[#C24E0A] text-white rp-keep-white'
-                              : 'bg-white border border-[#DFE3E8] text-[#5B6570] hover:text-[#102A43]'
-                          }`}
-                        >
-                          {f.label}
-                        </button>
-                      ))}
-                    </div>
                   </div>
+                  <OptionTiles
+                    label="Report Filter"
+                    ariaLabel="Question report filter"
+                    value={reportFilter}
+                    onChange={setReportFilter}
+                    options={[
+                      { value: 'open', icon: Flag, tint: 'bg-[#FFF1F2] text-[#BE123C]', title: 'Open Reports', desc: 'Waiting for verification', badge: String(questionReports.filter((r) => r.status === 'open').length) },
+                      { value: 'all', icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'All Reports', desc: 'Open and resolved reports', badge: String(questionReports.length) },
+                    ]}
+                  />
 
                   {loadingReports ? (
                     <div className="py-10 text-center text-xs text-[#5B6570]">Loading question reports...</div>

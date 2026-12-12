@@ -4,10 +4,10 @@ import {
   ChevronLeft, ChevronRight, Layers, Eye, EyeOff, RotateCcw,
   Star, Flag, CheckCircle2, Printer, TrainFront, GraduationCap, HardHat,
   Wrench, Calculator, Brain, FlaskConical, Globe, Flame, Crown,
-  ClipboardList
+  ClipboardList, Target
 } from 'lucide-react';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
-import { CascadeSelector, StepPathBar, StepOptions } from './navigation/CascadeSelector';
+import { CascadeSelector, StepPathBar } from './navigation/CascadeSelector';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import MultiMethodSolutionBox from './MultiMethodSolutionBox';
 import AiTrickTutorBox from './AiTrickTutorBox';
@@ -869,6 +869,104 @@ export default function PYQExplorerView({
     topic: topicStepOptions,
   };
 
+  // ---- Nested checker tiles -------------------------------------------
+  // Every nested level (paper -> trade -> subject -> chapter -> topic)
+  // is a grouped ServiceHub of tiles: icon, title, one line with the
+  // real count, and a badge. Clicking a tile opens exactly that level;
+  // the ServiceBackBar above returns to the previous level. The final
+  // questions list stays as practice cards (content step).
+  const subjectTileMeta = (name) =>
+    SUBJECT_TILES.find((t) => t.subject === name) || { icon: BookOpen, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' };
+  const optionTile = (opt, { icon, tint, unit, badge }) => ({
+    icon,
+    tint,
+    title: opt.label,
+    desc: `${opt.count} ${unit}${opt.sub ? ` \u2022 ${opt.sub.replace(/\s*\u00b7\s*shifts$/, '')}` : ''}`,
+    badge: opt.selected ? 'Selected' : badge,
+    onClick: () => { opt.onSelect(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+  });
+  const nestedTileGroups = () => {
+    if (step === 'year') {
+      const [all, ...papers] = yearStepOptions;
+      return [
+        { label: 'All Papers', tiles: [optionTile(all, { icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', unit: 'shifts', badge: 'Free' })] },
+        { label: `${activeExam.shortLabel} Papers by Cycle / Stage`, tiles: papers.map((o) => optionTile(o, { icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', unit: 'shifts' })) },
+      ];
+    }
+    if (step === 'trade') {
+      const [all, ...trades] = tradeStepOptions;
+      return [
+        { label: 'All Trades', tiles: [optionTile(all, { icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', unit: 'shifts', badge: 'Free' })] },
+        { label: 'ITI Trades (CBT-2 Part B)', tiles: trades.map((o) => optionTile(o, { icon: Wrench, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', unit: 'shifts' })) },
+      ];
+    }
+    if (step === 'subject') {
+      const [all, ...subjects] = subjectStepOptions;
+      return [
+        { label: 'All Subjects', tiles: [optionTile(all, { icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', unit: 'questions loaded', badge: 'Free' })] },
+        {
+          label: 'Subjects',
+          tiles: subjects.map((o) => {
+            const meta = subjectTileMeta(o.key);
+            return optionTile({ ...o, sub: null }, { icon: meta.icon, tint: meta.tint, unit: 'questions loaded' });
+          }),
+        },
+      ];
+    }
+    if (step === 'chapter') {
+      const [all] = chapterStepOptions;
+      const chapterTile = (ch) => ({
+        icon: BookOpen,
+        tint: 'bg-[#FFF3EC] text-[#C24E0A]',
+        title: ch.name,
+        desc: `${ch.total} questions${ch.solved > 0 ? ` \u2022 ${ch.solved}/${ch.total} practised \u2022 ${Math.round((ch.correct / ch.solved) * 100)}% accuracy` : ' \u2022 Not practised yet'}`,
+        badge: selectedChapter === ch.name ? 'Selected' : ch.solved > 0 ? `${ch.solved}/${ch.total}` : undefined,
+        onClick: () => { handleSelectChapter(ch.name); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      });
+      const groups = [
+        { label: 'All Chapters', tiles: [optionTile({ ...all, sub: null }, { icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', unit: 'questions', badge: 'Free' })] },
+      ];
+      if (selectedSubject === 'All') {
+        // Group chapters under their subject so the combined list stays labelled.
+        const bySubject = new Map();
+        chaptersList.forEach((ch) => {
+          const key = ch.subjects[0] || 'Other';
+          if (!bySubject.has(key)) bySubject.set(key, []);
+          bySubject.get(key).push(ch);
+        });
+        bySubject.forEach((chs, subject) => groups.push({ label: `${subject} Chapters`, tiles: chs.map(chapterTile) }));
+      } else {
+        groups.push({ label: `${selectedSubject} Chapters`, tiles: chaptersList.map(chapterTile) });
+      }
+      return groups;
+    }
+    if (step === 'topic') {
+      const [all, ...topics] = topicStepOptions;
+      return [
+        { label: 'All Topics', tiles: [optionTile({ ...all, sub: null }, { icon: Layers, tint: 'bg-[#EEF4FA] text-[#102A43]', unit: 'questions', badge: 'Free' })] },
+        {
+          label: selectedChapter === 'All' ? 'Topics' : `${selectedChapter} Topics`,
+          tiles: topics.map((o) => optionTile(
+            { ...o, sub: selectedChapter === 'All' ? (o.sub || '').replace(/ \u2022 Questions loaded$/, '') : null },
+            { icon: Target, tint: 'bg-[#ECFDF5] text-[#1E7A46]', unit: 'questions' }
+          )),
+        },
+      ];
+    }
+    return [];
+  };
+  const nestedStepMeta = {
+    year: { title: `Select Paper \u2022 ${activeExam.shortLabel}`, subtitle: 'Choose a cycle or stage to open its subjects.', backLabel: 'All PYQs' },
+    trade: { title: 'Select Trade', subtitle: 'Choose your ITI trade to open its subjects.', backLabel: 'Select Paper' },
+    subject: { title: `Select Subject \u2022 ${activeExam.shortLabel}`, subtitle: `${yearDisplayLabel} \u2022 Choose a subject to open its chapters.`, backLabel: includesTradeStage ? 'Select Trade' : 'Select Paper' },
+    chapter: { title: `Select Chapter \u2022 ${selectedSubject === 'All' ? 'All Subjects' : selectedSubject}`, subtitle: 'Choose a chapter to open its topics and questions.', backLabel: 'Select Subject' },
+    topic: { title: `Select Topic \u2022 ${selectedChapter === 'All' ? 'All Chapters' : selectedChapter}`, subtitle: 'Choose a topic to open its questions.', backLabel: 'Select Chapter' },
+    content: {
+      title: selectedTopic !== 'All' ? selectedTopic : selectedChapter !== 'All' ? selectedChapter : selectedSubject !== 'All' ? selectedSubject : `${activeExam.shortLabel} PYQs`,
+      backLabel: topicsList.length > 2 ? 'Select Topic' : chaptersList.length > 1 ? 'Select Chapter' : 'Select Subject',
+    },
+  };
+
   // ---- Section hub (landing) -------------------------------------------
   // Grouped Checker-style tiles by exam, subject and paper. Exam/paper
   // tiles open the existing cascading flow for that scope; subject tiles
@@ -1073,40 +1171,42 @@ export default function PYQExplorerView({
           current step's options show; the chosen path stays on top. */}
       {step !== 'exam' && (
       <>
+      {/* Back bar at every nested level: returns to the previous level
+          (paper / trade / subject / chapter / topic), or to the hub
+          from the first nested level. */}
       <ServiceBackBar
-        title={selectedSubject !== 'All' ? `${activeExam.shortLabel} • ${selectedSubject}` : `${activeExam.shortLabel} PYQs`}
-        backLabel="All PYQs"
-        onBack={goToHub}
+        title={nestedStepMeta[step]?.title}
+        backLabel={(() => {
+          const prev = [...shownSteps].reverse().find(
+            (d) => stepDefs.findIndex((x) => x.key === d.key) < stepIndex
+          );
+          return { exam: 'All PYQs', year: 'Select Paper', trade: 'Select Trade', subject: 'Select Subject', chapter: 'Select Chapter', topic: 'Select Topic' }[prev?.key] || 'All PYQs';
+        })()}
+        onBack={hasPreviousStep ? goBackStep : goToHub}
       />
+      {step !== 'content' &&
+        (loadingPack && ['subject', 'chapter', 'topic'].includes(step) ? (
+          <div className="py-10 text-center rounded-2xl bg-white border border-[#E3EAF2] space-y-3" aria-busy="true">
+            <div className="w-7 h-7 border-2 border-[#C24E0A] border-t-transparent rounded-full animate-spin mx-auto" />
+            <div className="text-xs font-bold text-[var(--rp-text)]">
+              Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
+            </div>
+          </div>
+        ) : (
+          <ServiceHub
+            title={stepDefs[stepIndex]?.label || 'Select'}
+            subtitle={nestedStepMeta[step]?.subtitle}
+            ariaLabel={stepDefs[stepIndex]?.label || 'Select'}
+            groups={nestedTileGroups()}
+          />
+        ))}
+      {step === 'content' && (
       <div className="p-4 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4">
         <StepPathBar
           steps={pathSteps}
-          onBack={
-            hasPreviousStep
-              ? goBackStep
-              : step === 'exam' && userRestartedRef.current
-                ? () => setStep('content')
-                : null
-          }
+          onBack={hasPreviousStep ? goBackStep : null}
           onChange={resetSelection}
         />
-        {step !== 'content' &&
-          (loadingPack && ['subject', 'chapter', 'topic'].includes(step) ? (
-            <div className="py-10 text-center rounded-[12px] bg-[#F5F8FC] border border-[#E3EAF2] space-y-3" aria-busy="true">
-              <div className="w-7 h-7 border-2 border-[#C24E0A] border-t-transparent rounded-full animate-spin mx-auto" />
-              <div className="text-xs font-bold text-[var(--rp-text)]">
-                Loading {activeExam.shortLabel} ({yearDisplayLabel}) previous-year questions…
-              </div>
-            </div>
-          ) : (
-            <StepOptions
-              label={stepDefs[stepIndex]?.label || 'Select'}
-              options={stepOptionsByKey[step] || []}
-              stepNumber={shownSteps.findIndex((d) => d.key === step) + 1}
-              totalSteps={shownSteps.length - 1}
-            />
-          ))}
-
         {/* Search, status and language (content step) */}
         {step === 'content' && (
         <div className="grid grid-cols-1 sm:grid-cols-[1fr_220px_180px] gap-2.5">
@@ -1214,6 +1314,7 @@ export default function PYQExplorerView({
         </div>
         )}
       </div>
+      )}
       </>
       )}
 

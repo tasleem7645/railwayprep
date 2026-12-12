@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, ChevronRight, ClipboardList, FileDown, HelpCircle, Layers, Target, Zap } from 'lucide-react';
+import { BookOpen, ChevronRight, ClipboardList, FileDown, HelpCircle, Layers, Sparkles, Target, Zap } from 'lucide-react';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import {
   NOTES_CATEGORIES,
@@ -19,9 +19,11 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
   const cat = getNotesCategoryBySlug(slug);
   // Hub landing first; a tile opens exactly one section with a back bar.
   const [section, setSection] = useState(null); // 'notes' | 'pyqs' | 'others' | 'faq'
-  useEffect(() => { setSection(null); }, [slug]);
+  const [openFaq, setOpenFaq] = useState(null); // index of the open FAQ tile
+  useEffect(() => { setSection(null); setOpenFaq(null); }, [slug]);
   const openSection = (next) => {
     setSection(next);
+    setOpenFaq(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -50,6 +52,32 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
     e.preventDefault();
     onNavigateTab(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Nested checker tiles: every section list is grouped tiles (icon,
+  // title, one line with the real count, badge); clicking a tile opens
+  // exactly that item, and the back bar returns to the previous level.
+  const itemGroup = (item) =>
+    item.route === 'free-pdfs' ? { label: 'Formula & Shortcut Sheets', icon: FileDown, tint: 'bg-[#FFE3D3] text-[#C24E0A]' }
+    : item.route.startsWith('guides/') ? { label: 'Guides', icon: Sparkles, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' }
+    : item.route === 'tools/railway-flashcards' ? { label: 'Flashcards', icon: Layers, tint: 'bg-[#ECFDF5] text-[#1E7A46]' }
+    : item.route === 'current-affairs' ? { label: 'Current Affairs', icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' }
+    : { label: 'Chapter Notes', icon: BookOpen, tint: 'bg-[#FFE3D3] text-[#C24E0A]' };
+  const notesGroups = () => {
+    const groups = new Map();
+    cat.items.forEach((item) => {
+      const meta = itemGroup(item);
+      if (!groups.has(meta.label)) groups.set(meta.label, { label: meta.label, tiles: [] });
+      groups.get(meta.label).tiles.push({
+        icon: meta.icon,
+        tint: meta.tint,
+        title: item.title,
+        desc: item.subtitle,
+        badge: 'Free',
+        onClick: (e) => nav(e, item.route),
+      });
+    });
+    return [...groups.values()];
   };
 
   return (
@@ -103,68 +131,82 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         />
       ) : (
         <ServiceBackBar
-          title={section === 'notes' ? `All ${cat.name} Notes & Guides` : section === 'pyqs' ? `Practise ${cat.name} PYQs` : section === 'others' ? 'Other Subject Notes' : 'Frequently Asked Questions'}
-          onBack={() => openSection(null)}
+          title={section === 'faq' && openFaq !== null ? faqs[openFaq].q : section === 'notes' ? `All ${cat.name} Notes & Guides` : section === 'pyqs' ? `Practise ${cat.name} PYQs` : section === 'others' ? 'Other Subject Notes' : 'Frequently Asked Questions'}
+          backLabel={section === 'faq' && openFaq !== null ? 'All Questions' : 'All Services'}
+          onBack={() => (section === 'faq' && openFaq !== null ? setOpenFaq(null) : openSection(null))}
         />
       )}
 
       {section === 'notes' && (
-      <section aria-label={`${cat.name} study items`}>
-        <h2 className="text-[19px] font-extrabold text-[#102A43]">All {cat.name} notes &amp; guides ({cat.count})</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-          {cat.items.map((item) => (
-            <a
-              key={`${item.href}-${item.title}`}
-              href={item.href}
-              onClick={(e) => nav(e, item.route)}
-              className={`min-w-0 p-4 ${SEO_CARD} hover:border-[#C24E0A] block break-words`}
-            >
-              <div className="font-bold text-[15px] text-[#102A43] leading-snug">{item.title}</div>
-              <div className="text-[13px] text-[var(--rp-text-muted)] mt-1">{item.subtitle}</div>
-            </a>
-          ))}
-        </div>
-      </section>
+        <ServiceHub
+          title={`All ${cat.name} Notes & Guides`}
+          subtitle={`${cat.count} study items \u2022 Select one to open it.`}
+          ariaLabel={`${cat.name} study items`}
+          groups={notesGroups()}
+        />
       )}
 
       {section === 'pyqs' && (
-      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
-        <h2 className="text-[19px] font-extrabold text-[#102A43]">Practise {cat.name} PYQs</h2>
-        <div className="flex flex-wrap gap-2 mt-3">
-          {cat.pyqLinks.map((l) => (
-            <a key={l.href} href={l.href} onClick={(e) => nav(e, l.route)} className="inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E3EAF2] text-[#1D6FB8] font-semibold text-[14px] hover:border-[#102A43] transition-colors">
-              {l.label}
-            </a>
-          ))}
-        </div>
-      </section>
+        <ServiceHub
+          title={`Practise ${cat.name} PYQs`}
+          subtitle="Previous-year questions by topic and exam \u2022 Select one to open it."
+          ariaLabel={`${cat.name} PYQ topics`}
+          groups={[{
+            label: 'PYQ Topics',
+            tiles: cat.pyqLinks.map((l) => ({
+              icon: Target,
+              tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+              title: l.label,
+              desc: 'Chapter-wise previous-year questions with solutions',
+              badge: 'Free',
+              onClick: (e) => nav(e, l.route),
+            })),
+          }]}
+        />
       )}
 
       {section === 'others' && (
-      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
-        <h2 className="text-[19px] font-extrabold text-[#102A43]">Other subject notes</h2>
-        <div className="flex flex-wrap gap-2 mt-2">
-          {others.map((c) => (
-            <a key={c.slug} href={c.path} onClick={(e) => nav(e, c.routeKey)} className="inline-flex items-center min-h-[36px] px-3 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E3EAF2] text-[#1D6FB8] font-semibold text-[14px] hover:border-[#102A43] transition-colors">
-              {c.name} notes ({c.count})
-            </a>
-          ))}
-        </div>
-      </section>
+        <ServiceHub
+          title="Other Subject Notes"
+          subtitle="Select a subject to open its notes."
+          ariaLabel="Other subject notes"
+          groups={[{
+            label: 'Subjects',
+            tiles: others.map((c) => ({
+              icon: Layers,
+              tint: 'bg-[#FFE3D3] text-[#C24E0A]',
+              title: `${c.name} Notes`,
+              desc: `${c.count} study items \u2022 ${c.nameHi}`,
+              badge: 'Free',
+              onClick: (e) => nav(e, c.routeKey),
+            })),
+          }]}
+        />
       )}
 
-      {section === 'faq' && (
-      <section className={`p-4 sm:p-6 ${SEO_CARD}`}>
-        <h2 className="text-[19px] font-extrabold text-[#102A43]">Frequently asked questions</h2>
-        <div className="mt-3 divide-y divide-[#EEF1F4]">
-          {faqs.map((f) => (
-            <details key={f.q} className="py-3">
-              <summary className="font-bold text-[15px] text-[#102A43] cursor-pointer marker:text-[#B34A08]">{f.q}</summary>
-              <p className="text-[15px] text-[var(--rp-text-muted)] mt-2 leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      {section === 'faq' && openFaq === null && (
+        <ServiceHub
+          title="Frequently Asked Questions"
+          subtitle={`Common questions about ${cat.name} notes \u2022 Select one to read the answer.`}
+          ariaLabel={`${cat.name} notes questions`}
+          groups={[{
+            label: 'Questions',
+            tiles: faqs.map((f, i) => ({
+              icon: HelpCircle,
+              tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+              title: f.q,
+              desc: 'Tap to read the answer',
+              onClick: () => { setOpenFaq(i); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+            })),
+          }]}
+        />
+      )}
+
+      {section === 'faq' && openFaq !== null && (
+        <section className={`p-4 sm:p-6 ${SEO_CARD}`} aria-label="Answer">
+          <h2 className="text-[19px] font-extrabold text-[#102A43]">{faqs[openFaq].q}</h2>
+          <p className="text-[15px] text-[var(--rp-text-muted)] mt-2 leading-relaxed">{faqs[openFaq].a}</p>
+        </section>
       )}
       </div>
     </div>

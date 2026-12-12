@@ -131,6 +131,43 @@ const TOOL_GUIDE = {
 };
 
 
+/**
+ * Nested checker-style selectable tiles for a tool's inner selectors:
+ * grouped tiles (icon, title, one line, badge); the selected tile
+ * carries a check badge. Selection stays one tap, as before.
+ */
+function OptionTiles({ label, options, value, onChange, ariaLabel }) {
+  return (
+    <div className="space-y-2.5">
+      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">{label}</h4>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label={ariaLabel || label}>
+        {options.map((o) => {
+          const Icon = o.icon;
+          const selected = value === o.value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(o.value)}
+              className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors ${selected ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
+            >
+              <span className="flex items-start justify-between gap-2">
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${o.tint || 'bg-[#EEF5FC] text-[#1D6FB8]'}`}>
+                  {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
+                </span>
+                {selected ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span> : o.badge ? <span className="shrink-0 rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span> : null}
+              </span>
+              <span className="block mt-2.5 text-[14px] sm:text-[15px] font-extrabold leading-snug text-[#102A43]">{o.title}</span>
+              <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{o.desc}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function AspirantToolsHub({
   onStartMock,
   onStartCustomQuiz = null,
@@ -225,6 +262,9 @@ export default function AspirantToolsHub({
   const [cheatSearch, setCheatSearch] = useState('');
   const [copiedId, setCopiedId] = useState(null);
   const [cheatsheetsData, setCheatsheetsData] = useState(null);
+  // Nested depth: a formula-topic / calendar tile opens exactly that item.
+  const [nestedCheat, setNestedCheat] = useState(null);
+  const [nestedEvent, setNestedEvent] = useState(null);
 
   useEffect(() => {
     if (activeTool !== 'cheatsheets' || cheatsheetsData) return undefined;
@@ -255,6 +295,17 @@ export default function AspirantToolsHub({
     const text = `*RailwayPrep Score Report*\nExam: ${examPreset.toUpperCase()}\nRaw Score: *${rawScore}* / ${totalQuestions}\nAccuracy: *${accuracy}%* (${correct} correct, ${incorrect} wrong)\nCheck your score here: https://railwayprep.com`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
   };
+
+  const cheatItems = ((cheatsheetsData?.[cheatSubject]) || []).filter((item) =>
+    item.topic.toLowerCase().includes(cheatSearch.toLowerCase()) ||
+    item.formulas.some((f) => f.name.toLowerCase().includes(cheatSearch.toLowerCase()) || f.formula.toLowerCase().includes(cheatSearch.toLowerCase()))
+  );
+  const calendarEvents = [
+    { exam: 'RRB ALP (Assistant Loco Pilot - CEN 01/2026)', stages: 'CBT-1 (Active Now) → CBT-2 → CBAT (Psycho) → DV', dates: 'CBT-1: Nov-Feb Live | CBT-2: June 2026', status: 'LIVE ALL-INDIA MOCK TESTS', statusColor: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]' },
+    { exam: 'RRB Technician Grade-I & III (CEN 02/2026)', stages: 'Single Stage CBT → Document Verification & Medical', dates: 'Exam Date: Nov/Dec 2026 | Posts: 9,144', status: 'PREPARATION STAGE', statusColor: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]' },
+    { exam: 'RRB Non-Technical Popular Categories (NTPC Graduate & UG)', stages: 'CBT-1 (100 Qs) → CBT-2 (120 Qs) → Typing/CBAT', dates: 'Notification Active | CBT-1: Late 2026', status: 'NOTIFICATION OUT', statusColor: 'text-[#102A43] bg-[#EFF5FB] border-[#D7E2EE]' },
+    { exam: 'RRB Level-1 (Group D Trackman / Pointsman)', stages: 'Computer Based Test (100 Qs) → PET (Physical Test)', dates: 'Upcoming CEN 08/2026 | Expected Posts: 30,000+', status: 'UPCOMING EXAM', statusColor: 'text-[#102A43] bg-[#EFF5FB] border-[#D7E2EE]' },
+  ];
 
   const selectedTool = toolByKey(activeTool);
 
@@ -517,19 +568,19 @@ export default function AspirantToolsHub({
                 </h3>
                 <p className="text-xs text-[#68707A] mt-0.5">Calculate your net score with RRB negative marking of -0.33 per wrong answer.</p>
               </div>
-              <div className="flex gap-1.5 bg-white p-1 rounded-[10px] border border-[#E3EAF2] text-xs">
-                {['alp', 'tech', 'ntpc'].map((p) => (
-                  <button
-                    key={p}
-                    onClick={() => handlePresetChange(p)}
-                    className={`px-2.5 py-1 rounded-2xl font-bold uppercase transition-all ${
-                      examPreset === p ? 'bg-[#102A43] text-white font-bold' : 'text-[#68707A] hover:text-[#102A43]'
-                    }`}
-                  >
-                    {p}
-                  </button>
-                ))}
-              </div>
+            </div>
+            <div className="mb-6">
+              <OptionTiles
+                label="Exam Preset"
+                ariaLabel="Exam preset"
+                value={examPreset}
+                onChange={handlePresetChange}
+                options={[
+                  { value: 'alp', icon: Zap, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'RRB ALP', desc: '75 questions preset' },
+                  { value: 'tech', icon: ClipboardCheck, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Technician', desc: '100 questions preset' },
+                  { value: 'ntpc', icon: BookOpen, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'RRB NTPC', desc: '100 questions preset' },
+                ]}
+              />
             </div>
 
             <div className="space-y-5">
@@ -619,23 +670,19 @@ export default function AspirantToolsHub({
                 </div>
               </div>
 
-              {/* Category Selection */}
-              <div>
-                <span className="text-xs text-[#68707A] block mb-2 font-medium">Your Category:</span>
-                <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
-                  {['UR', 'OBC', 'EWS', 'SC', 'ST'].map(cat => (
-                    <button
-                      key={cat}
-                      onClick={() => setCategory(cat)}
-                      className={`py-2 rounded-[10px] text-xs font-bold cursor-pointer transition-all ${
-                        category === cat ? 'bg-[#102A43] text-white font-bold shadow-[0_4px_18px_rgba(16,42,67,0.06)] ' : 'bg-white border border-[#E3EAF2] text-[#68707A] hover:text-[#102A43]'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <OptionTiles
+                label="Your Category"
+                ariaLabel="Your category"
+                value={category}
+                onChange={setCategory}
+                options={['UR', 'OBC', 'EWS', 'SC', 'ST'].map((cat) => ({
+                  value: cat,
+                  icon: GraduationCap,
+                  tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                  title: cat,
+                  desc: `${cat} category`,
+                }))}
+              />
             </div>
           </div>
 
@@ -723,44 +770,32 @@ export default function AspirantToolsHub({
                 />
               </div>
 
-              <div>
-                <label className="text-xs font-bold text-[#1C2733] block mb-2">Your Shift Difficulty:</label>
-                <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 sm:gap-3">
-                  {[
-                    { id: 'tough', label: 'Tough', boost: 'About +5 to +8 marks' },
-                    { id: 'moderate', label: 'Moderate', boost: 'About +2 to +4 marks' },
-                    { id: 'easy', label: 'Easy', boost: 'About +0 to +1 mark' }
-                  ].map(lvl => (
-                    <button
-                      key={lvl.id}
-                      onClick={() => setShiftDiff(lvl.id)}
-                      className={`p-2.5 sm:p-3 rounded-2xl border text-center cursor-pointer transition-all min-w-0 break-words ${
-                        shiftDiff === lvl.id
-                          ? 'bg-[#EFF5FB] border-[#102A43] text-[#1C2733] font-bold'
-                          : 'bg-white border-[#E3EAF2] text-[#68707A] hover:text-[#102A43]'
-                      }`}
-                    >
-                      <div className="text-xs font-bold">{lvl.label}</div>
-                      <div className="text-[10px] text-[#102A43] mt-1">{lvl.boost}</div>
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <OptionTiles
+                label="Your Shift Difficulty"
+                ariaLabel="Shift difficulty"
+                value={shiftDiff}
+                onChange={setShiftDiff}
+                options={[
+                  { value: 'tough', icon: Flame, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Tough', desc: 'About +5 to +8 marks' },
+                  { value: 'moderate', icon: Scale, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Moderate', desc: 'About +2 to +4 marks' },
+                  { value: 'easy', icon: CheckCircle2, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Easy', desc: 'About +0 to +1 mark' },
+                ]}
+              />
 
-              <div>
-                <label className="text-xs font-bold text-[#1C2733] block mb-2">Selected RRB Zone:</label>
-                <select
-                  value={selectedZone}
-                  onChange={(e) => setSelectedZone(e.target.value)}
-                  className="w-full h-11 bg-white border border-[#D7E2EE] rounded-[10px] px-3 text-sm text-[#1C2733] focus:border-[#C24E0A] focus:outline-none cursor-pointer"
-                >
-                  {ZONES.map(z => (
-                    <option key={z.name} value={z.name}>
-                      RRB {z.name} (estimated cutoff: ~{z.expectedCutoff} | competition: {z.competition})
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <OptionTiles
+                label="Selected RRB Zone"
+                ariaLabel="RRB zone"
+                value={selectedZone}
+                onChange={setSelectedZone}
+                options={ZONES.map((z) => ({
+                  value: z.name,
+                  icon: MapPinned,
+                  tint: 'bg-[#ECFDF5] text-[#1E7A46]',
+                  title: `RRB ${z.name}`,
+                  desc: `Competition: ${z.competition}`,
+                  badge: `~${z.expectedCutoff}`,
+                }))}
+              />
             </div>
           </div>
 
@@ -806,56 +841,34 @@ export default function AspirantToolsHub({
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <div>
-              <label className="text-xs font-bold text-[#1C2733] block mb-2">Your Highest Qualification:</label>
-              <div className="space-y-2">
-                {[
-                  { id: 'iti', label: '10th + ITI (NCVT / SCVT Recognized)' },
-                  { id: 'diploma', label: '3-Year Polytechnic Engineering Diploma' },
-                  { id: 'btech', label: 'B.E. / B.Tech in Engineering' },
-                  { id: '12pcm', label: '12th (Physics & Mathematics)' },
-                  { id: 'graduate', label: 'General Graduate (B.A / B.Sc / B.Com)' }
-                ].map(edu => (
-                  <button
-                    key={edu.id}
-                    onClick={() => setUserEdu(edu.id)}
-                    className={`w-full text-left px-4 py-3 rounded-[10px] border text-xs font-semibold cursor-pointer transition-all ${
-                      userEdu === edu.id
-                        ? 'bg-[#EFF5FB] border-[#102A43] text-[#102A43] font-bold'
-                        : 'bg-white border-[#E3EAF2] text-[#1C2733] hover:bg-[#EFF5FB]'
-                    }`}
-                  >
-                    {edu.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <OptionTiles
+              label="Your Highest Qualification"
+              ariaLabel="Highest qualification"
+              value={userEdu}
+              onChange={setUserEdu}
+              options={[
+                { value: 'iti', icon: GraduationCap, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: '10th + ITI', desc: 'NCVT / SCVT recognised' },
+                { value: 'diploma', icon: BookOpen, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Engineering Diploma', desc: '3-year polytechnic diploma' },
+                { value: 'btech', icon: GraduationCap, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'B.E. / B.Tech', desc: 'Engineering degree' },
+                { value: '12pcm', icon: BookMarked, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: '12th (PCM)', desc: 'Physics and Mathematics' },
+                { value: 'graduate', icon: BookOpen, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'General Graduate', desc: 'B.A / B.Sc / B.Com' },
+              ]}
+            />
 
-            <div>
-              <label className="text-xs font-bold text-[#1C2733] block mb-2">Trade / Engineering Branch:</label>
-              <div className="space-y-2">
-                {[
-                  { id: 'electrician', label: 'Electrician / Wireman / Electronics' },
-                  { id: 'fitter', label: 'Fitter / Turner / Machinist' },
-                  { id: 'diesel', label: 'Diesel Mechanic / Motor Vehicle' },
-                  { id: 'mech', label: 'Mechanical / Automobile Engineering' },
-                  { id: 'elec_engg', label: 'Electrical / Electronics Engineering' },
-                  { id: 'pcm', label: 'Class 12 Physics & Maths Stream' }
-                ].map(tr => (
-                  <button
-                    key={tr.id}
-                    onClick={() => setUserTrade(tr.id)}
-                    className={`w-full text-left px-4 py-3 rounded-[10px] border text-xs font-semibold cursor-pointer transition-all ${
-                      userTrade === tr.id
-                        ? 'bg-[#FFF3E8] border-[#102A43] text-[#B34A08] font-bold'
-                        : 'bg-white border-[#E3EAF2] text-[#1C2733] hover:bg-[#EFF5FB]'
-                    }`}
-                  >
-                    {tr.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <OptionTiles
+              label="Trade / Engineering Branch"
+              ariaLabel="Trade or engineering branch"
+              value={userTrade}
+              onChange={setUserTrade}
+              options={[
+                { value: 'electrician', icon: Zap, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Electrician', desc: 'Wireman / Electronics' },
+                { value: 'fitter', icon: ClipboardCheck, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Fitter', desc: 'Turner / Machinist' },
+                { value: 'diesel', icon: Flame, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Diesel Mechanic', desc: 'Motor Vehicle' },
+                { value: 'mech', icon: Layers, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Mechanical', desc: 'Automobile Engineering' },
+                { value: 'elec_engg', icon: Zap, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Electrical', desc: 'Electronics Engineering' },
+                { value: 'pcm', icon: BookMarked, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Class 12 PCM', desc: 'Physics and Maths stream' },
+              ]}
+            />
           </div>
 
           {/* Results Output */}
@@ -902,45 +915,31 @@ export default function AspirantToolsHub({
       {/* TOOL 4: CHEATSHEETS & FORMULAS */}
       {showToolPanel && activeTool === 'cheatsheets' && (
         <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {[
-                { id: 'physics', label: 'Physics' },
-                { id: 'chemistry', label: 'Chemistry' },
-                { id: 'maths', label: 'Maths Shortcuts' },
-                { id: 'reasoning', label: 'Reasoning Rules' }
-              ].map(sub => (
-                <button
-                  key={sub.id}
-                  onClick={() => setCheatSubject(sub.id)}
-                  className={`px-4 py-2 rounded-[10px] text-xs font-bold transition-all cursor-pointer ${
-                    cheatSubject === sub.id
-                      ? 'bg-[#102A43] text-white font-bold shadow-[0_4px_18px_rgba(16,42,67,0.06)] '
-                      : 'bg-white border border-[#E3EAF2] text-[#1C2733] hover:text-[#102A43]'
-                  }`}
-                >
-                  {sub.label}
-                </button>
-              ))}
-            </div>
+          <OptionTiles
+            label="Subject"
+            ariaLabel="Formula subject"
+            value={cheatSubject}
+            onChange={(id) => { setCheatSubject(id); setNestedCheat(null); }}
+            options={[
+              { value: 'physics', icon: Zap, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Physics', desc: 'Formulas and units', badge: cheatsheetsData?.physics ? String(cheatsheetsData.physics.length) : undefined },
+              { value: 'chemistry', icon: Layers, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Chemistry', desc: 'Formulas and reactions', badge: cheatsheetsData?.chemistry ? String(cheatsheetsData.chemistry.length) : undefined },
+              { value: 'maths', icon: Calculator, tint: 'bg-[#ECFDF5] text-[#1E7A46]', title: 'Maths Shortcuts', desc: 'Speed shortcuts and tricks', badge: cheatsheetsData?.maths ? String(cheatsheetsData.maths.length) : undefined },
+              { value: 'reasoning', icon: Brain, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Reasoning Rules', desc: 'Rules and patterns', badge: cheatsheetsData?.reasoning ? String(cheatsheetsData.reasoning.length) : undefined },
+            ]}
+          />
+          <input
+            type="text"
+            placeholder="Search formula, e.g. 'Ohm', 'Speed', 'Soda'..."
+            value={cheatSearch}
+            onChange={(e) => { setCheatSearch(e.target.value); setNestedCheat(null); }}
+            className="h-11 bg-white border border-[#D7E2EE] rounded-[10px] px-3 text-sm text-[#1C2733] placeholder-[#68707A] focus:border-[#C24E0A] focus:outline-none w-full sm:w-64"
+          />
 
-            <input
-              type="text"
-              placeholder="Search formula, e.g. 'Ohm', 'Speed', 'Soda'..."
-              value={cheatSearch}
-              onChange={(e) => setCheatSearch(e.target.value)}
-              className="h-11 bg-white border border-[#D7E2EE] rounded-[10px] px-3 text-sm text-[#1C2733] placeholder-[#68707A] focus:border-[#C24E0A] focus:outline-none w-full sm:w-64"
-            />
-          </div>
-
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {((cheatsheetsData?.[cheatSubject]) || [])
-              .filter(item => 
-                item.topic.toLowerCase().includes(cheatSearch.toLowerCase()) ||
-                item.formulas.some(f => f.name.toLowerCase().includes(cheatSearch.toLowerCase()) || f.formula.toLowerCase().includes(cheatSearch.toLowerCase()))
-              )
-              .map(item => (
+          {nestedCheat ? (
+            <div className="space-y-4">
+              <ServiceBackBar backLabel="All Topics" title={nestedCheat.topic} onBack={() => setNestedCheat(null)} />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[nestedCheat].map((item) => (
                 <div key={item.id} className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -989,8 +988,24 @@ export default function AspirantToolsHub({
                     </div>
                   )}
                 </div>
-              ))}
-          </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <ServiceHub
+              title="Choose a Topic"
+              subtitle={`${cheatItems.length} formula ${cheatItems.length === 1 ? 'topic' : 'topics'} in this subject.`}
+              ariaLabel="Formula topics"
+              groups={[{ label: 'Topics', tiles: cheatItems.map((item) => ({
+                icon: BookMarked,
+                tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+                title: item.topic,
+                desc: `${item.category} · ${item.formulas.length} formulas`,
+                badge: String(item.formulas.length),
+                onClick: () => setNestedCheat(item),
+              })) }]}
+            />
+          )}
         </div>
       )}
 
@@ -1017,60 +1032,36 @@ export default function AspirantToolsHub({
             Latest Railway Recruitment Board exam schedule, application dates and upcoming stages.
           </p>
 
-          <div className="space-y-4">
-            {[
-              {
-                exam: 'RRB ALP (Assistant Loco Pilot - CEN 01/2026)',
-                stages: 'CBT-1 (Active Now) → CBT-2 → CBAT (Psycho) → DV',
-                dates: 'CBT-1: Nov-Feb Live | CBT-2: June 2026',
-                status: 'LIVE ALL-INDIA MOCK TESTS',
-                statusColor: 'text-[#1E7A46] bg-[#E7F3EC] border-[#BFDCCB]'
-              },
-              {
-                exam: 'RRB Technician Grade-I & III (CEN 02/2026)',
-                stages: 'Single Stage CBT → Document Verification & Medical',
-                dates: 'Exam Date: Nov/Dec 2026 | Posts: 9,144',
-                status: 'PREPARATION STAGE',
-                statusColor: 'text-[#B34A08] bg-[#FFF3E8] border-[#F3C9A8]'
-              },
-              {
-                exam: 'RRB Non-Technical Popular Categories (NTPC Graduate & UG)',
-                stages: 'CBT-1 (100 Qs) → CBT-2 (120 Qs) → Typing/CBAT',
-                dates: 'Notification Active | CBT-1: Late 2026',
-                status: 'NOTIFICATION OUT',
-                statusColor: 'text-[#102A43] bg-[#EFF5FB] border-[#D7E2EE]'
-              },
-              {
-                exam: 'RRB Level-1 (Group D Trackman / Pointsman)',
-                stages: 'Computer Based Test (100 Qs) → PET (Physical Test)',
-                dates: 'Upcoming CEN 08/2026 | Expected Posts: 30,000+',
-                status: 'UPCOMING EXAM',
-                statusColor: 'text-[#102A43] bg-[#EFF5FB] border-[#D7E2EE]'
-              }
-            ].map((ev, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-[#F5F8FC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {nestedEvent ? (
+            <div className="space-y-4">
+              <ServiceBackBar backLabel="All Exams" onBack={() => setNestedEvent(null)} />
+              <div className="p-5 rounded-2xl bg-[#F5F8FC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-[#1C2733]">{ev.exam}</span>
-                  </div>
-                  <div className="text-xs text-[#68707A] mt-1">Selection process: {ev.stages}</div>
-                  <div className="text-xs text-[#102A43] font-mono mt-0.5">{ev.dates}</div>
+                  <span className="font-bold text-sm text-[#1C2733]">{nestedEvent.exam}</span>
+                  <div className="text-xs text-[#68707A] mt-1">Selection process: {nestedEvent.stages}</div>
+                  <div className="text-xs text-[#102A43] font-mono mt-0.5">{nestedEvent.dates}</div>
                 </div>
-
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase border ${ev.statusColor}`}>
-                    {ev.status}
-                  </span>
-                  <button
-                    onClick={() => onStartMock()}
-                    className="min-h-[44px] inline-flex items-center text-[13px] font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0"
-                  >
-                    Mocks →
-                  </button>
+                  <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase border ${nestedEvent.statusColor}`}>{nestedEvent.status}</span>
+                  <button type="button" onClick={() => onStartMock()} className="min-h-[44px] inline-flex items-center text-[13px] font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0">Mocks →</button>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <ServiceHub
+              title="Choose an Exam"
+              subtitle={`${calendarEvents.length} railway recruitments in the calendar.`}
+              ariaLabel="Exam calendar"
+              groups={[{ label: 'Exams', tiles: calendarEvents.map((ev) => ({
+                icon: CalendarDays,
+                tint: 'bg-[#F3EEFC] text-[#5B3FA8]',
+                title: ev.exam,
+                desc: ev.dates,
+                badge: ev.status,
+                onClick: () => setNestedEvent(ev),
+              })) }]}
+            />
+          )}
         </div>
       )}
 
@@ -1092,29 +1083,19 @@ export default function AspirantToolsHub({
             <p className="rp-tool-note mt-4 pt-4 border-t border-[#E3EAF2]">{TOOL_GUIDE[activeTool].note}</p>
           </section>
 
-          <section aria-label="Related tools">
-            <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#102A43]">Related tools</h2>
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[...toolsInCategory(selectedTool.cat).filter((t) => t.key !== activeTool),
-                ...TOOL_TABS.filter((t) => t.cat !== selectedTool.cat && t.key !== activeTool)]
-                .slice(0, 4)
-                .map((t) => (
-                  <button
-                    key={t.key}
-                    type="button"
-                    onClick={() => selectTool(t.key)}
-                    className="bg-white border border-[#E3EAF2] rounded-2xl p-4 text-left shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C9D8E8] cursor-pointer flex items-center gap-3 min-w-0"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[14px] font-bold text-[#102A43]">{t.label}</span>
-                      <span className="block text-xs text-[#68707A] mt-0.5">{t.desc}</span>
-                    </span>
-                    <span className="rp-free-badge shrink-0">FREE</span>
-                    <ArrowRight className="w-4 h-4 text-[#68707A] shrink-0" />
-                  </button>
-                ))}
-            </div>
-          </section>
+          <ServiceHub
+            title="Related Tools"
+            subtitle="More free tools for your preparation."
+            ariaLabel="Related tools"
+            groups={[
+              { label: 'Same Category', tiles: toolsInCategory(selectedTool.cat).filter((t) => t.key !== activeTool).slice(0, 4).map((t) => ({
+                icon: TOOL_ICONS[t.key]?.icon, tint: TOOL_ICONS[t.key]?.tint, title: t.label, desc: t.desc, badge: 'Free', onClick: () => selectTool(t.key),
+              })) },
+              { label: 'More Tools', tiles: TOOL_TABS.filter((t) => t.cat !== selectedTool.cat && t.key !== activeTool).slice(0, 4).map((t) => ({
+                icon: TOOL_ICONS[t.key]?.icon, tint: TOOL_ICONS[t.key]?.tint, title: t.label, desc: t.desc, badge: 'Free', onClick: () => selectTool(t.key),
+              })) },
+            ].filter((g) => g.tiles.length > 0)}
+          />
         </>
       )}
 

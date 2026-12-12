@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   Lock,
   ArrowRight,
-  ChevronDown,
   Zap,
   CircleHelp,
   GitCompareArrows,
@@ -61,7 +60,8 @@ export default function PricingPageView({
   const { payments, referral } = MONETIZATION_CONFIG;
   const hasRazorpayKey = !isPlaceholderValue(payments.razorpayKeyId);
   const hasDirectUpi = Boolean(payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId));
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(-1); // nested FAQ tile open, -1 = question tiles
+  const [nestedFeature, setNestedFeature] = useState(null);
   // Hub flow: landing shows plan tiles; clicking one opens exactly that
   // section, and the back bar returns to the hub. Buy flow is unchanged.
   const [section, setSection] = useState(null); // null | 'pass-pro' | 'free' | 'earn' | 'compare' | 'faqs'
@@ -180,48 +180,31 @@ export default function PricingPageView({
           {/* Plan selector */}
           <div className="bg-white rounded-2xl shadow-[0_8px_28px_rgba(0,0,0,0.18)] p-5 sm:p-6">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570]">Choose Your Plan</p>
-            <div className="mt-3.5 divide-y divide-[#EDF2F7] border border-[#E3EAF2] rounded-2xl overflow-hidden tabular-nums">
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', 'cbat_express_15d')}
-                className="w-full flex items-center gap-3 px-4 py-3.5 bg-white hover:bg-[#EFF5FB] text-left cursor-pointer touch-manipulation"
-              >
-                <span className="w-[18px] h-[18px] rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[14px] font-bold text-[#102A43]">15-Day Express</span>
-                  <span className="block text-xs text-[#5B6570]">Validity {expressPlan.validityDays} days</span>
-                </span>
-                <span className="text-right shrink-0">
-                  <span className="block text-[15px] font-bold text-[#102A43]">₹{expressPlan.price}</span>
-                  <span className="block text-[11px] font-semibold text-[#5B6570]">One-time payment</span>
-                </span>
-              </button>
-              <div className="flex items-center gap-3 px-4 py-3.5 bg-[#FFF7F0]" aria-current="true">
-                <span className="w-[18px] h-[18px] rounded-full border-[5px] border-[#C24E0A] bg-white shrink-0" aria-hidden="true" />
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[14px] font-bold text-[#102A43]">Pass Pro Annual</span>
-                  <span className="block text-xs text-[#5B6570]">Validity {annualPlan.validityDays} days</span>
-                </span>
-                <span className="text-right shrink-0">
-                  <span className="block text-[15px] font-bold text-[#102A43]">₹{annualPlan.price}</span>
-                  <span className="block text-[11px] font-semibold text-[#5B6570]">One-time payment</span>
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenPassPro?.('paid', 'maha_pack_vip')}
-                className="w-full flex items-center gap-3 px-4 py-3.5 bg-white hover:bg-[#EFF5FB] text-left cursor-pointer touch-manipulation"
-              >
-                <span className="w-[18px] h-[18px] rounded-full border border-[#B9C4CE] shrink-0" aria-hidden="true" />
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[14px] font-bold text-[#102A43]">Maha Pack Bundle (Unlimited AI)</span>
-                  <span className="block text-xs text-[#5B6570]">Validity {mahaPlan.validityDays} days</span>
-                </span>
-                <span className="text-right shrink-0">
-                  <span className="block text-[15px] font-bold text-[#102A43]">₹{mahaPlan.price}</span>
-                  <span className="block text-[11px] font-semibold text-[#5B6570]">One-time payment</span>
-                </span>
-              </button>
+            <div className="mt-3.5 grid grid-cols-1 gap-2.5 tabular-nums" role="group" aria-label="Choose your plan">
+              {[
+                { key: 'cbat_express_15d', icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: '15-Day Express', desc: `Validity ${expressPlan.validityDays} days · one-time payment`, price: expressPlan.price },
+                { key: 'pass_pro_annual', icon: Crown, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Pass Pro Annual', desc: `Validity ${annualPlan.validityDays} days · one-time payment`, price: annualPlan.price, badge: 'Most Popular' },
+                { key: 'maha_pack_vip', icon: Sparkles, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Maha Pack Bundle (Unlimited AI)', desc: `Validity ${mahaPlan.validityDays} days · one-time payment`, price: mahaPlan.price },
+              ].map((plan) => (
+                <button
+                  key={plan.key}
+                  type="button"
+                  onClick={() => onOpenPassPro?.('paid', plan.key)}
+                  className={`rounded-2xl border p-3.5 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors ${plan.key === 'pass_pro_annual' ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
+                >
+                  <span className="flex items-start justify-between gap-2">
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${plan.tint}`}>
+                      <plan.icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-right shrink-0">
+                      <span className="block text-[16px] font-extrabold text-[#102A43]">₹{plan.price}</span>
+                      {plan.badge ? <span className="inline-block rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{plan.badge}</span> : null}
+                    </span>
+                  </span>
+                  <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43]">{plan.title}</span>
+                  <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{plan.desc}</span>
+                </button>
+              ))}
             </div>
             <p className="mt-3.5 text-xs leading-5 text-[#5B6570]">
               One-time payment only. Your plan simply expires at the end of its validity — nothing is charged again.
@@ -431,33 +414,38 @@ export default function PricingPageView({
         </div>
       </div>
 
-      {/* Feature Comparison Table */}
-      <section className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] overflow-hidden">
-        <div className="px-5 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xl font-extrabold tracking-tight text-[#102A43]">Free vs Pass Pro Feature Breakdown</h2>
-          <span className="text-[11px] font-semibold text-[#5B6570]">Currency: INR (₹)</span>
+      {/* Feature comparison as grouped checker tiles */}
+      {nestedFeature ? (
+        <div className="space-y-4">
+          <ServiceBackBar backLabel="All Features" title="Feature Detail" onBack={() => setNestedFeature(null)} />
+          <div className="bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-6">
+            <h3 className="text-[16px] font-extrabold text-[#102A43]">{nestedFeature.name}</h3>
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-[#F7F9FB] border border-[#DFE3E8] p-4">
+                <p className="text-[11px] font-black uppercase tracking-wider text-[#5B6570]">Free Account (₹0)</p>
+                <p className="mt-1.5 text-[14px] font-semibold text-[#102A43]">{nestedFeature.free}</p>
+              </div>
+              <div className="rounded-2xl bg-[#FFF7F0] border border-[#F0C9A8] p-4">
+                <p className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A]">Pass Pro (₹{payments.passProPrice}/Year)</p>
+                <p className="mt-1.5 text-[14px] font-semibold text-[#102A43]">{nestedFeature.pro}</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left border-collapse text-[13.5px]">
-            <thead>
-              <tr className="bg-[#EFF5FB] text-[#102A43]">
-                <th className="py-3 px-5 sm:px-6 font-bold">Portal Capability</th>
-                <th className="py-3 px-5 font-bold">Free Account (₹0)</th>
-                <th className="py-3 px-5 font-bold">Pass Pro (₹{payments.passProPrice}/Yr)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {FEATURE_MATRIX.map((row) => (
-                <tr key={row.name} className="border-t border-[#EDF2F7] hover:bg-[#F5F8FC]">
-                  <td className="py-3.5 px-5 sm:px-6 font-semibold text-[#102A43]">{row.name}</td>
-                  <td className="py-3.5 px-5 text-[#5B6570]">{row.free}</td>
-                  <td className="py-3.5 px-5 font-semibold text-[#102A43]"><span className="inline-flex items-start gap-1.5"><CheckCircle2 className="w-4 h-4 text-[#C24E0A] shrink-0 mt-0.5" aria-hidden="true" />{row.pro}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      ) : (
+        <ServiceHub
+          title="Free vs Pass Pro Feature Breakdown"
+          subtitle="Currency: INR (₹) · Free account (₹0) compared with Pass Pro, feature by feature."
+          ariaLabel="Free versus Pass Pro features"
+          groups={[{ label: 'Features', tiles: FEATURE_MATRIX.map((row) => ({
+            icon: CheckCircle2,
+            tint: 'bg-[#FFF3EA] text-[#C24E0A]',
+            title: row.name,
+            desc: `Free: ${row.free} · Pass Pro: ${row.pro}`,
+            onClick: () => setNestedFeature(row),
+          })) }]}
+        />
+      )}
 
       </>)}
 
@@ -465,28 +453,28 @@ export default function PricingPageView({
       {section === 'faqs' && (
       <section>
         <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#102A43] mb-4">Billing &amp; Subscription FAQs</h2>
-        <div className="bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_4px_18px_rgba(16,42,67,0.06)] divide-y divide-[#EDF2F7] overflow-hidden">
-          {PRICING_FAQS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div key={item.q} className="bg-white">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  className="w-full px-5 sm:px-6 py-4 min-h-[52px] text-left flex items-center justify-between gap-3 text-sm font-bold text-[#102A43] cursor-pointer touch-manipulation"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-[#5B6570] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-                </button>
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 text-[13.5px] text-[#3D4A57] leading-6">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        {openFaq >= 0 && PRICING_FAQS[openFaq] ? (
+          <div className="space-y-4">
+            <ServiceBackBar backLabel="All Questions" onBack={() => setOpenFaq(-1)} />
+            <div className="bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-6">
+              <h3 className="text-[15px] font-bold text-[#102A43]">{PRICING_FAQS[openFaq].q}</h3>
+              <p className="mt-2 text-[13.5px] text-[#3D4A57] leading-6">{PRICING_FAQS[openFaq].a}</p>
+            </div>
+          </div>
+        ) : (
+          <ServiceHub
+            title="Choose a Question"
+            subtitle={`${PRICING_FAQS.length} billing, delivery, refund and free PRO answers.`}
+            ariaLabel="Pricing questions"
+            groups={[{ label: 'Questions', tiles: PRICING_FAQS.map((item, idx) => ({
+              icon: CircleHelp,
+              tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
+              title: item.q,
+              desc: 'Tap to read the answer',
+              onClick: () => setOpenFaq(idx),
+            })) }]}
+          />
+        )}
       </section>
       )}
     </div>
