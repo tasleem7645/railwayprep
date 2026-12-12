@@ -1,7 +1,7 @@
 {
-  "version": "1.0.2",
-  "versionCode": 3,
+  "version": "1.0.3",
+  "versionCode": 4,
   "apkUrl": "/downloads/railwayprep.apk",
   "sizeBytes": 4682396,
-  "notes": "Fixes Google sign-in inside the app: sign-in now opens securely in the browser and returns to the app."
+  "notes": "In-app updates now download inside the app with progress and open the install screen automatically. Updating is optional \u2014 the app keeps working without it, and your tests, notes and quiz already update automatically."
 }
