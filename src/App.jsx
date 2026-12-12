@@ -102,6 +102,7 @@ function hasStoredSupabaseAuth() {
 const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
 const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
+const AppDownloadPopup = lazyWithRetry(() => import('./components/AppDownloadPopup'), lazy);
 const AdBanner = lazyWithRetry(() => import('./components/AdBanner'), lazy);
 const CBTMockTestModal = lazyWithRetry(() => import('./components/CBTMockTestModal'), lazy);
 const TestResultModal = lazyWithRetry(() => import('./components/TestResultModal'), lazy);
@@ -813,8 +814,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onGlobalSearchKey);
   }, []);
   const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
-  const [showInstallBanner, setShowInstallBanner] = useState(false);
-  const installBannerRef = useRef(null);
   const [attemptSummaries, setAttemptSummaries] = useState(() => loadAttemptSummaries());
   const [isPassProOpen, setIsPassProOpen] = useState(false);
   const [passProInitialTab, setPassProInitialTab] = useState(null);
@@ -1962,48 +1961,15 @@ export default function App() {
   };
 
   const handleInstallPwa = async () => {
-    if (!deferredInstallPrompt) return;
+    if (!deferredInstallPrompt) return null;
     try {
       deferredInstallPrompt.prompt();
       const { outcome } = await deferredInstallPrompt.userChoice;
       trackEvent('pwa_install_prompt', { outcome });
       setDeferredInstallPrompt(null);
-    } catch {}
+      return outcome;
+    } catch { return null; }
   };
-
-  // Gentle PWA install prompt: only after 40s engagement, dismissed for 14 days.
-  useEffect(() => {
-    if (!deferredInstallPrompt) return undefined;
-    try {
-      const dismissedAt = Number(localStorage.getItem('railwayprep_install_dismissed_at') || 0);
-      if (Date.now() - dismissedAt < 14 * 24 * 3600 * 1000) return undefined;
-    } catch {}
-    const t = window.setTimeout(() => setShowInstallBanner(true), 40000);
-    return () => window.clearTimeout(t);
-  }, [deferredInstallPrompt]);
-
-  // Publish the PWA prompt's measured height so page clearance and the AI
-  // pill stack around it instead of being covered by it.
-  useEffect(() => {
-    const root = document.documentElement;
-    if (!showInstallBanner) {
-      root.style.setProperty('--rp-pwa-h', '0px');
-      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
-      return undefined;
-    }
-    const publish = () => {
-      root.style.setProperty('--rp-pwa-h', `${installBannerRef.current?.offsetHeight || 0}px`);
-      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
-    };
-    publish();
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(publish) : null;
-    if (ro && installBannerRef.current) ro.observe(installBannerRef.current);
-    return () => {
-      ro?.disconnect();
-      root.style.setProperty('--rp-pwa-h', '0px');
-      window.dispatchEvent(new CustomEvent('railwayprep:floating-stack-change'));
-    };
-  }, [showInstallBanner]);
 
   // Embeddable daily-quiz widget: bare quiz only, no site chrome, so it can
   // sit inside an iframe on third-party websites.
@@ -2665,37 +2631,17 @@ export default function App() {
         </Suspense>
       )}
 
-      {showInstallBanner && deferredInstallPrompt && !activeTest && (
-        <div
-          ref={installBannerRef}
-          role="complementary"
-          aria-label="Install the RailwayPrep app"
-          className="rp-pwa-banner fixed left-3 right-3 md:left-auto md:right-5 bottom-[var(--rp-pwa-bottom)] md:bottom-[76px] z-[var(--rp-z-pwa)] md:max-w-sm print:hidden rounded-lg bg-white border border-[#DFE3E8] shadow-[0_8px_28px_rgba(16,42,67,0.16)] p-4"
-        >
-          <div className="text-[15px] font-bold text-[#102A43]">Install the RailwayPrep app</div>
-          <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">
-            Open daily quizzes and mock tests from your home screen in one tap. No separate download is required.
-          </p>
-          <div className="flex gap-2 mt-3">
-            <button
-              type="button"
-              onClick={() => { setShowInstallBanner(false); handleInstallPwa(); }}
-              className="min-h-[42px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white text-sm font-semibold cursor-pointer touch-manipulation"
-            >
-              Install
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setShowInstallBanner(false);
-                try { localStorage.setItem('railwayprep_install_dismissed_at', String(Date.now())); } catch {}
-              }}
-              className="min-h-[42px] px-4 rounded-md bg-white border border-[#C9D1D9] text-[#1C2733] text-sm font-semibold cursor-pointer touch-manipulation"
-            >
-              Later
-            </button>
-          </div>
-        </div>
+      {idleWidgetsReady && (
+        <Suspense fallback={null}>
+          <AppDownloadPopup
+            suppressed={Boolean(
+              activeTest || isPassProOpen || isAuthModalOpen || loadingTestId ||
+              testResult || activeTab === 'pricing' || activeTab === 'admin'
+            )}
+            canInstallPwa={Boolean(deferredInstallPrompt)}
+            onInstallPwa={handleInstallPwa}
+          />
+        </Suspense>
       )}
 
       {/* Instant non-blocking CBT shift loader toast */}

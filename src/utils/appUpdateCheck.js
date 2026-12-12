@@ -24,6 +24,13 @@
 //    APK normally. That is how old-app students reach 1.0.3.
 
 const APP_VERSION_KEY = 'railwayprep_android_app_version';
+export const APP_DOWNLOADED_KEY = 'railwayprep_app_popup_downloaded_at';
+
+// Remember (permanently, this browser) that the student already went to
+// download/install the app, so the download pop-up never shows again.
+export function markAppDownloaded() {
+  try { localStorage.setItem(APP_DOWNLOADED_KEY, String(Date.now())); } catch {}
+}
 const DISMISS_KEY = 'railwayprep_update_dismissed_for';
 
 // True when this page is running inside the RailwayPrep Android app.

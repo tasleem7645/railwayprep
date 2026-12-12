@@ -10,7 +10,10 @@
   "theme_color": "#070B18",
   "background_color": "#070B18",
   "lang": "en-IN",
-  "categories": ["education", "books"],
+  "categories": [
+    "education",
+    "books"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -56,5 +59,12 @@
       "description": "Practice rapid daily Railway CBT questions",
       "url": "/daily-quiz"
     }
-  ]
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "com.railwayprep.app"
+    }
+  ],
+  "prefer_related_applications": false
 }

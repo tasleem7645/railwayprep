@@ -280,6 +280,15 @@
     });
   })();
 
+  // Remember the download/install in this browser so the website's app
+  // download pop-up never shows to this student again.
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    try { localStorage.setItem('railwayprep_app_popup_downloaded_at', String(Date.now())); } catch (e) {}
+  });
+  window.addEventListener('appinstalled', function () {
+    try { localStorage.setItem('railwayprep_app_popup_installed', '1'); } catch (e) {}
+  });
+
   // PWA install option when the browser offers it.
   var deferredPrompt = null;
   window.addEventListener('beforeinstallprompt', function (e) {
