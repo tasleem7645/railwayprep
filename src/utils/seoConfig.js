@@ -142,6 +142,123 @@ export const TOOL_SUBROUTES = [
     ogType: 'website',
   },
   {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-stenographer-answer-key-calculator',
+    path: '/tools/ssc-stenographer-answer-key-calculator',
+    title: 'SSC Stenographer Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC Stenographer response sheet to check Grade C & D CBE score (+1 / -0.25), grade and category-wise expected cutoff, skill test qualifying guidance. Free, no login.',
+    keywords:
+      'SSC Stenographer answer key checker, SSC Stenographer score calculator, SSC Stenographer rank predictor, SSC Stenographer cutoff, SSC Stenographer response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-je-answer-key-calculator',
+    path: '/tools/ssc-je-answer-key-calculator',
+    title: 'SSC JE Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC JE response sheet to check Paper-I qualifying score and Paper-II merit marks out of 300, branch and category-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC JE answer key checker, SSC JE score calculator, SSC JE rank predictor, SSC JE cutoff, SSC JE response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-selection-post-answer-key-calculator',
+    path: '/tools/ssc-selection-post-answer-key-calculator',
+    title: 'SSC Selection Post Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC Selection Post response sheet to check Matriculation, Higher Secondary and Graduation level CBE score (+2 / -0.50), post-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC Selection Post answer key checker, SSC Selection Post score calculator, SSC Selection Post rank predictor, SSC Selection Post cutoff, SSC Selection Post response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-delhi-police-constable-answer-key-calculator',
+    path: '/tools/ssc-delhi-police-constable-answer-key-calculator',
+    title: 'SSC Delhi Police Constable Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC Delhi Police Constable response sheet to check CBE score (+1 / -0.25), category and gender-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC Delhi Police Constable answer key checker, SSC Delhi Police Constable score calculator, SSC Delhi Police Constable rank predictor, SSC Delhi Police Constable cutoff, SSC Delhi Police Constable response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-delhi-police-head-constable-answer-key-calculator',
+    path: '/tools/ssc-delhi-police-head-constable-answer-key-calculator',
+    title: 'SSC Delhi Police Head Constable Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC Delhi Police Head Constable response sheet to check Ministerial and AWO/TPO CBE score (+1 / -0.25), category and gender-wise expected cutoff, typing test guidance. Free, no login.',
+    keywords:
+      'SSC Delhi Police Head Constable answer key checker, SSC Delhi Police Head Constable score calculator, SSC Delhi Police Head Constable rank predictor, SSC Delhi Police Head Constable cutoff, SSC Delhi Police Head Constable response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-cpo-si-answer-key-calculator',
+    path: '/tools/ssc-cpo-si-answer-key-calculator',
+    title: 'SSC SI Delhi Police & CAPF (CPO) Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC SI Delhi Police & CAPF (CPO) response sheet to check Paper-I shortlisting score and Paper-II merit marks out of 320, force, category and gender-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC SI Delhi Police & CAPF (CPO) answer key checker, SSC SI Delhi Police & CAPF (CPO) score calculator, SSC SI Delhi Police & CAPF (CPO) rank predictor, SSC SI Delhi Police & CAPF (CPO) cutoff, SSC SI Delhi Police & CAPF (CPO) response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-jht-answer-key-calculator',
+    path: '/tools/ssc-jht-answer-key-calculator',
+    title: 'SSC JHT Hindi Translator Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC JHT Hindi Translator response sheet to check Paper-I score (+1 / -0.25), post and category-wise expected cutoff, Paper-II descriptive guidance. Free, no login.',
+    keywords:
+      'SSC JHT Hindi Translator answer key checker, SSC JHT Hindi Translator score calculator, SSC JHT Hindi Translator rank predictor, SSC JHT Hindi Translator cutoff, SSC JHT Hindi Translator response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-scientific-assistant-imd-answer-key-calculator',
+    path: '/tools/ssc-scientific-assistant-imd-answer-key-calculator',
+    title: 'SSC Scientific Assistant IMD Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC Scientific Assistant IMD response sheet to check Paper-I qualifying score and Paper-II merit marks out of 300, subject stream and category-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC Scientific Assistant IMD answer key checker, SSC Scientific Assistant IMD score calculator, SSC Scientific Assistant IMD rank predictor, SSC Scientific Assistant IMD cutoff, SSC Scientific Assistant IMD response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-delhi-police-driver-answer-key-calculator',
+    path: '/tools/ssc-delhi-police-driver-answer-key-calculator',
+    title: 'SSC Delhi Police Constable (Driver) Answer Key Checker 2026 — Score, Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload Delhi Police Constable (Driver) response sheet to check CBE score (+1 / -0.25), category and list-wise expected cutoff. Free, no login.',
+    keywords:
+      'SSC Delhi Police Driver answer key checker, Delhi Police Constable Driver score calculator, rank predictor, cutoff',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
     subTab: 'calculator',
     routeKey: 'tools/rrb-score-calculator',
     path: '/tools/rrb-score-calculator',

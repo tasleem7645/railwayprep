@@ -53,11 +53,12 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
   useEffect(() => { lsSet('railwayprep_ssc_area', area); lsSet('railwayprep_ssc_gender', gender); lsSet('railwayprep_ssc_age', ageGroup); }, [area, gender, ageGroup]);
 
   const stateName = SSC_STATES.find((s) => s.code === stateCode)?.name || '';
+  const genderLabel = gender === 'female' ? 'Female' : 'Male';
   const sliceLabel = examId === 'ssc-gd'
-    ? `${stateName || 'Select state'} · ${{ G: 'General area', B: 'Border area', N: 'Naxal/Militancy area' }[area]} · ${gender === 'female' ? 'Female' : 'Male'} · ${category}`
+    ? `${stateName || 'Select state'} · ${{ G: 'General area', B: 'Border area', N: 'Naxal/Militancy area' }[area]} · ${genderLabel} · ${category}`
     : examId === 'ssc-mts'
       ? `${stateName || 'Select state'} · ${category} · Age ${ageGroup}`
-      : `${category} · ${postGroupLabel}`;
+      : [category, exam.fields?.includes('gender') ? genderLabel : '', exam.postGroups ? postGroupLabel : ''].filter(Boolean).join(' · ');
 
   async function loadPublic() {
     try {
@@ -76,7 +77,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
         p_category: category, p_zone_code: isStateWise ? (stateCode || 'ALL') : 'ALL',
         p_raw_score: r.meritScore, p_norm_score: r.meritScore,
         p_max_marks: r.exam.meritMaxMarks, p_accuracy: r.accuracy,
-        p_reservation: r.exam.id === 'ssc-gd' ? `${area}-${gender}` : r.exam.id === 'ssc-mts' ? ageGroup : (postGroup || exam.postGroups?.[0]?.[0] || ''),
+        p_reservation: r.exam.id === 'ssc-gd' ? `${area}-${gender}` : r.exam.id === 'ssc-mts' ? ageGroup : [postGroup || exam.postGroups?.[0]?.[0] || '', exam.fields?.includes('gender') ? gender : ''].filter(Boolean).join('-'),
         p_device_hash: getOrCreateAnonDeviceHash(),
       });
       if (!err && data) setPool(data);
@@ -127,10 +128,10 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
     else setError('No text could be extracted from the PDF. Please save the response sheet HTML file from your SSC login and upload it, or paste the HTML.');
   }
 
-  const nccBonus = examId === 'ssc-gd' ? (exam.nccBonus[ncc] || 0) : 0;
+  const nccBonus = exam.nccBonus ? (exam.nccBonus[ncc] || 0) : exam.nccBonusPct ? ((exam.nccBonusPct[ncc] || 0) / 100) * (result?.exam.meritMaxMarks || cfg.meritMaxMarks || 0) : 0;
   const percentile = pool?.percentile ?? pool?.shift_percentile ?? null;
   const normEst = result ? equipercentileEstimate(result.meritScore + nccBonus, result.exam.meritMaxMarks, percentile) : null;
-  const qualPct = qualifyingPct(category);
+  const qualPct = exam.qualifying?.[category] ?? qualifyingPct(category);
   const shareText = result
     ? `My ${exam.label} ${result.stageLabel || ''} score is ${result.meritScore}/${result.exam.meritMaxMarks} (${sliceLabel}). Check your answer key: https://railwayprep.com${exam.route}`
     : '';
@@ -173,6 +174,20 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
           {SSC_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
         </select>
       </label>
+      {exam.fields?.includes('gender') && examId !== 'ssc-gd' && (
+        <label className="text-xs font-bold text-[#486581]">Gender
+          <select className={selectCls} value={gender} onChange={(e) => setGender(e.target.value)}>
+            <option value="male">Male</option><option value="female">Female</option>
+          </select>
+        </label>
+      )}
+      {exam.fields?.includes('ncc') && examId !== 'ssc-gd' && (
+        <label className="text-xs font-bold text-[#486581]">NCC Certificate (bonus)
+          <select className={selectCls} value={ncc} onChange={(e) => setNcc(e.target.value)}>
+            <option value="none">None</option><option value="A">A — 2% bonus</option><option value="B">B — 3% bonus</option><option value="C">C — 5% bonus</option>
+          </select>
+        </label>
+      )}
       {examId === 'ssc-gd' && (<>
         <label className="text-xs font-bold text-[#486581]">Area
           <select className={selectCls} value={area} onChange={(e) => setArea(e.target.value)}>
@@ -191,7 +206,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
         </label>
       </>)}
       {!isStateWise && exam.postGroups && (
-        <label className="text-xs font-bold text-[#486581]">{examId === 'ssc-cgl' ? 'Post List' : 'Post Group'}
+        <label className="text-xs font-bold text-[#486581]">{examId === 'ssc-cgl' ? 'Post List' : examId === 'ssc-steno' ? 'Grade' : examId === 'ssc-je' ? 'Branch / Part' : examId === 'ssc-imd' ? 'Subject Stream' : examId === 'ssc-cpo-si' ? 'Force / Post' : 'Post Group'}
           <select className={selectCls} value={postGroup || exam.postGroups[0][0]} onChange={(e) => { setPostGroup(e.target.value); lsSet('railwayprep_ssc_post_group', e.target.value); }}>
             {exam.postGroups.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
@@ -210,7 +225,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
   return (
     <div className="space-y-5">
       <header>
-        <span className="inline-block rounded-full bg-[#FFF1E6] text-[#C24E0A] text-xs font-extrabold px-3 py-1">SSC GD · MTS · CGL · CHSL</span>
+        <span className="inline-block rounded-full bg-[#FFF1E6] text-[#C24E0A] text-xs font-extrabold px-3 py-1">ALL SSC EXAMS</span>
         <h2 className="text-2xl font-extrabold text-[#102A43] mt-2">SSC Answer Key Checker</h2>
         <p className="text-sm text-[#486581] mt-1">Upload your response sheet — score, live rank and expected cutoff in seconds. Free, no login.</p>
         <div className="mt-3">
@@ -299,7 +314,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
             <button disabled={!selectionComplete} onClick={() => runCheck(pasteText)} className="flex-1 rounded-xl bg-[#102A43] disabled:opacity-50 text-white font-extrabold py-3">
               {selectionComplete ? 'Check My Score & Rank' : 'Select Exam and Stage/Tier First'}
             </button>
-            <button onClick={() => { const st = selStage || (examId === 'ssc-cgl' || examId === 'ssc-chsl' ? 'tier2' : 'cbe'); setSelStage(st); runCheck(buildSscSampleHtml(examId, st), true, { stageOverride: st }); }} className="rounded-xl border border-[#D7E2EE] font-bold px-4">Sample Demo</button>
+            <button onClick={() => { const st = selStage || (exam.stages ? (exam.stages.tier2 ? 'tier2' : exam.stages.paper2 ? 'paper2' : Object.keys(exam.stages)[0]) : 'cbe'); setSelStage(st); runCheck(buildSscSampleHtml(examId, st), true, { stageOverride: st }); }} className="rounded-xl border border-[#D7E2EE] font-bold px-4">Sample Demo</button>
           </div>
           {error && <p className="text-sm font-semibold text-[#B42318]">{error}</p>}
         </section>
@@ -331,14 +346,14 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
               <p className="text-sm text-[#486581] mt-1">Session-II qualifying: {qualPct}% = {(150 * qualPct / 100).toFixed(1)}/150 — <b>{result.meritScore >= 150 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b></p>
             </div>
           )}
-          {examId === 'ssc-gd' && (
+          {!result.sessionI && (
             <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Minimum Qualifying</h4>
-              <p className="text-sm text-[#486581] mt-1">For {category}: {qualPct}% = {(160 * qualPct / 100).toFixed(0)}/160 — <b>{result.meritScore >= 160 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. This is the qualifying floor; the actual cutoff is decided by state, area, gender and category.</p>
+              <p className="text-sm text-[#486581] mt-1">For {category}: {qualPct}% = {(result.exam.meritMaxMarks * qualPct / 100).toFixed(2)}/{result.exam.meritMaxMarks} — <b>{result.meritScore >= result.exam.meritMaxMarks * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. This is the qualifying floor before normalisation and bonus; the actual cutoff follows the basis above: {exam.cutoffBasis}.</p>
             </div>
           )}
 
-          {!isStateWise && result.groups?.length > 0 && (
+          {exam.sectionalGates && result.groups?.length > 0 && (
             <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Sectional Qualifying Gates</h4>
               <p className="text-xs text-[#627D98] mt-1">Minimum qualifying for {category} is {qualPct}% in each section/module. Failing any gate removes the candidate regardless of the total. {examId === 'ssc-cgl' ? 'DEST is a separate qualifying test (8,000 KDPH).' : 'The Typing/Skill Test is a separate qualifying test for the post.'}</p>

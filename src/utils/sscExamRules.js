@@ -1,5 +1,6 @@
-// SSC GD + SSC MTS + SSC CGL + SSC CHSL answer-key rules — config-driven so CGL/CHSL/Steno/JE
-// can be added later without touching the checker UI.
+// All SSC exams answer-key rules — config-driven.
+// GD, MTS, CGL, CHSL, Stenographer, JE, Selection Post, Delhi Police
+// Constable / Head Constable / SI-CAPF (CPO), JHT, Scientific Assistant IMD.
 // Rules verified 2026-12-12 from official SSC notices (see
 // rea-analysis/exam-patterns/REPORT.md). Do not hard-code by exam name in UI.
 import { parseRrbAnswerKey } from './answerKeyParser.js';
@@ -60,7 +61,7 @@ export const SSC_EXAMS = {
     route: '/tools/ssc-cgl-answer-key-calculator', objectionFee: 50,
     cutoffBasis: 'Category × Post List (All India; no region/state cutoff)',
     cutoffNote: 'SSC CGL cutoff is category-wise and post-list-wise (List-1 JSO, List-2 Statistical Investigator, List-3 all other posts) on an All-India basis. There is no region or state cutoff. Tier-I is qualifying/shortlisting only; final merit is Tier-II Paper-I Section-I + Section-II out of 390 (590 for JSO/SI with Paper-II). Computer Knowledge and DEST are qualifying only.',
-    fields: ['category', 'postGroup'],
+    fields: ['category', 'postGroup'], sectionalGates: true,
     postGroups: [
       ['list3', 'List-3 — All other posts'],
       ['list1-jso', 'List-1 — Junior Statistical Officer (JSO)'],
@@ -107,7 +108,7 @@ export const SSC_EXAMS = {
     route: '/tools/ssc-chsl-answer-key-calculator', objectionFee: 50,
     cutoffBasis: 'Category × Post Group / Department (All India; no state cutoff)',
     cutoffNote: 'SSC CHSL cutoff is category-wise and post-group/department-wise (LDC/JSA, DEO Science stream, DEO other stream) on an All-India basis. There is no state cutoff. Tier-I is shortlisting only; final merit is Tier-II Section-I + Section-II out of 360. Computer Knowledge and the Typing/Skill Test are qualifying only.',
-    fields: ['category', 'postGroup'],
+    fields: ['category', 'postGroup'], sectionalGates: true,
     postGroups: [
       ['ldc-jsa', 'LDC / JSA'],
       ['deo-science', 'DEO (Science stream)'],
@@ -137,6 +138,205 @@ export const SSC_EXAMS = {
       },
     },
   },
+  'ssc-steno': {
+    id: 'ssc-steno', preset: 'ssc-steno-2026', label: 'SSC Stenographer Grade C & D',
+    route: '/tools/ssc-stenographer-answer-key-calculator', objectionFee: 50,
+    totalQuestions: 200, meritMaxMarks: 200,
+    cutoffBasis: 'Grade (C / D) × Category (All India; final department post-code-wise)',
+    cutoffNote: 'SSC Stenographer cutoff is grade-wise and category-wise on an All-India basis. The stenography skill test (Grade C 100 wpm, Grade D 80 wpm) is qualifying only; merit is the CBE score out of 200.',
+    fields: ['category', 'postGroup'],
+    postGroups: [['grade-c', 'Grade C'], ['grade-d', 'Grade D'], ['both', 'Grade C & D (both)']],
+    sections: [
+      { match: /reasoning|intelligence/i, name: 'Part-I — General Intelligence & Reasoning', questions: 50, positive: 1, negative: 0.25, merit: true },
+      { match: /general awareness|awareness/i, name: 'Part-II — General Awareness', questions: 50, positive: 1, negative: 0.25, merit: true },
+      { match: /english/i, name: 'Part-III — English Language & Comprehension', questions: 100, positive: 1, negative: 0.25, merit: true },
+    ],
+  },
+  'ssc-je': {
+    id: 'ssc-je', preset: 'ssc-je-paper1-2026', label: 'SSC Junior Engineer (JE)',
+    route: '/tools/ssc-je-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Branch / Part × Category (All India; final department post-code-wise)',
+    cutoffNote: 'SSC JE cutoff is branch-wise and category-wise on an All-India basis; there is no region or state cutoff. From the 2026 cycle Paper-I is qualifying/shortlisting only and final merit is the normalised Paper-II score out of 300.',
+    fields: ['category', 'postGroup'],
+    postGroups: [['civil', 'Civil & Structural'], ['electrical', 'Electrical'], ['mechanical', 'Mechanical'], ['telecom', 'Telecommunication']],
+    stages: {
+      paper1: {
+        stageId: 'paper1', stageLabel: 'Paper-I (Qualifying)', preset: 'ssc-je-paper1-2026',
+        totalQuestions: 200, meritMaxMarks: 200, meritNote: 'Paper-I score (qualifying/shortlisting only from 2026; not counted in final merit)',
+        sections: [
+          { match: /reasoning|intelligence/i, name: 'General Intelligence & Reasoning', questions: 50, positive: 1, negative: 0.25, merit: true },
+          { match: /general awareness|awareness/i, name: 'General Awareness', questions: 50, positive: 1, negative: 0.25, merit: true },
+          { match: /civil|electrical|mechanical|telecom|engineering|part/i, name: 'Engineering Part (branch opted)', questions: 100, positive: 1, negative: 0.25, merit: true },
+        ],
+      },
+      paper2: {
+        stageId: 'paper2', stageLabel: 'Paper-II (Merit /300)', preset: 'ssc-je-paper2-2026',
+        totalQuestions: 100, meritMaxMarks: 300, meritNote: 'Final merit score — Paper-II engineering part only (normalised by SSC)',
+        sections: [
+          { match: /.*/i, name: 'Engineering Part (branch opted)', questions: 100, positive: 3, negative: 1, merit: true },
+        ],
+      },
+    },
+  },
+  'ssc-selection-post': {
+    id: 'ssc-selection-post', preset: 'ssc-selection-post-matric-2026', label: 'SSC Selection Post (Phase)',
+    route: '/tools/ssc-selection-post-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Post-wise × Category (All India; each post has its own cutoff)',
+    cutoffNote: 'SSC Selection Post cutoff is post-wise and category-wise; every post in the phase has its own cutoff, so no single All-India figure applies. Merit is the CBE score out of 200, followed by scrutiny and a skill test where applicable.',
+    fields: ['category'],
+    stages: Object.fromEntries([['matric', 'Matriculation Level'], ['higher-secondary', 'Higher Secondary (10+2) Level'], ['graduation', 'Graduation & Above Level']].map(([stageId, stageLabel]) => [stageId, {
+      stageId, stageLabel: `CBE — ${stageLabel}`, preset: `ssc-selection-post-${stageId}-2026`,
+      totalQuestions: 100, meritMaxMarks: 200, meritNote: `Merit score — ${stageLabel} CBE (post-wise cutoff)`,
+      sections: [
+        { match: /intelligence|reasoning/i, name: 'General Intelligence', questions: 25, positive: 2, negative: 0.5, merit: true },
+        { match: /general awareness|awareness/i, name: 'General Awareness', questions: 25, positive: 2, negative: 0.5, merit: true },
+        { match: /quantitative|quant/i, name: 'Quantitative Aptitude', questions: 25, positive: 2, negative: 0.5, merit: true },
+        { match: /english/i, name: 'English Language', questions: 25, positive: 2, negative: 0.5, merit: true },
+      ],
+    }])),
+  },
+  'ssc-dp-constable': {
+    id: 'ssc-dp-constable', preset: 'ssc-dp-constable-2026', label: 'SSC Delhi Police Constable (Executive)',
+    route: '/tools/ssc-delhi-police-constable-answer-key-calculator', objectionFee: 50,
+    totalQuestions: 100, meritMaxMarks: 100,
+    cutoffBasis: 'Category × Gender (Delhi Police; no state cutoff)',
+    cutoffNote: 'Delhi Police Constable cutoff is category-wise and gender-wise. Merit is the CBE score out of 100 (normalised); PE&MT and medical are qualifying.',
+    fields: ['category', 'gender', 'ncc'],
+    qualifying: { UR: 35, EWS: 30, OBC: 30, SC: 30, ST: 30, ESM: 25, PwBD: 30 },
+    nccBonus: { none: 0, A: 2, B: 3, C: 5 },
+    sections: [
+      { match: /knowledge|awareness|current affairs/i, name: 'Part A — General Knowledge / Current Affairs', questions: 50, positive: 1, negative: 0.25, merit: true },
+      { match: /reasoning/i, name: 'Part B — Reasoning', questions: 25, positive: 1, negative: 0.25, merit: true },
+      { match: /numerical|math/i, name: 'Part C — Numerical Ability', questions: 15, positive: 1, negative: 0.25, merit: true },
+      { match: /computer/i, name: 'Part D — Computer Fundamentals', questions: 10, positive: 1, negative: 0.25, merit: true },
+    ],
+  },
+  'ssc-dp-head-constable': {
+    id: 'ssc-dp-head-constable', preset: 'ssc-dp-hc-ministerial-2026', label: 'SSC Delhi Police Head Constable',
+    route: '/tools/ssc-delhi-police-head-constable-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Post (Ministerial / AWO-TPO) × Category × Gender',
+    cutoffNote: 'Delhi Police Head Constable cutoff is post-wise, category-wise and gender-wise. Ministerial final merit adds the 25-mark typing test to the CBE score; AWO/TPO merit is the CBE score. PE&MT, formatting and trade tests are qualifying.',
+    fields: ['category', 'gender'],
+    qualifying: { UR: 40, EWS: 40, OBC: 35, SC: 35, ST: 35, ESM: 30, PwBD: 30 },
+    stages: {
+      ministerial: {
+        stageId: 'ministerial', stageLabel: 'Head Constable (Ministerial) CBE', preset: 'ssc-dp-hc-ministerial-2026',
+        totalQuestions: 100, meritMaxMarks: 100, meritNote: 'CBE score (final merit adds the 25-mark typing test)',
+        sections: [
+          { match: /general awareness|awareness/i, name: 'Part A — General Awareness', questions: 20, positive: 1, negative: 0.25, merit: true },
+          { match: /quantitative|arithmetic|math/i, name: 'Part B — Quantitative Aptitude', questions: 20, positive: 1, negative: 0.25, merit: true },
+          { match: /intelligence|reasoning/i, name: 'Part C — General Intelligence', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /english/i, name: 'Part D — English Language', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /computer/i, name: 'Part E — Computer Fundamentals', questions: 10, positive: 1, negative: 0.25, merit: true },
+        ],
+      },
+      'awo-tpo': {
+        stageId: 'awo-tpo', stageLabel: 'Head Constable (AWO/TPO) CBE', preset: 'ssc-dp-hc-awo-tpo-2026',
+        totalQuestions: 100, meritMaxMarks: 100, meritNote: 'CBE merit score (trade and computer tests are qualifying)',
+        sections: [
+          { match: /general awareness|awareness/i, name: 'Part A — General Awareness', questions: 20, positive: 1, negative: 0.25, merit: true },
+          { match: /science/i, name: 'Part B — General Science', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /math/i, name: 'Part C — Mathematics', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /reasoning/i, name: 'Part D — Reasoning', questions: 20, positive: 1, negative: 0.25, merit: true },
+          { match: /computer/i, name: 'Part E — Computer Fundamentals', questions: 10, positive: 1, negative: 0.25, merit: true },
+        ],
+      },
+    },
+  },
+  'ssc-cpo-si': {
+    id: 'ssc-cpo-si', preset: 'ssc-cpo-si-paper1-2026', label: 'SSC SI Delhi Police & CAPF (CPO)',
+    route: '/tools/ssc-cpo-si-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Force / Post × Category × Gender (All India)',
+    cutoffNote: 'SSC SI (Delhi Police & CAPF) cutoff is force-wise, category-wise and gender-wise. In the 2026 pattern Paper-I is shortlisting only and final merit is the normalised Paper-II score out of 320; PET/PST and medical are qualifying. The 2025 pattern (Paper-I + Paper-II English, merit /400) was different.',
+    fields: ['category', 'gender', 'postGroup', 'ncc'],
+    postGroups: [['dp-si', 'Sub-Inspector, Delhi Police'], ['capf-si', 'Sub-Inspector, CAPFs (BSF/CISF/CRPF/ITBP/SSB)'], ['cisf-fire-si', 'Sub-Inspector (Fire), CISF']],
+    nccBonusPct: { none: 0, A: 2, B: 3, C: 5 },
+    stages: {
+      paper1: {
+        stageId: 'paper1', stageLabel: 'Paper-I (Shortlisting)', preset: 'ssc-cpo-si-paper1-2026',
+        totalQuestions: 100, meritMaxMarks: 100, meritNote: 'Paper-I score (shortlisting for PET/PST only in 2026; not counted in final merit)',
+        sections: [
+          { match: /reasoning|intelligence/i, name: 'General Intelligence & Reasoning', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /knowledge|awareness/i, name: 'General Knowledge & Awareness', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /quantitative|quant/i, name: 'Quantitative Aptitude', questions: 25, positive: 1, negative: 0.25, merit: true },
+          { match: /english/i, name: 'English Comprehension', questions: 25, positive: 1, negative: 0.25, merit: true },
+        ],
+      },
+      paper2: {
+        stageId: 'paper2', stageLabel: 'Paper-II (Merit /320)', preset: 'ssc-cpo-si-paper2-2026',
+        totalQuestions: 160, meritMaxMarks: 320, meritNote: 'Final merit score — Paper-II only (normalised by SSC, plus NCC bonus where applicable)',
+        sections: [
+          { match: /reasoning|intelligence/i, name: 'General Intelligence & Reasoning', questions: 20, positive: 2, negative: 0.5, merit: true },
+          { match: /knowledge|awareness/i, name: 'General Knowledge & Awareness', questions: 20, positive: 2, negative: 0.5, merit: true },
+          { match: /quantitative|quant/i, name: 'Quantitative Aptitude', questions: 20, positive: 2, negative: 0.5, merit: true },
+          { match: /english/i, name: 'English Comprehension', questions: 100, positive: 2, negative: 0.5, merit: true },
+        ],
+      },
+    },
+  },
+  'ssc-jht': {
+    id: 'ssc-jht', preset: 'ssc-jht-paper1-2026', label: 'SSC JHT (Hindi Translator)',
+    route: '/tools/ssc-jht-answer-key-calculator', objectionFee: 50,
+    totalQuestions: 200, meritMaxMarks: 200,
+    cutoffBasis: 'Post × Category (All India)',
+    cutoffNote: 'SSC Combined Hindi Translators cutoff is post-wise and category-wise. Paper-I is the objective CBE checked here; Paper-II is a descriptive translation and essay paper with no answer key, and final merit combines both papers.',
+    fields: ['category', 'postGroup'],
+    postGroups: [['jht', 'Junior Hindi Translator'], ['jt', 'Junior Translator'], ['sht', 'Senior Hindi Translator'], ['hindi-pradhyapak', 'Hindi Pradhyapak']],
+    stages: {
+      paper1: {
+        stageId: 'paper1', stageLabel: 'Paper-I (CBE)', preset: 'ssc-jht-paper1-2026',
+        totalQuestions: 200, meritMaxMarks: 200, meritNote: 'Paper-I score (Paper-II descriptive marks are added for final merit)',
+        sections: [
+          { match: /hindi/i, name: 'General Hindi', questions: 100, positive: 1, negative: 0.25, merit: true },
+          { match: /english/i, name: 'General English', questions: 100, positive: 1, negative: 0.25, merit: true },
+        ],
+      },
+    },
+  },
+  'ssc-imd': {
+    id: 'ssc-imd', preset: 'ssc-imd-paper1-2026', label: 'SSC Scientific Assistant (IMD)',
+    route: '/tools/ssc-scientific-assistant-imd-answer-key-calculator', objectionFee: 50,
+    cutoffBasis: 'Subject Stream × Category (All India; separate IMD merit list)',
+    cutoffNote: 'Scientific Assistant (IMD) is recruited through the SSC JE examination from 2026, with a separate merit list. Paper-I is qualifying only; final merit is the normalised Paper-II subject score out of 300.',
+    fields: ['category', 'postGroup'],
+    postGroups: [['cs-it', 'Computer Science & IT'], ['electronics-telecom', 'Electronics & Telecommunication'], ['physics', 'Physics']],
+    stages: {
+      paper1: {
+        stageId: 'paper1', stageLabel: 'Paper-I (Qualifying)', preset: 'ssc-imd-paper1-2026',
+        totalQuestions: 200, meritMaxMarks: 200, meritNote: 'Paper-I score (qualifying/shortlisting only; not counted in final merit)',
+        sections: [
+          { match: /reasoning|intelligence/i, name: 'General Intelligence & Reasoning', questions: 50, positive: 1, negative: 0.25, merit: true },
+          { match: /general awareness|awareness/i, name: 'General Awareness', questions: 50, positive: 1, negative: 0.25, merit: true },
+          { match: /computer|electronics|telecom|physics|subject|part/i, name: 'Subject Part (stream opted)', questions: 100, positive: 1, negative: 0.25, merit: true },
+        ],
+      },
+      paper2: {
+        stageId: 'paper2', stageLabel: 'Paper-II (Merit /300)', preset: 'ssc-imd-paper2-2026',
+        totalQuestions: 100, meritMaxMarks: 300, meritNote: 'Final merit score — Paper-II subject paper only (normalised by SSC)',
+        sections: [
+          { match: /.*/i, name: 'Subject Paper (stream opted)', questions: 100, positive: 3, negative: 1, merit: true },
+        ],
+      },
+    },
+  },
+
+  'ssc-dp-driver': {
+    id: 'ssc-dp-driver', preset: 'ssc-dp-driver-2026', label: 'SSC Delhi Police Constable (Driver)',
+    route: '/tools/ssc-delhi-police-driver-answer-key-calculator', objectionFee: 50,
+    totalQuestions: 100, meritMaxMarks: 100,
+    cutoffBasis: 'Category × List (Open / ESM / Departmental)',
+    cutoffNote: 'Delhi Police Constable (Driver) cutoff is category-wise and list-wise. Merit is the CBE score out of 100 plus applicable bonus; PE&MT and the trade test are qualifying.',
+    fields: ['category', 'ncc'],
+    qualifying: { UR: 40, EWS: 40, OBC: 35, SC: 35, ST: 35, ESM: 30, PwBD: 30 },
+    nccBonus: { none: 0, A: 2, B: 3, C: 5 },
+    sections: [
+      { match: /general awareness|awareness/i, name: 'Part A — General Awareness', questions: 20, positive: 1, negative: 0.25, merit: true },
+      { match: /intelligence|reasoning/i, name: 'Part B — General Intelligence', questions: 20, positive: 1, negative: 0.25, merit: true },
+      { match: /numerical|math/i, name: 'Part C — Numerical Ability', questions: 10, positive: 1, negative: 0.25, merit: true },
+      { match: /road|vehicle|traffic|driving/i, name: 'Part D — Road Sense, Vehicle Maintenance & Traffic Rules', questions: 50, positive: 1, negative: 0.25, merit: true },
+    ],
+  },
+
 };
 
 // Stage-aware config: GD/MTS are single-stage; CGL/CHSL stages carry

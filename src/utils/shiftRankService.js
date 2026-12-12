@@ -33,6 +33,10 @@ export const RANK_EXAM_PRESETS = [
   { id: 'je-cbt2', label: 'RRB JE CBT-2', examYear: 'je-cbt2', stage: 'CBT-2', exam: 'RRB JE', maxMarks: 150 },
   { id: 'rpf-constable', label: 'RRB RPF Constable CBT', examYear: 'rpf-constable', stage: 'CBT', exam: 'RRB RPF Constable', maxMarks: 120 },
   { id: 'rpf-si', label: 'RRB RPF Sub-Inspector CBT', examYear: 'rpf-si', stage: 'CBT', exam: 'RRB RPF Sub-Inspector', maxMarks: 120 },
+  { id: 'ministerial-isolated-2026', label: 'RRB Ministerial & Isolated Categories CBT (CEN 09/2026)', examYear: 'ministerial-isolated-2026', stage: 'CBT', exam: 'RRB Ministerial & Isolated', maxMarks: 100 },
+  { id: 'ministerial-translator-2026', label: 'RRB Junior Translator (Hindi) CBT (CEN 09/2026)', examYear: 'ministerial-translator-2026', stage: 'CBT', exam: 'RRB Junior Translator', maxMarks: 100 },
+  { id: 'section-controller-2026', label: 'RRB Section Controller CBT', examYear: 'section-controller-2026', stage: 'CBT', exam: 'RRB Section Controller', maxMarks: 100 },
+  { id: 'station-master-2026', label: 'RRB Station Master CBT (CEN 08/2026)', examYear: 'station-master-2026', stage: 'CBT', exam: 'RRB Station Master', maxMarks: 100 },
 ];
 
 let rpcUnavailable = false;

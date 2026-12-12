@@ -388,7 +388,7 @@ export default function AspirantToolsHub({
       {showToolPanel && activeTool === 'answer-key' && String(initialRouteKey || '').includes('ssc-') && (
         <Suspense fallback={ToolPanelSkeleton}>
           <SscAnswerKeyChecker
-            initialExam={['ssc-mts','ssc-cgl','ssc-chsl'].find((k) => String(initialRouteKey).includes(k)) || 'ssc-gd'}
+            initialExam={({'ssc-stenographer':'ssc-steno','ssc-delhi-police-constable':'ssc-dp-constable','ssc-delhi-police-head-constable':'ssc-dp-head-constable','ssc-delhi-police-driver':'ssc-dp-driver','ssc-scientific-assistant-imd':'ssc-imd','ssc-mts':'ssc-mts','ssc-cgl':'ssc-cgl','ssc-chsl':'ssc-chsl','ssc-je':'ssc-je','ssc-selection-post':'ssc-selection-post','ssc-cpo-si':'ssc-cpo-si','ssc-jht':'ssc-jht'})[Object.keys({'ssc-stenographer':1,'ssc-delhi-police-constable':1,'ssc-delhi-police-head-constable':1,'ssc-delhi-police-driver':1,'ssc-scientific-assistant-imd':1,'ssc-mts':1,'ssc-cgl':1,'ssc-chsl':1,'ssc-je':1,'ssc-selection-post':1,'ssc-cpo-si':1,'ssc-jht':1}).find((k) => String(initialRouteKey).includes(k))] || 'ssc-gd'}
             onNavigateRoute={onNavigateRoute}
           />
         </Suspense>
