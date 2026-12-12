@@ -956,11 +956,11 @@ export default function UserDashboardModal({
                     <span className="text-[#1D6FB8]">Sets: {streakInfo.totalSessions}</span>
                     {streakInfo.streakBonusActive ? (
                       <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] border border-[#A7E8C5] text-[#1E7A46] text-[10px] font-black">
-                        🎁 48h Streak Bonus Pro Active ✓
+                        7-Day Streak Milestone Earned
                       </span>
                     ) : (
                       <span className="text-[10px] text-[#C24E0A]/80 font-semibold">
-                        (7d Streak = 48h Free Pro)
+                        (7-day streak earns a milestone badge)
                       </span>
                     )}
                   </div>

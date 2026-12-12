@@ -63,7 +63,10 @@ export function getStudyStreak() {
   const yesterday = getYesterdayKey();
   const isAlive = data.lastActiveDate === today || data.lastActiveDate === yesterday;
   const activeStreak = isAlive ? data.currentStreak : 0;
-  const bonusActive = Number(data.streakBonusUntil || 0) > Date.now();
+  // Security (Batch A): a localStorage timestamp must never unlock paid
+  // tests. Streak milestones are badges only until a server-verified
+  // streak record exists; test access comes from the server profile Pass.
+  const bonusActive = false;
 
   return {
     ...data,
@@ -75,8 +78,8 @@ export function getStudyStreak() {
 }
 
 export function hasActiveStreakBonus() {
-  const data = readRawStreak();
-  return Number(data.streakBonusUntil || 0) > Date.now();
+  // Always false: client-side streak data is not trusted for paywall access.
+  return false;
 }
 
 export function recordStudyActivity({ questionsCount = 0, accuracy = 0 } = {}) {
@@ -97,11 +100,8 @@ export function recordStudyActivity({ questionsCount = 0, accuracy = 0 } = {}) {
   let bonusUntil = Number(prev.streakBonusUntil || 0);
   let rewardCount = Number(prev.streakRewardClaimedCount || 0);
 
-  // Unlock a 48-hour PRO Trial Bonus every time a 7-day study streak milestone is reached
-  if (nextStreak > 0 && nextStreak % 7 === 0 && prev.currentStreak !== nextStreak && Date.now() >= bonusUntil) {
-    bonusUntil = Date.now() + 48 * 3600 * 1000;
-    rewardCount += 1;
-  }
+  // 7-day milestones earn badges (see STREAK_BADGES). No client-side
+  // unlock is granted here; paid access is server-verified only.
 
   const nextData = {
     currentStreak: nextStreak,

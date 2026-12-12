@@ -17,7 +17,7 @@ import {
 import { captureSentryException, ensureSentryLoaded } from './utils/sentryTracker';
 import { MONETIZATION_CONFIG } from './config/monetizationConfig';
 import { FEATURED_HOME_TESTS, loadFullRailwayTests } from './data/featuredHomeTests';
-import { getStudyStreak, hasActiveStreakBonus, recordStudyActivity } from './utils/studyStreak';
+import { getStudyStreak, recordStudyActivity } from './utils/studyStreak';
 import { normalizeMistakeCategory } from './utils/mistakeTestBuilder';
 import {
   loadSavedSessions,
@@ -1298,7 +1298,7 @@ export default function App() {
 
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
-    if (test?.isLiveMegaMock || test?.isLiveDaily || test?.isLivePractice || isGuestDemoTest(test) || hasPassPro || hasActiveStreakBonus()) return 'open';
+    if (test?.isLiveMegaMock || test?.isLiveDaily || test?.isLivePractice || isGuestDemoTest(test) || hasPassPro) return 'open';
     if (isLoginFreeTest(test)) {
       return session?.user ? 'open' : 'login_required';
     }
