@@ -764,9 +764,8 @@ export default function PassProModal({
               <div className="space-y-3">
                 {/* 3-Tier Plan Selector */}
                 {Object.keys(planCatalog).length > 1 && (
-                  <div className="grid grid-cols-3 gap-2 text-center" role="radiogroup" aria-label="Choose a plan">
+                  <div className="grid grid-cols-2 gap-2 text-center" role="radiogroup" aria-label="Choose a plan">
                     {[
-                      planCatalog.cbat_express_15d,
                       planCatalog.pass_pro_annual,
                       planCatalog.maha_pack_vip,
                     ]
@@ -801,7 +800,7 @@ export default function PassProModal({
                               <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-px rounded bg-[#C24E0A] text-white text-[9px] font-black uppercase whitespace-nowrap">Most Popular</span>
                             )}
                             <div className="text-[10px] font-bold leading-tight mt-1">
-                              {pl.key === 'cbat_express_15d' ? '15-Day Express' : pl.key === 'maha_pack_vip' ? 'Maha Pack' : 'Pass Pro 1 Year'}
+                              {pl.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro 1 Year · CBAT Included'}
                             </div>
                             <div className={`text-sm font-black mt-0.5 tabular-nums ${active ? 'text-[#102A43]' : 'text-[#5B6570]'}`}>
                               ₹{pl.price}

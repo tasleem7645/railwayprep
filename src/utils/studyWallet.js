@@ -9,7 +9,6 @@ export const WALLET_REFERRAL_BONUS_INR = 5;
 export const WALLET_REFERRAL_CAP_INR = 50;
 
 export const WALLET_PLAN_CAPS = {
-  cbat_express_15d: { basePrice: 19, maxDiscountInr: 0, minPayableInr: 19 },
   pass_pro_annual: { basePrice: 49, maxDiscountInr: 20, minPayableInr: 29 },
   maha_pack_vip: { basePrice: 149, maxDiscountInr: 50, minPayableInr: 99 },
 };

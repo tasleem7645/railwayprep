@@ -42,8 +42,8 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
     const darkBanner = variant === 'large';
     return (
       <section aria-label="Pass Pro days remaining" className={darkBanner
-        ? 'relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9'
-        : 'rounded-2xl border border-[#D7E5F2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-6'}>
+        ? `relative overflow-hidden rounded-2xl border p-6 sm:p-9 ${passInfo.passType.panelClass}`
+        : `rounded-2xl border bg-white p-5 sm:p-6 ${passInfo.passType.rowClass}`}>
         <div className="flex flex-wrap items-center gap-2.5">
           <h2 className={`text-[22px] sm:text-[26px] font-extrabold leading-tight ${darkBanner ? 'text-white' : 'text-[#102A43]'}`} style={darkBanner ? { color: '#FFFFFF' } : undefined}>
             Your {passInfo.passType.label} is active
@@ -51,7 +51,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
           <PassTypeBadge passType={passInfo.passType.key} />
         </div>
         <p className={`mt-1.5 text-[13.5px] ${darkBanner ? 'text-white/80' : 'text-[#5B6570]'}`}>
-          {passInfo.daysLeft} of {passInfo.totalDays} days remaining — keep your preparation going.
+          {passInfo.passType.tierLabel} · {passInfo.daysLeft} of {passInfo.totalDays} days remaining — keep your preparation going.
         </p>
         <div className="mt-4 max-w-xl">
           <PassDaysRemaining profile={profile} variant={darkBanner ? 'dark' : 'light'} onRenew={open} />

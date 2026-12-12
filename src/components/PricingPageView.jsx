@@ -19,6 +19,7 @@ import { trackEvent } from '../analytics';
 import PassProValueSection from './PriceComparisonSection';
 import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
+import { passTypeFromKey } from '../utils/passType';
 
 const FEATURE_MATRIX = [
   { name: 'Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever' },
@@ -80,7 +81,6 @@ export default function PricingPageView({
   useEffect(() => {
     trackEvent('pricing_view', { has_pass_pro: hasPassPro });
   }, []);
-  const expressPlan = payments.plans?.cbat_express_15d || { price: 19, validityDays: 15 };
   const annualPlan = payments.plans?.pass_pro_annual || { price: payments.passProPrice, validityDays: payments.passProValidityDays };
   const mahaPlan = payments.plans?.maha_pack_vip || { price: 149, validityDays: 365 };
 
@@ -194,15 +194,14 @@ export default function PricingPageView({
             <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5B6570]">Choose Your Plan</p>
             <div className="mt-3.5 grid grid-cols-1 gap-2.5 tabular-nums" role="group" aria-label="Choose your plan">
               {[
-                { key: 'cbat_express_15d', icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'CBAT Express', desc: `Validity ${expressPlan.validityDays} days · one-time payment`, price: expressPlan.price },
-                { key: 'pass_pro_annual', icon: Crown, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Pass Pro Annual', desc: `Validity ${annualPlan.validityDays} days · one-time payment`, price: annualPlan.price, badge: 'Most Popular' },
-                { key: 'maha_pack_vip', icon: Sparkles, tint: 'bg-[#F3EEFC] text-[#5B3FA8]', title: 'Maha Pack VIP (Unlimited AI)', desc: `Validity ${mahaPlan.validityDays} days · one-time payment`, price: mahaPlan.price },
+                { key: 'pass_pro_annual', icon: Crown, tint: passTypeFromKey('pass_pro_annual').tintClass, title: 'Pass Pro Annual', desc: `Validity ${annualPlan.validityDays} days · CBAT Psycho included free · one-time payment`, price: annualPlan.price, badge: 'Most Popular' },
+                { key: 'maha_pack_vip', icon: Sparkles, tint: passTypeFromKey('maha_pack_vip').tintClass, title: 'Maha Pack VIP (Unlimited AI)', desc: `Validity ${mahaPlan.validityDays} days · one-time payment`, price: mahaPlan.price },
               ].map((plan) => (
                 <button
                   key={plan.key}
                   type="button"
                   onClick={() => onOpenPassPro?.('paid', plan.key)}
-                  className={`rounded-2xl border p-3.5 shadow-sm text-left w-full min-w-0 cursor-pointer transition-colors ${plan.key === 'pass_pro_annual' ? 'bg-[#FFF7F0] border-[#C24E0A]' : 'bg-white border-[#DFE3E8] hover:border-[#BFD9F2] active:bg-[#F7F9FB]'}`}
+                  className={`rounded-2xl border p-3.5 text-left w-full min-w-0 cursor-pointer transition-transform hover:-translate-y-0.5 ${passTypeFromKey(plan.key).rowClass}`}
                 >
                   <span className="flex items-start justify-between gap-2">
                     <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${plan.tint}`}>
@@ -213,7 +212,7 @@ export default function PricingPageView({
                       {plan.badge ? <span className="inline-block rounded-full bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{plan.badge}</span> : null}
                     </span>
                   </span>
-                  <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43]">{plan.title}</span>
+                  <span className="mt-2.5 flex flex-wrap items-center gap-2"><span className="text-[14px] font-extrabold leading-snug text-[#102A43]">{plan.title}</span><PassTypeBadge passType={plan.key} short /></span><span className={`block mt-1 text-[11px] font-black uppercase tracking-wide ${passTypeFromKey(plan.key).accentClass}`}>{passTypeFromKey(plan.key).tierLabel}</span>
                   <span className="block mt-0.5 text-[12px] leading-snug text-[#5B6570]">{plan.desc}</span>
                 </button>
               ))}

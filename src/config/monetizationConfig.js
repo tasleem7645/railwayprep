@@ -89,16 +89,6 @@ export const MONETIZATION_CONFIG = {
     passProRegularPrice: 499, // Strikethrough comparison price in INR
     passProValidityDays: 365,
     plans: {
-      cbat_express_15d: {
-        key: 'cbat_express_15d',
-        name: 'Exam Express & CBAT Pass',
-        badge: '15-Day Sprint',
-        price: 19,
-        regularPrice: 99,
-        validityDays: 15,
-        tagNote: '[15D Express]',
-        tagline: 'Last-minute exam & ALP CBAT Psycho rapid access (15 Days)',
-      },
       pass_pro_annual: {
         key: 'pass_pro_annual',
         name: 'RailwayPrep Pass Pro',
@@ -107,7 +97,7 @@ export const MONETIZATION_CONFIG = {
         regularPrice: 499,
         validityDays: 365,
         tagNote: '',
-        tagline: 'All 1,075+ Bilingual Mocks, PYQs, NCERT Labs & A4 PDFs (1 Year)',
+        tagline: 'All 1,075+ Bilingual Mocks, PYQs, CBAT Psycho, NCERT Labs & A4 PDFs (1 Year)',
       },
       maha_pack_vip: {
         key: 'maha_pack_vip',
@@ -133,7 +123,6 @@ export const MONETIZATION_CONFIG = {
       referralBonusInr: 5,
       maxReferralWalletCapInr: 50,
       planCaps: {
-        cbat_express_15d: { maxDiscountInr: 0, minPayableInr: 19 },
         pass_pro_annual: { maxDiscountInr: 20, minPayableInr: 29 },
         maha_pack_vip: { maxDiscountInr: 50, minPayableInr: 99 },
       },

@@ -299,7 +299,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                       <span className={`w-10 h-10 rounded-full font-extrabold flex items-center justify-center text-[14px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(m.display_name)}</span>
                       <span className="flex-1 min-w-0">
                         <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">
-                          {passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}
+                          {passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}
                           {m.display_name}{m.id === membership?.memberId ? ' (You)' : ''}
                           <PassTypeBadge passType={passType.key} short />
                           {m.is_host && <span className="text-[10.5px] font-extrabold bg-[#FFF3EC] text-[#C24E0A] px-2 py-0.5 rounded-full">HOST</span>}
@@ -368,7 +368,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                     {attempts.map((a, i) => { const passType = passTypeFromKey(memberById[a.member_id]?.pass_type); return (
                       <tr key={a.member_id} className={`border-t border-[#EDF2F7] ${passType.rowClass} ${a.member_id === membership?.memberId ? 'font-bold outline outline-2 outline-[#C24E0A]' : ''}`}>
                         <td className="py-2.5 pr-2 font-black text-[#0B2A5B]">#{i + 1}{i === 0 && attempts.length >= 2 ? ' 👑' : ''}</td>
-                        <td className="py-2.5 pr-2"><span className="flex flex-wrap items-center gap-1.5">{passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}{memberById[a.member_id]?.display_name || 'Friend'}<PassTypeBadge passType={passType.key} short /></span></td>
+                        <td className="py-2.5 pr-2"><span className="flex flex-wrap items-center gap-1.5">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{memberById[a.member_id]?.display_name || 'Friend'}<PassTypeBadge passType={passType.key} short /></span></td>
                         <td className="py-2.5 pr-2 font-extrabold">{a.score}</td>
                         <td className="py-2.5 pr-2">{a.accuracy}%</td>
                         <td className="py-2.5">{fmtTime(a.time_taken_seconds)}</td>
@@ -394,7 +394,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                       <li key={r.member_id} className={`rounded-2xl border p-3.5 ${passType.rowClass} ${r.member_id === membership?.memberId ? 'ring-2 ring-[#C24E0A]' : ''}`}>
                         <div className="flex items-center gap-3">
                           <span className={`w-9 h-9 rounded-full font-extrabold flex items-center justify-center text-[13px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(r.display_name)}</span>
-                          <span className="flex flex-1 flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}{r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}<PassTypeBadge passType={passType.key} short /></span>
+                          <span className="flex flex-1 flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}<PassTypeBadge passType={passType.key} short /></span>
                           <span className="text-right">
                             <span className="block font-black text-[#0B2A5B]">AI Rank #{r.ai_rank}</span>
                             <span className="text-[12px] text-[#627D98]">{r.score} marks · {r.percentile} percentile</span>
@@ -487,7 +487,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                           <span className="font-black text-[#0B2A5B]">#{i + 1}</span>
                           <span className={`w-9 h-9 rounded-full font-extrabold flex items-center justify-center text-[13px] ${passType.key === 'free' ? 'bg-[#0B2A5B] text-white' : passType.avatarClass}`}>{initials(p.display_name)}</span>
                           <span className="flex-1 min-w-0">
-                            <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className="h-4 w-4 text-[#B45309]" aria-label="VIP pass" />}{p.display_name}<PassTypeBadge passType={passType.key} short /></span>
+                            <span className="flex flex-wrap items-center gap-1.5 font-bold text-[#102A43]">{passType.vip && <Crown className={`h-4 w-4 ${passType.accentClass}`} aria-label="VIP pass" />}{p.display_name}<PassTypeBadge passType={passType.key} short /></span>
                             <span className="block text-[12.5px] text-[#627D98]">Played {p.played} · Best {p.best_score} · Avg accuracy {p.avg_accuracy}%</span>
                           </span>
                           <span className="text-right">

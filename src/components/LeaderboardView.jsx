@@ -78,7 +78,7 @@ function PodiumCard({ row, first = false }) {
         {initials(row.name)}
       </div>
       <p className="mt-2.5 flex items-center justify-center gap-1 text-[15px] sm:text-[17px] font-extrabold text-[#102A43] truncate">
-        {row.passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}{row.name}
+        {row.passType.vip && <Crown className={`h-4 w-4 shrink-0 ${row.passType.accentClass}`} aria-label="VIP pass" />}{row.name}
       </p>
       <div className="mt-1.5 flex justify-center"><PassTypeBadge passType={row.passType.key} short /></div>
       <p className="mt-1.5 text-[12px] sm:text-[13px] text-[#5B6B7C] truncate">{row.sub}</p>
@@ -113,7 +113,7 @@ function RankRow({ row }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-1.5 text-[15.5px] sm:text-[17px] font-extrabold text-[#102A43]">
-          {row.passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}
+          {row.passType.vip && <Crown className={`h-4 w-4 shrink-0 ${row.passType.accentClass}`} aria-label="VIP pass" />}
           <span className="truncate">{row.name}</span>
           <PassTypeBadge passType={row.passType.key} short />
           {row.isMe && <span className="text-[11px] font-bold text-[#C24E0A]">YOU</span>}
