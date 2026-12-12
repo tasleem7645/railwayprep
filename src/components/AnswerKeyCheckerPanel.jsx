@@ -47,6 +47,11 @@ import {
 import AiInlineActionCard from './AiInlineActionCard';
 import AnswerKeyFunnel, { AnswerKeyHowItWorks } from './AnswerKeyFunnel';
 import AnswerKeyDistribution from './AnswerKeyDistribution';
+import PreviousChecks from './PreviousChecks';
+import {
+  loadPreviousChecks, savePreviousCheck, updatePreviousCheck,
+  deletePreviousCheck, clearPreviousChecks, previousCheckId,
+} from '../utils/previousChecks';
 import {
   parseRrbAnswerKey,
   buildShiftKey,
@@ -205,11 +210,40 @@ export default function AnswerKeyCheckerPanel({
   const [qSearch, setQSearch] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [savedHistory, setSavedHistory] = useState(() => loadAnswerKeyHistory());
+  const [previousChecks, setPreviousChecks] = useState(() => loadPreviousChecks());
+  const [busyRecheckId, setBusyRecheckId] = useState(null);
+  const currentCheckRef = useRef(null); // { id, link } of the check on screen
   const [mistakeSaveFeedback, setMistakeSaveFeedback] = useState(null);
   const [expandedQKey, setExpandedQKey] = useState(null);
   const [objectionDraftKey, setObjectionDraftKey] = useState(null);
   const [copiedObjDraft, setCopiedObjDraft] = useState(null);
   const [friendBenchmark, setFriendBenchmark] = useState(null);
+
+  // One-time migration: older saved checks become previous-check cards.
+  useEffect(() => {
+    if (previousChecks.length > 0) return;
+    const legacy = loadAnswerKeyHistory();
+    if (!legacy.length) return;
+    let list = [];
+    legacy.slice().reverse().forEach((h) => {
+      list = savePreviousCheck({
+        id: previousCheckId({ candidateName: h.candidateName || '', shiftKey: h.shiftKey || '', examPreset: h.examPreset || '' }),
+        candidateName: h.candidateName || '',
+        examTitle: h.examTitle || '',
+        examPreset: h.examPreset || '',
+        shiftKey: h.shiftKey || '',
+        shiftLabel: [h.shiftDate, h.shiftTime].filter(Boolean).join(' · '),
+        category: h.category || category,
+        zoneCode: isValidZone(h.zoneCode) ? h.zoneCode : zoneCode,
+        score: h.meritSummary?.rawScore ?? h.rawScore ?? null,
+        maxMarks: h.meritSummary?.maxMarks ?? h.maxMarks ?? h.totalQuestions ?? null,
+        normalised: null, rank: null, rankTotal: null, link: '',
+        checkedAt: h.savedAt || Date.now(),
+      });
+    });
+    if (list.length) setPreviousChecks(list);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     try {
@@ -295,7 +329,7 @@ export default function AnswerKeyCheckerPanel({
     RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
 
   const [detectedFromSheet, setDetectedFromSheet] = useState('');
-  const applyParsedResult = (parsed, sampleFlag = false, sourceKind = 'html') => {
+  const applyParsedResult = (parsed, sampleFlag = false, sourceKind = 'html', link = '') => {
     setIsSampleDemo(sampleFlag);
     if (parsed.examPreset) setExamPreset(parsed.examPreset);
     // Official sheets normally have no category/zone rows; when a variant
@@ -310,8 +344,34 @@ export default function AnswerKeyCheckerPanel({
     setDetectedFromSheet(detected.join(' · '));
     setResult(parsed);
     if (!sampleFlag && parsed.format === 'digialm_html') {
-      const updatedHist = saveAnswerKeyHistoryEntry(parsed);
+      const effCategory = parsed.detectedCategory || category;
+      const effZone = (parsed.detectedZoneCode && isValidZone(parsed.detectedZoneCode)) ? parsed.detectedZoneCode : zoneCode;
+      const checkId = previousCheckId({
+        link, candidateName: parsed.candidateName || '', shiftKey: parsed.shiftKey || '',
+        examPreset: parsed.examPreset || examPreset,
+      });
+      currentCheckRef.current = { id: checkId, link };
+      const updatedHist = saveAnswerKeyHistoryEntry(parsed, checkId);
       setSavedHistory(updatedHist);
+      setPreviousChecks(savePreviousCheck({
+        id: checkId,
+        candidateName: parsed.candidateName || '',
+        examTitle: parsed.examTitle || '',
+        examPreset: parsed.examPreset || examPreset,
+        shiftKey: parsed.shiftKey || '',
+        shiftLabel: [parsed.shiftDate, parsed.shiftTime].filter(Boolean).join(' · '),
+        category: effCategory,
+        zoneCode: effZone || '',
+        score: parsed.meritSummary?.rawScore ?? parsed.rawScore ?? null,
+        maxMarks: parsed.meritSummary?.maxMarks ?? parsed.maxMarks ?? parsed.totalQuestions ?? null,
+        normalised: null,
+        rank: null,
+        rankTotal: null,
+        link,
+        checkedAt: Date.now(),
+      }));
+    } else {
+      currentCheckRef.current = null;
     }
     trackEvent('answer_key_check', { exam_preset: parsed.examPreset || examPreset, source_kind: sourceKind });
     trackEvent('answer_key_parsed', {
@@ -328,7 +388,8 @@ export default function AnswerKeyCheckerPanel({
     mode = markingMode,
     sourceKind = 'manual',
     mr = countMarkedReview,
-    bonus = countBonus
+    bonus = countBonus,
+    link = ''
   ) => {
     setParseError('');
     const trimmed = String(text || '').trim();
@@ -345,7 +406,7 @@ export default function AnswerKeyCheckerPanel({
       );
       return;
     }
-    applyParsedResult(parsed, sourceKind === 'sample_demo', sourceKind);
+    applyParsedResult(parsed, sourceKind === 'sample_demo', sourceKind, link);
   };
 
   const handleUrlChange = (val) => {
@@ -412,7 +473,7 @@ export default function AnswerKeyCheckerPanel({
       setRawInput(html);
       setFileName('Fetched via Official URL');
       setUrlStatusMsg('Fetched & parsed successfully!');
-      evaluateHtmlInput(html, markingMode, 'url_proxy_fetch');
+      evaluateHtmlInput(html, markingMode, 'url_proxy_fetch', countMarkedReview, countBonus, norm);
     } catch (err) {
       setUrlStatusMsg('');
       const msg =
@@ -547,6 +608,27 @@ export default function AnswerKeyCheckerPanel({
     });
   }, [result, activeMeritScore, activeMeritMax, activePresetObj.maxMarks, difficultyId, rankReport?.shiftStats, shiftComparison]);
 
+  // Keep the saved previous-check snapshot fresh (normalised + rank) so the
+  // card always shows the last known figures without refilling anything.
+  useEffect(() => {
+    const cur = currentCheckRef.current;
+    if (!cur?.id || !result || isSampleDemo) return;
+    const normalised = liveNormEst?.normalizedScore ?? rankReport?.normEst?.normalizedScore ?? null;
+    const rank = rankReport?.shiftStats?.overall_rank ?? null;
+    if (normalised == null && rank == null) return;
+    setPreviousChecks((prev) => {
+      const existing = prev.find((x) => x.id === cur.id);
+      if (!existing) return prev;
+      if (existing.normalised === normalised && existing.rank === rank && existing.category === category && existing.zoneCode === zoneCode) return prev;
+      return updatePreviousCheck(cur.id, {
+        normalised, rank,
+        rankTotal: rankReport?.shiftStats?.total_in_shift ?? existing.rankTotal ?? null,
+        category, zoneCode,
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveNormEst?.normalizedScore, rankReport, category, zoneCode, result, isSampleDemo]);
+
   const liveNormCutoffEval = useMemo(() => {
     if (!rankReport || !liveNormEst) return rankReport?.normCutoffEval || null;
     return evaluateCutoffStatus(
@@ -643,6 +725,38 @@ export default function AnswerKeyCheckerPanel({
         setResult(fullSheet);
       }
     }
+  };
+
+  // One-tap recheck of a saved student: saved link + category/zone prefilled,
+  // fresh rank/normalised against the latest student data. Nothing to refill.
+  const handleRecheckPrevious = async (check) => {
+    setParseError('');
+    setIsSampleDemo(false);
+    if (check.examPreset) setExamPreset(check.examPreset);
+    if (check.category) setCategory(check.category);
+    if (check.zoneCode && isValidZone(check.zoneCode)) setZoneCode(check.zoneCode);
+    setBusyRecheckId(check.id);
+    try {
+      if (check.link) {
+        setInputTab('url');
+        setAnswerKeyUrl(check.link);
+        await handleFetchAndCalculateUrl(check.link);
+      } else {
+        // Uploaded-sheet check: restore the saved sheet from this device.
+        const fullSheet = await loadFullHistorySheet(check.id)
+          || await loadFullHistorySheet(check.shiftKey);
+        if (fullSheet?.questions?.length || fullSheet?.rawScore != null) {
+          currentCheckRef.current = { id: check.id, link: '' };
+          setResult(fullSheet);
+          setPreviousChecks(savePreviousCheck({ ...check, checkedAt: Date.now() }));
+        } else {
+          setParseError('Saved sheet for this check is no longer on this device. Paste the answer key link once to check again.');
+        }
+      }
+    } finally {
+      setBusyRecheckId(null);
+    }
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* ignore */ }
   };
 
   const handleReset = () => {
@@ -1100,24 +1214,15 @@ export default function AnswerKeyCheckerPanel({
           </div>
         )}
 
-        {/* Recent Saved Scorecards Strip */}
-        {savedHistory.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DFE3E8]">
-            <span className="text-[11px] font-bold text-[#5B6570] inline-flex items-center gap-1">
-              <History className="w-3.5 h-3.5 text-[#1D6FB8]" /> Saved Checks:
-            </span>
-            {savedHistory.map((h) => (
-              <button
-                key={h.shiftKey}
-                type="button"
-                onClick={() => handleRestoreHistory(h)}
-                className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-bold text-[#1D6FB8] cursor-pointer truncate max-w-[230px]"
-              >
-                {h.examTitle.slice(0, 28)} ({h.rawScore}/{h.totalQuestions})
-              </button>
-            ))}
-          </div>
-        )}
+        {/* Previous checks: multiple students, remembered on this device */}
+        <PreviousChecks
+          checks={previousChecks}
+          busyId={busyRecheckId}
+          onRecheck={handleRecheckPrevious}
+          onDelete={(id) => setPreviousChecks(deletePreviousCheck(id))}
+          onClearAll={() => setPreviousChecks(clearPreviousChecks())}
+          onRename={(id, nickname) => setPreviousChecks(updatePreviousCheck(id, { nickname }))}
+        />
       </div>
 
 

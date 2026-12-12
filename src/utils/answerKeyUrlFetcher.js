@@ -279,11 +279,14 @@ export function loadAnswerKeyHistory() {
   }
 }
 
-export function saveAnswerKeyHistoryEntry(entry) {
+export function saveAnswerKeyHistoryEntry(entry, vaultId = '') {
   if (typeof window === 'undefined' || !entry?.shiftKey) return [];
-  // Store full 150-question payload safely in IndexedDB (avoids 5MB localStorage quota overflow)
+  // Store full 150-question payload safely in IndexedDB (avoids 5MB localStorage quota overflow).
+  // Keyed by per-student check id when given, so multiple students from the
+  // same shift never overwrite each other's saved sheet.
   idbPutSheet({
     ...entry,
+    shiftKey: vaultId || entry.shiftKey,
     questions: Array.isArray(entry.questions) ? entry.questions.slice(0, 200) : [],
   });
   try {
