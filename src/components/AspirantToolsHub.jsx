@@ -12,6 +12,7 @@ import { PYQ_COUNT_LABEL } from '../constants';
 
 const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
 const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPanel'), lazy);
+const SscAnswerKeyChecker = lazyWithRetry(() => import('./SscAnswerKeyChecker'), lazy);
 const PhotoSignatureResizerPanel = lazyWithRetry(() => import('./PhotoSignatureResizerPanel'), lazy);
 const AgeSalaryCalculatorPanel = lazyWithRetry(() => import('./AgeSalaryCalculatorPanel'), lazy);
 const RapidFlashcardsPanel = lazyWithRetry(() => import('./RapidFlashcardsPanel'), lazy);
@@ -384,7 +385,15 @@ export default function AspirantToolsHub({
       )}
 
       {/* TOOL 0: RRB DIGIALM ANSWER KEY SCORE CHECKER */}
-      {showToolPanel && activeTool === 'answer-key' && (
+      {showToolPanel && activeTool === 'answer-key' && String(initialRouteKey || '').includes('ssc-') && (
+        <Suspense fallback={ToolPanelSkeleton}>
+          <SscAnswerKeyChecker
+            initialExam={String(initialRouteKey).includes('ssc-mts') ? 'ssc-mts' : 'ssc-gd'}
+            onNavigateRoute={onNavigateRoute}
+          />
+        </Suspense>
+      )}
+      {showToolPanel && activeTool === 'answer-key' && !String(initialRouteKey || '').includes('ssc-') && (
         <Suspense fallback={ToolPanelSkeleton}>
           <AnswerKeyCheckerPanel
             onStartMock={onStartMock}

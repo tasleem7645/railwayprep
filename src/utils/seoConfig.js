@@ -90,6 +90,32 @@ export const TOOL_SUBROUTES = [
     ogType: 'website',
   },
   {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-gd-answer-key-calculator',
+    path: '/tools/ssc-gd-answer-key-calculator',
+    title: 'SSC GD Answer Key Checker 2026 — Score, State-wise Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC GD Constable response sheet to check marks (+2 / -0.25), state x area x gender x category rank, expected state-wise cutoff, toppers and shift analysis. Free, no login.',
+    keywords:
+      'SSC GD answer key checker, SSC GD score calculator, SSC GD state wise cutoff, SSC GD rank predictor, SSC GD response sheet',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
+    subTab: 'answer-key',
+    routeKey: 'tools/ssc-mts-answer-key-calculator',
+    path: '/tools/ssc-mts-answer-key-calculator',
+    title: 'SSC MTS Answer Key Checker 2026 — Session-II Score, State-wise Rank & Cutoff | RailwayPrep',
+    description:
+      'Upload SSC MTS & Havaldar response sheet to check Session-II merit marks (/150, +3 / -1), Session-I qualifying status, state-wise rank and expected cutoff. Free, no login.',
+    keywords:
+      'SSC MTS answer key checker, SSC MTS score calculator, SSC MTS state wise cutoff, SSC MTS rank predictor, SSC Havaldar answer key',
+    changefreq: 'daily',
+    priority: '0.94',
+    ogType: 'website',
+  },
+  {
     subTab: 'calculator',
     routeKey: 'tools/rrb-score-calculator',
     path: '/tools/rrb-score-calculator',

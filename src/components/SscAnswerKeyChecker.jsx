@@ -1,0 +1,347 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft, BarChart3, Copy, Flag, History, Share2, Trophy, Upload, Users,
+} from 'lucide-react';
+import { SSC_EXAMS, SSC_STATES, SSC_CATEGORIES, qualifyingPct, scoreSscSheet, buildSscSampleHtml, equipercentileEstimate } from '../utils/sscExamRules';
+import { loadPreviousChecks, savePreviousCheck, previousCheckId } from '../utils/previousChecks';
+import { fetchCutoffPredictor } from '../utils/cutoffPredictor';
+import { getOrCreateAnonDeviceHash } from '../utils/shiftRankService';
+import { supabase } from '../lib/supabaseClient';
+
+const ls = (k, d = '') => { try { return localStorage.getItem(k) || d; } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
+
+export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigateRoute = null }) {
+  const [examId, setExamId] = useState(SSC_EXAMS[initialExam] ? initialExam : 'ssc-gd');
+  const exam = SSC_EXAMS[examId];
+  const [service, setService] = useState(null); // null = All Services hub
+  const [stateCode, setStateCode] = useState(() => ls('railwayprep_ssc_state'));
+  const [category, setCategory] = useState(() => ls('railwayprep_ak_category', 'UR'));
+  const [area, setArea] = useState(() => ls('railwayprep_ssc_area', 'G'));
+  const [gender, setGender] = useState(() => ls('railwayprep_ssc_gender', 'male'));
+  const [ageGroup, setAgeGroup] = useState(() => ls('railwayprep_ssc_age', '18-25'));
+  const [ncc, setNcc] = useState('none');
+  const [pasteText, setPasteText] = useState('');
+  const [result, setResult] = useState(null);
+  const [isSample, setIsSample] = useState(false);
+  const [error, setError] = useState('');
+  const [pool, setPool] = useState(null);
+  const [publicData, setPublicData] = useState(null);
+  const [previous, setPrevious] = useState(() => loadPreviousChecks());
+  const [copied, setCopied] = useState('');
+  const fileRef = useRef(null);
+
+  useEffect(() => { lsSet('railwayprep_ssc_state', stateCode); }, [stateCode]);
+  useEffect(() => { lsSet('railwayprep_ak_category', category); }, [category]);
+  useEffect(() => { lsSet('railwayprep_ssc_area', area); lsSet('railwayprep_ssc_gender', gender); lsSet('railwayprep_ssc_age', ageGroup); }, [area, gender, ageGroup]);
+
+  const stateName = SSC_STATES.find((s) => s.code === stateCode)?.name || '';
+  const sliceLabel = examId === 'ssc-gd'
+    ? `${stateName || 'Select state'} · ${{ G: 'General area', B: 'Border area', N: 'Naxal/Militancy area' }[area]} · ${gender === 'female' ? 'Female' : 'Male'} · ${category}`
+    : `${stateName || 'Select state'} · ${category} · Age ${ageGroup}`;
+
+  async function loadPublic() {
+    try {
+      const data = await fetchCutoffPredictor({ examPreset: exam.preset, zoneCode: stateCode || 'ALL', category });
+      setPublicData(data);
+    } catch { setPublicData({ error: true }); }
+  }
+  useEffect(() => { if (service === 'public') loadPublic(); /* eslint-disable-next-line */ }, [service, examId, stateCode, category]);
+
+  async function submitPool(r) {
+    // Aggregate-only submission: score + slice fields, no name/roll/link.
+    // zone_code carries the state code for SSC presets (exam-scoped rows).
+    try {
+      const { data, error: err } = await supabase.rpc('submit_answer_key_rank_v2', {
+        p_shift_key: r.shiftKey, p_exam_title: r.examTitle, p_exam_preset: exam.preset,
+        p_category: category, p_zone_code: stateCode || 'ALL',
+        p_raw_score: r.meritScore, p_norm_score: r.meritScore,
+        p_max_marks: exam.meritMaxMarks, p_accuracy: r.accuracy,
+        p_reservation: examId === 'ssc-gd' ? `${area}-${gender}` : ageGroup,
+        p_device_hash: getOrCreateAnonDeviceHash(),
+      });
+      if (!err && data) setPool(data);
+    } catch { /* local-only fallback: honest early-data state */ }
+    import('../utils/toughestQuestions.js')
+      .then((m) => m.submitAnswerKeyQuestionStats({
+        result: { questions: r.questions }, examPreset: exam.preset,
+        shiftKey: r.shiftKey, shiftLabel: `${exam.label} ${r.shiftDate} ${r.shiftTime}`.trim(),
+      })).catch(() => {});
+  }
+
+  function runCheck(html, sample = false) {
+    setError('');
+    const r = scoreSscSheet(examId, html);
+    if (!r) { setError('Sheet padh nahi paye. Response sheet ki HTML file upload karein ya poora HTML paste karein.'); return; }
+    setResult(r); setIsSample(sample); setPool(null); setService('result');
+    if (!sample) {
+      submitPool(r);
+      const id = previousCheckId({ candidateName: r.candidateName, shiftKey: r.shiftKey, examPreset: exam.preset });
+      setPrevious(savePreviousCheck({
+        id, candidateName: r.candidateName, examPreset: exam.preset, examLabel: exam.label,
+        shiftKey: r.shiftKey, shiftLabel: `${r.shiftDate} ${r.shiftTime}`.trim(),
+        category, zoneCode: stateCode, score: r.meritScore, maxMarks: exam.meritMaxMarks,
+        stateCode, area, gender, ageGroup,
+      }));
+    }
+  }
+
+  async function onFile(e) {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const text = await f.text();
+    if (/<[a-z][\s\S]*>/i.test(text)) runCheck(text);
+    else setError('PDF se text nahi mila. SSC login se response sheet ki HTML file save karke upload karein, ya HTML paste karein.');
+  }
+
+  const nccBonus = examId === 'ssc-gd' ? (exam.nccBonus[ncc] || 0) : 0;
+  const percentile = pool?.percentile ?? pool?.shift_percentile ?? null;
+  const normEst = result ? equipercentileEstimate(result.meritScore + nccBonus, exam.meritMaxMarks, percentile) : null;
+  const qualPct = qualifyingPct(category);
+  const shareText = result
+    ? `Mera ${exam.label} score ${result.meritScore}/${exam.meritMaxMarks} hai (${sliceLabel}). Tum apna answer key check karo: https://railwayprep.com${exam.route}`
+    : '';
+
+  const tiles = [
+    { group: 'FOR STUDENTS — CHECK YOUR RESULT', items: [
+      { key: 'check', icon: Upload, title: 'Check Score & Rank', sub: 'Upload response sheet' },
+      { key: 'previous', icon: History, title: 'Previous Checks', sub: 'Saved on this device — recheck in 1 tap' },
+      { key: 'challenge', icon: Users, title: 'Friend Challenge', sub: 'Check first, then challenge a friend' },
+      { key: 'objection', icon: Flag, title: 'Objection Helper', sub: '₹50 per question on ssc.gov.in' },
+    ] },
+    { group: 'PUBLIC DATA — NO CHECK NEEDED', items: [
+      { key: 'public', icon: BarChart3, title: 'State-wise Cutoff & Toppers', sub: 'No answer key paste, no login' },
+      { key: 'shift', icon: BarChart3, title: 'Shift-wise Analysis', sub: 'Easy vs tough shift, normalisation' },
+      { key: 'toughest', icon: Trophy, title: 'Toughest Questions', sub: 'Chapter-wise PDF download + mock' },
+    ] },
+  ];
+
+  function openTile(key) {
+    if (key === 'shift') return onNavigateRoute?.(`shift-wise-marks-analysis?exam=${exam.preset}`);
+    if (key === 'toughest') return onNavigateRoute?.(`toughest-questions?exam=${exam.preset}`);
+    setService(key);
+  }
+
+  const selectCls = 'w-full rounded-xl border border-[#D7E2EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#102A43]';
+  const chip = (active) => `px-3 py-1.5 rounded-full text-sm font-bold border ${active ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#102A43] border-[#D7E2EE]'}`;
+
+  const sliceFields = (
+    <div className="grid grid-cols-2 gap-3">
+      <label className="col-span-2 text-xs font-bold text-[#486581]">Your State / UT (domicile)
+        <select className={selectCls} value={stateCode} onChange={(e) => setStateCode(e.target.value)}>
+          <option value="">Select your state</option>
+          {SSC_STATES.map((s) => <option key={s.code} value={s.code}>{s.name}</option>)}
+        </select>
+      </label>
+      <label className="text-xs font-bold text-[#486581]">Category
+        <select className={selectCls} value={category} onChange={(e) => setCategory(e.target.value)}>
+          {SSC_CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+        </select>
+      </label>
+      {examId === 'ssc-gd' && (<>
+        <label className="text-xs font-bold text-[#486581]">Area
+          <select className={selectCls} value={area} onChange={(e) => setArea(e.target.value)}>
+            <option value="G">General area</option><option value="B">Border Guarding district</option><option value="N">Militancy / Naxal area</option>
+          </select>
+        </label>
+        <label className="text-xs font-bold text-[#486581]">Gender
+          <select className={selectCls} value={gender} onChange={(e) => setGender(e.target.value)}>
+            <option value="male">Male</option><option value="female">Female</option>
+          </select>
+        </label>
+        <label className="text-xs font-bold text-[#486581]">NCC Certificate (bonus)
+          <select className={selectCls} value={ncc} onChange={(e) => setNcc(e.target.value)}>
+            <option value="none">None</option><option value="A">A — +3.2 marks</option><option value="B">B — +4.8 marks</option><option value="C">C — +8 marks</option>
+          </select>
+        </label>
+      </>)}
+      {examId === 'ssc-mts' && (
+        <label className="text-xs font-bold text-[#486581]">Age Group
+          <select className={selectCls} value={ageGroup} onChange={(e) => setAgeGroup(e.target.value)}>
+            <option value="18-25">18–25 years</option><option value="18-27">18–27 years</option>
+          </select>
+        </label>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="space-y-5">
+      <header>
+        <span className="inline-block rounded-full bg-[#FFF1E6] text-[#C24E0A] text-xs font-extrabold px-3 py-1">SSC GD + SSC MTS</span>
+        <h2 className="text-2xl font-extrabold text-[#102A43] mt-2">SSC Answer Key Checker</h2>
+        <p className="text-sm text-[#486581] mt-1">Upload your response sheet — score, state-wise rank and expected cutoff in seconds. Free, no login.</p>
+        <div className="flex flex-wrap gap-2 mt-3">
+          <button className={chip(false)} onClick={() => onNavigateRoute?.('tools/rrb-answer-key-calculator')}>RRB Exams</button>
+          {Object.values(SSC_EXAMS).map((e) => (
+            <button key={e.id} className={chip(examId === e.id)} onClick={() => { setExamId(e.id); setResult(null); setService(null); }}>{e.label}</button>
+          ))}
+        </div>
+        <p className="text-xs text-[#627D98] mt-2">{exam.cutoffNote}</p>
+      </header>
+
+      {service === null && (
+        <section>
+          <h3 className="text-lg font-extrabold text-[#102A43]">All Services</h3>
+          <p className="text-sm text-[#486581]">Everything in one place — check your result, or open public data directly.</p>
+          {tiles.map((g) => (
+            <div key={g.group} className="mt-4">
+              <p className={`text-xs font-extrabold tracking-wide ${g.group.startsWith('PUBLIC') ? 'text-[#0F766E]' : 'text-[#C24E0A]'}`}>{g.group}</p>
+              <div className="grid grid-cols-2 gap-3 mt-2">
+                {g.items.map((t) => (
+                  <button key={t.key} onClick={() => openTile(t.key)} className="text-left bg-white border border-[#E3EAF2] rounded-2xl p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+                    <t.icon className="w-6 h-6 text-[#C24E0A]" />
+                    <span className="block font-extrabold text-[#102A43] mt-2">{t.title}</span>
+                    <span className="block text-xs text-[#627D98] mt-1">{t.sub}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {service !== null && (
+        <button onClick={() => setService(null)} className="inline-flex items-center gap-1 text-sm font-bold text-[#C24E0A]">
+          <ArrowLeft className="w-4 h-4" /> All Services
+        </button>
+      )}
+
+      {service === 'check' && (
+        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
+          <h3 className="font-extrabold text-[#102A43]">Check Score & Rank — {exam.label}</h3>
+          <p className="text-sm text-[#486581]">SSC response sheet login ke andar milti hai (ssc.gov.in). Sheet ki HTML file upload karein ya poora HTML paste karein. Aapka naam aur roll number sirf is phone mein rehta hai, server par nahi jata.</p>
+          {sliceFields}
+          <input ref={fileRef} type="file" accept=".html,.htm,.txt" className="hidden" onChange={onFile} />
+          <button onClick={() => fileRef.current?.click()} className="w-full rounded-xl bg-[#C24E0A] text-white font-extrabold py-3">Upload Response Sheet</button>
+          <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={4}
+            placeholder="Ya response sheet ka HTML yahan paste karein…"
+            className="w-full rounded-xl border border-[#D7E2EE] p-3 text-sm" />
+          <div className="flex gap-2">
+            <button onClick={() => runCheck(pasteText)} className="flex-1 rounded-xl bg-[#102A43] text-white font-extrabold py-3">Check My Score & Rank</button>
+            <button onClick={() => runCheck(buildSscSampleHtml(examId), true)} className="rounded-xl border border-[#D7E2EE] font-bold px-4">Sample Demo</button>
+          </div>
+          {error && <p className="text-sm font-semibold text-[#B42318]">{error}</p>}
+        </section>
+      )}
+
+      {service === 'result' && result && (
+        <section className="space-y-4">
+          {isSample && <p className="text-xs font-extrabold text-[#B45309] bg-[#FEF6E7] rounded-xl px-3 py-2">Sample preview — ye demo sheet hai, asal result nahi.</p>}
+          {result.countWarning && <p className="text-sm font-semibold text-[#B45309]">{result.countWarning}</p>}
+          <div className="bg-[#102A43] text-white rounded-2xl p-5">
+            <p className="text-xs font-bold opacity-80">{exam.label} · {sliceLabel}</p>
+            <p className="text-4xl font-extrabold mt-1">{result.meritScore}<span className="text-lg opacity-70">/{exam.meritMaxMarks}</span></p>
+            <p className="text-sm opacity-90 mt-1">
+              Merit score{examId === 'ssc-mts' ? ' (Session-II only)' : ''} · Correct {result.meritCorrect} · Wrong {result.meritWrong} · Skipped {result.meritSkipped} · Accuracy {result.accuracy}%
+            </p>
+            {nccBonus > 0 && <p className="text-sm mt-1">NCC bonus +{nccBonus} → {(result.meritScore + nccBonus).toFixed(2)} (normalised marks par judta hai)</p>}
+            {normEst != null
+              ? <p className="text-sm mt-1">Normalised estimate (equipercentile, crowd data): <b>{normEst}</b> — estimate hai, official SSC normalised marks nahi.</p>
+              : <p className="text-sm mt-1 opacity-80">Normalised estimate ke liye aur students ka data chahiye — SSC equipercentile method se normalisation karta hai, exact marks ek sheet se nahi nikalte.</p>}
+            {pool?.rank || pool?.shift_rank
+              ? <p className="text-sm mt-1">Live rank among students who checked here: <b>#{pool.rank || pool.shift_rank}</b></p>
+              : <p className="text-sm mt-1 opacity-80">Live rank: early data — jaise-jaise students check karenge, state/category rank yahan dikhega.</p>}
+          </div>
+
+          {result.sessionI && (
+            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+              <h4 className="font-extrabold text-[#102A43]">Session-I (Qualifying Only)</h4>
+              <p className="text-sm text-[#486581] mt-1">{result.sessionI.score}/{result.sessionI.max} · Qualifying chahiye {qualPct}% = {(result.sessionI.max * qualPct / 100).toFixed(1)} marks ({category}) — <b>{result.sessionI.score >= result.sessionI.max * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. Session-I ke marks merit mein nahi judte.</p>
+              <p className="text-sm text-[#486581] mt-1">Session-II qualifying: {qualPct}% = {(150 * qualPct / 100).toFixed(1)}/150 — <b>{result.meritScore >= 150 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b></p>
+            </div>
+          )}
+          {examId === 'ssc-gd' && (
+            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+              <h4 className="font-extrabold text-[#102A43]">Minimum Qualifying</h4>
+              <p className="text-sm text-[#486581] mt-1">{category} ke liye {qualPct}% = {(160 * qualPct / 100).toFixed(0)}/160 — <b>{result.meritScore >= 160 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. Ye floor hai, asal cutoff state/area/gender/category se banta hai.</p>
+            </div>
+          )}
+
+          <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+            <h4 className="font-extrabold text-[#102A43]">Section-wise Marks</h4>
+            {result.sections.map((s) => (
+              <div key={s.name} className="flex justify-between gap-3 py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
+                <span className="text-[#243B53]">{s.name}{s.merit ? '' : ' (qualifying)'}<span className="block text-xs text-[#627D98]">Correct {s.correct} · Wrong {s.wrong} · Skipped {s.skipped} · +{s.positive}/−{s.negative}</span></span>
+                <b className="text-[#102A43]">{s.score}/{s.maxMarks}</b>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
+            <h4 className="font-extrabold text-[#102A43]">Share & Challenge</h4>
+            <div className="flex flex-wrap gap-2">
+              <a className="rounded-xl bg-[#128C4B] text-white font-bold px-4 py-2.5 text-sm" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}>WhatsApp</a>
+              <a className="rounded-xl bg-[#229ED9] text-white font-bold px-4 py-2.5 text-sm" target="_blank" rel="noreferrer" href={`https://t.me/share/url?url=${encodeURIComponent(`https://railwayprep.com${exam.route}`)}&text=${encodeURIComponent(shareText)}`}>Telegram</a>
+              <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm inline-flex items-center gap-1"
+                onClick={() => { navigator.clipboard?.writeText(shareText); setCopied('share'); }}>
+                <Copy className="w-4 h-4" /> {copied === 'share' ? 'Copied' : 'Copy Challenge'}
+              </button>
+              <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => setService('objection')}>Objection Helper</button>
+              <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => setService('public')}>State-wise Cutoff & Toppers</button>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service === 'previous' && (
+        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+          <h3 className="font-extrabold text-[#102A43]">Previous Checks</h3>
+          {previous.length === 0 && <p className="text-sm text-[#486581] mt-2">Abhi koi check saved nahi hai. Pehle score check karein — naam aur exam ke saath yahan yaad rahega.</p>}
+          {previous.map((p) => (
+            <div key={p.id} className="flex justify-between py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
+              <span><b className="text-[#102A43]">{p.nickname || p.candidateName || 'Student'}</b>
+                <span className="block text-xs text-[#627D98]">{p.examLabel || p.examPreset} · {p.shiftLabel || ''} · {p.category || ''}</span></span>
+              <b>{p.score != null ? `${p.score}/${p.maxMarks || ''}` : ''}</b>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {(service === 'challenge' || service === 'objection') && (
+        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
+          <h3 className="font-extrabold text-[#102A43]">{service === 'challenge' ? 'Friend Challenge' : 'Objection Helper'}</h3>
+          {service === 'objection' ? (
+            <p className="text-sm text-[#486581]">SSC objection sirf ssc.gov.in login se hota hai, <b>₹50 per question</b>, aam taur par 3–5 din ki window mein. Galat sawal ka number, sahi jawab aur saboot taiyaar rakhein. Final answer key par objection nahi hota. Pehle score check karein, phir galat sawalon ki list result mein milegi.</p>
+          ) : (
+            <p className="text-sm text-[#486581]">Pehle apna score check karein, phir result se dost ko challenge bhejein — dost apna check karke tulna karega.</p>
+          )}
+          <button onClick={() => setService(result ? 'result' : 'check')} className="rounded-xl bg-[#C24E0A] text-white font-extrabold px-5 py-3">
+            {result ? 'Result par wapas' : 'Check Score & Rank'}
+          </button>
+        </section>
+      )}
+
+      {service === 'public' && (
+        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
+          <h3 className="font-extrabold text-[#102A43]">State-wise Cutoff & Toppers — {exam.label}</h3>
+          <p className="text-sm text-[#486581]">Bina answer key check kiye, bina login — students, YouTubers, bloggers aur teachers ke liye. {exam.cutoffNote}</p>
+          {sliceFields}
+          {!stateCode && <p className="text-sm font-semibold text-[#B45309]">Apna state chunein — cutoff state-wise banta hai, All-India cutoff nahi dikhayenge.</p>}
+          {publicData?.error && <p className="text-sm text-[#486581]">Data abhi load nahi ho paya. Thodi der baad phir dekhein.</p>}
+          {publicData && !publicData.error && (
+            <div className="text-sm text-[#243B53] space-y-2">
+              <p>Students checked ({sliceLabel}): <b>{publicData.slice?.n ?? publicData.n ?? 0}</b></p>
+              {(publicData.slice?.n ?? publicData.n ?? 0) < 30
+                ? <p className="font-semibold text-[#B45309]">Early data — pakka cutoff estimate ke liye aur students ka check karna zaroori hai. Banawati number nahi dikhayenge.</p>
+                : <p>Average marks: <b>{publicData.slice?.avg ?? '—'}</b> · Top score: <b>{publicData.slice?.top ?? '—'}</b></p>}
+              {Array.isArray(publicData.top10) && publicData.top10.length > 0 && (
+                <div>{publicData.top10.slice(0, 10).map((t, i) => (
+                  <div key={i} className="flex justify-between py-1 border-b border-[#EEF3F8]"><span>Student #{i + 1}</span><b>{t.score ?? t.raw_score}</b></div>
+                ))}</div>
+              )}
+            </div>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => openTile('shift')}>Shift-wise Analysis</button>
+            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm" onClick={() => openTile('toughest')}>Toughest Questions PDF</button>
+            <button className="rounded-xl border border-[#D7E2EE] font-bold px-4 py-2.5 text-sm inline-flex items-center gap-1"
+              onClick={() => { navigator.clipboard?.writeText(`https://railwayprep.com${exam.route}`); setCopied('link'); }}>
+              <Share2 className="w-4 h-4" /> {copied === 'link' ? 'Copied' : 'Copy Page Link'}
+            </button>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
