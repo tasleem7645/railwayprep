@@ -72,6 +72,8 @@ import {
   getRelatedPyqTopics,
 } from '../src/data/pyqTopicsData.js';
 import { FREE_PDF_PACKS } from '../src/utils/freePdfBuilder.js';
+import { SSC_EXAMS } from '../src/utils/sscExamRules.js';
+import { MORE_EXAMS } from '../src/utils/moreExamRules.js';
 import { NOTES_CATEGORIES, getNotesCategoryBySlug, notesCategoryFaqs } from '../src/data/notesCategoriesData.js';
 import { getStudyPlanBySlug, studyPlanFaqs } from '../src/data/studyPlansData.js';
 import { RAILWAY_AGE_BENCHMARKS, RAILWAY_PAY_LEVELS } from '../src/utils/ageAndSalaryCalculator.js';
@@ -523,6 +525,128 @@ function escapeHtml(str = '') {
     .replace(/"/g, '&quot;');
 }
 
+// ---- Answer-key checker SEO content, per board/exam (no RRB template leakage) ----
+const CHECKER_BOARD_BY_PREFIX = [
+  ['tools/rrb-', 'rrb'],
+  ['tools/ssc-', 'ssc'],
+];
+function checkerBoardOf(routeKey = '') {
+  for (const [prefix, board] of CHECKER_BOARD_BY_PREFIX) {
+    if (routeKey.startsWith(prefix)) return board;
+  }
+  const more = Object.values(MORE_EXAMS).find((e) => e.route === `/${routeKey}`);
+  return more ? more.board : 'other';
+}
+function fmtMark(n) {
+  return Number.isInteger(n) ? String(n) : String(+Number(n).toFixed(2));
+}
+function sscStageList(exam) {
+  if (exam.stages) return Object.values(exam.stages);
+  return [{ stageLabel: exam.stageLabel || 'Computer Based Examination (CBE)', totalQuestions: exam.totalQuestions, meritMaxMarks: exam.meritMaxMarks, sections: exam.sections || [] }];
+}
+function sscMarkingRows(exam) {
+  return sscStageList(exam).map((stage) => {
+    const parts = (stage.sections || []).map((s) =>
+      `${s.name}: ${s.questions} questions, +${fmtMark(s.positive)} / ${s.negative ? `-${fmtMark(s.negative)}` : 'no negative marking'}${s.merit === false ? ' (qualifying only)' : ''}`);
+    return [stage.stageLabel, `${stage.totalQuestions} questions`, parts.join('; ') || 'See the official SSC notice for the section pattern.'];
+  });
+}
+const SSC_FIELD_LABELS = {
+  state: 'State/UT of domicile', area: 'area (General / Border / Naxal-affected)', gender: 'gender',
+  category: 'category', ncc: 'NCC certificate (if any)', ageGroup: 'age group',
+  postGroup: 'post list / post group',
+};
+function checkerSeoContent(route) {
+  const routeKey = route.routeKey;
+  const board = checkerBoardOf(routeKey);
+  if (board === 'ssc') {
+    const exam = Object.values(SSC_EXAMS).find((e) => e.route === route.path);
+    if (!exam) return null;
+    const fields = (exam.fields || ['category']).map((f) => SSC_FIELD_LABELS[f] || f).join(', ');
+    const extraNotes = [];
+    if (exam.id === 'ssc-gd') {
+      extraNotes.push('NCC bonus marks are added to the normalised score: NCC "C" certificate 8 marks (5% of 160), "B" certificate 4.8 marks (3%) and "A" certificate 3.2 marks (2%). Select your NCC certificate in the checker so the bonus is included.');
+      extraNotes.push('The SSC GD cutoff is decided State/UT-wise, separately for area (General / Border / Naxal-affected), gender and category. There is no All-India cutoff, except for SSF posts, which are filled on an All-India basis.');
+    }
+    if (exam.id === 'ssc-mts') {
+      extraNotes.push('Only Session-II marks (General Awareness and English, out of 150) count for merit. Session-I (Numerical Ability and Reasoning, +3 with no negative marking) is qualifying only, and both sessions must be qualified separately.');
+      extraNotes.push('The SSC MTS cutoff is decided State/UT-wise, category-wise and age-group-wise on Session-II marks. For Havaldar posts the cutoff is CCA-wise and category-wise. There is no All-India cutoff.');
+    }
+    const howto = [
+      `Log in to your SSC account at ssc.gov.in during the answer-key / response-sheet window and open the ${exam.label} response sheet. SSC does not publish a public response-sheet link, so there is no link to paste here.`,
+      'Save the response-sheet page from your browser (Chrome menu → Download / Save page) as an .HTML file, or copy the full page content.',
+      `Upload the saved .HTML file in the checker above, or paste the copied response-sheet content. Select the exam and stage first, then your ${fields} — the response sheet itself does not contain these details.`,
+      'View your raw score with the exact marking below, section-wise marks, qualifying status, live rank among students who have checked here, and the expected cutoff estimate for your slice.',
+    ];
+    const normalisation = 'SSC normalises multi-shift scores by the equipercentile method (in use since June 2025): your percentile within your own shift is mapped across shifts. The exact normalised score can only be calculated by SSC across all candidates, so any normalised figure shown here is a clearly labelled estimate based on students who have checked on RailwayPrep, never the official SSC score.';
+    const objection = `Objections to the tentative answer key are accepted online only, through your SSC login at ssc.gov.in, during the notified challenge window, at a fee of ₹50 per question. Keep your question ID and supporting evidence ready before the window closes.`;
+    return {
+      board, examLabel: exam.label, howto,
+      markingRows: sscMarkingRows(exam),
+      cutoffBasis: exam.cutoffBasis, cutoffNote: exam.cutoffNote, extraNotes,
+      normalisation, objection,
+      faqs: [
+        [`How do I check my ${exam.label} answer key score?`, `Log in at ssc.gov.in during the response-sheet window, save your ${exam.label} response-sheet page as an .HTML file (or copy its content), then upload or paste it in the checker above and select the exam, stage and your ${fields}. Your score, qualifying status and live rank are calculated instantly. There is no public response-sheet link for SSC exams.`],
+        [`What is the marking scheme for ${exam.label}?`, sscMarkingRows(exam).map((r) => `${r[0]} — ${r[2]}.`).join(' ')],
+        [`How is the ${exam.label} cutoff decided?`, `${exam.cutoffNote} Cutoff basis: ${exam.cutoffBasis}.`],
+        [`Is the normalised score shown here official?`, normalisation],
+        [`How do I raise an objection to the ${exam.label} answer key?`, objection],
+      ],
+    };
+  }
+  if (board !== 'rrb') {
+    const exam = Object.values(MORE_EXAMS).find((e) => e.route === route.path);
+    if (!exam) return null;
+    const markingRows = exam.stages.map((stage) => [
+      stage.label,
+      `${stage.sections.reduce((a, s) => a + s.questions, 0)} questions`,
+      stage.sections.map((s) => `${s.name}: ${s.questions} questions, +${fmtMark(s.marksPerQ)} / ${s.negativePerWrong ? `-${fmtMark(s.negativePerWrong)}` : 'no negative marking'}${s.merit === false ? ' (qualifying only)' : ''}`).join('; '),
+    ]);
+    const howto = exam.estimator
+      ? [
+          `${exam.label} does not publish an answer key before the result, so there is no response sheet to upload. This is an unofficial attempts-based estimator.`,
+          'Select the exam and stage above, then enter your attempts and expected accuracy section by section.',
+          'View your estimated score, sectional qualifying status and live rank among students who have estimated here. Treat the figure as an estimate only; the official score is published with the result.',
+        ]
+      : [
+          `Download the official ${exam.label} provisional answer key / response sheet from the conducting body website and match it with your question booklet set or saved responses.`,
+          'Select the exam and stage above, then enter your correct and wrong answer counts section by section from the official key.',
+          'View your score with the exact marking below, qualifying status, live rank among students who have checked here, and the expected cutoff estimate for your category slice.',
+        ];
+    return {
+      board, examLabel: exam.label, howto, markingRows,
+      cutoffBasis: exam.stages.map((s) => `${s.label}: ${s.cutoffBasis}`).join('; '),
+      cutoffNote: exam.cutoffNote, extraNotes: exam.stages.map((s) => s.note).filter(Boolean),
+      normalisation: exam.estimator
+        ? 'Official scores are normalised by the conducting body across shifts; the exact normalised score cannot be calculated from one candidate\u2019s attempts. Any figure shown here is a clearly labelled unofficial estimate.'
+        : 'Where the conducting body normalises scores across shifts, the exact normalised score can only be calculated by that body across all candidates. Any normalised or cutoff figure shown here is a clearly labelled estimate based on students who have checked on RailwayPrep.',
+      objection: exam.objection,
+      faqs: [
+        [`How do I check my ${exam.label} score?`, howto.join(' ')],
+        [`What is the marking scheme for ${exam.label}?`, markingRows.map((r) => `${r[0]} — ${r[2]}.`).join(' ')],
+        [`How is the ${exam.label} cutoff decided?`, exam.cutoffNote],
+        [`How do I raise an objection for ${exam.label}?`, exam.objection],
+      ],
+    };
+  }
+  return null;
+}
+function relatedCheckerLinksHtml(route) {
+  const board = checkerBoardOf(route.routeKey);
+  const answerKeyTools = TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key' && t.routeKey !== route.routeKey);
+  const sameBoard = answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) === board);
+  const otherBoards = answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) !== board);
+  const otherTools = TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key');
+  const item = (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a> — ${escapeHtml(t.description)}</li>`;
+  return `
+      <section style="margin-top:24px;">
+        <h2>${board === 'rrb' ? 'All Free Railway Aspirant Tools on RailwayPrep PRO' : 'Related Answer Key Checkers &amp; Free Tools'}</h2>
+        <ul>
+          ${[...sameBoard, ...otherBoards, ...otherTools].map(item).join('\n')}
+        </ul>
+      </section>`;
+}
+
 function buildStructuredData(route, meta, extra = {}) {
   const fullUrl = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
   const schemas = [
@@ -906,7 +1030,10 @@ function buildStructuredData(route, meta, extra = {}) {
     });
 
     if (subTab === 'answer-key') {
-      schemas.push({
+      const checkerContent = checkerSeoContent(route);
+      if (checkerContent) {
+        schemas.push(buildFaqPageSchema(checkerContent.faqs));
+      } else schemas.push({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: [
@@ -1854,7 +1981,9 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   } else if (route.routeKey === 'tools' || isToolRoute(route.routeKey)) {
     const subTab = extractToolSubTab(route.routeKey);
     const alpExam = RAILWAY_SYLLABUS.find((e) => e.id === 'rrb-alp');
-    const siblingLinksHtml = `
+    const siblingLinksHtml = subTab === 'answer-key'
+      ? relatedCheckerLinksHtml(route)
+      : `
       <section style="margin-top:24px;">
         <h2>All Free Railway Aspirant Tools on RailwayPrep PRO</h2>
         <ul>
@@ -1865,7 +1994,35 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       </section>`;
 
     let specificHtml = '';
-    if (subTab === 'answer-key') {
+    const checkerContent = subTab === 'answer-key' ? checkerSeoContent(route) : null;
+    if (checkerContent) {
+      const relatedSameBoard = TOOL_SUBROUTES.filter(
+        (t) => t.subTab === 'answer-key' && t.routeKey !== route.routeKey && checkerBoardOf(t.routeKey) === checkerContent.board
+      ).slice(0, 8);
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>How to Check ${escapeHtml(checkerContent.examLabel)} Answer Key Score</h2>
+          <ol>
+            ${checkerContent.howto.map((step) => `<li>${escapeHtml(step)}</li>`).join('\n')}
+          </ol>
+          <h2 style="margin-top:22px;">${escapeHtml(checkerContent.examLabel)} Marking Scheme</h2>
+          ${renderHtmlTable(['Stage', 'Questions', 'Marking & Merit Rule'], checkerContent.markingRows)}
+          <h2 style="margin-top:22px;">${escapeHtml(checkerContent.examLabel)} Cutoff — How It Is Decided</h2>
+          <p><strong>Cutoff basis:</strong> ${escapeHtml(checkerContent.cutoffBasis)}</p>
+          <p>${escapeHtml(checkerContent.cutoffNote)}</p>
+          ${checkerContent.extraNotes.map((note) => `<p>${escapeHtml(note)}</p>`).join('\n')}
+          <h2 style="margin-top:22px;">Normalisation — Estimate Only</h2>
+          <p>${escapeHtml(checkerContent.normalisation)}</p>
+          <h2 style="margin-top:22px;">Answer Key Objection</h2>
+          <p>${escapeHtml(checkerContent.objection)}</p>
+          <h2 style="margin-top:22px;">Frequently Asked Questions</h2>
+          ${checkerContent.faqs.map(([q, a]) => `<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join('\n')}
+          ${relatedSameBoard.length ? `<h2 style="margin-top:22px;">Related ${checkerContent.board === 'ssc' ? 'SSC' : ''} Answer Key Checkers</h2>
+          <ul>
+            ${relatedSameBoard.map((t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a></li>`).join('\n')}
+          </ul>` : ''}
+        </section>`;
+    } else if (subTab === 'answer-key') {
       const EXAM_FOCUS_COPY = {
         'tools/rrb-paramedical-answer-key-calculator': {
           heading: 'RRB Paramedical Categories 2026 (CEN 05/2026) Answer Key, Post-Wise Cutoff & DV Guide',
