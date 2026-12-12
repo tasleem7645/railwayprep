@@ -26,9 +26,8 @@ import {
 import { useLiveRegistration } from './useLiveRegistration';
 import StreakCard from './StreakCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
-import HomeBannerCarousel from './HomeBannerCarousel';
 import PassProBanner from './PassProBanner';
-import HomeBannerImages from './HomeBannerImages';
+import HomeBannerPro from './HomeBannerPro';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -360,20 +359,8 @@ export default function HomeExactA({
           />
         </section>
 
-        {/* Rotating banner images */}
-        <HomeBannerImages onOpenTab={openTab} onOpenPassPro={onOpenPassPro} />
-
-        {/* Rotating highlight banners */}
-        <HomeBannerCarousel
-          onOpenTab={openTab}
-          onStartFree={() => {
-            if (onNavigate) {
-              onNavigate(exam.testSearch
-                ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
-                : { tab: exam.landing, examId: exam.id });
-            } else openTab('mock-tests');
-          }}
-        />
+        {/* Professional rotating banner (Stitch design) */}
+        <HomeBannerPro onOpenTab={openTab} onOpenPassPro={onOpenPassPro} />
 
         {/* Choose your railway exam */}
         <section aria-label="Choose your railway exam">
