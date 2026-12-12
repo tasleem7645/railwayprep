@@ -4,6 +4,7 @@ import MobileBottomNav from './components/MobileBottomNav';
 import ExploreSheet from './components/navigation/ExploreSheet';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
+import TestSeriesPromo from './components/TestSeriesPromo';
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
@@ -2043,6 +2044,20 @@ export default function App() {
       {/* Main Content Areas */}
       <main className="rp-main-clearance flex-1 min-w-0">
         <BreadcrumbBar activeTab={activeTab} onNavigate={handleNavAction} />
+        {/* Free test-series promo at the top of the landing page only
+            (inline card, same design as site cards; not a pop-up). */}
+        <TestSeriesPromo
+          activeTab={activeTab}
+          suppressed={Boolean(
+            activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+          )}
+          onOpenFreeTests={(search) => {
+            const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
+            setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
+            setActiveTab('mock-tests', search || '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
         {!session?.user && pendingRefCode && (
           <div className="bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-b border-emerald-500/30 px-4 py-2.5">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
