@@ -24,8 +24,46 @@
   .note{background:#FFF4EC;border:1px solid #F3D3B8;border-radius:12px;padding:14px 16px;line-height:1.6;color:#5A3A22;font-size:15px}
   .qr{text-align:center;margin-top:10px}
   .qr svg{width:180px;height:180px}
-  .pwa{display:none;width:100%;margin-top:14px;background:#102A43;color:#fff;border:0;font-weight:700;
+
+  .trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+  .trust span{background:#EAF2FA;color:#102A43;border:1px solid #CBDEF2;border-radius:999px;
+    padding:6px 11px;font-size:13px;font-weight:700}
+  .heads{background:#FFF4EC;border:1px solid #F3D3B8;border-radius:14px;padding:14px 16px;
+    margin:18px 0 14px;line-height:1.6;color:#5A3A22;font-size:15px;text-align:left}
+  .heads strong{color:#8A3B06}
+  .nodl{background:#F0F7F0;border:1px solid #C9E2C9;border-radius:14px;padding:16px;margin:16px 0 4px;text-align:left}
+  .nodl h2{margin:0 0 6px;font-size:17px}
+  .nodl p{margin:0;line-height:1.6;color:#33465A;font-size:15px}
+  .pwa{display:block;width:100%;margin-top:12px;background:#102A43;color:#fff;border:0;font-weight:700;
        font-size:16px;padding:14px;border-radius:14px;cursor:pointer}
+  .phones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 6px}
+  @media (max-width:520px){.phones{grid-template-columns:1fr}}
+  .phone{background:#15181D;border-radius:26px;padding:12px 10px 16px;box-shadow:0 10px 24px rgba(16,42,67,.18)}
+  .phone .bar{color:#C9D2DC;font-size:11px;text-align:center;margin:2px 0 10px;letter-spacing:.04em}
+  .dialog{background:#2B2F36;border-radius:20px;padding:18px 14px 14px;color:#EDF1F5;text-align:center}
+  .dialog .shield{font-size:12px;color:#B9C4D0;margin-bottom:8px}
+  .dialog .ttl{font-size:19px;font-weight:800;line-height:1.25;margin-bottom:12px}
+  .dialog .appchip{background:#1D2127;border-radius:14px;padding:10px;font-weight:700;margin-bottom:12px}
+  .dialog .appchip img{width:26px;height:26px;border-radius:7px;vertical-align:-7px;margin-right:8px}
+  .dialog .txt{font-size:13px;line-height:1.55;color:#C9D2DC;margin:0 0 12px}
+  .dialog .more{font-size:13px;color:#EDF1F5;margin-bottom:12px}
+  .mockbtn{display:block;border-radius:12px;padding:12px;font-weight:800;font-size:15px;margin-top:8px}
+  .mockbtn.scan{background:#DCE9FA;color:#102A43;outline:3px solid #2E9E5B;outline-offset:2px}
+  .mockbtn.plain{background:#DCE9FA;color:#102A43}
+  .mockbtn.dim{background:#3A4049;color:#9AA7B5;text-decoration:line-through}
+  .stepcap{text-align:center;font-weight:800;color:#102A43;margin:12px 0 4px;font-size:15px}
+  .stepcap small{display:block;font-weight:600;color:#4A5A6A;margin-top:3px;line-height:1.5}
+  .rec{display:inline-block;background:#2E9E5B;color:#fff;border-radius:999px;padding:2px 10px;
+    font-size:12px;font-weight:800;margin-bottom:6px}
+  .check{list-style:none;padding:0;margin:10px 0}
+  .check li{padding:8px 0 8px 32px;position:relative;line-height:1.6;color:#33465A;border-bottom:1px solid #EDF1F5}
+  .check li:last-child{border-bottom:0}
+  .check li:before{content:"✓";position:absolute;left:4px;top:8px;color:#2E9E5B;font-weight:900}
+  .hindi{background:#F5F8FC;border:1px solid #DFE3E8;border-radius:14px;padding:16px;margin-top:14px;line-height:1.75;color:#26384C}
+  .hindi h2{margin-top:0}
+  details{border:1px solid #DFE3E8;border-radius:12px;padding:13px 15px;margin:10px 0;background:#fff}
+  summary{font-weight:800;color:#102A43;cursor:pointer;line-height:1.45}
+  details p{margin:10px 0 2px;line-height:1.65;color:#33465A;font-size:15px}
   .foot{text-align:center;margin-top:26px;color:#68798A;font-size:14px}
   .foot a{color:#1D4E79;font-weight:700}
 </style>
@@ -40,10 +78,31 @@
     <p class="sub">Free for Android phones. 1,075+ RRB mock tests, 21,483+ solved PYQs,
       smart notes, daily quiz and the answer key checker — in one app.</p>
 
-    <a class="btn" id="downloadBtn" href="/downloads/railwayprep.apk" download>Download for Android</a>
-    <p class="meta" id="versionMeta">Version 1.0.1</p>
+    <div class="heads"><strong>Before you tap download, one honest heads-up:</strong>
+      because this app is downloaded directly from our website and not from the Play Store,
+      Android may show a warning that says <strong>&ldquo;App scan recommended&rdquo;</strong>.
+      This is expected, and this page shows you exactly what it looks like and which button to
+      tap, so there are no surprises.</div>
 
-    <button class="pwa" id="installBtn" type="button">Install Web App Instead</button>
+    <a class="btn" id="downloadBtn" href="/downloads/railwayprep.apk" download>Download for Android</a>
+    <p class="meta" id="versionMeta">Version 1.0.3 · 4.5 MB</p>
+
+    <div class="trust">
+      <span>Official download: railwayprep.com</span>
+      <span>Free · No card needed</span>
+      <span>No contacts, camera or location access</span>
+    </div>
+
+
+    <div class="nodl">
+      <h2>No download needed</h2>
+      <p>Prefer not to download a file? Add RailwayPrep to your home screen instead.
+        It opens like an app, and there is no warning at all.</p>
+      <button class="pwa" id="installBtn" type="button">Add to Home Screen</button>
+      <p id="pwaHelp" style="display:none;margin-top:10px">Open your browser menu
+        (the <strong>&#8942;</strong> or share icon) and choose
+        <strong>Add to Home Screen</strong> or <strong>Install app</strong>.</p>
+    </div>
 
     <h2>How to install</h2>
     <ol>
@@ -52,26 +111,114 @@
       <li>Tap <strong>Install</strong>, then open RailwayPrep from your home screen.</li>
     </ol>
 
-    <h2>Does your phone show a warning?</h2>
-    <div class="note">
-      <p style="margin:0 0 10px">When you open the downloaded file, Google Play Protect may show
-        <strong>&ldquo;App scan recommended&rdquo;</strong> and say it has not seen this app before.
-        This is normal for any new app downloaded outside the Play Store &mdash; it does not mean
-        anything is wrong with the app. The file comes straight from
-        <strong>railwayprep.com</strong>, the same website you are on now. Only install the app
-        from this page, and never from a file forwarded by someone else.</p>
-      <p style="margin:0 0 10px">You have two safe ways to continue:</p>
-      <ol style="margin:0">
-        <li><strong>Scan app</strong> (recommended): tap <strong>Scan app</strong> and let Google
-          check the file. When the scan finishes, tap <strong>Install</strong>.</li>
-        <li><strong>Install without scanning</strong>: tap <strong>More details</strong>, then
-          <strong>Install without scanning</strong>, and the app will install straight away.</li>
-      </ol>
-      <p style="margin:10px 0 0">Do not tap <strong>Don&rsquo;t install app</strong> &mdash; that
-        cancels the installation. If your phone first asks for permission to install from your
-        browser, tap <strong>Settings</strong>, allow installs from this browser, then open the
-        downloaded file again.</p>
+    <h2>What you will see when you install</h2>
+    <p style="line-height:1.65;color:#33465A;margin:0">When you open the downloaded file,
+      Google Play Protect may show this warning. It appears because Play Protect has not seen
+      this app before &mdash; the same warning appears for any new app downloaded outside the
+      Play Store. It does not mean anything is wrong with the app. You have two safe ways
+      to continue:</p>
+
+    <div class="phones">
+      <div>
+        <div class="phone"><div class="bar">YOUR PHONE WILL SHOW</div>
+          <div class="dialog">
+            <div class="shield">&#128737; Google Play Protect</div>
+            <div class="ttl">App scan recommended</div>
+            <div class="appchip"><img src="/logo.jpg" alt="" />RailwayPrep</div>
+            <p class="txt">Play Protect hasn&rsquo;t seen this app before. To protect your
+              device and data, send this app to Google for a security scan.</p>
+            <div class="more">More details &#8964;</div>
+            <span class="mockbtn scan">Scan app</span>
+            <span class="mockbtn dim">Don&rsquo;t install app</span>
+          </div>
+        </div>
+        <p class="stepcap"><span class="rec">RECOMMENDED</span><br />1. Tap &ldquo;Scan app&rdquo;
+          <small>Google checks the file itself. When the scan finishes, tap Install.
+          Do not tap &ldquo;Don&rsquo;t install app&rdquo; &mdash; that cancels the installation.</small></p>
+      </div>
+      <div>
+        <div class="phone"><div class="bar">OR, AFTER TAPPING MORE DETAILS</div>
+          <div class="dialog">
+            <div class="shield">&#128737; Google Play Protect</div>
+            <div class="ttl">App scan recommended</div>
+            <div class="appchip"><img src="/logo.jpg" alt="" />RailwayPrep</div>
+            <p class="txt">The scan may take a little while. You&rsquo;ll see results
+              on this screen.</p>
+            <div class="more"><strong>Install without scanning</strong></div>
+            <span class="mockbtn plain">Scan app</span>
+            <span class="mockbtn dim">Don&rsquo;t install app</span>
+          </div>
+        </div>
+        <p class="stepcap">2. Or install without scanning
+          <small>Tap &ldquo;More details&rdquo;, then &ldquo;Install without scanning&rdquo;,
+          and the app installs straight away.</small></p>
+      </div>
     </div>
+    <p style="line-height:1.65;color:#33465A">If your phone first asks for permission to install
+      from your browser, tap <strong>Settings</strong>, allow installs from this browser, then
+      open the downloaded file again.</p>
+
+    <h2>How you can check this download is genuine</h2>
+    <ul class="check">
+      <li>The file comes straight from <strong>railwayprep.com</strong> &mdash; the same website
+        you are on now. Only install the app from this page, and
+        <strong>never from a file forwarded by someone else</strong> on WhatsApp or Telegram.</li>
+      <li>The app does <strong>not</strong> ask for your contacts, camera, microphone,
+        location, photos or files. It uses the internet to load your tests and notes,
+        notifications for update alerts, and permission to install its own updates.</li>
+      <li>The version and file size are shown above the download button, so you always
+        know exactly what you are installing.</li>
+      <li>Letting Google scan the file with <strong>Scan app</strong> is the easiest way to
+        have it checked before you install.</li>
+    </ul>
+
+    <div class="hindi" lang="hi">
+      <h2>चेतावनी आए तो घबराएँ नहीं</h2>
+      <p style="margin:0 0 10px">जब आप डाउनलोड की गई फ़ाइल खोलेंगे तो फ़ोन पर
+        &ldquo;App scan recommended&rdquo; वाली चेतावनी आ सकती है। यह सामान्य बात है —
+        Play Store के बाहर से डाउनलोड होने वाले हर नए ऐप पर यह चेतावनी आती है।
+        इसका मतलब यह नहीं है कि ऐप में कुछ खराबी है।</p>
+      <p style="margin:0 0 10px"><strong>सबसे आसान तरीका:</strong>
+        &ldquo;Scan app&rdquo; वाला बटन दबाएँ। Google खुद फ़ाइल की जाँच करेगा।
+        जाँच पूरी हो जाए तो &ldquo;Install&rdquo; दबा दें।
+        &ldquo;Don&rsquo;t install app&rdquo; न दबाएँ — इससे इंस्टॉल रुक जाएगा।</p>
+      <p style="margin:0">ऐप हमेशा सिर्फ़ इसी पेज से डाउनलोड करें —
+        <strong>railwayprep.com/app</strong>। किसी के फ़ॉरवर्ड किए हुए फ़ाइल से
+        कभी इंस्टॉल न करें।</p>
+    </div>
+
+    <h2>Common questions</h2>
+    <details>
+      <summary>Why does Android show this warning?</summary>
+      <p>Google Play Protect warns you about any app it has not seen before that is installed
+        from outside the Play Store. Because RailwayPrep is downloaded directly from our
+        website, Android shows this message the first time. It is a routine check, not a
+        sign that something is wrong.</p>
+    </details>
+    <details>
+      <summary>Is the app safe to install?</summary>
+      <p>Download it only from this page on railwayprep.com, and tap <strong>Scan app</strong>
+        if you would like Google to check the file first. The app does not ask for your
+        contacts, camera, microphone, location, photos or files.</p>
+    </details>
+    <details>
+      <summary>Why is the app not on the Play Store?</summary>
+      <p>Downloading directly from our website keeps the app free for every student, with no
+        store fees added. That is also why Android shows the one-time warning explained
+        above.</p>
+    </details>
+    <details>
+      <summary>How will updates work?</summary>
+      <p>When a new version is ready, the app itself will show an update notice. Tap
+        <strong>Update Now</strong> and the new version downloads and installs from inside
+        the app.</p>
+    </details>
+    <details>
+      <summary>Will the app keep working if I do not update?</summary>
+      <p>Yes. Updating is always optional and the app is never blocked. Your mock tests,
+        notes, daily quiz and current affairs update automatically, even on an older
+        version of the app.</p>
+    </details>
 
     <h2>On iPhone, or prefer not to download?</h2>
     <p style="line-height:1.65;color:#33465A">Open <a href="https://railwayprep.com">railwayprep.com</a> in your browser,
@@ -141,7 +288,10 @@
     document.getElementById('installBtn').style.display = 'block';
   });
   document.getElementById('installBtn').addEventListener('click', function () {
-    if (!deferredPrompt) return;
+    if (!deferredPrompt) {
+      document.getElementById('pwaHelp').style.display = 'block';
+      return;
+    }
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
   });
