@@ -1,0 +1,106 @@
+// Multi-exam preferences: one student often prepares for several exams
+// (for example RRB ALP + SSC GD + UP Police). The chosen exams are saved
+// on the device and on the student's profile, and the homepage is ordered
+// around them. Other exams always remain accessible below.
+
+export const EXAM_PREFERENCES_KEY = 'railwayprep_exam_preferences_v1';
+export const EXAM_PREFERENCES_EVENT = 'railwayprep:exam-preferences';
+
+// tab/search point at real routes. mockSearch is null where the exam has
+// no dedicated mock track yet (honest: the shortcut opens the checker or
+// practice material instead of promising mocks that do not exist).
+export const EXAM_CATALOG = [
+  // Railway (RRB)
+  { id: 'rrb-alp', board: 'Railway (RRB)', label: 'RRB ALP', sub: 'Assistant Loco Pilot', mockSearch: '?exam=alp', checker: 'tools/rrb-alp-answer-key-calculator', landing: 'rrb-alp' },
+  { id: 'rrb-ntpc-grad', board: 'Railway (RRB)', label: 'NTPC Graduate', sub: 'Graduate level posts', mockSearch: '?exam=ntpc-grad', checker: 'tools/rrb-ntpc-answer-key-calculator', landing: 'rrb-ntpc' },
+  { id: 'rrb-ntpc-ug', board: 'Railway (RRB)', label: 'NTPC Undergraduate', sub: '12th level posts', mockSearch: '?exam=ntpc-ug', checker: 'tools/rrb-ntpc-answer-key-calculator', landing: 'rrb-ntpc' },
+  { id: 'rrb-group-d', board: 'Railway (RRB)', label: 'Group D / Level-1', sub: 'Single-stage CBT', mockSearch: '?exam=groupd', checker: 'tools/rrb-group-d-answer-key-calculator', landing: 'rrb-group-d' },
+  { id: 'rrb-technician', board: 'Railway (RRB)', label: 'Technician I / III', sub: 'Grade I Signal & Grade III', mockSearch: '?exam=tech3', checker: 'tools/rrb-technician-je-answer-key-calculator', landing: 'rrb-technician' },
+  { id: 'rrb-je', board: 'Railway (RRB)', label: 'RRB JE', sub: 'Junior Engineer', mockSearch: null, checker: 'tools/rrb-technician-je-answer-key-calculator', landing: 'rrb-je' },
+  { id: 'rrb-rpf', board: 'Railway (RRB)', label: 'RPF SI & Constable', sub: 'Railway Protection Force', mockSearch: null, checker: 'tools/rrb-answer-key-calculator', landing: 'rrb-rpf' },
+  { id: 'rrb-paramedical', board: 'Railway (RRB)', label: 'Paramedical', sub: 'Staff Nurse & allied posts', mockSearch: null, checker: 'tools/rrb-paramedical-answer-key-calculator', landing: 'syllabus' },
+  { id: 'rrb-station-master', board: 'Railway (RRB)', label: 'Station Master', sub: 'CEN 08/2026', mockSearch: null, checker: 'tools/rrb-answer-key-calculator', landing: 'syllabus' },
+  // SSC
+  { id: 'ssc-gd', board: 'SSC', label: 'SSC GD', sub: 'GD Constable', mockSearch: null, checker: 'tools/ssc-gd-answer-key-calculator', landing: 'tools/ssc-gd-answer-key-calculator' },
+  { id: 'ssc-mts', board: 'SSC', label: 'SSC MTS', sub: 'MTS & Havaldar', mockSearch: null, checker: 'tools/ssc-mts-answer-key-calculator', landing: 'tools/ssc-mts-answer-key-calculator' },
+  { id: 'ssc-cgl', board: 'SSC', label: 'SSC CGL', sub: 'Graduate level', mockSearch: null, checker: 'tools/ssc-cgl-answer-key-calculator', landing: 'tools/ssc-cgl-answer-key-calculator' },
+  { id: 'ssc-chsl', board: 'SSC', label: 'SSC CHSL', sub: '12th level', mockSearch: null, checker: 'tools/ssc-chsl-answer-key-calculator', landing: 'tools/ssc-chsl-answer-key-calculator' },
+  { id: 'ssc-stenographer', board: 'SSC', label: 'SSC Stenographer', sub: 'Grade C & D', mockSearch: null, checker: 'tools/ssc-stenographer-answer-key-calculator', landing: 'tools/ssc-stenographer-answer-key-calculator' },
+  { id: 'ssc-je', board: 'SSC', label: 'SSC JE', sub: 'Junior Engineer', mockSearch: null, checker: 'tools/ssc-je-answer-key-calculator', landing: 'tools/ssc-je-answer-key-calculator' },
+  { id: 'ssc-selection-post', board: 'SSC', label: 'Selection Post', sub: 'Phase examinations', mockSearch: null, checker: 'tools/ssc-selection-post-answer-key-calculator', landing: 'tools/ssc-selection-post-answer-key-calculator' },
+  { id: 'ssc-delhi-police', board: 'SSC', label: 'Delhi Police', sub: 'Constable, HC, Driver & SI', mockSearch: null, checker: 'tools/ssc-delhi-police-constable-answer-key-calculator', landing: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
+  // Other government exams
+  { id: 'up-police', board: 'Other Exams', label: 'UP Police', sub: 'Constable & SI', mockSearch: null, checker: 'tools/up-police-constable-answer-key-checker', landing: 'tools/up-police-constable-answer-key-checker' },
+  { id: 'ctet', board: 'Other Exams', label: 'CTET', sub: 'Paper I & II', mockSearch: null, checker: 'tools/ctet-answer-key-checker', landing: 'tools/ctet-answer-key-checker' },
+  { id: 'banking', board: 'Other Exams', label: 'Banking', sub: 'IBPS, SBI & RBI', mockSearch: null, checker: 'tools/rrb-answer-key-calculator', landing: 'tools' },
+  { id: 'upsc', board: 'Other Exams', label: 'UPSC Prelims', sub: 'GS & CSAT', mockSearch: null, checker: 'tools/upsc-prelims-answer-key-checker', landing: 'tools/upsc-prelims-answer-key-checker' },
+  { id: 'state-exams', board: 'Other Exams', label: 'State Exams', sub: 'Police, UPSSSC, BSSC, DSSSB', mockSearch: null, checker: 'tools/bihar-police-constable-answer-key-checker', landing: 'tools' },
+];
+
+export const EXAM_BOARDS = ['Railway (RRB)', 'SSC', 'Other Exams'];
+const VALID_IDS = new Set(EXAM_CATALOG.map((e) => e.id));
+
+export function sanitizeExamPreferences(ids) {
+  if (!Array.isArray(ids)) return [];
+  const seen = new Set();
+  return ids.filter((id) => {
+    if (!VALID_IDS.has(id) || seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  }).slice(0, 12);
+}
+
+export function examById(id) {
+  return EXAM_CATALOG.find((e) => e.id === id) || null;
+}
+
+// Migrate the old single-goal storage into a one-item preference list.
+function migrateLegacyGoal() {
+  try {
+    const raw = localStorage.getItem('railwayprep_exam_goal');
+    if (!raw) return [];
+    const { exam } = JSON.parse(raw) || {};
+    const text = String(exam || '');
+    if (/ALP/i.test(text)) return ['rrb-alp'];
+    if (/NTPC/i.test(text)) return ['rrb-ntpc-grad'];
+    if (/Group D/i.test(text)) return ['rrb-group-d'];
+    if (/Technician/i.test(text)) return ['rrb-technician'];
+    if (/SSC GD/i.test(text)) return ['ssc-gd'];
+    if (/SSC CGL/i.test(text)) return ['ssc-cgl'];
+    if (/SSC CHSL/i.test(text)) return ['ssc-chsl'];
+    if (/SSC MTS/i.test(text)) return ['ssc-mts'];
+    if (/UP Police/i.test(text)) return ['up-police'];
+    if (/CTET/i.test(text)) return ['ctet'];
+    if (/Banking/i.test(text)) return ['banking'];
+    if (/UPSC/i.test(text)) return ['upsc'];
+  } catch {}
+  return [];
+}
+
+export function loadExamPreferences() {
+  try {
+    const raw = localStorage.getItem(EXAM_PREFERENCES_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const ids = sanitizeExamPreferences(parsed?.examIds || parsed);
+      if (ids.length) return ids;
+    }
+  } catch {}
+  return migrateLegacyGoal();
+}
+
+export function saveExamPreferences(ids, { silent = false } = {}) {
+  const clean = sanitizeExamPreferences(ids);
+  try {
+    localStorage.setItem(EXAM_PREFERENCES_KEY, JSON.stringify({ examIds: clean, updatedAt: Date.now() }));
+    // Keep the legacy single-goal key in step for older surfaces.
+    if (clean.length) {
+      const first = examById(clean[0]);
+      localStorage.setItem('railwayprep_exam_goal', JSON.stringify({ board: first?.board || '', exam: first?.label || '' }));
+    }
+  } catch {}
+  if (!silent && typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(EXAM_PREFERENCES_EVENT, { detail: { examIds: clean } }));
+  }
+  return clean;
+}

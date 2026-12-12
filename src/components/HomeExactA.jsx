@@ -28,6 +28,7 @@ import StreakCard from './StreakCard';
 import RankChangeBanner from './answerKey/RankChangeBanner';
 import PassProBanner from './PassProBanner';
 import HomeBannerPro from './HomeBannerPro';
+import { examById, loadExamPreferences } from '../utils/examPreferences';
 
 // Homepage rebuilt to match the approved Stitch Option A picture exactly:
 // hero + performance snapshot, exam cards, live card, four feature cards,
@@ -176,6 +177,7 @@ function SnapshotCard({ attemptSummaries, studyStreak, slot, nowMs, onStartLive,
 export default function HomeExactA({
   selectedGoal,
   onSelectGoal,
+  examPreferences: examPreferencesProp = null,
   studyStreak,
   attemptSummaries,
   railwayTests = [],
@@ -219,6 +221,13 @@ export default function HomeExactA({
   } = useLiveRegistration(slot?.liveTestId, { dateKey: slot?.dateKey, label: slot?.label });
 
   const exam = examFromGoal(selectedGoal);
+  const prefIds = (examPreferencesProp && examPreferencesProp.length ? examPreferencesProp : loadExamPreferences());
+  const prefExams = prefIds.map(examById).filter(Boolean);
+  const hasPrefs = prefExams.length > 0;
+  const prefLabels = prefExams.map((e) => e.label);
+  const prefHeadline = hasPrefs
+    ? `Crack ${prefLabels.slice(0, 2).join(' & ')}${prefLabels.length > 2 ? ` + ${prefLabels.length - 2} More Exams` : ''} with Smart Practice`
+    : 'Crack Your Railway Exam with Smart Practice';
   const openTab = (tab) => { onSetActiveTab?.(tab, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const startLive = () => { if (slot) onStartMock?.(createLiveTestPayload(slot)); };
   const toggleRegister = () => {
@@ -227,10 +236,22 @@ export default function HomeExactA({
   };
 
   const popular = useMemo(() => {
-    const free = FEATURED_HOME_TESTS.filter((t) => t.isFreeDemo);
-    const rest = FEATURED_HOME_TESTS.filter((t) => !t.isFreeDemo);
+    const matchPref = (t) => prefExams.some((e) => {
+      const text = `${t.exam || ''} ${t.title || ''}`.toUpperCase();
+      if (e.id === 'rrb-alp') return text.includes('ALP');
+      if (e.id.startsWith('rrb-ntpc')) return text.includes('NTPC');
+      if (e.id === 'rrb-group-d') return text.includes('GROUP D');
+      if (e.id === 'rrb-technician') return text.includes('TECHNICIAN');
+      return false;
+    });
+    const ordered = hasPrefs
+      ? [...FEATURED_HOME_TESTS.filter(matchPref), ...FEATURED_HOME_TESTS.filter((t) => !matchPref(t))]
+      : FEATURED_HOME_TESTS;
+    const free = ordered.filter((t) => t.isFreeDemo);
+    const rest = ordered.filter((t) => !t.isFreeDemo);
     return [...free, ...rest].slice(0, 3);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefIds.join(',')]);
 
   const session = (savedSessions || []).find((s) => s?.testId && (s.kind || 'mock') === 'mock');
   const sessionAnswered = session ? Object.keys(session.answers || {}).length : 0;
@@ -346,10 +367,10 @@ export default function HomeExactA({
           <div className="lg:pt-2">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E3EAF2] shadow-sm text-[12px] font-semibold text-[#33506E]">
               <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
-              Our Goal: Your RRB Selection
+              {hasPrefs ? `Your Exams: ${prefLabels.join(' \u00b7 ')}` : 'Our Goal: Your RRB Selection'}
             </span>
             <h1 className="mt-4 text-[34px] sm:text-[42px] lg:text-[44px] font-extrabold text-[#102A43] leading-[1.14] tracking-tight">
-              Crack Your Railway Exam with Smart Practice
+              {prefHeadline}
             </h1>
             <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#4A5A6A] leading-relaxed max-w-[520px]">
               Attempt free Hindi &amp; English mock tests built on the latest CBT pattern, complete with instant solutions and All-India rank analysis.
@@ -398,14 +419,48 @@ export default function HomeExactA({
         {/* Professional rotating banner (Stitch design) */}
         <HomeBannerPro onOpenTab={openTab} onOpenPassPro={onOpenPassPro} />
 
+
+        {hasPrefs && (
+          <section aria-label="Your exams">
+            <div className="flex items-end justify-between gap-3 mb-4">
+              <div>
+                <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">Your Exams</h2>
+                <p className="mt-0.5 text-[12.5px] text-[#68707A]">Your homepage is arranged around the exams you selected. Change them anytime from your account.</p>
+              </div>
+              <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#EEF4FB] text-[11.5px] font-bold text-[#33506E]">{prefExams.length} selected</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+              {prefExams.map((e) => (
+                <div key={e.id} className="bg-white rounded-2xl border-2 border-[#102A43]/15 shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4">
+                  <p className="text-[10.5px] font-black uppercase tracking-[0.12em] text-[#C24E0A]">{e.board}</p>
+                  <h3 className="mt-1 text-[16px] font-extrabold text-[#102A43]">{e.label}</h3>
+                  <p className="text-[12.5px] text-[#68707A]">{e.sub}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {e.mockSearch ? (
+                      <button type="button" onClick={() => onNavigate ? onNavigate({ tab: 'mock-tests', search: e.mockSearch }) : openTab('mock-tests')} className={`min-h-[40px] px-4 rounded-lg ${ORANGE} text-white text-[13px] font-bold cursor-pointer`}>Mock Tests</button>
+                    ) : (
+                      <button type="button" onClick={() => openTab('pyq-explorer')} className={`min-h-[40px] px-4 rounded-lg ${ORANGE} text-white text-[13px] font-bold cursor-pointer`}>PYQ Practice</button>
+                    )}
+                    <button type="button" onClick={() => openTab(e.checker)} className="min-h-[40px] px-4 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[13px] font-bold cursor-pointer">Answer Key Checker</button>
+                    <button type="button" onClick={() => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); }} className="min-h-[40px] px-4 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[13px] font-bold cursor-pointer">Smart Notes</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Choose your railway exam */}
         <section aria-label="Choose your railway exam">
           <div className="flex items-end justify-between gap-3 mb-4">
-            <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">Choose Your Railway Exam</h2>
+            <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">{hasPrefs ? 'All Railway Exams' : 'Choose Your Railway Exam'}</h2>
             <p className="text-[12px] text-[#68707A] shrink-0">6 Active RRB Categories</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
-            {EXAM_CARDS.map((card) => {
+            {[...EXAM_CARDS].sort((a, b) => {
+              const rank = (c) => { const i = prefIds.findIndex((id) => id === `rrb-${c.id}` || (c.id === 'ntpc' && id.startsWith('rrb-ntpc')) || (c.id === 'groupd' && id === 'rrb-group-d')); return i === -1 ? 99 : i; };
+              return rank(a) - rank(b);
+            }).map((card) => {
               const nav = NAV_EXAMS.find((e) => e.id === card.id);
               const active = exam.id === card.id;
               const count = HOME_EXAM_TEST_COUNTS[card.id];

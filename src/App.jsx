@@ -5,6 +5,7 @@ import ExploreSheet from './components/navigation/ExploreSheet';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
+import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
@@ -506,6 +507,12 @@ export default function App() {
       localStorage.setItem('railwayprep_target_goal_v1', goal);
     } catch {}
   };
+  const [examPreferences, setExamPreferences] = useState(() => loadExamPreferences());
+  useEffect(() => {
+    const onPrefs = (e) => setExamPreferences(sanitizeExamPreferences(e.detail?.examIds || loadExamPreferences()));
+    window.addEventListener(EXAM_PREFERENCES_EVENT, onPrefs);
+    return () => window.removeEventListener(EXAM_PREFERENCES_EVENT, onPrefs);
+  }, []);
   const [activeExamId, setActiveExamId] = useState(null);
   const [notesInitialHubMode, setNotesInitialHubMode] = useState('home');
   const [challengeParam, setChallengeParam] = useState(() =>
@@ -1055,6 +1062,17 @@ export default function App() {
           } catch {}
         }
         setProfile(profileData);
+        // Exam preferences: profile wins when saved there; otherwise push
+        // the device selection (chosen at signup) up to the profile.
+        try {
+          const profilePrefs = sanitizeExamPreferences(profileData.exam_preferences);
+          const localPrefs = loadExamPreferences();
+          if (profilePrefs.length) {
+            saveExamPreferences(profilePrefs);
+          } else if (localPrefs.length) {
+            sb.from('profiles').update({ exam_preferences: localPrefs }).eq('id', userId).then(() => {}, () => {});
+          }
+        } catch {}
         const notExpired = !profileData.pass_pro_expires_at || new Date(profileData.pass_pro_expires_at) > new Date();
         setHasPassPro(Boolean(profileData.is_pass_pro && notExpired));
         try {
@@ -2053,6 +2071,7 @@ export default function App() {
             <HomePageView
               selectedGoal={selectedGoal}
               onSelectGoal={setSelectedGoal}
+              examPreferences={examPreferences}
               studyStreak={displayStreak}
               attemptSummaries={attemptSummaries}
               railwayTests={railwayTests}

@@ -23,6 +23,8 @@ import {
   shouldUseGoogleIdentityServices,
 } from '../utils/googleIdentityAuth';
 import { trackEvent } from '../analytics';
+import ExamPreferencePicker from './ExamPreferencePicker';
+import { loadExamPreferences, saveExamPreferences, examById } from '../utils/examPreferences';
 
 const isPasswordRecoveryUrl = () => {
   try {
@@ -42,8 +44,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const [password, setPassword] = useState('');
   const [refCode, setRefCode] = useState('');
   const [showRef, setShowRef] = useState(false);
-  const [goalBoard, setGoalBoard] = useState('RRB');
-  const [goalExam, setGoalExam] = useState('RRB ALP');
+  const [examPreferences, setExamPreferences] = useState(() => loadExamPreferences());
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -70,6 +71,8 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       }
     } catch (e) {}
   }, []);
+
+  useEffect(() => { saveExamPreferences(examPreferences, { silent: true }); }, [examPreferences]);
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -208,14 +211,15 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             data: {
               full_name: fullName.trim(),
               referred_by_code: refCode.trim() ? refCode.trim().toUpperCase() : null,
-              exam_goal: goalExam,
-              exam_board: goalBoard,
+              exam_preferences: examPreferences,
+              exam_goal: examById(examPreferences[0])?.label || null,
+              exam_board: examById(examPreferences[0])?.board || null,
             },
             emailRedirectTo: window.location.origin,
           },
         });
         if (error) throw error;
-        try { localStorage.setItem('railwayprep_exam_goal', JSON.stringify({ board: goalBoard, exam: goalExam })); } catch {}
+        saveExamPreferences(examPreferences);
         trackEvent('sign_up', { method: 'email' });
         if (data?.session) {
           if (onAuthSuccess) onAuthSuccess(data.session);
@@ -308,11 +312,6 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const labelClass = 'block text-[14px] font-bold text-[#102A43] mb-1.5';
   const iconClass = 'w-5 h-5 text-[#5B6B7C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none';
 
-  const goalExams = {
-    RRB: ['RRB ALP', 'NTPC', 'Group D', 'Technician', 'JE'],
-    SSC: ['SSC GD', 'SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC JE'],
-    Other: ['UP Police', 'CTET', 'Banking', 'UPSC', 'State Exams'],
-  };
   const pwScore = !password ? 0 : (password.length >= 8 ? 1 : 0) + (/[A-Za-z]/.test(password) && /[0-9]/.test(password) ? 1 : 0) + (password.length >= 12 || /[^A-Za-z0-9]/.test(password) ? 1 : 0);
   const pwLabel = ['', 'Weak', 'Good', 'Strong'][pwScore] || '';
   const googleSlot = (mode === 'login' || mode === 'signup') && (
@@ -458,17 +457,8 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
             {mode === 'signup' && (
               <>
                 <div>
-                  <p className={labelClass}>Your Exam Goal <span className="font-semibold text-[#8CA0B5]">(Optional)</span></p>
-                  <div className="flex flex-wrap gap-2">
-                    {Object.keys(goalExams).map((b) => (
-                      <button key={b} type="button" onClick={() => { setGoalBoard(b); setGoalExam(goalExams[b][0]); }} className={`min-h-[36px] px-3.5 rounded-full text-[13px] font-extrabold cursor-pointer border transition ${goalBoard === b ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>{b}</button>
-                    ))}
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {goalExams[goalBoard].map((ex) => (
-                      <button key={ex} type="button" onClick={() => setGoalExam(ex)} className={`min-h-[36px] px-3.5 rounded-full text-[13px] font-extrabold cursor-pointer border transition ${goalExam === ex ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>{ex}</button>
-                    ))}
-                  </div>
+                  <p className={labelClass}>Your Exams <span className="font-semibold text-[#8CA0B5]">(Optional — choose all that apply)</span></p>
+                  <ExamPreferencePicker value={examPreferences} onChange={setExamPreferences} />
                 </div>
 
                 <div>

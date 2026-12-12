@@ -25,6 +25,8 @@ import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paym
 import AiInlineActionCard from './AiInlineActionCard';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
+import ExamPreferencePicker from './ExamPreferencePicker';
+import { loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, examById } from '../utils/examPreferences';
 import {
   PROFILE_ZONE_OPTIONS,
   PROFILE_CATEGORY_OPTIONS,
@@ -152,6 +154,23 @@ export default function UserDashboardModal({
     gender: profile?.gender || '',
   });
   const [profileFieldsSaving, setProfileFieldsSaving] = useState('');
+  const [examPrefs, setExamPrefs] = useState(() => sanitizeExamPreferences(profile?.exam_preferences).length ? sanitizeExamPreferences(profile?.exam_preferences) : loadExamPreferences());
+  const [examPrefsNote, setExamPrefsNote] = useState('');
+  useEffect(() => {
+    const fromProfile = sanitizeExamPreferences(profile?.exam_preferences);
+    if (fromProfile.length) setExamPrefs(fromProfile);
+  }, [profile?.exam_preferences]);
+  const handleExamPrefsChange = async (next) => {
+    const clean = sanitizeExamPreferences(next);
+    setExamPrefs(clean);
+    saveExamPreferences(clean); // homepage updates immediately via event
+    setExamPrefsNote('Saved. Your homepage has been updated.');
+    if (user?.id) {
+      const { error } = await supabase.from('profiles').update({ exam_preferences: clean }).eq('id', user.id);
+      if (error) setExamPrefsNote('Saved on this device. Account sync will retry on next login.');
+      else if (onRefreshProfile) onRefreshProfile();
+    }
+  };
   const [profileFieldsNote, setProfileFieldsNote] = useState('');
 
   useEffect(() => {
@@ -766,6 +785,7 @@ export default function UserDashboardModal({
                 points: 'Points, Wallet & Referral',
                 pass: 'Pass Pro & Transactions',
                 settings: 'Settings',
+                exams: 'My Exams',
                 admin: 'Admin Queue',
               }[dashView] || 'Dashboard'}
               onBack={backToHub}
@@ -804,6 +824,7 @@ export default function UserDashboardModal({
                     label: 'Account',
                     tiles: [
                       { icon: User, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'My Account', desc: 'Progress, continue learning and AI Personal Mock', onClick: () => openSection('account') },
+                      { icon: Target, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'My Exams', desc: examPrefs.length ? examPrefs.map((id) => examById(id)?.label).filter(Boolean).join(', ') : 'Choose your exams to personalise your homepage', badge: examPrefs.length ? String(examPrefs.length) : undefined, onClick: () => openSection('exams') },
                       { icon: Settings, tint: 'bg-[#EEF5FC] text-[#33506E]', title: 'Settings', desc: 'Leaderboard, alerts, offline pack and sync', onClick: () => openSection('settings') },
                       ...(isAdmin
                         ? [{ icon: ShieldCheck, tint: 'bg-[#FFF3EA] text-[#C24E0A]', title: 'Admin Queue', desc: 'Payments, users and question reports', badge: questionReports.filter((r) => r.status === 'open').length > 0 ? `${questionReports.filter((r) => r.status === 'open').length} open` : undefined, onClick: () => openSection('admin') }]
@@ -826,6 +847,20 @@ export default function UserDashboardModal({
           {/* PROFILE TAB */}
           {dashView && activeTab === 'profile' && (
             <div className="space-y-4">
+              {inDash('exams') && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DFE3E8] shadow-sm" aria-label="My exam preferences">
+                  <div className="text-[16px] font-extrabold text-[#102A43]">My Exams</div>
+                  <p className="text-[13px] text-[#5B6570] mt-1 leading-relaxed">
+                    Preparing for more than one exam? Select all of them. Your homepage, mock tests,
+                    notes and answer key shortcuts are arranged around your selected exams, and
+                    changes apply immediately.
+                  </p>
+                  <div className="mt-4">
+                    <ExamPreferencePicker value={examPrefs} onChange={handleExamPrefsChange} />
+                  </div>
+                  {examPrefsNote && <p className="mt-3 text-[13px] font-bold text-[#14532D]" role="status">{examPrefsNote}</p>}
+                </div>
+              )}
               {inDash('pass') && (<>
               <div id="rp-dash-pass" className={`p-4 sm:p-5 rounded-2xl border shadow-sm scroll-mt-4 ${hasPassPro ? 'bg-white border-[#F0C9A8]' : 'bg-white border-[#DFE3E8]'}`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
