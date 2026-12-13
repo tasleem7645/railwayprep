@@ -683,6 +683,18 @@ export const TOOL_SUBROUTES = [
     priority: '0.9',
     ogType: 'website',
   },
+  {
+    subTab: 'ntpc-preference',
+    routeKey: 'tools/rrb-ntpc-post-preference-generator',
+    path: '/tools/rrb-ntpc-post-preference-generator',
+    title: 'RRB NTPC Post Preference Order Generator 2026 | RailwayPrep PRO',
+    description:
+      'Free RRB NTPC post preference order generator for Graduate (CEN 06/2026) and Undergraduate (CEN 07/2026): rank posts by salary, growth, work-life, vacancies, work style and medical standard.',
+    keywords: 'RRB NTPC post preference order, NTPC preference order 2026, Goods Train Manager vs Senior Clerk preference, NTPC Graduate post preference, NTPC UG post preference',
+    changefreq: 'weekly',
+    priority: '0.9',
+    ogType: 'website',
+  },
 ];
 
 

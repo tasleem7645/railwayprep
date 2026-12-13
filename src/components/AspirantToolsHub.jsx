@@ -5,7 +5,7 @@ import {
   Zap, Copy, Check, ClipboardCheck, TrendingUp, BarChart3, Flame,
   MapPinned, Camera, ChartColumn, BookOpen, Layers, BookMarked,
   ListChecks, Eye, FileCheck2, Brain, IdCard, ImagePlus, FileWarning,
-  Wallet, CalendarDays
+  Wallet, CalendarDays, ListOrdered
 } from 'lucide-react';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { RRB_ZONES } from '../utils/cutoffCalculator';
@@ -29,6 +29,7 @@ const NcertChapterQuizPanel = lazyWithRetry(() => import('./NcertChapterQuizPane
 const PyqWeightageAnalyzerPanel = lazyWithRetry(() => import('./PyqWeightageAnalyzerPanel'), lazy);
 const MedicalAndDvToolsPanel = lazyWithRetry(() => import('./MedicalAndDvToolsPanel'), lazy);
 const PhotoDoubtSolverPanel = lazyWithRetry(() => import('./PhotoDoubtSolverPanel'), lazy);
+const NtpcPostPreferencePanel = lazyWithRetry(() => import('./NtpcPostPreferencePanel'), lazy);
 
 const ToolPanelSkeleton = (
   <div className="bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-7 space-y-4 min-h-[620px]">
@@ -67,6 +68,7 @@ const TOOL_ICONS = {
   'photo-resizer': { icon: ImagePlus, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
   'rejection-checker': { icon: FileWarning, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
   calendar: { icon: CalendarDays, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+  'ntpc-preference': { icon: ListOrdered, tint: 'bg-[#FFF3EA] text-[#C24E0A]' },
 };
 
 // Hub groups shown on the tools landing. Every tool appears exactly once;
@@ -75,7 +77,7 @@ const TOOL_HUB_GROUPS = [
   { label: 'Answer Key & Cutoff', keys: ['answer-key', 'cutoff-predictor', 'shift-wise-analysis', 'toughest-questions', 'cutoff-explorer'] },
   { label: 'Calculators', keys: ['calculator', 'normalization', 'age-salary', 'eligibility'] },
   { label: 'Practice & Study Tools', keys: ['photo-doubt', 'pyq-weightage', 'ncert-quiz', 'flashcards', 'cheatsheets', 'syllabus-tracker', 'psycho'] },
-  { label: 'Medical, Forms & Utilities', keys: ['medical-eye', 'dv-checker', 'admit-links', 'photo-resizer', 'rejection-checker', 'calendar'] },
+  { label: 'Medical, Forms & Utilities', keys: ['medical-eye', 'dv-checker', 'admit-links', 'photo-resizer', 'rejection-checker', 'calendar', 'ntpc-preference'] },
 ];
 
 const TOOL_TABS = [
@@ -101,6 +103,7 @@ const TOOL_TABS = [
   { key: 'age-salary', cat: 'forms', label: 'Age & 7th CPC Salary Calculator', desc: 'Exact age eligibility and 7th CPC salary calculator' },
   { key: 'eligibility', cat: 'forms', label: 'ALP / Technician Eligibility Checker', desc: 'Eligible posts by qualification and trade' },
   { key: 'calendar', cat: 'forms', label: 'Railway Exam Calendar', desc: 'Railway exam stages, dates and recruitment schedule' },
+  { key: 'ntpc-preference', cat: 'forms', label: 'NTPC Post Preference Generator', desc: 'Recommended NTPC post preference order by your priorities' },
 ];
 
 const toolByKey = (key) => TOOL_TABS.find((t) => t.key === key) || null;
@@ -127,6 +130,7 @@ const TOOL_GUIDE = {
   'rejection-checker': { steps: ['Answer the 8 form-rule questions honestly.', 'Fix every point highlighted in red.', 'Review the preview PDF before final submission.'], note: 'This checklist covers common rejection reasons only. The official CEN instructions remain final.' },
   'age-salary': { steps: ['Enter your date of birth and choose your category.', 'Check age eligibility for each recruitment.', 'Switch to Salary to estimate in-hand pay by post and city class.'], note: 'Salary figures are estimates based on 7th CPC pay; actual pay depends on posting city and allowances. Always confirm eligibility and pay details from the official RRB notification.' },
   eligibility: { steps: ['Select your highest qualification.', 'Select your trade or engineering branch.', 'See the posts and medical standards you are eligible for.'], note: 'Eligibility follows the CEN notification for each recruitment. Confirm qualification and trade requirements from the official notification before applying.' },
+  'ntpc-preference': { steps: ['Choose Graduate or Undergraduate level.', 'Pick up to two priorities, your work style and vision/medical option.', 'Copy or share your recommended preference order with reasons for every post.'], note: 'Guidance based on your priorities, pay level, vacancies and job profile — not an official RRB recommendation. Confirm medical and typing eligibility in the official CEN notification before locking preferences.' },
   calendar: { steps: ['Find your exam in the calendar.', 'Note the selection stages and expected dates.', 'Start mock tests for the upcoming stage.'], note: 'Dates are indicative and can change. Always confirm the schedule from the official RRB notification.' },
 };
 
@@ -552,6 +556,12 @@ export default function AspirantToolsHub({
             onOpenAuth={onOpenAuth}
             onOpenPassPro={onOpenPassPro}
           />
+        </Suspense>
+      )}
+
+      {showToolPanel && activeTool === 'ntpc-preference' && (
+        <Suspense fallback={ToolPanelSkeleton}>
+          <NtpcPostPreferencePanel onNavigateRoute={onNavigateRoute} />
         </Suspense>
       )}
 
