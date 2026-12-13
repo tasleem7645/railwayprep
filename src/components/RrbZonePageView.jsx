@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  Bell,
   BellRing,
   Building2,
+  CheckCircle2,
   ChevronRight,
   ExternalLink,
   FileCheck2,
@@ -10,6 +12,8 @@ import {
   MapPin,
   Play,
   Search,
+  Send,
+  ShieldCheck,
   Target,
 } from 'lucide-react';
 import {
@@ -18,8 +22,10 @@ import {
   matchNoticesForZone,
 } from '../data/seoExpansionData';
 import { CUTOFF_CATEGORIES, getCutoffBenchmark } from '../utils/cutoffCalculator';
+import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { trackEvent } from '../utils/googleServices';
 import { fetchLatestLiveNotices } from '../utils/liveNoticesHelper';
+import { enableExamPushAlerts, getSavedAlertPreferences, saveZoneAlertPreference } from '../utils/webPushHelper';
 import {
   buildBreadcrumbListSchema,
   buildFaqPageSchema,
@@ -96,9 +102,12 @@ function buildZoneFaqs(zone, alpUr, groupDUr) {
 
 export default function RrbZonePageView({
   activeZoneSlug = null,
+  user = null,
+  selectedGoal = '',
   onSelectZoneSlug,
   onStartMock,
   onNavigateTab,
+  onOpenAuth = null,
 }) {
   const [notices, setNotices] = useState([]);
   const [loadingNotices, setLoadingNotices] = useState(true);
@@ -106,8 +115,37 @@ export default function RrbZonePageView({
   const [updatedAt, setUpdatedAt] = useState('');
   const [query, setQuery] = useState('');
   const [tierFilter, setTierFilter] = useState('All');
+  const [selectedCat, setSelectedCat] = useState('UR');
+  const [zoneAlertState, setZoneAlertState] = useState('idle'); // 'idle' | 'saving' | 'saved' | 'denied'
 
   const activeZone = activeZoneSlug ? getRrbZoneSeoBySlug(activeZoneSlug) : null;
+
+  useEffect(() => {
+    if (!activeZone?.code) {
+      setZoneAlertState('idle');
+      return;
+    }
+    const prefs = getSavedAlertPreferences();
+    setZoneAlertState(prefs.zones.includes(activeZone.code) ? 'saved' : 'idle');
+  }, [activeZone?.code]);
+
+  const handleEnableZoneAlert = async () => {
+    if (!activeZone?.code || zoneAlertState === 'saving') return;
+    setZoneAlertState('saving');
+    trackEvent('zone_alert_subscribe_click', { rrb_code: activeZone.code });
+    saveZoneAlertPreference(activeZone.code, selectedGoal);
+    const res = await enableExamPushAlerts({
+      rrbZoneCode: activeZone.code,
+      examGoal: selectedGoal,
+      userId: user?.id || null,
+      title: `${activeZone.name} (${activeZone.code}) Notice Alerts Active ✓`,
+    });
+    if (res.permission === 'denied') {
+      setZoneAlertState('denied');
+    } else {
+      setZoneAlertState('saved');
+    }
+  };
 
   useEffect(() => {
     let mounted = true;
@@ -262,29 +300,46 @@ export default function RrbZonePageView({
             </p>
 
             <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5">
-              <a
-                href={activeZone.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('official_rrb_site_click', { rrb_code: activeZone.code })}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#102A43] text-white text-[15px] font-semibold hover:bg-[#1B3A5C]"
+              <button
+                type="button"
+                onClick={() => {
+                  handleEnableZoneAlert();
+                  document.getElementById('zone-alert-hub')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#C24E0A] text-white rp-keep-white text-[15px] font-semibold hover:bg-[#B34A08] cursor-pointer"
               >
-                <Globe className="w-4 h-4" aria-hidden="true" />
-                Open Official {activeZone.code} Website
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
-              </a>
+                {zoneAlertState === 'saved' ? (
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Bell className="w-4 h-4" aria-hidden="true" />
+                )}
+                {zoneAlertState === 'saved'
+                  ? `${activeZone.code} Notice Alerts Active ✓`
+                  : `Get Free ${activeZone.code} Notice Alerts`}
+              </button>
               <button
                 type="button"
                 onClick={() => onStartMock?.()}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#C24E0A] text-white text-[15px] font-semibold hover:bg-[#B34A08] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-[#102A43] text-white rp-keep-white text-[15px] font-semibold hover:bg-[#1B3A5C] cursor-pointer"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 Attempt a Free CBT Mock
               </button>
               <a
+                href={activeZone.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent('official_rrb_site_click', { rrb_code: activeZone.code })}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[10px] bg-white border border-[#C3CCD4] text-[#102A43] text-[15px] font-semibold hover:border-[#102A43]"
+              >
+                <Globe className="w-4 h-4 text-[#5B6570]" aria-hidden="true" />
+                Official {activeZone.code} Portal
+                <ExternalLink className="w-3.5 h-3.5 text-[#5B6570]" aria-hidden="true" />
+              </a>
+              <a
                 href="/daily-quiz"
                 onClick={nav('daily-quiz')}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-[10px] bg-white border border-[#C3CCD4] text-[#102A43] text-[15px] font-semibold hover:border-[#102A43]"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-[10px] bg-white border border-[#C3CCD4] text-[#102A43] text-[15px] font-semibold hover:border-[#102A43]"
               >
                 Today&apos;s Daily Quiz
               </a>
@@ -299,6 +354,92 @@ export default function RrbZonePageView({
               </span>
             </div>
           </header>
+
+          {/* Zone Alert Capture & Category Safe-Target Filter */}
+          <section id="zone-alert-hub" className={`mt-7 ${SEO_CARD} p-4 sm:p-5 bg-[#FFF9F5] border-[#F0C9A8]`}>
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-[#B34A08]">
+                  <BellRing className="w-3.5 h-3.5" aria-hidden="true" />
+                  {activeZone.code} Instant Notice Alert &amp; Safe Score
+                </span>
+                <h2 className="mt-1 text-[17px] sm:text-[18px] font-bold text-[#102A43]">
+                  Never miss {activeZone.name} Admit Card, Result &amp; Cutoff updates
+                </h2>
+                <p className="mt-0.5 text-[13.5px] text-[#3D4A57]">
+                  Select your category for {activeZone.code} target marks &amp; enable instant notice alerts:
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5 shrink-0" role="group" aria-label="Select Category">
+                {CUTOFF_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCat(cat)}
+                    className={`min-h-[36px] px-3 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
+                      selectedCat === cat
+                        ? 'bg-[#102A43] text-white rp-keep-white border-[#102A43]'
+                        : 'bg-white text-[#3D4A57] border-[#C3CCD4] hover:border-[#102A43]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-3 p-3.5 rounded-lg bg-white border border-[#DFE3E8] flex flex-col md:flex-row md:items-center justify-between gap-3 text-[13.5px]">
+              <div>
+                <div className="text-[11px] font-bold uppercase text-[#B34A08]">
+                  {activeZone.code} • {selectedCat} Expected Safe Target
+                </div>
+                <div className="font-bold text-[#102A43]">
+                  ALP CBT-1: ~{zoneCutoffRows[0]?.cutoffs?.[selectedCat] ?? '-'}/75 · NTPC Grad: ~{zoneCutoffRows[3]?.cutoffs?.[selectedCat] ?? '-'}/100 · Group D: ~{zoneCutoffRows[5]?.cutoffs?.[selectedCat] ?? '-'}/100
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleEnableZoneAlert}
+                  className={`min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-bold border inline-flex items-center gap-1.5 cursor-pointer ${
+                    zoneAlertState === 'saved'
+                      ? 'bg-[#E6F4EA] border-[#BFE3CC] text-[#1E7A46]'
+                      : 'bg-[#C24E0A] hover:bg-[#B34A08] border-[#C24E0A] text-white rp-keep-white'
+                  }`}
+                >
+                  {zoneAlertState === 'saved' ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Bell className="w-3.5 h-3.5" />}
+                  {zoneAlertState === 'saved'
+                    ? `${activeZone.code} Push Saved ✓`
+                    : zoneAlertState === 'denied'
+                    ? 'Alerts Blocked in Browser'
+                    : `Enable ${activeZone.code} Alerts`}
+                </button>
+                <a
+                  href={MONETIZATION_CONFIG.community.telegramAlertsChannelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('zone_telegram_alert_click', { rrb_code: activeZone.code })}
+                  className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#EAF2F8] hover:bg-[#DCEBFA] border border-[#C7DCEC] text-[#1D6FB8] text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  Telegram {MONETIZATION_CONFIG.community.telegramAlertsChannelName}
+                </a>
+                {!user && onOpenAuth && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      saveZoneAlertPreference(activeZone.code, selectedGoal);
+                      onOpenAuth(`Save ${activeZone.name} (${activeZone.code}) cutoff targets & get FREE CBT Shifts 2 & 3!`);
+                    }}
+                    className="min-h-[40px] px-3.5 py-2 rounded-lg bg-[#102A43] hover:bg-[#1B3A5C] text-white rp-keep-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#FDBA74]" />
+                    Save {activeZone.code} Free
+                  </button>
+                )}
+              </div>
+            </div>
+          </section>
 
           {/* Exam preparation links */}
           <section className="mt-9">
@@ -371,9 +512,18 @@ export default function RrbZonePageView({
                       <td className="px-3 sm:px-4 py-2.5 font-semibold text-[#102A43]">{row.label}</td>
                       <td className="px-3 sm:px-4 py-2.5 text-right tabular-nums text-[#3D4A57]">{row.maxMarks}</td>
                       {CUTOFF_CATEGORIES.map((cat) => (
-                        <td key={cat} className={`px-3 sm:px-4 py-2.5 text-right tabular-nums font-semibold ${cat === 'UR' ? 'text-[#102A43]' : 'text-[#3D4A57]'}`}>
+                        <td
+                          key={cat}
+                          className={`px-3 sm:px-4 py-2.5 text-right tabular-nums font-semibold ${
+                            cat === selectedCat
+                              ? 'bg-[#FFF3E8] text-[#B34A08] font-bold'
+                              : cat === 'UR'
+                              ? 'text-[#102A43]'
+                              : 'text-[#3D4A57]'
+                          }`}
+                        >
                           {row.cutoffs?.[cat]}
-                          {cat === 'UR' && typeof row.cutoffs?.[cat] === 'number' && (
+                          {cat === selectedCat && typeof row.cutoffs?.[cat] === 'number' && (
                             <MiniBar value={row.cutoffs[cat]} max={row.maxMarks || 100} tone="orange" className="mt-1.5 ml-auto w-16" />
                           )}
                         </td>

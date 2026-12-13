@@ -935,6 +935,40 @@ export default function TestResultModal({
         </div>
         <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
 
+        {/* Guest Effort Capture Card (First "Aha!" Moment -> Permanent Cloud User) */}
+        {!user && onOpenAuth && (
+          <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-[#FFF3EA] border border-[#F0C9A8] shadow-[0_1px_3px_rgba(16,42,67,0.06)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#F0C9A8] text-[#B34A08] text-[10px] font-black uppercase">
+                <Zap className="w-3 h-3" />
+                <span>Free Cloud Sync • Unlock Shifts 2 &amp; 3</span>
+              </div>
+              <h3 className="text-sm sm:text-base font-black text-[#102A43]">
+                {wrongCount > 0
+                  ? `Apni ${wrongCount} Galatiyan SM-2 Revision Queue me Save Karein + Shifts 2 & 3 FREE Kholen`
+                  : `Score (${finalScore}/${test.maxMarks}) Cloud Sync Karein + Sabhi Exams ke Shifts 2 & 3 FREE Kholen`}
+              </h3>
+              <p className="text-xs text-[#3D4A57] leading-relaxed">
+                Browser close hone par aapka Mistake Notebook aur All-India Rank history gayab na ho — 10 second me free account se save karein.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                onOpenAuth(
+                  wrongCount > 0
+                    ? `Save your ${wrongCount} mistakes to Mistake Notebook & unlock Shifts 2 & 3 FREE!`
+                    : `Save your score (${finalScore}/${test.maxMarks}) & unlock Shifts 2 & 3 FREE!`
+                )
+              }
+              className="min-h-[44px] px-4 py-2.5 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 shadow-xs"
+            >
+              <span>Save Progress &amp; Unlock Shifts FREE</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         {/* Tab Switcher: Overview vs Live Leaderboard vs Detailed Solutions */}
         <div className="flex bg-white border border-[#E3EAF2] rounded-2xl shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] px-2 mb-6 overflow-x-auto no-scrollbar">
           <button

@@ -794,9 +794,30 @@ def _clip_plain(text, limit):
     return s[: max(limit - 1, 1)].rstrip() + '…'
 
 
+def _pick_contextual_cta(item):
+    hay = f"{item.get('headline', '')} {item.get('source', '')} {item.get('cen', '')} {item.get('portal_url', '')}".lower()
+    if any(k in hay for k in ('answer key', 'objection', 'response sheet')):
+        return f"{SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_radar&utm_medium=telegram", "Answer Key Rank Checker"
+    if any(k in hay for k in ('admit card', 'call letter', 'city intimation', 'exam date')):
+        return f"{SITE_URL}/tools/rrb-admit-card-links?utm_source=tg_radar&utm_medium=telegram", "Admit Card & Zone Hub"
+    zone_slug_match = re.search(r'rrb\.indianrailways\.gov\.in/([a-z-]+)', hay)
+    if zone_slug_match:
+        slug = zone_slug_match.group(1)
+        return f"{SITE_URL}/rrb/{slug}?utm_source=tg_radar&utm_medium=telegram", f"RRB {slug.title()} Cutoff & Mocks"
+    if 'alp' in hay or 'loco pilot' in hay:
+        return f"{SITE_URL}/rrb-alp?utm_source=tg_radar&utm_medium=telegram", "RRB ALP Free CBT Hub"
+    if 'ntpc' in hay:
+        return f"{SITE_URL}/rrb-ntpc?utm_source=tg_radar&utm_medium=telegram", "RRB NTPC Free CBT Hub"
+    if 'group d' in hay or 'level 1' in hay or 'level-1' in hay:
+        return f"{SITE_URL}/rrb-group-d?utm_source=tg_radar&utm_medium=telegram", "RRB Group D CBT Hub"
+    if 'technician' in hay:
+        return f"{SITE_URL}/rrb-technician?utm_source=tg_radar&utm_medium=telegram", "RRB Technician CBT Hub"
+    return f"{SITE_URL}/mock-tests?utm_source=tg_radar&utm_medium=telegram", "Free CBT Mock"
+
+
 def format_caption(item, key_points=None, max_len=1024):
     best_link = item.get('ext_link') or item.get('portal_url') or item.get('link') or ''
-    mock_link = f"{SITE_URL}/?utm_source=tg_radar#mock-tests"
+    mock_link, mock_label = _pick_contextual_cta(item)
     prompt_line = _build_engagement_prompt(item)
 
     if item['kind'] == 'official_rrb':
@@ -813,7 +834,7 @@ def format_caption(item, key_points=None, max_len=1024):
                 f"🏛 <b>बोर्ड:</b> {html.escape(item['source'])} ({html.escape(item['published'])})"
                 f"{bullets}\n\n"
                 f"🔗 <a href=\"{html.escape(best_link)}\">आधिकारिक पोर्टल / लिंक खोलें</a> • "
-                f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+                f"🎯 <a href=\"{mock_link}\">{html.escape(mock_label)}</a>\n\n"
                 f"{prompt_line}\n"
                 f"📲 <b>सबसे तेज़ रेलवे अलर्ट्स:</b> @RRB_Alerts_Official"
             )
@@ -837,7 +858,7 @@ def format_caption(item, key_points=None, max_len=1024):
         f"📢 <b>{html.escape(item['headline'])}</b>\n\n"
         f"🔹 <b>स्रोत:</b> {html.escape(item['source'])} • {html.escape(item['published'])}\n"
         f"🔗 <a href=\"{html.escape(best_link)}\">पूरी जानकारी देखें</a> • "
-        f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+        f"🎯 <a href=\"{mock_link}\">{html.escape(mock_label)}</a>\n\n"
         f"{prompt_line}\n"
         f"📲 <b>ताज़ा रेलवे अपडेट्स:</b> @RRB_Alerts_Official"
     )
@@ -847,7 +868,7 @@ def format_caption(item, key_points=None, max_len=1024):
         f"📢 <b>{html.escape(_clip_plain(item['headline'], 180))}</b>\n\n"
         f"🔹 <b>स्रोत:</b> {html.escape(item['source'])} • {html.escape(item['published'])}\n"
         f"🔗 <a href=\"{html.escape(best_link)}\">पूरी जानकारी देखें</a> • "
-        f"🎯 <a href=\"{mock_link}\">Free CBT Mock</a>\n\n"
+        f"🎯 <a href=\"{mock_link}\">{html.escape(mock_label)}</a>\n\n"
         f"{prompt_line}\n"
         f"📲 <b>ताज़ा रेलवे अपडेट्स:</b> @RRB_Alerts_Official"
     )

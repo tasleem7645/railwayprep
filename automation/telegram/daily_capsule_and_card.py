@@ -54,7 +54,7 @@ CHECKIN_PROMPTS = [
         'text': (
             "⏱ <b>स्पीड टेस्ट रिवीजन चेक:</b>\n\n"
             "अभी आपके CBT Mock Test में औसत कितने अंक आ रहे हैं? और 90 मिनट में कितने सवाल हल हो पा रहे हैं?\n\n"
-            "🔗 <a href=\"https://railwayprep.com/?utm_source=tg_checkin#mock-tests\">फ्री Shift-1 CBT Mock टेस्ट यहाँ से दें</a>\n"
+            "🔗 <a href=\"https://railwayprep.com/mock-tests?utm_source=tg_checkin&utm_medium=telegram\">फ्री Shift-1 CBT Mock टेस्ट यहाँ से दें</a>\n"
             "👇 <i>अपना स्कोर व लक्ष्य नीचे कमेंट में साझा करें!</i> • 📚 @RailwayPrep_Official"
         ),
     },
@@ -136,7 +136,7 @@ FORMULA_CARDS = [
             '6. Heat H = I^2 x R x t  (Joules Law of Heating)',
             '7. 1 Unit (1 kWh) = 3.6 x 10^6 Joules',
         ],
-        'footer': 'Practice 50+ Electricity PYQs Free -> railwayprep.com/#pyq-explorer',
+        'footer': 'Practice 50+ Electricity PYQs Free -> railwayprep.com/pyq-explorer',
     },
     {
         'tag': 'MATHS FORMULA CARD',
@@ -150,7 +150,7 @@ FORMULA_CARDS = [
             '6. 2-Yr CI - SI Difference = P x (R / 100)^2',
             '7. 3-Yr CI - SI Diff = P x (R/100)^2 x (3 + R/100)',
         ],
-        'footer': 'Attempt Pure Maths CBT Sectionals -> railwayprep.com/#mock-tests',
+        'footer': 'Attempt Pure Maths CBT Sectionals -> railwayprep.com/mock-tests',
     },
     {
         'tag': 'PHYSICS OPTICS CARD',
@@ -163,7 +163,7 @@ FORMULA_CARDS = [
             '5. Myopia (Near):   Concave Lens  | Hypermetropia: Convex Lens',
             '6. Snell Law:       n = sin(i) / sin(r) = c / v',
         ],
-        'footer': 'Solve Light & Optics RRB ALP PYQs -> railwayprep.com/#pyq-explorer',
+        'footer': 'Solve Light & Optics RRB ALP PYQs -> railwayprep.com/pyq-explorer',
     },
     {
         'tag': 'TRIGONOMETRY CARD',
@@ -176,7 +176,7 @@ FORMULA_CARDS = [
             '5. If A + B = 90 deg: sinA = cosB, tanA*tanB = 1',
             '6. Height & Distance: 30-60-90 sides = 1 : sqrt(3) : 2',
         ],
-        'footer': 'Trigonometry PYQ Quiz (10 Qs) -> railwayprep.com/#pyq-explorer',
+        'footer': 'Trigonometry PYQ Quiz (10 Qs) -> railwayprep.com/pyq-explorer',
     },
 ]
 
@@ -249,8 +249,8 @@ def post_formula_card(state, dry_run=False):
     card = FORMULA_CARDS[idx]
     caption = (
         f"🧠 <b>{html.escape(card['title'])}</b> ({html.escape(card['tag'])})\n\n"
-        f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_card#pyq-explorer\">इस टॉपिक के Official PYQs हल करें</a> • "
-        f"🚀 <a href=\"{SITE_URL}/?utm_source=tg_card#mock-tests\">Free CBT Mock</a>\n\n"
+        f"🔍 <a href=\"{SITE_URL}/pyq-explorer?utm_source=tg_card&utm_medium=telegram\">इस टॉपिक के Official PYQs हल करें</a> • "
+        f"🚀 <a href=\"{SITE_URL}/mock-tests?utm_source=tg_card&utm_medium=telegram\">Free CBT Mock</a>\n\n"
         f"💬 <i>किसी फ़ॉर्मूले या शॉर्ट-ट्रिक में संदेह हो तो नीचे कमेंट में पूछें 👇</i>\n"
         f"📚 @RailwayPrep_Official"
     )
@@ -265,7 +265,7 @@ def post_formula_card(state, dry_run=False):
         text = (
             f"📌 <b>{html.escape(card['tag'])} — {html.escape(card['title'])}</b>\n\n"
             + '\n'.join(f"<code>{html.escape(l)}</code>" for l in card['lines'])
-            + f"\n\n🌐 <a href=\"{SITE_URL}/?utm_source=tg_card&utm_medium=telegram#pyq-explorer\">Practice PYQs</a> • 📚 @RailwayPrep_Official"
+            + f"\n\n🌐 <a href=\"{SITE_URL}/pyq-explorer?utm_source=tg_card&utm_medium=telegram\">Practice PYQs</a> • 📚 @RailwayPrep_Official"
         )
         send_message(STUDY_CHANNEL_ID, text)
     state['card_index'] = (idx + 1) % len(FORMULA_CARDS)
@@ -293,14 +293,14 @@ def post_sunday_challenge(dry_run=False):
         "🔹 <b>Free Official Shift-1 CBT Mock</b> (+1 / -0.33 नेगेटिव मार्किंग)\n"
         "🔹 <b>Live Shift Leaderboard & Category Cutoff Meter (UR/OBC/SC/ST)</b>\n"
         "🔹 <b>Bilingual Solved Shift PDF डाउनलोड</b>\n\n"
-        f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_sunday#pyq-explorer\">5-Level PYQ Bank</a> • "
+        f"🔍 <a href=\"{SITE_URL}/pyq-explorer?utm_source=tg_sunday&utm_medium=telegram\">21,483+ PYQ Bank</a> • "
         f"🚨 <a href=\"https://t.me/RRB_Alerts_Official\">RRB Notice Alerts</a>\n\n"
         "💬 <i>टेस्ट देने के बाद अपना स्कोर व शिफ्ट रैंक नीचे कमेंट में जरूर शेयर करें 👇</i>\n"
         "📚 @RailwayPrep_Official"
     )
     markup = {
         'inline_keyboard': [
-            [{'text': '🔥 अभी Sunday CBT Challenge शुरू करें', 'url': f'{SITE_URL}/?utm_source=tg_sunday#mock-tests'}],
+            [{'text': '🔥 अभी Sunday CBT Challenge शुरू करें', 'url': f'{SITE_URL}/mock-tests?utm_source=tg_sunday&utm_medium=telegram'}],
         ]
     }
     if dry_run:
@@ -359,8 +359,8 @@ def post_rapid3(state, dry_run=False):
         "⚡ <b>रात 9 बजे का SUPER-3 RAPID FIRE TEST (Maths + Science + GK)</b>\n\n"
         "🕒 तीनों ऑफ़िशियल रेलवे सवाल अभी हल करें और नीचे कमेंट में अपना स्कोर लिखें "
         "(<b>3/3</b>, <b>2/3</b>, या <b>1/3</b>) 👇\n\n"
-        f"🌐 <a href=\"{SITE_URL}/?utm_source=tg_rapid3#mock-tests\">Full 75-Q CBT Mocks</a> • "
-        f"🔍 <a href=\"{SITE_URL}/?utm_source=tg_rapid3#pyq-explorer\">14,383+ PYQ Bank</a>\n"
+        f"🌐 <a href=\"{SITE_URL}/mock-tests?utm_source=tg_rapid3&utm_medium=telegram\">1,075+ CBT Mocks</a> • "
+        f"🔍 <a href=\"{SITE_URL}/pyq-explorer?utm_source=tg_rapid3&utm_medium=telegram\">21,483+ PYQ Bank</a>\n"
         "📚 @RailwayPrep_Official"
     )
 
@@ -443,7 +443,7 @@ def post_weekly_toppers(dry_run=False):
             f"🏆 <b>ऑल-इंडिया लाइव मेगा टेस्ट — हॉल ऑफ़ फ़ेम ({html.escape(week_label)})</b>\n\n"
             f"{top_lines}\n\n"
             f"👥 कुल प्रतिभागी: <b>{total_p}</b> • औसत स्कोर: <b>{lb_data.get('avg_score', '--')}</b>\n\n"
-            f"🎯 <a href=\"{SITE_URL}/?utm_source=tg_toppers#mock-tests\">इस सप्ताह का Live Mega Test अभी दें</a>\n"
+            f"🎯 <a href=\"{SITE_URL}/mock-tests?utm_source=tg_toppers&utm_medium=telegram\">इस सप्ताह का Live Mega Test अभी दें</a>\n"
             "💬 <i>आपकी क्या रैंक आई? नीचे कमेंट में अपना स्कोर और RRB ज़ोन लिखें 👇</i>\n"
             "📚 @RailwayPrep_Official"
         )
@@ -460,7 +460,7 @@ def post_weekly_toppers(dry_run=False):
 
     markup = {
         'inline_keyboard': [
-            [{'text': '🚀 अभी All-India Live Mock दें', 'url': f'{SITE_URL}/?utm_source=tg_toppers#mock-tests'}],
+            [{'text': '🚀 अभी All-India Live Mock दें', 'url': f'{SITE_URL}/mock-tests?utm_source=tg_toppers&utm_medium=telegram'}],
         ]
     }
     with tempfile.TemporaryDirectory() as td:

@@ -167,7 +167,7 @@ def build_poll_payload(item):
         f"🇬🇧 <i>{html.escape(item['q_en'])}</i>\n\n"
         + '\n'.join(opts_lines)
         + f"\n\n👇 <i>नीचे पोल में सही उत्तर चुनें (स्मार्ट ट्रिक 💡 आइकन में देखें)!</i>\n"
-        + f"🔗 <a href=\"{SITE_URL}/?utm_source=tg_pyq#pyq-explorer\">PYQ Explorer</a> • 📚 @RailwayPrep_Official"
+        + f"🔗 <a href=\"{SITE_URL}/pyq-explorer?utm_source=tg_pyq&utm_medium=telegram\">PYQ Explorer</a> • 📚 @RailwayPrep_Official"
     )
     poll_opts = [f"Option {letters[i]}" for i in range(len(item['opts_hi']))]
     return {
@@ -216,7 +216,7 @@ def run(dry_run=False):
         if ai_tip:
             payload['explanation'] = ai_tip
     cta_rows = [
-        [{'text': '⚡ Free CBT Mock & Smart-Board Solution • railwayprep.com', 'url': f'{SITE_URL}/?utm_source=tg_pyq#pyq-explorer'}],
+        [{'text': '⚡ Free CBT Mock & Smart-Board Solution • railwayprep.com', 'url': f'{SITE_URL}/pyq-explorer?utm_source=tg_pyq&utm_medium=telegram'}],
         [{'text': "📝 Today's Daily Quiz — 10 Questions, Free", 'url': f'{SITE_URL}/daily-quiz?utm_source=tg_pyq&utm_medium=telegram_poll'}],
     ]
     cta_markup = {'inline_keyboard': cta_rows}

@@ -35,6 +35,9 @@ export async function onRequest(context) {
   }
 
   const headers = new Headers(response.headers);
+  if (!isProdHost && url.hostname.endsWith('.pages.dev')) {
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
   if (isProdHost && !headers.has('Strict-Transport-Security')) {
     headers.set('Strict-Transport-Security', HSTS_HEADER);
   }

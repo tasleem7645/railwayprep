@@ -345,7 +345,6 @@ if (typeof window !== 'undefined') {
     import('./components/HomePageView').catch(() => {});
   } else if (initialRoute === 'mock-tests') {
     import('./components/TestSeriesExplorer').catch(() => {});
-    loadFullRailwayTests().catch(() => {});
   } else if (isFreeToolsRouteKey(initialRoute)) {
     import('./components/FreeToolsContributionView').catch(() => {});
   } else if (isToolRoute(initialRoute)) {
@@ -880,7 +879,6 @@ export default function App() {
       hasChallengeParam = new URLSearchParams(window.location.search).has('challenge');
     } catch {}
     if (
-      activeTab === 'mock-tests' ||
       activeTab === 'pyq-explorer' ||
       isPdfModalOpen ||
       isQuickSearchOpen ||
@@ -891,6 +889,13 @@ export default function App() {
       hasChallengeParam
     ) {
       ensureFullCatalogLoaded();
+      return undefined;
+    }
+    if (activeTab === 'mock-tests') {
+      const timer = setTimeout(() => {
+        ensureFullCatalogLoaded();
+      }, 150);
+      return () => clearTimeout(timer);
     }
     return undefined;
   }, [
@@ -2534,8 +2539,11 @@ export default function App() {
               </div>
               <RrbZonePageView
                 activeZoneSlug={extractRrbZoneSlug(activeTab)}
+                user={session?.user || null}
+                selectedGoal={selectedGoal}
                 onSelectZoneSlug={(slug) => setActiveTab(slug ? `rrb/${slug}` : 'rrb', '')}
                 onStartMock={() => handleStartMock(railwayTests[0])}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onNavigateTab={(tab, customSearch) => {
                   setActiveTab(tab, customSearch || '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });

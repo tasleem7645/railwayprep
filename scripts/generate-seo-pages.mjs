@@ -1753,11 +1753,12 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       mainInner = `
         <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
           <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/rrb" style="color:#1D6FB8;">RRB Zones</a> › ${escapeHtml(zone.name)} (${escapeHtml(zone.code)})</p>
-          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Vacancy, Admit Card, Result, Cutoff &amp; Free Mock Tests</h1>
-          <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. This page links to its official website for vacancy, admit card and result updates, lists the latest notices matched to this zone, shows category-wise expected safe-score benchmarks for ALP, NTPC, Technician and Group D, and links free bilingual mock tests and PYQs so you can start practising without login.</p>
+          <h1 style="color:#102A43;">${escapeHtml(zone.name)} (${escapeHtml(zone.code)}) — Notice Today 2026: Vacancy, Admit Card, Result &amp; Cutoff</h1>
+          <p>${escapeHtml(zone.name)} is the Railway Recruitment Board for ${escapeHtml(zone.railwayZone)} covering ${escapeHtml(zone.states)}. Get instant zone notice alerts, verified official portal links, category-wise safe-score benchmarks for ALP, NTPC, Technician and Group D, plus free bilingual CBT mocks and PYQs without login.</p>
           <p>
-            <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#102A43;color:#ffffff;">Open Official ${escapeHtml(zone.code)} Website</a>
-            <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Attempt a Free CBT Mock</a>
+            <a href="https://t.me/RRB_Alerts_Official" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#C24E0A;color:#ffffff;">Get Free ${escapeHtml(zone.code)} Notice Alerts</a>
+            <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#102A43;color:#ffffff;">Attempt a Free CBT Mock</a>
+            <a href="${escapeHtml(zone.officialUrl)}" rel="noopener noreferrer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Official ${escapeHtml(zone.code)} Portal</a>
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
           <ul>
@@ -2611,8 +2612,6 @@ function buildRouteModulePreloads(route, assetFiles = [], baseHtml = '') {
     preloads.push('<link rel="preload" as="image" href="/images/track-alp.webp" fetchpriority="high" />');
   } else if (rk === 'pricing') {
     preloads.push('<link rel="preload" as="image" href="/images/promo-pass-pro.webp" fetchpriority="high" />');
-  } else if (rk.includes('answer-key')) {
-    preloads.push('<link rel="preload" as="image" href="/images/slide-answer-key.webp" fetchpriority="high" />');
   }
   return preloads.join('\n    ');
 }

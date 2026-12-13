@@ -28,6 +28,7 @@ import {
   normalizeExamKey,
 } from '../utils/questionTelemetry';
 import { downloadPaymentReceiptPng, printPaymentReceiptPdf } from '../utils/paymentReceiptGenerator';
+import { enableExamPushAlerts } from '../utils/webPushHelper';
 import AiInlineActionCard from './AiInlineActionCard';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
@@ -418,34 +419,20 @@ export default function UserDashboardModal({
   };
 
   const handleEnableExamPush = async () => {
-    if (typeof window === 'undefined' || !('Notification' in window)) {
-      setPushPerm('unsupported');
-      return;
-    }
+    let dueCount = 0;
     try {
-      const perm = await Notification.requestPermission();
-      setPushPerm(perm);
-      if (perm === 'granted' && 'serviceWorker' in navigator) {
-        const reg = await navigator.serviceWorker.ready;
-        if (reg && typeof reg.showNotification === 'function') {
-          let dueCount = 0;
-          try {
-            const list = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
-            const now = Date.now();
-            dueCount = Array.isArray(list)
-              ? list.filter((m) => m && !m.srsMastered && Number(m.srsNextReviewAt || 0) <= now).length
-              : 0;
-          } catch {}
-          await reg.showNotification('RailwayPrep Exam & SM-2 Alerts Enabled ✓', {
-            body:
-              dueCount > 0
-                ? `Get live updates from all 21 RRBs, plus ${dueCount} due mistakes ready for revision today.`
-                : 'Get live official notices, answer keys and Daily Quiz updates from all 21 RRBs.',
-            icon: '/icons/icon-192.png',
-          });
-        }
-      }
+      const list = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
+      const now = Date.now();
+      dueCount = Array.isArray(list)
+        ? list.filter((m) => m && !m.srsMastered && Number(m.srsNextReviewAt || 0) <= now).length
+        : 0;
     } catch {}
+    const res = await enableExamPushAlerts({
+      examGoal: profile?.target_exam || '',
+      userId: user?.id || null,
+      dueCount,
+    });
+    setPushPerm(res.permission || 'unsupported');
   };
 
   // Admin state

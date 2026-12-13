@@ -2527,6 +2527,32 @@ export default function AnswerKeyCheckerPanel({
                       </div>
                       </div>
                     )}
+
+                    {/* Guest Effort Capture: Save Score Sheet & Live Rank Updates */}
+                    {!user && onOpenAuth && (
+                      <div className="mt-2 p-3.5 rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="space-y-0.5">
+                          <div className="text-[11px] font-black text-[#102A43]">
+                            Track Live Rank Updates &amp; Save {result.examTitle} Report FREE
+                          </div>
+                          <div className="text-[10.5px] text-[#3D4A57] leading-relaxed">
+                            Naye candidates ke response sheet submit hone par aapki {rankReport?.cutoffBenchmark?.zone?.name || zoneCode || 'Zone'} Rank &amp; Normalization live badlegi — account me save rakhein.
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenAuth(
+                              `Save your ${result.examTitle} Answer Key scorecard & unlock Weak-Topic CBT Drills FREE!`
+                            )
+                          }
+                          className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          <span>Save Score &amp; Alerts Free</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
 

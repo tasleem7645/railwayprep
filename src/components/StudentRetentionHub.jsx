@@ -66,6 +66,8 @@ export default function StudentRetentionHub({
 
   const activeStreak = Number(studyStreak?.activeStreak || 0);
   const practicedToday = Boolean(studyStreak?.practicedToday);
+  const streakBonusActive = Boolean(studyStreak?.streakBonusActive);
+  const cycleDay = activeStreak > 0 && activeStreak % 7 === 0 && practicedToday ? 7 : activeStreak % 7;
   const hasAnyProgress =
     activeStreak > 0 ||
     attemptsList.length > 0 ||
@@ -100,6 +102,17 @@ export default function StudentRetentionHub({
                   : 'Daily Study Target शुरू करें'}
               </span>
             </button>
+
+            <span
+              className={`inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 rounded-md border text-[11px] font-bold tabular-nums ${
+                streakBonusActive
+                  ? 'bg-[#FFF3E8] border-[#F0C9A8] text-[#B34A08]'
+                  : 'bg-[#F5F8FC] border-[#DFE3E8] text-[#3D4A57]'
+              }`}
+              title="Complete 7 consecutive study days to unlock 48 Hours Free Pass Pro automatically"
+            >
+              <span>{streakBonusActive ? '⚡ 48h Free Pro Active' : `${cycleDay}/7d → Free Pro`}</span>
+            </span>
 
             {onSelectGoal ? (
               <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#DFE3E8] hover:border-[#B9C4CE] text-[11px] font-semibold text-[#3D4A57] transition-colors cursor-pointer">

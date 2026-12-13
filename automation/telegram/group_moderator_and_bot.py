@@ -287,7 +287,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             reply_markup={
                 'inline_keyboard': [
                     [{'text': '🚨 @RRB_Alerts_Official लाइव बोर्ड', 'url': 'https://t.me/RRB_Alerts_Official'}],
-                    [{'text': '📝 Free CBT Shift Test दें', 'url': f'{SITE_URL}/?utm_source=tg_status#mock-tests'}],
+                    [{'text': '📝 Free CBT Shift Test दें', 'url': f'{SITE_URL}/mock-tests?utm_source=tg_status&utm_medium=telegram'}],
                 ]
             },
             reply_to=reply_to,
@@ -377,11 +377,11 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
     elif cmd == '/mock':
         send_message(
             chat_id,
-            "🚀 <b>86+ Official Bilingual TCS CBT Mock Tests</b>\n"
+            "🚀 <b>1,075+ Official Bilingual TCS CBT Mock Tests</b>\n"
             "• हर परीक्षा की Shift-1 बिल्कुल FREE (बिना लॉग-इन भी!)\n"
             "• Shifts 2 & 3 फ्री अकाउंट लॉग-इन के बाद अनलॉक!",
             reply_markup={
-                'inline_keyboard': [[{'text': '📝 CBT Test Series खोलें', 'url': f'{SITE_URL}/?utm_source=tg_bot#mock-tests'}]]
+                'inline_keyboard': [[{'text': '📝 CBT Test Series खोलें', 'url': f'{SITE_URL}/mock-tests?utm_source=tg_bot&utm_medium=telegram'}]]
             },
             reply_to=reply_to,
         )
@@ -404,7 +404,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             "📄 <b>द्विभाषी Solved Shift PDFs</b>\n"
             "वेबसाइट पर किसी भी हल किए गए मॉक या PYQ Explorer से तुरंत A4 Solved Paper डाउनलोड करें।",
             reply_markup={
-                'inline_keyboard': [[{'text': '🔍 PYQ व PDF टूल्स खोलें', 'url': f'{SITE_URL}/?utm_source=tg_bot#pyq-explorer'}]]
+                'inline_keyboard': [[{'text': '🔍 PYQ व PDF टूल्स खोलें', 'url': f'{SITE_URL}/pyq-explorer?utm_source=tg_bot&utm_medium=telegram'}]]
             },
             reply_to=reply_to,
         )
@@ -413,7 +413,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             send_message(
                 chat_id,
                 "🔍 Topic naam likhein! Example: <code>/pyq Newton</code> ya <code>/pyq Trigonometry</code>",
-                reply_markup={'inline_keyboard': [[{'text': '🔍 Open 5-Level PYQ Bank', 'url': f'{SITE_URL}/?utm_source=tg_bot&utm_medium=telegram#pyq-explorer'}]]},
+                reply_markup={'inline_keyboard': [[{'text': '🔍 Open 5-Level PYQ Bank', 'url': f'{SITE_URL}/pyq-explorer?utm_source=tg_bot&utm_medium=telegram'}]]},
                 reply_to=reply_to,
             )
             return
@@ -422,7 +422,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
             send_message(
                 chat_id,
                 f"🔍 <b>{html.escape(arg)}</b> ke liye website ke full 5-Level PYQ Explorer me search karein 👇",
-                reply_markup={'inline_keyboard': [[{'text': '🔍 Search All PYQs on Website', 'url': f'{SITE_URL}/?utm_source=tg_bot&utm_medium=telegram#pyq-explorer'}]]},
+                reply_markup={'inline_keyboard': [[{'text': '🔍 Search All PYQs on Website', 'url': f'{SITE_URL}/pyq-explorer?utm_source=tg_bot&utm_medium=telegram'}]]},
                 reply_to=reply_to,
             )
             return
@@ -442,7 +442,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
         send_message(
             chat_id,
             '\n'.join(lines),
-            reply_markup={'inline_keyboard': [[{'text': '⚡ Practice Full Topic Quiz', 'url': f'{SITE_URL}/?utm_source=tg_bot&utm_medium=telegram#pyq-explorer'}]]},
+            reply_markup={'inline_keyboard': [[{'text': '⚡ Practice Full Topic Quiz', 'url': f'{SITE_URL}/pyq-explorer?utm_source=tg_bot&utm_medium=telegram'}]]},
             reply_to=reply_to,
         )
 
