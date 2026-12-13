@@ -114,24 +114,24 @@ export default function LiveTestCard({
 
   return (
     <article
-      className={`relative overflow-hidden rounded-2xl border bg-white ${
+      className={`relative overflow-hidden rounded-2xl border bg-white dark:bg-[#141822] ${
         state === 'live'
-          ? 'border-[#F0C9A8] shadow-[0_8px_28px_rgba(16,42,67,0.09)]'
-          : 'border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)]'
+          ? 'border-[#EA580C]/60 shadow-sm'
+          : 'border-[#DFE3E8] dark:border-[#252B3B] shadow-xs'
       } ${compact ? 'p-5' : 'p-5 sm:p-7'}`}
     >
       <div className="flex flex-wrap items-center gap-2">
         {stateBadge}
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[#B34A08]">{slot.label}</span>
-        <span className="text-[11px] font-bold text-[#1E7A46] bg-[#E7F3EC] px-2.5 py-1 rounded-full">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">{slot.label}</span>
+        <span className="text-[11px] font-bold text-[#16A34A] dark:text-[#22C55E] bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
           FREE · No login needed
         </span>
       </div>
 
-      <h3 className={`mt-3 font-extrabold tracking-tight text-[#102A43] leading-snug break-words ${compact ? 'text-[17px]' : 'text-xl sm:text-2xl'}`}>
+      <h3 className={`mt-3 font-extrabold tracking-tight text-[#102A43] dark:text-[#F8FAFC] leading-snug break-words ${compact ? 'text-[17px]' : 'text-xl sm:text-2xl'}`}>
         {test.title}
       </h3>
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#3D4A57]">
+      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
         {showDate ? `${formatLiveDate(slot.dateKey)} · ` : ''}
         {test.totalQuestions} questions · {test.durationMinutes} minutes · {test.maxMarks} marks · Hindi + English
         {test.sectionSummary ? ` · ${test.sectionSummary}` : ''}
@@ -181,7 +181,7 @@ export default function LiveTestCard({
             type="button"
             onClick={startLive}
             disabled={isLoading}
-            className="flex-1 sm:flex-none justify-center min-h-[52px] px-6 py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
+            className="flex-1 sm:flex-none justify-center min-h-[48px] px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white font-bold text-sm cursor-pointer flex items-center gap-1.5 touch-manipulation"
           >
             <Zap className="w-4 h-4" aria-hidden="true" />
             {isLoading ? 'Loading…' : 'Start Live Test Now'}

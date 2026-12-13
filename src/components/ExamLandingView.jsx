@@ -635,10 +635,10 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             <a href={counterpart.href} onClick={nav(counterpart.route)} className="font-semibold text-[#C24E0A] hover:underline">{counterpart.label}</a>
           </p>
         )}
-        <div className="mt-2 rounded-2xl bg-[#102A43] shadow-[0_8px_28px_rgba(16,42,67,0.22)] p-6 sm:p-9">
-          <span aria-hidden="true" className="block w-10 h-1 rounded-full bg-[#F08A3C] mb-4" />
+        <div className="rp-keep-dark mt-2 rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] shadow-sm p-6 sm:p-9">
+          <span aria-hidden="true" className="block w-10 h-1 rounded-full bg-[#EA580C] mb-4" />
           <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-white leading-tight">{page.heading}</h1>
-          <p className="mt-3 text-base sm:text-[17px] text-[#D7E3F0] leading-relaxed max-w-3xl">{page.intro}</p>
+          <p className="mt-3 text-base sm:text-[17px] text-slate-300 leading-relaxed max-w-3xl">{page.intro}</p>
           <KeyFactChips facts={heroFacts} className="mt-5" />
 
           <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
@@ -649,8 +649,8 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
               onClick={nav('mock-tests', { year: link.track })}
               className={
                 i === 0
-                  ? 'inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-[#C24E0A] text-white text-[15px] font-bold hover:bg-[#A84308] transition-colors'
-                  : 'inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-[10px] bg-white/10 border border-white/30 text-white text-[15px] font-semibold hover:bg-white/20 transition-colors'
+                  ? 'inline-flex items-center justify-center gap-2 min-h-[50px] px-7 rounded-lg bg-[#EA580C] text-white text-[15px] font-bold hover:bg-[#C24E0A] transition-colors'
+                  : 'inline-flex items-center justify-center gap-2 min-h-[50px] px-7 rounded-lg bg-white/10 border border-white/25 text-white text-[15px] font-semibold hover:bg-white/20 transition-colors'
               }
             >
               <Play className="w-4 h-4" aria-hidden="true" />
@@ -675,14 +675,14 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
         )}
 
         {/* Answer-key notice — highlighted so candidates spot it immediately */}
-        <section className="mt-6 rounded-2xl border border-l-4 border-[#E1E9F1] border-l-[#C24E0A] bg-white shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-5 sm:p-7" aria-label={page.answerKey.label}>
+        <section className="mt-6 rounded-2xl border border-l-4 border-[#DFE3E8] dark:border-[#252B3B] border-l-[#EA580C] bg-white dark:bg-[#141822] shadow-xs p-5 sm:p-7" aria-label={page.answerKey.label}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="min-w-0">
-              <span className="inline-block px-2.5 py-1 rounded-full bg-[#FDE8D7] text-[#C24E0A] text-[11px] font-bold uppercase tracking-wider">
+              <span className="inline-block px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] text-[11px] font-bold uppercase tracking-wider">
                 {lang === 'hi' ? 'आंसर की' : 'Answer Key'}
               </span>
-              <h2 className="mt-3 text-[20px] sm:text-[22px] font-bold tracking-tight leading-snug text-[#102A43] break-words">{page.answerKey.label}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#3D4A57]">
+              <h2 className="mt-3 text-[20px] sm:text-[22px] font-bold tracking-tight leading-snug text-[#102A43] dark:text-[#F8FAFC] break-words">{page.answerKey.label}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                 {lang === 'hi'
                   ? 'परीक्षा के बाद अपनी Digialm रिस्पॉन्स शीट से स्कोर, सामान्यीकृत अंक और ज़ोन रैंक मुफ़्त जाँचें।'
                   : 'After your exam, check your score, normalised marks and zone rank free from your Digialm response sheet.'}
@@ -691,7 +691,7 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             <a
               href={page.answerKey.href}
               onClick={nav(page.answerKey.route)}
-              className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[52px] w-full sm:w-auto px-7 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white text-[15px] font-bold text-center transition-colors"
+              className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[50px] w-full sm:w-auto px-7 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[15px] font-bold text-center transition-colors"
             >
               <FileCheck2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               {lang === 'hi' ? 'स्कोर जाँचें' : 'Check My Score'}

@@ -1279,14 +1279,14 @@ export default function AnswerKeyCheckerPanel({
 
   return (
     <div className="space-y-5">
-      {/* HERO — simple Stitch layout: FREE pill, heading, subtitle, exam chips */}
-      <div className="rounded-2xl bg-white border border-[#DFE3E8] p-4 sm:p-6 shadow-sm space-y-3 sm:space-y-4">
+      {/* HERO — Flagship Slate-Charcoal + Saffron header + exam switcher */}
+      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#A7E8C5] text-[#1E7A46] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-[#16A34A] dark:text-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>FREE · Score, rank &amp; cutoff</span>
+            <span>FREE · Instant Score, Shift Rank &amp; Cutoff</span>
           </div>
-          <h2 className="font-display text-[24px] leading-tight sm:text-3xl font-extrabold text-[#102A43]">
+          <h2 className="font-display text-[24px] leading-tight sm:text-3xl font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
             {isParamedicalView
               ? 'RRB Paramedical 2026 Answer Key Checker'
               : 'Answer Key Checker'}
@@ -1330,8 +1330,8 @@ export default function AnswerKeyCheckerPanel({
                 }}
                 className={`min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   isCurr
-                    ? 'bg-[#EEF5FC] text-[#1D6FB8] border-[#BFD9F2]'
-                    : 'bg-white text-[#5B6570] border-[#DFE3E8] hover:text-[#102A43]'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                    : 'bg-white dark:bg-[#0B0E14] text-[#475569] dark:text-slate-300 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                 }`}
               >
                 <span>{item.label}</span>
@@ -1507,9 +1507,9 @@ export default function AnswerKeyCheckerPanel({
 
       {/* PASTE CARD — 1-action check (paste auto-checks) */}
       {showCheck && (
-      <div id="check-score" className="scroll-mt-20 bg-white border border-[#DFE3E8] rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div id="check-score" className="scroll-mt-20 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
         {/* 3 Input Modes */}
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-black">
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-black">
           <button
             type="button"
             onClick={() => {
@@ -1517,7 +1517,7 @@ export default function AnswerKeyCheckerPanel({
               setParseError('');
             }}
             className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
-              inputTab === 'url' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
+              inputTab === 'url' ? 'bg-[#181B22] text-white rp-keep-white' : 'text-[#475569] dark:text-slate-300 hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
             <Link2 className="w-3.5 h-3.5 shrink-0" />
@@ -1530,7 +1530,7 @@ export default function AnswerKeyCheckerPanel({
               setParseError('');
             }}
             className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
-              inputTab === 'html' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
+              inputTab === 'html' ? 'bg-[#181B22] text-white rp-keep-white' : 'text-[#475569] dark:text-slate-300 hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
             <Upload className="w-3.5 h-3.5 shrink-0" />
@@ -1543,7 +1543,7 @@ export default function AnswerKeyCheckerPanel({
               setParseError('');
             }}
             className={`py-2.5 px-1 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all whitespace-nowrap ${
-              inputTab === 'manual' ? 'bg-[#102A43] text-white rp-keep-white' : 'text-[#5B6570] hover:text-[#102A43]'
+              inputTab === 'manual' ? 'bg-[#181B22] text-white rp-keep-white' : 'text-[#475569] dark:text-slate-300 hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
             <Zap className="w-3.5 h-3.5 shrink-0" />
@@ -1748,7 +1748,7 @@ export default function AnswerKeyCheckerPanel({
               else if (inputTab === 'html') evaluateHtmlInput(rawInput, markingMode, 'manual_calculate');
               else computeManualResult();
             }}
-            className="flex-1 min-h-[52px] py-3.5 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white rp-keep-white font-bold text-base cursor-pointer shadow-sm"
+            className="flex-1 min-h-[50px] py-3.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white font-bold text-base cursor-pointer shadow-xs transition-colors"
           >
             {fetchingUrl
               ? 'Checking your answer key…'

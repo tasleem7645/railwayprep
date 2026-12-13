@@ -52,21 +52,19 @@ export default function LiveTestsView({ railwayTests = [], onStartMock, onNaviga
   );
 
   return (
-    <div className="bg-[#F5F8FC]">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-      <header className="max-w-3xl">
-        <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] text-[12px] font-bold text-[#102A43]">
-          <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
-          <Radio className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" /> Daily All-India Live Test
+    <div className="bg-[#F5F8FC] dark:bg-[#0B0E14]">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <header className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-7 text-white shadow-sm">
+        <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-[11px] font-extrabold uppercase tracking-wider text-red-200">
+          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" aria-hidden="true" />
+          <Radio className="w-3.5 h-3.5 text-[#FB923C]" aria-hidden="true" /> Daily All-India Live Test Window ({formatLiveWindow()} IST)
         </p>
-        <h1 className="mt-4 text-[30px] sm:text-[40px] font-extrabold tracking-tight text-[#102A43] leading-[1.12]">
+        <h1 className="mt-3 text-[24px] sm:text-[34px] font-extrabold tracking-tight text-white leading-[1.14]">
           One live railway mock every day, with a real All-India rank
         </h1>
-        <p className="mt-3.5 text-[15px] sm:text-base leading-relaxed text-[#3D4A57]">
-          Every day a full-length paper rotates across RRB NTPC, ALP, Group D and Technician as the
-          All-India Live Test. The live window is <strong>{formatLiveWindow()} IST</strong> — submit
-          inside the window to appear on the day&rsquo;s leaderboard with your rank and percentile.
-          Free, bilingual (Hindi + English), and no login is needed to start.
+        <p className="mt-2.5 text-[13.5px] sm:text-[15px] leading-relaxed text-slate-300 max-w-3xl">
+          Every day a full-length paper rotates across RRB NTPC, ALP, Group D and Technician. Submit inside the{' '}
+          <strong className="text-white">{formatLiveWindow()} IST</strong> window for All-India ranking, normalized score, and percentile — free &amp; bilingual.
         </p>
       </header>
 

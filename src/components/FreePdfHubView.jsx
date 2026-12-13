@@ -56,15 +56,15 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8 sm:space-y-10 min-w-0">
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[var(--rp-border)] text-[var(--rp-text)] font-bold text-xs mb-3">
-          <span className="px-1.5 py-0.5 rounded bg-[#1E7A46] text-white text-[10px] font-black uppercase">Free</span>
+      <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-7 text-white text-center space-y-2 shadow-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white font-bold text-xs">
+          <span className="px-1.5 py-0.5 rounded bg-[#16A34A] text-white text-[10px] font-black uppercase">Free</span>
           <span>Printable Study Notes &amp; Formula Sheets</span>
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
+        <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
           Free Railway Formula &amp; NCERT Revision PDFs
         </h1>
-        <p className="text-xs sm:text-sm text-[var(--rp-text-muted)] mt-2">
+        <p className="text-xs sm:text-sm text-slate-300 max-w-3xl mx-auto">
           Print or save Physics formulae, Chemistry reactions, Maths shortcuts, railway general knowledge and NCERT Class 9–10 revision sheets in one click. No login required.
         </p>
       </div>
@@ -107,7 +107,7 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
               <button
                 type="button"
                 onClick={() => handlePrintSheet(pack.id)}
-                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 min-w-[150px] min-h-[44px] py-2.5 px-3 sm:px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Printer className="w-4 h-4" />
                 <span>Print / Save A4 PDF</span>
@@ -152,10 +152,10 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
                 key={s}
                 type="button"
                 onClick={() => setSubjectFilter(s)}
-                className={`min-h-[40px] px-3 py-1.5 rounded-md font-bold capitalize cursor-pointer border ${
+                className={`min-h-[40px] px-3 py-1.5 rounded-lg font-bold capitalize cursor-pointer border transition-colors ${
                   subjectFilter === s
-                    ? 'bg-[#102A43] text-white border-[#102A43] font-black'
-                    : 'bg-[var(--rp-surface-elevated)] border-[var(--rp-border)] text-[var(--rp-text)]'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C] font-bold'
+                    : 'bg-[var(--rp-surface-elevated)] border-[var(--rp-border)] text-[var(--rp-text)] hover:border-[#EA580C]/50'
                 }`}
               >
                 {s}
@@ -203,15 +203,15 @@ export default function FreePdfHubView({ onOpenSuperCoaching, onOpenNcertSlug, o
       </div>
 
       {/* Bottom CTA */}
-      <div className="p-4 sm:p-6 rounded-lg bg-[#FFF7F2] border border-[#F0C9A8] flex flex-wrap items-center justify-between gap-4">
+      <div className="rp-keep-dark p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] flex flex-wrap items-center justify-between gap-4 text-white">
         <div>
-          <h3 className="text-base sm:text-lg font-black text-[#102A43]">Finished revising? Test yourself in a real CBT shift mock.</h3>
-          <p className="text-xs text-[#5B6570] mt-0.5">Check your preparation instantly with 1,075+ bilingual mock tests and 21,483+ solved PYQs.</p>
+          <h3 className="text-base sm:text-lg font-extrabold text-white">Finished revising? Test yourself in a real CBT shift mock.</h3>
+          <p className="text-xs text-slate-300 mt-0.5">Check your preparation instantly with 1,075+ bilingual mock tests and 21,483+ solved PYQs.</p>
         </div>
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-sm cursor-pointer"
+          className="w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer transition-colors"
         >
           Attempt Free CBT Mock
         </button>

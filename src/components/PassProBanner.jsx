@@ -62,16 +62,16 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
 
   if (variant === 'compact') {
     return (
-      <section aria-label="Pass Pro" className="flex items-center gap-3 rounded-2xl border border-[#D7E5F2] bg-[#EEF4FB] p-4">
-        <span className="shrink-0 inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#FDE8D7] text-[#B34A08]">
+      <section aria-label="Pass Pro" className="rp-keep-dark flex flex-wrap sm:flex-nowrap items-center gap-3 rounded-2xl border border-[#2A303E] bg-gradient-to-r from-[#181B22] to-[#252936] text-white p-4">
+        <span className="shrink-0 inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FB923C]">
           <Award className="w-5 h-5" aria-hidden="true" />
         </span>
-        <p className="flex-1 min-w-0 text-[14.5px] font-bold text-[#102A43] leading-snug">
-          Unlock all tests with Pass Pro <span className="whitespace-nowrap">₹49/year</span>
-          <span className="block text-[12px] font-medium text-[#5B6570]">One-time payment for 12 months. No auto-debit.</span>
+        <p className="flex-1 min-w-0 text-[14.5px] font-bold text-white leading-snug">
+          Unlock all tests with Pass Pro <span className="whitespace-nowrap text-[#FB923C]">₹49/year</span>
+          <span className="block text-[12px] font-medium text-slate-300">One-time payment for 12 months. No auto-debit.</span>
         </p>
-        <button type="button" onClick={open} className="shrink-0 min-h-[44px] px-5 rounded-lg bg-[#C24E0A] hover:bg-[#A84308] text-white text-[14px] font-bold cursor-pointer touch-manipulation">
-          Unlock
+        <button type="button" onClick={open} className="shrink-0 min-h-[42px] px-5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer touch-manipulation">
+          Unlock Pass Pro
         </button>
       </section>
     );
@@ -79,25 +79,25 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
 
   if (variant === 'light') {
     return (
-      <section aria-label="Pass Pro" className="rounded-2xl border border-[#D7E5F2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 sm:p-6">
-        <span className="inline-block px-3 py-1 rounded-full bg-[#C24E0A] text-white text-[11px] font-extrabold tracking-wide">₹49/year</span>
-        <h2 className="mt-3 text-[22px] sm:text-[24px] font-extrabold text-[#102A43] leading-tight">Less than a cup of tea, for a full year</h2>
+      <section aria-label="Pass Pro" className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs p-5 sm:p-6">
+        <span className="inline-block px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-extrabold tracking-wide">₹49/year</span>
+        <h2 className="mt-3 text-[22px] sm:text-[24px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight">Less than a cup of tea, for a full year</h2>
         <div className="mt-3.5 flex flex-wrap gap-2">
           {['1,075+ Mock Tests', '21,483+ PYQs', 'Zero Ads (Paid)', 'Weak-Topic Analysis'].map((chip) => (
-            <span key={chip} className="px-3 py-1.5 rounded-lg bg-[#EEF4FB] text-[12.5px] font-semibold text-[#102A43]">{chip}</span>
+            <span key={chip} className="px-3 py-1.5 rounded-lg bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[12.5px] font-semibold text-[#102A43] dark:text-slate-200">{chip}</span>
           ))}
         </div>
-        <button type="button" onClick={open} className="mt-4 w-full sm:w-auto min-h-[50px] px-7 rounded-lg bg-[#C24E0A] hover:bg-[#A84308] text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation">
+        <button type="button" onClick={open} className="mt-4 w-full sm:w-auto min-h-[48px] px-7 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[14.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation">
           Unlock Pass Pro <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </button>
-        <p className="mt-2.5 text-[12px] text-[#68707A]">One-time payment for 12 months. No auto-debit.</p>
+        <p className="mt-2.5 text-[12px] text-[#475569] dark:text-[#94A3B8]">One-time payment for 12 months. No auto-debit.</p>
       </section>
     );
   }
 
   return (
-    <section aria-label="Pass Pro" className="relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9">
-      <Award className="lg:hidden absolute top-5 right-5 w-8 h-8 text-[#F5C6A5]" aria-hidden="true" />
+    <section aria-label="Pass Pro" className="rp-keep-dark relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] shadow-sm p-6 sm:p-9">
+      <Award className="lg:hidden absolute top-5 right-5 w-8 h-8 text-[#FB923C]" aria-hidden="true" />
       <div className="lg:flex lg:items-center lg:gap-10">
         <div className="flex-1 min-w-0">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C24E0A] text-white text-[10.5px] font-extrabold tracking-[0.08em]">

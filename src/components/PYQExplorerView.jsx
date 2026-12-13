@@ -1122,27 +1122,55 @@ export default function PYQExplorerView({
         />
       )}
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E3EAF2] text-[11px] font-bold text-[#102A43] shadow-[0_1px_2px_rgba(16,42,67,0.05)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C24E0A]" aria-hidden="true" />
-            Previous Year Questions
-          </span>
-          <h1 className="font-display text-[28px] sm:text-4xl font-extrabold text-[#102A43] tracking-tight mt-3">
-            Topic-Wise Railway PYQ Explorer
-          </h1>
-          <p className="text-sm text-[var(--rp-text-muted)] mt-1.5 leading-relaxed">
-            Choose step by step: exam, year / stage, subject, chapter and topic —
-            each with an All option. Then practise the questions, track your progress,
-            bookmark questions for revision, or start a timed test from your selection.
-          </p>
+      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-[10.5px] font-extrabold text-emerald-700 dark:text-emerald-300 uppercase tracking-wide">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
+              21,483+ BILINGUAL OFFICIAL PYQs
+            </span>
+            <h1 className="font-display text-[24px] sm:text-[30px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] tracking-tight mt-2.5">
+              Topic-Wise Railway PYQ Explorer
+            </h1>
+            <p className="text-[13.5px] text-[#475569] dark:text-[#94A3B8] mt-1 leading-relaxed">
+              Filter exam, year/stage, subject &amp; chapter — bookmark tough questions or launch a timed mini-mock from any topic.
+            </p>
+          </div>
+          {step !== 'exam' && (
+            <p className="text-xs sm:text-sm text-[#475569] dark:text-slate-300 tabular-nums bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] rounded-full px-4 py-2" aria-live="polite">
+              <b className="text-[#102A43] dark:text-[#F8FAFC]">{filteredQuestions.length}</b>{' '}
+              {filteredQuestions.length === 1 ? 'question' : 'questions'} in your selection
+            </p>
+          )}
         </div>
-        {step !== 'exam' && (
-        <p className="text-sm text-[#5B6570] tabular-nums bg-white border border-[#E3EAF2] rounded-full px-4 py-2 shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)]" aria-live="polite">
-          <b className="text-[#102A43]">{filteredQuestions.length}</b>{' '}
-          {filteredQuestions.length === 1 ? 'question' : 'questions'} in your selection
-        </p>
-        )}
+
+        {/* Real PYQ Practice Progress Bar */}
+        {(() => {
+          const attList = Object.values(progress?.attempts || {});
+          const solvedCount = attList.length;
+          const correctCount = attList.filter((a) => a?.isCorrect).length;
+          const accPct = solvedCount ? Math.round((correctCount / solvedCount) * 100) : 0;
+          return (
+            <div className="pt-3 border-t border-[#ECEFF4] dark:border-[#232938]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold mb-1.5">
+                <span className="text-[#102A43] dark:text-slate-200">
+                  {solvedCount > 0
+                    ? `${solvedCount.toLocaleString('en-IN')} / 21,483 PYQs Practiced · ${accPct}% Accuracy`
+                    : 'Track Your PYQ Mastery (Attempt any question below to start)'}
+                </span>
+                <span className="text-[#16A34A] dark:text-[#22C55E] tabular-nums">
+                  {Object.keys(progress?.bookmarks || {}).length} Bookmarked
+                </span>
+              </div>
+              <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[#16A34A] dark:bg-[#22C55E] transition-all duration-300"
+                  style={{ width: `${Math.min(100, solvedCount > 0 ? Math.max(2, accPct) : 0)}%` }}
+                />
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* Landing hub: grouped exam / subject / paper tiles. */}
@@ -1340,7 +1368,7 @@ export default function PYQExplorerView({
           type="button"
           disabled={filteredQuestions.length === 0 || loadingPack}
           onClick={() => handleLaunchTopicQuiz()}
-          className="min-h-[56px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+          className="min-h-[52px] px-5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
         >
           <Zap className="w-4 h-4 fill-white" />
           <span>
@@ -1438,12 +1466,12 @@ export default function PYQExplorerView({
             return (
               <div
                 key={q._uid}
-                className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] space-y-4"
+                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs space-y-4"
               >
                 {/* Header Badges + Bookmark Star + Provenance */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--rp-border)]">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#102A43] text-white rp-keep-white font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#181B22] text-white rp-keep-white font-bold">
                       Q.{qNum}
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-[#EEF3F9] border border-[#E3EAF2] text-[var(--rp-text)] font-semibold">

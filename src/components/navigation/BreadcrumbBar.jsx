@@ -36,16 +36,16 @@ export default function BreadcrumbBar({ activeTab, onNavigate }) {
           <button
             type="button"
             onClick={() => onNavigate({ tab: 'home', search: '' })}
-            className="min-h-[44px] inline-flex items-center gap-1 font-semibold text-[#1D6FB8] hover:underline cursor-pointer touch-manipulation"
+            className="min-h-[44px] inline-flex items-center gap-1 font-semibold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer touch-manipulation"
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             Home
           </button>
         </li>
-        <li aria-hidden="true" className="text-[#98A2AD]">
+        <li aria-hidden="true" className="text-[#98A2AD] dark:text-slate-500">
           <ChevronRight className="w-4 h-4" />
         </li>
-        <li aria-current="page" className="font-bold text-[#1C2733]">
+        <li aria-current="page" className="font-bold text-[#1C2733] dark:text-[#F8FAFC]">
           {label}
         </li>
       </ol>

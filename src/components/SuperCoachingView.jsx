@@ -543,8 +543,33 @@ export default function SuperCoachingView({
           </button>
         </div>
       )}
-      <h1 className="text-[30px] sm:text-[36px] font-extrabold text-[#102A43] tracking-tight">Smart Notes</h1>
-      <p className="text-[15px] text-[#5B6570] mt-1">Chapter-wise notes for RRB exams</p>
+      <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-6 text-white shadow-sm mb-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-extrabold uppercase tracking-wider">
+            BILINGUAL EN + HI REVISION
+          </span>
+          <h1 className="mt-2 text-[24px] sm:text-[32px] font-extrabold text-white tracking-tight">Smart Notes &amp; NCERT Revision Hub</h1>
+          <p className="text-[13.5px] text-slate-300 mt-1">Chapter-wise visual capsules, formulas, PYQ mapping &amp; chapter mini-tests for RRB exams</p>
+        </div>
+        {onNavigateTab && (
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigateTab('mock-tests')}
+              className="h-9 px-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition"
+            >
+              1,075+ Mock Tests →
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateTab('free-pdfs')}
+              className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer transition"
+            >
+              Free Formula PDFs →
+            </button>
+          </div>
+        )}
+      </div>
       {(notesStep === 'subject' || hubMode === 'home') && (
         <div className="mt-4">
           {renderSearchBox('Search chapters, formulas, topics', true)}

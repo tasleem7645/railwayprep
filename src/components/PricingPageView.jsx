@@ -148,11 +148,11 @@ export default function PricingPageView({
       )}
 
       {section === 'pass-pro' && (<>
-      {/* Pass Pro hero plan — navy banner, as on the homepage */}
-      <section aria-label="RailwayPrep Pass Pro" className="relative overflow-hidden rounded-2xl bg-[#0B2A3F] shadow-[0_12px_32px_rgba(11,42,63,0.28)] p-6 sm:p-9">
+      {/* Pass Pro hero plan — Slate-Charcoal banner, matching Homepage Flagship */}
+      <section aria-label="RailwayPrep Pass Pro" className="rp-keep-dark relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] shadow-sm p-6 sm:p-9">
         <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 lg:gap-10 items-center">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-[10.5px] font-extrabold tracking-[0.12em] uppercase">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white text-[10.5px] font-extrabold tracking-[0.12em] uppercase">
               <Crown className="w-3.5 h-3.5" aria-hidden="true" />
               All-Access Annual Plan · Most Popular
             </span>
@@ -182,7 +182,7 @@ export default function PricingPageView({
             <button
               type="button"
               onClick={() => onOpenPassPro?.('paid', 'pass_pro_annual')}
-              className="mt-7 w-full sm:w-auto min-h-[52px] px-8 rounded-[10px] bg-white text-[#102A43] text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer hover:bg-[#FFF3EC] transition-colors touch-manipulation"
+              className="mt-7 w-full sm:w-auto min-h-[50px] px-8 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors touch-manipulation"
             >
               <span>{hasPassPro ? 'Pass Pro Active — Manage Plan' : `Get Pass Pro — ₹${payments.passProPrice} / Year`}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -277,7 +277,7 @@ export default function PricingPageView({
           <button
             type="button"
             onClick={onStartFreeTest}
-            className="rp-press mt-6 w-full min-h-[52px] px-6 py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm cursor-pointer touch-manipulation transition-colors"
+            className="rp-press mt-6 w-full min-h-[50px] px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer touch-manipulation transition-colors"
           >
             Start Free Mock Test
           </button>

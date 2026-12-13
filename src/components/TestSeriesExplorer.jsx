@@ -768,7 +768,7 @@ export default function TestSeriesExplorer({
   const progressSummary = useMemo(() => bucketProgress(baseContentItems), [baseContentItems, attemptSummaries]);
 
   return (
-    <div className="bg-[#F5F8FC] min-h-[70vh] text-[#1C2733]">
+    <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[70vh] text-[#1C2733] dark:text-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         {/* Saved In-Progress Tests */}
         <ContinueTestsSection
@@ -779,14 +779,46 @@ export default function TestSeriesExplorer({
           loadingTestId={loadingTestId}
         />
 
-        {/* Step 1: Exam Hub Boxes */}
+        {/* Step 1: Unified Header Strip + Exam Hub Boxes */}
         {step === 'exam' && (
-          <ServiceHub
-            title="Railway Online Test Series"
-            subtitle="Choose your exam below — boxes inside boxes guide you step-by-step with zero mixup."
-            ariaLabel="Railway mock test exams"
-            groups={examHubGroups}
-          />
+          <div className="space-y-5">
+            <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+              <div className="min-w-0">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                  1,077 OFFICIAL &amp; PATTERN MOCKS
+                </span>
+                <h1 className="mt-2 text-[22px] sm:text-[26px] font-extrabold text-white tracking-tight">
+                  Railway Online Test Series Hub
+                </h1>
+                <p className="mt-1 text-xs sm:text-[13.5px] text-slate-300 max-w-2xl">
+                  Structured in clean Exam → Stage → Year → Test Format hierarchy — zero clutter, instant free demo access.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab?.('pyq-explorer')}
+                  className="h-9 px-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition"
+                >
+                  21,483+ Solved PYQs →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTab?.('tools/rrb-answer-key-calculator')}
+                  className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer transition"
+                >
+                  Digialm Answer Key →
+                </button>
+              </div>
+            </div>
+
+            <ServiceHub
+              title="Choose Your Railway Exam"
+              subtitle="Boxes inside boxes guide you cleanly step-by-step from stage to year and shift papers."
+              ariaLabel="Railway mock test exams"
+              groups={examHubGroups}
+            />
+          </div>
         )}
 
         {/* Nested Steps (Stage -> Year -> Type -> Subject / Trade -> Tests) */}
@@ -873,7 +905,7 @@ export default function TestSeriesExplorer({
                     <button
                       type="button"
                       onClick={() => onOpenCbatSimulator?.()}
-                      className="min-h-[48px] px-6 py-3 rounded-[10px] bg-[#C24E0A] hover:bg-[#A84308] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer rp-keep-white"
+                      className="min-h-[46px] px-6 py-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer rp-keep-white"
                     >
                       <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                       Launch CBAT Simulator
@@ -903,13 +935,13 @@ export default function TestSeriesExplorer({
                 ) : (
                   <>
                     {progressSummary && (
-                      <div className="rounded-2xl bg-white border border-[#E1E9F1] shadow-[0_2px_12px_rgba(16,42,67,0.06)] p-4" aria-label="Your progress in this selection">
+                      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-4" aria-label="Your progress in this selection">
                         <div className="flex items-center justify-between gap-3">
-                          <p className="text-[13px] font-extrabold text-[#102A43]">Your Progress</p>
-                          <p className="text-[13px] font-bold text-[#5B6570] tabular-nums">{progressSummary.label}</p>
+                          <p className="text-[13px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">Your Progress</p>
+                          <p className="text-[13px] font-bold text-[#475569] dark:text-[#94A3B8] tabular-nums">{progressSummary.label}</p>
                         </div>
-                        <ProgressBar pct={progressSummary.pct} className="mt-2" />
-                        {progressSummary.note ? <p className="mt-1.5 text-[12px] font-semibold text-[#33506E]">{progressSummary.note}</p> : null}
+                        <ProgressBar pct={progressSummary.pct} tone="green" className="mt-2" />
+                        {progressSummary.note ? <p className="mt-1.5 text-[12px] font-semibold text-[#1D6FB8] dark:text-[#38BDF8]">{progressSummary.note}</p> : null}
                       </div>
                     )}
 
@@ -946,10 +978,10 @@ export default function TestSeriesExplorer({
                             key={chip.key}
                             type="button"
                             onClick={() => setStatusFilter(chip.key)}
-                            className={`min-h-[38px] px-3.5 rounded-lg text-xs font-bold border cursor-pointer ${
+                            className={`min-h-[38px] px-3.5 rounded-lg text-xs font-bold border cursor-pointer transition-colors ${
                               statusFilter === chip.key
-                                ? 'bg-[#102A43] text-white border-[#102A43] rp-keep-dark'
-                                : 'bg-white text-[#5B6570] border-[#DFE3E8] hover:border-[#BFD9F2]'
+                                ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-slate-300 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                             }`}
                           >
                             {chip.label}
@@ -973,7 +1005,7 @@ export default function TestSeriesExplorer({
                             setStatusFilter('all');
                             setSearchQuery('');
                           }}
-                          className="min-h-[42px] px-5 rounded-[10px] bg-[#C24E0A] text-white font-bold text-sm cursor-pointer rp-keep-white"
+                          className="min-h-[42px] px-5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer rp-keep-white"
                         >
                           Show All {baseContentItems.length} Tests
                         </button>

@@ -11,11 +11,11 @@
   color-scheme: only light;
   --rp-navy: #102a43;
   --rp-navy-deep: #0d2238;
-  --rp-orange: #c24e0a;
-  --rp-orange-hover: #b34a08;
+  --rp-orange: #ea580c;
+  --rp-orange-hover: #c24e0a;
   --rp-orange-soft: #fff3ec;
   --rp-link: #1d6fb8;
-  --rp-green: #1e7a46;
+  --rp-green: #16a34a;
   --rp-canvas: #ffffff;
   --rp-surface: #ffffff;
   --rp-surface-elevated: #f7f9fb;
@@ -962,12 +962,12 @@ dialog::backdrop {
 /* Phase 2 exceptions: gradients, backdrops, solid-button text, radius. */
 /* Legacy gradient surfaces become flat white cards; gradient elements that
    carried white text (banners/headers) become navy chrome instead. */
-:root [class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber) {
+:root [class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber):not(.rp-keep-dark) {
   background-image: none;
   background-color: #ffffff;
 }
-:root [class*="bg-gradient-to-"].text-white:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber) {
-  background-color: #102a43;
+:root [class*="bg-gradient-to-"].text-white:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber):not(.rp-keep-dark) {
+  background-color: #181b22;
   color: #ffffff;
 }
 /* Modal/drawer backdrops stay dark translucent, not white. */
@@ -979,6 +979,9 @@ dialog::backdrop {
 /* White text stays white on solid coloured buttons/badges and navy chrome. */
 :root .text-white[class*="bg-orange-"],
 :root .text-white[class*="bg-[#C24E0A]"],
+:root .text-white[class*="bg-[#EA580C]"],
+:root .text-white[class*="bg-[#181B22]"],
+:root .text-white[class*="bg-[#21252F]"],
 :root .text-white[class*="bg-[#102A43]"],
 :root .text-white[class*="bg-teal-5"],
 :root .text-white[class*="bg-teal-6"],
@@ -1000,6 +1003,9 @@ dialog::backdrop {
 :root .text-white[class*="bg-cyan-6"],
 :root .text-white[class*="bg-sky-6"],
 :root [class*="bg-orange-"] .text-white,
+:root [class*="bg-[#C24E0A]"] .text-white,
+:root [class*="bg-[#EA580C]"] .text-white,
+:root [class*="bg-[#181B22]"] .text-white,
 :root [class*="bg-[#102A43]"] .text-white,
 :root [class*="bg-gradient-to-"].text-white .text-white {
   color: #ffffff;
@@ -1673,13 +1679,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background-color: #0B1526;
 }
 :root.dark [class~="bg-[#0B2A3F]"] {
-  background-color: #0B2A3F;
+  background-color: #181B22;
 }
 :root.dark [class~="hover:bg-[#0D2238]"]:hover {
-  background-color: #0D2238;
+  background-color: #1E2430;
 }
 :root.dark [class~="bg-[#102A43]"] {
-  background-color: #102A43;
+  background-color: #181B22;
 }
 :root.dark [class~="bg-[#F2F4F7]"],
 :root.dark [class~="bg-[#F6F8F9]"],
@@ -1694,14 +1700,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background-color: #155A94;
 }
 :root.dark [class~="bg-[#F6F8FC]"] {
-  background-color: #162239;
+  background-color: #0B0E14;
 }
 :root.dark [class~="bg-[#EAF2FF]"] {
-  background-color: #162339;
+  background-color: #141B29;
 }
 :root.dark [class~="bg-[#F5F8FC]"],
 :root.dark [class~="hover:bg-[#F5F8FC]"]:hover {
-  background-color: #162539;
+  background-color: #0B0E14;
 }
 :root.dark [class~="bg-[#EAF2FB]"],
 :root.dark [class~="bg-[#EEF3F9]"],
