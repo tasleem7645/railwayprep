@@ -1,7 +1,7 @@
 {
-  "version": "1.0.5",
-  "versionCode": 6,
+  "version": "1.0.6",
+  "versionCode": 7,
   "apkUrl": "/downloads/railwayprep.apk",
-  "sizeBytes": 4686204,
-  "notes": "Fixes in-app updates so new versions download inside the app, and keeps Google sign-in working. Updating is optional \u2014 the app keeps working without it, and your tests, notes and quiz already update automatically."
+  "sizeBytes": 4682039,
+  "notes": "Fixes the in-app update install step so the install screen opens reliably, with clear guidance if Android asks for permission. Updating is optional \u2014 the app keeps working without it, and your tests, notes and quiz already update automatically."
 }
