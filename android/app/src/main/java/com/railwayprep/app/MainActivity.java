@@ -36,7 +36,14 @@ import java.io.File;
  *    inside the app instead of silently doing nothing;
  *  - a small JS bridge (window.RailwayPrepNative) the website update
  *    banner uses to download the new APK in-app with progress and then
- *    open the Android install screen;
+ *    open the Android install screen, and the login page uses for Google
+ *    sign-in: openExternalUrl() opens the OAuth page in the system
+ *    browser and the auth deep link is handed back to the page through
+ *    window.__rpAuthCallback / consumeAuthCallbackUrl(). The Capacitor
+ *    Browser/App plugins cannot be used for this: the app loads the live
+ *    website (a remote page), where Capacitor injects the plugin proxies
+ *    without the bridge function behind them, so plugin calls failed with
+ *    "w.Capacitor.nativePromise is not a function";
  *  - a back-button handler: history back when possible, otherwise the
  *    app minimises instead of trapping the student;
  *  - status bar colour matching the site theme.
@@ -45,10 +52,13 @@ public class MainActivity extends BridgeActivity {
 
     private long updateDownloadId = -1;
     private BroadcastReceiver downloadReceiver;
+    // Google sign-in deep link waiting for the web page to collect it.
+    private String pendingAuthCallbackUrl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        captureAuthCallback(getIntent());
 
         // Status bar in the site navy, with light icons.
         getWindow().setStatusBarColor(Color.parseColor("#102A43"));
@@ -96,6 +106,48 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        captureAuthCallback(intent);
+        deliverAuthCallback();
+    }
+
+    /** Remember a Google sign-in deep link (com.railwayprep.app://auth-callback?...). */
+    private void captureAuthCallback(Intent intent) {
+        try {
+            Uri data = intent != null ? intent.getData() : null;
+            if (data != null
+                && "com.railwayprep.app".equals(data.getScheme())
+                && "auth-callback".equals(data.getHost())) {
+                pendingAuthCallbackUrl = data.toString();
+            }
+        } catch (Exception ignored) {}
+    }
+
+    /** Push a pending auth deep link into the page, if it is listening. */
+    private void deliverAuthCallback() {
+        if (pendingAuthCallbackUrl == null || pendingAuthCallbackUrl.isEmpty()) return;
+        final String url = pendingAuthCallbackUrl;
+        runOnUiThread(() -> {
+            WebView wv = getBridge().getWebView();
+            if (wv != null) {
+                // Clear the pending URL only once the page confirms it
+                // received it; otherwise consumeAuthCallbackUrl() on the
+                // next focus/startup still delivers it exactly once.
+                String js = "(function(){if(window.__rpAuthCallback){"
+                    + "window.__rpAuthCallback(" + org.json.JSONObject.quote(url)
+                    + ");return 'ok';}return '';})()";
+                wv.evaluateJavascript(js, value -> {
+                    if (value != null && value.contains("ok")) {
+                        pendingAuthCallbackUrl = "";
+                    }
+                });
+            }
+        });
+    }
+
+    @Override
     public void onDestroy() {
         if (downloadReceiver != null) {
             try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) {}
@@ -108,6 +160,34 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void downloadUpdate(String url) {
             runOnUiThread(() -> startApkDownload(url));
+        }
+
+        /**
+         * Open a URL in the system browser (Google sign-in, app v1.0.4+).
+         * Google blocks OAuth inside WebViews, so the login page sends
+         * the student to the browser and the deep link brings them back.
+         */
+        @JavascriptInterface
+        public void openExternalUrl(String url) {
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    intent.addCategory(Intent.CATEGORY_BROWSABLE);
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                        "Could not open the browser. Please log in with your email and password.",
+                        Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        /** Hand the pending Google sign-in deep link to the page, once. */
+        @JavascriptInterface
+        public String consumeAuthCallbackUrl() {
+            String url = pendingAuthCallbackUrl;
+            pendingAuthCallbackUrl = "";
+            return url != null ? url : "";
         }
 
         @JavascriptInterface

@@ -191,7 +191,8 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
       });
       if (error) throw error;
     } catch (err) {
-      setErrorMsg(err.message || 'Google login failed. Check Supabase Google Auth settings.');
+      // Never show a raw technical error to students.
+      setErrorMsg('Google sign-in could not be completed. Please try again, or log in with your email and password below.');
       setLoading(false);
     }
   };

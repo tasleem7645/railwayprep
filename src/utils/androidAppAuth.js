@@ -1,8 +1,14 @@
 // Google sign-in inside the RailwayPrep Android app.
 //
 // Google does not allow OAuth inside an embedded WebView, so the app must
-// open the Supabase Google OAuth page in the system browser (Chrome Custom
-// Tab via the Capacitor Browser plugin) and come back through a deep link:
+// open the Supabase Google OAuth page in the system browser and come back
+// through a deep link. This deliberately does NOT use the Capacitor
+// Browser/App plugins: the app loads the live website (a remote page), and
+// on remote pages Capacitor injects the plugin proxies without the bridge
+// function behind them, so every plugin call failed with
+// "w.Capacitor.nativePromise is not a function". Instead the app's own
+// native bridge (window.RailwayPrepNative, app v1.0.4+) opens the browser
+// and hands the deep link back to this page:
 //
 //   app WebView --(PKCE signInWithOAuth, skipBrowserRedirect)--> OAuth URL
 //   Custom Tab  --> Google --> Supabase --> https://railwayprep.com/?appauth=callback&code=...
@@ -39,18 +45,30 @@ function getPkceClient() {
   return pkceClient;
 }
 
+function nativeBridge() {
+  try {
+    return window.RailwayPrepNative || null;
+  } catch {
+    return null;
+  }
+}
+
+// A Capacitor plugin is only usable when the bridge function behind its
+// proxy actually exists. On the remote page the app loads, the proxies are
+// injected without it, and calling them throws a technical error.
 function capacitorPlugin(name) {
   try {
+    if (typeof window.Capacitor?.nativePromise !== 'function') return null;
     return window.Capacitor?.Plugins?.[name] || null;
   } catch {
     return null;
   }
 }
 
-// Start Google sign-in from inside the Android app. Opens the OAuth page
-// in a Chrome Custom Tab when the Browser plugin is present (app v1.0.2+);
-// older app versions fall back to a normal navigation, which Capacitor
-// hands to the system browser.
+// Start Google sign-in from inside the Android app. App v1.0.4+ opens the
+// OAuth page in the system browser through its own native bridge; older
+// apps fall back to a normal navigation, which the app hands to the
+// system browser because the OAuth host is external.
 export async function startGoogleSignInInApp() {
   const { data, error } = await getPkceClient().auth.signInWithOAuth({
     provider: 'google',
@@ -59,9 +77,14 @@ export async function startGoogleSignInInApp() {
       skipBrowserRedirect: true,
     },
   });
-  if (error) throw error;
+  if (error) throw new Error('Google sign-in could not be started. Please try again, or log in with your email and password.');
   if (!data?.url) throw new Error('Google sign-in could not be started. Please try again.');
 
+  const bridge = nativeBridge();
+  if (bridge?.openExternalUrl) {
+    bridge.openExternalUrl(data.url);
+    return;
+  }
   const browser = capacitorPlugin('Browser');
   if (browser?.open) {
     await browser.open({ url: data.url });
@@ -151,8 +174,32 @@ export function initAndroidAppAuthCallback() {
   if (typeof window === 'undefined' || !isAndroidApp()) return;
   try {
     showStoredAuthError();
+
+    // App v1.0.4+ delivers the deep link through its own native bridge:
+    // it calls window.__rpAuthCallback(url) when the link arrives, and
+    // also keeps the URL for consumeAuthCallbackUrl() so a callback that
+    // arrived before this page finished loading is not lost.
+    window.__rpAuthCallback = (url) => handleAuthCallbackUrl(url);
+    const checkNativeCallback = () => {
+      try {
+        const bridge = nativeBridge();
+        const pending = bridge?.consumeAuthCallbackUrl
+          ? bridge.consumeAuthCallbackUrl()
+          : '';
+        if (pending) handleAuthCallbackUrl(pending);
+      } catch { /* bridge unavailable on older apps */ }
+    };
+    checkNativeCallback();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'hidden') checkNativeCallback();
+    });
+    window.addEventListener('focus', checkNativeCallback);
+    window.addEventListener('pageshow', checkNativeCallback);
+
+    // Capacitor App plugin only when its bridge really works (see
+    // capacitorPlugin above); on remote pages it does not.
     const app = capacitorPlugin('App');
-    if (!app?.addListener) return; // Older app version without the plugin.
+    if (!app?.addListener) return;
     app.addListener('appUrlOpen', (event) => {
       handleAuthCallbackUrl(event?.url);
     });
