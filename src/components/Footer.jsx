@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Send, Smartphone } from 'lucide-react';
-import { isAndroidApp } from '../utils/appUpdateCheck';
+import { getInstalledAppVersion, isAndroidApp } from '../utils/appUpdateCheck';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
 // Stitch Option A light footer (user-approved reference pic):
@@ -56,6 +56,16 @@ const LEGAL_LINKS = [
 
 export default function Footer({ onNavigateTab }) {
   const { community } = MONETIZATION_CONFIG;
+  // Installed Android app version (support screenshots). The native
+  // bridge can appear a moment after load, so re-read briefly.
+  const [appVersion, setAppVersion] = useState(() => getInstalledAppVersion());
+  useEffect(() => {
+    if (!isAndroidApp()) return undefined;
+    const read = () => setAppVersion(getInstalledAppVersion());
+    read();
+    const timers = [2000, 5000].map((d) => setTimeout(read, d));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   const handleAnchorNav = (e, tab) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -162,6 +172,11 @@ export default function Footer({ onNavigateTab }) {
           <p className="text-[12.5px] text-[#7A8A99] whitespace-nowrap">
             Available in English &amp; हिन्दी
           </p>
+          {appVersion && (
+            <p className="text-[12.5px] font-semibold text-[#7A8A99] whitespace-nowrap">
+              App version {appVersion}
+            </p>
+          )}
         </div>
 
         <p className="mt-3 text-[11.5px] leading-relaxed text-[#98A2AD]">

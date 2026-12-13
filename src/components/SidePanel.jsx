@@ -16,7 +16,7 @@ import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
-import { isAndroidApp } from '../utils/appUpdateCheck';
+import { getInstalledAppVersion, isAndroidApp } from '../utils/appUpdateCheck';
 
 
 /**
@@ -87,6 +87,17 @@ export default function SidePanel({
   }, []);
   const isDesktop = variant === 'desktop';
   const [nowMs, setNowMs] = useState(() => Date.now());
+  // Installed Android app version, shown at the panel foot so the exact
+  // version on the phone is always visible (support screenshots). The
+  // native bridge can appear a moment after load, so re-read briefly.
+  const [appVersion, setAppVersion] = useState(() => getInstalledAppVersion());
+  useEffect(() => {
+    if (!isAndroidApp()) return undefined;
+    const read = () => setAppVersion(getInstalledAppVersion());
+    read();
+    const timers = [2000, 5000].map((d) => setTimeout(read, d));
+    return () => timers.forEach(clearTimeout);
+  }, [open]);
 
   useEffect(() => {
     if (isDesktop || !open) return undefined;
@@ -648,6 +659,11 @@ export default function SidePanel({
           <p className={`mt-0.5 text-center text-[12px] ${t.muted}`}>
             Struggle → Practice → Improve → <span className="text-[#C24E0A] font-bold">Success</span>
           </p>
+          {appVersion && (
+            <p className={`mt-1.5 text-center text-[12px] font-semibold ${t.muted}`}>
+              App version {appVersion}
+            </p>
+          )}
         </div>
 
         {/* Pass Pro sticky bottom */}

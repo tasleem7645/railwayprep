@@ -107,7 +107,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/') || url.pathname === '/ads.txt' || url.pathname === '/version.json' || url.pathname === '/sw.js') return; // network-only, never cached
+  if (url.pathname.startsWith('/api/') || url.pathname === '/ads.txt' || url.pathname === '/version.json' || url.pathname === '/app-version.json' || url.pathname === '/sw.js') return; // network-only, never cached
 
   if (req.mode === 'navigate' || url.pathname === '/live_notices_cache.json') {
     event.respondWith(

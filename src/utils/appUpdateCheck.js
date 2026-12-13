@@ -54,31 +54,42 @@ export function isAndroidApp() {
   }
 }
 
-// The version actually installed on the phone, from every signal we
-// have: the native bridge, the appv launch marker, and the remembered
-// version. Any one signal can be missing or stale — the bridge may not
-// be visible yet when the page first loads, SPA navigation drops the
-// appv query, and the remembered version lags behind an in-place
-// update. So the installed version is the NEWEST signal: if any signal
-// already says the latest version, the banner must never show, even
-// when another signal still remembers the old one.
-function getInstalledVersion() {
-  const signals = [];
-  const addSignal = (value) => {
+// The version actually installed on the phone. The native bridge is
+// ground truth (it reads the installed package version), so when it is
+// visible its answer wins outright — a remembered newer version must
+// not hide a genuine update, and a remembered older version must not
+// resurrect the banner after updating. When the bridge is not visible
+// yet (it can appear a moment after the page loads, and old apps have
+// none), fall back to the newest of the appv launch marker and the
+// remembered version: SPA navigation drops the appv query, and the
+// remembered version lags behind an in-place update, so if either
+// signal already says the latest version the banner must not show.
+export function getInstalledAppVersion() {
+  const clean = (value) => {
     const version = String(value || '').trim();
-    if (/^\d+(\.\d+)*$/.test(version)) signals.push(version);
+    return /^\d+(\.\d+)*$/.test(version) ? version : null;
   };
+  let bridgeVersion = null;
   try {
     if (window.RailwayPrepNative && window.RailwayPrepNative.appVersion) {
-      addSignal(window.RailwayPrepNative.appVersion());
+      bridgeVersion = clean(window.RailwayPrepNative.appVersion());
+    }
+  } catch {}
+  if (bridgeVersion) {
+    try { localStorage.setItem(APP_VERSION_KEY, bridgeVersion); } catch {}
+    return bridgeVersion;
+  }
+  const signals = [];
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('app') === 'android') {
+      const marker = clean(params.get('appv'));
+      if (marker) signals.push(marker);
     }
   } catch {}
   try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('app') === 'android') addSignal(params.get('appv'));
-  } catch {}
-  try {
-    addSignal(localStorage.getItem(APP_VERSION_KEY));
+    const remembered = clean(localStorage.getItem(APP_VERSION_KEY));
+    if (remembered) signals.push(remembered);
   } catch {}
   if (!signals.length) return null;
   const newest = signals.reduce((best, version) =>
@@ -87,6 +98,10 @@ function getInstalledVersion() {
   // visible, appv query gone) cannot fall back to the old version.
   try { localStorage.setItem(APP_VERSION_KEY, newest); } catch {}
   return newest;
+}
+
+function getInstalledVersion() {
+  return getInstalledAppVersion();
 }
 
 function compareVersions(a, b) {
@@ -176,6 +191,7 @@ export function initAndroidAppUpdateCheck() {
           '<div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between">' +
             '<span style="font-size:14px;line-height:1.5">' +
               '<strong>App update available (v' + latest.version + ')' + sizeMb + '.</strong><br>' +
+              'You are on v' + installed + '.<br>' +
               'Your tests, notes and quiz already update automatically. ' +
               'Updating the app is optional — it keeps working without it.' +
             '</span>' +
