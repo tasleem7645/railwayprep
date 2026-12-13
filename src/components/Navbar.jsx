@@ -75,7 +75,7 @@ export default function Navbar({
               decoding="sync"
               className="w-8 h-8 sm:w-[34px] sm:h-[34px] rounded-[9px] object-cover shadow-sm"
             />
-            <span className="font-display text-[16px] sm:text-[18px] font-extrabold tracking-tight text-[#102A43] whitespace-nowrap">
+            <span className={`font-display text-[16px] sm:text-[18px] font-extrabold tracking-tight text-[#102A43] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
               RailwayPrep
             </span>
           </button>
@@ -192,9 +192,14 @@ export default function Navbar({
               type="button"
               onClick={onOpenPassPro}
               aria-label={hasPassPro ? `${resolvePassType(profile).label} active` : 'Get Pass Pro'}
-              className="flex items-center h-10 px-3 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap"
+              className="flex items-center h-10 px-2.5 sm:px-4 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[13.5px] font-bold shadow-[0_4px_14px_rgba(194,78,10,0.28)] cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
             >
-              {hasPassPro ? `${resolvePassType(profile).shortLabel} Active` : 'Get Pass Pro'}
+              {hasPassPro ? (
+                <>
+                  <span className="sm:hidden">{resolvePassType(profile).shortLabel}</span>
+                  <span className="hidden sm:inline">{`${resolvePassType(profile).shortLabel} Active`}</span>
+                </>
+              ) : 'Get Pass Pro'}
             </button>
           </div>
         </div>

@@ -189,13 +189,31 @@ export function initAndroidAppUpdateCheck() {
         };
 
         updateBtn.addEventListener('click', () => {
-          if (window.RailwayPrepNative && window.RailwayPrepNative.downloadUpdate) {
-            // In-app download with progress, then the install screen.
+          let bridgeStarted = false;
+          try {
+            if (window.RailwayPrepNative && window.RailwayPrepNative.downloadUpdate) {
+              // In-app download with progress, then the install screen.
+              updateBtn.disabled = true;
+              updateBtn.textContent = 'Downloading…';
+              barWrap.style.display = 'block';
+              progressText.textContent = 'Starting download…';
+              window.RailwayPrepNative.downloadUpdate(apkUrl);
+              bridgeStarted = true;
+            }
+          } catch {
+            bridgeStarted = false;
+          }
+          if (bridgeStarted) {
+            // Download is running inside the app.
+          } else if (compareVersions(installed, '1.0.3') >= 0) {
+            // App v1.0.3+ has a native WebView download listener even if
+            // the JS bridge is not visible on this page, so a same-host
+            // APK link downloads inside the app and opens the install
+            // screen — no browser involved.
             updateBtn.disabled = true;
             updateBtn.textContent = 'Downloading…';
-            barWrap.style.display = 'block';
-            progressText.textContent = 'Starting download…';
-            window.RailwayPrepNative.downloadUpdate(apkUrl);
+            progressText.textContent = 'Downloading update inside the app…';
+            window.location.href = apkUrl;
           } else {
             // Old app without a download handler: open the APK in the
             // phone browser (different host => external), which

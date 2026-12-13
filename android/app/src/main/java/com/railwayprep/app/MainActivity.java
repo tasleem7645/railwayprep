@@ -74,6 +74,20 @@ public class MainActivity extends BridgeActivity {
         // Bridge used by the in-app update banner.
         webView.addJavascriptInterface(new NativeBridge(), "RailwayPrepNative");
 
+        // BridgeActivity.onCreate() has already started loading the live
+        // website by the time we get here, and Android only exposes a
+        // JavaScript interface to pages loaded after it is registered.
+        // The site is a single-page app, so without this reload the first
+        // (and usually only) document never sees window.RailwayPrepNative:
+        // the update banner then fell back to opening the APK download in
+        // the phone browser, and the installed version could not be read.
+        // Reloading the same start URL once, under the splash screen,
+        // guarantees the bridge is present from the first page.
+        String serverUrl = getBridge().getServerUrl();
+        if (serverUrl != null && !serverUrl.isEmpty()) {
+            webView.loadUrl(serverUrl);
+        }
+
         // Back: go back in history if we can; on the home screen,
         // minimise the app instead of doing nothing.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

@@ -28,6 +28,22 @@ export async function onRequest(context) {
     base64 += (await res.text()).trim();
   }
 
+  // Name the downloaded file with its version (railwayprep-v1.0.5.apk)
+  // so students do not end up with confusing "railwayprep (5).apk"
+  // duplicates and can tell which file is the newest.
+  let fileName = 'railwayprep.apk';
+  try {
+    const versionRes = await env.ASSETS.fetch(
+      new Request(`${origin}/app-version.json`)
+    );
+    if (versionRes.ok) {
+      const { version } = await versionRes.json();
+      if (/^\d+(\.\d+)*$/.test(String(version || ''))) {
+        fileName = `railwayprep-v${version}.apk`;
+      }
+    }
+  } catch {}
+
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i += 1) {
@@ -37,7 +53,7 @@ export async function onRequest(context) {
   return new Response(bytes, {
     headers: {
       'Content-Type': 'application/vnd.android.package-archive',
-      'Content-Disposition': 'attachment; filename="railwayprep.apk"',
+      'Content-Disposition': `attachment; filename="${fileName}"`,
       'Content-Length': String(bytes.length),
       'Cache-Control': 'public, max-age=3600',
     },

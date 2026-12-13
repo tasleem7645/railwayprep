@@ -268,11 +268,29 @@
       + 'or press your phone back button.';
     var btn = document.getElementById('downloadBtn');
     btn.addEventListener('click', function (e) {
-      if (window.RailwayPrepNative && window.RailwayPrepNative.downloadUpdate) {
+      var started = false;
+      try {
+        if (window.RailwayPrepNative && window.RailwayPrepNative.downloadUpdate) {
+          e.preventDefault();
+          btn.textContent = 'Downloading update…';
+          window.RailwayPrepNative.downloadUpdate(
+            new URL(btn.getAttribute('href'), location.origin).href);
+          started = true;
+        }
+      } catch (err) { started = false; }
+      if (started) return;
+      // App v1.0.3+ downloads same-host APK links inside the app via its
+      // native download listener, even if the JS bridge is not visible
+      // on this page. Only older apps need the browser route.
+      var installed = '';
+      try { installed = localStorage.getItem('railwayprep_android_app_version') || ''; } catch (err) {}
+      var parts = installed.split('.').map(function (n) { return parseInt(n, 10) || 0; });
+      var hasDownloadHandler = (parts[0] > 1)
+        || (parts[0] === 1 && (parts[1] > 0 || (parts[2] || 0) >= 3));
+      if (hasDownloadHandler) {
         e.preventDefault();
         btn.textContent = 'Downloading update…';
-        window.RailwayPrepNative.downloadUpdate(
-          new URL(btn.getAttribute('href'), location.origin).href);
+        location.href = new URL(btn.getAttribute('href'), location.origin).href;
       } else {
         e.preventDefault();
         location.href = 'https://www.railwayprep.com/downloads/railwayprep.apk';

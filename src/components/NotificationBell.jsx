@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Bell } from 'lucide-react';
+import { Bell, X } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 
 export default function NotificationBell({ user = null, profile = null }) {
@@ -56,8 +56,14 @@ export default function NotificationBell({ user = null, profile = null }) {
         {unread > 0 && <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24E0A] text-white text-[10px] font-black flex items-center justify-center">{unread}</span>}
       </button>
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-[min(92vw,360px)] max-h-[75vh] overflow-auto rounded-2xl bg-white border border-[#DFE3E8] shadow-xl p-4 space-y-3">
-          <h2 className="font-extrabold text-[#102A43]">Notifications</h2>
+        <div className="rp-notification-panel fixed inset-x-3 top-[calc(env(safe-area-inset-top,0px)+60px)] z-50 max-h-[calc(100dvh-76px)] overflow-auto rounded-2xl bg-white border border-[#DFE3E8] shadow-xl p-4 space-y-3 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[360px] sm:max-h-[75vh]">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-extrabold text-[#102A43]">Notifications</h2>
+            <button type="button" aria-label="Close notifications" onClick={() => setOpen(false)}
+              className="min-w-[36px] min-h-[36px] -mr-1 flex items-center justify-center rounded-lg text-[#5B6570] hover:bg-[#EEF3F8] hover:text-[#102A43] cursor-pointer touch-manipulation">
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
+          </div>
           {personal.map((n) => (
             <a key={n.id} href={n.link || '#'} onClick={(e) => { if (!n.link) e.preventDefault(); }}
               className={`block rounded-xl border p-3 ${n.kind === 'admin_pending' ? 'bg-[#FFF5F4] border-2 border-[#B42318]' : n.kind === 'group_attempt' ? 'bg-[#FFF7F0] border-[#F3C9A8]' : 'bg-[#F7FAFC] border-[#E4EAF1]'}`}>

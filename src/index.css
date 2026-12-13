@@ -2562,3 +2562,12 @@ html.rp-android-app .rp-app-header {
 html.rp-android-app .rp-app-drawer {
   padding-top: max(env(safe-area-inset-top, 0px), 32px);
 }
+/* Notification panel is fixed below the header on phones; in the app the
+   header sits under the status bar, so push the panel down by the same
+   safe-area amount or it would cover the header. */
+@media (max-width: 639px) {
+  html.rp-android-app .rp-notification-panel {
+    top: calc(max(env(safe-area-inset-top, 0px), 32px) + 60px);
+    max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), 32px) - 76px);
+  }
+}
