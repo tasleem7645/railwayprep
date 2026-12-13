@@ -2,678 +2,959 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Award,
-  BarChart3,
   BookOpen,
-  Check,
+  Calculator,
   CheckCircle2,
-  ClipboardList,
-  Clock,
+  ChevronLeft,
+  ChevronRight,
+  FileCheck2,
   FileText,
   Flame,
-  Newspaper,
+  Layers,
   Play,
+  Radio,
   Sparkles,
+  Target,
+  TrendingUp,
   Zap,
 } from 'lucide-react';
+import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../constants';
 import { FEATURED_HOME_TESTS, HOME_EXAM_TEST_COUNTS } from '../data/featuredHomeTests';
-import { NAV_EXAMS, examFromGoal } from './navigation/navData';
-import { useLiveCatalog } from './useLiveCatalog';
+import { loadPyqProgress } from '../utils/pyqProgress';
 import {
   createLiveTestPayload,
   formatCountdown,
   getLiveTestSchedule,
 } from '../utils/liveTestSchedule';
+import { useLiveCatalog } from './useLiveCatalog';
 import { useLiveRegistration } from './useLiveRegistration';
-import StreakCard from './StreakCard';
-import ContinueReadingCard from './ContinueReadingCard';
-import RankChangeBanner from './answerKey/RankChangeBanner';
-import PassProBanner from './PassProBanner';
-import HomeBannerPro from './HomeBannerPro';
-import { examById, loadExamPreferences } from '../utils/examPreferences';
+import { examFromGoal } from './navigation/navData';
 
-// Homepage rebuilt to match the approved Stitch Option A picture exactly:
-// hero + performance snapshot, exam cards, live card, four feature cards,
-// popular tests + continue learning, Pass Pro banner. Nothing else.
-// Honest data only: snapshot/continue show the student's real local data;
-// guests see the same panel clearly labelled "Sample preview".
-
-const ORANGE = 'bg-[#C24E0A] hover:bg-[#A84308]';
-const EXAM_CARDS = [
-  { id: 'ntpc', title: 'RRB NTPC' },
-  { id: 'alp', title: 'RRB ALP' },
-  { id: 'groupd', title: 'Group D' },
-  { id: 'rpf', title: 'RPF SI/Const.' },
-  { id: 'technician', title: 'Technician' },
-  { id: 'je', title: 'RRB JE' },
-];
-
-function TrainArt({ className = '' }) {
-  return (
-    <svg viewBox="0 0 220 90" className={className} aria-hidden="true" fill="none">
-      <rect x="18" y="18" width="184" height="46" rx="23" fill="#fff" stroke="#102A43" strokeWidth="3" />
-      <rect x="42" y="30" width="34" height="18" rx="4" fill="#DCEBFA" stroke="#102A43" strokeWidth="2.5" />
-      <rect x="86" y="30" width="34" height="18" rx="4" fill="#DCEBFA" stroke="#102A43" strokeWidth="2.5" />
-      <rect x="130" y="30" width="34" height="18" rx="4" fill="#DCEBFA" stroke="#102A43" strokeWidth="2.5" />
-      <path d="M18 56h184" stroke="#C24E0A" strokeWidth="4" />
-      <circle cx="58" cy="72" r="7" fill="#fff" stroke="#102A43" strokeWidth="3" />
-      <circle cx="162" cy="72" r="7" fill="#fff" stroke="#102A43" strokeWidth="3" />
-      <path d="M8 82h204" stroke="#B9C9DA" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
+function getProgressBarTone(pct) {
+  if (pct >= 75) {
+    return {
+      text: 'text-[#16A34A] dark:text-[#22C55E]',
+      fill: 'bg-[#16A34A] dark:bg-[#22C55E]',
+    };
+  }
+  if (pct >= 66) {
+    return {
+      text: 'text-[#2563EB] dark:text-[#38BDF8]',
+      fill: 'bg-[#2563EB] dark:bg-[#38BDF8]',
+    };
+  }
+  if (pct >= 60) {
+    return {
+      text: 'text-[#D97706] dark:text-[#F59E0B]',
+      fill: 'bg-[#D97706] dark:bg-[#F59E0B]',
+    };
+  }
+  return {
+    text: 'text-[#DC2626] dark:text-[#EF4444]',
+    fill: 'bg-[#DC2626] dark:bg-[#EF4444]',
+  };
 }
 
-function SnapshotCard({ attemptSummaries, studyStreak, slot, nowMs, onStartLive, onOpenLiveTests, loadingTestId }) {
-  const attempts = useMemo(
-    () => Object.values(attemptSummaries || {}).filter(Boolean).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)),
-    [attemptSummaries]
-  );
-  const real = attempts.length > 0;
-  const last5 = real ? attempts.slice(0, 5).reverse() : null;
-  const bars = real
-    ? last5.map((a) => Math.max(8, Math.min(100, ((a.score || 0) / (a.totalMarks || 100)) * 100)))
-    : [38, 48, 44, 58, 82];
-  const latest = real ? attempts[0] : null;
-  const prev = real && attempts[1] ? attempts[1] : null;
-  const latestPct = real ? ((latest.score || 0) / (latest.totalMarks || 100)) * 100 : 78.4;
-  const delta = prev ? latestPct - ((prev.score || 0) / (prev.totalMarks || 100)) * 100 : 6.2;
-  const streak = real || studyStreak?.currentStreak ? studyStreak?.currentStreak || 0 : 12;
-  const subjects = real
-    ? [
-        { label: 'Accuracy', value: Math.round(latest.accuracy || 0), color: '#1E7A46' },
-        { label: 'Correct answers', value: Math.round(((latest.correctCount || 0) / Math.max(1, (latest.correctCount || 0) + (latest.wrongCount || 0))) * 100), color: '#102A43' },
-        { label: 'Score', value: Math.round(latestPct), color: '#C24E0A' },
-        { label: 'Target progress', value: Math.min(100, Math.round((latestPct / 80) * 100)), color: '#33506E' },
-      ]
-    : [
-        { label: 'Mathematics', value: 82, color: '#1E7A46' },
-        { label: 'General Intelligence', value: 86, color: '#102A43' },
-        { label: 'General Science', value: 74, color: '#C24E0A' },
-        { label: 'General Awareness', value: 68, color: '#33506E' },
-      ];
-  const liveMs = slot ? Math.max(0, (slot.state === 'upcoming' ? slot.startsAtMs : slot.endsAtMs) - nowMs) : 0;
-
-  return (
-    <div className="bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_10px_34px_rgba(16,42,67,0.10)] p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-[10.5px] font-bold tracking-[0.14em] text-[#68707A]">
-            PERFORMANCE SNAPSHOT{!real && <span className="ml-2 px-1.5 py-0.5 rounded bg-[#FFF3EC] text-[#B34A08] tracking-normal normal-case">Sample preview</span>}
-          </p>
-          <h2 className="mt-1 text-[17px] font-bold text-[#102A43]">RRB NTPC CBT-1 Analytics</h2>
-        </div>
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EAF1F8] text-[11.5px] font-semibold text-[#33506E]">
-          <Flame className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" /> {streak}-Day Streak
-        </span>
-      </div>
-
-      <div className="mt-4 grid grid-cols-1 min-[480px]:grid-cols-[1fr_1.25fr] gap-5">
-        <div className="rounded-xl bg-[#EEF4FB] p-3.5">
-          <p className="text-[10px] font-bold tracking-[0.12em] text-[#68707A]">SCORE TREND</p>
-          <p className="mt-1 text-[26px] font-extrabold text-[#102A43] leading-none tabular-nums">
-            {real ? Number(latest.score || 0).toFixed(1) : '78.4'}
-            <span className={`ml-1.5 align-middle text-[12px] font-bold ${delta >= 0 ? 'text-[#1E7A46]' : 'text-[#B42318]'}`}>
-              {delta >= 0 ? '+' : ''}{delta.toFixed(1)}%
-            </span>
-          </p>
-          <p className="mt-1 text-[11px] text-[#68707A]">{real ? `Last ${bars.length} mock${bars.length > 1 ? 's' : ''}` : 'Last 5 CBT-1 Mocks'}</p>
-          <div className="mt-3 flex items-end gap-2 h-16" aria-hidden="true">
-            {bars.map((h, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                <div
-                  className={`w-full rounded-t-md ${i === bars.length - 1 ? 'bg-[#102A43]' : 'bg-[#B9D2EC]'}`}
-                  style={{ height: `${Math.max(10, h * 0.55)}px` }}
-                />
-                <span className="text-[10px] text-[#68707A]">M{i + 1}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <div className="flex items-center justify-between">
-            <p className="text-[10px] font-bold tracking-[0.12em] text-[#68707A]">{real ? 'YOUR LAST MOCK' : 'SUBJECT ACCURACY'}</p>
-            <p className="text-[11px] text-[#68707A]">Target: 80%</p>
-          </div>
-          <div className="mt-2.5 space-y-3">
-            {subjects.map((s) => (
-              <div key={s.label}>
-                <div className="flex justify-between text-[12.5px]">
-                  <span className="font-medium text-[#1C2733]">{s.label}</span>
-                  <span className="font-bold text-[#102A43] tabular-nums">{s.value}%</span>
-                </div>
-                <div className="mt-1 h-[5px] rounded-full bg-[#E4E9EF] overflow-hidden">
-                  <div className="h-full rounded-full" style={{ width: `${Math.min(100, s.value)}%`, background: s.color }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#EEF4FB] px-4 py-3">
-        <div className="flex-1 min-w-0">
-          <p className="flex items-center gap-2 text-[13px] font-bold text-[#102A43]">
-            <span className="shrink-0 px-2 py-0.5 rounded-full bg-[#B42318] text-white text-[10px] font-extrabold tracking-wide whitespace-nowrap">● LIVE</span>
-            <span>{slot ? `All India Live Mock — ${(slot.label || 'RRB').replace(' All-India Live Mock', '')}` : 'All India Live Mock'}</span>
-          </p>
-          <p className="mt-0.5 text-[12px] text-[#5B6570] tabular-nums">
-            {slot
-              ? `${slot.state === 'upcoming' ? 'Starts in' : slot.state === 'live' ? 'Ends in' : 'Closed'} ${slot.state !== 'closed' ? formatCountdown(liveMs) : ''} · ${slot.baseTest?.totalQuestions || 100} Qs · ${slot.baseTest?.durationMinutes || 90} Mins`
-              : 'Today · 9 AM – 9 PM'}
-          </p>
-        </div>
-        <button
-          type="button"
-          disabled={Boolean(loadingTestId)}
-          onClick={() => (slot && slot.state === 'live' ? onStartLive?.() : onOpenLiveTests?.())}
-          className={`shrink-0 min-h-[40px] px-4 rounded-lg ${ORANGE} text-white text-[13px] font-bold cursor-pointer touch-manipulation disabled:opacity-60`}
-        >
-          {slot?.state === 'upcoming' ? 'Register' : 'Start Now'}
-        </button>
-      </div>
-    </div>
-  );
+function classifySubjectBucket(rawName = '') {
+  const s = String(rawName).toLowerCase();
+  if (/math|quant|arith|algebra|trig|geom/.test(s)) return 'math';
+  if (/reason|intellig|puzzle|syllog|coding/.test(s)) return 'reas';
+  if (/science|physics|chem|bio|ncert/.test(s)) return 'sci';
+  if (/awareness|gk|current|static|polity|history|geog|econ/.test(s)) return 'ga';
+  return null;
 }
 
 export default function HomeExactA({
   selectedGoal,
   onSelectGoal,
-  examPreferences: examPreferencesProp = null,
-  studyStreak,
-  attemptSummaries,
+  attemptSummaries = [],
   railwayTests = [],
+  savedSession = null,
   savedSessions = [],
-  loadingTestId,
+  loadingTestId = null,
+  isPaidPro = false,
   onStartMock,
+  onNavigateTab,
   onResumeTest,
   onOpenPassPro,
   onOpenMistakes,
-  onSetNotesHubMode,
-  onSetActiveTab,
-  onOpenExam,
-  onNavigate,
-  getTestAccess,
   user = null,
-  onOpenAuth = null,
-  onStreakClaimed = null,
+  onOpenAuth,
+  onOpenDashboard,
+  onNavigate,
 }) {
+  const [quickAnswerUrl, setQuickAnswerUrl] = useState('');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [slidePaused, setSlidePaused] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
+
+  const { tests: catalog, catalogReady, ref: liveCatalogRef } = useLiveCatalog(railwayTests);
+
   useEffect(() => {
-    const t = setInterval(() => setNowMs(Date.now()), 1000);
-    return () => clearInterval(t);
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
   }, []);
-  const { tests: catalog, catalogReady, ref } = useLiveCatalog(railwayTests);
+
   const schedule = useMemo(
     () => (catalogReady ? getLiveTestSchedule(catalog, nowMs, 1) : null),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [catalog, catalogReady, Math.floor(nowMs / 60000)]
+    [catalogReady, catalog, nowMs]
   );
-  const slot = schedule?.today?.full
-    ? schedule.today.state === 'closed'
-      ? schedule.upcoming[0]?.full
-      : schedule.today.full
-    : null;
-  const {
-    registered,
-    source: registrationSource,
-    counts: liveCounts,
-    busy: registrationBusy,
-    toggle: toggleRegistration,
-  } = useLiveRegistration(slot?.liveTestId, { dateKey: slot?.dateKey, label: slot?.label });
+  const todaySlot = schedule?.today || null;
+  const liveReg = useLiveRegistration(todaySlot?.liveTestId, {
+    label: todaySlot?.label,
+    dateKey: todaySlot?.dateKey,
+  });
 
-  const exam = examFromGoal(selectedGoal);
-  const prefIds = (examPreferencesProp && examPreferencesProp.length ? examPreferencesProp : loadExamPreferences());
-  const prefExams = prefIds.map(examById).filter(Boolean);
-  const hasPrefs = prefExams.length > 0;
-  const prefLabels = prefExams.map((e) => e.label);
-  const prefHeadline = hasPrefs
-    ? `Crack ${prefLabels.slice(0, 2).join(' & ')}${prefLabels.length > 2 ? ` + ${prefLabels.length - 2} More Exams` : ''} with Smart Practice`
-    : 'Crack Your Railway Exam with Smart Practice';
-  const openTab = (tab) => { onSetActiveTab?.(tab, ''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const startLive = () => { if (slot) onStartMock?.(createLiveTestPayload(slot)); };
-  const toggleRegister = () => {
-    if (!slot) return;
-    toggleRegistration();
+  const activeExam = useMemo(() => examFromGoal(selectedGoal), [selectedGoal]);
+  const activeSavedSession = savedSessions?.[0] || savedSession || null;
+
+  const openAction = (tab, { search, hubMode, examId, fallbackSearch } = {}) => {
+    if (onNavigate) {
+      onNavigate({ tab, search, hubMode, examId });
+      return;
+    }
+    if (onNavigateTab) {
+      onNavigateTab(tab, fallbackSearch || {});
+    }
   };
 
-  const popular = useMemo(() => {
-    const matchPref = (t) => prefExams.some((e) => {
-      const text = `${t.exam || ''} ${t.title || ''}`.toUpperCase();
-      if (e.id === 'rrb-alp') return text.includes('ALP');
-      if (e.id.startsWith('rrb-ntpc')) return text.includes('NTPC');
-      if (e.id === 'rrb-group-d') return text.includes('GROUP D');
-      if (e.id === 'rrb-technician') return text.includes('TECHNICIAN');
-      return false;
-    });
-    const ordered = hasPrefs
-      ? [...FEATURED_HOME_TESTS.filter(matchPref), ...FEATURED_HOME_TESTS.filter((t) => !matchPref(t))]
-      : FEATURED_HOME_TESTS;
-    const free = ordered.filter((t) => t.isFreeDemo);
-    const rest = ordered.filter((t) => !t.isFreeDemo);
-    return [...free, ...rest].slice(0, 3);
+  // Offer carousel slides (1 / 3 .. 3 / 3)
+  const offerSlides = useMemo(
+    () => [
+      {
+        pill: isPaidPro ? 'PASS PRO ACTIVE' : 'LIMITED OFFER · ₹49/YEAR',
+        title: isPaidPro
+          ? 'Pass Pro Active — Full Unlimited Access'
+          : 'Pass Pro Unlimited Access — ₹49/Year Only',
+        desc: `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`,
+        cta: isPaidPro ? 'Explore All Mock Tests' : 'Unlock ₹49 Pass Pro',
+        icon: Award,
+        onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
+      },
+      {
+        pill: 'ALL-INDIA LIVE CBT',
+        title: 'Daily All-India Live Test Window (9 AM – 9 PM IST)',
+        desc: 'Compete on the daily rotating RRB NTPC, ALP, Group D & Technician shift with live ranking.',
+        cta: "Open Today's Live Test",
+        icon: Radio,
+        onClick: () => openAction('live-tests'),
+      },
+      {
+        pill: 'DIGIALM ANSWER KEY & CUTOFF',
+        title: 'Check Official Response Sheet Rank in 5 Seconds',
+        desc: 'Paste your RRB CDN link for normalized score prediction, shift difficulty & wrong-question review.',
+        cta: 'Open Answer Key Checker',
+        icon: FileCheck2,
+        onClick: () => openAction('tools/rrb-answer-key-calculator'),
+      },
+    ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [prefIds.join(',')]);
+    [isPaidPro]
+  );
 
-  const session = (savedSessions || []).find((s) => s?.testId && (s.kind || 'mock') === 'mock');
-  const sessionAnswered = session ? Object.keys(session.answers || {}).length : 0;
-  const sessionTotal = session?.testSnapshot?.totalQuestions
-    || railwayTests.find((t) => t.id === session?.testId)?.totalQuestions || 0;
-  const sessionPct = session && sessionTotal ? Math.min(100, Math.round((sessionAnswered / sessionTotal) * 100)) : 0;
-  const sessionTitle = session?.testTitle || session?.testSnapshot?.title
-    || railwayTests.find((t) => t.id === session?.testId)?.title || '';
+  useEffect(() => {
+    if (slidePaused) return undefined;
+    const id = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % offerSlides.length);
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [slidePaused, offerSlides.length]);
 
-  const features = [
-    { icon: ClipboardList, title: 'Mock Tests', desc: '1,075+ CBT-1, CBT-2, Trades & Year-wise mocks matching official RRB difficulty.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('mock-tests') },
-    { icon: FileText, title: 'PYQ Bank', desc: '21,483+ shift-wise previous year questions with verified solutions.', bg: 'bg-[#E7F8EE] text-[#14532D]', onClick: () => openTab('pyq-explorer') },
-    { icon: BookOpen, title: 'Smart Notes', desc: 'Crisp formula sheets, science capsules, and railway GK revision PDFs.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); } },
-    { icon: BarChart3, title: 'Answer Key & Analysis', desc: 'Check Digialm response sheet score, shift rank, and expected cutoff.', bg: 'bg-[#FFF3EC] text-[#C24E0A]', onClick: () => openTab(exam.answerKey || 'tools/rrb-answer-key-calculator') },
+  const currentSlide = offerSlides[activeSlide] || offerSlides[0];
+  const SlideIcon = currentSlide.icon;
+
+  const handleQuickAnswerKeySubmit = (e) => {
+    e.preventDefault();
+    const trimmed = quickAnswerUrl.trim();
+    if (trimmed) {
+      try {
+        sessionStorage.setItem('rp_prefill_answer_key_url', trimmed);
+      } catch { /* ignore */ }
+    }
+    openAction(activeExam?.answerKey || 'tools/rrb-answer-key-calculator');
+  };
+
+  // Compute honest Preparation Progress from mock attempts & PYQ practice
+  const progressData = useMemo(() => {
+    const pyqState = loadPyqProgress();
+    const pyqList = Object.values(pyqState?.attempts || {});
+    const attempts = Array.isArray(attemptSummaries) ? attemptSummaries : [];
+
+    const buckets = {
+      math: { correct: 0, total: 0 },
+      reas: { correct: 0, total: 0 },
+      sci: { correct: 0, total: 0 },
+      ga: { correct: 0, total: 0 },
+    };
+
+    attempts.forEach((a) => {
+      const secStats = a?.sectionStats || a?.subjectStats || a?.sections || null;
+      if (secStats && typeof secStats === 'object') {
+        Object.entries(secStats).forEach(([name, st]) => {
+          const key = classifySubjectBucket(name);
+          if (!key || !st) return;
+          const total = Number(st.total || st.questions || 0);
+          const correct = Number(st.correct || 0);
+          if (total > 0) {
+            buckets[key].total += total;
+            buckets[key].correct += Math.min(correct, total);
+          }
+        });
+      }
+    });
+
+    pyqList.forEach((entry) => {
+      const key = classifySubjectBucket(entry?.subject || '');
+      if (!key) return;
+      buckets[key].total += 1;
+      if (entry?.isCorrect) buckets[key].correct += 1;
+    });
+
+    const hasSubjectData = Object.values(buckets).some((b) => b.total > 0);
+    const hasRealActivity = attempts.length > 0 || pyqList.length > 0;
+
+    const avgMockAcc = attempts.length
+      ? Math.round(
+          attempts.reduce((sum, a) => sum + Number(a?.accuracy ?? 0), 0) / attempts.length
+        )
+      : 0;
+    const pyqAcc = pyqList.length
+      ? Math.round((pyqList.filter((p) => p?.isCorrect).length / pyqList.length) * 100)
+      : 0;
+
+    const overallCompletionPct = hasRealActivity
+      ? Math.min(100, Math.max(8, Math.round((attempts.length * 100) / 76) || avgMockAcc || pyqAcc))
+      : 18;
+
+    const subjectPct = (key, fallbackPct) => {
+      const b = buckets[key];
+      if (b.total > 0) return Math.round((b.correct / b.total) * 100);
+      if (hasRealActivity && !hasSubjectData) {
+        return avgMockAcc || pyqAcc || fallbackPct;
+      }
+      return fallbackPct;
+    };
+
+    const subjects = [
+      { key: 'math', label: 'Mathematics', pct: subjectPct('math', 72) },
+      { key: 'reas', label: 'Reasoning', pct: subjectPct('reas', 84) },
+      { key: 'sci', label: 'Gen. Science', pct: subjectPct('sci', 65) },
+      { key: 'ga', label: 'General Awareness', pct: subjectPct('ga', 58) },
+    ];
+
+    return {
+      hasRealActivity,
+      completedCount: attempts.length,
+      pyqCount: pyqList.length,
+      avgMockAcc,
+      overallCompletionPct,
+      overallDisplayPct: hasRealActivity
+        ? Math.min(100, Math.round(((attempts.length || 1) / 76) * 100))
+        : 18,
+      subjects,
+    };
+  }, [attemptSummaries]);
+
+  const liveCountdownText = useMemo(() => {
+    if (!todaySlot) return '09:00 AM';
+    if (todaySlot.status === 'live') return formatCountdown(todaySlot.endsInMs);
+    if (todaySlot.status === 'upcoming') return formatCountdown(todaySlot.startsInMs);
+    return 'Closed Today';
+  }, [todaySlot]);
+
+  const liveCountdownCaption = useMemo(() => {
+    if (!todaySlot) return 'DAILY IST';
+    if (todaySlot.status === 'live') return 'ENDS IN';
+    if (todaySlot.status === 'upcoming') return 'STARTS IN';
+    return 'WINDOW OVER';
+  }, [todaySlot]);
+
+  const handleLivePrimaryAction = () => {
+    if (!todaySlot?.baseTest) {
+      openAction('live-tests');
+      return;
+    }
+    if (todaySlot.status === 'live') {
+      const payload = createLiveTestPayload(todaySlot);
+      if (payload && onStartMock) onStartMock(payload);
+      return;
+    }
+    if (todaySlot.status === 'upcoming') {
+      liveReg.toggle();
+      return;
+    }
+    const practicePayload = createLiveTestPayload(todaySlot, { practice: true });
+    if (practicePayload && onStartMock) onStartMock(practicePayload);
+  };
+
+  const examCards = [
+    {
+      id: 'alp',
+      title: 'RRB ALP',
+      sub: 'Assistant Loco Pilot',
+      pill: 'CBT-1 & 2',
+      pillClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
+      meta: `${HOME_EXAM_TEST_COUNTS.alp || 116} Mocks  •  15 Trades  •  CBAT`,
+      goal: 'RRB ALP (Loco Pilot 2025–26)',
+      action: () => openAction('mock-tests', { search: '?exam=alp', examId: 'alp' }),
+    },
+    {
+      id: 'ntpc-grad',
+      title: 'NTPC Grad',
+      sub: 'Graduate Level Posts',
+      pill: 'CBT-1 & 2',
+      pillClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
+      meta: '426 Mocks  •  CEN 06/2025 & 05/2024',
+      goal: 'RRB NTPC Graduate & UG (CEN 06/2024)',
+      action: () => openAction('mock-tests', { search: '?exam=ntpc-grad', examId: 'ntpc' }),
+    },
+    {
+      id: 'ntpc-ug',
+      title: 'NTPC UG',
+      sub: '12th Level Posts',
+      pill: 'CBT-1 & 2',
+      pillClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
+      meta: '368 Mocks  •  Official CBT Shifts',
+      goal: 'RRB NTPC Graduate & UG (CEN 06/2024)',
+      action: () => openAction('mock-tests', { search: '?exam=ntpc-ug', examId: 'ntpc' }),
+    },
+    {
+      id: 'groupd',
+      title: 'Group D',
+      sub: 'Level 1 Track Maintainer & Helper',
+      pill: 'CBT + PET',
+      pillClass: 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/50',
+      meta: `${HOME_EXAM_TEST_COUNTS.groupd || 52} Mocks  •  Full & Sectional`,
+      goal: 'RRB Group D (Level-1)',
+      action: () => openAction('mock-tests', { search: '?exam=groupd', examId: 'groupd' }),
+    },
+    {
+      id: 'technician',
+      title: 'Technician',
+      sub: 'Grade I Signal & Grade III Trades',
+      pill: 'Single CBT',
+      pillClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50',
+      meta: `${HOME_EXAM_TEST_COUNTS.technician || 115} Mocks  •  Official Shifts`,
+      goal: 'RRB Technician Grade III (CEN 02/2024)',
+      action: () => openAction('mock-tests', { search: '?exam=tech3', examId: 'technician' }),
+    },
+    {
+      id: 'rpf-je',
+      title: 'RPF & RRB JE',
+      sub: 'Constable, SI & Junior Engineer',
+      pill: 'Practice Sets',
+      pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+      meta: 'PYQ Practice Sets  •  Syllabus & Answer Key',
+      goal: 'RRB JE & DMS (CEN 04/2026)',
+      action: () => openAction('rrb-je', { examId: 'je' }),
+    },
   ];
 
-  const continueCard = (
-    <section aria-label="Continue learning" className={session ? 'bg-[#FFF7EF] rounded-2xl border-2 border-[#C24E0A] ring-2 ring-[#F3D9C8] shadow-[0_6px_22px_rgba(194,78,10,0.20)] p-5' : 'bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5'}>
-      <div className="flex items-center justify-between">
-        <p className="text-[11px] font-bold tracking-[0.12em] text-[#33506E]">{session ? 'RESUME • LAST ATTEMPTED TEST' : 'CONTINUE LEARNING'}</p>
-        {session && <span className="text-[13px] font-bold text-[#102A43] tabular-nums">{sessionPct}%</span>}
-      </div>
-      {session ? (
-        <>
-          <h3 className="mt-2 text-[16px] font-bold text-[#102A43] leading-snug line-clamp-1">{sessionTitle}</h3>
-          <p className="mt-0.5 text-[12.5px] text-[#68707A] tabular-nums">{sessionAnswered} of {sessionTotal} questions completed</p>
-          <div className="mt-3 h-2 rounded-full bg-[#E4E9EF] overflow-hidden" role="progressbar" aria-valuenow={sessionPct} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full rounded-full bg-[#C24E0A]" style={{ width: `${Math.max(3, sessionPct)}%` }} />
-          </div>
-          <button
-            type="button"
-            disabled={Boolean(loadingTestId)}
-            onClick={() => onResumeTest?.(session.testId)}
-            className={`mt-4 w-full min-h-[46px] rounded-lg ${ORANGE} text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation disabled:opacity-60`}
-          >
-            Resume <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-          </button>
-        </>
-      ) : (
-        <>
-          <h3 className="mt-2 text-[16px] font-bold text-[#102A43] leading-snug">Start your first mock test</h3>
-          <p className="mt-0.5 text-[12.5px] text-[#68707A]">Free, no login needed. Your progress will appear here.</p>
-          <button
-            type="button"
-            onClick={() => openTab('mock-tests')}
-            className={`mt-4 w-full min-h-[46px] rounded-lg ${ORANGE} text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation`}
-          >
-            Start Practising <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </>
-      )}
-    </section>
-  );
+  const trendingItems = [
+    {
+      tag: 'HOT',
+      tagClass: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/50',
+      iconBoxClass: 'bg-orange-50 text-[#EA580C] border-orange-200/80 dark:bg-orange-950/40 dark:text-[#FB923C] dark:border-orange-800/40',
+      title: '2026 ALP & NTPC Shift Keys Added',
+      icon: FileCheck2,
+      onClick: () => openAction('mock-tests', { search: '?exam=alp' }),
+    },
+    {
+      tag: 'TRENDING',
+      tagClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
+      iconBoxClass: 'bg-sky-50 text-[#2563EB] border-sky-200/80 dark:bg-sky-950/40 dark:text-[#38BDF8] dark:border-sky-800/40',
+      title: 'All-India Daily Live Mock + AIR',
+      icon: Award,
+      onClick: () => openAction('live-tests'),
+    },
+    {
+      tag: 'NEW',
+      tagClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/50',
+      iconBoxClass: 'bg-emerald-50 text-[#16A34A] border-emerald-200/80 dark:bg-emerald-950/40 dark:text-[#4ADE80] dark:border-emerald-800/40',
+      title: 'Free Class 9–10 NCERT & Formula PDFs',
+      icon: FileText,
+      onClick: () => openAction('free-pdfs'),
+    },
+  ];
 
-  const dailyCards = (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4">
-      <button type="button" onClick={() => openTab('daily-quiz')} className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 sm:p-5 cursor-pointer touch-manipulation">
-        <span className="inline-flex w-10 h-10 rounded-lg items-center justify-center bg-[#FDE8D7] text-[#B34A08]"><Zap className="w-5 h-5" aria-hidden="true" /></span>
-        <span className="mt-2.5 block text-[15.5px] font-bold text-[#102A43]">Daily Quiz</span>
-        <span className="mt-0.5 block text-[12.5px] text-[#68707A]">10 Qs · 5 Mins</span>
-      </button>
-      <button type="button" onClick={() => openTab('current-affairs')} className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 sm:p-5 cursor-pointer touch-manipulation">
-        <span className="inline-flex w-10 h-10 rounded-lg items-center justify-center bg-[#EEF4FB] text-[#102A43]"><Newspaper className="w-5 h-5" aria-hidden="true" /></span>
-        <span className="mt-2.5 block text-[15.5px] font-bold text-[#102A43]">Current Affairs</span>
-        <span className="mt-0.5 block text-[12.5px] text-[#68707A]">Daily current affairs brief</span>
-      </button>
-    </div>
-  );
+  const serviceColumns = [
+    {
+      title: 'Practice Modules',
+      icon: Layers,
+      iconClass: 'text-[#EA580C] bg-orange-50 dark:bg-orange-950/40 dark:text-[#FB923C]',
+      items: [
+        {
+          label: 'Subject-wise Sectional Tests',
+          onClick: () => openAction('mock-tests', { search: '?exam=alp&mode=sectional' }),
+        },
+        {
+          label: 'Daily 15-Min Speed Drills',
+          onClick: () => openAction('daily-quiz'),
+        },
+        {
+          label: 'Bilingual PYQ Shift Explorer',
+          onClick: () => openAction('pyq-explorer'),
+        },
+      ],
+    },
+    {
+      title: 'Score & Cutoff Calculators',
+      icon: Calculator,
+      iconClass: 'text-[#2563EB] bg-sky-50 dark:bg-sky-950/40 dark:text-[#38BDF8]',
+      items: [
+        {
+          label: 'Normalized Score Predictor',
+          onClick: () => openAction('tools/rrb-cutoff-predictor'),
+        },
+        {
+          label: 'RRB Zone-wise Cutoff Archive',
+          onClick: () => openAction('cutoffs'),
+        },
+        {
+          label: 'CBAT Psycho Test Simulator',
+          onClick: () => openAction('mock-tests', { search: '?exam=alp&cbt=cbat' }),
+        },
+      ],
+    },
+    {
+      title: 'Revision Notes & Zones',
+      icon: BookOpen,
+      iconClass: 'text-[#16A34A] bg-emerald-50 dark:bg-emerald-950/40 dark:text-[#4ADE80]',
+      items: [
+        {
+          label: 'NCERT Class 6–10 Science',
+          onClick: () => openAction('super-coaching', { hubMode: 'ncert' }),
+        },
+        {
+          label: 'Free Formula & GK PDFs',
+          onClick: () => openAction('free-pdfs'),
+        },
+        {
+          label: 'Saved Questions & Error Log',
+          onClick: () => (onOpenMistakes && user ? onOpenMistakes() : openAction('pyq-explorer')),
+        },
+      ],
+    },
+  ];
 
-  const liveCountdown = slot ? Math.max(0, (slot.state === 'upcoming' ? slot.startsAtMs : slot.endsAtMs) - nowMs) : 0;
+  const popularTests = FEATURED_HOME_TESTS.slice(0, 4);
 
   return (
-    <div className="bg-[#F6F8FC] text-[#1C2733]">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-10 sm:pb-14 flex flex-col gap-8 sm:gap-10">
-        {session && (
-          <section aria-label="Resume your last test" className="rounded-2xl border-2 border-[#C24E0A] ring-2 ring-[#F3D9C8] bg-[#FFF7EF] shadow-[0_6px_22px_rgba(194,78,10,0.20)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-6 space-y-6">
+      {/* 1. First Fold: Left Platform Hero + Right Live Test & Instant Digialm Checker */}
+      <section aria-label="RailwayPrep Hero and Quick Tools" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        {/* Left Hero Card */}
+        <div className="lg:col-span-7 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
             <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-black tracking-[0.12em] text-[#B34A08]">RESUME • LAST ATTEMPTED TEST</p>
-              <h2 className="mt-1 text-[16px] sm:text-[18px] font-extrabold text-[#102A43] leading-snug line-clamp-2">{sessionTitle}</h2>
-              <p className="text-[12.5px] text-[#5B6570] tabular-nums">{sessionAnswered} of {sessionTotal} questions completed • {sessionPct}%</p>
-            </div>
-            <button type="button" disabled={Boolean(loadingTestId)} onClick={() => onResumeTest?.(session.testId)} className={`min-h-[48px] px-6 rounded-lg ${ORANGE} text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shrink-0`}>
-              Resume Test <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-            </button>
-          </section>
-        )}
-        {/* Continue Reading: exact chapter/topic where the student left
-            off (real reading progress only; hidden when none). */}
-        <div className="empty:hidden">
-          <ContinueReadingCard
-            onContinue={() => {
-              try { sessionStorage.setItem('rp_resume_reading_open', '1'); } catch {}
-              onSetNotesHubMode?.('home');
-              openTab('super-coaching');
-            }}
-          />
-        </div>
-        <section aria-label="Your study shortcuts" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {(() => {
-            let last = null; let bookmarks = 0;
-            try { last = JSON.parse(localStorage.getItem('railwayprep_last_section_v1') || 'null'); } catch {}
-            try { bookmarks = Object.keys(JSON.parse(localStorage.getItem('railwayprep_bookmarks_v1') || '{}')).length; } catch {}
-            const historyCount = Object.keys(attemptSummaries || {}).length;
-            if (!session && !last?.tab && !historyCount && !bookmarks) return null;
-            const tiles = [
-              { title: 'Last Section', desc: last?.tab ? `Continue: ${String(last.tab).replace(/[-/]/g, ' ')}` : 'Your last visited section will appear here', badge: last?.tab ? 'RESUME' : null, onClick: () => last?.tab && onSetActiveTab?.(last.tab, last.search || '') },
-              { title: 'Test History', desc: historyCount ? `${historyCount} completed ${historyCount === 1 ? 'test' : 'tests'} • scores & re-attempt` : 'Your completed tests will appear here', badge: historyCount ? String(historyCount) : null, onClick: () => openTab('mock-tests') },
-              { title: 'Weak Topic Mock', desc: 'Direct mock built from your weak topics', badge: 'FREE', onClick: () => openTab('ai-personal-mock') },
-              { title: 'Bookmarked Questions', desc: bookmarks ? `${bookmarks} saved for revision • practice in PYQs` : 'Bookmark questions inside any test', badge: bookmarks ? String(bookmarks) : null, onClick: () => openTab('pyq-explorer') },
-            ];
-            return tiles.map((t) => (
-              <button key={t.title} type="button" onClick={t.onClick} className="text-left rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 cursor-pointer touch-manipulation min-w-0">
-                <span className="flex items-center gap-1.5">
-                  <span className="text-[14px] font-extrabold text-[#102A43] leading-snug">{t.title}</span>
-                  {t.badge && <span className="shrink-0 rounded-full bg-[#FFF3EC] text-[#B34A08] text-[9px] font-black uppercase px-1.5 py-0.5">{t.badge}</span>}
-                </span>
-                <span className="mt-1 block text-[12px] leading-snug text-[#5B6570]">{t.desc}</span>
-              </button>
-            ));
-          })()}
-        </section>
-        {/* Hero + snapshot */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1fr_1.08fr] gap-8 lg:gap-12 items-start">
-          <div className="lg:pt-2">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#E3EAF2] shadow-sm text-[12px] font-semibold text-[#33506E]">
-              <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
-              {hasPrefs ? `Your Exams: ${prefLabels.join(' \u00b7 ')}` : 'Our Goal: Your RRB Selection'}
-            </span>
-            <h1 className="mt-4 text-[34px] sm:text-[42px] lg:text-[44px] font-extrabold text-[#102A43] leading-[1.14] tracking-tight">
-              {prefHeadline}
-            </h1>
-            <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#4A5A6A] leading-relaxed max-w-[520px]">
-              Attempt free Hindi &amp; English mock tests built on the latest CBT pattern, complete with instant solutions and All-India rank analysis.
-            </p>
-            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  if (onNavigate) {
-                    onNavigate(exam.testSearch
-                      ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
-                      : { tab: 'mock-tests', examId: exam.id });
-                  } else openTab('mock-tests');
-                }}
-                className={`min-h-[50px] px-6 rounded-lg ${ORANGE} shadow-[0_6px_18px_rgba(194,78,10,0.28)] text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation`}
-              >
-                Start Free Mock Tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => openTab('pyq-explorer')}
-                className="inline-flex min-h-[50px] px-5 rounded-lg bg-white border border-[#B9C9DA] hover:border-[#1D6FB8] text-[#102A43] text-[14.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
-              >
-                PYQ Bank (21,483+)
-              </button>
-              <button
-                type="button"
-                onClick={() => openTab(exam.answerKey || 'tools/rrb-answer-key-calculator')}
-                className="inline-flex min-h-[50px] px-5 rounded-lg bg-white border border-[#B9C9DA] hover:border-[#C24E0A] text-[#102A43] text-[14.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
-              >
-                Answer Key Checker
-              </button>
-            </div>
-            <p className="mt-4 text-[13px] text-[#5B6570] tabular-nums text-center sm:text-left">
-              <strong className="text-[#102A43]">1,075+ Mock Tests</strong>
-              <span className="mx-1.5 text-[#B9C9DA]">·</span>
-              <strong className="text-[#102A43]">21,483+ PYQs</strong>
-              <span className="mx-1.5 text-[#B9C9DA]">·</span>
-              Instant Answer Key Rank · No login needed
-            </p>
-          </div>
-          <SnapshotCard
-            attemptSummaries={attemptSummaries}
-            studyStreak={studyStreak}
-            slot={slot}
-            nowMs={nowMs}
-            onStartLive={startLive}
-            onOpenLiveTests={() => openTab('live-tests')}
-            loadingTestId={loadingTestId}
-          />
-        </section>
-
-        {/* Professional rotating banner (Stitch design) */}
-        <HomeBannerPro onOpenTab={openTab} onOpenPassPro={onOpenPassPro} />
-
-
-        {hasPrefs && (
-          <section aria-label="Your exams">
-            <div className="flex items-end justify-between gap-3 mb-4">
-              <div>
-                <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">Your Exams</h2>
-                <p className="mt-0.5 text-[12.5px] text-[#68707A]">Your homepage is arranged around the exams you selected. Change them anytime from your account.</p>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold tracking-wide bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                2025–26 RRB CBT-1 & CBT-2 READY
               </div>
-              <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#EEF4FB] text-[11.5px] font-bold text-[#33506E]">{prefExams.length} selected</span>
+
+              <h1 className="mt-3 text-[22px] sm:text-[26px] font-extrabold leading-[1.18] tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
+                Complete Railway Exam & Answer Key Platform
+              </h1>
+
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#4E5A68] dark:text-[#94A3B8]">
+                Practice TCS-pattern bilingual mock tests, analyze previous year shifts, and check your Digialm rank in seconds.
+              </p>
+
+              <p className="mt-2.5 text-[11.5px] font-semibold text-[#5B6570] dark:text-slate-400">
+                {TEST_COUNT_LABEL} CBT Mocks  ·  {PYQ_COUNT_LABEL} PYQs  ·  Free Answer Key Rank
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => openAction('mock-tests')}
+                  className="h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold inline-flex items-center gap-2 transition cursor-pointer shadow-xs"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  Start Mock Tests
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAction('pyq-explorer')}
+                  className="h-10 px-4 rounded-lg bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  Browse PYQs
+                </button>
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
-              {prefExams.map((e) => (
-                <div key={e.id} className="bg-white rounded-2xl border-2 border-[#102A43]/15 shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4">
-                  <p className="text-[10.5px] font-black uppercase tracking-[0.12em] text-[#C24E0A]">{e.board}</p>
-                  <h3 className="mt-1 text-[16px] font-extrabold text-[#102A43]">{e.label}</h3>
-                  <p className="text-[12.5px] text-[#68707A]">{e.sub}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {e.mockSearch ? (
-                      <button type="button" onClick={() => onNavigate ? onNavigate({ tab: 'mock-tests', search: e.mockSearch }) : openTab('mock-tests')} className={`min-h-[40px] px-4 rounded-lg ${ORANGE} text-white text-[13px] font-bold cursor-pointer`}>Mock Tests</button>
-                    ) : (
-                      <button type="button" onClick={() => openTab('pyq-explorer')} className={`min-h-[40px] px-4 rounded-lg ${ORANGE} text-white text-[13px] font-bold cursor-pointer`}>PYQ Practice</button>
-                    )}
-                    <button type="button" onClick={() => openTab(e.checker)} className="min-h-[40px] px-4 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[13px] font-bold cursor-pointer">Answer Key Checker</button>
-                    <button type="button" onClick={() => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); }} className="min-h-[40px] px-4 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[13px] font-bold cursor-pointer">Smart Notes</button>
+
+            <div className="hidden sm:block w-[185px] xl:w-[215px] shrink-0">
+              <img
+                src="/images/slide-cbt-simulator.webp"
+                width="215"
+                height="155"
+                fetchPriority="high"
+                decoding="async"
+                alt="RailwayPrep bilingual CBT exam simulator"
+                className="w-full h-[155px] object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Stack: Today's Live Test + Quick Answer Key Checker */}
+        <div ref={liveCatalogRef} className="lg:col-span-5 flex flex-col gap-4">
+          {/* Card 1: Today's Live Test */}
+          <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs flex-1 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                {todaySlot?.status === 'live' ? (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
+                    LIVE NOW
+                  </span>
+                ) : todaySlot?.status === 'upcoming' ? (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60">
+                    UPCOMING LIVE
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60">
+                    DAILY LIVE CBT
+                  </span>
+                )}
+
+                <span className="text-[11.5px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+                  {liveReg.counts?.participants > 0
+                    ? `${liveReg.counts.participants.toLocaleString('en-IN')} Aspirants`
+                    : todaySlot?.baseTest
+                      ? `${todaySlot.baseTest.totalQuestions} Qs · ${todaySlot.baseTest.durationMinutes}m`
+                      : '09:00 – 21:00 IST'}
+                </span>
+              </div>
+
+              <div className="mt-2.5 flex items-end justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
+                    Today's All-India Live Test
+                  </h2>
+                  <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] truncate mt-0.5">
+                    {todaySlot?.baseTest
+                      ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Bilingual`
+                      : 'RRB NTPC, ALP & Group D Daily CBT'}
+                  </p>
+                </div>
+
+                <div className="text-right shrink-0">
+                  <div className="text-[20px] sm:text-[22px] font-black tabular-nums text-[#EA580C] dark:text-[#FB923C] leading-none">
+                    {liveCountdownText}
+                  </div>
+                  <div className="text-[9.5px] font-extrabold tracking-wider text-[#5B6570] dark:text-[#94A3B8] mt-1">
+                    {liveCountdownCaption}
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Choose your railway exam */}
-        <section aria-label="Choose your railway exam">
-          <div className="flex items-end justify-between gap-3 mb-4">
-            <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">{hasPrefs ? 'All Railway Exams' : 'Choose Your Railway Exam'}</h2>
-            <p className="text-[12px] text-[#68707A] shrink-0">6 Active RRB Categories</p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
-            {[...EXAM_CARDS].sort((a, b) => {
-              const rank = (c) => { const i = prefIds.findIndex((id) => id === `rrb-${c.id}` || (c.id === 'ntpc' && id.startsWith('rrb-ntpc')) || (c.id === 'groupd' && id === 'rrb-group-d')); return i === -1 ? 99 : i; };
-              return rank(a) - rank(b);
-            }).map((card) => {
-              const nav = NAV_EXAMS.find((e) => e.id === card.id);
-              const active = exam.id === card.id;
-              const count = HOME_EXAM_TEST_COUNTS[card.id];
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => { onSelectGoal?.(nav?.goal); if (onOpenExam) onOpenExam(card.id); }}
-                  className={`relative text-left rounded-xl px-4 py-3.5 min-h-[68px] cursor-pointer touch-manipulation transition-shadow ${active ? 'bg-[#102A43] text-white shadow-[0_8px_20px_rgba(16,42,67,0.28)]' : 'bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] hover:shadow-[0_6px_18px_rgba(16,42,67,0.10)]'}`}
-                >
-                  <span className={`block text-[14.5px] font-bold leading-snug ${active ? 'text-white' : 'text-[#102A43]'}`}>{card.title}</span>
-                  <span className={`mt-0.5 block text-[11.5px] leading-snug tabular-nums ${active ? 'text-white/75' : 'text-[#68707A]'}`}>
-                    {count ? `${count.toLocaleString('en-IN')}+ Mock Tests` : 'PYQ practice sets'}
-                  </span>
-                  {active && (
-                    <span className="absolute top-3 right-3 w-5 h-5 rounded-full border border-white/60 inline-flex items-center justify-center">
-                      <Check className="w-3 h-3 text-white" aria-hidden="true" />
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* Live card */}
-        <section ref={ref} aria-label="All India Live Mock" className="relative overflow-hidden bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_6px_24px_rgba(16,42,67,0.07)] p-5 sm:p-7">
-          <div className="pointer-events-none absolute -right-10 -bottom-16 w-64 h-64 rounded-full bg-[#EEF4FB] sm:hidden" aria-hidden="true" />
-          <div className="relative flex items-center gap-5">
-            <div className="flex-1 min-w-0">
-              <p className="flex flex-wrap items-center gap-2.5">
-                <span className="px-2.5 py-1 rounded-full bg-[#B42318] text-white text-[10.5px] font-extrabold tracking-wide">● LIVE</span>
-                <span className="hidden sm:inline text-[12px] font-semibold text-[#68707A]">
-                  {slot?.state === 'upcoming' ? 'Registration Open — All-India Ranking' : 'All-India Ranking Window Open'}
-                </span>
-                {slot && slot.state !== 'closed' && (
-                  <span className="sm:hidden ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EEF4FB] text-[12.5px] font-bold text-[#102A43] tabular-nums">
-                    <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {formatCountdown(liveCountdown)}
-                  </span>
-                )}
-              </p>
-              <h2 className="mt-3 text-[22px] sm:text-[26px] font-extrabold text-[#102A43] tracking-tight leading-tight">
-                {slot ? `All India Live Mock — ${(slot.label || 'RRB').replace(' All-India Live Mock', '')}` : 'All India Live Mock'}
-              </h2>
-              <p className="mt-1.5 text-[13.5px] text-[#5B6570] tabular-nums">
-                {slot
-                  ? `${slot.state === 'upcoming' ? 'Tomorrow' : 'Today'}, 9 AM – 9 PM · ${slot.baseTest?.totalQuestions || 100} Qs · ${slot.baseTest?.durationMinutes || 90} Mins${slot.state === 'live' ? ' · Bilingual (English & Hindi)' : ''}${slot.state === 'upcoming' && liveCounts?.registrations > 0 ? ` · ${liveCounts.registrations.toLocaleString('en-IN')} registered` : ''}`
-                  : 'Loading today’s live test…'}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                {slot && slot.state !== 'closed' && (
-                  <span className="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#EEF4FB] text-[13.5px] font-bold text-[#102A43] tabular-nums">
-                    <Clock className="w-4 h-4" aria-hidden="true" /> {formatCountdown(liveCountdown)}
-                    <span className="font-medium text-[#68707A]">{slot.state === 'upcoming' ? 'to start' : 'remaining'}</span>
-                  </span>
-                )}
-                {slot?.state === 'upcoming' ? (
-                  <button type="button" onClick={toggleRegister} disabled={registrationBusy} aria-pressed={registered} className={`min-h-[46px] px-6 rounded-lg ${ORANGE} text-white text-[14.5px] font-bold inline-flex items-center gap-2 cursor-pointer touch-manipulation disabled:opacity-60`}>
-                    {registered ? 'Registered ✓' : 'Register / Remind Me'}
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    disabled={!slot || Boolean(loadingTestId)}
-                    onClick={startLive}
-                    className={`min-h-[46px] px-6 rounded-lg ${ORANGE} text-white text-[14.5px] font-bold inline-flex items-center gap-2 cursor-pointer touch-manipulation disabled:opacity-60`}
-                  >
-                    Start Now <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                  </button>
-                )}
               </div>
-              {slot?.state === 'upcoming' && registered && (
-                <p className="mt-2.5 text-[12.5px] text-[#5B6570]">
-                  {registrationSource === 'server'
-                    ? 'You are registered — saved to your account for any device. Reminder updates are shared on the RailwayPrep Telegram channel.'
-                    : 'Registered on this device. Log in to keep your registration across devices; reminder updates are shared on the RailwayPrep Telegram channel.'}
-                </p>
-              )}
             </div>
-            <TrainArt className="hidden md:block w-[210px] shrink-0 opacity-90" />
-          </div>
-        </section>
 
-        {/* Feature cards */}
-        <section aria-label="Everything you need">
-          <h2 className="lg:hidden text-[21px] font-bold text-[#102A43] tracking-tight mb-4">Everything You Need</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {features.map((f) => {
-              const Icon = f.icon;
-              return (
-                <button
-                  key={f.title}
-                  type="button"
-                  onClick={f.onClick}
-                  className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 sm:p-5 cursor-pointer hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
-                >
-                  <span className={`inline-flex w-10 h-10 rounded-lg items-center justify-center ${f.bg}`}>
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <span className="mt-3 block text-[16px] font-bold text-[#102A43]">{f.title}</span>
-                  <span className="mt-1 block text-[13px] text-[#5B6570] leading-relaxed">{f.desc}</span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* AI Personal Mock — one compact card below the feature cards */}
-        <section aria-label="AI Personal Mock">
-          <button
-            type="button"
-            onClick={() => openTab('ai-personal-mock')}
-            className="w-full text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 sm:p-5 flex items-center gap-4 cursor-pointer hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-shadow touch-manipulation"
-          >
-            <span className="shrink-0 inline-flex w-11 h-11 rounded-lg items-center justify-center bg-[#F3EEFC] text-[#5B3FA8]">
-              <Sparkles className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <span className="flex-1 min-w-0">
-              <span className="flex flex-wrap items-center gap-2">
-                <span className="text-[16px] font-bold text-[#102A43]">AI Personal Mock</span>
-                <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>
-              </span>
-              <span className="mt-0.5 block text-[13px] text-[#5B6570] leading-relaxed">
-                Built from your weak topics • Free
-              </span>
-            </span>
-            <span className={`hidden sm:inline-flex shrink-0 min-h-[44px] px-5 rounded-lg ${ORANGE} text-white text-[14px] font-bold items-center justify-center gap-2`}>
-              Build My Mock <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </span>
-            <span className="sm:hidden shrink-0 w-9 h-9 rounded-lg bg-[#EEF4FB] inline-flex items-center justify-center">
-              <ArrowRight className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
-            </span>
-          </button>
-        </section>
-
-        {/* Popular + right column */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-4 sm:gap-5 items-start" aria-label="Popular mock tests">
-          <div className="lg:bg-white lg:rounded-2xl lg:border lg:border-[#E3EAF2] lg:shadow-[0_4px_18px_rgba(16,42,67,0.06)] lg:p-6">
-            <div className="flex items-end justify-between gap-3 mb-3 lg:mb-1">
-              <div>
-                <h2 className="text-[21px] sm:text-[23px] font-bold text-[#102A43] tracking-tight">Popular Mock Tests</h2>
-                <p className="mt-0.5 text-[12.5px] text-[#68707A]">Start immediately without login</p>
-              </div>
-              <button type="button" onClick={() => openTab('mock-tests')} className="shrink-0 min-h-[44px] inline-flex items-center text-[13.5px] font-bold text-[#B34A08] hover:underline cursor-pointer touch-manipulation">
-                View All
+            <div className="mt-3 pt-2.5 border-t border-[#ECEFF4] dark:border-[#232938] flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => openAction('live-tests')}
+                className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+              >
+                All Live Schedule →
+              </button>
+              <button
+                type="button"
+                onClick={handleLivePrimaryAction}
+                disabled={Boolean(todaySlot?.baseTest && loadingTestId === todaySlot.baseTest.id) || liveReg.busy}
+                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition cursor-pointer ${
+                  todaySlot?.status === 'upcoming' && liveReg.registered
+                    ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                    : 'bg-[#EA580C] hover:bg-[#C24E0A] text-white'
+                }`}
+              >
+                {todaySlot?.status === 'live'
+                  ? 'Start Live Now →'
+                  : todaySlot?.status === 'upcoming'
+                    ? liveReg.registered
+                      ? 'Registered ✓'
+                      : 'Register Free'
+                    : 'Practice Paper →'}
               </button>
             </div>
-            <div className="space-y-3 lg:space-y-0">
-              {popular.map((test, i) => {
-                const isFree = test.isFreeDemo || getTestAccess?.(test) === 'open';
-                const loading = loadingTestId === test.id;
-                return (
-                  <button
-                    key={test.id}
-                    type="button"
-                    disabled={Boolean(loadingTestId)}
-                    onClick={() => onStartMock?.(test)}
-                    className={`w-full text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4 flex items-center gap-3 cursor-pointer touch-manipulation disabled:opacity-60 lg:rounded-none lg:border-0 lg:shadow-none lg:px-0 lg:py-4 ${i > 0 ? 'lg:border-t lg:border-[#EDF2F7]' : ''}`}
-                  >
-                    <span className="flex-1 min-w-0">
-                      <span className="flex items-center gap-2">
-                        {isFree && <span className="px-2 py-0.5 rounded-full bg-[#B9F5D3] text-[#14532D] text-[10.5px] font-extrabold tracking-wide">FREE</span>}
-                        <span className="text-[11px] font-semibold tracking-wide text-[#68707A] uppercase truncate">{test.exam}</span>
-                      </span>
-                      <span className="mt-1.5 block text-[15.5px] font-bold text-[#102A43] leading-snug line-clamp-1">{test.title}</span>
-                      <span className="mt-0.5 block text-[12.5px] text-[#68707A] tabular-nums">
-                        {test.totalQuestions} Questions · {test.maxMarks} Marks · {test.durationMinutes} Mins{loading ? ' · Loading…' : ''}
-                      </span>
-                    </span>
-                    <span className="shrink-0 w-9 h-9 rounded-lg bg-[#EEF4FB] inline-flex items-center justify-center">
-                      <ArrowRight className="w-4 h-4 text-[#102A43]" aria-hidden="true" />
-                    </span>
-                  </button>
-                );
-              })}
+          </div>
+
+          {/* Card 2: Digialm Answer Key Checker */}
+          <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <div className="inline-flex items-center gap-2 text-[14.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                <FileCheck2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
+                Digialm Answer Key Checker
+              </div>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
+                INSTANT
+              </span>
+            </div>
+
+            <form onSubmit={handleQuickAnswerKeySubmit} className="mt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input
+                type="url"
+                value={quickAnswerUrl}
+                onChange={(e) => setQuickAnswerUrl(e.target.value)}
+                placeholder="Paste RRB Digialm response sheet URL..."
+                aria-label="Paste RRB Digialm response sheet URL"
+                className="flex-1 min-w-0 h-10 px-3 rounded-lg border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[12.5px] text-[#102A43] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
+              />
+              <button
+                type="submit"
+                className="h-10 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold whitespace-nowrap transition cursor-pointer shrink-0"
+              >
+                Check Instant Rank Free
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Full Desktop-Width Highlight Offer Strip (Deep Slate-Charcoal + Orange Saffron Accent) */}
+      <section
+        aria-label="Featured Offers and Announcements"
+        onMouseEnter={() => setSlidePaused(true)}
+        onMouseLeave={() => setSlidePaused(false)}
+        className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] text-white rounded-2xl p-5 sm:p-6 border border-[#2A303E] shadow-sm"
+      >
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#EA580C] text-white">
+              <Sparkles className="w-3 h-3" aria-hidden="true" />
+              {currentSlide.pill}
+            </span>
+            <h2 className="mt-2.5 text-[19px] sm:text-[22px] font-extrabold text-white leading-tight">
+              {currentSlide.title}
+            </h2>
+            <p className="mt-1.5 text-[13px] text-slate-300 max-w-2xl">
+              {currentSlide.desc}
+            </p>
+            <button
+              type="button"
+              onClick={currentSlide.onClick}
+              className="mt-4 h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12.5px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              {currentSlide.cta}
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
+            <div className="hidden md:flex w-14 h-14 rounded-2xl bg-white/10 border border-white/15 items-center justify-center text-[#FB923C]">
+              <SlideIcon className="w-7 h-7" aria-hidden="true" />
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-2 py-1 text-[11px] font-bold text-slate-200">
+              <button
+                type="button"
+                aria-label="Previous highlight"
+                onClick={() => setActiveSlide((prev) => (prev - 1 + offerSlides.length) % offerSlides.length)}
+                className="p-1 rounded-full hover:bg-white/10 cursor-pointer"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <span className="px-1.5 tabular-nums">
+                {activeSlide + 1} / {offerSlides.length}
+              </span>
+              <button
+                type="button"
+                aria-label="Next highlight"
+                onClick={() => setActiveSlide((prev) => (prev + 1) % offerSlides.length)}
+                className="p-1 rounded-full hover:bg-white/10 cursor-pointer"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="flex flex-col gap-4 sm:gap-5">
-            {continueCard}
-            {dailyCards}
+      {/* 3. Hot & Trending Now */}
+      <section aria-label="Hot and Trending Updates">
+        <div className="flex items-center gap-2 mb-3">
+          <Flame className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+            Hot & Trending Now
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {trendingItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onClick={item.onClick}
+                className="text-left bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 rounded-xl p-4 flex items-center justify-between gap-3 transition cursor-pointer shadow-xs"
+              >
+                <div className="min-w-0">
+                  <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider border ${item.tagClass}`}>
+                    {item.tag}
+                  </span>
+                  <div className="mt-2 text-[14px] font-bold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
+                    {item.title}
+                  </div>
+                </div>
+                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${item.iconBoxClass}`}>
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. Semantic Color-Coded Preparation Progress */}
+      <section
+        aria-label="Your Preparation Progress"
+        className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 shadow-xs"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                Your Preparation Progress
+              </h2>
+              {!progressData.hasRealActivity && (
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  SAMPLE PREVIEW
+                </span>
+              )}
+            </div>
+            <p className="text-[12.5px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+              {progressData.hasRealActivity
+                ? `Overall CBT Completion (${progressData.completedCount} Mocks · ${progressData.pyqCount} PYQs Solved · ${progressData.overallDisplayPct}%)`
+                : 'Overall CBT Completion (Sample Benchmark · Attempt 1 free mock to track live accuracy)'}
+            </p>
           </div>
-        </section>
 
-        {/* Rank-change khabar: renders only when a saved check's rank
-            actually moved; homepage stays exactly as approved otherwise. */}
-        <RankChangeBanner compact onRecheck={() => (onNavigate ? onNavigate({ tab: 'tools/rrb-answer-key-calculator' }) : onSetActiveTab?.('tools/rrb-answer-key-calculator'))} />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                if ((user || progressData.hasRealActivity) && onOpenDashboard) {
+                  onOpenDashboard();
+                } else {
+                  onOpenAuth?.('Sign in or complete a mock test to view your full preparation analytics');
+                }
+              }}
+              className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+            >
+              View Detailed Progress →
+            </button>
 
-        {/* Pass Pro banner */}
-        <StreakCard studyStreak={studyStreak} user={user} onOpenAuth={onOpenAuth} onClaimed={onStreakClaimed} />
+            <button
+              type="button"
+              onClick={() =>
+                activeSavedSession && onResumeTest
+                  ? onResumeTest(activeSavedSession)
+                  : onStartMock?.(FEATURED_HOME_TESTS[0])
+              }
+              className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+              {activeSavedSession ? 'Resume Last Shift' : 'Start Free Demo Mock'}
+            </button>
+          </div>
+        </div>
 
-        <PassProBanner variant="large" onOpenPassPro={onOpenPassPro} />
-      </div>
+        {/* Overall CBT Completion Bar (Always Emerald Green per status semantics) */}
+        <div className="mt-3.5 h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
+          <div
+            className="h-full rounded-full bg-[#16A34A] dark:bg-[#22C55E] transition-all duration-500"
+            style={{ width: `${progressData.overallDisplayPct}%` }}
+          />
+        </div>
+
+        {/* 4 Semantic Subject Mastery Bars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+          {progressData.subjects.map((sub) => {
+            const tone = getProgressBarTone(sub.pct);
+            return (
+              <div key={sub.key}>
+                <div className="flex items-center justify-between text-[12px] font-bold mb-1.5">
+                  <span className="text-[#102A43] dark:text-slate-200">{sub.label}</span>
+                  <span className={`tabular-nums ${tone.text}`}>{sub.pct}%</span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${tone.fill}`}
+                    style={{ width: `${Math.max(4, Math.min(100, sub.pct))}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. Target Railway Exams + Popular Free Mock Tests */}
+      <section aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Target className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+            <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+              Target Railway Exams
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => openAction('mock-tests')}
+            className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+          >
+            View All Exams →
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {examCards.map((card) => {
+            const isSelected =
+              selectedGoal &&
+              ((card.id === 'alp' && selectedGoal.includes('ALP')) ||
+                (card.id.startsWith('ntpc') && selectedGoal.includes('NTPC')) ||
+                (card.id === 'groupd' && selectedGoal.includes('Group D')) ||
+                (card.id === 'technician' && selectedGoal.includes('Technician')) ||
+                (card.id === 'rpf-je' && (selectedGoal.includes('JE') || selectedGoal.includes('RPF'))));
+
+            return (
+              <button
+                key={card.id}
+                type="button"
+                onClick={() => {
+                  onSelectGoal?.(card.goal);
+                  card.action();
+                }}
+                className={`text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 ${
+                  isSelected
+                    ? 'border-[#EA580C] ring-1 ring-[#EA580C]/20'
+                    : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                      {card.title}
+                    </div>
+                    <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                      {card.sub}
+                    </div>
+                  </div>
+                  <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                    {card.pill}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
+                  <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
+                    {card.meta}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Popular Free Demo Mock Tests (1-click instant start) */}
+        <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <Zap className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+              <h3 className="text-[14.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                Popular Free Demo Mock Tests (No Login Needed)
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => openAction('mock-tests')}
+              className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+            >
+              Browse All 1,075+ →
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {popularTests.map((t) => {
+              const isLoading = loadingTestId === t.id;
+              return (
+                <div
+                  key={t.id}
+                  className="p-3.5 rounded-xl border border-[#ECEFF4] dark:border-[#232938] bg-[#F8FAFC] dark:bg-[#0B0E14]/60 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
+                        FREE DEMO
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+                        {t.exam} · {t.totalQuestions} Qs · {t.durationMinutes}m
+                      </span>
+                    </div>
+                    <div className="mt-1 text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">
+                      {t.title}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onStartMock?.(t)}
+                    disabled={isLoading}
+                    className="h-9 px-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[11.5px] font-bold whitespace-nowrap cursor-pointer shrink-0 transition"
+                  >
+                    {isLoading ? 'Loading...' : 'Start Free →'}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Explore All Services */}
+      <section aria-label="Explore All Services">
+        <div className="flex items-center gap-2 mb-3">
+          <TrendingUp className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
+          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+            Explore All Services
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {serviceColumns.map((col) => {
+            const Icon = col.icon;
+            return (
+              <div
+                key={col.title}
+                className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs"
+              >
+                <div className="flex items-center gap-2.5 pb-3 border-b border-[#ECEFF4] dark:border-[#232938]">
+                  <span className={`w-7 h-7 rounded-lg flex items-center justify-center ${col.iconClass}`}>
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                    {col.title}
+                  </h3>
+                </div>
+
+                <div className="mt-2 divide-y divide-[#F1F5F9] dark:divide-[#1E2433]">
+                  {col.items.map((item) => (
+                    <button
+                      key={item.label}
+                      type="button"
+                      onClick={item.onClick}
+                      className="w-full py-2.5 flex items-center justify-between gap-2 text-[13px] font-medium text-[#334155] dark:text-slate-300 hover:text-[#EA580C] dark:hover:text-[#FB923C] transition cursor-pointer text-left"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

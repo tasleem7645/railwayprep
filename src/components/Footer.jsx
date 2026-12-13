@@ -78,7 +78,7 @@ export default function Footer({ onNavigateTab }) {
   };
 
   return (
-    <footer className="print:hidden bg-[#EEF3F8] border-t border-[#E1E9F1] text-[#33475C]">
+    <footer className="print:hidden bg-[#181B22] border-t border-[#272C39] text-slate-300 rp-keep-dark">
       <div className="rp-footer-clearance max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24 md:pb-8">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-8 lg:gap-10">
           <div className="col-span-2 md:col-span-3 lg:col-span-1">
@@ -96,18 +96,17 @@ export default function Footer({ onNavigateTab }) {
                 loading="lazy"
                 className="w-[34px] h-[34px] rounded-[9px] object-cover shadow-sm"
               />
-              <span className="font-display text-[17px] font-extrabold tracking-tight text-[#102A43]">
-                RailwayPrep
+              <span className="font-display text-[17px] font-extrabold tracking-tight text-white">
+                RailwayPrep PRO
               </span>
             </a>
-            <p className="mt-3.5 text-[13px] leading-relaxed text-[#5B6B7B] max-w-[280px]">
-              Focused mock tests, previous year papers, and rank analytics built
-              exclusively for Indian Railway Recruitment Board aspirants.
+            <p className="mt-3.5 text-[13px] leading-relaxed text-slate-300 max-w-[290px]">
+              Independent exam preparation platform for RRB ALP, NTPC, Group D &amp; Technician aspirants with bilingual mocks, PYQs and rank analytics.
             </p>
             {!isAndroidApp() && (
               <a
                 href="/app"
-                className="mt-4 mr-2 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#102A43] text-[13px] font-bold text-white hover:bg-[#0A2340] transition-colors"
+                className="mt-4 mr-2 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#102A43] text-[13px] font-bold text-white border border-white/15 hover:bg-[#1B3A5C] transition-colors rp-keep-white"
               >
                 <Smartphone className="w-4 h-4" aria-hidden="true" />
                 Download Android App
@@ -118,9 +117,9 @@ export default function Footer({ onNavigateTab }) {
                 href={community.telegramChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-white border border-[#DFE7EF] text-[13px] font-bold text-[#102A43] hover:border-[#C9D6E2] transition-colors"
+                className="mt-4 inline-flex items-center gap-2 h-9 px-3.5 rounded-[10px] bg-[#21252F] border border-white/15 text-[13px] font-bold text-white hover:bg-[#2A2F3D] transition-colors rp-keep-white"
               >
-                <Send className="w-4 h-4 text-[#1D6FB8]" aria-hidden="true" />
+                <Send className="w-4 h-4 text-[#FB923C]" aria-hidden="true" />
                 Join Telegram
               </a>
             )}
@@ -128,14 +127,14 @@ export default function Footer({ onNavigateTab }) {
 
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="text-[14.5px] font-extrabold text-[#102A43] mb-3.5">{col.title}</h3>
+              <h3 className="text-[14px] font-extrabold text-white mb-3.5">{col.title}</h3>
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
                   <li key={`${col.title}-${link.label}`}>
                     <a
                       href={link.href}
                       onClick={(e) => handleAnchorNav(e, link.tab)}
-                      className="text-[13.5px] text-[#5B6B7B] hover:text-[#C24E0A] transition-colors"
+                      className="text-[13px] text-slate-300 hover:text-[#FB923C] transition-colors"
                     >
                       {link.label}
                     </a>
@@ -146,15 +145,15 @@ export default function Footer({ onNavigateTab }) {
           ))}
         </div>
 
-        <div className="mt-9 pt-5 border-t border-[#DCE6EF] flex flex-col sm:flex-row sm:items-center gap-3">
-          <p className="text-[12.5px] text-[#7A8A99]">
-            © {new Date().getFullYear()} RailwayPrep. All rights reserved.
+        <div className="mt-9 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center gap-3">
+          <p className="text-[12.5px] text-slate-300">
+            © {new Date().getFullYear()} RailwayPrep PRO. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 sm:ml-auto">
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('railwayprep:open-cookie-settings'))}
-              className="text-[12px] font-semibold text-[#5B6B7B] hover:text-[#C24E0A] transition-colors cursor-pointer"
+              className="text-[12px] font-semibold text-slate-300 hover:text-[#FB923C] transition-colors cursor-pointer"
             >
               Cookie Settings
             </button>
@@ -163,23 +162,23 @@ export default function Footer({ onNavigateTab }) {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleAnchorNav(e, link.tab)}
-                className="text-[12px] text-[#7A8A99] hover:text-[#C24E0A] transition-colors"
+                className="text-[12px] text-slate-300 hover:text-[#FB923C] transition-colors"
               >
                 {link.label}
               </a>
             ))}
           </div>
-          <p className="text-[12.5px] text-[#7A8A99] whitespace-nowrap">
-            Available in English &amp; हिन्दी
+          <p className="text-[12.5px] text-slate-300 whitespace-nowrap">
+            Bilingual CBT Platform (EN / HI)
           </p>
           {appVersion && (
-            <p className="text-[12.5px] font-semibold text-[#7A8A99] whitespace-nowrap">
+            <p className="text-[12.5px] font-semibold text-slate-300 whitespace-nowrap">
               App version {appVersion}
             </p>
           )}
         </div>
 
-        <p className="mt-3 text-[11.5px] leading-relaxed text-[#98A2AD]">
+        <p className="mt-3 text-[11.5px] leading-relaxed text-slate-400">
           RailwayPrep is an independent practice platform and is not affiliated
           with Indian Railways or any Railway Recruitment Board (RRB). Always
           verify notifications, dates and results on official RRB websites.

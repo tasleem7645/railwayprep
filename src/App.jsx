@@ -1989,7 +1989,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733]">
+      <div className="min-h-screen flex overflow-x-clip bg-[#F5F8FC] text-[#1C2733] dark:bg-[#0B0E14] dark:text-[#F8FAFC]">
       {desktopSidebarOpen && (
         <SidePanel
           variant="desktop"
@@ -2107,6 +2107,7 @@ export default function App() {
               onOpenMistakes={() => setIsMistakeModalOpen(true)}
               user={session?.user || null}
               onOpenAuth={(msg) => openAuthPrompt(msg || '')}
+              onOpenDashboard={() => setIsDashboardOpen(true)}
               onStreakClaimed={refreshServerStreak}
               onOpenMegaResult={handleOpenMegaResult}
               onOpenSearch={() => setIsQuickSearchOpen(true)}

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /* Design tokens: established exam-prep look (flat, dense, bordered).
    LIGHT-ONLY design: remap rules are unconditional (:root, not scoped to
@@ -30,28 +31,29 @@
   --rp-scrollbar-thumb: #c3ccd4;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: only light;
-  --rp-navy: #102a43;
-  --rp-navy-deep: #0d2238;
-  --rp-orange: #c24e0a;
-  --rp-orange-hover: #b34a08;
-  --rp-orange-soft: #fff3ec;
-  --rp-link: #1d6fb8;
-  --rp-green: #1e7a46;
-  --rp-canvas: #ffffff;
-  --rp-surface: #ffffff;
-  --rp-surface-elevated: #f7f9fb;
-  --rp-border: #dfe3e8;
-  --rp-border-highlight: rgba(16, 42, 67, 0.04);
-  --rp-text: #1c2733;
-  --rp-text-muted: #5b6570;
-  --rp-accent: #c24e0a;
-  --rp-accent-strong: #b34a08;
-  --rp-amber: #c24e0a;
-  --rp-card-shadow: 0 1px 3px rgba(16, 42, 67, 0.07), 0 4px 14px rgba(16, 42, 67, 0.04);
-  --rp-scrollbar-track: #f1f4f7;
-  --rp-scrollbar-thumb: #c3ccd4;
+:root[data-theme="dark"],
+:root.dark {
+  color-scheme: dark;
+  --rp-navy: #f8fafc;
+  --rp-navy-deep: #0b0e14;
+  --rp-orange: #ea580c;
+  --rp-orange-hover: #c24e0a;
+  --rp-orange-soft: #2e180b;
+  --rp-link: #38bdf8;
+  --rp-green: #22c55e;
+  --rp-canvas: #0b0e14;
+  --rp-surface: #141822;
+  --rp-surface-elevated: #1b2230;
+  --rp-border: #252b3b;
+  --rp-border-highlight: rgba(255, 255, 255, 0.08);
+  --rp-text: #f8fafc;
+  --rp-text-muted: #94a3b8;
+  --rp-accent: #ea580c;
+  --rp-accent-strong: #f97316;
+  --rp-amber: #f59e0b;
+  --rp-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --rp-scrollbar-track: #0f131c;
+  --rp-scrollbar-thumb: #2b3244;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -2445,35 +2447,50 @@ button, a { -webkit-tap-highlight-color: transparent; }
    ============================================================================ */
 :root.dark {
   color-scheme: dark;
-  --rp-navy: #e8f0f8;
-  --rp-navy-deep: #0a2340;
-  --rp-orange: #e0651a;
+  --rp-navy: #f8fafc;
+  --rp-navy-deep: #0b0e14;
+  --rp-orange: #ea580c;
   --rp-orange-hover: #c24e0a;
-  --rp-orange-soft: #3a2412;
-  --rp-link: #6db3e8;
-  --rp-green: #5bd68a;
-  --rp-canvas: #0b1622;
-  --rp-surface: #122334;
-  --rp-surface-elevated: #1a2e42;
-  --rp-border: #263a4f;
-  --rp-border-highlight: rgba(255, 255, 255, 0.06);
-  --rp-text: #e8f0f8;
-  --rp-text-muted: #a9bcd0;
-  --rp-accent: #e0651a;
-  --rp-accent-strong: #f07d2e;
-  --rp-amber: #e0651a;
-  --rp-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.25);
-  --rp-scrollbar-track: #0e1c2b;
-  --rp-scrollbar-thumb: #2c4258;
+  --rp-orange-soft: #2e180b;
+  --rp-link: #38bdf8;
+  --rp-green: #22c55e;
+  --rp-canvas: #0b0e14;
+  --rp-surface: #141822;
+  --rp-surface-elevated: #1b2230;
+  --rp-border: #252b3b;
+  --rp-border-highlight: rgba(255, 255, 255, 0.08);
+  --rp-text: #f8fafc;
+  --rp-text-muted: #94a3b8;
+  --rp-accent: #ea580c;
+  --rp-accent-strong: #f97316;
+  --rp-amber: #f59e0b;
+  --rp-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 6px 18px rgba(0, 0, 0, 0.35);
+  --rp-scrollbar-track: #0f131c;
+  --rp-scrollbar-thumb: #2b3244;
 }
-:root.dark, :root.dark body { background-color: #0b1622; color: #e8f0f8; }
-:root.dark ::selection { background: #c24e0a; color: #fff; }
-:root.dark :focus-visible { outline-color: #e8f0f8; }
+:root.dark, :root.dark body { background-color: #0b0e14; color: #f8fafc; }
+:root.dark ::selection { background: #ea580c; color: #fff; }
+:root.dark :focus-visible { outline-color: #38bdf8; }
 
-/* Page canvas + white/light surfaces */
-:root.dark [class~="bg-[#F5F8FC]"], :root.dark [class~="bg-[#f5f8fc]"] { background-color: #0b1622; }
-:root.dark [class~="bg-white"], :root.dark [class~="hover:bg-white"]:hover { background-color: #122334; }
-:root.dark [class*="bg-white/"] { background-color: rgba(18, 35, 52, 0.92); }
+/* Page canvas + white/light surfaces aligned to locked Stitch Dark Mode */
+:root.dark [class~="bg-[#F5F8FC]"], :root.dark [class~="bg-[#f5f8fc]"],
+:root.dark [class~="bg-[#F6F8FC]"], :root.dark [class~="bg-[#F8FAFC]"],
+:root.dark [class~="bg-[#F7F9FB]"] { background-color: #0b0e14; }
+:root.dark [class~="bg-[#EEF3F8]"], :root.dark [class~="bg-[#EEF4FB]"],
+:root.dark [class~="bg-[#F2F6FA]"], :root.dark [class~="bg-[#EEF5FC]"] { background-color: #1b2230; }
+:root.dark [class~="bg-white"], :root.dark [class~="hover:bg-white"]:hover { background-color: #141822; }
+:root.dark [class*="bg-white/"] { background-color: rgba(18, 21, 28, 0.94); }
+:root.dark [class~="border-[#DFE3E8]"], :root.dark [class~="border-[#E1E9F1]"],
+:root.dark [class~="border-[#E3EAF2]"], :root.dark [class~="border-[#E4EAF1]"],
+:root.dark [class~="border-[#EDF2F7]"], :root.dark [class~="border-[#B9C9DA]"],
+:root.dark [class~="border-[#DCE6EF]"] { border-color: #252b3b; }
+:root.dark [class~="text-[#102A43]"], :root.dark [class~="text-[#1C2733]"] { color: #f8fafc; }
+:root.dark [class~="text-[#33475C]"], :root.dark [class~="text-[#3D4A57]"],
+:root.dark [class~="text-[#4A5A6A]"], :root.dark [class~="text-[#33506E]"] { color: #cbd5e1; }
+:root.dark [class~="text-[#5B6570]"], :root.dark [class~="text-[#68707A]"],
+:root.dark [class~="text-[#5B6B7B]"], :root.dark [class~="text-[#7A8A99]"] { color: #94a3b8; }
+:root.dark [class~="bg-[#181B22]"] { background-color: #12151c; }
+:root.dark [class~="bg-[#21252F]"] { background-color: #1a1e29; }
 :root.dark [class~="bg-slate-50"], :root.dark [class~="bg-gray-50"], :root.dark [class~="bg-zinc-50"],
 :root.dark [class~="bg-neutral-50"], :root.dark [class~="bg-stone-50"] { background-color: #0e1c2b; }
 :root.dark [class~="bg-slate-100"], :root.dark [class~="bg-gray-100"], :root.dark [class~="bg-zinc-100"],

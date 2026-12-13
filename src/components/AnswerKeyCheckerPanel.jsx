@@ -347,17 +347,28 @@ export default function AnswerKeyCheckerPanel({
     }
   }, [initialRouteKey]);
 
-  // Hydrate shared friend rank URLs OR ?url= Digialm links
+  // Hydrate shared friend rank URLs, ?url= Digialm links, OR homepage quick-check URL
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    let prefillUrl = '';
+    try {
+      prefillUrl = sessionStorage.getItem('rp_prefill_answer_key_url') || '';
+      if (prefillUrl) sessionStorage.removeItem('rp_prefill_answer_key_url');
+    } catch { /* ignore */ }
     const sp = new URLSearchParams(window.location.search || '');
-    const directKeyUrl = sp.get('url');
+    const directKeyUrl = sp.get('url') || prefillUrl;
     if (directKeyUrl && isLikelyAnswerKeyUrl(directKeyUrl)) {
       const cdn = normalizeAnswerKeyUrl(directKeyUrl);
       setAnswerKeyUrl(cdn);
       setInputTab('url');
       setActiveService('check');
       prefetchAnswerKeyHtml(cdn);
+      return;
+    }
+    if (prefillUrl) {
+      setAnswerKeyUrl(prefillUrl);
+      setInputTab('url');
+      setActiveService('check');
       return;
     }
     const shared = parseRankShareParams(window.location.search);
