@@ -20,6 +20,7 @@ on:
       - 'supabase_razorpay_migration.sql'
       - 'supabase_wallet_gift_migration.sql'
       - 'supabase_advisor_hardening.sql'
+      - 'supabase/migrations/20261213_push_subscriptions.sql'
   workflow_dispatch:
 
 jobs:
@@ -74,6 +75,7 @@ jobs:
               'supabase_razorpay_migration.sql',
               'supabase_wallet_gift_migration.sql',
               'supabase_advisor_hardening.sql',
+              'supabase/migrations/20261213_push_subscriptions.sql',
           ):
               if not os.path.exists(fname):
                   continue
@@ -113,6 +115,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: |
           python3 - <<'PY'
           import hashlib, json, os, subprocess, urllib.request
@@ -126,6 +130,8 @@ jobs:
               'GEMINI_API_KEY',
               'GROQ_API_KEY',
               'SARVAM_API_KEY',
+              'VAPID_PUBLIC_KEY',
+              'VAPID_PRIVATE_KEY',
           ):
               v = os.environ.get(k, '').strip()
               if v:
