@@ -2208,6 +2208,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     } else if (subTab === 'admit-links') {
       specificHtml = `
         <section style="margin-top:20px;">
+          <h2>RRB NTPC Graduate City Intimation Slip 2026 Out (CEN 06/2026)</h2>
+          <p>CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026. The exam city and date link is live on the official RRB website — candidates check their city about 10 days before their own exam date, so 23 December candidates can check now and later dates open phase-wise (around 14, 18, 19, 20 and 21 December respectively). The e-call letter is issued about 4 days before the exam date, around 19 December for the 23 December exam.</p>
+          <p><a href="https://rrb.indianrailways.gov.in/" style="color:#1D6FB8;">Check your exam city on the official RRB website</a> — open the CEN 06/2026 city and date link and log in with your registration number and date of birth / password, as asked on the official portal. SC/ST candidates can download the travel authority from the same official link. The city intimation slip is not the admit card; the exact exam centre address comes with the e-call letter.</p>
+        </section>
+        <section style="margin-top:20px;">
           <h2>All 21 Official RRB Regional Websites Directory</h2>
           ${renderHtmlTable(
             ['Code', 'Railway Recruitment Board', 'Official Portal URL'],

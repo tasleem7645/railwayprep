@@ -614,10 +614,10 @@ export const TOOL_SUBROUTES = [
     subTab: 'admit-links',
     routeKey: 'tools/rrb-admit-card-links',
     path: '/tools/rrb-admit-card-links',
-    title: 'RRB Admit Card 2026, E-Call Letter & 21 Official Links',
+    title: 'RRB NTPC City Intimation Slip 2026, Admit Card & 21 Official Links',
     description:
-      'Direct verified links to all 21 official rrb.gov.in websites with live admit card, city intimation, DV schedule & provisional result updates.',
-    keywords: 'RRB admit card direct link, 21 RRB official website list, Railway e call letter city intimation portal',
+      'RRB NTPC Graduate city intimation slip 2026 (CEN 06/2026) is out phase-wise — check exam city, e-call letter dates and all 21 official RRB website links.',
+    keywords: 'RRB NTPC city intimation slip 2026, CEN 06/2026 exam city, RRB admit card direct link, 21 RRB official website list',
     changefreq: 'daily',
     priority: '0.92',
     ogType: 'website',
