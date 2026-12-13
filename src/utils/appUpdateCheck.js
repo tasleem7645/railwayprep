@@ -159,6 +159,14 @@ export function initAndroidAppUpdateCheck() {
           '<div data-rp-bar-wrap style="display:none;height:6px;border-radius:99px;' +
             'background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden">' +
             '<div data-rp-bar style="height:100%;width:0%;background:#F59E0B;transition:width .3s"></div>' +
+          '</div>' +
+          '<div data-rp-actions style="display:none;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">' +
+            '<button type="button" data-rp-retry ' +
+              'style="background:#C24E0A;color:#fff;font-weight:800;border:0;cursor:pointer;' +
+              'padding:11px 18px;border-radius:10px;font-size:15px">Try Again</button>' +
+            '<button type="button" data-rp-browser ' +
+              'style="background:none;border:1px solid #C9D8E8;color:#fff;font-weight:700;cursor:pointer;' +
+              'padding:10px 14px;border-radius:10px;font-size:14px">Download in Browser</button>' +
           '</div>';
 
         const dismiss = () => {
@@ -169,24 +177,96 @@ export function initAndroidAppUpdateCheck() {
         banner.querySelector('[data-rp-later]').addEventListener('click', dismiss);
 
         const updateBtn = banner.querySelector('[data-rp-update]');
+        const laterBtn = banner.querySelector('[data-rp-later]');
         const progressText = banner.querySelector('[data-rp-progress]');
         const barWrap = banner.querySelector('[data-rp-bar-wrap]');
         const bar = banner.querySelector('[data-rp-bar]');
+        const actions = banner.querySelector('[data-rp-actions]');
+        const retryBtn = banner.querySelector('[data-rp-retry]');
+        const browserBtn = banner.querySelector('[data-rp-browser]');
+
+        // The install screen must never leave the banner stuck on
+        // "Opening install…". Older apps open Settings silently when
+        // the install permission is missing and never tell the page,
+        // so after the download completes we watch for the install
+        // screen: if this page is still in front ~15 visible seconds
+        // later, the install did not open and we offer a clear way
+        // forward instead of hanging forever. Time spent in Settings
+        // or the install screen (page hidden) does not count.
+        let installWatchdog = null;
+        let installWaitedMs = 0;
+        const stopInstallWatchdog = () => {
+          if (installWatchdog) clearInterval(installWatchdog);
+          installWatchdog = null;
+          installWaitedMs = 0;
+        };
+        const showInstallHelp = (message) => {
+          stopInstallWatchdog();
+          progressText.textContent = message;
+          updateBtn.style.display = 'none';
+          laterBtn.style.display = 'none';
+          actions.style.display = 'flex';
+        };
+        const startInstallWatchdog = (limitMs = 15000) => {
+          stopInstallWatchdog();
+          installWatchdog = setInterval(() => {
+            if (!document.body.contains(banner)) { stopInstallWatchdog(); return; }
+            if (document.visibilityState === 'hidden') return;
+            installWaitedMs += 1000;
+            if (installWaitedMs >= limitMs) {
+              showInstallHelp(
+                'The install screen did not open. If Android asked for permission, ' +
+                'allow installs from RailwayPrep, then tap Try Again.');
+            }
+          }, 1000);
+        };
+
+        // Native side (v1.0.6+) reports install state here; older apps
+        // never call it, which is exactly what the watchdog covers.
+        window.__rpUpdateState = (state) => {
+          if (state === 'permission') {
+            showInstallHelp(
+              'One permission is needed: allow installs from RailwayPrep in the ' +
+              'Settings screen, come back here, then tap Try Again. ' +
+              'The update is already downloaded.');
+          } else if (state === 'installing') {
+            progressText.textContent = 'Opening install screen…';
+            startInstallWatchdog();
+          } else if (state === 'failed') {
+            showInstallHelp('The update could not be installed. Please tap Try Again.');
+          }
+        };
 
         // Native side (v1.0.3+) reports download progress here.
         window.__rpUpdateProgress = (pct) => {
           barWrap.style.display = 'block';
-          if (pct >= 0) {
+          if (pct >= 100) {
+            bar.style.width = '100%';
+            progressText.textContent = 'Download complete. Opening install…';
+            startInstallWatchdog();
+          } else if (pct >= 0) {
             bar.style.width = pct + '%';
-            progressText.textContent = pct >= 100
-              ? 'Download complete. Opening install…'
-              : 'Downloading… ' + pct + '%';
+            progressText.textContent = 'Downloading… ' + pct + '%';
+            installWaitedMs = 0; // Download is moving; not stuck.
           } else {
-            progressText.textContent = 'Download failed. Please try again.';
-            updateBtn.disabled = false;
-            updateBtn.textContent = 'Update Now';
+            showInstallHelp('Download failed. Please tap Try Again.');
           }
         };
+
+        browserBtn.addEventListener('click', () => {
+          // Different host => the app opens the phone browser, which
+          // downloads and installs the APK the usual way.
+          progressText.textContent = 'Opening download in your browser…';
+          window.location.href = browserApkUrl;
+        });
+        retryBtn.addEventListener('click', () => {
+          actions.style.display = 'none';
+          updateBtn.style.display = '';
+          laterBtn.style.display = '';
+          updateBtn.disabled = false;
+          updateBtn.textContent = 'Update Now';
+          updateBtn.click();
+        });
 
         updateBtn.addEventListener('click', () => {
           let bridgeStarted = false;
@@ -204,7 +284,9 @@ export function initAndroidAppUpdateCheck() {
             bridgeStarted = false;
           }
           if (bridgeStarted) {
-            // Download is running inside the app.
+            // Download is running inside the app. The watchdog only
+            // fires if progress stops and no install screen opens.
+            startInstallWatchdog(60000);
           } else if (compareVersions(installed, '1.0.3') >= 0) {
             // App v1.0.3+ has a native WebView download listener even if
             // the JS bridge is not visible on this page, so a same-host
@@ -213,6 +295,7 @@ export function initAndroidAppUpdateCheck() {
             updateBtn.disabled = true;
             updateBtn.textContent = 'Downloading…';
             progressText.textContent = 'Downloading update inside the app…';
+            startInstallWatchdog(60000);
             window.location.href = apkUrl;
           } else {
             // Old app without a download handler: open the APK in the

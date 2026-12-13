@@ -52,6 +52,13 @@ public class MainActivity extends BridgeActivity {
 
     private long updateDownloadId = -1;
     private BroadcastReceiver downloadReceiver;
+    // A downloaded update waiting for the install permission, and
+    // whether the current download finished, so returning from the
+    // permission Settings screen (or tapping Update again) installs
+    // the file already on the phone instead of downloading it again.
+    private boolean pendingInstall = false;
+    private boolean downloadComplete = false;
+    private long installHandledForId = -1;
     // Google sign-in deep link waiting for the web page to collect it.
     private String pendingAuthCallbackUrl = "";
 
@@ -116,6 +123,19 @@ public class MainActivity extends BridgeActivity {
             registerReceiver(downloadReceiver, filter, Context.RECEIVER_EXPORTED);
         } else {
             registerReceiver(downloadReceiver, filter);
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Back from the "install unknown apps" Settings screen: if the
+        // student allowed installs, open the install screen now with
+        // the file that is already downloaded.
+        if (pendingInstall && (Build.VERSION.SDK_INT < 26
+                || getPackageManager().canRequestPackageInstalls())) {
+            pendingInstall = false;
+            onUpdateDownloaded();
         }
     }
 
@@ -215,6 +235,17 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void startApkDownload(String url) {
+        // Update already downloaded (e.g. the student just allowed the
+        // install permission): install it instead of downloading again.
+        File existingDir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        File existing = existingDir == null ? null
+            : new File(existingDir, "railwayprep-update.apk");
+        if (downloadComplete && existing != null && existing.exists()
+                && existing.length() > 0) {
+            installHandledForId = -1;
+            onUpdateDownloaded();
+            return;
+        }
         try {
             if (Build.VERSION.SDK_INT >= 33 &&
                 ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
@@ -237,6 +268,8 @@ public class MainActivity extends BridgeActivity {
             request.setDestinationInExternalFilesDir(
                 this, Environment.DIRECTORY_DOWNLOADS, "railwayprep-update.apk");
             DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+            downloadComplete = false;
+            installHandledForId = -1;
             updateDownloadId = dm.enqueue(request);
             Toast.makeText(this, "Downloading update…", Toast.LENGTH_SHORT).show();
             reportProgress(dm);
@@ -278,8 +311,19 @@ public class MainActivity extends BridgeActivity {
                         });
                         done = status == DownloadManager.STATUS_SUCCESSFUL
                             || status == DownloadManager.STATUS_FAILED;
+                        if (status == DownloadManager.STATUS_SUCCESSFUL) {
+                            // Do not rely only on the completion
+                            // broadcast, which can be missed: trigger
+                            // the install from here too (de-duplicated
+                            // in onUpdateDownloaded).
+                            downloadComplete = true;
+                            runOnUiThread(this::onUpdateDownloaded);
+                        } else if (status == DownloadManager.STATUS_FAILED) {
+                            runOnUiThread(() -> signalUpdateState("failed"));
+                        }
                     } else {
                         done = true;
+                        runOnUiThread(() -> signalUpdateState("failed"));
                     }
                     if (c != null) c.close();
                 } catch (Exception e) {
@@ -289,27 +333,66 @@ public class MainActivity extends BridgeActivity {
         }).start();
     }
 
+    /** Tell the web page where the update flow stands, so the banner
+     *  never hangs on "Opening install…" with no way forward. */
+    private void signalUpdateState(String state) {
+        runOnUiThread(() -> {
+            WebView wv = getBridge().getWebView();
+            if (wv != null) {
+                wv.evaluateJavascript(
+                    "window.__rpUpdateState && window.__rpUpdateState('"
+                        + state + "')", null);
+            }
+        });
+    }
+
     private void onUpdateDownloaded() {
+        // Broadcast + progress thread can both land here for one
+        // download; handle each download only once. A fresh tap on
+        // Update Again resets installHandledForId before calling.
+        if (updateDownloadId != -1 && installHandledForId == updateDownloadId) return;
+        installHandledForId = updateDownloadId;
+
         File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
         File apk = dir == null ? null : new File(dir, "railwayprep-update.apk");
-        if (apk == null || !apk.exists()) return;
-
-        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(this,
-                "Allow installs from RailwayPrep, then tap Update again.",
-                Toast.LENGTH_LONG).show();
-            Intent settings = new Intent(
-                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                Uri.parse("package:" + getPackageName()));
-            startActivity(settings);
+        if (apk == null || !apk.exists() || apk.length() == 0) {
+            downloadComplete = false;
+            signalUpdateState("failed");
             return;
         }
-        Uri uri = FileProvider.getUriForFile(
-            this, "com.railwayprep.app.fileprovider", apk);
-        Intent install = new Intent(Intent.ACTION_VIEW);
-        install.setDataAndType(uri, "application/vnd.android.package-archive");
-        install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-            | Intent.FLAG_ACTIVITY_NEW_TASK);
-        startActivity(install);
+        downloadComplete = true;
+
+        if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+            // First in-app install: Android needs the student to allow
+            // installs from RailwayPrep. Explain, open that exact
+            // Settings screen, and resume the install on return
+            // (onResume) without downloading again. The page is told
+            // too, so the banner shows the same guidance.
+            pendingInstall = true;
+            signalUpdateState("permission");
+            Toast.makeText(this,
+                "Allow installs from RailwayPrep, then come back to finish updating.",
+                Toast.LENGTH_LONG).show();
+            try {
+                startActivity(new Intent(
+                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:" + getPackageName())));
+            } catch (Exception e) {
+                signalUpdateState("failed");
+            }
+            return;
+        }
+        try {
+            Uri uri = FileProvider.getUriForFile(
+                this, "com.railwayprep.app.fileprovider", apk);
+            Intent install = new Intent(Intent.ACTION_VIEW);
+            install.setDataAndType(uri, "application/vnd.android.package-archive");
+            install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_ACTIVITY_NEW_TASK);
+            signalUpdateState("installing");
+            startActivity(install);
+        } catch (Exception e) {
+            signalUpdateState("failed");
+        }
     }
 }
