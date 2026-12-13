@@ -2571,3 +2571,54 @@ html.rp-android-app .rp-app-drawer {
     max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), 32px) - 76px);
   }
 }
+
+/* ============================================================================
+   Dark-mode visibility pass (2026-12-13, user screenshot report).
+   PASS PRO badge, avatar, bell, FREE/RESUME/LIVE badges and muted text
+   were washed out on dark surfaces. Strengthen contrast site-wide in the
+   dark layer only; light Option A is untouched.
+   ============================================================================ */
+:root.dark {
+  --rp-text-muted: #b9cbdd;
+  --rp-border: #35506b;
+  --rp-link: #8ac2f2;
+  --rp-green: #6fe3a1;
+}
+/* Muted/secondary text everywhere reads clearly on dark cards */
+:root.dark [class~="text-slate-600"], :root.dark [class~="text-slate-500"],
+:root.dark [class~="text-slate-400"], :root.dark [class~="text-gray-600"],
+:root.dark [class~="text-gray-500"], :root.dark [class~="text-gray-400"] { color: #b9cbdd; }
+:root.dark .rp-tool-note { color: #b9cbdd; }
+/* Pass-type badge tints (side panel, leaderboard, pricing): dark tint
+   background with bright text instead of light tint gone muddy */
+:root.dark [class~="bg-[#FFF3C4]"] { background-color: #3a2c07; }
+:root.dark [class~="text-[#7C4A03]"] { color: #ffd97a; }
+:root.dark [class~="bg-[#E2E8F0]"] { background-color: #2b3d55; }
+:root.dark [class~="text-[#334155]"] { color: #e8f0f8; }
+:root.dark [class~="bg-[#D1FAE5]"] { background-color: #0f2e1f; }
+:root.dark [class~="text-[#065F46]"] { color: #6fe3a1; }
+:root.dark [class~="bg-[#DBEAFE]"] { background-color: #16283f; }
+:root.dark [class~="text-[#1E40AF]"] { color: #93c5fd; }
+:root.dark [class~="bg-[#FCE7F3]"] { background-color: #33162a; }
+:root.dark [class~="text-[#9D174D]"] { color: #f9a8d4; }
+:root.dark [class~="bg-[#F3E8FF]"] { background-color: #27173f; }
+:root.dark [class~="text-[#581C87]"] { color: #d8b4fe; }
+:root.dark [class~="bg-[#E5E7EB]"] { background-color: #26374c; }
+:root.dark [class~="text-[#374151]"] { color: #d7e3ee; }
+/* Shared badges/tags */
+:root.dark .rp-free-badge { background-color: #0f2e1f; color: #6fe3a1; }
+:root.dark .rp-sample-tag { background-color: #1a2e42; color: #c9d8e8; }
+/* Borders, dividers, rings: visible hairlines on dark cards */
+:root.dark [class*="border-slate-"], :root.dark [class*="border-gray-"],
+:root.dark [class~="border-white"] { border-color: #35506b; }
+:root.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
+:root.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]) { border-color: #35506b; }
+:root.dark [class*="ring-slate-"], :root.dark [class*="ring-gray-"] { --tw-ring-color: #35506b; }
+:root.dark table td, :root.dark table th { border-color: #35506b; }
+/* Forms: readable placeholder, clearer field borders */
+:root.dark input, :root.dark select, :root.dark textarea { border-color: #3d5a78; }
+:root.dark input::placeholder, :root.dark textarea::placeholder { color: #9db4ca; opacity: 1; }
+/* Disabled controls stay legible instead of fading into the card */
+:root.dark button:disabled, :root.dark [aria-disabled="true"] { opacity: 0.75; }
+/* Header icons/avatar on dark chrome */
+:root.dark .rp-app-header svg { color: #e8f0f8; }
