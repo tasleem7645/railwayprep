@@ -742,6 +742,32 @@ function buildStructuredData(route, meta, extra = {}) {
     ]));
   }
 
+  if (route.routeKey === 'tools/rrb-ntpc-post-preference-generator') {
+    schemas.push(buildFaqPageSchema([
+      {
+        q: 'What is the best RRB NTPC post preference order?',
+        a: 'There is no single best order for everyone. It depends on your priorities: higher pay level, growth, work-life balance, selection chance from vacancies, desk or field work, and your medical standard. This free generator ranks Graduate (CEN 06/2026) and Undergraduate (CEN 07/2026) posts from the priorities you choose and explains every position.',
+      },
+      {
+        q: 'Which NTPC Graduate post has the highest salary and which has the most vacancies?',
+        a: 'Chief Commercial cum Ticket Supervisor is Pay Level 6 with initial pay of ₹35,400 and 127 vacancies. Goods Train Manager is Pay Level 5 with initial pay of ₹29,200 and 2,750 vacancies, the largest share of the 3,548 Graduate posts under CEN 06/2026.',
+      },
+      {
+        q: 'Is Station Master included in the NTPC Graduate preference list?',
+        a: 'No. In this cycle Station Master is a separate recruitment under CEN 08/2026 with its own CBT and CBAT aptitude test, so it is not part of the NTPC Graduate CEN 06/2026 post list.',
+      },
+      {
+        q: 'Does medical standard affect NTPC post preference?',
+        a: 'Yes. Goods Train Manager needs the A2 standard (6/9 vision without glasses) and Trains Clerk needs A3; Lasik or refractive surgery makes a candidate ineligible for A2/A3 posts. Always confirm medical and typing eligibility in the official CEN notification before locking preferences.',
+      },
+    ]));
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Free Tools', path: '/tools' },
+      { name: 'NTPC Post Preference Generator', path: '/tools/rrb-ntpc-post-preference-generator' },
+    ]));
+  }
+
   if (route.routeKey === 'pricing') {
     schemas.push({
       '@context': 'https://schema.org',
@@ -2252,6 +2278,36 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             ['Subject', 'Chapter', 'Jun 2025 Avg', 'Mar 2026 Avg', 'Shift Delta'],
             trendRows
           )}
+        </section>`;
+    } else if (subTab === 'ntpc-preference') {
+      const gradPosts = NTPC_POSTS.filter((post) => post.cen === 'CEN 06/2026');
+      const ugPosts = NTPC_POSTS.filter((post) => post.cen === 'CEN 07/2026');
+      const postRows = (posts) => posts.map((post) => [
+        post.name,
+        `Level ${post.level}`,
+        `₹${post.initialPay.toLocaleString('en-IN')}`,
+        post.vacancies.toLocaleString('en-IN'),
+        post.medical,
+        post.department,
+      ]);
+      specificHtml = `
+        <section style="margin-top:20px;">
+          <h2>How the RRB NTPC Post Preference Order Generator Works</h2>
+          <p>Choose Graduate (CEN 06/2026) or Undergraduate (CEN 07/2026), pick up to two priorities — higher salary, growth and promotion, work-life balance or selection chance from vacancies — then select desk or field work and your vision/medical option. The tool ranks every post from those choices and explains each position with pay level, initial pay, vacancies and medical standard. You can copy or share the final order. Station Master is a separate recruitment under CEN 08/2026 and is not in the NTPC Graduate list.</p>
+          <h2 style="margin-top:22px;">RRB NTPC Graduate Posts 2026 (CEN 06/2026, 3,548 Vacancies)</h2>
+          ${renderHtmlTable(['Post', 'Pay Level', 'Initial Pay', 'Vacancies', 'Medical', 'Department'], postRows(gradPosts))}
+          <h2 style="margin-top:22px;">RRB NTPC Undergraduate Posts 2026 (CEN 07/2026, 1,688 Vacancies)</h2>
+          ${renderHtmlTable(['Post', 'Pay Level', 'Initial Pay', 'Vacancies', 'Medical', 'Department'], postRows(ugPosts))}
+          <h2 style="margin-top:22px;">Frequently Asked Questions</h2>
+          <h3>What is the best RRB NTPC post preference order?</h3>
+          <p>There is no single best order for everyone. It depends on your priorities: higher pay level, growth, work-life balance, selection chance from vacancies, desk or field work, and your medical standard. This free generator ranks Graduate (CEN 06/2026) and Undergraduate (CEN 07/2026) posts from the priorities you choose and explains every position.</p>
+          <h3>Which NTPC Graduate post has the highest salary and which has the most vacancies?</h3>
+          <p>Chief Commercial cum Ticket Supervisor is Pay Level 6 with initial pay of ₹35,400 and 127 vacancies. Goods Train Manager is Pay Level 5 with initial pay of ₹29,200 and 2,750 vacancies, the largest share of the 3,548 Graduate posts under CEN 06/2026.</p>
+          <h3>Is Station Master included in the NTPC Graduate preference list?</h3>
+          <p>No. In this cycle Station Master is a separate recruitment under CEN 08/2026 with its own CBT and CBAT aptitude test, so it is not part of the NTPC Graduate CEN 06/2026 post list.</p>
+          <h3>Does medical standard affect NTPC post preference?</h3>
+          <p>Yes. Goods Train Manager needs the A2 standard (6/9 vision without glasses) and Trains Clerk needs A3; Lasik or refractive surgery makes a candidate ineligible for A2/A3 posts. Always confirm medical and typing eligibility in the official CEN notification before locking preferences.</p>
+          <p style="margin-top:16px;">Practise with <a href="/mock-tests?exam=ntpc-grad" style="color:#1D6FB8;">free NTPC Graduate mock tests</a>, check pay with the <a href="/tools/rrb-age-salary-calculator" style="color:#1D6FB8;">salary calculator</a>, or confirm posts with the <a href="/tools/railway-eligibility-checker" style="color:#1D6FB8;">eligibility checker</a>.</p>
         </section>`;
     } else if (subTab === 'calendar') {
       specificHtml = `

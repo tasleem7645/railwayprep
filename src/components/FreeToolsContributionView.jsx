@@ -348,7 +348,7 @@ function Hub({lang,nav}) {
         <p className="text-[#B34A08] font-bold text-sm mt-2">{hi?'मुफ़्त टूल खोलें →':'Open free tool →'}</p></button>)}
     </div>
     <div className={card}><h2 className="font-black text-[#102A43]">{hi?'अन्य मुफ़्त टूल्स':'More free tools'}</h2>
-      <div className="flex flex-wrap gap-2">{[['tools/rrb-answer-key-calculator','Answer Key Checker'],['tools/alp-cbat-psycho-test','CBAT Simulator'],['tools/rrb-photo-signature-resizer','Photo Resizer'],['tools/rrb-admit-card-links','Admit Card Links'],['daily-quiz','Daily Quiz']].map(([r,l])=>
+      <div className="flex flex-wrap gap-2">{[['tools/rrb-answer-key-calculator','Answer Key Checker'],['tools/alp-cbat-psycho-test','CBAT Simulator'],['tools/rrb-photo-signature-resizer','Photo Resizer'],['tools/rrb-admit-card-links','Admit Card Links'],['tools/rrb-ntpc-post-preference-generator','NTPC Post Preference'],['daily-quiz','Daily Quiz']].map(([r,l])=>
       <button key={r} onClick={()=>nav(r)} className="px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#3D4A57] text-sm font-bold">{l}</button>)}</div>
     </div>
     <Cta nav={nav} lang={lang} path="/tools/free-railway-tools" shareText="Free tools for railway exam preparation — eligibility, salary, marks, zone finder and typing test, all without logging in:" />

@@ -299,6 +299,7 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('Photo & Signature Resizer', 'Correct KB size for forms', { tab: 'tools/rrb-photo-signature-resizer' }, 'FREE'),
           item('Form Rejection Pre-Check', 'Avoid common application errors', { tab: 'tools/rrb-form-rejection-checker' }, 'FREE'),
           item('Admit Card Links', 'All 21 RRB portals', { tab: 'tools/rrb-admit-card-links' }, 'FREE'),
+          item('NTPC Post Preference', 'Recommended preference order', { tab: 'tools/rrb-ntpc-post-preference-generator' }, 'FREE'),
         ]),
         rail('tools-study', 'Study Tools', 'Practice and revision helpers', { tab: 'tools' }, [
           item('CBAT Simulator', 'ALP Stage-3 psychometric batteries', { tab: 'tools/alp-cbat-psycho-test' }, 'FREE'),
