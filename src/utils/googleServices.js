@@ -134,7 +134,6 @@ export function ensureGtagLoaded(gaId = '') {
     ad_storage: ads,
     ad_user_data: ads,
     ad_personalization: ads,
-    wait_for_update: 500,
   });
   window.gtag('js', new Date());
   window.gtag('config', gaId, { send_page_view: false, anonymize_ip: true });
