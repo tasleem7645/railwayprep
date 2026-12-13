@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
+import TestSeriesPromo from './components/TestSeriesPromo';
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
@@ -100,7 +101,6 @@ function hasStoredSupabaseAuth() {
 // Lazy-loaded homepage, chrome & heavy views/modals with automatic stale-chunk retry
 const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
 const ExploreSheet = lazyWithRetry(() => import('./components/navigation/ExploreSheet'), lazy);
-const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo'), lazy);
 const CoreStrengthsBanner = lazyWithRetry(() => import('./components/CoreStrengthsBanner'), lazy);
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
 const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
@@ -880,6 +880,7 @@ export default function App() {
       hasChallengeParam = new URLSearchParams(window.location.search).has('challenge');
     } catch {}
     if (
+      activeTab === 'mock-tests' ||
       activeTab === 'pyq-explorer' ||
       isPdfModalOpen ||
       isQuickSearchOpen ||
@@ -891,12 +892,6 @@ export default function App() {
     ) {
       ensureFullCatalogLoaded();
       return undefined;
-    }
-    if (activeTab === 'mock-tests') {
-      const timer = setTimeout(() => {
-        ensureFullCatalogLoaded();
-      }, 150);
-      return () => clearTimeout(timer);
     }
     return undefined;
   }, [
@@ -2053,21 +2048,19 @@ export default function App() {
         {/* Free test-series promo at the top of the landing page only
             (inline card, same design as site cards; not a pop-up). */}
         {activeTab !== 'home' && activeTab !== 'hi' && (
-          <Suspense fallback={null}>
-            <TestSeriesPromo
-              activeTab={activeTab}
-              suppressed={Boolean(
-                activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
-              )}
-              onNavigateTab={handleNavigateFromFooter}
-              onOpenFreeTests={(search) => {
-                const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
-                setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
-                setActiveTab('mock-tests', search || '');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-          </Suspense>
+          <TestSeriesPromo
+            activeTab={activeTab}
+            suppressed={Boolean(
+              activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+            )}
+            onNavigateTab={handleNavigateFromFooter}
+            onOpenFreeTests={(search) => {
+              const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
+              setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
+              setActiveTab('mock-tests', search || '');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         )}
         {!session?.user && pendingRefCode && (
           <div className="bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-b border-emerald-500/30 px-4 py-2.5">
