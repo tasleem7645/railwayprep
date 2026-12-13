@@ -97,9 +97,14 @@ export default function HomeExactA({
 
   const schedule = useMemo(
     () => (catalogReady ? getLiveTestSchedule(catalog, nowMs, 1) : null),
-    [catalogReady, catalog, nowMs]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [catalogReady, catalog, Math.floor(nowMs / 60000)]
   );
-  const todaySlot = schedule?.today || null;
+  const todaySlot = schedule?.today?.full
+    ? schedule.today.state === 'closed' && schedule.upcoming?.[0]?.full
+      ? schedule.upcoming[0].full
+      : schedule.today.full
+    : null;
   const liveReg = useLiveRegistration(todaySlot?.liveTestId, {
     label: todaySlot?.label,
     dateKey: todaySlot?.dateKey,
@@ -257,15 +262,15 @@ export default function HomeExactA({
 
   const liveCountdownText = useMemo(() => {
     if (!todaySlot) return '09:00 AM';
-    if (todaySlot.status === 'live') return formatCountdown(todaySlot.endsInMs);
-    if (todaySlot.status === 'upcoming') return formatCountdown(todaySlot.startsInMs);
-    return 'Closed Today';
-  }, [todaySlot]);
+    if (todaySlot.state === 'live') return formatCountdown(Math.max(0, todaySlot.endsAtMs - nowMs));
+    if (todaySlot.state === 'upcoming') return formatCountdown(Math.max(0, todaySlot.startsAtMs - nowMs));
+    return 'Practice Ready';
+  }, [todaySlot, nowMs]);
 
   const liveCountdownCaption = useMemo(() => {
     if (!todaySlot) return 'DAILY IST';
-    if (todaySlot.status === 'live') return 'ENDS IN';
-    if (todaySlot.status === 'upcoming') return 'STARTS IN';
+    if (todaySlot.state === 'live') return 'ENDS IN';
+    if (todaySlot.state === 'upcoming') return 'STARTS IN';
     return 'WINDOW OVER';
   }, [todaySlot]);
 
@@ -274,12 +279,12 @@ export default function HomeExactA({
       openAction('live-tests');
       return;
     }
-    if (todaySlot.status === 'live') {
+    if (todaySlot.state === 'live') {
       const payload = createLiveTestPayload(todaySlot);
       if (payload && onStartMock) onStartMock(payload);
       return;
     }
-    if (todaySlot.status === 'upcoming') {
+    if (todaySlot.state === 'upcoming') {
       liveReg.toggle();
       return;
     }
@@ -452,15 +457,15 @@ export default function HomeExactA({
                 2025–26 RRB CBT-1 & CBT-2 READY
               </div>
 
-              <h1 className="mt-3 text-[22px] sm:text-[26px] font-extrabold leading-[1.18] tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
+              <h1 className="mt-3 text-[25px] sm:text-[28px] font-extrabold leading-[1.16] tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
                 Complete Railway Exam & Answer Key Platform
               </h1>
 
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#4E5A68] dark:text-[#94A3B8]">
+              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                 Practice TCS-pattern bilingual mock tests, analyze previous year shifts, and check your Digialm rank in seconds.
               </p>
 
-              <p className="mt-2.5 text-[11.5px] font-semibold text-[#5B6570] dark:text-slate-400">
+              <p className="mt-2.5 text-[11.5px] font-semibold text-[#475569] dark:text-slate-400">
                 {TEST_COUNT_LABEL} CBT Mocks  ·  {PYQ_COUNT_LABEL} PYQs  ·  Free Answer Key Rank
               </p>
 
@@ -483,32 +488,32 @@ export default function HomeExactA({
               </div>
             </div>
 
-            <div className="hidden sm:block w-[185px] xl:w-[215px] shrink-0">
+            <div className="w-full sm:w-[190px] xl:w-[220px] shrink-0">
               <img
                 src="/images/slide-cbt-simulator.webp"
-                width="215"
+                width="220"
                 height="155"
                 fetchPriority="high"
                 decoding="async"
                 alt="RailwayPrep bilingual CBT exam simulator"
-                className="w-full h-[155px] object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
+                className="w-full h-[145px] sm:h-[155px] object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
               />
             </div>
           </div>
         </div>
 
         {/* Right Stack: Today's Live Test + Quick Answer Key Checker */}
-        <div ref={liveCatalogRef} className="lg:col-span-5 flex flex-col gap-4">
+        <div className="lg:col-span-5 flex flex-col gap-4">
           {/* Card 1: Today's Live Test */}
           <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs flex-1 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2">
-                {todaySlot?.status === 'live' ? (
+                {todaySlot?.state === 'live' ? (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60">
                     <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
                     LIVE NOW
                   </span>
-                ) : todaySlot?.status === 'upcoming' ? (
+                ) : todaySlot?.state === 'upcoming' ? (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60">
                     UPCOMING LIVE
                   </span>
@@ -518,7 +523,7 @@ export default function HomeExactA({
                   </span>
                 )}
 
-                <span className="text-[11.5px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+                <span className="text-[11.5px] font-semibold text-[#475569] dark:text-[#94A3B8]">
                   {liveReg.counts?.participants > 0
                     ? `${liveReg.counts.participants.toLocaleString('en-IN')} Aspirants`
                     : todaySlot?.baseTest
@@ -532,7 +537,7 @@ export default function HomeExactA({
                   <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
                     Today's All-India Live Test
                   </h2>
-                  <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] truncate mt-0.5">
+                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] truncate mt-0.5">
                     {todaySlot?.baseTest
                       ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Bilingual`
                       : 'RRB NTPC, ALP & Group D Daily CBT'}
@@ -543,7 +548,7 @@ export default function HomeExactA({
                   <div className="text-[20px] sm:text-[22px] font-black tabular-nums text-[#EA580C] dark:text-[#FB923C] leading-none">
                     {liveCountdownText}
                   </div>
-                  <div className="text-[9.5px] font-extrabold tracking-wider text-[#5B6570] dark:text-[#94A3B8] mt-1">
+                  <div className="text-[9.5px] font-extrabold tracking-wider text-[#475569] dark:text-[#94A3B8] mt-1">
                     {liveCountdownCaption}
                   </div>
                 </div>
@@ -563,18 +568,18 @@ export default function HomeExactA({
                 onClick={handleLivePrimaryAction}
                 disabled={Boolean(todaySlot?.baseTest && loadingTestId === todaySlot.baseTest.id) || liveReg.busy}
                 className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition cursor-pointer ${
-                  todaySlot?.status === 'upcoming' && liveReg.registered
+                  todaySlot?.state === 'upcoming' && liveReg.registered
                     ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                     : 'bg-[#EA580C] hover:bg-[#C24E0A] text-white'
                 }`}
               >
-                {todaySlot?.status === 'live'
+                {todaySlot?.state === 'live'
                   ? 'Start Live Now →'
-                  : todaySlot?.status === 'upcoming'
+                  : todaySlot?.state === 'upcoming'
                     ? liveReg.registered
                       ? 'Registered ✓'
                       : 'Register Free'
-                    : 'Practice Paper →'}
+                    : 'Open Live Hub →'}
               </button>
             </div>
           </div>
@@ -791,7 +796,7 @@ export default function HomeExactA({
       </section>
 
       {/* 5. Target Railway Exams + Popular Free Mock Tests */}
-      <section aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
+      <section ref={liveCatalogRef} aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Target className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
