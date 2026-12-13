@@ -116,8 +116,14 @@ function compareVersions(a, b) {
 let resumeListenerAdded = false;
 let timedRecheckScheduled = false;
 
-export function initAndroidAppUpdateCheck() {
-  if (typeof window === 'undefined') return;
+// options.force: show the banner even if it was dismissed this session
+// (the side panel "Check for Latest Version" button). options.checkOnly:
+// only report the status, never create the banner. options.autoStart:
+// create the banner and press its Update Now button, so the in-app
+// download starts right away. Resolves to { status, installed, latest }
+// with status 'latest' | 'available' | 'error' | 'not-app'.
+export function initAndroidAppUpdateCheck(options = {}) {
+  if (typeof window === 'undefined') return Promise.resolve({ status: 'not-app' });
   try {
     // The native bridge can appear a moment after the page loads. If
     // the first check ran before it was visible, the banner may have
@@ -132,7 +138,7 @@ export function initAndroidAppUpdateCheck() {
       });
     }
 
-    if (!getInstalledVersion()) return; // Not the Android app.
+    if (!getInstalledVersion()) return Promise.resolve({ status: 'not-app' }); // Not the Android app.
 
     // Mark app mode so CSS can keep the header and drawer clear of the
     // phone status bar (the app WebView draws edge-to-edge).
@@ -153,23 +159,39 @@ export function initAndroidAppUpdateCheck() {
     }
 
     const installed = getInstalledVersion();
-    fetch('/app-version.json', { cache: 'no-store' })
+    return fetch('/app-version.json', { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((latest) => {
-        if (!latest || !latest.version) return;
+        if (!latest || !latest.version) return { status: 'error', installed };
         if (compareVersions(latest.version, installed) <= 0) {
           // Already on the latest (or a newer) version: never show the
           // banner, remove a stale one, and clear the remembered dismiss.
           const stale = document.getElementById('rp-app-update-banner');
           if (stale) stale.remove();
           try { localStorage.removeItem(DISMISS_KEY); } catch {}
-          return;
+          return { status: 'latest', installed, latest: latest.version };
+        }
+        if (options.checkOnly) {
+          return { status: 'available', installed, latest: latest.version };
         }
         try { localStorage.removeItem(DISMISS_KEY); } catch {}
-        try {
-          if (sessionStorage.getItem(SESSION_DISMISS_KEY) === latest.version) return;
-        } catch {}
-        if (document.getElementById('rp-app-update-banner')) return;
+        if (options.force) {
+          // Manual check from the side panel: a session dismiss must
+          // not hide the banner the student just asked for, and a
+          // stale banner is replaced so its buttons are fresh.
+          try { sessionStorage.removeItem(SESSION_DISMISS_KEY); } catch {}
+          const stale = document.getElementById('rp-app-update-banner');
+          if (stale) stale.remove();
+        } else {
+          try {
+            if (sessionStorage.getItem(SESSION_DISMISS_KEY) === latest.version) {
+              return { status: 'available', installed, latest: latest.version };
+            }
+          } catch {}
+          if (document.getElementById('rp-app-update-banner')) {
+            return { status: 'available', installed, latest: latest.version };
+          }
+        }
 
         const apkPath = latest.apkUrl || '/downloads/railwayprep.apk';
         const apkUrl = new URL(apkPath, window.location.origin).href;
@@ -397,9 +419,25 @@ export function initAndroidAppUpdateCheck() {
         });
 
         document.body.appendChild(banner);
+        if (options.autoStart) updateBtn.click();
+        return { status: 'available', installed, latest: latest.version };
       })
-      .catch(() => {});
+      .catch(() => ({ status: 'error', installed: getInstalledVersion() }));
   } catch {
     // Update check must never break the site.
+    return Promise.resolve({ status: 'error' });
   }
+}
+
+// Side panel "Check for Latest Version" (app only): report whether an
+// update exists without showing the banner yet.
+export function checkForLatestAppVersion() {
+  return initAndroidAppUpdateCheck({ checkOnly: true });
+}
+
+// Start the update from the side panel: show the banner (even if it
+// was dismissed this session) and press Update Now, reusing the exact
+// in-app download/install flow, progress and fallback buttons.
+export function startAppUpdateFromPanel() {
+  return initAndroidAppUpdateCheck({ force: true, autoStart: true });
 }

@@ -16,7 +16,10 @@ import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
-import { getInstalledAppVersion, isAndroidApp } from '../utils/appUpdateCheck';
+import {
+  checkForLatestAppVersion, getInstalledAppVersion, isAndroidApp,
+  startAppUpdateFromPanel,
+} from '../utils/appUpdateCheck';
 
 
 /**
@@ -99,6 +102,24 @@ export default function SidePanel({
     return () => timers.forEach(clearTimeout);
   }, [open]);
 
+  // "Check for Latest Version" (app only, panel foot): idle | checking |
+  // latest | available | error, with the versions the check found.
+  const [versionCheck, setVersionCheck] = useState({ status: 'idle' });
+  const checkLatestVersion = async () => {
+    setVersionCheck({ status: 'checking' });
+    const result = await checkForLatestAppVersion();
+    setAppVersion(getInstalledAppVersion());
+    if (result?.status === 'latest') {
+      setVersionCheck({ status: 'latest', installed: result.installed });
+    } else if (result?.status === 'available') {
+      setVersionCheck({
+        status: 'available', installed: result.installed, latest: result.latest,
+      });
+    } else {
+      setVersionCheck({ status: 'error' });
+    }
+  };
+
   useEffect(() => {
     if (isDesktop || !open) return undefined;
     setNowMs(Date.now());
@@ -117,6 +138,10 @@ export default function SidePanel({
   const toggleDark = () => setTheme(dark ? 'light' : 'dark');
 
   const closePanel = () => { if (!isDesktop) onClose(); };
+  const startPanelUpdate = () => {
+    closePanel();
+    startAppUpdateFromPanel();
+  };
   const go = (action) => { closePanel(); onNavigate?.(action); };
   const run = (fn) => { closePanel(); fn?.(); };
   const askDoubt = () => {
@@ -664,26 +689,51 @@ export default function SidePanel({
               App version {appVersion}
             </p>
           )}
-        </div>
 
-        {/* Pass Pro sticky bottom */}
-        <div className={`shrink-0 px-3.5 pb-3.5 pt-2 ${dark ? 'bg-[#0E1626]' : 'bg-[#F5F8FC]'}`}>
-          <div className="rounded-2xl bg-[#0A2340] text-white rp-keep-dark px-4 py-3.5">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-[15.5px] font-extrabold leading-tight text-white">Pass Pro - ₹49/year</p>
-                <p className="mt-0.5 text-[12px] text-[#B9C9DA]">Unlock all mock tests and PYQs</p>
-              </div>
-              <Crown className="w-5 h-5 text-[#FFB27A] shrink-0" aria-hidden="true" />
+          {/* App only: manual update check at the panel foot. The
+              profile header above already shows Pass Pro, so there is
+              no second Pass Pro banner here. */}
+          {isAndroidApp() && (
+            <div className="mt-3 pb-1 text-center">
+              <button
+                type="button"
+                onClick={checkLatestVersion}
+                disabled={versionCheck.status === 'checking'}
+                className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[13px] font-extrabold cursor-pointer touch-manipulation disabled:opacity-60 ${dark ? 'bg-[#1A2947] text-[#C9D8E8]' : 'bg-[#EEF4FB] text-[#102A43]'}`}
+              >
+                <Smartphone className="w-4 h-4" aria-hidden="true" />
+                {versionCheck.status === 'checking'
+                  ? 'Checking for updates…'
+                  : 'Check for Latest Version'}
+              </button>
+              {versionCheck.status === 'latest' && (
+                <p className="mt-2 text-[12.5px] font-semibold text-[#14532D]" role="status">
+                  You are already on the latest version
+                  {versionCheck.installed ? ` (v${versionCheck.installed})` : ''}.
+                </p>
+              )}
+              {versionCheck.status === 'available' && (
+                <>
+                  <p className={`mt-2 text-[12.5px] font-semibold ${t.muted}`} role="status">
+                    Update available: v{versionCheck.latest}
+                    {versionCheck.installed ? ` (you are on v${versionCheck.installed})` : ''}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={startPanelUpdate}
+                    className="mt-2 min-h-[44px] w-full rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
+                  >
+                    Update Now
+                  </button>
+                </>
+              )}
+              {versionCheck.status === 'error' && (
+                <p className={`mt-2 text-[12.5px] font-semibold ${t.muted}`} role="status">
+                  Could not check right now. Please check your connection and try again.
+                </p>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={() => (hasPassPro ? run(onOpenDashboard) : run(() => onOpenPassPro?.()))}
-              className="mt-3 w-full min-h-[44px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold cursor-pointer touch-manipulation"
-            >
-              {hasPassPro ? 'Renew / View Account' : 'Unlock Pass Pro'}
-            </button>
-          </div>
+          )}
         </div>
     </>
   );
