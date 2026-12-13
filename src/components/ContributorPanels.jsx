@@ -7,10 +7,10 @@ import { supabase } from '../lib/supabaseClient';
 import ContributorRoleBadge from './ContributorRoleBadge';
 import { ROLE_LADDER, contributorRoleFromKey } from '../utils/contributorRole';
 
-const cardCls = 'rounded-2xl bg-white border border-[#DFE3E8] p-4 shadow-sm';
-const inputCls = 'w-full rounded-xl border border-[#DFE3E8] bg-white px-3.5 py-3 text-sm text-[#102A43] outline-none focus:border-[#C24E0A]';
-const btnCls = 'min-h-[44px] rounded-full bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50';
-const ghostCls = 'min-h-[40px] rounded-full bg-white border border-[#DFE3E8] px-4 py-2 text-[13px] font-extrabold text-[#102A43] cursor-pointer disabled:opacity-50';
+const cardCls = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-sm';
+const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
+const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50 transition-colors';
+const ghostCls = 'min-h-[40px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-4 py-2 text-[13px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50 transition-colors';
 
 export const DEMO_CONTRIBUTOR_PANEL = {
   role: 'trusted_contributor',
@@ -361,10 +361,10 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
 
   return (
     <section className="space-y-4">
-      <div className="rounded-3xl border border-[#D8B4FE] bg-gradient-to-br from-[#2E1065] via-[#581C87] to-[#7C3AED] p-5 text-white shadow-sm">
-        <p className="text-[11px] font-black uppercase tracking-widest text-[#E9D5FF]">Admin Only • Community Roles</p>
-        <h2 className="mt-1 font-display text-2xl font-black">Contributor Roles & Future Moderators</h2>
-        <p className="mt-2 max-w-2xl text-sm text-[#EDE9FE]">
+      <div className="rp-keep-dark rounded-2xl border border-[#2A303E] bg-gradient-to-r from-[#181B22] to-[#252936] p-5 text-white shadow-sm">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#FDBA74]">Admin Only • Community Roles</p>
+        <h2 className="mt-2 font-display text-2xl font-black text-white">Contributor Roles &amp; Future Moderators</h2>
+        <p className="mt-1.5 max-w-2xl text-sm text-[#CBD5E1]">
           Automatic Contributor, Question Star and Shift Hero roles are earned from approved questions.
           Only admin can grant or revoke Trusted Contributor and Community Moderator Candidate access.
         </p>
@@ -372,7 +372,7 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
 
       <div className="grid gap-3 lg:grid-cols-[1fr_1fr_auto]">
         <label className="relative block">
-          <Search className="absolute left-3.5 top-3.5 h-5 w-5 text-[#7A8794]" />
+          <Search className="absolute left-3.5 top-3 h-5 w-5 text-[#7A8794]" />
           <input className={inputCls + ' pl-11'} placeholder="Search student name or email" value={search} onChange={(event) => setSearch(event.target.value)} />
         </label>
         <input className={inputCls} placeholder="Reason for grant / revoke (optional)" value={reason} onChange={(event) => setReason(event.target.value)} />
@@ -380,7 +380,7 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
       </div>
 
       {candidates.length ? (
-        <div className="rounded-2xl border border-[#BFE3CD] bg-[#F2FBF5] px-4 py-3 text-sm font-bold text-[#14532D]">
+        <div className="rounded-2xl border border-[#86EFAC] dark:border-[#1E4631] bg-[#ECFDF5] dark:bg-[#0F2419] px-4 py-3 text-sm font-bold text-[#14532D] dark:text-[#4ADE80]">
           <Sparkles className="mr-1 inline h-4 w-4" />
           {candidates.length} trusted-role candidate{candidates.length === 1 ? '' : 's'} with 10+ approved questions.
         </div>
@@ -391,15 +391,15 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="font-extrabold text-[#102A43]">{row.name}</h3>
+                <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">{row.name}</h3>
                 <ContributorRoleBadge role={row.role} badge={row.badge} short />
-                {Number(row.approved) >= 25 ? <Crown className="h-4 w-4 text-[#B7791F]" /> : null}
+                {Number(row.approved) >= 25 ? <Crown className="h-4 w-4 text-[#EA580C]" /> : null}
               </div>
-              <p className="mt-1 break-all text-[13px] text-[#5B6570]">{row.email}</p>
-              <p className="mt-1 text-[13px] font-semibold text-[#33506E]">
+              <p className="mt-1 break-all text-[13px] text-[#5B6570] dark:text-[#94A3B8]">{row.email}</p>
+              <p className="mt-1 text-[13px] font-semibold text-[#33506E] dark:text-[#CBD5E1]">
                 {row.approved} approved • {row.pending} pending • {row.points_earned} points earned • {row.pre_reviews_done} pre-reviews
               </p>
-              <p className="text-[12px] text-[#7A8794]">Badge: {row.badge} • Exam: {row.target_exam || 'Not selected'}</p>
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8]">Badge: {row.badge} • Exam: {row.target_exam || 'Not selected'}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button
@@ -425,7 +425,7 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
           {(row.grants || []).length ? (
             <div className="mt-3 flex flex-wrap gap-2">
               {row.grants.slice(0, 6).map((grant, index) => (
-                <span key={`${grant.role}-${grant.granted_at}-${index}`} className="rounded-full border border-[#DFE3E8] bg-[#F7F9FB] px-2.5 py-1 text-[11px] font-bold text-[#33506E]">
+                <span key={`${grant.role}-${grant.granted_at}-${index}`} className="rounded-full border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-bold text-[#33506E] dark:text-[#CBD5E1]">
                   {grant.role_label} • {grant.source}{grant.revoked_at ? ' • revoked' : ''}
                 </span>
               ))}
@@ -433,13 +433,13 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
           ) : null}
         </article>
       ))}
-      {!rows.length ? <div className={cardCls}><p className="text-sm text-[#5B6570]">No contributors found yet. Approved shift-question contributors and role candidates will appear here.</p></div> : null}
-      <p className="flex items-center gap-2 text-[12px] font-semibold text-[#5B6570]">
-        <UserCheck className="h-4 w-4 text-[#0F766E]" />
+      {!rows.length ? <div className={cardCls}><p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">No contributors found yet. Approved shift-question contributors and role candidates will appear here.</p></div> : null}
+      <p className="flex items-center gap-2 text-[12px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+        <UserCheck className="h-4 w-4 text-[#16A34A]" />
         Trusted access is limited to pre-review and duplicate reports. It does not grant admin, payment, user or final approval access.
       </p>
-      <p className="flex items-center gap-2 text-[12px] font-semibold text-[#5B6570]">
-        <Gift className="h-4 w-4 text-[#C24E0A]" />
+      <p className="flex items-center gap-2 text-[12px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+        <Gift className="h-4 w-4 text-[#EA580C]" />
         Earned badges and points remain with the student even if a trusted role is later revoked.
       </p>
     </section>

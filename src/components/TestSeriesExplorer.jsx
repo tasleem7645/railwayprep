@@ -767,6 +767,28 @@ export default function TestSeriesExplorer({
 
   const progressSummary = useMemo(() => bucketProgress(baseContentItems), [baseContentItems, attemptSummaries]);
 
+  const [customTests, setCustomTests] = useState([]);
+  useEffect(() => {
+    let active = true;
+    const timer = setTimeout(async () => {
+      try {
+        const [{ supabase }, { fetchAdminCustomTestsAndQuestions }] = await Promise.all([
+          import('../lib/supabaseClient'),
+          import('../utils/cmsBridge'),
+        ]);
+        const res = await fetchAdminCustomTestsAndQuestions(supabase);
+        const tests = Array.isArray(res) ? res : res?.customTests || [];
+        if (active && tests.length > 0) {
+          setCustomTests(tests.slice(0, 24));
+        }
+      } catch (_) {}
+    }, 250);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, []);
+
   return (
     <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[70vh] text-[#1C2733] dark:text-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
@@ -818,6 +840,47 @@ export default function TestSeriesExplorer({
               ariaLabel="Railway mock test exams"
               groups={examHubGroups}
             />
+
+            {customTests.length > 0 && (
+              <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">
+                      Special &amp; Admin Curated
+                    </div>
+                    <h2 className="text-base sm:text-lg font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">
+                      Special Full &amp; Sectional Mock Tests ({customTests.length})
+                    </h2>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] border border-[#FED7AA] dark:border-[#5C3218]">
+                    Live Curated Series
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {customTests.map((t) => {
+                    const saved = Array.isArray(savedSessions)
+                      ? savedSessions.find((s) => (s.testId || s.id) === t.id)
+                      : savedSessions?.[t.id];
+                    return (
+                      <TestCard
+                        key={t.id}
+                        test={t}
+                        accessStatus="open"
+                        isGuestDemo
+                        savedSession={saved || null}
+                        attemptSummary={attemptSummaries?.[t.id] || null}
+                        loadingTestId={loadingTestId}
+                        onStartMock={onStartMock}
+                        onResumeTest={onResumeTest}
+                        onDiscardSavedSession={onDiscardSavedSession}
+                        onViewAttemptResult={onViewAttemptResult}
+                        onOpenPassPro={onOpenPassPro}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
 

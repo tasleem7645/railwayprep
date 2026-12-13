@@ -3,10 +3,10 @@ import { CheckCircle2, XCircle } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import ContributorRoleBadge from './ContributorRoleBadge';
 
-const inputCls = 'w-full rounded-xl border border-[#DFE3E8] bg-white px-3.5 py-3 text-sm text-[#102A43] outline-none focus:border-[#C24E0A]';
-const btnCls = 'min-h-[44px] rounded-full bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50';
-const ghostCls = 'min-h-[40px] rounded-full bg-white border border-[#DFE3E8] px-4 py-2 text-[13px] font-extrabold text-[#102A43] cursor-pointer disabled:opacity-50';
-const cardCls = 'rounded-2xl bg-white border border-[#DFE3E8] p-4 shadow-sm';
+const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
+const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white cursor-pointer disabled:opacity-50 transition-colors';
+const ghostCls = 'min-h-[40px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-4 py-2 text-[13px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50 transition-colors';
+const cardCls = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-sm';
 
 export default function ShiftQuestionAdmin({ setMsg }) {
   const [items, setItems] = useState([]);
@@ -53,28 +53,28 @@ export default function ShiftQuestionAdmin({ setMsg }) {
         const e = edits[it.id] || {};
         const set = (patch) => setEdits({ ...edits, [it.id]: { ...e, ...patch } });
         return (
-          <div key={it.id} className={cardCls + ' space-y-3 ' + (it.status === 'pending' ? 'border-2 !border-[#B45309] bg-[#FFFBEB]' : '')}>
+          <div key={it.id} className={cardCls + ' space-y-3 ' + (it.status === 'pending' ? 'border-2 !border-[#EA580C] bg-[#FFF7ED] dark:bg-[#1F1711]' : '')}>
             <div>
-              <p className="text-[11px] font-black uppercase text-[#C24E0A]">
+              <p className="text-[11px] font-black uppercase text-[#EA580C]">
                 {it.exam} • {it.exam_date} • {it.shift} • {it.subject}{it.topic ? ` • ${it.topic}` : ''} • {it.status}
               </p>
-              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B6570]">By <strong className="text-[#33506E]">{it.display_name}</strong><ContributorRoleBadge role={it.contributor_role} badge={it.contributor_badge} short /> • {new Date(it.created_at).toLocaleString('en-IN')}</p>
+              <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B6570] dark:text-[#94A3B8]">By <strong className="text-[#1C2733] dark:text-[#F8FAFC]">{it.display_name}</strong><ContributorRoleBadge role={it.contributor_role} badge={it.contributor_badge} short /> • {new Date(it.created_at).toLocaleString('en-IN')}</p>
             </div>
             <textarea className={inputCls} rows={2} value={e.question ?? it.question_text} onChange={(ev) => set({ question: ev.target.value })} />
             <textarea className={inputCls} rows={4} placeholder="Options, one per line"
               value={e.options ?? (it.options || []).join('\n')} onChange={(ev) => set({ options: ev.target.value })} />
-            {it.photo_data && <img src={it.photo_data} alt="Submitted question" className="max-h-56 rounded-xl border border-[#DFE3E8]" />}
-            {it.explanation && <p className="text-[13px] text-[#33506E]">{it.explanation}</p>}
+            {it.photo_data && <img src={it.photo_data} alt="Submitted question" className="max-h-56 rounded-xl border border-[#DFE3E8] dark:border-[#2A3347]" />}
+            {it.explanation && <p className="text-[13px] text-[#33506E] dark:text-[#CBD5E1]">{it.explanation}</p>}
             {(it.pre_reviews || []).length > 0 && (
-              <div className="rounded-2xl border border-[#99F6E4] bg-[#F0FDF9] p-3">
-                <p className="text-[12px] font-black uppercase text-[#0F766E]">Trusted pre-reviews</p>
+              <div className="rounded-2xl border border-[#86EFAC] dark:border-[#1E4631] bg-[#ECFDF5] dark:bg-[#0F2419] p-3">
+                <p className="text-[12px] font-black uppercase text-[#16A34A] dark:text-[#4ADE80]">Trusted pre-reviews</p>
                 <div className="mt-2 space-y-2">
                   {it.pre_reviews.map((review, index) => (
-                    <div key={index} className="rounded-xl bg-white border border-[#CCFBF1] px-3 py-2.5 text-[13px] text-[#33506E]">
-                      <span className="flex flex-wrap items-center gap-1.5 font-extrabold text-[#102A43]">
+                    <div key={index} className="rounded-xl bg-white dark:bg-[#141822] border border-[#BBF7D0] dark:border-[#1E4631] px-3 py-2.5 text-[13px] text-[#33506E] dark:text-[#CBD5E1]">
+                      <span className="flex flex-wrap items-center gap-1.5 font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">
                         {review.reviewer_name}
                         <ContributorRoleBadge role={review.reviewer_role} short />
-                        <span className="rounded-full bg-[#CCFBF1] px-2 py-0.5 text-[10px] font-black uppercase text-[#115E59]">{String(review.action).replaceAll('_', ' ')}</span>
+                        <span className="rounded-full bg-[#DCFCE7] dark:bg-[#143322] px-2 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">{String(review.action).replaceAll('_', ' ')}</span>
                       </span>
                       {review.note ? <span className="mt-1 block">{review.note}</span> : null}
                     </div>
@@ -99,12 +99,12 @@ export default function ShiftQuestionAdmin({ setMsg }) {
                 </button>
               </div>
             ) : (
-              <p className="text-[13px] font-bold text-[#33506E]">Reward: {it.reward_points} points{it.admin_note ? ` • ${it.admin_note}` : ''}</p>
+              <p className="text-[13px] font-bold text-[#33506E] dark:text-[#CBD5E1]">Reward: {it.reward_points} points{it.admin_note ? ` • ${it.admin_note}` : ''}</p>
             )}
           </div>
         );
       })}
-      {!items.length && <div className={cardCls}><p className="text-sm text-[#5B6570]">No {status} shift questions. Exam-day submissions will appear here urgently.</p></div>}
+      {!items.length && <div className={cardCls}><p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">No {status} shift questions. Exam-day submissions will appear here urgently.</p></div>}
     </section>
   );
 }

@@ -107,10 +107,19 @@ export default function PassProModal({
     payments.enableManualUpiFallback && !isPlaceholderValue(payments.upiId)
   );
   const walletBalance = getEffectiveWalletBalance(profile, user);
-  const couponRes =
-    activePlan.key !== 'cbat_express_15d' && appliedCoupon?.valid
-      ? resolvePassProCoupon(appliedCoupon.code, activePlan.price)
-      : { valid: false, discountInr: 0 };
+  const couponRes = useMemo(() => {
+    if (activePlan.key === 'cbat_express_15d' || !appliedCoupon?.valid) {
+      return { valid: false, discountInr: 0 };
+    }
+    if (appliedCoupon.source === 'db') {
+      const pct = Number(appliedCoupon.valuePct || 0);
+      const disc = pct > 0
+        ? Math.min(Math.max(1, Math.round((activePlan.price * Math.min(75, pct)) / 100)), Math.max(0, activePlan.price - 19))
+        : Number(appliedCoupon.discountInr || 0);
+      return { valid: true, code: appliedCoupon.code, discountInr: disc };
+    }
+    return resolvePassProCoupon(appliedCoupon.code, activePlan.price);
+  }, [activePlan.key, activePlan.price, appliedCoupon]);
   const checkoutQuote = computeWalletCheckoutQuote({
     planKey: activePlan.key,
     basePrice: activePlan.price,
@@ -160,7 +169,7 @@ export default function PassProModal({
     } catch {}
   }, [qrMode, qrImgFailed, showQR, upiIntentUrl, activeTab, user?.id]);
 
-  const handleApplyCoupon = (rawCode) => {
+  const handleApplyCoupon = async (rawCode) => {
     if (activePlan.key === 'cbat_express_15d') {
       setAppliedCoupon(null);
       setCouponMsg('Coupons apply to the ₹49 Pass Pro and ₹149 Maha Pack plans.');
@@ -174,10 +183,41 @@ export default function PassProModal({
       setAbandonedCheckout(false);
       setCouponMsg(res.message);
       trackEvent('promo_coupon_applied', { code: res.code, final_price: res.finalPrice, plan: activePlan.key });
-    } else {
-      setAppliedCoupon(null);
-      setCouponMsg(res.message || 'Invalid coupon code.');
+      return;
     }
+
+    // Check dynamic discount coupons created in Admin Panel
+    try {
+      const { supabase } = await import('../lib/supabaseClient');
+      const { data, error } = await supabase.rpc('preview_discount_coupon', {
+        p_code: codeToCheck,
+        p_base_price: activePlan.price,
+      });
+      if (!error && data?.valid) {
+        const dbCoupon = {
+          valid: true,
+          source: 'db',
+          code: data.code,
+          valuePct: data.value_pct,
+          discountInr: Number(data.discount_inr || 0),
+          finalPrice: Number(data.final_price || activePlan.price),
+          message: data.message,
+        };
+        setAppliedCoupon(dbCoupon);
+        setAbandonedCheckout(false);
+        setCouponMsg(data.message);
+        trackEvent('promo_coupon_applied', { code: data.code, final_price: dbCoupon.finalPrice, plan: activePlan.key, source: 'db' });
+        return;
+      }
+      if (data?.message) {
+        setAppliedCoupon(null);
+        setCouponMsg(data.message);
+        return;
+      }
+    } catch {}
+
+    setAppliedCoupon(null);
+    setCouponMsg(res.message || 'Invalid coupon code.');
   };
 
   const handleDownloadCurrentQr = () => {

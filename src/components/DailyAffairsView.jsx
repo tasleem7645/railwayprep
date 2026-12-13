@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Newspaper, CheckCircle2, XCircle, ArrowRight, Calendar, Zap, Archive, ClipboardList, Layers, Target, TrainFront } from 'lucide-react';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
@@ -8,6 +8,7 @@ import { trackEvent } from '../utils/googleServices';
 import AiInlineActionCard from './AiInlineActionCard';
 import TelegramCta from './TelegramCta';
 import CmsPublished from './CmsPublished';
+import { parseCmsAffairsPayload } from '../utils/cmsBridge';
 
 export default function DailyAffairsView({
   user = null,
@@ -19,7 +20,27 @@ export default function DailyAffairsView({
   lang = 'en',
 }) {
   const hi = lang === 'hi';
-  const entries = getCurrentAffairsEntries();
+  const [cmsEntries, setCmsEntries] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    import('../lib/supabaseClient')
+      .then(({ supabase }) =>
+        supabase
+          .from('cms_content')
+          .select('id,kind,title,body,publish_date,updated_at')
+          .eq('status', 'published')
+          .eq('kind', 'current_affairs')
+          .order('updated_at', { ascending: false })
+          .limit(15)
+      )
+      .then(({ data }) => {
+        if (!alive) return;
+        setCmsEntries((data || []).map(parseCmsAffairsPayload).filter(Boolean));
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const entries = useMemo(() => [...cmsEntries, ...getCurrentAffairsEntries()], [cmsEntries]);
   const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   const hasTodayEntry = entries.some((e) => e.date === todayIso);
   const todayLabel = new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {

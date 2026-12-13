@@ -19,6 +19,7 @@ import TelegramCta from './TelegramCta';
 import ContinueTestsSection from './ContinueTestsSection';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import CmsPublished from './CmsPublished';
+import { parseCmsQuizPayload } from '../utils/cmsBridge';
 import {
   getSavedSession,
   saveSavedSession,
@@ -130,6 +131,7 @@ export default function DailyQuizView({
     const saved = getSavedSession(sessionId);
     const quiz =
       saved?.testSnapshot ||
+      cmsQuizzes.find((q) => dailyQuizSessionId(q.id) === sessionId) ||
       getVisibleDailyQuizzes().find((q) => dailyQuizSessionId(q.id) === sessionId);
     if (!quiz) return;
     setRunnerSavedSession(saved);
@@ -143,9 +145,30 @@ export default function DailyQuizView({
   }, [resumeQuizId]);
 
   const hi = lang === 'hi';
-  // Dated sets rotate by IST date: today's set first (TODAY LIVE), past
-  // dated sets in Archive, future sets hidden. See dailyQuizzesData.js.
-  const visibleQuizzes = getVisibleDailyQuizzes();
+  const [cmsQuizzes, setCmsQuizzes] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    import('../lib/supabaseClient')
+      .then(({ supabase }) =>
+        supabase
+          .from('cms_content')
+          .select('id,kind,title,body,publish_date,updated_at')
+          .eq('status', 'published')
+          .eq('kind', 'daily_quiz')
+          .order('updated_at', { ascending: false })
+          .limit(10)
+      )
+      .then(({ data }) => {
+        if (!alive) return;
+        const parsed = (data || []).map(parseCmsQuizPayload).filter(Boolean);
+        setCmsQuizzes(parsed);
+      })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  // Dated sets rotate by IST date + structured CMS quizzes first.
+  const visibleQuizzes = [...cmsQuizzes, ...getVisibleDailyQuizzes()];
   const todayIso = istTodayIso();
   const todayQuizzes = visibleQuizzes.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
   const archiveQuizzes = visibleQuizzes.filter(q => q.tag === 'ARCHIVE');

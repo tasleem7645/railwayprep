@@ -27,6 +27,7 @@ import { lazyWithRetry, isChunkLoadError, triggerOneTimeChunkReload } from '../u
 
 const NcertProReader = lazyWithRetry(() => import('./ncert/NcertProReader'), lazy);
 const MathsProReader = lazyWithRetry(() => import('./maths/MathsProReader'), lazy);
+const CmsPublished = lazyWithRetry(() => import('./CmsPublished'), lazy);
 import {
   BookOpen, Sparkles, Zap, Download, Clock, Search,
   CheckCircle2, Printer, Copy, Check, Crown, X, Lock,
@@ -571,8 +572,11 @@ export default function SuperCoachingView({
         )}
       </div>
       {(notesStep === 'subject' || hubMode === 'home') && (
-        <div className="mt-4">
+        <div className="mt-4 space-y-4">
           {renderSearchBox('Search chapters, formulas, topics', true)}
+          <Suspense fallback={null}>
+            <CmsPublished kinds={['note', 'notification']} />
+          </Suspense>
         </div>
       )}
       {/* Step-by-step selector: Subject -> Class/Track/Category -> Branch

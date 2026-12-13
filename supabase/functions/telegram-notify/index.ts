@@ -913,6 +913,82 @@ Deno.serve(async (req) => {
       return jsonRes(syncOut);
     }
 
+    // 3B. Direct Channel Post Blast (Admin JWT required, keeps Bot Token server-side)
+    if (mode === 'publish_channel_post') {
+      const authHeader = req.headers.get('Authorization') || req.headers.get('authorization') || '';
+      const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+      const { data: authData, error: authErr } = token
+        ? await adminClient.auth.getUser(token)
+        : { data: null, error: new Error('Missing token') };
+      const callerEmail = String(authData?.user?.email || '').toLowerCase();
+      if (authErr || callerEmail !== ADMIN_EMAIL) {
+        return jsonRes({ ok: false, error: 'Admin login required' }, 403);
+      }
+
+      const ALLOWED_CHANNELS = new Set([
+        '@RailwayPrep_Official',
+        '@RRB_Alerts_Official',
+        '@RailwayPrepDiscuss',
+      ]);
+      const channel = String(payload.channel || '@RailwayPrep_Official').trim();
+      const message = String(payload.message || '').trim();
+      const queueId = payload.queue_id ? String(payload.queue_id).trim() : '';
+
+      if (!ALLOWED_CHANNELS.has(channel)) {
+        return jsonRes({ ok: false, error: 'Unsupported Telegram channel target' }, 400);
+      }
+      if (!message) {
+        return jsonRes({ ok: false, error: 'Message text is required' }, 400);
+      }
+
+      const CHANNEL_BOT = FALLBACK_BOT_TOKEN || ADMIN_BOT_TOKEN;
+      if (!CHANNEL_BOT) {
+        return jsonRes({ ok: false, error: 'No TELEGRAM_BOT_TOKEN configured in server secrets' }, 500);
+      }
+
+      const tgRes = await tgCall(CHANNEL_BOT, 'sendMessage', {
+        chat_id: channel,
+        text: message,
+        parse_mode: 'HTML',
+        disable_web_page_preview: false,
+      });
+
+      const ok = Boolean(tgRes?.ok);
+      const sentAt = new Date().toISOString();
+      if (queueId) {
+        await adminClient
+          .from('telegram_queue')
+          .update({
+            status: ok ? 'sent' : 'failed',
+            sent_at: ok ? sentAt : null,
+            result: tgRes as Record<string, unknown>,
+          })
+          .eq('id', queueId);
+      } else {
+        await adminClient.from('telegram_queue').insert({
+          channel,
+          message,
+          status: ok ? 'sent' : 'failed',
+          sent_at: ok ? sentAt : null,
+          result: tgRes as Record<string, unknown>,
+          created_by: authData?.user?.id || null,
+        });
+      }
+
+      await adminClient.from('admin_activity_log').insert({
+        action: 'publish_telegram_post',
+        detail: { channel, ok, queue_id: queueId || null },
+        actor: authData?.user?.id || null,
+      });
+
+      return jsonRes({
+        ok,
+        channel,
+        telegram_response: tgRes,
+        error: ok ? undefined : String(tgRes?.description || 'Telegram sendMessage failed'),
+      });
+    }
+
     // 4. Real-Time Payment Alert (from PassProModal or Supabase DB Webhook)
     const table = String(payload.table || '');
     if (mode === 'payment_alert' || table === 'pass_pro_payments') {

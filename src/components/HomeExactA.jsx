@@ -29,6 +29,7 @@ import {
 import { useLiveCatalog } from './useLiveCatalog';
 import { useLiveRegistration } from './useLiveRegistration';
 import { examFromGoal } from './navigation/navData';
+import { fetchActiveHomepageCms, routeFromAdminLink } from '../utils/cmsBridge';
 
 function getProgressBarTone(pct) {
   if (pct >= 75) {
@@ -87,6 +88,18 @@ export default function HomeExactA({
   const [activeSlide, setActiveSlide] = useState(0);
   const [slidePaused, setSlidePaused] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [cmsHome, setCmsHome] = useState({ announcement: '', customSlides: [] });
+
+  useEffect(() => {
+    let alive = true;
+    const t = setTimeout(() => {
+      import('../lib/supabaseClient')
+        .then(({ supabase }) => fetchActiveHomepageCms(supabase))
+        .then((res) => { if (alive && res) setCmsHome(res); })
+        .catch(() => {});
+    }, 300);
+    return () => { alive = false; clearTimeout(t); };
+  }, []);
 
   const { tests: catalog, catalogReady, ref: liveCatalogRef } = useLiveCatalog(railwayTests);
 
@@ -123,38 +136,56 @@ export default function HomeExactA({
     }
   };
 
-  // Offer carousel slides (1 / 3 .. 3 / 3)
+  // Offer carousel slides (Admin active banners + default 3 flagship slides)
   const offerSlides = useMemo(
-    () => [
-      {
-        pill: isPaidPro ? 'PASS PRO ACTIVE' : 'LIMITED OFFER · ₹49/YEAR',
-        title: isPaidPro
-          ? 'Pass Pro Active — Full Unlimited Access'
-          : 'Pass Pro Unlimited Access — ₹49/Year Only',
-        desc: `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`,
-        cta: isPaidPro ? 'Explore All Mock Tests' : 'Unlock ₹49 Pass Pro',
-        icon: Award,
-        onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
-      },
-      {
-        pill: 'ALL-INDIA LIVE CBT',
-        title: 'Daily All-India Live Test Window (9 AM – 9 PM IST)',
-        desc: 'Compete on the daily rotating RRB NTPC, ALP, Group D & Technician shift with live ranking.',
-        cta: "Open Today's Live Test",
-        icon: Radio,
-        onClick: () => openAction('live-tests'),
-      },
-      {
-        pill: 'DIGIALM ANSWER KEY & CUTOFF',
-        title: 'Check Official Response Sheet Rank in 5 Seconds',
-        desc: 'Paste your RRB CDN link for normalized score prediction, shift difficulty & wrong-question review.',
-        cta: 'Open Answer Key Checker',
-        icon: FileCheck2,
-        onClick: () => openAction('tools/rrb-answer-key-calculator'),
-      },
-    ],
+    () => {
+      const adminSlides = (cmsHome.customSlides || []).map((s) => ({
+        pill: s.pill || 'ANNOUNCEMENT',
+        title: s.title,
+        desc: s.desc,
+        cta: s.cta || 'Open Now',
+        icon: Sparkles,
+        onClick: () => {
+          const tgt = s.target || 'mock-tests';
+          if (tgt.startsWith('http://') || tgt.startsWith('https://')) {
+            window.open(tgt, '_blank', 'noopener,noreferrer');
+          } else {
+            openAction(tgt);
+          }
+        },
+      }));
+      return [
+        ...adminSlides,
+        {
+          pill: isPaidPro ? 'PASS PRO ACTIVE' : 'LIMITED OFFER · ₹49/YEAR',
+          title: isPaidPro
+            ? 'Pass Pro Active — Full Unlimited Access'
+            : 'Pass Pro Unlimited Access — ₹49/Year Only',
+          desc: `${TEST_COUNT_LABEL} CBT Mocks, ${PYQ_COUNT_LABEL} PYQs, 15 ITI Trades & Ad-Free Study Notes`,
+          cta: isPaidPro ? 'Explore All Mock Tests' : 'Unlock ₹49 Pass Pro',
+          icon: Award,
+          onClick: () => (isPaidPro ? openAction('mock-tests') : onOpenPassPro?.(null)),
+        },
+        {
+          pill: 'ALL-INDIA LIVE CBT',
+          title: 'Daily All-India Live Test Window (9 AM – 9 PM IST)',
+          desc: 'Compete on the daily rotating RRB NTPC, ALP, Group D & Technician shift with live ranking.',
+          cta: "Open Today's Live Test",
+          icon: Radio,
+          onClick: () => openAction('live-tests'),
+        },
+        {
+          pill: 'DIGIALM ANSWER KEY & CUTOFF',
+          title: 'Check Official Response Sheet Rank in 5 Seconds',
+          desc: 'Paste your RRB CDN link for normalized score prediction, shift difficulty & wrong-question review.',
+          cta: 'Open Answer Key Checker',
+          icon: FileCheck2,
+          onClick: () => openAction('tools/rrb-answer-key-calculator'),
+        },
+      ];
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isPaidPro]
+    [isPaidPro, cmsHome.customSlides]
   );
 
   useEffect(() => {
@@ -446,6 +477,18 @@ export default function HomeExactA({
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-6 space-y-6">
+      {cmsHome.announcement ? (
+        <div
+          role="status"
+          className="rounded-xl bg-[#FFF7EF] dark:bg-[#221712] border border-[#F0C9A8] dark:border-[#EA580C]/40 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]"
+        >
+          <span className="px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-black uppercase tracking-wider shrink-0">
+            Notice
+          </span>
+          <span className="flex-1 min-w-0">{cmsHome.announcement}</span>
+        </div>
+      ) : null}
+
       {/* 1. First Fold: Left Platform Hero + Right Live Test & Instant Digialm Checker */}
       <section aria-label="RailwayPrep Hero and Quick Tools" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left Hero Card */}
