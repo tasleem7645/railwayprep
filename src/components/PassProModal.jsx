@@ -37,10 +37,25 @@ export default function PassProModal({
   const resolvedDefaultTab =
     initialTab === 'paid' || initialTab === 'referral'
       ? initialTab
+      : isPaidPro
+      ? 'paid'
       : campaignStatus?.is_active !== false
       ? 'referral'
       : 'paid';
   const [activeTab, setActiveTab] = useState(resolvedDefaultTab); // 'referral' | 'paid'
+  // Explicit referral intent: every "Refer and Earn" entry point (side panel,
+  // pricing tracker, in-modal buttons) must land on the referral view for
+  // every user type. Without this, the paid-user status screen and the
+  // pending-payment screen below blocked the referral tab completely.
+  const [referralIntent, setReferralIntent] = useState(initialTab === 'referral');
+  const openReferralTab = () => {
+    setReferralIntent(true);
+    setActiveTab('referral');
+  };
+  const openPaidTab = () => {
+    setReferralIntent(false);
+    setActiveTab('paid');
+  };
   const [selectedPlanKey, setSelectedPlanKey] = useState(
     planCatalog[initialPlanKey] ? initialPlanKey : 'pass_pro_annual'
   );
@@ -119,6 +134,7 @@ export default function PassProModal({
   useEffect(() => {
     if (initialTab === 'paid' || initialTab === 'referral') {
       setActiveTab(initialTab);
+      setReferralIntent(initialTab === 'referral');
     }
   }, [initialTab]);
 
@@ -491,7 +507,7 @@ export default function PassProModal({
           <X className="w-5 h-5" />
         </button>
 
-        {isPaidPro ? (
+        {isPaidPro && !referralIntent ? (
           <div className="text-center py-8 space-y-4">
             <div className="w-16 h-16 rounded-full bg-[#FFF3E8] text-[#C24E0A] border border-[#F3C9A8] flex items-center justify-center mx-auto">
               <Crown className="w-8 h-8" aria-hidden="true" />
@@ -524,15 +540,25 @@ export default function PassProModal({
                 <span>Print / PDF Receipt</span>
               </button>
             </div>
-            <button
-              type="button"
-              onClick={onClose}
-              className="px-6 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white font-bold text-xs cursor-pointer"
-            >
-              Start Practising Now
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={openReferralTab}
+                className="px-5 py-3 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[#C24E0A]/40 text-[var(--rp-amber)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Gift className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Refer and Earn Points</span>
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-6 py-3 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white font-bold text-xs cursor-pointer"
+              >
+                Start Practising Now
+              </button>
+            </div>
           </div>
-        ) : pendingPayment?.status === 'pending' ? (
+        ) : pendingPayment?.status === 'pending' && !referralIntent ? (
           <div className="text-center py-6 space-y-4">
             <div className="w-14 h-14 rounded-full bg-[#C24E0A]/10 text-[var(--rp-amber)] border border-[#C24E0A]/40 flex items-center justify-center mx-auto">
               <Clock className="w-7 h-7" />
@@ -585,6 +611,14 @@ export default function PassProModal({
               </a>
               <button
                 type="button"
+                onClick={openReferralTab}
+                className="px-4 py-2.5 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] border border-[#C24E0A]/40 text-[var(--rp-amber)] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Gift className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Refer and Earn Points</span>
+              </button>
+              <button
+                type="button"
                 onClick={onClose}
                 className="px-4 py-2.5 rounded-lg bg-[var(--rp-surface-elevated)] hover:bg-[var(--rp-canvas)] text-[var(--rp-text)] font-bold text-xs cursor-pointer"
               >
@@ -606,6 +640,12 @@ export default function PassProModal({
               <p className="text-[13px] leading-relaxed text-[#3D4A57] mt-1">
                 All {TEST_COUNT_LABEL} mock tests, 21,483+ PYQs, solved PDFs and notes for one year. Paid Pass Pro is ad-free; points/referral PRO keeps ads.
               </p>
+              {isPaidPro && (
+                <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8] text-[11px] font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Your Pass Pro is active. Refer friends to earn Study Wallet credit and points.</span>
+                </div>
+              )}
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
                 <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8] text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -620,7 +660,7 @@ export default function PassProModal({
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'referral'}
-                onClick={() => setActiveTab('referral')}
+                onClick={openReferralTab}
                 className={`min-h-[52px] py-2.5 px-2 text-[13px] font-bold transition-colors flex flex-col items-center justify-center gap-0.5 cursor-pointer border-b-2 -mb-px ${
                   activeTab === 'referral'
                     ? 'border-[#C24E0A] text-[#B34A08]'
@@ -638,15 +678,15 @@ export default function PassProModal({
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'paid'}
-                onClick={() => setActiveTab('paid')}
+                onClick={openPaidTab}
                 className={`min-h-[52px] py-2.5 px-2 text-[13px] font-bold transition-colors flex flex-col items-center justify-center gap-0.5 cursor-pointer border-b-2 -mb-px ${
                   activeTab === 'paid'
                     ? 'border-[#C24E0A] text-[#B34A08]'
                     : 'border-transparent text-[#5B6570] hover:text-[#102A43]'
                 }`}
               >
-                <span>Pay ₹{payments.passProPrice} / Year</span>
-                <span className="text-[10px] font-semibold text-[#5B6570]">One-time payment, ad-free</span>
+                <span>{isPaidPro ? 'Pass Pro Status' : `Pay ₹${payments.passProPrice} / Year`}</span>
+                <span className="text-[10px] font-semibold text-[#5B6570]">{isPaidPro ? 'Active plan and receipt' : 'One-time payment, ad-free'}</span>
               </button>
             </div>
 
@@ -1208,7 +1248,7 @@ export default function PassProModal({
                         {campaignActive && (
                           <button
                             type="button"
-                            onClick={() => setActiveTab('referral')}
+                            onClick={openReferralTab}
                             className="w-full py-2.5 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white font-bold text-xs cursor-pointer"
                           >
                             Refer 4 Friends to Unlock Free
