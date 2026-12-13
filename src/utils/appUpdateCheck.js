@@ -3,11 +3,14 @@
 // The RailwayPrep Android app (direct APK from railwayprep.com/app) loads
 // this website with ?app=android&appv=<version>. The installed version is
 // read from the native bridge (window.RailwayPrepNative.appVersion(), app
-// v1.0.3+) whenever available, because the appv marker / remembered version
-// can be stale: after an in-place update Android may resume the existing
-// WebView page without reloading it, so the old version stayed remembered
-// and the banner kept showing for the version already installed. The
-// marker is only a fallback for older apps. We compare the installed
+// v1.0.3+), the appv marker, and the remembered version — taking the
+// newest of the three, because any one signal can be stale or missing:
+// after an in-place update Android may resume the existing WebView page
+// without reloading it, SPA navigation drops the appv query, and the
+// bridge can appear a moment after the page loads, so the old version
+// stayed remembered and the banner kept showing for the version already
+// installed. A timed re-check in the first seconds also removes a
+// banner decided before the bridge appeared. We compare the installed
 // version with /app-version.json; if a newer APK exists we show a
 // dismissible banner. Updating is always optional: the app keeps working
 // on the old version, and website content (tests, notes, quiz) already
@@ -51,29 +54,39 @@ export function isAndroidApp() {
   }
 }
 
-// The version actually installed on the phone. Native bridge first
-// (always truthful), then the appv launch marker, then the remembered
-// version for older apps.
+// The version actually installed on the phone, from every signal we
+// have: the native bridge, the appv launch marker, and the remembered
+// version. Any one signal can be missing or stale — the bridge may not
+// be visible yet when the page first loads, SPA navigation drops the
+// appv query, and the remembered version lags behind an in-place
+// update. So the installed version is the NEWEST signal: if any signal
+// already says the latest version, the banner must never show, even
+// when another signal still remembers the old one.
 function getInstalledVersion() {
+  const signals = [];
+  const addSignal = (value) => {
+    const version = String(value || '').trim();
+    if (/^\d+(\.\d+)*$/.test(version)) signals.push(version);
+  };
   try {
     if (window.RailwayPrepNative && window.RailwayPrepNative.appVersion) {
-      const native = String(window.RailwayPrepNative.appVersion() || '').trim();
-      if (/^\d+(\.\d+)*$/.test(native)) {
-        localStorage.setItem(APP_VERSION_KEY, native);
-        return native;
-      }
+      addSignal(window.RailwayPrepNative.appVersion());
     }
   } catch {}
   try {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('app') === 'android' && params.get('appv')) {
-      localStorage.setItem(APP_VERSION_KEY, params.get('appv'));
-      return params.get('appv');
-    }
-    return localStorage.getItem(APP_VERSION_KEY);
-  } catch {
-    return null;
-  }
+    if (params.get('app') === 'android') addSignal(params.get('appv'));
+  } catch {}
+  try {
+    addSignal(localStorage.getItem(APP_VERSION_KEY));
+  } catch {}
+  if (!signals.length) return null;
+  const newest = signals.reduce((best, version) =>
+    (compareVersions(version, best) > 0 ? version : best));
+  // Remember the newest signal so a later page load (bridge not yet
+  // visible, appv query gone) cannot fall back to the old version.
+  try { localStorage.setItem(APP_VERSION_KEY, newest); } catch {}
+  return newest;
 }
 
 function compareVersions(a, b) {
@@ -86,10 +99,24 @@ function compareVersions(a, b) {
 }
 
 let resumeListenerAdded = false;
+let timedRecheckScheduled = false;
 
 export function initAndroidAppUpdateCheck() {
   if (typeof window === 'undefined') return;
   try {
+    // The native bridge can appear a moment after the page loads. If
+    // the first check ran before it was visible, the banner may have
+    // been decided from a stale signal, so re-check a few times in
+    // the first seconds: a late bridge reporting the latest version
+    // removes any wrong banner right away. Scheduled once per page
+    // load, and harmless in a plain browser (no version, no banner).
+    if (!timedRecheckScheduled) {
+      timedRecheckScheduled = true;
+      [2000, 5000, 10000].forEach((delay) => {
+        setTimeout(() => initAndroidAppUpdateCheck(), delay);
+      });
+    }
+
     if (!getInstalledVersion()) return; // Not the Android app.
 
     // Mark app mode so CSS can keep the header and drawer clear of the
