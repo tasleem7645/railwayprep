@@ -1299,7 +1299,7 @@ export default function App() {
     const matchingTest = catalog.find(t => t.id === tId);
     if (matchingTest) {
       if (!isTestFree(matchingTest)) {
-        setIsPassProOpen(true);
+        openPassProModal(null);
         return;
       }
       setLoadingTestId(matchingTest.id);
@@ -1428,7 +1428,7 @@ export default function App() {
     }
     if (access === 'pass_pro_required') {
       trackEvent('open_pass_pro_gate', { test_id: test.id });
-      setIsPassProOpen(true);
+      openPassProModal(null);
       return;
     }
     setLoadingTestId(test.id);
@@ -2017,7 +2017,7 @@ export default function App() {
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
-        onOpenPassPro={() => setIsPassProOpen(true)}
+        onOpenPassPro={() => openPassProModal(null)}
         onStartMock={() => handleStartMock(railwayTests[0])}
         onOpenMistakes={() => setIsMistakeModalOpen(true)}
         onOpenPdfModal={() => setIsPdfModalOpen(true)}
@@ -2119,7 +2119,7 @@ export default function App() {
             <>
               <HindiHomeView onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2127,7 +2127,7 @@ export default function App() {
             <>
               <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2135,7 +2135,7 @@ export default function App() {
             <>
               <CutoffPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2143,7 +2143,7 @@ export default function App() {
             <>
               <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2151,7 +2151,7 @@ export default function App() {
             <>
               <PyqPaperPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2159,7 +2159,7 @@ export default function App() {
             <>
               <NtpcPostPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2177,7 +2177,7 @@ export default function App() {
           )}
           {activeTab === 'leaderboard' && (
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
             </div>
           )}
           {activeTab === 'ai-personal-mock' && (
@@ -2194,7 +2194,7 @@ export default function App() {
             <>
               <CutoffPredictorView onNavigateTab={handleNavigateFromFooter} user={session?.user || null} profile={profile} hasPassPro={hasPassPro} onOpenAuth={(msg) => openAuthPrompt(msg || '')} onOpenPassPro={(tab) => openPassProModal(tab)} />
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2202,7 +2202,7 @@ export default function App() {
             <>
               <ShiftWiseAnalysisView onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2216,7 +2216,7 @@ export default function App() {
                 onNavigateTab={handleNavigateFromFooter}
               />
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2255,7 +2255,7 @@ export default function App() {
               onResumeTest={handleResumeTest}
               onDiscardSavedSession={handleDiscardSavedSession}
               onViewAttemptResult={handleViewAttemptResult}
-              onOpenPassPro={() => setIsPassProOpen(true)}
+              onOpenPassPro={() => openPassProModal(null)}
               onOpenPdfModal={() => setIsPdfModalOpen(true)}
               onOpenCbatSimulator={() => {
                 setActiveTab('tools/alp-cbat-psycho-test', '');
@@ -2283,7 +2283,7 @@ export default function App() {
           {activeTab === 'pyq-explorer' && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <PYQExplorerView
                 savedSessions={savedSessions}
@@ -2334,11 +2334,11 @@ export default function App() {
           {activeTab === 'syllabus' && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <SyllabusView
                 onStartMock={() => handleStartMock(railwayTests[0])}
-                onOpenPassPro={() => setIsPassProOpen(true)}
+                onOpenPassPro={() => openPassProModal(null)}
                 activeExamId={activeExamId}
               />
             </>
@@ -2347,7 +2347,7 @@ export default function App() {
           {(activeTab === 'daily-quiz' || activeTab === 'hi/daily-quiz') && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <DailyQuizView
                 savedSessions={savedSessions}
@@ -2385,7 +2385,7 @@ export default function App() {
           {activeTab === 'books' && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <AffiliateBooksSection />
             </>
@@ -2405,7 +2405,7 @@ export default function App() {
               onStartMock={() => handleStartMock(railwayTests[0])}
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
             </div>
             </>
           )}
@@ -2422,7 +2422,7 @@ export default function App() {
               lang={activeTab === 'hi/current-affairs' ? 'hi' : 'en'}
             />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+              <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
             </div>
             </>
           )}
@@ -2431,7 +2431,7 @@ export default function App() {
             <>
               <PyqTopicView slug={extractPyqTopicSlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2440,7 +2440,7 @@ export default function App() {
             <>
               <NotesCategoryView slug={extractNotesCategorySlug(activeTab)} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2453,7 +2453,7 @@ export default function App() {
                 onNavigateTab={handleNavigateFromFooter}
               />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
             </>
           )}
@@ -2461,7 +2461,7 @@ export default function App() {
           {isToolRoute(activeTab) && !isFreeToolsRouteKey(activeTab) && (
             <>
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <AspirantToolsHub
                 initialTool={extractToolSubTab(activeTab)}
@@ -2514,7 +2514,7 @@ export default function App() {
           {isStudyGuideRoute(activeTab) && (
             <>
               <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <StudyGuidesView
                 activeGuideSlug={extractGuideSlug(activeTab)}
@@ -2530,7 +2530,7 @@ export default function App() {
           {isRrbZoneRoute(activeTab) && (
             <>
               <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
-                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => setIsPassProOpen(true)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={isPaidPro} />
               </div>
               <RrbZonePageView
                 activeZoneSlug={extractRrbZoneSlug(activeTab)}
@@ -2548,7 +2548,7 @@ export default function App() {
             <LegalCompliancePage
               activeKey={routeKeyToLegalTab(activeTab)}
               onNavigateRoute={setActiveTab}
-              onOpenPassPro={() => setIsPassProOpen(true)}
+              onOpenPassPro={() => openPassProModal(null)}
             />
           )}
         </Suspense>
@@ -2557,7 +2557,7 @@ export default function App() {
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
         <Footer
-          onOpenPassPro={() => setIsPassProOpen(true)}
+          onOpenPassPro={() => openPassProModal(null)}
           onOpenLegalModal={(tab) => setLegalModalTab(tab)}
           onOpenMistakes={() => setIsMistakeModalOpen(true)}
           onNavigateTab={handleNavigateFromFooter}
