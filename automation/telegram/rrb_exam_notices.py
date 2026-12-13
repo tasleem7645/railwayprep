@@ -44,6 +44,7 @@ from tg_client import (
     visible_utf16_len,
 )
 from ai_helper import decode_notice_key_points
+from web_push_sender import dispatch_web_push_for_notice
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -1041,6 +1042,11 @@ def run(dry_run=False, seed_only=False, max_posts=4, official_hours=48, news_hou
                     send_message(target_chat, caption, reply_markup=markup, disable_notification=silent_mode)
 
             print('POSTED FRESH NOTICE:', item['headline'])
+            if not silent_mode or item.get('kind') == 'official_rrb':
+                try:
+                    dispatch_web_push_for_notice(item, site_url=SITE_URL)
+                except Exception as push_exc:
+                    print('Web push warn:', push_exc)
             state.setdefault('seen_notices', []).append(item['uid'])
             state.setdefault('seen_notice_fps', []).append(item['event_fp'])
             posted_count += 1

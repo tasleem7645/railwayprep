@@ -10,7 +10,7 @@ import {
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
 import { STREAK_BADGES, getStudyStreak } from '../utils/studyStreak';
-import { RAILWAY_TESTS } from '../data/mockTestData';
+import { FEATURED_HOME_TESTS, HOME_CATALOG_COUNTS, loadFullRailwayTests } from '../data/featuredHomeTests';
 import { analyzeWeakTopics, readTopicStats } from '../utils/topicPerformance';
 import { loadPyqProgress } from '../utils/pyqProgress';
 import ProgressBar from './ProgressBar';
@@ -52,8 +52,6 @@ import {
   printIncomeProofStatementPdf,
   formatIstDateTime,
 } from '../utils/incomeLedgerExport';
-
-const OFFICIAL_TEST_IDS = new Set(RAILWAY_TESTS.map((t) => t.id));
 
 const maskEmail = (email) => {
   if (!email || !email.includes('@')) return 'aspirant@***';
@@ -297,6 +295,26 @@ export default function UserDashboardModal({
   const [tgLink, setTgLink] = useState(null);
   const [tgLinkCode, setTgLinkCode] = useState('');
   const [tgLinking, setTgLinking] = useState(false);
+  const [catalogTests, setCatalogTests] = useState(FEATURED_HOME_TESTS);
+
+  useEffect(() => {
+    let active = true;
+    loadFullRailwayTests()
+      .then((list) => {
+        if (active && Array.isArray(list) && list.length > 0) {
+          setCatalogTests(list);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const officialTestIds = useMemo(
+    () => new Set(catalogTests.map((t) => t.id)),
+    [catalogTests]
+  );
 
   useEffect(() => {
     if (!user?.id) return undefined;
@@ -731,17 +749,21 @@ export default function UserDashboardModal({
   // this device, notes chapters read, PYQ accuracy, revision due.
   const overallProgress = (() => {
     const doneTestIds = new Set();
-    (attempts || []).forEach((a) => { if (a?.test_id && OFFICIAL_TEST_IDS.has(a.test_id)) doneTestIds.add(a.test_id); });
-    Object.keys(loadAttemptSummaries()).forEach((id) => { if (OFFICIAL_TEST_IDS.has(id)) doneTestIds.add(id); });
+    (attempts || []).forEach((a) => { if (a?.test_id && officialTestIds.has(a.test_id)) doneTestIds.add(a.test_id); });
+    Object.keys(loadAttemptSummaries()).forEach((id) => { if (officialTestIds.has(id)) doneTestIds.add(id); });
     const readingMap = loadReadingProgressMap();
     const mathsNotes = chaptersReadingProgress('maths', MATHS_CHAPTER_CATALOG, readingMap);
     const scienceNotes = chaptersReadingProgress('ncert', NCERT_CHAPTER_CATALOG, readingMap);
     const pyqAttempts = Object.values(loadPyqProgress()?.attempts || {});
     const pyqCorrect = pyqAttempts.filter((a) => a?.isCorrect).length;
+    const totalOfficialTests =
+      catalogTests.length > FEATURED_HOME_TESTS.length
+        ? catalogTests.length
+        : HOME_CATALOG_COUNTS.total;
     return {
       testsDone: doneTestIds.size,
-      testsTotal: RAILWAY_TESTS.length,
-      testsPct: pctOf(doneTestIds.size, RAILWAY_TESTS.length),
+      testsTotal: totalOfficialTests,
+      testsPct: pctOf(doneTestIds.size, totalOfficialTests),
       mathsNotes,
       scienceNotes,
       pyqAttempted: pyqAttempts.length,
@@ -1997,7 +2019,7 @@ export default function UserDashboardModal({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {attempts.map((a) => {
                     const isOfficialOrMega =
-                      OFFICIAL_TEST_IDS.has(a.test_id) ||
+                      officialTestIds.has(a.test_id) ||
                       String(a.test_id || '').startsWith('live_mega_');
                     const canReopen = Boolean(onReopenAttempt && isOfficialOrMega && a.answers_json);
                     const isOpeningThis = reopeningAttemptId === a.id;

@@ -84,18 +84,18 @@ test('Paper Light theme CSS and solid colored CTA buttons preserve contrast', ()
     'src/index.css must adapt vertical slate-900 gradients in light mode'
   );
   assert.ok(
-    css.includes(':root[data-theme="light"] .rp-keep-dark'),
+    css.includes(':root .rp-keep-dark'),
     'src/index.css must protect .rp-keep-dark containers'
   );
 
   const buttonChecks = [
-    ['src/components/Footer.jsx', 'bg-sky-700 hover:bg-sky-600 text-white rp-keep-white'],
+    ['src/components/Footer.jsx', 'bg-[#102A43] text-[13px] font-bold text-white'],
     ['src/components/CbatPsychoSimulator.jsx', 'bg-purple-500 hover:bg-purple-400 text-white rp-keep-white'],
-    ['src/components/AspirantToolsHub.jsx', 'bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white'],
-    ['src/components/PassProModal.jsx', 'bg-emerald-600 hover:bg-emerald-500 text-white rp-keep-white'],
-    ['src/components/PassProModal.jsx', 'bg-sky-600 hover:bg-sky-500 text-white rp-keep-white'],
-    ['src/components/AiSaarthiWidget.jsx', 'text-white rp-keep-white'],
-    ['src/components/AiSaarthiDrawer.jsx', 'bg-indigo-500 hover:bg-indigo-400 text-white rp-keep-white'],
+    ['src/components/AspirantToolsHub.jsx', 'bg-[#C24E0A] hover:bg-[#A84308] text-white'],
+    ['src/components/PassProModal.jsx', 'bg-[#C24E0A] hover:bg-[#B34A08] text-white rp-keep-white'],
+    ['src/components/PassProModal.jsx', 'bg-[#1D6FB8] hover:bg-[#185C99] text-white rp-keep-white'],
+    ['src/components/AiSaarthiWidget.jsx', 'rp-navy-chrome rp-keep-white'],
+    ['src/components/AiSaarthiDrawer.jsx', 'bg-[#C24E0A] hover:bg-[#B34A08] text-white'],
   ];
   for (const [rel, needle] of buttonChecks) {
     const content = fs.readFileSync(path.join(rootDir, rel), 'utf8');

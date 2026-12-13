@@ -157,8 +157,24 @@ let catalogPromise = null;
 
 export function loadFullRailwayTests() {
   if (!catalogPromise) {
-    catalogPromise = import('./mockTestData')
-      .then((mod) => mod.RAILWAY_TESTS || FEATURED_HOME_TESTS)
+    catalogPromise = Promise.all([
+      import('./mockTestData'),
+      import('./tradeTestsData'),
+      import('./groupDTestsData'),
+      import('./ntpcUgTestsData'),
+      import('./ntpcGradTestsData'),
+      import('./ntpcGrad2024TestsData'),
+      import('./tech3TestsData'),
+    ])
+      .then(([alp, trade, gd, ug, g25, g24, tech3]) => [
+        ...(alp.RAILWAY_TESTS || []),
+        ...(trade.CBT2_PART_B_TESTS || []),
+        ...(gd.GROUP_D_TESTS || []),
+        ...(ug.NTPC_UG_TESTS || []),
+        ...(g25.NTPC_GRAD_TESTS || []),
+        ...(g24.NTPC_GRAD_2024_TESTS || []),
+        ...(tech3.TECH3_TESTS || []),
+      ])
       .catch((err) => {
         catalogPromise = null;
         throw err;
