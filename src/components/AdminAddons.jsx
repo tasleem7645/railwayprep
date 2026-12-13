@@ -21,7 +21,7 @@ const TELEGRAM_TEMPLATES = [
   },
   {
     label: '🔑 Answer Key',
-    text: '📊 Check Your Official RRB Digialm Answer Key & Expected Cutoff in 10 Seconds!\n\nPaste response sheet URL -> Instant Score, Rank & Normalization Estimate.\n\nCheck Now: https://railwayprep.com/answer-key',
+    text: '📊 Check Your Official RRB Digialm Answer Key & Expected Cutoff in 10 Seconds!\n\nPaste response sheet URL -> Instant Score, Rank & Normalization Estimate.\n\nCheck Now: https://railwayprep.com/tools/rrb-answer-key-calculator',
   },
   {
     label: '📰 Daily Quiz + CA',
@@ -514,7 +514,7 @@ export default function AdminAddons({
           <>
             <input className={inputCls} placeholder="Banner headline" value={form.title || ''} onChange={(e) => f('title', e.target.value)} />
             <textarea className={inputCls} rows={3} placeholder="Banner description text" value={form.body || ''} onChange={(e) => f('body', e.target.value)} />
-            <input className={inputCls} placeholder="Target route/link (e.g. /mock-tests, /answer-key)" value={form.link || ''} onChange={(e) => f('link', e.target.value)} />
+            <input className={inputCls} placeholder="Target route/link (e.g. /mock-tests, /tools/rrb-answer-key-calculator)" value={form.link || ''} onChange={(e) => f('link', e.target.value)} />
             <div className="grid grid-cols-2 gap-3">
               <input type="datetime-local" className={inputCls} value={form.starts || ''} onChange={(e) => f('starts', e.target.value)} />
               <input type="datetime-local" className={inputCls} value={form.ends || ''} onChange={(e) => f('ends', e.target.value)} />

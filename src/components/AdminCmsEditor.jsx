@@ -356,7 +356,7 @@ export default function AdminCmsEditor({
         ) : (
           <div className="space-y-2.5">
             <textarea className={inputCls} rows={6} placeholder="Markdown / plain text body..." value={form.visual.text || ''} onChange={(e) => setVisual({ text: e.target.value })} />
-            <input className={inputCls} placeholder="Optional link (e.g. /study-notes)" value={form.visual.link || ''} onChange={(e) => setVisual({ link: e.target.value })} />
+            <input className={inputCls} placeholder="Optional link (e.g. /notes)" value={form.visual.link || ''} onChange={(e) => setVisual({ link: e.target.value })} />
           </div>
         )}
 
