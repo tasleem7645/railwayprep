@@ -3,17 +3,28 @@ import { Flame, Languages, Menu, Moon, Search, Sun } from 'lucide-react';
 import NotificationBell from './NotificationBell';
 import { resolvePassType } from '../utils/passType';
 
-// Stitch Option A light header (user-approved reference pic):
-// logo + RailwayPrep | Mock Tests PYQs Notes Live Tests Tools Pricing |
+// Stitch Option A light header:
+// logo + RailwayPrep | Mock Tests PYQs Answer Key Live Tests Notes Tools |
 // search box | EN/HI pill | Login | Get Pass Pro.
 // Side-panel drawer stays reachable via a discreet hamburger.
 const NAV_LINKS = [
   { label: 'Mock Tests', tab: 'mock-tests', match: ['mock-tests'] },
   { label: 'PYQs', tab: 'pyq-explorer', match: ['pyq-explorer'] },
-  { label: 'Notes', tab: 'super-coaching', match: ['super-coaching', 'notes'] },
+  {
+    label: 'Answer Key',
+    tab: 'tools/rrb-answer-key-calculator',
+    match: [
+      'tools/rrb-answer-key-calculator',
+      'tools/rrb-alp-answer-key-calculator',
+      'tools/rrb-ntpc-answer-key-calculator',
+      'tools/rrb-group-d-answer-key-calculator',
+      'tools/rrb-technician-je-answer-key-calculator',
+      'tools/rrb-paramedical-answer-key-calculator',
+    ],
+  },
   { label: 'Live Tests', tab: 'live-tests', match: ['live-tests'] },
-  { label: 'Tools', tab: 'tools', match: ['tools'] },
-  { label: 'Pricing', tab: 'pricing', match: ['pricing'] },
+  { label: 'Notes', tab: 'super-coaching', match: ['super-coaching', 'notes'] },
+  { label: 'Tools', tab: 'tools', match: ['tools'], excludeAnswerKey: true },
 ];
 
 export default function Navbar({
@@ -39,8 +50,10 @@ export default function Navbar({
     else setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const isActive = (link) =>
-    link.match.some((t) => activeTab === t || String(activeTab).startsWith(`${t}/`));
+  const isActive = (link) => {
+    if (link.excludeAnswerKey && String(activeTab).includes('answer-key-calculator')) return false;
+    return link.match.some((t) => activeTab === t || String(activeTab).startsWith(`${t}/`));
+  };
 
   return (
     <header className="rp-app-header sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 backdrop-blur border-b border-[#E4EAF1]">
@@ -80,20 +93,20 @@ export default function Navbar({
             </span>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:gap-2 ml-4 xl:ml-7">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 ml-2 xl:ml-5">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.tab}
                 type="button"
                 onClick={() => go(link.tab)}
                 aria-current={isActive(link) ? 'page' : undefined}
-                className={`relative min-h-[44px] px-2.5 xl:px-3 text-[14.5px] font-semibold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
+                className={`relative min-h-[44px] px-2 xl:px-2.5 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
                   isActive(link) ? 'text-[#C24E0A]' : 'text-[#33475C] hover:text-[#102A43]'
                 }`}
               >
                 {link.label}
                 {isActive(link) && (
-                  <span aria-hidden="true" className="absolute left-2.5 right-2.5 bottom-1.5 h-[2px] rounded-full bg-[#C24E0A]" />
+                  <span aria-hidden="true" className="absolute left-2 right-2 bottom-1.5 h-[2px] rounded-full bg-[#C24E0A]" />
                 )}
               </button>
             ))}
@@ -106,16 +119,16 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search RRB exams, PYQs"
-                  className="hidden xl:flex items-center gap-2 w-[240px] h-10 px-3 rounded-[10px] bg-[#F2F6FA] border border-[#E1E9F1] text-[13px] text-[#7A8A99] hover:border-[#C9D6E2] cursor-pointer text-left"
+                  className="hidden min-[1380px]:flex items-center gap-2 w-[200px] h-10 px-3 rounded-[10px] bg-[#F2F6FA] border border-[#E1E9F1] text-[13px] text-[#7A8A99] hover:border-[#C9D6E2] cursor-pointer text-left"
                 >
                   <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">Search RRB exams, PYQs...</span>
+                  <span className="truncate">Search exams, PYQs...</span>
                 </button>
                 <button
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search RRB exams, PYQs"
-                  className="hidden min-[480px]:flex xl:hidden min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
+                  className="hidden min-[480px]:flex min-[1380px]:hidden min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
                 >
                   <Search className="w-5 h-5" aria-hidden="true" />
                 </button>

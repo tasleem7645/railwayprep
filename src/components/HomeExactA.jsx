@@ -263,10 +263,10 @@ export default function HomeExactA({
     || railwayTests.find((t) => t.id === session?.testId)?.title || '';
 
   const features = [
-    { icon: ClipboardList, title: 'Mock Tests', desc: '1,075+ full-length & sectional CBT mocks matching official RRB difficulty.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('mock-tests') },
-    { icon: FileText, title: 'PYQs', desc: '21,483+ shift-wise previous year questions with verified answer keys.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('pyq-explorer') },
-    { icon: BookOpen, title: 'Smart Notes', desc: 'Crisp formula sheets, science capsules, and railway GK revision PDFs.', bg: 'bg-[#E7F8EE] text-[#14532D]', onClick: () => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); } },
-    { icon: BarChart3, title: 'Analysis', desc: 'Question-level time tracking, accuracy breakdown, and All-India rank.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => (onOpenMistakes ? onOpenMistakes() : openTab('tools/rrb-answer-key-calculator')) },
+    { icon: ClipboardList, title: 'Mock Tests', desc: '1,075+ CBT-1, CBT-2, Trades & Year-wise mocks matching official RRB difficulty.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => openTab('mock-tests') },
+    { icon: FileText, title: 'PYQ Bank', desc: '21,483+ shift-wise previous year questions with verified solutions.', bg: 'bg-[#E7F8EE] text-[#14532D]', onClick: () => openTab('pyq-explorer') },
+    { icon: BookOpen, title: 'Smart Notes', desc: 'Crisp formula sheets, science capsules, and railway GK revision PDFs.', bg: 'bg-[#EEF4FB] text-[#102A43]', onClick: () => { onSetNotesHubMode?.('home'); onSetActiveTab?.('super-coaching'); } },
+    { icon: BarChart3, title: 'Answer Key & Analysis', desc: 'Check Digialm response sheet score, shift rank, and expected cutoff.', bg: 'bg-[#FFF3EC] text-[#C24E0A]', onClick: () => openTab(exam.answerKey || 'tools/rrb-answer-key-calculator') },
   ];
 
   const continueCard = (
@@ -387,26 +387,33 @@ export default function HomeExactA({
             <p className="mt-3.5 text-[15px] sm:text-[16px] text-[#4A5A6A] leading-relaxed max-w-[520px]">
               Attempt free Hindi &amp; English mock tests built on the latest CBT pattern, complete with instant solutions and All-India rank analysis.
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => {
                   if (onNavigate) {
                     onNavigate(exam.testSearch
                       ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
-                      : { tab: exam.landing, examId: exam.id });
+                      : { tab: 'mock-tests', examId: exam.id });
                   } else openTab('mock-tests');
                 }}
-                className={`min-h-[52px] px-7 rounded-lg ${ORANGE} shadow-[0_6px_18px_rgba(194,78,10,0.28)] text-white text-[15.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation`}
+                className={`min-h-[50px] px-6 rounded-lg ${ORANGE} shadow-[0_6px_18px_rgba(194,78,10,0.28)] text-white text-[15px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation`}
               >
-                Start Practising Free <ArrowRight className="w-4.5 h-4.5" aria-hidden="true" />
+                Start Free Mock Tests <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
-                onClick={() => openTab('live-tests')}
-                className="inline-flex min-h-[52px] px-7 rounded-lg bg-white border border-[#B9C9DA] text-[#102A43] text-[15.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
+                onClick={() => openTab('pyq-explorer')}
+                className="inline-flex min-h-[50px] px-5 rounded-lg bg-white border border-[#B9C9DA] hover:border-[#1D6FB8] text-[#102A43] text-[14.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
               >
-                <span className="w-2 h-2 rounded-full bg-[#B42318]" aria-hidden="true" /> View Live Tests
+                PYQ Bank (21,483+)
+              </button>
+              <button
+                type="button"
+                onClick={() => openTab(exam.answerKey || 'tools/rrb-answer-key-calculator')}
+                className="inline-flex min-h-[50px] px-5 rounded-lg bg-white border border-[#B9C9DA] hover:border-[#C24E0A] text-[#102A43] text-[14.5px] font-bold items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              >
+                Answer Key Checker
               </button>
             </div>
             <p className="mt-4 text-[13px] text-[#5B6570] tabular-nums text-center sm:text-left">
@@ -414,7 +421,7 @@ export default function HomeExactA({
               <span className="mx-1.5 text-[#B9C9DA]">·</span>
               <strong className="text-[#102A43]">21,483+ PYQs</strong>
               <span className="mx-1.5 text-[#B9C9DA]">·</span>
-              No login needed
+              Instant Answer Key Rank · No login needed
             </p>
           </div>
           <SnapshotCard

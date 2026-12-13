@@ -8,24 +8,24 @@
 export const EXAM_HIERARCHY = [
   {
     key: 'alp',
-    label: '🚆 RRB ALP (Loco Pilot)',
+    label: 'RRB ALP (Loco Pilot)',
     shortLabel: 'RRB ALP',
     years: [
       {
         key: 'alp-2026',
-        label: '2026 Cycle • CBT-1 (9 Shifts)',
+        label: '2026 CBT-1 • Nov 2026 · CEN 01/2025 (9 Shifts)',
         shortLabel: '2026 CBT-1',
         filter: (t) => t.exam === 'RRB ALP 2026' && t.category !== 'sectional',
       },
       {
         key: 'alp-2025',
-        label: '2025 Cycle • CBT-1 (10 Shifts)',
+        label: '2025 CBT-1 • Feb 2026 · CEN 01/2024 (10 Shifts)',
         shortLabel: '2025 CBT-1',
         filter: (t) => t.exam === 'RRB ALP 2025' && t.stage === 'CBT-1' && t.category !== 'sectional',
       },
       {
         key: 'alp-cbt2-a',
-        label: 'CBT-2 Part A (2 Shifts • 100 Qs)',
+        label: 'CBT-2 Part A • Jul 2026 · 100 Qs (2 Shifts)',
         shortLabel: 'CBT-2 Part A',
         filter: (t) => t.stage === 'CBT-2' && t.category !== 'sectional',
       },
@@ -39,58 +39,58 @@ export const EXAM_HIERARCHY = [
   },
   {
     key: 'groupd',
-    label: '🛠️ RRB Group D (Level-1)',
+    label: 'RRB Group D (Level-1)',
     shortLabel: 'RRB Group D',
     years: [
       {
         key: 'groupd-2025',
-        label: '2025 Level-1 Cycle (48 Shifts • 100 Qs)',
-        shortLabel: '2025 Level-1',
+        label: '2025–26 Level-1 • Aug 2026 Shifts (48 Shifts • 100 Qs)',
+        shortLabel: '2025–26 Level-1',
         filter: (t) => t.examYear === 'groupd-2025' && t.category !== 'sectional',
       },
     ],
   },
   {
     key: 'ntpc-grad',
-    label: '🎖️ RRB NTPC Graduate (CEN 06/2025 & CEN 05/2024)',
+    label: 'RRB NTPC Graduate (CEN 06/2025 & CEN 05/2024)',
     shortLabel: 'RRB NTPC Grad',
     years: [
       {
         key: 'ntpc-grad-2025',
-        label: 'CEN 06/2025 CBT-1 (24 Shifts • Mar 2026)',
-        shortLabel: 'CEN 06/2025',
+        label: '2026 Shifts • Mar 2026 · CEN 06/2025 (24 Shifts)',
+        shortLabel: '2026 (CEN 06/25)',
         filter: (t) => t.examYear === 'ntpc-grad-2025' && t.category !== 'sectional',
       },
       {
         key: 'ntpc-grad-2024',
-        label: 'CEN 05/2024 CBT-1 (47 Shifts • Jun 2025)',
-        shortLabel: 'CEN 05/2024',
+        label: '2025 Shifts • Jun 2025 · CEN 05/2024 (47 Shifts)',
+        shortLabel: '2025 (CEN 05/24)',
         filter: (t) => t.examYear === 'ntpc-grad-2024' && t.category !== 'sectional',
       },
     ],
   },
   {
     key: 'ntpc-ug',
-    label: '🎓 RRB NTPC UG (CEN 06/2024)',
+    label: 'RRB NTPC UG 12th Level (CEN 06/2024)',
     shortLabel: 'RRB NTPC UG',
     years: [
       {
         key: 'ntpc-ug-2025',
-        label: 'CBT-1 Official Answer Keys (57 Shifts • 100 Qs)',
-        shortLabel: 'NTPC UG CBT-1',
+        label: '2025 Shifts • Aug–Sep 2025 · CEN 06/2024 (57 Shifts)',
+        shortLabel: '2025 (CEN 06/24)',
         filter: (t) => t.examYear === 'ntpc-ug-2025' && t.category !== 'sectional',
       },
     ],
   },
   {
     key: 'tech3',
-    label: '🔧 RRB Technician Grade III (CEN 02/2024)',
+    label: 'RRB Technician Grade III (CEN 02/2024)',
     shortLabel: 'RRB Tech Gr-III',
     years: [
       {
         key: 'tech3-2024',
-        label: '2024 Official Answer Keys (23 Shifts • 100 Qs)',
-        shortLabel: 'Tech Gr-III 2024',
+        label: '2024 Shifts • Dec 2024 · CEN 02/2024 (23 Shifts)',
+        shortLabel: '2024 (CEN 02/24)',
         filter: (t) => t.examYear === 'tech3-2024' && t.category !== 'sectional',
       },
     ],

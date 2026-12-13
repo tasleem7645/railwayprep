@@ -40,12 +40,12 @@ const INCLUDED_PREFIXES = [
 // Exam context -> free test series deep link (same exam params the exam
 // landing pages already use in examInfoData mockHref values).
 const EXAM_CONTEXTS = [
-  { match: ['ntpc'], label: 'RRB NTPC', search: '?exam=ntpc-grad' },
-  { match: ['alp'], label: 'RRB ALP', search: '?exam=alp' },
-  { match: ['group-d', 'groupd'], label: 'RRB Group D', search: '?exam=groupd' },
-  { match: ['technician', 'tech3'], label: 'RRB Technician', search: '?exam=tech3' },
-  { match: ['rpf'], label: 'RRB RPF', search: '' },
-  { match: ['rrb-je'], label: 'RRB JE', search: '' },
+  { match: ['ntpc'], label: 'RRB NTPC', search: '?exam=ntpc-grad', ak: 'tools/rrb-ntpc-answer-key-calculator' },
+  { match: ['alp'], label: 'RRB ALP', search: '?exam=alp', ak: 'tools/rrb-alp-answer-key-calculator' },
+  { match: ['group-d', 'groupd'], label: 'RRB Group D', search: '?exam=groupd', ak: 'tools/rrb-group-d-answer-key-calculator' },
+  { match: ['technician', 'tech3'], label: 'RRB Technician', search: '?exam=tech3', ak: 'tools/rrb-technician-je-answer-key-calculator' },
+  { match: ['rpf'], label: 'RRB RPF', search: '', ak: 'tools/rrb-answer-key-calculator' },
+  { match: ['rrb-je'], label: 'RRB JE', search: '', ak: 'tools/rrb-technician-je-answer-key-calculator' },
 ];
 
 function promoContext(routeKey = '') {
@@ -67,6 +67,7 @@ function promoContext(routeKey = '') {
     pageType,
     examLabel: exam?.label || null,
     search: exam?.search || '',
+    akTab: exam?.ak || 'tools/rrb-answer-key-calculator',
     hindi: key.startsWith('hi/'),
   };
 }
@@ -80,7 +81,7 @@ function wasDismissedRecently() {
   }
 }
 
-export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenFreeTests }) {
+export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenFreeTests, onNavigateTab = null }) {
   // The landing route is whatever the visitor first arrived on; the promo
   // belongs to that page only and hides on internal navigation.
   const landingTabRef = useRef(activeTab);
@@ -137,14 +138,34 @@ export default function TestSeriesPromo({ activeTab, suppressed = false, onOpenF
           </p>
           <p className="text-[13.5px] leading-relaxed text-[#3D4A57]">{body}</p>
         </div>
-        <a
-          href={href}
-          onClick={open}
-          className="min-h-[48px] w-full sm:w-auto justify-center px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[15px] font-bold inline-flex items-center gap-2 shrink-0 text-center touch-manipulation"
-        >
-          <Play className="w-5 h-5" aria-hidden="true" />
-          {cta}
-        </a>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={href}
+            onClick={open}
+            className="min-h-[46px] px-5 rounded-[10px] bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[14.5px] font-bold inline-flex items-center justify-center gap-2 shrink-0 text-center touch-manipulation rp-keep-white"
+          >
+            <Play className="w-4 h-4" aria-hidden="true" />
+            {cta}
+          </a>
+          {onNavigateTab && (
+            <>
+              <a
+                href="/pyq-explorer"
+                onClick={(e) => { e.preventDefault(); onNavigateTab('pyq-explorer'); }}
+                className="min-h-[46px] px-4 rounded-[10px] bg-white border border-[#DFE3E8] hover:border-[#1D6FB8] text-[#102A43] text-[13.5px] font-bold inline-flex items-center justify-center shrink-0 touch-manipulation"
+              >
+                {ctx.hindi ? 'PYQ बैंक' : 'PYQ Bank'}
+              </a>
+              <a
+                href={`/${ctx.akTab}`}
+                onClick={(e) => { e.preventDefault(); onNavigateTab(ctx.akTab); }}
+                className="min-h-[46px] px-4 rounded-[10px] bg-white border border-[#DFE3E8] hover:border-[#C24E0A] text-[#102A43] text-[13.5px] font-bold inline-flex items-center justify-center shrink-0 touch-manipulation"
+              >
+                {ctx.hindi ? 'आंसर की चेकर' : 'Answer Key'}
+              </a>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

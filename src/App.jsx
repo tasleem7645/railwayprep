@@ -1,10 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import MobileBottomNav from './components/MobileBottomNav';
-import ExploreSheet from './components/navigation/ExploreSheet';
 import SidePanel from './components/SidePanel';
 import BreadcrumbBar from './components/navigation/BreadcrumbBar';
-import TestSeriesPromo from './components/TestSeriesPromo';
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
@@ -101,6 +99,9 @@ function hasStoredSupabaseAuth() {
 
 // Lazy-loaded homepage, chrome & heavy views/modals with automatic stale-chunk retry
 const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
+const ExploreSheet = lazyWithRetry(() => import('./components/navigation/ExploreSheet'), lazy);
+const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo'), lazy);
+const CoreStrengthsBanner = lazyWithRetry(() => import('./components/CoreStrengthsBanner'), lazy);
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
 const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
 const AppDownloadPopup = lazyWithRetry(() => import('./components/AppDownloadPopup'), lazy);
@@ -577,14 +578,14 @@ export default function App() {
         const sp = new URLSearchParams(window.location.search);
         const ex = sp.get('exam');
         if (ex) {
-          setNestedTestSelection({
+          setNestedTestSelection(normalizeSelection({
             examKey: ex,
             yearKey: sp.get('year') || null,
             cbtKey: sp.get('cbt') || null,
             modeKey: sp.get('mode') || null,
             sectionKey: sp.get('sec') || null,
             tradeKey: sp.get('trade') || null,
-          });
+          }));
         } else {
           setNestedTestSelection(mapTrackKeyToNestedState(null));
         }
@@ -681,7 +682,7 @@ export default function App() {
       setActiveTab('rrb-ntpc', '');
     } else if (examId === 'groupd') {
       setActiveTab('rrb-group-d', '');
-    } else if (examId === 'tech') {
+    } else if (examId === 'technician' || examId === 'tech') {
       setActiveTab('rrb-technician', '');
     } else if (examId === 'je') {
       setActiveTab('rrb-je', '');
@@ -2051,18 +2052,23 @@ export default function App() {
         <BreadcrumbBar activeTab={activeTab} onNavigate={handleNavAction} />
         {/* Free test-series promo at the top of the landing page only
             (inline card, same design as site cards; not a pop-up). */}
-        <TestSeriesPromo
-          activeTab={activeTab}
-          suppressed={Boolean(
-            activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
-          )}
-          onOpenFreeTests={(search) => {
-            const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
-            setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
-            setActiveTab('mock-tests', search || '');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        />
+        {activeTab !== 'home' && activeTab !== 'hi' && (
+          <Suspense fallback={null}>
+            <TestSeriesPromo
+              activeTab={activeTab}
+              suppressed={Boolean(
+                activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult
+              )}
+              onNavigateTab={handleNavigateFromFooter}
+              onOpenFreeTests={(search) => {
+                const esp = new URLSearchParams(String(search || '').replace(/^\?/, ''));
+                setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
+                setActiveTab('mock-tests', search || '');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          </Suspense>
+        )}
         {!session?.user && pendingRefCode && (
           <div className="bg-gradient-to-r from-emerald-950/90 via-teal-950/90 to-slate-900 border-b border-emerald-500/30 px-4 py-2.5">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
@@ -2282,6 +2288,7 @@ export default function App() {
               }}
               isPaidPro={isPaidPro}
               lang={selectedLang}
+              onNavigateTab={handleNavigateFromFooter}
             />
           )}
 
@@ -2560,6 +2567,14 @@ export default function App() {
             />
           )}
         </Suspense>
+        {activeTab !== 'home' && activeTab !== 'hi' && (
+          <Suspense fallback={null}>
+            <CoreStrengthsBanner
+              activeTab={activeTab}
+              onNavigateTab={handleNavigateFromFooter}
+            />
+          </Suspense>
+        )}
       </main>
 
       {/* Footer with Legal & Compliance */}
@@ -2630,17 +2645,21 @@ export default function App() {
       />
 
       {/* Full-screen Explore selector: bottom-nav centre button */}
-      <ExploreSheet
-        open={isExploreOpen}
-        onClose={() => setIsExploreOpen(false)}
-        onNavigate={handleNavAction}
-        onOpenSearch={() => setIsQuickSearchOpen(true)}
-        selectedGoal={selectedGoal}
-        onSelectExamGoal={setSelectedGoal}
-        user={session?.user || null}
-        onOpenAuth={() => openAuthPrompt('')}
-        onOpenDashboard={() => setIsDashboardOpen(true)}
-      />
+      {isExploreOpen && (
+        <Suspense fallback={null}>
+          <ExploreSheet
+            open={isExploreOpen}
+            onClose={() => setIsExploreOpen(false)}
+            onNavigate={handleNavAction}
+            onOpenSearch={() => setIsQuickSearchOpen(true)}
+            selectedGoal={selectedGoal}
+            onSelectExamGoal={setSelectedGoal}
+            user={session?.user || null}
+            onOpenAuth={() => openAuthPrompt('')}
+            onOpenDashboard={() => setIsDashboardOpen(true)}
+          />
+        </Suspense>
+      )}
 
       {idleWidgetsReady && (
         <Suspense fallback={null}>
