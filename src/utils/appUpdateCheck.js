@@ -32,6 +32,11 @@ export function markAppDownloaded() {
   try { localStorage.setItem(APP_DOWNLOADED_KEY, String(Date.now())); } catch {}
 }
 const DISMISS_KEY = 'railwayprep_update_dismissed_for';
+// Dismiss is session-only now: closing the banner with x or Later hides
+// it for this app session, and it comes back next time the app opens,
+// until the student actually updates. (Older builds remembered the
+// dismiss permanently in localStorage; that key is cleared below.)
+const SESSION_DISMISS_KEY = 'railwayprep_update_dismissed_session_for';
 
 // True when this page is running inside the RailwayPrep Android app.
 export function isAndroidApp() {
@@ -118,7 +123,10 @@ export function initAndroidAppUpdateCheck() {
           try { localStorage.removeItem(DISMISS_KEY); } catch {}
           return;
         }
-        if (localStorage.getItem(DISMISS_KEY) === latest.version) return;
+        try { localStorage.removeItem(DISMISS_KEY); } catch {}
+        try {
+          if (sessionStorage.getItem(SESSION_DISMISS_KEY) === latest.version) return;
+        } catch {}
         if (document.getElementById('rp-app-update-banner')) return;
 
         const apkPath = latest.apkUrl || '/downloads/railwayprep.apk';
@@ -170,7 +178,10 @@ export function initAndroidAppUpdateCheck() {
           '</div>';
 
         const dismiss = () => {
-          try { localStorage.setItem(DISMISS_KEY, latest.version); } catch {}
+          // Session-only: x and Later both hide the banner for now, and
+          // it returns on the next app session until the update is done.
+          try { sessionStorage.setItem(SESSION_DISMISS_KEY, latest.version); } catch {}
+          stopInstallWatchdog();
           banner.remove();
         };
         banner.querySelector('[data-rp-dismiss]').addEventListener('click', dismiss);
@@ -195,25 +206,48 @@ export function initAndroidAppUpdateCheck() {
         // or the install screen (page hidden) does not count.
         let installWatchdog = null;
         let installWaitedMs = 0;
+        // 'downloading' | 'installing' | 'help' | 'idle'
+        let updatePhase = 'idle';
+        let watchdogGeneration = 0;
         const stopInstallWatchdog = () => {
+          watchdogGeneration += 1;
           if (installWatchdog) clearInterval(installWatchdog);
           installWatchdog = null;
           installWaitedMs = 0;
         };
         const showInstallHelp = (message) => {
           stopInstallWatchdog();
+          updatePhase = 'help';
           progressText.textContent = message;
           updateBtn.style.display = 'none';
           laterBtn.style.display = 'none';
           actions.style.display = 'flex';
         };
-        const startInstallWatchdog = (limitMs = 15000) => {
+        const hideInstallHelp = () => {
+          actions.style.display = 'none';
+          updateBtn.style.display = '';
+          laterBtn.style.display = '';
+        };
+        // One watchdog for both phases. While downloading it only fires
+        // after 60 visible seconds with NO progress movement, so a slow
+        // but moving download never shows Try Again / Download in
+        // Browser. Once the download is complete it fires after 15
+        // visible seconds if no install screen opened. Each start bumps
+        // the generation, so a watchdog from an earlier try can never
+        // fire during a later try.
+        const startInstallWatchdog = () => {
           stopInstallWatchdog();
+          const generation = watchdogGeneration;
           installWatchdog = setInterval(() => {
+            if (generation !== watchdogGeneration) return;
             if (!document.body.contains(banner)) { stopInstallWatchdog(); return; }
             if (document.visibilityState === 'hidden') return;
             installWaitedMs += 1000;
-            if (installWaitedMs >= limitMs) {
+            if (updatePhase === 'downloading' && installWaitedMs >= 60000) {
+              showInstallHelp(
+                'The download seems to have stopped. Please check your ' +
+                'connection, then tap Try Again.');
+            } else if (updatePhase === 'installing' && installWaitedMs >= 15000) {
               showInstallHelp(
                 'The install screen did not open. If Android asked for permission, ' +
                 'allow installs from RailwayPrep, then tap Try Again.');
@@ -230,6 +264,8 @@ export function initAndroidAppUpdateCheck() {
               'Settings screen, come back here, then tap Try Again. ' +
               'The update is already downloaded.');
           } else if (state === 'installing') {
+            updatePhase = 'installing';
+            hideInstallHelp();
             progressText.textContent = 'Opening install screen…';
             startInstallWatchdog();
           } else if (state === 'failed') {
@@ -241,13 +277,20 @@ export function initAndroidAppUpdateCheck() {
         window.__rpUpdateProgress = (pct) => {
           barWrap.style.display = 'block';
           if (pct >= 100) {
+            updatePhase = 'installing';
+            hideInstallHelp();
             bar.style.width = '100%';
             progressText.textContent = 'Download complete. Opening install…';
             startInstallWatchdog();
           } else if (pct >= 0) {
+            // Download is moving: never show the fallback buttons, and
+            // restart the stuck timer from this progress update.
+            updatePhase = 'downloading';
+            hideInstallHelp();
             bar.style.width = pct + '%';
             progressText.textContent = 'Downloading… ' + pct + '%';
-            installWaitedMs = 0; // Download is moving; not stuck.
+            installWaitedMs = 0;
+            if (!installWatchdog) startInstallWatchdog();
           } else {
             showInstallHelp('Download failed. Please tap Try Again.');
           }
@@ -260,6 +303,8 @@ export function initAndroidAppUpdateCheck() {
           window.location.href = browserApkUrl;
         });
         retryBtn.addEventListener('click', () => {
+          stopInstallWatchdog();
+          updatePhase = 'idle';
           actions.style.display = 'none';
           updateBtn.style.display = '';
           laterBtn.style.display = '';
@@ -286,7 +331,8 @@ export function initAndroidAppUpdateCheck() {
           if (bridgeStarted) {
             // Download is running inside the app. The watchdog only
             // fires if progress stops and no install screen opens.
-            startInstallWatchdog(60000);
+            updatePhase = 'downloading';
+            startInstallWatchdog();
           } else if (compareVersions(installed, '1.0.3') >= 0) {
             // App v1.0.3+ has a native WebView download listener even if
             // the JS bridge is not visible on this page, so a same-host
@@ -295,7 +341,8 @@ export function initAndroidAppUpdateCheck() {
             updateBtn.disabled = true;
             updateBtn.textContent = 'Downloading…';
             progressText.textContent = 'Downloading update inside the app…';
-            startInstallWatchdog(60000);
+            updatePhase = 'downloading';
+            startInstallWatchdog();
             window.location.href = apkUrl;
           } else {
             // Old app without a download handler: open the APK in the
