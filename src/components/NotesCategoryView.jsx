@@ -130,7 +130,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
               onClick={(e) => nav(e, 'mock-tests')}
               className="min-h-[40px] px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
             >
-              2,700+ CBT Mocks
+              3,060+ CBT Mocks
             </button>
             <button
               type="button"

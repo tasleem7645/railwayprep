@@ -1,8 +1,8 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 2,702-test catalog loads lazily on first interaction, idle, or non-home navigation.
+// Full 3,068-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 2702,
+  total: 3068,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -20,11 +20,13 @@ export const HOME_CATALOG_COUNTS = {
   'ntpc-ug-2025': 225,
   'alp-cbt2-a': 54,
   'alp-cbt2-part-b': 77,
+  'rpf-2024-si': 113,
+  'rpf-2024-constable': 253,
 };
 
-// Real per-exam counts from the full catalog (2,702 tests, verified 2026-12-14):
+// Real per-exam counts from the full catalog (3,068 tests, verified 2026-12-14):
 // NTPC 1,079 (CBT-1 1,019: Grad 2025 144 + Grad 2024 282 + UG 2024 368 + UG 2025 225; CBT-2 60: Grad 33 + UG 27); ALP 459; Group D 775
-// (2025 52 + 2024 723); Technician 115; JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129).
+// (2025 52 + 2024 723); Technician 115; JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129); RPF 366 (SI 113 + Constable 253).
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 1079,
@@ -32,6 +34,7 @@ export const HOME_EXAM_TEST_COUNTS = {
   groupd: 775,
   technician: 115,
   je: 274,
+  rpf: 366,
 };
 
 import { enrichTestsWithCycleMeta } from '../utils/testCycleMeta';

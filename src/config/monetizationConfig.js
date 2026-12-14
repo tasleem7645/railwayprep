@@ -102,7 +102,7 @@ export const MONETIZATION_CONFIG = {
         regularPrice: 499,
         validityDays: 365,
         tagNote: '',
-        tagline: 'All 2,700+ Bilingual Mocks, PYQs, CBAT Psycho, NCERT Labs & A4 PDFs (1 Year)',
+        tagline: 'All 3,060+ Bilingual Mocks, PYQs, CBAT Psycho, NCERT Labs & A4 PDFs (1 Year)',
       },
       maha_pack_vip: {
         key: 'maha_pack_vip',
