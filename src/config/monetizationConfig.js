@@ -44,6 +44,11 @@ const envClarityProjectId =
     ? import.meta.env.VITE_CLARITY_PROJECT_ID
     : '';
 
+const envTurnstileSiteKey =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_TURNSTILE_SITE_KEY
+    ? import.meta.env.VITE_TURNSTILE_SITE_KEY
+    : '';
+
 const envVapidPublicKey =
   typeof import.meta !== 'undefined' && import.meta.env?.VITE_VAPID_PUBLIC_KEY
     ? import.meta.env.VITE_VAPID_PUBLIC_KEY
@@ -247,6 +252,11 @@ export const MONETIZATION_CONFIG = {
     telegramBotName: '@RailwayPrepOfficialBot',
     membersCount: 'RailwayPrep Community',
     emailContact: 'support@railwayprep.com',
+  },
+
+  // 5. BOT PROTECTION & SECURITY
+  security: {
+    turnstileSiteKey: envTurnstileSiteKey,
   },
 };
 

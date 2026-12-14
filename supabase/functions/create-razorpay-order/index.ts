@@ -3,12 +3,7 @@
 // Required Secrets: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_ANON_KEY
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; minPayableInr: number; description: string }> = {
   pass_pro_annual: {
@@ -41,6 +36,7 @@ const COUPON_DISCOUNTS_INR: Record<string, number> = {
 };
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req, { methods: 'POST, OPTIONS' });
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }

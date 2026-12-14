@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { X, Flag, CheckCircle2, AlertTriangle, Send } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import TurnstileWidget from './TurnstileWidget';
+import { verifyTurnstileAtEdge } from '../utils/turnstile';
 
 const ISSUE_TYPES = [
   { id: 'Wrong Official Answer Key', labelHi: 'The official answer or option is incorrect' },
@@ -15,6 +17,9 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileStatus, setTurnstileStatus] = useState({ enabled: false, ready: false, failed: false });
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   if (!targetQuestion) return null;
 
@@ -24,6 +29,16 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
     setErrorMsg('');
 
     try {
+      const edgeCheck = await verifyTurnstileAtEdge({
+        token: turnstileToken,
+        action: 'question_report',
+        scriptFailed: turnstileStatus.failed,
+      });
+      if (!edgeCheck.ok) {
+        setTurnstileResetKey((k) => k + 1);
+        throw new Error(edgeCheck.error || 'Human verification failed. Please retry.');
+      }
+
       let currentUser = null;
       try {
         const { data } = await supabase.auth.getUser();
@@ -190,6 +205,14 @@ export default function ReportQuestionModal({ targetQuestion, onClose }) {
                   </a>
                 </div>
               )}
+
+              <TurnstileWidget
+                action="question_report"
+                theme="dark"
+                resetKey={turnstileResetKey}
+                onTokenChange={setTurnstileToken}
+                onStatusChange={setTurnstileStatus}
+              />
 
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button

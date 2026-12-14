@@ -74,13 +74,17 @@ function forbiddenResponse(reason) {
   });
 }
 
+const POST_API_PATHS = new Set(['/api/verify-turnstile']);
+
 export function evaluateEdgeFirewall(request, url) {
   const method = String(request.method || 'GET').toUpperCase();
-  if (!ALLOWED_METHODS.has(method)) {
+  const pathLower = url.pathname.toLowerCase();
+  const allowPostApi = method === 'POST' && POST_API_PATHS.has(pathLower);
+  if (!ALLOWED_METHODS.has(method) && !allowPostApi) {
     return new Response('Method Not Allowed', {
       status: 405,
       headers: {
-        Allow: 'GET, HEAD, OPTIONS',
+        Allow: POST_API_PATHS.has(pathLower) ? 'POST, OPTIONS' : 'GET, HEAD, OPTIONS',
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff',
         'X-RP-Firewall': 'method_blocked',
@@ -93,7 +97,6 @@ export function evaluateEdgeFirewall(request, url) {
     return forbiddenResponse('scanner_ua');
   }
 
-  const pathLower = url.pathname.toLowerCase();
   if (!pathLower.startsWith('/.well-known/')) {
     if (
       BLOCKED_EXACT_OR_PREFIX_PATHS.some(

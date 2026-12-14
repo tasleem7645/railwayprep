@@ -24,6 +24,7 @@ on:
       - 'supabase/migrations/20261214_admin_membership_and_drilldown.sql'
       - 'supabase/migrations/20261214_consent_adsense_and_site_visits.sql'
       - 'supabase/migrations/20261214_admin_full_access_v3.sql'
+      - 'supabase/migrations/20261214_security_advisor_hardening.sql'
   workflow_dispatch:
 
 jobs:
@@ -82,6 +83,7 @@ jobs:
               'supabase/migrations/20261214_admin_membership_and_drilldown.sql',
               'supabase/migrations/20261214_consent_adsense_and_site_visits.sql',
               'supabase/migrations/20261214_admin_full_access_v3.sql',
+              'supabase/migrations/20261214_security_advisor_hardening.sql',
           ):
               if not os.path.exists(fname):
                   continue

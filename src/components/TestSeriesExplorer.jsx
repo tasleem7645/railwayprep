@@ -66,6 +66,7 @@ const EXAM_TILE_META = {
   'ntpc-ug': { title: 'RRB NTPC Undergraduate', icon: ClipboardList, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
   groupd: { title: 'RRB Group D', icon: HardHat, tint: 'bg-[#ECFDF5] text-[#1E7A46]' },
   tech3: { title: 'RRB Technician', icon: Wrench, tint: 'bg-[#F3EEFC] text-[#5B3FA8]' },
+  je: { title: 'RRB JE', icon: Cog, tint: 'bg-[#EEF5FC] text-[#1D6FB8]' },
 };
 
 const STAGE_TILE_META = {
@@ -309,9 +310,9 @@ export default function TestSeriesExplorer({
   //   exam -> stage -> year -> type -> (subject | trade) -> content
   const step = useMemo(() => {
     if (!currentSel.examKey) return 'exam';
-    if (selectedExam && selectedExam.stages.length > 1 && !currentSel.cbtKey) return 'stage';
+    if (selectedExam && (selectedExam.stages.length > 1 || selectedExam.forceStageStep) && !currentSel.cbtKey) return 'stage';
     if (selectedStage?.isCbatSimulator) return 'content';
-    if (yearOptions.length > 1 && !currentSel.yearKey) return 'year';
+    if ((yearOptions.length > 1 || selectedExam?.forceYearStep) && !currentSel.yearKey) return 'year';
     if (selectedStage?.isTradeStage || tradeItems.length > 0) {
       // Years with chapter-wise sets (2024 Part B) choose format before trade;
       // full-only years (2025 Part B) keep the direct trade step.
@@ -437,7 +438,7 @@ export default function TestSeriesExplorer({
       return;
     }
     if (step === 'type') {
-      if (yearOptions.length > 1) {
+      if (yearOptions.length > 1 || selectedExam?.forceYearStep) {
         updateSel({ yearKey: null, modeKey: null, sectionKey: null });
         return;
       }
@@ -449,7 +450,7 @@ export default function TestSeriesExplorer({
       return;
     }
     if (step === 'year') {
-      if (selectedExam && selectedExam.stages.length > 1) {
+      if (selectedExam && (selectedExam.stages.length > 1 || selectedExam.forceStageStep)) {
         updateSel({ cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null });
       } else {
         updateSel({ examKey: null, cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null });
@@ -463,13 +464,13 @@ export default function TestSeriesExplorer({
 
   const backButtonLabel = useMemo(() => {
     if (step === 'stage') return 'All Exams';
-    if (step === 'year') return selectedExam && selectedExam.stages.length > 1 ? 'Select Stage' : 'All Exams';
+    if (step === 'year') return selectedExam && (selectedExam.stages.length > 1 || selectedExam.forceStageStep) ? 'Select Stage' : 'All Exams';
     if (step === 'trade') {
       if (chapterItems.length > 0 && currentSel.modeKey) return 'Select Test Type';
       return selectedExam && selectedExam.stages.length > 1 ? 'Select Stage' : 'All Exams';
     }
     if (step === 'type') {
-      if (yearOptions.length > 1) return 'Select Year';
+      if (yearOptions.length > 1 || selectedExam?.forceYearStep) return 'Select Year';
       if (selectedExam && selectedExam.stages.length > 1) return 'Select Stage';
       return 'All Exams';
     }

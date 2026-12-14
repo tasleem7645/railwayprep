@@ -107,4 +107,140 @@ test('public/_headers and Supabase hardening migration carry expected security c
   assert.ok(sql.includes('REVOKE ALL ON FUNCTION public.guard_question_report_insert()'));
   assert.ok(sql.includes('REVOKE ALL ON FUNCTION public.validate_test_attempt()'));
   assert.ok(sql.includes("'site_traffic_buckets'"));
+  assert.ok(headersFile.includes('https://challenges.cloudflare.com'));
+});
+
+test('Edge firewall permits POST strictly on /api/verify-turnstile and blocks other POST routes', async () => {
+  const allowedPost = evaluateEdgeFirewall(
+    new Request('https://railwayprep.com/api/verify-turnstile', { method: 'POST' }),
+    new URL('https://railwayprep.com/api/verify-turnstile')
+  );
+  assert.equal(allowedPost, null, 'POST /api/verify-turnstile must pass firewall');
+
+  const blockedPost = evaluateEdgeFirewall(
+    new Request('https://railwayprep.com/mock-tests', { method: 'POST' }),
+    new URL('https://railwayprep.com/mock-tests')
+  );
+  assert.equal(blockedPost?.status, 405, 'POST on non-API path must still return 405');
+
+  const blockedDeleteApi = evaluateEdgeFirewall(
+    new Request('https://railwayprep.com/api/verify-turnstile', { method: 'DELETE' }),
+    new URL('https://railwayprep.com/api/verify-turnstile')
+  );
+  assert.equal(blockedDeleteApi?.status, 405, 'DELETE on /api/verify-turnstile must return 405');
+});
+
+test('Turnstile verification function enforces origin allowlist and validates tokens safely', async () => {
+  const { onRequestOptions, onRequestPost } = await import('../functions/api/verify-turnstile.js');
+
+  const optProd = await onRequestOptions({
+    request: new Request('https://railwayprep.com/api/verify-turnstile', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://railwayprep.com' },
+    }),
+  });
+  assert.equal(optProd.status, 204);
+  assert.equal(optProd.headers.get('Access-Control-Allow-Origin'), 'https://railwayprep.com');
+  assert.equal(optProd.headers.get('Vary'), 'Origin');
+
+  const optEvil = await onRequestOptions({
+    request: new Request('https://railwayprep.com/api/verify-turnstile', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://evil-attacker.example' },
+    }),
+  });
+  assert.equal(optEvil.headers.get('Access-Control-Allow-Origin'), 'https://railwayprep.com');
+
+  const optPreview = await onRequestOptions({
+    request: new Request('https://railwayprep.com/api/verify-turnstile', {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://pr42.railwayprep.pages.dev' },
+    }),
+  });
+  assert.equal(optPreview.headers.get('Access-Control-Allow-Origin'), 'https://pr42.railwayprep.pages.dev');
+
+  // Unconfigured secret skips cleanly without breaking auth/reports
+  const skippedRes = await onRequestPost({
+    request: new Request('https://railwayprep.com/api/verify-turnstile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: '', action: 'auth_login' }),
+    }),
+    env: {},
+  });
+  assert.equal(skippedRes.status, 200);
+  const skippedJson = await skippedRes.json();
+  assert.equal(skippedJson.ok, true);
+  assert.equal(skippedJson.skipped, true);
+
+  // Configured secret requires a token
+  const missingTokenRes = await onRequestPost({
+    request: new Request('https://railwayprep.com/api/verify-turnstile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: '', action: 'auth_login' }),
+    }),
+    env: { TURNSTILE_SECRET_KEY: 'test-secret-only' },
+  });
+  assert.equal(missingTokenRes.status, 400);
+
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify({ success: true, hostname: 'railwayprep.com', action: 'auth_login' }), {
+        status: 200,
+      });
+    const okRes = await onRequestPost({
+      request: new Request('https://railwayprep.com/api/verify-turnstile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.10' },
+        body: JSON.stringify({ token: 'valid-token', action: 'auth_login' }),
+      }),
+      env: { TURNSTILE_SECRET_KEY: 'test-secret-only' },
+    });
+    assert.equal(okRes.status, 200);
+    assert.equal((await okRes.json()).ok, true);
+
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify({ success: false, 'error-codes': ['invalid-input-response'] }), { status: 200 });
+    const badRes = await onRequestPost({
+      request: new Request('https://railwayprep.com/api/verify-turnstile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: 'bot-token', action: 'auth_login' }),
+      }),
+      env: { TURNSTILE_SECRET_KEY: 'test-secret-only' },
+    });
+    assert.equal(badRes.status, 403);
+    assert.equal((await badRes.json()).ok, false);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('All Supabase Edge Functions use shared CORS allowlist with zero wildcard origin', () => {
+  const fnRoot = path.join(rootDir, 'supabase', 'functions');
+  const corsShared = fs.readFileSync(path.join(fnRoot, '_shared', 'cors.ts'), 'utf8');
+  assert.ok(corsShared.includes('https://railwayprep.com'));
+  assert.ok(corsShared.includes('capacitor://localhost'));
+  assert.ok(!corsShared.includes("'*'"));
+
+  const fnFiles = [
+    '_shared/aiWaterfall.ts',
+    'ai-tutor/index.ts',
+    'create-razorpay-order/index.ts',
+    'verify-razorpay-payment/index.ts',
+    'sheets-sync/index.ts',
+    'telegram-notify/index.ts',
+    'telegram-community/index.ts',
+    'rrb-proxy/index.ts',
+  ];
+  for (const rel of fnFiles) {
+    const content = fs.readFileSync(path.join(fnRoot, rel), 'utf8');
+    assert.equal(
+      /Access-Control-Allow-Origin['"\s:]+['"]\*['"]/.test(content),
+      false,
+      `Wildcard CORS must be removed from ${rel}`
+    );
+  }
 });

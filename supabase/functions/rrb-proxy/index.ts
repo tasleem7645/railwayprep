@@ -2,6 +2,7 @@
 // Strictly allowlisted official RRB portal & FreeJobAlert proxy for 24x7 CI notice radar.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { getCorsHeaders } from '../_shared/cors.ts';
 
 const RRB_BASE = 'https://rrb.indianrailways.gov.in';
 const ALLOWED_SLUGS = new Set([
@@ -47,12 +48,6 @@ function unescapeHtmlBasic(s: string): string {
     .replace(/&gt;/g, '>');
 }
 
-const CORS_HEADERS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-region, x-notice-sync-secret',
-};
-
 const ANSWERKEY_ALLOWED_SUFFIXES = [
   'digialm.com',
   'tcsion.com',
@@ -66,20 +61,24 @@ function isAllowlistedAnswerKeyHost(hostname = '') {
   return ANSWERKEY_ALLOWED_SUFFIXES.some((sfx) => host === sfx || host.endsWith(`.${sfx}`));
 }
 
-function jsonResp(payload: Record<string, unknown>, status = 200): Response {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      ...CORS_HEADERS,
-    },
-  });
-}
-
 Deno.serve(async (req: Request) => {
+  const corsHeaders = getCorsHeaders(req, {
+    methods: 'GET, POST, OPTIONS',
+    extraHeaders: ['x-region', 'x-notice-sync-secret'],
+  });
+
+  const jsonResp = (payload: Record<string, unknown>, status = 200): Response =>
+    new Response(JSON.stringify(payload), {
+      status,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        ...corsHeaders,
+      },
+    });
+
   if (req.method === 'OPTIONS') {
-    return new Response(null, { status: 204, headers: CORS_HEADERS });
+    return new Response(null, { status: 204, headers: corsHeaders });
   }
 
   const reqUrl = new URL(req.url);

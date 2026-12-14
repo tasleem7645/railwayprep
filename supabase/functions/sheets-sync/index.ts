@@ -9,21 +9,15 @@ import {
   syncSinglePaymentToGoogleSheets,
   syncSingleProfileToGoogleSheets,
 } from '../_shared/ledgerSync.ts';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-sheets-secret',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-function jsonRes(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  });
-}
+import { getCorsHeaders, jsonRes as sendJsonRes } from '../_shared/cors.ts';
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req, {
+    methods: 'POST, OPTIONS',
+    extraHeaders: ['x-sheets-secret'],
+  });
+  const jsonRes = (body: unknown, status = 200) => sendJsonRes(body, status, corsHeaders);
+
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }

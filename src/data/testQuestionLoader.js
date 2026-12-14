@@ -6,6 +6,7 @@
 
 const questionModules = import.meta.glob([
   './alp*.json',
+  './je*.json',
   './groupd/*.json',
   './ntpcug/*.json',
   './ntpcgrad/*.json',
@@ -98,7 +99,12 @@ export async function loadTestQuestions(test) {
   if (source.dedupe) {
     const seen = new Set();
     derived = derived.filter((q) => {
-      const key = String(q.question?.en || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const stem = String(q.question?.en || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      // dedupeExact: only exact duplicates (same stem AND same options) are
+      // dropped, so repeated stems with different data/options are kept.
+      const key = source.dedupeExact
+        ? stem + '||' + (Array.isArray(q.options?.en) ? q.options.en.join('|') : '')
+        : stem;
       if (!key || seen.has(key)) return false;
       seen.add(key);
       return true;
