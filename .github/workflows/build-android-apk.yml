@@ -1,0 +1,75 @@
+name: Build Signed RailwayPrep Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Optional versionName override (leave blank to use build.gradle)"
+        required: false
+        default: ""
+      release_code:
+        description: "Optional versionCode override (leave blank to use build.gradle)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 & Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Node.js & pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install Node Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Signing Secrets
+        env:
+          RP_KEYSTORE_BASE64: ${{ secrets.RP_KEYSTORE_BASE64 }}
+          RP_KEYSTORE_PASSWORD: ${{ secrets.RP_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$RP_KEYSTORE_BASE64" ] || [ -z "$RP_KEYSTORE_PASSWORD" ]; then
+            echo "ERROR: Missing RP_KEYSTORE_BASE64 or RP_KEYSTORE_PASSWORD GitHub secret."
+            echo "Add your existing railwayprep-release.keystore (base64) + password in Repo Settings -> Secrets."
+            exit 1
+          fi
+          echo "$RP_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/railwayprep-release.keystore"
+
+      - name: Sync Capacitor Android Config & Gradle
+        run: npx cap sync android || true
+
+      - name: Build Signed Release APK
+        env:
+          RP_KEYSTORE_PATH: ${{ runner.temp }}/railwayprep-release.keystore
+          RP_KEYSTORE_PASSWORD: ${{ secrets.RP_KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Upload Signed APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: railwayprep-signed-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          retention-days: 30

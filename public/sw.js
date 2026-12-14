@@ -33,7 +33,7 @@ self.addEventListener('message', (event) => {
     return;
   }
   if (msg.type === 'CACHE_TRAVEL_PACK' && Array.isArray(msg.urls)) {
-    const cleanUrls = msg.urls.filter((u) => typeof u === 'string' && u.startsWith('/')).slice(0, 40);
+    const cleanUrls = msg.urls.filter((u) => typeof u === 'string' && u.startsWith('/')).slice(0, 70);
     event.waitUntil(
       caches.open(TRAVEL_CACHE).then(async (cache) => {
         let cachedCount = 0;
@@ -119,7 +119,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/')))
+        .catch(() => caches.match(req).then((r) => r || caches.match('/mock-tests') || caches.match('/')))
     );
     return;
   }

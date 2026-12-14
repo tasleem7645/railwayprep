@@ -2,21 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>RailwayPrep</title>
     <style>
       body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-             background: #102A43; color: #fff; font-family: system-ui, sans-serif;
+             background: #181B22; color: #F8FAFC; font-family: system-ui, -apple-system, sans-serif;
              text-align: center; padding: 24px; box-sizing: border-box; }
-      a { color: #FFB37A; font-weight: 700; }
+      .box { max-width: 360px; background: #141822; border: 1px solid #2A303E; border-radius: 18px; padding: 26px 20px; }
+      h1 { margin: 0 0 8px; font-size: 22px; }
+      h1 span { color: #EA580C; }
+      p { margin: 0 0 18px; color: #CBD5E1; font-size: 14px; line-height: 1.55; }
+      .btn { display: block; background: #EA580C; color: #fff; font-weight: 800; text-decoration: none; padding: 13px 18px; border-radius: 12px; font-size: 15px; }
     </style>
   </head>
   <body>
-    <div>
-      <h1>RailwayPrep</h1>
-      <p>No internet connection. Please check your connection and try again.</p>
-      <p><a href="https://railwayprep.com/?app=android&appv=1.0.6">Retry</a></p>
-      <p><a href="https://railwayprep.com/?app=android&appv=1.0.6">Open RailwayPrep</a></p>
+    <div class="box">
+      <h1>Railway<span>Prep</span></h1>
+      <p>No internet connection detected. Turn on mobile data or Wi-Fi to load live mock tests and sync progress.</p>
+      <a class="btn" href="https://railwayprep.com/?app=android&appv=1.0.6">Retry Connection</a>
     </div>
   </body>
 </html>

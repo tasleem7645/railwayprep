@@ -94,6 +94,11 @@ export default function ShareScoreCardModal({
         });
         return;
       }
+      const bridge = typeof window !== 'undefined' ? window.RailwayPrepNative : null;
+      if (bridge && typeof bridge.shareText === 'function') {
+        bridge.shareText(`My RailwayPrep Score: ${score}/${test.maxMarks}`, shareCaption, window.location.origin);
+        return;
+      }
     } catch (err) {
       if (err?.name === 'AbortError') return;
     }

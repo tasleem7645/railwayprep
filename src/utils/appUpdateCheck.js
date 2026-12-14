@@ -143,6 +143,10 @@ export function initAndroidAppUpdateCheck(options = {}) {
     // Mark app mode so CSS can keep the header and drawer clear of the
     // phone status bar (the app WebView draws edge-to-edge).
     document.documentElement.classList.add('rp-android-app');
+    try {
+      const dark = document.documentElement.classList.contains('dark');
+      window.RailwayPrepNative?.setTheme?.(dark);
+    } catch {}
 
     // After an in-place update Android may resume this same page without
     // reloading it, so re-check whenever the app comes back to the front:
@@ -205,9 +209,10 @@ export function initAndroidAppUpdateCheck(options = {}) {
         banner.id = 'rp-app-update-banner';
         banner.setAttribute('role', 'status');
         banner.style.cssText = [
-          'position:fixed', 'left:12px', 'right:12px', 'bottom:12px', 'z-index:9998',
-          'background:#102A43', 'color:#fff', 'border-radius:14px', 'padding:14px 16px',
-          'box-shadow:0 10px 30px rgba(0,0,0,.35)', 'font-family:system-ui,sans-serif',
+          'position:fixed', 'left:12px', 'right:12px',
+          'bottom:max(12px, calc(env(safe-area-inset-bottom, 0px) + 12px))', 'z-index:9998',
+          'background:#181B22', 'color:#F8FAFC', 'border:1px solid #2A303E', 'border-radius:16px', 'padding:14px 16px',
+          'box-shadow:0 12px 32px rgba(0,0,0,.45)', 'font-family:system-ui,sans-serif',
         ].join(';');
         banner.innerHTML =
           '<div style="display:flex;gap:12px;align-items:flex-start;justify-content:space-between">' +
@@ -218,28 +223,28 @@ export function initAndroidAppUpdateCheck(options = {}) {
               'Updating the app is optional — it keeps working without it.' +
             '</span>' +
             '<button type="button" data-rp-dismiss aria-label="Dismiss" ' +
-              'style="background:none;border:0;color:#C9D8E8;font-size:20px;cursor:pointer;padding:2px 4px">×</button>' +
+              'style="background:none;border:0;color:#94A3B8;font-size:20px;cursor:pointer;padding:2px 4px">×</button>' +
           '</div>' +
           '<div style="display:flex;gap:10px;align-items:center;margin-top:12px">' +
             '<button type="button" data-rp-update ' +
-              'style="background:#C24E0A;color:#fff;font-weight:800;border:0;cursor:pointer;' +
-              'padding:11px 18px;border-radius:10px;font-size:15px">Update Now</button>' +
+              'style="background:#EA580C;color:#fff;font-weight:800;border:0;cursor:pointer;' +
+              'padding:11px 18px;border-radius:12px;font-size:15px">Update Now</button>' +
             '<button type="button" data-rp-later ' +
-              'style="background:none;border:0;color:#C9D8E8;font-weight:700;cursor:pointer;' +
+              'style="background:none;border:0;color:#CBD5E1;font-weight:700;cursor:pointer;' +
               'padding:11px 6px;font-size:14px">Later</button>' +
-            '<span data-rp-progress style="font-size:13px;color:#C9D8E8"></span>' +
+            '<span data-rp-progress style="font-size:13px;color:#CBD5E1"></span>' +
           '</div>' +
           '<div data-rp-bar-wrap style="display:none;height:6px;border-radius:99px;' +
-            'background:rgba(255,255,255,.18);margin-top:10px;overflow:hidden">' +
-            '<div data-rp-bar style="height:100%;width:0%;background:#F59E0B;transition:width .3s"></div>' +
+            'background:rgba(255,255,255,.16);margin-top:10px;overflow:hidden">' +
+            '<div data-rp-bar style="height:100%;width:0%;background:#16A34A;transition:width .3s"></div>' +
           '</div>' +
           '<div data-rp-actions style="display:none;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">' +
             '<button type="button" data-rp-retry ' +
-              'style="background:#C24E0A;color:#fff;font-weight:800;border:0;cursor:pointer;' +
-              'padding:11px 18px;border-radius:10px;font-size:15px">Try Again</button>' +
+              'style="background:#EA580C;color:#fff;font-weight:800;border:0;cursor:pointer;' +
+              'padding:11px 18px;border-radius:12px;font-size:15px">Try Again</button>' +
             '<button type="button" data-rp-browser ' +
-              'style="background:none;border:1px solid #C9D8E8;color:#fff;font-weight:700;cursor:pointer;' +
-              'padding:10px 14px;border-radius:10px;font-size:14px">Download in Browser</button>' +
+              'style="background:none;border:1px solid #475569;color:#F8FAFC;font-weight:700;cursor:pointer;' +
+              'padding:10px 14px;border-radius:12px;font-size:14px">Download in Browser</button>' +
           '</div>';
 
         const dismiss = () => {

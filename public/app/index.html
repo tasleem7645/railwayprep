@@ -7,34 +7,45 @@
 <meta name="description" content="Download the free RailwayPrep Android app directly from railwayprep.com. 1,075+ RRB mock tests, 21,483+ PYQs, notes, daily quiz and answer key checker in one app." />
 <link rel="canonical" href="https://railwayprep.com/app" />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#102A43" />
+<meta name="theme-color" content="#181B22" />
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F5F8FC;color:#1C2733}
-  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 48px}
-  .card{background:#fff;border:1px solid #DFE3E8;border-radius:18px;padding:26px 22px;box-shadow:0 8px 30px rgba(16,42,67,.08)}
-  .logo{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 14px}
-  h1{text-align:center;color:#102A43;font-size:27px;margin:0 0 8px;letter-spacing:-.02em}
-  .sub{text-align:center;color:#4A5A6A;margin:0 0 22px;line-height:1.55}
-  .btn{display:block;text-align:center;background:#C24E0A;color:#fff;font-weight:800;font-size:18px;
-       padding:16px 20px;border-radius:14px;text-decoration:none}
-  .btn:active{opacity:.9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F5F8FC;color:#1C2733}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+  .hero{background:linear-gradient(135deg,#181B22,#252936);border:1px solid #2A303E;border-radius:18px 18px 0 0;padding:18px 22px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .hero a{color:#FDBA74;font-weight:800;font-size:14px;text-decoration:none}
+  .hero-badge{background:rgba(234,88,12,.18);border:1px solid rgba(234,88,12,.45);color:#FDBA74;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+  .card{background:#fff;border:1px solid #DFE3E8;border-top:0;border-radius:0 0 18px 18px;padding:26px 22px;box-shadow:0 10px 30px rgba(24,27,34,.08)}
+  .logo{width:84px;height:84px;border-radius:20px;display:block;margin:0 auto 14px;border:2px solid #DFE3E8}
+  h1{text-align:center;color:#1C2733;font-size:27px;margin:0 0 8px;letter-spacing:-.02em}
+  .sub{text-align:center;color:#4A5A6A;margin:0 0 20px;line-height:1.55}
+  .btn{display:block;text-align:center;background:#EA580C;color:#fff;font-weight:800;font-size:18px;
+       padding:16px 20px;border-radius:14px;text-decoration:none;transition:background .15s}
+  .btn:hover{background:#C24E0A}
+  .btn:active{opacity:.92}
+  .share-btn{display:block;width:100%;margin-top:10px;text-align:center;background:#ECFDF5;color:#15803D;border:1px solid #86EFAC;
+       font-weight:800;font-size:15px;padding:12px 16px;border-radius:12px;cursor:pointer;text-decoration:none}
+  .perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+  @media (max-width:520px){.perks{grid-template-columns:1fr}}
+  .perk{background:#F8FAFC;border:1px solid #DFE3E8;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.45;color:#33465A}
+  .perk strong{display:block;color:#1C2733;margin-bottom:2px}
   .meta{text-align:center;color:#68798A;font-size:14px;margin:12px 0 0}
-  h2{color:#102A43;font-size:19px;margin:28px 0 10px}
+  h2{color:#1C2733;font-size:19px;margin:28px 0 10px}
   ol,ul{line-height:1.65;color:#33465A;padding-left:22px;margin:8px 0}
-  .note{background:#FFF4EC;border:1px solid #F3D3B8;border-radius:12px;padding:14px 16px;line-height:1.6;color:#5A3A22;font-size:15px}
+  .note{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:14px 16px;line-height:1.6;color:#7C2D12;font-size:15px}
   .qr{text-align:center;margin-top:10px}
   .qr svg{width:180px;height:180px}
 
   .trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
-  .trust span{background:#EAF2FA;color:#102A43;border:1px solid #CBDEF2;border-radius:999px;
+  .trust span{background:#F1F5F9;color:#1C2733;border:1px solid #CBD5E1;border-radius:999px;
     padding:6px 11px;font-size:13px;font-weight:700}
-  .heads{background:#FFF4EC;border:1px solid #F3D3B8;border-radius:14px;padding:14px 16px;
-    margin:18px 0 14px;line-height:1.6;color:#5A3A22;font-size:15px;text-align:left}
-  .heads strong{color:#8A3B06}
-  .nodl{background:#F0F7F0;border:1px solid #C9E2C9;border-radius:14px;padding:16px;margin:16px 0 4px;text-align:left}
-  .nodl h2{margin:0 0 6px;font-size:17px}
-  .nodl p{margin:0;line-height:1.6;color:#33465A;font-size:15px}
-  .pwa{display:block;width:100%;margin-top:12px;background:#102A43;color:#fff;border:0;font-weight:700;
+  .heads{background:#FFF7ED;border:1px solid #FED7AA;border-radius:14px;padding:14px 16px;
+    margin:18px 0 14px;line-height:1.6;color:#7C2D12;font-size:15px;text-align:left}
+  .heads strong{color:#C24E0A}
+  .nodl{background:#ECFDF5;border:1px solid #86EFAC;border-radius:14px;padding:16px;margin:16px 0 4px;text-align:left}
+  .nodl h2{margin:0 0 6px;font-size:17px;color:#14532D}
+  .nodl p{margin:0;line-height:1.6;color:#166534;font-size:15px}
+  .pwa{display:block;width:100%;margin-top:12px;background:#181B22;color:#fff;border:0;font-weight:700;
        font-size:16px;padding:14px;border-radius:14px;cursor:pointer}
   .phones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 6px}
   @media (max-width:520px){.phones{grid-template-columns:1fr}}
@@ -48,35 +59,67 @@
   .dialog .txt{font-size:13px;line-height:1.55;color:#C9D2DC;margin:0 0 12px}
   .dialog .more{font-size:13px;color:#EDF1F5;margin-bottom:12px}
   .mockbtn{display:block;border-radius:12px;padding:12px;font-weight:800;font-size:15px;margin-top:8px}
-  .mockbtn.scan{background:#DCE9FA;color:#102A43;outline:3px solid #2E9E5B;outline-offset:2px}
+  .mockbtn.scan{background:#DCE9FA;color:#102A43;outline:3px solid #16A34A;outline-offset:2px}
   .mockbtn.plain{background:#DCE9FA;color:#102A43}
   .mockbtn.dim{background:#3A4049;color:#9AA7B5;text-decoration:line-through}
-  .stepcap{text-align:center;font-weight:800;color:#102A43;margin:12px 0 4px;font-size:15px}
+  .stepcap{text-align:center;font-weight:800;color:#1C2733;margin:12px 0 4px;font-size:15px}
   .stepcap small{display:block;font-weight:600;color:#4A5A6A;margin-top:3px;line-height:1.5}
-  .rec{display:inline-block;background:#2E9E5B;color:#fff;border-radius:999px;padding:2px 10px;
+  .rec{display:inline-block;background:#16A34A;color:#fff;border-radius:999px;padding:2px 10px;
     font-size:12px;font-weight:800;margin-bottom:6px}
   .check{list-style:none;padding:0;margin:10px 0}
   .check li{padding:8px 0 8px 32px;position:relative;line-height:1.6;color:#33465A;border-bottom:1px solid #EDF1F5}
   .check li:last-child{border-bottom:0}
-  .check li:before{content:"✓";position:absolute;left:4px;top:8px;color:#2E9E5B;font-weight:900}
-  .hindi{background:#F5F8FC;border:1px solid #DFE3E8;border-radius:14px;padding:16px;margin-top:14px;line-height:1.75;color:#26384C}
+  .check li:before{content:"✓";position:absolute;left:4px;top:8px;color:#16A34A;font-weight:900}
+  .hindi{background:#F8FAFC;border:1px solid #DFE3E8;border-radius:14px;padding:16px;margin-top:14px;line-height:1.75;color:#26384C}
   .hindi h2{margin-top:0}
   details{border:1px solid #DFE3E8;border-radius:12px;padding:13px 15px;margin:10px 0;background:#fff}
-  summary{font-weight:800;color:#102A43;cursor:pointer;line-height:1.45}
+  summary{font-weight:800;color:#1C2733;cursor:pointer;line-height:1.45}
   details p{margin:10px 0 2px;line-height:1.65;color:#33465A;font-size:15px}
   .foot{text-align:center;margin-top:26px;color:#68798A;font-size:14px}
-  .foot a{color:#1D4E79;font-weight:700}
+  .foot a{color:#EA580C;font-weight:700}
+
+  html.dark body{background:#0B0E14;color:#F8FAFC}
+  html.dark .card{background:#141822;border-color:#252B3B}
+  html.dark h1,html.dark h2,html.dark summary,html.dark .stepcap,html.dark .perk strong{color:#F8FAFC}
+  html.dark .sub,html.dark ol,html.dark ul,html.dark .stepcap small,html.dark .check li,html.dark details p,html.dark .perk{color:#CBD5E1}
+  html.dark .perk,html.dark details,html.dark .hindi{background:#0B0E14;border-color:#252B3B;color:#CBD5E1}
+  html.dark .trust span{background:#1C2230;border-color:#2A3347;color:#E2E8F0}
+  html.dark .heads{background:#2B1D14;border-color:#5C3218;color:#FDBA74}
+  html.dark .heads strong{color:#FB923C}
+  html.dark .nodl{background:#0F2419;border-color:#1E4631}
+  html.dark .nodl h2{color:#4ADE80}
+  html.dark .nodl p{color:#BBF7D0}
+  html.dark .share-btn{background:#0F2419;border-color:#1E4631;color:#4ADE80}
+  html.dark .pwa{background:#EA580C}
+  html.dark .qr{background:#fff;padding:10px;border-radius:14px;display:inline-block}
 </style>
+<script>
+  try {
+    var t = localStorage.getItem('railwayprep_theme_v2');
+    var dark = t ? t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', dark);
+  } catch (e) {}
+</script>
 </head>
 <body>
 <div class="wrap">
+  <div class="hero">
+    <a href="https://railwayprep.com/">&larr; Back to RailwayPrep</a>
+    <span class="hero-badge">Official Direct APK</span>
+  </div>
   <div class="card">
-    <p style="margin:0 0 14px;text-align:left"><a href="https://railwayprep.com/" style="color:#1D4E79;font-weight:800;text-decoration:none">&larr; Back to RailwayPrep</a></p>
-    <img class="logo" src="/logo.jpg" alt="RailwayPrep logo" />
-    <div id="inAppNote" style="display:none;background:#EAF2FA;border-radius:12px;padding:12px 14px;margin:14px 0;text-align:left;line-height:1.6;color:#102A43"></div>
+    <img class="logo" src="/logo.webp" alt="RailwayPrep logo" />
+    <div id="inAppNote" style="display:none;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 14px;margin:14px 0;text-align:left;line-height:1.6;color:#7C2D12"></div>
     <h1>Get the RailwayPrep App</h1>
-    <p class="sub">Free for Android phones. 1,075+ RRB mock tests, 21,483+ solved PYQs,
-      smart notes, daily quiz and the answer key checker — in one app.</p>
+    <p class="sub">Free, distraction-free Android app. 1,075+ RRB mock tests, 21,483+ solved PYQs,
+      smart notes, daily quiz and the answer key checker — in one fast app.</p>
+
+    <div class="perks">
+      <div class="perk"><strong>🚫 100% Ad-Free Inside App</strong>Zero popup clutter during study &amp; CBT exams.</div>
+      <div class="perk"><strong>🚆 Offline Study Vault</strong>Save NCERT, Maths notes &amp; mocks for train travel.</div>
+      <div class="perk"><strong>🔆 Exam Screen Wake-Lock</strong>Screen stays awake automatically during mock tests.</div>
+      <div class="perk"><strong>⚡ Instant Content Sync</strong>New shifts, PYQs &amp; Daily Quiz update automatically.</div>
+    </div>
 
     <div class="heads"><strong>Before you tap download, one honest heads-up:</strong>
       because this app is downloaded directly from our website and not from the Play Store,
@@ -84,8 +127,9 @@
       This is expected, and this page shows you exactly what it looks like and which button to
       tap, so there are no surprises.</div>
 
-    <a class="btn" id="downloadBtn" href="/downloads/railwayprep.apk" download>Download for Android</a>
-    <p class="meta" id="versionMeta">Version 1.0.3 · 4.5 MB</p>
+    <a class="btn" id="downloadBtn" href="/downloads/railwayprep.apk" download>Download Android App (Free)</a>
+    <p class="meta" id="versionMeta">Version 1.0.6 · 4.5 MB</p>
+    <a class="share-btn" href="https://wa.me/?text=Download%20the%20free%20RailwayPrep%20Android%20App%20(1%2C075%2B%20RRB%20CBT%20Mocks%20%26%2021%2C483%2B%20PYQs)%3A%20https%3A%2F%2Frailwayprep.com%2Fapp" target="_blank" rel="noopener noreferrer">Share App Link on WhatsApp</a>
 
     <div class="trust">
       <span>Official download: railwayprep.com</span>
@@ -124,7 +168,7 @@
           <div class="dialog">
             <div class="shield">&#128737; Google Play Protect</div>
             <div class="ttl">App scan recommended</div>
-            <div class="appchip"><img src="/logo.jpg" alt="" />RailwayPrep</div>
+            <div class="appchip"><img src="/logo.webp" alt="" />RailwayPrep</div>
             <p class="txt">Play Protect hasn&rsquo;t seen this app before. To protect your
               device and data, send this app to Google for a security scan.</p>
             <div class="more">More details &#8964;</div>
@@ -141,7 +185,7 @@
           <div class="dialog">
             <div class="shield">&#128737; Google Play Protect</div>
             <div class="ttl">App scan recommended</div>
-            <div class="appchip"><img src="/logo.jpg" alt="" />RailwayPrep</div>
+            <div class="appchip"><img src="/logo.webp" alt="" />RailwayPrep</div>
             <p class="txt">The scan may take a little while. You&rsquo;ll see results
               on this screen.</p>
             <div class="more"><strong>Install without scanning</strong></div>

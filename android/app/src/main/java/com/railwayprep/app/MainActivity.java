@@ -14,7 +14,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.widget.Toast;
@@ -67,9 +69,8 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         captureAuthCallback(getIntent());
 
-        // Status bar in the site navy, with light icons.
-        getWindow().setStatusBarColor(Color.parseColor("#102A43"));
-        getWindow().getDecorView().setSystemUiVisibility(0);
+        // Status bar & navigation bar matching Flagship Slate-Charcoal (#181B22).
+        applySystemBarColors(false);
 
         WebView webView = getBridge().getWebView();
 
@@ -232,6 +233,66 @@ public class MainActivity extends BridgeActivity {
                 return "";
             }
         }
+
+        /** Sync status bar & navigation bar with site Light/Dark toggle. */
+        @JavascriptInterface
+        public void setTheme(boolean isDark) {
+            runOnUiThread(() -> applySystemBarColors(isDark));
+        }
+
+        /** Keep screen awake during live 60-90 min CBT exams. */
+        @JavascriptInterface
+        public void setKeepScreenOn(boolean keepOn) {
+            runOnUiThread(() -> {
+                if (keepOn) {
+                    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                } else {
+                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+            });
+        }
+
+        /** Subtle tactile feedback without dangerous permissions. */
+        @JavascriptInterface
+        public void haptic(String style) {
+            runOnUiThread(() -> {
+                WebView wv = getBridge() != null ? getBridge().getWebView() : null;
+                if (wv == null) return;
+                int flag = "submit".equals(style) && Build.VERSION.SDK_INT >= 30
+                    ? HapticFeedbackConstants.CONFIRM
+                    : HapticFeedbackConstants.KEYBOARD_TAP;
+                wv.performHapticFeedback(flag);
+            });
+        }
+
+        /** Open native Android share chooser for Score Cards, Quizzes & /app link. */
+        @JavascriptInterface
+        public void shareText(String title, String text, String url) {
+            runOnUiThread(() -> {
+                try {
+                    StringBuilder payload = new StringBuilder();
+                    if (text != null && !text.isEmpty()) payload.append(text);
+                    if (url != null && !url.isEmpty() && (text == null || !text.contains(url))) {
+                        if (payload.length() > 0) payload.append("\n");
+                        payload.append(url);
+                    }
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    if (title != null && !title.isEmpty()) send.putExtra(Intent.EXTRA_SUBJECT, title);
+                    send.putExtra(Intent.EXTRA_TEXT, payload.toString());
+                    startActivity(Intent.createChooser(send, title != null && !title.isEmpty() ? title : "Share RailwayPrep"));
+                } catch (Exception ignored) {}
+            });
+        }
+    }
+
+    private void applySystemBarColors(boolean isDark) {
+        int bg = Color.parseColor(isDark ? "#0B0E14" : "#181B22");
+        getWindow().setStatusBarColor(bg);
+        if (Build.VERSION.SDK_INT >= 21) {
+            getWindow().setNavigationBarColor(bg);
+        }
+        getWindow().getDecorView().setSystemUiVisibility(0);
     }
 
     private void startApkDownload(String url) {

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { Crown, Sparkles, Send, Download } from 'lucide-react';
 import { CONSENT_STORAGE_KEY, ensureAdSenseScriptLoaded, hasAnalyticsConsent, isValidAdSensePublisherId } from '../utils/googleServices';
+import { isAndroidApp } from '../utils/appUpdateCheck';
 
 export default function AdBanner({
   slot = 'header',
@@ -26,7 +27,8 @@ export default function AdBanner({
     };
   }, []);
 
-  const hasValidPub = Boolean(adsense.enabled && !hideAds && consentAccepted && isValidAdSensePublisherId(adsense.publisherId));
+  const inAndroidApp = isAndroidApp();
+  const hasValidPub = Boolean(!inAndroidApp && adsense.enabled && !hideAds && consentAccepted && isValidAdSensePublisherId(adsense.publisherId));
   const resolvedSlotId = String(adsense.slots?.[slot] || adsense.slots?.headerBanner || '').trim();
   const shouldRenderAdUnit = Boolean(hasValidPub && resolvedSlotId && !resolvedSlotId.includes('XXXX'));
 

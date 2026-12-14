@@ -66,6 +66,7 @@ import {
 } from './utils/seoConfig';
 import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
 import { getStoredTheme, setTheme, THEME_EVENT } from './utils/theme';
+import { isAndroidApp } from './utils/appUpdateCheck';
 import { isNtpcPostRoute } from './data/ntpcPostData';
 import {
   getNcertSeoBySlug,
@@ -962,8 +963,13 @@ export default function App() {
         if (ensureGtagLoaded(gaId)) {
           trackPageView(window.location.pathname + window.location.search, document.title, gaId);
         }
-        if (MONETIZATION_CONFIG.adsense?.enabled) {
+        if (MONETIZATION_CONFIG.adsense?.enabled && !isAndroidApp()) {
           ensureAdSenseScriptLoaded(MONETIZATION_CONFIG.adsense?.publisherId);
+        }
+        if (isAndroidApp()) {
+          setTimeout(() => {
+            import('./utils/nativeAppBridge').then((m) => m.warmOfflineAppPack()).catch(() => {});
+          }, 2500);
         }
 
         const sbUrl = import.meta.env?.VITE_SUPABASE_URL || 'https://xzzupkexiztaustarwff.supabase.co';

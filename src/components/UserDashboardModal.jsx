@@ -382,55 +382,16 @@ export default function UserDashboardModal({
   }, []);
 
   const handleCacheTravelPack = async () => {
-    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) {
-      setTravelPackStatus('unsupported');
-      return;
-    }
     try {
       setTravelPackStatus('caching');
-      const reg = await navigator.serviceWorker.ready;
-      const controller = navigator.serviceWorker.controller || reg?.active;
-      if (!controller) {
+      const { warmOfflineAppPack } = await import('../utils/nativeAppBridge');
+      const res = await warmOfflineAppPack();
+      if (res?.ok) {
+        setTravelPackCount(Number(res.cachedCount || 0));
+        setTravelPackStatus('ready');
+      } else {
         setTravelPackStatus('unsupported');
-        return;
       }
-      const loadedAssets =
-        typeof performance !== 'undefined' && performance.getEntriesByType
-          ? performance
-              .getEntriesByType('resource')
-              .map((entry) => {
-                try {
-                  const u = new URL(entry.name);
-                  return u.origin === window.location.origin ? u.pathname : null;
-                } catch {
-                  return null;
-                }
-              })
-              .filter(
-                (p) =>
-                  p &&
-                  (p.startsWith('/assets/') ||
-                    p.startsWith('/maths-notes/') ||
-                    p.startsWith('/ncert-notes/'))
-              )
-          : [];
-      const urls = Array.from(
-        new Set([
-          '/',
-          '/daily-quiz/',
-          '/tools/',
-          '/guides/',
-          '/pyq-explorer/',
-          '/super-coaching/',
-          '/live_notices_cache.json',
-          '/manifest.webmanifest',
-          '/icons/icon-192.png',
-          '/hero-cbt-visual.webp',
-          '/logo.webp',
-          ...loadedAssets,
-        ])
-      ).slice(0, 40);
-      controller.postMessage({ type: 'CACHE_TRAVEL_PACK', urls });
     } catch {
       setTravelPackStatus('unsupported');
     }

@@ -29,6 +29,20 @@
                 <data android:scheme="com.railwayprep.app" android:host="auth-callback" />
             </intent-filter>
 
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/mock-tests" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/pyq-explorer" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/daily-quiz" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/current-affairs" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/notes" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/live-tests" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/tools/" />
+                <data android:scheme="https" android:host="railwayprep.com" android:pathPrefix="/pricing" />
+            </intent-filter>
+
         </activity>
 
         <provider

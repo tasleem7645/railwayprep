@@ -92,6 +92,33 @@ export default function SidePanel({
   }, [open]);
 
   const [versionCheck, setVersionCheck] = useState({ status: 'idle' });
+  const [offlinePack, setOfflinePack] = useState({ status: 'idle', count: 0 });
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine !== false));
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, []);
+
+  const handleWarmOffline = async () => {
+    setOfflinePack({ status: 'saving', count: 0 });
+    try {
+      const { warmOfflineAppPack } = await import('../utils/nativeAppBridge');
+      const res = await warmOfflineAppPack();
+      setOfflinePack({
+        status: res?.ok ? 'ready' : 'error',
+        count: Number(res?.cachedCount || 0),
+      });
+    } catch {
+      setOfflinePack({ status: 'error', count: 0 });
+    }
+  };
   const checkLatestVersion = async () => {
     setVersionCheck({ status: 'checking' });
     const result = await checkForLatestAppVersion();
@@ -521,21 +548,42 @@ export default function SidePanel({
         </div>
 
         {isAndroidApp() && (
-          <div className="pt-1 text-center">
-            {appVersion && <p className="text-[11px] text-slate-400 mb-1">App v{appVersion}</p>}
+          <div className="pt-2 space-y-1.5 text-center border-t border-white/10 mt-1">
+            <div className="flex items-center justify-between text-[11px] px-1">
+              <span className="text-slate-400 font-semibold">{appVersion ? `App v${appVersion}` : 'Android App'}</span>
+              <span className={`font-bold ${isOnline ? 'text-[#4ADE80]' : 'text-[#FB923C]'}`}>
+                {isOnline ? '● Online Sync' : '● Offline Mode'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleWarmOffline}
+              disabled={offlinePack.status === 'saving'}
+              className="w-full min-h-[34px] rounded-lg bg-[#21252F] hover:bg-[#2A303D] border border-white/10 text-slate-100 text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
+            >
+              {offlinePack.status === 'saving'
+                ? 'Saving Offline Pack…'
+                : offlinePack.status === 'ready'
+                  ? `Offline Pack Ready (${offlinePack.count} files ✓)`
+                  : 'Save Offline Study Pack'}
+            </button>
             <button
               type="button"
               onClick={checkLatestVersion}
               disabled={versionCheck.status === 'checking'}
-              className="w-full min-h-[34px] rounded-lg bg-[#21252F] text-slate-200 text-xs font-bold cursor-pointer disabled:opacity-60"
+              className="w-full min-h-[34px] rounded-lg bg-[#21252F] hover:bg-[#2A303D] text-slate-200 text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
             >
-              {versionCheck.status === 'checking' ? 'Checking updates…' : 'Check for App Update'}
+              {versionCheck.status === 'checking'
+                ? 'Checking updates…'
+                : versionCheck.status === 'latest'
+                  ? 'Latest Version Installed ✓'
+                  : 'Check for App Update'}
             </button>
             {versionCheck.status === 'available' && (
               <button
                 type="button"
                 onClick={startPanelUpdate}
-                className="mt-1.5 w-full min-h-[34px] rounded-lg bg-[#EA580C] text-white text-xs font-bold cursor-pointer"
+                className="w-full min-h-[34px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer"
               >
                 Update Now (v{versionCheck.latest})
               </button>

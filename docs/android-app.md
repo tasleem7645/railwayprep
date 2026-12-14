@@ -64,6 +64,15 @@ workflows permission), so add it once from the GitHub website
 add repository secrets `RP_KEYSTORE_BASE64` (base64 of the keystore) and
 `RP_KEYSTORE_PASSWORD`.
 
+- Live Direct-APK Upgrades (v1.0.6+ web layer, active immediately):
+  - **AdSense WebView Policy Guard** (`AdBanner.jsx`, `App.jsx`): AdSense scripts and units are strictly suppressed inside `isAndroidApp()` so direct APK builds never trigger AdSense WebView policy violations.
+  - **Flagship Theme & Safe Areas**: `/app` (`public/app/index.html`), `#rp-app-update-banner`, boot shell (`index.html`), and `src/utils/theme.js` use Slate-Charcoal (`#181B22`) + Saffron (`#EA580C`) + Dark Mode (`#0B0E14`) + Android 15 bottom gesture safe-area spacing.
+  - **True Offline Vault + Exam Wake-Lock**: `src/utils/nativeAppBridge.js` auto-warms offline routes/notes in `public/sw.js` (`SidePanel` 1-tap button + idle cache warm) and keeps screen awake during CBT mock tests (`CBTMockTestModal.jsx`).
+  - **Android App Links (`public/.well-known/assetlinks.json`)**: Pre-configured with the verified release keystore SHA-256 (`5D:26:E6:0F:33:36:DA:5D:A4:31:22:D3:E4:D3:60:8E:AD:28:C3:26:D2:F8:64:DC:AA:6E:63:8E:8D:C0:70:85`) so `railwayprep.com` links open natively once an updated APK (`v1.0.7`) is signed & published.
+
+## Ready-to-Build Native v1.0.7 Upgrades
+`MainActivity.java`, `AndroidManifest.xml`, `colors.xml`, `styles.xml`, and `capacitor.settings.gradle` now include `setTheme()`, `setKeepScreenOn()`, `haptic()`, `shareText()`, and verified HTTPS App Links. Keep `app-version.json` and `appv` at `1.0.6` until the `v1.0.7` APK is compiled & signed with the release keystore so existing users do not see an update loop.
+
 ## Push notifications
 
 Not included yet. Firebase Cloud Messaging needs a Firebase project and

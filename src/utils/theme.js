@@ -1,3 +1,5 @@
+import { syncNativeTheme } from './nativeAppBridge';
+
 // Site-wide theme (light Option A default, optional dark).
 // The inline script in index.html applies the stored choice before first
 // paint; this module keeps React state, the <html> class and storage in sync.
@@ -25,7 +27,8 @@ export function applyTheme(theme) {
     const cs = document.querySelector('meta[name="color-scheme"]');
     if (cs) cs.content = dark ? 'dark' : 'light';
     const tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.content = dark ? '#0B1622' : '#102A43';
+    if (tc) tc.content = dark ? '#0B0E14' : '#181B22';
+    syncNativeTheme(dark);
   } catch {}
   return dark ? 'dark' : 'light';
 }

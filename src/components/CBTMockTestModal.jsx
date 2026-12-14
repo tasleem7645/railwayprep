@@ -9,6 +9,7 @@ import QuestionContentRenderer, { OptionContentRenderer } from './QuestionConten
 import { getQuestionImage } from '../utils/pyqHelper';
 import { trackEvent } from '../analytics';
 import { saveSavedSession, removeSavedSession } from '../utils/savedTestSessions';
+import { enableExamWakeLock, releaseExamWakeLock, triggerNativeHaptic } from '../utils/nativeAppBridge';
 
 export default function CBTMockTestModal({
   test,
@@ -155,6 +156,15 @@ export default function CBTMockTestModal({
     }, 500);
     return () => clearInterval(timer);
   }, [hasStarted, isPaused, showPauseModal]);
+  useEffect(() => {
+    if (!hasStarted || isPaused || showPauseModal) {
+      releaseExamWakeLock();
+      return undefined;
+    }
+    enableExamWakeLock();
+    return () => releaseExamWakeLock();
+  }, [hasStarted, isPaused, showPauseModal]);
+
   useEffect(() => {
     if (hasStarted && !isPaused && timeLeft <= 0) handleFinalSubmit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -318,6 +328,7 @@ export default function CBTMockTestModal({
   };
 
   const handleMarkForReviewAndNext = () => {
+    triggerNativeHaptic('tap');
     setReviewStatus(prev => ({
       ...prev,
       [currentQ.id]: true
@@ -326,6 +337,7 @@ export default function CBTMockTestModal({
   };
 
   const handleSaveAndNext = () => {
+    triggerNativeHaptic('tap');
     setReviewStatus(prev => {
       const updated = { ...prev };
       delete updated[currentQ.id];

@@ -516,7 +516,9 @@ function RapidQuizRunnerModal({
     setTimeout(() => setChallengeCopied(false), 2000);
     const qPreview = String(currentQ?.question?.hi || currentQ?.question?.en || 'Railway CBT PYQ').slice(0, 100);
     const waText = `⚔️ *RailwayPrep MCQ Challenge!*\nक्या तुम इस सवाल का सही जवाब दे सकते हो?\n"${qPreview}"\n👇 अभी जवाब दो:\n${shareUrl}`;
-    if (typeof window !== 'undefined' && navigator.share) {
+    if (typeof window !== 'undefined' && window.RailwayPrepNative?.shareText) {
+      window.RailwayPrepNative.shareText('RailwayPrep MCQ Challenge', waText, shareUrl);
+    } else if (typeof window !== 'undefined' && navigator.share) {
       navigator.share({ title: 'RailwayPrep MCQ Challenge', text: waText, url: shareUrl }).catch(() => {});
     }
   };

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.railwayprep.app",
+      "sha256_cert_fingerprints": [
+        "5D:26:E6:0F:33:36:DA:5D:A4:31:22:D3:E4:D3:60:8E:AD:28:C3:26:D2:F8:64:DC:AA:6E:63:8E:8D:C0:70:85"
+      ]
+    }
+  }
+]
