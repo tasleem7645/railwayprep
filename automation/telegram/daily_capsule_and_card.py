@@ -359,7 +359,7 @@ def post_rapid3(state, dry_run=False):
         "⚡ <b>रात 9 बजे का SUPER-3 RAPID FIRE TEST (Maths + Science + GK)</b>\n\n"
         "🕒 तीनों ऑफ़िशियल रेलवे सवाल अभी हल करें और नीचे कमेंट में अपना स्कोर लिखें "
         "(<b>3/3</b>, <b>2/3</b>, या <b>1/3</b>) 👇\n\n"
-        f"🌐 <a href=\"{SITE_URL}/mock-tests?utm_source=tg_rapid3&utm_medium=telegram\">1,075+ CBT Mocks</a> • "
+        f"🌐 <a href=\"{SITE_URL}/mock-tests?utm_source=tg_rapid3&utm_medium=telegram\">2,180+ CBT Mocks</a> • "
         f"🔍 <a href=\"{SITE_URL}/pyq-explorer?utm_source=tg_rapid3&utm_medium=telegram\">21,483+ PYQ Bank</a>\n"
         "📚 @RailwayPrep_Official"
     )

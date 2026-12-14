@@ -12,7 +12,7 @@ Use this skill when modifying `scripts/generate-seo-pages.mjs`, `scripts/ping-in
 ## SEO & Crawlability Rules
 1. **Static Crawlable Routes & Sitemap Sync:**
    - Every route in `SEO_ROUTES`, `TOOL_SUBROUTES`, `NCERT_SEO_CHAPTERS`, `RRB_ZONE_SEO_ENTRIES`, `LEGAL_PAGE_KEYS`, and `studyGuidesData.js` must emit a static HTML file during `pnpm build` (`node scripts/generate-seo-pages.mjs`) with unique `<title>`, `<meta name="description">`, and `<link rel="canonical">`.
-   - Maintain current catalog counts (`1,075+` mocks, `21,483+` PYQs) across HTML meta, `manifest.webmanifest`, and `404.html`.
+   - Maintain current catalog counts (`2,180+` mocks, `21,483+` PYQs) across HTML meta, `manifest.webmanifest`, and `404.html`.
 2. **Structured Data Integrity:**
    - Validate JSON-LD blocks (`EducationalOrganization`, `WebSite`, `WebPage`, `FAQPage`, `BreadcrumbList`) with zero placeholder URLs or third-party coaching names.
 3. **Cache & Header Safety (`public/_headers` + `functions/_middleware.js`):**

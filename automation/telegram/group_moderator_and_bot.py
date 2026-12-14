@@ -377,7 +377,7 @@ def handle_command(chat_id, text, reply_to=None, user_id=None, chat_type='privat
     elif cmd == '/mock':
         send_message(
             chat_id,
-            "🚀 <b>1,075+ Official Bilingual TCS CBT Mock Tests</b>\n"
+            "🚀 <b>2,180+ Official Bilingual TCS CBT Mock Tests</b>\n"
             "• हर परीक्षा की Shift-1 बिल्कुल FREE (बिना लॉग-इन भी!)\n"
             "• Shifts 2 & 3 फ्री अकाउंट लॉग-इन के बाद अनलॉक!",
             reply_markup={

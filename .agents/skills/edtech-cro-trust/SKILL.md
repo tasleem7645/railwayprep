@@ -11,7 +11,7 @@ Use this skill when updating portal counts, pricing views, checkout modals, foot
 
 ## Trust & Conversion Guidelines
 1. **Single Source of Truth for Portal Counts:**
-   - Never leave stale test/PYQ counts (`651+`, `14,383+`, `795+`) inside `public/manifest.webmanifest`, `public/404.html`, `index.html`, or `seoConfig.js`. Keep all copy aligned (`1,075+` bilingual CBT mocks, `21,483+` PYQs in general copy, `21,525` in analytical weightage matrices).
+   - Never leave stale test/PYQ counts (`651+`, `14,383+`, `795+`) inside `public/manifest.webmanifest`, `public/404.html`, `index.html`, or `seoConfig.js`. Keep all copy aligned (`2,180+` bilingual CBT mocks, `21,483+` PYQs in general copy, `21,525` in analytical weightage matrices).
 2. **Payment & KYC Readiness (`monetizationConfig.js`):**
    - Keep pricing transparent (zero auto-renewal, clear validity days, coupon logic, GST/receipt clarity) and surface authentic support email, legal policies, and disclaimers prominently.
    - Flag missing production KYC fields (`legalEntityName`, `registeredAddress`, `supportPhone`, `razorpayKeyId`, `clarityProjectId`, `adsense.publisherId`) before launch reviews.

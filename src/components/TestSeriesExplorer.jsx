@@ -31,6 +31,7 @@ import {
 } from '../utils/testSeriesHierarchy';
 
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
+const ChapterMasteryPanel = lazyWithRetry(() => import('./ChapterMasteryPanel'), lazy);
 
 const dedupeItems = (items) => {
   const seen = new Set();
@@ -201,6 +202,11 @@ export default function TestSeriesExplorer({
   const sectionalItems = useMemo(() => scopedItems.filter((i) => i.meta?.modeKey === 'sectional'), [scopedItems]);
   const chapterItems = useMemo(() => scopedItems.filter((i) => i.meta?.modeKey === 'chapter'), [scopedItems]);
   const tradeItems = useMemo(() => [...fullItems, ...chapterItems].filter((i) => i.test?.tradeKey), [fullItems, chapterItems]);
+  const chapterMasterySlugs = useMemo(
+    () => new Set(chapterItems.map((i) => i.test?.chapterSlug).filter(Boolean)),
+    [chapterItems]
+  );
+  const isChapterMastery = chapterMasterySlugs.size > 0;
 
   const availableModes = useMemo(() => {
     if (effectiveStage?.isCbatSimulator) return [];
@@ -233,13 +239,19 @@ export default function TestSeriesExplorer({
 
   const availableSectionals = useMemo(() => {
     const counts = new Map();
+    const chapterSlugsBySection = new Map();
     for (const item of subjectFilterItems) {
       const k = item.meta?.sectionKey || 'general';
       counts.set(k, (counts.get(k) || 0) + 1);
+      if (item.test?.chapterSlug) {
+        if (!chapterSlugsBySection.has(k)) chapterSlugsBySection.set(k, new Set());
+        chapterSlugsBySection.get(k).add(item.test.chapterSlug);
+      }
     }
     return Array.from(counts.entries()).map(([key, count]) => ({
       key,
       count,
+      chapterCount: chapterSlugsBySection.get(key)?.size || 0,
       ...(SECTION_LABELS[key] || { label: key, short: key }),
     }));
   }, [subjectFilterItems]);
@@ -593,7 +605,7 @@ export default function TestSeriesExplorer({
                           })}
                           className={pillCls(effectiveModeKey === m)}
                         >
-                          {effectiveStage?.isTradeStage && m === 'full' ? 'Trade Papers' : (MODE_LABELS[m] || m)}
+                          {effectiveStage?.isTradeStage && m === 'full' ? 'Trade Papers' : (m === 'chapter' && isChapterMastery ? 'Chapter Mastery' : (MODE_LABELS[m] || m))}
                         </button>
                       ))}
                     </div>
@@ -677,7 +689,11 @@ export default function TestSeriesExplorer({
                         className={pillCls(effectiveSectionKey === sec.key)}
                       >
                         <span>{sec.short || sec.label}</span>
-                        <span className="text-[10px] opacity-80">({sec.count})</span>
+                        <span className="text-[10px] opacity-80">
+                          {effectiveModeKey === 'chapter' && sec.chapterCount > 0
+                            ? `(${sec.chapterCount} chapters • ${sec.count} part tests)`
+                            : `(${sec.count})`}
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -839,6 +855,41 @@ export default function TestSeriesExplorer({
               lang={lang}
             />
           </Suspense>
+        ) : effectiveModeKey === 'chapter' && baseContentItems.some((i) => i.test?.chapterSlug) ? (
+          <section aria-label="Chapter Mastery" className="space-y-3.5">
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                {[effectiveExam?.shortTitle || 'All RRB', effectiveStage?.shortLabel, selectedYearObj?.shortLabel, 'Chapter Mastery'].filter(Boolean).join(' • ')}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#5B6570] dark:text-[#94A3B8] font-semibold">
+                Chapter-wise practice with Mastery tracking, Part Tests and Continue Practice.
+                {' '}{chapterMasterySlugs.size} chapters • {chapterItems.length} part tests + Continue Practice • Part 1 of each chapter free
+              </p>
+            </div>
+            <Suspense
+              fallback={
+                <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-8 text-center text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+                  Loading Chapter Mastery…
+                </div>
+              }
+            >
+              <ChapterMasteryPanel
+                partTests={baseContentItems.map((i) => i.test)}
+                getTestAccess={getTestAccess}
+                isGuestDemoTest={isGuestDemoTest}
+                savedSessions={savedSessions}
+                attemptSummaries={attemptSummaries}
+                participantsCounts={participantsCounts}
+                loadingTestId={loadingTestId}
+                onStartMock={onStartMock}
+                onResumeTest={onResumeTest}
+                onDiscardSavedSession={onDiscardSavedSession}
+                onViewAttemptResult={onViewAttemptResult}
+                onOpenPassPro={onOpenPassPro}
+                isPaidPro={isPaidPro}
+              />
+            </Suspense>
+          </section>
         ) : (
           <section aria-label="Filtered Mock Tests" className="space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -846,6 +897,7 @@ export default function TestSeriesExplorer({
                 {[effectiveExam?.shortTitle || 'All RRB', effectiveStage?.shortLabel, selectedYearObj?.shortLabel || (effectiveYearKey === 'all' ? 'All Years' : null)].filter(Boolean).join(' • ')}
               </h2>
               <p className="text-xs sm:text-sm text-[#5B6570] dark:text-[#94A3B8] font-semibold tabular-nums">
+                {effectiveModeKey === 'sectional' ? 'Sectional tests organized cleanly by subject. ' : ''}
                 Showing {Math.min(visibleCount, displayedItems.length)} of {displayedItems.length} tests
                 {freeCountOf(displayedItems) > 0 ? ` • ${freeCountOf(displayedItems)} Free` : ''}
               </p>

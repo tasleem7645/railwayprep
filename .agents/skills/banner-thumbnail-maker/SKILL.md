@@ -35,7 +35,7 @@ python3 scripts/banner_thumbnail_studio.py \
   --accent teal \
   --badge "RRB ALP 2026 • TCS PATTERN" \
   --headline "India's Sharpest Railway CBT" \
-  --subheadline "1,075+ Bilingual Mocks • A-1 Eye & Answer Key Rank" \
+  --subheadline "2,180+ Bilingual Mocks • A-1 Eye & Answer Key Rank" \
   --bullets "Free Shift-1 Full Mock|AI Weakness Coach|Hindi + English Switch" \
   --price-pill "PASS PRO ₹49/YR" \
   --cta "START FREE →" \
