@@ -39,19 +39,19 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
   return (
     <section
       aria-label="Daily study streak"
-      className="rounded-2xl bg-white border border-[#F0C9A8] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5"
+      className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFF3EA] shrink-0">
-            <Flame className={`w-6 h-6 ${current > 0 ? 'text-[#C24E0A] fill-[#C24E0A]' : 'text-[#98A2AD]'}`} aria-hidden="true" />
+          <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 shrink-0">
+            <Flame className={`w-6 h-6 ${current > 0 ? 'text-[#EA580C] fill-[#EA580C]' : 'text-[#98A2AD] dark:text-slate-500'}`} aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-[17px] font-extrabold text-[#102A43] leading-tight tabular-nums">
+            <p className="text-[17px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums">
               {current}-day streak
-              {server && <span className="ml-2 align-middle text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E7F8EE] text-[#1E7A46]">SERVER VERIFIED</span>}
+              {server && <span className="ml-2 align-middle text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E7F8EE] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300">SERVER VERIFIED</span>}
             </p>
-            <p className="text-[12px] text-[#5B6570] leading-snug">
+            <p className="text-[12px] text-[#5B6570] dark:text-slate-400 leading-snug">
               {server
                 ? server.today_done
                   ? 'Today is done. Come back tomorrow to keep it alive.'
@@ -71,12 +71,12 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
                   <span
                     title={d.date}
                     className={`w-7 h-7 rounded-full inline-flex items-center justify-center text-[10px] font-bold ${
-                      d.done ? 'bg-[#C24E0A] text-white' : 'bg-[#EEF2F6] text-[#98A2AD]'
+                      d.done ? 'bg-[#16A34A] text-white rp-keep-white' : 'bg-[#EEF2F6] dark:bg-[#0B0E14] text-[#98A2AD] dark:text-slate-500 border border-[#DFE3E8] dark:border-[#252B3B]'
                     }`}
                   >
                     {d.done ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : '·'}
                   </span>
-                  <span className="text-[9px] font-semibold text-[#98A2AD]">{label}</span>
+                  <span className="text-[9px] font-semibold text-[#98A2AD] dark:text-slate-400">{label}</span>
                 </span>
               );
             })}
@@ -91,17 +91,17 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
               key={m.days}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border font-semibold tabular-nums ${
                 m.claimed
-                  ? 'bg-[#E7F8EE] border-[#A7E8C5] text-[#1E7A46]'
+                  ? 'bg-[#E7F8EE] dark:bg-emerald-950/60 border-[#A7E8C5] dark:border-emerald-800/60 text-[#16A34A] dark:text-emerald-300'
                   : m.reached
-                    ? 'bg-[#FFF3EA] border-[#F0C9A8] text-[#B34A08]'
-                    : 'bg-white border-[#DFE3E8] text-[#5B6570]'
+                    ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border-[#EA580C]/35 dark:border-[#EA580C]/45 text-[#EA580C] dark:text-[#FF8A3D]'
+                    : 'bg-[#F8FAFC] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-slate-400'
               }`}
             >
               <Gift className="w-3.5 h-3.5" aria-hidden="true" />
               {m.days} days = {m.points} points{m.claimed ? ' · Claimed' : ''}
             </span>
           ))}
-          <span className="text-[#98A2AD]">100 points = 7 days PRO</span>
+          <span className="text-[#98A2AD] dark:text-slate-400">100 points = 7 days PRO</span>
         </div>
       )}
 
@@ -110,7 +110,7 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
           type="button"
           disabled={claiming !== null}
           onClick={() => handleClaim(claimable.days)}
-          className="mt-3.5 w-full sm:w-auto min-h-[48px] px-6 rounded-lg bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-60 text-white text-[14px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+          className="mt-3.5 w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white text-[13px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
         >
           <Gift className="w-4 h-4" aria-hidden="true" />
           {claiming === claimable.days ? 'Claiming…' : `Claim ${claimable.points} points — ${claimable.days}-day streak reward`}
@@ -120,12 +120,12 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
         <button
           type="button"
           onClick={() => onOpenAuth('Login to save your streak and earn points for 7-day and 30-day streaks.')}
-          className="mt-3.5 w-full sm:w-auto min-h-[44px] px-5 rounded-lg bg-[#102A43] text-white text-[13.5px] font-bold inline-flex items-center justify-center cursor-pointer touch-manipulation"
+          className="mt-3.5 w-full sm:w-auto min-h-[44px] px-5 rounded-xl bg-[#181B22] hover:bg-[#252936] text-white rp-keep-white text-[13px] font-bold inline-flex items-center justify-center cursor-pointer touch-manipulation"
         >
           Login to save streak & earn points
         </button>
       )}
-      {message && <p className="mt-2.5 text-[12.5px] font-semibold text-[#1E7A46]" role="status">{message}</p>}
+      {message && <p className="mt-2.5 text-[12.5px] font-semibold text-[#16A34A] dark:text-emerald-400" role="status">{message}</p>}
     </section>
   );
 }
