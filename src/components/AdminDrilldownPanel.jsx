@@ -1,0 +1,278 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { RefreshCw, Search, UserCheck, X } from 'lucide-react';
+import { supabase } from '../lib/supabaseClient';
+import { formatIstDateTime } from '../utils/incomeLedgerExport';
+import { isAdFreeUser } from '../utils/passType';
+
+const METRIC_META = {
+  live_students_15m: { title: 'Live Students (Last 15 Mins)', empty: 'No signed-in students active in the last 15 minutes.' },
+  active_today: { title: 'Active Students Today', empty: 'No signed-in student heartbeats recorded today yet.' },
+  tests_attempted: { title: 'All Recent Test Attempts', empty: 'No test attempts found yet.' },
+  tests_today: { title: 'Tests Attempted Today (IST)', empty: 'No tests submitted today yet.' },
+  total_users: { title: 'Registered Students Directory', empty: 'No registered users found.' },
+  new_users_today: { title: 'New Signups Today (IST)', empty: 'No new registrations today yet.' },
+  pass_pro_users: { title: 'Active Pass Pro Members', empty: 'No active Pass Pro members yet.' },
+  revenue_today: { title: 'Approved Sales Today (IST)', empty: 'No approved revenue today yet.' },
+  revenue_total: { title: 'Approved Pass Pro Transactions', empty: 'No approved payments recorded yet.' },
+  pending_payments: { title: 'Pending UPI Verifications', empty: 'No pending payments.' },
+  points_balance: { title: 'Points Ledger Activity', empty: 'No points transactions yet.' },
+  points_issued: { title: 'Points Issued History', empty: 'No points awarded yet.' },
+  open_support: { title: 'Open Support Tickets', empty: 'No open support tickets.' },
+  queued_telegram: { title: 'Queued Telegram Posts', empty: 'No queued Telegram posts.' },
+  answer_key_entries: { title: 'Answer Key Shift Submissions', empty: 'No answer-key entries match this filter.' },
+  exam_preferences: { title: 'Students by Exam Preference', empty: 'No students saved this exam preference yet.' },
+};
+
+function timeAgoLabel(iso) {
+  if (!iso) return '—';
+  const sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (sec < 60) return `${sec}s ago`;
+  if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
+  if (sec < 86400) return `${Math.floor(sec / 3600)}h ago`;
+  return `${Math.floor(sec / 86400)}d ago`;
+}
+
+function durationLabel(secs) {
+  const s = Number(secs || 0);
+  if (!s) return '—';
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  return mins > 0 ? `${mins}m ${rem}s` : `${rem}s`;
+}
+
+export default function AdminDrilldownPanel({
+  metric,
+  filter = '',
+  title: titleOverride = '',
+  onClose = null,
+  onInspectUser = null,
+}) {
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState('');
+  const [search, setSearch] = useState('');
+
+  const load = useCallback(async () => {
+    if (!metric) return;
+    setLoading(true);
+    setErr('');
+    try {
+      const { data, error } = await supabase.rpc('admin_metric_drilldown', {
+        p_metric: metric,
+        p_filter: filter || null,
+      });
+      if (error) throw error;
+      setRows(Array.isArray(data?.rows) ? data.rows : []);
+    } catch (e) {
+      setErr(e?.message || 'Failed to load details');
+      setRows([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [metric, filter]);
+
+  useEffect(() => {
+    setSearch('');
+    load();
+  }, [load]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
+  }, [rows, search]);
+
+  if (!metric) return null;
+  const meta = METRIC_META[metric] || { title: metric, empty: 'No records found.' };
+  const heading = titleOverride || (filter ? `${meta.title}: ${filter}` : meta.title);
+
+  return (
+    <section className="rounded-2xl bg-white dark:bg-[#141822] border-2 border-[#EA580C] p-4 shadow-md space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">
+            Live Drill-Down Inspector • {filtered.length} {filtered.length === 1 ? 'record' : 'records'}
+          </p>
+          <h3 className="font-extrabold text-base sm:text-lg text-[#1C2733] dark:text-[#F8FAFC]">
+            {heading}
+          </h3>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={load}
+            disabled={loading}
+            className="min-h-[34px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-3 py-1.5 text-xs font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw className={`inline w-3.5 h-3.5 mr-1 ${loading ? 'animate-spin' : ''}`} />Refresh
+          </button>
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close drill-down details"
+              className="min-h-[34px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1.5 text-xs font-bold text-[#5B6570] dark:text-[#94A3B8] hover:border-[#EA580C] cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <label className="relative block">
+        <Search className="absolute left-3 top-2.5 w-4 h-4 text-[#7A8794]" />
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search inside these records (name, email, test, page, UTR)..."
+          className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#0B0E14] pl-9 pr-3 py-2 text-xs text-[#1C2733] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]"
+        />
+      </label>
+
+      {err && <p className="text-xs font-bold text-[#DC2626]">{err}</p>}
+      {loading && <p className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]">Loading detailed records…</p>}
+
+      {!loading && !filtered.length && (
+        <p className="text-sm text-[#5B6570] dark:text-[#94A3B8] py-2">{meta.empty}</p>
+      )}
+
+      {!loading && filtered.length > 0 && (
+        <div className="max-h-96 overflow-y-auto space-y-2 pr-1">
+          {filtered.map((r, idx) => {
+            if (metric === 'live_students_15m' || metric === 'active_today') {
+              const adFree = isAdFreeUser(r);
+              return (
+                <div key={`${r.user_id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">{r.full_name || 'Student'}</span>
+                      <span className="rounded-full bg-[#181B22] text-white px-2 py-0.5 text-[10px] font-bold">{r.pass_pro_plan || 'free'}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
+                        {adFree ? 'Ad-Free ✓' : 'Ads On'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">{r.email || r.user_id}</p>
+                    <p className="text-[11px] font-semibold text-[#33506E] dark:text-[#CBD5E1] mt-1">
+                      Page: <span className="font-mono text-[#EA580C]">{r.page || '/'}</span> • Last seen: <b>{timeAgoLabel(r.last_seen)}</b> ({formatIstDateTime(r.last_seen)})
+                      {r.tests_today !== undefined ? ` • Tests today: ${r.tests_today}` : ''}
+                    </p>
+                  </div>
+                  {onInspectUser && r.email && (
+                    <button
+                      type="button"
+                      onClick={() => onInspectUser(r.email)}
+                      className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer"
+                    >
+                      <UserCheck className="inline w-3.5 h-3.5 mr-1" />CRM →
+                    </button>
+                  )}
+                </div>
+              );
+            }
+
+            if (metric === 'tests_attempted' || metric === 'tests_today') {
+              return (
+                <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-black uppercase text-[#EA580C]">
+                      {r.test_title || r.test_id}
+                    </p>
+                    <p className="text-sm font-bold text-[#1C2733] dark:text-[#F8FAFC] mt-0.5">
+                      {r.full_name || 'Student'} <span className="font-normal text-xs text-[#5B6570] dark:text-[#94A3B8]">({r.email || r.user_id})</span>
+                    </p>
+                    <p className="text-xs text-[#33506E] dark:text-[#CBD5E1] mt-0.5">
+                      Score: <b>{r.score}/{r.total_marks}</b> • Accuracy: <b>{r.accuracy ?? 0}%</b> • Time: {durationLabel(r.time_taken_seconds)} • {formatIstDateTime(r.created_at)}
+                    </p>
+                  </div>
+                  {onInspectUser && r.email && (
+                    <button type="button" onClick={() => onInspectUser(r.email)} className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#141822] px-2.5 py-1.5 text-[11px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer">
+                      CRM →
+                    </button>
+                  )}
+                </div>
+              );
+            }
+
+            if (metric === 'total_users' || metric === 'new_users_today' || metric === 'pass_pro_users' || metric === 'exam_preferences') {
+              const adFree = isAdFreeUser(r);
+              return (
+                <div key={`${r.user_id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">{r.full_name || 'Student'}</span>
+                      <span className="rounded-full bg-[#181B22] text-white px-2 py-0.5 text-[10px] font-bold">{r.pass_pro_plan || 'free'}</span>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
+                        {adFree ? 'Ad-Free ✓' : 'Ads On'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all">{r.email}</p>
+                    <p className="text-[11px] text-[#33506E] dark:text-[#CBD5E1] mt-0.5">
+                      Exams: {(r.exam_preferences || []).join(', ') || r.target_exam || 'Not set'} • Joined: {formatIstDateTime(r.created_at)}
+                    </p>
+                  </div>
+                  {onInspectUser && r.email && (
+                    <button type="button" onClick={() => onInspectUser(r.email)} className="rounded-lg bg-[#EA580C] text-white px-2.5 py-1.5 text-[11px] font-extrabold cursor-pointer">
+                      Manage →
+                    </button>
+                  )}
+                </div>
+              );
+            }
+
+            if (metric === 'revenue_today' || metric === 'revenue_total' || metric === 'pending_payments') {
+              return (
+                <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">₹{r.amount} • {r.plan_key || 'Pass Pro'}</span>
+                    <span className="rounded-full bg-[#DCFCE7] dark:bg-[#0F2419] px-2 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">{r.status}</span>
+                  </div>
+                  <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">
+                    {r.user_email} • {r.payment_method || 'UPI'} • UTR: <span className="font-mono">{r.utr_or_payment_id}</span>
+                  </p>
+                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">{formatIstDateTime(r.created_at)}</p>
+                </div>
+              );
+            }
+
+            if (metric === 'points_balance' || metric === 'points_issued') {
+              const pos = Number(r.delta || 0) >= 0;
+              return (
+                <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-sm font-bold text-[#1C2733] dark:text-[#F8FAFC]">{r.full_name || r.email || r.user_id}</p>
+                    <p className="text-xs text-[#5B6570] dark:text-[#94A3B8]">{r.reason} {r.ref_id ? `• ${r.ref_id}` : ''} • {formatIstDateTime(r.created_at)}</p>
+                  </div>
+                  <span className={`font-black text-sm ${pos ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
+                    {pos ? `+${r.delta}` : r.delta} pts
+                  </span>
+                </div>
+              );
+            }
+
+            if (metric === 'answer_key_entries') {
+              return (
+                <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3">
+                  <p className="text-[11px] font-black uppercase text-[#EA580C]">
+                    {r.exam_preset} • {r.zone_code || 'All Zones'} • {r.category || 'UR'}
+                  </p>
+                  <p className="text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] mt-0.5">
+                    Raw: {r.raw_score}/{r.max_marks} • Norm: {r.norm_score ?? '—'} • Acc: {r.accuracy ?? '—'}%
+                  </p>
+                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">{r.shift_key} • {formatIstDateTime(r.created_at)}</p>
+                </div>
+              );
+            }
+
+            return (
+              <div key={r.id || idx} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 text-xs text-[#1C2733] dark:text-[#E2E8F0]">
+                <p className="font-bold">{r.subject || r.channel || r.status || 'Record'}</p>
+                <p className="text-[#5B6570] dark:text-[#94A3B8] mt-0.5 whitespace-pre-wrap">{r.message || r.email || JSON.stringify(r)}</p>
+                {r.created_at && <p className="text-[11px] text-[#64748B] mt-0.5">{formatIstDateTime(r.created_at)}</p>}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

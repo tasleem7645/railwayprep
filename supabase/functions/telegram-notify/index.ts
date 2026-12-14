@@ -213,7 +213,9 @@ async function approvePaymentRecord(
     .update({
       is_pass_pro: true,
       pass_pro_plan: 'paid',
+      pass_source: 'paid',
       pass_pro_expires_at: expiresIso,
+      paid_until: expiresIso,
       updated_at: nowIso,
     })
     .eq('id', pRow.user_id);
@@ -638,11 +640,15 @@ async function handleTelegramWebhookUpdate(
   }
 
   if (cmd === '/grant') {
-    const targetEmail = arg.toLowerCase();
+    const tokens = arg.trim().split(/\s+/).filter(Boolean);
+    const targetEmail = (tokens[0] || '').toLowerCase();
+    const flag = (tokens[1] || '').toLowerCase();
+    const wantPaid = flag === 'paid';
+    const wantAdFree = wantPaid || flag === 'adfree' || flag === 'vip';
     if (!targetEmail || !targetEmail.includes('@')) {
       await tgCall(botToken, 'sendMessage', {
         chat_id: chatId,
-        text: 'Usage: /grant student@gmail.com',
+        text: 'Usage: /grant student@gmail.com [adfree|paid]',
       });
       return jsonRes({ ok: true, cmd, invalid: true });
     }
@@ -668,8 +674,10 @@ async function handleTelegramWebhookUpdate(
       .from('profiles')
       .update({
         is_pass_pro: true,
-        pass_pro_plan: 'paid',
+        pass_pro_plan: wantPaid ? 'paid' : 'admin_grant',
+        pass_source: wantPaid ? 'paid' : 'admin_grant',
         pass_pro_expires_at: expiresIso,
+        paid_until: wantAdFree ? expiresIso : null,
         updated_at: nowIso,
       })
       .eq('id', uRow.id);
@@ -678,9 +686,9 @@ async function handleTelegramWebhookUpdate(
     await tgCall(botToken, 'sendMessage', {
       chat_id: chatId,
       parse_mode: 'HTML',
-      text: `👑 <b>Pass Pro VIP Granted!</b>\n• Student: <b>${escHtml(uRow.full_name || targetEmail)}</b> (<code>${escHtml(targetEmail)}</code>)\n• Valid: 365 Days + Google Sheet Synced`,
+      text: `👑 <b>Pass Pro Granted!</b>\n• Student: <b>${escHtml(uRow.full_name || targetEmail)}</b> (<code>${escHtml(targetEmail)}</code>)\n• Plan: <b>${wantPaid ? 'paid' : 'admin_grant'}</b> (${wantAdFree ? 'Ad-Free' : 'With Ads'})\n• Valid: 365 Days + Google Sheet Synced`,
     });
-    return jsonRes({ ok: true, cmd, granted: targetEmail });
+    return jsonRes({ ok: true, cmd, granted: targetEmail, ad_free: wantAdFree });
   }
 
   return jsonRes({ ok: true, ignored: true });

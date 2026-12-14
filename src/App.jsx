@@ -66,6 +66,7 @@ import {
 } from './utils/seoConfig';
 import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
 import { getStoredTheme, setTheme, THEME_EVENT } from './utils/theme';
+import { isAdFreeUser } from './utils/passType';
 import { isAndroidApp } from './utils/appUpdateCheck';
 import { isNtpcPostRoute } from './data/ntpcPostData';
 import {
@@ -907,14 +908,9 @@ export default function App() {
     ensureFullCatalogLoaded,
   ]);
 
-  // Ad-free is a PAID-only benefit: paid_until is set only by verified
-  // payment. Points/referral PRO unlocks access but still sees ads.
-  // Legacy paid rows (before paid_until existed) fall back to plan+expiry.
-  const isPaidPro = Boolean(
-    profile?.paid_until
-      ? new Date(profile.paid_until) > new Date()
-      : hasPassPro && profile?.pass_pro_plan === 'paid'
-  );
+  // Ad-free strictly for verified paid payments (or explicit Admin Ad-Free override).
+  // admin_grant (default), points, coupon & referral PRO unlock content WITH ads.
+  const isPaidPro = isAdFreeUser(profile, hasPassPro);
 
   const openAuthPrompt = (msg = '') => {
     setAuthModalMessage(msg);

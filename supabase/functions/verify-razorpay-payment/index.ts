@@ -149,7 +149,9 @@ Deno.serve(async (req) => {
       .update({
         is_pass_pro: true,
         pass_pro_plan: 'paid',
+        pass_source: 'paid',
         pass_pro_expires_at: expiryIso,
+        paid_until: expiryIso,
         updated_at: nowIso,
       })
       .eq('id', user.id);
