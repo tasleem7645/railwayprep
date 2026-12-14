@@ -1,0 +1,2774 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 48,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If tanθ = 12/5, what is the value of secθ?",
+   "hi": "यदि tanθ = 12/5 है, तो secθ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "12/5",
+    "13/5",
+    "5/13",
+    "13/12"
+   ],
+   "hi": [
+    "12/5",
+    "13/5",
+    "5/13",
+    "13/12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use Pythagoras with tan = opp/adj",
+   "keyConcept": "secθ = hyp/adj; hyp = √(12²+5²)",
+   "en": "Hypotenuse = √(144+25) = 13, so secθ = 13/5.",
+   "hi": "कर्ण = √(144+25) = 13 है, इसलिए secθ = 13/5 है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 47,
+  "setNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If tan A = 1, then find the value of sin A + cos A.",
+   "hi": "यदि tan A = 1 है, तो sin A + cos A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "√2",
+    "2",
+    "√3"
+   ],
+   "hi": [
+    "1",
+    "√2",
+    "2",
+    "√3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "tan A=1 means A=45°",
+   "keyConcept": "sin45° = cos45° = 1/√2",
+   "en": "sin A + cos A = 1/√2 + 1/√2 = √2.",
+   "hi": "sin A + cos A = 1/√2 + 1/√2 = √2 होता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 46,
+  "setNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If cos θ = 5/13, then find the value of √((1 − sin θ)/(1 + sin θ)).",
+   "hi": "यदि cos θ = 5/13 है, तो √((1 − sin θ)/(1 + sin θ)) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1/25",
+    "1/3",
+    "1/5",
+    "12/13"
+   ],
+   "hi": [
+    "1/25",
+    "1/3",
+    "1/5",
+    "12/13"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find sinθ from cosθ, substitute",
+   "keyConcept": "sinθ = √(1−cos²θ)",
+   "en": "sinθ = 12/13, so √((1−12/13)/(1+12/13)) = √(1/25) = 1/5.",
+   "hi": "sinθ = 12/13 है, इसलिए √((1−12/13)/(1+12/13)) = √(1/25) = 1/5 है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 45,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If 5cosA = 4, find the value of (3√(cosec²A − 1)) / (4√(sec²A − 1)).",
+   "hi": "यदि 5cosA = 4 है, तो (3√(cosec²A − 1)) / (4√(sec²A − 1)) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "16/9",
+    "1",
+    "3/4",
+    "4/3"
+   ],
+   "hi": [
+    "16/9",
+    "1",
+    "3/4",
+    "4/3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use identities cosec²−1=cot², sec²−1=tan²",
+   "keyConcept": "√(cosec²A−1)=cotA; √(sec²A−1)=tanA",
+   "en": "cosA=4/5 gives cotA=4/3 and tanA=3/4; expression = (3×4/3)/(4×3/4) = 4/3.",
+   "hi": "cosA=4/5 से cotA=4/3 और tanA=3/4 मिलता है; व्यंजक = (3×4/3)/(4×3/4) = 4/3 है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 47,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of sin45° × cosec45°.",
+   "hi": "sin45° × cosec45° का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "√2",
+    "1",
+    "0",
+    "1/√2"
+   ],
+   "hi": [
+    "√2",
+    "1",
+    "0",
+    "1/√2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use reciprocal identity",
+   "keyConcept": "sinθ × cosecθ = 1",
+   "en": "cosec45° = 1/sin45°, so the product is 1.",
+   "hi": "cosec45° = 1/sin45°, इसलिए गुणनफल 1 है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 48,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: (1 − cos2θ) / sin2θ",
+   "hi": "(1 − cos2θ) / sin2θ को सरल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "sin θ",
+    "tan θ",
+    "cot θ",
+    "cosec θ"
+   ],
+   "hi": [
+    "sin θ",
+    "tan θ",
+    "cot θ",
+    "cosec θ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use double-angle identities",
+   "keyConcept": "1−cos2θ = 2sin²θ; sin2θ = 2sinθcosθ",
+   "en": "Ratio = 2sin²θ/(2sinθcosθ) = tanθ.",
+   "hi": "अनुपात = tanθ।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 50,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From a point 20 m away from the base of a tower, the angle of elevation to the top of the tower is 30°. Find the height of the tower. (Use √3 ≈ 2)",
+   "hi": "एक मीनार के आधार से 20 m दूर एक बिंदु पर, मीनार के शीर्ष का उन्नयन कोण 30° है। मीनार की ऊँचाई ज्ञात कीजिए। (√3 ≈ 2 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "15 m",
+    "12 m",
+    "11 m",
+    "10 m"
+   ],
+   "hi": [
+    "15 m",
+    "12 m",
+    "11 m",
+    "10 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan of elevation angle",
+   "keyConcept": "tan30° = height/20; √3 ≈ 2",
+   "en": "Height = 20/√3 ≈ 20/2 = 10 m.",
+   "hi": "ऊँचाई = 20/√3 ≈ 10 मीटर।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 29,
+  "setNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If a X m long train running at a speed of 59 m/sec crosses a railway platform in 9 sec. Find the value of X, if the length of the railway platform is 279 m.",
+   "hi": "यदि X m लंबी एक ट्रेन 59 m/sec की चाल से चलते हुए एक रेलवे प्लेटफॉर्म को 9 sec में पार करती है। यदि रेलवे प्लेटफॉर्म की लंबाई 279 m है, तो X का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "256",
+    "253",
+    "252",
+    "262"
+   ],
+   "hi": [
+    "256",
+    "253",
+    "252",
+    "262"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Distance = speed × time",
+   "keyConcept": "Train and platform",
+   "en": "Total distance covered = 59×9 = 531 m = train + platform, so X = 531 − 279 = 252 m.",
+   "hi": "कुल दूरी = 59×9 = 531 m = ट्रेन + प्लेटफॉर्म, अतः X = 531 − 279 = 252 m।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 48,
+  "setNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If cos α = 5/13, where α is acute, find the value of sec α − tan α.",
+   "hi": "यदि cos α = 5/13 है, जहाँ α न्यून कोण है, तो sec α − tan α का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5/12",
+    "1/5",
+    "13/12",
+    "4/5"
+   ],
+   "hi": [
+    "5/12",
+    "1/5",
+    "13/12",
+    "4/5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find sin from cos, then sec−tan",
+   "keyConcept": "Trigonometric ratios",
+   "en": "cos α = 5/13 ⇒ sin α = 12/13. sec α − tan α = 13/5 − 12/5 = 1/5.",
+   "hi": "cos α = 5/13 ⇒ sin α = 12/13। sec α − tan α = 13/5 − 12/5 = 1/5।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 50,
+  "setNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If cosθ = 8/17, what is the value of sinθ?",
+   "hi": "यदि cosθ = 8/17 है, तो sinθ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "15/17",
+    "15/8",
+    "8/15",
+    "17/15"
+   ],
+   "hi": [
+    "15/17",
+    "15/8",
+    "8/15",
+    "17/15"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use sin²+cos²=1 / triplet 8-15-17",
+   "keyConcept": "Trigonometric ratios",
+   "en": "cosθ=8/17 gives opposite side 15 (8-15-17 triplet), so sinθ=15/17.",
+   "hi": "cosθ=8/17 से सम्मुख भुजा 15 (8-15-17 त्रिक), अतः sinθ=15/17।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 47,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "The angle of elevation of the top of a tower from a point 63 m distance away from its foot is 30°. Find the height (in m) of the tower.",
+   "hi": "एक मीनार के शीर्ष का उसके पाद से 63 m दूर स्थित एक बिंदु से उन्नयन कोण 30° है। मीनार की ऊँचाई (m में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "18/√3",
+    "21/√3",
+    "18√3",
+    "21√3"
+   ],
+   "hi": [
+    "18/√3",
+    "21/√3",
+    "18√3",
+    "21√3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "tan30° = height/63",
+   "keyConcept": "Height and distance",
+   "en": "Height = 63×tan30° = 63/√3 = 21√3 m.",
+   "hi": "ऊँचाई = 63×tan30° = 63/√3 = 21√3 m।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 48,
+  "setNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If sinA = 3/5, and A is an acute angle, then find the value of 2cot²A − cosec²A.",
+   "hi": "यदि sinA = 3/5 है, और A एक न्यून कोण है, तो 2cot²A − cosec²A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2/9",
+    "7/9",
+    "1/9",
+    "8/9"
+   ],
+   "hi": [
+    "2/9",
+    "7/9",
+    "1/9",
+    "8/9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find cot, cosec from sin",
+   "keyConcept": "Trigonometric ratios",
+   "en": "sinA=3/5 ⇒ cotA=4/3, cosecA=5/3. Value = 2×16/9 − 25/9 = 7/9.",
+   "hi": "sinA=3/5 ⇒ cotA=4/3, cosecA=5/3। मान = 2×16/9 − 25/9 = 7/9।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 44,
+  "setNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "The length of the shadow of a vertical tower is equal to its height. Find the angle of elevation.",
+   "hi": "एक ऊर्ध्वाधर मीनार की छाया की लंबाई उसकी ऊँ चाई के बराबर है। उन्नयन कोण ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "45°",
+    "30°",
+    "60°",
+    "75°"
+   ],
+   "hi": [
+    "45°",
+    "30°",
+    "60°",
+    "75°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "tanθ = height/shadow = 1",
+   "keyConcept": "Angle of elevation",
+   "en": "Height equals shadow, tanθ=1, so angle of elevation θ=45°.",
+   "hi": "ऊँचाई छाया के बराबर है, tanθ=1, अतः उन्नयन कोण θ=45°।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 46,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From a point on the ground, the angle of elevation to the top of a tower is θ such that tanθ = 3/4. Find the sine of angle θ.",
+   "hi": "ज़मीन के एक बिंदु से एक मीनार के शीर्ष का उन्नयन कोण θ इस प्रकार है कि tanθ = 3/4 है। कोण θ की ज्या (sine) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "3/4",
+    "4/5",
+    "5/3"
+   ],
+   "hi": [
+    "3/5",
+    "3/4",
+    "4/5",
+    "5/3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use a 3-4-5 right triangle.",
+   "keyConcept": "Trigonometric ratios",
+   "en": "tanθ = 3/4 gives opposite = 3, adjacent = 4 and hypotenuse = 5, so sinθ = 3/5.",
+   "hi": "tanθ = 3/4 से लंब = 3, आधार = 4 और कर्ण = 5, अतः sinθ = 3/5।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 50,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From a point P on a level ground, the angle of elevation of the top tower is 30°. If the tower is 100 m high, find the distance of point P from the foot of the tower. (Take √3 = 1.73)",
+   "hi": "समतल भूमि पर स्थित बिंदु P से, शीर्ष मीनार का उन्नयन कोण 30° है। यदि मीनार 100 m ऊँची है, तो मीनार के पाद से बिंदु P की दूरी ज्ञात कीजिए। (√3 = 1.73 लें)"
+  },
+  "options": {
+   "en": [
+    "175 m",
+    "170 m",
+    "178 m",
+    "173 m"
+   ],
+   "hi": [
+    "175 m",
+    "170 m",
+    "178 m",
+    "173 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use tan 30° = height/distance.",
+   "keyConcept": "Heights and distances",
+   "en": "tan 30° = 100/distance, so distance = 100√3 ≈ 100 × 1.73 = 173 m.",
+   "hi": "tan 30° = 100/दूरी, अतः दूरी = 100√3 ≈ 100 × 1.73 = 173 m।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 41,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A man standing on the line joining the feet of two towers of heights 10 m, 15 m observes the top of the towers with the angles of elevation 45° and 60°, respectively. What is the distance (in metres) between the feet of two towers (take √3 = 1.73)?",
+   "hi": "10 m और 15 m ऊँ ची दो मीनारों के पादों को मिलाने वाली रेखा पर खड़ा एक व्यक्ति मीनारों के शीर्षों को देखता है जिनके उन्नयन कोण क्रमशः 45° और 60° हैं। दोनों मीनारों के पादों के बीच की दूरी (m में) कितनी है (√3 = 1.73 मान लीजिए)?"
+  },
+  "options": {
+   "en": [
+    "20.25",
+    "18.65",
+    "15.75",
+    "16.54"
+   ],
+   "hi": [
+    "20.25",
+    "18.65",
+    "15.75",
+    "16.54"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Heights & distances",
+   "keyConcept": "tan of elevation",
+   "en": "Distances: 10/tan45°=10 m and 15/tan60°≈8.65 m; total ≈ 18.65 m.",
+   "hi": "दूरियाँ: 10/tan45°=10 m और 15/tan60°≈8.65 m; कुल ≈ 18.65 m।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 48,
+  "setNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "The angle of elevation of the top of a tree at a distance of 60 m from its foot on a horizontal plane is found to be 30°. Find the height of the tree.",
+   "hi": "क्षैतिज तल पर एक वृक्ष के शीर्ष का उन्नयन कोण, उसके पाद से 60 m की दूरी पर 30° है। वृक्ष की ऊँचाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "20√3 m",
+    "10√3 m",
+    "40√3 m",
+    "15√3 m"
+   ],
+   "hi": [
+    "20√3 m",
+    "10√3 m",
+    "40√3 m",
+    "15√3 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "tan30° = height/60",
+   "en": "Height = 60×tan30° = 60/√3 = 20√3 m.",
+   "hi": "ऊँचाई = 60×tan30° = 20√3 m।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 47,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If cotA = 3/4, then find the value of 3sin2A − cos3A is:",
+   "hi": "यदि cotA = 3/4 है, तो 3sin2A − cos3A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "497/125",
+    "437/125",
+    "477/125",
+    "417/125"
+   ],
+   "hi": [
+    "497/125",
+    "437/125",
+    "477/125",
+    "417/125"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "sinA=4/5, cosA=3/5",
+   "en": "3sin2A − cos3A = 3×24/25 − (−117/125) = 477/125.",
+   "hi": "3sin2A − cos3A = 3×24/25 − (−117/125) = 477/125।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 45,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $1-\\sin^2 B = K \\cdot \\sin^2 B$, find K.",
+   "hi": "यदि $1-\\sin^2 B = K \\cdot \\sin^2 B$ है, तो K ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\sec^2 B$",
+    "$\\cosec^2 B$",
+    "$\\tan^2 B$",
+    "$\\cot^2 B$"
+   ],
+   "hi": [
+    "$\\sec^2 B$",
+    "$\\cosec^2 B$",
+    "$\\tan^2 B$",
+    "$\\cot^2 B$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "1−sin²B = cos²B",
+   "keyConcept": "Trigonometry",
+   "en": "1−sin²B = cos²B = cot²B · sin²B, so K = cot²B.",
+   "hi": "1−sin²B = cos²B = cot²B · sin²B, इसलिए K = cot²B।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 49,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From the top of a tower of height 10 m, a boy observes a car on the ground moving away from the base of the tower. If the angle of depression of the car changes from 60° to 30°, how far has the car moved during this time?",
+   "hi": "10 m ऊँचे एक टावर के शिखर से एक लड़का ज़मीन पर एक कार को टावर के आधार से दूर जाते हुए देखता है। यदि कार का अवनमन कोण 60° से 30° हो जाता है, तो इस दौरान कार कितनी दूरी चली है?"
+  },
+  "options": {
+   "en": [
+    "10 m",
+    "$\\left(10\\sqrt{3}-\\frac{10}{\\sqrt{3}}\\right)$ m",
+    "$10(\\sqrt{3}+1)$ m",
+    "$(10\\sqrt{3}+1)$ m"
+   ],
+   "hi": [
+    "10 m",
+    "$\\left(10\\sqrt{3}-\\frac{10}{\\sqrt{3}}\\right)$ m",
+    "$10(\\sqrt{3}+1)$ m",
+    "$(10\\sqrt{3}+1)$ m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "tan depression distances",
+   "keyConcept": "Height and distance",
+   "en": "Distances are 10/tan60° and 10/tan30°, difference = (10√3 − 10/√3) m.",
+   "hi": "दूरियाँ 10/tan60° और 10/tan30° हैं, अंतर = (10√3 − 10/√3) m।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 50,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of $\\frac{\\sin 15^\\circ}{\\cos 75^\\circ}+\\frac{\\cos 78^\\circ}{\\sin 12^\\circ}-1$.",
+   "hi": "$\\frac{\\sin 15^\\circ}{\\cos 75^\\circ}+\\frac{\\cos 78^\\circ}{\\sin 12^\\circ}-1$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "2",
+    "3",
+    "1"
+   ],
+   "hi": [
+    "0",
+    "2",
+    "3",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Complementary angles",
+   "keyConcept": "Trigonometry",
+   "en": "sin15°/cos75° = 1 and cos78°/sin12° = 1, so value = 1+1−1 = 1.",
+   "hi": "sin15°/cos75° = 1 और cos78°/sin12° = 1, अतः मान = 1+1−1 = 1।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 46,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: 72 − [49 − (81 ÷ 9 − (14 − 24 ÷ 4) ÷ 8)]",
+   "hi": "72 − [49 − (81 ÷9 − (14 − 24 ÷4) ÷8)] को सरल करें।"
+  },
+  "options": {
+   "en": [
+    "35",
+    "31",
+    "27",
+    "39"
+   ],
+   "hi": [
+    "35",
+    "31",
+    "27",
+    "39"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "BODMAS",
+   "en": "Inside: 81÷9=9 and (14−6)÷8=1, so bracket = 49−(9−1)=41. Hence 72−41=31.",
+   "hi": "अंदर: 81÷9=9 और (14−6)÷8=1, इसलिए कोष्ठक = 49−(9−1)=41। अतः 72−41=31।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 47,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From the top of a building 15 m high, the angle of depression to a point on the ground is 45 degrees. Find the horizontal distance from the building to the point.",
+   "hi": "15 cm ऊँ ची एक इमारत की चोटी से ज़मीन पर स्थित एक बिंदु पर अवनमन कोण 45 डिग्री है। इमारत से उस बिंदु तक क्षैतिज दूरी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "45 m",
+    "7.5 m",
+    "30 m",
+    "15 m"
+   ],
+   "hi": [
+    "45 m",
+    "7.5 m",
+    "30 m",
+    "15 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Angle of depression",
+   "en": "tan45° = 15/distance = 1, so horizontal distance = 15 m.",
+   "hi": "tan45° = 15/दूरी = 1, इसलिए क्षैतिज दूरी = 15 m।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 50,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: $\\frac{1-\\sec x}{\\csc x \\cdot \\cot x}$",
+   "hi": "$\\frac{1-\\sec x}{\\csc x \\cdot \\cot x}$ को सरल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$(\\cos x-1)\\tan^2 x$",
+    "$(\\cos x-1)\\cot^2 x$",
+    "$(\\cos x+1)\\cot^2 x$",
+    "$(\\cos x+1)\\tan^2 x$"
+   ],
+   "hi": [
+    "$(\\cos x-1)\\tan^2 x$",
+    "$(\\cos x-1)\\cot^2 x$",
+    "$(\\cos x+1)\\cot^2 x$",
+    "$(\\cos x+1)\\tan^2 x$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Trigonometric identity",
+   "en": "(1−sec x)/(csc x cot x)=((cos x−1)/cos x)×(sin²x/cos x)=(cos x−1)tan²x.",
+   "hi": "(1−sec x)/(csc x cot x)=((cos x−1)/cos x)×(sin²x/cos x)=(cos x−1)tan²x।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 42,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A person stands 36 metres away from the foot of a tower. The angle of elevation to the top of the tower is θ, and tanθ = 5/3. What is the height (in metres) of the tower?",
+   "hi": "एक व्यक्ति एक मीनार के पाद से 36 मीटर की दूरी पर खड़ा है। मीनार के शीर्ष का उन्नयन कोण θ है, और tanθ = 5/3 है। मीनार की ऊँ चाई (मीटर में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "48",
+    "60",
+    "45",
+    "54"
+   ],
+   "hi": [
+    "48",
+    "60",
+    "45",
+    "54"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Angle of elevation",
+   "en": "Height=36×tanθ=36×5/3=60 m.",
+   "hi": "ऊँचाई=36×tanθ=36×5/3=60 m।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 49,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A helicopter is flying at a height of 575 m. A person on the ground sees it at an angle of elevation of 30°. What is the horizontal distance from the person to the point on the ground exactly below the helicopter? (Take $\\sqrt{3}=1.73$)",
+   "hi": "एक हेलीकॉप्टर 575 m की ऊँचाई पर उड़ रहा है। जमीन पर खड़ा एक व्यक्ति इसे 30° के उन्नयन कोण पर देखता है। उस व्यक्ति से हेलीकॉप्टर के ठीक नीचे जमीन पर स्थित बिंदु की क्षैतिज दूरी कितनी है? ($\\sqrt{3}=1.73$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "990.75 m",
+    "896.75 m",
+    "994.75 m",
+    "895.75 m"
+   ],
+   "hi": [
+    "990.75 m",
+    "896.75 m",
+    "994.75 m",
+    "895.75 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Angle of elevation",
+   "en": "tan30°=575/distance, distance=575√3≈575×1.73=994.75 m.",
+   "hi": "tan30°=575/दूरी, दूरी=575√3≈575×1.73=994.75 m।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 43,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From a point 40 m away from the foot of a tower, the angle of elevation of the top of the tower is 45°. Find the height of the tower.",
+   "hi": "एक मीनार के पाद से 40 m दूर एक बिंदु से, मीनार के शिखर का उन्नयन कोण 45° है। मीनार की ऊँ चाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "48 m",
+    "40 m",
+    "45 m",
+    "20 m"
+   ],
+   "hi": [
+    "48 m",
+    "40 m",
+    "45 m",
+    "20 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan 45° = 1",
+   "keyConcept": "Height and distance",
+   "en": "Height = 40 × tan 45° = 40 × 1 = 40 m.",
+   "hi": "ऊँचाई = 40 × tan 45° = 40 × 1 = 40 m।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 49,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Expression $\\sqrt{\\frac{1+\\sin\\theta}{1-\\sin\\theta}}$ is equal to:",
+   "hi": "व्यंजक $\\sqrt{\\frac{1+\\sin\\theta}{1-\\sin\\theta}}$ किसके बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$\\sec\\theta-\\cot\\theta$",
+    "$\\sec\\theta+\\tan\\theta$",
+    "$\\sec\\theta-\\tan\\theta$",
+    "$\\cosec\\theta+\\cot\\theta$"
+   ],
+   "hi": [
+    "$\\sec\\theta-\\cot\\theta$",
+    "$\\sec\\theta+\\tan\\theta$",
+    "$\\sec\\theta-\\tan\\theta$",
+    "$\\cosec\\theta+\\cot\\theta$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trig identity",
+   "keyConcept": "Half-angle form",
+   "en": "√[(1+sinθ)/(1−sinθ)] = (1+sinθ)/cosθ = secθ + tanθ.",
+   "hi": "√[(1+sinθ)/(1−sinθ)] = (1+sinθ)/cosθ = secθ + tanθ होगा।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 49,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\tan A=\\frac{6}{7}$, find the value of $\\frac{7\\sin A+2\\cos A}{7\\sin A-2\\cos A}$.",
+   "hi": "यदि $\\tan A=\\frac{6}{7}$ है, तो $\\frac{7\\sin A+2\\cos A}{7\\sin A-2\\cos A}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2",
+    "5",
+    "$-\\frac{19}{5}$",
+    "$\\frac{9}{5}$"
+   ],
+   "hi": [
+    "2",
+    "5",
+    "$-\\frac{19}{5}$",
+    "$\\frac{9}{5}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Divide by cos",
+   "keyConcept": "Tan substitution",
+   "en": "Dividing numerator and denominator by cos A: (7 tan A + 2)/(7 tan A − 2) = (6 + 2)/(6 − 2) = 2.",
+   "hi": "अंश और हर को cos A से भाग देने पर: (7 tan A + 2)/(7 tan A − 2) = (6 + 2)/(6 − 2) = 2 होगा।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 48,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\cosec A=\\frac{5}{4}$, then the value of $\\sin 2A+2\\cos 2A$ is:",
+   "hi": "यदि $\\cosec A=\\frac{5}{4}$ है, तो $\\sin 2A+2\\cos 2A$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2/5",
+    "4/5",
+    "9/5",
+    "7/5"
+   ],
+   "hi": [
+    "2/5",
+    "4/5",
+    "9/5",
+    "7/5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trig values",
+   "keyConcept": "Double-angle formulas",
+   "en": "sin A = 4/5, cos A = 3/5. sin 2A = 24/25 and cos 2A = −7/25, so sin 2A + 2 cos 2A = 24/25 − 14/25 = 2/5.",
+   "hi": "sin A = 4/5, cos A = 3/5 है। sin 2A = 24/25 और cos 2A = −7/25 है, इसलिए sin 2A + 2 cos 2A = 24/25 − 14/25 = 2/5 होगा।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 29,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A man observes the top of a building at an angle of elevation 45°. If the building is 20 m high, find the distance of the man from the building.",
+   "hi": "एक व्यक्ति एक इमारत के शिखर को 45° उन्नयन कोण पर देखता है। यदि इमारत 20 m ऊं ची है, तो इमारत से उस व्यक्ति की दूरी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "35 m",
+    "20 m",
+    "25 m",
+    "30 m"
+   ],
+   "hi": [
+    "35 m",
+    "20 m",
+    "25 m",
+    "30 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use tan45",
+   "keyConcept": "Angle of elevation",
+   "en": "tan45°=20/distance=1, so distance=20 m.",
+   "hi": "tan45°=20/दूरी=1, अतः दूरी=20 मीटर है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 48,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "In a right-angled triangle ABC, right-angled at B, if $\\tan A=\\frac{3}{4}$, then find $\\cosec A$.",
+   "hi": "समकोण त्रिभुज ABC में, B पर समकोण है, यदि $\\tan A=\\frac{3}{4}$ है, तो $\\cosec A$ ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{3}$",
+    "$\\frac{5}{2}$",
+    "$\\frac{4}{3}$",
+    "$\\frac{3}{2}$"
+   ],
+   "hi": [
+    "$\\frac{5}{3}$",
+    "$\\frac{5}{2}$",
+    "$\\frac{4}{3}$",
+    "$\\frac{3}{2}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Trig triangle sides",
+   "keyConcept": "Cosecant",
+   "en": "tanA=3/4 gives sides opposite3 adjacent4 hypotenuse5, cosecA=5/3.",
+   "hi": "tanA=3/4 से सम्मुख3 आसन्न4 कर्ण5 मिलता है, cosecA=5/3 है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 49,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\frac{1}{1-\\tan\\theta}+\\frac{1}{1+\\tan\\theta}=3$, and $\\theta$ is an acute angle, find the value of $\\operatorname{cosec}\\theta$.",
+   "hi": "यदि $\\frac{1}{1-\\tan\\theta}+\\frac{1}{1+\\tan\\theta}=3$ है, और $\\theta$ एक न्यून कोण है, तो $\\operatorname{cosec}\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt{2}$",
+    "2",
+    "$\\frac{1}{\\sqrt{2}}$",
+    "1"
+   ],
+   "hi": [
+    "$\\sqrt{2}$",
+    "2",
+    "$\\frac{1}{\\sqrt{2}}$",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Combine fractions, use tan² identity",
+   "keyConcept": "Sum = 2/(1−tan²θ)",
+   "en": "2/(1−tan²θ)=3 gives tan²θ=1/3, θ=30°, so cosec θ=2.",
+   "hi": "2/(1−tan²θ)=3 से tan²θ=1/3, θ=30°, इसलिए cosec θ=2।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 31,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 420 m in 140 sec in the first lap. He covers the second lap of the same distance in 70 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "किसी रेस में, एक एथलीट पहले चक्कर में 420 m की दूरी 140 सेकंड में तय करता है। वह उतनी ही दूरी का दूसरा चक्कर 70 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "9",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "5",
+    "9",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Average speed = total distance/total time",
+   "keyConcept": "840 m in 210 s",
+   "en": "Average speed =(420+420)/(140+70)=840/210=4 m/s.",
+   "hi": "औसत चाल =(420+420)/(140+70)=840/210=4 m/s।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 48,
+  "setNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\tan\\theta+\\cot\\theta=4$, then $\\sec^2\\theta\\times\\operatorname{cosec}^2\\theta$ is equal to:",
+   "hi": "यदि $\\tan\\theta+\\cot\\theta=4$ है, तो $\\sec^2\\theta\\times\\operatorname{cosec}^2\\theta$ का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "8",
+    "12",
+    "24"
+   ],
+   "hi": [
+    "16",
+    "8",
+    "12",
+    "24"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan+cot identity",
+   "keyConcept": "tanθ+cotθ=1/(sinθcosθ)",
+   "en": "sec²θcosec²θ=(tanθ+cotθ)²=4²=16.",
+   "hi": "sec²θcosec²θ=(tanθ+cotθ)²=4²=16।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 35,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "From a point 30 m away from the base of a tree, the angle of elevation of the top of the tree is 60°. Find the height of the tree (take √3 = 1.73).",
+   "hi": "एक वृक्ष के आधार से 30 m दूर एक बिंदु से, वृक्ष के शीर्ष का उन्नयन कोण 60° है। वृक्ष की ऊं चाई ज्ञात कीजिए (√3 = 1.73 लीजिए)।"
+  },
+  "options": {
+   "en": [
+    "51 m",
+    "51.9 m",
+    "54 m",
+    "52.5 m"
+   ],
+   "hi": [
+    "51 m",
+    "51.9 m",
+    "54 m",
+    "52.5 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan60°",
+   "keyConcept": "Height=30×√3",
+   "en": "Height=30×1.73=51.9 m.",
+   "hi": "ऊँचाई=30×1.73=51.9 m।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 46,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: $\\frac{\\sin 60^\\circ\\cos 30^\\circ}{\\tan 45^\\circ}$",
+   "hi": "सरल कीजिए: $\\frac{\\sin 60^\\circ\\cos 30^\\circ}{\\tan 45^\\circ}$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{2}$",
+    "$\\frac{3}{4}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "1"
+   ],
+   "hi": [
+    "$\\frac{1}{2}$",
+    "$\\frac{3}{4}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Standard trig values",
+   "keyConcept": "Trigonometric values",
+   "en": "sin60°·cos30° = (√3/2)(√3/2) = 3/4; dividing by tan45° = 1 gives 3/4.",
+   "hi": "sin60°·cos30° = (√3/2)(√3/2) = 3/4; tan45° = 1 से भाग देने पर 3/4।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 48,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\sec\\theta+\\tan\\theta=4+\\sqrt{15}$, then find the value of $\\sec\\theta-\\tan\\theta$.",
+   "hi": "यदि $\\sec\\theta+\\tan\\theta=4+\\sqrt{15}$ है, तो $\\sec\\theta-\\tan\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$4-\\sqrt{15}$",
+    "10",
+    "15",
+    "$4\\sqrt{15}$"
+   ],
+   "hi": [
+    "$4-\\sqrt{15}$",
+    "10",
+    "15",
+    "$4\\sqrt{15}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use sec²−tan² = 1",
+   "keyConcept": "Trigonometric identity",
+   "en": "(secθ−tanθ)(secθ+tanθ) = 1, so secθ−tanθ = 1/(4+√15) = 4−√15.",
+   "hi": "(secθ−tanθ)(secθ+tanθ) = 1, अतः secθ−tanθ = 1/(4+√15) = 4−√15।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 46,
+  "setNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\operatorname{cosec}\\theta-\\cot\\theta=\\frac{1}{11}$, and $\\theta$ lies in the first quadrant, then find the value of $122\\cos\\theta$.",
+   "hi": "यदि $\\operatorname{cosec}\\theta-\\cot\\theta=\\frac{1}{11}$ है, और $\\theta$ प्रथम चतुर्थांश में स्थित है, तो $122\\cos\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "231",
+    "164",
+    "120",
+    "214"
+   ],
+   "hi": [
+    "231",
+    "164",
+    "120",
+    "214"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use cosec−cot formula",
+   "keyConcept": "Trigonometry",
+   "en": "cosθ = (1−t²)/(1+t²) with t = 1/11 gives 120/122; 122cosθ = 120.",
+   "hi": "t = 1/11 पर cosθ = (1−t²)/(1+t²) = 120/122; 122cosθ = 120।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 49,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{1}{2}$, then $\\frac{\\cos\\theta-\\sin\\theta}{\\sin\\theta+\\cos\\theta}$ is equal to:",
+   "hi": "यदि $\\tan\\theta=\\frac{1}{2}$ है, तो $\\frac{\\cos\\theta-\\sin\\theta}{\\sin\\theta+\\cos\\theta}$ का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{2}{3}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{5}$"
+   ],
+   "hi": [
+    "$\\frac{2}{3}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{5}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Divide by cosθ",
+   "keyConcept": "Trigonometry",
+   "en": "(1−tanθ)/(tanθ+1) = (1−1/2)/(1/2+1) = 1/3.",
+   "hi": "(1−tanθ)/(tanθ+1) = (1−1/2)/(1/2+1) = 1/3।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 49,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of $\\frac{\\sin 30^\\circ+\\cos 60^\\circ}{\\cot 45^\\circ}$.",
+   "hi": "निम्नलिखित का मान ज्ञात कीजिए। $\\frac{\\sin 30^\\circ+\\cos 60^\\circ}{\\cot 45^\\circ}$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{2}$",
+    "0",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "$\\frac{1}{2}$",
+    "0",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Standard trig values",
+   "keyConcept": "Trigonometric values",
+   "en": "(sin30°+cos60°)/cot45° = (1/2+1/2)/1 = 1.",
+   "hi": "(sin30°+cos60°)/cot45° = (1/2+1/2)/1 = 1।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 50,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "What is the value of $\\frac{1+\\tan^2\\theta}{1+\\cot^2\\theta}$?",
+   "hi": "$\\frac{1+\\tan^2\\theta}{1+\\cot^2\\theta}$ का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "$\\tan^2\\theta$",
+    "$\\cot^2\\theta$",
+    "$\\operatorname{cosec}^2\\theta$",
+    "$\\tan\\theta$"
+   ],
+   "hi": [
+    "$\\tan^2\\theta$",
+    "$\\cot^2\\theta$",
+    "$\\operatorname{cosec}^2\\theta$",
+    "$\\tan\\theta$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use 1+tan²=sec², 1+cot²=cosec²",
+   "keyConcept": "Trigonometric identities",
+   "en": "(1+tan²θ)/(1+cot²θ) = sec²θ/cosec²θ = tan²θ (A).",
+   "hi": "(1+tan²θ)/(1+cot²θ) = sec²θ/cosec²θ = tan²θ (A)।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 34,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "The value of 3tan2x – 3sec2x + 4 is equal to:",
+   "hi": "3tan2x – 3sec2x + 4 का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "1",
+    "2",
+    "0"
+   ],
+   "hi": [
+    "3",
+    "1",
+    "2",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use sec²−tan²=1",
+   "keyConcept": "Trigonometric identity",
+   "en": "3tan²x − 3sec²x + 4 = −3(sec²x−tan²x) + 4 = −3+4 = 1 (B).",
+   "hi": "3tan²x − 3sec²x + 4 = −3(sec²x−tan²x) + 4 = −3+4 = 1 (B)।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 30,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A building is at a distance of 108 feet from point A on the ground. The angle of elevation of the top of the building from point A is θ. If tan θ = 4/3, then find the height (in feet) of the building.",
+   "hi": "एक इमारत भूमि पर बिंदु A से 108 फीट की दूरी पर है। बिंदु A से इमारत के शीर्ष का उन्नयन कोण θ है। यदि tan θ = 4/3 है, तो इमारत की ऊं चाई (फीट में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "140",
+    "138",
+    "135",
+    "144"
+   ],
+   "hi": [
+    "140",
+    "138",
+    "135",
+    "144"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use tanθ = height/distance",
+   "keyConcept": "Height and distance",
+   "en": "Height = 108 × tanθ = 108 × 4/3 = 144 feet (D).",
+   "hi": "ऊँचाई = 108 × tanθ = 108 × 4/3 = 144 फीट (D)।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 50,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{1-p^2}{2p}$ and $\\theta$ is an acute angle, find the value of $\\sin\\theta$.",
+   "hi": "यदि $\\tan\\theta=\\frac{1-p^2}{2p}$ है और $\\theta$ एक न्यून कोण है, तो $\\sin\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1-p^2}{1+p^2}$",
+    "$\\frac{2p}{1+p^2}$",
+    "$\\frac{1+p^2}{1-p^2}$",
+    "$\\frac{1+p^2}{2p}$"
+   ],
+   "hi": [
+    "$\\frac{1-p^2}{1+p^2}$",
+    "$\\frac{2p}{1+p^2}$",
+    "$\\frac{1+p^2}{1-p^2}$",
+    "$\\frac{1+p^2}{2p}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use tan = opposite/adjacent, Pythagoras",
+   "keyConcept": "Trigonometry",
+   "en": "tanθ = (1−p²)/2p, hypotenuse = √[(1−p²)²+(2p)²] = 1+p². sinθ = (1−p²)/(1+p²) (A).",
+   "hi": "tanθ = (1−p²)/2p, कर्ण = √[(1−p²)²+(2p)²] = 1+p²। sinθ = (1−p²)/(1+p²) (A)।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 48,
+  "setNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\sin\\theta=\\frac{3}{5}$, find the value of $\\cos\\theta$. ($\\theta$ is in the first quadrant)",
+   "hi": "यदि $\\sin\\theta=\\frac{3}{5}$ है, तो $\\cos\\theta$ का मान ज्ञात कीजिए। ($\\theta$ प्रथम चतुर्थांश में है)"
+  },
+  "options": {
+   "en": [
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{5}{6}$"
+   ],
+   "hi": [
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{5}{6}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use sin²+cos²=1",
+   "keyConcept": "Trigonometric identity",
+   "en": "cosθ = √(1−9/25) = √(16/25) = 4/5 (positive in first quadrant) (A).",
+   "hi": "cosθ = √(1−9/25) = √(16/25) = 4/5 (प्रथम चतुर्थांश में धनात्मक) (A)।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 39,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 300 m in 100 sec in the first lap. He covers the second lap of the same length in 50 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक रेस में, एक एथलीट पहले चक्कर में 300 m की दूरी 100 सेकंड में तय करता है। वह समान लंबाई का दूसरा चक्कर 50 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "13",
+    "4",
+    "14",
+    "9"
+   ],
+   "hi": [
+    "13",
+    "4",
+    "14",
+    "9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Average speed",
+   "keyConcept": "600 m / 150 s = 4 m/s",
+   "en": "Total 600 m in 150 seconds gives average speed 4 m/s.",
+   "hi": "कुल 600 m, 150 सेकंड में, औसत चाल 4 m/s है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 46,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\sec\\theta=\\frac{17}{12}$, then what is the value of $\\sin\\theta$? ($0^\\circ<\\theta<90^\\circ$)",
+   "hi": "यदि $\\sec\\theta=\\frac{17}{12}$ है, तो $\\sin\\theta$ का मान कितना है? ($0^\\circ<\\theta<90^\\circ$)"
+  },
+  "options": {
+   "en": [
+    "$\\frac{12}{17}$",
+    "$\\frac{13}{17}$",
+    "$\\frac{\\sqrt{145}}{17}$",
+    "$\\frac{\\sqrt{170}}{17}$"
+   ],
+   "hi": [
+    "$\\frac{12}{17}$",
+    "$\\frac{13}{17}$",
+    "$\\frac{\\sqrt{145}}{17}$",
+    "$\\frac{\\sqrt{170}}{17}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Trig identity",
+   "keyConcept": "cos=12/17; sin=√(1-144/289)=√145/17",
+   "en": "sinθ = √(1-cos²θ) = √145/17.",
+   "hi": "sinθ = √(1-cos²θ) = √145/17।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 47,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: $\\left(1-\\frac{1}{\\cos\\theta}\\right)\\left(\\frac{1+\\sec\\theta}{\\tan^2\\theta}\\right)$",
+   "hi": "$\\left(1-\\frac{1}{\\cos\\theta}\\right)\\left(\\frac{1+\\sec\\theta}{\\tan^2\\theta}\\right)$ को सरल करें।"
+  },
+  "options": {
+   "en": [
+    "$-\\tan\\theta$",
+    "$\\tan\\theta$",
+    "1",
+    "-1"
+   ],
+   "hi": [
+    "$-\\tan\\theta$",
+    "$\\tan\\theta$",
+    "1",
+    "-1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Trig simplification",
+   "keyConcept": "(1-sec²θ)/tan²θ=-1",
+   "en": "Expression reduces to -tan²θ/tan²θ = -1.",
+   "hi": "व्यंजक सरल होकर -tan²θ/tan²θ = -1 बनता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\cos A=\\frac{4}{5}$, find the value of $4+4\\tan^2 A$.",
+   "hi": "यदि $\\cos A=\\frac{4}{5}$ है, तो $4+4\\tan^2 A$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{25}{4}$",
+    "$\\frac{4}{25}$",
+    "$\\frac{25}{16}$",
+    "$\\frac{16}{25}$"
+   ],
+   "hi": [
+    "$\\frac{25}{4}$",
+    "$\\frac{4}{25}$",
+    "$\\frac{25}{16}$",
+    "$\\frac{16}{25}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trig identity",
+   "keyConcept": "4+4tan²A=4sec²A=4×25/16=25/4",
+   "en": "4sec²A = 4×(5/4)² = 25/4.",
+   "hi": "4sec²A = 4×(5/4)² = 25/4।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 39,
+  "setNo": 71,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A tower stands vertically on the ground. From a point on the ground which is 29.6 m away from the foot of the tower, the angle of elevation of the top of the tower is found to be 45°. Find the height of the tower.",
+   "hi": "एक मीनार भूमि पर ऊर्ध्वाधर रूप से खड़ी है। भूमि पर एक बिंदु से, जो मीनार के पाद से 29.6 m दूर है, मीनार के शीर्ष का उन्नयन कोण 45° है। मीनार की ऊँ चाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "29.6 m",
+    "25.6 m",
+    "27.6 m",
+    "23.6 m"
+   ],
+   "hi": [
+    "29.6 m",
+    "25.6 m",
+    "27.6 m",
+    "23.6 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use tan 45 degrees",
+   "keyConcept": "Height = distance x tan45",
+   "en": "tan45 = height/29.6 = 1, so height = 29.6 m.",
+   "hi": "tan45=1, इसलिए मीनार की ऊँचाई = 29.6 m।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 33,
+  "setNo": 74,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A person observes an object on the ground from the top of a tower at an angle of depression 60°. If the distance between the foot of the tower and the object is 10√3 m, then find the height (in m) of the tower.",
+   "hi": "एक व्यक्ति एक मीनार के शिखर से 60° के अवनमन कोण पर ज़मीन पर रखी एक वस्तु को देखता है। यदि मीनार के पादबिंदु और वस्तु के बीच की दूरी 10√3 m है, तो मीनार की ऊँ चाई (m में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "21.5",
+    "30",
+    "20√3",
+    "15√3"
+   ],
+   "hi": [
+    "21.5",
+    "30",
+    "20√3",
+    "15√3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Angle of depression",
+   "keyConcept": "tan60 = h/(10 sqrt3)",
+   "en": "h = 10 sqrt3 x sqrt3 = 30 m.",
+   "hi": "मीनार की ऊँचाई 30 m है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 46,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\sin\\theta=\\frac{3}{5}$, what is the value of $\\cos^2\\theta$?",
+   "hi": "यदि $\\sin\\theta=\\frac{3}{5}$ है, तो $\\cos^2\\theta$ का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{4}{5}$",
+    "$\\frac{9}{25}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{16}{25}$"
+   ],
+   "hi": [
+    "$\\frac{4}{5}$",
+    "$\\frac{9}{25}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{16}{25}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Trig identity",
+   "keyConcept": "cos2=1-sin2=1-9/25",
+   "en": "cos squared theta =16/25.",
+   "hi": "cos²θ =16/25 है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 49,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of $\\sec^2 50^\\circ-\\tan^2 50^\\circ$.",
+   "hi": "$\\sec^2 50^\\circ-\\tan^2 50^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "0",
+    "2",
+    "0.5"
+   ],
+   "hi": [
+    "1",
+    "0",
+    "2",
+    "0.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use trigonometric identity",
+   "keyConcept": "Trigonometric identity",
+   "en": "sec²θ − tan²θ = 1 for any θ, so the value is 1.",
+   "hi": "किसी भी θ के लिए sec²θ − tan²θ = 1, अतः मान 1 है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 49,
+  "setNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of $\\frac{2\\sqrt{\\operatorname{cosec}^2 A-1}\\times\\sqrt{1-\\cos^2 A}}{\\sqrt{1+\\tan^2 A}\\times3\\sqrt{1-\\sin^2 A}}$.",
+   "hi": "$\\frac{2\\sqrt{\\operatorname{cosec}^2 A-1}\\times\\sqrt{1-\\cos^2 A}}{\\sqrt{1+\\tan^2 A}\\times3\\sqrt{1-\\sin^2 A}}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{2\\sin A}{3}$",
+    "$\\cos A$",
+    "$\\frac{2}{3}$",
+    "$\\frac{2\\cos A}{3}$"
+   ],
+   "hi": [
+    "$\\frac{2\\sin A}{3}$",
+    "$\\cos A$",
+    "$\\frac{2}{3}$",
+    "$\\frac{2\\cos A}{3}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use trig identities",
+   "keyConcept": "Trigonometric simplification",
+   "en": "Numerator = 2cotA·sinA = 2cosA; denominator = secA·3cosA = 3; value = 2cosA/3.",
+   "hi": "अंश = 2cotA·sinA = 2cosA; हर = secA·3cosA = 3; मान = 2cosA/3।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 42,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\cot\\theta=\\frac{14}{3}$, then what is the value of $\\cos\\theta$? ($0^\\circ<\\theta<90^\\circ$)",
+   "hi": "यदि $\\cot\\theta=\\frac{14}{3}$ है, तो $\\cos\\theta$ का मान कितना है? ($0^\\circ<\\theta<90^\\circ$)"
+  },
+  "options": {
+   "en": [
+    "$\\frac{14}{\\sqrt{205}}$",
+    "$\\frac{3}{14}$",
+    "$\\frac{1}{7}$",
+    "$\\frac{3}{\\sqrt{205}}$"
+   ],
+   "hi": [
+    "$\\frac{14}{\\sqrt{205}}$",
+    "$\\frac{3}{14}$",
+    "$\\frac{1}{7}$",
+    "$\\frac{3}{\\sqrt{205}}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use cot to find hypotenuse ratio",
+   "keyConcept": "Trigonometry",
+   "en": "cotθ = 14/3 gives adjacent 14, opposite 3, hypotenuse √205, so cosθ = 14/√205.",
+   "hi": "cotθ = 14/3 से आसन्न 14, सम्मुख 3, कर्ण √205, अतः cosθ = 14/√205।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 36,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of 5sec2θ – 5tan2θ.",
+   "hi": "5sec2θ – 5tan2θ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "−5",
+    "5"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "−5",
+    "5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Factor out 5, use identity",
+   "keyConcept": "Trigonometric identity",
+   "en": "5(sec²θ − tan²θ) = 5 × 1 = 5.",
+   "hi": "5(sec²θ − tan²θ) = 5 × 1 = 5।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 50,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify $\\left(\\frac{1}{1-\\sin A}+\\frac{1}{1+\\sin A}\\right)\\times\\cos^2 A$.",
+   "hi": "$\\left(\\frac{1}{1-\\sin A}+\\frac{1}{1+\\sin A}\\right)\\times\\cos^2 A$ को सरल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\sec^2 A$",
+    "$2\\cos^2 A$",
+    "2",
+    "$2\\sec^2 A$"
+   ],
+   "hi": [
+    "$\\sec^2 A$",
+    "$2\\cos^2 A$",
+    "2",
+    "$2\\sec^2 A$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Combine fractions, use identity",
+   "keyConcept": "1−sin²A=cos²A",
+   "en": "Sum=2/(1−sin²A)=2/cos²A; ×cos²A=2.",
+   "hi": "योग=2/(1−sin²A)=2/cos²A; ×cos²A=2।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 50,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Which of the following is equal to K if $\\sin^2x+K=1$?",
+   "hi": "यदि $\\sin^2x+K=1$ है तो निम्न में से कौन-सा K के बराबर है?"
+  },
+  "options": {
+   "en": [
+    "$\\cot^2x$",
+    "$\\tan^2x$",
+    "$\\cos^2x$",
+    "$\\sec^2x$"
+   ],
+   "hi": [
+    "$\\cot^2x$",
+    "$\\tan^2x$",
+    "$\\cos^2x$",
+    "$\\sec^2x$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Trig identity",
+   "keyConcept": "sin²x+cos²x=1",
+   "en": "K=1−sin²x=cos²x.",
+   "hi": "K=1−sin²x=cos²x।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 44,
+  "setNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\tan\\theta=\\sqrt{3}$, where $\\theta$ is an acute angle, then what is the value of $\\sec\\theta$?",
+   "hi": "यदि $\\tan\\theta=\\sqrt{3}$ है, जहाँ $\\theta$ एक न्यून कोण है, तो $\\sec\\theta$ का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "0.5",
+    "1.5"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "0.5",
+    "1.5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Standard angle",
+   "keyConcept": "tanθ=√3 ⇒ θ=60°",
+   "en": "θ=60°, sec60°=2.",
+   "hi": "θ=60°, sec60°=2।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 43,
+  "setNo": 84,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A vertical stick 15 m long casts a shadow 5 m long on the ground. At the same time, a tower casts a shadow of 46.5 m long on the ground. The height of the tower is:",
+   "hi": "15 m लंबी एक ऊर्ध्वाधर छड़ी, भूमि पर 5 m लंबी छाया बनाती है। उसी समय, एक मीनार भूमि पर 46.5 m लंबी छाया बनाती है। मीनार की ऊं चाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "139.5 m",
+    "141.5 m",
+    "137.5 m",
+    "135.5 m"
+   ],
+   "hi": [
+    "139.5 m",
+    "141.5 m",
+    "137.5 m",
+    "135.5 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Similar triangles shadow ratio",
+   "keyConcept": "Height/shadow constant",
+   "en": "Height=46.5×(15/5)=139.5 m.",
+   "hi": "ऊँचाई=46.5×(15/5)=139.5 m।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 48,
+  "setNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: $\\frac{\\sin^2\\theta(1+\\cot^2\\theta)}{\\sec^2\\theta-1}$",
+   "hi": "सरल कीजिए: $\\frac{\\sin^2\\theta(1+\\cot^2\\theta)}{\\sec^2\\theta-1}$"
+  },
+  "options": {
+   "en": [
+    "$1-\\cot^2\\theta$",
+    "$\\cot^2\\theta$",
+    "$\\tan^2\\theta$",
+    "$\\operatorname{cosec}^2\\theta$"
+   ],
+   "hi": [
+    "$1-\\cot^2\\theta$",
+    "$\\cot^2\\theta$",
+    "$\\tan^2\\theta$",
+    "$\\operatorname{cosec}^2\\theta$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Trig identities",
+   "keyConcept": "1+cot²=csc²; sec²−1=tan²",
+   "en": "Numerator=sin²θ×csc²θ=1; 1/tan²θ=cot²θ.",
+   "hi": "अंश=sin²θ×csc²θ=1; 1/tan²θ=cot²θ।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 47,
+  "setNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Evaluate: $\\frac{\\sec33^\\circ}{\\operatorname{cosec}57^\\circ}+\\sqrt{3}\\cot13^\\circ\\cot21^\\circ\\cot60^\\circ\\cot69^\\circ\\cot77^\\circ-2(\\sin^241^\\circ+\\sin^249^\\circ)$",
+   "hi": "$\\frac{\\sec33^\\circ}{\\operatorname{cosec}57^\\circ}+\\sqrt{3}\\cot13^\\circ\\cot21^\\circ\\cot60^\\circ\\cot69^\\circ\\cot77^\\circ-2(\\sin^241^\\circ+\\sin^249^\\circ)$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "5",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Complementary angles",
+   "keyConcept": "Trigonometry",
+   "en": "sec33/cosec57=1; cot pairs give √3·cot60=1; sin²41+sin²49=1, so 1+1−2=0.",
+   "hi": "sec33/cosec57=1; cot युग्मों से √3·cot60=1; sin²41+sin²49=1, अतः 1+1−2=0।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 26,
+  "setNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "A vertical pole stands on level ground. From a point 20 metres (m) away from the base of the pole, the angle of elevation to the top is 45°. What is the height of the pole?",
+   "hi": "एक ऊर्ध्वाधर खंभा समतल ज़मीन पर खड़ा है। खंभे के आधार से 20 मीटर (m) दूर एक बिंदु से, शीर्ष का उन्नयन कोण 45° है। खंभे की ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "20 m",
+    "25 m",
+    "10 m",
+    "15 m"
+   ],
+   "hi": [
+    "20 m",
+    "25 m",
+    "10 m",
+    "15 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "tan45°=h/20",
+   "keyConcept": "Heights and distances",
+   "en": "h=20 tan45°=20 m.",
+   "hi": "h=20 tan45°=20 m।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 50,
+  "setNo": 89,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\cos t=x$ and t is an acute angle, find the value of $\\sin t$.",
+   "hi": "यदि $\\cos t=x$ है और t एक न्यून कोण है, तो $\\sin t$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{x}{\\sqrt{1-x^2}}$",
+    "$\\sqrt{1-x^2}$",
+    "$x\\sqrt{1-x^2}$",
+    "$\\frac{1}{\\sqrt{1-x^2}}$"
+   ],
+   "hi": [
+    "$\\frac{x}{\\sqrt{1-x^2}}$",
+    "$\\sqrt{1-x^2}$",
+    "$x\\sqrt{1-x^2}$",
+    "$\\frac{1}{\\sqrt{1-x^2}}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "sin²+cos²=1",
+   "keyConcept": "Trigonometry",
+   "en": "sin t=√(1−cos²t)=√(1−x²) for acute t.",
+   "hi": "न्यून कोण t के लिए sin t=√(1−cos²t)=√(1−x²)।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 34,
+  "setNo": 91,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 390 m in 65 sec in the first lap. He covers the second lap of the same length in 195 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक रेस में, एक एथलीट पहले लैप में 390 m की दूरी 65 सेकंड में तय करता है। वह समान लंबाई के दूसरे लैप को 195 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "1",
+    "3",
+    "9"
+   ],
+   "hi": [
+    "12",
+    "1",
+    "3",
+    "9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Total distance/total time",
+   "keyConcept": "Average speed",
+   "en": "Average speed = 780/(65+195) = 780/260 = 3 m/s.",
+   "hi": "औसत चाल = 780/(65+195) = 780/260 = 3 m/s।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 50,
+  "setNo": 91,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "The value of $\\frac{3}{4}(\\sin^23x-\\tan^23x)+\\frac{3}{4}(\\cos^23x+\\sec^23x)$ is _____.",
+   "hi": "$\\frac{3}{4}(\\sin^23x-\\tan^23x)+\\frac{3}{4}(\\cos^23x+\\sec^23x)$ का मान ज्ञात कीजिए"
+  },
+  "options": {
+   "en": [
+    "1",
+    "1.5",
+    "0.75",
+    "0.5"
+   ],
+   "hi": [
+    "1",
+    "1.5",
+    "0.75",
+    "0.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Group sin²+cos² and sec²−tan²",
+   "keyConcept": "Trigonometric identities",
+   "en": "Expression = 3/4[(sin²3x+cos²3x)+(sec²3x−tan²3x)] = 3/4(1+1)=1.5.",
+   "hi": "व्यंजक = 3/4[(sin²3x+cos²3x)+(sec²3x−tan²3x)] = 3/4(1+1)=1.5।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 28,
+  "setNo": 92,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Evaluate 2cot245° + 3sec230°− 4sin230°.",
+   "hi": "2cot245° + 3sec230°− 4sin230° का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6",
+    "5",
+    "7",
+    "8"
+   ],
+   "hi": [
+    "6",
+    "5",
+    "7",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Standard trig values",
+   "keyConcept": "cot45, sec30, sin30",
+   "en": "2(1)²+3(2/√3)²−4(1/2)² = 2+4−1 = 5.",
+   "hi": "2(1)²+3(2/√3)²−4(1/2)² = 2+4−1 = 5।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 43,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If sin θ = 3/5, then find the value of cos θ.",
+   "hi": "यदि sin θ = 3/5 है, तो cos θ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "5/4",
+    "4/5",
+    "$\\frac{\\sqrt{3}}{2}$"
+   ],
+   "hi": [
+    "3/5",
+    "5/4",
+    "4/5",
+    "$\\frac{\\sqrt{3}}{2}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use sin²+cos²=1",
+   "keyConcept": "Trigonometric identity",
+   "en": "cosθ = √(1−9/25) = 4/5.",
+   "hi": "cosθ = √(1−9/25) = 4/5।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 48,
+  "setNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Simplify: $\\tan^4\\theta+\\tan^2\\theta$",
+   "hi": "$\\tan^4\\theta+\\tan^2\\theta$ को सरल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\sec^4\\theta+2\\sec^2\\theta$",
+    "$\\sec^4\\theta-2\\sec^2\\theta$",
+    "$\\sec^4\\theta-\\sec^2\\theta$",
+    "$\\sec^4\\theta+\\sec^2\\theta$"
+   ],
+   "hi": [
+    "$\\sec^4\\theta+2\\sec^2\\theta$",
+    "$\\sec^4\\theta-2\\sec^2\\theta$",
+    "$\\sec^4\\theta-\\sec^2\\theta$",
+    "$\\sec^4\\theta+\\sec^2\\theta$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "tan² = sec²-1",
+   "keyConcept": "Trigonometric identity",
+   "en": "tan⁴θ+tan²θ = tan²θ(sec²θ) = (sec²θ−1)sec²θ = sec⁴θ−sec²θ.",
+   "hi": "tan⁴θ+tan²θ = tan²θ(sec²θ) = (sec²θ−1)sec²θ = sec⁴θ−sec²θ।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 46,
+  "setNo": 96,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "The angle of elevation of the top of a tower from a point on the ground 48 m from the foot of the tower is 30°. Find the height of the tower in metres.",
+   "hi": "एक मीनार के पाद से भूमि पर 48 m की दूरी पर स्थित एक बिंदु से मीनार के शीर्ष का उन्नयन कोण 30° है। मीनार की ऊँचाई मीटर में ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$16\\sqrt{3}$",
+    "$14\\sqrt{3}$",
+    "$12\\sqrt{3}$",
+    "$4\\sqrt{3}$"
+   ],
+   "hi": [
+    "$16\\sqrt{3}$",
+    "$14\\sqrt{3}$",
+    "$12\\sqrt{3}$",
+    "$4\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan30°",
+   "keyConcept": "tan30° = height÷48",
+   "en": "Height = 48×tan30° = 48/√3 = 16√3 m.",
+   "hi": "ऊँचाई = 48×tan30° = 48/√3 = 16√3 m।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 50,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of $\\sec^218^\\circ-\\cot^272^\\circ+\\sin^230^\\circ+\\operatorname{cosec}^260^\\circ-\\operatorname{cosec}^218^\\circ+\\tan^272^\\circ$.",
+   "hi": "$\\sec^218^\\circ-\\cot^272^\\circ+\\sin^230^\\circ+\\operatorname{cosec}^260^\\circ-\\operatorname{cosec}^218^\\circ+\\tan^272^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{12}{19}$",
+    "$\\frac{19}{12}$",
+    "$\\frac{19}{10}$",
+    "$\\frac{10}{19}$"
+   ],
+   "hi": [
+    "$\\frac{12}{19}$",
+    "$\\frac{19}{12}$",
+    "$\\frac{19}{10}$",
+    "$\\frac{10}{19}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use complementary angles",
+   "keyConcept": "cot72=tan18, cosec60 etc.; sec²−tan²=1",
+   "en": "sec²18−cot²72 = sec²18−tan²18 = 1; tan²72−cosec²18 = cot²18−cosec²18 = −1; sin²30+cosec²60 = 1/4+4/3 = 19/12. Total = 19/12.",
+   "hi": "सर्वसमिकाओं से व्यंजक सरल होकर 19/12 बनता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 47,
+  "setNo": 98,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Let A and B be the angles of regular polygons of sides 8 and 10 respectively. Then what is the value of $\\sin^2\\left(\\frac{A}{3}\\right)+\\cos^3\\left(\\frac{5B}{6}\\right)$?",
+   "hi": "मान लीजिए A और B क्रमशः 8 और 10 भुजाओं वाले सम बहुभुजों के कोण हैं। तो $\\sin^2\\left(\\frac{A}{3}\\right)+\\cos^3\\left(\\frac{5B}{6}\\right)$ का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3}{8}$",
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{8}$",
+    "$\\frac{1}{4}$"
+   ],
+   "hi": [
+    "$\\frac{3}{8}$",
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{8}$",
+    "$\\frac{1}{4}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Interior angles of polygons",
+   "keyConcept": "A=135°, B=144°",
+   "en": "sin²(45°)+cos³(120°) = 1/2 + (−1/2)³ = 1/2−1/8 = 3/8.",
+   "hi": "sin²(45°)+cos³(120°) = 1/2−1/8 = 3/8।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 29,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "In a race, an athlete covers a distance of 450 m in 150 sec in the first lap. He covers the second lap of the same distance in 75 sec. What is the average speed (in m/sec) of the athlete?",
+   "hi": "एक दौड़ में, एक एथलीट पहले लैप में 150 सेकंड में 450 मीटर की दूरी तय करता है। वह उसी दूरी के दूसरे लैप को 75 सेकंड में तय करता है। एथलीट की औसत चाल (m/sec में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "11",
+    "4",
+    "10",
+    "5"
+   ],
+   "hi": [
+    "11",
+    "4",
+    "10",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Average speed total",
+   "keyConcept": "Total distance 900 m, total time 225 s",
+   "en": "Average speed =900÷225=4 m/sec.",
+   "hi": "औसत चाल =900÷225=4 m/sec।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 49,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "Find the value of: $\\cos^230^\\circ+\\cos^260^\\circ+\\cos^290^\\circ$",
+   "hi": "$\\cos^230^\\circ+\\cos^260^\\circ+\\cos^290^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1.25",
+    "2",
+    "1",
+    "1.5"
+   ],
+   "hi": [
+    "1.25",
+    "2",
+    "1",
+    "1.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Standard trig values",
+   "keyConcept": "cos30=√3/2, cos60=1/2, cos90=0",
+   "en": "Sum =3/4+1/4+0=1.",
+   "hi": "योग =3/4+1/4+0=1।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 45,
+  "setNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{3}{4}$ and $\\theta$ is an acute angle, find the value of $\\operatorname{cosec}\\theta$.",
+   "hi": "यदि $\\tan\\theta=\\frac{3}{4}$ है और $\\theta$ एक न्यून कोण है, तो $\\operatorname{cosec}\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{3}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{5}{2}$",
+    "$\\frac{3}{5}$"
+   ],
+   "hi": [
+    "$\\frac{5}{3}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{5}{2}$",
+    "$\\frac{3}{5}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trig triangle",
+   "keyConcept": "tanθ=3/4 → sides 3,4,5",
+   "en": "cosecθ = hypotenuse/opposite =5/3.",
+   "hi": "cosecθ = कर्ण/लंब =5/3।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 33,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Trigonometry",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If sec2A + cosec2A = 13, and A is an acute angle, then find the value of tan2A + cot2A.",
+   "hi": "यदि sec2A + cosec2A = 13 है, तथा A एक न्यून कोण है, तो tan2A + cot2A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11",
+    "12",
+    "15",
+    "9"
+   ],
+   "hi": [
+    "11",
+    "12",
+    "15",
+    "9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Trig identities",
+   "keyConcept": "sec²+cosec²=2+tan²+cot²",
+   "en": "tan²A+cot²A =13−2=11.",
+   "hi": "tan²A+cot²A =13−2=11।"
+  }
+ }
+]
