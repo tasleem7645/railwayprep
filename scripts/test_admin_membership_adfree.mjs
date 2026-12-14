@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isAdFreeUser } from '../src/utils/passType.js';
+import { applyQuestionOverridesToList } from '../src/utils/cmsBridge.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -49,4 +50,65 @@ test('SQL migration & Admin drill-down components preserve strict rules and cont
   const addons = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminAddons.jsx'), 'utf8');
   assert.ok(addons.includes('AdminDrilldownPanel'));
   assert.ok(addons.includes('live_students_15m'));
+});
+
+test('applyQuestionOverridesToList patches static questions, hides flagged items, and leaves others untouched', () => {
+  const sampleQs = [
+    { id: 1, question: { en: 'Old Q1', hi: 'Old H1' }, options: { en: ['A', 'B', 'C', 'D'], hi: ['A', 'B', 'C', 'D'] }, correctIndex: 0, explanation: { en: 'Old E1', hi: 'Old E1' } },
+    { id: 2, question: { en: 'Bad Q2', hi: 'Bad H2' }, options: ['X', 'Y', 'Z', 'W'], correctIndex: 1 },
+    { id: 3, question: { en: 'Keep Q3', hi: 'Keep H3' }, options: { en: ['P', 'Q', 'R', 'S'], hi: ['P', 'Q', 'R', 'S'] }, correctIndex: 2 },
+  ];
+  const overrides = [
+    {
+      question_uid: 'alp-cbt1-s1::1',
+      question_en: 'Fixed Q1',
+      options_en: ['A1', 'B1', 'C1', 'D1'],
+      correct_index: 3,
+      explanation_en: 'Updated explanation',
+      is_hidden: false,
+    },
+    {
+      question_uid: 'alp-cbt1-s1::2',
+      is_hidden: true,
+    },
+  ];
+
+  // Empty overrides returns list unmodified
+  assert.deepEqual(applyQuestionOverridesToList('alp-cbt1-s1', sampleQs, []), sampleQs);
+
+  const patched = applyQuestionOverridesToList('alp-cbt1-s1', sampleQs, overrides);
+  assert.equal(patched.length, 2);
+  assert.equal(patched[0].question.en, 'Fixed Q1');
+  assert.deepEqual(patched[0].options.en, ['A1', 'B1', 'C1', 'D1']);
+  assert.equal(patched[0].correctIndex, 3);
+  assert.equal(patched[0]._overridden, true);
+  assert.equal(patched[1].id, 3);
+  assert.equal(patched[1].question.en, 'Keep Q3');
+});
+
+test('Admin Full Access V3 SQL migration, views, and live pricing/maintenance hooks are completely wired', () => {
+  const sqlV3 = fs.readFileSync(path.join(rootDir, 'supabase', 'migrations', '20261214_admin_full_access_v3.sql'), 'utf8');
+  for (const fn of ['question_overrides', 'admin_manual_payment', 'admin_rollback_payment', 'admin_student_360', 'admin_bulk_action', 'admin_growth_funnel']) {
+    assert.ok(sqlV3.includes(fn), `Missing SQL symbol: ${fn}`);
+  }
+
+  const panel = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminPanel.jsx'), 'utf8');
+  for (const token of [
+    'AdminStudent360Modal', 'AdminGrowthFunnelView', 'AdminOverridesView',
+    'admin_manual_payment', 'admin_rollback_payment', 'admin_bulk_action',
+    'pricing_config', 'maintenance', '360° View',
+  ]) {
+    assert.ok(panel.includes(token), `AdminPanel missing token: ${token}`);
+  }
+
+  assert.ok(fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminStudent360Modal.jsx'), 'utf8').includes('admin_student_360'));
+  assert.ok(fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminGrowthFunnelView.jsx'), 'utf8').includes('admin_growth_funnel'));
+  assert.ok(fs.readFileSync(path.join(rootDir, 'src', 'components', 'AdminOverridesView.jsx'), 'utf8').includes('question_overrides'));
+  assert.ok(fs.readFileSync(path.join(rootDir, 'src', 'components', 'PassProModal.jsx'), 'utf8').includes('sitePricing'));
+  assert.ok(fs.readFileSync(path.join(rootDir, 'src', 'App.jsx'), 'utf8').includes('fetchSiteOverrides'));
+  assert.ok(fs.readFileSync(path.join(rootDir, 'src', 'data', 'testQuestionLoader.js'), 'utf8').includes('applyQuestionOverridesToList'));
+
+  const wf = fs.readFileSync(path.join(rootDir, '.github', 'workflows', 'deploy-supabase-functions.yml'), 'utf8');
+  assert.ok(wf.includes('20261214_admin_membership_and_drilldown.sql'));
+  assert.ok(wf.includes('20261214_admin_full_access_v3.sql'));
 });

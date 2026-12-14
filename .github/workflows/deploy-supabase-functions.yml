@@ -21,6 +21,9 @@ on:
       - 'supabase_wallet_gift_migration.sql'
       - 'supabase_advisor_hardening.sql'
       - 'supabase/migrations/20261213_push_subscriptions.sql'
+      - 'supabase/migrations/20261214_admin_membership_and_drilldown.sql'
+      - 'supabase/migrations/20261214_consent_adsense_and_site_visits.sql'
+      - 'supabase/migrations/20261214_admin_full_access_v3.sql'
   workflow_dispatch:
 
 jobs:
@@ -76,6 +79,9 @@ jobs:
               'supabase_wallet_gift_migration.sql',
               'supabase_advisor_hardening.sql',
               'supabase/migrations/20261213_push_subscriptions.sql',
+              'supabase/migrations/20261214_admin_membership_and_drilldown.sql',
+              'supabase/migrations/20261214_consent_adsense_and_site_visits.sql',
+              'supabase/migrations/20261214_admin_full_access_v3.sql',
           ):
               if not os.path.exists(fname):
                   continue

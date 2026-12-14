@@ -102,9 +102,17 @@ export async function loadTestQuestions(test) {
 
 export async function hydrateTest(test) {
   if (!test) return null;
-  if (Array.isArray(test.questions)) {
-    return test;
-  }
-  const questions = await loadTestQuestions(test);
+  let questions = Array.isArray(test.questions) ? test.questions : await loadTestQuestions(test);
+  try {
+    const overridePromise = Promise.all([
+      import('../lib/supabaseClient'),
+      import('../utils/cmsBridge'),
+    ]).then(async ([{ supabase }, { fetchQuestionOverrides, applyQuestionOverridesToList }]) => {
+      const overrides = await fetchQuestionOverrides(supabase);
+      return applyQuestionOverridesToList(test.id, questions, overrides);
+    });
+    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(questions), 800));
+    questions = await Promise.race([overridePromise, timeoutPromise]);
+  } catch {}
   return { ...test, questions };
 }

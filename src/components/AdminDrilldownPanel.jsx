@@ -7,6 +7,8 @@ import { isAdFreeUser } from '../utils/passType';
 const METRIC_META = {
   live_students_15m: { title: 'Live Students (Last 15 Mins)', empty: 'No signed-in students active in the last 15 minutes.' },
   active_today: { title: 'Active Students Today', empty: 'No signed-in student heartbeats recorded today yet.' },
+  site_visits_today: { title: 'All Site Visits Today (Cookieless)', empty: 'No cookieless site visits recorded today yet.' },
+  site_visits_15m: { title: 'Live All-Browser Traffic (Last 15 Mins)', empty: 'No page visits recorded in the last 15 minutes.' },
   tests_attempted: { title: 'All Recent Test Attempts', empty: 'No test attempts found yet.' },
   tests_today: { title: 'Tests Attempted Today (IST)', empty: 'No tests submitted today yet.' },
   total_users: { title: 'Registered Students Directory', empty: 'No registered users found.' },
@@ -166,6 +168,30 @@ export default function AdminDrilldownPanel({
                       <UserCheck className="inline w-3.5 h-3.5 mr-1" />CRM →
                     </button>
                   )}
+                </div>
+              );
+            }
+
+            if (metric === 'site_visits_today' || metric === 'site_visits_15m') {
+              return (
+                <div key={`${r.page}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-mono font-extrabold text-sm text-[#EA580C] break-all">{r.page || '/'}</p>
+                    <p className="text-xs text-[#33506E] dark:text-[#CBD5E1] mt-1">
+                      Visits: <b>{r.visits ?? 0}</b> • Views: <b>{r.pageviews ?? 0}</b> • Last hit: <b>{timeAgoLabel(r.last_hit_at)}</b> ({formatIstDateTime(r.last_hit_at)})
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                    <span className="rounded-full bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80] px-2 py-0.5">
+                      Accepted: {r.consent_granted ?? 0}
+                    </span>
+                    <span className="rounded-full bg-[#E0F2FE] dark:bg-[#0C2D48] text-[#0369A1] dark:text-[#38BDF8] px-2 py-0.5">
+                      Default: {r.consent_default ?? 0}
+                    </span>
+                    <span className="rounded-full bg-[#FEF2F2] dark:bg-[#3B1219] text-[#DC2626] dark:text-[#F87171] px-2 py-0.5">
+                      Rejected: {r.consent_rejected ?? 0}
+                    </span>
+                  </div>
                 </div>
               );
             }

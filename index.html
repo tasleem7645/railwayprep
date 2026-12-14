@@ -20,30 +20,52 @@
          Keep the ID in sync with the VITE_GA_MEASUREMENT_ID fallback in
          src/analytics.js / src/config/monetizationConfig.js. -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <script async data-rp-gtag="1" src="https://www.googletagmanager.com/gtag/js?id=G-QZ0E3GB70N"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       window.gtag = gtag;
       (function () {
-        var analytics = 'denied';
-        var ads = 'denied';
+        var EEA_UK_REGIONS = [
+          'AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU',
+          'IE','IS','IT','LI','LT','LU','MT','NL','NO','PL','PT','RO','SE','SI','SK'
+        ];
+        var saved = null;
         try {
-          var saved = JSON.parse(window.localStorage.getItem('railwayprep_cookie_consent_v1') || 'null');
-          if (saved && saved.prefs) {
-            analytics = saved.prefs.analytics ? 'granted' : 'denied';
-            ads = saved.prefs.ads ? 'granted' : 'denied';
-          } else if (saved && saved.status === 'accepted') {
-            analytics = 'granted';
-            ads = 'granted';
-          }
+          saved = JSON.parse(window.localStorage.getItem('railwayprep_cookie_consent_v1') || 'null');
         } catch (e) {}
-        gtag('consent', 'default', {
-          analytics_storage: analytics,
-          ad_storage: ads,
-          ad_user_data: ads,
-          ad_personalization: ads
-        });
+        if (saved && saved.prefs) {
+          var a = saved.prefs.analytics ? 'granted' : 'denied';
+          var ad = saved.prefs.ads ? 'granted' : 'denied';
+          gtag('consent', 'default', {
+            analytics_storage: a,
+            ad_storage: ad,
+            ad_user_data: ad,
+            ad_personalization: ad
+          });
+        } else if (saved && saved.status) {
+          var v = saved.status === 'accepted' ? 'granted' : 'denied';
+          gtag('consent', 'default', {
+            analytics_storage: v,
+            ad_storage: v,
+            ad_user_data: v,
+            ad_personalization: v
+          });
+        } else {
+          // Strict opt-in default in EEA/UK/Switzerland; granted by default in India/rest of world until rejected.
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            region: EEA_UK_REGIONS
+          });
+          gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted'
+          });
+        }
       })();
       gtag('js', new Date());
       gtag('config', 'G-QZ0E3GB70N', { send_page_view: false, anonymize_ip: true });
@@ -52,6 +74,7 @@
         page_title: document.title
       });
     </script>
+    <script async data-rp-gtag="1" src="https://www.googletagmanager.com/gtag/js?id=G-QZ0E3GB70N"></script>
     <script>
       // Apply the stored site-wide theme before first paint (no flash).
       // Default is light Option A; dark only when the student chose it.

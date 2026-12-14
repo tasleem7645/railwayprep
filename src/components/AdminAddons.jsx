@@ -408,8 +408,10 @@ export default function AdminAddons({
 
   if (view === 'live') {
     const liveCards = [
+      ['site_visits_today', 'All Site Visits (Today)', live?.site_visits_today, `${live?.site_pageviews_today ?? 0} views · ${live?.site_rejected_today ?? 0} cookie-rejected`],
+      ['site_visits_15m', 'Live Browsers (15 min)', live?.site_visits_15m, `${live?.site_pageviews_15m ?? 0} views · Cookieless all-user count`],
       ['live_students_15m', 'Live Students (15 min)', live?.live_students_15m, 'See who is online right now'],
-      ['active_today', 'Active Today', live?.active_today, 'All students active today'],
+      ['active_today', 'Active Today', live?.active_today, 'All signed-in students active today'],
       ['revenue_today', 'Revenue Today', live ? `₹${Number(live.revenue_today_inr || 0).toLocaleString('en-IN')}` : null, 'Today approved payments'],
       ['revenue_total', 'Revenue Total', live ? `₹${Number(live.revenue_total_inr || 0).toLocaleString('en-IN')}` : null, 'All approved sales'],
       ['tests_today', 'Tests Today', live?.tests_today, 'See who attempted today'],

@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import { Crown, Sparkles, Send, Download } from 'lucide-react';
-import { CONSENT_STORAGE_KEY, ensureAdSenseScriptLoaded, hasAnalyticsConsent, isValidAdSensePublisherId } from '../utils/googleServices';
+import { ensureAdSenseScriptLoaded, isValidAdSensePublisherId } from '../utils/googleServices';
 import { isAndroidApp } from '../utils/appUpdateCheck';
 
 export default function AdBanner({
@@ -15,20 +15,10 @@ export default function AdBanner({
   const insRef = useRef(null);
   const pushedRef = useRef(false);
 
-  const [consentAccepted, setConsentAccepted] = useState(() => hasAnalyticsConsent());
-  useEffect(() => {
-    const sync = () => setConsentAccepted(hasAnalyticsConsent());
-    const onStorage = (e) => { if (e.key === CONSENT_STORAGE_KEY) sync(); };
-    window.addEventListener('railwayprep:consent-change', sync);
-    window.addEventListener('storage', onStorage);
-    return () => {
-      window.removeEventListener('railwayprep:consent-change', sync);
-      window.removeEventListener('storage', onStorage);
-    };
-  }, []);
-
   const inAndroidApp = isAndroidApp();
-  const hasValidPub = Boolean(!inAndroidApp && adsense.enabled && !hideAds && consentAccepted && isValidAdSensePublisherId(adsense.publisherId));
+  // Show ads to all non-paid web users once AdSense is configured.
+  // Consent Mode v2 automatically switches between Personalized Ads and Limited/NPA Ads.
+  const hasValidPub = Boolean(!inAndroidApp && adsense.enabled && !hideAds && isValidAdSensePublisherId(adsense.publisherId));
   const resolvedSlotId = String(adsense.slots?.[slot] || adsense.slots?.headerBanner || '').trim();
   const shouldRenderAdUnit = Boolean(hasValidPub && resolvedSlotId && !resolvedSlotId.includes('XXXX'));
 
