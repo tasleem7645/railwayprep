@@ -8,8 +8,8 @@ const HOME_FAQS = [
     a: 'हाँ। प्रत्येक रेलवे परीक्षा (RRB ALP, NTPC Graduate, NTPC UG, Group D व Technician Grade III) का Shift-1 पेपर बिना लॉग-इन के बिल्कुल फ्री है। साथ ही NCERT Class 9 व 10 विज्ञान के सभी टेक्स्ट नोट्स व Daily Rapid Quiz हमेशा 100% फ्री हैं।',
   },
   {
-    q: 'Shifts 2 & 3 और बाकी 2,180+ CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
-    a: `मुफ़्त Student Account (Google या Email Login) बनाते ही सभी परीक्षाओं की Shifts 2 व 3 तुरंत फ्री अनलॉक हो जाती हैं। सभी 2,180+ टेस्ट, 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs अनलॉक करने के लिए आप ₹${MONETIZATION_CONFIG.payments.passProPrice}/वर्ष का Pass Pro ले सकते हैं या 4 दोस्तों को रेफ़र करके 90 दिन का Pass Pro फ्री पा सकते हैं।`,
+    q: 'Shifts 2 & 3 और बाकी 2,280+ CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
+    a: `मुफ़्त Student Account (Google या Email Login) बनाते ही सभी परीक्षाओं की Shifts 2 व 3 तुरंत फ्री अनलॉक हो जाती हैं। सभी 2,280+ टेस्ट, 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs अनलॉक करने के लिए आप ₹${MONETIZATION_CONFIG.payments.passProPrice}/वर्ष का Pass Pro ले सकते हैं या 4 दोस्तों को रेफ़र करके 90 दिन का Pass Pro फ्री पा सकते हैं।`,
   },
   {
     q: 'क्या सभी प्रश्न हिंदी और English (Bilingual) दोनों भाषाओं में उपलब्ध हैं?',
