@@ -900,7 +900,7 @@ export default function UserDashboardModal({
                         <span>₹49<span className="text-sm font-semibold text-[#5B6570]">/year</span></span>
                       )}
                     </div>
-                    <div className="text-[13px] text-[#5B6570] mt-1">2,180+ Mock Tests · 21,483+ PYQs</div>
+                    <div className="text-[13px] text-[#5B6570] mt-1">2,280+ Mock Tests · 21,483+ PYQs</div>
                     {hasPassPro && profile && (
                       <div className="mt-3 max-w-md"><PassDaysRemaining profile={profile} onRenew={() => { onClose(); onOpenPassPro(); }} /></div>
                     )}
@@ -973,7 +973,7 @@ export default function UserDashboardModal({
                     <div className="mt-2 h-2 rounded-full bg-[#EEF5FC] overflow-hidden" aria-hidden="true">
                       <div className="h-full rounded-full bg-[#C24E0A]" style={{ width: `${latestAttempt ? Math.min(100, Math.max(4, Number(latestAttempt.accuracy) || 0)) : 0}%` }} />
                     </div>
-                    <div className="mt-1.5 text-xs text-[#5B6570]">{latestAttempt ? `Last attempted ${new Date(latestAttempt.created_at).toLocaleDateString('en-IN')}` : '2,180+ mock tests are ready when you are.'}</div>
+                    <div className="mt-1.5 text-xs text-[#5B6570]">{latestAttempt ? `Last attempted ${new Date(latestAttempt.created_at).toLocaleDateString('en-IN')}` : '2,280+ mock tests are ready when you are.'}</div>
                   </div>
                   <button
                     type="button"
@@ -1431,7 +1431,7 @@ export default function UserDashboardModal({
 
                     <div className="grid grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`Practise 2,180+ free Railway ALP, NTPC and Group D mock tests in a real TCS iON CBT-style interface. Join using my invite link:\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`Practise 2,280+ free Railway ALP, NTPC and Group D mock tests in a real TCS iON CBT-style interface. Join using my invite link:\n${window.location.origin}/?ref=${profile.referral_code}`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'whatsapp' })}
@@ -1441,7 +1441,7 @@ export default function UserDashboardModal({
                         <span>Share on WhatsApp</span>
                       </a>
                       <a
-                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 2,180+ CBT Mock Tests Free Practice 👇')}`}
+                        href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/?ref=${profile.referral_code}`)}&text=${encodeURIComponent('🚂 Railway ALP / NTPC / Group D 2,280+ CBT Mock Tests Free Practice 👇')}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent('referral_share', { channel: 'telegram' })}
