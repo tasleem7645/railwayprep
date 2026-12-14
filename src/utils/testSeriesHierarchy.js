@@ -32,8 +32,8 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-1 (Stage 1 Prelims)',
         shortLabel: 'CBT-1',
         patternInfo: '75 Qs • 60 Mins • -1/3 Negative Marking (Qualifying)',
-        years: ['2026', '2025'],
-        modes: ['full', 'sectional', 'subject'],
+        years: ['2026', '2025', '2024'],
+        modes: ['full', 'sectional', 'chapter', 'subject'],
       },
       {
         key: 'cbt2-a',
@@ -79,7 +79,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2024',
         label: '2024 Exam Cycle (CEN 01/2024)',
         shortLabel: '2024 (CEN 01/24)',
-        subtitle: 'CBT-2 held 02 & 06 May 2025 • Part A 4 Shifts + Part B 47 Trade Papers + Chapter-wise Sets',
+        subtitle: 'CBT-1 held 25–29 Nov 2024 (15 Shifts) • CBT-2 Part A 4 Shifts + Part B 47 Trade Papers + Chapter-wise Sets',
       },
     ],
   },
@@ -251,6 +251,15 @@ export function resolveSectionKey(test) {
     if (s.includes('general awareness')) return 'ga';
     if (s.includes('science')) return 'science';
   }
+  // ALP 2024 CBT-1 chapter titles can contain other subjects' keywords;
+  // resolve strictly from its section like JE.
+  if (id.startsWith('rrb-alp-2024-cbt1-')) {
+    const s = String(test.sections?.[0] || '').toLowerCase();
+    if (s.includes('math')) return 'maths';
+    if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
+    if (s.includes('general awareness')) return 'ga';
+    if (s.includes('science')) return 'science';
+  }
   const title = String(test.title || '').toLowerCase();
   const sec = String(test.section || test.sections?.[0]?.name || test.sections?.[0] || '').toLowerCase();
 
@@ -281,6 +290,11 @@ export function classifyCatalogTest(test) {
   // CBT-1/CBT-2 rules so JE tests never mix into ALP.
   if (ey === 'je-2024-cbt1' || String(test.id || '').startsWith('rrb-je-2024-cbt1-')) {
     return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
+  }
+
+  // CEN 01/2024 CBT-1 (held 25-29 Nov 2024) stays in the 2024 cycle.
+  if (ey === 'alp-2024-cbt1' || String(test.id || '').startsWith('rrb-alp-2024-cbt1-')) {
+    return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
   }
 
   // CEN 01/2024 CBT-2 Part B (15 ITI trades, held May 2025) stays in the
@@ -411,6 +425,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'tech3' || k === 'tech3-2024') {
     return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'alp-2024-cbt1') {
+    return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'alp-2024-cbt2-part-b' || k === 'alp-2024-part-b') {
     return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-b', modeKey: null, sectionKey: null, tradeKey: null };

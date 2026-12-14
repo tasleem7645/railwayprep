@@ -1,8 +1,8 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 2,184-test catalog loads lazily on first interaction, idle, or non-home navigation.
+// Full 2,288-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 2184,
+  total: 2288,
   '2026': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -15,15 +15,15 @@ export const HOME_CATALOG_COUNTS = {
   'cbt2-part-b': 77,
 };
 
-// Real per-exam counts from the full catalog (2,184 tests, verified 2026-12-14):
+// Real per-exam counts from the full catalog (2,288 tests, verified 2026-12-14):
 // NTPC = grad 2025 (144) + grad 2024 (282) + UG 2025 (368) = 794; ALP = inline
-// (86) + 2024 CBT-2 Part A (44) + Part B trades (30) + 2024 Part B (195) = 355;
-// Group D = 52 (2025) + 723 (2024: 101 full + 404 sectional + 218 chapter part
-// tests in 34 chapters) = 775; Technician = 115; JE = 2024 CBT-1 (77) + 2025
-// CBT-1 (68) = 145. RPF has no dedicated mock track yet (PYQ practice sets only).
+// (86) + 2024 CBT-2 Part A (44) + Part B trades (30) + 2024 Part B (195)
+// + 2024 CBT-1 (104: 15 full + 60 sectional + 29 chapter) = 459;
+// Group D = 52 (2025) + 723 (2024) = 775; Technician = 115; JE = 145.
+// Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 794,
-  alp: 355,
+  alp: 459,
   groupd: 775,
   technician: 115,
   je: 145,
