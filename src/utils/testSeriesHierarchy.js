@@ -1,22 +1,15 @@
-/**
- * Structured, Box-by-Box Test Series Hierarchy:
- *   Level 1: Exam (RRB ALP / NTPC Graduate / NTPC UG / Group D / Technician Gr-III)
- *   Level 2: Stage (e.g. ALP: CBT-1 | CBT-2 Part A | CBT-2 Part B | CBAT)
- *   Level 3: Year / Cycle (2026 CEN 01/2025 | 2025 CEN 01/2024 | All Years etc.)
- *   Level 4: Format / Mode (Full Mock Papers | Sectional Tests | Subject Practice)
- *   Level 5: Subject (for Sectionals) / ITI Trade (for CBT-2 Part B)
- *   Level 6: Exact Filtered Test List
- */
+// Normalized 5-Level Nested Test Series Hierarchy:
+// Exam -> Year / Cycle -> CBT Stage -> Mode (Full / Sectional / Subject -> Chapter -> Topic / Study Notes)
 
 export const SECTION_LABELS = {
-  maths: { label: 'Mathematics', short: 'Maths' },
-  reasoning: { label: 'Reasoning & Intelligence', short: 'Reasoning' },
-  science: { label: 'General Science & GK', short: 'Science & GK' },
-  bse: { label: 'Basic Science & Engineering', short: 'BSE & Drawing' },
-  gk: { label: 'Static GK & Science', short: 'GK & Science' },
-  ga: { label: 'General Awareness', short: 'General Awareness' },
-  ca: { label: 'Current Affairs Express', short: 'Current Affairs' },
-  general: { label: 'General Sectional', short: 'Sectional' },
+  maths: { label: 'Mathematics', icon: '📐', short: 'Maths' },
+  reasoning: { label: 'Reasoning & Intelligence', icon: '🧠', short: 'Reasoning' },
+  science: { label: 'General Science (NCERT)', icon: '🔬', short: 'Science' },
+  bse: { label: 'Basic Science & Engineering', icon: '⚙️', short: 'BSE & Drawing' },
+  gk: { label: 'GK & General Science', icon: '🏛️', short: 'GK & Science' },
+  ga: { label: 'General Awareness', icon: '🌍', short: 'General Awareness' },
+  ca: { label: 'Current Affairs Express', icon: '📰', short: 'Current Affairs' },
+  general: { label: 'Subject Sectional', icon: '📚', short: 'Sectional' },
 };
 
 export const EXAM_CATALOG_DEFS = [
@@ -24,225 +17,325 @@ export const EXAM_CATALOG_DEFS = [
     key: 'alp',
     title: 'RRB ALP (Assistant Loco Pilot)',
     shortTitle: 'RRB ALP',
-    badge: 'CEN 01/2025 & 01/2024',
-    sublabel: 'CBT-1, CBT-2 Part A, 15 ITI Trades Part B & CBAT Psycho',
-    stages: [
-      {
-        key: 'cbt1',
-        label: 'CBT-1 (Stage 1 Prelims)',
-        shortLabel: 'CBT-1',
-        patternInfo: '75 Qs • 60 Mins • -1/3 Negative Marking (Qualifying)',
-        years: ['2026', '2025'],
-        modes: ['full', 'sectional', 'subject'],
-      },
-      {
-        key: 'cbt2-a',
-        label: 'CBT-2 Part A (Merit Decider)',
-        shortLabel: 'CBT-2 Part A',
-        patternInfo: '100 Qs • 90 Mins • Basic Science & Engg + Maths + Reasoning + GA',
-        years: ['2025'],
-        modes: ['full', 'sectional', 'subject'],
-      },
-      {
-        key: 'cbt2-b',
-        label: 'CBT-2 Part B (15 ITI Trades)',
-        shortLabel: 'CBT-2 Part B',
-        patternInfo: '75 Technical Qs • 60 Mins • Qualifying Trade Test',
-        years: ['2025'],
-        isTradeStage: true,
-        modes: ['full'],
-      },
-      {
-        key: 'cbat',
-        label: 'CBAT / Psycho (Stage 3)',
-        shortLabel: 'CBAT Psycho',
-        patternInfo: '5 RDSO Psychometric Batteries • No Negative Marking',
-        years: [],
-        isCbatSimulator: true,
-        modes: ['cbat'],
-      },
-    ],
+    badge: 'CBT-1 + CBT-2 + 15 Trades + CBAT',
+    accent: 'from-teal-500/20 via-slate-900 to-slate-950 border-teal-500/40',
+    pillClass: 'bg-teal-500/20 text-teal-300 border-teal-500/40',
+    icon: '🚆',
+    ncertRecommended: true,
     years: [
       {
         key: '2026',
-        label: '2026 Exam Cycle (CEN 01/2025)',
-        shortLabel: '2026 (CEN 01/25)',
-        subtitle: 'Nov 2026 CBT-1 Official Shifts & Sectionals',
+        label: '2026 Exam Cycle',
+        shortLabel: 'Year 2026',
+        subtitle: 'Latest CBT-1 Shifts, Sectionals & Stage-3 CBAT',
+        cbts: [
+          {
+            key: 'cbt1',
+            label: 'CBT-1 (Stage 1)',
+            shortLabel: 'CBT-1',
+            patternInfo: '75 Qs • 60 Mins • -1/3 Negative Marking (Qualifying)',
+          },
+          {
+            key: 'cbat',
+            label: 'CBAT / Psycho (Stage 3)',
+            shortLabel: 'CBAT Psycho',
+            patternInfo: '5 RDSO Psychometric Batteries • T-Score >= 42 in Each',
+            isCbatSimulator: true,
+          },
+        ],
       },
       {
         key: '2025',
-        label: '2025–26 Exam Cycle (CEN 01/2024)',
-        shortLabel: '2025 (CEN 01/24)',
-        subtitle: 'Feb–Jul 2026 CBT-1, CBT-2 Part A & 15 ITI Trades',
+        label: '2025 Exam Cycle',
+        shortLabel: 'Year 2025',
+        subtitle: 'Previous CBT-1, CBT-2 Part A Merit & Part B 15 ITI Trades',
+        cbts: [
+          {
+            key: 'cbt1',
+            label: 'CBT-1 (Stage 1)',
+            shortLabel: 'CBT-1',
+            patternInfo: '75 Qs • 60 Mins • Bilingual Full Shifts + Sectionals',
+          },
+          {
+            key: 'cbt2-a',
+            label: 'CBT-2 Part A (Merit Decider)',
+            shortLabel: 'CBT-2 Part A',
+            patternInfo: '100 Qs • 90 Mins • Basic Science & Engg + Maths + Reasoning + GA',
+          },
+          {
+            key: 'cbt2-b',
+            label: 'CBT-2 Part B (15 ITI Trades)',
+            shortLabel: 'CBT-2 Trades',
+            patternInfo: '75 Technical Qs • 60 Mins • 35% Qualifying Marks',
+            isTradeStage: true,
+          },
+        ],
+      },
+      {
+        key: '2024',
+        label: '2024 Exam Cycle (CEN 01/2024)',
+        shortLabel: 'Year 2024',
+        subtitle: 'CBT-2 Part A held 02 & 06 May 2025 • 4 Full Shifts + Sectionals + Chapter-wise Sets',
+        cbts: [
+          {
+            key: 'cbt2-a',
+            label: 'CBT-2 Part A (Merit Decider)',
+            shortLabel: 'CBT-2 Part A',
+            patternInfo: '100 Qs • 90 Mins • Basic Science & Engg + Maths + Reasoning + GA',
+          },
+        ],
       },
     ],
   },
   {
     key: 'ntpc-grad',
     title: 'RRB NTPC Graduate (CEN 06/2025 & CEN 05/2024)',
-    shortTitle: 'RRB NTPC Graduate',
-    badge: '426 Tests · 2026 & 2025 Shifts',
-    sublabel: 'Station Master, Goods Train Manager, Chief Commercial Supervisor',
-    stages: [
-      {
-        key: 'cbt1',
-        label: 'CBT-1 Official Answer Keys & Sectionals',
-        shortLabel: 'CBT-1',
-        patternInfo: '100 Qs • 90 Mins • GA 40 • Maths 30 • Reasoning 30',
-        years: ['2026', '2025'],
-        modes: ['full', 'sectional', 'subject'],
-      },
-    ],
+    shortTitle: 'RRB NTPC Grad',
+    badge: 'NEW • 71 Shifts + 355 Sectionals',
+    accent: 'from-violet-500/20 via-slate-900 to-slate-950 border-violet-500/40',
+    pillClass: 'bg-violet-500/20 text-violet-300 border-violet-500/40',
+    icon: '🎖️',
+    ncertRecommended: true,
     years: [
       {
         key: '2026',
-        label: '2026 Shifts (CEN 06/2025 · Mar 2026)',
-        shortLabel: '2026 (CEN 06/25)',
-        subtitle: '24 Full Shifts + 120 Subject Sectionals',
+        label: '2026 CEN 06/2025 CBT-1 Cycle',
+        shortLabel: 'Held Mar 2026',
+        subtitle: 'GA 40 • Maths 30 • Reasoning 30 Bilingual Shift Bank',
+        cbts: [
+          {
+            key: 'cbt1',
+            label: 'CBT-1 (Prelims)',
+            shortLabel: 'CBT-1',
+            patternInfo: '100 Qs • 90 Mins • 24 Full Shifts + 120 Subject Sectionals',
+          },
+        ],
       },
       {
         key: '2025',
-        label: '2025 Shifts (CEN 05/2024 · Jun 2025)',
-        shortLabel: '2025 (CEN 05/24)',
-        subtitle: '47 Full Shifts + 235 Subject Sectionals',
+        label: '2025 CEN 05/2024 CBT-1 Cycle',
+        shortLabel: 'Held Jun 2025',
+        subtitle: 'GA 40 • Maths 30 • Reasoning 30 Bilingual Shift Bank',
+        cbts: [
+          {
+            key: 'cbt1',
+            label: 'CBT-1 (Prelims)',
+            shortLabel: 'CBT-1',
+            patternInfo: '100 Qs • 90 Mins • 47 Full Shifts + 235 Subject Sectionals',
+          },
+        ],
       },
     ],
   },
   {
     key: 'ntpc-ug',
-    title: 'RRB NTPC Undergraduate (12th Level)',
+    title: 'RRB NTPC Undergraduate (CEN 06/2024)',
     shortTitle: 'RRB NTPC UG',
-    badge: '368 Tests · CEN 06/2024',
-    sublabel: '2025 Shifts (Aug–Sep 2025) · Clerk & Trains Clerk',
-    stages: [
-      {
-        key: 'cbt1',
-        label: 'CBT-1 (12th Level)',
-        shortLabel: 'CBT-1',
-        patternInfo: '100 Qs • 90 Mins • GA 40 • Maths 30 • Reasoning 30',
-        modes: ['full', 'sectional', 'subject'],
-      },
-    ],
+    badge: '57 Full Shifts + 311 Sectionals',
+    accent: 'from-sky-500/20 via-slate-900 to-slate-950 border-sky-500/40',
+    pillClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+    icon: '🎓',
+    ncertRecommended: true,
     years: [
       {
-        key: '2025',
-        label: '2025 Shifts (Aug–Sep 2025 · CEN 06/2024)',
-        shortLabel: '2025 (CEN 06/24)',
-        subtitle: '57 Official Full Shifts + 311 Sectionals',
-      },
-    ],
-  },
-  {
-    key: 'groupd',
-    title: 'RRB Group D (Level-1)',
-    shortTitle: 'RRB Group D',
-    badge: '52 Tests · 2025–26 Level-1',
-    sublabel: 'Aug 2026 Shifts · Track Maintainer, Pointsman & Helper',
-    stages: [
-      {
-        key: 'level1',
-        label: 'Level-1 Single Stage CBT',
-        shortLabel: 'Level-1 CBT',
-        patternInfo: '100 Qs • 90 Mins • Science 25 • Maths 25 • Reas 30 • GA 20',
-        modes: ['full', 'sectional', 'subject'],
-      },
-    ],
-    years: [
-      {
-        key: '2025',
-        label: '2025–26 Cycle (Aug 2026 Shifts · CEN 08/2024)',
-        shortLabel: '2025–26 Cycle',
-        subtitle: '48 Official Level-1 Shifts + 4 Sectionals',
+        key: '2024',
+        label: '2024–25 CEN 06/2024 Cycle',
+        shortLabel: 'Year 2024–25',
+        subtitle: 'GA 40 • Maths 30 • Reasoning 30 Bilingual Shift Bank',
+        cbts: [
+          {
+            key: 'cbt1',
+            label: 'CBT-1 (Prelims)',
+            shortLabel: 'CBT-1',
+            patternInfo: '100 Qs • 90 Mins • 57 Full Shifts + Subject Sectionals',
+          },
+        ],
       },
     ],
   },
   {
     key: 'tech3',
-    title: 'RRB Technician Grade-III',
-    shortTitle: 'RRB Technician',
-    badge: '115 Tests · CEN 02/2024',
-    sublabel: 'Dec 2024 Shifts · Heavy 40-Q NCERT Science Weightage',
-    stages: [
-      {
-        key: 'gr3-cbt',
-        label: 'Technician Grade-III CBT',
-        shortLabel: 'Grade-III CBT',
-        patternInfo: '100 Qs • 90 Mins • Science 40 • Maths 25 • Reas 25 • GA 10',
-        modes: ['full', 'sectional', 'subject'],
-      },
-    ],
+    title: 'RRB Technician Grade III (CEN 02/2024)',
+    shortTitle: 'RRB Tech Gr-III',
+    badge: '23 Full Shifts + 92 Sectionals',
+    accent: 'from-cyan-500/20 via-slate-900 to-slate-950 border-cyan-500/40',
+    pillClass: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40',
+    icon: '🔧',
+    ncertRecommended: true,
     years: [
       {
         key: '2024',
-        label: '2024 Shifts (Dec 2024 · CEN 02/2024)',
-        shortLabel: '2024 (CEN 02/24)',
-        subtitle: '23 Full Shifts + 92 Subject Sectionals',
+        label: '2024 CEN 02/2024 Cycle',
+        shortLabel: 'Year 2024',
+        subtitle: 'Science 40 • Maths 25 • Reasoning 25 • GA 10',
+        cbts: [
+          {
+            key: 'gr3-cbt',
+            label: 'Technician Grade-III CBT',
+            shortLabel: 'Single CBT',
+            patternInfo: '100 Qs • 90 Mins • Heavy 40-Q NCERT Science Weightage',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'groupd',
+    title: 'RRB Group D (Level-1 CEN 09/2025)',
+    shortTitle: 'RRB Group D',
+    badge: '48 Full Shifts + Sectionals',
+    accent: 'from-emerald-500/20 via-slate-900 to-slate-950 border-emerald-500/40',
+    pillClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    icon: '🛠️',
+    ncertRecommended: true,
+    years: [
+      {
+        key: '2025',
+        label: '2025 Level-1 Cycle',
+        shortLabel: 'Year 2025',
+        subtitle: '48 Bilingual 100-Q Shifts (Science 25 • Maths 25 • Reas 30 • GA 20)',
+        cbts: [
+          {
+            key: 'level1',
+            label: 'Level-1 Single Stage CBT',
+            shortLabel: 'Level-1 CBT',
+            patternInfo: '100 Qs • 90 Mins • NCERT Class 9–10 Science Core',
+          },
+        ],
       },
     ],
   },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
-  { examId: 'je_dms_04_2026', title: 'RRB JE & DMS (CEN 04/2026)', tag: 'Syllabus & Practice Quizzes', routeTab: 'rrb-je' },
-  { examId: 'rpf_si_constable', title: 'RPF SI & Constable', tag: 'Syllabus & PYQ Practice Sets', routeTab: 'rrb-rpf' },
+  { examId: 'je_dms_04_2026', title: 'RRB JE & DMS (CEN 04/2026)', tag: 'Syllabus & Practice Quizzes' },
+  { examId: 'station_master_08_2026', title: 'RRB Station Master (CEN 08/2026)', tag: 'Syllabus + CBAT Prep' },
+  { examId: 'rpf_si_constable', title: 'RPF SI & Constable', tag: 'Syllabus & Physical Norms' },
 ];
 
 export function resolveSectionKey(test) {
   if (!test) return 'general';
-  if (test.stage === 'CBT-2 Part B' || test.category === 'cbt2-part-b') {
-    return test.tradeKey || test.tradeType || 'trade';
+  if (test.sectionalSubject && SECTION_LABELS[test.sectionalSubject]) {
+    return test.sectionalSubject;
   }
-  if (test.category !== 'sectional') {
-    return 'full';
-  }
-  const id = String(test.id || '').toLowerCase();
-  const title = String(test.title || '').toLowerCase();
-  const sec = String(test.section || test.sections?.[0]?.name || test.sections?.[0] || '').toLowerCase();
-
-  if (id.includes('sec-bse') || title.includes('basic science')) return 'bse';
-  if (id.includes('maths') || title.includes('mathematics') || sec.includes('math')) return 'maths';
-  if (id.includes('reasoning') || title.includes('reasoning') || sec.includes('reason') || sec.includes('intelligence')) return 'reasoning';
-  if (id.includes('sec-gk') || id.includes('-gk') || title.includes('gk & general science') || sec.includes('static gk')) return 'gk';
-  if (id.includes('sec-ca') || id.includes('-ca') || id.includes('-ca-master-') || title.includes('current affairs') || sec.includes('current affairs')) return 'ca';
-  if (id.includes('sec-ga') || id.includes('-ga') || title.includes('general awareness') || sec.includes('general awareness')) return 'ga';
-  if (id.includes('science') || title.includes('general science') || sec.includes('science')) return 'science';
+  const sec0 = String(test.sections?.[0] || test.title || '').toLowerCase();
+  if (sec0.includes('basic science') || sec0.includes('engineering')) return 'bse';
+  if (sec0.includes('current affairs')) return 'ca';
+  if (sec0.includes('general science') || sec0.includes('science')) return 'science';
+  if (sec0.includes('mathematics') || sec0.includes('maths')) return 'maths';
+  if (sec0.includes('reasoning') || sec0.includes('intelligence')) return 'reasoning';
+  if (sec0.includes('general awareness') || sec0.includes('ga')) return 'ga';
   return 'general';
+}
+
+export function modeKeyForCategory(category) {
+  if (category === 'sectional') return 'sectional';
+  if (category === 'chapter-wise') return 'chapter';
+  return 'full';
 }
 
 export function classifyCatalogTest(test) {
   if (!test) return null;
-  const ey = String(test.examYear || '');
-  const examName = String(test.exam || '');
-  const stage = String(test.stage || '');
-  const isSectional = test.category === 'sectional';
-  const modeKey = isSectional ? 'sectional' : 'full';
-  const sectionKey = resolveSectionKey(test);
 
-  if (ey === 'groupd-2025' || examName.includes('Group D')) {
-    return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey, sectionKey };
+  // CEN 01/2024 belongs to the 2024 cycle even though CBT-2 was held in
+  // May 2025. Keep it separate from the 2025 and 2026 ALP cycles.
+  if (test.examYear === 'alp-2024-cbt2' || test.id?.startsWith('rrb-alp-2024-cbt2-')) {
+    return {
+      examKey: 'alp',
+      yearKey: '2024',
+      cbtKey: 'cbt2-a',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  if (ey === 'tech3-2024' || examName.includes('Technician')) {
-    return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey, sectionKey };
+
+  if (test.examYear === 'ntpc-grad-2024' || test.exam?.includes('CEN 05/2024')) {
+    return {
+      examKey: 'ntpc-grad',
+      yearKey: '2025',
+      cbtKey: 'cbt1',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  if (ey === 'ntpc-ug-2025' || examName.includes('NTPC UG')) {
-    return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+
+  if (test.examYear === 'ntpc-grad-2025' || test.exam?.includes('Graduate')) {
+    return {
+      examKey: 'ntpc-grad',
+      yearKey: '2026',
+      cbtKey: 'cbt1',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  if (ey === 'ntpc-grad-2025' || examName.includes('CEN 06/2025')) {
-    return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey, sectionKey };
+
+  if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
+    return {
+      examKey: 'ntpc-ug',
+      yearKey: '2024',
+      cbtKey: 'cbt1',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  if (ey === 'ntpc-grad-2024' || examName.includes('NTPC Graduate')) {
-    return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+
+  if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
+    return {
+      examKey: 'tech3',
+      yearKey: '2024',
+      cbtKey: 'gr3-cbt',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  if (stage === 'CBT-2 Part B' || ey === 'cbt2-part-b') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey };
+
+  if (test.examYear === 'groupd-2025' || test.exam?.includes('Group D')) {
+    return {
+      examKey: 'groupd',
+      yearKey: '2025',
+      cbtKey: 'level1',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  if (stage === 'CBT-2' || ey === 'cbt2') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey, sectionKey };
+
+  if (test.stage === 'CBT-2 Part B' || test.examYear === 'cbt2-part-b') {
+    return {
+      examKey: 'alp',
+      yearKey: '2025',
+      cbtKey: 'cbt2-b',
+      modeKey: 'full',
+      sectionKey: test.tradeKey || 'trade',
+    };
   }
-  if (ey === '2025' || examName === 'RRB ALP 2025') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+
+  if (test.stage === 'CBT-2' || test.examYear === 'cbt2') {
+    return {
+      examKey: 'alp',
+      yearKey: '2025',
+      cbtKey: 'cbt2-a',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
   }
-  return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey, sectionKey };
+
+  if (test.exam === 'RRB ALP 2025' || test.examYear === '2025') {
+    return {
+      examKey: 'alp',
+      yearKey: '2025',
+      cbtKey: 'cbt1',
+      modeKey: modeKeyForCategory(test.category),
+      sectionKey: resolveSectionKey(test),
+    };
+  }
+
+  return {
+    examKey: 'alp',
+    yearKey: '2026',
+    cbtKey: 'cbt1',
+    modeKey: modeKeyForCategory(test.category),
+    sectionKey: resolveSectionKey(test),
+  };
 }
 
 export function buildAnnotatedCatalog(railwayTests = []) {
@@ -252,166 +345,125 @@ export function buildAnnotatedCatalog(railwayTests = []) {
   }));
 }
 
-export function getExamCatalogStats(annotatedTests = []) {
-  const stats = {};
-  for (const exam of EXAM_CATALOG_DEFS) {
-    const examTests = annotatedTests.filter((item) => item.meta?.examKey === exam.key);
-    const byYear = {};
-    for (const yr of exam.years) {
-      const yTests = examTests.filter((item) => item.meta?.yearKey === yr.key);
-      byYear[yr.key] = {
-        total: yTests.length,
-        full: yTests.filter((item) => item.meta?.modeKey === 'full').length,
-        sectional: yTests.filter((item) => item.meta?.modeKey === 'sectional').length,
+export function getExamCatalogStats(annotatedCatalog = [], isGuestDemoTest) {
+  return EXAM_CATALOG_DEFS.map((examDef) => {
+    const items = annotatedCatalog.filter((x) => x.meta?.examKey === examDef.key);
+    const fullCount = items.filter((x) => x.meta.modeKey === 'full').length;
+    const sectionalCount = items.filter((x) => x.meta.modeKey === 'sectional').length;
+    const chapterCount = items.filter((x) => x.meta.modeKey === 'chapter').length;
+    const freeCount = items.filter((x) => isGuestDemoTest?.(x.test)).length;
+
+    const years = examDef.years.map((yr) => {
+      const yrItems = items.filter((x) => x.meta.yearKey === yr.key);
+      const cbts = yr.cbts.map((cbt) => {
+        const cbtItems = yrItems.filter((x) => x.meta.cbtKey === cbt.key);
+        return {
+          ...cbt,
+          totalCount: cbtItems.length,
+          fullCount: cbtItems.filter((x) => x.meta.modeKey === 'full').length,
+          sectionalCount: cbtItems.filter((x) => x.meta.modeKey === 'sectional').length,
+          chapterCount: cbtItems.filter((x) => x.meta.modeKey === 'chapter').length,
+          freeCount: cbtItems.filter((x) => isGuestDemoTest?.(x.test)).length,
+        };
+      });
+      return {
+        ...yr,
+        totalCount: yrItems.length,
+        cbts,
       };
-    }
-    const byStage = {};
-    for (const st of exam.stages) {
-      const sTests = st.isCbatSimulator ? [] : examTests.filter((item) => item.meta?.cbtKey === st.key);
-      byStage[st.key] = {
-        total: sTests.length,
-        full: sTests.filter((item) => item.meta?.modeKey === 'full').length,
-        sectional: sTests.filter((item) => item.meta?.modeKey === 'sectional').length,
-      };
-    }
-    stats[exam.key] = {
-      total: examTests.length,
-      full: examTests.filter((item) => item.meta?.modeKey === 'full').length,
-      sectional: examTests.filter((item) => item.meta?.modeKey === 'sectional').length,
-      byYear,
-      byStage,
-    };
-  }
-  return stats;
-}
+    });
 
-/**
- * Clean deep-link mapping:
- * - null -> Exam Hub (Step 1)
- * - 'alp' -> ALP Stage Boxes (Step 2: CBT-1 | CBT-2 Part A | CBT-2 Part B | CBAT)
- * - 'ntpc-grad' -> NTPC Grad Year Boxes (Step 3: 2026 | 2025)
- * - single-stage single-year exams -> Type Boxes (Step 4: Full | Sectional | Subject)
- */
-export function mapTrackKeyToNestedState(trackKey) {
-  const k = String(trackKey || '').toLowerCase();
-  if (!k) {
-    return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'all') {
-    return { examKey: 'all', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'ntpc-grad') {
-    return { examKey: 'ntpc-grad', yearKey: null, cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'ntpc-grad-2025' || k === 'ntpc-grad-2026') {
-    return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'ntpc-grad-2024') {
-    return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'ntpc-ug' || k === 'ntpc-ug-2025' || k === 'ntpc-ug-2024') {
-    return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'groupd' || k === 'groupd-2025') {
-    return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'tech3' || k === 'tech3-2024') {
-    return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'cbt2-part-b' || k === 'alp-cbt2-b') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
-  }
-  if (k === 'cbt2' || k === 'alp-cbt2-a') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'cbat' || k === 'alp-cbat') {
-    return { examKey: 'alp', yearKey: 'all', cbtKey: 'cbat', modeKey: 'cbat', sectionKey: null, tradeKey: null };
-  }
-  if (k === '2025' || k === 'alp-2025') {
-    return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === '2026' || k === 'alp-2026') {
-    return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'alp') {
-    return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
-}
-
-export function getInitialSelectionForExam(examKey) {
-  return mapTrackKeyToNestedState(examKey);
-}
-
-/**
- * Normalize selection WITHOUT auto-collapsing null drilldown levels, so every
- * box step (Exam -> Stage -> Year -> Type -> Subject/Trade -> Tests) works
- * cleanly with the browser URL & Back button.
- */
-export function normalizeSelection(raw) {
-  if (!raw || !raw.examKey) {
-    return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (raw.examKey === 'all') {
     return {
-      examKey: 'all',
-      yearKey: raw.yearKey || null,
-      cbtKey: raw.cbtKey || null,
-      modeKey: raw.modeKey || null,
-      sectionKey: raw.sectionKey || null,
-      tradeKey: raw.tradeKey || null,
+      ...examDef,
+      totalCount: items.length,
+      fullCount,
+      sectionalCount,
+      chapterCount,
+      freeCount,
+      years,
     };
-  }
+  });
+}
 
-  const def = EXAM_CATALOG_DEFS.find((e) => e.key === raw.examKey);
+export function mapTrackKeyToNestedState(trackKey) {
+  switch (trackKey) {
+    case '2026':
+    case 'alp-2026':
+      return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case '2025':
+    case 'alp-2025':
+      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'cbt2':
+      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'alp-2024-cbt2':
+    case 'alp-2024':
+      return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-a', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'cbt2-part-b':
+      return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'alp-cbat':
+      return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbat', modeKey: 'cbat', sectionKey: null, tradeKey: null };
+    case 'ntpc-grad-2025':
+      return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'ntpc-grad-2024':
+      return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'ntpc-ug-2025':
+      return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'groupd-2025':
+      return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'tech3-2024':
+      return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey: 'full', sectionKey: null, tradeKey: null };
+    case 'alp':
+    case 'ntpc-grad':
+    case 'ntpc-ug':
+    case 'groupd':
+    case 'tech3':
+      return getInitialSelectionForExam(trackKey);
+    default:
+      return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  }
+}
+
+// Preselected exam lands directly on its mock list: latest year cycle +
+// primary CBT stage + Full Length. Year/CBT/mode stay changeable via the
+// chip rows above the list (no folder screens to tap through).
+export function getInitialSelectionForExam(examKey) {
+  const def = EXAM_CATALOG_DEFS.find((e) => e.key === examKey);
   if (!def) {
-    return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+    return { examKey: null, yearKey: null, cbtKey: null, modeKey: 'full', sectionKey: null, tradeKey: null };
   }
-
-  // Stage: keep null if exam has >1 stage (so ALP shows Stage Boxes first!),
-  // or auto-resolve the single stage for 1-stage exams.
-  let cbtKey = raw.cbtKey || null;
-  if (cbtKey && cbtKey !== 'all' && !def.stages.some((s) => s.key === cbtKey)) {
-    cbtKey = null;
-  }
-  if (!cbtKey && def.stages.length === 1) {
-    cbtKey = def.stages[0].key;
-  }
-
-  const stageObj = cbtKey && cbtKey !== 'all' ? def.stages.find((s) => s.key === cbtKey) : null;
-
-  // Year: normalize legacy params, auto-fill ONLY if this exam has 1 year
-  let yearKey = raw.yearKey || null;
-  if (def.key === 'ntpc-ug' && (yearKey === '2024' || yearKey === 'all')) yearKey = '2025';
-  if (def.key === 'groupd' && (yearKey === '2026' || yearKey === 'all')) yearKey = '2025';
-  if (def.key === 'tech3' && yearKey === 'all') yearKey = '2024';
-
-  if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {
-    yearKey = null;
-  }
-  if (stageObj && !stageObj.isCbatSimulator && cbtKey && (cbtKey === 'cbt2-a' || cbtKey === 'cbt2-b')) {
-    yearKey = '2025';
-  }
-  if (!yearKey && def.years.length === 1) {
-    yearKey = def.years[0].key;
-  }
-
-  // Mode
-  let modeKey = raw.modeKey || null;
-  if (stageObj?.isCbatSimulator) {
-    modeKey = 'cbat';
-  } else if (stageObj?.isTradeStage && !modeKey) {
-    modeKey = 'full';
-  } else if (modeKey && !['all', 'full', 'sectional', 'subject', 'cbat'].includes(modeKey)) {
-    modeKey = null;
-  }
-
+  const year = def.years[0];
+  const cbt = year.cbts.find((c) => !c.isCbatSimulator && !c.isTradeStage) || year.cbts[0];
   return {
     examKey: def.key,
-    cbtKey,
-    yearKey,
+    yearKey: year.key,
+    cbtKey: cbt.key,
+    modeKey: 'full',
+    sectionKey: null,
+    tradeKey: null,
+  };
+}
+
+// Fill any missing hierarchy level with the same defaults, preserving an
+// explicitly chosen year/CBT/mode (legacy deep links, partial URLs).
+export function normalizeSelection(selection) {
+  if (!selection?.examKey) return selection;
+  const def = EXAM_CATALOG_DEFS.find((e) => e.key === selection.examKey);
+  if (!def) return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
+  const year = def.years.find((y) => y.key === selection.yearKey) || def.years[0];
+  const cbt = year.cbts.find((c) => c.key === selection.cbtKey)
+    || year.cbts.find((c) => !c.isCbatSimulator && !c.isTradeStage)
+    || year.cbts[0];
+  const modeKey = cbt.isCbatSimulator
+    ? 'cbat'
+    : ['full', 'sectional', 'chapter', 'subject', 'notes'].includes(selection.modeKey)
+      ? selection.modeKey
+      : 'full';
+  return {
+    examKey: def.key,
+    yearKey: year.key,
+    cbtKey: cbt.key,
     modeKey,
-    sectionKey: (modeKey === 'sectional' || modeKey === 'all') ? raw.sectionKey || null : null,
-    tradeKey: (stageObj?.isTradeStage || cbtKey === 'cbt2-b') ? raw.tradeKey || null : null,
+    sectionKey: ['sectional', 'chapter'].includes(modeKey) ? selection.sectionKey || null : null,
+    tradeKey: cbt.isTradeStage && modeKey === 'full' ? selection.tradeKey || null : null,
   };
 }

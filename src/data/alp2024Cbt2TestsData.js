@@ -2,7 +2,7 @@
 // 5 source-incomplete questions are labelled practice replacements in the question data.
 export const ALP2024_CBT2_PART_A_TESTS = [
   {
-    id: 'rrb-alp-2024-cbt2-part-a-mock-01', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-mock-01', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (02 May 2025 Shift 1)',
     subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
@@ -13,7 +13,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json' }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s1', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s1', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (02 May 2025 Shift 1)',
     subTitle: '40 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
@@ -23,7 +23,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s1', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s1', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Maths Sectional (02 May 2025 Shift 1)',
     subTitle: '25 Questions • Maths • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Maths', badgeColor: 'indigo',
@@ -33,7 +33,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s1', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s1', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Reasoning Sectional (02 May 2025 Shift 1)',
     subTitle: '25 Questions • Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Reasoning', badgeColor: 'purple',
@@ -43,7 +43,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s1', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s1', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (02 May 2025 Shift 1)',
     subTitle: '10 Questions • General Awareness • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
@@ -53,7 +53,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-mock-02', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-mock-02', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (02 May 2025 Shift 2)',
     subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
@@ -64,7 +64,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json' }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s2', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (02 May 2025 Shift 2)',
     subTitle: '40 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
@@ -74,7 +74,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s2', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Maths Sectional (02 May 2025 Shift 2)',
     subTitle: '25 Questions • Maths • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Maths', badgeColor: 'indigo',
@@ -84,7 +84,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s2', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Reasoning Sectional (02 May 2025 Shift 2)',
     subTitle: '25 Questions • Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Reasoning', badgeColor: 'purple',
@@ -94,7 +94,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s2', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (02 May 2025 Shift 2)',
     subTitle: '10 Questions • General Awareness • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
@@ -104,7 +104,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-mock-03', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-mock-03', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (06 May 2025 Shift 1)',
     subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
@@ -115,7 +115,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json' }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s3', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s3', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (06 May 2025 Shift 1)',
     subTitle: '40 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
@@ -125,7 +125,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s3', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s3', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Maths Sectional (06 May 2025 Shift 1)',
     subTitle: '25 Questions • Maths • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Maths', badgeColor: 'indigo',
@@ -135,7 +135,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s3', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s3', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Reasoning Sectional (06 May 2025 Shift 1)',
     subTitle: '25 Questions • Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Reasoning', badgeColor: 'purple',
@@ -145,7 +145,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s3', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s3', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (06 May 2025 Shift 1)',
     subTitle: '10 Questions • General Awareness • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
@@ -155,7 +155,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-mock-04', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-mock-04', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (06 May 2025 Shift 2)',
     subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
@@ -166,7 +166,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json' }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s4', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s4', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (06 May 2025 Shift 2)',
     subTitle: '40 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
@@ -176,7 +176,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s4', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s4', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Maths Sectional (06 May 2025 Shift 2)',
     subTitle: '25 Questions • Maths • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Maths', badgeColor: 'indigo',
@@ -186,7 +186,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s4', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s4', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Reasoning Sectional (06 May 2025 Shift 2)',
     subTitle: '25 Questions • Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Reasoning', badgeColor: 'purple',
@@ -196,7 +196,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s4', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s4', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (06 May 2025 Shift 2)',
     subTitle: '10 Questions • General Awareness • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
@@ -206,7 +206,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-basic-electricity', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-basic-electricity', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Basic Electricity Chapter-wise Set',
     subTitle: '33 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Basic Electricity', badgeColor: 'blue',
@@ -221,7 +221,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-engineering-drawing', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-engineering-drawing', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Engineering Drawing Chapter-wise Set',
     subTitle: '18 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Engineering Drawing', badgeColor: 'blue',
@@ -236,7 +236,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-heat-and-temperature', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-heat-and-temperature', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Heat and Temperature Chapter-wise Set',
     subTitle: '27 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Heat and Temperature', badgeColor: 'blue',
@@ -251,7 +251,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-occupational-safety-and-workshop-practice', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-occupational-safety-and-workshop-practice', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Occupational Safety and Workshop Practice Chapter-wise Set',
     subTitle: '20 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Occupational Safety and Workshop Practice', badgeColor: 'blue',
@@ -266,7 +266,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-units-and-measurements', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-units-and-measurements', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Units and Measurements Chapter-wise Set',
     subTitle: '25 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Units and Measurements', badgeColor: 'blue',
@@ -281,7 +281,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-work-power-energy-and-motion', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-work-power-energy-and-motion', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Work, Power, Energy and Motion Chapter-wise Set',
     subTitle: '34 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Work, Power, Energy and Motion', badgeColor: 'blue',
@@ -296,7 +296,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-computer-it-and-e-governance', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-computer-it-and-e-governance', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Computer, IT and E-Governance Chapter-wise Set',
     subTitle: '18 Questions • All 4 Shifts • General Awareness • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Computer, IT and E-Governance', badgeColor: 'blue',
@@ -311,7 +311,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-environment-energy-and-general-awareness', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-environment-energy-and-general-awareness', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Environment, Energy and General Awareness Chapter-wise Set',
     subTitle: '22 Questions • All 4 Shifts • General Awareness • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Environment, Energy and General Awareness', badgeColor: 'blue',
@@ -326,7 +326,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-analogy-odd-one-out-and-number-patterns', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-analogy-odd-one-out-and-number-patterns', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Analogy, Odd One Out and Number Patterns Chapter-wise Set',
     subTitle: '18 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Analogy, Odd One Out and Number Patterns', badgeColor: 'blue',
@@ -341,7 +341,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-coding-decoding-and-blood-relations', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-coding-decoding-and-blood-relations', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Coding-Decoding and Blood Relations Chapter-wise Set',
     subTitle: '13 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Coding-Decoding and Blood Relations', badgeColor: 'blue',
@@ -356,7 +356,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-mathematical-operations-direction-and-di', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-mathematical-operations-direction-and-di', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Mathematical Operations, Direction and DI Chapter-wise Set',
     subTitle: '15 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Mathematical Operations, Direction and DI', badgeColor: 'blue',
@@ -371,7 +371,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-seating-and-floor-arrangement', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-seating-and-floor-arrangement', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Seating and Floor Arrangement Chapter-wise Set',
     subTitle: '14 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Seating and Floor Arrangement', badgeColor: 'blue',
@@ -386,7 +386,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-series-and-letter-patterns', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-series-and-letter-patterns', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Series and Letter Patterns Chapter-wise Set',
     subTitle: '29 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Series and Letter Patterns', badgeColor: 'blue',
@@ -401,7 +401,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-syllogism-and-statements', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-syllogism-and-statements', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Syllogism and Statements Chapter-wise Set',
     subTitle: '9 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Syllogism and Statements', badgeColor: 'blue',
@@ -416,7 +416,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-algebra-and-equations', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-algebra-and-equations', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Algebra and Equations Chapter-wise Set',
     subTitle: '13 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Algebra and Equations', badgeColor: 'blue',
@@ -431,7 +431,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-average-ages-and-statistics', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-average-ages-and-statistics', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Average, Ages and Statistics Chapter-wise Set',
     subTitle: '9 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Average, Ages and Statistics', badgeColor: 'blue',
@@ -446,7 +446,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-mensuration-and-geometry', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-mensuration-and-geometry', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Mensuration and Geometry Chapter-wise Set',
     subTitle: '13 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Mensuration and Geometry', badgeColor: 'blue',
@@ -461,7 +461,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-number-system-and-simplification', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-number-system-and-simplification', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Number System and Simplification Chapter-wise Set',
     subTitle: '7 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Number System and Simplification', badgeColor: 'blue',
@@ -476,7 +476,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-percentage-profit-loss-and-discount', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-percentage-profit-loss-and-discount', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Percentage, Profit & Loss and Discount Chapter-wise Set',
     subTitle: '29 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Percentage, Profit & Loss and Discount', badgeColor: 'blue',
@@ -491,7 +491,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-ratio-and-proportion', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-ratio-and-proportion', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Ratio and Proportion Chapter-wise Set',
     subTitle: '6 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Ratio and Proportion', badgeColor: 'blue',
@@ -506,7 +506,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-simple-and-compound-interest', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-simple-and-compound-interest', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Simple and Compound Interest Chapter-wise Set',
     subTitle: '3 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Simple and Compound Interest', badgeColor: 'blue',
@@ -521,7 +521,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-time-and-work', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-time-and-work', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Time and Work Chapter-wise Set',
     subTitle: '8 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Time and Work', badgeColor: 'blue',
@@ -536,7 +536,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-time-speed-and-distance', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-time-speed-and-distance', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Time, Speed and Distance Chapter-wise Set',
     subTitle: '9 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Time, Speed and Distance', badgeColor: 'blue',
@@ -551,7 +551,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     ], reindex: true, dedupe: true }
   },
   {
-    id: 'rrb-alp-2024-cbt2-part-a-chapter-trigonometry', examYear: 'cbt2',
+    id: 'rrb-alp-2024-cbt2-part-a-chapter-trigonometry', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Trigonometry Chapter-wise Set',
     subTitle: '3 Questions • All 4 Shifts • Mathematics • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Trigonometry', badgeColor: 'blue',
