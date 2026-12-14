@@ -70,6 +70,8 @@ export default function SidePanel({
   railwayTests = [],
   onResumeTest,
   loadingTestId = null,
+  canInstallApp = false,
+  onInstallApp = null,
 }) {
   const [dark, setDark] = useState(() => getStoredTheme() === 'dark');
   const [showMoreNav, setShowMoreNav] = useState(false);
@@ -290,7 +292,7 @@ export default function SidePanel({
               onClick={openAccount}
               className="text-[10.5px] font-bold text-[#FB923C] hover:underline cursor-pointer shrink-0"
             >
-              {user ? 'Profile' : 'Login'}
+              {user ? 'Profile' : 'Free Login'}
             </button>
           </div>
 
@@ -538,10 +540,14 @@ export default function SidePanel({
           {!isAndroidApp() && (
             <NavItem
               icon={Smartphone}
-              label="Download App"
+              label={canInstallApp ? 'Install App (Instant)' : 'Download App'}
               badge="FREE"
               onClick={() => {
-                window.location.href = '/app';
+                if (canInstallApp && onInstallApp) {
+                  run(() => onInstallApp());
+                } else {
+                  window.location.href = '/app';
+                }
               }}
             />
           )}

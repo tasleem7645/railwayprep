@@ -76,6 +76,7 @@ import {
   getNcertSlugByChapterId,
 } from './data/seoExpansionData';
 import { lazyWithRetry, forceFreshReload, hasChunkReloaded, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
+import { isAnswerKeyOrCheckerRoute } from './utils/googleIdentityAuth';
 
 let supabasePromise = null;
 function getSupabase() {
@@ -1000,6 +1001,80 @@ export default function App() {
       window.clearTimeout(tid);
     };
   }, [idleWidgetsReady]);
+
+  // Silent Google One-Tap prompt once per session for unauthenticated web
+  // visitors — explicitly disabled on Answer Key Checker routes so peak
+  // release-day traffic faces zero friction.
+  useEffect(() => {
+    if (!idleWidgetsReady || !authResolved || session?.user || isAndroidApp()) return undefined;
+    if (isAnswerKeyOrCheckerRoute(activeTab)) return undefined;
+    if (['admin', 'pricing', 'not-found', 'embed/daily-quiz'].includes(activeTab)) return undefined;
+    if (activeTest || isAuthModalOpen || isPassProOpen || testResult || isDashboardOpen) {
+      return undefined;
+    }
+
+    const SESSION_KEY = 'rp_onetap_session_v1';
+    const DISMISS_KEY = 'rp_onetap_dismissed_at';
+    const COOLDOWN_MS = 3 * 24 * 3600 * 1000;
+    try {
+      if (sessionStorage.getItem(SESSION_KEY)) return undefined;
+      const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      if (Date.now() - dismissedAt < COOLDOWN_MS) return undefined;
+    } catch {
+      return undefined;
+    }
+
+    let cancelled = false;
+    let rawNonce = '';
+    const tid = window.setTimeout(async () => {
+      if (cancelled) return;
+      try {
+        sessionStorage.setItem(SESSION_KEY, '1');
+      } catch {}
+      const { buildSupabaseIdTokenPayload, triggerGoogleOneTapPrompt } = await import(
+        './utils/googleIdentityAuth'
+      );
+      if (cancelled) return;
+      const res = await triggerGoogleOneTapPrompt({
+        shouldAbort: () => cancelled,
+        onCredential: async (response) => {
+          if (!response?.credential) return;
+          try {
+            const sb = await getSupabase();
+            const payload = buildSupabaseIdTokenPayload(response.credential, rawNonce);
+            const { data, error } = await sb.auth.signInWithIdToken(payload);
+            if (!error && data?.session) {
+              setSession(data.session);
+              fetchUserProfile(data.session.user.id);
+              trackEvent('login', { method: 'google_onetap' });
+              showAppToast('Signed in with Google! Your progress & Shifts 2–3 are unlocked.');
+            }
+          } catch {}
+        },
+        onSkippedOrDismissed: () => {
+          try {
+            localStorage.setItem(DISMISS_KEY, String(Date.now()));
+          } catch {}
+        },
+      });
+      rawNonce = res?.rawNonce || '';
+    }, 4500);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(tid);
+    };
+  }, [
+    idleWidgetsReady,
+    authResolved,
+    session?.user,
+    activeTab,
+    activeTest,
+    isAuthModalOpen,
+    isPassProOpen,
+    testResult,
+    isDashboardOpen,
+  ]);
 
   // Load AdSense script only for non-paid web visitors once auth/profile state is known.
   useEffect(() => {
@@ -2010,6 +2085,8 @@ export default function App() {
           onResumeTest={handleResumeTest}
           onStartMock={handleStartMock}
           loadingTestId={loadingTestId}
+          canInstallApp={Boolean(deferredInstallPrompt)}
+          onInstallApp={handleInstallPwa}
         />
       )}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
@@ -2150,7 +2227,13 @@ export default function App() {
           )}
           {isExamInfoRoute(activeTab) && (
             <>
-              <ExamInfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <ExamInfoPageView
+                routeKey={activeTab}
+                onNavigateTab={handleNavigateFromFooter}
+                user={session?.user || null}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
+                onStartMock={() => handleStartMock(railwayTests[0])}
+              />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
               </div>
@@ -2166,7 +2249,13 @@ export default function App() {
           )}
           {isNtpcPostRoute(activeTab) && (
             <>
-              <NtpcPostPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+              <NtpcPostPageView
+                routeKey={activeTab}
+                onNavigateTab={handleNavigateFromFooter}
+                user={session?.user || null}
+                onOpenAuth={(msg) => openAuthPrompt(msg)}
+                onStartMock={() => handleStartMock(railwayTests[0])}
+              />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
               </div>
@@ -2646,6 +2735,8 @@ export default function App() {
         onResumeTest={handleResumeTest}
         onStartMock={handleStartMock}
         loadingTestId={loadingTestId}
+        canInstallApp={Boolean(deferredInstallPrompt)}
+        onInstallApp={handleInstallPwa}
       />
 
       {/* Full-screen Explore selector: bottom-nav centre button */}
@@ -2682,7 +2773,8 @@ export default function App() {
           <AppDownloadPopup
             suppressed={Boolean(
               activeTest || isPassProOpen || isAuthModalOpen || loadingTestId ||
-              testResult || activeTab === 'pricing' || activeTab === 'admin'
+              testResult || activeTab === 'pricing' || activeTab === 'admin' ||
+              isAnswerKeyOrCheckerRoute(activeTab)
             )}
             canInstallPwa={Boolean(deferredInstallPrompt)}
             onInstallPwa={handleInstallPwa}

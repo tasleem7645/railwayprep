@@ -33,6 +33,7 @@ import {
 } from '../utils/seoConfig';
 import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
 import { MiniBar, StatCard, StatGrid, competitionTone } from './VisualBits';
+import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 
 const ZONE_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
@@ -294,8 +295,7 @@ export default function RrbZonePageView({
               {activeZone.name} is the Railway Recruitment Board for {activeZone.railwayZone} covering{' '}
               {activeZone.states}. This page links to its official website for vacancy, admit card and result
               updates, lists the latest notices matched to this zone, shows category-wise expected safe-score
-              benchmarks for ALP, NTPC, Technician and Group D, and links free bilingual mock tests and PYQs so
-              you can start practising without login. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
+              benchmarks for ALP, NTPC, Technician and Group D, and lets you try Shift-1 free or sign in with Google in one tap to save your target &amp; unlock Shifts 2–3. {activeZone.name} की आधिकारिक वेबसाइट, ताज़ा नोटिस
               और अपेक्षित कटऑफ बेंचमार्क नीचे दिए गए हैं।
             </p>
 
@@ -440,6 +440,15 @@ export default function RrbZonePageView({
               </div>
             </div>
           </section>
+
+          <InlineMiniPyqQuiz
+            examKey="zone"
+            examLabel={activeZone.name}
+            contextTag={`zone_${activeZone.code}`}
+            user={user}
+            onStartMock={() => onStartMock?.()}
+            onOpenAuth={onOpenAuth}
+          />
 
           {/* Exam preparation links */}
           <section className="mt-9">

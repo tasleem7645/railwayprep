@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   Zap, Clock, ArrowRight, Trophy,
   CheckCircle2, XCircle,
-  Check, X, Flame, Calendar, Share2, Globe, Swords, Send, Newspaper, Target
+  Check, X, Flame, Calendar, Share2, Globe, Swords, Send, Newspaper, Target, ShieldCheck
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getVisibleDailyQuizzes, istTodayIso } from '../data/dailyQuizzesData';
@@ -855,6 +855,31 @@ function RapidQuizRunnerModal({
                 >
                   Review mistakes — open Mistake Notebook ({wrongCount})
                 </button>
+              )}
+
+              {!user && onOpenAuth && (
+                <div className="rounded-xl border border-[#F0C9A8] bg-[#FFF3EC] p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <div className="text-xs font-extrabold text-[#102A43] flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
+                      <span>Save Today&apos;s Streak 🔥 &amp; {score}/{questions.length} Score FREE</span>
+                    </div>
+                    <p className="text-[11.5px] text-[#5B6570]">
+                      Log in free with Google in 1 tap so your daily streak, mistakes &amp; Shifts 2–3 stay synced.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose?.();
+                      onOpenAuth(`Save your Daily Quiz score (${score}/${questions.length}) & streak FREE!`);
+                    }}
+                    className="min-h-[40px] px-4 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                  >
+                    <span>Save Streak</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               )}
 
               {/* Share the result while it is fresh, then the dismissible

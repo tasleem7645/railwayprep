@@ -10,13 +10,14 @@ import {
 } from '../data/ntpcPostData';
 import { EXAM_INFO_KINDS, OFFICIAL_RRB_HOME, examInfoRouteKey, EXAM_INFO_EXAMS } from '../data/examInfoData';
 import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
+import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 
 // RRB NTPC post-wise pages. Facts come from src/data/ntpcPostData.js
 // (December 2026 cycle, verified figures). Job-profile text is original.
 
 const NTPC_EXAM = EXAM_INFO_EXAMS.find((e) => e.key === 'ntpc');
 
-export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
+export default function NtpcPostPageView({ routeKey, onNavigateTab, user = null, onOpenAuth = null, onStartMock = null }) {
   const post = getNtpcPost(routeKey);
   if (!post) return null;
 
@@ -85,7 +86,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
             onClick={nav('mock-tests')}
             className="inline-flex items-center gap-1.5 bg-[#C24E0A] hover:bg-[#B34A08] transition-colors text-white font-semibold text-[15px] px-4 py-2.5 rounded-[10px]"
           >
-            <Play className="w-4 h-4" aria-hidden="true" /> Start a free NTPC mock test without logging in
+            <Play className="w-4 h-4" aria-hidden="true" /> Try free NTPC mock test
           </a>
           <a
             href={OFFICIAL_RRB_HOME}
@@ -105,6 +106,15 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
             <StatCard icon={Eye} tone="blue" label="Medical standard" value={post.medical} sub="Vision rule below — check before preferring" />
           </StatGrid>
         </div>
+
+        <InlineMiniPyqQuiz
+          examKey="ntpc"
+          examLabel="RRB NTPC"
+          contextTag={`post_${post.slug}`}
+          user={user}
+          onStartMock={onStartMock || (() => onNavigateTab?.('mock-tests', '?exam=ntpc-grad'))}
+          onOpenAuth={onOpenAuth}
+        />
 
         {selectionSteps.length > 0 && (
           <div className="mt-4 flex flex-wrap items-center gap-1.5" aria-label="Selection stages">
@@ -208,7 +218,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab }) {
         <section className={`mt-9 ${SEO_CARD} p-4 sm:p-6`}>
           <h2 className="text-[18px] font-bold text-[#102A43]">Start your preparation here</h2>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <LinkTile href="/mock-tests?exam=ntpc-grad" onClick={nav('mock-tests')} icon={Play} tone="orange" title="NTPC mock tests — free mock test, no login required" />
+            <LinkTile href="/mock-tests?exam=ntpc-grad" onClick={nav('mock-tests')} icon={Play} tone="orange" title="NTPC mock tests — Shift-1 free · save rank with Google" />
             <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
             <LinkTile href="/notes" onClick={nav('notes')} icon={BookOpen} tone="green" title="Maths, Reasoning and General Awareness notes" />
             <LinkTile href="/rrb-ntpc" onClick={nav('rrb-ntpc')} icon={GraduationCap} tone="navy" title="RRB NTPC pattern, syllabus & mock tests" />

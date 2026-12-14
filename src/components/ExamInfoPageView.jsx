@@ -13,6 +13,7 @@ import {
 } from '../data/examInfoData';
 import { NTPC_POSTS } from '../data/ntpcPostData';
 import { SEO_PAGE, SEO_CARD, SEO_TABLE_WRAP } from './SeoTemplateShell';
+import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 
 // Exam info pages: vacancy / notification / admit card / result for the
 // 6 exams. Facts come from railwaySyllabusData.js and the official-notice
@@ -72,7 +73,7 @@ const KIND_GUIDANCE = {
       'The CEN notification gives the tentative schedule; the firm exam date notice is published later on the zone RRB websites.',
       'Exam city intimation is usually released before the e-call letter, so you can plan travel to your allotted city.',
       'Your exact exam date, shift and centre are printed only on your e-call letter (admit card) — download it from the official link and check every detail.',
-      'Use the remaining days for full mock tests in exam timing; start a free mock test below without logging in.',
+      'Use the remaining days for full mock tests in exam timing; try Shift-1 free below and save your rank with free Google login.',
     ],
   },
   'city-intimation-slip': {
@@ -134,7 +135,7 @@ function firstNumber(text) {
   return m ? Number(m[0]).toLocaleString('en-IN') : null;
 }
 
-export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
+export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null, onOpenAuth = null, onStartMock = null }) {
   const page = getExamInfoPage(routeKey);
   const [notices, setNotices] = useState([]);
 
@@ -201,7 +202,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
             onClick={nav('mock-tests')}
             className="inline-flex items-center gap-1.5 bg-[#C24E0A] hover:bg-[#B34A08] transition-colors text-white font-semibold text-[15px] px-4 py-2.5 rounded-[10px]"
           >
-            <Play className="w-4 h-4" aria-hidden="true" /> Start a free mock test without logging in
+            <Play className="w-4 h-4" aria-hidden="true" /> Try free {exam.name} mock test
           </a>
           <a
             href={OFFICIAL_RRB_HOME}
@@ -212,6 +213,15 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
             Official RRB website <ExternalLink className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
+
+        <InlineMiniPyqQuiz
+          examKey={exam.key}
+          examLabel={exam.name}
+          contextTag={`exam_${exam.key}_${kind}`}
+          user={user}
+          onStartMock={onStartMock || (() => onNavigateTab?.('mock-tests', ''))}
+          onOpenAuth={onOpenAuth}
+        />
 
         {entries.map((entry) => (
           <section key={entry.id} className="mt-9">
@@ -454,7 +464,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab }) {
           <h2 className="text-[18px] font-bold text-[#102A43]">Start your preparation here</h2>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <LinkTile href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} icon={BookOpen} tone="navy" title={`${exam.name} pattern, syllabus & mock tests`} />
-            <LinkTile href={exam.mockHref} onClick={nav('mock-tests')} icon={Play} tone="orange" title={`${exam.mockLabel} — free mock test, no login required`} />
+            <LinkTile href={exam.mockHref} onClick={nav('mock-tests')} icon={Play} tone="orange" title={`${exam.mockLabel} — Shift-1 free · save rank with Google`} />
             <LinkTile href="/pyq-explorer" onClick={nav('pyq-explorer')} icon={FileText} tone="blue" title="Topic-wise previous-year questions (PYQs)" />
             <LinkTile href="/daily-quiz" onClick={nav('daily-quiz')} icon={CalendarDays} tone="green" title="Today's daily quiz (10 questions)" />
             {exam.cutoffRoute && (
