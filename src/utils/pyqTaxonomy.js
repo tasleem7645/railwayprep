@@ -56,9 +56,15 @@ export const EXAM_HIERARCHY = [
     years: [
       {
         key: 'groupd-2025',
-        label: '2025–26 Level-1 • Aug 2026 Shifts (48 Shifts • 100 Qs)',
-        shortLabel: '2025–26 Level-1',
-        filter: (t) => t.examYear === 'groupd-2025' && t.category !== 'sectional',
+        label: '2025 Level-1 • Aug 2026 Shifts · CEN 09/2025',
+        shortLabel: '2025 Level-1',
+        filter: (t) => t.examYear === 'groupd-2025' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+      {
+        key: 'groupd-2024',
+        label: '2024 Level-1 • Nov 2025–Feb 2026 Shifts · CEN 08/2024',
+        shortLabel: '2024 Level-1',
+        filter: (t) => t.examYear === 'groupd-2024' && t.category !== 'sectional' && t.category !== 'chapter-wise',
       },
     ],
   },

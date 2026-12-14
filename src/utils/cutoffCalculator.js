@@ -121,7 +121,7 @@ export function getCutoffBenchmark(test, zoneCode = 'ALL', postId = 'all') {
     preset = RATIO_SETS.ntpcGradCbt1;
   } else if (test?.examYear === 'ntpc-ug-2025' || test?.exam?.includes('NTPC')) {
     preset = RATIO_SETS.ntpcUgCbt1;
-  } else if (test?.examYear === 'groupd-2025' || test?.exam?.includes('Group D')) {
+  } else if (test?.examYear === 'groupd-2025' || test?.examYear === 'groupd-2024' || test?.exam?.includes('Group D')) {
     preset = RATIO_SETS.groupD;
   } else if (test?.stage === 'CBT-2' || test?.examYear === 'cbt2') {
     preset = RATIO_SETS.alpCbt2PartA;
