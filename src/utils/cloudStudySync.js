@@ -9,6 +9,7 @@ import { readAllSpeedProfiles, writeAllSpeedProfiles } from './speedAnalytics';
 import { mergeMistakes, mergePyqProgress, mergeStreakState } from './studyStateMerge';
 import { loadReadingProgressMap, writeReadingProgressMap } from './readingProgress';
 import { loadImportantPointsMap, writeImportantPointsMap } from './importantPoints';
+import { loadChapterMastery, saveChapterMastery } from './chapterMastery';
 
 const MISTAKE_STORAGE_KEY = 'railwayprep_mistake_notebook';
 const STREAK_STORAGE_KEY = 'railwayprep_study_streak_v1';
@@ -48,6 +49,7 @@ export function getLocalCloudPayload() {
       speedProfiles,
       readingProgress: loadReadingProgressMap(),
       importantPoints: loadImportantPointsMap(),
+      chapterMastery2024: loadChapterMastery(),
     },
   };
 }
@@ -98,6 +100,7 @@ export async function syncStudyStateOnLogin(userId) {
       speedProfiles: mergedSpeedProfiles,
       readingProgress: mergedReadingProgress,
       importantPoints: mergedImportantPoints,
+      chapterMastery2024: mergedChapterMastery,
       ...mergedStreakOnly
     } = mergedStreakAll;
 
@@ -113,6 +116,7 @@ export async function syncStudyStateOnLogin(userId) {
       writeReadingProgressMap(mergedReadingProgress || {});
       writeImportantPointsMap(mergedImportantPoints || {});
       writeAllSpeedProfiles(mergedSpeedProfiles || {});
+      if (mergedChapterMastery) saveChapterMastery(mergedChapterMastery);
     } catch (e) {}
 
     // Push merged state back up if cloud row was missing or local held newer items

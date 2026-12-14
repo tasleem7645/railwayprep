@@ -1,0 +1,3638 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 31,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6,800 at 15% per annum compound interest, compounded annually, in 2 years' time, will be:",
+   "hi": "₹6,800 की राशि पर वर्षिक रूप से संयोजित 15% वार्षिक चक्रवृद्धि ब्याज की दर से, 2 वर्षों में वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹7,996",
+    "₹8,993",
+    "₹9,393",
+    "₹8,641"
+   ],
+   "hi": [
+    "₹7,996",
+    "₹8,993",
+    "₹9,393",
+    "₹8,641"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Apply compound amount formula",
+   "keyConcept": "A = P(1+r/100)²",
+   "en": "A = 6800×(1.15)² = 6800×1.3225 = ₹8,993.",
+   "hi": "A = 6800×(1.15)² = 6800×1.3225 = ₹8,993 होता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 43,
+  "setNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹4,000 at 6% per annum rate of interest for the period from 19 February 2024 to 20 April 2024.",
+   "hi": "19 फरवरी 2024 से 20 अप्रैल 2024 तक की अवधि के लिए 6% वार्षिक ब्याज दर पर ₹4,000 पर साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "40",
+    "38",
+    "39",
+    "41"
+   ],
+   "hi": [
+    "40",
+    "38",
+    "39",
+    "41"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Count days, apply SI formula",
+   "keyConcept": "SI = PRT/100, T in years (leap year)",
+   "en": "19 Feb to 20 Apr 2024 is 61 days; SI = 4000×6×61/(100×366) = ₹40.",
+   "hi": "19 फरवरी से 20 अप्रैल 2024 तक 61 दिन हैं; साधारण ब्याज = 4000×6×61/(100×366) = ₹40 है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 30,
+  "setNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6,500 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹6,500 की राशि पर वार्षिक रूप से संयोजित 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹9,360",
+    "₹9,431",
+    "₹10,274",
+    "₹8,411"
+   ],
+   "hi": [
+    "₹9,360",
+    "₹9,431",
+    "₹10,274",
+    "₹8,411"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Apply compound amount formula",
+   "keyConcept": "A = P(1+r/100)²",
+   "en": "A = 6500×(1.20)² = 6500×1.44 = ₹9,360.",
+   "hi": "A = 6500×(1.20)² = 6500×1.44 = ₹9,360 होता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 33,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,800 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,800 की राशि पर वर्षिक रूप से संयोजित 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,647",
+    "₹3,604",
+    "₹3,388",
+    "₹3,274"
+   ],
+   "hi": [
+    "₹2,647",
+    "₹3,604",
+    "₹3,388",
+    "₹3,274"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Apply compound amount formula",
+   "keyConcept": "A = P(1+r/100)²",
+   "en": "A = 2800×(1.10)² = 2800×1.21 = ₹3,388.",
+   "hi": "A = 2800×(1.10)² = 2800×1.21 = ₹3,388 होता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 27,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "What would be the annual interest accrued on a deposit of ₹95,950 in a bank that pays a 9% per annum rate of simple interest?",
+   "hi": "उस बैंक में ₹95,950 की जमा राशि पर अर्जित वार्षिक ब्याज कितना होगा जो 9% वार्षिक दर से साधारण ब्याज का भुगतान करता है?"
+  },
+  "options": {
+   "en": [
+    "₹8,455.50",
+    "₹8,035.50",
+    "₹8,635.50",
+    "₹8,855.50"
+   ],
+   "hi": [
+    "₹8,455.50",
+    "₹8,035.50",
+    "₹8,635.50",
+    "₹8,855.50"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simple interest for one year",
+   "keyConcept": "SI = PRT/100",
+   "en": "Interest = 95950×9/100 = ₹8,635.50.",
+   "hi": "ब्याज = 95950×9/100 = ₹8,635.50 है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 29,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A sum of money was invested at simple interest at a certain rate for 3 years. Had it been invested at a 4% per annum higher rate, it would have fetched ₹360 more. Find the principal.",
+   "hi": "एक धनराशि को एक निश्चित साधारण ब्याज की दर से 3 वर्षों के लिए निवेश किया गया। यदि इसे 4% अधिक वार्षिक ब्याज दर पर निवेश किया जाता, तो ₹360 अधिक प्राप्त होते। मूलधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,500",
+    "₹3,200",
+    "₹3,000",
+    "₹2,800"
+   ],
+   "hi": [
+    "₹3,500",
+    "₹3,200",
+    "₹3,000",
+    "₹2,800"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Extra interest from rate rise",
+   "keyConcept": "Extra SI = P×4×3/100",
+   "en": "360 = P×4×3/100, so P = 36000/12 = ₹3,000.",
+   "hi": "360 = P×4×3/100, इसलिए P = ₹3,000।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 41,
+  "setNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "What would the annual interest accrued on a deposit of ₹3,500 in a bank that pays a 17% per annum rate of simple interest be?",
+   "hi": "एक बैंक में ₹3,500 की जमा राशि पर अर्जित वार्षिक ब्याज कितना होगा, जो 17% वार्षिक साधारण ब्याज की दर से भुगतान करता है?"
+  },
+  "options": {
+   "en": [
+    "₹595",
+    "₹545",
+    "₹615",
+    "₹495"
+   ],
+   "hi": [
+    "₹595",
+    "₹545",
+    "₹615",
+    "₹495"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simple interest for 1 year",
+   "keyConcept": "SI = PRT/100",
+   "en": "Interest = 3500×17×1/100 = ₹595.",
+   "hi": "ब्याज = 3500×17/100 = ₹595।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 40,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,700 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹7,700 राशि पर वर्षिक रूप से संयोजित 10% वार्षिक चक्रवृद्धि ब्याज की दर से, 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹10,109",
+    "₹9,317",
+    "₹8,936",
+    "₹9,494"
+   ],
+   "hi": [
+    "₹10,109",
+    "₹9,317",
+    "₹8,936",
+    "₹9,494"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound amount formula",
+   "keyConcept": "A = P(1+r/100)²",
+   "en": "A = 7700×1.10² = 7700×1.21 = ₹9,317.",
+   "hi": "राशि = 7700×1.21 = ₹9,317।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 26,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹4,000 at 6% per annum rate of interest for the period from 21 February 2024 to 22 April 2024.",
+   "hi": "21 फरवरी 2024 से 22 अप्रैल 2024 तक की अवधि के लिए 6% वार्षिक ब्याज दर पर ₹4,000 पर साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "41",
+    "38",
+    "39",
+    "40"
+   ],
+   "hi": [
+    "41",
+    "38",
+    "39",
+    "40"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Count days in leap year",
+   "keyConcept": "21 Feb–22 Apr 2024 = 61 days; SI = PRT/100",
+   "en": "SI = 4000×6×61/(100×366) = ₹40 (2024 is a leap year).",
+   "hi": "SI = 4000×6×61/(100×366) = ₹40।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 29,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Nirmal borrowed an amount of ₹2,40,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Nirmal after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक की दर से ऋण देते हैं। निर्मल ने प्रत्येक बैंक से ₹2,40,000 उधार लिए। 3 वर्षों के बाद निर्मल द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28,300",
+    "29,800",
+    "28,800",
+    "30,300"
+   ],
+   "hi": [
+    "28,300",
+    "29,800",
+    "28,800",
+    "30,300"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simple interest difference",
+   "keyConcept": "Difference rate 4% on ₹2,40,000 for 3 years",
+   "en": "Difference = 240000×4×3/100 = ₹28,800.",
+   "hi": "अंतर = 240000×4×3/100 = ₹28,800।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 36,
+  "setNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A sum of money was invested at simple interest at a certain rate for 4 years. Had it been invested at a 3% per annum higher rate, it would have fetched ₹960 more. Find the principal.",
+   "hi": "किसी धनराशि को 4 वर्षों के लिए एक निश्चित दर से साधारण ब्याज पर निवेश किया गया। यदि इसे 3% वार्षिक अधिक ब्याज दर पर निवेश किया जाता, तो ₹960 अधिक प्राप्त होते। मूलधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,300",
+    "₹8,000",
+    "₹7,800",
+    "₹7,500"
+   ],
+   "hi": [
+    "₹8,300",
+    "₹8,000",
+    "₹7,800",
+    "₹7,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Extra interest = P×3%×4",
+   "keyConcept": "Simple interest",
+   "en": "Extra SI = P×3×4/100 = 960 ⇒ P = 96000/12 = ₹8,000.",
+   "hi": "अतिरिक्त साधारण ब्याज = P×3×4/100 = 960 ⇒ P = 96000/12 = ₹8,000।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 37,
+  "setNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "What is the difference between the simple interest on a principal of ₹5,000 being calculated at 5% per annum for 3 years and 4% per annum for 4 years?",
+   "hi": "₹5,000 के मूलधन पर 3 वर्षों के लिए 5% वार्षिक और 4 वर्षों के लिए 4% वार्षिक की दर से गणना किए जाने वाले साधारण ब्याज के बीच कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "₹50",
+    "₹45",
+    "₹55",
+    "₹40"
+   ],
+   "hi": [
+    "₹50",
+    "₹45",
+    "₹55",
+    "₹40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compute both SI",
+   "keyConcept": "Simple interest",
+   "en": "SI₁=5000×5×3/100=₹750; SI₂=5000×4×4/100=₹800; difference = ₹50.",
+   "hi": "SI₁=5000×5×3/100=₹750; SI₂=5000×4×4/100=₹800; अंतर = ₹50।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 28,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,600 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,600 की राशि पर 20% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹4,363",
+    "₹2,950",
+    "₹3,744",
+    "₹3,441"
+   ],
+   "hi": [
+    "₹4,363",
+    "₹2,950",
+    "₹3,744",
+    "₹3,441"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "A=P(1+r)²",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 2600×(1.20)² = 2600×1.44 = ₹3,744.",
+   "hi": "मिश्रधन = 2600×(1.20)² = 2600×1.44 = ₹3,744।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 33,
+  "setNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "To buy a new apartment, Shweta borrowed ₹9,95,500 at 4% per annum simple interest for 39 months. How much interest will she pay?",
+   "hi": "एक नया अपार्टमेंट खरीदने के लिए, श्वेता ने 4% वार्षिक साधारण ब्याज दर पर 39 महीनों के लिए ₹9,95,500 उधार लिए। उसे कितना ब्याज अदा करना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹1,29,665",
+    "₹1,29,415",
+    "₹1,15,995",
+    "₹1,39,545"
+   ],
+   "hi": [
+    "₹1,29,665",
+    "₹1,29,415",
+    "₹1,15,995",
+    "₹1,39,545"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "SI = PRT/100, T=39/12 yr",
+   "keyConcept": "Simple interest",
+   "en": "SI = 995500×4×(39/12)/100 = ₹1,29,415.",
+   "hi": "SI = 995500×4×(39/12)/100 = ₹1,29,415।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 39,
+  "setNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "What is the difference between the simple interest on a principal of ₹3,600 being calculated at 15% per annum for 3 years and 14% per annum for 4 years?",
+   "hi": "₹3,600 के मूलधन पर 3 वर्षों के लिए 15% वार्षिक और 4 वर्षों के लिए 14% वार्षिक की दर से गणना किए जाने वाले साधारण ब्याज के बीच कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "₹416",
+    "₹406",
+    "₹396",
+    "₹386"
+   ],
+   "hi": [
+    "₹416",
+    "₹406",
+    "₹396",
+    "₹386"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compute both SI",
+   "keyConcept": "Simple interest",
+   "en": "SI₁=3600×15×3/100=₹1,620; SI₂=3600×14×4/100=₹2,016; difference = ₹396.",
+   "hi": "SI₁=3600×15×3/100=₹1,620; SI₂=3600×14×4/100=₹2,016; अंतर = ₹396।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 36,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "What is the simple interest on a sum of ₹3,500, if the rate of interest for the first 6 years is 8% per annum and for the last 3 years is 3% per annum?",
+   "hi": "₹3,500 की राशि पर साधारण ब्याज कितना होगा, यदि पहले 6 वर्षों के लिए ब्याज दर 8% वार्षिक है और अंतिम 3 वर्षों के लिए 3% वार्षिक है?"
+  },
+  "options": {
+   "en": [
+    "₹1,995",
+    "₹1,955",
+    "₹2,015",
+    "₹2,025"
+   ],
+   "hi": [
+    "₹1,995",
+    "₹1,955",
+    "₹2,015",
+    "₹2,025"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Add simple interest for the two periods.",
+   "keyConcept": "Simple interest",
+   "en": "SI = 3500×(8×6 + 3×3)/100 = 3500×57/100 = ₹1,995.",
+   "hi": "साधारण ब्याज = 3500×(8×6 + 3×3)/100 = 3500×57/100 = ₹1,995।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 42,
+  "setNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6,800 at the rate of 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹6,800 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए, जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹9,040",
+    "₹8,549",
+    "₹7,703",
+    "₹8,228"
+   ],
+   "hi": [
+    "₹9,040",
+    "₹8,549",
+    "₹7,703",
+    "₹8,228"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Amount = P(1 + r/100)².",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 6800 × (1.10)² = 6800 × 1.21 = ₹8,228.",
+   "hi": "मिश्रधन = 6800 × (1.10)² = 6800 × 1.21 = ₹8,228।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 28,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "To buy furniture for a new apartment, Chang borrowed ₹50,000 at 16% per annum simple interest for 18 months. How much interest will she pay?",
+   "hi": "एक नए अपार्टमेंट के लिए फर्नीचर खरीदने हेतु, चांग ने 16% वार्षिक साधारण ब्याज की दर से 18 माह के लिए ₹50,000 उधार लिए। उसे कितने ब्याज का भुगतान करना पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "₹10,500",
+    "₹11,000",
+    "₹11,500",
+    "₹12,000"
+   ],
+   "hi": [
+    "₹10,500",
+    "₹11,000",
+    "₹11,500",
+    "₹12,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "SI = P×R×T/100 with T in years.",
+   "keyConcept": "Simple interest",
+   "en": "SI = 50000 × 16 × 1.5/100 = ₹12,000.",
+   "hi": "साधारण ब्याज = 50000 × 16 × 1.5/100 = ₹12,000।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 40,
+  "setNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A sum of money was invested at simple interest at a certain rate for 10 years. Had it been invested at a 6% per annum higher rate, it would have fetched ₹5,700 more. Find the principal.",
+   "hi": "एक धनराशि को 10 वर्षों के लिए एक निश्चित दर पर साधारण ब्याज पर निवेश किया गया। यदि इसे 6% वार्षिक अधिक ब्याज दर पर निवेश किया जाता, तो ₹5,700 अधिक प्राप्त होते। मूलधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹10,000",
+    "₹8,500",
+    "₹9,500",
+    "₹9,000"
+   ],
+   "hi": [
+    "₹10,000",
+    "₹8,500",
+    "₹9,500",
+    "₹9,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Extra interest = P × 6 × 10/100.",
+   "keyConcept": "Simple interest",
+   "en": "P × 6 × 10/100 = 5700 gives P = ₹9,500.",
+   "hi": "P × 6 × 10/100 = 5700 से P = ₹9,500 मिलता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 42,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Chetan borrowed an amount of ₹2,00,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Chetan after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक दर से ऋण देते हैं। चेतन ने प्रत्येक बैंक से ₹2,00,000 उधार लिए। 3 वर्षों के बाद चेतन द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25,500",
+    "23,500",
+    "25,000",
+    "24,000"
+   ],
+   "hi": [
+    "25,500",
+    "23,500",
+    "25,000",
+    "24,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "SI = PRT/100",
+   "en": "Difference = 200000×3×(7.5−3.5)/100 = ₹24,000.",
+   "hi": "अंतर = 200000×3×(7.5−3.5)/100 = ₹24,000।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 35,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,500 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,500 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए, जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹3,714",
+    "₹3,623",
+    "₹3,025",
+    "₹2,895"
+   ],
+   "hi": [
+    "₹3,714",
+    "₹3,623",
+    "₹3,025",
+    "₹2,895"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "A = P(1+r)²",
+   "en": "2500×1.10² = ₹3,025.",
+   "hi": "2500×1.10² = ₹3,025।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 46,
+  "setNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A certain sum of money amounts to ₹7,040 in 2 years and ₹8,000 in 5 years on simple interest. Find the principal.",
+   "hi": "एक निश्चित धनराशि साधारण ब्याज पर 2 वर्षों में ₹7,040 और 5 वर्षों में ₹8,000 हो जाती है। मूलधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹6,400",
+    "₹6,550",
+    "₹6,200",
+    "₹5,800"
+   ],
+   "hi": [
+    "₹6,400",
+    "₹6,550",
+    "₹6,200",
+    "₹5,800"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "Interest per year",
+   "en": "3 years' interest = 960, so ₹320/year; principal = 7040−640 = ₹6,400.",
+   "hi": "3 वर्ष का ब्याज = 960, अर्थात् ₹320/वर्ष; मूलधन = 7040−640 = ₹6,400।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 44,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Vijay borrowed an amount of ₹4,80,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Vijay after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक की दर से ऋण देते हैं। विजय ने प्रत्येक बैंक से ₹4,80,000 उधार लिए। 3 वर्षों के बाद विजय द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशि के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "49,900",
+    "51,900",
+    "50,400",
+    "51,400"
+   ],
+   "hi": [
+    "49,900",
+    "51,900",
+    "50,400",
+    "51,400"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "SI difference",
+   "en": "Difference = 480000×3×(7−3.5)/100 = ₹50,400.",
+   "hi": "अंतर = 480000×3×(7−3.5)/100 = ₹50,400।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 29,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "To buy a car, Taniya borrowed ₹75,000 at 8% per annum simple interest for 27 months. How much interest will she pay?",
+   "hi": "कार खरीदने के लिए, तान्या ने 27 माह के लिए 8% वार्षिक साधारण ब्याज पर ₹75,000 उधार लिए। उसे कितने ब्याज का भुगतान करना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹14,000",
+    "₹13,500",
+    "₹13,000",
+    "₹12,500"
+   ],
+   "hi": [
+    "₹14,000",
+    "₹13,500",
+    "₹13,000",
+    "₹12,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "SI = PRT/100",
+   "en": "75000×8×(27/12)/100 = ₹13,500.",
+   "hi": "75000×8×(27/12)/100 = ₹13,500।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 41,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Rupesh borrowed an amount of ₹5,00,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Rupesh after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक दर से ऋण देते हैं। रूपेश ने प्रत्येक बैंक से ₹5,00,000 उधार लिए। 4 वर्षों के बाद रूपेश द्वारा दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "71,000",
+    "70,000",
+    "71,500",
+    "69,500"
+   ],
+   "hi": [
+    "71,000",
+    "70,000",
+    "71,500",
+    "69,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Simple interest difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 500000 × (7−3.5)/100 × 4 = ₹70,000.",
+   "hi": "अंतर = 500000 × (7−3.5)/100 × 4 = ₹70,000।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 33,
+  "setNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Rakesh borrowed an amount of ₹2,20,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Rakesh after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक दर से ऋण देते हैं। राकेश ने प्रत्येक बैंक से ₹2,20,000 उधार लिए। राकेश द्वारा 4 वर्षों के बाद दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशि के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "36,700",
+    "35,200",
+    "34,700",
+    "36,200"
+   ],
+   "hi": [
+    "36,700",
+    "35,200",
+    "34,700",
+    "36,200"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "SI difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 220000 × (7.5−3.5)/100 × 4 = ₹35,200.",
+   "hi": "अंतर = 220000 × (7.5−3.5)/100 × 4 = ₹35,200।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 39,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Salil borrowed an amount of ₹4,60,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Salil after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक दर से ऋण देते हैं। सलिल ने प्रत्येक बैंक से ₹4,60,000 उधार लिए। 3 वर्षों के बाद सलिल द्वारा दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशि के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "49,300",
+    "47,800",
+    "48,300",
+    "49,800"
+   ],
+   "hi": [
+    "49,300",
+    "47,800",
+    "48,300",
+    "49,800"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "SI difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 460000 × (7−3.5)/100 × 3 = ₹48,300.",
+   "hi": "अंतर = 460000 × (7−3.5)/100 × 3 = ₹48,300।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 40,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Manjit borrowed an amount of ₹2,20,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Manjit after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक दर से ऋण देते हैं। मंजीत ने प्रत्येक बैंक से ₹2,20,000 उधार लिए। 2 वर्षों के बाद मंजीत द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "19,100",
+    "18,600",
+    "17,600",
+    "17,100"
+   ],
+   "hi": [
+    "19,100",
+    "18,600",
+    "17,600",
+    "17,100"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "SI difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 220000 × (7.5−3.5)/100 × 2 = ₹17,600.",
+   "hi": "अंतर = 220000 × (7.5−3.5)/100 × 2 = ₹17,600।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 26,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Keshav borrowed an amount of ₹4,80,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Keshav after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक की दर से ऋण देते हैं। केशव ने प्रत्येक बैंक से ₹4,80,000 उधार लिए। 2 वर्षों के बाद केशव द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "33,600",
+    "35,100",
+    "33,100",
+    "34,600"
+   ],
+   "hi": [
+    "33,600",
+    "35,100",
+    "33,100",
+    "34,600"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "SI difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 480000 × (7−3.5)/100 × 2 = ₹33,600.",
+   "hi": "अंतर = 480000 × (7−3.5)/100 × 2 = ₹33,600।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 40,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,400 at the rate of 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,400 की राशि पर 20% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए, जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹7,289",
+    "₹5,729",
+    "₹6,336",
+    "₹5,989"
+   ],
+   "hi": [
+    "₹7,289",
+    "₹5,729",
+    "₹6,336",
+    "₹5,989"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 4400×(1.20)² = 4400×1.44 = ₹6,336.",
+   "hi": "मिश्रधन = 4400×(1.20)² = 4400×1.44 = ₹6,336।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 40,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Mukund borrowed an amount of ₹2,00,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Mukund after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक दर से ऋण देते हैं। मुकुंद ने प्रत्येक बैंक से ₹2,00,000 उधार लिए। 2 वर्षों के बाद मुकुंद द्वारा दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "15,500",
+    "17,000",
+    "16,000",
+    "17,500"
+   ],
+   "hi": [
+    "15,500",
+    "17,000",
+    "16,000",
+    "17,500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Simple interest difference",
+   "en": "Difference = 200000×(7.5−3.5)%×2/100 = ₹16,000.",
+   "hi": "अंतर = 200000×(7.5−3.5)%×2/100 = ₹16,000।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 41,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Atul borrowed an amount of ₹2,20,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Atul after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक दर से ऋण देते हैं। अतुल ने प्रत्येक बैंक से ₹2,20,000 उधार लिए। 3 वर्षों के बाद अतुल द्वारा दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "27,400",
+    "27,900",
+    "26,400",
+    "25,900"
+   ],
+   "hi": [
+    "27,400",
+    "27,900",
+    "26,400",
+    "25,900"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Simple interest difference",
+   "en": "Difference=220000×4%×3/100=₹26,400.",
+   "hi": "अंतर=220000×4%×3/100=₹26,400।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 34,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A sum of money was invested at simple interest at a certain rate for 9 years. Had it been invested at an 8% per annum higher rate, it would have fetched ₹7,992 more. Find the principal.",
+   "hi": "एक धनराशि को एक निश्चित साधारण ब्याज की दर से 9 वर्षों के लिए निवेश किया गया है। यदि इसे 8% अधिक वार्षिक ब्याज दर पर निवेश किया जाता, तो ₹7,992 अधिक प्राप्त होते। मूलधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹11,100",
+    "₹11,200",
+    "₹10,200",
+    "₹12,200"
+   ],
+   "hi": [
+    "₹11,100",
+    "₹11,200",
+    "₹10,200",
+    "₹12,200"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Simple interest principal",
+   "en": "Extra interest=P×8×9/100=7992, so P=₹11,100.",
+   "hi": "अतिरिक्त ब्याज=P×8×9/100=7992, अतः P=₹11,100।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 30,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Ashish borrowed an amount of ₹4,40,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Ashish after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक दर से ऋण देते हैं। आशीष ने प्रत्येक बैंक से ₹4,40,000 उधार लिए। 4 वर्षों के बाद आशीष द्वारा दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "61,600",
+    "62,600",
+    "61,100",
+    "63,100"
+   ],
+   "hi": [
+    "61,600",
+    "62,600",
+    "61,100",
+    "63,100"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Simple interest difference",
+   "en": "Difference=440000×3.5%×4/100=₹61,600.",
+   "hi": "अंतर=440000×3.5%×4/100=₹61,600।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 40,
+  "setNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Mahesh borrowed an amount of ₹4,60,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Mahesh after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक दर से ऋण देते हैं। महेश ने प्रत्येक बैंक से ₹4,60,000 उधार लिए। 2 वर्षों के बाद महेश द्वारा दोनों बैंकों को भुगतान किए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "33,700",
+    "33,200",
+    "31,700",
+    "32,200"
+   ],
+   "hi": [
+    "33,700",
+    "33,200",
+    "31,700",
+    "32,200"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Difference of simple interests",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 4,60,000 × (7 − 3.5)/100 × 2 = ₹32,200.",
+   "hi": "अंतर = 4,60,000 × (7 − 3.5)/100 × 2 = ₹32,200।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 38,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹5,200 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹5,200 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए, जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹5,552",
+    "₹6,292",
+    "₹5,569",
+    "₹5,991"
+   ],
+   "hi": [
+    "₹5,552",
+    "₹6,292",
+    "₹5,569",
+    "₹5,991"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 5,200 × (1.10)² = 5,200 × 1.21 = ₹6,292.",
+   "hi": "मिश्रधन = 5,200 × (1.10)² = 5,200 × 1.21 = ₹6,292।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 44,
+  "setNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6000 at 5% per annum compound interest, compounded annually, in 2 years, will be:",
+   "hi": "₹6000 की धनराशि पर 5% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों का मिश्रधन कितना होगा, जहां ब्याज वार्षिक रूप से संयोजित होता है?"
+  },
+  "options": {
+   "en": [
+    "₹6385",
+    "₹6615",
+    "₹5722",
+    "₹7047"
+   ],
+   "hi": [
+    "₹6385",
+    "₹6615",
+    "₹5722",
+    "₹7047"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 6,000 × (1.05)² = 6,000 × 1.1025 = ₹6,615.",
+   "hi": "मिश्रधन = 6,000 × (1.05)² = 6,000 × 1.1025 = ₹6,615।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 30,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A certain sum of money amounts to ₹12,000 in 3 years and ₹16,000 in 5 years on simple interest. Find the principal.",
+   "hi": "एक निश्चित धनराशि साधारण ब्याज पर 3 वर्षों में ₹12,000 और 5 वर्षों में ₹16,000 हो जाती है। मूलधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹5,500",
+    "₹6,000",
+    "₹5,200",
+    "₹6,200"
+   ],
+   "hi": [
+    "₹5,500",
+    "₹6,000",
+    "₹5,200",
+    "₹6,200"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Interest for 2 years from difference",
+   "keyConcept": "Simple interest principal",
+   "en": "2 years' interest = 16,000 − 12,000 = ₹4,000, so 3 years' = ₹6,000 and principal = 12,000 − 6,000 = ₹6,000.",
+   "hi": "2 वर्ष का ब्याज = 16,000 − 12,000 = ₹4,000, इसलिए 3 वर्ष का = ₹6,000 और मूलधन = 12,000 − 6,000 = ₹6,000।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 37,
+  "setNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,300 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,300 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए, जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹5,203",
+    "₹5,048",
+    "₹5,701",
+    "₹4,294"
+   ],
+   "hi": [
+    "₹5,203",
+    "₹5,048",
+    "₹5,701",
+    "₹4,294"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 4,300 × (1.10)² = 4,300 × 1.21 = ₹5,203.",
+   "hi": "मिश्रधन = 4,300 × (1.10)² = 4,300 × 1.21 = ₹5,203।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 32,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Sachin borrowed an amount of ₹2,00,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Sachin after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक दर से ऋण देते हैं। सचिन ने प्रत्येक बैंक से ₹2,00,000 उधार लिए। 4 वर्षों के बाद सचिन द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशि के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "32,000",
+    "31,500",
+    "33,000",
+    "33,500"
+   ],
+   "hi": [
+    "32,000",
+    "31,500",
+    "33,000",
+    "33,500"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "SI = PRT/100",
+   "en": "Difference in rates = 7.5 − 3.5 = 4%. Difference in SI = 2,00,000 × 4 × 4/100 = ₹32,000.",
+   "hi": "दरों का अंतर = 7.5 − 3.5 = 4% है। साधारण ब्याज का अंतर = 2,00,000 × 4 × 4/100 = ₹32,000 होगा।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 32,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A certain sum of money triples itself in 8 years on simple interest. In how many years it will be four times?",
+   "hi": "एक निश्चित धनराशि साधारण ब्याज पर 8 वर्षों में स्वयं की तीन गुनी हो जाती है। कितने वर्षों में यह चार गुनी हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "11",
+    "13",
+    "10"
+   ],
+   "hi": [
+    "12",
+    "11",
+    "13",
+    "10"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Simple interest growth",
+   "keyConcept": "Interest proportional to time",
+   "en": "Tripling means interest = 2× principal in 8 years. Four times needs interest = 3× principal, taking 8 × 3/2 = 12 years.",
+   "hi": "तीन गुना होने का अर्थ है 8 वर्ष में ब्याज = मूलधन का 2 गुना। चार गुना के लिए ब्याज = मूलधन का 3 गुना चाहिए, जिसमें 8 × 3/2 = 12 वर्ष लगेंगे।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 39,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Nirmal borrowed an amount of ₹2,40,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Nirmal after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक की दर से ऋण देते हैं। निर्मल ने प्रत्येक बैंक से ₹2,40,000 उधार लिए। 2 वर्षों के बाद निर्मल द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "20,200",
+    "20,700",
+    "19,200",
+    "18,700"
+   ],
+   "hi": [
+    "20,200",
+    "20,700",
+    "19,200",
+    "18,700"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "SI difference",
+   "en": "Rate difference = 4%. Difference = 2,40,000 × 4 × 2/100 = ₹19,200.",
+   "hi": "दरों का अंतर = 4% है। अंतर = 2,40,000 × 4 × 2/100 = ₹19,200 होगा।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 42,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A certain sum of money doubles itself in 16 years on simple interest. In how many years it will be six times?",
+   "hi": "एक निश्चित धनराशि साधारण ब्याज पर 16 वर्षों में दोगुनी हो जाती है। कितने वर्षों में यह छह गुनी हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "75",
+    "85",
+    "65",
+    "80"
+   ],
+   "hi": [
+    "75",
+    "85",
+    "65",
+    "80"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Simple interest growth",
+   "keyConcept": "Interest proportional to time",
+   "en": "Doubling in 16 years means interest = principal in 16 years. Six times needs interest = 5× principal, taking 5 × 16 = 80 years.",
+   "hi": "16 वर्ष में दोगुना होने का अर्थ है 16 वर्ष में ब्याज = मूलधन। छह गुना के लिए ब्याज = मूलधन का 5 गुना चाहिए, जिसमें 5 × 16 = 80 वर्ष लगेंगे।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 37,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Ajay borrowed an amount of ₹2,40,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Ajay after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक ब्याज दर से ऋण देते हैं। अजय ने प्रत्येक बैंक से ₹2,40,000 उधार लिए। 4 वर्षों के बाद अजय द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशि के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "37,900",
+    "39,900",
+    "39,400",
+    "38,400"
+   ],
+   "hi": [
+    "37,900",
+    "39,900",
+    "39,400",
+    "38,400"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Simple interest",
+   "keyConcept": "SI difference",
+   "en": "Rate difference = 4%. Difference = 2,40,000 × 4 × 4/100 = ₹38,400.",
+   "hi": "दरों का अंतर = 4% है। अंतर = 2,40,000 × 4 × 4/100 = ₹38,400 होगा।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 43,
+  "setNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Akshay borrowed an amount of ₹4,60,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Akshay after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक की दर से ऋण देते हैं। अक्षय ने प्रत्येक बैंक से ₹4,60,000 उधार लिए। 4 वर्षों के बाद अक्षय द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशि के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "63,900",
+    "65,900",
+    "65,400",
+    "64,400"
+   ],
+   "hi": [
+    "63,900",
+    "65,900",
+    "65,400",
+    "64,400"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Simple interest difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 460000×(7-3.5)%×4 = ₹64,400.",
+   "hi": "अंतर = 460000×(7-3.5)%×4 = ₹64,400 है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 36,
+  "setNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,500 at the rate of 14% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,500 की राशि पर 14% वार्षिक चक्रवृद्धि ब्याज दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए, जबकि ब्याज वार्षिक रूप से संयोजित होता है।"
+  },
+  "options": {
+   "en": [
+    "₹3,184",
+    "₹3,249",
+    "₹2,497",
+    "₹2,877"
+   ],
+   "hi": [
+    "₹3,184",
+    "₹3,249",
+    "₹2,497",
+    "₹2,877"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 2500×1.14^2 = ₹3,249.",
+   "hi": "राशि = 2500×1.14^2 = ₹3,249 है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 31,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,500 at 8% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹7,500 के मूलधन पर 8% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,989",
+    "₹9,355",
+    "₹9,135",
+    "₹8,748"
+   ],
+   "hi": [
+    "₹8,989",
+    "₹9,355",
+    "₹9,135",
+    "₹8,748"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Compound interest",
+   "en": "Amount=7500×1.08^2=₹8,748.",
+   "hi": "राशि=7500×1.08^2=₹8,748 है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 35,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 5 February 2023 to 19 April 2023.",
+   "hi": "5 फरवरी 2023 से 19 अप्रैल 2023 की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28",
+    "29",
+    "26",
+    "27"
+   ],
+   "hi": [
+    "28",
+    "29",
+    "26",
+    "27"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Simple interest days",
+   "keyConcept": "Simple interest period",
+   "en": "Period is 73 days; SI=2000×7%×73÷365=₹28.",
+   "hi": "अवधि 73 दिन है; साधारण ब्याज=2000×7%×73÷365=₹28 है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 33,
+  "setNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Ashish borrowed an amount of ₹2,60,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Ashish after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक ब्याज दर से ऋण देते हैं। आशीष ने प्रत्येक बैंक से ₹2,60,000 उधार लिए। 3 वर्षों के बाद आशीष द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "32,700",
+    "32,200",
+    "30,700",
+    "31,200"
+   ],
+   "hi": [
+    "32,700",
+    "32,200",
+    "30,700",
+    "31,200"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Simple interest difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference=260000×4%×3=₹31,200.",
+   "hi": "अंतर=260000×4%×3=₹31,200 है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 35,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,400 at 5% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,400 के मूलधन पर 5% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹4,851",
+    "₹5,840",
+    "₹4,071",
+    "₹4,819"
+   ],
+   "hi": [
+    "₹4,851",
+    "₹5,840",
+    "₹4,071",
+    "₹4,819"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply compound interest formula",
+   "keyConcept": "A=P(1+r/100)ⁿ",
+   "en": "A = 4400×(1.05)² = 4400×1.1025 = ₹4,851.",
+   "hi": "A = 4400×(1.05)² = 4400×1.1025 = ₹4,851।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 35,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹1,500 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹1,500 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,940",
+    "₹1,661",
+    "₹2,423",
+    "₹1,815"
+   ],
+   "hi": [
+    "₹1,940",
+    "₹1,661",
+    "₹2,423",
+    "₹1,815"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound interest formula",
+   "keyConcept": "A=P(1+r/100)ⁿ",
+   "en": "A=1500×(1.10)²=1500×1.21=₹1,815.",
+   "hi": "A=1500×(1.10)²=1500×1.21=₹1,815।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 42,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 3 February 2023 to 17 April 2023.",
+   "hi": "3 फरवरी 2023 से 17 अप्रैल 2023 की अवधि के लिए ₹2,000 पर 7% वार्षिक की ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "28",
+    "29",
+    "27",
+    "26"
+   ],
+   "hi": [
+    "28",
+    "29",
+    "27",
+    "26"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Simple interest with days/365",
+   "keyConcept": "73 days from 3 Feb to 17 Apr 2023",
+   "en": "SI=2000×7×73/(100×365)=₹28.",
+   "hi": "SI=2000×7×73/(100×365)=₹28।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 35,
+  "setNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹1,000 at the rate of 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹1,000 की राशि पर वार्षिक रूप से संयोजित 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,210",
+    "₹1,220",
+    "₹1,240",
+    "₹1,640"
+   ],
+   "hi": [
+    "₹1,210",
+    "₹1,220",
+    "₹1,240",
+    "₹1,640"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound interest formula",
+   "keyConcept": "1000×1.10²",
+   "en": "Amount=1000×1.21=₹1,210.",
+   "hi": "राशि=1000×1.21=₹1,210।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 37,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,200 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,200 के मूलधन पर 20% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹6,497",
+    "₹6,219",
+    "₹5,348",
+    "₹6,048"
+   ],
+   "hi": [
+    "₹6,497",
+    "₹6,219",
+    "₹5,348",
+    "₹6,048"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound interest formula",
+   "keyConcept": "4200×1.20²",
+   "en": "Amount=4200×1.44=₹6,048.",
+   "hi": "राशि=4200×1.44=₹6,048।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 31,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,800 at 15% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,800 के मूलधन पर 15% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹6,348",
+    "₹6,836",
+    "₹7,194",
+    "₹6,717"
+   ],
+   "hi": [
+    "₹6,348",
+    "₹6,836",
+    "₹7,194",
+    "₹6,717"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply compound interest",
+   "keyConcept": "Amount = P(1+r)ⁿ",
+   "en": "4800 × (1.15)² = 4800 × 1.3225 = ₹6,348.",
+   "hi": "4800 × (1.15)² = 4800 × 1.3225 = ₹6,348।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 36,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,000 at 15% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,000 की राशि पर 15% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त राशि क्या होगी, जबकि ब्याज वार्षिक रूप से संयोजित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "₹2,667",
+    "₹2,645",
+    "₹2,575",
+    "₹2,650"
+   ],
+   "hi": [
+    "₹2,667",
+    "₹2,645",
+    "₹2,575",
+    "₹2,650"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound interest amount",
+   "keyConcept": "Amount = P(1+r)ⁿ",
+   "en": "2000 × (1.15)² = 2000 × 1.3225 = ₹2,645.",
+   "hi": "2000 × (1.15)² = 2000 × 1.3225 = ₹2,645।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 36,
+  "setNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 10 February 2023 to 24 April 2023.",
+   "hi": "10 फरवरी 2023 से 24 अप्रैल 2023 तक की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "27",
+    "26",
+    "28",
+    "29"
+   ],
+   "hi": [
+    "27",
+    "26",
+    "28",
+    "29"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Count days, simple interest",
+   "keyConcept": "Simple interest",
+   "en": "10 Feb to 24 Apr 2023 = 73 days; SI = 2000×7×73/(100×365) = ₹28.",
+   "hi": "10 फरवरी से 24 अप्रैल 2023 = 73 दिन; साधारण ब्याज = 2000×7×73/(100×365) = ₹28।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 30,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹8,800 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹8,800 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त राशि कितनी होगी, जबकि ब्याज वार्षिक रूप से संयोजित होता है?"
+  },
+  "options": {
+   "en": [
+    "₹11,225",
+    "₹9,757",
+    "₹10,012",
+    "₹10,648"
+   ],
+   "hi": [
+    "₹11,225",
+    "₹9,757",
+    "₹10,012",
+    "₹10,648"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compound interest amount",
+   "keyConcept": "Amount = P(1+r)ⁿ",
+   "en": "8800 × (1.10)² = 8800 × 1.21 = ₹10,648.",
+   "hi": "8800 × (1.10)² = 8800 × 1.21 = ₹10,648।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 43,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,000 at 5% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,000 के मूलधन पर 5% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,039",
+    "₹2,205",
+    "₹2,880",
+    "₹2,886"
+   ],
+   "hi": [
+    "₹3,039",
+    "₹2,205",
+    "₹2,880",
+    "₹2,886"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound interest amount",
+   "keyConcept": "Amount = P(1+r)ⁿ",
+   "en": "2000 × (1.05)² = 2000 × 1.1025 = ₹2,205.",
+   "hi": "2000 × (1.05)² = 2000 × 1.1025 = ₹2,205।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 32,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7.5% per annum, respectively. Mohan borrowed an amount of ₹2,60,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Mohan after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7.5% वार्षिक ब्याज दर से ऋण देते हैं। मोहन ने प्रत्येक बैंक से ₹2,60,000उधार लिए। 2 वर्षों के बाद मोहन द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "21,800",
+    "22,300",
+    "20,300",
+    "20,800"
+   ],
+   "hi": [
+    "21,800",
+    "22,300",
+    "20,300",
+    "20,800"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Difference of simple interests",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 260000 × (7.5−3.5)/100 × 2 = 260000 × 0.08 = ₹20,800 (D).",
+   "hi": "अंतर = 260000 × (7.5−3.5)/100 × 2 = 260000 × 0.08 = ₹20,800 (D)।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 41,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹3,600 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹3,600 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त राशि कितनी होगी, जबकि ब्याज वार्षिक रूप से संयोजित होता है?"
+  },
+  "options": {
+   "en": [
+    "₹4,356",
+    "₹3,863",
+    "₹4,389",
+    "₹5,217"
+   ],
+   "hi": [
+    "₹4,356",
+    "₹3,863",
+    "₹4,389",
+    "₹5,217"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound interest amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 3600×(1.10)² = 3600×1.21 = ₹4,356 (A).",
+   "hi": "राशि = 3600×(1.10)² = 3600×1.21 = ₹4,356 (A)।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 38,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,800 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹7,800 की राशि पर 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त राशि क्या होगी, जबकि ब्याज वार्षिक रूप से संयोजित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "₹10,914",
+    "₹11,730",
+    "₹11,232",
+    "₹10,795"
+   ],
+   "hi": [
+    "₹10,914",
+    "₹11,730",
+    "₹11,232",
+    "₹10,795"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compound interest amount",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 7800×(1.20)² = 7800×1.44 = ₹11,232 (C).",
+   "hi": "राशि = 7800×(1.20)² = 7800×1.44 = ₹11,232 (C)।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 27,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 11 February 2023 to 25 April 2023.",
+   "hi": "11 फरवरी 2023 से 25 अप्रैल 2023 तक की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "26",
+    "27",
+    "29",
+    "28"
+   ],
+   "hi": [
+    "26",
+    "27",
+    "29",
+    "28"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Count days, apply simple interest",
+   "keyConcept": "Simple interest for days",
+   "en": "11 Feb to 25 Apr 2023 = 73 days. SI = 2000×7/100×73/365 = ₹28 (D).",
+   "hi": "11 फरवरी से 25 अप्रैल 2023 = 73 दिन। साधारण ब्याज = 2000×7/100×73/365 = ₹28 (D)।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 28,
+  "setNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 6 February 2023 to 20 April 2023.",
+   "hi": "6 फरवरी 2023 से 20 अप्रैल 2023 की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "26",
+    "28",
+    "27",
+    "29"
+   ],
+   "hi": [
+    "26",
+    "28",
+    "27",
+    "29"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Count days, simple interest",
+   "keyConcept": "Simple interest for days",
+   "en": "6 Feb to 20 Apr 2023 = 73 days. SI = 2000×7/100×73/365 = ₹28 (B).",
+   "hi": "6 फरवरी से 20 अप्रैल 2023 = 73 दिन। साधारण ब्याज = 2000×7/100×73/365 = ₹28 (B)।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 27,
+  "setNo": 66,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 4 February 2023 to 18 April 2023.",
+   "hi": "4 फरवरी 2023 से 18 अप्रैल 2023 तक की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "29",
+    "27",
+    "26",
+    "28"
+   ],
+   "hi": [
+    "29",
+    "27",
+    "26",
+    "28"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "SI with day count",
+   "keyConcept": "73 days: 2000×7×73/(100×365)=₹28",
+   "en": "4 Feb to 18 Apr 2023 is 73 days. SI = 2000×7×73/(100×365) = ₹28.",
+   "hi": "4 फरवरी से 18 अप्रैल 2023 तक 73 दिन हैं। साधारण ब्याज = 2000×7×73/(100×365) = ₹28।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 36,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,500 at 6% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹7,500 की राशि पर 6% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त राशि क्या होगी, जबकि ब्याज वार्षिक रूप से संयोजित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "₹9,253",
+    "₹8,427",
+    "₹8,604",
+    "₹8,994"
+   ],
+   "hi": [
+    "₹9,253",
+    "₹8,427",
+    "₹8,604",
+    "₹8,994"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "7500×1.06²=8427",
+   "en": "Amount = 7500×1.1236 = ₹8,427.",
+   "hi": "राशि = 7500×1.1236 = ₹8,427।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 27,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹4,000 at 6% per annum rate of interest for the period from 20 February 2024 to 21 April 2024.",
+   "hi": "20 फरवरी 2024 से 21 अप्रैल 2024 तक की अवधि के लिए ₹4,000 पर 6% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "39",
+    "38",
+    "40",
+    "41"
+   ],
+   "hi": [
+    "39",
+    "38",
+    "40",
+    "41"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "SI with day count",
+   "keyConcept": "61 days: 4000×6×61/(100×366)=₹40",
+   "en": "20 Feb to 21 Apr 2024 is 61 days in a leap year; SI = ₹40.",
+   "hi": "20 फरवरी से 21 अप्रैल 2024 तक अधिवर्ष में 61 दिन हैं; साधारण ब्याज = ₹40।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 27,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 7 February 2023 to 21 April 2023.",
+   "hi": "7 फरवरी 2023 से 21 अप्रैल 2023 तक की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "27",
+    "26",
+    "29",
+    "28"
+   ],
+   "hi": [
+    "27",
+    "26",
+    "29",
+    "28"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "SI with day count",
+   "keyConcept": "73 days: 2000×7×73/(100×365)=₹28",
+   "en": "7 Feb to 21 Apr 2023 is 73 days; SI = ₹28.",
+   "hi": "7 फरवरी से 21 अप्रैल 2023 तक 73 दिन हैं; साधारण ब्याज = ₹28।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 39,
+  "setNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹5,000 at 20% per annum compound interest, compounded annually, in 2 years, will be:",
+   "hi": "₹5,000 की राशि पर वार्षिक रूप से संयोजित होने वाले 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹6,563",
+    "₹7,247",
+    "₹7,760",
+    "₹7,200"
+   ],
+   "hi": [
+    "₹6,563",
+    "₹7,247",
+    "₹7,760",
+    "₹7,200"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "5000×1.2²=7200",
+   "en": "Amount = 5000×1.44 = ₹7,200.",
+   "hi": "राशि = 5000×1.44 = ₹7,200।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 26,
+  "setNo": 71,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹5,200 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹5,200 की राशि पर वार्षिक रूप से संयोजित 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹7,105",
+    "₹6,916",
+    "₹7,488",
+    "₹7,472"
+   ],
+   "hi": [
+    "₹7,105",
+    "₹6,916",
+    "₹7,488",
+    "₹7,472"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Apply compound interest",
+   "keyConcept": "A = 5200 x 1.2 squared",
+   "en": "Amount = 5200 x 1.44 = Rs 7,488.",
+   "hi": "राशि = 5200 x 1.44 = ₹7,488।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 27,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,300 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹7,300 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,444",
+    "₹8,833",
+    "₹9,391",
+    "₹8,251"
+   ],
+   "hi": [
+    "₹8,444",
+    "₹8,833",
+    "₹9,391",
+    "₹8,251"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "7300 x 1.1 squared",
+   "en": "Amount = 7300 x 1.21 = Rs 8,833.",
+   "hi": "राशि = 7300 x 1.21 = ₹8,833।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 44,
+  "setNo": 73,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6,500 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹6,500 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,207",
+    "₹8,309",
+    "₹7,865",
+    "₹7,895"
+   ],
+   "hi": [
+    "₹8,207",
+    "₹8,309",
+    "₹7,865",
+    "₹7,895"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "6500x1.1 squared",
+   "en": "Amount is Rs 7,865.",
+   "hi": "राशि ₹7,865 है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 31,
+  "setNo": 74,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹3,500 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹3,500 के मूलधन पर 20% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹5,138",
+    "₹6,011",
+    "₹5,564",
+    "₹5,040"
+   ],
+   "hi": [
+    "₹5,138",
+    "₹6,011",
+    "₹5,564",
+    "₹5,040"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "3500x1.2 squared",
+   "en": "Amount is Rs 5,040.",
+   "hi": "राशि ₹5,040 है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 34,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹3,200 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹3,200 की राशि पर 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त राशि कितनी होगी, जबकि ब्याज वार्षिक रूप से संयोजित होता है?"
+  },
+  "options": {
+   "en": [
+    "₹3,189",
+    "₹3,871",
+    "₹4,648",
+    "₹3,872"
+   ],
+   "hi": [
+    "₹3,189",
+    "₹3,871",
+    "₹4,648",
+    "₹3,872"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound interest",
+   "keyConcept": "3200x1.1 squared",
+   "en": "Amount is Rs 3,872.",
+   "hi": "राशि ₹3,872 है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 29,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹1,800 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹1,800 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,178",
+    "₹2,506",
+    "₹3,118",
+    "₹2,820"
+   ],
+   "hi": [
+    "₹2,178",
+    "₹2,506",
+    "₹3,118",
+    "₹2,820"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Apply compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 1800(1.10)² = 1800 × 1.21 = ₹2,178.",
+   "hi": "राशि = 1800(1.10)² = 1800 × 1.21 = ₹2,178।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 37,
+  "setNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 9 February 2023 to 23 April 2023.",
+   "hi": "9 फरवरी 2023 से 23 अप्रैल 2023 तक की अवधि के लिए ₹2,000 पर 7% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "26",
+    "29",
+    "28",
+    "27"
+   ],
+   "hi": [
+    "26",
+    "29",
+    "28",
+    "27"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Count days, apply SI formula",
+   "keyConcept": "Simple interest",
+   "en": "9 Feb to 23 Apr 2023 is 73 days; SI = 2000×7×73/(100×365) = ₹28.",
+   "hi": "9 फरवरी से 23 अप्रैल 2023 तक 73 दिन हैं; साधारण ब्याज = 2000×7×73/(100×365) = ₹28।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 31,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹1,200 at 15% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹1,200 के मूलधन पर 15% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,846",
+    "₹1,587",
+    "₹1,725",
+    "₹1,646"
+   ],
+   "hi": [
+    "₹1,846",
+    "₹1,587",
+    "₹1,725",
+    "₹1,646"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Apply compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 1200(1.15)² = 1200 × 1.3225 = ₹1,587.",
+   "hi": "राशि = 1200(1.15)² = 1200 × 1.3225 = ₹1,587।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 31,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Salil borrowed an amount of ₹4,80,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Salil after 4 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक की दर से ऋण देते हैं। सलिल ने प्रत्येक बैंक से ₹4,80,000 उधार लिए। 4 वर्षों के बाद सलिल द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "66,700",
+    "68,700",
+    "68,200",
+    "67,200"
+   ],
+   "hi": [
+    "66,700",
+    "68,700",
+    "68,200",
+    "67,200"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Simple interest difference",
+   "keyConcept": "Simple interest",
+   "en": "Difference = 480000 × (7−3.5)/100 × 4 = ₹67,200.",
+   "hi": "अंतर = 480000 × (7−3.5)/100 × 4 = ₹67,200।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 43,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,900 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,900 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹6,509",
+    "₹6,684",
+    "₹5,988",
+    "₹5,929"
+   ],
+   "hi": [
+    "₹6,509",
+    "₹6,684",
+    "₹5,988",
+    "₹5,929"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Apply compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "Amount = 4900(1.10)² = 4900 × 1.21 = ₹5,929.",
+   "hi": "राशि = 4900(1.10)² = 4900 × 1.21 = ₹5,929।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 35,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Gopal borrowed an amount of ₹5,00,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Gopal after 3 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक की दर से ऋण देते हैं। गोपाल ने प्रत्येक बैंक से ₹5,00,000 उधार लिए। 3 वर्षों के बाद गोपाल द्वारा दोनों बैंकों को दिए गए साधारण ब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "52,500",
+    "53,500",
+    "54,000",
+    "52,000"
+   ],
+   "hi": [
+    "52,500",
+    "53,500",
+    "54,000",
+    "52,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compare simple interests",
+   "keyConcept": "SI=PRT/100",
+   "en": "Difference=500000×(7−3.5)×3/100=₹52,500.",
+   "hi": "अंतर=500000×(7−3.5)×3/100=₹52,500।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 29,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "What is the simple interest on a sum of ₹5,500, if the rate of interest for the first 4 years is 6% per annum and for the last 2 years is 5% per annum?",
+   "hi": "₹5,500 की राशि पर साधारण ब्याज कितना होगा, यदि पहले 4 वर्षों के लिए ब्याज दर 6% वार्षिक है तथा अंतिम 2 वर्षों के लिए 5% वार्षिक है?"
+  },
+  "options": {
+   "en": [
+    "₹1,870",
+    "₹1,750",
+    "₹1,660",
+    "₹1,920"
+   ],
+   "hi": [
+    "₹1,870",
+    "₹1,750",
+    "₹1,660",
+    "₹1,920"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Add SI for two periods",
+   "keyConcept": "SI=PRT/100",
+   "en": "5500×6×4/100 + 5500×5×2/100 = 1320+550=₹1,870.",
+   "hi": "5500×6×4/100 + 5500×5×2/100 = 1320+550=₹1,870।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 27,
+  "setNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,600 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,600 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,356",
+    "₹3,928",
+    "₹3,146",
+    "₹3,269"
+   ],
+   "hi": [
+    "₹3,356",
+    "₹3,928",
+    "₹3,146",
+    "₹3,269"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound amount formula",
+   "keyConcept": "A=P(1+r)²",
+   "en": "2600×1.10²=2600×1.21=₹3,146.",
+   "hi": "2600×1.10²=2600×1.21=₹3,146।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 40,
+  "setNo": 84,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹4,000 at 6% per annum rate of interest for the period from 22 February 2024 to 23 April 2024.16",
+   "hi": "22 फरवरी 2024 से 23 अप्रैल 2024 तक की अवधि के लिए ₹4,000 पर 6% वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "41",
+    "39",
+    "38",
+    "40"
+   ],
+   "hi": [
+    "41",
+    "39",
+    "38",
+    "40"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Simple interest for days",
+   "keyConcept": "SI=PRT/100, leap year",
+   "en": "22 Feb to 23 Apr 2024 = 61 days. SI=4000×6×61/(100×366)=₹40.",
+   "hi": "22 फरवरी से 23 अप्रैल 2024 = 61 दिन। SI=4000×6×61/(100×366)=₹40।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 32,
+  "setNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Two banks, A and B, offered loans at 3.5% and 7% per annum, respectively. Manjit borrowed an amount of ₹5,00,000 from each bank. Find the positive difference (in ₹) between the amounts of simple interest paid to the two banks by Manjit after 2 years.",
+   "hi": "दो बैंक, A और B, क्रमशः 3.5% और 7% वार्षिक की दर से ऋण देते हैं। मंजीत ने प्रत्येक बैंक से ₹5,00,000 उधार लिए। 2 वर्षों के बाद मंजीत द्वारा दोनों बैंकों को दिए गए साधारणब्याज की राशियों के बीच धनात्मक अंतर (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "36,000",
+    "35,000",
+    "36,500",
+    "34,500"
+   ],
+   "hi": [
+    "36,000",
+    "35,000",
+    "36,500",
+    "34,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compare simple interests",
+   "keyConcept": "SI difference",
+   "en": "Difference=500000×(7−3.5)×2/100=₹35,000.",
+   "hi": "अंतर=500000×(7−3.5)×2/100=₹35,000।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 26,
+  "setNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,800 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,800 के मूलधन पर 20% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,279",
+    "₹4,968",
+    "₹4,032",
+    "₹4,341"
+   ],
+   "hi": [
+    "₹3,279",
+    "₹4,968",
+    "₹4,032",
+    "₹4,341"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound amount formula",
+   "keyConcept": "Compound interest",
+   "en": "A=2800(1.20)²=2800×1.44=₹4,032.",
+   "hi": "A=2800(1.20)²=2800×1.44=₹4,032।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 40,
+  "setNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,100 at 10% per annum compound interest, compounded annually, in 2 years, will be:",
+   "hi": "₹7,100 की राशि पर वार्षिक रूप से संयोजित होने वाले 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹8,591",
+    "₹8,468",
+    "₹8,828",
+    "₹9,031"
+   ],
+   "hi": [
+    "₹8,591",
+    "₹8,468",
+    "₹8,828",
+    "₹9,031"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Compound interest",
+   "en": "7100×1.1²=7100×1.21=₹8,591.",
+   "hi": "7100×1.1²=7100×1.21=₹8,591।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 30,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,400 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,400 की धनराशि पर वार्षिक रूप से संयोजित होने पर 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,280",
+    "₹3,705",
+    "₹3,206",
+    "₹3,456"
+   ],
+   "hi": [
+    "₹3,280",
+    "₹3,705",
+    "₹3,206",
+    "₹3,456"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Compound interest",
+   "en": "2400×1.2²=2400×1.44=₹3,456.",
+   "hi": "2400×1.2²=2400×1.44=₹3,456।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 37,
+  "setNo": 89,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹5,000 at 18% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹5,000 के मूलधन पर 18% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹6,984",
+    "₹7,068",
+    "₹6,962",
+    "₹7,015"
+   ],
+   "hi": [
+    "₹6,984",
+    "₹7,068",
+    "₹6,962",
+    "₹7,015"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Compound interest",
+   "en": "5000×1.18²=5000×1.3924=₹6,962.",
+   "hi": "5000×1.18²=5000×1.3924=₹6,962।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 26,
+  "setNo": 90,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹4,200 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹4,200 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹5,938",
+    "₹5,082",
+    "₹5,102",
+    "₹5,942"
+   ],
+   "hi": [
+    "₹5,938",
+    "₹5,082",
+    "₹5,102",
+    "₹5,942"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Compound interest",
+   "en": "4200×1.1²=4200×1.21=₹5,082.",
+   "hi": "4200×1.1²=4200×1.21=₹5,082।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 42,
+  "setNo": 91,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "Find the simple interest (in ₹) on ₹2,000 at 7% per annum rate of interest for the period from 8 February 2023 to 22 April 2023.",
+   "hi": "8 फरवरी 2023 से 22 अप्रैल 2023 तक की अवधि के लिए ₹2,000 पर 7% की वार्षिक ब्याज दर से साधारण ब्याज (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "29",
+    "27",
+    "28",
+    "26"
+   ],
+   "hi": [
+    "29",
+    "27",
+    "28",
+    "26"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Count days, apply SI",
+   "keyConcept": "Simple interest for 73 days",
+   "en": "8 Feb to 22 Apr 2023 is 73 days; SI = 2000×7×73/(100×365) = ₹28.",
+   "hi": "8 फरवरी से 22 अप्रैल 2023 तक 73 दिन हैं; साधारण ब्याज = 2000×7×73/(100×365) = ₹28।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 35,
+  "setNo": 92,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹8,300 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹8,300 के मूलधन पर 10% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹10,479",
+    "₹10,043",
+    "₹10,985",
+    "₹9,983"
+   ],
+   "hi": [
+    "₹10,479",
+    "₹10,043",
+    "₹10,985",
+    "₹9,983"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound for 2 years",
+   "keyConcept": "Compound interest amount",
+   "en": "Amount = 8300×(1.10)² = ₹10,043.",
+   "hi": "राशि = 8300×(1.10)² = ₹10,043।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 37,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹7,500 at 16% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹7,500 की राशि पर वार्षिक रूप से संयोजित होने वाले 16% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹10,092",
+    "₹10,861",
+    "₹9,117",
+    "₹10,160"
+   ],
+   "hi": [
+    "₹10,092",
+    "₹10,861",
+    "₹9,117",
+    "₹10,160"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compound for 2 years",
+   "keyConcept": "Compound interest amount",
+   "en": "Amount = 7500×(1.16)² = ₹10,092.",
+   "hi": "राशि = 7500×(1.16)² = ₹10,092।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 33,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹8,400 at 15% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹8,400 के मूलधन पर 15% की वार्षिक चक्रवृद्धि ब्याज की दर (वार्षिक रूप से संयोजित होने पर) से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹10,837",
+    "₹11,668",
+    "₹11,109",
+    "₹11,339"
+   ],
+   "hi": [
+    "₹10,837",
+    "₹11,668",
+    "₹11,109",
+    "₹11,339"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound for 2 years",
+   "keyConcept": "Compound interest amount",
+   "en": "Amount = 8400×(1.15)² = ₹11,109.",
+   "hi": "राशि = 8400×(1.15)² = ₹11,109।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 34,
+  "setNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6,200 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹6,200 के मूलधन पर वार्षिक रूप से संयोजित होने वाले 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹9,928",
+    "₹8,670",
+    "₹8,036",
+    "₹8,928"
+   ],
+   "hi": [
+    "₹9,928",
+    "₹8,670",
+    "₹8,036",
+    "₹8,928"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compound for 2 years",
+   "keyConcept": "Compound interest amount",
+   "en": "Amount = 6200×(1.20)² = ₹8,928.",
+   "hi": "राशि = 6200×(1.20)² = ₹8,928।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 30,
+  "setNo": 96,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The compound interest on ₹5,625 for 6 months at 16% per annum, interest being compounded quarterly is:",
+   "hi": "₹5,625 पर 6 महीने के लिए 16% वार्षिक दर से चक्रवृद्धि ब्याज, यदि ब्याज तिमाही रूप से संयोजित होता है, कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹746",
+    "₹459",
+    "₹955",
+    "₹702"
+   ],
+   "hi": [
+    "₹746",
+    "₹459",
+    "₹955",
+    "₹702"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Quarterly compounding",
+   "keyConcept": "Rate 4% per quarter, 2 quarters",
+   "en": "Amount = 5625×(1.04)² = ₹6084, so compound interest = 6084−5625 = ₹459.",
+   "hi": "मिश्रधन = 5625×(1.04)² = ₹6084, इसलिए चक्रवृद्धि ब्याज = 6084−5625 = ₹459।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 27,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "There are 156 boy students and 143 girl students in a school. The principal wants to divide them in sections, such that a section can have only boys or only girls. If all sections should have the same number of students, and the principal wants to have as fewer sections as possible, how many sections would be there in the school?",
+   "hi": "एक स्कूल में 156 छात्र और 143 छात्राएं हैं। प्रधानाचार्य उन्हें सेक्शनों में इस प्रकार विभाजित करना चाहते हैं कि एक सेक्शन में केवल छात्र या केवल छात्राएं हों। यदि सभी सेक्शनों में विद्यार्थियों की संख्या समान हो, और प्रधानाचार्य चाहते हैं कि सेक्शन कम से कम हों, तो स्कूल में कितने सेक्शन होंगे?"
+  },
+  "options": {
+   "en": [
+    "23",
+    "25",
+    "43",
+    "45"
+   ],
+   "hi": [
+    "23",
+    "25",
+    "43",
+    "45"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use HCF for section size",
+   "keyConcept": "HCF(156,143)=13",
+   "en": "Largest equal section size is HCF 13. Sections = 156÷13 + 143÷13 = 12+11 = 23.",
+   "hi": "सबसे बड़ा समान वर्ग आकार HCF 13 है। वर्ग = 12+11 = 23।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 41,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "A sum of ₹15,000 is lent at the rate of 15% per annum compound interest, compounded annually for two years. What is the interest received (in ₹) after two years?",
+   "hi": "₹15,000 की धनराशि वार्षिक रूप से संयोजित होने वाले 15% वार्षिक चक्रवृद्धि ब्याज दर पर दो वर्षों के लिए उधार दी जाती है। दो वर्षों के बाद प्राप्त ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "5,137.25",
+    "4,738.25",
+    "4,973.75",
+    "4,837.50"
+   ],
+   "hi": [
+    "5,137.25",
+    "4,738.25",
+    "4,973.75",
+    "4,837.50"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound interest 2 years",
+   "keyConcept": "Amount = 15000×(1.15)²",
+   "en": "Amount = ₹19,837.50, so interest = ₹4,837.50.",
+   "hi": "मिश्रधन = ₹19,837.50, इसलिए ब्याज = ₹4,837.50।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 36,
+  "setNo": 98,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹9,400 at 20% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹9,400 की राशि पर वार्षिक रूप से संयोजित 20% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹14,133",
+    "₹13,189",
+    "₹12,838",
+    "₹13,536"
+   ],
+   "hi": [
+    "₹14,133",
+    "₹13,189",
+    "₹12,838",
+    "₹13,536"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Amount = 9400×(1.20)²",
+   "en": "Amount = 9400×1.44 = ₹13,536.",
+   "hi": "मिश्रधन = 9400×1.44 = ₹13,536।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 32,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹6,400 at the rate of 15% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹6,400 की धनराशि पर वार्षिक रूप से संयोजित होने वाले 15% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,375",
+    "₹8,413",
+    "₹8,464",
+    "₹8,078"
+   ],
+   "hi": [
+    "₹8,375",
+    "₹8,413",
+    "₹8,464",
+    "₹8,078"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Amount=6400×(1.15)²",
+   "en": "Amount=6400×1.3225=₹8,464.",
+   "hi": "मिश्रधन=6400×1.3225=₹8,464।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 31,
+  "setNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹2,800 at the rate of 5% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹2,800 की धनराशि पर वार्षिक रूप से संयोजित होने वाले 5% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,087",
+    "₹3,384",
+    "₹3,227",
+    "₹3,089"
+   ],
+   "hi": [
+    "₹3,087",
+    "₹3,384",
+    "₹3,227",
+    "₹3,089"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Amount=2800×(1.05)²",
+   "en": "Amount=2800×1.1025=₹3,087.",
+   "hi": "मिश्रधन=2800×1.1025=₹3,087।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 31,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Simple and Compound Interest",
+  "topic": "Interest",
+  "question": {
+   "en": "The amount on a sum of ₹3,300 at 10% per annum compound interest, compounded annually, in 2 years will be:",
+   "hi": "₹3,300 के मूलधन पर वार्षिक रूप से संयोजित होने वाले 10% वार्षिक चक्रवृद्धि ब्याज की दर से 2 वर्षों में प्राप्त मिश्रधन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,583",
+    "₹3,826",
+    "₹4,939",
+    "₹3,993"
+   ],
+   "hi": [
+    "₹3,583",
+    "₹3,826",
+    "₹4,939",
+    "₹3,993"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compound amount",
+   "keyConcept": "Amount=3300×(1.10)²",
+   "en": "Amount=3300×1.21=₹3,993.",
+   "hi": "मिश्रधन=3300×1.21=₹3,993।"
+  }
+ }
+]

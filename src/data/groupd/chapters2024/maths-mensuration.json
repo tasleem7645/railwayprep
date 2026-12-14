@@ -1,0 +1,5906 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 32,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 98 cm, PB = 91 cm and PC = 21 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर कोई बिंदु P है। यदि PA = 98 cm, PB = 91 cm और PC = 21 cm, तो PD की लंबाई (cm में)..................है।"
+  },
+  "options": {
+   "en": [
+    "46",
+    "38",
+    "42",
+    "41"
+   ],
+   "hi": [
+    "46",
+    "38",
+    "42",
+    "41"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use British Flag theorem",
+   "keyConcept": "PA² + PC² = PB² + PD² in a rectangle",
+   "en": "98² + 21² = 91² + PD² gives PD² = 10045 − 8281 = 1764, so PD = 42 cm.",
+   "hi": "98² + 21² = 91² + PD² से PD² = 10045 − 8281 = 1764 मिलता है, इसलिए PD = 42 cm है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 37,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The total surface area of a solid right circular cylinder is 542 cm2. Its curved surface area is two-fifth of its total surface area. Find the curved surface area of the cylinder.",
+   "hi": "एक ठोस लंबवृत्तीय बेलन का संपूर्ण पृष्ठीय क्षेत्रफल 542 cm2 है। इसका वक्र पृष्ठीय क्षेत्रफल इसके संपूर्ण पृष्ठीय क्षेत्रफल का दो-पांचवें भाग के बराबर है। बेलन का वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "513.2 cm2",
+    "315.4 cm2",
+    "216.8 cm2",
+    "212.5 cm2"
+   ],
+   "hi": [
+    "513.2 cm2",
+    "315.4 cm2",
+    "216.8 cm2",
+    "212.5 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Take two-fifth of TSA",
+   "keyConcept": "CSA = (2/5)×TSA",
+   "en": "CSA = (2/5)×542 = 216.8 cm².",
+   "hi": "वक्र पृष्ठीय क्षेत्रफल = (2/5)×542 = 216.8 cm² है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 34,
+  "setNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The cost of fencing a square field at ₹15/m is ₹18,000. Find the cost of fencing the same field at ₹11 per 100 m.",
+   "hi": "एक वर्गाकार खेत पर ₹15/m की दर से बाड़ लगाने की लागत ₹18,000 है। उसी खेत पर ₹11 प्रति 100 m की दर से बाड़ लगाने की लागत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹142",
+    "₹132",
+    "₹138",
+    "₹146"
+   ],
+   "hi": [
+    "₹142",
+    "₹132",
+    "₹138",
+    "₹146"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find perimeter from fencing cost",
+   "keyConcept": "Perimeter = total cost / rate",
+   "en": "Perimeter = 18000/15 = 1200 m; at ₹11 per 100 m cost = 12×11 = ₹132.",
+   "hi": "परिमाप = 18000/15 = 1200 m है; ₹11 प्रति 100 m पर लागत = 12×11 = ₹132 है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 40,
+  "setNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A toy is in the form of a cone mounted on a hemisphere, both having the same radius of 7 cm. If the volume of the conical part is equal to the volume of the hemispherical part, what is the total height of the toy?",
+   "hi": "एक खिलौना है जोकि एक अर्धगोले पर अध्यारोपित शंकु के आकार का है, और दोनों की त्रिज्या 7 cm है। यदि शंक्वाकार भाग का आयतन अर्धगोलाकार भाग के आयतन के बराबर है, तो खिलौने की संपूर्ण ऊं चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "28 cm",
+    "21 cm",
+    "35 cm",
+    "14 cm"
+   ],
+   "hi": [
+    "28 cm",
+    "21 cm",
+    "35 cm",
+    "14 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Equate cone and hemisphere volumes",
+   "keyConcept": "(1/3)πr²h = (2/3)πr³ ⇒ h = 2r",
+   "en": "Cone height h = 2r = 14 cm; total height = 14+7 = 21 cm.",
+   "hi": "शंकु की ऊँचाई h = 2r = 14 cm है; कुल ऊँचाई = 14+7 = 21 cm है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 49,
+  "setNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The side of an equilateral triangle is equal to the side of a square. What is the ratio of the circumradius of the equilateral triangle to the inradius of the square?",
+   "hi": "एक समबाहु त्रिभुज की भुजा एक वर्ग की भुजा के बराबर है। समबाहु त्रिभुज की परित्रिज्या और वर्ग की अंतःत्रिज्या का अनुपात क्या है?"
+  },
+  "options": {
+   "en": [
+    "√2 : √3",
+    "√3 : 2",
+    "3 : √2",
+    "2 : √3"
+   ],
+   "hi": [
+    "√2 : √3",
+    "√3 : 2",
+    "3 : √2",
+    "2 : √3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use circumradius and inradius formulas",
+   "keyConcept": "Triangle R = a/√3; square r = a/2",
+   "en": "Ratio = (a/√3):(a/2) = 2:√3.",
+   "hi": "अनुपात = (a/√3):(a/2) = 2:√3 है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 45,
+  "setNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The ratio of the volume of a sphere to the total surface area of a hemisphere is 28 : 3. If the radii of the sphere and the hemisphere are equal, find the volume of the sphere (in cubic centimetres). (Use π = 22/7)",
+   "hi": "एक गोले के आयतन और एक अर्धगोले के संपूर्ण पृष्ठीय क्षेत्रफल का अनुपात 28 : 3 है। यदि गोले और अर्धगोले की त्रिज्याएँ बराबर हैं, तो गोले का आयतन (घन सेंटीमीटर में) ज्ञात कीजिए। (π = 22/7 का उपयोग करें)"
+  },
+  "options": {
+   "en": [
+    "38,542",
+    "38,808",
+    "38,208",
+    "38,460"
+   ],
+   "hi": [
+    "38,542",
+    "38,808",
+    "38,208",
+    "38,460"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Set volume/TSA ratio to find r",
+   "keyConcept": "(4/3πr³)/(3πr²) = 4r/9",
+   "en": "4r/9 = 28/3 gives r = 21 cm; volume = (4/3)(22/7)(21³) = 38,808 cm³.",
+   "hi": "4r/9 = 28/3 से r = 21 cm मिलता है; आयतन = (4/3)(22/7)(21³) = 38,808 cm³ है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 30,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 85 cm, PB = 65 cm and PC = 5 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर कोई एकबिंदु P है। यदि PA = 85 cm, PB = 65 cm और PC = 5 cm है, तो PD की लंबाई (cm में)..................है।"
+  },
+  "options": {
+   "en": [
+    "58",
+    "53",
+    "55",
+    "51"
+   ],
+   "hi": [
+    "58",
+    "53",
+    "55",
+    "51"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use British Flag theorem",
+   "keyConcept": "PA² + PC² = PB² + PD²",
+   "en": "85²+5² = 65²+PD² gives PD² = 3025, so PD = 55 cm.",
+   "hi": "85²+5² = 65²+PD² से PD² = 3025 मिलता है, इसलिए PD = 55 cm है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 39,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 79 cm, PB = 61 cm and PC = 17 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर कोई बिंदु P है। यदि PA = 79 cm, PB = 61 cm और PC = 17 cm, तो PD की लंबाई (cm में)..................... है?"
+  },
+  "options": {
+   "en": [
+    "53",
+    "54",
+    "48",
+    "57"
+   ],
+   "hi": [
+    "53",
+    "54",
+    "48",
+    "57"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use British Flag theorem",
+   "keyConcept": "PA² + PC² = PB² + PD²",
+   "en": "79²+17² = 61²+PD² gives PD² = 2809, so PD = 53 cm.",
+   "hi": "79²+17² = 61²+PD² से PD² = 2809 मिलता है, इसलिए PD = 53 cm है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 41,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the total surface area of a cylinder is 4 times the area of two circular faces, and the volume of the cylinder is 192 π cm3, then the height of the cylinder is:",
+   "hi": "यदि एक बेलन का संपूर्ण पृष्ठीय क्षेत्रफल दो वृत्तीय फलकों के क्षेत्रफल का 4 गुना है, तथा बेलन का आयतन 192 π cm3 है, तो बेलन की ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "9 cm",
+    "8 cm",
+    "12 cm",
+    "16 cm"
+   ],
+   "hi": [
+    "9 cm",
+    "8 cm",
+    "12 cm",
+    "16 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Relate TSA condition to h and r",
+   "keyConcept": "2πr(h+r)=8πr² ⇒ h=3r",
+   "en": "h = 3r and volume πr²h = 3πr³ = 192π gives r=4, so h = 12 cm.",
+   "hi": "h = 3r और आयतन πr²h = 3πr³ = 192π से r=4 मिलता है, इसलिए h = 12 cm है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 31,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 73 cm, PB = 57 cm and PC = 99 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर कोई भी एक बिंदु P है। यदि PA = 73 cm, PB = 57 cm और PC = 99 cm, तो PD की लंबाई (cm में).....................है।"
+  },
+  "options": {
+   "en": [
+    "112",
+    "103",
+    "105",
+    "109"
+   ],
+   "hi": [
+    "112",
+    "103",
+    "105",
+    "109"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use rectangle point theorem",
+   "keyConcept": "PA²+PC² = PB²+PD²",
+   "en": "73²+99² = 57²+PD² gives PD² = 11881, so PD = 109 cm.",
+   "hi": "73²+99² = 57²+PD² से PD² = 11881, इसलिए PD = 109 सेमी।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 49,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A cubical block of wood of side 14 cm is surmounted by a hemisphere of the largest possible diameter. What is the total surface area (in cm²) of the solid thus formed? (Use π = 22/7)",
+   "hi": "14 cm कोर वाले लकड़ी के एक घनाकार ब्लॉक के ऊपर सबसे बड़े व्यास का एक अर्धगोला रखा गया है। इस प्रकार बने ठोस का संपूर्ण पृष्ठीय क्षेत्रफल (cm² में) कितना होगा? (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "1484",
+    "1296",
+    "1176",
+    "1330"
+   ],
+   "hi": [
+    "1484",
+    "1296",
+    "1176",
+    "1330"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cube TSA − covered circle + hemisphere CSA",
+   "keyConcept": "TSA = 6a² − πr² + 2πr², r = 7",
+   "en": "TSA = 6×14² − (22/7)×49 + 2×(22/7)×49 = 1176 − 154 + 308 = 1330 cm².",
+   "hi": "कुल पृष्ठीय क्षेत्रफल = 1176 − 154 + 308 = 1330 सेमी²।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 49,
+  "setNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Find the area of a triangle whose sides are in the ratio 28 : 23 : 35 and its perimeter is 516 cm.",
+   "hi": "उस त्रिभुज का क्षेत्रफल ज्ञात कीजिए जिसकी भुजाएं 28 : 23 : 35 के अनुपात में हैं तथा इसका परिमाप 516 cm है।"
+  },
+  "options": {
+   "en": [
+    "720√258 cm²",
+    "650√367 cm²",
+    "540√319 cm²",
+    "420√217 cm²"
+   ],
+   "hi": [
+    "720√258 cm²",
+    "650√367 cm²",
+    "540√319 cm²",
+    "420√217 cm²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Heron's formula",
+   "keyConcept": "Sides 168, 138, 210; s = 258",
+   "en": "Unit = 516/86 = 6, sides 168, 138, 210 cm. Area = √[258×90×120×48] = 720√258 cm².",
+   "hi": "भुजाएँ 168, 138, 210 सेमी; हीरोन सूत्र से क्षेत्रफल 720√258 सेमी²।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 35,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic sphere of radius 10.5 cm is melted and recast into smaller spherical balls, each of radius 3.5 cm. Find the ratio of the total surface area of all the smaller spheres to the surface area of the original sphere.",
+   "hi": "10.5 cm त्रिज्या वाले एक ठोस धातु के गोले को पिघलाकर 3.5 cm त्रिज्या वाले छोटे गोलाकार गोले बनाए जाते हैं। सभी छोटे गोलों के संपूर्ण पृष्ठीय क्षेत्रफल और मूल गोले के पृष्ठीय क्षेत्रफल का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12: 1",
+    "9: 1",
+    "3: 1",
+    "6: 1"
+   ],
+   "hi": [
+    "12 : 1",
+    "9 : 1",
+    "3 : 1",
+    "6 : 1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume conservation, then areas",
+   "keyConcept": "Number of balls = (10.5/3.5)³ = 27",
+   "en": "27 small spheres: total area ratio = 27×3.5²/10.5² = 27/9 = 3:1.",
+   "hi": "27 छोटी गेंदें; कुल क्षेत्रफल अनुपात 3:1।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 45,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the area of a rectangle is 195 cm² and length is 15 cm, then find the perimeter of rectangle.",
+   "hi": "यदि एक आयत का क्षेत्रफल 195 cm² है तथा लम्बाई 15 cm है, तो आयत का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "56 cm",
+    "58 cm",
+    "52 cm",
+    "54 cm"
+   ],
+   "hi": [
+    "56 cm",
+    "58 cm",
+    "52 cm",
+    "54 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Breadth from area, then perimeter",
+   "keyConcept": "Breadth = 195/15 = 13 cm",
+   "en": "Perimeter = 2(15+13) = 56 cm.",
+   "hi": "चौड़ाई 13 सेमी, परिमाप 56 सेमी।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 41,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 57 cm, PB = 9 cm, and PC = 54 cm, then the length PD (in cm) is equal to:",
+   "hi": "आयत ABCD के भीतर कोई भी बिंदु P है। यदि PA = 57 cm, PB = 9 cm, और PC = 54 cm है, तो PD की लंबाई (cm में) निम्नलिखित में से कितनी है?"
+  },
+  "options": {
+   "en": [
+    "76",
+    "78",
+    "83",
+    "80"
+   ],
+   "hi": [
+    "76",
+    "78",
+    "83",
+    "80"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use rectangle point theorem",
+   "keyConcept": "PA²+PC² = PB²+PD²",
+   "en": "57²+54² = 9²+PD² gives PD² = 6084, PD = 78 cm.",
+   "hi": "PD² = 6084, PD = 78 सेमी।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 39,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic sphere of radius 10.5 cm is melted and recast into smaller spherical balls of radius 1.5 cm each. If the surface area of the original sphere is S, what is the total surface area of all the small balls combined?",
+   "hi": "10.5 cm त्रिज्या वाले एक ठोस धातु के गोले को पिघलाकर प्रत्येक 1.5 cm त्रिज्या वाले छोटे गोले बनाए जाते हैं। यदि मूल गोले का पृष्ठीय क्षेत्रफल S है, तो सभी छोटी गेंदों का संयुक्त संपूर्ण पृष्ठीय क्षेत्रफल कितना है?"
+  },
+  "options": {
+   "en": [
+    "6S",
+    "8S",
+    "7S",
+    "5S"
+   ],
+   "hi": [
+    "6S",
+    "8S",
+    "7S",
+    "5S"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume conservation, then areas",
+   "keyConcept": "Number of balls = (10.5/1.5)³ = 343",
+   "en": "Total small area = 343×(1.5/10.5)² × S = 7S.",
+   "hi": "कुल छोटा क्षेत्रफल 7S है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 47,
+  "setNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The curved surface area of a cylinder is 528 m² and its volume is 1848 m³. Find the total surface area (in m²) of the cylinder. (Take π = 22/7)",
+   "hi": "एक बेलन का वक्र पृष्ठीय क्षेत्रफल 528 m² है और इसका आयतन 1848 m³ है। बेलन का संपूर्ण पृष्ठीय क्षेत्रफल (m² में) ज्ञात कीजिए। (π = 22/7 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "840",
+    "836",
+    "842",
+    "832"
+   ],
+   "hi": [
+    "840",
+    "836",
+    "842",
+    "832"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "CSA and volume give r, h",
+   "keyConcept": "Cylinder surface area",
+   "en": "Volume/CSA = r/2 = 1848/528 = 3.5 ⇒ r = 7 m. Then 2πrh = 528 gives h = 12 m. TSA = 528 + 2π(7)² = 528 + 308 = 836 m².",
+   "hi": "आयतन/वक्र पृष्ठ = r/2 = 1848/528 = 3.5 ⇒ r = 7 m। फिर 2πrh = 528 से h = 12 m। संपूर्ण पृष्ठ = 528 + 2π(7)² = 528 + 308 = 836 m²।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 27,
+  "setNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length, breadth and height of a cuboid are in the ratio 6: 5: 3. If the volume of the cuboid is 720 m3, find its surface area (in m2).",
+   "hi": "एक घनाभ की लंबाई, चौड़ाई और ऊं चाई का अनुपात 6 : 5: 3 है। यदि घनाभ का आयतन 720 m3 है, तो इसका पृष्ठीय क्षेत्रफल (m2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "458",
+    "424",
+    "360",
+    "504"
+   ],
+   "hi": [
+    "458",
+    "424",
+    "360",
+    "504"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find unit from volume",
+   "keyConcept": "Cuboid surface area",
+   "en": "Sides 6x,5x,3x: 90x³=720 ⇒ x=2, sides 12,10,6. Surface area = 2(120+60+72)=504 m².",
+   "hi": "भुजाएँ 6x,5x,3x: 90x³=720 ⇒ x=2, भुजाएँ 12,10,6। पृष्ठ क्षेत्रफल = 2(120+60+72)=504 m²।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 33,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length, breadth and height of a cuboid are in the ratio 5: 3: 2. If the total surface area of the cuboid is 992 m2, find its volume.",
+   "hi": "एक घनाभ की लंबाई, चौड़ाई और ऊँ चाई का अनुपात 5 : 3: 2 है। यदि घनाभ का संपूर्ण पृष्ठीय क्षेत्रफल 992 m2 है, तो इसका आयतन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,920 m3",
+    "1,980 m3",
+    "2,070 m3",
+    "2,040 m3"
+   ],
+   "hi": [
+    "1,920 m3",
+    "1,980 m3",
+    "2,070 m3",
+    "2,040 m3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find unit from surface area",
+   "keyConcept": "Cuboid volume",
+   "en": "Sides 5x,3x,2x: TSA=2(15+10+6)x²=62x²=992 ⇒ x=4. Volume=30x³=30×64=1,920 m³.",
+   "hi": "भुजाएँ 5x,3x,2x: संपूर्ण पृष्ठ=2(15+10+6)x²=62x²=992 ⇒ x=4। आयतन=30x³=30×64=1,920 m³।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 26,
+  "setNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cuboidal tank with dimensions 2 m × 11 m × 49 m is:",
+   "hi": "2 m × 11 m × 49 m आयाम वाले एक घनाभाकार टैंक का आयतन (m3 में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "1061",
+    "1078",
+    "1049",
+    "1102"
+   ],
+   "hi": [
+    "1061",
+    "1078",
+    "1049",
+    "1102"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume = l×b×h",
+   "keyConcept": "Cuboid volume",
+   "en": "Volume = 2×11×49 = 1078 m³.",
+   "hi": "आयतन = 2×11×49 = 1078 m³।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 28,
+  "setNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "When the volume of a sphere is divided by its surface area, the result is 7 cm. Find the surface area.",
+   "hi": "जब एक गोले के आयतन को उसके पृष्ठीय क्षेत्रफल से भाग दिया जाता है, तो परिणाम 7 cm प्राप्त होता है। पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5544 cm2",
+    "4896 cm2",
+    "5274 cm2",
+    "5088 cm2"
+   ],
+   "hi": [
+    "5544 cm2",
+    "4896 cm2",
+    "5274 cm2",
+    "5088 cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "V/SA = r/3",
+   "keyConcept": "Sphere surface area",
+   "en": "r/3=7 ⇒ r=21 cm. Surface area = 4πr² = 4×(22/7)×441 = 5544 cm².",
+   "hi": "r/3=7 ⇒ r=21 cm। पृष्ठ क्षेत्रफल = 4πr² = 4×(22/7)×441 = 5544 cm²।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 37,
+  "setNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 46 cm, PB = 16 cm and PC = 88 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर कोई बिंदु P है। यदि PA = 46 cm, PB = 16 cm और PC = 88 cm है, तो PD की लंबाई (cm में)................है।"
+  },
+  "options": {
+   "en": [
+    "96",
+    "100",
+    "98",
+    "94"
+   ],
+   "hi": [
+    "96",
+    "100",
+    "98",
+    "94"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "British Flag theorem",
+   "keyConcept": "Rectangle point distances",
+   "en": "PA²+PC² = PB²+PD² ⇒ PD² = 46²+88²−16² = 9604, PD = 98 cm.",
+   "hi": "PA²+PC² = PB²+PD² ⇒ PD² = 46²+88²−16² = 9604, PD = 98 cm।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 28,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "R pays ₹20 with ₹2 and ₹5 coins. If at least one coin of each denomination is used in paying the amount, then the number of ₹2 coins used is _____.",
+   "hi": "R, ₹2 और ₹5 के सिक्कों से ₹20 का भुगतान करता है। यदि भुगतान में प्रत्येक मूल्यवर्ग का कम से कम एक सिक्का इस्तेमाल किया जाता है, तो इस्तेमाल किए गए ₹2 के सिक्कों की संख्या _____ है।"
+  },
+  "options": {
+   "en": [
+    "8",
+    "4",
+    "5",
+    "10"
+   ],
+   "hi": [
+    "8",
+    "4",
+    "5",
+    "10"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Solve 2x + 5y = 20 with x, y ≥ 1.",
+   "keyConcept": "Coin problems",
+   "en": "With at least one coin of each type, 2x + 5y = 20 gives y = 2 and x = 5, so five ₹2 coins are used.",
+   "hi": "प्रत्येक प्रकार का कम से कम एक सिक्का लेने पर 2x + 5y = 20 से y = 2 और x = 5 मिलता है, अतः ₹2 के पाँच सिक्के उपयोग हुए।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 28,
+  "setNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the surface area of a sphere increases by 69%, what is the percentage increase in its volume?",
+   "hi": "यदि एक गोले के पृष्ठीय क्षेत्रफल में 69% की वृद्धि की जाती है, तो उसके आयतन में कितने प्रतिशत की वृद्धि होगी?"
+  },
+  "options": {
+   "en": [
+    "119.7%",
+    "103.5%",
+    "138.6%",
+    "90.3%"
+   ],
+   "hi": [
+    "119.7%",
+    "103.5%",
+    "138.6%",
+    "90.3%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Surface area ∝ r² and volume ∝ r³.",
+   "keyConcept": "Sphere — surface area and volume",
+   "en": "Area ratio 1.69 gives radius ratio √1.69 = 1.3. Volume ratio = 1.3³ = 2.197, so volume increases by 119.7%.",
+   "hi": "क्षेत्रफल अनुपात 1.69 से त्रिज्या अनुपात √1.69 = 1.3 मिलता है। आयतन अनुपात = 1.3³ = 2.197, अतः आयतन में 119.7% वृद्धि होती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 43,
+  "setNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the height of a cylinder is 15 cm and its base area is 169π cm2, then find its total surface area.",
+   "hi": "यदि एक बेलन की ऊँ चाई 15 cm है तथा इसके आधार का क्षेत्रफल 169π cm2 है, तो इसका संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5577 cm2",
+    "55,770 cm2",
+    "2288 cm2",
+    "1225 cm2"
+   ],
+   "hi": [
+    "5577 cm2",
+    "55,770 cm2",
+    "2288 cm2",
+    "1225 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Find r from base area, then TSA = 2πr(r + h).",
+   "keyConcept": "Cylinder surface area",
+   "en": "πr² = 169π gives r = 13 cm. TSA = 2π×13×(13 + 15) = 728π ≈ 2288 cm².",
+   "hi": "πr² = 169π से r = 13 cm। कुल पृष्ठीय क्षेत्रफल = 2π×13×(13 + 15) = 728π ≈ 2288 cm²।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 38,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A spherical chocolate truffle with radius 6 cm has a spherical hollow cavity at its centre. If the volume of chocolate used is exactly 800π/3 cm³, what is the radius of the hollow cavity (rounded off to two decimal places)?",
+   "hi": "6 cm त्रिज्या वाले एक गोलाकार चॉकलेट ट्रफल के केंद्र में एक गोल खोखली गुहा है। यदि प्रयुक्त चॉकलेट का आयतन ठीक 800π/3 cm³ है, तो खोखली गुहा की त्रिज्या (दो दशमलव स्थानों तक पूर्णांकित) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "2.26 cm",
+    "2.52 cm",
+    "2.18 cm",
+    "2.44 cm"
+   ],
+   "hi": [
+    "2.26 cm",
+    "2.52 cm",
+    "2.18 cm",
+    "2.44 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Chocolate volume = outer sphere − cavity.",
+   "keyConcept": "Sphere volume",
+   "en": "(4/3)π(6³ − r³) = 800π/3 gives 216 − r³ = 200, so r³ = 16 and r ≈ 2.52 cm.",
+   "hi": "(4/3)π(6³ − r³) = 800π/3 से 216 − r³ = 200, अतः r³ = 16 और r ≈ 2.52 cm।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 42,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The area of a rectangular field is 176 m2 and the length of its diagonal is 18 m. Find the perimeter of this field.",
+   "hi": "एक आयताकार मैदान का क्षेत्रफल 176 m2 है और इसके विकर्ण की लंबाई 18 m है। इस मैदान का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "60 m",
+    "48 m",
+    "61 m",
+    "52 m"
+   ],
+   "hi": [
+    "60 m",
+    "48 m",
+    "61 m",
+    "52 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use (l + b)² = diagonal² + 2×area.",
+   "keyConcept": "Rectangle perimeter",
+   "en": "(l + b)² = 18² + 2×176 = 324 + 352 = 676, so l + b = 26 m. Perimeter = 52 m.",
+   "hi": "(l + b)² = 18² + 2×176 = 324 + 352 = 676, अतः l + b = 26 m। परिमाप = 52 m।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 36,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A rectangular box without a lid is made of thin sheet metal. The box has a length of 60 cm, a breadth of 40 cm, and a height of 30 cm. Find the total area of the sheet metal used to make the box and the cost of the sheet if 1 m² costs ₹50.",
+   "hi": "एक बिना ढक्कन वाला आयताकार बॉक्स पतली धातु की चादर से बना है। बॉक्स की लंबाई 60 cm, चौड़ाई 40 cm और ऊं चाई 30 cm है। बॉक्स को बनाने में प्रयुक्त धातु की चादर का संपूर्ण क्षेत्रफल और चादर की लागत ज्ञात कीजिए, यदि 1 m² की लागत ₹50 है।"
+  },
+  "options": {
+   "en": [
+    "₹56",
+    "₹60",
+    "₹42",
+    "₹44"
+   ],
+   "hi": [
+    "₹56",
+    "₹60",
+    "₹42",
+    "₹44"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Open box area = base + four walls.",
+   "keyConcept": "Surface area of open box",
+   "en": "Area = 60×40 + 2×30×(60 + 40) = 2400 + 6000 = 8400 cm² = 0.84 m². Cost = 0.84 × 50 = ₹42.",
+   "hi": "क्षेत्रफल = 60×40 + 2×30×(60 + 40) = 2400 + 6000 = 8400 cm² = 0.84 m²। लागत = 0.84 × 50 = ₹42।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 49,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "(Practice replacement — source stem missing) A solid cone has base radius 7 cm and height 21√3/16 cm. Taking π = 22/7, its volume is:",
+   "hi": "(अभ्यास प्रतिस्थापन — मूल प्रश्न-कथन अनुपस्थित) एक ठोस शंकु की आधार त्रिज्या 7 cm और ऊँचाई 21√3/16 cm है। π = 22/7 लेने पर इसका आयतन है:"
+  },
+  "options": {
+   "en": [
+    "539√3/8 cm³",
+    "418√3 cm³",
+    "593√3/8 cm³",
+    "539√3/2 cm³"
+   ],
+   "hi": [
+    "539√3/8 cm³",
+    "418√3 cm³",
+    "593√3/8 cm³",
+    "539√3/2 cm³"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume of cone = (1/3)πr²h.",
+   "keyConcept": "Volume of cone",
+   "en": "Volume = (1/3)πr²h = (1/3)×(22/7)×7²×(21√3/16) = 539√3/8 cm³.",
+   "hi": "आयतन = (1/3)πr²h = (1/3)×(22/7)×7²×(21√3/16) = 539√3/8 cm³ है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 26,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The perimeter of a rectangle is 54 cm. Its length is 3 cm more than twice the breadth. Find the breadth.",
+   "hi": "एक आयत का परिमाप 54 cm है। इसकी लंबाई, चौड़ाई के दोगुने से 3 cm अधिक है। चौड़ाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10 cm",
+    "9 cm",
+    "8 cm",
+    "6 cm"
+   ],
+   "hi": [
+    "10 cm",
+    "9 cm",
+    "8 cm",
+    "6 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Equation",
+   "keyConcept": "Rectangle perimeter",
+   "en": "Let breadth b: 2(2b+3+b)=54, so 6b=48 and b=8 cm.",
+   "hi": "चौड़ाई b हो तो 2(2b+3+b)=54, अतः 6b=48 और b=8 cm।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 44,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic sphere of radius 9 cm is melted and recast into smaller spherical balls, each of radius 3 cm. Find the number of such small balls formed.",
+   "hi": "9 cm त्रिज्या वाले एक ठोस धातु के गोले को पिघलाकर 3 cm त्रिज्या वाली छोटी गोलाकार गेंदे बनाई जाती हैं। बनने वाली ऐसी छोटी गेंदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "24",
+    "21",
+    "32",
+    "27"
+   ],
+   "hi": [
+    "24",
+    "21",
+    "32",
+    "27"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume ratio",
+   "keyConcept": "Sphere recasting",
+   "en": "Number = (9/3)³ = 27 small balls.",
+   "hi": "संख्या = (9/3)³ = 27 छोटी गेंदें।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 48,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of a right circular cylinder is 13,860 cm³ and circumference of its base is 66 cm. The height of this cylinder is: (Use π = 22/7)",
+   "hi": "एक लंब वृत्तीय बेलन का आयतन 13,860 cm³ और आधार की परिधि 66 cm है। बेलन की ऊँचाई कितनी है? (π = 22/7 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "39 cm",
+    "40 cm",
+    "53 cm",
+    "45 cm"
+   ],
+   "hi": [
+    "39 cm",
+    "40 cm",
+    "53 cm",
+    "45 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cylinder volume",
+   "keyConcept": "V = πr²h",
+   "en": "2πr=66 gives r=10.5 cm; h = 13860/(π×10.5²) = 40 cm.",
+   "hi": "2πr=66 से r=10.5 cm; h = 13860/(π×10.5²) = 40 cm।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 44,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is decreased by 25% and becomes 6 cm, find the decrease in its volume.",
+   "hi": "यदि एक गोले की त्रिज्या में 25% की कमी कर दी जाए और यह 6 cm हो जाए, तो इसके आयतन में हुई कमी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "450 1/4 π cm³",
+    "574 3/4 π cm³",
+    "394 2/3 π cm³",
+    "662 1/3 π cm³"
+   ],
+   "hi": [
+    "450 1/4 π cm³",
+    "574 3/4 π cm³",
+    "394 2/3 π cm³",
+    "662 1/3 π cm³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Sphere volume",
+   "keyConcept": "Original radius 8 cm",
+   "en": "Decrease = 4/3π(8³−6³) = 4/3π×296 = 394⅔π cm³.",
+   "hi": "कमी = 4/3π(8³−6³) = 394⅔π cm³।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 48,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The diameter of a hemispherical bowl is 11.2 cm. How many litres of liquid can it hold? (Use π = 22/7 and round off your answer to three decimal places)",
+   "hi": "एक अर्धगोलाकार कटोरे का व्यास 11.2 cm है। इसमें कितने लीटर तरल आ सकता है? (π = 22/7 का प्रयोग करें और अपने उत्तर को तीन दशमलव स्थानों तक पूर्णांकित करें)"
+  },
+  "options": {
+   "en": [
+    "3.168 litres",
+    "0.368 litres",
+    "2.380 litres",
+    "0.525 litres"
+   ],
+   "hi": [
+    "3.168 लीटर",
+    "0.368 लीटर",
+    "2.380 लीटर",
+    "0.525 लीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Hemisphere volume",
+   "keyConcept": "2/3πr³",
+   "en": "r=5.6 cm; volume = 2/3×22/7×5.6³ ≈ 368 cm³ = 0.368 litres.",
+   "hi": "r=5.6 cm; आयतन = 2/3×22/7×5.6³ ≈ 368 cm³ = 0.368 लीटर।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 41,
+  "setNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The areas of three adjacent faces of a solid cuboid are 108 cm2, 60 cm2 and 45 cm2. What is the volume (in cm3) of the cuboid?",
+   "hi": "एक ठोस घनाभ के तीन आसन्न फलकों का क्षेत्रफल 108 cm2, 60 cm2 और 45 cm2 है। घनाभ का आयतन (cm2 में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "332",
+    "540",
+    "686",
+    "296"
+   ],
+   "hi": [
+    "332",
+    "540",
+    "686",
+    "296"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cuboid volume",
+   "keyConcept": "√(face areas product)",
+   "en": "Volume = √(108×60×45) = √291600 = 540 cm³.",
+   "hi": "आयतन = √(108×60×45) = 540 cm³।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 33,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The area of a trapezium is 54 sq.units. Its parallel sides are 3x + 1 units and 2x + 2 units, respectively. The distance between the parallel sides is 3y units and x − y = 1. Find the sum of parallel sides.",
+   "hi": "एक समलम्ब का क्षेत्रफल 54 वर्ग इकाई है। इसकी समांतर भुजाएँ क्रमशः 3x + 1 इकाई और 2x + 2 इकाई हैं। समांतर भुजाओं के बीच की दूरी 3y इकाई और x − y = 1 है। समांतर भुजाओं का योगफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "18 units",
+    "22 units",
+    "12 units",
+    "16 units"
+   ],
+   "hi": [
+    "18 इकाई",
+    "22 इकाई",
+    "12 इकाई",
+    "16 इकाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Trapezium area",
+   "keyConcept": "½(sum of parallel sides)×distance",
+   "en": "½(5x+3)(3y)=54 with x−y=1 gives y=2, x=3; sum of parallel sides = 5x+3 = 18 units.",
+   "hi": "½(5x+3)(3y)=54 और x−y=1 से y=2, x=3; समांतर भुजाओं का योग = 18 इकाई।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 35,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A rectangular garden is 50 m long and 40 m wide. A path of uniform width is laid inside the garden along its boundary. If the area of the path is 344 m², find the perimeter of the inner rectangle.",
+   "hi": "एक आयताकार बगीचा 50 m लंबा और 40 m चौड़ा है। बगीचे के अंदर इसकी सीमा के साथ एक समान चौड़ाई का रास्ता बनाया गया है। यदि रास्ते का क्षेत्रफल 344 m2 है, तो भीतरी आयत का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "136 m",
+    "140 m",
+    "148 m",
+    "164 m"
+   ],
+   "hi": [
+    "136 m",
+    "140 m",
+    "148 m",
+    "164 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Path area",
+   "keyConcept": "Inner rectangle",
+   "en": "Path width 2 m gives inner rectangle 46×36 m; perimeter = 164 m.",
+   "hi": "पथ चौड़ाई 2 m से आंतरिक आयत 46×36 m; परिमाप = 164 m।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 33,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A rectangular park is 34 m long and 24 m wide. A path of uniform width runs inside it, surrounding a grassy lawn. If the area of the path is 216 m2, what is the perimeter of the grassy lawn?",
+   "hi": "एक आयताकार पार्क 34 m लंबा और 24 m चौड़ा है। इसके अंदर एक समान चौड़ाई का रास्ता घास के मैदान के चारों ओर बना है। यदि रास्ते का क्षेत्रफल 216 m2 है, तो घास के मैदान का परिमाप कितना है?"
+  },
+  "options": {
+   "en": [
+    "112 m",
+    "96 m",
+    "104 m",
+    "100 m"
+   ],
+   "hi": [
+    "112 m",
+    "96 m",
+    "104 m",
+    "100 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Path area equation",
+   "keyConcept": "Area of rectangle",
+   "en": "Lawn area = 34×24 − 216 = 600 m²; width 2 m gives lawn 30 m × 20 m, perimeter = 2(30+20) = 100 m.",
+   "hi": "लॉन का क्षेत्रफल = 34×24 − 216 = 600 m²; 2 m चौड़ाई पर लॉन 30 m × 20 m, परिमाप = 2(30+20) = 100 m।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 26,
+  "setNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length of a rectangle is twice its breadth. If the perimeter of the rectangle is 12 cm, find the length and breadth.",
+   "hi": "एक आयत की लंबाई उसकी चौड़ाई की दोगुनी है। यदि आयत का परिमाप 12 cm है, तो लंबाई और चौड़ाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Length = 4 cm and breadth = 2 cm",
+    "Length = 6 cm and breadth = 3 cm",
+    "Length = 2 cm and breadth = 4 cm",
+    "Length = 3 cm and breadth = 6 cm"
+   ],
+   "hi": [
+    "लंबाई = 4 cm और चौड़ाई = 2 cm",
+    "लंबाई = 6 cm और चौड़ाई = 3 cm",
+    "लंबाई = 2 cm और चौड़ाई = 4 cm",
+    "लंबाई = 3 cm और चौड़ाई = 6 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Perimeter equation",
+   "keyConcept": "Rectangle perimeter",
+   "en": "Let breadth = b, length = 2b: 2(2b+b) = 12 gives b = 2 cm, length = 4 cm.",
+   "hi": "चौड़ाई b, लंबाई 2b मानें: 2(2b+b) = 12 से b = 2 cm, लंबाई = 4 cm।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 44,
+  "setNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The largest possible cone is carved from a solid wooden cube of side 21 cm. What is the volume of the wood (in cm³) left over? (Use π = 22/7)",
+   "hi": "21 cm कोर वाले एक ठोस लकड़ी के घन से सबसे बड़ा संभव शंकु बनाया गया है। शेष लकड़ी का आयतन (cm³ में) कितना होगा? (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "5940.5",
+    "7240.3",
+    "6835.5",
+    "6125.5"
+   ],
+   "hi": [
+    "5940.5",
+    "7240.3",
+    "6835.5",
+    "6125.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cube − cone volume",
+   "keyConcept": "Cone in cube",
+   "en": "Cube = 21³ = 9261 cm³; cone r = 10.5, h = 21: volume = ⅓π(10.5)²(21) = 2425.5; leftover = 6835.5 cm³.",
+   "hi": "घन = 21³ = 9261 cm³; शंकु r = 10.5, h = 21: आयतन = ⅓π(10.5)²(21) = 2425.5; शेष = 6835.5 cm³।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 35,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length, breadth, and height of a cuboid are in the ratio 1: 2: 3. If the length, breadth, and height are increased by 100%, 50%, and 80%, respectively, find the percentage increase in the volume of the cuboid.",
+   "hi": "एक घनाभ की लंबाई, चौड़ाई और ऊं चाई 1 : 2: 3 के अनुपात में है। यदि लंबाई, चौड़ाई और ऊं चाई में क्रमशः 100%, 50% और 80% की वृद्धि की जाती है, तो घनाभ के आयतन में होने वाली प्रतिशत वृद्धि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "440%",
+    "404%",
+    "450%",
+    "402%"
+   ],
+   "hi": [
+    "440%",
+    "404%",
+    "450%",
+    "402%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume factor product",
+   "keyConcept": "Cuboid volume",
+   "en": "Volume factor = 2 × 1.5 × 1.8 = 5.4, so increase = 440%.",
+   "hi": "आयतन गुणक = 2 × 1.5 × 1.8 = 5.4, अतः वृद्धि = 440%।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 44,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A sphere of diameter 14 cm is cut into 4 equal parts. What is the total surface area (in cm²) of the four parts? (Use π = 22/7)",
+   "hi": "14 cm व्यास वाले एक गोले को 4 बराबर भागों में काटा जाता है। चारों भागों का संपूर्ण पृष्ठीय क्षेत्रफल (cm² में) कितना होगा? (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "3606",
+    "4408",
+    "2464",
+    "1232"
+   ],
+   "hi": [
+    "3606",
+    "4408",
+    "2464",
+    "1232"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sphere + cut faces",
+   "keyConcept": "Surface area",
+   "en": "Sphere area = 4π(7)² = 616 cm²; cut faces add another 616 cm², total 1232 cm².",
+   "hi": "गोले का क्षेत्रफल = 4π(7)² = 616 cm²; कटे पृष्ठ 616 cm² और जोड़ते हैं, कुल 1232 cm²।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 35,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The radii of two cylinders is in the ratio 3: 4 and their heights is in the ratio 5: 2. The ratio of their volumes will be:",
+   "hi": "दो बेलनों की त्रिज्याओं का अनुपात 3 : 4 है तथा उनकी ऊं चाइयों का अनुपात 5 : 2 है। उनके आयतनों का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "22: 17",
+    "45: 32",
+    "28: 41",
+    "8: 15"
+   ],
+   "hi": [
+    "22 : 17",
+    "45 : 32",
+    "28 : 41",
+    "8 : 15"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume ratio r²h",
+   "keyConcept": "Cylinder volume",
+   "en": "Ratio = (3²×5) : (4²×2) = 45 : 32.",
+   "hi": "अनुपात = (3²×5) : (4²×2) = 45 : 32।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 41,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The ratio of the two sides of a rectangle is 2: 3. If the area of the rectangle is 2646 cm2, then its perimeter is ______ cm.",
+   "hi": "किसी आयत की दो भुजाओं का अनुपात 2 : 3 है। यदि आयत का क्षेत्रफल 2646 cm2 है, तो इसका परिमाप______ cm है।"
+  },
+  "options": {
+   "en": [
+    "220",
+    "212",
+    "200",
+    "210"
+   ],
+   "hi": [
+    "220",
+    "212",
+    "200",
+    "210"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Rectangle sides from area",
+   "keyConcept": "Rectangle area",
+   "en": "Sides 2x, 3x: 6x² = 2646 gives x = 21, sides 42 and 63, perimeter = 210 cm.",
+   "hi": "भुजाएँ 2x, 3x: 6x² = 2646 से x = 21, भुजाएँ 42 और 63, परिमाप = 210 cm।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 42,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 86 cm, PB = 49 cm and PC = 79 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर P कोई भी एक बिंदु है। यदि PA = 86 cm, PB = 49 cm और PC = 79 cm है, तो PD की लंबाई (cm में)..................... है।"
+  },
+  "options": {
+   "en": [
+    "105",
+    "106",
+    "104",
+    "107"
+   ],
+   "hi": [
+    "105",
+    "106",
+    "104",
+    "107"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "British Flag theorem",
+   "keyConcept": "Rectangle point distances",
+   "en": "PA²+PC² = PB²+PD², so PD² = 86²+79²−49² = 11236, PD = 106 cm.",
+   "hi": "PA²+PC² = PB²+PD², अतः PD² = 86²+79²−49² = 11236, PD = 106 cm।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 43,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid sphere of radius 7 cm is coated with a layer of paint that increases its radius to 7.5 cm, find the volume of the painted layer. (Use π = 22/7 and round off your answer to the nearest integer)",
+   "hi": "7 cm त्रिज्या वाले एक ठोस गोले पर पेंट की एक परत चढ़ाई गई है जिससे इसकी त्रिज्या बढ़कर 7.5 cm हो जाती है। पेंट की गई परत (painted layer) का आयतन ज्ञात कीजिए। (π = 22/7 का उपयोग करें तथा अपने उत्तर को निकटतम पूर्णांक तक पूर्णांकित करें।)"
+  },
+  "options": {
+   "en": [
+    "442 cm3",
+    "331 cm3",
+    "330 cm3",
+    "440 cm3"
+   ],
+   "hi": [
+    "442 cm3",
+    "331 cm3",
+    "330 cm3",
+    "440 cm3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Shell volume difference",
+   "keyConcept": "Sphere volume",
+   "en": "Paint volume = 4/3π(7.5³−7³) ≈ 331 cm³.",
+   "hi": "पेंट आयतन = 4/3π(7.5³−7³) ≈ 331 cm³।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "setNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A hollow metallic sphere with an external radius of 10 cm and an internal radius of 6 cm is melted and recast into a solid cone with a base radius of 8 cm. What is the height of the cone? (Use π = 22/7)",
+   "hi": "10 cm बाह्य त्रिज्या और 6 cm आंतरिक त्रिज्या वाले एक खोखले धातु के गोले को पिघलाकर 8 cm आधार त्रिज्या वाले एक ठोस शंकु का आकार दिया गया है। शंकु की ऊंचाई कितनी है? (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "49 cm",
+    "42 cm",
+    "52 cm",
+    "45 cm"
+   ],
+   "hi": [
+    "49 cm",
+    "42 cm",
+    "52 cm",
+    "45 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Volume equality",
+   "keyConcept": "Sphere to cone",
+   "en": "4/3π(10³−6³) = 1/3π(8²)h gives h = 4×784/64 = 49 cm.",
+   "hi": "4/3π(10³−6³) = 1/3π(8²)h से h = 4×784/64 = 49 cm।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 34,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 15% and its height is increased by 149%, then what is the percentage increase (rounded to the nearest integer) in its volume?",
+   "hi": "यदि किसी लम्ब वृत्तीय बेलन के आधार की त्रिज्या 15% कम कर दी जाए तथा इसकी ऊं चाई 149% बढ़ा दी जाए, तो इसके आयतन में प्रतिशत वृद्धि (निकटतम पूर्णांक तक) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "109%",
+    "73%",
+    "80%",
+    "53%"
+   ],
+   "hi": [
+    "109%",
+    "73%",
+    "80%",
+    "53%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Percentage change in volume",
+   "en": "New volume factor = 0.85²×2.49 = 1.799, i.e. about 80% increase.",
+   "hi": "नया आयतन गुणक = 0.85²×2.49 = 1.799, अर्थात लगभग 80% वृद्धि।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 35,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 12% and its height is increased by 169%, then what is the percentage increase (closest integer) in its volume?",
+   "hi": "यदि किसी लम्ब वृत्तीय बेलन के आधार की त्रिज्या 12% कम कर दी जाए तथा इसकी ऊं चाई 169% बढ़ा दी जाए, तो इसके आयतन में प्रतिशत वृद्धि (निकटतम पूर्णांक) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "110%",
+    "108%",
+    "134%",
+    "111%"
+   ],
+   "hi": [
+    "110%",
+    "108%",
+    "134%",
+    "111%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Volume percentage change",
+   "en": "Volume factor = 0.88²×2.69 ≈ 2.083, i.e. about 108% increase.",
+   "hi": "आयतन गुणक = 0.88²×2.69 ≈ 2.083, अर्थात लगभग 108% वृद्धि।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 48,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The total surface area of a sphere is 6006 cm² less than the total surface area of a hemisphere. If the ratio between the radii of the hemisphere and sphere is 5 : 3, then find the radius of the sphere. (Use π = 22/7)",
+   "hi": "एक गोले का संपूर्ण पृष्ठीय क्षेत्रफल एक अर्धगोले के संपूर्ण पृष्ठीय क्षेत्रफल से 6006 cm² कम है। यदि अर्धगोले और गोले की त्रिज्याओं का अनुपात 5 : 3 है, तो गोले की त्रिज्या ज्ञात कीजिए। (π = 22/7 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "42 cm",
+    "28 cm",
+    "21 cm",
+    "35 cm"
+   ],
+   "hi": [
+    "42 cm",
+    "28 cm",
+    "21 cm",
+    "35 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Sphere and hemisphere TSA",
+   "en": "Let radii 5k and 3k: 3π(5k)²−4π(3k)²=39πk²=6006 gives k=7, sphere radius=21 cm.",
+   "hi": "माना त्रिज्याएँ 5k और 3k हैं: 3π(5k)²−4π(3k)²=39πk²=6006 से k=7, गोले की त्रिज्या=21 cm।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 36,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A cuboid with dimensions 24 cm × 16 cm × 10 cm is melted to form smaller cubes with sides of 4 cm. Determine the number of cubes that can be formed.",
+   "hi": "24 cm × 16 cm × 10 cm विमाओं वाले एक घनाभ को पिघलाकर 4 cm भुजाओं वाले छोटे घन बनाए जाते हैं। बनाए जा सकने वाले घनों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "60",
+    "64",
+    "58",
+    "62"
+   ],
+   "hi": [
+    "60",
+    "64",
+    "58",
+    "62"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Cuboid to cubes",
+   "en": "Number=(24×16×10)/(4³)=3840/64=60 cubes.",
+   "hi": "संख्या=(24×16×10)/(4³)=3840/64=60 घन।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 40,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A piece of land in the form of a rectangle has dimensions 240 m × 180 m. A narrow strip 10 m wide is dug all around it (outside) and the earth dug out is evenly spread over the land, increasing its surface level by 25 cm. Find the depth of the strip, rounded off to two decimal places.",
+   "hi": "एक आयत के आकार के भूखंड की विमाएँ 240 m× 180 m हैं। इसके चारों ओर (बाहर) 10 m चौड़ी एक संकरी पट्टी खोदी जाती है और खोदी गई मिट्टी को भूमि पर समान रूप से फैला दिया जाता है, जिससे इसकी सतह का स्तर 25 cm बढ़ जाता है। पट्टी की गहराई दो दशमलव अंकों तक ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1.34 m",
+    "1.43 m",
+    "1.23 m",
+    "1.11 m"
+   ],
+   "hi": [
+    "1.34 m",
+    "1.43 m",
+    "1.23 m",
+    "1.11 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Strip depth",
+   "en": "Strip area=260×200−240×180=8800 m²; earth volume=43200×0.25=10800 m³; depth=10800/8800≈1.23 m.",
+   "hi": "पट्टी का क्षेत्रफल=260×200−240×180=8800 m²; मिट्टी का आयतन=43200×0.25=10800 m³; गहराई=10800/8800≈1.23 m।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 36,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A rectangular aquarium with dimensions 60 cm × 45 cm × 40 cm is filled with water to 80% of its height. If a solid metallic cube of edge 20 cm is completely immersed in it, by how much does the water level rise (rounded off to two decimal places)?",
+   "hi": "60 cm × 45 cm × 40 cm के आकार वाले एक आयताकार अक्वेरियम में उसकी ऊँ चाई का 80% पानी भरा है। यदि 20 cm के कोर वाला एक ठोस धातु का घन पूरी तरह से उसमें डूबाया जाता है, तो पानी का स्तर कितना ऊपर उठ जाएगा (दो दशमलव स्थानों तक पूर्णांकित)?"
+  },
+  "options": {
+   "en": [
+    "2.36 cm",
+    "2.96 cm",
+    "2.56 cm",
+    "2.76 cm"
+   ],
+   "hi": [
+    "2.36 cm",
+    "2.96 cm",
+    "2.56 cm",
+    "2.76 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Water level rise",
+   "en": "Rise=cube volume/base area=8000/(60×45)≈2.96 cm.",
+   "hi": "वृद्धि=घन आयतन/आधार क्षेत्रफल=8000/(60×45)≈2.96 cm।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 36,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The total surface area of a right circular cylinder with radius of the base 12 cm and height 72 cm is: (take π = 22/7)",
+   "hi": "उस लम्बवृत्तीय बेलन का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए, जिसकी आधार त्रिज्या 12 cm तथा ऊँ चाई 72 cm है। (π = 22/7 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "5430 cm2",
+    "6336 cm2",
+    "905 cm2",
+    "528 cm2"
+   ],
+   "hi": [
+    "5430 cm2",
+    "6336 cm2",
+    "905 cm2",
+    "528 cm2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Cylinder TSA",
+   "en": "TSA=2πr(r+h)=2×22/7×12×84=6336 cm².",
+   "hi": "कुल पृष्ठ क्षेत्रफल=2πr(r+h)=2×22/7×12×84=6336 cm²।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 35,
+  "setNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The curved surface area of a cylinder of height 12 cm is 602.88 cm2. If the radius of the cylinder is doubled and its height is increased by 25%, then find the ratio between the original volume to the new volume of the cylinder. (Use π = 3.14)",
+   "hi": "12 cm ऊँ चाई वाले एक बेलन का वक्र पृष्ठीय क्षेत्रफल 602.88 cm2 है। यदि बेलन की त्रिज्या दोगुनी कर दी जाए और उसकी ऊँ चाई 25% बढ़ा दी जाए, तो बेलन के मूल आयतन और नए आयतन के बीच का अनुपात ज्ञात कीजिए। (π = 314 का उपयोग करें)"
+  },
+  "options": {
+   "en": [
+    "2: 3",
+    "3: 7",
+    "1: 5",
+    "4: 9"
+   ],
+   "hi": [
+    "2 : 3",
+    "3 : 7",
+    "1 : 5",
+    "4 : 9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use volume scaling",
+   "keyConcept": "Cylinder volume ratio",
+   "en": "Doubling radius multiplies volume by 4 and 25% more height by 1.25, so new volume = 5× original; ratio = 1:5.",
+   "hi": "त्रिज्या दोगुनी करने से आयतन 4 गुना और ऊँचाई 25% बढ़ने से 1.25 गुना होता है, नया आयतन = 5× मूल; अनुपात = 1:5।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 43,
+  "setNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length, breadth, and height of a rectangular box are in the ratio 8: 7: 5. If the volume of the box is 2240 cm³, find the total surface area (in cm2, round off to the nearest tens) of the box.",
+   "hi": "एक आयताकार बॉक्स की लंबाई, चौड़ाई और ऊं चाई 8 : 7: 5 के अनुपात में है। यदि बॉक्स का आयतन 2240 cm³ है, तो बॉक्स का संपूर्ण पृष्ठीय क्षेत्रफल (cm2 में, निकटतम दहाई तक पूर्णांकित) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1140",
+    "960",
+    "1050",
+    "1250"
+   ],
+   "hi": [
+    "1140",
+    "960",
+    "1050",
+    "1250"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find scale from volume, then TSA",
+   "keyConcept": "Cuboid surface area",
+   "en": "8k·7k·5k = 280k³ = 2240 gives k = 2, sides 16, 14, 10; TSA = 2(224+140+160) = 1,048 ≈ 1,050 cm².",
+   "hi": "8k·7k·5k = 280k³ = 2240 से k = 2, भुजाएँ 16, 14, 10; TSA = 2(224+140+160) = 1,048 ≈ 1,050 cm²।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 46,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The ratio of the curved surface area to the total surface area of a solid cylinder is 3 : 5. If its volume is 12,936 cm³, what is its height? (Use π = 22/7)",
+   "hi": "एक ठोस बेलन के वक्र पृष्ठीय क्षेत्रफल और संपूर्ण पृष्ठीय क्षेत्रफल का अनुपात 3 : 5 है। यदि इसका आयतन 12,936 cm³ है, तो इसकी ऊँचाई कितनी होगी? (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "21 cm",
+    "28 cm",
+    "18 cm",
+    "14 cm"
+   ],
+   "hi": [
+    "21 cm",
+    "28 cm",
+    "18 cm",
+    "14 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Relate r and h from area ratio",
+   "keyConcept": "Cylinder surface areas and volume",
+   "en": "CSA/TSA = h/(h+r) = 3/5 gives r = 2h/3; volume (22/7)r²h = 12,936 gives h³ = 9,261, so h = 21 cm.",
+   "hi": "CSA/TSA = h/(h+r) = 3/5 से r = 2h/3; आयतन (22/7)r²h = 12,936 से h³ = 9,261, इसलिए h = 21 cm।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 49,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A small sphere has a radius of 5 cm. A larger sphere is created by uniformly expanding the smaller sphere. The radius of the larger sphere is 15 cm. How many times greater is the surface area of the larger sphere compared to the smaller sphere?",
+   "hi": "एक लघु गोले की त्रिज्या 5 cm है। लघु गोले का एकसमान रूप से विस्तार करके एक बड़ा गोला बनाया जाता है। बड़े गोले की त्रिज्या 15 cm है। लघु गोले की तुलना में बड़े गोले का पृष्ठीय क्षेत्रफल कितने गुना अधिक है?"
+  },
+  "options": {
+   "en": [
+    "3 times",
+    "15 times",
+    "9 times",
+    "6 times"
+   ],
+   "hi": [
+    "3 गुना",
+    "15 गुना",
+    "9 गुना",
+    "6 गुना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Area scales as radius squared",
+   "keyConcept": "Sphere surface area scaling",
+   "en": "Radius triples (5→15 cm), so surface area becomes 3² = 9 times.",
+   "hi": "त्रिज्या तीन गुनी (5→15 cm) होती है, इसलिए पृष्ठीय क्षेत्रफल 3² = 9 गुना हो जाता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 29,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Consider a cube of edge 5 cm and a cuboid with dimensions 7 × 4 × 2cm. Which of them has the larger volume?",
+   "hi": "5 cm कोर वाले एक घन और 7cm × 4cm × 2cm विमाओं वाले एक घनाभ पर विचार कीजिए। इनमें से किसका आयतन अधिक है?"
+  },
+  "options": {
+   "en": [
+    "Cannot be determined",
+    "Both occupy equal space",
+    "Only cuboid",
+    "Only cube"
+   ],
+   "hi": [
+    "निर्धारित नहीं किया जा सकता है",
+    "दोनों समान स्थान घेरते हैं",
+    "केवल घनाभ",
+    "केवल घन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compare volumes",
+   "keyConcept": "Cube vs cuboid volume",
+   "en": "Cube volume = 5³ = 125 cm³; cuboid = 7×4×2 = 56 cm³, so only the cube is larger.",
+   "hi": "घन आयतन = 5³ = 125 cm³; घनाभ = 7×4×2 = 56 cm³, इसलिए केवल घन बड़ा है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 35,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A rectangle's length is three times its width. If its perimeter is 160 cm, then its width (in cm) is:",
+   "hi": "एक आयत की लंबाई उसकी चौड़ाई की तीन गुनी है। यदि इसका परिमाप 160 cm है, तो इसकी चौड़ाई (cm में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "15",
+    "22",
+    "18",
+    "20"
+   ],
+   "hi": [
+    "15",
+    "22",
+    "18",
+    "20"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use perimeter formula",
+   "keyConcept": "Rectangle perimeter",
+   "en": "2(3w + w) = 160 gives w = 20 cm.",
+   "hi": "2(3w + w) = 160 से w = 20 cm।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 44,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "What must be the total percentage change in the volume of a cuboid, if it's length and breadth are decreased by 10% and 20% respectively, while it's height is increased by 35%?",
+   "hi": "यदि एक घनाभ की लंबाई और चौड़ाई में क्रमशः 10% और 20% की कमी की जाती है, जबकि इसकी ऊँ चाई में 35% की वृद्धि की जाती है, तो घनाभ के आयतन में कुल कितने प्रतिशत परिवर्तन होगा?"
+  },
+  "options": {
+   "en": [
+    "2.8% decrease in volume",
+    "197.2% increase in volume",
+    "10.5% decrease in volume",
+    "4.68% increase in volume"
+   ],
+   "hi": [
+    "आयतन में 2.8% की कमी",
+    "आयतन में 197.2% की वृद्धि",
+    "आयतन में 10.5% की कमी",
+    "आयतन में 4.68% की वृद्धि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Multiply volume factors",
+   "keyConcept": "Cuboid volume change",
+   "en": "Volume factor = 0.90 × 0.80 × 1.35 = 0.972, a 2.8% decrease.",
+   "hi": "आयतन गुणक = 0.90 × 0.80 × 1.35 = 0.972, अर्थात 2.8% कमी।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 32,
+  "setNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The area of a rectangle decreases by 9 m² when its length is reduced by 5 m and its breadth is increased by 3 m. However, if the length is increased by 3 m and the breadth is increased by 2 m, the area increases by 67 m². Find the original area of the rectangle.",
+   "hi": "एक आयत का क्षेत्रफल 9 m² कम हो जाता है जब उसकी लंबाई 5 m कम कर दी जाती है और चौड़ाई 3 m बढ़ा दी जाती है। हालाँकि, यदि लंबाई 3 m और चौड़ाई 2 m बढ़ा दी जाए, तो क्षेत्रफल 67 m² बढ़ जाता है। आयत का मूल क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "156 m2",
+    "151 m2",
+    "152 m2",
+    "153 m2"
+   ],
+   "hi": [
+    "156 m2",
+    "151 m2",
+    "152 m2",
+    "153 m2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Form length–breadth equations",
+   "keyConcept": "Rectangle area equations",
+   "en": "3l − 5b = 24 and 2l + 3b = 61 give l = 17, b = 9; original area = 153 m².",
+   "hi": "3l − 5b = 24 और 2l + 3b = 61 से l = 17, b = 9; मूल क्षेत्रफल = 153 m²।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 49,
+  "setNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the area of an equilateral triangle is $16\\sqrt{3}$ cm², then find its perimeter.",
+   "hi": "यदि एक समबाहु त्रिभुज का क्षेत्रफल $16\\sqrt{3}$ cm² है, तो उसका परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "24 cm",
+    "12 cm",
+    "16 cm",
+    "32 cm"
+   ],
+   "hi": [
+    "24 cm",
+    "12 cm",
+    "16 cm",
+    "32 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find side from equilateral area",
+   "keyConcept": "Equilateral triangle perimeter",
+   "en": "(√3/4)a² = 16√3 gives a = 8 cm; perimeter = 3 × 8 = 24 cm.",
+   "hi": "(√3/4)a² = 16√3 से a = 8 cm; परिमाप = 3 × 8 = 24 cm।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 41,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If each of the length, breadth and height of a cuboid is doubled, its total surface area becomes ________ the original total surface area.",
+   "hi": "यदि किसी घनाभ की लंबाई, चौड़ाई और ऊं चाई को दोगुना कर दिया जाए, तो इसका संपूर्ण पृष्ठीय क्षेत्रफल, मूल संपूर्ण पृष्ठीय क्षेत्रफल का ________ हो जाता है।"
+  },
+  "options": {
+   "en": [
+    "2 times",
+    "3 times",
+    "4 times",
+    "8 times"
+   ],
+   "hi": [
+    "2 गुना",
+    "3 गुना",
+    "4 गुना",
+    "8 गुना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Scaling area",
+   "keyConcept": "Surface area scaling",
+   "en": "Surface area scales as the square of linear dimensions, so doubling each side makes it 2² = 4 times.",
+   "hi": "पृष्ठीय क्षेत्रफल रैखिक विमाओं के वर्ग के अनुपात में बदलता है, इसलिए प्रत्येक भुजा दोगुनी करने पर यह 2² = 4 गुना हो जाता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 44,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A metallic sphere of radius 36 cm is dropped into a cylindrical vessel, which is partly filled with water. The diameter of the vessel is 4.8 metres. If the sphere is completely submerged, find by how much the surface of the water will rise.",
+   "hi": "36 cm त्रिज्या वाला एक धातु का गोला एक ऐसे बेलनाकार बर्तन में डाला जाता है, जो आंशिक रूप से पानी से भरा है। बर्तन का व्यास 4.8 मीटर है। यदि गोला पूरी तरह से पानी में डूब जाए, तो ज्ञात कीजिए कि पानी की सतह कितनी ऊपर उठ जाएगी।"
+  },
+  "options": {
+   "en": [
+    "1.08 cm",
+    "2.82 cm",
+    "2.08 cm",
+    "1.82 cm"
+   ],
+   "hi": [
+    "1.08 cm",
+    "2.82 cm",
+    "2.08 cm",
+    "1.82 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume displacement",
+   "keyConcept": "Sphere in cylinder",
+   "en": "Rise = sphere volume ÷ vessel base area = (4/3 π × 36³) ÷ (π × 240²) = 1.08 cm.",
+   "hi": "वृद्धि = गोले का आयतन ÷ बर्तन के आधार का क्षेत्रफल = (4/3 π × 36³) ÷ (π × 240²) = 1.08 cm होगी।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 48,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of a solid cylinder is 34,650 cm³. If the height is 25 cm, then the circumference of the base is: (Use π = 22/7)",
+   "hi": "एक ठोस बेलन का आयतन 34,650 cm³ है। यदि ऊँचाई 25 cm है, तो आधार की परिधि ज्ञात कीजिए। (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "132 cm",
+    "121 cm",
+    "128 cm",
+    "135 cm"
+   ],
+   "hi": [
+    "132 cm",
+    "121 cm",
+    "128 cm",
+    "135 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cylinder volume",
+   "keyConcept": "Circumference from volume",
+   "en": "πr² = 34650/25 = 1386, so r² = 441 and r = 21 cm. Circumference = 2 × 22/7 × 21 = 132 cm.",
+   "hi": "πr² = 34650/25 = 1386, इसलिए r² = 441 और r = 21 cm होगा। परिधि = 2 × 22/7 × 21 = 132 cm होगी।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 38,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid wooden cuboid of dimensions 60 cm × 45 cm × 30 cm is cut completely into smaller cubes of side 5 cm each. Find the number of smaller cubes formed.",
+   "hi": "60 cm × 45 cm × 30 cm विमाओं वाले एक ठोस लकड़ी के घनाभ को 5 cm कोर वाले पूर्णत: छोटे घनों में काटा जाता है। बनने वाले छोटे घनों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "584",
+    "920",
+    "622",
+    "648"
+   ],
+   "hi": [
+    "584",
+    "920",
+    "622",
+    "648"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Volume ratio",
+   "keyConcept": "Cubes from cuboid",
+   "en": "Number = (60×45×30) ÷ 5³ = 81000 ÷ 125 = 648 cubes.",
+   "hi": "संख्या = (60×45×30) ÷ 5³ = 81000 ÷ 125 = 648 घन होंगे।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 43,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 87 cm, PB = 12 cm and PC = 96 cm, then the length of PD (in cm) is equal to:",
+   "hi": "आयत ABCD के अंदर कोई बिंदु P है। यदि PA = 87 cm, PB = 12 cm और PC = 96 cm, तो PD की लंबाई (cm में)...............है।"
+  },
+  "options": {
+   "en": [
+    "130",
+    "126",
+    "124",
+    "129"
+   ],
+   "hi": [
+    "130",
+    "126",
+    "124",
+    "129"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "British Flag theorem",
+   "keyConcept": "Rectangle point distances",
+   "en": "PA² + PC² = PB² + PD², so PD² = 87² + 96² − 12² = 16641 = 129², giving PD = 129 cm.",
+   "hi": "PA² + PC² = PB² + PD² होता है, इसलिए PD² = 87² + 96² − 12² = 16641 = 129², जिससे PD = 129 cm मिलेगा।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 45,
+  "setNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The radius of a road roller is 1 m, and its length is $\\frac{21}{22}$ m. When it is rolled on the ground, it takes 600 rolls to level the entire ground. However, it was found that on 10% of the ground, the roller rolled twice. What is the total area (in sq.m) of the ground? (Use π = 22/7, and round off your answer to two decimal places)",
+   "hi": "एक रोड रोलर की त्रिज्या 1 m है और इसकी लंबाई $\\frac{21}{22}$ m है। जब इसे मैदान पर घुमाया जाता है, तो पूरे मैदान को समतल करने में 600 बार घुमाना पड़ता है। हालाँकि, यह पाया गया कि मैदान के 10% हिस्से पर रोलर दो बार घुमाया गया। मैदान का कुल क्षेत्रफल (m² में) कितना है? (π = 22/7 का उपयोग करें और अपने उत्तर को दो दशमलव स्थानों तक पूर्णांकित करें)"
+  },
+  "options": {
+   "en": [
+    "3200.75",
+    "3272.73",
+    "3460.25",
+    "3287.43"
+   ],
+   "hi": [
+    "3200.75",
+    "3272.73",
+    "3460.25",
+    "3287.43"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Roller area",
+   "keyConcept": "Curved surface per roll",
+   "en": "One roll covers 2πrh = 2 × 22/7 × 1 × 21/22 = 6 m²; 600 rolls = 3600 m² counting 10% twice. Ground area = 3600/1.1 ≈ 3272.73 m².",
+   "hi": "एक बार घुमाने से 2πrh = 2 × 22/7 × 1 × 21/22 = 6 m² ढकता है; 600 बार = 3600 m², जिसमें 10% दो बार गिना गया है। मैदान का क्षेत्रफल = 3600/1.1 ≈ 3272.73 m² होगा।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 36,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cuboidal tank with dimensions 13 m × 4 m × 9 m is:",
+   "hi": "13 m × 4 m × 9 m विमाओं वाले एक घनाभाकार टैंक का आयतन (m3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "453",
+    "484",
+    "468",
+    "483"
+   ],
+   "hi": [
+    "453",
+    "484",
+    "468",
+    "483"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Cuboid volume",
+   "keyConcept": "Length × breadth × height",
+   "en": "Volume = 13 × 4 × 9 = 468 m³.",
+   "hi": "आयतन = 13 × 4 × 9 = 468 m³ होगा।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 48,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid brass sphere has a diameter of 10.5 cm. Find the cost of tin-plating its surface at a rate of ₹4 per 100 cm². (Use π = 22/7)",
+   "hi": "एक ठोस पीतल के गोले का व्यास 10.5 cm है। ₹4 प्रति 100 cm² की दर से इसकी सतह पर टिन-प्लेटिंग की लागत ज्ञात कीजिए। (π = 22/7 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "₹13.16",
+    "₹13.81",
+    "₹13.84",
+    "₹13.86"
+   ],
+   "hi": [
+    "₹13.16",
+    "₹13.81",
+    "₹13.84",
+    "₹13.86"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Sphere surface area",
+   "keyConcept": "Plating cost",
+   "en": "Surface area = 4π(5.25)² = 346.5 cm². Cost = 346.5/100 × 4 = ₹13.86.",
+   "hi": "पृष्ठीय क्षेत्रफल = 4π(5.25)² = 346.5 cm² है। लागत = 346.5/100 × 4 = ₹13.86 होगी।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 27,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A rectangle has a perimeter of 64 cm. If its length is 8 cm more than its width, find the width of the rectangle.",
+   "hi": "एक आयत का परिमाप 64 cm है। यदि इसकी लंबाई इसकी चौड़ाई से 8 cm अधिक है, तो आयत की चौड़ाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12 cm",
+    "14 cm",
+    "10 cm",
+    "16 cm"
+   ],
+   "hi": [
+    "12 cm",
+    "14 cm",
+    "10 cm",
+    "16 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Rectangle perimeter",
+   "keyConcept": "Length and width",
+   "en": "Let width = w, length = w + 8: 2(2w + 8) = 64, so w = 12 cm.",
+   "hi": "माना चौड़ाई = w, लंबाई = w + 8 है: 2(2w + 8) = 64, इसलिए w = 12 cm होगी।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 28,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 17% and its height is increased by 138%, then what is the percentage increase (rounded off to the closest integer) in its volume?",
+   "hi": "यदि किसी लम्ब वृत्तीय बेलन के आधार की त्रिज्या 17% कम कर दी जाए तथा इसकी ऊं चाई 138% बढ़ा दी जाए, तो इसके आयतन में प्रतिशत वृद्धि (निकटतम पूर्णांक तक पूर्णांकित) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "75%",
+    "55%",
+    "61%",
+    "64%"
+   ],
+   "hi": [
+    "75%",
+    "55%",
+    "61%",
+    "64%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cylinder volume change",
+   "keyConcept": "Percentage increase",
+   "en": "Volume factor = (0.83)² × 2.38 ≈ 1.64, i.e. about 64% increase.",
+   "hi": "आयतन गुणक = (0.83)² × 2.38 ≈ 1.64 है, अर्थात लगभग 64% वृद्धि होगी।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 28,
+  "setNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "P is any point inside the rectangle ABCD. If PA = 100 cm, PB = 76 cm, and PC = 85 cm, then the length PD (in cm) is equal to:",
+   "hi": "आयत ABCD के भीतर कोई भी बिंदु P है। यदि PA = 100 cm, PB = 76 cm, और PC = 85 cm है, तो PD की लंबाई (cm में) निम्नलिखित में से कितनी है?"
+  },
+  "options": {
+   "en": [
+    "104",
+    "112",
+    "107",
+    "103"
+   ],
+   "hi": [
+    "104",
+    "112",
+    "107",
+    "103"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use British Flag theorem",
+   "keyConcept": "Rectangle point distances",
+   "en": "PD^2 = PA^2+PC^2-PB^2 = 10000+7225-5776 = 11449, so PD = 107 cm.",
+   "hi": "PD^2 = PA^2+PC^2-PB^2 = 10000+7225-5776 = 11449, अतः PD = 107 सेमी।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 50,
+  "setNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "An athletic track forms a shape consisting of a rectangle with semicircles on two opposite ends. If the straight portions are each 100 metres long and the total perimeter of the track is 400 metres, what is the radius of each semicircular end (rounded off to two decimal places)? (Use π = 22/7)",
+   "hi": "एक एथलेटिक ट्रैक एक आयत की आकृति बनाता है जिसके दो विपरीत सिरों पर अर्धवृत्त बने हैं। यदि सीधे भाग 100 मीटर लंबे हैं और ट्रैक का कुल परिमाप 400 मीटर है, तो प्रत्येक अर्धवृत्ताकार सिरे की त्रिज्या (दो दशमलव स्थानों तक पूर्णांकित) कितनी है? (π = 22/7 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "33.73 metres",
+    "31.82 metres",
+    "32.43 metres",
+    "30.23 metres"
+   ],
+   "hi": [
+    "33.73 मीटर",
+    "31.82 मीटर",
+    "32.43 मीटर",
+    "30.23 मीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Track perimeter equation",
+   "keyConcept": "Semicircle radius",
+   "en": "200+2πr=400 with π=22/7 gives r=100×7÷44≈31.82 m.",
+   "hi": "200+2πr=400 और π=22/7 से r=100×7÷44≈31.82 मीटर मिलता है।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 26,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid cylinder has a height of 12 cm and a radius of r cm. A part of the cylinder is melted and molded into two cones. One cone has a radius of 3 cm and a height of 4 cm, while the other cone has a radius of 6 cm and a height of 8 cm. If the ratio of the curved surface area of the original cylinder to the sum of the curved surface areas of the two cones is 4: 1, find the value of 2r.",
+   "hi": "एक ठोस बेलन की ऊँ चाई 12 cm और त्रिज्या r cm है। बेलन के एक भाग को पिघलाकर दो शंकुओं के आकार में ढाला गया है। एक शंकु की त्रिज्या 3 cm और ऊँ चाई 4 cm है, जबकि दूसरे शंकु की त्रिज्या 6 cm और ऊँ चाई 8 cm है। यदि मूल बेलन के वक्र पृष्ठीय क्षेत्रफल और दोनों शंकुओं के वक्र पृष्ठीय क्षेत्रफलों के योग का अनुपात 4 : 1 है, तो 2r का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "26",
+    "24",
+    "27",
+    "25"
+   ],
+   "hi": [
+    "26",
+    "24",
+    "27",
+    "25"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Curved surface areas",
+   "keyConcept": "Cylinder and cones CSA",
+   "en": "Cylinder CSA=24πr; cones CSA=15π+60π=75π; ratio 24r/75=4 gives r=12.5, 2r=25.",
+   "hi": "बेलन CSA=24πr; शंकुओं CSA=15π+60π=75π; अनुपात 24r/75=4 से r=12.5, 2r=25 मिलता है।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 37,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is increased by 15%, then find the percentage increase in its volume. (Rounded up to 2 decimal places.)",
+   "hi": "यदि एक गोले की त्रिज्या में 15% की वृद्धि की जाए, तो उसके आयतन में प्रतिशत वृद्धि ज्ञात कीजिए। (दशमलव के बाद 2 स्थानों तक पूर्णांकित कीजिए।)"
+  },
+  "options": {
+   "en": [
+    "52.09%",
+    "41.67%",
+    "80.25%",
+    "23.20%"
+   ],
+   "hi": [
+    "52.09%",
+    "41.67%",
+    "80.25%",
+    "23.20%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume scaling",
+   "keyConcept": "Sphere volume increase",
+   "en": "Volume factor=1.15^3=1.520875, increase 52.09%.",
+   "hi": "आयतन गुणक=1.15^3=1.520875 है, वृद्धि 52.09% है।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 38,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "16 m, 20 m and 24 m are the dimensions of a room. Find the length (in m) of the greatest possible scale to measure all dimensions exactly.",
+   "hi": "एक कमरे की विमाएँ 16 m, 20 m और 24 m हैं। सभी विमाओं को सटीक रूप से मापने के लिए सबसे बड़े संभावित पैमाने की लंबाई (m में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "9",
+    "5",
+    "6",
+    "4"
+   ],
+   "hi": [
+    "9",
+    "5",
+    "6",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "HCF dimensions",
+   "keyConcept": "Greatest scale",
+   "en": "HCF of 16,20,24 is 4 m.",
+   "hi": "16,20,24 का HCF 4 मीटर है।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 49,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length, breadth and height of a cuboid are in the ratio 6 : 5 : 4 and its volume is $810000\\sqrt{2}$ cm³. Find its surface area.",
+   "hi": "किसी घनाभाकार वस्तु की लंबाई, चौड़ाई और ऊँचाई का अनुपात 6 : 5 : 4 है तथा उसका आयतन $810000\\sqrt{2}$ cm³ है। उसका पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "65600 cm²",
+    "66600 cm²",
+    "68600 cm²",
+    "67600 cm²"
+   ],
+   "hi": [
+    "65600 cm²",
+    "66600 cm²",
+    "68600 cm²",
+    "67600 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cuboid dimensions",
+   "keyConcept": "Cuboid surface area",
+   "en": "Dimensions 6k,5k,4k volume120k^3=810000√2 gives k=15√2; surface148k^2=66600 cm².",
+   "hi": "विमाएँ 6k,5k,4k आयतन120k^3=810000√2 से k=15√2; पृष्ठ148k^2=66600 सेमी² है।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 46,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The height of a cylinder is 56 cm. If the circumference of its base is 176 cm, then what is the total surface area (in cm$^2$) of this cylinder? Use $\\pi=\\frac{22}{7}$.",
+   "hi": "एक बेलन की ऊँचाई 56 cm है। यदि इसके आधार की परिधि 176 cm है, तो इस बेलन का संपूर्ण पृष्ठीय क्षेत्रफल (cm$^2$ में) कितना होगा? $\\pi=\\frac{22}{7}$ का उपयोग कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14,784",
+    "13,252",
+    "12,895",
+    "11,745"
+   ],
+   "hi": [
+    "14,784",
+    "13,252",
+    "12,895",
+    "11,745"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find r from circumference, then TSA",
+   "keyConcept": "2πr=176; TSA=2πr(r+h)",
+   "en": "r = 176×7/(2×22)=28 cm; TSA = 2×(22/7)×28×(28+56)=14,784 cm².",
+   "hi": "r = 176×7/(2×22)=28 cm; कुल पृष्ठीय क्षेत्रफल = 2×(22/7)×28×(28+56)=14,784 cm²।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 36,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A cylinder whose height is eight times its radius is melted and cast into spherical balls each of half the radius of the cylinder. Find the number of spherical balls.",
+   "hi": "एक बेलन जिसकी ऊं चाई उसकी त्रिज्या की आठ गुनी है, को पिघलाकर गोलाकार गेंदें बनाई जाती हैं, जिनमें से प्रत्येक की त्रिज्या बेलन की आधी है। गोलाकार गेंदों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "56",
+    "24",
+    "35",
+    "48"
+   ],
+   "hi": [
+    "56",
+    "24",
+    "35",
+    "48"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Equate volumes",
+   "keyConcept": "Cylinder volume ÷ ball volume",
+   "en": "Cylinder volume=8πr³; each ball=(4/3)π(r/2)³=πr³/6; number=8÷(1/6)=48.",
+   "hi": "बेलन का आयतन=8πr³; प्रत्येक गोला=(4/3)π(r/2)³=πr³/6; संख्या=8÷(1/6)=48।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 43,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A room with a square base and height 10 ft occupies 25,000 ft3 volume. The room has cubicles of base area 25 ft2 in four corners. The walls and ceiling of the area of the room which is not occupied by cubicles is to be painted. How much area is to be painted?",
+   "hi": "एक वर्गाकार आधार और 10 ft ऊँ चाई वाले कमरे का आयतन 25,000 ft3 है। कमरे के चारों कोनों में 25 ft2 आधार क्षेत्रफल वाले घनकक्ष बने हैं। कमरे के उस क्षेत्रफल की दीवारों और छत को रंगना है, जो घनकक्ष से घिरे नहीं है। कितने क्षेत्रफल को रंगना है?"
+  },
+  "options": {
+   "en": [
+    "4300 ft²",
+    "4000 ft²",
+    "4200 ft²",
+    "4500 ft²"
+   ],
+   "hi": [
+    "4300 ft²",
+    "4000 ft²",
+    "4200 ft²",
+    "4500 ft²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find side, subtract cubicle areas",
+   "keyConcept": "Base 2500 ft², side 50 ft",
+   "en": "Ceiling to paint=2500−4×25=2400 ft²; exposed wall length=200−40=160 ft, wall area=1600 ft²; total 4000 ft².",
+   "hi": "रंगने योग्य छत=2500−4×25=2400 ft²; खुली दीवार लंबाई=200−40=160 ft, दीवार क्षेत्र=1600 ft²; कुल 4000 ft²।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 36,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the curved surface area of a cylinder of height 6 cm is 264 cm2, then its volume is: (Use π=22/7)",
+   "hi": "यदि 6 cm ऊं चाई वाले एक बेलन का वक्र पृष्ठीय क्षेत्रफल 264 cm2 है, तो उसका आयतन ज्ञात कीजिए। (π=22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "824 cm3",
+    "944 cm3",
+    "950 cm3",
+    "924 cm3"
+   ],
+   "hi": [
+    "824 cm3",
+    "944 cm3",
+    "950 cm3",
+    "924 cm3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "CSA=2πrh, then volume",
+   "keyConcept": "2πrh=264, h=6 gives r=7",
+   "en": "r=264×7/(2×22×6)=7 cm; volume=π×49×6=924 cm³.",
+   "hi": "r=264×7/(2×22×6)=7 cm; आयतन=π×49×6=924 cm³।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 42,
+  "setNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Three cubes of edges 3 cm, 4 cm, and 5 cm are melted and formed into a single cube. What is the percentage change in the total surface area after melting and recasting?",
+   "hi": "3 cm, 4 cm और 5 cm किनारों वाले तीन घनों को पिघलाकर एक घन बनाया जाता है। पिघलाने और पुनः ढालने के बाद कुल पृष्ठीय क्षेत्रफल में कितने प्रतिशत परिवर्तन होगा?"
+  },
+  "options": {
+   "en": [
+    "28% increase",
+    "28% decrease",
+    "22% decrease",
+    "22% increase"
+   ],
+   "hi": [
+    "28% वृद्धि",
+    "28% कमी",
+    "22% कमी",
+    "22% वृद्धि"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Equate volumes, compare TSA",
+   "keyConcept": "New edge 6 cm; TSA 216 vs 300",
+   "en": "Volume=27+64+125=216, edge=6, new TSA=216; old TSA=6(9+16+25)=300; decrease=84/300=28%.",
+   "hi": "आयतन=27+64+125=216, किनारा=6, नया TSA=216; पुराना TSA=6(9+16+25)=300; कमी=84/300=28%।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 27,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If each edge of a cube is increased by 10%, then the percentage increase in its surface area is:",
+   "hi": "यदि किसी घन की प्रत्येक कोर को 10% बढ़ा दिया जाए, तो उसके पृष्ठीय क्षेत्रफल में हुई प्रतिशत वृद्धि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25%",
+    "20%",
+    "22%",
+    "21%"
+   ],
+   "hi": [
+    "25%",
+    "20%",
+    "22%",
+    "21%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Surface area scales as square",
+   "keyConcept": "1.10²=1.21",
+   "en": "Surface area increases by 21%.",
+   "hi": "पृष्ठीय क्षेत्रफल 21% बढ़ता है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 47,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The lengths of each side of two squares are given as $(5+\\sqrt{3})$ cm and $(5-\\sqrt{3})$ cm, respectively. What is the sum of the areas of these two squares?",
+   "hi": "दो वर्गों की प्रत्येक भुजा की लंबाई क्रमशः $(5+\\sqrt{3})$ cm और $(5-\\sqrt{3})$ cm दी गई है। इन दोनों वर्गों के क्षेत्रफलों का योग कितना है?"
+  },
+  "options": {
+   "en": [
+    "25 cm$^2$",
+    "28 cm$^2$",
+    "52 cm$^2$",
+    "56 cm$^2$"
+   ],
+   "hi": [
+    "25 cm$^2$",
+    "28 cm$^2$",
+    "52 cm$^2$",
+    "56 cm$^2$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Square both sides, add",
+   "keyConcept": "(28+10√3)+(28−10√3)",
+   "en": "Sum of areas=56 cm².",
+   "hi": "क्षेत्रफलों का योग=56 cm² है।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 50,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A sphere of radius 14 cm is cut along three diametrical planes to form 6 equal parts. What would be the total surface area (in cm$^2$) of all the new pieces so obtained? (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "14 cm त्रिज्या के एक गोले को तीन व्यास वाले तलों से काटकर 6 बराबर भाग बनाए जाते हैं। इस तरह से प्राप्त सभी नए टुकड़ों का संपूर्ण पृष्ठीय क्षेत्रफल (cm$^2$ में) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "4312",
+    "5544",
+    "7392",
+    "6160"
+   ],
+   "hi": [
+    "4312",
+    "5544",
+    "7392",
+    "6160"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Original TSA plus cut faces",
+   "keyConcept": "4πr²+6πr²=10πr², r=14",
+   "en": "Total surface area=10×(22/7)×196=6160 cm².",
+   "hi": "कुल पृष्ठीय क्षेत्रफल=10×(22/7)×196=6160 cm²।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 47,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "In a right circular cylinder, diameter of the base is 21 cm. If eight times the sum of the areas of its two circular faces is five times the area of its curved surface, find the volume of the cylinder (in cm$^3$). (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "एक लंबवृत्तीय बेलन के आधार का व्यास 21 cm है। यदि इसके दो वृत्तीय फलकों के क्षेत्रफलों के योग का आठ गुना इसके वक्र पृष्ठीय क्षेत्रफल का पाँच गुना है, तो बेलन का आयतन (cm$^3$ में) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "5842.2",
+    "5812.2",
+    "5832.2",
+    "5821.2"
+   ],
+   "hi": [
+    "5842.2",
+    "5812.2",
+    "5832.2",
+    "5821.2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Relate face area and CSA",
+   "keyConcept": "Cylinder volume",
+   "en": "r = 10.5; 8(2πr²) = 5(2πrh) gives h = 16.8 cm; V = πr²h = (22/7)(10.5)²(16.8) = 5821.2 cm³.",
+   "hi": "r = 10.5; 8(2πr²) = 5(2πrh) से h = 16.8 cm; V = πr²h = (22/7)(10.5)²(16.8) = 5821.2 cm³।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 49,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The diagonal of a rectangle is $\\sqrt{89}$ cm and its area is 40 cm$^2$. Find the perimeter of the rectangle.",
+   "hi": "एक आयत का विकर्ण $\\sqrt{89}$ cm है और इसका क्षेत्रफल 40 cm$^2$ है। आयत का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "80 cm",
+    "169 cm",
+    "13 cm",
+    "26 cm"
+   ],
+   "hi": [
+    "80 cm",
+    "169 cm",
+    "13 cm",
+    "26 cm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use (l+b)² = l²+b²+2lb",
+   "keyConcept": "Rectangle diagonal and area",
+   "en": "l²+b² = 89 and lb = 40, so (l+b)² = 89+80 = 169, l+b = 13, perimeter = 26 cm.",
+   "hi": "l²+b² = 89 और lb = 40, अतः (l+b)² = 89+80 = 169, l+b = 13, परिमाप = 26 cm।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 38,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a cylinder is halved and its height is doubled, then its volume will be _________________.",
+   "hi": "यदि किसी बेलन की त्रिज्या आधी कर दी जाए और उसकी ऊँ चाई दोगुनी कर दी जाए, तो उसका आयतन _________________।"
+  },
+  "options": {
+   "en": [
+    "Doubled",
+    "Same",
+    "Increased by four times",
+    "Halved"
+   ],
+   "hi": [
+    "दोगुना हो जाएगा",
+    "समान रहेगा",
+    "चार गुना बढ़ जाएगा",
+    "आधा हो जाएगा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume scaling",
+   "keyConcept": "Cylinder volume",
+   "en": "V ∝ r²h; (1/2)² × 2 = 1/2, so volume is halved.",
+   "hi": "V ∝ r²h; (1/2)² × 2 = 1/2, अतः आयतन आधा हो जाता है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 33,
+  "setNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The areas of three adjacent faces of a solid cuboid are 92 cm2, 69 cm2 and 75 cm2. What is the volume (in cm3) of the cuboid?",
+   "hi": "एक ठोस घनाभ के तीन आसन्न फलकों का क्षेत्रफल 92 cm2, 69 cm2 और 75 cm2 है। घनाभ का आयतन (cm3 में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "843",
+    "617",
+    "690",
+    "730"
+   ],
+   "hi": [
+    "843",
+    "617",
+    "690",
+    "730"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Volume from face areas",
+   "keyConcept": "Cuboid volume",
+   "en": "V = √(92×69×75) = √476100 = 690 cm³.",
+   "hi": "V = √(92×69×75) = √476100 = 690 cm³।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 44,
+  "setNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Two cylindrical vessels have the same capacity and identical dimensions. If the radius of the first vessel is increased by 14 cm and the height of the second vessel is increased by 30 cm, the increase in capacity for both vessels is equal to Q cm3. If the actual height of each vessel is 24 cm, find the value of Q.",
+   "hi": "दो बेलनाकार बर्तनों की धारिता समान है और उनकी विमाएं समरूप हैं। यदि पहले बर्तन की त्रिज्या 14 cm बढ़ा दी जाए और दूसरे बर्तन की ऊँ चाई 30 cm बढ़ा दी जाए, तो दोनों बर्तनों की धारिता में वृद्धि Q cm3 के बराबर होगी। यदि प्रत्येक बर्तन की वास्तविक ऊँ चाई 24 cm है, तो Q का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "23,025π",
+    "23,520π",
+    "23,250π",
+    "23,502π"
+   ],
+   "hi": [
+    "23,025π",
+    "23,520π",
+    "23,250π",
+    "23,502π"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Equal capacity increases",
+   "keyConcept": "Cylinder volume",
+   "en": "24π[(r+14)²−r²] = 30πr² gives r = 28; Q = 30π(28)² = 23,520π cm³.",
+   "hi": "24π[(r+14)²−r²] = 30πr² से r = 28; Q = 30π(28)² = 23,520π cm³।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 46,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A running track consists of two straight parallel segments, each 120 m long, connected at both ends by semicircular arcs. The inner perimeter of the track is 504 m. If the track has a uniform width of 18 m throughout, find the outer perimeter (in m, rounded off to the nearest tens) of the track. (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "एक रनिंग ट्रैक दो सीधे समानांतर खंडों से बना है, जिनमें से प्रत्येक 120 m लंबा है, और दोनों सिरों पर अर्धवृत्ताकार चापों द्वारा जुड़े हुए हैं। ट्रैक का आंतरिक परिमाप 504 m है। यदि हर जगह ट्रैक की चौड़ाई एकसमान 18 m है, तो ट्रैक का बाहरी परिमाप (मीटर में, निकटतम दहाई तक पूर्णांकित) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "590",
+    "620",
+    "610",
+    "600"
+   ],
+   "hi": [
+    "590",
+    "620",
+    "610",
+    "600"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Inner radius, outer perimeter",
+   "keyConcept": "Track perimeter",
+   "en": "240 + 2πr = 504 gives r = 42 m; outer r = 60, perimeter = 240 + 2π(60) ≈ 617 ≈ 620 m.",
+   "hi": "240 + 2πr = 504 से r = 42 m; बाहरी r = 60, परिमाप = 240 + 2π(60) ≈ 617 ≈ 620 m।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 50,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A spherical water tank has a radius of 21 metres. Calculate the volume (in m$^3$) of water it can hold. (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "एक गोलाकार पानी की टंकी की त्रिज्या 21 मीटर है। इसमें समा सकने वाले पानी का आयतन (m$^3$ में) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "30,800",
+    "30,808",
+    "38,800",
+    "38,808"
+   ],
+   "hi": [
+    "30,800",
+    "30,808",
+    "38,800",
+    "38,808"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Sphere volume formula",
+   "keyConcept": "Volume of sphere",
+   "en": "V = (4/3)π(21)³ = (4/3)(22/7)(9261) = 38,808 m³.",
+   "hi": "V = (4/3)π(21)³ = (4/3)(22/7)(9261) = 38,808 m³।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 50,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If a solid sphere of radius 14 cm is moulded into 8 spherical solid balls of equal radius, then find the surface area of each ball. (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "यदि 14 cm त्रिज्या वाले एक ठोस गोले को बराबर त्रिज्या वाली 8 गोल ठोस गेंदों में ढाला जाता है, तो प्रत्येक गेंद का पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग करें)"
+  },
+  "options": {
+   "en": [
+    "650 cm$^2$",
+    "616 cm$^2$",
+    "600 cm$^2$",
+    "598 cm$^2$"
+   ],
+   "hi": [
+    "650 cm$^2$",
+    "616 cm$^2$",
+    "600 cm$^2$",
+    "598 cm$^2$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume conservation, surface area",
+   "keyConcept": "Sphere moulding",
+   "en": "8r³ = 14³ gives r = 7 cm; surface area = 4π(7)² = 616 cm².",
+   "hi": "8r³ = 14³ से r = 7 cm; पृष्ठीय क्षेत्रफल = 4π(7)² = 616 cm²।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 43,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the volume of a cylinder is 1848 cm3, and its height is 12 cm, find the curved surface area (in cm2).",
+   "hi": "यदि एक बेलन का आयतन 1848 cm3 है, और उसकी ऊं चाई 12 cm है, तो उसका वक्र पृष्ठीय क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "528",
+    "432",
+    "476",
+    "560"
+   ],
+   "hi": [
+    "528",
+    "432",
+    "476",
+    "560"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find radius from volume, then CSA",
+   "keyConcept": "Cylinder volume and CSA",
+   "en": "πr²h=1848 with h=12 gives r=7 cm. CSA = 2πrh = 2×(22/7)×7×12 = 528 cm² (A).",
+   "hi": "h=12 पर πr²h=1848 से r=7 cm। वक्र पृष्ठ = 2πrh = 2×(22/7)×7×12 = 528 cm² (A)।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 26,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the perimeter of a rectangle is 500 cm and its length is 1.5 times its breadth, then find the area of the rectangle (in cm2).",
+   "hi": "यदि एक आयत का परिमाप 500 cm है तथा इसकी लंबाई इसकी चौड़ाई की 1.5 गुनी है, तो आयत का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12,500",
+    "16,400",
+    "15,000",
+    "22,500"
+   ],
+   "hi": [
+    "12,500",
+    "16,400",
+    "15,000",
+    "22,500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use perimeter to find sides",
+   "keyConcept": "Rectangle perimeter and area",
+   "en": "Let breadth = b, length = 1.5b. 2(2.5b)=500 ⇒ b=100, length=150. Area = 150×100 = 15,000 cm² (C).",
+   "hi": "चौड़ाई = b, लंबाई = 1.5b मानें। 2(2.5b)=500 ⇒ b=100, लंबाई=150। क्षेत्रफल = 150×100 = 15,000 cm² (C)।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 38,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A packaging company requires cardboard for two sizes of rectangular boxes. The larger box measures 30 cm × 25 cm × 10 cm, and the smaller one measures 18 cm × 12 cm × 10 cm. An additional 6% of the total surface area is needed for overlaps. If cardboard costs ₹45 per 10,000 cm², calculate the total cost (in ₹, rounded off to the nearest hundreds) of cardboard needed to produce 400 big boxes and 500 small boxes.",
+   "hi": "एक पैकेजिंग कंपनी को दो आकार के आयताकार बक्सों के लिए कार्डबोर्ड की आवश्यकता है। बड़े बक्से का माप 30 cm × 25 cm × 10 cm और छोटे बक्से का माप 18 cm × 12 cm × 10 cm है। ओवरलैप के लिए कुल पृष्ठीय क्षेत्रफल का 6% अतिरिक्त आवश्यक है। यदि कार्डबोर्ड की लागत ₹45 प्रति 10,000 cm² है, तो 400 बड़े बक्से और 500 छोटे बक्से बनाने के लिए आवश्यक कार्डबोर्ड की कुल लागत (₹ में, निकटतम सैकड़े तक पूर्णांकित) की गणना कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7,400",
+    "7,500",
+    "7,600",
+    "7,200"
+   ],
+   "hi": [
+    "7,400",
+    "7,500",
+    "7,600",
+    "7,200"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Total surface area, add overlap, cost",
+   "keyConcept": "Cuboid surface area and cost",
+   "en": "Big box TSA = 2(750+300+250)=2600 cm² ×400; small = 2(216+180+120)=1032 cm² ×500. Total = 15,56,000 cm²; +6% = 16,49,360 cm². Cost = 1649360×45/10000 ≈ ₹7,422 ≈ ₹7,400 (A).",
+   "hi": "बड़े बक्से का कुल पृष्ठ = 2(750+300+250)=2600 cm² ×400; छोटे का = 2(216+180+120)=1032 cm² ×500। कुल = 15,56,000 cm²; +6% = 16,49,360 cm²। लागत = 1649360×45/10000 ≈ ₹7,422 ≈ ₹7,400 (A)।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 42,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 28% and its height is increased by 114%, then what is the percentage increase (rounded off to the nearest integer) in its volume?",
+   "hi": "यदि किसी लम्बवृत्तीय बेलन के आधार की त्रिज्या 28% कम कर दी जाए तथा इसकी ऊं चाई 114% बढ़ा दी जाए, तो इसके आयतन में प्रतिशत वृद्धि (निकटतम पूर्णांक तक पूर्णांकित) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "11%",
+    "13%",
+    "21%",
+    "1%"
+   ],
+   "hi": [
+    "11%",
+    "13%",
+    "21%",
+    "1%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume factor from radius and height",
+   "keyConcept": "Cylinder volume change",
+   "en": "Volume factor = (0.72)² × 2.14 ≈ 1.109, i.e. about 11% increase (A).",
+   "hi": "आयतन गुणक = (0.72)² × 2.14 ≈ 1.109, अर्थात लगभग 11% वृद्धि (A)।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 37,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic cylinder of radius 4 cm and height 6 cm is melted and recast into smaller solid cylinders of radius 2 cm and height 3 cm. Find the ratio of the total surface areas of one small cylinder to the original cylinder.",
+   "hi": "4 cm की त्रिज्या और 6 cm की ऊं चाई वाले धातु के एक ठोस बेलन को पिघलाकर 2 cm की त्रिज्या और 3 cm की ऊं चाई वाले छोटे ठोस बेलनों में ढाला जाता है। एक छोटे बेलन के संपूर्ण पृष्ठीय क्षेत्रफल और मूल बेलन के संपूर्ण पृष्ठीय क्षेत्रफल का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1: 8",
+    "1: 4",
+    "1: 3",
+    "2: 5"
+   ],
+   "hi": [
+    "1 : 8",
+    "1 : 4",
+    "1 : 3",
+    "2 : 5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Compare total surface areas",
+   "keyConcept": "Cylinder surface area ratio",
+   "en": "Small TSA = 2π×2×(2+3)=20π; original = 2π×4×(4+6)=80π. Ratio = 1:4 (B).",
+   "hi": "छोटे का कुल पृष्ठ = 2π×2×(2+3)=20π; मूल का = 2π×4×(4+6)=80π। अनुपात = 1:4 (B)।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 44,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Three solid metallic cubes of sides 2 cm, 12 cm and 16 cm are melted to form a new cube. Find the surface area of the cube so formed.",
+   "hi": "2 cm, 12 cm और 16 cm भुजाओं वाले धातु के तीन ठोस घनों को पिघलाकर एक नया घन बनाया जाता है। इस प्रकार बने घन का पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "944 cm2",
+    "1944 cm2",
+    "1744 cm2",
+    "1644 cm2"
+   ],
+   "hi": [
+    "944 cm2",
+    "1944 cm2",
+    "1744 cm2",
+    "1644 cm2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume conservation of melted cubes",
+   "keyConcept": "Cubes melted and recast",
+   "en": "New volume = 2³+12³+16³ = 8+1728+4096 = 5832 = 18³, side 18 cm. Surface area = 6×18² = 1944 cm² (B).",
+   "hi": "नया आयतन = 2³+12³+16³ = 8+1728+4096 = 5832 = 18³, भुजा 18 cm। पृष्ठ क्षेत्रफल = 6×18² = 1944 cm² (B)।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 48,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A sphere is lowered into water which is filled up to the brim in a conical vessel of radius 12 cm and height 16 cm. The size of the sphere is such that when it touches the sides of the cone, the sphere is just immersed into the cone. Find the ratio of the volume of water that has overflown to the volume of water left in the cone. (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "एक शंक्वाकार पात्र जिसकी त्रिज्या 12 cm और ऊँचाई 16 cm है, पानी से पूर्ण रूप से भरा हुआ है, उसमें एक गोला डुबोया जाता है। गोले का आकार ऐसा है कि जब वह शंकु की भुजाओं को छूता है, तो वह उसमें पूर्णतया डूब जाता है। छलक कर बाहर निकले पानी के आयतन और शंकु में बचे पानी के आयतन का अनुपात ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग करें)"
+  },
+  "options": {
+   "en": [
+    "2:7",
+    "3:5",
+    "5:7",
+    "4:5"
+   ],
+   "hi": [
+    "2:7",
+    "3:5",
+    "5:7",
+    "4:5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Inscribed sphere radius, compare volumes",
+   "keyConcept": "Cone and sphere volumes",
+   "en": "Cone slant = 20 cm; inscribed sphere radius = r·h/(r+slant) = 12×16/32 = 6 cm. Sphere volume = 288π, cone = 768π, water left = 480π. Overflow:left = 288:480 = 3:5 (B).",
+   "hi": "शंकु की तिर्यक ऊँचाई = 20 cm; अंतर्लिखित गोले की त्रिज्या = r·h/(r+तिर्यक) = 12×16/32 = 6 cm। गोले का आयतन = 288π, शंकु = 768π, शेष जल = 480π। बहा:शेष = 288:480 = 3:5 (B)।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 49,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The base diameter of a closed cylinder is 24 ft and height is 9 ft. Find the total surface area of the cylinder. (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "एक बंद बेलन के आधार का व्यास 24 ft और ऊँचाई 9 ft है। बेलन का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "1594 ft$^2$",
+    "1584 ft$^2$",
+    "1564 ft$^2$",
+    "1574 ft$^2$"
+   ],
+   "hi": [
+    "1594 ft$^2$",
+    "1584 ft$^2$",
+    "1564 ft$^2$",
+    "1574 ft$^2$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Total surface area of closed cylinder",
+   "keyConcept": "Cylinder TSA",
+   "en": "r=12 ft, h=9 ft. TSA = 2πr(r+h) = 2×(22/7)×12×21 = 1584 ft² (B).",
+   "hi": "r=12 ft, h=9 ft। कुल पृष्ठ = 2πr(r+h) = 2×(22/7)×12×21 = 1584 ft² (B)।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 32,
+  "setNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cube, each edge of which is 45 m, is:",
+   "hi": "उस घन का आयतन (m3 में) ज्ञातकीजिए, जिसकी प्रत्येक कोर 45 m की है।"
+  },
+  "options": {
+   "en": [
+    "91128",
+    "91321",
+    "91125",
+    "91057"
+   ],
+   "hi": [
+    "91128",
+    "91321",
+    "91125",
+    "91057"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cube volume formula",
+   "keyConcept": "Volume of cube",
+   "en": "Volume = 45³ = 91,125 m³ (C).",
+   "hi": "आयतन = 45³ = 91,125 m³ (C)।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 33,
+  "setNo": 66,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the cost of painting the whole surface area of a cubical structure, at the rate of 23 paise per cm2, is ₹1,006.02, then find the volume of the cubical structure (in cm3).",
+   "hi": "यदि किसी घनाकार संरचना के सम्पूर्ण पृष्ठीय क्षेत्रफल को, 23 पैसे प्रति cm2 की दर से रंगने की लागत ₹1,006.02 है, तो घनाकार संरचना का आयतन (cm3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "19,676",
+    "19,683",
+    "19,688",
+    "19,691"
+   ],
+   "hi": [
+    "19,676",
+    "19,683",
+    "19,688",
+    "19,691"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cube surface/volume",
+   "keyConcept": "6a²=100602/23=4374 → a=27; V=19683",
+   "en": "Surface area = 4374 cm² gives side 27 cm, so volume = 27³ = 19,683 cm³.",
+   "hi": "पृष्ठीय क्षेत्रफल = 4374 cm² से भुजा 27 cm, अतः आयतन = 27³ = 19,683 cm³।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 37,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If 8 solid spherical balls, each of radius 10 cm, are melted and recast into a single spherical ball, then what is the radius of the new ball so formed?",
+   "hi": "यदि 8 ठोस गोल गेंदों जिनमें से प्रत्येक की त्रिज्या 10 cm है, को पिघलाकर एकल गोल गेंद के रूप में ढाला जाता है, तो इस प्रकार बनी नई गेंद की त्रिज्या कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "15 cm",
+    "20 cm",
+    "10 cm",
+    "30 cm"
+   ],
+   "hi": [
+    "15 cm",
+    "20 cm",
+    "10 cm",
+    "30 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume conservation",
+   "keyConcept": "8r³=R³ → R=20 cm",
+   "en": "R³ = 8×10³, so new radius is 20 cm.",
+   "hi": "R³ = 8×10³, अतः नई त्रिज्या 20 cm है।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 28,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is 10 cm, then its surface area is:",
+   "hi": "यदि किसी गोले की त्रिज्या 10 cm है, तो उसका पृष्ठीय क्षेत्रफल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "341 π cm2",
+    "200 π cm2",
+    "400 π cm2",
+    "336 π cm2"
+   ],
+   "hi": [
+    "341 π cm2",
+    "200 π cm2",
+    "400 π cm2",
+    "336 π cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sphere surface area",
+   "keyConcept": "4πr²=400π cm²",
+   "en": "Surface area = 4π(10)² = 400π cm².",
+   "hi": "पृष्ठीय क्षेत्रफल = 4π(10)² = 400π cm²।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 45,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is increased by 37.5%, its surface area is increased by 35,112 cm$^2$. Find the original surface area of the sphere. (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "यदि किसी गोले की त्रिज्या 37.5% बढ़ा दी जाए, तो उसका पृष्ठीय क्षेत्रफल 35,112 cm$^2$ बढ़ जाता है। गोले का मूल पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "39,444 cm$^2$",
+    "39,424 cm$^2$",
+    "39,394 cm$^2$",
+    "39,414 cm$^2$"
+   ],
+   "hi": [
+    "39,444 cm$^2$",
+    "39,424 cm$^2$",
+    "39,394 cm$^2$",
+    "39,414 cm$^2$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Sphere area increase",
+   "keyConcept": "Increase factor 0.890625; original=35112/0.890625=39424",
+   "en": "Original surface area is 39,424 cm².",
+   "hi": "मूल पृष्ठीय क्षेत्रफल 39,424 cm² है।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 26,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the side of a square is measured 4% more than its actual length, what is the percentage error in the area of the square?",
+   "hi": "यदि किसी वर्ग की भुजा की लम्बाई उसकी वास्तविक लम्बाई से 4% अधिक मापी जाती है, तो वर्ग के क्षेत्रफल में प्रतिशत त्रुटि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4%",
+    "8.16%",
+    "4.04%",
+    "8.08%"
+   ],
+   "hi": [
+    "4%",
+    "8.16%",
+    "4.04%",
+    "8.08%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Area error",
+   "keyConcept": "1.04²-1=8.16%",
+   "en": "Area scales by 1.04², an error of 8.16%.",
+   "hi": "क्षेत्रफल 1.04² गुना होता है, अर्थात 8.16% त्रुटि।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 29,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "An interior designer wants to cover a rectangular wall measuring 36 m × 64 m with square wallpaper tiles, with minimal wastage. What is the maximum possible side length of each square tile that can be used?",
+   "hi": "एक इंटीरियर डिजाइनर 36 m × 64 m की आयताकार दीवार को न्यूनतम अपव्यय के साथ वर्गाकार वॉलपेपर टाइल्स से ढकना चाहता है। प्रत्येक वर्गाकार टाइल की अधिकतम संभव भुजा की लंबाई कितनी है, जिसका उपयोग किया जाना है?"
+  },
+  "options": {
+   "en": [
+    "4 m",
+    "24 m",
+    "12 m",
+    "8 m"
+   ],
+   "hi": [
+    "4 m",
+    "24 m",
+    "12 m",
+    "8 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Largest square tile",
+   "keyConcept": "GCD(36,64)=4 m",
+   "en": "Maximum tile side is GCD of 36 and 64, i.e. 4 m.",
+   "hi": "अधिकतम टाइल भुजा 36 और 64 का GCD, अर्थात 4 m है।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 36,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A cube and a cuboid have equal volumes. If the cube’s side is 10 cm and the cuboid’s dimensions are in the ratio 1: 2: 4, then find the cuboid’s longest side.",
+   "hi": "एक घन और एक घनाभ का आयतन बराबर है। यदि घन की भुजा 10 cm है और घनाभ की विमाएँ 1 : 2: 4 के अनुपात में हैं, तो घनाभ की सबसे लंबी भुजा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "18 cm",
+    "20 cm",
+    "14 cm",
+    "16 cm"
+   ],
+   "hi": [
+    "18 cm",
+    "20 cm",
+    "14 cm",
+    "16 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cube-cuboid volume",
+   "keyConcept": "8x³=1000 → x=5; longest 20 cm",
+   "en": "Cuboid sides 5,10,20 cm; longest side is 20 cm.",
+   "hi": "घनाभ की भुजाएँ 5,10,20 cm हैं; सबसे लंबी भुजा 20 cm है।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 37,
+  "setNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of a rectangular block of wood is 10,368 cm3. Its length, breadth and height are in the ratio of 3: 2: 1. If its entire surface is polished at ₹2/cm2, then find the total cost of polishing.",
+   "hi": "लकड़ी के एक आयताकार गुटके का आयतन 10,368 cm3 है। इसकी लंबाई, चौड़ाई और ऊँ चाई का अनुपात 3 : 2: 1 है। यदि इसके पूरे पृष्ठ को ₹2/cm2 की दर से पॉलिश किया जाए, तो पॉलिश करने की कुल लागत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹7,135",
+    "₹6,336",
+    "₹6,356",
+    "₹6,436"
+   ],
+   "hi": [
+    "₹7,135",
+    "₹6,336",
+    "₹6,356",
+    "₹6,436"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cuboid surface cost",
+   "keyConcept": "Sides 36,24,12; area3168; cost ₹6336",
+   "en": "Surface area 3,168 cm² at ₹2/cm² costs ₹6,336.",
+   "hi": "पृष्ठीय क्षेत्रफल 3,168 cm² पर ₹2/cm² से लागत ₹6,336 है।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 47,
+  "setNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The radius of a ball of iron is 1.5 cm. Three smaller balls are formed by melting it. If the radii of two smaller balls are 0.75 cm and 1.0 cm, find the diameter of the third ball.",
+   "hi": "लोहे की एक गेंद की त्रिज्या 1.5 cm है। इसे पिघलाकर तीन छोटी गेंदें बनाई जाती हैं। यदि दो छोटी गेंदों की त्रिज्याएँ 0.75 cm और 1.0 cm हैं, तो तीसरी गेंद का व्यास ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2.5 cm",
+    "2.1 cm",
+    "2.2 cm",
+    "2.3 cm"
+   ],
+   "hi": [
+    "2.5 cm",
+    "2.1 cm",
+    "2.2 cm",
+    "2.3 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volume conservation",
+   "keyConcept": "r³=3.375-0.421875-1=1.953125 → r=1.25; diameter2.5",
+   "en": "Third ball radius 1.25 cm, diameter 2.5 cm.",
+   "hi": "तीसरी गेंद की त्रिज्या 1.25 cm, व्यास 2.5 cm है।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 45,
+  "setNo": 71,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cube with edges of 31 m is:",
+   "hi": "31 m कोर वाले घन का आयतन (m3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "29959",
+    "29595",
+    "29791",
+    "29898"
+   ],
+   "hi": [
+    "29959",
+    "29595",
+    "29791",
+    "29898"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cube volume",
+   "keyConcept": "V = 31 cubed",
+   "en": "31 cubed = 29791 cubic metres.",
+   "hi": "31 का घन = 29791 घन मीटर।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 41,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length of a rectangular field is (2x + y2) m and breadth is (2x − y2) m. Find the area of the rectangular field when x = 2 and y = 1.",
+   "hi": "एक आयताकार मैदान की लंबाई (2x + y2) m और चौड़ाई (2x − y2) m है। आयताकार मैदान का क्षेत्रफल ज्ञात कीजिए, जहां x = 2 और y = 1 है।"
+  },
+  "options": {
+   "en": [
+    "29 m2",
+    "26 m2",
+    "12 m2",
+    "15 m2"
+   ],
+   "hi": [
+    "29 m2",
+    "26 m2",
+    "12 m2",
+    "15 m2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Rectangle area identity",
+   "keyConcept": "(2x+y2)(2x-y2) at x=2,y=1",
+   "en": "Length 5 m, breadth 3 m, area 15 sq m.",
+   "hi": "लंबाई 5 m, चौड़ाई 3 m, क्षेत्रफल 15 वर्ग m।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 49,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The curved surface area of a cylinder is 55.44 m$^2$, which is two-thirds of its total surface area. Find the volume of the cylinder correct to two decimal places (use $\\pi=\\frac{22}{7}$).",
+   "hi": "किसी बेलन का वक्र पृष्ठीय क्षेत्रफल 55.44 m$^2$ है, जो उसके संपूर्ण पृष्ठीय क्षेत्रफल का दो-तिहाई है। बेलन का आयतन दो दशमलव स्थानों तक पूर्णांकित ज्ञात कीजिए ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)।"
+  },
+  "options": {
+   "en": [
+    "58.21 m$^3$",
+    "47.65 m$^3$",
+    "36.35 m$^3$",
+    "28.31 m$^3$"
+   ],
+   "hi": [
+    "58.21 m$^3$",
+    "47.65 m$^3$",
+    "36.35 m$^3$",
+    "28.31 m$^3$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Cylinder CSA and TSA",
+   "keyConcept": "TSA 83.16, so 2 pi r2 = 27.72, r=2.1",
+   "en": "h = 4.2 m and volume = pi r2 h = 58.21 cubic m approx.",
+   "hi": "r=2.1 m, h=4.2 m, आयतन ≈ 58.21 घन m।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 41,
+  "setNo": 73,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is 35 cm, then its surface area is:",
+   "hi": "यदि एक गोले की त्रिज्या 35 cm है, तो इसका पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2500 π cm2",
+    "4900 π cm2",
+    "2400 π cm2",
+    "2450 π cm2"
+   ],
+   "hi": [
+    "2500 π cm2",
+    "4900 π cm2",
+    "2400 π cm2",
+    "2450 π cm2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Sphere surface area",
+   "keyConcept": "4 pi r2 = 4 pi x1225",
+   "en": "Surface area is 4900 pi sq cm.",
+   "hi": "पृष्ठीय क्षेत्रफल 4900π वर्ग cm है।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 46,
+  "setNo": 73,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the volume of a cylindrical vessel is 21.560 litres. If the radius of the base of the cylinder is two-fifth times of its height, find the total surface area of the cylinder (in cm$^2$). (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "यदि एक बेलनाकार बर्तन का आयतन 21.560 लीटर है। यदि बेलन के आधार की त्रिज्या उसकी ऊँचाई की 2/5 गुना है, तो बेलन का संपूर्ण पृष्ठीय क्षेत्रफल (cm$^2$ में) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "4312",
+    "4324",
+    "4345",
+    "4352"
+   ],
+   "hi": [
+    "4312",
+    "4324",
+    "4345",
+    "4352"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cylinder volume to TSA",
+   "keyConcept": "r=14 cm, h=35 cm from volume",
+   "en": "TSA = 2 pi r(r+h) = 4312 sq cm.",
+   "hi": "कुल पृष्ठीय क्षेत्रफल 4312 वर्ग cm है।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 39,
+  "setNo": 74,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is 22 cm, then its surface area is:",
+   "hi": "यदि एक गोले की त्रिज्या 22 cm है, तो इसका पृष्ठीय क्षेत्रफल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1936 π cm2",
+    "2000 π cm2",
+    "1864 π cm2",
+    "1964 π cm2"
+   ],
+   "hi": [
+    "1936 π cm2",
+    "2000 π cm2",
+    "1864 π cm2",
+    "1964 π cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sphere surface area",
+   "keyConcept": "4 pi x22 squared",
+   "en": "Surface area is 1936 pi sq cm.",
+   "hi": "क्षेत्रफल 1936π वर्ग cm है।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 47,
+  "setNo": 74,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The capacity of a cylindrical vessel is 25.872 litres. If the height of the cylinder is three times the radius of its base, then what is the curved surface area of the cylinder? (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "एक बेलनाकार बर्तन की धारिता 25.872 लीटर है। यदि बेलन की ऊँचाई उसके आधार की त्रिज्या की तीन गुनी है, तो बेलन का वक्र पृष्ठीय क्षेत्रफल कितना होगा? ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "3945 cm$^2$",
+    "3696 cm$^2$",
+    "4276 cm$^2$",
+    "4122 cm$^2$"
+   ],
+   "hi": [
+    "3945 cm$^2$",
+    "3696 cm$^2$",
+    "4276 cm$^2$",
+    "4122 cm$^2$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cylinder CSA from volume",
+   "keyConcept": "r=14 cm, h=42 cm",
+   "en": "CSA = 2 pi r h = 3696 sq cm.",
+   "hi": "वक्र पृष्ठ क्षेत्रफल 3696 वर्ग cm है।"
+  }
+ },
+ {
+  "id": 121,
+  "shiftQuestionNo": 39,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is 30 cm, then its surface area is:",
+   "hi": "यदि किसी गोले की त्रिज्या 30 cm है, तो उसका पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1800 π cm2",
+    "900 π cm2",
+    "3600 π cm2",
+    "3612 π cm2"
+   ],
+   "hi": [
+    "1800 π cm2",
+    "900 π cm2",
+    "3600 π cm2",
+    "3612 π cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Sphere surface area",
+   "keyConcept": "4 pi x30 squared",
+   "en": "Surface area 3600 pi sq cm.",
+   "hi": "क्षेत्रफल 3600π वर्ग cm है।"
+  }
+ },
+ {
+  "id": 122,
+  "shiftQuestionNo": 48,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The length, breadth and height of a cuboid are in the ratio $\\frac{2}{3}:\\frac{1}{4}:\\frac{5}{6}$. If the length, breadth and height of the cuboid are increased by 25%, $33\\frac{1}{3}$% and 40%, respectively, then the volume of the new cuboid is how many times the volume of original cuboid?",
+   "hi": "एक घनाभ की लंबाई, चौड़ाई और ऊँचाई का अनुपात $\\frac{2}{3}:\\frac{1}{4}:\\frac{5}{6}$ है। यदि घनाभ की लंबाई, चौड़ाई और ऊँचाई में क्रमशः 25%, $33\\frac{1}{3}$% और 40% की वृद्धि की जाती है, तो नए घनाभ का आयतन, मूल घनाभ के आयतन का कितना गुना है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{3}$ times",
+    "3 times",
+    "$\\frac{4}{3}$ times",
+    "$\\frac{7}{3}$ times"
+   ],
+   "hi": [
+    "$\\frac{5}{3}$ गुना",
+    "3 गुना",
+    "$\\frac{4}{3}$ गुना",
+    "$\\frac{7}{3}$ गुना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Volume scale factors",
+   "keyConcept": "1.25 x4/3 x1.40",
+   "en": "New volume is7/3 times original.",
+   "hi": "नया आयतन मूल का7/3 गुना है।"
+  }
+ },
+ {
+  "id": 123,
+  "shiftQuestionNo": 34,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the area of a square is 15.21 cm2, then the perimeter (in cm) of the square is:",
+   "hi": "एक वर्ग का क्षेत्रफल 15.21 cm2 है। इस वर्ग का परिमाप (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12.4",
+    "16.5",
+    "13.8",
+    "15.6"
+   ],
+   "hi": [
+    "12.4",
+    "16.5",
+    "13.8",
+    "15.6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Square root then perimeter",
+   "keyConcept": "Square",
+   "en": "Side = √15.21 = 3.9 cm, so perimeter = 4 × 3.9 = 15.6 cm.",
+   "hi": "भुजा = √15.21 = 3.9 cm, अतः परिमाप = 4 × 3.9 = 15.6 cm।"
+  }
+ },
+ {
+  "id": 124,
+  "shiftQuestionNo": 44,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is increased by 25%, find the percentage increase in its surface area.",
+   "hi": "यदि एक गोले की त्रिज्या में 25% की वृद्धि की जाए, तो इसके पृष्ठीय क्षेत्रफल में प्रतिशत वृद्धि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "50.48%",
+    "42.36%",
+    "38.15%",
+    "56.25%"
+   ],
+   "hi": [
+    "50.48%",
+    "42.36%",
+    "38.15%",
+    "56.25%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Area scales as radius squared",
+   "keyConcept": "Sphere surface area",
+   "en": "Surface area ∝ r², so increase = 1.25² − 1 = 0.5625 = 56.25%.",
+   "hi": "पृष्ठीय क्षेत्रफल ∝ r², अतः वृद्धि = 1.25² − 1 = 0.5625 = 56.25%।"
+  }
+ },
+ {
+  "id": 125,
+  "shiftQuestionNo": 33,
+  "setNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The surface area of a sphere is 144π square units. What is the radius of the sphere?",
+   "hi": "किसी गोले का पृष्ठीय क्षेत्रफल 144π वर्ग इकाई है। गोले की त्रिज्या कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "10 units",
+    "5 units",
+    "6 units",
+    "8 units"
+   ],
+   "hi": [
+    "10 इकाई",
+    "5 इकाई",
+    "6 इकाई",
+    "8 इकाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use 4πr²",
+   "keyConcept": "Sphere surface area",
+   "en": "4πr² = 144π gives r² = 36, so r = 6 units.",
+   "hi": "4πr² = 144π से r² = 36, अतः r = 6 इकाई।"
+  }
+ },
+ {
+  "id": 126,
+  "shiftQuestionNo": 45,
+  "setNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A spherical metallic ball of density 3.5 gram/cm³ has total mass 3.168 kg. Find the cost of painting the ball at the rate of ₹5.6 per cm². (Use $\\pi=\\frac{22}{7}$, Volume $=\\frac{\\text{Mass}}{\\text{Density}}$)",
+   "hi": "3.5 gram/cm³ घनत्व वाली एक गोलाकार धातु की गेंद का कुल द्रव्यमान 3.168 kg है। ₹5.6 प्रति cm² की दर से गेंद को रंगने की लागत ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लें, आयतन $=\\frac{\\text{द्रव्यमान}}{\\text{घनत्व}}$)"
+  },
+  "options": {
+   "en": [
+    "₹2,534.40",
+    "₹2,830.60",
+    "₹3,235.20",
+    "₹3,534.70"
+   ],
+   "hi": [
+    "₹2,534.40",
+    "₹2,830.60",
+    "₹3,235.20",
+    "₹3,534.70"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Volume from mass/density, then area",
+   "keyConcept": "Sphere painting cost",
+   "en": "Volume = 3168/3.5 ≈ 904.76 cm³ gives r = 6 cm; area = 4π(36) ≈ 452.57 cm²; cost = 452.57 × 5.6 = ₹2,534.40.",
+   "hi": "आयतन = 3168/3.5 ≈ 904.76 cm³ से r = 6 cm; क्षेत्रफल = 4π(36) ≈ 452.57 cm²; लागत = 452.57 × 5.6 = ₹2,534.40।"
+  }
+ },
+ {
+  "id": 127,
+  "shiftQuestionNo": 29,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Find the number of bricks required to build a wall 20 m long, 9.9 m high and 30 cm thick, using bricks of size 25 cm × 11 cm × 8 cm, if 10% of the wall volume is filled with cement.",
+   "hi": "यदि दीवार के आयतन का 10% सीमेंट से भरा है तो 25 cm × 11 cm × 8 cm आकार की ईंटों का उपयोग करके, 20 m लंबी, 9.9 m ऊं ची और 30 cm मोटी दीवार बनाने के लिए आवश्यक ईंटों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "24,300",
+    "30,200",
+    "25,800",
+    "26,500"
+   ],
+   "hi": [
+    "24,300",
+    "30,200",
+    "25,800",
+    "26,500"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Volumes ratio with cement allowance",
+   "keyConcept": "Bricks in wall",
+   "en": "Wall volume = 20×9.9×0.3 = 59.4 m³; bricks fill 90% = 53.46 m³; each brick = 0.0022 m³, so 53.46/0.0022 = 24,300 bricks.",
+   "hi": "दीवार का आयतन = 20×9.9×0.3 = 59.4 m³; ईंटें 90% = 53.46 m³ भरती हैं; प्रत्येक ईंट = 0.0022 m³, अतः 53.46/0.0022 = 24,300 ईंटें।"
+  }
+ },
+ {
+  "id": 128,
+  "shiftQuestionNo": 45,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "What is the greatest volume container (in litres) that can measure 300 litres, 280 litres and 180 litres.",
+   "hi": "सबसे बड़े आयतन वाला बर्तन (लीटर में) कौन सा है जो 300 लीटर, 280 लीटर और 180 लीटर माप सकता है?"
+  },
+  "options": {
+   "en": [
+    "60",
+    "20",
+    "120",
+    "70"
+   ],
+   "hi": [
+    "60",
+    "20",
+    "120",
+    "70"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "HCF of volumes",
+   "keyConcept": "HCF measure",
+   "en": "Greatest measure = HCF(300, 280, 180) = 20 litres.",
+   "hi": "सबसे बड़ा माप = HCF(300, 280, 180) = 20 लीटर।"
+  }
+ },
+ {
+  "id": 129,
+  "shiftQuestionNo": 47,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The curved surface area and the height of a right circular cylinder are 924 cm² and 14 cm, respectively. Find its diameter (in cm). Use $\\pi=\\frac{22}{7}$",
+   "hi": "एक लम्ब वृत्तीय बेलन का वक्र पृष्ठीय क्षेत्रफल और ऊंचाई क्रमशः 924 cm² और 14 cm है। इसका व्यास (cm में) ज्ञात कीजिए। $\\pi=\\frac{22}{7}$ का उपयोग कीजिए"
+  },
+  "options": {
+   "en": [
+    "21",
+    "24",
+    "18",
+    "20"
+   ],
+   "hi": [
+    "21",
+    "24",
+    "18",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use curved surface area 2πrh",
+   "keyConcept": "Cylinder",
+   "en": "2×(22/7)×r×14 = 924 gives r = 10.5 cm, so diameter = 21 cm.",
+   "hi": "2×(22/7)×r×14 = 924 से r = 10.5 cm, अतः व्यास = 21 cm।"
+  }
+ },
+ {
+  "id": 130,
+  "shiftQuestionNo": 40,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cuboidal tank with dimensions 34 m × 10 m × 26 m is:",
+   "hi": "34 m × 10 m × 26 m विमा वाले एक घनाभाकार टैंक का आयतन (m3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8868",
+    "8886",
+    "8840",
+    "8835"
+   ],
+   "hi": [
+    "8868",
+    "8886",
+    "8840",
+    "8835"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Multiply dimensions",
+   "keyConcept": "Cuboid volume",
+   "en": "Volume = 34 × 10 × 26 = 8840 m³.",
+   "hi": "आयतन = 34 × 10 × 26 = 8840 m³।"
+  }
+ },
+ {
+  "id": 131,
+  "shiftQuestionNo": 29,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic sphere of radius 9 cm is melted and recast into 27 smaller solid spheres of equal size. Find the surface area of one small sphere.",
+   "hi": "9 cm त्रिज्या वाले किसी ठोस धातु के गोले को पिघलाकर समान आकार के 27 छोटे ठोस गोलों में ढाला गया है। एक छोटे गोले का पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "36π cm2",
+    "24π cm2",
+    "42π cm2",
+    "48π cm2"
+   ],
+   "hi": [
+    "36π cm2",
+    "24π cm2",
+    "42π cm2",
+    "48π cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Volume ratio gives small radius",
+   "keyConcept": "Melting spheres",
+   "en": "27 small spheres from radius 9 cm give small radius 3 cm; surface area = 4π(3²) = 36π cm².",
+   "hi": "त्रिज्या 9 cm से 27 छोटी गेंदों की त्रिज्या 3 cm होती है; पृष्ठीय क्षेत्रफल = 4π(3²) = 36π cm²।"
+  }
+ },
+ {
+  "id": 132,
+  "shiftQuestionNo": 47,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "What is the volume of the largest sphere that can be carved out of a cube of edge 3 cm?",
+   "hi": "3 cm कोर वाले घन से काटे जा सकने वाले सबसे बड़े गोले का आयतन कितना है?"
+  },
+  "options": {
+   "en": [
+    "$2.5\\pi$ cm³",
+    "$4.5\\pi$ cm³",
+    "$7.4\\pi$ cm³",
+    "$6.5\\pi$ cm³"
+   ],
+   "hi": [
+    "$2.5\\pi$ cm³",
+    "$4.5\\pi$ cm³",
+    "$7.4\\pi$ cm³",
+    "$6.5\\pi$ cm³"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Sphere diameter equals cube edge",
+   "keyConcept": "Sphere in cube",
+   "en": "Largest sphere has radius 1.5 cm; volume = (4/3)π(1.5)³ = 4.5π cm³.",
+   "hi": "सबसे बड़ी गेंद की त्रिज्या 1.5 cm है; आयतन = (4/3)π(1.5)³ = 4.5π cm³।"
+  }
+ },
+ {
+  "id": 133,
+  "shiftQuestionNo": 36,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A room is one and a half times as long as it is wide. The cost of carpeting the floor at ₹18 per square metre is ₹3,888, and the cost of whitewashing the four walls at ₹9 per square metre is ₹4,320. Find the volume of the room in cubic metres.",
+   "hi": "एक कमरा अपनी चौड़ाई से डेढ़ गुना लंबा है। फर्श पर कालीन बिछाने की लागत ₹18 प्रति वर्ग मीटर की दर से ₹3,888 है, और चारों दीवारों पर सफेदी कराने की लागत ₹9 प्रति वर्ग मीटर की दर से ₹4,320 है। कमरे का आयतन घन मीटर में ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1654",
+    "1782",
+    "1696",
+    "1728"
+   ],
+   "hi": [
+    "1654",
+    "1782",
+    "1696",
+    "1728"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find dimensions then height",
+   "keyConcept": "Area and wall area",
+   "en": "Floor area=3888/18=216 m²; length=1.5×width ⇒ width=12, length=18 m. Wall area=4320/9=480=2(18+12)h ⇒ h=8 m. Volume=216×8=1728 m³.",
+   "hi": "फर्श क्षेत्रफल=3888/18=216 m²; लंबाई=1.5×चौड़ाई ⇒ चौड़ाई=12, लंबाई=18 m। दीवार क्षेत्रफल=4320/9=480=2(18+12)h ⇒ h=8 m। आयतन=216×8=1728 m³।"
+  }
+ },
+ {
+  "id": 134,
+  "shiftQuestionNo": 46,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "What is the volume (in cm³, rounded off to 1 decimal place) of a spherical shell whose internal and external diameters are 10 cm and 12 cm, respectively? (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "एक गोल खोल का आयतन (cm³ में, 1 दशमलव स्थान तक पूर्णांकित) कितना होगा जिसका आंतरिक और बाहरी व्यास क्रमशः 10 cm और 12 cm है? ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "323.9",
+    "381.3",
+    "401.5",
+    "345.7"
+   ],
+   "hi": [
+    "323.9",
+    "381.3",
+    "401.5",
+    "345.7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Shell volume difference",
+   "keyConcept": "(4/3)π(R³−r³)",
+   "en": "R=6, r=5: (4/3)×(22/7)×(216−125)=381.3 cm³ approx.",
+   "hi": "R=6, r=5: (4/3)×(22/7)×(216−125)=लगभग 381.3 cm³।"
+  }
+ },
+ {
+  "id": 135,
+  "shiftQuestionNo": 47,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The perimeter of a square is equal to the one-half of radius of a circle whose area is 39424 cm². What is the area of the square? (Take $\\pi=\\frac{22}{7}$).",
+   "hi": "एक वर्ग का परिमाप एक ऐसे वृत्त की त्रिज्या के आधे के बराबर है जिसका क्षेत्रफल 39424 cm² है। वर्ग का क्षेत्रफल ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ मानिए)"
+  },
+  "options": {
+   "en": [
+    "196 cm2",
+    "204 cm2",
+    "169 cm2",
+    "135 cm2"
+   ],
+   "hi": [
+    "196 cm2",
+    "204 cm2",
+    "169 cm2",
+    "135 cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Radius from circle area",
+   "keyConcept": "πr²=39424",
+   "en": "r²=39424×7/22=12544, r=112; square perimeter=56, side=14, area=196 cm².",
+   "hi": "r²=39424×7/22=12544, r=112; वर्ग परिमाप=56, भुजा=14, क्षेत्रफल=196 cm²।"
+  }
+ },
+ {
+  "id": 136,
+  "shiftQuestionNo": 43,
+  "setNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "What is the volume (in cm³) of a sphere having diameter 18 cm? (Use $\\pi=3.1$)",
+   "hi": "18 cm व्यास वाले गोले का आयतन (cm³ में) कितना है? ($\\pi=3.1$ लें)"
+  },
+  "options": {
+   "en": [
+    "2504.6",
+    "1506.6",
+    "3013.2",
+    "1807.2"
+   ],
+   "hi": [
+    "2504.6",
+    "1506.6",
+    "3013.2",
+    "1807.2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sphere volume",
+   "keyConcept": "(4/3)πr³, r=9",
+   "en": "(4/3)×3.1×729=3013.2 cm³.",
+   "hi": "(4/3)×3.1×729=3013.2 cm³।"
+  }
+ },
+ {
+  "id": 137,
+  "shiftQuestionNo": 48,
+  "setNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Water flows through a horizontal cylindrical pipe of internal radius 3.5 cm at 2 m per second. If the pipe is always half full, then what is the volume of water (in litres) discharged in 5 minutes? (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "3.5 cm आंतरिक त्रिज्या वाले एक क्षैतिज बेलनाकार पाइप से 2 m प्रति सेकंड की चाल से पानी बहता है। यदि पाइप हमेशा आधा भरा रहता है, तो 5 मिनट में निकले पानी का आयतन (लीटर में) कितना होगा? ($\\pi=\\frac{22}{7}$ लें)"
+  },
+  "options": {
+   "en": [
+    "1455",
+    "1275",
+    "1155",
+    "1045"
+   ],
+   "hi": [
+    "1455",
+    "1275",
+    "1155",
+    "1045"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Flow volume half-full pipe",
+   "keyConcept": "½πr²×length",
+   "en": "Length in 5 min=600 m. Volume=½×(22/7)×(0.035)²×600 m³=1.155 m³=1155 litres.",
+   "hi": "5 min में लंबाई=600 m। आयतन=½×(22/7)×(0.035)²×600 m³=1.155 m³=1155 लीटर।"
+  }
+ },
+ {
+  "id": 138,
+  "shiftQuestionNo": 26,
+  "setNo": 84,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "During the festive season, one large laddoo having radius 32 cm is made as prashad. After pooja, it is decided to make small laddoos from one large laddoo so as to distribute to the devotees. How many laddoos of radius 2 cm can be made?",
+   "hi": "त्योहारों के दौरान, प्रसाद के रूप में 32 cm त्रिज्या वाला एक बड़ा लड्डू बनाया जाता है। पूजा के बाद, भक्तों में प्रसाद बांटने के लिए बड़े लड्डू से छोटे लड्डू बनाए जाने का निर्णय लिया जाता है। 2 cm त्रिज्या वाले कितने लड्डू बनाए जा सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "3896",
+    "4096",
+    "4132",
+    "3964"
+   ],
+   "hi": [
+    "3896",
+    "4096",
+    "4132",
+    "3964"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Volume ratio of spheres",
+   "keyConcept": "(32/2)³",
+   "en": "Number=(32/2)³=16³=4096 small laddoos.",
+   "hi": "संख्या=(32/2)³=16³=4096 छोटे लड्डू।"
+  }
+ },
+ {
+  "id": 139,
+  "shiftQuestionNo": 31,
+  "setNo": 84,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of a sphere is numerically equal to its surface area. Find its radius (in units).",
+   "hi": "एक गोले का आयतन संख्यात्मक रूप से उसके पृष्ठीय क्षेत्रफल के बराबर है। इसकी त्रिज्या (इकाई में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "6",
+    "3",
+    "5"
+   ],
+   "hi": [
+    "4",
+    "6",
+    "3",
+    "5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Equate volume and surface area",
+   "keyConcept": "(4/3)πr³=4πr²",
+   "en": "r/3=1 ⇒ r=3 units.",
+   "hi": "r/3=1 ⇒ r=3 इकाई।"
+  }
+ },
+ {
+  "id": 140,
+  "shiftQuestionNo": 28,
+  "setNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The area of a rectangle is 100.64 cm². If its breadth is 7.4 cm, find the perimeter of the rectangle.",
+   "hi": "एक आयत का क्षेत्रफल 100.64 cm2 है। यदि इसकी चौड़ाई 7.4 cm है, तो आयत का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "50.32 cm",
+    "46 cm",
+    "38.25 cm",
+    "42 cm"
+   ],
+   "hi": [
+    "50.32 cm",
+    "46 cm",
+    "38.25 cm",
+    "42 cm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Length from area, then perimeter",
+   "keyConcept": "l=Area/breadth",
+   "en": "Length=100.64/7.4=13.6 cm; perimeter=2(13.6+7.4)=42 cm.",
+   "hi": "लंबाई=100.64/7.4=13.6 cm; परिमाप=2(13.6+7.4)=42 cm।"
+  }
+ },
+ {
+  "id": 141,
+  "shiftQuestionNo": 29,
+  "setNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid cylinder of base diameter 4 cm is taken to cast a hollow cylinder of external diameter 12 cm, thickness 0.5 cm and height 15 cm. Find the height (in cm) of the solid cylinder (rounded off to 2 decimal places).",
+   "hi": "4 cm आधार व्यास वाले किसी ठोस बेलन को पिघलाकर 12 cm बाह्य व्यास, 0.5 cm मोटाई और 15 cm ऊँ चाई वाला एक खोखला बेलन ढाला जाता है। ठोस बेलन की ऊँ चाई (cm में) ज्ञात कीजिए (अपना उत्तर दो दशमलव स्थानों तक पूर्णांकित करें)।"
+  },
+  "options": {
+   "en": [
+    "20.85",
+    "21.56",
+    "18.65",
+    "22.54"
+   ],
+   "hi": [
+    "20.85",
+    "21.56",
+    "18.65",
+    "22.54"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Equate volumes",
+   "keyConcept": "Hollow cylinder volume",
+   "en": "Hollow volume=π(6²−5.5²)×15=86.25π. Solid base area=4π, height=86.25/4=21.56 cm.",
+   "hi": "खोखला आयतन=π(6²−5.5²)×15=86.25π। ठोस आधार क्षेत्रफल=4π, ऊँचाई=86.25/4=21.56 cm।"
+  }
+ },
+ {
+  "id": 142,
+  "shiftQuestionNo": 28,
+  "setNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is 6 cm, then its surface area is:",
+   "hi": "यदि किसी गोले की त्रिज्या 6 cm है, तो उसका पृष्ठीय क्षेत्रफल ________ होगा।"
+  },
+  "options": {
+   "en": [
+    "288 π cm2",
+    "72 π cm2",
+    "144 π cm2",
+    "36 π cm2"
+   ],
+   "hi": [
+    "288 π cm2",
+    "72 π cm2",
+    "144 π cm2",
+    "36 π cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Sphere area 4πr²",
+   "keyConcept": "Sphere surface area",
+   "en": "4π(6)²=144π cm².",
+   "hi": "4π(6)²=144π cm²।"
+  }
+ },
+ {
+  "id": 143,
+  "shiftQuestionNo": 45,
+  "setNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "From a solid cylinder of height 48 cm and radius 14 cm, a conical cavity of radius 7 cm and height 24 cm is drilled out from one end of the cylinder. A hemisphere of radius 14 cm is scooped out from the other end. Find the total surface area (in cm²) of the remaining solid. (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "48 cm ऊँचाई और 14 cm त्रिज्या वाले एक ठोस बेलन के एक सिरे से 7 cm त्रिज्या और 24 cm ऊँचाई वाला एक शंक्वाकार छिद्र खोदा जाता है। दूसरे सिरे से 14 cm त्रिज्या वाला एक अर्धगोला खोदा जाता है। शेष ठोस का संपूर्ण पृष्ठीय क्षेत्रफल (cm² में) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लें)"
+  },
+  "options": {
+   "en": [
+    "6463",
+    "6864",
+    "6468",
+    "6870"
+   ],
+   "hi": [
+    "6463",
+    "6864",
+    "6468",
+    "6870"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Surface area of remaining solid",
+   "keyConcept": "Mensuration",
+   "en": "CSA cylinder 4224 + hemisphere 1232 + cone lateral 550 + top annulus 462 =6468 cm².",
+   "hi": "बेलन वक्र पृष्ठ 4224 + अर्धगोला 1232 + शंकु पार्श्व 550 + ऊपरी वलय 462 =6468 cm²।"
+  }
+ },
+ {
+  "id": 144,
+  "shiftQuestionNo": 33,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A cuboid of dimensions 18 cm × 12 cm × 8 cm is melted and recast into smaller cubes each having an edge of 4 cm. Find the ratio of the total surface area of one small cube to that of the original cuboid.",
+   "hi": "18 cm × 12 cm × 8 cm विमाओं वाले एक घनाभ को पिघलाकर 4 cm किनारे वाले छोटे घनों में ढाला जाता है। एक छोटे घन के कुल पृष्ठीय क्षेत्रफल का मूल घनाभ के कुल पृष्ठीय क्षेत्रफल से अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3: 19",
+    "2: 21",
+    "1: 10",
+    "2: 19"
+   ],
+   "hi": [
+    "3 : 19",
+    "2 : 21",
+    "1 : 10",
+    "2 : 19"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Surface areas ratio",
+   "keyConcept": "Cuboid and cube",
+   "en": "Cube TSA=6×4²=96; cuboid TSA=2(216+96+144)=912; ratio 96:912=2:19.",
+   "hi": "घन पृष्ठ=6×4²=96; घनाभ पृष्ठ=2(216+96+144)=912; अनुपात 96:912=2:19।"
+  }
+ },
+ {
+  "id": 145,
+  "shiftQuestionNo": 49,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The respective ratios between the numerical values of a curved surface area and the volume of a right circular cylinder is 1 : 7. If the respective ratio between the diameter and height of the cylinder is 7 : 6, what is the total surface area of the cylinder? Use $\\pi=\\frac{22}{7}$",
+   "hi": "एक लंब वृत्तीय बेलन के वक्र पृष्ठीय क्षेत्रफल और आयतन के संख्यात्मक मानों के बीच क्रमशः अनुपात 1 : 7 है। यदि बेलन के व्यास और ऊंचाई के बीच क्रमशः अनुपात 7 : 6 है, तो बेलन का संपूर्ण पृष्ठीय क्षेत्रफल कितना होगा? $\\pi=\\frac{22}{7}$ का उपयोग कीजिए"
+  },
+  "options": {
+   "en": [
+    "3434 unit²",
+    "4343 unit²",
+    "4433 unit²",
+    "3344 unit²"
+   ],
+   "hi": [
+    "3434 unit²",
+    "4343 unit²",
+    "4433 unit²",
+    "3344 unit²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "CSA/volume gives radius",
+   "keyConcept": "Cylinder",
+   "en": "CSA:volume=2/r=1/7 ⇒ r=14; diameter:height=7:6 ⇒ h=24; TSA=2πr(r+h)=3344 unit².",
+   "hi": "वक्र पृष्ठ:आयतन=2/r=1/7 ⇒ r=14; व्यास:ऊँचाई=7:6 ⇒ h=24; कुल पृष्ठ=2πr(r+h)=3344 unit²।"
+  }
+ },
+ {
+  "id": 146,
+  "shiftQuestionNo": 43,
+  "setNo": 89,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of the cube is 1728 cm3. Find its total surface area.",
+   "hi": "किसी घन का आयतन 1728 cm3 है। इसका संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "664 cm2",
+    "144 cm2",
+    "464 cm2",
+    "864 cm2"
+   ],
+   "hi": [
+    "664 cm2",
+    "144 cm2",
+    "464 cm2",
+    "864 cm2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Cube edge from volume",
+   "keyConcept": "Cube",
+   "en": "Edge=∛1728=12 cm; TSA=6×12²=864 cm².",
+   "hi": "किनारा=∛1728=12 cm; कुल पृष्ठ=6×12²=864 cm²।"
+  }
+ },
+ {
+  "id": 147,
+  "shiftQuestionNo": 33,
+  "setNo": 90,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The ratio of length, breadth and height of a cuboid box is 5 : 4 : 4, while the areas of the three adjacent faces of the cuboidal box are 80 cm², 64 cm² and 80 cm², respectively. Find the lateral surface area of the box (in cm²).",
+   "hi": "एक घनाभाकार डिब्बे की लंबाई, चौड़ाई और ऊँचाई का अनुपात 5 : 4 : 4 है, जबकि इस घनाभाकार डिब्बे के तीनों आसन्न फलकों के क्षेत्रफल क्रमशः 80 cm², 64 cm² और 80 cm² हैं। डिब्बे का पार्श्व पृष्ठीय क्षेत्रफल (cm² में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "396",
+    "288",
+    "298",
+    "306"
+   ],
+   "hi": [
+    "396",
+    "288",
+    "298",
+    "306"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Ratio sides with face area",
+   "keyConcept": "Cuboid surface area",
+   "en": "Sides 5x,4x,4x; breadth×height=16x²=64 ⇒x=2, sides 10,8,8; lateral area=2×8×(10+8)=288 cm².",
+   "hi": "भुजाएँ 5x,4x,4x; चौड़ाई×ऊँचाई=16x²=64 ⇒x=2, भुजाएँ 10,8,8; पार्श्व पृष्ठ=2×8×(10+8)=288 cm²।"
+  }
+ },
+ {
+  "id": 148,
+  "shiftQuestionNo": 38,
+  "setNo": 90,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the length of a cuboid is 21 cm, breadth is 2 cm and the volume of the cuboid is 9198 cm3, then find the height of the cuboid.",
+   "hi": "यदि किसी घनाभ की लंबाई 21 cm, चौड़ाई 2 cm और उसका आयतन 9198 cm3 है, तो घनाभ की ऊं चाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "212 cm",
+    "219 cm",
+    "228 cm",
+    "223 cm"
+   ],
+   "hi": [
+    "212 cm",
+    "219 cm",
+    "228 cm",
+    "223 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cuboid volume formula",
+   "keyConcept": "Cuboid",
+   "en": "Height=9198/(21×2)=219 cm.",
+   "hi": "ऊँचाई=9198/(21×2)=219 cm।"
+  }
+ },
+ {
+  "id": 149,
+  "shiftQuestionNo": 34,
+  "setNo": 92,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cube with edges of 41 m, is:",
+   "hi": "41 m कोर वाले घन का आयतन (m3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "68987",
+    "69087",
+    "68753",
+    "68921"
+   ],
+   "hi": [
+    "68987",
+    "69087",
+    "68753",
+    "68921"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Cube volume a³",
+   "keyConcept": "Volume of cube",
+   "en": "41³ = 68,921 m³.",
+   "hi": "41³ = 68,921 m³।"
+  }
+ },
+ {
+  "id": 150,
+  "shiftQuestionNo": 37,
+  "setNo": 92,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The perimeter of a square is 68 m. What is the length (in m) of one side?",
+   "hi": "एक वर्ग का परिमाप 68 m है। एक भुजा की लंबाई (m में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "17",
+    "16",
+    "15",
+    "18"
+   ],
+   "hi": [
+    "17",
+    "16",
+    "15",
+    "18"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Perimeter/4",
+   "keyConcept": "Square side",
+   "en": "Side = 68/4 = 17 m.",
+   "hi": "भुजा = 68/4 = 17 m।"
+  }
+ },
+ {
+  "id": 151,
+  "shiftQuestionNo": 36,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "A solid metallic cylinder of radius 5 cm and height 12 cm is melted and recast into smaller solid cylinders each of radius 2 cm and height 3 cm. Find the ratio of the total surface area of one small cylinder to the total surface area of the original cylinder.",
+   "hi": "5 cm त्रिज्या और 12 cm ऊं चाई वाले धातु के एक ठोस बेलन को पिघलाकर 2 cm त्रिज्या और 3 cm ऊं चाई वाले छोटे ठोस बेलनों में ढाला जाता है। एक छोटे बेलन के संपूर्ण पृष्ठीय क्षेत्रफल और मूल बेलन के संपूर्ण पृष्ठीय क्षेत्रफल का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2: 17",
+    "1: 7",
+    "1: 8",
+    "2: 15"
+   ],
+   "hi": [
+    "2 : 17",
+    "1 : 7",
+    "1 : 8",
+    "2 : 15"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "TSA formula 2πr(r+h)",
+   "keyConcept": "Cylinder surface area",
+   "en": "Small TSA = 2π×2×5=20π; original = 2π×5×17=170π; ratio 2:17.",
+   "hi": "छोटे का कुल पृष्ठ = 2π×2×5=20π; मूल का = 2π×5×17=170π; अनुपात 2:17।"
+  }
+ },
+ {
+  "id": 152,
+  "shiftQuestionNo": 44,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If six cubes of 10 cm edge are joined end to end, the surface area (in cm2) of the resulting solid will be:",
+   "hi": "यदि 10 cm कोर वाले छह घनों के सिरों से सिरों जोड़ा जाता है, तो परिणामी ठोस का पृष्ठीय क्षेत्रफल (cm2 में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "2350",
+    "1300",
+    "2600",
+    "3900"
+   ],
+   "hi": [
+    "2350",
+    "1300",
+    "2600",
+    "3900"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Cuboid 60×10×10 surface area",
+   "keyConcept": "Joined cubes",
+   "en": "Resulting cuboid surface area = 2(60×10+10×10+60×10) = 2600 cm².",
+   "hi": "बने घनाभ का पृष्ठीय क्षेत्रफल = 2(60×10+10×10+60×10) = 2600 cm²।"
+  }
+ },
+ {
+  "id": 153,
+  "shiftQuestionNo": 44,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of a solid cylinder is 6776 cm³ and its height is 44 cm. What is the total surface area of the solid cylinder? (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "एक ठोस बेलन का आयतन 6776 cm³ है और उसकी ऊंचाई 44 cm है। ठोस बेलन का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "2273 cm2",
+    "2221 cm2",
+    "2244 cm2",
+    "2227 cm2"
+   ],
+   "hi": [
+    "2273 cm2",
+    "2221 cm2",
+    "2244 cm2",
+    "2227 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find radius from volume, then TSA",
+   "keyConcept": "Cylinder surface area",
+   "en": "πr²×44=6776 gives r=7 cm; TSA=2π×7×51=2244 cm².",
+   "hi": "πr²×44=6776 से r=7 cm; कुल पृष्ठ=2π×7×51=2244 cm²।"
+  }
+ },
+ {
+  "id": 154,
+  "shiftQuestionNo": 37,
+  "setNo": 96,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume (in m3) of a cube with edges of 19 m is:",
+   "hi": "19 m कोर वाले घन का आयतन (m3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6957",
+    "6859",
+    "6696",
+    "6748"
+   ],
+   "hi": [
+    "6957",
+    "6859",
+    "6696",
+    "6748"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cube volume",
+   "keyConcept": "V = side³",
+   "en": "Volume = 19³ = 6859 m³.",
+   "hi": "आयतन = 19³ = 6859 m³।"
+  }
+ },
+ {
+  "id": 155,
+  "shiftQuestionNo": 43,
+  "setNo": 96,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The volume of a solid cylinder is 2926 cm³ and its height is 19 cm. What is the total surface area of the solid cylinder? (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "एक ठोस बेलन का आयतन 2926 cm³ है और उसकी ऊँचाई 19 cm है। ठोस बेलन का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "1175 cm2",
+    "1121 cm2",
+    "1106 cm2",
+    "1144 cm2"
+   ],
+   "hi": [
+    "1175 cm2",
+    "1121 cm2",
+    "1106 cm2",
+    "1144 cm2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find radius then TSA",
+   "keyConcept": "V=πr²h; TSA=2πr(r+h)",
+   "en": "2926 = (22/7)r²×19 gives r=7 cm. TSA = 2×(22/7)×7×26 = 1144 cm².",
+   "hi": "2926 = (22/7)r²×19 से r=7 cm। कुल पृष्ठीय क्षेत्रफल = 2×(22/7)×7×26 = 1144 cm²।"
+  }
+ },
+ {
+  "id": 156,
+  "shiftQuestionNo": 28,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "Find the volume of a cuboid whose length, breadth and height are in the ratio 4: 3: 2 and total surface area is 832 cm2.",
+   "hi": "उस घनाभ का आयतन ज्ञात कीजिए जिसकी लंबाई, चौड़ाई और ऊँ चाई का अनुपात 4 : 3: 2 है तथा जिसका संपूर्ण पृष्ठीय क्षेत्रफल 832 cm2 है।"
+  },
+  "options": {
+   "en": [
+    "1586 cm3",
+    "1556 cm3",
+    "1536 cm3",
+    "1516 cm3"
+   ],
+   "hi": [
+    "1586 cm3",
+    "1556 cm3",
+    "1536 cm3",
+    "1516 cm3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find cuboid dimensions",
+   "keyConcept": "Sides 4x,3x,2x; TSA=52x²",
+   "en": "52x²=832 gives x=4; sides 16,12,8. Volume = 16×12×8 = 1536 cm³.",
+   "hi": "52x²=832 से x=4; भुजाएँ 16,12,8। आयतन = 1536 cm³।"
+  }
+ },
+ {
+  "id": 157,
+  "shiftQuestionNo": 37,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the radius of a sphere is 3 cm, then its surface area is:",
+   "hi": "यदि किसी गोले की त्रिज्या 3 cm है, तो उसका पृष्ठीय क्षेत्रफल कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "36 π cm2",
+    "98 π cm2",
+    "49 π cm2",
+    "72 π cm2"
+   ],
+   "hi": [
+    "36 π cm2",
+    "98 π cm2",
+    "49 π cm2",
+    "72 π cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sphere surface area",
+   "keyConcept": "SA = 4πr²",
+   "en": "SA = 4π×3² = 36π cm².",
+   "hi": "पृष्ठीय क्षेत्रफल = 4π×3² = 36π cm²।"
+  }
+ },
+ {
+  "id": 158,
+  "shiftQuestionNo": 35,
+  "setNo": 98,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The area of a rectangle gets reduced by 21 m2 if its length is reduced by 7 m and breadth is increased by 5 m and if its length is increased by 4 m and breadth is increased by 5 m, the area is increased by 67 m2. Find the original area of the rectangle.",
+   "hi": "यदि एक आयत की लंबाई 7 m कम कर दी जाए और चौड़ाई 5 m बढ़ा दी जाए, तो उसका क्षेत्रफल 21 m2 कम हो जाता है, तथा यदि उसकी लंबाई 4 m बढ़ा दी जाए और चौड़ाई 5 m बढ़ा दी जाए, तो क्षेत्रफल 67 m2 बढ़ जाता है। आयत का मूल क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "21 m2",
+    "15.6 m2",
+    "21.8 m2",
+    "12.8 m2"
+   ],
+   "hi": [
+    "21 m2",
+    "15.6 m2",
+    "21.8 m2",
+    "12.8 m2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Form area equations",
+   "keyConcept": "5l−7b=14 and 5l+4b=47",
+   "en": "Solving gives b=3, l=7, so original area =21 m².",
+   "hi": "हल करने पर b=3, l=7, इसलिए मूल क्षेत्रफल =21 m²।"
+  }
+ },
+ {
+  "id": 159,
+  "shiftQuestionNo": 43,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the total surface area of a cylinder is 3080 cm² and its radius is 14 cm, then what is the curved surface area of the cylinder? (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "यदि किसी बेलन का संपूर्ण पृष्ठीय क्षेत्रफल 3080 cm² है और उसकी त्रिज्या 14 cm है, तो बेलन का वक्र पृष्ठीय क्षेत्रफल कितना होगा? ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "2048 cm2",
+    "1978 cm2",
+    "1798 cm2",
+    "1848 cm2"
+   ],
+   "hi": [
+    "2048 cm2",
+    "1978 cm2",
+    "1798 cm2",
+    "1848 cm2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Find height then CSA",
+   "keyConcept": "TSA=2πr(r+h)=3080, r=14 → h=21",
+   "en": "2πr(r+h)=3080 gives 88(14+h)=3080, so h=21 cm. Curved surface area = 2πrh = 2×(22/7)×14×21 = 1848 cm².",
+   "hi": "2πr(r+h)=3080 से 88(14+h)=3080 मिलता है, अतः h=21 cm है। वक्र पृष्ठीय क्षेत्रफल = 2πrh = 2×(22/7)×14×21 = 1848 cm² है।"
+  }
+ },
+ {
+  "id": 160,
+  "shiftQuestionNo": 47,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the length of a rectangle is 5 cm more than the breadth and if the perimeter of the rectangle is 40 cm, then the length and breadth of the rectangle will be:",
+   "hi": "यदि किसी आयत की लंबाई उसकी चौड़ाई से 5 cm अधिक है और आयत का परिमाप 40 cm है, तो आयत की लंबाई और चौड़ाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11.4 cm ,8.6 cm",
+    "12.4 cm ,7.6 cm",
+    "12.5 cm , 7.5 cm",
+    "10.5 cm , 9.5 cm"
+   ],
+   "hi": [
+    "11.4 cm ,8.6 cm",
+    "12.4 cm ,7.6 cm",
+    "12.5 cm , 7.5 cm",
+    "10.5 cm , 9.5 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Rectangle perimeter",
+   "keyConcept": "l=b+5, 2(l+b)=40",
+   "en": "b+5+b=20 gives b=7.5 cm, l=12.5 cm.",
+   "hi": "b+5+b=20 से b=7.5 cm, l=12.5 cm।"
+  }
+ },
+ {
+  "id": 161,
+  "shiftQuestionNo": 48,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "By decreasing the radius of a sphere by 25% whose surface area is 616 cm², a new sphere is formed. Find the volume of the newly formed sphere. (Take $\\pi=\\frac{22}{7}$)",
+   "hi": "एक गोला जिसका पृष्ठीय क्षेत्रफल 616 cm² है, इस गोले की त्रिज्या को 25% घटाने पर एक नये गोले का निर्माण होता है। निर्मित नए गोले का आयतन ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "616.475 cm3",
+    "506.475 cm3",
+    "556.375 cm3",
+    "606.375 cm3"
+   ],
+   "hi": [
+    "616.475 cm3",
+    "506.475 cm3",
+    "556.375 cm3",
+    "606.375 cm3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Sphere radius from SA",
+   "keyConcept": "616=4πr² → r=7; new r=5.25",
+   "en": "New volume =4/3×(22/7)×5.25³=606.375 cm³.",
+   "hi": "नया आयतन =4/3×(22/7)×5.25³=606.375 cm³।"
+  }
+ },
+ {
+  "id": 162,
+  "shiftQuestionNo": 44,
+  "setNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the areas of three adjacent faces of a cuboid are x, y, z square units, respectively, then the volume of the cuboid is:",
+   "hi": "यदि किसी घनाभ की तीन आसन्न फलकों का क्षेत्रफल क्रमशः x, y और z वर्ग इकाई है, तो घनाभ का आयतन कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt{xyz}$ cubic units",
+    "$\\sqrt{\\frac{xyz}{2}}$ cubic units",
+    "xyz cubic units",
+    "$\\sqrt[3]{xyz}$ cubic units"
+   ],
+   "hi": [
+    "$\\sqrt{xyz}$",
+    "$\\sqrt{\\frac{xyz}{2}}$",
+    "xyz",
+    "$\\sqrt[3]{xyz}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Cuboid face areas",
+   "keyConcept": "(lb)(bh)(hl)=(lbh)²",
+   "en": "Volume =√(xyz) cubic units.",
+   "hi": "आयतन =√(xyz) घन इकाई।"
+  }
+ },
+ {
+  "id": 163,
+  "shiftQuestionNo": 38,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "If the surface area of a sphere is 5544 cm2, then find its diameter (in cm). (Use π = 22/7)",
+   "hi": "यदि किसी गोले का पृष्ठीय क्षेत्रफल 5544 cm2 है, तो उसका व्यास (cm में) ज्ञात कीजिए। (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "36",
+    "40",
+    "42",
+    "21"
+   ],
+   "hi": [
+    "36",
+    "40",
+    "42",
+    "21"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Sphere SA to diameter",
+   "keyConcept": "5544=4πr² → r=21",
+   "en": "Diameter =42 cm.",
+   "hi": "त्रिज्या 21 cm है, इसलिए व्यास =42 cm।"
+  }
+ },
+ {
+  "id": 164,
+  "shiftQuestionNo": 43,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Mensuration 2D and 3D",
+  "topic": "Area, Perimeter, Surface Area & Volume",
+  "question": {
+   "en": "The outer and inner diameters of a hollow cylindrical pipe are 10 cm and 6 cm, respectively. If its length is 21 cm, then its total surface area is:",
+   "hi": "एक खोखले बेलनाकार पाइप का बाह्य और आंतरिक व्यास क्रमशः 10 cm और 6 cm है। यदि इसकी लंबाई 21 cm है, तो इसका संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "368π cm2",
+    "154π cm2",
+    "168π cm2",
+    "472π cm2"
+   ],
+   "hi": [
+    "368π cm2",
+    "154π cm2",
+    "168π cm2",
+    "472π cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Hollow cylinder TSA",
+   "keyConcept": "Outer CSA+inner CSA+2 rings",
+   "en": "210π+126π+32π=368π cm².",
+   "hi": "210π+126π+32π=368π cm²।"
+  }
+ }
+]

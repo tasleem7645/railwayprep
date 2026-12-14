@@ -12,7 +12,7 @@ Live Portal: **https://railwayprep.com**
 
 ## Core Study & Revision Modules
 
-- **1,075+ Bilingual CBT Mock Tests (English & Hindi):** https://railwayprep.com/mock-tests
+- **2,180+ Bilingual CBT Mock Tests (English & Hindi):** https://railwayprep.com/mock-tests
 - **21,483+ Solved Railway PYQ Explorer & Mistake Diary:** https://railwayprep.com/pyq-explorer
 - **NCERT Class 9 & 10 Visual Science Labs (26 Chapters):** https://railwayprep.com/notes
 - **All 21 RRB Regional Portals, Live Notices & Expected Cutoffs:** https://railwayprep.com/rrb

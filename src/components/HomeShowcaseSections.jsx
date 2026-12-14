@@ -109,7 +109,7 @@ function isGoalMatch(packKey, selectedGoal = '') {
   if (g.includes('alp') && (packKey === '2026' || packKey === 'cbt2' || packKey === 'cbt2-part-b')) return true;
   if (g.includes('ntpc') && (packKey === 'ntpc-grad-2025' || packKey === 'ntpc-grad-2024' || packKey === 'ntpc-ug-2025')) return true;
   if (g.includes('technician') && packKey === 'tech3-2024') return true;
-  if (g.includes('group d') && packKey === 'groupd-2025') return true;
+  if (g.includes('group d') && (packKey === 'groupd-2025' || packKey === 'groupd-2024')) return true;
   return false;
 }
 
@@ -153,7 +153,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-alp.webp',
       tag: 'SHIFT 1 FREE',
       title: 'RRB ALP 2026 CBT-1 Complete Series',
-      totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
+      totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'groupd-2024' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024' && t.examYear !== 'je-2024-cbt1' && t.examYear !== 'je-2025-cbt1'),
       bullets: ['9 Official Full Shifts (75 Qs)', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
     },
     {
@@ -161,8 +161,16 @@ export default function HomeShowcaseSections({
       image: '/images/track-groupd.webp',
       tag: '48 OFFICIAL SHIFTS',
       title: 'RRB Group D Level-1 (CEN 09/2025) Series',
-      totalTests: packCount('groupd-2025', (t) => t.examYear === 'groupd-2025' || t.exam?.includes('Group D')),
+      totalTests: packCount('groupd-2025', (t) => t.examYear === 'groupd-2025'),
       bullets: ['48 Official 100-Q Full Papers', '4 Subject Sectionals Free in Shift 1', 'Expected Cutoff + Live Rank'],
+    },
+    {
+      key: 'groupd-2024',
+      image: '/images/track-groupd.webp',
+      tag: '101 OFFICIAL SHIFTS',
+      title: 'RRB Group D Level-1 (CEN 08/2024) Series',
+      totalTests: packCount('groupd-2024', (t) => t.examYear === 'groupd-2024'),
+      bullets: ['101 Official 100-Q Full Papers (Nov 2025–Feb 2026)', 'Sectionals + Chapter-wise Sets', 'Shift 1 Free • Shifts 2–3 Free on Login'],
     },
     {
       key: 'tech3-2024',
@@ -216,11 +224,14 @@ export default function HomeShowcaseSections({
   ];
 
   // Prioritize packs matching the student's selected target exam
-  const examSeriesPacks = [...rawExamSeriesPacks].sort((a, b) => {
-    const am = isGoalMatch(a.key, selectedGoal) ? 1 : 0;
-    const bm = isGoalMatch(b.key, selectedGoal) ? 1 : 0;
-    return bm - am;
-  });
+  const examSeriesPacks = rawExamSeriesPacks
+    // Group D 2024 pack appears only once its tests are actually in the catalog.
+    .filter((pack) => pack.key !== 'groupd-2024' || Number(pack.totalTests) > 0)
+    .sort((a, b) => {
+      const am = isGoalMatch(a.key, selectedGoal) ? 1 : 0;
+      const bm = isGoalMatch(b.key, selectedGoal) ? 1 : 0;
+      return bm - am;
+    });
 
   const featuredDemos = [
     railwayTests.find((t) => t.examYear === 'ntpc-grad-2025' && t.category !== 'sectional' && isGuestDemoTest(t)),
@@ -258,7 +269,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
-              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 1,075+ tests.
+              Browse official CEN mock tracks tailored for your goal — swipe or use arrows to explore all 2,180+ tests.
             </p>
           </div>
 
@@ -267,7 +278,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
-            <span>View All (1,075+)</span>
+            <span>View All (2,180+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -404,7 +415,7 @@ export default function HomeShowcaseSections({
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
-              Launch an authentic bilingual CBT paper in 1 click, or browse all 1,075+ shifts &amp; sectionals.
+              Launch an authentic bilingual CBT paper in 1 click, or browse all 2,180+ shifts &amp; sectionals.
             </p>
           </div>
           <button
@@ -412,7 +423,7 @@ export default function HomeShowcaseSections({
             onClick={() => onOpenTab('mock-tests')}
             className="min-h-[36px] text-xs font-bold text-[#1D6FB8] flex items-center gap-1 shrink-0 cursor-pointer text-right"
           >
-            <span>All 1,075+ Tests</span>
+            <span>All 2,180+ Tests</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -448,7 +459,7 @@ export default function HomeShowcaseSections({
             </div>
             <div>
               <div className="text-sm font-semibold text-[#102A43]">
-                Explore All 1,075+ Official Shifts, Sectionals &amp; 15 ITI Trades
+                Explore All 2,180+ Official Shifts, Sectionals &amp; 15 ITI Trades
               </div>
               <div className="text-xs text-[#5B6570] mt-0.5">
                 Filter by Exam Cycle, Date Shift, Trade, or Search keyword in the Test Series Explorer.
@@ -648,7 +659,7 @@ export default function HomeShowcaseSections({
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
               </div>
               <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] leading-tight">
-                Unlock 1,075+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
+                Unlock 2,180+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
               </h3>
               <p className="text-[13.5px] text-[#3D4A57] leading-6">
                 Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or invite 4 friends for a free 90-day unlock.

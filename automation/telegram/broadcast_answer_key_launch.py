@@ -25,7 +25,7 @@ ANNOUNCEMENT_HTML = (
     "✅ <b>सभी 21 RRB ज़ोन Cutoffs + Question ID Objection Tracker</b>\n"
     "✅ <b>1080×1350 HD QR Scorecard PNG</b> (Roll No. पूर्णतः निजी व मास्क्ड)\n\n"
     f"👉 अभी अपना स्कोर व लाइव रैंक चेक करें: <a href=\"{SITE_URL}/tools/rrb-answer-key-calculator?utm_source=tg_pinned\">{SITE_URL}/tools/rrb-answer-key-calculator</a>\n"
-    f"📚 1,075+ Free Shift Mocks &amp; 26 NCERT Notes: <a href=\"{SITE_URL}/?utm_source=tg_pinned\">{SITE_URL}</a>"
+    f"📚 2,180+ Free Shift Mocks &amp; 26 NCERT Notes: <a href=\"{SITE_URL}/?utm_source=tg_pinned\">{SITE_URL}</a>"
 )
 
 REPLY_MARKUP = {
@@ -66,7 +66,7 @@ BOT_COMMANDS = [
     {'command': 'status', 'description': 'Live RRB CEN Exam Status & Notices'},
     {'command': 'zone', 'description': 'Zone Portal & Safe Cutoff (e.g. /zone Patna)'},
     {'command': 'pyq', 'description': 'Search Bilingual Official PYQs (/pyq Ohm)'},
-    {'command': 'mock', 'description': '1,075+ Bilingual CBT Mock Tests'},
+    {'command': 'mock', 'description': '2,180+ Bilingual CBT Mock Tests'},
     {'command': 'cutoff', 'description': 'All 21 RRB Zone Cutoffs & Predictor'},
     {'command': 'alerts', 'description': 'Official 21 RRB Alerts Channel'},
 ]
@@ -75,7 +75,7 @@ CHANNEL_DESCRIPTIONS = {
     STUDY_CHANNEL_ID: (
         '🚂 RailwayPrep PRO — Official Portal: https://railwayprep.com | '
         'Free RRB ALP, NTPC & Group D Answer Key Rank Checker: https://railwayprep.com/tools/rrb-answer-key-calculator | '
-        '1,075+ CBT Mocks, 26 NCERT Labs & Daily PYQs (@RRB_Alerts_Official)'
+        '2,180+ CBT Mocks, 26 NCERT Labs & Daily PYQs (@RRB_Alerts_Official)'
     ),
     NOTICE_CHANNEL_ID: (
         '🚨 All 21 RRBs Official Alerts, Admit Card & Answer Key Check: https://railwayprep.com/tools/rrb-answer-key-calculator | '
