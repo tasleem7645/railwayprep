@@ -93,7 +93,7 @@ function pickBalancedShifts(accessibleTests, limit = MAX_SHIFTS_TO_LOAD) {
   });
   // NTPC / Group D first so General Awareness is well represented alongside
   // Maths, Reasoning and Science in every mode.
-  const preferredOrder = ['ntpc-grad-2025', 'ntpc-grad-2024', 'ntpc-ug-2025', 'groupd-2025', '2026', '2025', 'cbt2'];
+  const preferredOrder = ['ntpc-grad-2025', 'ntpc-grad-2024', 'ntpc-ug-2024', 'groupd-2025', 'alp-2026-cbt1', 'alp-2025-cbt1', 'alp-2025-cbt2'];
   const bucketKeys = [...new Set([...preferredOrder.filter((k) => bucketMap.has(k)), ...bucketMap.keys()])];
 
   const picked = [];

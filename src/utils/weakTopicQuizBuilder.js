@@ -37,8 +37,8 @@ export async function buildWeakTopicMiniTest({
 
   const targetBucket = normalizeSubjectBucket(weakItem?.subject || '');
   const preferredOrder = targetBucket === 'ga'
-    ? ['ntpc-grad-2025', 'ntpc-grad-2024', 'ntpc-ug-2025', 'groupd-2025', 'cbt2', '2025', '2026']
-    : ['ntpc-grad-2025', 'ntpc-grad-2024', 'ntpc-ug-2025', '2026', 'groupd-2025', '2025', 'cbt2'];
+    ? ['ntpc-grad-2025', 'ntpc-grad-2024', 'ntpc-ug-2024', 'groupd-2025', 'alp-2025-cbt2', 'alp-2025-cbt1', 'alp-2026-cbt1']
+    : ['ntpc-grad-2025', 'ntpc-grad-2024', 'ntpc-ug-2024', 'alp-2026-cbt1', 'groupd-2025', 'alp-2025-cbt1', 'alp-2025-cbt2'];
   const allBucketKeys = [...new Set([...preferredOrder.filter((k) => bucketMap.has(k)), ...bucketMap.keys()])];
 
   const prioritizedShifts = [];

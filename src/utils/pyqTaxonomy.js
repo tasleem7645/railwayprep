@@ -13,37 +13,37 @@ export const EXAM_HIERARCHY = [
     years: [
       {
         key: 'alp-2026',
-        label: '2026 CBT-1 • Nov 2026 · CEN 01/2025 (9 Shifts)',
+        label: '2026 CBT-1 (CEN 01/2026) • Held in Nov 2026 (9 Shifts)',
         shortLabel: '2026 CBT-1',
-        filter: (t) => t.exam === 'RRB ALP 2026' && t.category !== 'sectional',
+        filter: (t) => t.examYear === 'alp-2026-cbt1' && t.category !== 'sectional',
       },
       {
         key: 'alp-2025',
-        label: '2025 CBT-1 • Feb 2026 · CEN 01/2024 (10 Shifts)',
+        label: '2025 CBT-1 (CEN 01/2025) • Held in Feb 2026 (10 Shifts)',
         shortLabel: '2025 CBT-1',
-        filter: (t) => t.exam === 'RRB ALP 2025' && t.stage === 'CBT-1' && t.category !== 'sectional',
+        filter: (t) => t.examYear === 'alp-2025-cbt1' && t.category !== 'sectional',
       },
       {
         key: 'alp-cbt2-a',
-        label: 'CBT-2 Part A • Jul 2026 · 100 Qs (2 Shifts)',
+        label: '2025 CBT-2 Part A (CEN 01/2025) • Held in Jul 2026 (2 Shifts)',
         shortLabel: 'CBT-2 Part A',
-        filter: (t) => t.stage === 'CBT-2' && t.examYear !== 'alp-2024-cbt2' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+        filter: (t) => t.examYear === 'alp-2025-cbt2' && t.category !== 'sectional' && t.category !== 'chapter-wise',
       },
       {
         key: 'alp-cbt2-a-2024',
-        label: 'CBT-2 Part A 2024 • May 2025 · CEN 01/2024 (4 Shifts)',
+        label: '2024 CBT-2 Part A (CEN 01/2024) • Held in May 2025 (4 Shifts)',
         shortLabel: 'CBT-2 Part A 2024',
         filter: (t) => t.examYear === 'alp-2024-cbt2' && t.category === 'official',
       },
       {
         key: 'alp-cbt2-b',
-        label: 'CBT-2 Part B • 15 ITI Trades (30 Shifts)',
+        label: '2025 CBT-2 Part B (CEN 01/2025) • Held in Jul 2026 • 15 ITI Trades',
         shortLabel: 'CBT-2 Trades',
-        filter: (t) => t.stage === 'CBT-2 Part B' && t.examYear !== 'alp-2024-cbt2-part-b',
+        filter: (t) => t.examYear === 'alp-2025-cbt2-part-b',
       },
       {
         key: 'alp-cbt2-b-2024',
-        label: 'CBT-2 Part B 2024 • May 2025 · CEN 01/2024 (47 Trade Papers)',
+        label: '2024 CBT-2 Part B (CEN 01/2024) • Held in May 2025 (47 Trade Papers)',
         shortLabel: 'CBT-2 Part B 2024',
         filter: (t) => t.examYear === 'alp-2024-cbt2-part-b' && t.category === 'cbt2-part-b',
       },
@@ -56,8 +56,8 @@ export const EXAM_HIERARCHY = [
     years: [
       {
         key: 'groupd-2025',
-        label: '2025–26 Level-1 • Aug 2026 Shifts (48 Shifts • 100 Qs)',
-        shortLabel: '2025–26 Level-1',
+        label: '2025 Level-1 (CEN 09/2025) • Held in Aug 2026 (48 Shifts)',
+        shortLabel: '2025 (CEN 09/25)',
         filter: (t) => t.examYear === 'groupd-2025' && t.category !== 'sectional',
       },
     ],
@@ -69,14 +69,14 @@ export const EXAM_HIERARCHY = [
     years: [
       {
         key: 'ntpc-grad-2025',
-        label: '2026 Shifts • Mar 2026 · CEN 06/2025 (24 Shifts)',
-        shortLabel: '2026 (CEN 06/25)',
+        label: '2025 CBT-1 (CEN 06/2025) • Held in Mar 2026 (24 Shifts)',
+        shortLabel: '2025 (CEN 06/25)',
         filter: (t) => t.examYear === 'ntpc-grad-2025' && t.category !== 'sectional',
       },
       {
         key: 'ntpc-grad-2024',
-        label: '2025 Shifts • Jun 2025 · CEN 05/2024 (47 Shifts)',
-        shortLabel: '2025 (CEN 05/24)',
+        label: '2024 CBT-1 (CEN 05/2024) • Held in Jun 2025 (47 Shifts)',
+        shortLabel: '2024 (CEN 05/24)',
         filter: (t) => t.examYear === 'ntpc-grad-2024' && t.category !== 'sectional',
       },
     ],
@@ -87,10 +87,10 @@ export const EXAM_HIERARCHY = [
     shortLabel: 'RRB NTPC UG',
     years: [
       {
-        key: 'ntpc-ug-2025',
-        label: '2025 Shifts • Aug–Sep 2025 · CEN 06/2024 (57 Shifts)',
-        shortLabel: '2025 (CEN 06/24)',
-        filter: (t) => t.examYear === 'ntpc-ug-2025' && t.category !== 'sectional',
+        key: 'ntpc-ug-2024',
+        label: '2024 CBT-1 (CEN 06/2024) • Held in Aug–Sep 2025 (57 Shifts)',
+        shortLabel: '2024 (CEN 06/24)',
+        filter: (t) => t.examYear === 'ntpc-ug-2024' && t.category !== 'sectional',
       },
     ],
   },
@@ -101,7 +101,7 @@ export const EXAM_HIERARCHY = [
     years: [
       {
         key: 'tech3-2024',
-        label: '2024 Shifts • Dec 2024 · CEN 02/2024 (23 Shifts)',
+        label: '2024 CBT (CEN 02/2024) • Held in Dec 2024 (23 Shifts)',
         shortLabel: '2024 (CEN 02/24)',
         filter: (t) => t.examYear === 'tech3-2024' && t.category !== 'sectional',
       },
