@@ -1,0 +1,818 @@
+[
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Two trains of equal length are running on parallel lines in the same direction at speeds of 112 km/h and 46 km/h. The faster train passes the slower train in 12 seconds. The length of each train is:",
+   "hi": "समान लंबाई की दो ट्रेेन समांतर पटरियों पर एक ही दिशा में 112 km/h और 46 km/h की चाल से चल रही हैं। तेज़ चलने वाली ट्रेेन, धीमी चलने वाली ट्रेेन को 12 सेकंड में पार करती है। प्रत्येक ट्रेेन की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "113 meters",
+    "122 meters",
+    "110 meters",
+    "103 meters"
+   ],
+   "hi": [
+    "113 मीटर",
+    "122 मीटर",
+    "110 मीटर",
+    "103 मीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '110 meters' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '110 मीटर' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A bike goes 32 meters in a second. Find its speed in km/hr.",
+   "hi": "एक बाइक एक सेकंड में 32 मीटर चलती है। इसकी चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "113.8",
+    "117.4",
+    "115.2",
+    "105.3"
+   ],
+   "hi": [
+    "113.8",
+    "117.4",
+    "115.2",
+    "105.3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '115.2' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '115.2' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Train 1 travelling at a speed of 80 km/hr leaves station A at 6:00 a.m., and train 2 travelling at 105 km/hr starts from station A at 8:30 a.m. in the same direction on a parallel track. At what distance (in km) from station A will train 2 meet train 1?",
+   "hi": "80 km/hr की चाल से चलने वाली ट्रेेन 1, 6:00 a.m. पर स्टेशन A से निकलती है और 105 km/hr की चाल से चलने वाली ट्रेेन 2, 8:30 a.m पर स्टेशन A से समानांतर ट्रैैक पर समान दिशा में चलना प्रारंभ करती है। ट्रेेन 2, स्टेशन A से कितनी दूरी (km में) पर ट्रेेन 1 से मिलेगी?"
+  },
+  "options": {
+   "en": [
+    "920",
+    "860",
+    "780",
+    "840"
+   ],
+   "hi": [
+    "920",
+    "860",
+    "780",
+    "840"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '840' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '840' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Two trains of equal length are running on parallel lines in the same direction at speeds of 101 km/h and 29 km/h. The faster train passes the slower train in 21 seconds. The length of each train is:",
+   "hi": "समान लंबाई की दो ट्रेेन समांतर पटरियों पर एक ही दिशा में 101 km/h और 29 km/h की चाल से चल रही हैं। तेज़ चलने वाली ट्रेेन, धीमी चलने वाली ट्रेेन को 21 सेकंड में पार करती है। प्रत्येक ट्रेेन की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "202 meters",
+    "210 meters",
+    "209 meters",
+    "208 meters"
+   ],
+   "hi": [
+    "202 मीटर",
+    "210 मीटर",
+    "209 मीटर",
+    "208 मीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '210 meters' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '210 मीटर' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A bus travelling at 100 km/h completes a journey in 17 hours. At what speed will it have to cover the same distance in 5 hours?",
+   "hi": "100 km/h की चाल से चल रही एक बस, 17 घंटे में एक यात्रा पूरी करती है। यही दूरी 5 घंटे में तय करने के लिए बस को किस चाल से यात्रा करनी होगी?"
+  },
+  "options": {
+   "en": [
+    "332 km/h",
+    "340 km/h",
+    "347 km/h",
+    "344 km/h"
+   ],
+   "hi": [
+    "332 km/h",
+    "340 km/h",
+    "347 km/h",
+    "344 km/h"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '340 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '340 km/h' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Shaurya has to reach Indore which is 652 km away in 18 hours. His starting speed for 3 hours was 73 km/hr. For the next 134 km his speed was 67km/hr. By what speed he must travel now so as to reach Indore in decided time of 18hours?",
+   "hi": "शौय को 18 घंटे में 652 km दूर इंदौर पहुँचना है। 3 घंटे तक उसकी प्रारंभिक चाल 73 km/hr थी। अगले 134 km तक उसकी चाल 67 km/hr थी। 18 घंटे के निधारित समय में इंदौर पहुँचने के लिए उसे अब किस चाल से यात्रा करनी होगी?"
+  },
+  "options": {
+   "en": [
+    "26 km/hr",
+    "23 km/hr",
+    "20 km/hr",
+    "18 km/hr"
+   ],
+   "hi": [
+    "26 km/hr",
+    "23 km/hr",
+    "20 km/hr",
+    "18 km/hr"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '23 km/hr' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '23 km/hr' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "In covering a distance of 144 km, Pranshu takes 3 hours more than Chandu. If Pranshu doubles his speed, then he would take 5 hour less than Chandu. Pranshu's speed is:",
+   "hi": "144 km की दूरी तय करने में प्रांशु को चंदू से 3 घंटे अधिक लगते हैं। यदि प्रांशु अपनी चाल दोगुनी कर देता है, तो उसे चंदू से 5 घंटे कम लगेंगे। प्रांशु की चाल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3 km/h",
+    "16 km/h",
+    "9 km/h",
+    "4 km/h"
+   ],
+   "hi": [
+    "3 km/h",
+    "16 km/h",
+    "9 km/h",
+    "4 km/h"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '9 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '9 km/h' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "An Uber bike covers a distance of 304 km in 19 hours. What is its speed in km/h?",
+   "hi": "एक उबर बाइक 19 घंटे में 304 km की दूरी तय करती है। इसकी चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "16",
+    "14",
+    "23",
+    "7"
+   ],
+   "hi": [
+    "16",
+    "14",
+    "23",
+    "7"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '16' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '16' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Two trains of equal length are running on parallel lines in the same direction at speeds of 100 km/h and 66 km/h. The faster train passes the slower train in 18 seconds. The length of each train is:",
+   "hi": "समान लंबाई की दो ट्रेेन समांतर पटरियों पर एक ही दिशा में 100 km/h और 66 km/h की चाल से चल रही हैं। तेज़ चलने वाली ट्रेेन, धीमी चलने वाली ट्रेेन को 18 सेकंड में पार करती है। प्रत्येक ट्रेेन की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "74 meters",
+    "85 meters",
+    "65 meters",
+    "102 meters"
+   ],
+   "hi": [
+    "74 मीटर",
+    "85 मीटर",
+    "65 मीटर",
+    "102 मीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '85 meters' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '85 मीटर' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "An Uber auto covers a distance of 525 km in 21 hours. What is its speed in km/h?",
+   "hi": "एक उबर ऑटो 21 घंटे में 525 km की दूरी तय करता है। इसकी चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25",
+    "26",
+    "33",
+    "22"
+   ],
+   "hi": [
+    "25",
+    "26",
+    "33",
+    "22"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '25' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '25' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "How many seconds will a boy take to run one complete round around a square field of side 20 metres, if he runs at a speed of 16 km/h?",
+   "hi": "यदि एक लड़का 16 km/h की चाल से दौड़ता है, तो उसे 20 मीटर भुजा वाले वर्गाकार मैदान का एक पूण चक्कर लगाने में कितने सेकंड लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "21",
+    "17",
+    "13"
+   ],
+   "hi": [
+    "18",
+    "21",
+    "17",
+    "13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '18' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '18' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "In covering a distance of 192 km, Anmol takes 9 hours more than Nikhil. If Anmol doubles his speed, then he would take 7 hour less than Nikhil. Anmol's speed is:",
+   "hi": "192 km की दूरी तय करने में अनमोल को निखिल से 9 घंटे अधिक लगते हैं। यदि अनमोल अपनी चाल दोगुनी कर देता है, तो उसे निखिल से 7 घंटे कम लगेंगे। अनमोल की चाल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "15 km/h",
+    "3 km/h",
+    "14 km/h",
+    "6 km/h"
+   ],
+   "hi": [
+    "15 km/h",
+    "3 km/h",
+    "14 km/h",
+    "6 km/h"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '6 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '6 km/h' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A bike goes 46 meters in a second. Find its speed in km/hr.",
+   "hi": "एक बाइक एक सेकंड में 46 मीटर चलती है। इसकी चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "165.6",
+    "160.1",
+    "176.4",
+    "173.2"
+   ],
+   "hi": [
+    "165.6",
+    "160.1",
+    "176.4",
+    "173.2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '165.6' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '165.6' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A person can complete a journey in 28 hours. He covers the first one-third part of the journey at the rate of 81 km/h and the remaining distance at the rate of 27 km/h. What is the total distance of his journey?",
+   "hi": "एक व्यक्ति एक यात्रा 28 ​घंटे में पूरी कर सकता है। वह यात्रा का पहला एक-तिहाई भाग 81 km/h की चाल से और शेष दूरी 27 km/h की चाल से तय करता है। उसकी यात्रा की कुल दूरी (km में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "981",
+    "979",
+    "972",
+    "982"
+   ],
+   "hi": [
+    "981",
+    "979",
+    "972",
+    "982"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '972' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '972' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A man can row at the speed of 9.5 km/h in still water. He finds that it takes him twice as much time to row up than to row down the same distance in the river. Find the speed (in km/h) of the current.",
+   "hi": "एक व्यक्ति स्थिर जल में 9.5 km/h की चाल से नाव चला सकता है। उसने यह पाया की उसे धारा की दिशा में एक निश्चित दूरी तय करने में जितना समय लगता है, धारा की विपरीत दिशा में उसी निश्चित दूरी को तय करने में उसे दोगुना समय लगता है। धारा की चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2 1/6",
+    "4 1/3",
+    "3 1/6",
+    "5 1/3"
+   ],
+   "hi": [
+    "2 1/6",
+    "4 1/3",
+    "3 1/6",
+    "5 1/3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '3 1/6' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '3 1/6' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A man riding on a bicycle at a speed of 50 km/h crosses a bridge in 39 minutes. Find the length of the bridge?",
+   "hi": "एक व्यक्ति 50 km/h की चाल से साइकिल चलाकर एक पुल को 39 मिनट में पार करता है। पुल की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30.3 km",
+    "35.9 km",
+    "32.5 km",
+    "30.4 km"
+   ],
+   "hi": [
+    "30.3 km",
+    "35.9 km",
+    "32.5 km",
+    "30.4 km"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '32.5 km' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '32.5 km' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A 555 m long train crosses a man walking at a speed of 3.4 km/h in the opposite direction in 9 seconds. What is the speed (in km/h) of the train?",
+   "hi": "555 m लंबी एक रेलगाड़ीी विपरीत दिशा में 3.4 km/h की चाल से चल रहे एक व्यक्ति को 9 सेकंड में पार करती है। रेलगाड़ीी की चाल (km/h में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "222.1",
+    "218.6",
+    "213.6",
+    "216.4"
+   ],
+   "hi": [
+    "222.1",
+    "218.6",
+    "213.6",
+    "216.4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '218.6' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '218.6' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Diya has to reach Surat which is 804 km away in 24 hours. His starting speed for 9 hours was 58 km/hr. For the next 162 km his speed was 54km/hr. By what speed he must travel now so as to reach Surat in decided time of 24hours?",
+   "hi": "दिया को 24 घंटे में 804 km दूर सूरत पहुँचना है। 9 घंटे तक उसकी प्रारंभिक चाल 58 km/hr थी। अगले 162 km तक उसकी चाल 54 km/hr थी। 24 घंटे के निधारित समय में सूरत पहुँचने के लिए उसे अब किस चाल से यात्रा करनी होगी?"
+  },
+  "options": {
+   "en": [
+    "10 km/hr",
+    "12 km/hr",
+    "16 km/hr",
+    "4 km/hr"
+   ],
+   "hi": [
+    "10 km/hr",
+    "12 km/hr",
+    "16 km/hr",
+    "4 km/hr"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '10 km/hr' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '10 km/hr' सही है।"
+  }
+ },
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A 629 m long train crosses a man walking at a speed of 10.4 km/h in the opposite direction in 12 seconds. What is the speed (in km/h) of the train?",
+   "hi": "एक 629 m लंबी रेलगाड़ीी विपरीत दिशा में 10.4 km/h की चाल से चल रहे एक व्यक्ति को 12 सेकंड में पार करती है। रेलगाड़ीी की चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "183.1",
+    "178.3",
+    "177.4",
+    "176.6"
+   ],
+   "hi": [
+    "183.1",
+    "178.3",
+    "177.4",
+    "176.6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '178.3' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '178.3' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A bike goes 94 meters in a second. Find its speed in km/hr.",
+   "hi": "एक बाइक एक सेकंड में 94 मीटर चलती है। इसकी चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "338.4",
+    "333.7",
+    "347.9",
+    "333.1"
+   ],
+   "hi": [
+    "338.4",
+    "333.7",
+    "347.9",
+    "333.1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '338.4' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '338.4' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "A train overtakes two persons walking along a railway track. The first one walks at 7.2 km/h. The other one walks at 12.6 km/h. The train needs 6.6 and 13.2 seconds respectively to overtake them. What is the speed of the train if both the persons are walking in the same direction as the train?",
+   "hi": "एक रेलगाड़ीी रेलवे ट्रैैक के किनारे चल रहे दो व्यक्तियों को पार करती है। पहला व्यक्ति 7.2 km/h की चाल से, और दूसरा व्यक्ति 12.6 km/h की चाल से चल रहा है। इन व्यक्तियों को पार करने में रेलगाड़ीी को क्रमशः 6.6 और 13.2 सेकंड लगते हैं। यदि दोनों व्यक्ति रेलगाड़ीी के समान दिशा में चल रहे हैं, तो रेलगाड़ीी की चाल कितनी है?"
+  },
+  "options": {
+   "en": [
+    "18 km/h",
+    "26 km/h",
+    "27 km/h",
+    "20 km/h"
+   ],
+   "hi": [
+    "18 km/h",
+    "26 km/h",
+    "27 km/h",
+    "20 km/h"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '18 km/h' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '18 km/h' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "How many seconds will a boy take to run one complete round around a square field of side 51 metres, if he runs at a speed of 9 km/h?",
+   "hi": "यदि एक लड़का 9 km/h की चाल से दौड़ता है, तो उसे 51 मीटर भुजा वाले वर्गाकार मैदान का एक पूण चक्कर लगाने में कितने सेकंड लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "82",
+    "91",
+    "81.5",
+    "79"
+   ],
+   "hi": [
+    "82",
+    "91",
+    "81.5",
+    "79"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '81.5' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '81.5' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "An Uber auto covers a distance of 120 km in 20 hours. What is its speed in km/h?",
+   "hi": "एक उबर ऑटो 20 घंटे में 120 km की दूरी तय करता है। इसकी चाल (km/h में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "9",
+    "6",
+    "16",
+    "10"
+   ],
+   "hi": [
+    "9",
+    "6",
+    "16",
+    "10"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '6' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '6' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time Speed and Distance",
+  "chapter": "Time Speed and Distance",
+  "question": {
+   "en": "Train A leaves station M at 6:15 AM and reaches station N at 3:15 PM on the same day. Train B leaves station N at 8:15 AM and reaches station M at 2:15 PM on the same day. Find the time when Trains A and B meet.",
+   "hi": "रेलगाड़ी A, स्टेशन M से 6:15 AM पर निकलती है और उसी दिन स्टेशन N पर 3:15 PM पर पहुँचती है। रेलगाड़ी B, स्टेशन N से 8:15 AM पर निकलती है और उसी दिन स्टेशन M पर 2:15 PM पर पहुँचती है। रेलगाड़ी A और B के मिलने का समय ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4:34 AM",
+    "10:24 AM",
+    "11:03 AM",
+    "12:53 PM"
+   ],
+   "hi": [
+    "4:34 AM",
+    "10:24 AM",
+    "11:03 AM",
+    "12:53 PM"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Distance = speed × time; relative speed for trains/boats.",
+   "keyConcept": "Time Speed and Distance",
+   "en": "Distance = speed × time; relative speed for trains/boats. Hence, '11:03 AM' is correct.",
+   "hi": "मुख्य अवधारणा: Time Speed and Distance। अतः '11:03 AM' सही है।"
+  }
+ }
+]
