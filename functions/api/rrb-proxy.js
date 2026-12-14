@@ -146,13 +146,21 @@ export async function onRequestGet({ request }) {
 
   if (mode === 'pdf') {
     const rawTarget = (reqUrl.searchParams.get('url') || '').trim();
+    if (!rawTarget || rawTarget.length > 512) {
+      return jsonResp({ ok: false, error: 'Invalid or oversized target URL' }, 400);
+    }
     let parsedTarget;
     try {
       parsedTarget = new URL(rawTarget);
     } catch {
       return jsonResp({ ok: false, error: 'Malformed target URL' }, 400);
     }
-    if (parsedTarget.protocol !== 'https:' || parsedTarget.hostname !== 'rrb.indianrailways.gov.in') {
+    if (
+      parsedTarget.protocol !== 'https:' ||
+      parsedTarget.username ||
+      parsedTarget.password ||
+      parsedTarget.hostname !== 'rrb.indianrailways.gov.in'
+    ) {
       return jsonResp({ ok: false, error: 'Target host not allowlisted' }, 403);
     }
 
