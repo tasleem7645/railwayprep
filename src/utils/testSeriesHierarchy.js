@@ -2,7 +2,7 @@
  * Structured, Box-by-Box Test Series Hierarchy:
  *   Level 1: Exam (RRB ALP / NTPC Graduate / NTPC UG / Group D / Technician Gr-III)
  *   Level 2: Stage (e.g. ALP: CBT-1 | CBT-2 Part A | CBT-2 Part B | CBAT)
- *   Level 3: Year / Cycle (2026 CEN 01/2025 | 2025 CEN 01/2024 | All Years etc.)
+ *   Level 3: Year / Cycle (CEN year, e.g. 2025 CEN 06/2025, held Mar 2026)
  *   Level 4: Format / Mode (Full Mock Papers | Sectional Tests | Subject Practice)
  *   Level 5: Subject (for Sectionals) / ITI Trade (for CBT-2 Part B)
  *   Level 6: Exact Filtered Test List
@@ -26,7 +26,7 @@ export const EXAM_CATALOG_DEFS = [
     key: 'alp',
     title: 'RRB ALP (Assistant Loco Pilot)',
     shortTitle: 'RRB ALP',
-    badge: 'CEN 01/2025 & 01/2024',
+    badge: 'CEN 01/2026, 01/2025 & 01/2024',
     sublabel: 'CBT-1, CBT-2 Part A, 15 ITI Trades Part B & CBAT Psycho',
     stages: [
       {
@@ -67,21 +67,21 @@ export const EXAM_CATALOG_DEFS = [
     years: [
       {
         key: '2026',
-        label: '2026 Exam Cycle (CEN 01/2025)',
-        shortLabel: '2026 (CEN 01/25)',
-        subtitle: 'Nov 2026 CBT-1 Official Shifts & Sectionals',
+        label: '2026 Exam Cycle (CEN 01/2026)',
+        shortLabel: '2026 (CEN 01/26)',
+        subtitle: 'Held in Nov 2026 • CBT-1 Official Shifts & Sectionals',
       },
       {
         key: '2025',
-        label: '2025–26 Exam Cycle (CEN 01/2024)',
-        shortLabel: '2025 (CEN 01/24)',
-        subtitle: 'Feb–Jul 2026 CBT-1, CBT-2 Part A & 15 ITI Trades',
+        label: '2025 Exam Cycle (CEN 01/2025)',
+        shortLabel: '2025 (CEN 01/25)',
+        subtitle: 'Held in Feb–Jul 2026 • CBT-1, CBT-2 Part A & 15 ITI Trades',
       },
       {
         key: '2024',
         label: '2024 Exam Cycle (CEN 01/2024)',
         shortLabel: '2024 (CEN 01/24)',
-        subtitle: 'CBT-1 held 25–29 Nov 2024 (15 Shifts) • CBT-2 Part A 4 Shifts + Part B 47 Trade Papers + Chapter-wise Sets',
+        subtitle: 'Held in Nov 2024 (CBT-1, 15 Shifts) + May 2025 (CBT-2) • Part A 4 Shifts + Part B 47 Trade Papers + Chapter-wise Sets',
       },
     ],
   },
@@ -89,7 +89,7 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ntpc-grad',
     title: 'RRB NTPC Graduate (CEN 06/2025 & CEN 05/2024)',
     shortTitle: 'RRB NTPC Graduate',
-    badge: '426 Tests · 2026 & 2025 Shifts',
+    badge: '426 Tests · CEN 06/2025 & CEN 05/2024',
     sublabel: 'Station Master, Goods Train Manager, Chief Commercial Supervisor',
     stages: [
       {
@@ -97,31 +97,31 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-1 Official Answer Keys & Sectionals',
         shortLabel: 'CBT-1',
         patternInfo: '100 Qs • 90 Mins • GA 40 • Maths 30 • Reasoning 30',
-        years: ['2026', '2025'],
+        years: ['2025', '2024'],
         modes: ['full', 'sectional', 'subject'],
       },
     ],
     years: [
       {
-        key: '2026',
-        label: '2026 Shifts (CEN 06/2025 · Mar 2026)',
-        shortLabel: '2026 (CEN 06/25)',
-        subtitle: '24 Full Shifts + 120 Subject Sectionals',
+        key: '2025',
+        label: '2025 Exam Cycle (CEN 06/2025)',
+        shortLabel: '2025 (CEN 06/25)',
+        subtitle: 'Held in Mar 2026 • 24 Full Shifts + 120 Subject Sectionals',
       },
       {
-        key: '2025',
-        label: '2025 Shifts (CEN 05/2024 · Jun 2025)',
-        shortLabel: '2025 (CEN 05/24)',
-        subtitle: '47 Full Shifts + 235 Subject Sectionals',
+        key: '2024',
+        label: '2024 Exam Cycle (CEN 05/2024)',
+        shortLabel: '2024 (CEN 05/24)',
+        subtitle: 'Held in Jun 2025 • 47 Full Shifts + 235 Subject Sectionals',
       },
     ],
   },
   {
     key: 'ntpc-ug',
-    title: 'RRB NTPC Undergraduate (12th Level)',
+    title: 'RRB NTPC Undergraduate (CEN 06/2024)',
     shortTitle: 'RRB NTPC UG',
     badge: '368 Tests · CEN 06/2024',
-    sublabel: '2025 Shifts (Aug–Sep 2025) · Clerk & Trains Clerk',
+    sublabel: 'Held in Aug–Sep 2025 · Clerk & Trains Clerk',
     stages: [
       {
         key: 'cbt1',
@@ -133,10 +133,10 @@ export const EXAM_CATALOG_DEFS = [
     ],
     years: [
       {
-        key: '2025',
-        label: '2025 Shifts (Aug–Sep 2025 · CEN 06/2024)',
-        shortLabel: '2025 (CEN 06/24)',
-        subtitle: '57 Official Full Shifts + 311 Sectionals',
+        key: '2024',
+        label: '2024 Exam Cycle (CEN 06/2024)',
+        shortLabel: '2024 (CEN 06/24)',
+        subtitle: 'Held in Aug–Sep 2025 • 57 Official Full Shifts + 311 Sectionals',
       },
     ],
   },
@@ -161,13 +161,13 @@ export const EXAM_CATALOG_DEFS = [
         key: '2025',
         label: '2025 Exam Cycle (CEN 09/2025)',
         shortLabel: '2025 (CEN 09/25)',
-        subtitle: 'Aug 2026 Level-1 Shifts · Full Papers + Sectionals',
+        subtitle: 'Held in Aug 2026 • 48 Official Level-1 Shifts + 4 Sectionals',
       },
       {
         key: '2024',
         label: '2024 Exam Cycle (CEN 08/2024)',
         shortLabel: '2024 (CEN 08/24)',
-        subtitle: 'Nov 2025–Feb 2026 · 101 Full Shifts + 404 Sectionals + 34 Chapters (218 Part Tests + Continue Practice)',
+        subtitle: 'Held in Nov 2025–Feb 2026 • 101 Full Shifts + 404 Sectionals + 34 Chapters (218 Part Tests + Continue Practice)',
       },
     ],
   },
@@ -176,7 +176,7 @@ export const EXAM_CATALOG_DEFS = [
     title: 'RRB Technician Grade-III',
     shortTitle: 'RRB Technician',
     badge: '115 Tests · CEN 02/2024',
-    sublabel: 'Dec 2024 Shifts · Heavy 40-Q NCERT Science Weightage',
+    sublabel: 'Held in Dec 2024 · Heavy 40-Q NCERT Science Weightage',
     stages: [
       {
         key: 'gr3-cbt',
@@ -189,9 +189,9 @@ export const EXAM_CATALOG_DEFS = [
     years: [
       {
         key: '2024',
-        label: '2024 Shifts (Dec 2024 · CEN 02/2024)',
+        label: '2024 Exam Cycle (CEN 02/2024)',
         shortLabel: '2024 (CEN 02/24)',
-        subtitle: '23 Full Shifts + 92 Subject Sectionals',
+        subtitle: 'Held in Dec 2024 • 23 Full Shifts + 92 Subject Sectionals',
       },
     ],
   },
@@ -227,13 +227,13 @@ export const EXAM_CATALOG_DEFS = [
         key: '2025',
         label: '2025 Exam Cycle (CEN 05/2025)',
         shortLabel: '2025 (CEN 05/25)',
-        subtitle: 'CBT-1 held 19-25 Feb 2026 • 7 Full Shifts + Sectionals + Chapter-wise Sets',
+        subtitle: 'Held in Feb 2026 (19-25 Feb) • 7 Full Shifts + Sectionals + Chapter-wise Sets',
       },
       {
         key: '2024',
         label: '2024 Exam Cycle (CEN 03/2024)',
         shortLabel: '2024 (CEN 03/24)',
-        subtitle: 'CBT-1 Dec 2024 + CBT-2 Branch-wise (Apr-Jun 2025) • Full + Sectional + Chapter-wise',
+        subtitle: 'Held in Dec 2024 (CBT-1) + Apr–Jun 2025 (CBT-2 Branch-wise) • Full + Sectional + Chapter-wise',
       },
     ],
   },
@@ -341,22 +341,22 @@ export function classifyCatalogTest(test) {
   if (ey === 'tech3-2024' || examName.includes('Technician')) {
     return { examKey: 'tech3', yearKey: '2024', cbtKey: 'gr3-cbt', modeKey, sectionKey };
   }
-  if (ey === 'ntpc-ug-2025' || examName.includes('NTPC UG')) {
-    return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+  if (ey === 'ntpc-ug-2024' || examName.includes('NTPC UG')) {
+    return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
   }
   if (ey === 'ntpc-grad-2025' || examName.includes('CEN 06/2025')) {
-    return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey, sectionKey };
-  }
-  if (ey === 'ntpc-grad-2024' || examName.includes('NTPC Graduate')) {
     return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
   }
-  if (stage === 'CBT-2 Part B' || ey === 'cbt2-part-b') {
+  if (ey === 'ntpc-grad-2024' || examName.includes('NTPC Graduate')) {
+    return { examKey: 'ntpc-grad', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
+  }
+  if (stage === 'CBT-2 Part B' || ey === 'alp-2025-cbt2-part-b') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey, sectionKey };
   }
-  if (stage === 'CBT-2' || ey === 'cbt2') {
+  if (stage === 'CBT-2' || ey === 'alp-2025-cbt2') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey, sectionKey };
   }
-  if (ey === '2025' || examName === 'RRB ALP 2025') {
+  if (ey === 'alp-2025-cbt1' || examName === 'RRB ALP 2025') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
   }
   return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey, sectionKey };
@@ -409,7 +409,7 @@ export function getExamCatalogStats(annotatedTests = []) {
  * Clean deep-link mapping:
  * - null -> Exam Hub (Step 1)
  * - 'alp' -> ALP Stage Boxes (Step 2: CBT-1 | CBT-2 Part A | CBT-2 Part B | CBAT)
- * - 'ntpc-grad' -> NTPC Grad Year Boxes (Step 3: 2026 | 2025)
+ * - 'ntpc-grad' -> NTPC Grad Year Boxes (Step 3: 2025 | 2024 CEN years)
  * - single-stage single-year exams -> Type Boxes (Step 4: Full | Sectional | Subject)
  */
 export function mapTrackKeyToNestedState(trackKey) {
@@ -424,13 +424,13 @@ export function mapTrackKeyToNestedState(trackKey) {
     return { examKey: 'ntpc-grad', yearKey: null, cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ntpc-grad-2025' || k === 'ntpc-grad-2026') {
-    return { examKey: 'ntpc-grad', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
-  }
-  if (k === 'ntpc-grad-2024') {
     return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === 'ntpc-ug' || k === 'ntpc-ug-2025' || k === 'ntpc-ug-2024') {
-    return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-grad-2024') {
+    return { examKey: 'ntpc-grad', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ntpc-ug' || k === 'ntpc-ug-2024') {
+    return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'groupd-2024') {
     return { examKey: 'groupd', yearKey: '2024', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
@@ -452,22 +452,22 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'alp-2024-cbt2-part-b' || k === 'alp-2024-part-b') {
     return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-b', modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === 'cbt2-part-b' || k === 'alp-cbt2-b') {
+  if (k === 'cbt2-part-b' || k === 'alp-cbt2-b' || k === 'alp-2025-cbt2-part-b') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
   }
   if (k === 'alp-2024-cbt2' || k === 'alp-2024') {
     return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-a', modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === 'cbt2' || k === 'alp-cbt2-a') {
+  if (k === 'cbt2' || k === 'alp-cbt2-a' || k === 'alp-2025-cbt2') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'cbat' || k === 'alp-cbat') {
     return { examKey: 'alp', yearKey: 'all', cbtKey: 'cbat', modeKey: 'cbat', sectionKey: null, tradeKey: null };
   }
-  if (k === '2025' || k === 'alp-2025') {
+  if (k === '2025' || k === 'alp-2025' || k === 'alp-2025-cbt1') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === '2026' || k === 'alp-2026') {
+  if (k === '2026' || k === 'alp-2026' || k === 'alp-2026-cbt1') {
     return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'je-2025' || k === 'je-2025-cbt1') {
@@ -531,7 +531,8 @@ export function normalizeSelection(raw) {
 
   // Year: normalize legacy params, auto-fill ONLY if this exam has 1 year
   let yearKey = raw.yearKey || null;
-  if (def.key === 'ntpc-ug' && (yearKey === '2024' || yearKey === 'all')) yearKey = '2025';
+  if (def.key === 'ntpc-ug' && (yearKey === '2025' || yearKey === 'all')) yearKey = '2024';
+  if (def.key === 'groupd' && (yearKey === '2026' || yearKey === 'all')) yearKey = '2025';
   if (def.key === 'tech3' && yearKey === 'all') yearKey = '2024';
 
   if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {

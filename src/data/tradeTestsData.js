@@ -3,7 +3,7 @@ export { CBT2_PART_B_TRADES } from './tradeCatalogMeta';
 export const CBT2_PART_B_TESTS = [
   {
     id: 'rrb-alp-2025-cbt2-partb-electrician-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Electrician',
@@ -28,7 +28,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-electrician-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Electrician',
@@ -53,7 +53,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-fitter-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Fitter',
@@ -78,7 +78,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-fitter-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Fitter',
@@ -103,7 +103,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-diesel-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Diesel',
@@ -128,7 +128,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-diesel-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Diesel',
@@ -153,7 +153,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-electronics-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Electronics Mechanic',
@@ -178,7 +178,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-electronics-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Electronics Mechanic',
@@ -203,7 +203,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-heat-engine-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Heat Engine',
@@ -228,7 +228,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-heat-engine-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Heat Engine',
@@ -253,7 +253,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-rac-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Refrigeration & AC Mechanic',
@@ -278,7 +278,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-rac-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Refrigeration & AC Mechanic',
@@ -303,7 +303,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-mmv-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Motor Vehicle',
@@ -328,7 +328,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-mmv-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Motor Vehicle',
@@ -353,7 +353,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-machinist-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Machinist',
@@ -378,7 +378,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-machinist-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Machinist',
@@ -403,7 +403,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-turner-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Turner',
@@ -428,7 +428,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-turner-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Turner',
@@ -453,7 +453,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-tractor-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Tractor',
@@ -478,7 +478,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-tractor-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Tractor',
@@ -503,7 +503,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-wireman-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Wireman',
@@ -528,7 +528,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-wireman-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Wireman',
@@ -553,7 +553,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-radio-tv-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Radio & TV',
@@ -578,7 +578,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-radio-tv-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Mechanic Radio & TV',
@@ -603,7 +603,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-armature-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Armature & Coil Winder',
@@ -628,7 +628,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-armature-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Armature & Coil Winder',
@@ -653,7 +653,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-instrument-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Instrument Mechanic',
@@ -678,7 +678,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-instrument-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Instrument Mechanic',
@@ -703,7 +703,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-millwright-s1',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Millwright Maintenance Mechanic',
@@ -728,7 +728,7 @@ export const CBT2_PART_B_TESTS = [
   },
   {
     id: 'rrb-alp-2025-cbt2-partb-millwright-s2',
-    examYear: 'cbt2-part-b',
+    examYear: 'alp-2025-cbt2-part-b',
     stage: 'CBT-2 Part B',
     category: 'cbt2-part-b',
     trade: 'Millwright Maintenance Mechanic',

@@ -25,7 +25,7 @@ export const CHECKER_BOARDS = [
         rrbStage('cbt2', 'CBT-2', 'ntpc-grad-cbt2', 120, 'Merit stage — final panel is zone-wise. CBAT (typing) for applicable posts is qualifying only, with no answer key.'),
       ] },
       { id: 'ntpc-ug', label: 'RRB NTPC UG (12th Level)', stages: [
-        rrbStage('cbt1', 'CBT-1', 'ntpc-ug-2025', 100, 'Screening stage — shortlisting for CBT-2 is zone-wise.'),
+        rrbStage('cbt1', 'CBT-1', 'ntpc-ug-2024', 100, 'Screening stage — shortlisting for CBT-2 is zone-wise.'),
         rrbStage('cbt2', 'CBT-2', 'ntpc-ug-cbt2', 120, 'Merit stage — final panel is zone-wise. Typing/CBAT for applicable posts is qualifying only, with no answer key.'),
       ] },
       { id: 'alp', label: 'RRB ALP (Assistant Loco Pilot)', stages: [
