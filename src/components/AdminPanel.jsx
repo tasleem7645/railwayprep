@@ -1,14 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, BarChart3, Bell, BookOpen, Bot, CalendarDays, CheckCircle2, ClipboardList, Crown,
-  Download, Eye, Flag, Gift, Megaphone, Printer, RefreshCw, Search, Send, Settings, ShieldCheck,
-  SlidersHorizontal, Sparkles, Users, Wallet, Wrench, XCircle,
+  Download, Eye, Flag, Gift, Megaphone, Plus, Printer, RefreshCw, RotateCcw, Search, Send, Settings,
+  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import AdminAddons from './AdminAddons';
 import AdminCmsEditor from './AdminCmsEditor';
 import AdminDrilldownPanel from './AdminDrilldownPanel';
+import AdminStudent360Modal from './AdminStudent360Modal';
+import AdminGrowthFunnelView from './AdminGrowthFunnelView';
+import AdminOverridesView from './AdminOverridesView';
 import ShiftQuestionAdmin from './ShiftQuestionAdmin';
 import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
@@ -97,17 +100,47 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [crmTotal, setCrmTotal] = useState(0);
   const [crmLoading, setCrmLoading] = useState(false);
 
-  // Flexible Membership Customizer + User Inspector state
+  // Flexible Membership Customizer + 360 Student Modal + Bulk CRM + Manual Payment state
   const [membershipOpenId, setMembershipOpenId] = useState(null);
   const [membershipDraft, setMembershipDraft] = useState({});
-  const [inspectedUser, setInspectedUser] = useState(null);
+  const [student360Id, setStudent360Id] = useState(null);
+  const [selectedUserIds, setSelectedUserIds] = useState([]);
+  const [bulkForm, setBulkForm] = useState({
+    action: 'add_points',
+    value: 50,
+    plan: 'admin_grant',
+    adFree: false,
+    title: '',
+    body: '',
+    link: '',
+  });
+  const [manualPayOpen, setManualPayOpen] = useState(false);
+  const [manualPay, setManualPay] = useState({
+    email: '',
+    amount: 49,
+    planKey: 'pass_pro_annual',
+    method: 'manual_upi',
+    utr: '',
+    days: 365,
+    adFree: true,
+    note: '',
+  });
+  const [rollbackConfirmId, setRollbackConfirmId] = useState(null);
+  const [pricingForm, setPricingForm] = useState({
+    active: false,
+    passProPrice: '49',
+    mahaPackPrice: '149',
+    flashBadge: 'FLASH SALE',
+  });
+  const [maintenanceForm, setMaintenanceForm] = useState({ enabled: false, message: '' });
 
   // Dashboard & AK Data clickable drill-down state
   const [homeDrilldown, setHomeDrilldown] = useState(null);
   const [akDrilldownFilter, setAkDrilldownFilter] = useState(null);
 
-  // Error Queue -> QBank fix prefill bridge
+  // Error Queue -> QBank / Live Overrides fix prefill bridge
   const [prefillQbank, setPrefillQbank] = useState(null);
+  const [prefillOverride, setPrefillOverride] = useState(null);
 
   const admin = isUserAdmin(user);
 
@@ -138,6 +171,20 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       setSettings(map);
       setAnnouncement(map.announcement?.text || '');
       setBannerTitle(map.home_banner?.title || '');
+      if (map.pricing_config) {
+        setPricingForm({
+          active: Boolean(map.pricing_config.active),
+          passProPrice: String(map.pricing_config.passProPrice ?? '49'),
+          mahaPackPrice: String(map.pricing_config.mahaPackPrice ?? '149'),
+          flashBadge: map.pricing_config.flashBadge || 'FLASH SALE',
+        });
+      }
+      if (map.maintenance) {
+        setMaintenanceForm({
+          enabled: Boolean(map.maintenance.enabled),
+          message: map.maintenance.message || '',
+        });
+      }
     }
     const firstErr = [s, p, pay, r, c, set].find((x) => x.error);
     if (firstErr) setMsg(`Notice: ${firstErr.error.message}`);
@@ -244,11 +291,14 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     });
     setMembershipOpenId(p.id);
   };
-  const inspectCrmStudent = (userId) => act(`inspect-${userId}`, async () => {
-    const { data, error } = await supabase.rpc('admin_student_profile', { p_user_id: userId });
-    if (error) throw error;
-    setInspectedUser(data);
-  }, 'Loaded complete student profile.');
+  const toggleSelectUser = (id) => {
+    setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+  const toggleSelectAllVisible = () => {
+    const visibleIds = crmRows.map((r) => r.id);
+    const allSelected = visibleIds.length > 0 && visibleIds.every((id) => selectedUserIds.includes(id));
+    setSelectedUserIds(allSelected ? [] : visibleIds);
+  };
   const contributions = reports.filter((r) => String(r.issue_type || '').startsWith('Contribution:'));
   const openReports = reports.filter((r) => !String(r.issue_type || '').startsWith('Contribution:'));
   const pc = pending?.counts || {};
@@ -455,6 +505,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 ]},
                 { label: '3. Tests, PYQs & Question Bank', color: 'text-[#1D6FB8]', tiles: [
                   { icon: BookOpen, title: 'Question Bank Manager', desc: 'Search, override & chapter counts', onClick: () => { setPrefillQbank(null); open('qbank'); } },
+                  { icon: Wrench, title: 'Live Question Overrides', desc: 'Instant patch static shift/PYQ questions (0-deploy)', badge: 'PATCH', onClick: () => { setPrefillOverride(null); open('overrides'); } },
                   { icon: Sparkles, title: 'Mock Test Builder', desc: 'Checkbox picker from QBank -> Live CBT Test', onClick: () => open('builder') },
                   { icon: ClipboardList, title: 'Shift Questions Review', desc: 'Exam-day crowd questions, verify & reward', badge: `${pc.shift_question ?? 0} pending`, urgency: urgencyOf('shift_question'), highlight: Number(pc.shift_question) > 0, onClick: () => open('shiftquestions') },
                   { icon: BarChart3, title: 'Answer Key Data', desc: 'Anonymous exam entry aggregates', badge: `${stats?.answer_key_entries ?? 0}`, onClick: () => open('akdata') },
@@ -469,6 +520,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   { icon: Crown, title: 'Leaderboard Control', desc: 'Exclude or restore student accounts', onClick: () => open('leaderboard') },
                 ]},
                 { label: '5. Growth, Telegram & AI Tutor', color: 'text-[#7C3AED]', tiles: [
+                  { icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Conversion funnel, top referrers & UTR/speed abuse', badge: 'FUNNEL', onClick: () => open('funnel') },
                   { icon: Send, title: 'Telegram Direct Publisher', desc: '1-click live channel post via Bot API + drafts', badge: Number(pc.telegram) > 0 ? `${pc.telegram} queued` : 'BOT', urgency: urgencyOf('telegram'), onClick: () => open('telegram') },
                   { icon: Bot, title: 'AI Tutor & Evolution', desc: 'Cache hits, feedback & verify predicted Qs', badge: 'LIVE AI', onClick: () => open('ai') },
                   { icon: ClipboardList, title: 'Daily Report & Backup', desc: 'Audit log, JSON backup & stats snapshot', onClick: () => open('report') },
@@ -494,6 +546,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               notify: 'Send Bell Notification',
               telegram: 'Telegram Direct Publisher',
               qbank: 'Question Bank Manager',
+              overrides: 'Live Static Question Overrides',
+              funnel: 'Growth Funnel & Fraud Guard',
               live: 'Live Students & Revenue',
               builder: 'Mock Test Builder',
               banners: 'Banner Scheduler',
@@ -539,7 +593,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     ['free', 'Free Plan'],
                   ].map(([k, lbl]) => (
                     <button key={k} className={crmFilter === k ? btnCls + ' !min-h-[34px] !py-1 !px-3 !text-xs' : ghostCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'}
-                      onClick={() => { setCrmFilter(k); setCrmPage(0); }}>
+                      onClick={() => { setCrmFilter(k); setCrmPage(0); setSelectedUserIds([]); }}>
                       {lbl}
                     </button>
                   ))}
@@ -547,21 +601,112 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               </div>
               <label className="relative block">
                 <Search className="absolute left-3.5 top-3 w-4 h-4 text-[#7A8794]" />
-                <input className={inputCls + ' pl-10'} placeholder="Server search across all users by name, email or referral code..." value={crmQuery} onChange={(e) => { setCrmQuery(e.target.value); setCrmPage(0); }} />
+                <input className={inputCls + ' pl-10'} placeholder="Server search across all users by name, email or referral code..." value={crmQuery} onChange={(e) => { setCrmQuery(e.target.value); setCrmPage(0); setSelectedUserIds([]); }} />
               </label>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                <button type="button" className={ghostCls + ' !min-h-[32px] !py-1 !px-3 !text-xs'} onClick={toggleSelectAllVisible} disabled={!crmRows.length}>
+                  {crmRows.length > 0 && crmRows.every((r) => selectedUserIds.includes(r.id)) ? 'Deselect Page' : `Select All Visible (${crmRows.length})`}
+                </button>
+                {selectedUserIds.length > 0 && (
+                  <div className="flex items-center gap-2">
+                    <span className="font-black text-[#EA580C]">{selectedUserIds.length} user(s) selected</span>
+                    <button type="button" className="text-[11px] font-bold text-[#64748B] underline cursor-pointer" onClick={() => setSelectedUserIds([])}>Clear</button>
+                  </div>
+                )}
+              </div>
             </div>
+
+            {selectedUserIds.length > 0 && (
+              <div className="rounded-2xl border-2 border-[#EA580C] bg-[#FFF7ED] dark:bg-[#1E1712] p-4 shadow-sm space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-black uppercase tracking-wider text-[#EA580C]">
+                    Bulk Operation — {selectedUserIds.length} Selected Student{selectedUserIds.length > 1 ? 's' : ''}
+                  </p>
+                  <button type="button" className="text-xs font-bold text-[#64748B] hover:text-[#1C2733] dark:hover:text-white cursor-pointer" onClick={() => setSelectedUserIds([])}>Close</button>
+                </div>
+                <div className="grid sm:grid-cols-3 gap-2">
+                  <select className={inputCls} value={bulkForm.action} onChange={(e) => setBulkForm((s) => ({ ...s, action: e.target.value }))}>
+                    <option value="add_points">Add / Deduct Points</option>
+                    <option value="grant_pass">Grant Pass Pro (Batch)</option>
+                    <option value="revoke_pass">Revoke Pass Pro (Batch)</option>
+                    <option value="notify">Send Targeted Bell Notification</option>
+                  </select>
+                  {bulkForm.action === 'add_points' && (
+                    <input type="number" className={inputCls} placeholder="Points delta (e.g. 50)" value={bulkForm.value} onChange={(e) => setBulkForm((s) => ({ ...s, value: Number(e.target.value) }))} />
+                  )}
+                  {bulkForm.action === 'grant_pass' && (
+                    <>
+                      <input type="number" className={inputCls} placeholder="Days (e.g. 30)" value={bulkForm.value} onChange={(e) => setBulkForm((s) => ({ ...s, value: Number(e.target.value) }))} />
+                      <select className={inputCls} value={bulkForm.plan} onChange={(e) => setBulkForm((s) => ({ ...s, plan: e.target.value, adFree: e.target.value === 'paid' || e.target.value === 'maha_pack_vip' }))}>
+                        <option value="admin_grant">Admin Grant (With Ads Default)</option>
+                        <option value="paid">Paid Pass Pro (Ad-Free Default)</option>
+                        <option value="coupon">Coupon Pass</option>
+                      </select>
+                    </>
+                  )}
+                  {bulkForm.action === 'notify' && (
+                    <>
+                      <input className={inputCls} placeholder="Notification title *" value={bulkForm.title} onChange={(e) => setBulkForm((s) => ({ ...s, title: e.target.value }))} />
+                      <input className={inputCls} placeholder="Optional link (e.g. /mock-tests)" value={bulkForm.link} onChange={(e) => setBulkForm((s) => ({ ...s, link: e.target.value }))} />
+                    </>
+                  )}
+                </div>
+                {bulkForm.action === 'notify' && (
+                  <textarea rows={2} className={inputCls} placeholder="Notification message body..." value={bulkForm.body} onChange={(e) => setBulkForm((s) => ({ ...s, body: e.target.value }))} />
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  {bulkForm.action === 'grant_pass' ? (
+                    <label className="flex items-center gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                      <input type="checkbox" className="accent-[#EA580C] w-4 h-4" checked={Boolean(bulkForm.adFree)} onChange={(e) => setBulkForm((s) => ({ ...s, adFree: e.target.checked }))} />
+                      Ad-Free Override for batch
+                    </label>
+                  ) : <span />}
+                  <button
+                    type="button"
+                    className={btnCls + ' !min-h-[38px] !py-1.5 !text-xs'}
+                    disabled={busy === 'bulk-action'}
+                    onClick={() => act('bulk-action', async () => {
+                      const { data, error } = await supabase.rpc('admin_bulk_action', {
+                        p_user_ids: selectedUserIds,
+                        p_action: bulkForm.action,
+                        p_value: Number(bulkForm.value || 0),
+                        p_plan: bulkForm.plan || 'admin_grant',
+                        p_ad_free: Boolean(bulkForm.adFree),
+                        p_title: bulkForm.title || '',
+                        p_body: bulkForm.body || '',
+                        p_link: bulkForm.link || null,
+                      });
+                      if (error) throw error;
+                      setSelectedUserIds([]);
+                      return data;
+                    }, `Bulk action (${bulkForm.action}) applied to ${selectedUserIds.length} user(s).`)}
+                  >
+                    Apply to {selectedUserIds.length} Selected
+                  </button>
+                </div>
+              </div>
+            )}
 
             {crmLoading && <div className={cardCls}><p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">Querying directory…</p></div>}
 
             {!crmLoading && crmRows.map((p) => {
               const adFree = isAdFreeUser(p);
               const isCustomOpen = membershipOpenId === p.id;
+              const isSelected = selectedUserIds.includes(p.id);
               return (
-                <div key={p.id} className={cardCls + ' space-y-3'}>
+                <div key={p.id} className={`${cardCls} space-y-3 ${isSelected ? '!border-[#EA580C] ring-1 ring-[#EA580C]/40' : ''}`}>
                   <div className="flex flex-wrap justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] truncate">{p.full_name || 'Student'}</h3>
+                    <div className="min-w-0 flex items-start gap-2.5">
+                      <input
+                        type="checkbox"
+                        aria-label={`Select ${p.full_name || p.email}`}
+                        className="mt-1 w-4 h-4 accent-[#EA580C] shrink-0 cursor-pointer"
+                        checked={isSelected}
+                        onChange={() => toggleSelectUser(p.id)}
+                      />
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] truncate">{p.full_name || 'Student'}</h3>
                         <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${p.is_pass_pro ? 'bg-[#181B22] text-white' : 'bg-[#EEF2F6] dark:bg-[#1C2230] text-[#5B6570] dark:text-[#94A3B8]'}`}>
                           {p.pass_pro_plan || (p.is_pass_pro ? 'Pass Pro' : 'Free')}
                         </span>
@@ -570,12 +715,13 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         </span>
                       </div>
                       <p className="text-[13px] text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">{p.email}</p>
-                      <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
-                        Exams: {(p.exam_preferences || []).join(', ') || p.target_exam || 'Not selected'}
-                        {p.is_pass_pro && p.pass_pro_expires_at ? ` • Expiry: ${new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}` : ''}
-                        {p.paid_until && new Date(p.paid_until) > new Date() ? ` • Ad-Free until ${new Date(p.paid_until).toLocaleDateString('en-IN')}` : ''}
-                        {' '}• Ref: {p.referral_code || '-'} ({p.referral_count || 0} invites) • Joined: {formatIstDateTime(p.created_at)}
-                      </p>
+                        <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
+                          Exams: {(p.exam_preferences || []).join(', ') || p.target_exam || 'Not selected'}
+                          {p.is_pass_pro && p.pass_pro_expires_at ? ` • Expiry: ${new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}` : ''}
+                          {p.paid_until && new Date(p.paid_until) > new Date() ? ` • Ad-Free until ${new Date(p.paid_until).toLocaleDateString('en-IN')}` : ''}
+                          {' '}• Ref: {p.referral_code || '-'} ({p.referral_count || 0} invites) • Joined: {formatIstDateTime(p.created_at)}
+                        </p>
+                      </div>
                     </div>
                     <div className="flex flex-wrap gap-2 items-start">
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 30, p_plan: 'admin_grant', p_ad_free: false, p_note: 'quick_30d_ads' }); if (error) throw error; }, 'Granted 30d Admin Pass (With Ads).')}>+30d (Ads)</button>
@@ -590,8 +736,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => openMembershipCustom(p)}>
                         <SlidersHorizontal className="inline w-3.5 h-3.5 mr-1" />Custom Plan
                       </button>
-                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => inspectCrmStudent(p.id)}>
-                        <Eye className="inline w-3.5 h-3.5 mr-1" />Details
+                      <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} onClick={() => setStudent360Id(p.id)}>
+                        <Eye className="inline w-3.5 h-3.5 mr-1" />360° View
                       </button>
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_adjust_points', { p_user_id: p.id, p_delta: 100, p_reason: 'admin_bonus' }); if (error) throw error; }, '100 points added.')}>+100 Pts</button>
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs text-[#DC2626]'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: -3650, p_plan: 'free', p_ad_free: false, p_note: 'revoke' }); if (error) throw error; }, 'Pass Pro revoked.')}>Revoke</button>
@@ -675,17 +821,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     </div>
                   )}
 
-                  {inspectedUser?.profile?.id === p.id && (
-                    <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 text-xs text-[#33475C] dark:text-[#CBD5E1] space-y-1">
-                      <p><b>Attempts:</b> {inspectedUser.attempts} • <b>Points Balance:</b> {inspectedUser.points} • <b>Active Pro:</b> {inspectedUser.profile.is_pass_pro ? 'Yes' : 'No'}</p>
-                      {(inspectedUser.recent_attempts || []).map((a, i) => (
-                        <p key={i}>• {a.test_id} — <b>{a.score}/{a.total_marks}</b> ({a.accuracy}%) • {formatIstDateTime(a.created_at)}</p>
-                      ))}
-                      {(inspectedUser.payments || []).map((pay, i) => (
-                        <p key={`p${i}`}>• Payment ₹{pay.amount} • {pay.status} • {pay.plan_key} • {formatIstDateTime(pay.created_at)}</p>
-                      ))}
-                    </div>
-                  )}
                 </div>
               );
             })}
@@ -695,9 +830,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             )}
 
             <div className="flex items-center justify-between gap-3 pt-1">
-              <button className={ghostCls} disabled={crmPage === 0 || crmLoading} onClick={() => setCrmPage((p) => Math.max(0, p - 1))}>Prev Page</button>
+              <button className={ghostCls} disabled={crmPage === 0 || crmLoading} onClick={() => { setCrmPage((p) => Math.max(0, p - 1)); setSelectedUserIds([]); }}>Prev Page</button>
               <span className="text-xs font-bold text-[#5B6570] dark:text-[#94A3B8]">Page {crmPage + 1} of {crmTotalPages}</span>
-              <button className={ghostCls} disabled={crmPage + 1 >= crmTotalPages || crmLoading} onClick={() => setCrmPage((p) => p + 1)}>Next Page</button>
+              <button className={ghostCls} disabled={crmPage + 1 >= crmTotalPages || crmLoading} onClick={() => { setCrmPage((p) => p + 1); setSelectedUserIds([]); }}>Next Page</button>
             </div>
           </section>
         )}
@@ -718,10 +853,67 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   </button>
                 ))}
               </div>
-              <button className={ghostCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'} onClick={() => exportIncomeProofCsv(payments, profiles)}>
-                <Download className="inline w-3.5 h-3.5 mr-1" />Export CSV
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button className={btnCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'} onClick={() => setManualPayOpen((s) => !s)}>
+                  <Plus className="inline w-3.5 h-3.5 mr-1" />Manual Paid Entry
+                </button>
+                <button className={ghostCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'} onClick={() => exportIncomeProofCsv(payments, profiles)}>
+                  <Download className="inline w-3.5 h-3.5 mr-1" />Export CSV
+                </button>
+              </div>
             </div>
+            {manualPayOpen && (
+              <div className={cardCls + ' border-[#EA580C] space-y-3'}>
+                <p className="text-xs font-black uppercase tracking-wider text-[#EA580C]">Add Direct / Manual Paid Transaction (Auto-Activates Ad-Free Pass Pro)</p>
+                <div className="grid sm:grid-cols-3 gap-2">
+                  <input className={inputCls} placeholder="Student registered email *" value={manualPay.email} onChange={(e) => setManualPay((s) => ({ ...s, email: e.target.value }))} />
+                  <input type="number" className={inputCls} placeholder="Amount INR (e.g. 49)" value={manualPay.amount} onChange={(e) => setManualPay((s) => ({ ...s, amount: Number(e.target.value) }))} />
+                  <select className={inputCls} value={manualPay.planKey} onChange={(e) => setManualPay((s) => ({ ...s, planKey: e.target.value }))}>
+                    <option value="pass_pro_annual">Pass Pro Annual</option>
+                    <option value="maha_pack_vip">Maha Pack VIP</option>
+                  </select>
+                  <select className={inputCls} value={manualPay.method} onChange={(e) => setManualPay((s) => ({ ...s, method: e.target.value }))}>
+                    <option value="manual_upi">Direct UPI</option>
+                    <option value="cash">Cash / Offline</option>
+                    <option value="paytm">Paytm / PhonePe</option>
+                    <option value="bank_transfer">Bank IMPS / NEFT</option>
+                  </select>
+                  <input className={inputCls} placeholder="UTR / Ref ID (optional)" value={manualPay.utr} onChange={(e) => setManualPay((s) => ({ ...s, utr: e.target.value }))} />
+                  <input type="number" className={inputCls} placeholder="Days (365)" value={manualPay.days} onChange={(e) => setManualPay((s) => ({ ...s, days: Number(e.target.value) }))} />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                    <input type="checkbox" className="accent-[#EA580C] w-4 h-4" checked={Boolean(manualPay.adFree)} onChange={(e) => setManualPay((s) => ({ ...s, adFree: e.target.checked }))} />
+                    Ad-Free Paid Membership
+                  </label>
+                  <div className="flex gap-2">
+                    <button type="button" className={ghostCls + ' !min-h-[36px] !py-1 !px-3 !text-xs'} onClick={() => setManualPayOpen(false)}>Cancel</button>
+                    <button
+                      type="button"
+                      className={btnCls + ' !min-h-[36px] !py-1 !px-4 !text-xs'}
+                      disabled={busy === 'manual-pay' || !manualPay.email.trim()}
+                      onClick={() => act('manual-pay', async () => {
+                        const { error } = await supabase.rpc('admin_manual_payment', {
+                          p_email: manualPay.email.trim(),
+                          p_amount: Number(manualPay.amount || 49),
+                          p_plan_key: manualPay.planKey,
+                          p_method: manualPay.method,
+                          p_utr: manualPay.utr.trim(),
+                          p_days: Number(manualPay.days || 365),
+                          p_ad_free: Boolean(manualPay.adFree),
+                          p_note: manualPay.note.trim() || 'Manual payment recorded by admin',
+                        });
+                        if (error) throw error;
+                        setManualPayOpen(false);
+                        setManualPay({ email: '', amount: 49, planKey: 'pass_pro_annual', method: 'manual_upi', utr: '', days: 365, adFree: true, note: '' });
+                      }, 'Manual payment recorded & Pass Pro activated!')}
+                    >
+                      Save &amp; Activate
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
             {filteredPayments.map((p) => {
               const utrKey = String(p.utr_or_payment_id || '').trim().toUpperCase();
               const dupCount = utrKey ? (utrCounts[utrKey] || 0) : 0;
@@ -746,6 +938,33 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: false }); if (error) throw error; }, 'Payment rejected.')}><XCircle className="inline w-4 h-4 mr-1" />Reject</button>
                       </div>
                     )}
+                    {p.status === 'approved' && (
+                      <div className="flex flex-wrap items-center gap-2 self-start">
+                        {rollbackConfirmId === p.id ? (
+                          <>
+                            <button
+                              className="min-h-[36px] rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                              disabled={busy === p.id}
+                              onClick={() => act(p.id, async () => {
+                                const { error } = await supabase.rpc('admin_rollback_payment', { p_payment_id: p.id, p_revoke_pro: true, p_status: 'refunded' });
+                                if (error) throw error;
+                                setRollbackConfirmId(null);
+                              }, 'Payment marked refunded & Pass Pro revoked.')}
+                            >
+                              Confirm Refund &amp; Revoke
+                            </button>
+                            <button className={ghostCls + ' !min-h-[36px] !py-1 !px-3 !text-xs'} onClick={() => setRollbackConfirmId(null)}>Cancel</button>
+                          </>
+                        ) : (
+                          <button
+                            className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs text-[#DC2626]'}
+                            onClick={() => setRollbackConfirmId(p.id)}
+                          >
+                            <RotateCcw className="inline w-3.5 h-3.5 mr-1" />Refund / Rollback
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -764,17 +983,29 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-1">{r.reporter_email || 'Guest'} • {new Date(r.created_at).toLocaleString('en-IN')}</p>
                 <div className="flex flex-wrap gap-2 mt-3">
                   {view === 'reports' && (
-                    <button className={btnCls + ' !min-h-[38px] !py-1.5 !text-xs'} onClick={() => {
-                      setPrefillQbank({
-                        question: r.question_preview || r.shift_title || '',
-                        source_ref: r.question_uid || r.id || '',
-                        explanation: r.issue_note || '',
-                        exam: r.exam || 'RRB',
-                      });
-                      open('qbank');
-                    }}>
-                      <Wrench className="inline w-3.5 h-3.5 mr-1" />Fix / Override in QBank →
-                    </button>
+                    <>
+                      <button className={btnCls + ' !min-h-[38px] !py-1.5 !text-xs'} onClick={() => {
+                        setPrefillQbank({
+                          question: r.question_preview || r.shift_title || '',
+                          source_ref: r.question_uid || r.id || '',
+                          explanation: r.issue_note || '',
+                          exam: r.exam || 'RRB',
+                        });
+                        open('qbank');
+                      }}>
+                        <Wrench className="inline w-3.5 h-3.5 mr-1" />Fix / Override in QBank →
+                      </button>
+                      <button className={ghostCls + ' !min-h-[38px] !py-1.5 !text-xs'} onClick={() => {
+                        setPrefillOverride({
+                          question_uid: r.question_uid || '',
+                          question_en: r.question_preview || r.shift_title || '',
+                          explanation_en: r.issue_note || '',
+                        });
+                        open('overrides');
+                      }}>
+                        Live Static Override →
+                      </button>
+                    </>
                   )}
                   {view === 'contributions' && r.reporter_id && [10, 20, 30].map((pts) => (
                     <button key={pts} className={ghostCls} onClick={() => act(r.id + pts, async () => { const { error } = await supabase.rpc('award_contribution_points', { p_report_id: r.id, p_points: pts }); if (error) throw error; }, `${pts} points awarded.`)}>Award {pts}</button>
@@ -832,6 +1063,50 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <button className={btnCls} onClick={() => saveSetting('home_banner', { title: bannerTitle, active: Boolean(bannerTitle.trim()) })}>Save Banner</button>
               <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8]">Live-wired to Homepage carousel &amp; announcement strip via database site_settings.</p>
             </div>
+            <div className={cardCls + ' space-y-3'}>
+              <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">Dynamic Pass Pro Pricing &amp; Flash Sale</h2>
+              <label className="flex items-center gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                <input type="checkbox" className="accent-[#EA580C] w-4 h-4" checked={Boolean(pricingForm.active)} onChange={(e) => setPricingForm((s) => ({ ...s, active: e.target.checked }))} />
+                Enable Live Price Override in Checkout Modal
+              </label>
+              <div className="grid sm:grid-cols-3 gap-2">
+                <input type="number" className={inputCls} placeholder="Pass Pro ₹" value={pricingForm.passProPrice} onChange={(e) => setPricingForm((s) => ({ ...s, passProPrice: e.target.value }))} />
+                <input type="number" className={inputCls} placeholder="Maha Pack ₹" value={pricingForm.mahaPackPrice} onChange={(e) => setPricingForm((s) => ({ ...s, mahaPackPrice: e.target.value }))} />
+                <input className={inputCls} placeholder="Badge (FLASH SALE)" value={pricingForm.flashBadge} onChange={(e) => setPricingForm((s) => ({ ...s, flashBadge: e.target.value }))} />
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button className={btnCls} onClick={() => saveSetting('pricing_config', {
+                  active: Boolean(pricingForm.active),
+                  passProPrice: Number(pricingForm.passProPrice) || 49,
+                  mahaPackPrice: Number(pricingForm.mahaPackPrice) || 149,
+                  flashBadge: pricingForm.flashBadge.trim() || 'FLASH SALE',
+                })}>
+                  Save Dynamic Pricing
+                </button>
+                <button className={ghostCls} onClick={() => {
+                  setPricingForm((s) => ({ ...s, active: false }));
+                  saveSetting('pricing_config', {
+                    active: false,
+                    passProPrice: Number(pricingForm.passProPrice) || 49,
+                    mahaPackPrice: Number(pricingForm.mahaPackPrice) || 149,
+                    flashBadge: pricingForm.flashBadge.trim() || 'FLASH SALE',
+                  });
+                }}>
+                  Disable Sale
+                </button>
+              </div>
+            </div>
+            <div className={cardCls + ' space-y-3'}>
+              <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">Sitewide Maintenance / Emergency Notice</h2>
+              <label className="flex items-center gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                <input type="checkbox" className="accent-[#EA580C] w-4 h-4" checked={Boolean(maintenanceForm.enabled)} onChange={(e) => setMaintenanceForm((s) => ({ ...s, enabled: e.target.checked }))} />
+                Show Live Saffron Strip Across Entire Portal
+              </label>
+              <textarea rows={2} className={inputCls} placeholder="e.g. Server maintenance tonight 11:30 PM - 11:45 PM IST." value={maintenanceForm.message} onChange={(e) => setMaintenanceForm((s) => ({ ...s, message: e.target.value }))} />
+              <button className={btnCls} onClick={() => saveSetting('maintenance', { enabled: Boolean(maintenanceForm.enabled), message: maintenanceForm.message.trim() })}>
+                Save Maintenance Notice
+              </button>
+            </div>
           </section>
         )}
 
@@ -859,6 +1134,27 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
         {view === 'shiftquestions' && <ShiftQuestionAdmin setMsg={setMsg} />}
         {view === 'roles' && <AdminRoleManagementPanel setMsg={setMsg} />}
+        {view === 'overrides' && (
+          <AdminOverridesView
+            user={user}
+            prefill={prefillOverride}
+            onClearPrefill={() => setPrefillOverride(null)}
+            setMsg={setMsg}
+            inputCls={inputCls}
+            btnCls={btnCls}
+            ghostCls={ghostCls}
+            cardCls={cardCls}
+          />
+        )}
+        {view === 'funnel' && (
+          <AdminGrowthFunnelView
+            setMsg={setMsg}
+            onInspectUser={jumpToCrmUser}
+            cardCls={cardCls}
+            btnCls={btnCls}
+            ghostCls={ghostCls}
+          />
+        )}
         {['notify', 'telegram', 'qbank', 'live', 'builder', 'banners', 'coupons', 'student', 'support', 'leaderboard', 'report', 'ai'].includes(view) && (
           <AdminAddons
             view={view}
@@ -873,6 +1169,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           />
         )}
       </div>
+      {student360Id && <AdminStudent360Modal userId={student360Id} onClose={() => setStudent360Id(null)} />}
     </main>
   );
 }

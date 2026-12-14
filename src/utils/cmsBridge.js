@@ -295,3 +295,103 @@ export async function fetchAdminCustomTestsAndQuestions(supabase, { force = fals
     return cachedCustomBundle;
   }
 }
+
+export function applyQuestionOverridesToList(testId = '', questions = [], overrides = []) {
+  if (!Array.isArray(questions) || !questions.length || !Array.isArray(overrides) || !overrides.length) {
+    return questions;
+  }
+  const map = new Map();
+  overrides.forEach((ov) => {
+    if (ov?.question_uid) map.set(String(ov.question_uid).trim(), ov);
+  });
+
+  return questions
+    .map((q, idx) => {
+      if (!q) return q;
+      const qNo = q.shiftQuestionNo ?? q.id ?? (idx + 1);
+      const candidates = [
+        testId ? `${testId}::${qNo}` : '',
+        testId && q.originalId ? `${testId}::${q.originalId}` : '',
+        String(q.uid || ''),
+        String(q._adminId || ''),
+        String(q._sourceRef || ''),
+      ].filter(Boolean);
+
+      const ov = candidates.map((k) => map.get(k)).find(Boolean);
+      if (!ov) return q;
+      if (ov.is_hidden) return null;
+
+      const curQ = normalizeBilingualText(q.question);
+      const curE = normalizeBilingualText(q.explanation);
+      const nextOptsEn = Array.isArray(ov.options_en) && ov.options_en.length >= 2
+        ? ov.options_en
+        : (Array.isArray(q.options?.en) ? q.options.en : Array.isArray(q.options) ? q.options : []);
+      const nextOptsHi = Array.isArray(ov.options_hi) && ov.options_hi.length >= 2
+        ? ov.options_hi
+        : (Array.isArray(q.options?.hi) ? q.options.hi : nextOptsEn);
+
+      return {
+        ...q,
+        _overridden: true,
+        question: {
+          en: ov.question_en || curQ.en,
+          hi: ov.question_hi || ov.question_en || curQ.hi,
+        },
+        options: {
+          en: nextOptsEn,
+          hi: nextOptsHi,
+        },
+        correctIndex: ov.correct_index !== null && ov.correct_index !== undefined
+          ? Number(ov.correct_index)
+          : q.correctIndex,
+        explanation: {
+          en: ov.explanation_en ?? curE.en,
+          hi: ov.explanation_hi ?? ov.explanation_en ?? curE.hi,
+        },
+      };
+    })
+    .filter(Boolean);
+}
+
+let cachedOverrides = { ts: 0, rows: [] };
+export async function fetchQuestionOverrides(supabase, { force = false } = {}) {
+  if (!supabase) return [];
+  if (!force && cachedOverrides.ts > Date.now() - 60_000) return cachedOverrides.rows;
+  try {
+    const { data, error } = await supabase
+      .from('question_overrides')
+      .select('question_uid,test_id,question_no,question_en,question_hi,options_en,options_hi,correct_index,explanation_en,explanation_hi,is_hidden,updated_at')
+      .limit(500);
+    if (!error && Array.isArray(data)) {
+      cachedOverrides = { ts: Date.now(), rows: data };
+    }
+    return cachedOverrides.rows;
+  } catch {
+    return cachedOverrides.rows;
+  }
+}
+
+let cachedSiteOverrides = { ts: 0, value: { pricingConfig: null, maintenance: null, featureFlags: null } };
+export async function fetchSiteOverrides(supabase, { force = false } = {}) {
+  if (!supabase) return cachedSiteOverrides.value;
+  if (!force && cachedSiteOverrides.ts > Date.now() - 60_000) return cachedSiteOverrides.value;
+  try {
+    const { data, error } = await supabase
+      .from('site_settings')
+      .select('key,value')
+      .in('key', ['pricing_config', 'maintenance', 'feature_flags']);
+    if (error || !Array.isArray(data)) return cachedSiteOverrides.value;
+    const map = Object.fromEntries(data.map((x) => [x.key, x.value]));
+    cachedSiteOverrides = {
+      ts: Date.now(),
+      value: {
+        pricingConfig: map.pricing_config || null,
+        maintenance: map.maintenance || null,
+        featureFlags: map.feature_flags || null,
+      },
+    };
+    return cachedSiteOverrides.value;
+  } catch {
+    return cachedSiteOverrides.value;
+  }
+}

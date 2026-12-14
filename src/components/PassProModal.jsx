@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   X, Crown, CheckCircle2, Copy, Check, Smartphone,
   ArrowRight, Clock, AlertCircle, ShieldCheck, LogIn, Gift,
@@ -18,12 +18,14 @@ import {
 } from '../utils/paymentReceiptGenerator';
 import { trackEvent } from '../analytics';
 import { TEST_COUNT_LABEL } from '../constants';
+import { isAdFreeUser } from '../utils/passType';
 
 export default function PassProModal({
   user,
   profile,
   hasPassPro,
   campaignStatus,
+  sitePricing = null,
   initialTab = null,
   initialPlanKey = 'pass_pro_annual',
   onClose,
@@ -32,8 +34,27 @@ export default function PassProModal({
   onNavigateRoute,
 }) {
   const { payments, referral, community } = MONETIZATION_CONFIG;
-  const planCatalog = payments.plans || {};
-  const isPaidPro = Boolean(hasPassPro && profile?.pass_pro_plan === 'paid');
+  const rawPlanCatalog = payments.plans || {};
+  const planCatalog = useMemo(() => {
+    const next = { ...rawPlanCatalog };
+    if (sitePricing?.active) {
+      if (Number(sitePricing.passProPrice) >= 19 && next.pass_pro_annual) {
+        next.pass_pro_annual = {
+          ...next.pass_pro_annual,
+          price: Number(sitePricing.passProPrice),
+          badge: sitePricing.flashBadge || next.pass_pro_annual.badge,
+        };
+      }
+      if (Number(sitePricing.mahaPackPrice) >= 49 && next.maha_pack_vip) {
+        next.maha_pack_vip = {
+          ...next.maha_pack_vip,
+          price: Number(sitePricing.mahaPackPrice),
+        };
+      }
+    }
+    return next;
+  }, [rawPlanCatalog, sitePricing]);
+  const isPaidPro = isAdFreeUser(profile, hasPassPro);
   const resolvedDefaultTab =
     initialTab === 'paid' || initialTab === 'referral'
       ? initialTab

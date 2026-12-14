@@ -913,6 +913,7 @@ export default function App() {
   // Ad-free strictly for verified paid payments (or explicit Admin Ad-Free override).
   // admin_grant (default), points, coupon & referral PRO unlock content WITH ads.
   const isPaidPro = isAdFreeUser(profile, hasPassPro);
+  const [siteOverrides, setSiteOverrides] = useState({ pricingConfig: null, maintenance: null, featureFlags: null });
   const hideAdsForUser = isPaidPro || !authResolved;
 
   const openAuthPrompt = (msg = '') => {
@@ -973,6 +974,13 @@ export default function App() {
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => {
             if (!cancelled && data && data.ok) setPublicStats(data);
+          })
+          .catch(() => {});
+
+        Promise.all([import('./lib/supabaseClient'), import('./utils/cmsBridge')])
+          .then(async ([{ supabase }, { fetchSiteOverrides }]) => {
+            const ov = await fetchSiteOverrides(supabase);
+            if (!cancelled && ov) setSiteOverrides(ov);
           })
           .catch(() => {});
       } catch {}
@@ -2043,6 +2051,11 @@ export default function App() {
       )}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
+      {siteOverrides?.maintenance?.enabled && siteOverrides?.maintenance?.message ? (
+        <div role="status" className="w-full bg-[#EA580C] text-white text-center px-4 py-2 text-xs sm:text-sm font-extrabold">
+          {siteOverrides.maintenance.message}
+        </div>
+      ) : null}
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -2780,6 +2793,7 @@ export default function App() {
             profile={profile}
             hasPassPro={hasPassPro}
             campaignStatus={campaignStatus}
+            sitePricing={siteOverrides?.pricingConfig}
             initialTab={passProInitialTab}
             initialPlanKey={passProInitialPlanKey}
             onClose={() => {
