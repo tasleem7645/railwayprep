@@ -1381,6 +1381,8 @@ export default function App() {
   // Shift 1 / Demo test of EVERY exam & EVERY section is open without login
   const isGuestDemoTest = (test) => {
     if (!test) return false;
+    if (test.accessTier === 'free') return true;
+    if (test.accessTier === 'pass') return false;
     if (test.isFreeDemo) return true;
     if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
       return test.tech3ShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('-s1-');
@@ -1410,7 +1412,7 @@ export default function App() {
 
   // Tier 2: Shifts 2 & 3 of every exam are FREE after login (Lead Capture)
   const isLoginFreeTest = (test) => {
-    if (!test) return false;
+    if (!test || test.accessTier) return false;
     if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
       return test.tech3ShiftNo === 2 || test.tech3ShiftNo === 3;
     }

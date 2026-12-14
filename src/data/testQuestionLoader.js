@@ -48,6 +48,9 @@ function applySourceFilters(raw, spec, rootOverrideSection = null) {
   if (spec.sectionFilter) {
     derived = derived.filter((q) => q.section === spec.sectionFilter);
   }
+  if (spec.chapterFilter) {
+    derived = derived.filter((q) => q.chapter === spec.chapterFilter);
+  }
   if (spec.subSectionFilter) {
     derived = derived.filter((q) => q.subSection === spec.subSectionFilter);
   }
@@ -92,6 +95,15 @@ export async function loadTestQuestions(test) {
     derived = applySourceFilters(raw, source, source.overrideSection || null);
   }
 
+  if (source.dedupe) {
+    const seen = new Set();
+    derived = derived.filter((q) => {
+      const key = String(q.question?.en || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
   if (source.reindex || Array.isArray(source.files)) {
     derived = derived.map((q, idx) => ({ ...q, id: idx + 1, shiftQuestionNo: idx + 1, originalId: q.id }));
   }

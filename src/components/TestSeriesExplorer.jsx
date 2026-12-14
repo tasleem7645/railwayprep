@@ -81,6 +81,7 @@ const TYPE_TILE_META = {
   full: { icon: ClipboardList, tint: TILE_TINTS[1] },
   sectional: { icon: LayoutGrid, tint: TILE_TINTS[2] },
   subject: { icon: BookOpen, tint: TILE_TINTS[3] },
+  chapter: { icon: BookOpen, tint: TILE_TINTS[0] },
 };
 
 const SUBJECT_TILE_META = {
@@ -254,6 +255,11 @@ export default function TestSeriesExplorer({
     () => scopedItems.filter((i) => i.meta?.modeKey === 'sectional'),
     [scopedItems]
   );
+  const chapterItems = useMemo(
+    () => scopedItems.filter((i) => i.meta?.modeKey === 'chapter'),
+    [scopedItems]
+  );
+  const subjectFilterItems = currentSel.modeKey === 'chapter' ? chapterItems : sectionalItems;
   const tradeItems = useMemo(
     () => fullItems.filter((i) => i.test?.tradeKey),
     [fullItems]
@@ -262,12 +268,12 @@ export default function TestSeriesExplorer({
   // Available subjects inside sectionalTests
   const availableSectionals = useMemo(() => {
     const counts = new Map();
-    for (const item of sectionalItems) {
+    for (const item of subjectFilterItems) {
       const k = item.meta?.sectionKey || 'general';
       counts.set(k, (counts.get(k) || 0) + 1);
     }
     return Array.from(counts.entries()).map(([key, count]) => {
-      const subItems = sectionalItems.filter((i) => (i.meta?.sectionKey || 'general') === key);
+      const subItems = subjectFilterItems.filter((i) => (i.meta?.sectionKey || 'general') === key);
       return {
         key,
         count,
@@ -277,7 +283,7 @@ export default function TestSeriesExplorer({
       };
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sectionalItems, attemptSummaries]);
+  }, [subjectFilterItems, attemptSummaries]);
 
   // Trade options inside CBT-2 Part B
   const availableTrades = useMemo(() => {
@@ -306,7 +312,7 @@ export default function TestSeriesExplorer({
       return 'content';
     }
     if (!currentSel.modeKey) return 'type';
-    if (currentSel.modeKey === 'sectional' && availableSectionals.length > 1 && !currentSel.sectionKey) {
+    if (['sectional', 'chapter'].includes(currentSel.modeKey) && availableSectionals.length > 1 && !currentSel.sectionKey) {
       return 'subject';
     }
     return 'content';
@@ -333,12 +339,12 @@ export default function TestSeriesExplorer({
       return tradeItems.filter((i) => i.test?.tradeKey === currentSel.tradeKey);
     }
     if (currentSel.modeKey === 'full') return fullItems;
-    if (currentSel.modeKey === 'sectional') {
-      if (!currentSel.sectionKey || currentSel.sectionKey === 'all') return sectionalItems;
-      return sectionalItems.filter((i) => i.meta?.sectionKey === currentSel.sectionKey);
+    if (currentSel.modeKey === 'sectional' || currentSel.modeKey === 'chapter') {
+      if (!currentSel.sectionKey || currentSel.sectionKey === 'all') return subjectFilterItems;
+      return subjectFilterItems.filter((i) => i.meta?.sectionKey === currentSel.sectionKey);
     }
     return scopedItems;
-  }, [step, selectedStage, tradeItems, currentSel.tradeKey, currentSel.modeKey, currentSel.sectionKey, fullItems, sectionalItems, scopedItems]);
+  }, [step, selectedStage, tradeItems, currentSel.tradeKey, currentSel.modeKey, currentSel.sectionKey, fullItems, subjectFilterItems, scopedItems]);
 
   const displayedItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -398,7 +404,7 @@ export default function TestSeriesExplorer({
         updateSel({ tradeKey: null });
         return;
       }
-      if (currentSel.modeKey === 'sectional' && availableSectionals.length > 1) {
+      if (['sectional', 'chapter'].includes(currentSel.modeKey) && availableSectionals.length > 1) {
         updateSel({ sectionKey: null });
         return;
       }
@@ -455,7 +461,7 @@ export default function TestSeriesExplorer({
     if (step === 'content') {
       if (selectedStage?.isCbatSimulator) return 'Select Stage';
       if (selectedStage?.isTradeStage || tradeItems.length > 0) return 'Select Trade';
-      if (currentSel.modeKey === 'sectional' && availableSectionals.length > 1) return 'Select Subject';
+      if (['sectional', 'chapter'].includes(currentSel.modeKey) && availableSectionals.length > 1) return 'Select Subject';
       return 'Select Test Type';
     }
     return 'All Exams';
@@ -470,6 +476,7 @@ export default function TestSeriesExplorer({
     else if (selectedYear) parts.push(selectedYear.shortLabel || selectedYear.label);
     if (currentSel.modeKey === 'full' && !selectedStage?.isTradeStage) parts.push('Full Mock Papers');
     else if (currentSel.modeKey === 'sectional') parts.push('Sectional Tests');
+    else if (currentSel.modeKey === 'chapter') parts.push('Chapter-wise Sets');
     else if (currentSel.modeKey === 'subject') parts.push('Subject / Chapter Practice');
     if (currentSel.sectionKey === 'all') parts.push('All Subjects');
     else if (currentSel.sectionKey) parts.push(SECTION_LABELS[currentSel.sectionKey]?.label || currentSel.sectionKey);
@@ -657,6 +664,25 @@ export default function TestSeriesExplorer({
       });
     }
 
+    if (allowed.includes('chapter') && chapterItems.length > 0) {
+      tiles.push({
+        icon: TYPE_TILE_META.chapter.icon,
+        tint: TYPE_TILE_META.chapter.tint,
+        title: 'Chapter-wise Sets',
+        desc: tileDesc({
+          count: chapterItems.length,
+          countLabel: 'chapter-wise sets',
+          freeCount: freeCountOf(chapterItems),
+          detail: 'Chapter-wise practice from every shift',
+        }),
+        progress: bucketProgress(chapterItems),
+        onClick: () => updateSel({
+          modeKey: 'chapter',
+          sectionKey: null,
+        }),
+      });
+    }
+
     if (allowed.includes('subject') && (fullItems.length > 0 || isCatalogWarming)) {
       tiles.push({
         icon: TYPE_TILE_META.subject.icon,
@@ -676,21 +702,23 @@ export default function TestSeriesExplorer({
       },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedStage, fullItems, sectionalItems, availableSectionals, attemptSummaries]);
+  }, [selectedStage, fullItems, sectionalItems, chapterItems, availableSectionals, attemptSummaries]);
 
   // Step 5A Groups: Subject Boxes (for Sectional Tests)
   const subjectHubGroups = useMemo(() => {
     const groups = [
       {
         label: 'Select Subject',
-        desc: 'Each box opens only sectional tests for that subject.',
+        desc: currentSel.modeKey === 'chapter'
+          ? 'Each box opens only chapter-wise sets for that subject.'
+          : 'Each box opens only sectional tests for that subject.',
         tiles: availableSectionals.map((sec) => ({
           icon: (SUBJECT_TILE_META[sec.key] || SUBJECT_TILE_META.general).icon,
           tint: (SUBJECT_TILE_META[sec.key] || SUBJECT_TILE_META.general).tint,
           title: sec.label,
           desc: tileDesc({
             count: sec.count,
-            countLabel: 'sectional tests',
+            countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'sectional tests',
             freeCount: sec.freeCount,
           }),
           progress: sec.progress,
@@ -705,13 +733,13 @@ export default function TestSeriesExplorer({
           {
             icon: SUBJECT_TILE_META.all.icon,
             tint: SUBJECT_TILE_META.all.tint,
-            title: 'All Sectional Subjects',
+            title: currentSel.modeKey === 'chapter' ? 'All Chapter-wise Subjects' : 'All Sectional Subjects',
             desc: tileDesc({
-              count: sectionalItems.length,
-              countLabel: 'sectional tests',
-              freeCount: freeCountOf(sectionalItems),
+              count: subjectFilterItems.length,
+              countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'sectional tests',
+              freeCount: freeCountOf(subjectFilterItems),
             }),
-            progress: bucketProgress(sectionalItems),
+            progress: bucketProgress(subjectFilterItems),
             onClick: () => updateSel({ sectionKey: 'all' }),
           },
         ],
@@ -719,7 +747,7 @@ export default function TestSeriesExplorer({
     }
     return groups;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [availableSectionals, sectionalItems, attemptSummaries]);
+  }, [availableSectionals, subjectFilterItems, currentSel.modeKey, attemptSummaries]);
 
   // Step 5B Groups: 15 ITI Trade Boxes (for ALP CBT-2 Part B)
   const tradeHubGroups = useMemo(() => {

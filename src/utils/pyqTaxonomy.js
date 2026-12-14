@@ -27,7 +27,13 @@ export const EXAM_HIERARCHY = [
         key: 'alp-cbt2-a',
         label: 'CBT-2 Part A • Jul 2026 · 100 Qs (2 Shifts)',
         shortLabel: 'CBT-2 Part A',
-        filter: (t) => t.stage === 'CBT-2' && t.category !== 'sectional',
+        filter: (t) => t.stage === 'CBT-2' && t.examYear !== 'alp-2024-cbt2' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+      {
+        key: 'alp-cbt2-a-2024',
+        label: 'CBT-2 Part A 2024 • May 2025 · CEN 01/2024 (4 Shifts)',
+        shortLabel: 'CBT-2 Part A 2024',
+        filter: (t) => t.examYear === 'alp-2024-cbt2' && t.category === 'official',
       },
       {
         key: 'alp-cbt2-b',

@@ -40,8 +40,8 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-2 Part A (Merit Decider)',
         shortLabel: 'CBT-2 Part A',
         patternInfo: '100 Qs • 90 Mins • Basic Science & Engg + Maths + Reasoning + GA',
-        years: ['2025'],
-        modes: ['full', 'sectional', 'subject'],
+        years: ['2025', '2024'],
+        modes: ['full', 'sectional', 'chapter', 'subject'],
       },
       {
         key: 'cbt2-b',
@@ -74,6 +74,12 @@ export const EXAM_CATALOG_DEFS = [
         label: '2025–26 Exam Cycle (CEN 01/2024)',
         shortLabel: '2025 (CEN 01/24)',
         subtitle: 'Feb–Jul 2026 CBT-1, CBT-2 Part A & 15 ITI Trades',
+      },
+      {
+        key: '2024',
+        label: '2024 Exam Cycle (CEN 01/2024)',
+        shortLabel: '2024 (CEN 01/24)',
+        subtitle: 'CBT-2 Part A held 02 & 06 May 2025 • 4 Full Shifts + Sectionals + Chapter-wise Sets',
       },
     ],
   },
@@ -192,14 +198,14 @@ export function resolveSectionKey(test) {
   if (test.stage === 'CBT-2 Part B' || test.category === 'cbt2-part-b') {
     return test.tradeKey || test.tradeType || 'trade';
   }
-  if (test.category !== 'sectional') {
+  if (test.category !== 'sectional' && test.category !== 'chapter-wise') {
     return 'full';
   }
   const id = String(test.id || '').toLowerCase();
   const title = String(test.title || '').toLowerCase();
   const sec = String(test.section || test.sections?.[0]?.name || test.sections?.[0] || '').toLowerCase();
 
-  if (id.includes('sec-bse') || title.includes('basic science')) return 'bse';
+  if (id.includes('sec-bse') || title.includes('basic science') || sec.includes('basic science')) return 'bse';
   if (id.includes('maths') || title.includes('mathematics') || sec.includes('math')) return 'maths';
   if (id.includes('reasoning') || title.includes('reasoning') || sec.includes('reason') || sec.includes('intelligence')) return 'reasoning';
   if (id.includes('sec-gk') || id.includes('-gk') || title.includes('gk & general science') || sec.includes('static gk')) return 'gk';
@@ -214,9 +220,14 @@ export function classifyCatalogTest(test) {
   const ey = String(test.examYear || '');
   const examName = String(test.exam || '');
   const stage = String(test.stage || '');
-  const isSectional = test.category === 'sectional';
-  const modeKey = isSectional ? 'sectional' : 'full';
+  const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+
+  // CEN 01/2024 CBT-2 Part A (held May 2025) stays in the 2024 cycle,
+  // separate from the 2025 and 2026 ALP cycles.
+  if (ey === 'alp-2024-cbt2' || String(test.id || '').startsWith('rrb-alp-2024-cbt2-')) {
+    return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-a', modeKey, sectionKey };
+  }
 
   if (ey === 'groupd-2025' || examName.includes('Group D')) {
     return { examKey: 'groupd', yearKey: '2025', cbtKey: 'level1', modeKey, sectionKey };
@@ -321,6 +332,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'cbt2-part-b' || k === 'alp-cbt2-b') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-b', modeKey: 'full', sectionKey: null, tradeKey: null };
   }
+  if (k === 'alp-2024-cbt2' || k === 'alp-2024') {
+    return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt2-a', modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'cbt2' || k === 'alp-cbt2-a') {
     return { examKey: 'alp', yearKey: '2025', cbtKey: 'cbt2-a', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -389,8 +403,11 @@ export function normalizeSelection(raw) {
   if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {
     yearKey = null;
   }
-  if (stageObj && !stageObj.isCbatSimulator && cbtKey && (cbtKey === 'cbt2-a' || cbtKey === 'cbt2-b')) {
+  if (stageObj && !stageObj.isCbatSimulator && cbtKey === 'cbt2-b') {
     yearKey = '2025';
+  }
+  if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
+    yearKey = null;
   }
   if (!yearKey && def.years.length === 1) {
     yearKey = def.years[0].key;
@@ -402,7 +419,7 @@ export function normalizeSelection(raw) {
     modeKey = 'cbat';
   } else if (stageObj?.isTradeStage && !modeKey) {
     modeKey = 'full';
-  } else if (modeKey && !['all', 'full', 'sectional', 'subject', 'cbat'].includes(modeKey)) {
+  } else if (modeKey && !['all', 'full', 'sectional', 'chapter', 'subject', 'cbat'].includes(modeKey)) {
     modeKey = null;
   }
 
@@ -411,7 +428,7 @@ export function normalizeSelection(raw) {
     cbtKey,
     yearKey,
     modeKey,
-    sectionKey: (modeKey === 'sectional' || modeKey === 'all') ? raw.sectionKey || null : null,
+    sectionKey: (modeKey === 'sectional' || modeKey === 'chapter' || modeKey === 'all') ? raw.sectionKey || null : null,
     tradeKey: (stageObj?.isTradeStage || cbtKey === 'cbt2-b') ? raw.tradeKey || null : null,
   };
 }

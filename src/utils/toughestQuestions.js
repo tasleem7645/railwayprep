@@ -142,7 +142,7 @@ export function catalogShiftTests(railwayTests = [], examPreset = '') {
   const preset = TOUGHEST_EXAMS.find((p) => p.id === examPreset);
   if (!preset) return [];
   return (railwayTests || []).filter((t) => {
-    if (!t?.questionSource || t.category === 'sectional') return false;
+    if (!t?.questionSource || t.category === 'sectional' || t.category === 'chapter-wise') return false;
     if (t.examYear && preset.examYear && t.examYear === preset.examYear) return true;
     const hay = `${t.exam || ''} ${t.title || ''}`.toLowerCase();
     return preset.exam && hay.includes(preset.exam.replace(/^RRB /, '').toLowerCase().split(' ')[0]);

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="450" viewBox="0 0 720 450" role="img">
+<style>text{font-family:Arial,'Noto Sans Devanagari',sans-serif;fill:#102a43} .t{font-size:25px;font-weight:700} .l{font-size:21px} .s{font-size:18px} .n{font-size:23px;font-weight:700} .axis{stroke:#64748b;stroke-width:2} .grid{stroke:#dbe4ee;stroke-width:1.5} .line{stroke:#102a43;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}</style>
+<rect width="100%" height="100%" rx="18" fill="#ffffff"/><path d="M170 150h380a75 75 0 0 1 0 150H170a75 75 0 0 1 0-150z" fill="none" stroke="#102a43" stroke-width="4"/>
+<circle cx="170" cy="225" r="43" fill="none" stroke="#102a43" stroke-width="3"/><circle cx="550" cy="225" r="43" fill="none" stroke="#102a43" stroke-width="3"/>
+<path d="M95 225h530M170 105v240M550 105v240" stroke="#102a43" stroke-width="2" stroke-dasharray="18 8 3 8"/>
+<path d="M170 390h380M170 375v30M550 375v30" class="line"/><path d="M170 390l22-8v16zM550 390l-22-8v16z" fill="#102a43"/><text x="360" y="380" text-anchor="middle" class="t">35</text>
+<path d="M105 150v150M90 150h30M90 300h30" class="line"/><text x="62" y="235" text-anchor="middle" class="t" transform="rotate(-90 62 235)">15</text>
+<text x="610" y="105" class="t">Ø8</text><path d="M585 120l-25 35" class="line"/></svg>

@@ -1,0 +1,3428 @@
+[
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Resistance",
+    "question": {
+      "en": "The resistance of a metallic wire is R. If the radius of the metallic wire is reduced to half of its initial value while keeping all other parameters the same, the new resistance becomes ______.",
+      "hi": "एक धातु के तार का प्रतिरोध R है। यदि अन्य सभी पैरामीटर समान रखते हुए धातु के तार की त्रिज्या को उसकी प्रारंभिक त्रिज्या से आधा कर दिया जाए, तो नया प्रतिरोध ______ हो जाता है।"
+    },
+    "options": {
+      "en": [
+        "4R",
+        "R/2",
+        "R/4",
+        "2R"
+      ],
+      "hi": [
+        "4R",
+        "R/2",
+        "R/4",
+        "2R"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Electricity – Resistance",
+      "keyConcept": "Electricity – Resistance",
+      "en": "R = ρL/A and A = πr². Halving r makes A one-fourth, so resistance becomes 4R.",
+      "hi": "R = ρL/A तथा A = πr² है। त्रिज्या आधी करने पर क्षेत्रफल एक-चौथाई रह जाता है, इसलिए प्रतिरोध 4R हो जाता है।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work, Power and Energy — Potential Energy",
+    "question": {
+      "en": "Calculate the energy possessed by an object of mass 10 kg when it is raised to a height of 5 m from the ground. Given: g = 9.8 m/s².",
+      "hi": "जब 10 kg द्रव्यमान वाली किसी वस्तु को धरातल से 5 m की ऊंचाई तक उठाया जाता है, तो इस वस्तु में निहित ऊर्जा की गणना कीजिए। g = 9.8 m s-2 लीजिए।"
+    },
+    "options": {
+      "en": [
+        "450 J",
+        "400 J",
+        "500 J",
+        "490 J"
+      ],
+      "hi": [
+        "450 J",
+        "400 J",
+        "500 J",
+        "490 J"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Work, Power and Energy – Potential Energy",
+      "keyConcept": "Work, Power and Energy – Potential Energy",
+      "en": "Potential energy = mgh = 10 × 9.8 × 5 = 490 J.",
+      "hi": "स्थितिज ऊर्जा = mgh = 10 × 9.8 × 5 = 490 J है।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Computer Awareness — Browser Security",
+    "question": {
+      "en": "Which of the following steps is essential when configuring a web browser to enhance both security and privacy for a user?",
+      "hi": "किसी उपयोगकर्ता के लिए सुरक्षा और गोपनीयता दोनों को बढ़ाने के लिए वेब ब्राउज़र को कॉन्फ़िगर करते समय निम्नलिखित में से कौन-सा स्टेप आवश्यक होता है?"
+    },
+    "options": {
+      "en": [
+        "Enabling pop-ups for all websites to improve user experience",
+        "Setting the homepage to a frequently visited website for quick access",
+        "Configuring the browser to block third-party cookies and enabling HTTPS-only mode",
+        "Disabling the browser's cache to improve website loading times"
+      ],
+      "hi": [
+        "उपयोगकर्ता अनुभव को बेहतर बनाने के लिए सभी वेबसाइटों के पॉप-अप को इनेबल करना",
+        "त्वरित एक्सेस के लिए होमपेज को अक्सर देखी जाने वाली वेबसाइट पर सेट करना",
+        "ब्राउज़र को तृतीय-पक्ष कुकीज़ (third-party cookies) को ब्लॉक करने और HTTPS-only मोड को इनेबल करने के लिए कॉन्फ़िगर करना",
+        "वेबसाइट लोडिंग समय को बेहतर बनाने के लिए ब्राउज़र के कैश को डिजेबल करना"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Computer Awareness – Browser Security",
+      "keyConcept": "Computer Awareness – Browser Security",
+      "en": "Blocking third-party cookies and using HTTPS-only mode protects privacy and encrypts connections.",
+      "hi": "तृतीय-पक्ष कुकीज़ ब्लॉक करना और HTTPS-only मोड उपयोग करना गोपनीयता की रक्षा करता है तथा कनेक्शन को एन्क्रिप्ट करता है।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 4,
+    "shiftQuestionNo": 4,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Units and Measurements — SI Units",
+    "question": {
+      "en": "How many base units are given in the SI system?",
+      "hi": "SI पद्धति में कितने मूल मात्रक दिए गए हैं?"
+    },
+    "options": {
+      "en": [
+        "9",
+        "3",
+        "11",
+        "7"
+      ],
+      "hi": [
+        "9",
+        "3",
+        "11",
+        "7"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Units and Measurements – SI Units",
+      "keyConcept": "Units and Measurements – SI Units",
+      "en": "The SI system has seven base units.",
+      "hi": "SI पद्धति में सात मूल मात्रक होते हैं।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 5,
+    "shiftQuestionNo": 5,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given series? 87 118 149 ? 211 242",
+      "hi": "दी गई शृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 87 118 149 ? 211 242"
+    },
+    "options": {
+      "en": [
+        "199",
+        "171",
+        "188",
+        "180"
+      ],
+      "hi": [
+        "199",
+        "171",
+        "188",
+        "180"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Number Series",
+      "keyConcept": "Number Series",
+      "en": "Each term increases by 31, so 149 + 31 = 180.",
+      "hi": "प्रत्येक पद 31 बढ़ता है, इसलिए 149 + 31 = 180 है।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time, Speed and Distance",
+    "question": {
+      "en": "A boy goes to school at a speed of 5 km/hr. He returns at a speed of 14 km/hr. He takes a total of 8 hours for both going to school and returning. The distance (in km) between his home and school is:",
+      "hi": "एक लड़का 5 km/hr की चाल से विद्यालय जाता है। वह 14 km/hr की चाल से वापस घर आ जाता है। उसे विद्यालय जाने और वापस घर आने में कुल 8 घंटे लगते हैं। उसके घर और विद्यालय के बीच की दूरी (km में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "28.6",
+        "29.5",
+        "31",
+        "27"
+      ],
+      "hi": [
+        "28.6",
+        "29.5",
+        "31",
+        "27"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Time, Speed and Distance",
+      "keyConcept": "Time, Speed and Distance",
+      "en": "If distance is d km, d/5 + d/14 = 8, giving d ≈ 29.5 km.",
+      "hi": "यदि दूरी d km है, तो d/5 + d/14 = 8 है, जिससे d ≈ 29.5 km मिलता है।"
+    },
+    "chapter": "Time, Speed and Distance"
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Lines",
+    "question": {
+      "en": "A line in an engineering drawing is the ____________.",
+      "hi": "इंजीनियरिंग ड्राइंग में एक रेखा, ____________ है/हैं।"
+    },
+    "options": {
+      "en": [
+        "closed curve where all points are the same distance from a fixed centre point",
+        "three-dimensional object with length, breadth, and height",
+        "dimensionless location in space or on a drawing sheet that has no width, height, or depth",
+        "one-dimensional figure, which has length but no width"
+      ],
+      "hi": [
+        "बंद वक्र होती है जहां सभी बिंदु एक निश्चित केंद्र बिंदु से समान दूरी पर होते",
+        "लंबाई, चौड़ाई और ऊंचाई वाली त्रि-विमीय वस्तु होती",
+        "स्पेस में या ड्राइंग शीट पर विमाहीन स्थान है जिसमें कोई चौड़ाई, ऊंचाई या गहराई नहीं होती",
+        "एक-विमीय आकृति है, जिसमें लंबाई तो होती है लेकिन चौड़ाई नहीं होती"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Engineering Drawing – Lines",
+      "keyConcept": "Engineering Drawing – Lines",
+      "en": "A line is one-dimensional: it has length but no width.",
+      "hi": "रेखा एक-विमीय होती है: इसमें लंबाई होती है, लेकिन चौड़ाई नहीं होती।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 8,
+    "shiftQuestionNo": 8,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Trains — Relative Speed",
+    "question": {
+      "en": "Two trains of lengths 155 m and 160 m are running at speeds of 74 km/hr and 52 km/hr, respectively, on parallel tracks in opposite directions. In how many seconds will they pass each other?",
+      "hi": "155 m और 160 m लंबी दो ट्रेनें समांतर पटरियों पर विपरीत दिशाओं में क्रमशः 74 km/hr और 52 km/hr की चाल से चल रही हैं। वे एक-दूसरे को कितने सेकंड में पार करेंगी?"
+    },
+    "options": {
+      "en": [
+        "7 seconds",
+        "18 seconds",
+        "14 seconds",
+        "9 seconds"
+      ],
+      "hi": [
+        "7 सेकंड",
+        "18 सेकंड",
+        "14 सेकंड",
+        "9 सेकंड"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Trains – Relative Speed",
+      "keyConcept": "Trains – Relative Speed",
+      "en": "Relative speed = 126 km/h = 35 m/s. Time = (155 + 160)/35 = 9 seconds.",
+      "hi": "सापेक्ष चाल = 126 km/h = 35 m/s है। समय = (155 + 160)/35 = 9 सेकंड है।"
+    },
+    "chapter": "Time, Speed and Distance"
+  },
+  {
+    "id": 9,
+    "shiftQuestionNo": 9,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage — Income and Expenditure",
+    "question": {
+      "en": "A person saves 50% of his income. If his expenditure is ₹640, then his income (in ₹) is:",
+      "hi": "एक व्यक्ति अपनी आय का 50% बचत करता है। यदि उसका व्यय ₹640 है, तो उसकी आय (₹ में) कितनी है?"
+    },
+    "options": {
+      "en": [
+        "600",
+        "1,320",
+        "1,280",
+        "560"
+      ],
+      "hi": [
+        "600",
+        "1,320",
+        "1,280",
+        "560"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Percentage – Income and Expenditure",
+      "keyConcept": "Percentage – Income and Expenditure",
+      "en": "Expenditure is 50% of income, so income = 640 × 2 = ₹1,280.",
+      "hi": "व्यय आय का 50% है, इसलिए आय = 640 × 2 = ₹1,280 है।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 10,
+    "shiftQuestionNo": 10,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration — Volume of a Hall",
+    "question": {
+      "en": "Practice replacement question: A rectangular hall is 70 m long and 40 m wide. Painting its four walls costs ₹11,000 at ₹10 per m². Find the volume of the hall.",
+      "hi": "अभ्यास हेतु प्रतिस्थापन प्रश्न: एक आयताकार हॉल 70 m लंबा और 40 m चौड़ा है। उसकी चारों दीवारों को ₹10 प्रति m² की दर से पेंट करने की लागत ₹11,000 है। हॉल का आयतन ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "12,600 m³",
+        "14,000 m³",
+        "15,400 m³",
+        "11,200 m³"
+      ],
+      "hi": [
+        "12,600 m³",
+        "14,000 m³",
+        "15,400 m³",
+        "11,200 m³"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Wall area = 2(l+b)h.",
+      "keyConcept": "Mensuration – Volume of a Hall",
+      "en": "Wall area = 1,100 m² and perimeter = 220 m, so height = 5 m. Volume = 70 × 40 × 5 = 14,000 m³. Correct answer: 14,000 m³.",
+      "hi": "दीवारों का क्षेत्रफल = 1,100 m² और परिमाप = 220 m है, इसलिए ऊंचाई = 5 m है। आयतन = 70 × 40 × 5 = 14,000 m³ है। सही उत्तर: 14,000 m³।"
+    },
+    "_replacement": true,
+    "chapter": "Mensuration and Geometry"
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Discount",
+    "question": {
+      "en": "The list price of an article is ₹5,000 and a discount of 70% is offered on the list price. What additional discount per cent on the already discounted price must be offered to a customer to bring the net selling price to ₹1,275?",
+      "hi": "किसी वस्तु का अंकित मूल्य ₹5,000 है तथा अंकित मूल्य पर 70% की छूट दी जाती है। नेट विक्रय मूल्य ₹1,275 तक लाने के लिए ग्राहक को पहले दी गई छूट के बाद मूल्य पर कितने प्रतिशत की अतिरिक्त छूट दी जानी चाहिए?"
+    },
+    "options": {
+      "en": [
+        "18%",
+        "15%",
+        "16%",
+        "10%"
+      ],
+      "hi": [
+        "18%",
+        "15%",
+        "16%",
+        "10%"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Discount",
+      "keyConcept": "Discount",
+      "en": "After 70% discount the price is ₹1,500. To reach ₹1,275, a further ₹225, i.e. 15%, discount is needed.",
+      "hi": "70% छूट के बाद मूल्य ₹1,500 है। ₹1,275 तक पहुँचने के लिए ₹225 अर्थात 15% की अतिरिक्त छूट चाहिए।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Workshop Practice — 5S",
+    "question": {
+      "en": "Which of the following is NOT one of the 5S principles?",
+      "hi": "निम्नलिखित में से कौन-सा 5S सिद्धांतों में से एक नहीं है?"
+    },
+    "options": {
+      "en": [
+        "Supervise",
+        "Standardise",
+        "Sustain",
+        "Sort"
+      ],
+      "hi": [
+        "सुपरवाइज़ (Supervise)",
+        "स्टैंडर्डाइज़ (Standardise)",
+        "सस्टेन (Sustain)",
+        "सॉर्ट (Sort)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Practice – 5S",
+      "keyConcept": "Workshop Practice – 5S",
+      "en": "The 5S principles are Sort, Set in order, Shine, Standardise and Sustain; Supervise is not one of them.",
+      "hi": "5S सिद्धांत Sort, Set in order, Shine, Standardise और Sustain हैं; Supervise इनमें से एक नहीं है।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Absorption of Radiation",
+    "question": {
+      "en": "Two containers, one painted black and the other painted white, have been kept in sunlight for one hour in the afternoon. Choose the correct observation.",
+      "hi": "दो पात्र, जिनमें से एक को काले रंग से तथा दूसरे को सफेद रंग से रंगा गया है, दोपहर में एक घंटे के लिए धूप में रखे गए हैं। सही प्रेक्षण का चयन कीजिए।"
+    },
+    "options": {
+      "en": [
+        "Both containers become equally hot.",
+        "The black container becomes hotter than the white container.",
+        "There is no effect on either container.",
+        "The white container becomes hotter than the black container."
+      ],
+      "hi": [
+        "दोनों पात्र समान रूप से गर्म हो जाते हैं।",
+        "काला पात्र, सफेद पात्र की तुलना में अधिक गर्म हो जाता है।",
+        "किसी भी पात्र पर कोई प्रभाव नहीं पड़ता है।",
+        "सफेद पात्र, काले पात्र की तुलना में अधिक गर्म हो जाता है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Heat – Absorption of Radiation",
+      "keyConcept": "Heat – Absorption of Radiation",
+      "en": "A black surface absorbs more heat radiation than a white surface, so the black container becomes hotter.",
+      "hi": "काली सतह सफेद सतह की तुलना में अधिक ऊष्मा विकिरण अवशोषित करती है, इसलिए काला पात्र अधिक गर्म हो जाता है।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given series? 17 29 41 59 77 101 125 ?",
+      "hi": "दी गई शृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 17 29 41 59 77 101 125 ?"
+    },
+    "options": {
+      "en": [
+        "161",
+        "149",
+        "175",
+        "155"
+      ],
+      "hi": [
+        "161",
+        "149",
+        "175",
+        "155"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Number Series",
+      "keyConcept": "Number Series",
+      "en": "Differences are 12, 12, 18, 18, 24, 24, so the next difference is 30: 125 + 30 = 155.",
+      "hi": "अंतर 12, 12, 18, 18, 24, 24 हैं, इसलिए अगला अंतर 30 होगा: 125 + 30 = 155 है।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Motion — Average Velocity",
+    "question": {
+      "en": "Simran rides a distance of 60 m in one minute and then returns along the same straight path. The average velocity of her ride is _____.",
+      "hi": "सिमरन एक मिनट में 60 m की दूरी तय करती है और फिर उसी सीधे रास्ते से वापस आती है। उसकी यात्रा का औसत वेग ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1 m/s",
+        "60 m/s",
+        "2 m/s",
+        "0 m/s"
+      ],
+      "hi": [
+        "1 m/s",
+        "60 m/s",
+        "2 m/s",
+        "0 m/s"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Motion – Average Velocity",
+      "keyConcept": "Motion – Average Velocity",
+      "en": "She returns to the starting point, so displacement is zero and average velocity is 0 m/s.",
+      "hi": "वह प्रारंभिक बिंदु पर वापस आ जाती है, इसलिए विस्थापन शून्य है और औसत वेग 0 m/s है।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "HCF and LCM",
+    "question": {
+      "en": "The HCF of two numbers is 62, and the other two factors in the LCM are 7 and 9. Which of the options given below can be a possible value of the smaller of the two numbers?",
+      "hi": "दो संख्याओं के म.स.प. (HCF) का मान 62 है, तथा इनके ल.स.प. (LCM) के अन्य दो गुणनखंड 7 और 9 हैं। दो संख्याओं में से छोटी संख्या का संभावित मान नीचे दिए गए विकल्पों में से कौन-सा हो सकता है?"
+    },
+    "options": {
+      "en": [
+        "433",
+        "434",
+        "431",
+        "432"
+      ],
+      "hi": [
+        "433",
+        "434",
+        "431",
+        "432"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "HCF and LCM",
+      "keyConcept": "HCF and LCM",
+      "en": "The numbers are 62 × 7 = 434 and 62 × 9 = 558, so the smaller number is 434.",
+      "hi": "संख्याएँ 62 × 7 = 434 और 62 × 9 = 558 हैं, इसलिए छोटी संख्या 434 है।"
+    },
+    "chapter": "Number System and Simplification"
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration — Cuboid",
+    "question": {
+      "en": "The areas of three adjacent faces of a solid cuboid are 162 cm², 144 cm² and 50 cm². What is the volume (in cm³) of the cuboid?",
+      "hi": "एक ठोस घनाभ के तीन आसन्न फलकों का क्षेत्रफल 162 cm², 144 cm² और 50 cm² है। घनाभ का आयतन (cm³ में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1365",
+        "805",
+        "833",
+        "1080"
+      ],
+      "hi": [
+        "1365",
+        "805",
+        "833",
+        "1080"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Mensuration – Cuboid",
+      "keyConcept": "Mensuration – Cuboid",
+      "en": "Volume = √(162 × 144 × 50) = √1,166,400 = 1080 cm³.",
+      "hi": "आयतन = √(162 × 144 × 50) = √1,166,400 = 1080 cm³ है।"
+    },
+    "chapter": "Mensuration and Geometry"
+  },
+  {
+    "id": 18,
+    "shiftQuestionNo": 18,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Conductors and Insulators",
+    "question": {
+      "en": "Which of the following is a poor conductor of heat?",
+      "hi": "ऊष्मा का कुचालक निम्नलिखित में से कौन है?"
+    },
+    "options": {
+      "en": [
+        "Wool",
+        "Copper",
+        "Steel spoon",
+        "Aluminium rod"
+      ],
+      "hi": [
+        "ऊन",
+        "तांबा",
+        "स्टील की चम्मच",
+        "ऐलुमिनियम छड़"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Heat – Conductors and Insulators",
+      "keyConcept": "Heat – Conductors and Insulators",
+      "en": "Wool is a poor conductor (insulator) of heat, unlike copper, steel and aluminium.",
+      "hi": "तांबा, स्टील और ऐलुमिनियम के विपरीत ऊन ऊष्मा का कुचालक (ऊष्मारोधी) है।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Scheduling — Days of the Week",
+    "question": {
+      "en": "Each of I, J, K, L, U, V and W has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. J has the exam on Friday. Only two people have the exam between V and J. Only four people have the exam between L and V. U has the exam immediately after W. K does not have the exam on Monday. How many people have the exam before K and after I?",
+      "hi": "I, J, K, L, U, V और W में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन है। J की परीक्षा शुक्रवार को है। V और J के बीच केवल दो व्यक्तियों की परीक्षा है। L और V के बीच केवल चार व्यक्तियों की परीक्षा है। U की परीक्षा W के ठीक बाद है। K की परीक्षा सोमवार को नहीं है। K से पहले और I के बाद कितने व्यक्तियों की परीक्षा है?"
+    },
+    "options": {
+      "en": [
+        "Three",
+        "One",
+        "Two",
+        "Four"
+      ],
+      "hi": [
+        "तीन",
+        "एक",
+        "दो",
+        "चार"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Scheduling – Days of the Week",
+      "keyConcept": "Scheduling – Days of the Week",
+      "en": "The order is I, V, W, U, J, L, K from Monday to Sunday. Four people are after I and before K.",
+      "hi": "सोमवार से रविवार तक क्रम I, V, W, U, J, L, K है। I के बाद और K से पहले चार व्यक्ति हैं।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Heating Effect",
+    "question": {
+      "en": "The heat developed in a 5 ohm resistor in 2 minutes when a 2A current passes through it is ________.",
+      "hi": "जब 5 ओम वाले प्रतिरोधक में से 2A धारा प्रवाहित होती है, तो 2 मिनट में उसमें उत्पन्न होने वाली ऊष्मा ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1000 J",
+        "500 J",
+        "2400 J",
+        "40 J"
+      ],
+      "hi": [
+        "1000 J",
+        "500 J",
+        "2400 J",
+        "40 J"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electricity – Heating Effect",
+      "keyConcept": "Electricity – Heating Effect",
+      "en": "Heat = I²Rt = 2² × 5 × 120 = 2400 J.",
+      "hi": "ऊष्मा = I²Rt = 2² × 5 × 120 = 2400 J है।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 21,
+    "shiftQuestionNo": 21,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work, Power and Energy — Kinetic Energy",
+    "question": {
+      "en": "How fast should a cat of mass 15 kg run in order to have a kinetic energy of 120 J?",
+      "hi": "15 kg द्रव्यमान वाली बिल्ली को कितनी तेज दौड़ना चाहिए जिससे कि उसकी गतिज ऊर्जा 120 J हो जाए?"
+    },
+    "options": {
+      "en": [
+        "0.16 m/s",
+        "40 m/s",
+        "4 m/s",
+        "16 m/s"
+      ],
+      "hi": [
+        "0.16 m/s",
+        "40 m/s",
+        "4 m/s",
+        "16 m/s"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Work, Power and Energy – Kinetic Energy",
+      "keyConcept": "Work, Power and Energy – Kinetic Energy",
+      "en": "120 = ½ × 15 × v² gives v² = 16, so v = 4 m/s.",
+      "hi": "120 = ½ × 15 × v² से v² = 16 मिलता है, इसलिए v = 4 m/s है।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 22,
+    "shiftQuestionNo": 22,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Thermometer",
+    "question": {
+      "en": "Which of the following is the temperature range in a clinical thermometer?",
+      "hi": "एक डॉक्टरी थर्मामीटर में तापमान परास निम्नलिखित में से क्या होती है?"
+    },
+    "options": {
+      "en": [
+        "10°C to 45°C",
+        "31°C to 44°C",
+        "30°C to 43°C",
+        "35°C to 42°C"
+      ],
+      "hi": [
+        "10°C से 45°C",
+        "31°C से 44°C",
+        "30°C से 43°C",
+        "35°C से 42°C"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Heat – Thermometer",
+      "keyConcept": "Heat – Thermometer",
+      "en": "A clinical thermometer is graduated from 35°C to 42°C.",
+      "hi": "डॉक्टरी थर्मामीटर पर 35°C से 42°C तक के निशान होते हैं।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 23,
+    "shiftQuestionNo": 23,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage — Successive Increase",
+    "question": {
+      "en": "Akshay gets 2% increase in his sale amount in the first year and 25% in the second year. With that his present sale is ₹1,42,800. What was his sale (in ₹) two years ago?",
+      "hi": "अक्षय को अपनी बिक्री राशि में पहले वर्ष में 2% की वृद्धि और दूसरे वर्ष में 25% की वृद्धि प्राप्त होती है। इस प्रकार, उसकी वर्तमान बिक्री ₹1,42,800 है। दो वर्ष पहले उसकी बिक्री (₹ में) कितनी थी?"
+    },
+    "options": {
+      "en": [
+        "1,12,000",
+        "1,14,240",
+        "1,40,000",
+        "92,000"
+      ],
+      "hi": [
+        "1,12,000",
+        "1,14,240",
+        "1,40,000",
+        "92,000"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Percentage – Successive Increase",
+      "keyConcept": "Percentage – Successive Increase",
+      "en": "Sale two years ago = 1,42,800/(1.02 × 1.25) = ₹1,12,000.",
+      "hi": "दो वर्ष पहले बिक्री = 1,42,800/(1.02 × 1.25) = ₹1,12,000 थी।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Motion — Uniform Motion",
+    "question": {
+      "en": "Pihu starts her car at 9 a.m. to reach her office, which is 20 km away. She covers the first 10 km in 30 minutes and reaches her office at 10 a.m. Pihu’s motion is ________.",
+      "hi": "पिहू 9 a.m. पर कार से अपने ऑफिस पहुंचने के लिए निकलती है, जो 20 km दूर है। वह शुरुआती 10 km की दूरी 30 मिनट में तय करती है और 10 a.m. पर अपने ऑफिस पहुंचती है। पिहू की गति, ________ है।"
+    },
+    "options": {
+      "en": [
+        "uniform motion",
+        "non-uniform motion",
+        "retarded motion",
+        "accelerated motion"
+      ],
+      "hi": [
+        "एकसमान गति",
+        "असमान गति",
+        "मंदित गति",
+        "त्वरित गति"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Motion – Uniform Motion",
+      "keyConcept": "Motion – Uniform Motion",
+      "en": "She covers 10 km in each 30 minutes, so her speed is constant: uniform motion.",
+      "hi": "वह प्रत्येक 30 मिनट में 10 km तय करती है, इसलिए उसकी चाल नियत है: एकसमान गति।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter Series — Odd One Out",
+    "question": {
+      "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter- cluster pair.)",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा, अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+    },
+    "options": {
+      "en": [
+        "DL – HB",
+        "WE – AU",
+        "SA – WQ",
+        "MU – QL"
+      ],
+      "hi": [
+        "DL – HB",
+        "WE – AU",
+        "SA – WQ",
+        "MU – QL"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Letter Series – Odd One Out",
+      "keyConcept": "Letter Series – Odd One Out",
+      "en": "In the other pairs the first letter moves +4 and the second −10; in MU – QL, U − 10 = K, not L.",
+      "hi": "अन्य युग्मों में पहला अक्षर +4 और दूसरा −10 चलता है; MU – QL में U − 10 = K है, L नहीं।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Energy Sources — Fuel Cells",
+    "question": {
+      "en": "Which technology operates through an electrochemical process that transforms the energy stored in hydrogen gas (H₂) and oxygen into electrical power without combustion?",
+      "hi": "कौन-सी प्रौद्योगिकी, विद्युत-रासायनिक प्रक्रम के माध्यम से प्रचालित होती है जो हाइड्रोजन गैस (H₂) और ऑक्सीजन में संग्रहीत ऊर्जा को दहन के बिना विद्युत ऊर्जा में रूपांतरित करती है?"
+    },
+    "options": {
+      "en": [
+        "Wind power",
+        "Solar thermal power",
+        "Hydrogen fuel cells",
+        "Hydroelectric power"
+      ],
+      "hi": [
+        "पवन ऊर्जा",
+        "सौर तापीय ऊर्जा",
+        "हाइड्रोजन ईंधन सेल",
+        "जलविद्युत ऊर्जा"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Energy Sources – Fuel Cells",
+      "keyConcept": "Energy Sources – Fuel Cells",
+      "en": "A hydrogen fuel cell electrochemically converts hydrogen and oxygen into electricity without combustion.",
+      "hi": "हाइड्रोजन ईंधन सेल दहन के बिना हाइड्रोजन और ऑक्सीजन को विद्युत-रासायनिक रूप से विद्युत में बदलता है।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Sets — Operations Pattern",
+    "question": {
+      "en": "Two sets of numbers are given below. In each set of numbers, certain mathematical operation(s) on the first number results in the second number. Similarly, certain mathematical operation(s) on the second number results in the third number and so on. Which of the given options follows the same set of operations as in the given sets? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 11 – 121 – 221 – 171; 27 – 729 – 829 – 779",
+      "hi": "संख्याओं के दो समुच्चय नीचे दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर निश्चित गणितीय संक्रिया(एं) करने पर दूसरी संख्या प्राप्त होती है। इसी प्रकार, दूसरी संख्या पर निश्चित गणितीय संक्रिया(एं) करने पर तीसरी संख्या प्राप्त होती है और इसी प्रकार आगे भी संख्याएं प्राप्त होती हैं। दिए गए विकल्पों में से कौन-सा विकल्प, दिए गए समुच्चयों में दी गई संक्रियाओं के समान समुच्चयों का अनुसरण करता है? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना किया जा सकता है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करना अनुमत नहीं है।) 11 – 121 – 221 – 171; 27 – 729 – 829 – 779"
+    },
+    "options": {
+      "en": [
+        "13 – 169 – 244 – 188",
+        "16 – 196 – 296 – 246",
+        "23 – 529 – 629 – 589",
+        "25 – 625 – 725 – 675"
+      ],
+      "hi": [
+        "13 – 169 – 244 – 188",
+        "16 – 196 – 296 – 246",
+        "23 – 529 – 629 – 589",
+        "25 – 625 – 725 – 675"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Number Sets – Operations Pattern",
+      "keyConcept": "Number Sets – Operations Pattern",
+      "en": "Pattern: square the number, add 100, subtract 50. Only 25 – 625 – 725 – 675 follows it.",
+      "hi": "पैटर्न है: संख्या का वर्ग करें, 100 जोड़ें, 50 घटाएँ। केवल 25 – 625 – 725 – 675 इसका अनुसरण करता है।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 28,
+    "shiftQuestionNo": 28,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time and Work",
+    "question": {
+      "en": "A is thrice as good a workman as B and together they can finish a piece of work in 12 days. In how many days can A alone finish the work?",
+      "hi": "A, B से तीन गुना कुशल श्रमिक है और वे दोनों मिलकर किसी कार्य को 12 दिन में पूरा कर सकते हैं। A अकेले उस कार्य को कितने दिन में पूरा कर सकता है?"
+    },
+    "options": {
+      "en": [
+        "18 days",
+        "16 days",
+        "12 days",
+        "14 days"
+      ],
+      "hi": [
+        "18 दिन",
+        "16 दिन",
+        "12 दिन",
+        "14 दिन"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Time and Work",
+      "keyConcept": "Time and Work",
+      "en": "A does three times B's work, so together they do 4 units; A alone takes 12 × 4/3 = 16 days.",
+      "hi": "A, B से तीन गुना कार्य करता है, इसलिए दोनों मिलकर 4 इकाई कार्य करते हैं; A अकेले 12 × 4/3 = 16 दिन लेगा।"
+    },
+    "chapter": "Time and Work"
+  },
+  {
+    "id": 29,
+    "shiftQuestionNo": 29,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Statement and Courses of Action",
+    "question": {
+      "en": "In this question, a statement is given followed by two courses of action, numbered I and II. You must assume everything in the statement to be true, and on the basis of the information given in the statement, decide which of the given courses of action logically follow(s) for pursuing. Statement: A major fire broke out this afternoon in a mall in Jaipur, causing several casualties amongst the people present inside. Courses of Action: I. The police must check to see if the fire safety regulations were followed by the mall. II. Traffic police must divert traffic away from the fire site, to enable evacuation of people.",
+      "hi": "इस प्रश्न में, एक कथन के बाद दो कार्रवाइयाँ दी गई हैं, जिन्हें I और II से क्रमांकित किया गया है। आपको कथन में दी गई सभी जानकारी को सत्य मानना है, तथा कथन में दी गई जानकारी के आधार पर यह तय करना है कि दी गई कार्रवाइयों में से कौन-सी कार्रवाई, तार्किक रूप से अनुसरण करने योग्य है। कथन: जयपुर के एक मॉल में आज दोपहर भीषण आग लग गई, जिससे अंदर मौजूद कई व्यक्ति घायल हो गए। कार्रवाइयाँ: I. पुलिस को यह जांच करनी चाहिए कि मॉल में अग्नि सुरक्षा विनियमों का पालन किया गया था या नहीं। II. ट्रैफिक पुलिस को लोगों को सुरक्षित निकालने के लिए ट्रैफिक को अग्नि स्थल से दूसरी तरफ मोड़ना चाहिए।"
+    },
+    "options": {
+      "en": [
+        "Only II follows.",
+        "Neither I nor II follows.",
+        "Both I and II follow.",
+        "Only I follows."
+      ],
+      "hi": [
+        "केवल II अनुसरण करता है।",
+        "न तो I और न ही II अनुसरण करता है।",
+        "I और II दोनों अनुसरण करते हैं।",
+        "केवल I अनुसरण करता है।"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Statement and Courses of Action",
+      "keyConcept": "Statement and Courses of Action",
+      "en": "Checking fire-safety compliance and diverting traffic for evacuation both logically follow.",
+      "hi": "अग्नि सुरक्षा नियमों की जांच और निकासी के लिए ट्रैफिक मोड़ना, दोनों ही तार्किक रूप से अनुसरण करते हैं।"
+    },
+    "chapter": "Syllogism and Statements"
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Principal Lines",
+    "question": {
+      "en": "In Engineering Drawing, principal lines are drawn to represent __________.",
+      "hi": "इंजीनियरिंग ड्राइंग में, मुख्य रेखाएँ (principal lines) किसे प्रदर्शित करने के लिए खींची जाती हैं?"
+    },
+    "options": {
+      "en": [
+        "wide lines along which the prints are trimmed",
+        "interior or hidden edges",
+        "axes of cylindrical, conical or spherical objects",
+        "visible edges and surface boundaries of objects"
+      ],
+      "hi": [
+        "चौड़ी रेखाएँ जिनके अनुदिश प्रिंट को ट्रिम किया जाता है",
+        "आंतरिक या छिपे हुए किनारे को",
+        "बेलनाकार, शंक्वाकार या गोलाकार वस्तुओं के अक्ष को",
+        "वस्तुओं के प्रत्यक्ष किनारे और पृष्ठ परिसीमाओं को"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Engineering Drawing – Principal Lines",
+      "keyConcept": "Engineering Drawing – Principal Lines",
+      "en": "Principal (object) lines represent visible edges and surface boundaries.",
+      "hi": "मुख्य (वस्तु) रेखाएँ प्रत्यक्ष किनारों और पृष्ठ परिसीमाओं को दर्शाती हैं।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Occupational Safety — Electrical Safety",
+    "question": {
+      "en": "Which of the following is an effective way to prevent electrical accidents in the workplace?",
+      "hi": "कार्यस्थल पर विद्युत दुर्घटनाओं को रोकने के लिए प्रभावी तरीका निम्नलिखित में से कौन-सा है?"
+    },
+    "options": {
+      "en": [
+        "Using water to cool overheated electrical equipment",
+        "Using insulated tools and wearing rubber gloves",
+        "Working on live wires with bare hands",
+        "Ignoring minor electrical faults"
+      ],
+      "hi": [
+        "अत्यधिक गर्म हो चुके विद्युत उपकरणों को शीतल करने के लिए जल का उपयोग करना।",
+        "विद्युत-रोधी उपकरणों का उपयोग करना और रबर के दस्ताने पहनना।",
+        "नंगे हाथों से विद्युन्मय तारों पर काम करना।",
+        "छोटे-मोटे वैद्युत दोषों की उपेक्षा करना।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Occupational Safety – Electrical Safety",
+      "keyConcept": "Occupational Safety – Electrical Safety",
+      "en": "Insulated tools and rubber gloves prevent electric shock and accidents.",
+      "hi": "विद्युत-रोधी उपकरण और रबर के दस्ताने बिजली के झटके और दुर्घटनाओं को रोकते हैं।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 32,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Units and Measurements — Scientific Notation",
+    "question": {
+      "en": "What is the scientific notation for 55,60,000 km?",
+      "hi": "55,60,000 km के लिए वैज्ञानिक संकेतन क्या है?"
+    },
+    "options": {
+      "en": [
+        "55.6 × 10⁴ km",
+        "5.56 × 10⁴ km",
+        "5.56 × 10⁶ km",
+        "556 × 10⁶ km"
+      ],
+      "hi": [
+        "55.6 × 10⁴ km",
+        "5.56 × 10⁴ km",
+        "5.56 × 10⁶ km",
+        "556 × 10⁶ km"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Units and Measurements – Scientific Notation",
+      "keyConcept": "Units and Measurements – Scientific Notation",
+      "en": "55,60,000 = 5.56 × 10⁶, so the value is 5.56 × 10⁶ km.",
+      "hi": "55,60,000 = 5.56 × 10⁶ है, इसलिए मान 5.56 × 10⁶ km है।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Sets — Operations Pattern",
+    "question": {
+      "en": "Two sets of numbers are given below. In each set of numbers, certain mathematical operation(s) on the first number results in the second number. Similarly, certain mathematical operation(s) on the second number results in the third number and so on. Which of the given options follows the same set of operations as in the given sets? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 4 – 8 – 18 – 9 6 – 12 – 22 – 11",
+      "hi": "संख्याओं के दो समुच्चय नीचे दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर निश्चित गणितीय संक्रियाएं करने पर दूसरी संख्या प्राप्त होती है। इसी प्रकार, दूसरी संख्या पर निश्चित गणितीय संक्रियाएं करने पर तीसरी संख्या प्राप्त होती है और इसी प्रकार आगे भी गणितीय संक्रियाएं की जाती है। दिए गए विकल्पों में से कौन-सा विकल्प, संक्रियाओं के उसी समुच्चयों का अनुसरण करता है जो दिए गए समुच्चयों में अनुसरण किया गया है? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 लीजिए - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करना अनुमत नहीं है।) 4 – 8 – 18 – 9 6 – 12 – 22 – 11"
+    },
+    "options": {
+      "en": [
+        "11 – 13 – 22 – 63",
+        "8 – 16 – 26 – 13",
+        "9 – 18 – 28 – 20",
+        "3 – 15 – 12 – 20"
+      ],
+      "hi": [
+        "11 – 13 – 22 – 63",
+        "8 – 16 – 26 – 13",
+        "9 – 18 – 28 – 20",
+        "3 – 15 – 12 – 20"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Number Sets – Operations Pattern",
+      "keyConcept": "Number Sets – Operations Pattern",
+      "en": "Pattern: ×2, +10, ÷2. Only 8 – 16 – 26 – 13 follows it.",
+      "hi": "पैटर्न है: ×2, +10, ÷2। केवल 8 – 16 – 26 – 13 इसका अनुसरण करता है।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter Series — Odd One Out",
+    "question": {
+      "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter- cluster pair)",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन किसी निश्चित तरीके से एक समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+    },
+    "options": {
+      "en": [
+        "SL – NP",
+        "MF – HJ",
+        "WP – RS",
+        "DW – YA"
+      ],
+      "hi": [
+        "SL – NP",
+        "MF – HJ",
+        "WP – RS",
+        "DW – YA"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Letter Series – Odd One Out",
+      "keyConcept": "Letter Series – Odd One Out",
+      "en": "In the other pairs the letters move −5 and +4; in WP – RS, P + 4 = T, not S.",
+      "hi": "अन्य युग्मों में अक्षर −5 और +4 चलते हैं; WP – RS में P + 4 = T है, S नहीं।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — SI Units",
+    "question": {
+      "en": "Ampere is the SI unit of ________.",
+      "hi": "ऐम्पियर, ________ का SI मात्रक है।"
+    },
+    "options": {
+      "en": [
+        "mass",
+        "electric charge",
+        "electric current",
+        "electric power"
+      ],
+      "hi": [
+        "द्रव्यमान",
+        "विद्युत आवेश",
+        "विद्युत धारा",
+        "विद्युत शक्ति"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electricity – SI Units",
+      "keyConcept": "Electricity – SI Units",
+      "en": "Ampere is the SI unit of electric current.",
+      "hi": "ऐम्पियर विद्युत धारा का SI मात्रक है।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 36,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Insulation",
+    "question": {
+      "en": "In winters, people wear jacket because _____.",
+      "hi": "सर्दियों में, लोग जैकेट पहनते हैं क्योंकि ____________________"
+    },
+    "options": {
+      "en": [
+        "jacket allows the heat to flow from our body to surroundings",
+        "fabric of jacket is an insulator of heat so it traps body heat",
+        "it looks good",
+        "fabric of jacket is a conductor of heat so it traps body heat"
+      ],
+      "hi": [
+        "जैकेट ऊष्मा को हमारे शरीर से परिवेश में प्रवाहित होने देती है।",
+        "जैकेट का कपड़ा ऊष्मारोधी होता है, इसलिए यह शरीर की ऊष्मा को रोक लेता है।",
+        "यह अच्छा दिखता है।",
+        "जैकेट का कपड़ा ऊष्मा का चालक होता है इसलिए यह शरीर की ऊष्मा को रोक लेता है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Heat – Insulation",
+      "keyConcept": "Heat – Insulation",
+      "en": "Jacket fabric insulates and traps body heat, keeping the wearer warm.",
+      "hi": "जैकेट का कपड़ा ऊष्मारोधी होता है और शरीर की ऊष्मा को रोककर गर्म रखता है।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 37,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Solar Energy — Photovoltaic Systems",
+    "question": {
+      "en": "Which term describes the maximum amount of solar energy that a photovoltaic (PV) system can convert into electricity under standard test conditions?",
+      "hi": "कौन-सा शब्द (term) सौर ऊर्जा की उस अधिकतम मात्रा का वर्णन करता है जिसे प्रकाश-वोल्टीय (PV) प्रणाली, मानक परीक्षण परिस्थितियों के तहत विद्युत में परिवर्तित कर सकती है?"
+    },
+    "options": {
+      "en": [
+        "Effective capacity",
+        "Peak load",
+        "Nameplate capacity",
+        "Rated capacity"
+      ],
+      "hi": [
+        "प्रभावी क्षमता (Effective capacity)",
+        "शिखर लोड (Peak load)",
+        "नेमप्लेट क्षमता (Nameplate capacity)",
+        "निर्धारित क्षमता (Rated capacity)"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Solar Energy – Photovoltaic Systems",
+      "keyConcept": "Solar Energy – Photovoltaic Systems",
+      "en": "Nameplate capacity is the maximum output a PV system can produce under standard test conditions.",
+      "hi": "नेमप्लेट क्षमता वह अधिकतम निर्गत है जो PV प्रणाली मानक परीक्षण परिस्थितियों में दे सकती है।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 38,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Energy Conservation — Energy Audit",
+    "question": {
+      "en": "Which of the following benefits can be obtained by conducting an energy audit in a commercial building?",
+      "hi": "वाणिज्यिक भवन में ऊर्जा ऑडिट करके, निम्नलिखित में से कौन से लाभ प्राप्त किए जा सकते हैं?"
+    },
+    "options": {
+      "en": [
+        "Identification of opportunities for energy savings",
+        "Increasing the cost of energy bills",
+        "Reduced market value of building",
+        "Reduction in price of energy per its unit usage"
+      ],
+      "hi": [
+        "ऊर्जा बचत के अवसरों की पहचान करना",
+        "ऊर्जा बिलों की लागत में वृद्धि",
+        "भवन के बाजार मूल्य में कमी",
+        "ऊर्जा के प्रति यूनिट उपयोग पर इसकी कीमत में कमी"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Energy Conservation – Energy Audit",
+      "keyConcept": "Energy Conservation – Energy Audit",
+      "en": "An energy audit identifies where energy is wasted and where savings are possible.",
+      "hi": "ऊर्जा ऑडिट यह पहचानता है कि ऊर्जा कहाँ बर्बाद हो रही है और बचत कहाँ संभव है।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 39,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Units and Measurements — Fundamental Quantities",
+    "question": {
+      "en": "Which of the following is NOT a fundamental quantity in the SI system?",
+      "hi": "SI पद्धति में मूल भौतिक राशि निम्नलिखित में से कौन-सी नहीं है?"
+    },
+    "options": {
+      "en": [
+        "Force",
+        "Time",
+        "Luminous intensity",
+        "Amount of substance"
+      ],
+      "hi": [
+        "बल",
+        "समय",
+        "ज्योति-तीव्रता",
+        "पदार्थ की मात्रा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Units and Measurements – Fundamental Quantities",
+      "keyConcept": "Units and Measurements – Fundamental Quantities",
+      "en": "Force is a derived quantity; time, luminous intensity and amount of substance are base quantities.",
+      "hi": "बल व्युत्पन्न राशि है; समय, ज्योति-तीव्रता और पदार्थ की मात्रा मूल राशियाँ हैं।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 40,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work, Power and Energy — Kinetic Energy",
+    "question": {
+      "en": "The energy possessed by an object by virtue of its motion is known as ________.",
+      "hi": "किसी वस्तु की गति के कारण उसमें निहित ऊर्जा को क्या कहा जाता है?"
+    },
+    "options": {
+      "en": [
+        "heat energy",
+        "kinetic energy",
+        "light energy",
+        "potential energy"
+      ],
+      "hi": [
+        "ऊष्मीय ऊर्जा",
+        "गतिज ऊर्जा",
+        "प्रकाश ऊर्जा",
+        "स्थितिज ऊर्जा"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Work, Power and Energy – Kinetic Energy",
+      "keyConcept": "Work, Power and Energy – Kinetic Energy",
+      "en": "Energy due to motion is kinetic energy.",
+      "hi": "गति के कारण ऊर्जा गतिज ऊर्जा कहलाती है।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 41,
+    "shiftQuestionNo": 41,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Computer Awareness — Keyboard Shortcuts",
+    "question": {
+      "en": "Which key combination is commonly used for copying text in many text editing applications in Windows?",
+      "hi": "विंडोज़ में कई टेक्स्ट एडिट एप्लीकेशन में टेक्स्ट को कॉपी करने के लिए आमतौर पर किस कुंजी संयोजन का उपयोग किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Ctrl+C",
+        "Tab",
+        "Ctrl+V",
+        "Ctrl+S"
+      ],
+      "hi": [
+        "Ctrl+C",
+        "टैब (Tab)",
+        "Ctrl+V",
+        "Ctrl+S"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Computer Awareness – Keyboard Shortcuts",
+      "keyConcept": "Computer Awareness – Keyboard Shortcuts",
+      "en": "Ctrl+C is the standard Windows shortcut for copying selected text.",
+      "hi": "Ctrl+C चयनित टेक्स्ट को कॉपी करने का मानक Windows शॉर्टकट है।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 42,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding",
+    "question": {
+      "en": "In a certain code language, ‘WILD’ is coded as ‘8164’ and ‘DOGS’ is coded as ‘3517’. What is the code for ‘D’ in the given code language?",
+      "hi": "एक निश्चित कूट भाषा में, ‘WILD’ को ‘8164’ के रूप में कूटबद्ध किया गया है और ‘DOGS’ को ‘3517’ के रूप में कूटबद्ध किया गया है। दी गई कूट भाषा में ‘D’ के लिए कूट क्या है?"
+    },
+    "options": {
+      "en": [
+        "1",
+        "4",
+        "3",
+        "5"
+      ],
+      "hi": [
+        "1",
+        "4",
+        "3",
+        "5"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Coding-Decoding",
+      "keyConcept": "Coding-Decoding",
+      "en": "D is the common letter in WILD and DOGS, and 1 is the common digit in 8164 and 3517, so D = 1.",
+      "hi": "D, WILD और DOGS में उभयनिष्ठ अक्षर है तथा 1, 8164 और 3517 में उभयनिष्ठ अंक है, इसलिए D = 1 है।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 43,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work, Power and Energy — Kinetic Energy",
+    "question": {
+      "en": "Which of the following represents an item with kinetic energy?",
+      "hi": "निम्नलिखित में से कौन-सा विकल्प, गतिज ऊर्जा वाली वस्तु को निरूपित करता है?"
+    },
+    "options": {
+      "en": [
+        "A stone in motion",
+        "A book resting on a table",
+        "A compressed spring",
+        "An extended rubber band"
+      ],
+      "hi": [
+        "एक गतिमान पत्थर",
+        "एक मेज पर रखी हुई किताब",
+        "एक संपीड़ित स्प्रिंग",
+        "एक विस्तारित रबर बैंड"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Work, Power and Energy – Kinetic Energy",
+      "keyConcept": "Work, Power and Energy – Kinetic Energy",
+      "en": "A moving stone has kinetic energy; the others store potential energy or are at rest.",
+      "hi": "गतिमान पत्थर में गतिज ऊर्जा होती है; अन्य स्थितिज ऊर्जा संग्रहीत करते हैं या विराम में हैं।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 44,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Parallel Resistance",
+    "question": {
+      "en": "The resistances of 30 ohm, 20 ohm and 60 ohm are connected in parallel. The equivalent resistance of the combination is ________.",
+      "hi": "30 ओम, 20 ओम और 60 ओम के प्रतिरोध समांतर क्रम में संयोजित हैं। इस संयोजन का तुल्य प्रतिरोध ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "12 ohm",
+        "10 ohm",
+        "0.1 ohm",
+        "110 ohm"
+      ],
+      "hi": [
+        "12 ओम",
+        "10 ओम",
+        "0.1 ओम",
+        "110 ओम"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Electricity – Parallel Resistance",
+      "keyConcept": "Electricity – Parallel Resistance",
+      "en": "1/R = 1/30 + 1/20 + 1/60 = 6/60, so R = 10 ohm.",
+      "hi": "1/R = 1/30 + 1/20 + 1/60 = 6/60 है, इसलिए R = 10 ओम है।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 45,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Series Circuit",
+    "question": {
+      "en": "An electric lamp with a resistance of 35 ohms and a conductor with a resistance of 5 ohms are connected to an 8 V battery in series. Calculate the current flowing through the circuit.",
+      "hi": "35 ओम प्रतिरोध वाला एक विद्युत लैम्प तथा 5 ओम प्रतिरोध वाला एक चालक, 8 V की बैटरी के साथ श्रेणीक्रम में संयोजित हैं। परिपथ में प्रवाहित धारा ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "2 A",
+        "1.82 A",
+        "0.2 A",
+        "40 A"
+      ],
+      "hi": [
+        "2 A",
+        "1.82 A",
+        "0.2 A",
+        "40 A"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electricity – Series Circuit",
+      "keyConcept": "Electricity – Series Circuit",
+      "en": "Total resistance = 35 + 5 = 40 ohm, so current = 8/40 = 0.2 A.",
+      "hi": "कुल प्रतिरोध = 35 + 5 = 40 ओम है, इसलिए धारा = 8/40 = 0.2 A है।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 46,
+    "shiftQuestionNo": 46,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements. Statements: Some ships are boats. All boats are submarines. Some submarines are yachts Conclusions: (I) Some yachts are boats. (II) Some yachts are ships.",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कुछ जहाज, नाव हैं। सभी नाव, पनडुब्बी हैं। कुछ पनडुब्बी, नौका हैं। निष्कर्ष: (I) कुछ नौका, नाव हैं। (II) कुछ नौका, जहाज हैं।"
+    },
+    "options": {
+      "en": [
+        "Neither conclusion (I) nor (II) follows.",
+        "Only conclusion (II) follows.",
+        "Only conclusion (I) follows.",
+        "Both conclusions (I) and (II) follow."
+      ],
+      "hi": [
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+        "केवल निष्कर्ष (II) अनुसरण करता है।",
+        "केवल निष्कर्ष (I) अनुसरण करता है।",
+        "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Syllogism",
+      "keyConcept": "Syllogism",
+      "en": "Yachts are only some submarines, so they need not be boats or ships; neither conclusion follows.",
+      "hi": "नौकाएँ केवल कुछ पनडुब्बियाँ हैं, इसलिए उनका नाव या जहाज होना आवश्यक नहीं है; कोई निष्कर्ष अनुसरण नहीं करता।"
+    },
+    "chapter": "Syllogism and Statements"
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 47,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Computer Awareness — Internet Architecture",
+    "question": {
+      "en": "What is the main function of the Transport Layer in the internet architecture?",
+      "hi": "इंटरनेट आर्किटेक्चर में ट्रांसपोर्ट लेयर (Transport Layer) का मुख्य फंक्शन क्या है?"
+    },
+    "options": {
+      "en": [
+        "Routing of packets",
+        "Data encapsulation",
+        "IP addressing",
+        "Reliable data transfer and error correction"
+      ],
+      "hi": [
+        "पैकेट की रूटिंग (Routing of packets)",
+        "डेटा एनकैप्सुलेशन (Data encapsulation)",
+        "IP एड्रेसिंग (IP addressing)",
+        "विश्वसनीय डेटा ट्रांसफर और त्रुटि सुधार (Reliable data transfer and error correction)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Computer Awareness – Internet Architecture",
+      "keyConcept": "Computer Awareness – Internet Architecture",
+      "en": "The transport layer provides reliable end-to-end data transfer with error detection/correction.",
+      "hi": "ट्रांसपोर्ट लेयर त्रुटि पहचान/सुधार के साथ विश्वसनीय एंड-टू-एंड डेटा ट्रांसफर प्रदान करती है।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 48,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Statistics — Median",
+    "question": {
+      "en": "The median of the data 2, 6, 4, 8, 1, 2, 5, 8, 9, 10, 12, 9, 7, 8, 3, 1, 0, 9, 2, 5 is ______.",
+      "hi": "आँकड़ों 2, 6, 4, 8, 1, 2, 5, 8, 9, 10, 12, 9, 7, 8, 3, 1, 0, 9, 2, 5 की माध्यिका ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "5",
+        "5.5",
+        "6.5",
+        "6"
+      ],
+      "hi": [
+        "5",
+        "5.5",
+        "6.5",
+        "6"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Statistics – Median",
+      "keyConcept": "Statistics – Median",
+      "en": "With 20 values, the median is the average of the 10th and 11th sorted values, (5 + 6)/2 = 5.5.",
+      "hi": "20 मानों में माध्यिका क्रमबद्ध 10वें और 11वें मानों का औसत है, (5 + 6)/2 = 5.5 है।"
+    },
+    "chapter": "Average, Ages and Statistics"
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 49,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Dimensioning",
+    "question": {
+      "en": "In Engineering Drawing, which of the following is the correct definition of the term 'dimension'.",
+      "hi": "इंजीनियरिंग ड्राइंग में, निम्नलिखित में से कौन-सा शब्द 'विमा' की सही परिभाषा है।"
+    },
+    "options": {
+      "en": [
+        "A numerical value expressed in an appropriate unit of measurement",
+        "A continuous thick or wide line along which the prints are trimmed",
+        "The thickness of the line of a letter",
+        "A line that is drawn to make a section evident"
+      ],
+      "hi": [
+        "मापन के उपयुक्त मात्रक में व्यक्त संख्यात्मक मान",
+        "एक सतत मोटी या चौड़ी रेखा जिसके अनुदिश प्रिंटों को ट्रिम किया जाता है",
+        "किसी अक्षर की रेखा की मोटाई",
+        "एक रेखा जो किसी खंड को स्पष्ट करने के लिए खींची जाती है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing – Dimensioning",
+      "keyConcept": "Engineering Drawing – Dimensioning",
+      "en": "A dimension is a numerical value expressed in an appropriate unit of measurement.",
+      "hi": "विमा मापन के उपयुक्त मात्रक में व्यक्त संख्यात्मक मान होती है।"
+    },
+    "chapter": "Engineering Drawing"
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 50,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio and Proportion",
+    "question": {
+      "en": "If 11.6 : x :: x : 2.9, and x > 0, then find the value of x.",
+      "hi": "यदि 11.6 : x :: x : 2.9, और x > 0 है, तो x का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "10.9",
+        "7.7",
+        "5.8",
+        "3.1"
+      ],
+      "hi": [
+        "10.9",
+        "7.7",
+        "5.8",
+        "3.1"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Ratio and Proportion",
+      "keyConcept": "Ratio and Proportion",
+      "en": "x² = 11.6 × 2.9 = 33.64, so x = 5.8 (x > 0).",
+      "hi": "x² = 11.6 × 2.9 = 33.64 है, इसलिए x = 5.8 है (x > 0)।"
+    },
+    "chapter": "Ratio and Proportion"
+  },
+  {
+    "id": 51,
+    "shiftQuestionNo": 51,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Ohm's Law",
+    "question": {
+      "en": "If an electric heater draws a current of 5 A when the potential difference across its terminals is 75 V, what current will it draw when the potential difference is increased to 150 V?",
+      "hi": "एक विद्युत हीटर, अपने सिरों के बीच 75 V का विभवांतर होने पर 5 A की धारा कर्षित करता है। यदि विभवांतर बढ़ाकर 150 V कर दिया जाए, तो विद्युत हीटर कितनी धारा कर्षित करेगा?"
+    },
+    "options": {
+      "en": [
+        "30 A",
+        "20 A",
+        "10 A",
+        "15 A"
+      ],
+      "hi": [
+        "30 A",
+        "20 A",
+        "10 A",
+        "15 A"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electricity – Ohm's Law",
+      "keyConcept": "Electricity – Ohm's Law",
+      "en": "Resistance = 75/5 = 15 ohm, so at 150 V the current is 150/15 = 10 A.",
+      "hi": "प्रतिरोध = 75/5 = 15 ओम है, इसलिए 150 V पर धारा 150/15 = 10 A होगी।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 52,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding",
+    "question": {
+      "en": "In a certain code language, ‘BORE’ is coded as ‘8624’ and ‘TABS’ is coded as ‘3217’. What is the code for ‘B’ in the given code language?",
+      "hi": "एक निश्चित कूट भाषा में, ‘BORE’ को ‘8624’ के रूप में कूटबद्ध किया गया है और ‘TABS’ को ‘3217’ के रूप में कूटबद्ध किया गया है। दी गई कूट भाषा में ‘B’ के लिए कूट क्या है?"
+    },
+    "options": {
+      "en": [
+        "1",
+        "7",
+        "8",
+        "2"
+      ],
+      "hi": [
+        "1",
+        "7",
+        "8",
+        "2"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Coding-Decoding",
+      "keyConcept": "Coding-Decoding",
+      "en": "B is the common letter in BORE and TABS, and 2 is the common digit in 8624 and 3217, so B = 2.",
+      "hi": "B, BORE और TABS में उभयनिष्ठ अक्षर है तथा 2, 8624 और 3217 में उभयनिष्ठ अंक है, इसलिए B = 2 है।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 53,
+    "shiftQuestionNo": 53,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations",
+    "question": {
+      "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation? 35 A 7 C 9 B 3 D 16 = ?",
+      "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 35 A 7 C 9 B 3 D 16 = ?"
+    },
+    "options": {
+      "en": [
+        "16",
+        "10",
+        "18",
+        "21"
+      ],
+      "hi": [
+        "16",
+        "10",
+        "18",
+        "21"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Mathematical Operations",
+      "keyConcept": "Mathematical Operations",
+      "en": "35 ÷ 7 + 9 × 3 − 16 = 5 + 27 − 16 = 16.",
+      "hi": "35 ÷ 7 + 9 × 3 − 16 = 5 + 27 − 16 = 16 है।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 54,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Trigonometry",
+    "question": {
+      "en": "(Practice replacement) If tanθ = 5/12, then find the value of sinθ + cosθ.",
+      "hi": "(अभ्यास प्रतिस्थापन) यदि tanθ = 5/12 है, तो sinθ + cosθ का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "5/13",
+        "12/13",
+        "17/13",
+        "7/13"
+      ],
+      "hi": [
+        "5/13",
+        "12/13",
+        "17/13",
+        "7/13"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "_replacement": true,
+    "solution": {
+      "approach": "Trigonometry",
+      "keyConcept": "Trigonometry",
+      "en": "For tanθ = 5/12, sinθ = 5/13 and cosθ = 12/13, so sinθ + cosθ = 17/13.",
+      "hi": "tanθ = 5/12 के लिए sinθ = 5/13 और cosθ = 12/13 है, इसलिए sinθ + cosθ = 17/13 है।"
+    },
+    "chapter": "Trigonometry"
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 55,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Direction of Current",
+    "question": {
+      "en": "Which of the following correctly describes the direction of electric current?",
+      "hi": "निम्नलिखित में से कौन-सा विकल्प, विद्युत धारा की दिशा का उचित वर्णन करता है?"
+    },
+    "options": {
+      "en": [
+        "Opposite to the direction of electron flow",
+        "From low potential to high potential",
+        "Same as the direction of electron flow",
+        "Opposite to the direction of positive charge flow"
+      ],
+      "hi": [
+        "इलेक्ट्रॉन प्रवाह की दिशा की विपरीत दिशा",
+        "निम्न विभव से उच्च विभव की ओर",
+        "इलेक्ट्रॉन प्रवाह की दिशा की समान दिशा",
+        "धनात्मक आवेश प्रवाह की दिशा की विपरीत दिशा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Electricity – Direction of Current",
+      "keyConcept": "Electricity – Direction of Current",
+      "en": "Conventional current flows opposite to the flow of electrons.",
+      "hi": "परंपरागत धारा इलेक्ट्रॉनों के प्रवाह की विपरीत दिशा में बहती है।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 56,
+    "shiftQuestionNo": 56,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Units and Measurements — Error",
+    "question": {
+      "en": "How do we find absolute error?",
+      "hi": "हम निरपेक्ष त्रुटि कै से ज्ञात करते हैं?"
+    },
+    "options": {
+      "en": [
+        "Absolute error = Actual value + observed value",
+        "Absolute error = Actual value/observed value",
+        "Absolute error = Actual value − observed value",
+        "Absolute error = Actual value × observed value"
+      ],
+      "hi": [
+        "निरपेक्ष त्रुटि = वास्तविक मान + प्रेक्षित मान",
+        "निरपेक्ष त्रुटि = वास्तविक मान/प्रेक्षित मान",
+        "निरपेक्ष त्रुटि = वास्तविक मान − प्रेक्षित मान",
+        "निरपेक्ष त्रुटि = वास्तविक मान × प्रेक्षित मान"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Units and Measurements – Error",
+      "keyConcept": "Units and Measurements – Error",
+      "en": "Absolute error = actual value − observed value.",
+      "hi": "निरपेक्ष त्रुटि = वास्तविक मान − प्रेक्षित मान है।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 57,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Alpha-Numeric Series",
+    "question": {
+      "en": "Refer to the following letter, number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) K A T & 4 @ Y # 6 K & 2 R % 7 D 3 5 E * S (Right) How many such symbols are there which are immediately preceded by a number and also immediately followed by a letter?",
+      "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक श्रृंखला का संदर्भ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। गिनती केवल बाएं से दाएं की जानी चाहिए। (बाएं) K A T & 4 @ Y # 6 K & 2 R % 7 D 3 5 E * S (दाएं) ऐसे कितने प्रतीक हैं जिनके ठीक पहले एक संख्या और ठीक बाद में एक अक्षर है?"
+    },
+    "options": {
+      "en": [
+        "Three",
+        "Two",
+        "One",
+        "Four"
+      ],
+      "hi": [
+        "तीन",
+        "दो",
+        "एक",
+        "चार"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Alpha-Numeric Series",
+      "keyConcept": "Alpha-Numeric Series",
+      "en": "Only @ is immediately preceded by a number (4) and followed by a letter (Y), so the count is one.",
+      "hi": "केवल @ के ठीक पहले संख्या (4) और ठीक बाद में अक्षर (Y) है, इसलिए संख्या एक है।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 58,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement — Two Rows",
+    "question": {
+      "en": "Eight people are sitting in two parallel rows containing 4 people each in such a way that there is equal distance between adjacent persons. In row 1 – A, B, C and D are seated and all of them are facing south. In row 2 – P, Q, R and S are seated and all of them are facing north. Thus each person faces another person from the other row. Only three people sit to the right of R. D faces the person who is the immediate neighbour of S and P. C faces the person who sits second to the left of S. R does not face A. Who amongst the following faces B?",
+      "hi": "आठ व्यक्ति दो समांतर पंक्तियों में बैठे हैं जिनमें से प्रत्येक पंक्ति में 4 व्यक्ति इस प्रकार बैठे हैं कि आसन्न व्यक्तियों के बीच समान दूरी है। पंक्ति 1 में – A, B, C और D बैठे हैं और उन सभी का मुख दक्षिण की ओर है। पंक्ति 2 में – P, Q, R और S बैठे हैं और उन सभी का मुख उत्तर की ओर है। इस प्रकार प्रत्येक व्यक्ति का मुख दूसरी पंक्ति के किसी अन्य व्यक्ति के सम्मुख है। R के दाएं केवल तीन व्यक्ति बैठे हैं। D का मुख उस व्यक्ति के सम्मुख है जो S और P का निकटतम पड़ोसी है। C का मुख उस व्यक्ति के सम्मुख है जो S के बाएं से दूसरे स्थान पर बैठा है। R का मुख A के सम्मुख नहीं है। निम्नलिखित में से कौन B के सम्मुख है?"
+    },
+    "options": {
+      "en": [
+        "R",
+        "S",
+        "P",
+        "Q"
+      ],
+      "hi": [
+        "R",
+        "S",
+        "P",
+        "Q"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Seating Arrangement – Two Rows",
+      "keyConcept": "Seating Arrangement – Two Rows",
+      "en": "Applying the row conditions places R opposite B, so R faces B.",
+      "hi": "पंक्ति की शर्तें लगाने पर R, B के सम्मुख आता है, इसलिए R का मुख B के सम्मुख है।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 59,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Energy Conservation",
+    "question": {
+      "en": "How does turning off unused electrical devices contribute to energy conservation?",
+      "hi": "अप्रयुक्त विद्युत उपकरणों को ऑफ करना (turning off), ऊर्जा संरक्षण में किस प्रकार योगदान देता है?"
+    },
+    "options": {
+      "en": [
+        "By reducing utility bills",
+        "By increasing energy use",
+        "By increasing device performance",
+        "By wasting electrical devices"
+      ],
+      "hi": [
+        "उपयोगिता बिलों को कम करके",
+        "ऊर्जा उपयोग बढ़ाकर",
+        "उपकरण के निष्पादन को बढ़ाकर",
+        "विद्युत उपकरणों को बर्बाद करके"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Energy Conservation",
+      "keyConcept": "Energy Conservation",
+      "en": "Switching off unused devices saves electricity and reduces utility bills.",
+      "hi": "अप्रयुक्त उपकरण बंद करने से बिजली बचती है और उपयोगिता बिल कम होते हैं।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Discount",
+    "question": {
+      "en": "In a clearance sale of electronic items, an item whose marked price was ₹12,225 is now sold for ₹10,758, d% is the discount percentage on the item. The value of d is:",
+      "hi": "इलेक्ट्रॉनिक वस्तुओं की एक क्लीयरेंस सेल में, ₹12,225 अंकित मूल्य की एक वस्तु को अब ₹10,758 में बेचा जाता है। वस्तु पर दी गई छूट प्रतिशत d% है। d का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "12%",
+        "11%",
+        "14%",
+        "13%"
+      ],
+      "hi": [
+        "12%",
+        "11%",
+        "14%",
+        "13%"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Discount",
+      "keyConcept": "Discount",
+      "en": "Discount = 12,225 − 10,758 = ₹1,467, which is 1467/12225 × 100 = 12%.",
+      "hi": "छूट = 12,225 − 10,758 = ₹1,467 है, जो 1467/12225 × 100 = 12% है।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Heating Devices and Alloys",
+    "question": {
+      "en": "Alloys are preferred over pure metals in electrical heating devices:",
+      "hi": "वैद्युत तापन उपकरणों (electrical heating devices) में शुद्ध धातुओं की तुलना में मिश्रातुओं को क्यों प्राथमिकता दी जाती है?"
+    },
+    "options": {
+      "en": [
+        "because the resistivity of an alloy is lower than that of its constituent metals.",
+        "because the resistivity of an alloy is generally higher than its constituent metals.",
+        "because the elasticity of an alloy is higher than that of its constituent metals.",
+        "because alloys oxidise (burn) readily at high temperatures."
+      ],
+      "hi": [
+        "क्योंकि मिश्रातुओं की प्रतिरोधकता उनकी अवयवी धातुओं की तुलना में कम होती है।",
+        "क्योंकि मिश्रातुओं की प्रतिरोधकता सामान्यतः उनकी अवयवी धातुओं की तुलना में अधिक होती है।",
+        "क्योंकि मिश्रातुओं की प्रत्यास्थता उनकी अवयवी धातुओं की तुलना में अधिक होती है।",
+        "क्योंकि मिश्रातुओं का उच्च ताप पर शीघ्र ही उपचयन (दहन) हो जाता है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Electricity – Heating Devices and Alloys",
+      "keyConcept": "Electricity – Heating Devices and Alloys",
+      "en": "Alloys have higher resistivity than their constituent metals and do not oxidise readily, so they heat effectively.",
+      "hi": "मिश्रातुओं की प्रतिरोधकता उनकी अवयवी धातुओं से अधिक होती है और वे शीघ्र उपचित नहीं होतीं, इसलिए वे प्रभावी रूप से गर्म होती हैं।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 62,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Statistics — Mode",
+    "question": {
+      "en": "The mode of 4, 6, 4, 6, 5, 7, 5, 7, 4, 6, 7, 6 is:",
+      "hi": "4, 6, 4, 6, 5, 7, 5, 7, 4, 6, 7, 6 का बहुलक ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "hi": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Statistics – Mode",
+      "keyConcept": "Statistics – Mode",
+      "en": "6 occurs most frequently (four times), so the mode is 6.",
+      "hi": "6 सबसे अधिक बार (चार बार) आता है, इसलिए बहुलक 6 है।"
+    },
+    "chapter": "Average, Ages and Statistics"
+  },
+  {
+    "id": 63,
+    "shiftQuestionNo": 63,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding",
+    "question": {
+      "en": "In a certain code language, ‘LOVE’ is coded as ‘8364’ and ‘EARS’ is coded as ‘3517’. What is the code for ‘E’ in the given code language?",
+      "hi": "एक निश्चित कूट भाषा में, ‘LOVE’ को ‘8364’ के रूप में कूटबद्ध किया गया है और ‘EARS’ को ‘3517’ के रूप में कूटबद्ध किया गया है। दी गई कूट भाषा में ‘E’ के लिए कूट क्या है?"
+    },
+    "options": {
+      "en": [
+        "7",
+        "4",
+        "5",
+        "3"
+      ],
+      "hi": [
+        "7",
+        "4",
+        "5",
+        "3"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Coding-Decoding",
+      "keyConcept": "Coding-Decoding",
+      "en": "E is the common letter in LOVE and EARS, and 3 is the common digit in 8364 and 3517, so E = 3.",
+      "hi": "E, LOVE और EARS में उभयनिष्ठ अक्षर है तथा 3, 8364 और 3517 में उभयनिष्ठ अंक है, इसलिए E = 3 है।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 64,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage",
+    "question": {
+      "en": "A fruit seller had some apples. He sells 40% of the apples and now has 900 apples. How many apples did he originally have?",
+      "hi": "एक फल विक्रेता के पास कुछ सेब थे। उसने 40% सेब बेच दिए और अब उसके पास 900 सेब हैं। प्रारंभ में उसके पास कितने सेब थे?"
+    },
+    "options": {
+      "en": [
+        "1350",
+        "1800",
+        "2250",
+        "1500"
+      ],
+      "hi": [
+        "1350",
+        "1800",
+        "2250",
+        "1500"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Percentage",
+      "keyConcept": "Percentage",
+      "en": "60% of the apples = 900, so originally there were 900/0.6 = 1500 apples.",
+      "hi": "सेबों का 60% = 900 है, इसलिए प्रारंभ में 900/0.6 = 1500 सेब थे।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 65,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Compound Interest",
+    "question": {
+      "en": "Jaspreet deposited a sum of ₹12,800 at 5% rate of interest per annum, compounded annually. The total amount (in ₹) received by Jaspreet after 2 years will be:",
+      "hi": "जसप्रीत ने वार्षिक रूप से संयोजित होने वाली 5% वार्षिक ब्याज दर पर ₹12,800 जमा किए। 2 वर्ष बाद जसप्रीत को कुल कितनी धनराशि (₹ में) प्राप्त होगी?"
+    },
+    "options": {
+      "en": [
+        "14,512",
+        "14,112",
+        "14,442",
+        "13,997"
+      ],
+      "hi": [
+        "14,512",
+        "14,112",
+        "14,442",
+        "13,997"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Compound Interest",
+      "keyConcept": "Compound Interest",
+      "en": "Amount = 12,800 × (1.05)² = ₹14,112.",
+      "hi": "धनराशि = 12,800 × (1.05)² = ₹14,112 है।"
+    },
+    "chapter": "Simple and Compound Interest"
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 66,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Alpha-Numeric Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given alpha-numeric series? 2M, 5O, 10R, 13T, 18W, 21Y, ?",
+      "hi": "दी गई अक्षरांकीय शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 2M, 5O, 10R, 13T, 18W, 21Y, ?"
+    },
+    "options": {
+      "en": [
+        "26A",
+        "26B",
+        "26C",
+        "24B"
+      ],
+      "hi": [
+        "26A",
+        "26B",
+        "26C",
+        "24B"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Alpha-Numeric Series",
+      "keyConcept": "Alpha-Numeric Series",
+      "en": "Numbers increase by 3, 5, 3, 5, 3, so next is 26; letters move +2, +3 alternately, giving B. Answer: 26B.",
+      "hi": "संख्याएँ 3, 5, 3, 5, 3 बढ़ती हैं, इसलिए अगली 26 है; अक्षर बारी-बारी से +2, +3 चलते हैं, जिससे B मिलता है। उत्तर: 26B है।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 67,
+    "shiftQuestionNo": 67,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Electric Power",
+    "question": {
+      "en": "Which of the following is an INCORRECT formula for power?",
+      "hi": "निम्नलिखित में से कौन-सा, शक्ति का गलत सूत्र है?"
+    },
+    "options": {
+      "en": [
+        "VI",
+        "I²Rt",
+        "I²R",
+        "V²/R"
+      ],
+      "hi": [
+        "VI",
+        "I²Rt",
+        "I²R",
+        "V²/R"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Electricity – Electric Power",
+      "keyConcept": "Electricity – Electric Power",
+      "en": "Power is VI, I²R or V²/R; I²Rt is energy, not power.",
+      "hi": "शक्ति VI, I²R या V²/R होती है; I²Rt ऊर्जा है, शक्ति नहीं।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 68,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Occupational Safety — System Failure",
+    "question": {
+      "en": "What is the first step when encountering a system failure in a workplace?",
+      "hi": "कार्यस्थल पर सिस्टम विफलता (system failure) का सामना करते समय पहला चरण क्या होना चाहिए?"
+    },
+    "options": {
+      "en": [
+        "Report the issue and follow the emergency protocol",
+        "Immediately restart all systems without inspection",
+        "Ignore the failure and continue working",
+        "Disconnect all power sources permanently"
+      ],
+      "hi": [
+        "समस्या की रिपोर्ट करें और आपातकालीन प्रोटोकॉल का पालन करें।",
+        "बिना निरीक्षण के सभी सिस्टम को तुरंत पुनः आरंभ करें।",
+        "विफलता को अनदेखा करें और कार्य जारी रखें।",
+        "सभी बिजली स्रोतों को स्थायी रूप से डिस्कनेक्ट करें।"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Occupational Safety – System Failure",
+      "keyConcept": "Occupational Safety – System Failure",
+      "en": "First report the failure and follow the emergency protocol.",
+      "hi": "सबसे पहले विफलता की रिपोर्ट करें और आपातकालीन प्रोटोकॉल का पालन करें।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 69,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Motion — Uniform Motion",
+    "question": {
+      "en": "Which of the following is an example of uniform motion?",
+      "hi": "निम्नलिखित में से कौन-सा, एकसमान गति का उदाहरण है?"
+    },
+    "options": {
+      "en": [
+        "A vehicle moving through a crowded area",
+        "A sprinter running a 100-metre race with varying speed",
+        "A ball rolling down a slope",
+        "A train moving at a constant speed on a straight track"
+      ],
+      "hi": [
+        "भीड़भाड़ वाले क्षेत्र में गतिमान वाहन",
+        "परिवर्ती चाल से 100 मीटर की दौड़ में भाग लेने वाला धावक",
+        "ढलान से लुढ़कती हुई एक गेंद",
+        "सीधी पटरी पर अपरिवर्ती चाल से चलती हुई रेलगाड़ी"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Motion – Uniform Motion",
+      "keyConcept": "Motion – Uniform Motion",
+      "en": "A train at constant speed on a straight track has uniform motion.",
+      "hi": "सीधी पटरी पर नियत चाल से चलती रेलगाड़ी की गति एकसमान होती है।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 70,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number Sets — Operations Pattern",
+    "question": {
+      "en": "Two sets of numbers are given below. In each set of numbers, certain mathematical operation(s) on the first number results in the second number. Similarly, certain mathematical operation(s) on the second number results in the third number and so on. Which of the given options follows the same set of operations as in the given sets? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 24 – 48 – 108 – 36; 18 – 36 – 96 – 32",
+      "hi": "संख्याओं के दो समुच्चय नीचे दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर निश्चित गणितीय संक्रिया(एं) करने पर दूसरी संख्या प्राप्त होती है। इसी प्रकार, दूसरी संख्या पर निश्चित गणितीय संक्रिया(एं) करने पर तीसरी संख्या प्राप्त होती है और इसी प्रकार आगे भी संख्याएं प्राप्त होती हैं। दिए गए विकल्पों में से कौन-सा विकल्प, दिए गए समुच्चयों में दी गई संक्रियाओं के समान समुच्चयों का अनुसरण करता है? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, संक्रियाएं पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए 13 को लीजिए - 13 पर संक्रियाएं जैसे कि 13 में जोड़ना/घटाना/गुणा करना किया जा सकता है। 13 को 1 और 3 में तोड़ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करना अनुमत नहीं है।) 24 – 48 – 108 – 36; 18 – 36 – 96 – 32"
+    },
+    "options": {
+      "en": [
+        "82 – 139 – 234 – 78",
+        "48 – 96 – 156 – 52",
+        "53 – 106 – 166 – 55",
+        "132 – 264 – 444 – 138"
+      ],
+      "hi": [
+        "82 – 139 – 234 – 78",
+        "48 – 96 – 156 – 52",
+        "53 – 106 – 166 – 55",
+        "132 – 264 – 444 – 138"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Number Sets – Operations Pattern",
+      "keyConcept": "Number Sets – Operations Pattern",
+      "en": "Pattern: ×2, +60, ÷3. Only 48 – 96 – 156 – 52 follows it.",
+      "hi": "पैटर्न है: ×2, +60, ÷3। केवल 48 – 96 – 156 – 52 इसका अनुसरण करता है।"
+    },
+    "chapter": "Analogy, Odd One Out and Number Patterns"
+  },
+  {
+    "id": 71,
+    "shiftQuestionNo": 71,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations — Interchange of Signs",
+    "question": {
+      "en": "What will come in place of the question mark (?) in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged? 32 + 28 ÷ 3 × 4 − 15 = ?",
+      "hi": "यदि ‘+’ और ‘−’ को परस्पर बदल दिया जाए तथा ‘×’ और ‘÷’ को परस्पर बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 32 + 28 ÷ 3 × 4 − 15 = ?"
+    },
+    "options": {
+      "en": [
+        "29",
+        "26",
+        "20",
+        "32"
+      ],
+      "hi": [
+        "29",
+        "26",
+        "20",
+        "32"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Mathematical Operations – Interchange of Signs",
+      "keyConcept": "Mathematical Operations – Interchange of Signs",
+      "en": "After interchange: 32 − 28 × 3 ÷ 4 + 15 = 32 − 21 + 15 = 26.",
+      "hi": "बदलाव के बाद: 32 − 28 × 3 ÷ 4 + 15 = 32 − 21 + 15 = 26 है।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 72,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Work, Power and Energy — Energy Transformation",
+    "question": {
+      "en": "An object of mass m is made to fall freely from a height h. As the object continues to fall, what will happen to its energy?",
+      "hi": "द्रव्यमान m वाली किसी वस्तु को h ऊंचाई से मुक्त रूप से गिराया जाता है। वस्तु के गिरने के साथ उसकी ऊर्जा में क्या परिवर्तन होगा?"
+    },
+    "options": {
+      "en": [
+        "The potential energy and kinetic energy will both increase.",
+        "The potential energy would decrease while the kinetic energy would increase.",
+        "The kinetic energy and potential energy will not change.",
+        "The potential energy would increase while the kinetic energy would decrease."
+      ],
+      "hi": [
+        "स्थितिज ऊर्जा और गतिज ऊर्जा दोनों में वृद्धि होगी।",
+        "स्थितिज ऊर्जा में कमी होगी जबकि गतिज ऊर्जा में वृद्धि होगी।",
+        "गतिज ऊर्जा और स्थितिज ऊर्जा में कोई परिवर्तन नहीं होगा।",
+        "स्थितिज ऊर्जा में वृद्धि होगी जबकि गतिज ऊर्जा में कमी होगी।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Work, Power and Energy – Energy Transformation",
+      "keyConcept": "Work, Power and Energy – Energy Transformation",
+      "en": "As the object falls, height decreases so potential energy decreases and kinetic energy increases.",
+      "hi": "वस्तु के गिरने पर ऊंचाई घटती है, इसलिए स्थितिज ऊर्जा घटती है और गतिज ऊर्जा बढ़ती है।"
+    },
+    "chapter": "Work, Power, Energy and Motion"
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 73,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Lettering",
+    "question": {
+      "en": "Match the following, according to lettering and numbering (uppercase lettering) as per BIS SP: 46-2003.\n\n| Width (W) | Capital letters |\n|---|---|\n| (A) 5 | (I) W |\n| (B) 6 | (II) A, M, Q, V, X, Y |\n| (C) 7 | (III) B, D, G, H, K, N, O, P, R, S, T, U and Z |\n| (D) 9 | (IV) C, E, F, L |",
+      "hi": "BIS SP: 46-2003 के अनुसार, अक्षर लेखन और संख्यांकन (अपरकेस अक्षर लेखन) के अनुसार निम्नलिखित का मिलान करें।\n\n| चौड़ाई (W) | बड़े अक्षर |\n|---|---|\n| (A) 5 | (I) W |\n| (B) 6 | (II) A, M, Q, V, X, Y |\n| (C) 7 | (III) B, D, G, H, K, N, O, P, R, S, T, U और Z |\n| (D) 9 | (IV) C, E, F, L |"
+    },
+    "options": {
+      "en": [
+        "A-(IV), B-(III), C-(II), D-(I)",
+        "A-(I), B-(III), C-(II), D-(IV)",
+        "A-(IV), B-(II), C-(III), D-(I)",
+        "A-(IV), B-(III), C-(I), D-(II)"
+      ],
+      "hi": [
+        "A-(IV), B-(III), C-(II), D-(I)",
+        "A-(I), B-(III), C-(II), D-(IV)",
+        "A-(IV), B-(II), C-(III), D-(I)",
+        "A-(IV), B-(III), C-(I), D-(II)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing – Lettering",
+      "keyConcept": "Engineering Drawing – Lettering",
+      "en": "As per BIS SP: 46-2003, the matching is A-(IV), B-(III), C-(II), D-(I).",
+      "hi": "BIS SP: 46-2003 के अनुसार मिलान A-(IV), B-(III), C-(II), D-(I) है।"
+    },
+    "chapter": "Engineering Drawing",
+    "visual": {
+      "type": "match-table",
+      "alt": {
+        "en": "Match the following, according to lettering and numbering (uppercase lettering) as per BIS SP: 46-2003.",
+        "hi": "BIS SP: 46-2003 के अनुसार, अक्षर लेखन और संख्यांकन (अपरकेस अक्षर लेखन) के अनुसार निम्नलिखित का मिलान करें।"
+      }
+    }
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 74,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ages — Linear Equations",
+    "question": {
+      "en": "Seema is twice as old as Alka. If nine years is subtracted from Alka’s age and six years is added to Seema’s age, then Seema will be four times Alka’s age. How old was Alka three years ago?",
+      "hi": "सीमा की आयु, अलका की आयु की दोगुनी है। यदि अलका की आयु में से नौ वर्ष घटा दिए जाएं और सीमा की आयु में छह वर्ष जोड़ दिए जाएं, तो सीमा की आयु, अलका की आयु की चार गुनी हो जाएगी। तीन वर्ष पहले अलका की आयु कितनी थी?"
+    },
+    "options": {
+      "en": [
+        "20 years",
+        "16 years",
+        "18 years",
+        "21 years"
+      ],
+      "hi": [
+        "20 वर्ष",
+        "16 वर्ष",
+        "18 वर्ष",
+        "21 वर्ष"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Ages – Linear Equations",
+      "keyConcept": "Ages – Linear Equations",
+      "en": "If Alka is x, Seema is 2x and 2x + 6 = 4(x − 9), so x = 21; three years ago Alka was 18.",
+      "hi": "यदि अलका x है, तो सीमा 2x है और 2x + 6 = 4(x − 9) है, इसलिए x = 21 है; तीन वर्ष पहले अलका 18 वर्ष की थी।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 75,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter Triads — Pattern",
+    "question": {
+      "en": "Select the triad that follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern. JK - LM - NO TU - VW - XY",
+      "hi": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। JK - LM - NO TU - VW - XY"
+    },
+    "options": {
+      "en": [
+        "DE - FB - DF",
+        "DE - FG - KL",
+        "WE - DF - HI",
+        "DE - FG - HI"
+      ],
+      "hi": [
+        "DE - FB - DF",
+        "DE - FG - KL",
+        "WE - DF - HI",
+        "DE - FG - HI"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Letter Triads – Pattern",
+      "keyConcept": "Letter Triads – Pattern",
+      "en": "Each triad has consecutive letter pairs: DE – FG – HI.",
+      "hi": "प्रत्येक त्रिक में क्रमागत अक्षर-युग्म हैं: DE – FG – HI।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 76,
+    "shiftQuestionNo": 76,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Computer Awareness — Email",
+    "question": {
+      "en": "Which of the following features allows the user to quickly find emails received from a specific sender?",
+      "hi": "निम्नलिखित में से कौन-सा फीचर, उपयोगकर्ता को किसी विशिष्ट प्रेषक से प्राप्त ई-मेल को शीघ्रता से खोजने की सुविधा देता है?"
+    },
+    "options": {
+      "en": [
+        "Draft",
+        "Sort",
+        "Filter",
+        "Archive"
+      ],
+      "hi": [
+        "ड्राफ़्ट (Draft)",
+        "सॉर्ट (Sort)",
+        "फ़िल्टर (Filter)",
+        "आर्काइव (Archive)"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Computer Awareness – Email",
+      "keyConcept": "Computer Awareness – Email",
+      "en": "The Filter feature finds emails from a specific sender quickly.",
+      "hi": "फ़िल्टर फीचर किसी विशिष्ट प्रेषक के ई-मेल शीघ्रता से खोजता है।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 77,
+    "shiftQuestionNo": 77,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Electricity — Electric Potential and Work",
+    "question": {
+      "en": "What is the amount of work done in moving a charge of 6 C from a point with a potential of 120 V to a point with a potential of 140 V?",
+      "hi": "6 C आवेश को 120 V विभव वाले बिंदु से 140 V विभव वाले बिंदु तक ले जाने में किया गया कार्य ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "3.33 J",
+        "120 J",
+        "720 J",
+        "840 J"
+      ],
+      "hi": [
+        "3.33 J",
+        "120 J",
+        "720 J",
+        "840 J"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Electricity – Electric Potential and Work",
+      "keyConcept": "Electricity – Electric Potential and Work",
+      "en": "Work = qΔV = 6 × (140 − 120) = 120 J.",
+      "hi": "कार्य = qΔV = 6 × (140 − 120) = 120 J है।"
+    },
+    "chapter": "Basic Electricity"
+  },
+  {
+    "id": 78,
+    "shiftQuestionNo": 78,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Units and Measurements — Significant Figures",
+    "question": {
+      "en": "How many significant figures are there in 4.700 m?",
+      "hi": "4.700 m में कितने सार्थक अंक हैं?"
+    },
+    "options": {
+      "en": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "hi": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Units and Measurements – Significant Figures",
+      "keyConcept": "Units and Measurements – Significant Figures",
+      "en": "In 4.700 m all four digits, including trailing zeros after the decimal, are significant.",
+      "hi": "4.700 m में दशमलव के बाद के शून्यों सहित सभी चार अंक सार्थक हैं।"
+    },
+    "chapter": "Units and Measurements"
+  },
+  {
+    "id": 79,
+    "shiftQuestionNo": 79,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Workshop Practice — 5S",
+    "question": {
+      "en": "Which of the following is an application of the 5S concept in a workshop?",
+      "hi": "कार्यस्थल में 5S संकल्पना का अनुप्रयोग निम्नलिखित में से कौन-सा है?"
+    },
+    "options": {
+      "en": [
+        "Removing safety protocols to improve efficiency",
+        "Increasing the number of safety supervisors",
+        "Using extra tools without proper storage",
+        "Keeping tools and materials organised for easy access"
+      ],
+      "hi": [
+        "दक्षता में सुधार के लिए सुरक्षा प्रोटोकॉल हटाना।",
+        "सुरक्षा पर्यवेक्षकों की संख्या बढ़ाना।",
+        "उचित भंडारण के बिना अतिरिक्त उपकरणों का उपयोग करना।",
+        "सुगम अभिगम्यता के लिए उपकरण और सामग्री को व्यवस्थित रूप से रखना।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Practice – 5S",
+      "keyConcept": "Workshop Practice – 5S",
+      "en": "5S keeps tools and materials organised for easy access in the workshop.",
+      "hi": "5S कार्यशाला में उपकरण और सामग्री को सुगम पहुँच के लिए व्यवस्थित रखता है।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 80,
+    "shiftQuestionNo": 80,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Engineering Drawing — Types of Lines",
+    "question": {
+      "en": "Match the following.\n\n| Column A | Column B |\n|---|---|\n| (A) Continuous thick lines | (P) Projection lines |\n| (B) Hidden lines | (Q) Principal lines |\n| (C) Outlines | (R) Dotted lines |\n| (D) Extension lines | (S) Object lines |",
+      "hi": "निम्नलिखित का मिलान कीजिए।\n\n| स्तंभ A | स्तंभ B |\n|---|---|\n| (A) सतत मोटी रेखाएँ (Continuous thick lines) | (P) प्रक्षेपण रेखाएँ (Projection lines) |\n| (B) प्रच्छन्न रेखाएँ (Hidden lines) | (Q) मुख्य रेखाएँ (Principal lines) |\n| (C) परिरेखाएँ (Outlines) | (R) खंडित रेखाएँ (Dotted lines) |\n| (D) विस्तार रेखाएँ (Extension lines) | (S) वस्तु रेखाएँ (Object lines) |"
+    },
+    "options": {
+      "en": [
+        "A-S, B-R, C-P, D-Q",
+        "A-P, B-R, C-Q, D-S",
+        "A-S, B-R, C-Q, D-P",
+        "A-R, B-S, C-Q, D-P"
+      ],
+      "hi": [
+        "A-S, B-R, C-P, D-Q",
+        "A-P, B-R, C-Q, D-S",
+        "A-S, B-R, C-Q, D-P",
+        "A-R, B-S, C-Q, D-P"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Engineering Drawing – Types of Lines",
+      "keyConcept": "Engineering Drawing – Types of Lines",
+      "en": "Continuous thick lines are object lines, hidden lines are dotted, outlines are principal lines and extension lines are projection lines: A-S, B-R, C-Q, D-P.",
+      "hi": "सतत मोटी रेखाएँ वस्तु रेखाएँ, प्रच्छन्न रेखाएँ खंडित, परिरेखाएँ मुख्य रेखाएँ और विस्तार रेखाएँ प्रक्षेपण रेखाएँ हैं: A-S, B-R, C-Q, D-P।"
+    },
+    "chapter": "Engineering Drawing",
+    "visual": {
+      "type": "match-table",
+      "alt": {
+        "en": "Match the following.",
+        "hi": "निम्नलिखित का मिलान कीजिए।"
+      }
+    }
+  },
+  {
+    "id": 81,
+    "shiftQuestionNo": 81,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra — Algebraic Identities",
+    "question": {
+      "en": "Find the value of x² + y², given that, x = 7 + √1, y = 7 − √1.",
+      "hi": "यदि x = 7 + √1, y = 7 − √1है, तो x² + y² का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "98",
+        "69",
+        "100",
+        "56"
+      ],
+      "hi": [
+        "98",
+        "69",
+        "100",
+        "56"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Algebra – Algebraic Identities",
+      "keyConcept": "Algebra – Algebraic Identities",
+      "en": "x = 8 and y = 6, so x² + y² = 64 + 36 = 100.",
+      "hi": "x = 8 और y = 6 है, इसलिए x² + y² = 64 + 36 = 100 है।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 82,
+    "shiftQuestionNo": 82,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relations",
+    "question": {
+      "en": "In a certain code language, 'A × B' means ‘A is the son of B’, 'A − B' means ‘A is the brother of B’, 'A + B' means ‘A is the wife of B’ and 'A % B' means ‘A is the father of B’. How is M related to T if ‘M × N % P + S − T’?",
+      "hi": "एक निश्चित कूट भाषा में, 'A × B' का अर्थ है कि ‘A, B का पुत्र है’, 'A − B' का अर्थ है कि ‘A, B का भाई है’, 'A + B' का अर्थ है कि ‘A, B की पत्नी है’ और 'A % B' का अर्थ है कि ‘A, B का पिता है’। यदि ‘M × N % P + S − T’ है, तो M का T से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Brother's wife's father's brother",
+        "Brother's wife's father's father",
+        "Brother's wife's brother",
+        "Brother's wife's father"
+      ],
+      "hi": [
+        "भाई की पत्नी के पिता का भाई",
+        "भाई की पत्नी के पिता का पिता",
+        "भाई की पत्नी का भाई",
+        "भाई की पत्नी का पिता"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Blood Relations",
+      "keyConcept": "Blood Relations",
+      "en": "M is P's brother, P is S's wife and S is T's brother, so M is T's brother's wife's brother.",
+      "hi": "M, P का भाई है, P, S की पत्नी है और S, T का भाई है, इसलिए M, T के भाई की पत्नी का भाई है।"
+    },
+    "chapter": "Coding-Decoding and Blood Relations"
+  },
+  {
+    "id": 83,
+    "shiftQuestionNo": 83,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement — Circular",
+    "question": {
+      "en": "E, F, G, H, P, Q, and R, are sitting around a circular table facing the centre. F sits fourth to the right of E. Only R sits between F and H. H is NOT an immediate neighbour of E. Only P sits between E and G. How many people sit between G and Q when counted from the right of G?",
+      "hi": "E, F, G, H, P, Q और R, एक गोल मेज के परितः केंद्र की ओर अभिमुख होकर बैठे हैं। F, E के दाएं से चौथे स्थान पर बैठा है। F और H के बीच केवल R बैठा है। H, E का निकटतम पड़ोसी नहीं है। E और G के बीच केवल P बैठा है। G के दाएं से गिनती करने पर G और Q के बीच कितने व्यक्ति बैठे हैं?"
+    },
+    "options": {
+      "en": [
+        "Three",
+        "One",
+        "Two",
+        "Four"
+      ],
+      "hi": [
+        "तीन",
+        "एक",
+        "दो",
+        "चार"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Seating Arrangement – Circular",
+      "keyConcept": "Seating Arrangement – Circular",
+      "en": "Arranging the seven people as per the conditions, two people sit between G and Q counted from G's right.",
+      "hi": "शर्तों के अनुसार सात व्यक्तियों को व्यवस्थित करने पर, G के दाएं से गिनती में G और Q के बीच दो व्यक्ति बैठते हैं।"
+    },
+    "chapter": "Seating and Floor Arrangement"
+  },
+  {
+    "id": 84,
+    "shiftQuestionNo": 84,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Linear Equations — Taxi Charges",
+    "question": {
+      "en": "The taxi charges in a city consist of a fixed charge together with the charge per kilometre for the distance covered. For a distance of 35 km, the charge paid is ₹375 and for a distance of 48 km, the charge paid is ₹427. Find the fixed charges and the charge per km (in ₹), respectively.",
+      "hi": "एक शहर में, टैक्सी के किराये में तय की गई दूरी के लिए प्रति किलोमीटर किराये के साथ स्थायी (fixed) किराया भी जुड़ा होता है। 35 km की दूरी के लिए, भुगतान किया गया किराया ₹375 है और 48 km की दूरी के लिए, भुगतान किया गया किराया ₹427 है। क्रमशः स्थायी किराया और प्रति km किराया (₹ में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "227 and 5",
+        "235 and 4",
+        "275 and 3",
+        "220 and 6"
+      ],
+      "hi": [
+        "227 और 5",
+        "235 और 4",
+        "275 और 3",
+        "220 और 6"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Linear Equations – Taxi Charges",
+      "keyConcept": "Linear Equations – Taxi Charges",
+      "en": "Extra 13 km costs ₹52, so charge is ₹4/km; fixed charge = 375 − 35 × 4 = ₹235.",
+      "hi": "अतिरिक्त 13 km का किराया ₹52 है, इसलिए किराया ₹4/km है; स्थायी किराया = 375 − 35 × 4 = ₹235 है।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 85,
+    "shiftQuestionNo": 85,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Partnership",
+    "question": {
+      "en": "In a business, Tushar invests ₹10,000 and Salil invests ₹20,000. Tushar received 10% of the profit for managing the business and the rest of the profit is divided in the ratio of their capitals. Find Tushar's share of the profit (in ₹) in a profit of ₹14,400.",
+      "hi": "एक व्यवसाय में, तुषार ने ₹10,000 का निवेश किया तथा सलिल ने ₹20,000 का निवेश किया। तुषार को व्यवसाय के प्रबंधन के लिए लाभ का 10% भाग प्राप्त हुआ और शेष लाभ को उनकी पूंजी के अनुपात में विभाजित किया गया। ₹14,400 के लाभ में तुषार का लाभ हिस्सा (₹ में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "5,510",
+        "5,610",
+        "5,910",
+        "5,760"
+      ],
+      "hi": [
+        "5,510",
+        "5,610",
+        "5,910",
+        "5,760"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Partnership",
+      "keyConcept": "Partnership",
+      "en": "Tushar gets 10% of ₹14,400 = ₹1,440 plus one-third of the remaining ₹12,960 = ₹4,320, total ₹5,760.",
+      "hi": "तुषार को ₹14,400 का 10% = ₹1,440 तथा शेष ₹12,960 का एक-तिहाई = ₹4,320 मिलता है, कुल ₹5,760।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 86,
+    "shiftQuestionNo": 86,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Profit and Loss — Successive Change",
+    "question": {
+      "en": "Rakesh starts a business with a capital of ₹2,50,000. He incurs a loss of 5% during the first year. However, he makes a profit of 4% on his remaining investment during the second year. Finally, he makes a profit of 20% on his new capital during the third year. Find his total profit at the end of three years.",
+      "hi": "राकेश ने ₹2,50,000 की पूंजी के साथ एक व्यवसाय शुरू किया। पहले वर्ष के दौरान उसे 5% की हानि हुई। हालाँकि, दूसरे वर्ष के दौरान वह अपने शेष निवेश पर 4% का लाभ अर्जित करता है। अंत में, वह तीसरे वर्ष के दौरान अपनी नई पूंजी पर 20% का लाभ अर्जित करता है। तीन वर्ष के अंत में उसका कुल लाभ ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "₹46,500",
+        "₹46,600",
+        "₹46,400",
+        "₹46,700"
+      ],
+      "hi": [
+        "₹46,500",
+        "₹46,600",
+        "₹46,400",
+        "₹46,700"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Profit and Loss – Successive Change",
+      "keyConcept": "Profit and Loss – Successive Change",
+      "en": "Capital becomes 2,50,000 × 0.95 × 1.04 × 1.20 = ₹2,96,400, so profit is ₹46,400.",
+      "hi": "पूंजी 2,50,000 × 0.95 × 1.04 × 1.20 = ₹2,96,400 हो जाती है, इसलिए लाभ ₹46,400 है।"
+    },
+    "chapter": "Percentage, Profit & Loss and Discount"
+  },
+  {
+    "id": 87,
+    "shiftQuestionNo": 87,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Computer Awareness — DNS",
+    "question": {
+      "en": "Which of the following correctly describes the role of DNS (Domain Name System) in internet architecture?",
+      "hi": "निम्नलिखित में से कौन-सा विकल्प, इंटरनेट आर्किटेक्चर में DNS (डोमेन नेम सिस्टम) की भूमिका का उचित वर्णन करता है?"
+    },
+    "options": {
+      "en": [
+        "DNS routes data packets to their destination across the internet.",
+        "DNS translates IP addresses into domain names to make them easier to remember.",
+        "DNS translates domain names into IP addresses to allow browsers to locate web servers.",
+        "DNS secures the data transmitted over the internet by encrypting it."
+      ],
+      "hi": [
+        "DNS, डेटा पैकेट को इंटरनेट पर उनके गंतव्य तक पहुंचाता है।",
+        "DNS, IP पतों को डोमेन नामों में रूपांतरित करता है ताकि उन्हें याद रखना आसान हो जाए।",
+        "DNS, डोमेन नामों को IP पतों में रूपांतरित करता है ताकि ब्राउज़र वेब सर्वर का पता लगा सकें।",
+        "DNS, इंटरनेट पर प्रसारित डेटा को एन्क्रिप्ट करके सुरक्षित करता है।"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Computer Awareness – DNS",
+      "keyConcept": "Computer Awareness – DNS",
+      "en": "DNS translates domain names into IP addresses so browsers can locate web servers.",
+      "hi": "DNS डोमेन नामों को IP पतों में रूपांतरित करता है ताकि ब्राउज़र वेब सर्वर का पता लगा सकें।"
+    },
+    "chapter": "Computer, IT and E-Governance"
+  },
+  {
+    "id": 88,
+    "shiftQuestionNo": 88,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Direction Sense",
+    "question": {
+      "en": "Mangal starts from Point A and walks 14 m towards north. He takes a right turn, walks 9 m and then takes a right turn, walks 37 m, reaches Point B and stops. Jayanti starts from Point Z which is 15 m towards the east of Point B. She walks 11 m towards east, takes a left turn, walks 42 m, turns left and walks 63 m, turns left and walks 19 m and stops at Point Y. What is the shortest distance between Point A and Point Y? (All turns are 90 degree turns only.)",
+      "hi": "मंगल स्थान A से चलना शुरू करता है और उत्तर की ओर 14 m चलता है। वह दाएं मुड़ता है, 9 m चलता है और फिर दाएं मुड़ता है, 37 m चलता है, स्थान B पर पहुंच जाता है और रुक जाता है। जयंती स्थान Z से चलना शुरू करती है जो स्थान B से 15 m पूर्व की ओर है। वह पूर्व की ओर 11 m चलती है, बाएं मुड़ती है, 42 m चलती है, बाएं मुड़ती है और 63 m चलती है, बाएं मुड़ती है और 19 m चलती है और स्थान Y पर रुक जाती है। स्थान A और स्थान Y के बीच न्यूनतम दूरी क्या है? (सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+    },
+    "options": {
+      "en": [
+        "25 m",
+        "31 m",
+        "26 m",
+        "28 m"
+      ],
+      "hi": [
+        "25 m",
+        "31 m",
+        "26 m",
+        "28 m"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Direction Sense",
+      "keyConcept": "Direction Sense",
+      "en": "Coordinates give Y 28 m west of A on the same horizontal line, so the shortest distance is 28 m.",
+      "hi": "निर्देशांकों से Y, A के समान क्षैतिज रेखा पर 28 m पश्चिम में है, इसलिए न्यूनतम दूरी 28 m है।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI"
+  },
+  {
+    "id": 89,
+    "shiftQuestionNo": 89,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Alpha-Numeric Series",
+    "question": {
+      "en": "What should come in place of the question mark (?) in the given series? UT27, RQ25, NM23, ?",
+      "hi": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? UT27, RQ25, NM23, ?"
+    },
+    "options": {
+      "en": [
+        "IH21",
+        "IG21",
+        "IH29",
+        "JH19"
+      ],
+      "hi": [
+        "IH21",
+        "IG21",
+        "IH29",
+        "JH19"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Alpha-Numeric Series",
+      "keyConcept": "Alpha-Numeric Series",
+      "en": "Letters decrease by 3, 4, 5 positions and the number by 2, giving IH21.",
+      "hi": "अक्षर 3, 4, 5 स्थान घटते हैं और संख्या 2 घटती है, जिससे IH21 मिलता है।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 90,
+    "shiftQuestionNo": 90,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Data Interpretation — Pie Chart",
+    "question": {
+      "en": "Study the given pie chart and answer the question that follows. The pie chart indicates the percentage-wise breakup of students in different subjects. The total number of students in the college is 5000.\n\nWhat is the ratio of the students studying Zoology to the students studying Botany?",
+      "hi": "दिए गए पाई चार्ट का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। चार्ट में विषयों के अनुसार विद्यार्थियों का प्रतिशत विभाजन है। कॉलेज में कुल विद्यार्थी 5000 हैं।\n\nप्राणिविज्ञान और वनस्पति-विज्ञान पढ़ने वाले विद्यार्थियों का अनुपात क्या है?"
+    },
+    "options": {
+      "en": [
+        "15 : 14",
+        "16 : 15",
+        "15 : 16",
+        "14 : 15"
+      ],
+      "hi": [
+        "15 : 14",
+        "16 : 15",
+        "15 : 16",
+        "14 : 15"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Data Interpretation – Pie Chart",
+      "keyConcept": "Data Interpretation – Pie Chart",
+      "en": "Zoology : Botany = 16% : 15% = 16 : 15.",
+      "hi": "प्राणिविज्ञान : वनस्पति-विज्ञान = 16% : 15% = 16 : 15 है।"
+    },
+    "chapter": "Mathematical Operations, Direction and DI",
+    "image": "/images/alp2024-cbt2/s3-q90-pie-en.svg",
+    "image_hi": "/images/alp2024-cbt2/s3-q90-pie-hi.svg",
+    "visual": {
+      "type": "pie-chart",
+      "alt": {
+        "en": "Study the given pie chart and answer the question that follows. The pie chart indicates the percentage-wise breakup of students in different subjects. The total number of students in the college is 5000.",
+        "hi": "दिए गए पाई चार्ट का अध्ययन कीजिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। चार्ट में विषयों के अनुसार विद्यार्थियों का प्रतिशत विभाजन है। कॉलेज में कुल विद्यार्थी 5000 हैं।"
+      }
+    }
+  },
+  {
+    "id": 91,
+    "shiftQuestionNo": 91,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Occupational Safety — Fire Safety",
+    "question": {
+      "en": "What is the immediate action to take when a fire breaks out in a workplace?",
+      "hi": "कार्यस्थल पर आग लगने पर तत्काल क्या कार्रवाई की जानी चाहिए?"
+    },
+    "options": {
+      "en": [
+        "Raise the alarm and evacuate the area",
+        "Try to put it out using water without knowing the fire type",
+        "Gather near the fire to observe the situation",
+        "Ignore the fire and continue working"
+      ],
+      "hi": [
+        "अलार्म बजाएँ और क्षेत्र को खाली करें।",
+        "आग के प्रकार को जाने बिना पानी का उपयोग करके इसे बुझाने का प्रयास करें।",
+        "स्थिति का निरीक्षण करने के लिए आग के पास इकट्ठे हो जाएं।",
+        "आग की उपेक्षा करते हुए, काम करना जारी रखें।"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Occupational Safety – Fire Safety",
+      "keyConcept": "Occupational Safety – Fire Safety",
+      "en": "On a fire breaking out, raise the alarm and evacuate the area immediately.",
+      "hi": "आग लगने पर तुरंत अलार्म बजाएँ और क्षेत्र खाली करें।"
+    },
+    "chapter": "Occupational Safety and Workshop Practice"
+  },
+  {
+    "id": 92,
+    "shiftQuestionNo": 92,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry — Parallelogram",
+    "question": {
+      "en": "If the sum of lengths of two adjacent sides of a parallelogram is 12 cm, then the perimeter of the parallelogram is:",
+      "hi": "यदि एक समांतर चतुर्भुज की दो आसन्न भुजाओं की लंबाइयों का योगफल 12 cm है, तो समांतर चतुर्भुज का परिमाप कितना होगा?"
+    },
+    "options": {
+      "en": [
+        "36 cm",
+        "34 cm",
+        "20 cm",
+        "24 cm"
+      ],
+      "hi": [
+        "36 cm",
+        "34 cm",
+        "20 cm",
+        "24 cm"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Geometry – Parallelogram",
+      "keyConcept": "Geometry – Parallelogram",
+      "en": "Perimeter = 2 × (sum of adjacent sides) = 2 × 12 = 24 cm.",
+      "hi": "परिमाप = 2 × (आसन्न भुजाओं का योग) = 2 × 12 = 24 cm है।"
+    },
+    "chapter": "Mensuration and Geometry"
+  },
+  {
+    "id": 93,
+    "shiftQuestionNo": 93,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Letter Pairs — Pattern",
+    "question": {
+      "en": "Select the pair that follows the same pattern as the one followed by the two sets of pairs given below. Both pairs follow the same pattern. BSR : GQW LOB : QMG",
+      "hi": "उस युग्म का चयन कीजिए जो उसी पैटर्न का अनुसरण करता है जैसा कि नीचे दिए गए युग्मों के दो समुच्चयों द्वारा अनुसरण किया गया है। दोनों युग्म समान पैटर्न का अनुसरण करते हैं। BSR : GQW LOB : QMG"
+    },
+    "options": {
+      "en": [
+        "QGT : TDW",
+        "RWH : WUM",
+        "HVD : LTH",
+        "KRW : NPZ"
+      ],
+      "hi": [
+        "QGT : TDW",
+        "RWH : WUM",
+        "HVD : LTH",
+        "KRW : NPZ"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Letter Pairs – Pattern",
+      "keyConcept": "Letter Pairs – Pattern",
+      "en": "Pattern is +5, −2, +5: RWH → WUM.",
+      "hi": "पैटर्न +5, −2, +5 है: RWH → WUM।"
+    },
+    "chapter": "Series and Letter Patterns"
+  },
+  {
+    "id": 94,
+    "shiftQuestionNo": 94,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time and Work",
+    "question": {
+      "en": "A can complete a piece of work in 18 days. B can complete it in 14 days. With the assistance of C, they completed the work in 7 days. C alone can complete it in ______________ days.",
+      "hi": "A किसी कार्य को 18 दिनों में पूरा कर सकता है। B उसी कार्य को 14 दिनों में पूरा कर सकता है। C की सहायता से, उन्होंने कार्य को 7 दिनों में पूरा कर लिया। C अकेले उस कार्य को ________ दिनों में पूरा कर सकता है।"
+    },
+    "options": {
+      "en": [
+        "36",
+        "63",
+        "42",
+        "64"
+      ],
+      "hi": [
+        "36",
+        "63",
+        "42",
+        "64"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Time and Work",
+      "keyConcept": "Time and Work",
+      "en": "C's rate = 1/7 − 1/18 − 1/14 = 1/63, so C alone takes 63 days.",
+      "hi": "C की दर = 1/7 − 1/18 − 1/14 = 1/63 है, इसलिए C अकेले 63 दिन लेगा।"
+    },
+    "chapter": "Time and Work"
+  },
+  {
+    "id": 95,
+    "shiftQuestionNo": 95,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Thermal Equilibrium",
+    "question": {
+      "en": "Which of the following options is correct when two objects at the same temperature are kept in contact with each other?",
+      "hi": "जब समान तापमान पर दो वस्तुओं को एक-दूसरे के संपर्क में रखा जाता है, तो निम्नलिखित में से कौन-सा विकल्प सही है?"
+    },
+    "options": {
+      "en": [
+        "Heat is transferred from object 1 to object 2.",
+        "Both objects transfer heat to each other.",
+        "Heat is transferred from object 2 to object 1.",
+        "No heat is transferred."
+      ],
+      "hi": [
+        "ऊष्मा वस्तु 1 से वस्तु 2 में अंतरित होती है।",
+        "दोनों वस्तुएं एक-दूसरे को ऊष्मा अंतरित करती हैं।",
+        "ऊष्मा वस्तु 2 से वस्तु 1 में अंतरित होती है।",
+        "कोई ऊष्मा अंतरित नहीं होती है।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Heat – Thermal Equilibrium",
+      "keyConcept": "Heat – Thermal Equilibrium",
+      "en": "Heat flows only due to a temperature difference; at the same temperature no heat is transferred.",
+      "hi": "ऊष्मा केवल तापमान अंतर के कारण बहती है; समान तापमान पर कोई ऊष्मा अंतरित नहीं होती।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 96,
+    "shiftQuestionNo": 96,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra — Algebraic Identities",
+    "question": {
+      "en": "(Practice replacement) If x + 1/x = 5, then find the value of x² + 1/x².",
+      "hi": "(अभ्यास प्रतिस्थापन) यदि x + 1/x = 5 है, तो x² + 1/x² का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "23",
+        "25",
+        "27",
+        "21"
+      ],
+      "hi": [
+        "23",
+        "25",
+        "27",
+        "21"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "_replacement": true,
+    "solution": {
+      "approach": "Algebra – Algebraic Identities",
+      "keyConcept": "Algebra – Algebraic Identities",
+      "en": "x² + 1/x² = (x + 1/x)² − 2 = 25 − 2 = 23.",
+      "hi": "x² + 1/x² = (x + 1/x)² − 2 = 25 − 2 = 23 है।"
+    },
+    "chapter": "Algebra and Equations"
+  },
+  {
+    "id": 97,
+    "shiftQuestionNo": 97,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Insulation",
+    "question": {
+      "en": "Aditya is using two thin blankets instead of one thick blanket in winter to keep himself warm because ________.",
+      "hi": "आदित्य सर्दियों में खुद को गर्म रखने के लिए एक मोटे कंबल के स्थान पर दो पतले कंबलों का उपयोग कर रहा है क्योंकि __________________"
+    },
+    "options": {
+      "en": [
+        "the friction between the two blankets produces heat",
+        "the air trapped between the blankets is a poor conductor of heat",
+        "two blankets are cheaper than one thick blanket",
+        "the blankets are at a higher temperature than the surroundings"
+      ],
+      "hi": [
+        "दो कंबलों के बीच घर्षण से ऊष्मा उत्पन्न होती है।",
+        "कंबलों के बीच फँसी हुई वायु ऊष्मा की अल्प चालक होती है।",
+        "एक मोटे कंबल की तुलना में दो कंबल सस्ते हैं।",
+        "परिवेश की तुलना में कंबलों का तापमान उच्च होता है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Heat – Insulation",
+      "keyConcept": "Heat – Insulation",
+      "en": "Air trapped between two blankets is a poor conductor of heat and insulates the body.",
+      "hi": "दो कंबलों के बीच फँसी वायु ऊष्मा की कुचालक होती है और शरीर को ऊष्मारोधी रखती है।"
+    },
+    "chapter": "Heat and Temperature"
+  },
+  {
+    "id": 98,
+    "shiftQuestionNo": 98,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System — Powers of Ten",
+    "question": {
+      "en": "Find the value of 96.86572 × 10⁷.",
+      "hi": "96.86572 × 10⁷ का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "96,86,57,200",
+        "9,68,65,720",
+        "0.9686572",
+        "96,86,572"
+      ],
+      "hi": [
+        "96,86,57,200",
+        "9,68,65,720",
+        "0.9686572",
+        "96,86,572"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Number System – Powers of Ten",
+      "keyConcept": "Number System – Powers of Ten",
+      "en": "96.86572 × 10⁷ = 96,86,57,200.",
+      "hi": "96.86572 × 10⁷ = 96,86,57,200 है।"
+    },
+    "chapter": "Number System and Simplification"
+  },
+  {
+    "id": 99,
+    "shiftQuestionNo": 99,
+    "section": "General Awareness",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Energy Sources — Solar Energy",
+    "question": {
+      "en": "What is the main advantage of using solar energy over fossil fuels?",
+      "hi": "जीवाश्म ईंधनों की तुलना में सौर ऊर्जा का उपयोग करने का मुख्य लाभ क्या है?"
+    },
+    "options": {
+      "en": [
+        "Solar energy extraction requires high operational cost when compared to fossil fuels.",
+        "Greenhouse gas emission is higher when solar energy is used.",
+        "Solar energy is abundantly available and renewable in nature.",
+        "Solar energy requires mining and extraction, whereas fossil fuels are free of cost."
+      ],
+      "hi": [
+        "जीवाश्म ईंधनों की तुलना में सौर ऊर्जा निष्कर्षण के लिए उच्च प्रचालन लागत की आवश्यकता होती है।",
+        "सौर ऊर्जा का उपयोग करने से ग्रीनहाउस गैस उत्सर्जन उच्चतर होता है।",
+        "सौर ऊर्जा प्रकृति में प्रचुर मात्रा में उपलब्ध एवं नवीकरणीय है।",
+        "सौर ऊर्जा के लिए खनन और निष्कर्षण की आवश्यकता होती है, जबकि जीवाश्म ईंधन निःशुल्क उपलब्ध हैं।"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Energy Sources – Solar Energy",
+      "keyConcept": "Energy Sources – Solar Energy",
+      "en": "Solar energy is abundantly available and renewable, unlike fossil fuels.",
+      "hi": "जीवाश्म ईंधनों के विपरीत सौर ऊर्जा प्रचुर मात्रा में उपलब्ध और नवीकरणीय है।"
+    },
+    "chapter": "Environment, Energy and General Awareness"
+  },
+  {
+    "id": 100,
+    "shiftQuestionNo": 100,
+    "section": "Basic Science & Engineering",
+    "subject": "Basic Science & Engineering",
+    "topic": "Heat — Conductors",
+    "question": {
+      "en": "Which of the following groups represents conductors of heat?",
+      "hi": "निम्नलिखित में से कौन-सा समूह ऊष्मा चालकों को निरूपित करता है?"
+    },
+    "options": {
+      "en": [
+        "Wood, paper, silver",
+        "Paper, copper, plastic",
+        "Aluminium, silver, copper",
+        "Aluminium, plastic, wood"
+      ],
+      "hi": [
+        "लकड़ी, कागज, चाँदी",
+        "कागज, तांबा, प्लास्टिक",
+        "ऐलुमिनियम, चाँदी, तांबा",
+        "ऐलुमिनियम, प्लास्टिक, लकड़ी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Heat – Conductors",
+      "keyConcept": "Heat – Conductors",
+      "en": "Aluminium, silver and copper are metals and good conductors of heat.",
+      "hi": "ऐलुमिनियम, चाँदी और तांबा धातुएँ हैं और ऊष्मा के अच्छे चालक हैं।"
+    },
+    "chapter": "Heat and Temperature"
+  }
+]

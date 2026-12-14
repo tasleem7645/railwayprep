@@ -1,3 +1,5 @@
+import { ALP2024_CBT2_PART_A_TESTS } from './alp2024Cbt2TestsData';
+
 // --- SHIFT 1 SECTIONAL SUBSETS ---
 // Strict pure separation as per user commands:
 // 1. Mathematics: Pure Maths only (24 Questions)
@@ -2375,4 +2377,7 @@ export const RAILWAY_TESTS = [
     sectionSummary: `Covers: General Awareness & Current Affairs (17 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
   },
+
+  // RRB ALP 2024 CBT-2 PART A: 4 full shifts + sectionals + chapter-wise sets
+  ...ALP2024_CBT2_PART_A_TESTS,
 ];
