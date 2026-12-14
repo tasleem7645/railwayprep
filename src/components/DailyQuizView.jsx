@@ -11,6 +11,7 @@ import {
   Search,
   Send,
   Share2,
+  ShieldCheck,
   Swords,
   Trophy,
   X,
@@ -1129,6 +1130,31 @@ function RapidQuizRunnerModal({
                 >
                   Review mistakes — open Mistake Notebook ({wrongCount})
                 </button>
+              )}
+
+              {!user && onOpenAuth && (
+                <div className="rounded-xl border border-orange-200 dark:border-orange-800/70 bg-orange-50/70 dark:bg-orange-950/35 p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <div className="text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                      <span>Save Today&apos;s Streak &amp; {score}/{questions.length} Score FREE</span>
+                    </div>
+                    <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8]">
+                      Log in free with Google in 1 tap so your daily streak, mistakes &amp; Shifts 2–3 stay synced.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose?.();
+                      onOpenAuth(`Save your Daily Quiz score (${score}/${questions.length}) & streak FREE!`);
+                    }}
+                    className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                  >
+                    <span>Save Streak</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               )}
 
               <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-4 text-left">
