@@ -30,6 +30,15 @@ import {
   normalizeSelection,
 } from '../utils/testSeriesHierarchy';
 
+const JE_CBT2_BRANCHES = [
+  { key: 'civil', name: 'Civil Engineering' },
+  { key: 'electrical', name: 'Electrical Engineering' },
+  { key: 'electronics', name: 'Electronics Engineering' },
+  { key: 'mechanical', name: 'Mechanical Engineering' },
+  { key: 'cma', name: 'CMA (Chemical & Metallurgical Assistant)' },
+  { key: 'cms', name: 'CMS (Chemical & Metallurgical Supervisor)' },
+];
+
 const NestedSubjectDrillPanel = lazyWithRetry(() => import('./NestedSubjectDrillPanel'), lazy);
 const ChapterMasteryPanel = lazyWithRetry(() => import('./ChapterMasteryPanel'), lazy);
 
@@ -230,10 +239,17 @@ export default function TestSeriesExplorer({
   }, [effectiveStage, currentSel.modeKey, availableModes]);
 
   const tradeModeItems = useMemo(() => {
+    if (effectiveStage?.branchStage) {
+      const pool = effectiveModeKey === 'chapter' ? chapterItems
+        : effectiveModeKey === 'sectional' ? sectionalItems
+        : effectiveModeKey === 'full' ? fullItems
+        : scopedItems;
+      return pool.filter((i) => i.test?.tradeKey);
+    }
     if (effectiveModeKey === 'chapter') return chapterItems.filter((i) => i.test?.tradeKey);
     if (effectiveModeKey === 'full') return fullItems.filter((i) => i.test?.tradeKey);
     return tradeItems;
-  }, [effectiveModeKey, chapterItems, fullItems, tradeItems]);
+  }, [effectiveStage, effectiveModeKey, chapterItems, sectionalItems, fullItems, scopedItems, tradeItems]);
 
   const subjectFilterItems = effectiveModeKey === 'chapter' ? chapterItems : sectionalItems;
 
@@ -259,14 +275,21 @@ export default function TestSeriesExplorer({
   const effectiveSectionKey = currentSel.sectionKey || 'all';
 
   const availableTrades = useMemo(() => {
+    if (effectiveStage?.branchStage) {
+      return JE_CBT2_BRANCHES.map((tr) => ({
+        ...tr,
+        count: scopedItems.filter((i) => i.test?.tradeKey === tr.key).length,
+      })).filter((tr) => tr.count > 0);
+    }
     if (!effectiveStage?.isTradeStage && tradeModeItems.length === 0) return [];
     return CBT2_PART_B_TRADES.map((tr) => ({
       ...tr,
       count: tradeModeItems.filter((i) => i.test?.tradeKey === tr.key).length,
     })).filter((tr) => tr.count > 0);
-  }, [effectiveStage, tradeModeItems]);
+  }, [effectiveStage, scopedItems, tradeModeItems]);
 
-  const effectiveTradeKey = currentSel.tradeKey || 'all';
+  const effectiveTradeKey = currentSel.tradeKey
+    || (effectiveStage?.branchStage ? (availableTrades[0]?.key || 'all') : 'all');
 
   useEffect(() => {
     setVisibleCount(24);
@@ -274,6 +297,15 @@ export default function TestSeriesExplorer({
 
   const baseContentItems = useMemo(() => {
     if (effectiveStage?.isCbatSimulator || effectiveModeKey === 'subject') return [];
+    if (effectiveStage?.branchStage) {
+      const branchItems = effectiveTradeKey === 'all'
+        ? tradeModeItems
+        : tradeModeItems.filter((i) => i.test?.tradeKey === effectiveTradeKey);
+      if ((effectiveModeKey === 'sectional' || effectiveModeKey === 'chapter') && effectiveSectionKey !== 'all') {
+        return branchItems.filter((i) => (i.meta?.sectionKey || 'general') === effectiveSectionKey);
+      }
+      return branchItems;
+    }
     if (effectiveStage?.isTradeStage || tradeItems.length > 0) {
       if (effectiveTradeKey === 'all') return tradeModeItems;
       return tradeModeItems.filter((i) => i.test?.tradeKey === effectiveTradeKey);
@@ -542,16 +574,18 @@ export default function TestSeriesExplorer({
               {!effectiveStage?.isCbatSimulator && availableTrades.length > 0 && (
                 <div className="rounded-xl border border-[#EA580C]/35 dark:border-[#EA580C]/45 bg-[#FFF7ED]/70 dark:bg-[#161B26] p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
                   <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
-                    Trade
+                    {effectiveStage?.branchStage ? 'Branch' : 'Trade'}
                   </span>
                   <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
-                    <button
-                      type="button"
-                      onClick={() => updateSel({ examKey: effectiveExam?.key || 'alp', cbtKey: effectiveCbtKey, yearKey: effectiveYearKey, modeKey: effectiveModeKey, sectionKey: null, tradeKey: 'all' })}
-                      className={pillCls(effectiveTradeKey === 'all')}
-                    >
-                      All {availableTrades.length} Trades
-                    </button>
+                    {!effectiveStage?.branchStage && (
+                      <button
+                        type="button"
+                        onClick={() => updateSel({ examKey: effectiveExam?.key || 'alp', cbtKey: effectiveCbtKey, yearKey: effectiveYearKey, modeKey: effectiveModeKey, sectionKey: null, tradeKey: 'all' })}
+                        className={pillCls(effectiveTradeKey === 'all')}
+                      >
+                        All {availableTrades.length} Trades
+                      </button>
+                    )}
                     {availableTrades.map((tr) => (
                       <button
                         key={tr.key}
@@ -584,7 +618,7 @@ export default function TestSeriesExplorer({
                             yearKey: effectiveYearKey,
                             modeKey: 'all',
                             sectionKey: null,
-                            tradeKey: effectiveStage?.isTradeStage ? currentSel.tradeKey : null,
+                            tradeKey: (effectiveStage?.isTradeStage || effectiveStage?.branchStage) ? effectiveTradeKey : null,
                           })}
                           className={pillCls(effectiveModeKey === 'all')}
                         >
@@ -601,7 +635,7 @@ export default function TestSeriesExplorer({
                             yearKey: effectiveYearKey,
                             modeKey: m,
                             sectionKey: null,
-                            tradeKey: effectiveStage?.isTradeStage ? currentSel.tradeKey : null,
+                            tradeKey: (effectiveStage?.isTradeStage || effectiveStage?.branchStage) ? effectiveTradeKey : null,
                           })}
                           className={pillCls(effectiveModeKey === m)}
                         >
