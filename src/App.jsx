@@ -1390,7 +1390,7 @@ export default function App() {
     if (test.examYear === 'ntpc-grad-2025' || test.examYear === 'ntpc-grad-2024' || test.exam?.includes('Graduate')) {
       return test.ntpcGradShiftNo === 1;
     }
-    if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
+    if (test.examYear === 'ntpc-ug-2024' || test.exam?.includes('NTPC')) {
       return test.ntpcUgShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('s1-');
     }
     if (test.examYear === 'groupd-2025' || test.exam?.includes('Group D')) {
@@ -1420,7 +1420,7 @@ export default function App() {
     if (test.examYear === 'ntpc-grad-2025' || test.examYear === 'ntpc-grad-2024' || test.exam?.includes('Graduate')) {
       return test.ntpcGradShiftNo === 2 || test.ntpcGradShiftNo === 3;
     }
-    if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
+    if (test.examYear === 'ntpc-ug-2024' || test.exam?.includes('NTPC')) {
       return test.ntpcUgShiftNo === 2 || test.ntpcUgShiftNo === 3;
     }
     if (test.examYear === 'groupd-2025' || test.exam?.includes('Group D')) {

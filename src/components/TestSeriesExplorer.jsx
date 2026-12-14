@@ -857,7 +857,7 @@ export default function TestSeriesExplorer({
             <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
               <div className="min-w-0">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                  1,272 OFFICIAL &amp; PATTERN MOCKS
+                  1,461 OFFICIAL &amp; PATTERN MOCKS
                 </span>
                 <h1 className="mt-2 text-[22px] sm:text-[26px] font-extrabold text-white tracking-tight">
                   Railway Online Test Series Hub

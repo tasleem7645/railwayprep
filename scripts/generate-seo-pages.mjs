@@ -464,7 +464,7 @@ const CUTOFF_STATIC_PAGES = {
     crumb: 'RRB ALP', examHref: '/rrb-alp',
     tracks: [
       { label: 'ALP CBT-1 (75 marks)', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
-      { label: 'ALP CBT-2 Part A (100 marks)', test: { stage: 'CBT-2', examYear: 'cbt2', maxMarks: 100 } },
+      { label: 'ALP CBT-2 Part A (100 marks)', test: { stage: 'CBT-2', examYear: 'alp-2025-cbt2', maxMarks: 100 } },
     ],
     faqs: [
       ['Are these the official RRB ALP cutoffs?', 'No. These are expected safe-score benchmarks calibrated for preparation targets. The official category-wise cutoff for your zone is published by your RRB along with the result.'],

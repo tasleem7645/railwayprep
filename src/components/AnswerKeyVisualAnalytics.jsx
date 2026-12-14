@@ -23,7 +23,7 @@ const NEXT_STAGE_GUIDES = {
     ctaLabel: 'Open CBAT Psycho Trainer',
     ctaRoute: 'tools/alp-cbat-psycho-test',
   },
-  'ntpc-ug-2025': {
+  'ntpc-ug-2024': {
     badge: 'NTPC 12th Level (UG) Pipeline',
     stages: [
       'CBT-1 shortlists 15x candidates zone-wise for CBT-2 Mains.',

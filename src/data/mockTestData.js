@@ -99,6 +99,7 @@ export const RAILWAY_TESTS = [
   // 1. Full Length Shift 1 Test (75 Questions)
   {
     id: 'rrb-alp-2026-cbt1-shift1',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026 CBT-1: 03 Nov Shift 1 Official Full Paper',
     subTitle: 'Original Bilingual Paper as per RRB TCS iON Official Answer Key',
     exam: 'RRB ALP 2026',
@@ -126,12 +127,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 41
     },
     sectionSummary: `Covers: General Science & GK (10), Maths (24), Reasoning (41)`,
-    questionSource: { file: './alpShift1Bilingual.json' }
+    questionSource: { file: './alp2026Shift1Bilingual.json' }
   },
 
   // 2. Sectional Test - General Science & Current Affairs (Shift 1)
   {
     id: 'rrb-alp-2026-sec-science-s1',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 1)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & Indian Polity / GK from 03 Nov Shift 1',
     exam: 'RRB ALP 2026',
@@ -149,12 +151,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK / CA (10 Questions)`,
-    questionSource: { file: './alpShift1Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift1Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 3. Sectional Test - Mathematics (Shift 1)
   {
     id: 'rrb-alp-2026-sec-maths-s1',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 1)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -172,12 +175,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (24 Questions)`,
-    questionSource: { file: './alpShift1Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift1Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 4. Sectional Test - General Intelligence & Reasoning (Shift 1)
   {
     id: 'rrb-alp-2026-sec-reasoning-s1',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 1)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Analogies',
     exam: 'RRB ALP 2026',
@@ -195,7 +199,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (41 Questions)`,
-    questionSource: { file: './alpShift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -204,6 +208,7 @@ export const RAILWAY_TESTS = [
   // 5. Full Length Shift 2 Test (75 Questions)
   {
     id: 'rrb-alp-2026-cbt1-shift2',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026 CBT-1: 03 Nov Shift 2 Official Full Paper',
     subTitle: 'Original Bilingual Paper as per RRB TCS iON Official Answer Key',
     exam: 'RRB ALP 2026',
@@ -231,12 +236,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 40
     },
     sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
-    questionSource: { file: './alpShift2Bilingual.json' }
+    questionSource: { file: './alp2026Shift2Bilingual.json' }
   },
 
   // 6. Sectional Test - General Science & Current Affairs (Shift 2)
   {
     id: 'rrb-alp-2026-sec-science-s2',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 2)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & Indian Polity / GK from 03 Nov Shift 2',
     exam: 'RRB ALP 2026',
@@ -254,12 +260,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK / CA (10 Questions)`,
-    questionSource: { file: './alpShift2Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift2Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 7. Sectional Test - Mathematics (Shift 2)
   {
     id: 'rrb-alp-2026-sec-maths-s2',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 2)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -277,12 +284,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 8. Sectional Test - General Intelligence & Reasoning (Shift 2)
   {
     id: 'rrb-alp-2026-sec-reasoning-s2',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 2)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -300,7 +308,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (40 Questions)`,
-    questionSource: { file: './alpShift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -309,6 +317,7 @@ export const RAILWAY_TESTS = [
   // 9. Full Length Shift 3 Test (75 Questions)
   {
     id: 'rrb-alp-2026-cbt1-shift3',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026 CBT-1: 03 Nov Shift 3 Official Full Paper',
     subTitle: 'Original Bilingual Paper as per RRB TCS iON Official Answer Key',
     exam: 'RRB ALP 2026',
@@ -336,12 +345,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 40
     },
     sectionSummary: `Covers: General Science & GK (13), Maths (22), Reasoning (40)`,
-    questionSource: { file: './alpShift3Bilingual.json' }
+    questionSource: { file: './alp2026Shift3Bilingual.json' }
   },
 
   // 10. Sectional Test - General Science & Current Affairs (Shift 3)
   {
     id: 'rrb-alp-2026-sec-science-s3',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 3)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & Indian Polity / GK from 03 Nov Shift 3',
     exam: 'RRB ALP 2026',
@@ -359,12 +369,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK / CA (13 Questions)`,
-    questionSource: { file: './alpShift3Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift3Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 11. Sectional Test - Mathematics (Shift 3)
   {
     id: 'rrb-alp-2026-sec-maths-s3',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 3)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -382,12 +393,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (22 Questions)`,
-    questionSource: { file: './alpShift3Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift3Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 12. Sectional Test - General Intelligence & Reasoning (Shift 3)
   {
     id: 'rrb-alp-2026-sec-reasoning-s3',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 3)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -405,7 +417,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (40 Questions)`,
-    questionSource: { file: './alpShift3Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift3Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -414,6 +426,7 @@ export const RAILWAY_TESTS = [
   // 13. Full Length Shift 4 Test (75 Questions)
   {
     id: 'rrb-alp-2026-cbt1-shift4',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026 CBT-1: 04 Nov Shift 4 Official Full Paper',
     subTitle: 'Original TCS iON CBT exam held on 04 Nov 2026 (Shift 4: 9:00 AM - 10:00 AM)',
     exam: 'RRB ALP 2026',
@@ -441,12 +454,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 42
     },
     sectionSummary: `Covers: General Science & GK (8), Maths (25), Reasoning (42)`,
-    questionSource: { file: './alpShift4Bilingual.json' }
+    questionSource: { file: './alp2026Shift4Bilingual.json' }
   },
 
   // 14. Sectional Test - General Science & Current Affairs (Shift 4)
   {
     id: 'rrb-alp-2026-sec-science-s4',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 4)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 04 Nov Shift 4',
     exam: 'RRB ALP 2026',
@@ -464,12 +478,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK (8 Questions)`,
-    questionSource: { file: './alpShift4Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift4Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 15. Sectional Test - Mathematics (Shift 4)
   {
     id: 'rrb-alp-2026-sec-maths-s4',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 4)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -487,12 +502,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift4Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift4Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 16. Sectional Test - General Intelligence & Reasoning (Shift 4)
   {
     id: 'rrb-alp-2026-sec-reasoning-s4',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 4)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -510,7 +526,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
-    questionSource: { file: './alpShift4Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift4Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -519,6 +535,7 @@ export const RAILWAY_TESTS = [
   // 17. Full Length Shift 5 Test (75 Questions)
   {
     id: 'rrb-alp-2026-cbt1-shift5',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026 CBT-1: 04 Nov Shift 5 Official Full Paper',
     subTitle: 'Original TCS iON CBT exam held on 04 Nov 2026 (Shift 5: 12:30 PM - 1:30 PM)',
     exam: 'RRB ALP 2026',
@@ -546,12 +563,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 42
     },
     sectionSummary: `Covers: General Science & GK (8), Maths (25), Reasoning (42)`,
-    questionSource: { file: './alpShift5Bilingual.json' }
+    questionSource: { file: './alp2026Shift5Bilingual.json' }
   },
 
   // 18. Sectional Test - General Science & Current Affairs (Shift 5)
   {
     id: 'rrb-alp-2026-sec-science-s5',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 5)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 04 Nov Shift 5',
     exam: 'RRB ALP 2026',
@@ -569,12 +587,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK (8 Questions)`,
-    questionSource: { file: './alpShift5Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift5Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 19. Sectional Test - Mathematics (Shift 5)
   {
     id: 'rrb-alp-2026-sec-maths-s5',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 5)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -592,12 +611,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift5Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift5Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 20. Sectional Test - General Intelligence & Reasoning (Shift 5)
   {
     id: 'rrb-alp-2026-sec-reasoning-s5',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 5)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -615,7 +635,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
-    questionSource: { file: './alpShift5Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift5Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -625,6 +645,7 @@ export const RAILWAY_TESTS = [
   // 21. Official Full Mock Test (Shift 6)
   {
     id: 'rrb-alp-2026-cbt1-shift6',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: CBT-1 Official Mock Test (04 Nov 2026 - Shift 6)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2026',
@@ -652,12 +673,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 42
     },
     sectionSummary: `Covers: General Science & GK (8), Maths (25), Reasoning (42)`,
-    questionSource: { file: './alpShift6Bilingual.json' }
+    questionSource: { file: './alp2026Shift6Bilingual.json' }
   },
 
   // 22. Sectional Test - General Science & Current Affairs (Shift 6)
   {
     id: 'rrb-alp-2026-sec-science-s6',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 6)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 04 Nov Shift 6',
     exam: 'RRB ALP 2026',
@@ -675,12 +697,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK (8 Questions)`,
-    questionSource: { file: './alpShift6Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift6Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 23. Sectional Test - Mathematics (Shift 6)
   {
     id: 'rrb-alp-2026-sec-maths-s6',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 6)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -698,12 +721,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift6Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift6Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 24. Sectional Test - General Intelligence & Reasoning (Shift 6)
   {
     id: 'rrb-alp-2026-sec-reasoning-s6',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 6)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -721,7 +745,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
-    questionSource: { file: './alpShift6Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift6Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -731,6 +755,7 @@ export const RAILWAY_TESTS = [
   // 25. Official Full Mock Test (Shift 7)
   {
     id: 'rrb-alp-2026-cbt1-shift7',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: CBT-1 Official Mock Test (05 Nov 2026 - Shift 7)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2026',
@@ -758,12 +783,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 42
     },
     sectionSummary: `Covers: General Science & GK (8), Maths (25), Reasoning (42)`,
-    questionSource: { file: './alpShift7Bilingual.json' }
+    questionSource: { file: './alp2026Shift7Bilingual.json' }
   },
 
   // 26. Sectional Test - General Science & Current Affairs (Shift 7)
   {
     id: 'rrb-alp-2026-sec-science-s7',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 7)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 05 Nov Shift 7',
     exam: 'RRB ALP 2026',
@@ -781,12 +807,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK (8 Questions)`,
-    questionSource: { file: './alpShift7Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift7Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 27. Sectional Test - Mathematics (Shift 7)
   {
     id: 'rrb-alp-2026-sec-maths-s7',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 7)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -804,12 +831,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift7Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift7Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 28. Sectional Test - General Intelligence & Reasoning (Shift 7)
   {
     id: 'rrb-alp-2026-sec-reasoning-s7',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 7)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -827,7 +855,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
-    questionSource: { file: './alpShift7Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift7Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -837,6 +865,7 @@ export const RAILWAY_TESTS = [
   // 29. Official Full Mock Test (Shift 8)
   {
     id: 'rrb-alp-2026-cbt1-shift8',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: CBT-1 Official Mock Test (05 Nov 2026 - Shift 8)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2026',
@@ -864,12 +893,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 42
     },
     sectionSummary: `Covers: General Science & GK (8), Maths (25), Reasoning (42)`,
-    questionSource: { file: './alpShift8Bilingual.json' }
+    questionSource: { file: './alp2026Shift8Bilingual.json' }
   },
 
   // 30. Sectional Test - General Science & Current Affairs (Shift 8)
   {
     id: 'rrb-alp-2026-sec-science-s8',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 8)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 05 Nov Shift 8',
     exam: 'RRB ALP 2026',
@@ -887,12 +917,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK (8 Questions)`,
-    questionSource: { file: './alpShift8Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift8Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 31. Sectional Test - Mathematics (Shift 8)
   {
     id: 'rrb-alp-2026-sec-maths-s8',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 8)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -910,12 +941,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift8Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift8Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 32. Sectional Test - General Intelligence & Reasoning (Shift 8)
   {
     id: 'rrb-alp-2026-sec-reasoning-s8',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 8)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -933,7 +965,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
-    questionSource: { file: './alpShift8Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift8Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ==========================================
@@ -943,6 +975,7 @@ export const RAILWAY_TESTS = [
   // 33. Official Full Mock Test (Shift 9)
   {
     id: 'rrb-alp-2026-cbt1-shift9',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: CBT-1 Official Mock Test (05 Nov 2026 - Shift 9)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2026',
@@ -970,12 +1003,13 @@ export const RAILWAY_TESTS = [
       'General Intelligence & Reasoning': 42
     },
     sectionSummary: `Covers: General Science & GK (8), Maths (25), Reasoning (42)`,
-    questionSource: { file: './alpShift9Bilingual.json' }
+    questionSource: { file: './alp2026Shift9Bilingual.json' }
   },
 
   // 34. Sectional Test - General Science & Current Affairs (Shift 9)
   {
     id: 'rrb-alp-2026-sec-science-s9',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: General Science & GK Sectional (Shift 9)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 05 Nov Shift 9',
     exam: 'RRB ALP 2026',
@@ -993,12 +1027,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Science'],
     sectionSummary: `Covers: Pure General Science & GK (8 Questions)`,
-    questionSource: { file: './alpShift9Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift9Bilingual.json', sectionFilter: 'General Science', reindex: true }
   },
 
   // 35. Sectional Test - Mathematics (Shift 9)
   {
     id: 'rrb-alp-2026-sec-maths-s9',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Mathematics Sectional (Shift 9)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2026',
@@ -1016,12 +1051,13 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['Mathematics'],
     sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
-    questionSource: { file: './alpShift9Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
+    questionSource: { file: './alp2026Shift9Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
   // 36. Sectional Test - General Intelligence & Reasoning (Shift 9)
   {
     id: 'rrb-alp-2026-sec-reasoning-s9',
+    examYear: 'alp-2026-cbt1',
     title: 'RRB ALP 2026: Reasoning & Intelligence Sectional (Shift 9)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2026',
@@ -1039,7 +1075,7 @@ export const RAILWAY_TESTS = [
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
     sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
-    questionSource: { file: './alpShift9Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
+    questionSource: { file: './alp2026Shift9Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
   // ===================================================
@@ -1049,7 +1085,7 @@ export const RAILWAY_TESTS = [
   // 37. Official Full Mock Test (2025 Shift 1)
   {
     id: 'rrb-alp-2025-cbt1-shift1',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: CBT-1 Official Mock Test (13 Feb 2026 - Shift 1)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2025',
@@ -1083,7 +1119,7 @@ export const RAILWAY_TESTS = [
   // 38. Sectional Test - General Science & Current Affairs (2025 Shift 1)
   {
     id: 'rrb-alp-2025-sec-science-s1',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 1)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 13 Feb Shift 1',
     exam: 'RRB ALP 2025',
@@ -1107,7 +1143,7 @@ export const RAILWAY_TESTS = [
   // 39. Sectional Test - Mathematics (2025 Shift 1)
   {
     id: 'rrb-alp-2025-sec-maths-s1',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 1)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1131,7 +1167,7 @@ export const RAILWAY_TESTS = [
   // 40. Sectional Test - General Intelligence & Reasoning (2025 Shift 1)
   {
     id: 'rrb-alp-2025-sec-reasoning-s1',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 1)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1159,7 +1195,7 @@ export const RAILWAY_TESTS = [
   // 41. Official Full Mock Test (2025 Shift 2)
   {
     id: 'rrb-alp-2025-cbt1-shift2',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: CBT-1 Official Mock Test (16 Feb 2026 - Shift 1)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2025',
@@ -1193,7 +1229,7 @@ export const RAILWAY_TESTS = [
   // 42. Sectional Test - General Science & Current Affairs (2025 Shift 2)
   {
     id: 'rrb-alp-2025-sec-science-s2',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 2)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 16 Feb Shift 1',
     exam: 'RRB ALP 2025',
@@ -1217,7 +1253,7 @@ export const RAILWAY_TESTS = [
   // 43. Sectional Test - Mathematics (2025 Shift 2)
   {
     id: 'rrb-alp-2025-sec-maths-s2',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 2)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1241,7 +1277,7 @@ export const RAILWAY_TESTS = [
   // 44. Sectional Test - General Intelligence & Reasoning (2025 Shift 2)
   {
     id: 'rrb-alp-2025-sec-reasoning-s2',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 2)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1269,7 +1305,7 @@ export const RAILWAY_TESTS = [
   // 45. Official Full Mock Test (2025 Shift 3)
   {
     id: 'rrb-alp-2025-cbt1-shift3',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: CBT-1 Official Mock Test (16 Feb 2026 - Shift 2)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2025',
@@ -1303,7 +1339,7 @@ export const RAILWAY_TESTS = [
   // 46. Sectional Test - General Science & Current Affairs (2025 Shift 3)
   {
     id: 'rrb-alp-2025-sec-science-s3',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 3)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 16 Feb Shift 2',
     exam: 'RRB ALP 2025',
@@ -1327,7 +1363,7 @@ export const RAILWAY_TESTS = [
   // 47. Sectional Test - Mathematics (2025 Shift 3)
   {
     id: 'rrb-alp-2025-sec-maths-s3',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 3)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1351,7 +1387,7 @@ export const RAILWAY_TESTS = [
   // 48. Sectional Test - General Intelligence & Reasoning (2025 Shift 3)
   {
     id: 'rrb-alp-2025-sec-reasoning-s3',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 3)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1379,7 +1415,7 @@ export const RAILWAY_TESTS = [
   // 49. Official Full Mock Test (2025 Shift 4)
   {
     id: 'rrb-alp-2025-cbt1-shift4',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: CBT-1 Official Mock Test (16 Feb 2026 - Shift 3)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2025',
@@ -1413,7 +1449,7 @@ export const RAILWAY_TESTS = [
   // 50. Sectional Test - General Science & Current Affairs (2025 Shift 4)
   {
     id: 'rrb-alp-2025-sec-science-s4',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 4)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 16 Feb Shift 3',
     exam: 'RRB ALP 2025',
@@ -1437,7 +1473,7 @@ export const RAILWAY_TESTS = [
   // 51. Sectional Test - Mathematics (2025 Shift 4)
   {
     id: 'rrb-alp-2025-sec-maths-s4',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 4)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1461,7 +1497,7 @@ export const RAILWAY_TESTS = [
   // 52. Sectional Test - General Intelligence & Reasoning (2025 Shift 4)
   {
     id: 'rrb-alp-2025-sec-reasoning-s4',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 4)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1489,7 +1525,7 @@ export const RAILWAY_TESTS = [
   // 53. Official Full Mock Test (2025 Shift 5)
   {
     id: 'rrb-alp-2025-cbt1-shift5',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: CBT-1 Official Mock Test (17 Feb 2026 - Shift 1)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2025',
@@ -1523,7 +1559,7 @@ export const RAILWAY_TESTS = [
   // 54. Sectional Test - General Science & Current Affairs (2025 Shift 5)
   {
     id: 'rrb-alp-2025-sec-science-s5',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 5)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 17 Feb Shift 1',
     exam: 'RRB ALP 2025',
@@ -1547,7 +1583,7 @@ export const RAILWAY_TESTS = [
   // 55. Sectional Test - Mathematics (2025 Shift 5)
   {
     id: 'rrb-alp-2025-sec-maths-s5',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 5)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1571,7 +1607,7 @@ export const RAILWAY_TESTS = [
   // 56. Sectional Test - General Intelligence & Reasoning (2025 Shift 5)
   {
     id: 'rrb-alp-2025-sec-reasoning-s5',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 5)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1599,7 +1635,7 @@ export const RAILWAY_TESTS = [
   // 57. Official Full Mock Test (2025 Shift 6)
   {
     id: 'rrb-alp-2025-cbt1-shift6',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: CBT-1 Official Mock Test (17 Feb 2026 - Shift 2)',
     subTitle: 'Official Question Paper with 100% Bilingual Questions, Options & Solutions',
     exam: 'RRB ALP 2025',
@@ -1633,7 +1669,7 @@ export const RAILWAY_TESTS = [
   // 58. Sectional Test - General Science & Current Affairs (2025 Shift 6)
   {
     id: 'rrb-alp-2025-sec-science-s6',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 6)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 17 Feb Shift 2',
     exam: 'RRB ALP 2025',
@@ -1657,7 +1693,7 @@ export const RAILWAY_TESTS = [
   // 59. Sectional Test - Mathematics (2025 Shift 6)
   {
     id: 'rrb-alp-2025-sec-maths-s6',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 6)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1681,7 +1717,7 @@ export const RAILWAY_TESTS = [
   // 60. Sectional Test - General Intelligence & Reasoning (2025 Shift 6)
   {
     id: 'rrb-alp-2025-sec-reasoning-s6',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 6)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1708,7 +1744,7 @@ export const RAILWAY_TESTS = [
   // 61. Full Mock Test (Shift 7)
   {
     id: 'rrb-alp-2025-cbt1-shift-7',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025 Official Mock 07 (17 Feb Shift 3)',
     subTitle: 'Official RRB ALP CBT-1 Question Paper (17/02/2026 • 04:00 PM - 05:00 PM)',
     exam: 'RRB ALP 2025',
@@ -1741,7 +1777,7 @@ export const RAILWAY_TESTS = [
   // 62. Sectional Test - General Science & Current Affairs (2025 Shift 7)
   {
     id: 'rrb-alp-2025-sec-science-s7',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 7)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 17 Feb Shift 3',
     exam: 'RRB ALP 2025',
@@ -1765,7 +1801,7 @@ export const RAILWAY_TESTS = [
   // 63. Sectional Test - Mathematics (2025 Shift 7)
   {
     id: 'rrb-alp-2025-sec-maths-s7',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 7)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1789,7 +1825,7 @@ export const RAILWAY_TESTS = [
   // 64. Sectional Test - General Intelligence & Reasoning (2025 Shift 7)
   {
     id: 'rrb-alp-2025-sec-reasoning-s7',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 7)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1816,7 +1852,7 @@ export const RAILWAY_TESTS = [
   // 65. Full Mock Test (Shift 8)
   {
     id: 'rrb-alp-2025-cbt1-shift-8',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025 Official Mock 08 (18 Feb Shift 1)',
     subTitle: 'Official RRB ALP CBT-1 Question Paper (18/02/2026 • 09:00 AM - 10:00 AM)',
     exam: 'RRB ALP 2025',
@@ -1849,7 +1885,7 @@ export const RAILWAY_TESTS = [
   // 66. Sectional Test - General Science & Current Affairs (2025 Shift 8)
   {
     id: 'rrb-alp-2025-sec-science-s8',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 8)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 18 Feb Shift 1',
     exam: 'RRB ALP 2025',
@@ -1873,7 +1909,7 @@ export const RAILWAY_TESTS = [
   // 67. Sectional Test - Mathematics (2025 Shift 8)
   {
     id: 'rrb-alp-2025-sec-maths-s8',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 8)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -1897,7 +1933,7 @@ export const RAILWAY_TESTS = [
   // 68. Sectional Test - General Intelligence & Reasoning (2025 Shift 8)
   {
     id: 'rrb-alp-2025-sec-reasoning-s8',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 8)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -1924,7 +1960,7 @@ export const RAILWAY_TESTS = [
   // 69. Full Mock Test (Shift 9)
   {
     id: 'rrb-alp-2025-cbt1-shift-9',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025 Official Mock 09 (18 Feb Shift 2)',
     subTitle: 'Official RRB ALP CBT-1 Question Paper (18/02/2026 • 12:30 PM - 01:30 PM)',
     exam: 'RRB ALP 2025',
@@ -1957,7 +1993,7 @@ export const RAILWAY_TESTS = [
   // 70. Sectional Test - General Science & Current Affairs (2025 Shift 9)
   {
     id: 'rrb-alp-2025-sec-science-s9',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 9)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 18 Feb Shift 2',
     exam: 'RRB ALP 2025',
@@ -1981,7 +2017,7 @@ export const RAILWAY_TESTS = [
   // 71. Sectional Test - Mathematics (2025 Shift 9)
   {
     id: 'rrb-alp-2025-sec-maths-s9',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 9)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -2005,7 +2041,7 @@ export const RAILWAY_TESTS = [
   // 72. Sectional Test - General Intelligence & Reasoning (2025 Shift 9)
   {
     id: 'rrb-alp-2025-sec-reasoning-s9',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 9)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -2032,7 +2068,7 @@ export const RAILWAY_TESTS = [
   // 73. Full Mock Test (Shift 10)
   {
     id: 'rrb-alp-2025-cbt1-shift-10',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025 Official Mock 10 (18 Feb Shift 3)',
     subTitle: 'Official RRB ALP CBT-1 Question Paper (18/02/2026 • 04:00 PM - 05:00 PM)',
     exam: 'RRB ALP 2025',
@@ -2065,7 +2101,7 @@ export const RAILWAY_TESTS = [
   // 74. Sectional Test - General Science & Current Affairs (2025 Shift 10)
   {
     id: 'rrb-alp-2025-sec-science-s10',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: General Science & GK Sectional (Shift 10)',
     subTitle: 'Pure Science (Physics, Chemistry, Biology) & GK from 18 Feb Shift 3',
     exam: 'RRB ALP 2025',
@@ -2089,7 +2125,7 @@ export const RAILWAY_TESTS = [
   // 75. Sectional Test - Mathematics (2025 Shift 10)
   {
     id: 'rrb-alp-2025-sec-maths-s10',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Mathematics Sectional (Shift 10)',
     subTitle: 'Pure Mathematics: Arithmetic, Algebra, Geometry, Mensuration & Trigonometry',
     exam: 'RRB ALP 2025',
@@ -2113,7 +2149,7 @@ export const RAILWAY_TESTS = [
   // 76. Sectional Test - General Intelligence & Reasoning (2025 Shift 10)
   {
     id: 'rrb-alp-2025-sec-reasoning-s10',
-    examYear: '2025',
+    examYear: 'alp-2025-cbt1',
     title: 'RRB ALP 2025: Reasoning & Intelligence Sectional (Shift 10)',
     subTitle: 'Pure Reasoning: Puzzles, Seating Arrangements, Coding-Decoding, Series & Direction',
     exam: 'RRB ALP 2025',
@@ -2141,7 +2177,7 @@ export const RAILWAY_TESTS = [
   // 77. Full Mock Test 1 - CBT-2 Part A (28 Jul Shift 1) - FREE DEMO
   {
     id: 'rrb-alp-2025-cbt2-mock-01',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP 2025 CBT-2 Part A: Official Full Mock Test (28 Jul Shift 1)',
     subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2166,7 +2202,7 @@ export const RAILWAY_TESTS = [
   // 78. Sectional - BS&E (CBT-2 Shift 1)
   {
     id: 'rrb-alp-2025-cbt2-sec-bse-s1',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: Basic Science & Engineering Sectional (Shift 1)',
     subTitle: 'Engineering Drawing, Levers & Simple Machines, Electricity, Heat & Work-Power',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2190,7 +2226,7 @@ export const RAILWAY_TESTS = [
   // 79. Sectional - Mathematics (CBT-2 Shift 1)
   {
     id: 'rrb-alp-2025-cbt2-sec-maths-s1',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: Mathematics Sectional (Shift 1)',
     subTitle: 'Algebra, Trigonometry, Statistics, Mensuration, Speed-Time & Train Problems',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2214,7 +2250,7 @@ export const RAILWAY_TESTS = [
   // 80. Sectional - Reasoning (CBT-2 Shift 1)
   {
     id: 'rrb-alp-2025-cbt2-sec-reasoning-s1',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: Reasoning & Intelligence Sectional (Shift 1)',
     subTitle: 'Puzzles, Seating Arrangement, Coding-Decoding, Syllogism & Letter-Number Series',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2238,7 +2274,7 @@ export const RAILWAY_TESTS = [
   // 81. Sectional - General Awareness (CBT-2 Shift 1)
   {
     id: 'rrb-alp-2025-cbt2-sec-ga-s1',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: General Awareness Sectional (Shift 1)',
     subTitle: 'Current Affairs, Science & Technology, Sports, Awards & Indian Polity',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2262,7 +2298,7 @@ export const RAILWAY_TESTS = [
   // 82. Full Mock Test 2 - CBT-2 Part A (28 Jul Shift 2) - PASS PRO
   {
     id: 'rrb-alp-2025-cbt2-mock-02',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP 2025 CBT-2 Part A: Official Full Mock Test (28 Jul Shift 2)',
     subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2287,7 +2323,7 @@ export const RAILWAY_TESTS = [
   // 83. Sectional - BS&E (CBT-2 Shift 2)
   {
     id: 'rrb-alp-2025-cbt2-sec-bse-s2',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: Basic Science & Engineering Sectional (Shift 2)',
     subTitle: 'Engineering Drawing, Levers & Simple Machines, Electricity, Heat & Work-Power',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2311,7 +2347,7 @@ export const RAILWAY_TESTS = [
   // 84. Sectional - Mathematics (CBT-2 Shift 2)
   {
     id: 'rrb-alp-2025-cbt2-sec-maths-s2',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: Mathematics Sectional (Shift 2)',
     subTitle: 'Algebra, Trigonometry, Statistics, Mensuration, Speed-Time & Train Problems',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2335,7 +2371,7 @@ export const RAILWAY_TESTS = [
   // 85. Sectional - Reasoning (CBT-2 Shift 2)
   {
     id: 'rrb-alp-2025-cbt2-sec-reasoning-s2',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: Reasoning & Intelligence Sectional (Shift 2)',
     subTitle: 'Puzzles, Seating Arrangement, Coding-Decoding, Syllogism & Letter-Number Series',
     exam: 'RRB ALP CBT-2 Part A',
@@ -2359,7 +2395,7 @@ export const RAILWAY_TESTS = [
   // 86. Sectional - General Awareness (CBT-2 Shift 2)
   {
     id: 'rrb-alp-2025-cbt2-sec-ga-s2',
-    examYear: 'cbt2',
+    examYear: 'alp-2025-cbt2',
     title: 'RRB ALP CBT-2: General Awareness Sectional (Shift 2)',
     subTitle: 'Current Affairs, Science & Technology, Sports, Awards & Indian Polity',
     exam: 'RRB ALP CBT-2 Part A',

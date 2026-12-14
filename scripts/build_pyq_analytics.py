@@ -13,7 +13,7 @@ DATA_DIR = os.path.join(ROOT, "src", "data")
 DATASET_GROUPS = [
     ("ntpc-grad-2026", "RRB NTPC Graduate (CEN 06/2025)", "Held Mar 2026 • 24 Shifts", "ntpcgrad/rrbNtpcGrad2025_shift*.json", 100),
     ("ntpc-grad-2025", "RRB NTPC Graduate (CEN 05/2024)", "Held Jun 2025 • 47 Shifts", "ntpcgrad/rrbNtpcGrad2024_shift*.json", 100),
-    ("ntpc-ug-2024",   "RRB NTPC UG (CEN 06/2024)",       "Held Aug 2025 • 57 Shifts", "ntpcug/rrbNtpcUg2025_shift*.json", 100),
+    ("ntpc-ug-2024",   "RRB NTPC UG (CEN 06/2024)",       "Held Aug 2025 • 57 Shifts", "ntpcug/rrbNtpcUg2024_shift*.json", 100),
     ("groupd-2025",    "RRB Group D Level-1 (CEN 09/2025)","2025 Cycle • 48 Shifts",   "groupd/rrbGroupD2025_shift*.json", 100),
     ("tech3-2024",     "RRB Technician Gr-III (CEN 02/2024)","Dec 2024 • 23 Shifts",   "tech3/rrbTech3_2024_shift*.json", 100),
     ("alp-2026",       "RRB ALP 2026 CBT-1",              "2026 Cycle • 9 Shifts",     "alpShift*Bilingual.json", 75),

@@ -106,8 +106,8 @@ const FEATURE_WALKTHROUGH_SLIDES = [
 function isGoalMatch(packKey, selectedGoal = '') {
   const g = String(selectedGoal || '').toLowerCase();
   if (!g) return false;
-  if (g.includes('alp') && (packKey === '2026' || packKey === 'cbt2' || packKey === 'cbt2-part-b')) return true;
-  if (g.includes('ntpc') && (packKey === 'ntpc-grad-2025' || packKey === 'ntpc-grad-2024' || packKey === 'ntpc-ug-2025')) return true;
+  if (g.includes('alp') && (packKey === 'alp-2026-cbt1' || packKey === 'alp-cbt2-a' || packKey === 'alp-cbt2-part-b')) return true;
+  if (g.includes('ntpc') && (packKey === 'ntpc-grad-2025' || packKey === 'ntpc-grad-2024' || packKey === 'ntpc-ug-2024')) return true;
   if (g.includes('technician') && packKey === 'tech3-2024') return true;
   if (g.includes('group d') && packKey === 'groupd-2025') return true;
   return false;
@@ -146,15 +146,15 @@ export default function HomeShowcaseSections({
       tag: 'LATEST • 24 SHIFTS',
       title: 'RRB NTPC Graduate (CEN 06/2025) CBT-1',
       totalTests: packCount('ntpc-grad-2025', (t) => t.examYear === 'ntpc-grad-2025' || t.exam?.includes('CEN 06/2025')),
-      bullets: ['24 Official 100-Q Bilingual Shifts (Mar 2026)', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
+      bullets: ['24 Official 100-Q Bilingual Shifts • Held in Mar 2026', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
     },
     {
-      key: '2026',
+      key: 'alp-2026-cbt1',
       image: '/images/track-alp.webp',
       tag: 'SHIFT 1 FREE',
-      title: 'RRB ALP 2026 CBT-1 Complete Series',
-      totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
-      bullets: ['9 Official Full Shifts (75 Qs)', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
+      title: 'RRB ALP 2026 CBT-1 (CEN 01/2026) Series',
+      totalTests: packCount('alp-2026-cbt1', (t) => t.examYear === 'alp-2026-cbt1'),
+      bullets: ['9 Official Full Shifts (75 Qs) • Held in Nov 2026', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
     },
     {
       key: 'groupd-2025',
@@ -162,7 +162,7 @@ export default function HomeShowcaseSections({
       tag: '48 OFFICIAL SHIFTS',
       title: 'RRB Group D Level-1 (CEN 09/2025) Series',
       totalTests: packCount('groupd-2025', (t) => t.examYear === 'groupd-2025' || t.exam?.includes('Group D')),
-      bullets: ['48 Official 100-Q Full Papers', '4 Subject Sectionals Free in Shift 1', 'Expected Cutoff + Live Rank'],
+      bullets: ['48 Official 100-Q Full Papers • Held in Aug 2026', '4 Subject Sectionals Free in Shift 1', 'Expected Cutoff + Live Rank'],
     },
     {
       key: 'tech3-2024',
@@ -170,7 +170,7 @@ export default function HomeShowcaseSections({
       tag: '23 OFFICIAL SHIFTS',
       title: 'RRB Technician Grade III (CEN 02/2024)',
       totalTests: packCount('tech3-2024', (t) => t.examYear === 'tech3-2024' || t.exam?.includes('Technician')),
-      bullets: ['23 Official 100-Q Bilingual Shifts', 'Science 40 • Maths 25 • Reas 25 • GA 10', 'Shift 1 + 4 Sectionals Free'],
+      bullets: ['23 Official 100-Q Bilingual Shifts • Held in Dec 2024', 'Science 40 • Maths 25 • Reas 25 • GA 10', 'Shift 1 + 4 Sectionals Free'],
     },
     {
       key: 'ntpc-grad-2024',
@@ -178,31 +178,31 @@ export default function HomeShowcaseSections({
       tag: '47 OFFICIAL SHIFTS',
       title: 'RRB NTPC Graduate (CEN 05/2024) CBT-1',
       totalTests: packCount('ntpc-grad-2024', (t) => t.examYear === 'ntpc-grad-2024' || t.exam?.includes('CEN 05/2024')),
-      bullets: ['47 Official 100-Q Bilingual Shifts (Jun 2025)', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
+      bullets: ['47 Official 100-Q Bilingual Shifts • Held in Jun 2025', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 5 Sectionals Free'],
     },
     {
-      key: 'ntpc-ug-2025',
+      key: 'ntpc-ug-2024',
       image: '/images/track-ntpc.webp',
       tag: '57 OFFICIAL SHIFTS',
-      title: 'RRB NTPC UG 2024 CBT-1 (All 57 Shifts)',
-      totalTests: packCount('ntpc-ug-2025', (t) => t.examYear === 'ntpc-ug-2025' || (t.exam?.includes('NTPC') && !t.exam?.includes('Graduate'))),
-      bullets: ['57 Official 100-Q Bilingual Shifts', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 3 Sectionals Free'],
+      title: 'RRB NTPC UG 2024 (CEN 06/2024) CBT-1',
+      totalTests: packCount('ntpc-ug-2024', (t) => t.examYear === 'ntpc-ug-2024' || (t.exam?.includes('NTPC') && !t.exam?.includes('Graduate'))),
+      bullets: ['57 Official 100-Q Bilingual Shifts • Held in Aug–Sep 2025', 'GA 40 • Maths 30 • Reasoning 30', 'Shift 1 + 3 Sectionals Free'],
     },
     {
-      key: 'cbt2',
+      key: 'alp-cbt2-a',
       image: '/images/track-alp.webp',
       tag: 'STAGE 2 • PART A',
-      title: 'RRB ALP CBT-2 Part A Mock Series',
-      totalTests: packCount('cbt2', (t) => (t.examYear === 'cbt2' || t.stage === 'CBT-2') && t.stage !== 'CBT-2 Part B'),
-      bullets: ['100 Qs • Basic Science & Engg Included', 'Merit Decider Full Mocks', 'Bilingual Explanations'],
+      title: 'RRB ALP CBT-2 Part A (CEN 01/2025 & 01/2024)',
+      totalTests: packCount('alp-cbt2-a', (t) => t.examYear === 'alp-2025-cbt2' || t.examYear === 'alp-2024-cbt2'),
+      bullets: ['100 Qs • Held in Jul 2026 & May 2025', 'Merit Decider Full Mocks', 'Bilingual Explanations'],
     },
     {
-      key: 'cbt2-part-b',
+      key: 'alp-cbt2-part-b',
       image: '/images/track-tech.webp',
       tag: '15 TRADES • QUALIFYING',
-      title: 'ALP CBT-2 Part B Technical Trades',
-      totalTests: packCount('cbt2-part-b', (t) => t.category === 'cbt2-part-b'),
-      bullets: ['Electrician, Fitter, Mech & 12 More', '75 Technical Qs • 35% Qualifying Gauge', '2024 & 2025 Cycles • Chapter-wise Sets'],
+      title: 'ALP CBT-2 Part B Trades (CEN 01/2025 & 01/2024)',
+      totalTests: packCount('alp-cbt2-part-b', (t) => t.category === 'cbt2-part-b'),
+      bullets: ['Electrician, Fitter, Mech & 12 More', '75 Technical Qs • 35% Qualifying Gauge', 'Held in Jul 2026 & May 2025 • Chapter-wise Sets'],
     },
     {
       key: 'pyq-explorer',
