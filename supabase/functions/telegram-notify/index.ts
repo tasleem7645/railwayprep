@@ -9,6 +9,7 @@
 //   TELEGRAM_BOT_TOKEN         (used only for outbound alerts if TELEGRAM_ADMIN_BOT_TOKEN is unset)
 
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { getCorsHeaders, jsonRes as sendJsonRes } from '../_shared/cors.ts';
 import {
   buildReceiptNo,
   syncFullLedgerToGoogleSheets,
@@ -17,20 +18,6 @@ import {
   toIstString,
   type SheetsSyncConfig,
 } from '../_shared/ledgerSync.ts';
-
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type, x-sheets-secret, x-telegram-bot-api-secret-token, x-admin-digest-secret',
-  'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-};
-
-function jsonRes(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-  });
-}
 
 async function registerAdminTelegramWebhook(
   adminBotToken: string,
@@ -303,8 +290,10 @@ async function handleTelegramWebhookUpdate(
   adminClient: SupabaseClient,
   sheetsCfg: SheetsSyncConfig,
   botToken: string,
-  adminChatId: string
+  adminChatId: string,
+  corsHeaders: Record<string, string>
 ) {
+  const jsonRes = (body: unknown, status = 200) => sendJsonRes(body, status, corsHeaders);
   const cq = update.callback_query as Record<string, unknown> | undefined;
   if (cq) {
     const cqId = String(cq.id || '');
@@ -695,6 +684,16 @@ async function handleTelegramWebhookUpdate(
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req, {
+    methods: 'POST, GET, OPTIONS',
+    extraHeaders: [
+      'x-sheets-secret',
+      'x-telegram-bot-api-secret-token',
+      'x-admin-digest-secret',
+    ],
+  });
+  const jsonRes = (body: unknown, status = 200) => sendJsonRes(body, status, corsHeaders);
+
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -779,7 +778,14 @@ Deno.serve(async (req) => {
       if (expectedSecret && recvSecret !== expectedSecret) {
         return jsonRes({ ok: false, error: 'Invalid Telegram webhook secret header' }, 401);
       }
-      return await handleTelegramWebhookUpdate(payload, adminClient, sheetsCfg, ADMIN_BOT_TOKEN, ADMIN_CHAT_ID);
+      return await handleTelegramWebhookUpdate(
+        payload,
+        adminClient,
+        sheetsCfg,
+        ADMIN_BOT_TOKEN,
+        ADMIN_CHAT_ID,
+        corsHeaders
+      );
     }
 
     const mode = String(payload.mode || '');

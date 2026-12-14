@@ -9,14 +9,14 @@ import {
   bumpPromptCacheHit,
   ChatTurn,
   computeCacheKey,
-  corsHeaders,
   findSimilarPromptCache,
+  getCorsHeaders,
   getTodayIst,
   invokeGeminiVision,
   invokeSarvamTts,
   invokeTextStreamWaterfall,
   invokeTextWaterfall,
-  jsonRes,
+  jsonRes as sendJsonRes,
   normalizeCacheText,
   readPromptCache,
   sha256Hex,
@@ -1048,6 +1048,9 @@ function formatPhotoDoubtResult(rawText: string): {
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req, { methods: 'POST, GET, OPTIONS' });
+  const jsonRes = (body: unknown, status = 200) => sendJsonRes(body, status, corsHeaders);
+
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }

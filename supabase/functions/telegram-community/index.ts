@@ -11,10 +11,11 @@ import {
   bumpPromptCacheHit,
   computeCacheKey,
   findSimilarPromptCache,
+  getCorsHeaders,
   getTodayIst,
   invokeGeminiVision,
   invokeTextWaterfall,
-  jsonRes,
+  jsonRes as sendJsonRes,
   readPromptCache,
   submitCacheFeedback,
   writePromptCache,
@@ -678,6 +679,13 @@ async function handleStaticCommand(
 }
 
 Deno.serve(async (req) => {
+  const corsHeaders = getCorsHeaders(req, { methods: 'POST, GET, OPTIONS' });
+  const jsonRes = (body: unknown, status = 200) => sendJsonRes(body, status, corsHeaders);
+
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders });
+  }
+
   try {
     const url = new URL(req.url);
     const mode = url.searchParams.get('mode') || '';

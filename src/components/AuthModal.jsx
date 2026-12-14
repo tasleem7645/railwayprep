@@ -24,6 +24,8 @@ import {
 } from '../utils/googleIdentityAuth';
 import { trackEvent } from '../analytics';
 import ExamPreferencePicker from './ExamPreferencePicker';
+import TurnstileWidget from './TurnstileWidget';
+import { verifyTurnstileAtEdge } from '../utils/turnstile';
 import { loadExamPreferences, saveExamPreferences, examById } from '../utils/examPreferences';
 import { isAndroidApp } from '../utils/appUpdateCheck';
 import { startGoogleSignInInApp } from '../utils/androidAppAuth';
@@ -50,6 +52,9 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileStatus, setTurnstileStatus] = useState({ enabled: false, ready: false, failed: false });
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   // Google sign-in cannot run inside the app WebView, so in the Android
   // app we skip the GIS button and use the browser + deep-link flow.
@@ -207,6 +212,18 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     return '';
   };
 
+  const ensureHumanCheck = async (actionName) => {
+    const check = await verifyTurnstileAtEdge({
+      token: turnstileToken,
+      action: actionName,
+      scriptFailed: turnstileStatus.failed,
+    });
+    if (!check.ok) {
+      setTurnstileResetKey((k) => k + 1);
+      throw new Error(check.error || 'Security verification failed. Please retry.');
+    }
+  };
+
   const handleEmailAuth = async (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -214,6 +231,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setLoading(true);
 
     try {
+      await ensureHumanCheck(`auth_${mode}`);
       if (mode === 'signup') {
         if (!fullName.trim()) {
           throw new Error('Please enter your full name.');
@@ -272,6 +290,7 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     }
     setLoading(true);
     try {
+      await ensureHumanCheck('auth_forgot');
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: window.location.origin,
       });
@@ -321,6 +340,8 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
     setErrorMsg('');
     setSuccessMsg('');
     setShowPassword(false);
+    setTurnstileToken('');
+    setTurnstileResetKey((k) => k + 1);
   };
 
   const inputClass =
@@ -511,6 +532,16 @@ export default function AuthModal({ onClose, onAuthSuccess, initialMessage = '' 
                   ))}
                 </ul>
               </>
+            )}
+
+            {mode !== 'reset' && (
+              <TurnstileWidget
+                action={`auth_${mode}`}
+                theme="light"
+                resetKey={turnstileResetKey}
+                onTokenChange={setTurnstileToken}
+                onStatusChange={setTurnstileStatus}
+              />
             )}
 
             <button type="submit" disabled={loading} className="w-full min-h-[52px] rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-extrabold text-[16px] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-60">
