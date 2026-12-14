@@ -14,6 +14,7 @@ export const TEST_CYCLE_META = {
   'ntpc-ug-2025-cbt2': { cen: 'CEN 07/2025', heldIn: 'Sep 2026' },
   'ntpc-grad-cbt2-pool': { cen: 'CEN 05/2024 & CEN 06/2025', heldIn: 'Oct 2025 & Jul 2026' },
   'ntpc-ug-cbt2-pool': { cen: 'CEN 06/2024 & CEN 07/2025', heldIn: 'Dec 2025 & Sep 2026' },
+  'ntpc-ug-2025': { cen: 'CEN 07/2025', heldIn: 'May–Jun 2026' },
   'alp-2024-cbt1': { cen: 'CEN 01/2024', heldIn: 'Nov 2024' },
   'alp-2024-cbt2': { cen: 'CEN 01/2024', heldIn: 'May 2025' },
   'alp-2024-cbt2-part-b': { cen: 'CEN 01/2024', heldIn: 'May 2025' },

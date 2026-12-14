@@ -19,7 +19,7 @@ export function pctOf(done, total) {
 export function testBucketProgress(items, attemptSummaries = {}) {
   const list = Array.isArray(items) ? items : [];
   const total = list.length;
-  if (!total) return null;
+  if (!total) return { done: 0, total: 0, pct: 0, label: 'Not started yet • 0%', note: null };
   const attempts = list
     .map((item) => attemptSummaries[item.test?.id])
     .filter(Boolean)

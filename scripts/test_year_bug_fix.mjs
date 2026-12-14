@@ -13,6 +13,13 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 // to ntpc-grad-2024/2025, tech3-2024, groupd-2025, alp-2026-cbt1).
 const EXPECTED = {
   'ntpc-ug-2024': 368,
+  'ntpc-ug-2025': 225, // UG 2025 CBT-1 (CEN 07/2025) added after year-bug fix
+  'ntpc-grad-2024-cbt2': 12,
+  'ntpc-grad-2025-cbt2': 6,
+  'ntpc-ug-2024-cbt2': 6,
+  'ntpc-ug-2025-cbt2': 6,
+  'ntpc-grad-cbt2-pool': 15,
+  'ntpc-ug-cbt2-pool': 15,
   'ntpc-grad-2024': 283,
   'ntpc-grad-2025': 145,
   'alp-2026-cbt1': 37,
@@ -54,7 +61,7 @@ test('no stale year-bug keys anywhere in src', () => {
       if (e.isDirectory()) walk(p);
       else if (/\.(js|jsx)$/.test(e.name)) {
         const s = fs.readFileSync(p, 'utf8');
-        if (/ntpc-ug-2025|rrbNtpcUg2025|examYear["']?\s*[:=]==?\s*["'](2025|cbt2|cbt2-part-b)["']/.test(s)) bad.push(p);
+        if (/rrbNtpcUg2025_shift|examYear["']?\s*[:=]==?\s*["'](2025|cbt2|cbt2-part-b)["']/.test(s)) bad.push(p);
       }
     }
   };
@@ -78,8 +85,9 @@ test('every examYear has CEN + held-in meta and enrichment surfaces it', () => {
 test('hierarchy year tiles are CEN years with held-in subtitles', () => {
   for (const exam of EXAM_CATALOG_DEFS) {
     for (const y of exam.years) {
+      if (y.key === 'chapter-pool') continue; // pooled chapter tile, not a CEN cycle
       assert.match(y.label, new RegExp(`^${y.key} Exam Cycle \\(CEN \\d\\d/${y.key}\\)$`), `${exam.key} ${y.key}: ${y.label}`);
-      assert.match(y.subtitle, /^Held in /, `${exam.key} ${y.key} subtitle`);
+      assert.match(y.subtitle, /^(Held in |CBT-[12] Held in )/, `${exam.key} ${y.key} subtitle`);
     }
   }
 });
@@ -101,5 +109,7 @@ test('classification lands in CEN-year tiles', () => {
   }
   // Old deep-link aliases still resolve to the CEN-year tiles.
   assert.equal(mapTrackKeyToNestedState('ntpc-grad-2026').yearKey, '2025');
-  assert.equal(mapTrackKeyToNestedState('ntpc-ug').yearKey, '2024');
+  assert.equal(mapTrackKeyToNestedState('ntpc-ug').yearKey, null); // two UG cycles: year step
+  assert.equal(mapTrackKeyToNestedState('ntpc-ug-2025').yearKey, '2025');
+  assert.equal(mapTrackKeyToNestedState('ntpc-ug-2024').yearKey, '2024');
 });
