@@ -140,7 +140,7 @@ export function buildFreePdfSheetHtml(packId) {
   </div>
   ${sectionsHtml}
   <div class="footer">
-    <span>Downloaded Free from RailwayPrep PRO (2,700+ Bilingual RRB CBT Mocks)</span>
+    <span>Downloaded Free from RailwayPrep PRO (3,060+ Bilingual RRB CBT Mocks)</span>
     <span>Share with Friends: https://railwayprep.com/free-pdfs</span>
   </div>
 </body>

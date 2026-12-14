@@ -272,6 +272,22 @@ export const EXAM_CATALOG_DEFS = [
       },
     ],
   },
+  {
+    key: 'rpf',
+    title: 'RRB RPF (SI & Constable)',
+    shortTitle: 'RRB RPF',
+    badge: 'CEN RPF 01/2024 & 02/2024',
+    sublabel: 'SI + Constable: Full, Sectional & Chapter-wise Sets',
+    forceStageStep: true,
+    forceYearStep: true,
+    stages: [
+      { key: 'si', label: 'Sub-Inspector (Executive)', shortLabel: 'RPF SI', patternInfo: '120 Qs • 90 Mins • Arithmetic 35 • Reasoning 35 • GA 50', years: ['2024'], modes: ['full','sectional','chapter'] },
+      { key: 'constable', label: 'Constable (Executive)', shortLabel: 'RPF Constable', patternInfo: '120 Qs • 90 Mins • Arithmetic 35 • Reasoning 35 • GA 50', years: ['2024'], modes: ['full','sectional','chapter'] },
+    ],
+    years: [
+      { key: '2024', label: '2024 Exam Cycle (CEN RPF 01/2024 & 02/2024)', shortLabel: '2024 (CEN RPF)', subtitle: 'SI Held in Dec 2024 (15 Shifts) • Constable Held in Mar 2025 (36 Shifts) • Full + Sectional + Chapter-wise' },
+    ],
+  },
 ];
 
 export const UPCOMING_SYLLABUS_EXAMS = [
@@ -290,9 +306,9 @@ export function resolveSectionKey(test) {
   const id = String(test.id || '').toLowerCase();
   // JE chapter titles can contain other subjects' keywords (e.g. GA
   // "Current Affairs..."); resolve JE strictly from its section.
-  if (id.startsWith('rrb-je-') || id.startsWith('rrb-groupd-') || id.startsWith('rrb-ntpc-ug-2025-cbt1-chapter-')) {
+  if (id.startsWith('rrb-rpf-') || id.startsWith('rrb-je-') || id.startsWith('rrb-groupd-') || id.startsWith('rrb-ntpc-ug-2025-cbt1-chapter-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
-    if (s.includes('math')) return 'maths';
+    if (s.includes('math') || s.includes('arithmetic')) return 'maths';
     if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
     if (s.includes('general awareness')) return 'ga';
     if (s.includes('general abilities')) return 'general-abilities';
@@ -305,13 +321,13 @@ export function resolveSectionKey(test) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (id.includes('-gk')) return 'gk';
     if (id.includes('-ca')) return 'ca';
-    if (s.includes('math')) return 'maths';
+    if (s.includes('math') || s.includes('arithmetic')) return 'maths';
     if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
     if (s.includes('general awareness')) return 'ga';
   }
   if (id.startsWith('rrb-alp-2024-cbt1-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
-    if (s.includes('math')) return 'maths';
+    if (s.includes('math') || s.includes('arithmetic')) return 'maths';
     if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
     if (s.includes('general awareness')) return 'ga';
     if (s.includes('general abilities')) return 'general-abilities';
@@ -338,6 +354,8 @@ export function classifyCatalogTest(test) {
   const stage = String(test.stage || '');
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
+  if (ey === 'rpf-2024-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey, sectionKey };
+  if (ey === 'rpf-2024-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey, sectionKey };
 
   // RRB JE 2025 CBT-1 (CEN 05/2025, held Feb 2026) stays in the 2025 cycle.
   if (ey === 'je-2025-cbt1' || String(test.id || '').startsWith('rrb-je-2025-cbt1-')) {
@@ -541,6 +559,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'je-2025' || k === 'je-2025-cbt1') {
     return { examKey: 'je', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'rpf-2024-si' || k === 'rpf-si') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'si', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'rpf-2024-constable' || k === 'rpf-constable') return { examKey: 'rpf', yearKey: '2024', cbtKey: 'constable', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'rpf' || k === 'rpf-2024') return { examKey: 'rpf', yearKey: '2024', cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   if (k === 'je-2024-cbt2') {
     return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
   }
