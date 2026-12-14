@@ -1,12 +1,26 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Zap, Clock, ArrowRight, Trophy,
-  CheckCircle2, XCircle,
-  Check, X, Flame, Calendar, Share2, Globe, Swords, Send, Newspaper, Target, ShieldCheck
+  ArrowRight,
+  Calendar,
+  Check,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Globe,
+  Newspaper,
+  Search,
+  Send,
+  Share2,
+  ShieldCheck,
+  Swords,
+  Trophy,
+  X,
+  XCircle,
+  Zap,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { getVisibleDailyQuizzes, istTodayIso } from '../data/dailyQuizzesData';
-import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
+import { getCurrentAffairsEntries } from '../data/currentAffairsData';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { recordMockTopicStats } from '../utils/topicPerformance';
 import QuestionContentRenderer, { OptionContentRenderer, MathText } from './QuestionContentRenderer';
@@ -17,9 +31,11 @@ import AiTrickTutorBox from './AiTrickTutorBox';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import TelegramCta from './TelegramCta';
 import ContinueTestsSection from './ContinueTestsSection';
-import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import CmsPublished from './CmsPublished';
 import { parseCmsQuizPayload } from '../utils/cmsBridge';
+import CurrentAffairsCapsuleCard from './CurrentAffairsCapsuleCard';
+import InstantMcqDigestPanel from './InstantMcqDigestPanel';
+import DailyCrossPromoStrip from './DailyCrossPromoStrip';
 import {
   getSavedSession,
   saveSavedSession,
@@ -27,6 +43,8 @@ import {
 } from '../utils/savedTestSessions';
 
 export const dailyQuizSessionId = (quizId) => `daily_quiz_${quizId}`;
+
+const HABIT_DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
 export default function DailyQuizView({
   lang = 'en',
@@ -44,21 +62,23 @@ export default function DailyQuizView({
   onDiscardSavedSession = null,
   onSavedSessionsChanged = null,
 }) {
-  // Hub landing first; a tile opens exactly one section with a back bar.
-  // The quiz itself starts only from inside Today's Quiz (or a resume deep link).
-  const [section, setSection] = useState(null); // 'today' | 'archive' | 'streak' | 'affairs' | 'more'
+  const [section, setSection] = useState('today'); // 'today' | 'affairs' | 'digest' | 'archive'
+  const [activeQuiz, setActiveQuiz] = useState(null);
+  const [heroChallengeCopied, setHeroChallengeCopied] = useState(false);
+  const [caSearch, setCaSearch] = useState('');
+  const [caTag, setCaTag] = useState('All');
+
   const openSection = (next) => {
     setSection(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  const [activeQuiz, setActiveQuiz] = useState(null);
-  
+
   // Streak & Stats state
   const [streakData, setStreakData] = useState(() => {
     try {
       const stored = localStorage.getItem('railwayprep_quiz_stats');
       if (stored) return JSON.parse(stored);
-    } catch (e) {}
+    } catch {}
     return { streak: 0, totalSolved: 0, accuracy: 0, lastAttemptDate: null };
   });
 
@@ -66,49 +86,48 @@ export default function DailyQuizView({
     try {
       const today = new Date().toDateString();
       const yesterday = new Date(Date.now() - 86400000).toDateString();
-      // Streak only continues on consecutive calendar days; a gap resets to Day 1.
       const updatedStreak =
         streakData.lastAttemptDate === today
           ? Math.max(1, streakData.streak)
           : streakData.lastAttemptDate === yesterday
-          ? streakData.streak + 1
-          : 1;
+            ? streakData.streak + 1
+            : 1;
       const updatedTotal = streakData.totalSolved + total;
       const sessionAcc = total > 0 ? (newCorrect / total) * 100 : 0;
       const newAcc = updatedTotal > 0
         ? (((streakData.accuracy * streakData.totalSolved) + (sessionAcc * total)) / updatedTotal).toFixed(1)
         : 0;
-      
+
       const updated = {
         streak: updatedStreak,
         totalSolved: updatedTotal,
         accuracy: parseFloat(newAcc) || 0,
-        lastAttemptDate: today
+        lastAttemptDate: today,
       };
       setStreakData(updated);
       localStorage.setItem('railwayprep_quiz_stats', JSON.stringify(updated));
       if (onRecordStudy) {
         onRecordStudy({ questionsCount: total, accuracy: Math.round(sessionAcc) });
       }
-      // Record the daily quiz on the server for logged-in students so it
-      // counts toward the server-verified streak (test_attempts, IST day).
       if (user?.id && detail?.quiz) {
         const wrong = detail.wrong || 0;
         const attempted = newCorrect + wrong;
         import('../lib/supabaseClient')
-          .then(({ supabase }) => supabase.from('test_attempts').insert({
-            user_id: user.id,
-            test_id: `daily_quiz_${detail.quiz.id}`,
-            test_title: detail.quiz.title || 'Daily Railway Quiz',
-            score: Math.round((newCorrect - wrong * 0.33) * 100) / 100,
-            total_marks: detail.quiz.maxMarks || total,
-            correct_count: newCorrect,
-            wrong_count: wrong,
-            unattempted_count: Math.max(0, total - attempted),
-            accuracy: attempted > 0 ? Math.round((newCorrect / attempted) * 1000) / 10 : 0,
-            time_taken_seconds: Math.max(0, detail.timeTakenSeconds || 0),
-            answers_json: detail.answers || {},
-          }))
+          .then(({ supabase }) =>
+            supabase.from('test_attempts').insert({
+              user_id: user.id,
+              test_id: `daily_quiz_${detail.quiz.id}`,
+              test_title: detail.quiz.title || 'Daily Railway Quiz',
+              score: Math.round((newCorrect - wrong * 0.33) * 100) / 100,
+              total_marks: detail.quiz.maxMarks || total,
+              correct_count: newCorrect,
+              wrong_count: wrong,
+              unattempted_count: Math.max(0, total - attempted),
+              accuracy: attempted > 0 ? Math.round((newCorrect / attempted) * 1000) / 10 : 0,
+              time_taken_seconds: Math.max(0, detail.timeTakenSeconds || 0),
+              answers_json: detail.answers || {},
+            })
+          )
           .catch(() => {});
       }
       trackEvent('daily_quiz_complete', {
@@ -137,6 +156,7 @@ export default function DailyQuizView({
     setRunnerSavedSession(saved);
     setActiveQuiz(quiz);
   };
+
   useEffect(() => {
     if (!resumeQuizId) return;
     resumeSavedQuiz(resumeQuizId);
@@ -167,307 +187,545 @@ export default function DailyQuizView({
     return () => { alive = false; };
   }, []);
 
-  // Dated sets rotate by IST date + structured CMS quizzes first.
-  const visibleQuizzes = [...cmsQuizzes, ...getVisibleDailyQuizzes()];
-  const todayIso = istTodayIso();
-  const todayQuizzes = visibleQuizzes.filter(q => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL');
-  const archiveQuizzes = visibleQuizzes.filter(q => q.tag === 'ARCHIVE');
-  const quizDateLabel = (quiz) => quiz.date
-    ? new Date(`${quiz.date}T00:00:00+05:30`).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
-    : null;
-  const featuredQuiz = todayQuizzes[0] || null;
+  const visibleQuizzes = useMemo(() => [...cmsQuizzes, ...getVisibleDailyQuizzes()], [cmsQuizzes]);
+  const todayQuizzes = useMemo(
+    () => visibleQuizzes.filter((q) => q.tag === 'TODAY LIVE' || q.tag === 'CBT-2 SPECIAL'),
+    [visibleQuizzes]
+  );
+  const archiveQuizzes = useMemo(
+    () => visibleQuizzes.filter((q) => q.tag === 'ARCHIVE'),
+    [visibleQuizzes]
+  );
+  const quizDateLabel = (quiz) =>
+    quiz.date
+      ? new Date(`${quiz.date}T00:00:00+05:30`).toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          timeZone: 'Asia/Kolkata',
+        })
+      : null;
+
+  const featuredQuiz = todayQuizzes[0] || visibleQuizzes[0] || null;
   const streakDays = studyStreak ? studyStreak.activeStreak : streakData.streak;
-  const caPreview = getCurrentAffairsEntries().slice(0, 3);
+  const filledHabitCount = Math.min(7, Math.max(0, Number(streakDays || 0)));
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-      {/* Heading — real format only: question count / duration / marks come
-          from the quiz data itself; free for everyone. */}
-      <div className="mb-6">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="font-display text-[26px] leading-tight sm:text-4xl font-extrabold text-[#102A43] tracking-tight">
-            {hi ? 'रोज़ का रेलवे डेली क्विज़' : 'Daily Railway Quiz'}
-          </h1>
-          <span className="px-2.5 py-0.5 rounded-full bg-[#D9F2E3] text-[#1E7A46] text-[11px] font-black uppercase tracking-wide">Free</span>
-        </div>
-        <p className="text-sm sm:text-[15px] font-semibold text-[#5B6570] mt-1.5">
-          {new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' })}
-          {featuredQuiz && (
-            <> · {featuredQuiz.questionsCount} {hi ? 'प्रश्न' : 'Questions'} · {featuredQuiz.durationMins} {hi ? 'मिनट' : 'Mins'} · {featuredQuiz.maxMarks} {hi ? 'अंक' : 'Marks'} (+1.0, −0.33)</>
-          )}
-        </p>
-        <p className="mt-2 text-sm">
-          <span className="font-bold text-[#102A43]">{hi ? 'हिंदी' : 'English'}</span>
-          <span className="text-[#5B6570]">{' | '}</span>
-          <a
-            href={hi ? '/daily-quiz' : '/hi/daily-quiz'}
-            onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'daily-quiz' : 'hi/daily-quiz'); } }}
-            className="font-semibold text-[#1D6FB8] hover:underline"
-          >
-            {hi ? 'English' : 'हिंदी'}
-          </a>
-        </p>
-      </div>
+  const allCapsules = useMemo(() => getCurrentAffairsEntries(), []);
+  const caTags = useMemo(() => ['All', ...new Set(allCapsules.map((c) => c.tag))], [allCapsules]);
+  const filteredCapsules = useMemo(() => {
+    const q = caSearch.trim().toLowerCase();
+    return allCapsules.filter((c) => {
+      if (caTag !== 'All' && c.tag !== caTag) return false;
+      if (!q) return true;
+      return (
+        String(c.titleEn || '').toLowerCase().includes(q) ||
+        String(c.titleHi || '').toLowerCase().includes(q) ||
+        String(c.tag || '').toLowerCase().includes(q) ||
+        (c.points || []).some((pt) => pt.toLowerCase().includes(q))
+      );
+    });
+  }, [allCapsules, caTag, caSearch]);
 
-      <CmsPublished kinds={['daily_quiz', 'notification']} />
-      {section === null ? (
-        <>
-          <ServiceHub
-            title={hi ? 'सभी सेवाएँ' : 'All Services'}
-            subtitle={hi ? 'आज का क्विज़, आर्काइव, स्ट्रीक या करंट अफेयर्स चुनें।' : "Choose today's quiz, the archive, your streak or current affairs."}
-            ariaLabel={hi ? 'डेली क्विज़ सेवाएँ' : 'Daily quiz services'}
-            groups={[
-              {
-                label: hi ? 'आज' : 'Today',
-                tiles: [
-                  {
-                    icon: Zap, tint: 'bg-[#FFE3D3] text-[#C24E0A]',
-                    title: hi ? 'आज का क्विज़' : "Today's Quiz",
-                    desc: featuredQuiz
-                      ? (hi ? `${featuredQuiz.questionsCount} प्रश्न · ${featuredQuiz.durationMins} मिनट · द्विभाषी, तुरंत हल के साथ` : `${featuredQuiz.questionsCount} questions · ${featuredQuiz.durationMins} mins · bilingual, instant solutions`)
-                      : (hi ? 'आज का मुफ़्त द्विभाषी क्विज़' : "Today's free bilingual quiz"),
-                    badge: featuredQuiz && getSavedSession(dailyQuizSessionId(featuredQuiz.id)) ? (hi ? 'जारी रखें' : 'Resume') : 'Free',
-                    onClick: () => openSection('today'),
-                  },
-                  {
-                    icon: Newspaper, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                    title: hi ? 'करंट अफेयर्स' : 'Current Affairs',
-                    desc: caPreview[0] ? `${hi ? 'नवीनतम GK कैप्सूल' : 'Latest GK capsule'} · ${caPreview[0].tag}` : (hi ? 'रेलवे GK रिवीज़न कैप्सूल' : 'Railway GK revision capsules'),
-                    onClick: () => openSection('affairs'),
-                  },
-                ],
-              },
-              {
-                label: hi ? 'आपकी प्रगति' : 'Your Progress',
-                tiles: [
-                  {
-                    icon: Flame, tint: 'bg-[#FFE3D3] text-[#C24E0A]',
-                    title: hi ? 'स्ट्रीक और प्रगति' : 'Streak & Progress',
-                    desc: streakDays > 0
-                      ? (hi ? `${streakDays} दिन की स्ट्रीक · ${streakData.totalSolved} प्रश्न हल` : `${streakDays}-${streakDays === 1 ? 'day' : 'day'} streak · ${streakData.totalSolved} questions solved`)
-                      : (hi ? 'आज Day 1 स्ट्रीक शुरू करें' : 'Start your Day 1 streak today'),
-                    onClick: () => openSection('streak'),
-                  },
-                  {
-                    icon: Calendar, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                    title: hi ? 'आर्काइव' : 'Archive',
-                    desc: hi ? `${archiveQuizzes.length} पिछले क्विज़ फिर से हल करें` : `${archiveQuizzes.length} past quizzes to re-attempt`,
-                    onClick: () => openSection('archive'),
-                  },
-                ],
-              },
-              {
-                label: hi ? 'और अभ्यास' : 'More Practice',
-                tiles: [
-                  {
-                    icon: Target, tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-                    title: hi ? 'और अभ्यास' : 'More Practice',
-                    desc: hi ? 'मॉक टेस्ट, PYQ और परीक्षा पेज' : 'Mock tests, PYQs and exam pages',
-                    onClick: () => openSection('more'),
-                  },
-                  {
-                    icon: Send, tint: 'bg-[#FFE3D3] text-[#C24E0A]',
-                    title: hi ? 'Telegram पर डेली क्विज़' : 'Daily Quiz on Telegram',
-                    desc: MONETIZATION_CONFIG.community.telegramChannelName,
-                    onClick: () => window.open(MONETIZATION_CONFIG.community.telegramChannelUrl, '_blank', 'noopener,noreferrer'),
-                  },
-                ],
-              },
-            ]}
-          />
-          <div className="mt-6 empty:hidden">
-            <ContinueTestsSection
-              savedSessions={savedSessions}
-              onResumeTest={resumeSavedQuiz}
-              onDiscardSavedSession={onDiscardSavedSession}
-              filterKinds={['daily_quiz']}
-              heading="Continue your daily quiz"
-            />
-          </div>
-        </>
-      ) : (
-        <div className="mb-6">
-          <ServiceBackBar
-            title={section === 'today' ? (hi ? 'आज का क्विज़' : "Today's Quiz") : section === 'archive' ? (hi ? 'आर्काइव' : 'Archive') : section === 'streak' ? (hi ? 'स्ट्रीक और प्रगति' : 'Streak & Progress') : section === 'affairs' ? (hi ? 'करंट अफेयर्स' : 'Current Affairs') : (hi ? 'और अभ्यास' : 'More Practice')}
-            backLabel={hi ? 'सभी सेवाएँ' : 'All Services'}
-            onBack={() => openSection(null)}
-          />
-        </div>
-      )}
+  const digestQuestions = useMemo(() => {
+    const out = [];
+    for (const qz of visibleQuizzes) {
+      for (const item of qz.questions || []) {
+        out.push({ quizTitle: qz.title, ...item });
+        if (out.length >= 5) return out;
+      }
+    }
+    return out;
+  }, [visibleQuizzes]);
 
-      {section === 'today' && (
-        <div className="rounded-2xl bg-white border border-[#DFE3E8] border-l-4 border-l-[#C24E0A] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-8 mb-7">
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="font-display text-[22px] leading-tight sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
-              {hi ? 'आज का क्विज़' : "Today's Quiz"}
-            </h2>
-            <Zap className="w-6 h-6 text-[#C24E0A] shrink-0 mt-1" aria-hidden="true" />
-          </div>
-          <p className="text-sm text-[#3D4A57] mt-3 max-w-2xl leading-relaxed">
-            {hi
-              ? 'आज के करंट अफेयर्स, रेलवे GK, विज्ञान के न्यूमेरिकल और अंकगणित के शॉर्टकट के चुने हुए प्रश्न। मुफ़्त, द्विभाषी (हिंदी + English), तुरंत हल के साथ।'
-              : 'Handpicked questions covering today’s current affairs, Railway GK, Science numericals and Arithmetic shortcuts. Free, bilingual (Hindi + English), with instant solutions.'}
-          </p>
-          {/* Streak strip — real streak / solved / accuracy data only */}
-          <div className="mt-5 flex items-center gap-3 rounded-xl bg-[#EAF2FF] px-4 py-3.5">
-            <Flame className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
-            <p className="min-w-0 text-sm font-bold text-[#102A43] break-words">
-              {streakDays > 0
-                ? (hi ? `अपनी स्ट्रीक बनाए रखें — ${streakDays} दिन` : `Keep your streak alive — ${streakDays} ${streakDays === 1 ? 'day' : 'days'}`)
-                : (hi ? 'आज का क्विज़ हल करके Day 1 स्ट्रीक शुरू करें' : 'Complete today’s quiz to start your Day 1 streak')}
-              {streakData.totalSolved > 0 && (
-                <span className="block sm:inline font-semibold text-[#5B6570]">
-                  {' '}· {streakData.totalSolved} {hi ? 'प्रश्न हल' : 'questions solved'} · {streakData.accuracy}% {hi ? 'सटीकता' : 'accuracy'}
+  const handleShareQuizChallenge = (quiz, e) => {
+    e?.stopPropagation?.();
+    if (!quiz) return;
+    const shareUrl = buildChallengeUrl(quiz.id, 0);
+    trackEvent('challenge_share', { quiz_id: quiz.id, q_index: 0, channel: 'daily_hub' });
+    navigator.clipboard?.writeText(shareUrl);
+    setHeroChallengeCopied(quiz.id);
+    setTimeout(() => setHeroChallengeCopied(false), 2000);
+  };
+
+  const todayFormatted = new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
+
+  const renderQuizCard = (quiz, { showArchiveDate = false } = {}) => {
+    const saved = getSavedSession(dailyQuizSessionId(quiz.id));
+    const answeredCount = saved?.answers ? Object.keys(saved.answers).length : 0;
+    const totalCount = quiz.questionsCount || quiz.questions?.length || 10;
+    const progressPct = saved ? Math.min(100, Math.round((answeredCount / totalCount) * 100)) : 0;
+
+    return (
+      <article
+        key={quiz.id}
+        className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-3.5 transition"
+      >
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wider">
+                FREE
+              </span>
+              {quiz.tag && (
+                <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] dark:text-[#FB923C] text-[10px] font-black uppercase tracking-wider">
+                  {quiz.tag}
                 </span>
               )}
-            </p>
-          </div>
-          {featuredQuiz && (
-            <button
-              type="button"
-              onClick={() => openQuiz(featuredQuiz)}
-              className="mt-5 w-full min-h-[52px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-[15px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
-              <span>{getSavedSession(dailyQuizSessionId(featuredQuiz.id)) ? (hi ? 'डेली क्विज़ जारी रखें' : 'Resume Daily Quiz') : (hi ? 'डेली क्विज़ शुरू करें' : 'Start Daily Quiz')}</span>
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </button>
-          )}
-        </div>
-      )}
-
-      {section === 'streak' && (
-        <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] p-5 sm:p-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFE3D3] text-[#C24E0A]">
-              <Flame className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <span className="text-[11.5px] font-bold text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+              {totalCount} Qs · {quiz.durationMins} Mins
             </span>
-            <h2 className="font-display text-[22px] sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
-              {hi ? 'स्ट्रीक और प्रगति' : 'Streak & Progress'}
-            </h2>
           </div>
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-5 text-center">
-            <div className="rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-2 py-4">
-              <p className="text-xl sm:text-2xl font-extrabold text-[#102A43] tabular-nums">{streakDays}</p>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#5B6570] mt-0.5">{hi ? 'दिन की स्ट्रीक' : 'Day streak'}</p>
-            </div>
-            <div className="rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-2 py-4">
-              <p className="text-xl sm:text-2xl font-extrabold text-[#102A43] tabular-nums">{streakData.totalSolved}</p>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#5B6570] mt-0.5">{hi ? 'प्रश्न हल' : 'Questions solved'}</p>
-            </div>
-            <div className="rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] px-2 py-4">
-              <p className="text-xl sm:text-2xl font-extrabold text-[#102A43] tabular-nums">{streakData.accuracy}%</p>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#5B6570] mt-0.5">{hi ? 'सटीकता' : 'Accuracy'}</p>
-            </div>
-          </div>
-          <p className="text-sm text-[#3D4A57] mt-4 leading-relaxed">
-            {hi
-              ? 'हर दिन डेली क्विज़ पूरा करने से स्ट्रीक बढ़ती है। एक दिन छूटने पर स्ट्रीक Day 1 से फिर शुरू होती है।'
-              : 'Complete the daily quiz every day to grow your streak. Missing a day restarts the streak from Day 1.'}
+
+          <h3 className="mt-2.5 text-[16px] font-extrabold text-[#111827] dark:text-[#F8FAFC] leading-snug break-words">
+            {quiz.title}
+          </h3>
+          <p className="mt-1 text-[12px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
+            {quiz.subTitle || `${quiz.subject} · +1.0 / -0.33 Negative Marking · Bilingual`}
+            {(showArchiveDate || quiz.date === istTodayIso()) && quiz.date ? ` · ${quizDateLabel(quiz)}` : ''}
           </p>
-          {featuredQuiz && (
-            <button
-              type="button"
-              onClick={() => openSection('today')}
-              className="mt-5 w-full min-h-[52px] rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-[15px] flex items-center justify-center gap-2 cursor-pointer transition-colors"
-            >
-              <span>{hi ? 'आज का क्विज़ खोलें' : "Open Today's Quiz"}</span>
-              <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </button>
+
+          {saved && (
+            <div className="mt-3 space-y-1">
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#EA580C] tabular-nums">
+                <span>
+                  {answeredCount}/{totalCount} {hi ? 'हल किए गए' : 'Attempted'}
+                </span>
+                <span>{progressPct}%</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-[#ECEFF4] dark:bg-[#252B3B] overflow-hidden">
+                <div className="h-full rounded-full bg-[#EA580C]" style={{ width: `${Math.max(8, progressPct)}%` }} />
+              </div>
+            </div>
           )}
         </div>
-      )}
 
-      {section === 'more' && (
-        <ServiceHub
-          title={hi ? 'और अभ्यास चुनें' : 'Choose More Practice'}
-          subtitle={hi ? 'मॉक टेस्ट, PYQ और परीक्षा पेज — सब मुफ़्त।' : 'Mock tests, PYQs and exam pages — all free.'}
-          ariaLabel="More practice"
-          groups={[
-            { label: hi ? 'अभ्यास' : 'Practice', tiles: [
-              { icon: Target, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'Full CBT Mock Tests', desc: 'TCS-pattern railway mock tests', badge: 'Free', href: '/mock-tests' },
-              { icon: Newspaper, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'Topic-wise PYQs', desc: 'Previous-year questions by topic', badge: 'Free', href: '/pyq-explorer' },
-            ]},
-            { label: hi ? 'परीक्षा पेज' : 'Exam Pages', tiles: [
-              { icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'RRB ALP', desc: 'ALP mocks, PYQs and syllabus', href: '/rrb-alp' },
-              { icon: Zap, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: 'RRB NTPC', desc: 'NTPC mocks, PYQs and syllabus', href: '/rrb-ntpc' },
-              { icon: Zap, tint: 'bg-[#EEF5FC] text-[#1D6FB8]', title: 'RRB Group D', desc: 'Group D mocks, PYQs and syllabus', href: '/rrb-group-d' },
-              { icon: Send, tint: 'bg-[#FFE3D3] text-[#C24E0A]', title: hi ? 'Telegram पर डेली क्विज़' : 'Daily Quiz on Telegram', desc: MONETIZATION_CONFIG.community.telegramChannelName, href: MONETIZATION_CONFIG.community.telegramChannelUrl },
-            ]},
-          ]}
-        />
-      )}
-
-      {/* Tab 1: Today's Quizzes */}
-      {section === 'today' && todayQuizzes.length > 0 && (
-        <ServiceHub
-          title={hi ? 'आज के क्विज़' : "Today's Quizzes"}
-          subtitle={hi ? 'द्विभाषी (हिंदी + English) · तुरंत स्कोरकार्ड और हल' : 'Bilingual (Hindi + English) · instant scorecard and solutions'}
-          ariaLabel="Today's Quizzes"
-          groups={[{ label: hi ? 'क्विज़' : 'Quizzes', tiles: todayQuizzes.map((quiz) => ({
-            icon: Zap,
-            tint: 'bg-[#FFE3D3] text-[#C24E0A]',
-            title: quiz.title,
-            desc: `${quiz.questionsCount} ${hi ? 'प्रश्न' : 'questions'} · ${quiz.maxMarks} ${hi ? 'अंक' : 'marks'} · ${quiz.durationMins} ${hi ? 'मिनट' : 'mins'}${quiz.date ? ` · ${quizDateLabel(quiz)}` : ''}`,
-            badge: getSavedSession(dailyQuizSessionId(quiz.id)) ? (hi ? 'जारी रखें' : 'Resume') : 'Free',
-            onClick: () => openQuiz(quiz),
-          })) }]}
-        />
-      )}
-
-      {section === 'today' && todayQuizzes.length === 0 && (
-        <p className="text-sm text-[#5B6570]">{hi ? 'आज का क्विज़ अभी उपलब्ध नहीं है। आर्काइव से पिछले क्विज़ हल करें।' : "Today's quiz is not available yet. Re-attempt a past quiz from the Archive."}</p>
-      )}
-
-      {/* Tab 2: Archive */}
-      {section === 'archive' && archiveQuizzes.length > 0 && (
-        <ServiceHub
-          title={hi ? 'आर्काइव क्विज़' : 'Archive Quizzes'}
-          subtitle={hi ? 'द्विभाषी (हिंदी + English) · तुरंत स्कोरकार्ड और हल' : 'Bilingual (Hindi + English) · instant scorecard and solutions'}
-          ariaLabel="Archive Quizzes"
-          groups={[{ label: hi ? 'क्विज़' : 'Quizzes', tiles: archiveQuizzes.map((quiz) => ({
-            icon: Zap,
-            tint: 'bg-[#FFE3D3] text-[#C24E0A]',
-            title: quiz.title,
-            desc: `${quiz.questionsCount} ${hi ? 'प्रश्न' : 'questions'} · ${quiz.maxMarks} ${hi ? 'अंक' : 'marks'} · ${quiz.durationMins} ${hi ? 'मिनट' : 'mins'}${quiz.date ? ` · ${quizDateLabel(quiz)}` : ''}`,
-            badge: getSavedSession(dailyQuizSessionId(quiz.id)) ? (hi ? 'जारी रखें' : 'Resume') : 'Free',
-            onClick: () => openQuiz(quiz),
-          })) }]}
-        />
-      )}
-
-      {section === 'archive' && archiveQuizzes.length === 0 && (
-        <p className="text-sm text-[#5B6570]">{hi ? 'आर्काइव में अभी कोई पिछला क्विज़ नहीं है।' : 'No past quizzes in the archive yet.'}</p>
-      )}
-
-      {/* Current Affairs preview — real entries only, from currentAffairsData */}
-      {section === 'affairs' && (
-      <section aria-label={hi ? 'करंट अफेयर्स' : 'Current Affairs'}>
-        <div className="flex items-end justify-between gap-3 mb-4">
-          <h2 className="font-display text-[22px] sm:text-[26px] font-extrabold text-[#102A43] tracking-tight">
-            {hi ? 'करंट अफेयर्स' : 'Current Affairs'}
-          </h2>
-          <a
-            href={hi ? '/hi/current-affairs' : '/current-affairs'}
-            onClick={(e) => { if (onNavigateTab && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onNavigateTab(hi ? 'hi/current-affairs' : 'current-affairs'); } }}
-            className="shrink-0 text-sm font-bold text-[#C24E0A] hover:underline"
+        <div className="flex items-center gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => openQuiz(quiz)}
+            className="flex-1 min-h-[42px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
           >
-            {hi ? 'सभी देखें' : 'View all'}
-          </a>
+            <span>{saved ? (hi ? 'जारी रखें' : 'Resume Quiz') : (hi ? 'क्विज़ शुरू करें' : 'Start Quiz')}</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={(e) => handleShareQuizChallenge(quiz, e)}
+            title={hi ? 'दोस्त को चैलेंज करें' : 'Challenge a friend'}
+            aria-label={`Challenge a friend on ${quiz.title}`}
+            className="min-h-[42px] px-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C] text-[#111827] dark:text-[#F8FAFC] text-xs font-bold inline-flex items-center justify-center cursor-pointer transition"
+          >
+            {heroChallengeCopied === quiz.id ? (
+              <Check className="w-4 h-4 text-[#16A34A]" aria-hidden="true" />
+            ) : (
+              <Swords className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+            )}
+          </button>
         </div>
-        <ServiceHub
-          title={hi ? 'नवीनतम कैप्सूल' : 'Latest Capsules'}
-          ariaLabel={hi ? 'करंट अफेयर्स कैप्सूल' : 'Current affairs capsules'}
-          groups={[{ label: hi ? 'कैप्सूल' : 'Capsules', tiles: caPreview.map((cap) => ({
-            icon: Newspaper,
-            tint: 'bg-[#EEF5FC] text-[#1D6FB8]',
-            title: hi ? cap.titleHi : cap.titleEn,
-            desc: `${cap.tag} · ${cap.date ? formatEntryDate(cap, lang) : cap.dateLabel}`,
-            badge: cap.tag,
-            href: hi ? '/hi/current-affairs' : '/current-affairs',
-          })) }]}
-        />
+      </article>
+    );
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+      <CmsPublished kinds={['daily_quiz', 'notification']} />
+
+      {/* 1. Flagship Charcoal Split Hero + Option 4 7-Day Visual Habit Tracker */}
+      <section
+        aria-label={hi ? 'रोज़ का रेलवे डेली क्विज़ और स्ट्रीक' : 'Daily Railway Quiz & Habit Streak'}
+        className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#242936] border border-[#2A303E] p-5 sm:p-6 text-white shadow-sm"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" aria-hidden="true" />
+                FREE BILINGUAL · {todayFormatted}
+              </span>
+              {featuredQuiz && (
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
+                  {featuredQuiz.questionsCount} Qs · {featuredQuiz.durationMins} Mins
+                </span>
+              )}
+            </div>
+
+            <h1 className="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
+              {hi ? 'रोज़ का रेलवे डेली क्विज़ व करंट अफेयर्स हब' : 'Daily Railway Quiz & Current Affairs Hub'}
+            </h1>
+            <p className="mt-1.5 text-[13.5px] text-slate-300 max-w-2xl leading-relaxed">
+              {hi
+                ? 'आज के करंट अफेयर्स, रेलवे GK, विज्ञान न्यूमेरिकल और गणित शॉर्टकट के चुने हुए प्रश्न। (+1.0 / -0.33 निगेटिव मार्किंग · हिंदी व English)'
+                : 'Handpicked Current Affairs, Railway GK, Science numericals & Maths drills with instant Hindi & English solutions (+1.0 / -0.33 marking).'}
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              {featuredQuiz && (
+                <button
+                  type="button"
+                  onClick={() => openQuiz(featuredQuiz)}
+                  className="min-h-[42px] px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-extrabold inline-flex items-center gap-2 cursor-pointer transition"
+                >
+                  <Zap className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {getSavedSession(dailyQuizSessionId(featuredQuiz.id))
+                      ? hi
+                        ? 'डेली क्विज़ जारी रखें'
+                        : 'Resume Today 10Q Quiz'
+                      : hi
+                        ? 'आज का 10Q क्विज़ शुरू करें'
+                        : 'Start Today 10Q Quiz →'}
+                  </span>
+                </button>
+              )}
+
+              <div className="inline-flex items-center rounded-xl bg-white/10 border border-white/15 p-1 text-[12px] font-bold">
+                <a
+                  href="/daily-quiz"
+                  onClick={(e) => {
+                    if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
+                      e.preventDefault();
+                      onNavigateTab('daily-quiz');
+                    }
+                  }}
+                  aria-current={!hi ? 'true' : undefined}
+                  className={`px-3 py-1.5 rounded-lg transition ${
+                    !hi ? 'bg-white text-[#111827] font-black' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  English
+                </a>
+                <a
+                  href="/hi/daily-quiz"
+                  onClick={(e) => {
+                    if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
+                      e.preventDefault();
+                      onNavigateTab('hi/daily-quiz');
+                    }
+                  }}
+                  aria-current={hi ? 'true' : undefined}
+                  className={`px-3 py-1.5 rounded-lg transition ${
+                    hi ? 'bg-white text-[#111827] font-black' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  हिन्दी
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Option 1+4 Visual 7-Day Streak Card */}
+          <div className="lg:col-span-5 rounded-2xl bg-[#11151E] border border-white/15 p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-xl bg-emerald-500/20 text-[#4ADE80] flex items-center justify-center">
+                  <Flame className="w-4 h-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[13px] font-extrabold text-white">
+                    {streakDays > 0
+                      ? hi
+                        ? `${streakDays}-दिन की स्ट्रीक`
+                        : `${streakDays}-Day Active Streak`
+                      : hi
+                        ? 'आज Day 1 स्ट्रीक शुरू करें'
+                        : 'Start Your Day 1 Streak'}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    {streakData.totalSolved} {hi ? 'प्रश्न हल' : 'Qs Solved'} · {streakData.accuracy}% {hi ? 'सटीकता' : 'Accuracy'}
+                  </p>
+                </div>
+              </div>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-[#4ADE80] text-[10px] font-black uppercase">
+                {streakDays > 0 ? 'ACTIVE' : 'READY'}
+              </span>
+            </div>
+
+            {/* 7-Day Habit Dots */}
+            <div className="grid grid-cols-7 gap-1.5 pt-1 text-center">
+              {HABIT_DAYS.map((dayLbl, idx) => {
+                const done = idx < filledHabitCount;
+                return (
+                  <div key={idx} className="flex flex-col items-center gap-1">
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black border ${
+                        done
+                          ? 'bg-[#16A34A] border-[#22C55E] text-white'
+                          : 'bg-white/5 border-white/15 text-slate-400'
+                      }`}
+                    >
+                      {done ? '✓' : idx + 1}
+                    </span>
+                    <span className="text-[10px] font-bold text-slate-400">{dayLbl}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {featuredQuiz && (
+              <button
+                type="button"
+                onClick={(e) => handleShareQuizChallenge(featuredQuiz, e)}
+                className="w-full min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-white inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+              >
+                {heroChallengeCopied === featuredQuiz.id ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#4ADE80]" />
+                    <span>{hi ? 'चैलेंज लिंक कॉपी हुआ!' : '1-Q Challenge Link Copied!'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Swords className="w-3.5 h-3.5 text-[#FB923C]" />
+                    <span>{hi ? 'दोस्त को 1-Q चैलेंज भेजें' : 'Send 1-Question Friend Challenge'}</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+        </div>
       </section>
+
+      {/* 2. Unified 4-Tab Navigation Bar */}
+      <nav
+        aria-label={hi ? 'डेली क्विज़ सेक्शन' : 'Daily Quiz Workspace Tabs'}
+        className="flex flex-wrap items-center gap-2 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-1.5 shadow-xs"
+      >
+        {[
+          { id: 'today', label: hi ? 'आज के क्विज़ व कैप्सूल' : "Today's Quizzes & Digest", icon: Zap },
+          { id: 'affairs', label: hi ? 'करंट अफेयर्स कैप्सूल' : 'Current Affairs Capsules', icon: Newspaper },
+          { id: 'digest', label: hi ? 'तुरंत 5-MCQ अभ्यास' : 'Instant 5-MCQ Practice', icon: CheckCircle2 },
+          { id: 'archive', label: hi ? 'आर्काइव व स्ट्रीक' : 'Archive & Streaks', icon: Calendar },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          const active = section === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              aria-current={active ? 'page' : undefined}
+              onClick={() => openSection(tab.id)}
+              className={`min-h-[40px] px-4 py-2 rounded-xl text-[13px] font-extrabold inline-flex items-center gap-2 cursor-pointer transition ${
+                active
+                  ? 'bg-[#EA580C] text-white shadow-xs'
+                  : 'text-[#475569] dark:text-[#94A3B8] hover:bg-[#FAF9F6] dark:hover:bg-[#1C2230] hover:text-[#111827] dark:hover:text-white'
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Resumable Saved Daily Quizzes */}
+      <div className="empty:hidden">
+        <ContinueTestsSection
+          savedSessions={savedSessions}
+          onResumeTest={resumeSavedQuiz}
+          onDiscardSavedSession={onDiscardSavedSession}
+          filterKinds={['daily_quiz']}
+          heading={hi ? 'अपना सहेजा गया डेली क्विज़ जारी रखें' : 'Continue Your Saved Daily Quiz'}
+        />
+      </div>
+
+      {/* TAB 1: EXECUTIVE 60/40 BENTO WORKSPACE */}
+      {section === 'today' && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[17px] sm:text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                {hi ? 'आज के सक्रिय रैपिड क्विज़' : 'Today Active Rapid Quizzes'}
+              </h2>
+              <span className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                {todayQuizzes.length} {hi ? 'क्विज़ उपलब्ध' : 'Quizzes Available'}
+              </span>
+            </div>
+
+            {todayQuizzes.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {todayQuizzes.map((q) => renderQuizCard(q))}
+              </div>
+            ) : (
+              <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 text-sm text-[#64748B] dark:text-[#94A3B8]">
+                {hi
+                  ? 'आज का क्विज़ अभी उपलब्ध नहीं है। आर्काइव से पिछले क्विज़ हल करें।'
+                  : "Today's quiz is not available yet. Re-attempt past quizzes from Archive & Streaks."}
+              </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-[17px] sm:text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                {hi ? 'आज के करंट अफेयर्स' : 'High-Yield Current Affairs'}
+              </h2>
+              <a
+                href={hi ? '/hi/current-affairs' : '/current-affairs'}
+                onClick={(e) => {
+                  if (onNavigateTab && !e.metaKey && !e.ctrlKey) {
+                    e.preventDefault();
+                    onNavigateTab(hi ? 'hi/current-affairs' : 'current-affairs');
+                  }
+                }}
+                className="text-xs font-extrabold text-[#EA580C] hover:underline shrink-0"
+              >
+                {hi ? 'पूरा हब खोलें →' : 'View All Hub →'}
+              </a>
+            </div>
+
+            <div className="space-y-3.5">
+              {allCapsules.slice(0, 2).map((cap) => (
+                <CurrentAffairsCapsuleCard
+                  key={cap.id}
+                  cap={cap}
+                  lang={lang}
+                  compact
+                  user={user}
+                  onOpenAuth={onOpenAuth}
+                  onOpenPassPro={onOpenPassPro}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       )}
+
+      {/* TAB 2: CURRENT AFFAIRS CAPSULES EXPLORER */}
+      {section === 'affairs' && (
+        <div className="space-y-4">
+          <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {caTags.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setCaTag(t)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition ${
+                    caTag === t
+                      ? 'bg-[#EA580C] border-[#EA580C] text-white'
+                      : 'bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#94A3B8]'
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+            <div className="relative w-full md:w-64">
+              <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <input
+                type="text"
+                value={caSearch}
+                onChange={(e) => setCaSearch(e.target.value)}
+                placeholder={hi ? 'कैप्सूल खोजें (Kavach, ISRO...)' : 'Search capsules (IRFC, ISRO...)'}
+                className="w-full h-9 pl-8 pr-3 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] text-xs text-[#111827] dark:text-[#F8FAFC] focus:outline-none focus:border-[#EA580C]"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {filteredCapsules.map((cap) => (
+              <CurrentAffairsCapsuleCard
+                key={cap.id}
+                cap={cap}
+                lang={lang}
+                user={user}
+                onOpenAuth={onOpenAuth}
+                onOpenPassPro={onOpenPassPro}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: INSTANT 5-MCQ INTERACTIVE PRACTICE */}
+      {section === 'digest' && (
+        <InstantMcqDigestPanel
+          questions={digestQuestions}
+          lang={lang}
+          onStartFullQuiz={featuredQuiz ? () => openQuiz(featuredQuiz) : null}
+          fullQuizLabel={hi ? 'पूरा 10Q डेली क्विज़ दें' : 'Start Full 10Q Timed Quiz'}
+        />
+      )}
+
+      {/* TAB 4: PAST QUIZ ARCHIVE & DETAILED STREAK STATS */}
+      {section === 'archive' && (
+        <div className="space-y-5">
+          <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 space-y-4 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] flex items-center justify-center">
+                  <Flame className="w-6 h-6" aria-hidden="true" />
+                </span>
+                <div>
+                  <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+                    {hi ? 'आपकी स्ट्रीक और प्रगति' : 'Your Study Streak & Habit Accuracy'}
+                  </h2>
+                  <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                    {hi
+                      ? 'रोज़ एक क्विज़ पूरा करने से स्ट्रीक बढ़ती है।'
+                      : 'Complete 1 daily quiz every IST day to grow your verified streak.'}
+                  </p>
+                </div>
+              </div>
+              {featuredQuiz && (
+                <button
+                  type="button"
+                  onClick={() => openQuiz(featuredQuiz)}
+                  className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-extrabold cursor-pointer"
+                >
+                  {hi ? 'आज का क्विज़ हल करें →' : "Attempt Today's Quiz →"}
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
+                <p className="text-2xl font-black text-[#EA580C] tabular-nums">{streakDays}</p>
+                <p className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] mt-0.5">{hi ? 'दिन की स्ट्रीक' : 'Day Streak'}</p>
+              </div>
+              <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
+                <p className="text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums">{streakData.totalSolved}</p>
+                <p className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] mt-0.5">{hi ? 'प्रश्न हल' : 'Questions Solved'}</p>
+              </div>
+              <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
+                <p className="text-2xl font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">{streakData.accuracy}%</p>
+                <p className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] mt-0.5">{hi ? 'सटीकता' : 'Accuracy'}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
+              {hi ? `आर्काइव क्विज़ (${archiveQuizzes.length})` : `Past Archive Quizzes (${archiveQuizzes.length})`}
+            </h2>
+            {archiveQuizzes.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                {archiveQuizzes.map((q) => renderQuizCard(q, { showArchiveDate: true }))}
+              </div>
+            ) : (
+              <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">
+                {hi ? 'आर्काइव में अभी कोई पिछला क्विज़ नहीं है।' : 'No past quizzes in the archive yet.'}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Persistent Cross-Promotion & Telegram Strip */}
+      <DailyCrossPromoStrip onNavigateTab={onNavigateTab} hi={hi} />
+
+      <TelegramCta
+        compact
+        placement="daily-quiz-hub"
+        lang={lang}
+        title={hi ? 'रोज़ सुबह Telegram पर डेली क्विज़ व GK कैप्सूल पाएँ' : 'Get Today’s Daily Quiz & Morning GK Capsule on Telegram'}
+        subtitle={MONETIZATION_CONFIG.community.telegramChannelName}
+      />
 
       {activeQuiz && (
         <RapidQuizRunnerModal
@@ -478,7 +736,11 @@ export default function DailyQuizView({
           hasPassPro={hasPassPro}
           onOpenAuth={onOpenAuth}
           onOpenPassPro={onOpenPassPro}
-          onClose={() => { setActiveQuiz(null); setRunnerSavedSession(null); onSavedSessionsChanged?.(); }}
+          onClose={() => {
+            setActiveQuiz(null);
+            setRunnerSavedSession(null);
+            onSavedSessionsChanged?.();
+          }}
           onFinishQuiz={saveStats}
           onOpenMistakes={onOpenMistakes}
         />
@@ -487,7 +749,7 @@ export default function DailyQuizView({
   );
 }
 
-// Subcomponent: Dedicated In-built 10-Question Quiz Runner Modal
+// Built-in Rapid Quiz Runner Modal (Flagship Paper Light + Cool Midnight Dark Mode)
 function RapidQuizRunnerModal({
   quiz,
   savedSession = null,
@@ -507,6 +769,9 @@ function RapidQuizRunnerModal({
   const [lang, setLang] = useState(() => savedSession?.globalLang ?? 'hi');
   const [showReview, setShowReview] = useState(false);
   const [challengeCopied, setChallengeCopied] = useState(false);
+
+  const questions = quiz.questions || [];
+  const currentQ = questions[currentIndex] || questions[0];
 
   const handleShareChallenge = () => {
     const shareUrl = buildChallengeUrl(quiz.id, currentIndex);
@@ -538,7 +803,7 @@ function RapidQuizRunnerModal({
     savedAt: Date.now(),
     testSnapshot: quiz,
   });
-  // Autosave progress so closing the quiz keeps it resumable everywhere.
+
   useEffect(() => {
     if (isSubmitted) return;
     saveSavedSession(buildSession());
@@ -551,7 +816,6 @@ function RapidQuizRunnerModal({
     onClose?.();
   };
 
-  // Swipe left/right between questions; vertical scroll untouched.
   const touchStartRef = useRef(null);
   const [showSwipeHint, setShowSwipeHint] = useState(() => {
     try { return !localStorage.getItem('railwayprep_swipe_hint_seen'); } catch { return false; }
@@ -577,21 +841,27 @@ function RapidQuizRunnerModal({
     if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
     setShowSwipeHint(false);
     try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {}
-    if (dx < 0) goNext(); else goPrev();
+    if (dx < 0) goNext();
+    else goPrev();
   };
+
   useEffect(() => {
     const onKey = (e) => {
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goNext();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goPrev();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quiz.questions?.length]);
 
-  // Timer
   useEffect(() => {
     if (isSubmitted) return;
     if (timeLeft <= 0) {
@@ -599,25 +869,23 @@ function RapidQuizRunnerModal({
       return;
     }
     const timer = setInterval(() => {
-      setTimeLeft(prev => prev - 1);
+      setTimeLeft((prev) => prev - 1);
     }, 1000);
     return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timeLeft, isSubmitted]);
-
-  const questions = quiz.questions || [];
-  const currentQ = questions[currentIndex] || questions[0];
 
   const handleSelectOption = (idx) => {
     if (isSubmitted) return;
-    setAnswers(prev => ({
+    setAnswers((prev) => ({
       ...prev,
-      [currentQ.id]: idx
+      [currentQ.id]: idx,
     }));
   };
 
   const handleClear = () => {
     if (isSubmitted) return;
-    setAnswers(prev => {
+    setAnswers((prev) => {
       const copy = { ...prev };
       delete copy[currentQ.id];
       return copy;
@@ -629,17 +897,15 @@ function RapidQuizRunnerModal({
     setIsSubmitted(true);
     removeSavedSession(sessionId);
     onSavedSessionsChanged?.();
-    
-    // Calculate stats
+
     let correct = 0;
     let wrong = 0;
     const wrongList = [];
 
-    questions.forEach(q => {
+    questions.forEach((q) => {
       const userAns = answers[q.id];
       if (userAns !== undefined) {
-        const isCorrect = userAns === q.correctIndex;
-        if (isCorrect) {
+        if (userAns === q.correctIndex) {
           correct++;
         } else {
           wrong++;
@@ -654,7 +920,7 @@ function RapidQuizRunnerModal({
             correctIndex: q.correctIndex,
             ...(q.correctIndexHi !== undefined ? { correctIndexHi: q.correctIndexHi } : {}),
             userAnswerIndex: userAns,
-            solution: q.solution
+            solution: q.solution,
           });
         }
       }
@@ -666,7 +932,7 @@ function RapidQuizRunnerModal({
       questions_count: questions.length,
       attempted_count: correct + wrong,
       correct_count: correct,
-      accuracy: (correct + wrong) > 0 ? Math.round((correct / (correct + wrong)) * 1000) / 10 : 0,
+      accuracy: correct + wrong > 0 ? Math.round((correct / (correct + wrong)) * 1000) / 10 : 0,
     });
 
     if (onFinishQuiz) {
@@ -678,7 +944,6 @@ function RapidQuizRunnerModal({
       });
     }
 
-    // Track per-topic accuracy in local analytics radar
     recordMockTopicStats(
       questions.map((q) => ({
         ...q,
@@ -688,27 +953,22 @@ function RapidQuizRunnerModal({
       answers
     );
 
-    // Auto-save wrong questions to Mistake Notebook
     if (wrongList.length > 0) {
       try {
         const parsed = JSON.parse(localStorage.getItem('railwayprep_mistake_notebook') || '[]');
         const stored = Array.isArray(parsed) ? parsed : [];
-        const existingIds = new Set(stored.map(m => m.id));
-        const toAdd = wrongList.filter(w => !existingIds.has(w.id));
+        const existingIds = new Set(stored.map((m) => m.id));
+        const toAdd = wrongList.filter((w) => !existingIds.has(w.id));
         if (toAdd.length > 0) {
           localStorage.setItem('railwayprep_mistake_notebook', JSON.stringify([...stored, ...toAdd]));
         }
-      } catch (e) {}
+      } catch {}
     }
     notifyStudyStateChanged();
 
     try {
-      confetti({
-        particleCount: 70,
-        spread: 60,
-        origin: { y: 0.6 }
-      });
-    } catch (e) {}
+      confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+    } catch {}
   };
 
   const formatTimer = (sec) => {
@@ -717,132 +977,144 @@ function RapidQuizRunnerModal({
     return `${m}:${s}`;
   };
 
-  // Metrics for result
   let correctCount = 0;
   let wrongCount = 0;
   let unattemptedCount = 0;
-  questions.forEach(q => {
+  questions.forEach((q) => {
     const userAns = answers[q.id];
     if (userAns === undefined) unattemptedCount++;
     else if (userAns === q.correctIndex) correctCount++;
     else wrongCount++;
   });
-  const score = Math.max(0, (correctCount * 1.0) - (wrongCount * 0.33)).toFixed(2);
-  const accuracy = (correctCount + wrongCount) > 0 ? ((correctCount / (correctCount + wrongCount)) * 100).toFixed(1) : 0;
+  const score = Math.max(0, correctCount * 1.0 - wrongCount * 0.33).toFixed(2);
+  const accuracy = correctCount + wrongCount > 0 ? ((correctCount / (correctCount + wrongCount)) * 100).toFixed(1) : 0;
 
   const handleShareResult = (channel) => {
     trackEvent('daily_quiz_share', { quiz_id: quiz.id, channel, score: Number(score), accuracy: Number(accuracy) });
     const url = 'https://railwayprep.com/daily-quiz';
     const text = `I scored ${score}/${questions.length} (${accuracy}% accuracy) in today's RailwayPrep Daily Quiz. Try today's quiz free:`;
-    const shareUrl = channel === 'telegram'
-      ? `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`
-      : `https://api.whatsapp.com/send?text=${encodeURIComponent(`${text} ${url}`)}`;
+    const shareUrl =
+      channel === 'telegram'
+        ? `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(`${text} ${url}`)}`;
     window.open(shareUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#102A43]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-2xl w-full max-h-[92vh] bg-white border border-[#DFE3E8] rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
-        
+    <div className="fixed inset-0 z-50 bg-[#0B0E14]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="max-w-2xl w-full max-h-[92vh] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 sm:p-6 shadow-2xl relative flex flex-col overflow-hidden">
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFE3E8]">
-          <div>
-            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#DCEBFA] text-[#102A43]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <div className="min-w-0">
+            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] dark:text-[#FB923C]">
               {quiz.subject}
             </span>
-            <h3 className="font-display text-sm sm:text-base font-bold text-[#102A43] mt-1.5 line-clamp-2 break-words">{quiz.title}</h3>
+            <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-[#F8FAFC] mt-1.5 line-clamp-2 break-words">
+              {quiz.title}
+            </h3>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            {/* Viral 1-Question Friend Challenge */}
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleShareChallenge}
               title="Copy or Share 1-Question Challenge Link"
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFF3EC] border border-[#F0C9A8] text-xs font-bold text-[#C24E0A] hover:bg-[#FFE8D9] cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-xs font-bold text-[#EA580C] dark:text-[#FB923C] cursor-pointer"
             >
-              {challengeCopied ? <Check className="w-3.5 h-3.5 text-[#1E7A46]" /> : <Swords className="w-3.5 h-3.5" />}
+              {challengeCopied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Swords className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{challengeCopied ? 'Link Copied!' : 'Challenge'}</span>
             </button>
 
-            {/* Lang switcher */}
             <button
+              type="button"
               onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#C3CCD4] text-xs font-semibold text-[#102A43] hover:border-[#102A43] cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-[#C24E0A]" />
+              <Globe className="w-3.5 h-3.5 text-[#EA580C]" />
               <span>{lang === 'hi' ? 'हिन्दी' : 'English'}</span>
             </button>
 
-            {/* Timer */}
             {!isSubmitted && (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFF3EC] border border-[#F0C9A8] text-[#C24E0A] font-mono text-xs font-bold">
-                <Clock className="w-3.5 h-3.5" />
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#181B22] text-white font-mono text-xs font-bold tabular-nums">
+                <Clock className="w-3.5 h-3.5 text-[#FB923C]" />
                 <span>{formatTimer(timeLeft)}</span>
               </div>
             )}
 
             <button
+              type="button"
               onClick={handleSaveAndExit}
               title="Save & exit — resume anytime"
               aria-label="Save and exit quiz"
-              className="p-1.5 rounded-xl text-[#5B6570] hover:text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer"
+              className="p-1.5 rounded-xl text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white hover:bg-[#FAF9F6] dark:hover:bg-[#1C2230] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Modal Body */}
+        {/* Body */}
         <div
           className="flex-1 overflow-y-auto custom-scrollbar py-4 space-y-4 touch-pan-y"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           {showSwipeHint && !isSubmitted && (
-            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#EAF2FF] border border-[#C9DDF5] text-xs text-[#102A43]">
-              <span>Swipe left or right to move between questions. Closing the quiz saves your progress.</span>
-              <button type="button" onClick={() => { setShowSwipeHint(false); try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {} }} className="font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0">Got it</button>
+            <div className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-xs text-[#475569] dark:text-[#94A3B8]">
+              <span>Swipe left or right to switch questions. Closing saves progress automatically.</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSwipeHint(false);
+                  try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {}
+                }}
+                className="font-bold text-[#EA580C] hover:underline cursor-pointer shrink-0"
+              >
+                Got it
+              </button>
             </div>
           )}
-          
-          {/* Result view if submitted */}
+
           {isSubmitted && !showReview ? (
-            <div className="text-center py-4 space-y-5 animate-in fade-in">
-              <div className="w-16 h-16 rounded-2xl bg-[#FFF3EC] text-[#C24E0A] flex items-center justify-center mx-auto ">
+            <div className="text-center py-3 space-y-5">
+              <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] flex items-center justify-center mx-auto">
                 <Trophy className="w-8 h-8" />
               </div>
 
               <div>
-                <h4 className="text-xl sm:text-2xl font-black text-[#102A43]">Quiz Completed</h4>
-                <p className="text-xs text-[#5B6570] mt-1">Your response has been evaluated with +1.00 / -0.33 marking.</p>
+                <h4 className="text-xl sm:text-2xl font-black text-[#111827] dark:text-[#F8FAFC]">Quiz Completed</h4>
+                <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
+                  Evaluated with RRB +1.00 / -0.33 CBT marking.
+                </p>
               </div>
 
-              {/* Scorecard */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-2xl bg-[#F7F9FB] border border-[#DFE3E8] text-center">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 p-4 rounded-2xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-center">
                 <div>
-                  <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Score</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-[#C24E0A] mt-0.5">{score} <span className="text-xs text-[#5B6570]">/ {questions.length}</span></div>
+                  <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase font-bold">Score</div>
+                  <div className="text-lg sm:text-xl font-black text-[#EA580C] mt-0.5 tabular-nums">
+                    {score} <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">/ {questions.length}</span>
+                  </div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Accuracy</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-[#102A43] mt-0.5">{accuracy}%</div>
+                  <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase font-bold">Accuracy</div>
+                  <div className="text-lg sm:text-xl font-black text-[#16A34A] dark:text-[#4ADE80] mt-0.5 tabular-nums">{accuracy}%</div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-[#5B6570] uppercase font-bold break-words">Time Taken</div>
-                  <div className="text-lg sm:text-xl font-black break-all text-[#102A43] mt-0.5">{formatTimer(quiz.durationMins * 60 - timeLeft)}</div>
+                  <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase font-bold">Time Taken</div>
+                  <div className="text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] mt-0.5 tabular-nums">
+                    {formatTimer(quiz.durationMins * 60 - timeLeft)}
+                  </div>
                 </div>
               </div>
 
-              {/* Breakdown */}
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-semibold">
-                <span className="text-[#1E7A46]">✓ {correctCount} Correct</span>
-                <span className="text-[#B42318]">✗ {wrongCount} Incorrect</span>
-                <span className="text-[#5B6570]">○ {unattemptedCount} Skipped</span>
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs font-bold">
+                <span className="text-[#16A34A] dark:text-[#4ADE80]">✓ {correctCount} Correct</span>
+                <span className="text-[#DC2626] dark:text-[#FCA5A5]">✗ {wrongCount} Incorrect</span>
+                <span className="text-[#64748B] dark:text-[#94A3B8]">○ {unattemptedCount} Skipped</span>
               </div>
 
               {wrongCount > 0 && (
-                <div className="p-3 rounded-xl bg-[#FFF3EC] border border-[#F0C9A8] text-xs text-[#7A3E0A]">
+                <div className="p-3 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/70 text-xs text-[#9A3412] dark:text-[#FDBA74]">
                   {wrongCount} incorrect {wrongCount === 1 ? 'question was' : 'questions were'} saved to your <strong>Mistake Notebook</strong>.
                 </div>
               )}
@@ -850,21 +1122,24 @@ function RapidQuizRunnerModal({
               {wrongCount > 0 && onOpenMistakes && (
                 <button
                   type="button"
-                  onClick={() => { onClose?.(); onOpenMistakes(); }}
-                  className="w-full py-3 rounded-xl bg-white hover:bg-[#FFF3EC] border border-[#C24E0A] text-[#C24E0A] font-bold text-xs cursor-pointer"
+                  onClick={() => {
+                    onClose?.();
+                    onOpenMistakes();
+                  }}
+                  className="w-full py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2E3648] text-[#EA580C] font-bold text-xs cursor-pointer transition"
                 >
                   Review mistakes — open Mistake Notebook ({wrongCount})
                 </button>
               )}
 
               {!user && onOpenAuth && (
-                <div className="rounded-xl border border-[#F0C9A8] bg-[#FFF3EC] p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="rounded-xl border border-orange-200 dark:border-orange-800/70 bg-orange-50/70 dark:bg-orange-950/35 p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-0.5">
-                    <div className="text-xs font-extrabold text-[#102A43] flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
-                      <span>Save Today&apos;s Streak 🔥 &amp; {score}/{questions.length} Score FREE</span>
+                    <div className="text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                      <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                      <span>Save Today&apos;s Streak &amp; {score}/{questions.length} Score FREE</span>
                     </div>
-                    <p className="text-[11.5px] text-[#5B6570]">
+                    <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8]">
                       Log in free with Google in 1 tap so your daily streak, mistakes &amp; Shifts 2–3 stay synced.
                     </p>
                   </div>
@@ -874,7 +1149,7 @@ function RapidQuizRunnerModal({
                       onClose?.();
                       onOpenAuth(`Save your Daily Quiz score (${score}/${questions.length}) & streak FREE!`);
                     }}
-                    className="min-h-[40px] px-4 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                    className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                   >
                     <span>Save Streak</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -882,18 +1157,16 @@ function RapidQuizRunnerModal({
                 </div>
               )}
 
-              {/* Share the result while it is fresh, then the dismissible
-                  Telegram join CTA for tomorrow's quiz. */}
-              <div className="rounded-xl border border-[#DFE3E8] bg-[#F7F9FB] p-4 text-left">
-                <h5 className="text-sm font-bold text-[#102A43]">Share your result</h5>
-                <p className="mt-0.5 text-xs leading-5 text-[#5B6570]">
-                  Send your score to a friend and challenge them to beat it in today&apos;s quiz.
+              <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-4 text-left">
+                <h5 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">Share your result</h5>
+                <p className="mt-0.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
+                  Challenge friends to beat your score in today&apos;s quiz.
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <button
                     type="button"
                     onClick={() => handleShareResult('whatsapp')}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#B34A08] cursor-pointer"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl bg-[#EA580C] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#C24E0A] cursor-pointer"
                   >
                     <Share2 className="h-4 w-4" aria-hidden="true" />
                     Share on WhatsApp
@@ -901,7 +1174,7 @@ function RapidQuizRunnerModal({
                   <button
                     type="button"
                     onClick={() => handleShareResult('telegram')}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#C3CCD4] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:border-[#102A43] cursor-pointer"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-white dark:bg-[#141822] px-4 py-2 text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] cursor-pointer"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Share on Telegram
@@ -916,17 +1189,18 @@ function RapidQuizRunnerModal({
                 subtitle="Join free for the daily quiz, GK capsule and RRB exam updates."
               />
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 pt-1">
                 <button
+                  type="button"
                   onClick={() => setShowReview(true)}
-                  className="flex-1 py-3 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs cursor-pointer"
+                  className="flex-1 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-black text-xs cursor-pointer"
                 >
-                  Review All Questions & Solutions
+                  Review All Questions &amp; Solutions
                 </button>
                 <button
+                  type="button"
                   onClick={onClose}
-                  className="px-6 py-3 rounded-xl bg-white hover:bg-[#F7F9FB] text-[#102A43] font-bold text-xs cursor-pointer border border-[#C3CCD4]"
+                  className="px-6 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] font-bold text-xs cursor-pointer border border-[#DFE3E8] dark:border-[#2E3648]"
                 >
                   Done
                 </button>
@@ -942,17 +1216,18 @@ function RapidQuizRunnerModal({
                   const isCorrect = isSubmitted && answers[q.id] === q.correctIndex;
                   const isWrong = isSubmitted && isAnswered && answers[q.id] !== q.correctIndex;
 
-                  let btnBg = 'bg-white border-[#DFE3E8] text-[#5B6570]';
-                  if (isCurrent) btnBg = 'bg-[#102A43] text-white border-[#102A43] font-black scale-105';
-                  else if (isCorrect) btnBg = 'bg-[#D9F2E3] text-[#1E7A46] border-[#1E7A46] font-bold';
-                  else if (isWrong) btnBg = 'bg-rose-50 text-[#B42318] border-[#B42318] font-bold';
-                  else if (isAnswered) btnBg = 'bg-[#FFF3EC] text-[#C24E0A] border-[#C24E0A] font-bold';
+                  let btnBg = 'bg-white dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#64748B] dark:text-[#94A3B8]';
+                  if (isCurrent) btnBg = 'bg-[#181B22] dark:bg-[#EA580C] text-white border-[#181B22] dark:border-[#EA580C] font-black scale-105';
+                  else if (isCorrect) btnBg = 'bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] border-[#16A34A] font-bold';
+                  else if (isWrong) btnBg = 'bg-red-50 dark:bg-red-950/50 text-[#B91C1C] dark:text-[#FCA5A5] border-[#DC2626] font-bold';
+                  else if (isAnswered) btnBg = 'bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] border-[#EA580C] font-bold';
 
                   return (
                     <button
+                      type="button"
                       key={q.id}
                       onClick={() => setCurrentIndex(idx)}
-                      className={`w-8 h-8 rounded-lg text-xs border shrink-0 transition-all cursor-pointer flex items-center justify-center ${btnBg}`}
+                      className={`w-8 h-8 rounded-lg text-xs border shrink-0 transition cursor-pointer flex items-center justify-center ${btnBg}`}
                     >
                       {idx + 1}
                     </button>
@@ -961,15 +1236,17 @@ function RapidQuizRunnerModal({
               </div>
 
               {/* Question Text */}
-              <div className="p-4 rounded-2xl bg-[#F7F9FB] border border-[#DFE3E8]">
-                <div className="flex items-center justify-between text-xs text-[#5B6570] mb-2">
-                  <span className="font-bold text-[#C24E0A]">Question {currentIndex + 1} of {questions.length}</span>
-                  <span>+1.00 / -0.33</span>
+              <div className="p-4 rounded-2xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B]">
+                <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-[#94A3B8] mb-2">
+                  <span className="font-extrabold text-[#EA580C]">
+                    Question {currentIndex + 1} of {questions.length}
+                  </span>
+                  <span className="tabular-nums">+1.00 / -0.33</span>
                 </div>
                 <QuestionContentRenderer
-                  text={lang === 'hi' ? (currentQ.question?.hi || currentQ.question?.en) : (currentQ.question?.en || currentQ.question?.hi)}
+                  text={lang === 'hi' ? currentQ.question?.hi || currentQ.question?.en : currentQ.question?.en || currentQ.question?.hi}
                   image={getQuestionImage(currentQ, lang)}
-                  className="text-sm sm:text-base font-semibold text-[#102A43] leading-relaxed"
+                  className="text-sm sm:text-base font-bold text-[#111827] dark:text-[#F8FAFC] leading-relaxed"
                 />
               </div>
 
@@ -978,42 +1255,45 @@ function RapidQuizRunnerModal({
                 {(lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en)?.map((opt, optIdx) => {
                   const isSelected = answers[currentQ.id] === optIdx;
                   const isCorrectOpt = optIdx === currentQ.correctIndex;
-                  
-                  let optStyle = 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#102A43]';
+
+                  let optStyle = 'bg-white dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C]';
                   if (isSubmitted) {
-                    if (isCorrectOpt) optStyle = 'bg-[#EAF7EF] border-[#1E7A46] text-[#1E7A46] font-bold';
-                    else if (isSelected && !isCorrectOpt) optStyle = 'bg-rose-50 border-[#B42318] text-[#B42318]';
+                    if (isCorrectOpt) optStyle = 'bg-emerald-50 dark:bg-emerald-950/60 border-[#16A34A] text-[#15803D] dark:text-[#4ADE80] font-bold';
+                    else if (isSelected && !isCorrectOpt) optStyle = 'bg-red-50 dark:bg-red-950/50 border-[#DC2626] text-[#B91C1C] dark:text-[#FCA5A5]';
                   } else if (isSelected) {
-                    optStyle = 'bg-[#FFF3EC] border-[#C24E0A] text-[#102A43] font-bold';
+                    optStyle = 'bg-orange-50/70 dark:bg-orange-950/40 border-[#EA580C] text-[#111827] dark:text-[#F8FAFC] font-bold';
                   }
 
                   return (
                     <div
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
-                      className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-center gap-3 transition-all cursor-pointer ${optStyle}`}
+                      className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-center gap-3 transition cursor-pointer ${optStyle}`}
                     >
-                      <div className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 border ${
-                        isSelected 
-                          ? 'bg-[#C24E0A] text-white border-[#C24E0A]' 
-                          : 'bg-[#F7F9FB] border-[#DFE3E8] text-[#5B6570]'
-                      }`}>
+                      <div
+                        className={`w-6 h-6 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 border ${
+                          isSelected
+                            ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                            : 'bg-[#FAF9F6] dark:bg-[#141822] border-[#DFE3E8] dark:border-[#2E3648] text-[#64748B] dark:text-[#94A3B8]'
+                        }`}
+                      >
                         {String.fromCharCode(65 + optIdx)}
                       </div>
-                      <span className="flex-1 min-w-0 leading-relaxed break-words"><OptionContentRenderer value={opt} /></span>
-                      {isSubmitted && isCorrectOpt && <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" />}
-                      {isSubmitted && isSelected && !isCorrectOpt && <XCircle className="w-4 h-4 text-[#B42318] shrink-0" />}
+                      <span className="flex-1 min-w-0 leading-relaxed break-words">
+                        <OptionContentRenderer value={opt} />
+                      </span>
+                      {isSubmitted && isCorrectOpt && <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />}
+                      {isSubmitted && isSelected && !isCorrectOpt && <XCircle className="w-4 h-4 text-[#DC2626] shrink-0" />}
                     </div>
                   );
                 })}
               </div>
 
-              {/* Solution box in review mode */}
               {isSubmitted && currentQ.solution && (
-                <div className="p-4 rounded-xl bg-[#F7F9FB] border border-[#DFE3E8] text-xs space-y-2">
-                  <div className="font-bold text-[#102A43]">Solution</div>
-                  <div className="text-[#1C2733] leading-relaxed">
-                    <MathText text={lang === 'hi' ? (currentQ.solution?.hi || currentQ.solution?.en) : (currentQ.solution?.en || currentQ.solution?.hi)} />
+                <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-xs space-y-2">
+                  <div className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">Solution</div>
+                  <div className="text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
+                    <MathText text={lang === 'hi' ? currentQ.solution?.hi || currentQ.solution?.en : currentQ.solution?.en || currentQ.solution?.hi} />
                   </div>
                   <AiTrickTutorBox
                     question={
@@ -1021,19 +1301,11 @@ function RapidQuizRunnerModal({
                         ? currentQ.question?.hi || currentQ.question?.en || ''
                         : currentQ.question?.en || currentQ.question?.hi || ''
                     }
-                    options={
-                      (lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || []
-                    }
-                    correctOption={
-                      ((lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || [])[
-                        currentQ.correctIndex
-                      ] || ''
-                    }
+                    options={(lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || []}
+                    correctOption={((lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || [])[currentQ.correctIndex] || ''}
                     userWrongOption={
                       answers[currentQ.id] !== undefined && answers[currentQ.id] !== currentQ.correctIndex
-                        ? ((lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || [])[
-                            answers[currentQ.id]
-                          ] || ''
+                        ? ((lang === 'hi' ? currentQ.options?.hi : currentQ.options?.en) || [])[answers[currentQ.id]] || ''
                         : ''
                     }
                     questionImage={getQuestionImage(currentQ, lang)}
@@ -1055,39 +1327,42 @@ function RapidQuizRunnerModal({
               )}
             </>
           )}
-
         </div>
 
-        {/* Modal Footer Controls */}
-        <div className="pt-3 border-t border-[#DFE3E8] flex flex-wrap items-center justify-between gap-2">
+        {/* Footer Controls */}
+        <div className="pt-3 border-t border-[#DFE3E8] dark:border-[#252B3B] flex flex-wrap items-center justify-between gap-2">
           {!isSubmitted ? (
             <>
               <button
+                type="button"
                 onClick={handleClear}
-                className="px-3 py-2 rounded-xl bg-white hover:bg-[#F7F9FB] text-[#5B6570] hover:text-[#102A43] text-xs cursor-pointer border border-[#DFE3E8]"
+                className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#64748B] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white text-xs font-bold cursor-pointer border border-[#DFE3E8] dark:border-[#2E3648]"
               >
                 Clear
               </button>
 
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex(prev => prev - 1)}
-                  className="px-3 py-2 rounded-xl bg-white disabled:opacity-40 text-[#102A43] text-xs font-bold cursor-pointer border border-[#C3CCD4]"
+                  onClick={() => setCurrentIndex((prev) => prev - 1)}
+                  className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] disabled:opacity-40 text-[#111827] dark:text-[#F8FAFC] text-xs font-bold cursor-pointer border border-[#DFE3E8] dark:border-[#2E3648]"
                 >
                   Prev
                 </button>
                 {currentIndex < questions.length - 1 ? (
                   <button
-                    onClick={() => setCurrentIndex(prev => prev + 1)}
-                    className="px-4 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-black cursor-pointer"
+                    type="button"
+                    onClick={() => setCurrentIndex((prev) => prev + 1)}
+                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black cursor-pointer"
                   >
-                    Next
+                    Next →
                   </button>
                 ) : (
                   <button
+                    type="button"
                     onClick={handleSubmit}
-                    className="px-5 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white text-xs font-black cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black cursor-pointer"
                   >
                     Submit Quiz
                   </button>
@@ -1098,31 +1373,33 @@ function RapidQuizRunnerModal({
             <div className="w-full flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex(prev => prev - 1)}
-                  className="px-3 py-1.5 rounded-lg bg-white disabled:opacity-40 text-xs font-bold text-[#102A43] border border-[#C3CCD4] cursor-pointer"
+                  onClick={() => setCurrentIndex((prev) => prev - 1)}
+                  className="px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0B0E14] disabled:opacity-40 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#2E3648] cursor-pointer"
                 >
                   ← Previous
                 </button>
                 <button
+                  type="button"
                   disabled={currentIndex === questions.length - 1}
-                  onClick={() => setCurrentIndex(prev => prev + 1)}
-                  className="px-3 py-1.5 rounded-lg bg-white disabled:opacity-40 text-xs font-bold text-[#102A43] border border-[#C3CCD4] cursor-pointer"
+                  onClick={() => setCurrentIndex((prev) => prev + 1)}
+                  className="px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-[#0B0E14] disabled:opacity-40 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#2E3648] cursor-pointer"
                 >
                   Next →
                 </button>
               </div>
 
               <button
+                type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs cursor-pointer"
               >
                 Close Review
               </button>
             </div>
           )}
         </div>
-
       </div>
     </div>
   );
