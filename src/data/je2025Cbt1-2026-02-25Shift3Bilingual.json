@@ -1,0 +1,3428 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "In the Assumed Mean Method, if the assumed mean (A) = 55 and an observed value x = 40, what is the deviation d?",
+   "hi": "कल्पित माध्य विधि में, यदि कल्पित माध्य (A) = 55 और एक अवलोकन मान x = 40 है, तो विचलन d क्या है?"
+  },
+  "options": {
+   "en": [
+    "1.5",
+    "-15",
+    "-1.5",
+    "15"
+   ],
+   "hi": [
+    "1.5",
+    "-15",
+    "-1.5",
+    "15"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: -15. Answer key verified.",
+   "hi": "सही उत्तर: -15। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "Find the ratio between the fourth proportional of 8, 12 and 4, and the third proportional of 6 and 9.",
+   "hi": "8,12 और 4 के चतुथ अनुपात तथा 6 और 9 के तृतीय अनुपात के बीच का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7:11",
+    "9:13",
+    "5:11",
+    "4:9"
+   ],
+   "hi": [
+    "7:11",
+    "9:13",
+    "5:11",
+    "4:9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Ratio and Proportion • Mathematics",
+   "en": "Correct answer: 4:9. Answer key verified.",
+   "hi": "सही उत्तर: 4:9। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Ratio and Proportion"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "A boat travels 36 km downstream in 3 hours and returns upstream covering the same distance in 5 hours. What is the speed of boat in still water?",
+   "hi": "एक नाव धारा की दिशा में 36 किलोमीटर की दूरी 3 घंटे में तय करती है और लौटते समय धारा के विपरीत उतनी ही दूरी 5 घंटे में तय करती है। स्थिर जल में नाव की चाल क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "9.6 km/hour",
+    "8.5 km/hour",
+    "10.2 km/hour",
+    "11.7 km/hour"
+   ],
+   "hi": [
+    "9.6 किमी/घंटा",
+    "8.5 किमी/घंटा",
+    "10.2 किमी/घंटा",
+    "11.7 किमी/घंटा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time, Speed and Distance • Mathematics",
+   "en": "Correct answer: 9.6 km/hour. Answer key verified.",
+   "hi": "सही उत्तर: 9.6 किमी/घंटा। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Calculate the population standard deviation of the data 13, 17, 23, 26, 31, 28, 15, 34, 17, and 26. (Round off your answer to two decimal places.)",
+   "hi": "आंकड़ों 13, 17, 23, 26, 31, 28, 15, 34, 17, और 26 के जनसंख्या मानक विचलन की गणना कीजिए। (उत्तर को दशमलव के दो स्थानों तक पूर्णांकित कीजिए।)"
+  },
+  "options": {
+   "en": [
+    "6.81",
+    "7.18",
+    "6.19",
+    "7.26"
+   ],
+   "hi": [
+    "6.81",
+    "7.18",
+    "6.19",
+    "7.26"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 6.81. Answer key verified.",
+   "hi": "सही उत्तर: 6.81। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio and Proportion",
+  "question": {
+   "en": "When x is added to each of 13, 19, 16 and 23, then the numbers so obtained, in this order, are in proportion. Then, if 5x : y :: y : (8x-4), and y > 0, what is the value of y?",
+   "hi": "जब 13, 19, 16 और 23 में से प्रत्येक में x जोड़ा जाता है, तो इसी क्रम में, इस प्रकार प्राप्त संख्याएँ समानुपात में होती हैं। यदि 5x : y :: y : (8x-4) है और y > 0 है, तो y का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "42",
+    "41",
+    "30",
+    "37"
+   ],
+   "hi": [
+    "42",
+    "41",
+    "30",
+    "37"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Ratio and Proportion • Mathematics",
+   "en": "Correct answer: 30. Answer key verified.",
+   "hi": "सही उत्तर: 30। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Ratio and Proportion"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "Akshay has borrowed an amount of ₹440000 from a bank to start a business. How much simple interest (in ₹) will he pay at a rate of 5% per annum after 4 years?",
+   "hi": "अक्षय ने एक व्यवसाय शुरू करने के लिए एक बैंक से ₹440000 की राशि उधार ली। 5% वार्षिक की दर से 4 वर्ष पश्चात, वह कितने साधारण ब्याज (₹ में) का भुगतान करेगा?"
+  },
+  "options": {
+   "en": [
+    "89000",
+    "88000",
+    "78000",
+    "87000"
+   ],
+   "hi": [
+    "89000",
+    "88000",
+    "78000",
+    "87000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Simple and Compound Interest • Mathematics",
+   "en": "Correct answer: 88000. Answer key verified.",
+   "hi": "सही उत्तर: 88000। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "The average of the first 18 positive multiples of 11 is:",
+   "hi": "11 के प्रथम 18 धनात्मक गुणजों का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "18",
+    "11",
+    "104.5",
+    "99"
+   ],
+   "hi": [
+    "18",
+    "11",
+    "104.5",
+    "99"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 104.5. Answer key verified.",
+   "hi": "सही उत्तर: 104.5। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simple and Compound Interest",
+  "question": {
+   "en": "Amit had invested same amount of sums at simple as well as compound interest, compounded annually. The time period of both the sums was 2 years and rate of interest too was same 10% per annum. At the end, he found a difference of ₹97 in both the interests received. What were the sums (in ₹) invested?",
+   "hi": "अमित ने साधारण ब्याज और वार्षिक रूप से संयोजित होने वाले चक्रवृद ब्याज, दोनों पर समान धनराशि का निवेश किया। दोनों राशियों के लिए समयावधि 2 वर्ष थी और ब्याज की दर भी समान रूप से 10% वार्षिक थी। अंत में, उसने प्राप्त दोनों ब्याजों के बीच ₹97 का अंतर पाया। निवेश की गई धनराशि (₹ में) क्या थी?"
+  },
+  "options": {
+   "en": [
+    "8,950",
+    "10,050",
+    "8,800",
+    "9,700"
+   ],
+   "hi": [
+    "8,950",
+    "10,050",
+    "8,800",
+    "9,700"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Simple and Compound Interest • Mathematics",
+   "en": "Correct answer: 9,700. Answer key verified.",
+   "hi": "सही उत्तर: 9,700। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Simple and Compound Interest"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time and Work",
+  "question": {
+   "en": "A tap can fill a cistern in 32 hours, while another tap can empty the full cistern in 64 hours. If the cistern is initially empty and both taps are opened together, find the time (in hours) required to fill one-fourth of the cistern.",
+   "hi": "एक नल एक टंकी को 32 घंटे में भर सकता है, जबकि दूसरा नल भरी हुई टंकी को 64 घंटे में खाली कर सकता है। यदि टंकी शुरू में खाली है और दोनों नलों को एक साथ खोल दिया जाए, तो टंकी के एक-चौथाई भाग को भरने में लगने वाला समय (घंटों में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "64",
+    "16",
+    "32",
+    "48"
+   ],
+   "hi": [
+    "64",
+    "16",
+    "32",
+    "48"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time and Work • Mathematics",
+   "en": "Correct answer: 16. Answer key verified.",
+   "hi": "सही उत्तर: 16। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time and Work"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "The list price of a refrigerator is ₹15,000. It is sold to a retailer after two successive discounts of 32% and 40%. The retailer wants to earn a profit of 45% on his cost after allowing a 49% discount (on its new list price) to the customer. At what price should he list the refrigerator?",
+   "hi": "एक रेफ्रिजरेटर का अंकित मूल्य ₹15,000 है। इसे 32% और 40% की दो क्रमिक छूट के बाद एक खुदरा विक्रेता को बेचा जाता है। खुदरा विक्रेता ग्राहक को 49% की छूट (अपने नए अंकित मूल्य पर) देने के बाद अपनी लागत पर 45% का लाभ कमाना चाहता है। उसे रेफ्रिजरेटर का अंकित मूल्य क्या निधारित करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "₹17,325",
+    "₹17,504",
+    "₹17,400",
+    "₹17,412"
+   ],
+   "hi": [
+    "₹17,325",
+    "₹17,504",
+    "₹17,400",
+    "₹17,412"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: ₹17,400. Answer key verified.",
+   "hi": "सही उत्तर: ₹17,400। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average, Ages and Statistics",
+  "question": {
+   "en": "Five years ago, the ratio of the ages of Amit and Bhanu was 2 : 3. Fifteen years from now, their ages will be in the ratio of 5 : 6. Find the sum of their present ages. (Give your answer in years and months, if relevant.)",
+   "hi": "पाँच वर्ष पूर्व, अमित और भानु की आयु का अनुपात 2 : 3 था। अब से पंद्रह वर्ष पश्चात, उनकी आयु का अनुपात 5 : 6 होगा। उनकी वतमान आयु का योग ज्ञात कीजिए। (यदि प्रासंगिक हो, तो अपना उत्तर वर्ष और महीनो में दीजिए।)"
+  },
+  "options": {
+   "en": [
+    "43 years",
+    "80 years",
+    "43 years, 4 months",
+    "43 years, 3 months"
+   ],
+   "hi": [
+    "43 वर्ष",
+    "80 वर्ष",
+    "43 वर्ष, 4 महीने",
+    "43 वर्ष, 3 महीने"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Average, Ages and Statistics • Mathematics",
+   "en": "Correct answer: 43 years, 4 months. Answer key verified.",
+   "hi": "सही उत्तर: 43 वर्ष, 4 महीने। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Average, Ages and Statistics"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "The monthly income of Chetan is ₹60,000 and his expenditure is ₹35,000. If his income increases by 25%, and his expenditure increases by 15%, then what will be the percentage increase in his savings?",
+   "hi": "चेतन की मासिक आय ₹60,000 है और उसका व्यय ₹35,000 है। यदि उसकी आय में 25% की वृद्धि होती है, और उसके व्यय में 15% की वृद्धि होती है, तो उसकी बचत में कितने प्रतिशत की वृद्धि होगी?"
+  },
+  "options": {
+   "en": [
+    "36%",
+    "38%",
+    "39%",
+    "35%"
+   ],
+   "hi": [
+    "36%",
+    "38%",
+    "39%",
+    "35%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 39%. Answer key verified.",
+   "hi": "सही उत्तर: 39%। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "Girish scored 695 marks in an examination and was 17 marks short of 89% of the maximum marks. In the same examination, his friend scored 688 marks. What is the percentage of marks scored by his friend?",
+   "hi": "गिरीश ने एक परीक्षा में 695 अंक प्राप्त किए जो अधिकतम अंकों के 89% से 17 अंक कम थे। उसी परीक्षा में, उसके मित्र ने 688 अंक प्राप्त किए। उसके मित्र द्वारा प्राप्त किए गए अंकों का प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "83%",
+    "86%",
+    "87%",
+    "84%"
+   ],
+   "hi": [
+    "83%",
+    "86%",
+    "87%",
+    "84%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 86%. Answer key verified.",
+   "hi": "सही उत्तर: 86%। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "In what ratio should sugar costing ₹34/kg be mixed with sugar costing ₹58/kg so that by selling the mixture at ₹52.80/kg, there is a profit of 32%?",
+   "hi": "₹34/kg की चीनी को ₹58/kg की चीनी के साथ किस अनुपात में मिलाया जाना चाहिए ताकि मिश्रण को ₹52.80/kg की दर से बेचने पर 32% का लाभ प्राप्त हो?"
+  },
+  "options": {
+   "en": [
+    "5 : 2",
+    "5 : 3",
+    "7 : 3",
+    "3 : 1"
+   ],
+   "hi": [
+    "5 : 2",
+    "5 : 3",
+    "7 : 3",
+    "3 : 1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 3 : 1. Answer key verified.",
+   "hi": "सही उत्तर: 3 : 1। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "A farmer wants to plant 95 mango trees, 171 banyan trees, and 152 banana trees in equal rows (in terms of the number of trees). Also, he wants to create distinct rows of trees, with only one type of tree in each row. Find the minimum number of rows required.",
+   "hi": "एक किसान 95 आम के पेड़, 171 बरगद के पेड़ और 152 केले के पेड़ बराबर पंक्तियों में (पेड़ों की संख्या के संदर्भ में) लगाना चाहता है। साथ ही, वह पेड़ों की अलग-अलग पंक्तियाँ बनाना चाहता है, जिसमें प्रत्येक पंक्ति में केवल एक प्रकार का पेड़ हो। आवश्यक पंक्तियों की न्यूनतम संख्या ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "23",
+    "19",
+    "18",
+    "22"
+   ],
+   "hi": [
+    "23",
+    "19",
+    "18",
+    "22"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 22. Answer key verified.",
+   "hi": "सही उत्तर: 22। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "The ratio of the cost prices of articles X and Y is 1:2. A man earns a profit of 12% by selling X and incurs a loss of 36% by selling Y. What is his overall gain or loss percentage in the entire transaction?",
+   "hi": "वस्तु X और Y के क्रय मूल्य का अनुपात 1 : 2 है। एक व्यक्ति वस्तु X को बेचकर 12% लाभ अर्जित करता है, और वस्तु Y को बेचकर 36% हानि उठाता है। संपूर्ण लेन-देन में उसका समग्र लाभ या हानि प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Gain, 26.5%",
+    "Gain, 20%",
+    "Loss, 20%",
+    "Loss, 24.5%"
+   ],
+   "hi": [
+    "लाभ, 26.5%",
+    "लाभ, 20%",
+    "हानि, 20%",
+    "हानि, 24.5%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: Loss, 20%. Answer key verified.",
+   "hi": "सही उत्तर: हानि, 20%। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "If 14.8 : x :: x : 3.7 and x > 0, then find the value of x.",
+   "hi": "यदि 14.8 : x :: x : 3.7 तथा x > 0 है, तो x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7.4",
+    "11.4",
+    "12.9",
+    "4.1"
+   ],
+   "hi": [
+    "7.4",
+    "11.4",
+    "12.9",
+    "4.1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: 7.4. Answer key verified.",
+   "hi": "सही उत्तर: 7.4। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "If (4(x² + 1) − 8x)/(3x) = 6, x > 0, then find the positive value of √x + 1/√x.",
+   "hi": "यदि (4(x² + 1) − 8x)/(3x) = 6, x > 0 है, तो √x + 1/√x का धनात्मक मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "√(17/2)",
+    "√(5/3)",
+    "√(2/3)",
+    "√(2/5)"
+   ],
+   "hi": [
+    "√(17/2)",
+    "√(5/3)",
+    "√(2/3)",
+    "√(2/5)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: √(17/2). Answer key verified.",
+   "hi": "सही उत्तर: √(17/2)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "The roots of the equation ax³ − 24x² + 188x − 480 = 0 are three consecutive even natural numbers. The value of a is _____.",
+   "hi": "के मूल तीन क्रमागत सम प्राकृत संख्याएं हैं। a का मान ______ है। समीकरण"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: 1. Answer key verified.",
+   "hi": "सही उत्तर: 1। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "A regular hexagon is inscribed in a circle. If the length of the shortest diagonal of the hexagon is 12 cm, find one-sixth of the area (in cm²) of the region lying between the circle and the hexagon.",
+   "hi": "एक वृत्त के अंतर्गत एक समषट्भुज उत्कीर्ण किया गया है। यदि इस षट्भुज के लघुतम विकर्ण की लंबाई 12 cm है, तो वृत्त और षट्भुज के मध्य स्थित क्षेत्र के क्षेत्रफल का छठा (one-sixth) भाग (cm² में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6(2π − 3√3)",
+    "4(3π − 2√3)",
+    "6(3π − 2√3)",
+    "4(2π − 3√3)"
+   ],
+   "hi": [
+    "6(2π − 3√3)",
+    "4(3π − 2√3)",
+    "6(3π − 2√3)",
+    "4(2π − 3√3)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geometry and Mensuration • Mathematics",
+   "en": "Correct answer: 4(2π − 3√3). Answer key verified.",
+   "hi": "सही उत्तर: 4(2π − 3√3)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Express 5.973̄ (bar over the digit 3) as a vulgar fraction.",
+   "hi": "5.973̄ (अंक 3 पर बार) को साधारण भिन्न के रूप में व्यक्त कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5 319/225",
+    "5 319/215",
+    "5 219/225",
+    "5 229/255"
+   ],
+   "hi": [
+    "5 319/225",
+    "5 319/215",
+    "5 219/225",
+    "5 229/255"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 5 219/225. Answer key verified.",
+   "hi": "सही उत्तर: 5 219/225। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "The value of 4³ − 7² + (16/4)² − 4 + 9 × 1 = ______",
+   "hi": "निम्न का मान ज्ञात कीजिए। 4³ − 7² + (16/4)² − 4 + 9 × 1 = ______"
+  },
+  "options": {
+   "en": [
+    "44",
+    "36",
+    "42",
+    "33"
+   ],
+   "hi": [
+    "44",
+    "36",
+    "42",
+    "33"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 36. Answer key verified.",
+   "hi": "सही उत्तर: 36। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Trigonometry",
+  "question": {
+   "en": "If 14 sin Y + cos Y = √14 sin Y, then find the value of tan Y.",
+   "hi": "यदि 14 sin Y + cos Y = √14 sin Y है, तो tan Y का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "(−15 − √14)/182",
+    "(−14 − √14)/182",
+    "(−14 − √14)/192",
+    "(−14 − √14)/187"
+   ],
+   "hi": [
+    "(−15 − √14)/182",
+    "(−14 − √14)/182",
+    "(−14 − √14)/192",
+    "(−14 − √14)/187"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Trigonometry • Mathematics",
+   "en": "Correct answer: (−14 − √14)/182. Answer key verified.",
+   "hi": "सही उत्तर: (−14 − √14)/182। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Trigonometry"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Percentage, Profit & Loss and Discount",
+  "question": {
+   "en": "A shopkeeper sells his goods at cost price. If by using false weights he gains 3 19/27%, then what weight does he use for 1 kg (in g, rounded off to 2 decimal places)?",
+   "hi": "एक दुकानदार अपनी वस्तुओं को क्रय मूल्य पर बेचता है। यदि दोषपूर्ण बाट का उपयोग करके वह 3 19/27% का लाभ अर्जित करता है, तो वह 1 kg के स्थान पर किस भार के बाट का उपयोग करता है (g में, दशमलव के दो स्थानों तक पूर्णांकित)?"
+  },
+  "options": {
+   "en": [
+    "954.79",
+    "987.35",
+    "938.99",
+    "964.29"
+   ],
+   "hi": [
+    "954.79",
+    "987.35",
+    "938.99",
+    "964.29"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Percentage, Profit & Loss and Discount • Mathematics",
+   "en": "Correct answer: 964.29. Answer key verified.",
+   "hi": "सही उत्तर: 964.29। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Percentage, Profit & Loss and Discount"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "A can do a work in 9 days and B in 12 days. They work on alternate days, beginning with B. In how many days will the work be completed?",
+   "hi": "A एक काम को 9 दिनों में और B उसी काम को 12 दिनों में कर सकता है। वे एकांतर दिनों में काम करते हैं और B पहले दिन काम शुरू करता है। काम कितने दिनों में पूरा हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "8 1/3",
+    "12 1/3",
+    "9 1/3",
+    "10 1/3"
+   ],
+   "hi": [
+    "8 1/3",
+    "12 1/3",
+    "9 1/3",
+    "10 1/3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: 10 1/3. Answer key verified.",
+   "hi": "सही उत्तर: 10 1/3। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra and Equations",
+  "question": {
+   "en": "Find the roots of the quadratic equation 15x²-x-2=0",
+   "hi": "द्विघात समीकरण 15x²-x-2=0 के मूल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "x = −1/3 or x = −2/5",
+    "x = 1/3 or x = 2/5",
+    "x = −1/3 or x = 2/5",
+    "x = 1/3 or x = −2/5"
+   ],
+   "hi": [
+    "x = −1/3, x = −2/5",
+    "x = 1/3, x = 2/5",
+    "x = −1/3, x = 2/5",
+    "x = 1/3, x = −2/5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Algebra and Equations • Mathematics",
+   "en": "Correct answer: x = −1/3 or x = 2/5. Answer key verified.",
+   "hi": "सही उत्तर: x = −1/3, x = 2/5। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Algebra and Equations"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "The radius and slant height of a cone are 59.5 cm and 85 cm, respectively. Find its total surface area. (Take π = 22/7)",
+   "hi": "एक शंकु की त्रिज्या और तिर्यक ऊँचाई क्रमशः 59.5 cm और 85 cm है। इसका संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए। (π = 22/7 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "27,021.5 cm²",
+    "28,021.5 cm²",
+    "27,000.5 cm²",
+    "30,021.5 cm²"
+   ],
+   "hi": [
+    "27,021.5 cm² का लाभ अर्जित करता है, तो वह 1 kg के स्थान पर",
+    "28,021.5 cm²",
+    "27,000.5 cm²",
+    "30,021.5 cm²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geometry and Mensuration • Mathematics",
+   "en": "Correct answer: 27,021.5 cm². Answer key verified.",
+   "hi": "सही उत्तर: 27,021.5 cm² का लाभ अर्जित करता है, तो वह 1 kg के स्थान पर। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System and Simplification",
+  "question": {
+   "en": "Simplify: 110 − 42 × (5 + 6) − 6",
+   "hi": "सरल कीजिए: 110 − 42 × (5 + 6) − 6"
+  },
+  "options": {
+   "en": [
+    "−350",
+    "−363",
+    "−358",
+    "−348"
+   ],
+   "hi": [
+    "−350",
+    "−363",
+    "−358",
+    "−348"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Number System and Simplification • Mathematics",
+   "en": "Correct answer: −358. Answer key verified.",
+   "hi": "सही उत्तर: −358। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Number System and Simplification"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry and Mensuration",
+  "question": {
+   "en": "How many metres of cloth 2 metres wide will be required to make a conical tent with the diameter of the base being 14 metres and its slant height being 9.5 metres? (Use π = 22/7)",
+   "hi": "14 मीटर आधार के व्यास और 9.5 मीटर तिर्यक ऊँचाई वाले एक शंक्वाकार तंबू को बनाने के लिए 2 मीटर चौड़े कपड़े के कितने मीटर की आवश्यकता होगी? (π = 22/7 का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "109.5",
+    "114.5",
+    "124.5",
+    "104.5"
+   ],
+   "hi": [
+    "109.5",
+    "114.5",
+    "124.5",
+    "104.5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geometry and Mensuration • Mathematics",
+   "en": "Correct answer: 104.5. Answer key verified.",
+   "hi": "सही उत्तर: 104.5। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geometry and Mensuration"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time, Speed and Distance",
+  "question": {
+   "en": "Mr. W travelled 425 km, 946 km and 340 km at a speed of 5 km/hr, 43 km/hr and 34 km/hr, respectively. Find his average speed in km/hr.",
+   "hi": "मिस्टर W ने 5 km/hr, 43 km/hr और 34 km/hr की चाल से क्रमशः 425 km, 946 km और 340 km की यात्रा की। उनकी औसत चाल (km/hr में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14 70/117",
+    "14 73/117",
+    "14 75/117",
+    "14 71/117"
+   ],
+   "hi": [
+    "14 70/117",
+    "14 73/117",
+    "14 75/117",
+    "14 71/117"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Time, Speed and Distance • Mathematics",
+   "en": "Correct answer: 14 73/117. Answer key verified.",
+   "hi": "सही उत्तर: 14 73/117। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Time, Speed and Distance"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding/subtracting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed) (13, 91, 27) (19, 133, 39)",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ ठीक उसी प्रकार संबंधित हैं, जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ संबंधित हैं। (ध्यान दें: संख्याओं को उनके घटक अंकों में अलग-अलग किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण के लिए 13 - 13 पर संक्रियाएँ, जैसे 13 को जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में अलग-अलग करने और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।) (13, 91, 27) (19, 133, 39)"
+  },
+  "options": {
+   "en": [
+    "(26, 130, 53)",
+    "(25, 175, 50)",
+    "(29, 210, 57)",
+    "(20, 140, 41)"
+   ],
+   "hi": [
+    "(26, 130, 53)",
+    "(25, 175, 50)",
+    "(29, 210, 57)",
+    "(20, 140, 41)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: (20, 140, 41). Answer key verified.",
+   "hi": "सही उत्तर: (20, 140, 41)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All apples are mangos. All mangos are balls. No ball is a cat. Conclusions: (I): No apple is a cat. (II): Some balls are apples.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनो में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत हो, यह निधारित करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: सभी सेब, आम हैं। सभी आम, गेंद हैं। कोई गेंद, बिल्ली नहीं है। निष्कर्ष: (I): कोई सेब, बिल्ली नहीं है। (II): कुछ गेंद, सेब हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence & Reasoning",
+   "en": "Correct answer: Both conclusions (I) and (II) follow. Answer key verified.",
+   "hi": "सही उत्तर: निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of '?' in the given series? 7 10 16 25 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न चिन्ह (?) के स्थान पर क्या आना चाहिए? 7 10 16 25 ?"
+  },
+  "options": {
+   "en": [
+    "34",
+    "43",
+    "37",
+    "40"
+   ],
+   "hi": [
+    "34",
+    "43",
+    "37",
+    "40"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 37. Answer key verified.",
+   "hi": "सही उत्तर: 37। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "If + means - , - means x , x means ÷ , ÷ means +, then what will come in place of the question mark (?) in the following equation? 4-18×3÷50+33=?",
+   "hi": "यदि + का अर्थ - है, - का अर्थ x है, x का अर्थ ÷ है, ÷ का अर्थ + है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 4-18×3÷50+33=?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "31",
+    "40",
+    "41"
+   ],
+   "hi": [
+    "30",
+    "31",
+    "40",
+    "41"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence & Reasoning",
+   "en": "Correct answer: 41. Answer key verified.",
+   "hi": "सही उत्तर: 41। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code, 'parents teach good values' is coded as 'sc fs ye un', 'strong values shape character' is coded as 'lx zv fs lb' and 'good habits discipline strong' is coded as 'ye hk gb zv'. (All the codes are two-letter codes only.) What is the possible code for ‘character’?",
+   "hi": "एक निश्चित कूट में, ‘parents teach good values’ को 'sc fs ye un' के रूप में कूटबद्ध किया गया है। ‘strong values shape character’ को 'lx zv fs lb' के रूप में कूटबद्ध किया गया है। ‘good habits discipline strong’ को 'ye hk gb zv' के रूप में कूटबद्ध किया गया है। (सभी कूट, दो अक्षरों में कूटबद्ध हैं।) 'character' के लिए संभावित कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "Either 'ye' or 'lb'",
+    "Either 'fs' or 'zv'",
+    "Either 'lb' or 'fs'",
+    "Either 'lb' or 'lx'"
+   ],
+   "hi": [
+    "या तो 'ye' या 'lb'",
+    "या तो 'fs' या 'zv'",
+    "या तो 'lb' या 'fs'",
+    "या तो 'lb' या 'lx'"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: Either 'lb' or 'lx'. Answer key verified.",
+   "hi": "सही उत्तर: या तो 'lb' या 'lx'। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "Each of C, D, E, F, X, Y and Z has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. X has exam on Friday. Only two people have exams between Y and X. Only four people have exams between C and Y. D has exam immediately after F. Z doesn’t have exam on Monday. How many people have exam(s) between Z and E?",
+   "hi": "C, D, E, F, X, Y और Z में से प्रत्येक की परीक्षा उसी सप्ताह के सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन होती है। X की परीक्षा शुक्रवार को है। Y और X के बीच केवल दो व्यक्तियों की परीक्षा है। C और Y के बीच केवल चार व्यक्तियों की परीक्षा है। D की परीक्षा F के ठीक बाद है। Z की परीक्षा सोमवार को नहीं है। Z और E के बीच कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "Four",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "चार",
+    "तीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence & Reasoning",
+   "en": "Correct answer: Four. Answer key verified.",
+   "hi": "सही उत्तर: चार। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 2 16 44 100 212 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? 2 16 44 100 212 ?"
+  },
+  "options": {
+   "en": [
+    "430",
+    "433",
+    "435",
+    "436"
+   ],
+   "hi": [
+    "430",
+    "433",
+    "435",
+    "436"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 436. Answer key verified.",
+   "hi": "सही उत्तर: 436। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code, 'green apple sweet' is coded as 'ta lo mi' 'red apple fresh' is coded as 'ku lo pe' 'green mango fresh' is coded as 'ta si pe' (all the codes are two letter coded only) What is the code for “green apple”?",
+   "hi": "एक निश्चित कूट में, 'green apple sweet' को 'ta lo mi' के रूप में कूटबद्ध किया गया है। 'red apple fresh' को 'ku lo pe' के रूप में कूटबद्ध किया गया है। 'green mango fresh' को 'ta si pe' के रूप में कूटबद्ध किया गया है। (सभी कूट, केवल दो अक्षरों में कूटबद्ध हैं।) “green apple” के लिए क्या कूट है?"
+  },
+  "options": {
+   "en": [
+    "ku lo",
+    "ta lo",
+    "ta pe",
+    "mi si"
+   ],
+   "hi": [
+    "ku lo",
+    "ta lo",
+    "ta pe",
+    "mi si"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: ta lo. Answer key verified.",
+   "hi": "सही उत्तर: ta lo। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Select the pair which follows the same pattern as that followed by the two set of pairs given below. Both pairs follow the same pattern. JKK : KFH HVO : IQL",
+   "hi": "उस युग्म का चयन कीजिए जो उसी पैटर्न का अनुसरण करता है, जिसका अनुसरण नीचे दिए गए युग्मों के दो समुच्चय द्वारा किया जाता है। दोनों युग्म समान पैटर्न का अनुसरण करते हैं। JKK : KFH HVO : IQL"
+  },
+  "options": {
+   "en": [
+    "FJL : GDI",
+    "CUK : DPG",
+    "OOP : PJM",
+    "CPR : DKN"
+   ],
+   "hi": [
+    "FJL : GDI",
+    "CUK : DPG",
+    "OOP : PJM",
+    "CPR : DKN"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: OOP : PJM. Answer key verified.",
+   "hi": "सही उत्तर: OOP : PJM। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Refer to the following letter, number and symbol series and answer the question that follows. (Left) H @ $ V 1 B 2 C N E T U 8 6 % # L C N Q A (Right) If all the letters are dropped from the series, which of the following will be fifth from the left?",
+   "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक श्रृंखला का संदर्भ लें और दिए गए प्रश्न का उत्तर दें। (बाएँ) H @ $ V 1 B 2 C N E T U 8 6 % # L C N Q A (दाएँ) यदि श्रृंखला से सभी अक्षरों को हटा दिया जाए, तो निम्नलिखित में से कौन- सा बाएँ से पाँचवें स्थान पर होगा?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "%",
+    "6",
+    "2"
+   ],
+   "hi": [
+    "8",
+    "%",
+    "6",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 8. Answer key verified.",
+   "hi": "सही उत्तर: 8। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter cluster pairs are alike in a certain way and thus form a group. Which is the one that does not belong to that group? (Note: The odd man out is not based on the number of consonants/vowels or their position in the letter cluster.)",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर समूहों में से तीन एक निश्चित प्रकार से समान हैं और इस प्रकार एक समूह बनाते हैं। निम्नलिखित में से कौन-सा अक्षर समूह, उस समूह से संबंधित नहीं है? (ध्यान दें: असंगत अक्षर समूह, उस अक्षर समूह में व्यंजनों/स्वरों की संख्या या उनके स्थान पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "KI−EF",
+    "SQ−NL",
+    "AY−VT",
+    "LJ−GE"
+   ],
+   "hi": [
+    "KI−EF",
+    "SQ−NL",
+    "AY−VT",
+    "LJ−GE"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: KI−EF. Answer key verified.",
+   "hi": "सही उत्तर: KI−EF। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "This question is based on the following words/letter clusters. (left) ADS DUG AGS BEG (right) How many letters are there between the second letter of the second word/letter cluster from the right and the second letter of the second word/letter cluster from the left, counted in the English alphabetical order?",
+   "hi": "यह प्रश्न निम्नलिखित शब्दों/अक्षर समूहों पर आधारित है। (बाएँ) ADS DUG AGS BEG (दाएँ) अंग्रेजी वर्णमाला क्रम के अनुसार, दाईं ओर से दूसरे शब्द/अक्षर-समूह के दूसरे अक्षर और बाईं ओर से दूसरे शब्द/अक्षर-समूह के दूसरे अक्षर के बीच कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "14",
+    "12",
+    "13",
+    "11"
+   ],
+   "hi": [
+    "14",
+    "12",
+    "13",
+    "11"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: 13. Answer key verified.",
+   "hi": "सही उत्तर: 13। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "19 is related to 287 following a certain logic. Following the same logic, 23 is related to 347. To which of the following is 28 related, following the same logic? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding /subtracting /multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.)",
+   "hi": "एक निश्चित तक का अनुसरण करते हुए 19 का संबंध 287 से है। समान तक का अनुसरण करते हुए, 23 का संबंध 347 से है। समान तक का अनुसरण करते हुए, 28 का संबंध निम्नलिखित में से किससे है? (ध्यान दें: संख्याओं को उनके घटक अंकों में अलग-अलग किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण के लिए 13 - 13 पर संक्रियाएँ, जैसे 13 को जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में अलग-अलग करने और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "420",
+    "426",
+    "424",
+    "422"
+   ],
+   "hi": [
+    "420",
+    "426",
+    "424",
+    "422"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: 422. Answer key verified.",
+   "hi": "सही उत्तर: 422। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "In a certain code language, A + B means ‘A is the daughter of B’ A – B means ‘A is the brother of B’ A x B means ‘A is the wife of B’ A ÷ B means ‘A is the father of B’ Based on the above, how is E related to K if ‘E – F + G x H ÷ K’?",
+   "hi": "किसी निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की बेटी है' A – B का अर्थ है 'A, B का भाई है' A x B का अर्थ है 'A, B की पत्नी है' A ÷ B का अर्थ है 'A, B का पिता है' उपयुक्त आधार पर, यदि 'E – F + G x H ÷ K' हो, तो E का K से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Son",
+    "Husband",
+    "Brother"
+   ],
+   "hi": [
+    "पिता",
+    "बेटा",
+    "पति",
+    "भाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: Brother. Answer key verified.",
+   "hi": "सही उत्तर: भाई। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting /multiplying, etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) (133,5,23) (107,1,18)",
+   "hi": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ ठीक उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ संबंधित हैं। (ध्यान दें: संख्याओं को उनके घटक अंकों में अलग-अलग किए बिना पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण के लिए 13 -13 पर संक्रियाएँ जैसे 13 को जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 और 3 में अलग-अलग करके और फिर 1 और 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।) (133,5,23) (107,1,18)"
+  },
+  "options": {
+   "en": [
+    "(18,24,1)",
+    "(10,22,2)",
+    "(75,9,4)",
+    "(76,20,16)"
+   ],
+   "hi": [
+    "(18,24,1)",
+    "(10,22,2)",
+    "(75,9,4)",
+    "(76,20,16)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: (76,20,16). Answer key verified.",
+   "hi": "सही उत्तर: (76,20,16)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding and Blood Relations",
+  "question": {
+   "en": "P is the brother of W. W is the father of R. T is the father of J. J is the son of R. How is T related to P?",
+   "hi": "P, W का भाई है। W, R का पिता है। T, J का पिता है। J, R का पुत्र है। T का P से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Daughter's husband",
+    "Daughter's son",
+    "Brother's daughter's husband",
+    "Brother's daughter's son"
+   ],
+   "hi": [
+    "पुत्री का पति",
+    "पुत्री का पुत्र",
+    "भाई की पुत्री का पति",
+    "भाई की पुत्री का पुत्र"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Coding-Decoding and Blood Relations • General Intelligence & Reasoning",
+   "en": "Correct answer: Brother's daughter's husband. Answer key verified.",
+   "hi": "सही उत्तर: भाई की पुत्री का पति। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Coding-Decoding and Blood Relations"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Mathematical Operations, Direction and DI",
+  "question": {
+   "en": "Simar starts from Point A and drives 10 km towards south. He then takes a right turn, drives 7 km, turns right and drives 12 km. He then takes a right turn and drives 9 km. He takes a final right turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degree turns only unless specified.)",
+   "hi": "सिमर बिंदु A से गाड़ी चलाना शुरू करता है और दक्षिण की ओर 10 km गाड़ी चलाता है। फिर वह दाईं ओर मुड़ता है और 7 km गाड़ी चलाता है, पुनः दाईं ओर मुड़ता है और 12 km गाड़ी चलाता है। इसके बाद वह दाई ओर मुड़ता है और 9 km गाड़ी चलाता है। अंत में, वह एक बार फिर दाई ओर मुड़ता है, 2 km गाड़ी चलाता है और बिंदु P पर रुक जाता है। उसे बिंदु A तक पुनः पहुँचने के लिए कितनी दूर (न्यूनतम दूरी) और किस दिशा में गाड़ी चलानी होगी? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के हैं।)"
+  },
+  "options": {
+   "en": [
+    "2 km to the east",
+    "3 km to the west",
+    "2 km to the west",
+    "3 km to the east"
+   ],
+   "hi": [
+    "पूर्व की ओर 2 km",
+    "पश्चिम की ओर 3 km",
+    "पश्चिम की ओर 2 km",
+    "पूर्व की ओर 3 km"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Mathematical Operations, Direction and DI • General Intelligence & Reasoning",
+   "en": "Correct answer: 2 km to the west. Answer key verified.",
+   "hi": "सही उत्तर: पश्चिम की ओर 2 km। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Mathematical Operations, Direction and DI"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "Seven boxes, D, E, F, G, H, W and X, are kept one over the other, but not necessarily in the same order. Only H is kept above E. Only D is kept between E and G. Only F is kept below X. How many boxes are kept between W and E?",
+   "hi": "सात डिब्बे, D, E, F, G, H, W और X, एक के ऊपर एक रखे हुए हैं, लेकिन ज़रूरी नहीं कि इसी क्रम में रखे हों। केवल H को E के ऊपर रखा गया है। E और G के बीच में केवल D को रखा गया है। केवल F को X के नीचे रखा गया है। W और E के बीच में कितने डिब्बे रखे हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence & Reasoning",
+   "en": "Correct answer: Two. Answer key verified.",
+   "hi": "सही उत्तर: दो। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Refer to the following letter, number, symbol series and answer the question that follows. (NOTE: All numbers are single digit numbers only) Counting to be done from left to right only. (Left) H 9 & 3 L ! 6 M $ 7 R @ 4 C % 2 F # 5 K * 8 P (Right) How many such symbols are there, each of which is immediately preceded by a number and also immediately followed by another symbol?",
+   "hi": "नीचे दी गई अक्षर, संख्या और प्रतीक श्रृंखला को ध्यानपूर्वक देखें और प्रश्न का उत्तर दें। (ध्यान दें: सभी संख्याएँ केवल एक अंकीय संख्या हैं)। गिनती केवल बाएँ से दाएँ की जानी चाहिए। (बाएँ) H 9 & 3 L ! 6 M $ 7 R @ 4 C % 2 F # 5 K * 8 P (दाएँ) ऐसे कितने प्रतीक हैं, जिनके ठीक पहले एक संख्या और ठीक बाद में दूसरा प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "None",
+    "Two",
+    "Three"
+   ],
+   "hi": [
+    "एक",
+    "एक भी नहीं",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: None. Answer key verified.",
+   "hi": "सही उत्तर: एक भी नहीं। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern. JM-HK-FI MP-KN-IL",
+   "hi": "उस त्रय का चयन कीजिए जो उसी पैटर्न का अनुसरण करता है, जिसका अनुसरण नीचे दिए गए दो त्रयों द्वारा किया जाता है। दोनों त्रय समान पैटर्न का अनुसरण करते हैं। JM-HK-FI MP-KN-IL"
+  },
+  "options": {
+   "en": [
+    "QS-NP-KO",
+    "PS-NQ-LO",
+    "PS-NQ-KO",
+    "QS-MP-KO"
+   ],
+   "hi": [
+    "QS-NP-KO",
+    "PS-NQ-LO",
+    "PS-NQ-KO",
+    "QS-MP-KO"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: PS-NQ-LO. Answer key verified.",
+   "hi": "सही उत्तर: PS-NQ-LO। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy and Odd One Out",
+  "question": {
+   "en": "D, R, A, W and S have different marks. Only one person has scored between A and R. Only one person has scored between R and W. S has scored more than R and W. How many people have scored less than D?",
+   "hi": "D, R, A, W और S के अंक अलग-अलग हैं। केवल एक व्यक्ति ने A और R के बीच में अंक प्राप्त किए हैं। R और W के बीच में केवल एक व्यक्ति ने अंक प्राप्त किए हैं। S ने R और W से अधिक अंक प्राप्त किए हैं। कितने व्यक्तियों ने D से कम अंक प्राप्त किए हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Analogy and Odd One Out • General Intelligence & Reasoning",
+   "en": "Correct answer: One. Answer key verified.",
+   "hi": "सही उत्तर: एक। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Analogy and Odd One Out"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series and Letter Patterns",
+  "question": {
+   "en": "What should come in place of ? in the given series based on the English alphabetical order? JMQ ILP HKO GJN ?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? JMQ ILP HKO GJN ?"
+  },
+  "options": {
+   "en": [
+    "FJM",
+    "FJN",
+    "FIM",
+    "FIN"
+   ],
+   "hi": [
+    "FJM",
+    "FJN",
+    "FIM",
+    "FIN"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Series and Letter Patterns • General Intelligence & Reasoning",
+   "en": "Correct answer: FIM. Answer key verified.",
+   "hi": "सही उत्तर: FIM। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Series and Letter Patterns"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating, Ranking and Arrangement",
+  "question": {
+   "en": "Seven people, F, J, M, L, R, V and X, are sitting in a row, facing north. Only three people sit to the left of X. Only M sits to the right of R. Only three people sit between R and V. J sits at some place to the left of L but at some place to the right of F. How many people sit to the left of V?",
+   "hi": "सात व्यक्ति F, J, M, L, R, V और X एक पंक्ति में उत्तर की ओर मुख करके बैठे हैं। X के बाईं ओर केवल तीन व्यक्ति बैठे हैं। R के दाईं ओर केवल M बैठा है। R और V के बीच में केवल तीन व्यक्ति बैठे हैं। J, L के बाईं ओर किसी स्थान पर लेकिन F के दाईं ओर किसी स्थान पर बैठा है। V के बाईं ओर कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Seating, Ranking and Arrangement • General Intelligence & Reasoning",
+   "en": "Correct answer: 1. Answer key verified.",
+   "hi": "सही उत्तर: 1। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Seating, Ranking and Arrangement"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism and Statements",
+  "question": {
+   "en": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements carefully and decide the appropriate answer. Question: 5 people, P, Q, X, Y and Z, have an exam on different days of the same week between Monday and Friday. Who has an exam on Thursday? Statements: I. P has an exam on Wednesday. Only one person has an exam between P and Q. Z has an exam immediately before X. II. No one has an exam between P and Y. Only two people have an exam between Y and X. Z does not have an exam on Monday.",
+   "hi": "एक प्रश्न के बाद दो कथन (I) और (II) दिए गए हैं। आपको यह निर्णय करना है कि कथनों में दिए गए आंकड़े प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को ध्यानपूर्वक पढ़ें और उचित उत्तर का चयन करें। प्रश्नःः 5 व्यक्तियों, P, Q, X, Y और Z, सोमवार और शुक्रवार के बीच में एक ही सप्ताह के अलग-अलग दिनों में परीक्षा देते हैं। गुरुवार को किसकी परीक्षा है? कथन: I. P की परीक्षा बुधवार को है। P और Q के बीच में केवल एक व्यक्ति की परीक्षा है। Z की परीक्षा X से ठीक पहले है। II. P और Y के बीच में किसी की परीक्षा नहीं है। Y और X के बीच में केवल दो व्यक्तियों की परीक्षा है। Z की परीक्षा सोमवार को नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Data in statement II alone is sufficient to answer the question while data in statement I is not",
+    "Data in statement I alone is sufficient to answer the question while data in statement II is not",
+    "Data in statements I and II together (and not statement I alone or statement II alone) is sufficient to answer the question",
+    "Data in statements I and II together is not sufficient to answer the question"
+   ],
+   "hi": [
+    "केवल कथन II में दिए गए आंकड़े, प्रश्न का उत्तर देने के लिए पर्याप्त है जबकि कथन I में दिए गए आंकड़े नहीं।",
+    "केवल कथन I में दिए गए आंकड़े, प्रश्न का उत्तर देने के लिए पर्याप्त है जबकि कथन II में दिए गए आंकड़े नहीं।",
+    "कथन I और II में दिए गए आँकड़े एक साथ (न कि केवल कथन I अकेला या केवल कथन II अकेला) प्रश्न का उत्तर देने के लिए पर्याप्त हैं।",
+    "दोनों कथनों I और II में दिए गए आंकड़े एक साथ, प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Syllogism and Statements • General Intelligence & Reasoning",
+   "en": "Correct answer: Data in statements I and II together (and not statement I alone or statement II alone) is sufficient to answer the question. Answer key verified.",
+   "hi": "सही उत्तर: कथन I और II में दिए गए आँकड़े एक साथ (न कि केवल कथन I अकेला या केवल कथन II अकेला) प्रश्न का उत्तर देने के लिए पर्याप्त हैं।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Syllogism and Statements"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Venn Diagram and Sets",
+  "question": {
+   "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of persons. (NOTE: You have to take the given data to be true even if they seem to be at variance from commonly known facts.) How many young adults are entrepreneurs?",
+   "hi": "नीचे दिए गए आरेख का ध्यानपूर्वक अध्ययन कीजिए और दिए गए प्रश्न का उत्तर दीजिए। अलग-अलग वृत खंडों में दी गई संख्याएँ व्यक्तियों की संख्या दर्शाती हैं। (ध्यान दें: आपको दिए गए आकड़ों को सत्य मानना है, भले ही वह समान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होते हों।) संदर्भ: Men - पुरुष, Entrepreneurs - उद्यमी, Young Adults - युवा वयस्क कितने युवा वयस्क, उद्यमी हैं?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "3",
+    "22",
+    "21"
+   ],
+   "hi": [
+    "18",
+    "3",
+    "22",
+    "21"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Venn Diagram and Sets • General Intelligence & Reasoning",
+   "en": "Correct answer: 21. Answer key verified.",
+   "hi": "सही उत्तर: 21। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Venn Diagram and Sets",
+  "visual": {
+   "type": "venn-diagram",
+   "labels": {
+    "en": [
+     "Men",
+     "Young Adults",
+     "Entrepreneurs"
+    ],
+    "hi": [
+     "पुरुष",
+     "युवा वयस्क",
+     "उद्यमी"
+    ]
+   },
+   "regions": {
+    "only_first": 19,
+    "first_second_only": 14,
+    "only_second": 12,
+    "first_third_only": 8,
+    "all_three": 18,
+    "second_third_only": 3,
+    "only_third": 2
+   }
+  },
+  "image": "/images/je2025-cbt1/s7-q55-venn-en.svg",
+  "image_hi": "/images/je2025-cbt1/s7-q55-venn-hi.svg"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "India commemorated the _________birth anniversary of Rabindranath Tagore on May 7, 2025.",
+   "hi": "भारत ने 7 मई, 2025 को रवींद्रनाथ टैगोर की ________जयंती मनाई।"
+  },
+  "options": {
+   "en": [
+    "162nd",
+    "166th",
+    "164th",
+    "160th"
+   ],
+   "hi": [
+    "162वीं",
+    "166वीं",
+    "164वीं",
+    "160वीं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: 164th. Answer key verified.",
+   "hi": "सही उत्तर: 164वीं। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Ozone shields the surface of the Earth from which type of radiation coming from the Sun?",
+   "hi": "ओज़ोन परत सूर्य से आने वाले किस प्रकार के विकिरण से पृथ्वी की सतह की रक्षा करती है?"
+  },
+  "options": {
+   "en": [
+    "Ultra violet",
+    "White light",
+    "X rays",
+    "Infra-red"
+   ],
+   "hi": [
+    "पराबैंगनी",
+    "श्वेत प्रकाश",
+    "X-किरण",
+    "अवरक्त"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Ultra violet. Answer key verified.",
+   "hi": "सही उत्तर: पराबैंगनी। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "As per the India Meteorological Department (IMD), what is the approximate total annual normal rainfall received in the Thar Desert, which has a coefficient of variation (CV) of about 38%?",
+   "hi": "भारत मौसम विज्ञान विभाग (IMD) के अनुसार, थार मरुस्थल में होने वाली अनुमानित कुल वार्षिक सामान्य वर्षा कितनी है, जिसका विचरण गुणांक (CV) लगभग 38% है?"
+  },
+  "options": {
+   "en": [
+    "50 mm per year",
+    "250 mm per year",
+    "200 mm per year",
+    "150 mm per year"
+   ],
+   "hi": [
+    "50 mm प्रति वर्ष",
+    "250 mm प्रति वर्ष",
+    "200 mm प्रति वर्ष",
+    "150 mm प्रति वर्ष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: 250 mm per year. Answer key verified.",
+   "hi": "सही उत्तर: 250 mm प्रति वर्ष। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Which of the following statements best explains why humans are severely affected by biological magnification?",
+   "hi": "निम्नलिखित में से कौन-सा कथन सबसे अच्छी तरह से यह स्पष्ट करता है कि मनुष्य जैव-आवर्धन से सबसे अधिक प्रभावित क्यों होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Humans occupy the top trophic level in many food chains",
+    "Humans consume less food than other consumers in food chain",
+    "Humans can break down toxins",
+    "Humans are best decomposers in food chain"
+   ],
+   "hi": [
+    "अनेक खाद्य श्रृंखलाओं में मनुष्य शीर्ष पोषी स्तर पर होता है।",
+    "खाद्य श्रृंखला में अन्य उपभोक्ताओं की तुलना में मनुष्य कम भोजन का उपभोग करते हैं।",
+    "खाद्य श्रृंखला में मनुष्य सबसे अच्छे अपघटक हैं।",
+    "मनुष्य विषैले पदार्थों का अपघटन कर सकता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Humans occupy the top trophic level in many food chains. Answer key verified.",
+   "hi": "सही उत्तर: अनेक खाद्य श्रृंखलाओं में मनुष्य शीर्ष पोषी स्तर पर होता है।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "What should be done in order to minimise waste production?",
+   "hi": "अपशिष्ट उत्पादन को न्यूनतम करने के लिए क्या किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Change and adapt sustainable lifestyle",
+    "Use non-biodegradable products",
+    "Maximise plastic packaging of products",
+    "Increase plastic usage"
+   ],
+   "hi": [
+    "बदलाव और संधारणीय जीवनशैली अपनाना",
+    "गैर-जैवनिम्नीकरणीय उत्पादों का उपयोग करना",
+    "उत्पादों की प्लास्टिक पैकेजिंग को अधिकतम करना",
+    "प्लास्टिक उपयोग में वृद्धि करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: Change and adapt sustainable lifestyle. Answer key verified.",
+   "hi": "सही उत्तर: बदलाव और संधारणीय जीवनशैली अपनाना। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "History, Art and Culture",
+  "question": {
+   "en": "Which region is the Sarhul festival, organised on 1st April 2025, particularly significant in?",
+   "hi": "1 अप्रैल 2025, को आयोजित किया गया सरहुल उत्सव किस क्षेत्र में विशेष रूप से महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "The coastal regions of India",
+    "The Himalayan region",
+    "The Chhotanagpur region and Jharkhand",
+    "The southern states of India"
+   ],
+   "hi": [
+    "भारत के तटीय क्षेत्र",
+    "हिमालय क्षेत्र",
+    "छोटानागपुर क्षेत्र और झारखंड",
+    "भारत के दक्षिणी राज्यों"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "History, Art and Culture • General Awareness",
+   "en": "Correct answer: The Chhotanagpur region and Jharkhand. Answer key verified.",
+   "hi": "सही उत्तर: छोटानागपुर क्षेत्र और झारखंड। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "History, Art and Culture"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following objectives is stated in Article 38 of the Indian Constitution?",
+   "hi": "भारतीय संविधान के अनुच्छेद 38 में निम्नलिखित में से किस उद्देश्य का उल्लेख किया गया है?"
+  },
+  "options": {
+   "en": [
+    "To establish a social order based on justice— social, economic, and political",
+    "To provide equal education opportunities for all",
+    "To establish military rule for national security",
+    "To guarantee employment to all citizens"
+   ],
+   "hi": [
+    "सामाजिक, आर्थिक और राजनीतिक न्याय पर आधारित सामाजिक व्यवस्था स्थापित करना।",
+    "सभी को समान शिक्षा के अवसर प्रदान करना।",
+    "राष्ट्रीय सुरक्षा के लिए सैन्य शासन स्थापित करना",
+    "सभी नागरिकों को रोजगार की गारंटी देना।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: To establish a social order based on justice— social, economic, and political. Answer key verified.",
+   "hi": "सही उत्तर: सामाजिक, आर्थिक और राजनीतिक न्याय पर आधारित सामाजिक व्यवस्था स्थापित करना।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Which rivers have contributed to the formation of the Northwestern Plains of India?",
+   "hi": "भारत के उत्तर-पश्चिमी मैदानों के निर्माण में किन नदियों का योगदान रहा है?"
+  },
+  "options": {
+   "en": [
+    "Narmada, Tapti, and Mahanadi",
+    "Satluj, Beas, and Ravi",
+    "Ganga, Yamuna, and Brahmaputra",
+    "Krishna, Godavari, and Kaveri"
+   ],
+   "hi": [
+    "नर्मदा, ताप्ती और महानदी",
+    "सतलुज, ब्यास और रावी",
+    "गंगा, यमुना और ब्रह्मपुत्र",
+    "कृष्णा, गोदावरी और कावेरी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Satluj, Beas, and Ravi. Answer key verified.",
+   "hi": "सही उत्तर: सतलुज, ब्यास और रावी। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "What is the primary composition of the stable composite developed by IIT Mandi that prevents 2D semiconductors from degrading?",
+   "hi": "IIT मंडी द्वारा विकसित उस स्थायी मिश्रित पदार्थ का प्राथमिक संघटन क्या है जो 2D अधचालकों को खराब होने से रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Tungsten disulfide (WS) encapsulated in polydimethylsiloxane (PDMS)",
+    "Carbon nanotubes embedded in polymer matrix",
+    "Boron nitride mixed with epoxy resin",
+    "Graphene combined with silicone"
+   ],
+   "hi": [
+    "पॉलीडाइमेथिलसिलोक्सेन (PDMS) में संपुटित टंगस्टन डाइसल्फाइड (WS)",
+    "पॉलिमर मैट्रिक्स में अंतर्निहित कार्बन नैनोट्यूब",
+    "सिलिकॉन के साथ संयुक्त ग्राफीन",
+    "एपॉक्सी रेजि़न के साथ मिश्रित बोरॉन नाइट्राइड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Tungsten disulfide (WS) encapsulated in polydimethylsiloxane (PDMS). Answer key verified.",
+   "hi": "सही उत्तर: पॉलीडाइमेथिलसिलोक्सेन (PDMS) में संपुटित टंगस्टन डाइसल्फाइड (WS)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which of the following articles is INCORRECTLY matched with the Constitutional Provisions related to Parliament ?",
+   "hi": "निम्नलिखित में से कौन-सा अनुच्छेद संसद से संबंधित संवैधानिक प्रावधानो के साथ सही सुमेलित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Article 89---- Chairman and Deputy Chairman of Council of States",
+    "Article 105--- Powers and Privileges of the Houses of Parliament",
+    "Article 93 ----Speaker and Deputy Speaker of the House of People",
+    "Article 99 ---Composition of the Council of States/Rajya Sabha"
+   ],
+   "hi": [
+    "अनुच्छेद 89 ---- राज्यसभा का सभापति और उपसभापति",
+    "अनुच्छेद 105 --- संसद के सदनों की शक्तियाँ और विशेषाधिकार",
+    "अनुच्छेद 93 ---- लोक सभा का अध्यक्ष और उपाध्यक्ष",
+    "अनुच्छेद 99 --- काउंसिल ऑफ स्टेट्स/राज्यसभा की संरचना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: Article 99 ---Composition of the Council of States/Rajya Sabha. Answer key verified.",
+   "hi": "सही उत्तर: अनुच्छेद 99 --- काउंसिल ऑफ स्टेट्स/राज्यसभा की संरचना। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Which of the following is/are correct about Tej Bahadur Sapru? I. He helped Annie Besant to build up the Central Hindu College at Banaras. II. He entered politics during the Home Rule movement. III. He participated in the Round Table Conferences held between 1930 and 1932 in London.",
+   "hi": "तेज बहादुर सप्रू के विषय में निम्नलिखित में से कौन-सा सही है? I. उन्होंने एनी बेसेंट को बनारस में सेंट्रल हिंदू कॉलेज की स्थापना करने में सहायता की थी। II. उन्होंने होम रूल आंदोलन के दौरान राजनीति में प्रवेश किया था। III. उन्होंने 1930 और 1932 के बीच लंदन में आयोजित गोलमेज सम्मेलनो में भाग लिया था।"
+  },
+  "options": {
+   "en": [
+    "Only I",
+    "Only II and III",
+    "Only II",
+    "All I, II and III"
+   ],
+   "hi": [
+    "केवल I",
+    "केवल II और III",
+    "केवल II",
+    "I, II और III सभी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: All I, II and III. Answer key verified.",
+   "hi": "सही उत्तर: I, II और III सभी। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "The Five Ps of Sustainable Development are:",
+   "hi": "सतत् विकास के पाँच P निम्नलिखित में से किसे संदर्भित करते हैं?"
+  },
+  "options": {
+   "en": [
+    "Population, Peace, Production, Power, Partnership",
+    "People, Peace, Power, Planet, Partnership",
+    "Poverty, Peace, Protection, Plant, Product",
+    "People, Peace, Prosperity, Planet, Partnership"
+   ],
+   "hi": [
+    "पोपुलेशन, पीस, प्रोडक्शन, पावर, पाटनरशिप (Population, Peace, Production, Power, Partnership)",
+    "पीपुल, पीस, पावर, प्लैनेट, पाटनरशिप (People, Peace, Power, Planet, Partnership)",
+    "पोवर्टी, पीस, प्रोटेक्शन, प्लांट, प्रोडक्ट (Poverty, Peace, Protection, Plant, Product)",
+    "पीपुल, पीस, प्रॉसपैरिटी, प्लैनेट, पाटनरशिप (People, Peace, Prosperity, Planet, Partnership)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: People, Peace, Prosperity, Planet, Partnership. Answer key verified.",
+   "hi": "सही उत्तर: पीपुल, पीस, प्रॉसपैरिटी, प्लैनेट, पाटनरशिप (People, Peace, Prosperity, Planet, Partnership)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "By the late 1960s, what major achievement did India attain in agriculture?",
+   "hi": "1960 के दशक के अंत तक भारत ने कृषि में कौन-सी बड़ी उपलब हासिल की?"
+  },
+  "options": {
+   "en": [
+    "Started exporting food grains",
+    "Stopped using fertilizers",
+    "Became self-sufficient in food grains",
+    "Shifted entirely to organic farming"
+   ],
+   "hi": [
+    "खाद्यान्न का निर्यात शुरू किया",
+    "उर्वरकों का उपयोग बंद कर दिया गया",
+    "खाद्यान्न में आत्मनिर्भर बना",
+    "पूरी तरह से जैविक खेती को अपनाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: Became self-sufficient in food grains. Answer key verified.",
+   "hi": "सही उत्तर: खाद्यान्न में आत्मनिर्भर बना। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "'Utkal Diwas', which was celebrated on 1st April 2025, marks the anniversary of the statehood of __________.",
+   "hi": "'उत्कल दिवस', जो 1 अप्रैल 2025 को मनाया गया था, _______ राज्य के गठन की वर्षगांठ का प्रतीक है।"
+  },
+  "options": {
+   "en": [
+    "Chhattisgarh",
+    "Telangana",
+    "Odisha",
+    "Uttarakhand"
+   ],
+   "hi": [
+    "छत्तीसगढ़",
+    "तेलंगाना",
+    "ओडिशा",
+    "उत्तराखंड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Odisha. Answer key verified.",
+   "hi": "सही उत्तर: ओडिशा। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Geography and Environment",
+  "question": {
+   "en": "Which of the following folk dances is performed to celebrate a good harvest and is popular in the states of Odisha and Chhattisgarh?",
+   "hi": "निम्नलिखित में से कौन-सा लोक नृत्य अच्छी फसल होने के उपलक्ष्य में किया जाता है और ओडिशा एवं छत्तीसगढ़ राज्यों में लोकप्रिय है?"
+  },
+  "options": {
+   "en": [
+    "Bhangra",
+    "Karma",
+    "Garba",
+    "Rouf"
+   ],
+   "hi": [
+    "भांगड़ा",
+    "कर्मा",
+    "गरबा",
+    "रौफ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Geography and Environment • General Awareness",
+   "en": "Correct answer: Karma. Answer key verified.",
+   "hi": "सही उत्तर: कर्मा। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Geography and Environment"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Economy and Business",
+  "question": {
+   "en": "Under the Stand-Up India Scheme, bank loans from Scheduled Commercial Banks (SCBs) are provided in what range for eligible beneficiaries?",
+   "hi": "स्टैंड-अप इंडिया योजना (Stand-Up India Scheme) के तहत, पात्र लाभार्थियों को अनुसूचित वाणिज्यिक बैंकों (SCBs) द्वारा किस सीमा तक बैंक ऋण प्रदान किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "₹25 lakh to ₹2 crore",
+    "₹10 lakh to ₹1 crore",
+    "₹5 lakh to ₹50 lakh",
+    "₹1 crore to ₹5 crore"
+   ],
+   "hi": [
+    "₹25 लाख से ₹2 करोड़ तक",
+    "₹10 लाख से ₹1 करोड़ तक",
+    "₹5 लाख से ₹50 लाख तक",
+    "₹1 करोड़ से ₹5 करोड़ तक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Economy and Business • General Awareness",
+   "en": "Correct answer: ₹10 lakh to ₹1 crore. Answer key verified.",
+   "hi": "सही उत्तर: ₹10 लाख से ₹1 करोड़ तक। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Economy and Business"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Current Affairs, Awards and Sports",
+  "question": {
+   "en": "Who among the following has overtaken Yuzvendra Chahal to become India’s highest wicket-taker in T20 Internationals at Eden Gardens in Kolkata on 22 January 2025?",
+   "hi": "22 जनवरी 2025 को कोलकाता के ईडन गाडन्स में युजवेंद्र चहल को पीछे छोड़कर टी20 अंतरराष्ट्रीय क्रिकेट में भारत के लिए सबसे अधिक विकेट लेने वाले गेंदबाज कौन बन गए हैं?"
+  },
+  "options": {
+   "en": [
+    "Kuldeep Yadav",
+    "Arshdeep Singh",
+    "Jasprit Bumrah",
+    "Mohammed Siraj"
+   ],
+   "hi": [
+    "कुलदीप यादव",
+    "अर्शदीप सिंह",
+    "जसप्रीत बुमराह",
+    "मोहम्मद सिराज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Current Affairs, Awards and Sports • General Awareness",
+   "en": "Correct answer: Arshdeep Singh. Answer key verified.",
+   "hi": "सही उत्तर: अर्शदीप सिंह। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Current Affairs, Awards and Sports"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Awareness",
+  "subject": "General Awareness",
+  "topic": "Indian Polity and Constitution",
+  "question": {
+   "en": "Which demand advanced by the Moderate leadership of the Indian National Congress (1885–1905) most clearly reflected their objective of expanding Indian involvement within colonial decision-making structures?",
+   "hi": "भारतीय राष्ट्रीय कांग्रेस (1885-1905) के उदारवादी नेतृत्व द्वारा उठाई गई कौन-सी माँग औपनिवेशिक निणयन संरचनाओं में भारतीय भागीदारी बढ़ाने के उनके उद्देश्य को सुस्पष्ट रूप से दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Immediate transfer of political authority to Indian hands",
+    "Preferential allocation of bureaucratic appointments to Indians",
+    "Expansion of legislative councils for Indian representation",
+    "Curtailment of regressive indirect taxation"
+   ],
+   "hi": [
+    "भारतीय हाथों में राजनीतिक सत्ता का तत्काल हस्तांतरण",
+    "भारतीयों को नौकरशाही नियुक्तियों में वरीयतापूर्ण आवंटन",
+    "भारतीय प्रतिनिधित्व के लिए विधान परिषदों का विस्तार",
+    "प्रतिगामी अप्रत्यक्ष कराधान में कटौती"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Indian Polity and Constitution • General Awareness",
+   "en": "Correct answer: Expansion of legislative councils for Indian representation. Answer key verified.",
+   "hi": "सही उत्तर: भारतीय प्रतिनिधित्व के लिए विधान परिषदों का विस्तार। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Indian Polity and Constitution"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Acids, Bases and Salts",
+  "question": {
+   "en": "Which of the following everyday mixtures is best classified as a suspension?",
+   "hi": "निम्नलिखित में से किस रोजमर्रा के मिश्रण को निलंबन के रूप में सबसे सही ढंग से वर्गीकृत किया गया है?"
+  },
+  "options": {
+   "en": [
+    "Chalk powder mixed with water",
+    "Copper sulphate dissolved in water",
+    "Salt solution prepared in water",
+    "Sugar completely dissolved in water"
+   ],
+   "hi": [
+    "जल में पूरी तरह से घुला हुआ चॉक चूर्ण",
+    "जल में घुला हुआ कॉपर सल्फेट",
+    "जल में तैयार किया गया लवण विलयन",
+    "जल में पूरी तरह से घुली हुई चीनी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Acids, Bases and Salts • General Science",
+   "en": "Correct answer: Chalk powder mixed with water. Answer key verified.",
+   "hi": "सही उत्तर: जल में पूरी तरह से घुला हुआ चॉक चूर्ण। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Acids, Bases and Salts"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "If the current in a wire is 2 amperes, how much charge flows through a cross-section in 5 seconds?",
+   "hi": "यदि किसी तार में 2 ऐम्पियर की विद्युत धारा प्रवाहित हो रही है, तो 5 सेकंड में इसके अनुप्रस्थ काट से कितना आवेश प्रवाहित होगा?"
+  },
+  "options": {
+   "en": [
+    "2.5 coulombs",
+    "10 coulombs",
+    "7 coulombs",
+    "0.4 coulombs"
+   ],
+   "hi": [
+    "2.5 कूलॉम",
+    "10 कूलॉम",
+    "7 कूलॉम",
+    "0.4 कूलॉम"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: 10 coulombs. Answer key verified.",
+   "hi": "सही उत्तर: 10 कूलॉम। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Light",
+  "question": {
+   "en": "What is the sign of the focal length for a convex lens as per the sign convention for spherical lenses?",
+   "hi": "गोलीय लेंसों के लिए चिह्न परिपाटी के अनुसार, उत्तल लेंस की फोकस दूरी का चिह्न क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "Negative",
+    "Zero",
+    "Variable",
+    "Positive"
+   ],
+   "hi": [
+    "ऋणात्मक",
+    "शून्य",
+    "परिवर्तनीय",
+    "धनात्मक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Light • General Science",
+   "en": "Correct answer: Positive. Answer key verified.",
+   "hi": "सही उत्तर: धनात्मक। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Light"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Which observation supports the law of constant proportions for water?",
+   "hi": "कौन-सा अवलोकन जल के लिए स्थिर अनुपात के नियम का समथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Water exists in three states",
+    "Water boils at fixed temperature",
+    "Hydrogen and oxygen ratio is fixed",
+    "Water conducts electricity weakly"
+   ],
+   "hi": [
+    "जल तीन अवस्था में विद्यमान है।",
+    "जल निश्चित तापमान पर उबलता है।",
+    "हाइड्रोजन और ऑक्सीजन का अनुपात निश्चित है।",
+    "जल विद्युत को दुर्बल रूप से संचालित करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: Hydrogen and oxygen ratio is fixed. Answer key verified.",
+   "hi": "सही उत्तर: हाइड्रोजन और ऑक्सीजन का अनुपात निश्चित है।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "What conclusion can be drawn from the experiment in which potassium permanganate solution remains coloured even after repeated dilution?",
+   "hi": "उस प्रयोग से, जिसमें पोटेशियम परमैंगनेट का विलयन बार-बार तनु करने पर भी रंगीन बना रहता है, क्या निष्कर्ष निकाला जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Particles of matter are visible to naked eye",
+    "Particles of matter are fixed and stationary",
+    "Particles of matter are extremely small in size",
+    "Particles of matter occupy no space at all"
+   ],
+   "hi": [
+    "पदार्थ के कण बिना सूक्ष्मदर्शी के दिखाई देते हैं।",
+    "पदार्थ के कण निश्चित और स्थिर होते हैं।",
+    "पदार्थ के कण साइज़ में अत्यंत छोटे-छोटे होते हैं।",
+    "पदार्थ के कण कोई भी रिक्त स्थान नहीं घेरते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: Particles of matter are extremely small in size. Answer key verified.",
+   "hi": "सही उत्तर: पदार्थ के कण साइज़ में अत्यंत छोटे-छोटे होते हैं।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Light",
+  "question": {
+   "en": "A student uses a convex lens to project an image of a tree onto a wall. If the image is found to be smaller than the tree, what can be inferred about the tree's position relative to the lens?",
+   "hi": "एक छात्र उत्तल लेंस का उपयोग करके दीवार पर एक पेड़ का प्रतिबिंब दर्शाता है। यदि प्रतिबिंब का साइज़ पेड़ से छोटा पाया जाता है, तो लेंस के सापेक्ष पेड़ की स्थिति के बारे में क्या अनुमान लगाया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "The tree is placed beyond twice the focal length (beyond 2F) of the lens.",
+    "The tree is between the lens and its focal point.",
+    "The tree is at the focal point of the lens.",
+    "The tree is at twice the focal length from the lens."
+   ],
+   "hi": [
+    "पेड़ को लेंस की फोकस दूरी के दोगुने से अधिक दूरी (2F से परे) पर रखा गया है।",
+    "पेड़ को लेंस और उसके फोकस बिंदु के बीच रखा गया है।",
+    "पेड़ लेंस के फोकस बिंदु पर स्थित है।",
+    "पेड़ लेंस से फोकस दूरी के दोगुने पर स्थित है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Light • General Science",
+   "en": "Correct answer: The tree is placed beyond twice the focal length (beyond 2F) of the lens.. Answer key verified.",
+   "hi": "सही उत्तर: पेड़ को लेंस की फोकस दूरी के दोगुने से अधिक दूरी (2F से परे) पर रखा गया है।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Light"
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Light",
+  "question": {
+   "en": "A dentist uses a mirror to obtain a large image of a patient’s tooth. Which mirror should the dentist use and why?",
+   "hi": "एक दंत चिकित्सक रोगी के दांत का बड़ा प्रतिबिंब प्राप्त करने के लिए एक दर्पण का उपयोग करता है? दंत चिकित्सक को किस दर्पण का उपयोग करना चाहिए और क्यों?"
+  },
+  "options": {
+   "en": [
+    "Plane mirror, because it gives a real image",
+    "Spherical mirror, because it gives a virtual image",
+    "Concave mirror, because it gives a magnified image",
+    "Convex mirror, because it gives a magnified image"
+   ],
+   "hi": [
+    "समतल दर्पण, क्योंकि यह एक वास्तविक प्रतिबिंब देता है",
+    "गोलीय दर्पण, क्योंकि यह एक आभासी प्रतिबिंब देता है",
+    "अवतल दर्पण, क्योंकि यह एक आवर्धित प्रतिबिंब देता है",
+    "उत्तल दर्पण, क्योंकि यह एक आवर्धित प्रतिबिंब देता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Light • General Science",
+   "en": "Correct answer: Concave mirror, because it gives a magnified image. Answer key verified.",
+   "hi": "सही उत्तर: अवतल दर्पण, क्योंकि यह एक आवर्धित प्रतिबिंब देता है। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Light"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Periodic Table and Carbon Compounds",
+  "question": {
+   "en": "Why are sulphide ores usually converted into oxides before the extraction of metals?",
+   "hi": "धातुओं के निष्कर्षण से पहले सल्फाइड अयस्कों को सामान्यतः ऑक्साइडो में क्यों परिवर्तित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sulphide ores contain more gangue materials",
+    "Metal oxides are easier to reduce than sulphides",
+    "Metal sulphides react faster with carbon",
+    "Sulphide ores are unstable at room temperature"
+   ],
+   "hi": [
+    "सल्फाइड अयस्कों में अधिक अवशेषांश होता है",
+    "सल्फाइडों की तुलना में धातु ऑक्साइडों को अपचयित करना सरल होता है",
+    "धातु सल्फाइड कार्बन के साथ तेजी से अभिक्रिया करते हैं",
+    "सल्फाइड अयस्क कमरे के तापमान पर अस्थिर होते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Periodic Table and Carbon Compounds • General Science",
+   "en": "Correct answer: Metal oxides are easier to reduce than sulphides. Answer key verified.",
+   "hi": "सही उत्तर: सल्फाइडों की तुलना में धातु ऑक्साइडों को अपचयित करना सरल होता है। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "If a body at rest is dropped from a certain height and takes 4 seconds to reach the ground, what is the approximate height from which it was dropped? (Take g = 10 m/s²)",
+   "hi": "यदि विरामावस्था में स्थित किसी वस्तु को एक निश्चित ऊँचाई से गिराया जाता है और इसे धरती तक पहुँचने में 4 सेकंड लगते हैं, तो वह अनुमानित ऊँचाई क्या है जहां से इसे गिराया गया था? (g = 10 m/s²)"
+  },
+  "options": {
+   "en": [
+    "100 meters",
+    "80 meters",
+    "160 meters",
+    "40 meters"
+   ],
+   "hi": [
+    "100 मीटर",
+    "80 मीटर",
+    "160 मीटर",
+    "40 मीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: 80 meters. Answer key verified.",
+   "hi": "सही उत्तर: 80 मीटर। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology — Life Processes and Reproduction",
+  "question": {
+   "en": "Which of the following tissues ensures that food made in the leaves is delivered to all plant parts?",
+   "hi": "निम्नलिखित में से कौन-सा ऊतक यह सुनिश्चित करता है कि पत्तियों में बना भोजन पौधे के सभी भागों तक पहुँचाया जाए?"
+  },
+  "options": {
+   "en": [
+    "Epidermis",
+    "Mesophyll",
+    "Xylem",
+    "Phloem"
+   ],
+   "hi": [
+    "एपिडर्मिस",
+    "मिसोफिल",
+    "जाइलम",
+    "फ्लोएम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Biology — Life Processes and Reproduction • General Science",
+   "en": "Correct answer: Phloem. Answer key verified.",
+   "hi": "सही उत्तर: फ्लोएम। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Biology — Life Processes and Reproduction"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Periodic Table and Carbon Compounds",
+  "question": {
+   "en": "In a micelle, which part faces outward toward water?",
+   "hi": "मिसेल (micelle) में, कौन-सा भाग बाहर की तरफ जल की ओर होता है?"
+  },
+  "options": {
+   "en": [
+    "Grease molecule",
+    "Ionic head",
+    "Non-polar end",
+    "Hydrocarbon tail"
+   ],
+   "hi": [
+    "ग्रीस अणु",
+    "आयनिक सिरा",
+    "अध्रुवीय छोर",
+    "हाइड्रोकार्बन पूंछ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Periodic Table and Carbon Compounds • General Science",
+   "en": "Correct answer: Ionic head. Answer key verified.",
+   "hi": "सही उत्तर: आयनिक सिरा। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Periodic Table and Carbon Compounds"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology — Life Processes and Reproduction",
+  "question": {
+   "en": "Plant diseases are caused by pathogens transmitted through:",
+   "hi": "पादप रोग निम्नलिखित में से किसके माध्यम से प्रेषित रोगजनकों के कारण होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Sunlight exposure",
+    "Soil, water and air",
+    "Fertilisers and manure only",
+    "Crop residues alone"
+   ],
+   "hi": [
+    "सूर्य के प्रकाश के संपर्क",
+    "मृदा, जल और वायु",
+    "केवल उर्वरक और खाद",
+    "केवल फसल अवशेष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Biology — Life Processes and Reproduction • General Science",
+   "en": "Correct answer: Soil, water and air. Answer key verified.",
+   "hi": "सही उत्तर: मृदा, जल और वायु। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Biology — Life Processes and Reproduction"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Acids, Bases and Salts",
+  "question": {
+   "en": "Why are brackets used in the formula Ca(OH)₂?",
+   "hi": "सूत्र Ca(OH)₂ में कोष्ठक का उपयोग क्यों किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To show ionic nature",
+    "To balance oxygen atoms",
+    "To indicate two hydroxide groups",
+    "To represent molecular bonding"
+   ],
+   "hi": [
+    "आयनिक प्रकृति दर्शाने के लिए",
+    "ऑक्सीजन परमाणुओं को संतुलित करने के लिए",
+    "दो हाइड्रॉक्साइड समूहों को इंगित करने के लिए",
+    "आणविक आबन्धन दर्शाने के लिए"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Acids, Bases and Salts • General Science",
+   "en": "Correct answer: To indicate two hydroxide groups. Answer key verified.",
+   "hi": "सही उत्तर: दो हाइड्रॉक्साइड समूहों को इंगित करने के लिए। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Acids, Bases and Salts"
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Acids, Bases and Salts",
+  "question": {
+   "en": "When dilute hydrochloric acid reacts with calcium carbonate, the gas evolved is passed through limewater. On passing the gas in excess, the milkiness disappears due to the formation of:",
+   "hi": "जब तनु हाइड्रोक्लोरिक अम्ल, कैल्शियम कार्बोनेट के साथ अभिक्रिया करता है, तो मुक्त होने वाली गैस चूने के जल के माध्यम से पारित होती है। गैस को अधिक मात्रा में पारित करने पर, किस कारण से दूधियापन गायब हो जाता है?"
+  },
+  "options": {
+   "en": [
+    "Calcium carbonate",
+    "Calcium oxide",
+    "Calcium hydroxide",
+    "Calcium hydrogen carbonate"
+   ],
+   "hi": [
+    "कैल्शियम कार्बोनेट",
+    "कैल्शियम हाइड्रॉक्साइड",
+    "कैल्शियम ऑक्साइड",
+    "कैल्शियम हाइड्रोजन कार्बोनेट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Acids, Bases and Salts • General Science",
+   "en": "Correct answer: Calcium hydrogen carbonate. Answer key verified.",
+   "hi": "सही उत्तर: कैल्शियम हाइड्रोजन कार्बोनेट। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Acids, Bases and Salts"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Which of the following situations is NOT an example of action and reaction forces?",
+   "hi": "निम्नलिखित में से कौन-सी स्थिति क्रिया और प्रतिक्रिया बलों का एक उदाहरण नहीं है?"
+  },
+  "options": {
+   "en": [
+    "A bat hitting a cricket ball",
+    "A rocket launching upwards",
+    "A ball thrown upward comes back down due to the pull of gravity.",
+    "A swimmer pushing water backwards"
+   ],
+   "hi": [
+    "बल्ले द्वारा क्रिकेट की गेंद को मारना।",
+    "ऊपर की ओर प्रक्षेपित होता हुआ रॉकेट",
+    "ऊपर फेंकी गई गेंद का गुरुत्वाकर्षण बल के कारण वापस नीचे आना।",
+    "एक तैराक का पानी को पीछे की ओर धकेलना।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: A ball thrown upward comes back down due to the pull of gravity.. Answer key verified.",
+   "hi": "सही उत्तर: ऊपर फेंकी गई गेंद का गुरुत्वाकर्षण बल के कारण वापस नीचे आना।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "How do check-dams help in improving agricultural water availability and soil quality?",
+   "hi": "चेक-डैम, कृषि जल की उपलब्धता और मृदा गुणवत्ता में सुधार करने में कैसे सहायता करते हैं?"
+  },
+  "options": {
+   "en": [
+    "They divert water away from farms and increase soil erosion.",
+    "They store water only for city use, and reduce soil erosion.",
+    "They increase groundwater levels and reduce soil erosion.",
+    "They directly irrigate fields with river water and increase soil erosion."
+   ],
+   "hi": [
+    "वे खेतों से पानी को बाहर निकालते हैं और मृदा अपरदन को बढ़ाते हैं।",
+    "वे केवल शहर उपयोग के लिए पानी का भंडारण करते हैं, और मृदा अपरदन को कम करते हैं।",
+    "वे भूजल स्तर को बढ़ाते हैं और मृदा अपरदन को कम करते हैं।",
+    "वे सीधे नदी के पानी से खेतों की सिंचाई करते हैं और मृदा अपरदन को बढ़ाते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: They increase groundwater levels and reduce soil erosion.. Answer key verified.",
+   "hi": "सही उत्तर: वे भूजल स्तर को बढ़ाते हैं और मृदा अपरदन को कम करते हैं।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Motion, Force, Heat and Sound",
+  "question": {
+   "en": "A car suddenly changes direction while moving at constant speed. Which aspect of inertia is being demonstrated, and how does the car’s mass influence this effect?",
+   "hi": "नियत चाल से चलती हुई एक कार अचानक से दिशा बदल देती है। यहां जड़त्व का कौन-सा दृष्टिकोण प्रदर्शित किया जा रहा है, और कार का द्रव्यमान इस प्रभाव को कैसे प्रभावित करता है?"
+  },
+  "options": {
+   "en": [
+    "The inertia of direction is demonstrated, and a car with greater mass will resist the change in direction more.",
+    "The inertia of speed is demonstrated, and a lighter car resists direction change more.",
+    "Mass only affects speed, not direction, when a car turns.",
+    "The inertia of rest is demonstrated, and the car’s mass does not affect direction changes."
+   ],
+   "hi": [
+    "दिशा का जड़त्व प्रदर्शित किया जा रहा है, और अधिक द्रव्यमान वाली कार दिशा में परिवर्तन का अधिक प्रतिरोध करेगी।",
+    "चाल का जड़त्व प्रदर्शित किया जा रहा है, और हल्की कार दिशा परिवर्तन का अधिक प्रतिरोध करती है।",
+    "जब एक कार मुड़ती है तो द्रव्यमान केवल चाल को प्रभावित करता है, न कि दिशा को।",
+    "विराम का जड़त्व प्रदर्शित किया जा रहा है, और कार का द्रव्यमान दिशा परिवर्तन को प्रभावित नहीं करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Motion, Force, Heat and Sound • General Science",
+   "en": "Correct answer: The inertia of direction is demonstrated, and a car with greater mass will resist the change in direction more.. Answer key verified.",
+   "hi": "सही उत्तर: दिशा का जड़त्व प्रदर्शित किया जा रहा है, और अधिक द्रव्यमान वाली कार दिशा में परिवर्तन का अधिक प्रतिरोध करेगी।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Motion, Force, Heat and Sound"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Why are metals such as sodium and calcium extracted by electrolytic reduction instead of heating with carbon?",
+   "hi": "सोडियम और कैल्शियम जैसी धातुओं को कार्बन के साथ गम करने के बजाय वैद्युतअपघटनी अपचयन द्वारा निष्कर्षित क्यों किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "They exist only as molten chlorides in nature",
+    "They have greater affinity for oxygen than carbon",
+    "They decompose when heated with carbon",
+    "They form unstable oxides at high temperature"
+   ],
+   "hi": [
+    "वे प्रकृति में केवल पिघले हुए क्लोराइड के रूप में उपस्थित हैं।",
+    "कार्बन की अपेक्षा इनकी ऑक्सीजन के प्रति बंधुता अधिक होती है।",
+    "वे उच्च तापमान पर अस्थिर ऑक्साइड बनाते हैं।",
+    "कार्बन के साथ गरम होने पर वे विघटित हो जाते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: They have greater affinity for oxygen than carbon. Answer key verified.",
+   "hi": "सही उत्तर: कार्बन की अपेक्षा इनकी ऑक्सीजन के प्रति बंधुता अधिक होती है।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology — Life Processes and Reproduction",
+  "question": {
+   "en": "What is the primary material used to develop vermicompost?",
+   "hi": "वर्मीकम्पोस्ट (vermicompost) बनाने के लिए कौन-से प्राथमिक पदार्थ का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Bacteria and viruses",
+    "Earthworms",
+    "Yeast",
+    "Chemical fertilisers"
+   ],
+   "hi": [
+    "जीवाणु और विषाणु",
+    "केंचुए",
+    "खमीर",
+    "रासायनिक उर्वरक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Biology — Life Processes and Reproduction • General Science",
+   "en": "Correct answer: Earthworms. Answer key verified.",
+   "hi": "सही उत्तर: केंचुए। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Biology — Life Processes and Reproduction"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Electricity and Magnetism",
+  "question": {
+   "en": "A farmer wants to grow wheat with better baking quality and resistance to drought. Which two characteristics should be targeted in variety improvement?",
+   "hi": "एक किसान बेहतर बेकिंग गुणवत्ता (baking quality) और सूखा प्रतिरोधी क्षमता वाले गेहूँँ की खेती करना चाहता है। फसल की किस्म में सुधार हेतु किन दो विशेषताओं को लक्षित किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Higher yield and wider adaptability",
+    "Improved quality and biotic resistance",
+    "Wider adaptability and biotic resistance",
+    "Improved quality and abiotic resistance"
+   ],
+   "hi": [
+    "उच्च उपज और व्यापक अनुकूलन क्षमता",
+    "बेहतर गुणवत्ता और जैविक प्रतिरोध",
+    "व्यापक अनुकूलन क्षमता और जैविक प्रतिरोध",
+    "बेहतर गुणवत्ता और अजैविक प्रतिरोध"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: Improved quality and abiotic resistance. Answer key verified.",
+   "hi": "सही उत्तर: बेहतर गुणवत्ता और अजैविक प्रतिरोध। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Electricity and Magnetism"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Which of the following is usually 'stored under high pressure'?",
+   "hi": "निम्नलिखित में से किसे आमतौर पर 'उच्च दाब पर संग्रहित' किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "N2",
+    "Solid CO2",
+    "H2",
+    "NaCl"
+   ],
+   "hi": [
+    "N2",
+    "ठोस CO2",
+    "H2",
+    "NaCl"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: NaCl. Answer key verified.",
+   "hi": "सही उत्तर: NaCl। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Environment and Ecosystem",
+  "question": {
+   "en": "Which waste based difference between the renal artery and renal vein is directly related to excretory function?",
+   "hi": "वृक्कीय धमनी और वृक्कीय शिरा के बीच कौन-सा अपशिष्ट-आधारित मुख्य अंतर सीधे तौर पर उत्सर्जन क्रिया से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "The renal vein has higher pressure",
+    "The renal artery contains more urea",
+    "The renal vein contains more oxygen",
+    "The renal artery has more valves"
+   ],
+   "hi": [
+    "वृक्कीय शिरा में उच्च दाब होता है।",
+    "वृक्कीय धमनी में अधिक यूरिया होता है।",
+    "वृक्कीय धमनी में अधिक कपाट होते हैं।",
+    "वृक्कीय शिरा में अधिक ऑक्सीजन होती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Environment and Ecosystem • General Science",
+   "en": "Correct answer: The renal artery contains more urea. Answer key verified.",
+   "hi": "सही उत्तर: वृक्कीय धमनी में अधिक यूरिया होता है।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Environment and Ecosystem"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Motion, Force, Heat and Sound",
+  "question": {
+   "en": "A student claims that two cars of equal mass, one moving at 40 km/h and another at 80 km/h, have the same kinetic energy if their engines provide the same power. What is the error in this reasoning?",
+   "hi": "एक छात्र का दावा है कि समान द्रव्यमान की दो कारें, एक 40 km/h की चाल से और दूसरी 80 km/h की चाल से चलती हैं, यदि उनके इंजन समान शक्ति प्रदान करते हैं तो उनमें समान गतिज ऊर्जा होती है। इस तक में क्या त्रुटि है?"
+  },
+  "options": {
+   "en": [
+    "Kinetic energy depends on the square of speed, not just on power supplied.",
+    "The cars have equal energy if the engines are identical.",
+    "Both cars have equal kinetic energy since both cover the same distance.",
+    "Power supplied determines energy, regardless of speed."
+   ],
+   "hi": [
+    "गतिज ऊर्जा चाल के वग पर निर्भर करती है, न कि केवल शक्ति आपूर्ति पर।",
+    "दोनों कारों में समान गतिज ऊर्जा होती है क्योंकि दोनों समान दूरी तय करती हैं।",
+    "यदि इंजन समान हैं तो कारों में समान ऊर्जा होती है।",
+    "शक्ति आपूर्ति चाल की परवाह किए बिना ऊर्जा निधारित करती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Motion, Force, Heat and Sound • General Science",
+   "en": "Correct answer: Kinetic energy depends on the square of speed, not just on power supplied.. Answer key verified.",
+   "hi": "सही उत्तर: गतिज ऊर्जा चाल के वग पर निर्भर करती है, न कि केवल शक्ति आपूर्ति पर।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Motion, Force, Heat and Sound"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "When using the sign convention for spherical mirrors, which direction along the principal axis is considered positive?",
+   "hi": "गोलीय दर्पणों के लिए चिह्न परिपाटी (sign convention) का उपयोग करते समय, मुख्य अक्ष के अनुदिश किस दिशा को धनात्मक माना जाता है?"
+  },
+  "options": {
+   "en": [
+    "To the right of the origin (along + x-axis)",
+    "Downwards from the principal axis",
+    "To the left of the origin (along - x-axis)",
+    "Upwards from the principal axis"
+   ],
+   "hi": [
+    "मूल बिन्दु के दाईं ओर (+ x-अक्ष के अनुदिश)",
+    "मुख्य अक्ष से नीचे की ओर",
+    "मूल बिन्दु के बाईं ओर (- x-अक्ष के अनुदिश)",
+    "मुख्य अक्ष से ऊपर की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: To the right of the origin (along + x-axis). Answer key verified.",
+   "hi": "सही उत्तर: मूल बिन्दु के दाईं ओर (+ x-अक्ष के अनुदिश)। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics — Light",
+  "question": {
+   "en": "How do rays parallel to the principal axis behave after reflection from a convex mirror?",
+   "hi": "किसी उत्तल दर्पण से परावतन के पश्चात, किरणें मुख्य अक्ष के समानांतर कैसा व्यवहार करती हैं?"
+  },
+  "options": {
+   "en": [
+    "They appear to diverge from a point on the principal axis.",
+    "They pass through the centre of curvature.",
+    "They get reflected back along the same path.",
+    "They actually converge at the focus."
+   ],
+   "hi": [
+    "वे मुख्य अक्ष पर एक बिंदु से अपसरित होते हुए प्रतीत होती हैं।",
+    "वे वक्रता-केंद्र से होकर गुजरती हैं।",
+    "वे उसी पथ पर वापस परावर्तित हो जाती हैं।",
+    "वे वास्तव में फोकस पर अपसरित होती हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Physics — Light • General Science",
+   "en": "Correct answer: They appear to diverge from a point on the principal axis.. Answer key verified.",
+   "hi": "सही उत्तर: वे मुख्य अक्ष पर एक बिंदु से अपसरित होते हुए प्रतीत होती हैं।। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Physics — Light"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology — Cell and Heredity",
+  "question": {
+   "en": "The fluid content inside the plasma membrane is named:",
+   "hi": "प्लाज्मा झिल्ली के अंदर तरल पदार्थ का नाम क्या है?"
+  },
+  "options": {
+   "en": [
+    "Genes",
+    "Chromosomes",
+    "Chromatin",
+    "Cytoplasm"
+   ],
+   "hi": [
+    "जीन",
+    "गुणसूत्र",
+    "क्रोमैटिन",
+    "कोशिका द्रव्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Biology — Cell and Heredity • General Science",
+   "en": "Correct answer: Cytoplasm. Answer key verified.",
+   "hi": "सही उत्तर: कोशिका द्रव्य। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Biology — Cell and Heredity"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry — Reactions and Compounds",
+  "question": {
+   "en": "Why does our palm feel cold when acetone or petrol is poured on it?",
+   "hi": "हमारी हथेली पर एसीटोन या पेट्रोल डालने पर हथेलियों ठंडा क्यों महसूस करती हैं?"
+  },
+  "options": {
+   "en": [
+    "The liquid increases moisture on skin surface",
+    "The liquid absorbs heat from the skin to evaporate",
+    "The liquid blocks heat flow from surroundings",
+    "The liquid reacts chemically with our skin surface"
+   ],
+   "hi": [
+    "द्रव त्वचा की सतह पर नमी बढ़ाता है",
+    "द्रव त्वचा से ऊष्मा को अवशोषित कर वाष्पित कर देता है",
+    "द्रव वातावरण से ऊष्मा के प्रवाह को अवरुद्ध करता है",
+    "द्रव हमारी त्वचा की सतह के साथ रासायनिक रूप से अभिक्रिया करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Answer key verified.",
+   "keyConcept": "Chemistry — Reactions and Compounds • General Science",
+   "en": "Correct answer: The liquid absorbs heat from the skin to evaporate. Answer key verified.",
+   "hi": "सही उत्तर: द्रव त्वचा से ऊष्मा को अवशोषित कर वाष्पित कर देता है। उत्तर कुंजी द्वारा सत्यापित।"
+  },
+  "chapter": "Chemistry — Reactions and Compounds"
+ }
+]
