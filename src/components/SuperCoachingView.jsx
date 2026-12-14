@@ -559,7 +559,7 @@ export default function SuperCoachingView({
               onClick={() => onNavigateTab('mock-tests')}
               className="h-9 px-3.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition"
             >
-              2,410+ Mock Tests →
+              2,470+ Mock Tests →
             </button>
             <button
               type="button"

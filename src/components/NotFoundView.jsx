@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, FileQuestion, Home, Radio, Search, Timer } from '
 // Quick Search modal (same as the navbar search); popular destinations are
 // listed below so a mistyped or moved link never becomes a dead end.
 const POPULAR_LINKS = [
-  { route: 'mock-tests', href: '/mock-tests', label: 'Mock Tests', desc: '2,410+ bilingual CBT mock tests', Icon: Timer },
+  { route: 'mock-tests', href: '/mock-tests', label: 'Mock Tests', desc: '2,470+ bilingual CBT mock tests', Icon: Timer },
   { route: 'pyq-explorer', href: '/pyq-explorer', label: 'Previous Year Questions', desc: '21,483+ PYQs with solutions', Icon: FileQuestion },
   { route: 'super-coaching', href: '/super-coaching', label: 'Smart Notes', desc: 'Maths, Science and Reasoning notes', Icon: BookOpen },
   { route: 'live-tests', href: '/live-tests', label: 'Live Tests', desc: 'Daily All-India live test, 9 AM–9 PM IST', Icon: Radio },
