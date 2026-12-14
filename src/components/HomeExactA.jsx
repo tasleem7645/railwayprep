@@ -378,9 +378,9 @@ export default function HomeExactA({
       id: 'rpf-je',
       title: 'RPF & RRB JE',
       sub: 'Constable, SI & Junior Engineer',
-      pill: 'Practice Sets',
+      pill: 'CBT Mocks',
       pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-      meta: `${HOME_EXAM_TEST_COUNTS.je || 145} JE Mocks  •  PYQ Practice Sets`,
+      meta: `${HOME_EXAM_TEST_COUNTS.rpf || 366} RPF + ${HOME_EXAM_TEST_COUNTS.je || 274} JE Mocks  •  Official Shifts`,
       goal: 'RRB JE & DMS (CEN 04/2026)',
       action: () => openAction('rrb-je', { examId: 'je' }),
     },
@@ -919,7 +919,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 2,700+ →
+              Browse All 3,060+ →
             </button>
           </div>
 
