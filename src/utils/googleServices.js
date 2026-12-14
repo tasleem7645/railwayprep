@@ -1,10 +1,21 @@
 // Google AdSense, Google Analytics 4 (gtag.js) & Search Console plug-and-play loaders
 
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/supabaseConfig.js';
+
 // Cookie-consent storage written by CookieConsentBanner.jsx:
-// JSON { status: 'accepted' | 'essential_only', ts }. Analytics (GA4) may
-// load only when status is 'accepted'; no choice yet or 'essential_only'
-// means no gtag script and no analytics events.
+// JSON { status: 'accepted' | 'essential_only' | 'custom', prefs, ts }.
 export const CONSENT_STORAGE_KEY = 'railwayprep_cookie_consent_v1';
+
+// EEA + UK + Switzerland ISO codes requiring strict opt-in consent defaults.
+export const EEA_UK_CONSENT_REGIONS = [
+  'AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR',
+  'GB', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'MT', 'NL',
+  'NO', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK',
+];
+
+let siteVisitEntrySent = false;
+let lastVisitPingPath = '';
+let lastVisitPingTs = 0;
 
 export function readConsentPrefs() {
   try {
@@ -34,6 +45,21 @@ export function hasAdsConsent() {
   return !!readConsentPrefs()?.ads;
 }
 
+export function getConsentTelemetryStatus() {
+  const prefs = readConsentPrefs();
+  if (!prefs) return 'default';
+  return prefs.analytics ? 'granted' : 'rejected';
+}
+
+function buildConsentPayload(analyticsState, adsState) {
+  return {
+    analytics_storage: analyticsState,
+    ad_storage: adsState,
+    ad_user_data: adsState,
+    ad_personalization: adsState,
+  };
+}
+
 export function isValidAdSensePublisherId(pubId = '') {
   const clean = String(pubId || '').trim();
   return /^ca-pub-\d{10,20}$/.test(clean) && !clean.includes('XXXX');
@@ -59,10 +85,10 @@ export function ensureSearchConsoleMeta(token = '') {
 
 export function ensureAdSenseScriptLoaded(pubId = '') {
   if (typeof document === 'undefined' || !isValidAdSensePublisherId(pubId)) return false;
-  // Consent gate (same choice as GA4): the google-adsense-account meta tag
-  // below is cookie-free and kept for site verification, but the ad script
-  // itself loads only after the visitor accepts non-essential cookies.
-  // Callers re-invoke this on the 'railwayprep:consent-change' event.
+  // Once a valid AdSense publisher ID is configured, load adsbygoogle.js for all
+  // non-paid web visitors. Google Consent Mode v2 (ad_storage / ad_personalization)
+  // automatically serves Personalized Ads when granted and Non-Personalized /
+  // Limited Ads when rejected or denied, so ad revenue never drops to zero.
 
   let accountMeta = document.head.querySelector('meta[name="google-adsense-account"]');
   if (!accountMeta) {
@@ -71,8 +97,6 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
     document.head.appendChild(accountMeta);
   }
   accountMeta.setAttribute('content', pubId);
-
-  if (!hasAdsConsent()) return false;
 
   const existing = document.head.querySelector(
     'script[data-rp-adsense="1"], script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
@@ -91,10 +115,8 @@ export function ensureAdSenseScriptLoaded(pubId = '') {
 export function ensureGtagLoaded(gaId = '') {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   if (!isValidGaMeasurementId(gaId)) return false;
-  // Google Consent Mode (advanced): gtag loads for everyone, but storage
-  // stays denied until the visitor accepts non-essential cookies. Denied
-  // visitors send only cookieless, anonymised pings so GA4 active-user
-  // counts are not limited to the minority who tap Accept.
+  // Regional Google Consent Mode v2: strict opt-in ('denied') in EEA/UK/CH,
+  // 'granted' in India/rest of world until explicitly rejected via banner.
 
   if (!window.dataLayer) window.dataLayer = [];
   if (typeof window.gtag !== 'function') {
@@ -103,21 +125,31 @@ export function ensureGtagLoaded(gaId = '') {
     };
   }
 
+  const prefs = readConsentPrefs();
+
   if (
     document.head.querySelector(
       'script[data-rp-gtag="1"], script[src*="googletagmanager.com/gtag/js"]'
     )
   ) {
-    const prefs = readConsentPrefs();
-    const analytics = prefs?.analytics ? 'granted' : 'denied';
-    const ads = prefs?.ads ? 'granted' : 'denied';
-    window.gtag('consent', 'update', {
-      analytics_storage: analytics,
-      ad_storage: ads,
-      ad_user_data: ads,
-      ad_personalization: ads,
-    });
+    if (prefs) {
+      const analytics = prefs.analytics ? 'granted' : 'denied';
+      const ads = prefs.ads ? 'granted' : 'denied';
+      window.gtag('consent', 'update', buildConsentPayload(analytics, ads));
+    }
     return false;
+  }
+
+  if (prefs) {
+    const analytics = prefs.analytics ? 'granted' : 'denied';
+    const ads = prefs.ads ? 'granted' : 'denied';
+    window.gtag('consent', 'default', buildConsentPayload(analytics, ads));
+  } else {
+    window.gtag('consent', 'default', {
+      ...buildConsentPayload('denied', 'denied'),
+      region: EEA_UK_CONSENT_REGIONS,
+    });
+    window.gtag('consent', 'default', buildConsentPayload('granted', 'granted'));
   }
 
   const s = document.createElement('script');
@@ -126,26 +158,70 @@ export function ensureGtagLoaded(gaId = '') {
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
   document.head.appendChild(s);
 
-  const prefs = readConsentPrefs();
-  const analytics = prefs?.analytics ? 'granted' : 'denied';
-  const ads = prefs?.ads ? 'granted' : 'denied';
-  window.gtag('consent', 'default', {
-    analytics_storage: analytics,
-    ad_storage: ads,
-    ad_user_data: ads,
-    ad_personalization: ads,
-  });
   window.gtag('js', new Date());
   window.gtag('config', gaId, { send_page_view: false, anonymize_ip: true });
   return true;
 }
 
+export function normalizeTrackedPath(rawPath = '/') {
+  const withoutOrigin = String(rawPath || '/').replace(/^https?:\/\/[^/]+/i, '');
+  const clean = withoutOrigin.split('?')[0].split('#')[0].trim().toLowerCase() || '/';
+  const withSlash = clean.startsWith('/') ? clean : `/${clean}`;
+  const trimmed = withSlash.length > 1 && withSlash.endsWith('/') ? withSlash.slice(0, -1) : withSlash;
+  return trimmed.slice(0, 100);
+}
+
+export function trackSiteVisit(pagePath = '') {
+  try {
+    if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+    const ua = typeof navigator !== 'undefined' ? String(navigator.userAgent || '') : '';
+    if (
+      (typeof navigator !== 'undefined' && navigator.webdriver) ||
+      /bot|crawler|spider|headless|lighthouse|pagespeed|prerender/i.test(ua)
+    ) {
+      return false;
+    }
+
+    const cleanPath = normalizeTrackedPath(pagePath || window.location.pathname);
+    if (cleanPath === '/admin' || cleanPath.startsWith('/admin/')) return false;
+
+    const now = Date.now();
+    if (cleanPath === lastVisitPingPath && now - lastVisitPingTs < 10000) return false;
+
+    const isEntry = !siteVisitEntrySent;
+    siteVisitEntrySent = true;
+    lastVisitPingPath = cleanPath;
+    lastVisitPingTs = now;
+
+    fetch(`${SUPABASE_URL}/rest/v1/rpc/site_visit_ping`, {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        p_page: cleanPath,
+        p_is_entry: isEntry,
+        p_consent: getConsentTelemetryStatus(),
+      }),
+    }).catch(() => {});
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function trackPageView(pagePath, pageTitle, gaId = '') {
   try {
-    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    if (typeof window === 'undefined') return;
+    const resolvedPath = pagePath || window.location.pathname;
+    trackSiteVisit(resolvedPath);
+    if (typeof window.gtag !== 'function') return;
     if (gaId && !isValidGaMeasurementId(gaId)) return;
     window.gtag('event', 'page_view', {
-      page_path: pagePath || window.location.pathname,
+      page_path: resolvedPath,
       page_title: pageTitle || document.title,
     });
   } catch {}
