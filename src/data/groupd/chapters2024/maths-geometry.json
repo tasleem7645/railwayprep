@@ -1,0 +1,6086 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 29,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9: 20, and the lengths of C and B are in the ratio 5: 11. If the difference between the lengths of A and C is 10 cm, find the total length (in cm) of the metal rod.",
+   "hi": "एक धातु की छड़ को तीन भागों, A, B और C, में विभाजित किया गया है। A और B की लंबाइयों का अनुपात 9 : 20 है, तथा C और B की लंबाइयों का अनुपात 5 : 11 है। यदि A और C की लंबाइयों के बीच का अंतर 10 cm है, तो धातु की छड़ की कुल लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4199",
+    "4180",
+    "4202",
+    "4190"
+   ],
+   "hi": [
+    "4199",
+    "4180",
+    "4202",
+    "4190"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Make B common in both ratios",
+   "keyConcept": "Combine ratios via common term",
+   "en": "A:B = 99:220 and C:B = 100:220, so A:B:C = 99:220:100; C−A = 1 part = 10 cm, total = 419×10 = 4190 cm.",
+   "hi": "A:B = 99:220 और C:B = 100:220 है, इसलिए A:B:C = 99:220:100; C−A = 1 भाग = 10 cm, कुल = 419×10 = 4190 cm है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 42,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The vertices of a convex pentagon (in order) are P(0,0), Q(6,0), R(8,3), S(4,7), T(0,4). Find the area of the pentagon.",
+   "hi": "उत्तल पंचभुज के शीर्ष (क्रम में) P(0,0), Q(6,0), R(8,3), S(4,7), T(0,4) हैं। पंचभुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "39 sq. units",
+    "45 sq. units",
+    "36 sq. units",
+    "42 sq. units"
+   ],
+   "hi": [
+    "39 वर्ग इकाई",
+    "45 वर्ग इकाई",
+    "36 वर्ग इकाई",
+    "42 वर्ग इकाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Apply shoelace formula",
+   "keyConcept": "Polygon area by shoelace",
+   "en": "Shoelace sums give |78 − 0|/2 = 39 sq. units.",
+   "hi": "शूलेस योगों से |78 − 0|/2 = 39 वर्ग इकाई मिलता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 50,
+  "setNo": 1,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If △ × 2.2 + 0.33 × 3/4 − 1/20 × 0.55 = 0.99, then the value of △ is:",
+   "hi": "यदि △ × 2.2 + 0.33 × 3/4 − 1/20 × 0.55 = 0.99 है, तो △ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "0.25",
+    "1",
+    "0.35"
+   ],
+   "hi": [
+    "0",
+    "0.25",
+    "1",
+    "0.35"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Isolate △",
+   "keyConcept": "Linear equation solving",
+   "en": "0.33×3/4 − 0.05×0.55 = 0.2475−0.0275 = 0.22, so 2.2△ = 0.77 and △ = 0.35.",
+   "hi": "0.33×3/4 − 0.05×0.55 = 0.2475−0.0275 = 0.22 है, इसलिए 2.2△ = 0.77 और △ = 0.35 है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 31,
+  "setNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a ΔPMN, ∠P = 76°. The bisectors of the exterior angles at M and N intersect each other at point O. The degree measure of ∠MON is:",
+   "hi": "ΔPMN में, ∠P = 76° है। M और N पर बाह्य कोणों के समद्विभाजक एक दूसरे को बिंदु O पर प्रतिच्छेद करते हैं। ∠MON का अंश में माप कितना है?"
+  },
+  "options": {
+   "en": [
+    "128°",
+    "38°",
+    "104°",
+    "52°"
+   ],
+   "hi": [
+    "128°",
+    "38°",
+    "104°",
+    "52°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Exterior bisector angle formula",
+   "keyConcept": "∠MON = 90° − ∠P/2",
+   "en": "∠MON = 90° − 76°/2 = 90°−38° = 52°.",
+   "hi": "∠MON = 90° − 76°/2 = 90°−38° = 52° होता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 41,
+  "setNo": 3,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A triangular field has sides measuring 42 cm, 34 cm and 20 cm. What is the length of the altitude corresponding to the longest side?",
+   "hi": "एक त्रिभुजाकार मैदान की भुजाएँ 42 cm, 34 cm और 20 cm हैं। सबसे लंबी भुजा के संगत शीर्ष लंब (altitude) की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "18 cm",
+    "16 cm",
+    "20 cm",
+    "15 cm"
+   ],
+   "hi": [
+    "18 cm",
+    "16 cm",
+    "20 cm",
+    "15 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Heron area, then altitude = 2Area/base",
+   "keyConcept": "Heron's formula; altitude = 2Δ/base",
+   "en": "s = 48, area = √(48×6×14×28) = 336 cm²; altitude on 42 cm side = 2×336/42 = 16 cm.",
+   "hi": "s = 48, क्षेत्रफल = √(48×6×14×28) = 336 cm²; 42 cm भुजा पर शीर्षलंब = 2×336/42 = 16 cm है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 31,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The area of a triangle is 61.5 m2. If one of its sides is 12.3 m, find the length of the perpendicular dropped on that side from the opposite vertex.",
+   "hi": "एक त्रिभुज का क्षेत्रफल 61.5 m2 है। यदि इसकी एक भुजा 12.3 m है, तो सम्मुख शीर्ष से उस भुजा पर डाले गए लंब की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11 m",
+    "11.5 m",
+    "10 m",
+    "10.5 m"
+   ],
+   "hi": [
+    "11 m",
+    "11.5 m",
+    "10 m",
+    "10.5 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Altitude = 2Area/base",
+   "keyConcept": "Area = ½×base×altitude",
+   "en": "Altitude = 2×61.5/12.3 = 10 m.",
+   "hi": "शीर्षलंब = 2×61.5/12.3 = 10 m है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 50,
+  "setNo": 4,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A triangle has sides of lengths 7 cm, 9 cm and 12 cm. Find its area.",
+   "hi": "एक त्रिभुज की भुजाओं की लंबाई 7 cm, 9 cm और 12 cm है। इसका क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "19√7 cm²",
+    "14√5 cm²",
+    "18√13 cm²",
+    "16√3 cm²"
+   ],
+   "hi": [
+    "19√7 cm²",
+    "14√5 cm²",
+    "18√13 cm²",
+    "16√3 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Apply Heron's formula",
+   "keyConcept": "Heron: s=14, area=√(s(s−a)(s−b)(s−c))",
+   "en": "Area = √(14×7×5×2) = √980 = 14√5 cm².",
+   "hi": "क्षेत्रफल = √(14×7×5×2) = √980 = 14√5 cm² है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 33,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A field in the shape of a trapezium has parallel sides of 60 m and 77 m. The non-parallel sides are 25 m and 26 m. What is the area of the field?",
+   "hi": "एक समलंब चतुर्भुज के आकार के मैदान की समांतर भुजाएँ 60 m और 77 m हैं। असमांतर भुजाएँ 25 m और 26 m हैं। मैदान का क्षेत्रफल कितना है?"
+  },
+  "options": {
+   "en": [
+    "1,720 m2",
+    "1,524 m2",
+    "1,644 m2",
+    "1,812 m2"
+   ],
+   "hi": [
+    "1,720 m2",
+    "1,524 m2",
+    "1,644 m2",
+    "1,812 m2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Find height via triangle of side difference",
+   "keyConcept": "Trapezium area = ½(sum of parallel sides)×h",
+   "en": "Difference of parallel sides 17 with sides 25, 26 gives triangle area 204 and height 24 m; trapezium area = ½×137×24 = 1644 m².",
+   "hi": "समांतर भुजाओं का अंतर 17 और भुजाएँ 25, 26 से त्रिभुज क्षेत्रफल 204 और ऊँचाई 24 m मिलती है; समलंब क्षेत्रफल = ½×137×24 = 1644 m² है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 34,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 4: 8, and the lengths of C and B are in the ratio 10: 18. If the difference between the lengths of A and C is 48 cm, determine the total length (in cm) of the metal rod.",
+   "hi": "एक धातु छड़ को तीन भागों, A, B और C, में विभाजित किया गया है। A और B की लंबाइयों का अनुपात 4 : 8 है, और C और B की लंबाइयों का अनुपात 10 : 18 है। यदि A और C की लंबाइयों के बीच का अंतर 48 cm है, तो धातु छड़ की कुल लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1764",
+    "1776",
+    "1798",
+    "1782"
+   ],
+   "hi": [
+    "1764",
+    "1776",
+    "1798",
+    "1782"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Make B common in both ratios",
+   "keyConcept": "Combine ratios via common term",
+   "en": "A:B = 9:18 and C:B = 10:18, so A:B:C = 9:18:10; C−A = 1 part = 48 cm, total = 37×48 = 1776 cm.",
+   "hi": "A:B = 9:18 और C:B = 10:18 है, इसलिए A:B:C = 9:18:10; C−A = 1 भाग = 48 cm, कुल = 37×48 = 1776 cm है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 48,
+  "setNo": 5,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A point on the ground is at a distance equal to √3 times the height of a building from its base. What is the angle (in degrees) formed between the line joining the point to the top of the building and the ground?",
+   "hi": "भूमि पर स्थित एक बिंदु, किसी इमारत के आधार से इमारत की ऊँचाई के √3 गुने के बराबर दूरी पर है। बिंदु को इमारत के शीर्ष से जोड़ने वाली रेखा और भूमि के बीच बना कोण (डिग्री में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "30°",
+    "90°",
+    "45°"
+   ],
+   "hi": [
+    "60°",
+    "30°",
+    "90°",
+    "45°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "tan of angle = height/distance",
+   "keyConcept": "tanθ = 1/√3 ⇒ θ=30°",
+   "en": "tanθ = height/(√3×height) = 1/√3, so θ = 30°.",
+   "hi": "tanθ = ऊँचाई/(√3×ऊँचाई) = 1/√3 है, इसलिए θ = 30° है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 39,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The diagonals of a rhombus are in the ratio 3: 4, and the perimeter is 100 cm. Find the area (in cm2) of the rhombus.",
+   "hi": "एक समचतुर्भुज के विकर्णों का अनुपात 3 : 4 है और परिमाप 100 cm है। समचतुर्भुज का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "625",
+    "600",
+    "550",
+    "650"
+   ],
+   "hi": [
+    "625",
+    "600",
+    "550",
+    "650"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use rhombus side and diagonals",
+   "keyConcept": "Area = d₁d₂/2; side² = (d₁/2)²+(d₂/2)²",
+   "en": "Side = 100/4 = 25 cm. With diagonals 3x, 4x, (1.5x)²+(2x)² = 25² gives x = 10, so area = 30×40/2 = 600 cm².",
+   "hi": "भुजा = 25 सेमी। विकर्ण 3x, 4x से x = 10, क्षेत्रफल = 30×40/2 = 600 सेमी²।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 46,
+  "setNo": 6,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9: 14, while the lengths of C and B are in the ratio 10: 13. If the difference between the lengths of A and C is 23 cm, find the total length (in cm) of the metal rod.",
+   "hi": "धातु की एक छड़ को तीन भागों, A, B और C में विभाजित किया गया है। A और B की लंबाई 9 : 14 के अनुपात में है, जबकि C और B की लंबाई 10 : 13 के अनुपात में है। यदि A और C की लंबाई में अंतर 23 cm है, तो धातु की छड़ की कुल लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "429",
+    "455",
+    "439",
+    "424"
+   ],
+   "hi": [
+    "429",
+    "455",
+    "439",
+    "424"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Make B common in ratios",
+   "keyConcept": "A:B = 9:14 and C:B = 10:13 → A:B:C = 117:182:140",
+   "en": "C−A = 23 units = 23 cm, so 1 unit = 1 cm. Total = 117+182+140 = 439 cm.",
+   "hi": "C−A = 23 भाग = 23 सेमी, 1 भाग = 1 सेमी। कुल लंबाई = 439 सेमी।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 26,
+  "setNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A ladder is leaning against a wall, making an angle of 60° with the ground. If the foot of the ladder is 5 m away from the wall, find the length of the ladder.",
+   "hi": "एक सीढ़ी दीवार के सहारे ज़मीन से 60° का कोण बनाते हुए टिकी हुई है। यदि सीढ़ी का निचला हिस्सा दीवार से 5 m दूर है, तो सीढ़ी की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12 m",
+    "15 m",
+    "20 m",
+    "10 m"
+   ],
+   "hi": [
+    "12 m",
+    "15 m",
+    "20 m",
+    "10 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use cosine in right triangle",
+   "keyConcept": "cos60° = adjacent/hypotenuse = 5/ladder",
+   "en": "cos60° = 1/2 = 5/ladder, so ladder length = 10 m.",
+   "hi": "cos60° = 1/2 = 5/सीढ़ी, इसलिए सीढ़ी 10 मीटर है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 33,
+  "setNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The perimeter (in cm) of a right-angled triangle whose sides that make the right angle are 18 cm and 24 cm, is:",
+   "hi": "उस समकोण त्रिभुज का परिमाप (cm में) ज्ञात कीजिए, जिसकी समकोण बनाने वाली भुजाएं 18 cm और 24 cm हैं।"
+  },
+  "options": {
+   "en": [
+    "79",
+    "60",
+    "72",
+    "68"
+   ],
+   "hi": [
+    "79",
+    "60",
+    "72",
+    "68"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Pythagoras then perimeter",
+   "keyConcept": "Hypotenuse = √(18²+24²) = 30",
+   "en": "Perimeter = 18 + 24 + 30 = 72 cm.",
+   "hi": "कर्ण 30 सेमी, परिमाप = 18+24+30 = 72 सेमी।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 37,
+  "setNo": 7,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 13.5°. If the ratio of ∠P to ∠Q is 4: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 13.5° है। यदि ∠P और ∠Q का अनुपात 4 : 5 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "8°",
+    "4°",
+    "3°",
+    "5°"
+   ],
+   "hi": [
+    "8°",
+    "4°",
+    "3°",
+    "5°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use quadrilateral angle sum",
+   "keyConcept": "∠STR = 180° − (∠R+∠S)/2",
+   "en": "13.5° gives ∠R+∠S = 333°, so ∠P+∠Q = 27° in ratio 4:5, difference = 3°.",
+   "hi": "∠P+∠Q = 27°, अनुपात 4:5, अंतर 3°।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 27,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 75 cm, 34 cm and 61 cm. What is the length of its altitude corresponding to the side with the length of 34 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 75 cm, 34 cm और 61 cm हैं। 34 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "68 cm",
+    "20 cm",
+    "60 cm",
+    "63 cm"
+   ],
+   "hi": [
+    "68 cm",
+    "20 cm",
+    "60 cm",
+    "63 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Heron area then altitude",
+   "keyConcept": "s = 85; area = 1020 cm²; altitude = 2×area/base",
+   "en": "Area by Heron = √[85×10×51×24] = 1020 cm², altitude on 34 cm side = 2040/34 = 60 cm.",
+   "hi": "क्षेत्रफल 1020 सेमी², ऊँचाई = 2040/34 = 60 सेमी।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 32,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A 24-metre-long wire is broken into three pieces. The largest piece has length thrice the length of the smallest piece. The difference between lengths of two larger pieces is equal to the difference between the lengths of two smaller pieces. The length of the largest piece is ____ metres.",
+   "hi": "24-मीटर-लंबे एक तार को तीन टुकड़ों में विभाजित गया है। सबसे बड़े टुकड़े की लंबाई, सबसे छोटे टुकड़े की लंबाई की तीन गुनी है। दो बड़े टुकड़ों की लंबाई का अंतर, दो छोटे टुकड़ों की लंबाई के अंतर के बराबर है। सबसे बड़े टुकड़े की लंबाई मीटर में ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "18",
+    "15",
+    "12",
+    "10"
+   ],
+   "hi": [
+    "18",
+    "15",
+    "12",
+    "10"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Pieces in arithmetic progression",
+   "keyConcept": "Smallest a, middle 2a, largest 3a",
+   "en": "Equal differences make pieces a, 2a, 3a; sum 6a = 24, largest = 3a = 12 m.",
+   "hi": "टुकड़े a, 2a, 3a हैं; 6a = 24, सबसे बड़ा 12 मीटर।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 47,
+  "setNo": 8,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "There are two wooden sticks of length 57 m and 399 m, respectively. The sticks are to be cut into pieces of equal length. What is the greatest possible length of each stick?",
+   "hi": "क्रमशः 57 m और 399 m लंबाई वाली दो लकड़ी की छड़ें हैं। छड़ों को बराबर लंबाई वाले टुकड़ों में काटा जाना है। प्रत्येक छड़ की अधिकतम संभव लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "57 m",
+    "59 m",
+    "56 m",
+    "58 m"
+   ],
+   "hi": [
+    "57 m",
+    "59 m",
+    "56 m",
+    "58 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Greatest equal piece = HCF",
+   "keyConcept": "HCF(57, 399) = 57",
+   "en": "399 = 57×7, so HCF is 57 m, the greatest equal piece length.",
+   "hi": "HCF(57, 399) = 57 मीटर।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 44,
+  "setNo": 9,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The diagonals of a quadrilateral are perpendicular bisectors of each other. If the length of one diagonal is 8 cm and the area of the quadrilateral is 48 cm2, find the length (in cm) of the other diagonal.",
+   "hi": "एक चतुर्भुज के विकर्ण एक-दूसरे के लंबवत समद्विभाजक हैं। यदि एक विकर्ण की लंबाई 8 cm है और चतुर्भुज का क्षेत्रफल 48 cm2 है, तो दूसरे विकर्ण की लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14",
+    "10",
+    "12",
+    "8"
+   ],
+   "hi": [
+    "14",
+    "10",
+    "12",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Area from diagonals",
+   "keyConcept": "Area = d₁d₂/2 (perpendicular diagonals)",
+   "en": "48 = 8×d₂/2 gives other diagonal d₂ = 12 cm.",
+   "hi": "48 = 8×d₂/2 से d₂ = 12 सेमी।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 44,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 41 cm, 21 cm, and 50 cm. What is the length of its altitude corresponding to the side with a length of 21 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 41 cm, 21 cm और 50 cm हैं। 21 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "54 cm",
+    "22 cm",
+    "85 cm",
+    "40 cm"
+   ],
+   "hi": [
+    "54 cm",
+    "22 cm",
+    "85 cm",
+    "40 cm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron area then altitude",
+   "keyConcept": "s = 56; area = 420 cm²",
+   "en": "Area = √[56×15×35×6] = 420 cm², altitude on 21 cm = 840/21 = 40 cm.",
+   "hi": "क्षेत्रफल 420 सेमी², ऊँचाई 40 सेमी।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 48,
+  "setNo": 10,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The perimeter of an equilateral triangle is three-fifth of the perimeter of a square of diagonal 16√2 cm. Find the ratio between the area of the triangle and the area of the square.",
+   "hi": "एक समबाहु त्रिभुज का परिमाप, 16√2 cm विकर्ण वाले एक वर्ग के परिमाप का तीन-पाँचवाँ भाग है। त्रिभुज के क्षेत्रफल और वर्ग के क्षेत्रफल के बीच अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3√2 : 16",
+    "2√3 : 11",
+    "4√3 : 25",
+    "3√5 : 26"
+   ],
+   "hi": [
+    "3√2 : 16",
+    "2√3 : 11",
+    "4√3 : 25",
+    "3√5 : 26"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Find sides then areas",
+   "keyConcept": "Square side 16 cm; triangle side 12.8 cm",
+   "en": "Square area = 256 cm²; triangle area = (√3/4)×12.8², ratio = 4√3:25.",
+   "hi": "क्षेत्रफल अनुपात 4√3:25 है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 45,
+  "setNo": 11,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at point T (inside the quadrilateral) and ∠STR = 24°. If the ratio of ∠P to ∠Q is 3: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 24° है। यदि ∠P और ∠Q का अनुपात 3 : 5 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "11°",
+    "12°",
+    "17°",
+    "15°"
+   ],
+   "hi": [
+    "11°",
+    "12°",
+    "17°",
+    "15°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use angle at T relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = (∠P+∠Q)/2 = 24° ⇒ ∠P+∠Q = 48°. With ratio 3:5, difference = 48×2/8 = 12°.",
+   "hi": "∠STR = (∠P+∠Q)/2 = 24° ⇒ ∠P+∠Q = 48°। अनुपात 3:5 पर अंतर = 48×2/8 = 12°।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 39,
+  "setNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 120 cm, 174 cm, and 126 cm. What is its area (in cm2)?",
+   "hi": "एक त्रिभुज की भुजाएँ 120 cm, 174 cm और 126 cm हैं। इसका क्षेत्रफल (cm2 में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "7561",
+    "7552",
+    "7560",
+    "7570"
+   ],
+   "hi": [
+    "7561",
+    "7552",
+    "7560",
+    "7570"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Heron's formula",
+   "keyConcept": "Triangle area",
+   "en": "s=(120+174+126)/2=210; area=√[210×90×36×84]=7560 cm².",
+   "hi": "s=(120+174+126)/2=210; क्षेत्रफल=√[210×90×36×84]=7560 cm²।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 46,
+  "setNo": 12,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Which of the following sets of numbers can form the sides of a triangle?",
+   "hi": "निम्नलिखित में से संख्याओं का कौन-सा समूह त्रिभुज की भुजाएँ बना सकता है?"
+  },
+  "options": {
+   "en": [
+    "{5 cm, 6 cm, 11 cm}",
+    "{10 cm, 8 cm, 2 cm}",
+    "{8 cm, 9 cm, 4 cm}",
+    "{9 cm, 12 cm, 22 cm}"
+   ],
+   "hi": [
+    "{5 cm, 6 cm, 11 cm}",
+    "{10 cm, 8 cm, 2 cm}",
+    "{8 cm, 9 cm, 4 cm}",
+    "{9 cm, 12 cm, 22 cm}"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Triangle inequality",
+   "keyConcept": "Triangle sides",
+   "en": "Only 8,9,4 satisfies sum of two smaller sides > largest (8+4>9); others fail or are degenerate.",
+   "hi": "केवल 8,9,4 में दो छोटी भुजाओं का योग सबसे बड़ी से अधिक है (8+4>9); अन्य असफल या अपभ्रष्ट हैं।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 35,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The lengths of the two diagonals of a rhombus are 10 cm and 24 cm. Find the length of its perimeter (in cm).",
+   "hi": "एक समचतुर्भुज के दो विकर्णों की लंबाई 10 cm और 24 cm है। इसके परिमाप की लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "52",
+    "26",
+    "34",
+    "13"
+   ],
+   "hi": [
+    "52",
+    "26",
+    "34",
+    "13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Side from half-diagonals",
+   "keyConcept": "Rhombus perimeter",
+   "en": "Half-diagonals 5 and 12 give side √(25+144)=13 cm; perimeter = 4×13 = 52 cm.",
+   "hi": "अर्ध-विकर्ण 5 और 12 से भुजा √(25+144)=13 cm; परिमाप = 4×13 = 52 cm।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 38,
+  "setNo": 13,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 30 cm, 63 cm, and 51 cm. What is the length of its altitude corresponding to the side with a length of 63 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 30 cm, 63 cm और 51 cm हैं। 63 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "57 cm",
+    "24 cm",
+    "48 cm",
+    "3 cm"
+   ],
+   "hi": [
+    "57 cm",
+    "24 cm",
+    "48 cm",
+    "3 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Area by Heron, altitude=2Area/base",
+   "keyConcept": "Triangle altitude",
+   "en": "s=72, area=√(72×42×9×21)=756 cm². Altitude to 63 cm side = 2×756/63 = 24 cm.",
+   "hi": "s=72, क्षेत्रफल=√(72×42×9×21)=756 cm²। 63 cm भुजा पर शीर्षलंब = 2×756/63 = 24 cm।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 40,
+  "setNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 148 cm, 57 cm, and 175 cm. What is the length (in cm) of its altitude corresponding to the side with a length of 57 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 148 cm, 57 cm और 175 cm हैं। 57 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई की लंबाई (cm में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "177",
+    "121",
+    "188",
+    "140"
+   ],
+   "hi": [
+    "177",
+    "121",
+    "188",
+    "140"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Area by Heron, altitude=2Area/base",
+   "keyConcept": "Triangle altitude",
+   "en": "s=190, area=√(190×42×133×15)=3990 cm². Altitude to 57 cm = 2×3990/57 = 140 cm.",
+   "hi": "s=190, क्षेत्रफल=√(190×42×133×15)=3990 cm²। 57 cm पर शीर्षलंब = 2×3990/57 = 140 cm।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 48,
+  "setNo": 15,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a triangle XYZ, ∠X − ∠Y = 40° and ∠Y − ∠Z = 25°. The ratio of ∠Z to ∠X − ∠Y is:",
+   "hi": "एक त्रिभुज XYZ में, ∠X − ∠Y = 40° और ∠Y − ∠Z = 25° है। ∠Z का ∠X − ∠Y से अनुपात कितना है?"
+  },
+  "options": {
+   "en": [
+    "4 : 5",
+    "1 : 5",
+    "2 : 3",
+    "3 : 4"
+   ],
+   "hi": [
+    "4 : 5",
+    "1 : 5",
+    "2 : 3",
+    "3 : 4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Express angles in terms of Y",
+   "keyConcept": "Triangle angles",
+   "en": "X=Y+40, Z=Y−25; sum 3Y+15=180 ⇒ Y=55, Z=30. Ratio Z:(X−Y)=30:40=3:4.",
+   "hi": "X=Y+40, Z=Y−25; योग 3Y+15=180 ⇒ Y=55, Z=30। अनुपात Z:(X−Y)=30:40=3:4।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 26,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The length of each of the two equal sides of an isosceles triangle is 78 cm, and the length of its base is 60 cm. Find the area (in cm2) of the triangle.",
+   "hi": "एक समद्विबाहु त्रिभुज की दो बराबर भुजाओं में से प्रत्येक की लंबाई 78 cm है और इसके आधार की लंबाई 60 cm है। त्रिभुज का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2165",
+    "2175",
+    "2158",
+    "2160"
+   ],
+   "hi": [
+    "2165",
+    "2175",
+    "2158",
+    "2160"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use area = (b/4)√(4a² − b²) for an isosceles triangle.",
+   "keyConcept": "Isosceles triangle area",
+   "en": "Area = (60/4)√(4×78² − 60²) = 15×√(24336 − 3600) = 15×144 = 2160 cm².",
+   "hi": "क्षेत्रफल = (60/4)√(4×78² − 60²) = 15×√(24336 − 3600) = 15×144 = 2160 cm²।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 31,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 102 cm, 154 cm, and 80 cm. What is the length (in cm) of its altitude corresponding to the side with a length of 154 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 102 cm, 154 cm और 80 cm हैं। 154 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई (cm में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "15",
+    "48",
+    "94"
+   ],
+   "hi": [
+    "3",
+    "15",
+    "48",
+    "94"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Find area by Heron's formula, then altitude = 2×area/base.",
+   "keyConcept": "Heron's formula and altitude",
+   "en": "s = 168 cm, so area = √(168×66×14×88) = 3696 cm². Altitude on the 154 cm side = 2×3696/154 = 48 cm.",
+   "hi": "s = 168 cm, अतः क्षेत्रफल = √(168×66×14×88) = 3696 cm²। 154 cm भुजा पर शीर्षलंब = 2×3696/154 = 48 cm।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 44,
+  "setNo": 16,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The vertices of a quadrilateral are A(2,3), B(5,7), C(10,6), and D(7,2). Find the area of the quadrilateral ABCD.",
+   "hi": "एक चतुर्भुज के शीर्ष A(2,3), B(5,7), C(10,6) और D(7,2) हैं। चतुर्भुज ABCD का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25 sq. units",
+    "20 sq. units",
+    "23 sq. units",
+    "28 sq. units"
+   ],
+   "hi": [
+    "25 वर्ग इकाई",
+    "20 वर्ग इकाई",
+    "23 वर्ग इकाई",
+    "28 वर्ग इकाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use the shoelace formula.",
+   "keyConcept": "Area of quadrilateral (coordinates)",
+   "en": "By the shoelace formula, area = ½|85 − 131| = 23 sq. units.",
+   "hi": "शूलेस सूत्र से क्षेत्रफल = ½|85 − 131| = 23 वर्ग इकाई।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 39,
+  "setNo": 17,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "What is the length of the altitude (in cm) to the side QR of a triangle PQR with side PQ = 25 cm, PR = 25 cm and QR = 40 cm?",
+   "hi": "एक त्रिभुज PQR की भुजा QR पर शीर्षलम्ब की लम्बाई (cm में) क्या है, जिसकी भुजा PQ = 25 cm, PR = 25 cm और QR = 40 cm है?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "24",
+    "15",
+    "27"
+   ],
+   "hi": [
+    "18",
+    "24",
+    "15",
+    "27"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Altitude bisects the base of an isosceles triangle.",
+   "keyConcept": "Isosceles triangle altitude",
+   "en": "The altitude to QR bisects it into 20 cm and 20 cm. Altitude = √(25² − 20²) = √225 = 15 cm.",
+   "hi": "QR पर शीर्षलंब उसे 20 cm और 20 cm में बाँटता है। शीर्षलंब = √(25² − 20²) = √225 = 15 cm।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 29,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 32.5°. If the ratio of ∠P to ∠Q is 6: 7, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 32.5° है। यदि ∠P और ∠Q का अनुपात 6 : 7 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "9°",
+    "4°",
+    "5°",
+    "1°"
+   ],
+   "hi": [
+    "9°",
+    "4°",
+    "5°",
+    "1°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use angle sum in triangle SRT and quadrilateral.",
+   "keyConcept": "Quadrilateral angles",
+   "en": "In ΔSRT, (∠R + ∠S)/2 = 180° − 32.5° = 147.5°, so ∠R + ∠S = 295° and ∠P + ∠Q = 65°. With ratio 6:7, ∠P = 30°, ∠Q = 35°, difference = 5°.",
+   "hi": "ΔSRT में (∠R + ∠S)/2 = 180° − 32.5° = 147.5°, अतः ∠R + ∠S = 295° और ∠P + ∠Q = 65°। अनुपात 6:7 से ∠P = 30°, ∠Q = 35°, अंतर = 5°।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "setNo": 18,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The difference in the measures of two complementary angles is 22°. Find the measure of the bigger angle.",
+   "hi": "दो पूरक कोणों के मापों में 22° का अंतर है। बड़े कोण का माप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "52°",
+    "65°",
+    "56°",
+    "50°"
+   ],
+   "hi": [
+    "52°",
+    "65°",
+    "56°",
+    "50°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Complementary angles sum to 90°.",
+   "keyConcept": "Complementary angles",
+   "en": "Let angles be a and a + 22; a + a + 22 = 90 gives a = 34°. Bigger angle = 56°.",
+   "hi": "माना कोण a और a + 22 हैं; a + a + 22 = 90 से a = 34°। बड़ा कोण = 56°।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 45,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 40°. If the ratio of ∠P to ∠Q is 3: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 40° है। यदि ∠P और ∠Q का अनुपात 3 : 5 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "17°",
+    "21°",
+    "20°",
+    "24°"
+   ],
+   "hi": [
+    "17°",
+    "21°",
+    "20°",
+    "24°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use angle sum in triangle SRT and quadrilateral.",
+   "keyConcept": "Quadrilateral angles",
+   "en": "(∠R + ∠S)/2 = 180° − 40° = 140°, so ∠P + ∠Q = 80°. With ratio 3:5, ∠P = 30°, ∠Q = 50°, difference = 20°.",
+   "hi": "(∠R + ∠S)/2 = 180° − 40° = 140°, अतः ∠P + ∠Q = 80°। अनुपात 3:5 से ∠P = 30°, ∠Q = 50°, अंतर = 20°।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 48,
+  "setNo": 19,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "From the top of a 42 m high building, the angle of depression of a man on the ground is 30°. How far is the man from the base of the building? (Take √3 = 1.7321 and round off your answer to two decimal places)",
+   "hi": "42 m ऊँची इमारत के शीर्ष से, ज़मीन पर एक आदमी का अवनमन कोण 30° है। वह आदमी इमारत के आधार से कितनी दूरी पर है? (√3 = 1.7321 लें और अपने उत्तर को दो दशमलव स्थानों तक पूर्णांकित करें)"
+  },
+  "options": {
+   "en": [
+    "77.75 m",
+    "79.25 m",
+    "74.25 m",
+    "72.75 m"
+   ],
+   "hi": [
+    "77.75 m",
+    "79.25 m",
+    "74.25 m",
+    "72.75 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use tan 30° = height/distance.",
+   "keyConcept": "Heights and distances",
+   "en": "Distance = 42/tan 30° = 42√3 ≈ 42 × 1.7321 = 72.75 m.",
+   "hi": "दूरी = 42/tan 30° = 42√3 ≈ 42 × 1.7321 = 72.75 m।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 26,
+  "setNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A regular hexagonal tile has a side length of 6 cm. The tile is divided into 6 equilateral triangles by drawing lines from the centre to each vertex. If 3 alternate triangles are painted blue, what is the total blue painted area (rounded off to two decimal places)?",
+   "hi": "एक सम षट्कोणीय टाइल की एक भुजा की लंबाई 6 cm है। टाइल को केंद्र से प्रत्येक शीर्ष तक रेखाएँ खींचकर 6 समबाहु त्रिभुजों में विभाजित किया गया है। यदि 3 एकांतर त्रिभुजों को नीले रंग से रंगा गया है, तो नीले रंग से रंगा गया कुल क्षेत्रफल (दो दशमलव स्थानों तक पूर्णांकित) कितना है?"
+  },
+  "options": {
+   "en": [
+    "46.77 cm2",
+    "44.77 cm2",
+    "47.27 cm2",
+    "45.27 cm2"
+   ],
+   "hi": [
+    "46.77 cm2",
+    "44.77 cm2",
+    "47.27 cm2",
+    "45.27 cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Area of one equilateral triangle = (√3/4)×side².",
+   "keyConcept": "Regular hexagon area",
+   "en": "Each triangle has area (√3/4)×6² = 9√3 cm². Three triangles give 27√3 ≈ 46.77 cm².",
+   "hi": "प्रत्येक त्रिभुज का क्षेत्रफल (√3/4)×6² = 9√3 cm² है। तीन त्रिभुजों का क्षेत्रफल 27√3 ≈ 46.77 cm² है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 30,
+  "setNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 36°. If the ratio of ∠P to ∠Q is 2: 7, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 36° है। यदि ∠P और ∠Q का अनुपात 2 : 7 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "43°",
+    "40°",
+    "45°",
+    "39°"
+   ],
+   "hi": [
+    "43°",
+    "40°",
+    "45°",
+    "39°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use angle sum in triangle SRT and quadrilateral.",
+   "keyConcept": "Quadrilateral angles",
+   "en": "(∠R + ∠S)/2 = 180° − 36° = 144°, so ∠P + ∠Q = 72°. With ratio 2:7, ∠P = 16°, ∠Q = 56°, difference = 40°.",
+   "hi": "(∠R + ∠S)/2 = 180° − 36° = 144°, अतः ∠P + ∠Q = 72°। अनुपात 2:7 से ∠P = 16°, ∠Q = 56°, अंतर = 40°।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 36,
+  "setNo": 20,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 45 cm, 28 cm, and 53 cm. What is its area (in cm2)?",
+   "hi": "एक त्रिभुज की भुजाएँ 45 cm, 28 cm और 53 cm हैं। इसका क्षेत्रफल (cm2 में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "624",
+    "623",
+    "630",
+    "603"
+   ],
+   "hi": [
+    "624",
+    "623",
+    "630",
+    "603"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use Heron's formula.",
+   "keyConcept": "Heron's formula",
+   "en": "s = (45 + 28 + 53)/2 = 63 cm. Area = √(63×18×35×10) = √396900 = 630 cm².",
+   "hi": "s = (45 + 28 + 53)/2 = 63 cm। क्षेत्रफल = √(63×18×35×10) = √396900 = 630 cm²।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 30,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 85 cm, 13 cm, and 84 cm. What is the length of its altitude corresponding to the side with a length of 13 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 85 cm, 13 cm और 84 cm हैं। 13 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "101 cm",
+    "55 cm",
+    "84 cm",
+    "126 cm"
+   ],
+   "hi": [
+    "101 cm",
+    "55 cm",
+    "84 cm",
+    "126 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Heron / Pythagoras",
+   "keyConcept": "Right triangle area",
+   "en": "13-84-85 is right-angled, area = ½×13×84; altitude on side 13 = 84 cm.",
+   "hi": "13-84-85 समकोण त्रिभुज है, क्षेत्रफल = ½×13×84; भुजा 13 पर शीर्षलंब = 84 cm।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 50,
+  "setNo": 21,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A 20-metre-tall building has an observer at the top looking at a point on the ground. If the line of sight to that point makes a downward-facing angle of 45°, what is the horizontal distance from the building's base to that point?",
+   "hi": "एक 20 m ऊँची इमारत के शीर्ष पर खड़ा एक पर्यवेक्षक ज़मीन पर एक बिंदु को देख रहा है। यदि उस बिंदु तक दृष्टि रेखा नीचे की ओर 45° का कोण बनाती है, तो इमारत के आधार से उस बिंदु तक क्षैतिज दूरी कितनी है?"
+  },
+  "options": {
+   "en": [
+    "10 m",
+    "40 m",
+    "20√2 m",
+    "20 m"
+   ],
+   "hi": [
+    "10 m",
+    "40 m",
+    "20√2 m",
+    "20 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "tan 45° = height/distance",
+   "en": "tan45°=1, so horizontal distance = height = 20 m.",
+   "hi": "tan45°=1, अतः क्षैतिज दूरी = ऊँचाई = 20 m।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 50,
+  "setNo": 22,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a triangle with sides 12 units, 5 units and 13 units, the perpendiculars are drawn from all vertices. The length of the smallest perpendicular (in units) is:",
+   "hi": "12 इकाई, 5 इकाई और 13 इकाई भुजाओं वाले एक त्रिभुज में, सभी शीर्षों से लंब खींचे गए हैं। सबसे छोटे लंब की लंबाई (इकाइयों में) है।"
+  },
+  "options": {
+   "en": [
+    "60/13",
+    "40/13",
+    "50/13",
+    "73/13"
+   ],
+   "hi": [
+    "60/13",
+    "40/13",
+    "50/13",
+    "73/13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Triangle altitude",
+   "keyConcept": "Altitude = 2Area/base",
+   "en": "5-12-13 right triangle, area 30; smallest altitude is on longest side: 60/13 units.",
+   "hi": "5-12-13 समकोण त्रिभुज, क्षेत्रफल 30; सबसे छोटा शीर्षलंब सबसे लंबी भुजा पर: 60/13 इकाई।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 40,
+  "setNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 75 cm, 44 cm, and 35 cm. What is the length of its altitude corresponding to the side with a length of 44 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 75 cm, 44 cm और 35 cm हैं। 44 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "21 cm",
+    "26 cm",
+    "45 cm",
+    "50 cm"
+   ],
+   "hi": [
+    "21 cm",
+    "26 cm",
+    "45 cm",
+    "50 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron's formula",
+   "keyConcept": "Triangle area/altitude",
+   "en": "s=77, area = √(77×2×33×42) = 462 cm²; altitude on 44 cm = 2×462/44 = 21 cm.",
+   "hi": "s=77, क्षेत्रफल = √(77×2×33×42) = 462 cm²; 44 cm पर शीर्षलंब = 2×462/44 = 21 cm।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 45,
+  "setNo": 23,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Consider two triangles, ABC and XYZ. In triangle ABC, the base is 21 cm and the other two sides are 17 cm and 10 cm, respectively. In triangle XYZ, the base is two-thirds the base of triangle ABC and has an altitude of 5 cm. Find the sum of the areas of triangles ABC and XYZ.",
+   "hi": "दो त्रिभुजों, ABC और XYZ का संदर्भ लीजिए। त्रिभुज ABC का आधार 21 cm है और अन्य दो भुजाएँ क्रमशः 17 cm और 10 cm हैं। त्रिभुज XYZ का आधार त्रिभुज ABC के आधार का दो-तिहाई है और इसकी ऊँ चाई 5 cm है। त्रिभुज ABC और XYZ के क्षेत्रफलों का योगफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "124.5 cm2",
+    "136.5 cm2",
+    "119 cm2",
+    "108 cm2"
+   ],
+   "hi": [
+    "124.5 cm2",
+    "136.5 cm2",
+    "119 cm2",
+    "108 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Triangle areas",
+   "keyConcept": "Heron + ½×base×height",
+   "en": "ABC: s=24, area 84 cm²; XYZ: base 14, area ½×14×5=35 cm²; sum = 119 cm².",
+   "hi": "ABC: s=24, क्षेत्रफल 84 cm²; XYZ: आधार 14, क्षेत्रफल 35 cm²; योग = 119 cm²।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Quadrilateral ABCD has sides AB = 9 m, BC = 12 m, CD = 14 m and DA = 13 m, taken in order. If ∠ABC = 90°, find the area (in m2) of quadrilateral ABCD.",
+   "hi": "चतुर्भुज ABCD की भुजाएँ AB = 9 m, BC = 12 m, CD = 14 m और DA = 13 m हैं, जिन्हें क्रम से लिया गया है। यदि ∠ABC = 90° है, तो चतुर्भुज ABCD का क्षेत्रफल (m2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "135",
+    "138",
+    "148",
+    "128"
+   ],
+   "hi": [
+    "135",
+    "138",
+    "148",
+    "128"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Quadrilateral area",
+   "keyConcept": "Split by diagonal AC",
+   "en": "AC = 15 m; area ABC = 54 m², area ACD (15,14,13) = 84 m²; total 138 m².",
+   "hi": "AC = 15 m; क्षेत्रफल ABC = 54 m², ACD (15,14,13) = 84 m²; कुल 138 m²।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 47,
+  "setNo": 24,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In an equilateral triangle ABC of side 18 cm, what is the sum (in cm) of the perpendicular distances of the centroid G from the sides of the triangle?",
+   "hi": "18 cm भुजा वाले एक समबाहु त्रिभुज ABC में, त्रिभुज की भुजाओं से केन्द्रक G की लंबवत दूरियों का योग (cm में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "9√3",
+    "3√3",
+    "6√3",
+    "12√3"
+   ],
+   "hi": [
+    "9√3",
+    "3√3",
+    "6√3",
+    "12√3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Centroid distance",
+   "keyConcept": "Altitude/3 each side",
+   "en": "Altitude = 9√3 cm; centroid is altitude/3 = 3√3 from each side, sum = 9√3 cm.",
+   "hi": "शीर्षलंब = 9√3 cm; केंद्रक प्रत्येक भुजा से 3√3 दूर है, योग = 9√3 cm।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 43,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 146 cm, 96 cm, and 110 cm. What is its area (in cm2)?",
+   "hi": "एक त्रिभुज की भुजाएं 146 cm, 96 cm और 110 cm हैं। इसका क्षेत्रफल (cm2 में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "5296",
+    "5280",
+    "5290",
+    "5275"
+   ],
+   "hi": [
+    "5296",
+    "5280",
+    "5290",
+    "5275"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Heron's formula",
+   "keyConcept": "Triangle area",
+   "en": "s=176; area = √(176×30×80×66) = 5280 cm².",
+   "hi": "s=176; क्षेत्रफल = √(176×30×80×66) = 5280 cm²।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "setNo": 25,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a △MNR, the sides MN and MR are extended to P and Q, respectively. The bisectors of ∠PNR and ∠QRN intersect at a point X. If ∠X = 75°, then the value of 2∠M is:",
+   "hi": "एक △MNR में, भुजाओं MN और MR को क्रमशः P और Q तक बढ़ाया गया है। ∠PNR और ∠QRN के समद्विभाजक एक बिंदु X पर प्रतिच्छेद करते हैं। यदि ∠X = 75° है, तो 2∠M का मान है:"
+  },
+  "options": {
+   "en": [
+    "56°",
+    "50°",
+    "60°",
+    "66°"
+   ],
+   "hi": [
+    "56°",
+    "50°",
+    "60°",
+    "66°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Exterior angle bisectors",
+   "keyConcept": "∠X = 90° − ∠M/2",
+   "en": "75° = 90° − ∠M/2 gives ∠M = 30°, so 2∠M = 60°.",
+   "hi": "75° = 90° − ∠M/2 से ∠M = 30°, अतः 2∠M = 60°।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 32,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "From the top of a building 72.1 m high, the angle of depression to a car on the ground is 45°. Find the distance of the car from the foot of the building.",
+   "hi": "72.1 m ऊँ ची इमारत के शीर्ष से, जमीन पर एक कार का अवनमन कोण 45° है। इमारत के पाद (foot) से कार की दूरी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "124.73 m",
+    "41.6 m",
+    "81.2 m",
+    "72.1 m"
+   ],
+   "hi": [
+    "124.73 m",
+    "41.6 m",
+    "81.2 m",
+    "72.1 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "tan 45° = 1",
+   "keyConcept": "Height and distance",
+   "en": "Distance = height/tan45° = 72.1/1 = 72.1 m.",
+   "hi": "दूरी = ऊँचाई/tan45° = 72.1/1 = 72.1 m।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 46,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A trapezium-shaped field has an area of 720 m2, and the perpendicular distance between its parallel sides is 16 m. If one of the parallel sides is 25% more than the other parallel side, then the length of the smaller parallel side is _____.",
+   "hi": "एक समलंबाकार मैदान का क्षेत्रफल 720 m2 है, और इसकी समांतर भुजाओं के बीच लंबवत दूरी 16 m है। यदि समांतर भुजाओं में से एक भुजा दूसरी समांतर भुजा से 25% अधिक है, तो छोटी समांतर भुजा की लंबाई _____ है।"
+  },
+  "options": {
+   "en": [
+    "30 m",
+    "50 m",
+    "40 m",
+    "60 m"
+   ],
+   "hi": [
+    "30 m",
+    "50 m",
+    "40 m",
+    "60 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Trapezium area formula",
+   "keyConcept": "Area of trapezium",
+   "en": "Let smaller side = x: ½(x+1.25x)×16 = 720 gives 2.25x = 90, so x = 40 m.",
+   "hi": "छोटी भुजा x मानें: ½(x+1.25x)×16 = 720 से 2.25x = 90, इसलिए x = 40 m।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 49,
+  "setNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Identify the correct set of angles of a triangle.",
+   "hi": "त्रिभुज के कोणों के सही समूह की पहचान करें।"
+  },
+  "options": {
+   "en": [
+    "{85°, 30°, 75°}",
+    "{120°, 35°, 25°}",
+    "{65°, 45°, 80°}",
+    "{95°, 40°, 85°}"
+   ],
+   "hi": [
+    "{85°, 30°, 75°}",
+    "{120°, 35°, 25°}",
+    "{65°, 45°, 80°}",
+    "{95°, 40°, 85°}"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Angle sum 180°",
+   "keyConcept": "Triangle angles",
+   "en": "120° + 35° + 25° = 180°, the only set satisfying the angle-sum property.",
+   "hi": "120° + 35° + 25° = 180°, यही एकमात्र समुच्चय कोण-योग गुण को संतुष्ट करता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 28,
+  "setNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 28°. If the ratio of ∠P to ∠Q is 3: 4, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 28° है। यदि ∠P और ∠Q का अनुपात 3 : 4 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "13°",
+    "6°",
+    "8°",
+    "3°"
+   ],
+   "hi": [
+    "13°",
+    "6°",
+    "8°",
+    "3°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Quadrilateral angle sum",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = 180° − (∠R+∠S)/2 = 28° gives ∠R+∠S = 304°, so ∠P+∠Q = 56° in ratio 3:4, difference = 8°.",
+   "hi": "∠STR = 180° − (∠R+∠S)/2 = 28° से ∠R+∠S = 304°, अतः ∠P+∠Q = 56° अनुपात 3:4 में, अंतर = 8°।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 40,
+  "setNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 71°. E is a point on BC such that ∠CAE = 57°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 71° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 57° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "76°",
+    "71°",
+    "68°",
+    "62°"
+   ],
+   "hi": [
+    "76°",
+    "71°",
+    "68°",
+    "62°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Exterior angle theorem",
+   "keyConcept": "Triangle angles",
+   "en": "∠C = 90°−71° = 19°; exterior ∠AEB = ∠C + ∠CAE = 19° + 57° = 76°.",
+   "hi": "∠C = 90°−71° = 19°; बाह्य ∠AEB = ∠C + ∠CAE = 19° + 57° = 76°।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 27,
+  "setNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 77 cm, 36 cm and 85 cm. What is the length of its altitude corresponding to the side with the length of 36 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 77 cm, 36 cm और 85 cm हैं। 36 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "89 cm",
+    "77 cm",
+    "53 cm",
+    "43 cm"
+   ],
+   "hi": [
+    "89 cm",
+    "77 cm",
+    "53 cm",
+    "43 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Right triangle altitude",
+   "keyConcept": "Triangle area",
+   "en": "36²+77² = 85², so area = ½×36×77; altitude to 36 cm side = 77 cm.",
+   "hi": "36²+77² = 85², अतः क्षेत्रफल = ½×36×77; 36 cm भुजा पर शीर्षलंब = 77 cm।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 45,
+  "setNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 42.5°. If the ratio of ∠P to ∠Q is 8: 9, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 42.5° है। यदि ∠P और ∠Q का अनुपात 8 : 9 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "2°",
+    "5°",
+    "7°",
+    "6°"
+   ],
+   "hi": [
+    "2°",
+    "5°",
+    "7°",
+    "6°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = (∠P+∠Q)/2 = 42.5°, so ∠P+∠Q = 85°. In ratio 8:9 the difference is 85/17 = 5°.",
+   "hi": "∠STR = (∠P+∠Q)/2 = 42.5°, इसलिए ∠P+∠Q = 85°। 8:9 अनुपात में अंतर 85/17 = 5° है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 41,
+  "setNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 68 cm, 31 cm, and 87 cm. What is the length of its altitude corresponding to the side with a length of 31 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 68 cm, 31 cm और 87 cm हैं। 31 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "40 cm",
+    "103 cm",
+    "60 cm",
+    "85 cm"
+   ],
+   "hi": [
+    "40 cm",
+    "103 cm",
+    "60 cm",
+    "85 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Heron formula altitude",
+   "en": "s=93, area = √(93×25×62×6)=930 cm². Altitude on 31 cm side = 2×930/31=60 cm.",
+   "hi": "s=93, क्षेत्रफल = √(93×25×62×6)=930 cm²। 31 cm भुजा पर शीर्षलंब = 2×930/31=60 cm।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 38,
+  "setNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 39 cm, 62 cm, and 85 cm. What is the length of its altitude corresponding to the side with a length of 62 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 39 cm, 62 cm और 85 cm हैं। 62 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "36 cm",
+    "57 cm",
+    "18 cm",
+    "12 cm"
+   ],
+   "hi": [
+    "36 cm",
+    "57 cm",
+    "18 cm",
+    "12 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Heron altitude",
+   "en": "s=93, area=√(93×54×31×8)=1116 cm²; altitude=2×1116/62=36 cm.",
+   "hi": "s=93, क्षेत्रफल=√(93×54×31×8)=1116 cm²; शीर्षलंब=2×1116/62=36 cm।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 39,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 24 cm, 32 cm and 40 cm. What is the length of its altitude corresponding to the side with the length of 32 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 24 cm, 32 cm और 40 cm हैं। 32 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "33 cm",
+    "24 cm",
+    "43 cm",
+    "55 cm"
+   ],
+   "hi": [
+    "33 cm",
+    "24 cm",
+    "43 cm",
+    "55 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Right triangle altitude",
+   "en": "24-32-40 triangle area=½×24×32=384; altitude on32=2×384/32=24 cm.",
+   "hi": "24-32-40 त्रिभुज का क्षेत्रफल=½×24×32=384; 32 पर शीर्षलंब=2×384/32=24 cm।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 40,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Find the area of the triangle if the lengths of its two perpendicular sides are 4 cm and 5 cm.",
+   "hi": "उस त्रिभुज का क्षेत्रफल ज्ञात कीजिए, जिसकी दो लंबवत भुजाओं की लंबाई 4 cm और 5 cm है।"
+  },
+  "options": {
+   "en": [
+    "10 cm2",
+    "30 cm2",
+    "20 cm2",
+    "25 cm2"
+   ],
+   "hi": [
+    "10 cm2",
+    "30 cm2",
+    "20 cm2",
+    "25 cm2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Right triangle area",
+   "en": "Area=½×4×5=10 cm².",
+   "hi": "क्षेत्रफल=½×4×5=10 cm²।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 45,
+  "setNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The minute hand of a large wall clock is 63 cm long. Using π = 22/7, find the length of the arc (in cm) traced by the tip of the minute hand in 11 seconds.",
+   "hi": "एक बड़ी दीवार घड़ी की मिनट की सुई 63 cm लंबी है। π = 22/7 का उपयोग करते हुए, 11 सेकंड में मिनट की सुई के सिरे द्वारा तय किए गए चाप की लंबाई (cm में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1.74",
+    "1.21",
+    "1.10",
+    "1.59"
+   ],
+   "hi": [
+    "1.74",
+    "1.21",
+    "1.10",
+    "1.59"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Arc length clock",
+   "en": "Minute hand moves 1.1° in 11 s; arc=2π×63×1.1/360≈1.21 cm.",
+   "hi": "मिनट की सुई 11 s में 1.1° चलती है; चाप=2π×63×1.1/360≈1.21 cm।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 32,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a right-angle triangle ABC, right angled at B, AB = 8 cm. A line AO is drawn which meets BC at O such that AO = OC = 10 cm. Find the area of triangle ABC.",
+   "hi": "एक समकोण त्रिभुज ABC में, जिसका कोण B समकोण है, AB = 8 cm है। एक रेखा AO खींची गई है जो BC से O पर इस प्रकार मिलती है कि AO = OC = 10 cm है। त्रिभुजABC का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "40 cm2",
+    "36 cm2",
+    "64 cm2",
+    "50 cm2"
+   ],
+   "hi": [
+    "40 cm2",
+    "36 cm2",
+    "64 cm2",
+    "50 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Right triangle area",
+   "en": "BO=√(10²−8²)=6, BC=6+10=16; area=½×8×16=64 cm².",
+   "hi": "BO=√(10²−8²)=6, BC=6+10=16; क्षेत्रफल=½×8×16=64 cm²।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 42,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 20 cm, 51 cm, and 37 cm. What is the length of its altitude corresponding to the side with a length of 51 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 20 cm, 51 cmऔर 37 cm हैं। 51 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "30 cm",
+    "49 cm",
+    "12 cm",
+    "53 cm"
+   ],
+   "hi": [
+    "30 cm",
+    "49 cm",
+    "12 cm",
+    "53 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Heron altitude",
+   "en": "s=54, area=√(54×34×3×17)=306; altitude=612/51=12 cm.",
+   "hi": "s=54, क्षेत्रफल=√(54×34×3×17)=306; शीर्षलंब=612/51=12 cm।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 50,
+  "setNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A ladder makes an angle of 60° with the ground when placed against a wall. If the foot of the ladder is 2 m away from the wall, the length of the ladder is:",
+   "hi": "एक सीढ़ी दीवार के सहारे रखे जाने पर ज़मीन से 60° का कोण बनाती है। यदि सीढ़ी का पाद दीवार से 2 m दूर है, तो सीढ़ी की लंबाई है:"
+  },
+  "options": {
+   "en": [
+    "4 m",
+    "$3\\sqrt{2}$ m",
+    "6 m",
+    "$2\\sqrt{3}$ m"
+   ],
+   "hi": [
+    "4 m",
+    "$3\\sqrt{2}$ m",
+    "6 m",
+    "$2\\sqrt{3}$ m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Calculation",
+   "keyConcept": "Ladder angle",
+   "en": "cos60°=2/ladder=1/2, ladder=4 m.",
+   "hi": "cos60°=2/सीढ़ी=1/2, सीढ़ी=4 m।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 37,
+  "setNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 14°. E is a point on BC such that ∠CAE = 75°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ ACहै और ∠DBC = 14° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 75° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "137°",
+    "151°",
+    "136°",
+    "166°"
+   ],
+   "hi": [
+    "137°",
+    "151°",
+    "136°",
+    "166°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use exterior angle theorem",
+   "keyConcept": "Triangle exterior angle",
+   "en": "∠C = 90° − 14° = 76°; exterior ∠AEB = ∠C + ∠CAE = 76° + 75° = 151°.",
+   "hi": "∠C = 90° − 14° = 76°; बहिष्कोण ∠AEB = ∠C + ∠CAE = 76° + 75° = 151°।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 50,
+  "setNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A building casts a shadow of length 46 m, when the angle of elevation of the sun is 60°. Find the height of the building. (Use $\\sqrt{3}=1.7$)",
+   "hi": "एक इमारत की परछाई 46 m लंबी है, जब सूर्य का उन्नयन कोण 60° है। इमारत की ऊँचाई ज्ञात कीजिए। ($\\sqrt{3}=1.7$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "66.4 m",
+    "78.2 m",
+    "56.2 m",
+    "82.4 m"
+   ],
+   "hi": [
+    "66.4 m",
+    "78.2 m",
+    "56.2 m",
+    "82.4 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use tan 60° = height/shadow",
+   "keyConcept": "Height and distance",
+   "en": "Height = 46 × tan 60° = 46√3 ≈ 46 × 1.7 = 78.2 m.",
+   "hi": "ऊँचाई = 46 × tan 60° = 46√3 ≈ 46 × 1.7 = 78.2 m।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 30,
+  "setNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 37 cm, 44 cm and 15 cm. What is the length of its altitude corresponding to the side with the length of 44 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 37 cm, 44 cm और 15 cm हैं। 44 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "16 cm",
+    "45 cm",
+    "12 cm",
+    "33 cm"
+   ],
+   "hi": [
+    "16 cm",
+    "45 cm",
+    "12 cm",
+    "33 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron's formula, then altitude",
+   "keyConcept": "Triangle area and altitude",
+   "en": "s = 48, area = √(48×11×4×33) = 264 cm²; altitude = 2×264/44 = 12 cm.",
+   "hi": "s = 48, क्षेत्रफल = √(48×11×4×33) = 264 cm²; शीर्षलंब = 2×264/44 = 12 cm।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 33,
+  "setNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The diagonals of a rhombus are 24 cm and 7 cm. The perimeter of the rhombus is:",
+   "hi": "एक समचतुर्भुज के विकर्ण 24 cm और 7 cm हैं। समचतुर्भुज का परिमाप कितना है?"
+  },
+  "options": {
+   "en": [
+    "50 cm",
+    "48 cm",
+    "52 cm",
+    "46 cm"
+   ],
+   "hi": [
+    "50 cm",
+    "48 cm",
+    "52 cm",
+    "46 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Side from half-diagonals",
+   "keyConcept": "Rhombus perimeter",
+   "en": "Side = √(12² + 3.5²) = 12.5 cm; perimeter = 4 × 12.5 = 50 cm.",
+   "hi": "भुजा = √(12² + 3.5²) = 12.5 cm; परिमाप = 4 × 12.5 = 50 cm।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 34,
+  "setNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 42°. E is a point on BC such that ∠CAE = 24°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 42° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 24° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "72°",
+    "59°",
+    "58°",
+    "67°"
+   ],
+   "hi": [
+    "72°",
+    "59°",
+    "58°",
+    "67°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use exterior angle theorem",
+   "keyConcept": "Triangle exterior angle",
+   "en": "∠C = 90° − 42° = 48°; exterior ∠AEB = 48° + 24° = 72°.",
+   "hi": "∠C = 90° − 42° = 48°; बहिष्कोण ∠AEB = 48° + 24° = 72°।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 50,
+  "setNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The length, breadth and height of a cuboid are in the ratio of 8 : 5 : 3. If its diagonal length is $21\\sqrt{2}$ m, then find the total surface area of the cuboid.",
+   "hi": "एक घनाभ की लंबाई, चौड़ाई और ऊँचाई 8 : 5 : 3 के अनुपात में है। यदि इसके विकर्ण की लंबाई $21\\sqrt{2}$ m है, तो घनाभ का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,388 m²",
+    "1,422 m²",
+    "1,250 m²",
+    "1,622 m²"
+   ],
+   "hi": [
+    "1,388 m²",
+    "1,422 m²",
+    "1,250 m²",
+    "1,622 m²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Find scale from diagonal, then TSA",
+   "keyConcept": "Cuboid diagonal and surface area",
+   "en": "Diagonal = k√(64+25+9) = 7k√2 = 21√2 gives k = 3, sides 24, 15, 9; TSA = 2(360+135+216) = 1,422 m².",
+   "hi": "विकर्ण = k√(64+25+9) = 7k√2 = 21√2 से k = 3, भुजाएँ 24, 15, 9; TSA = 2(360+135+216) = 1,422 m²।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 40,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If the exterior angles obtained on producing the base YZ of a triangle XYZ in both ways are 110° and 115°, then the measure of ∠X is:",
+   "hi": "यदि त्रिभुज XYZ के आधार YZ को दोनों ओर बढ़ाने पर प्राप्त बाह्य कोण 110° और 115° हैं, तो ∠X की माप ____________ होगी।"
+  },
+  "options": {
+   "en": [
+    "three fourth of a right angle",
+    "one fourth of a right angle",
+    "one fourth of a straight angle",
+    "equal to right angle"
+   ],
+   "hi": [
+    "एक समकोण की तीन चौथाई",
+    "एक समकोण की एक चौथाई",
+    "एक ऋजु कोण की एक चौथाई",
+    "समकोण के बराबर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Interior angles from exterior angles",
+   "keyConcept": "Triangle exterior angles",
+   "en": "∠Y = 180−110 = 70° and ∠Z = 180−115 = 65°, so ∠X = 180−70−65 = 45°, one fourth of a straight angle.",
+   "hi": "∠Y = 180−110 = 70° और ∠Z = 180−115 = 65°, इसलिए ∠X = 180−70−65 = 45°, ऋजु कोण की एक चौथाई।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 42,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Find the greatest possible length which can be used to measure exactly the lengths 42 m, 63 m and 140 m.",
+   "hi": "42 m, 63 m और 140 m की लंबाई को सटीक रूप से मापने के लिए उपयोग की जा सकने वाली अधिकतम संभव लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "32 m",
+    "22 m",
+    "5 m",
+    "7 m"
+   ],
+   "hi": [
+    "32 m",
+    "22 m",
+    "5 m",
+    "7 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "HCF of lengths",
+   "keyConcept": "Greatest measuring length",
+   "en": "Greatest length = HCF(42, 63, 140) = 7 m.",
+   "hi": "अधिकतम लंबाई = HCF(42, 63, 140) = 7 m।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 48,
+  "setNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A ladder is leaning against a wall such that it makes a 45° angle with the ground. If the foot of the ladder is 5 m away from the wall, what is the height of the point (in m) where the ladder touches the wall?",
+   "hi": "एक सीढ़ी दीवार के सहारे इस प्रकार टिकी हुई है कि वह ज़मीन से 45° का कोण बनाती है। यदि सीढ़ी का पाद दीवार से 5 m दूर है, तो उस बिंदु की ऊँचाई (m में) क्या है जहाँ सीढ़ी दीवार को छूती है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{\\sqrt{3}}$ m",
+    "5 m",
+    "$5\\sqrt{3}$ m",
+    "10 m"
+   ],
+   "hi": [
+    "$\\frac{5}{\\sqrt{3}}$ m",
+    "5 m",
+    "$5\\sqrt{3}$ m",
+    "10 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan 45° = height/distance",
+   "keyConcept": "Ladder height and distance",
+   "en": "Height = 5 × tan 45° = 5 m.",
+   "hi": "ऊँचाई = 5 × tan 45° = 5 m।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 34,
+  "setNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 10.5°. If the ratio of ∠P to ∠Q is 3: 4, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 10.5° है। यदि ∠P और ∠Q का अनुपात 3 : 4 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "1°",
+    "5°",
+    "7°",
+    "3°"
+   ],
+   "hi": [
+    "1°",
+    "5°",
+    "7°",
+    "3°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use quadrilateral angle sum",
+   "keyConcept": "Quadrilateral angle bisectors",
+   "en": "∠STR = 180° − (∠R+∠S)/2 = 10.5° gives ∠R+∠S = 339°, so ∠P+∠Q = 21° in ratio 3:4, difference = 3°.",
+   "hi": "∠STR = 180° − (∠R+∠S)/2 = 10.5° से ∠R+∠S = 339°, इसलिए ∠P+∠Q = 21° अनुपात 3:4 में, अंतर = 3°।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 50,
+  "setNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If the height of a vertical pole is $\\sqrt{3}$ times the length of its shadow on the ground, then the angle of elevation of the sun at that time is:",
+   "hi": "यदि एक ऊर्ध्वाधर खंभे की ऊँचाई ज़मीन पर उसकी परछाई की लंबाई की $\\sqrt{3}$ गुना है, तो उस समय सूर्य का उन्नयन कोण है:"
+  },
+  "options": {
+   "en": [
+    "45°",
+    "30°",
+    "70°",
+    "60°"
+   ],
+   "hi": [
+    "45°",
+    "30°",
+    "70°",
+    "60°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan θ = height/shadow",
+   "keyConcept": "Angle of elevation",
+   "en": "tan θ = √3, so θ = 60°.",
+   "hi": "tan θ = √3, इसलिए θ = 60°।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 38,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 34 cm, 88 cm, and 78 cm. What is the length of its altitude corresponding to the side with a length of 88 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 34 cm, 88 cm और 78 cm हैं। 88 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "19 cm",
+    "30 cm",
+    "79 cm",
+    "9 cm"
+   ],
+   "hi": [
+    "19 cm",
+    "30 cm",
+    "79 cm",
+    "9 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Heron's formula",
+   "keyConcept": "Area and altitude",
+   "en": "s = (34 + 88 + 78)/2 = 100, area = √(100×66×12×22) = 1320 cm². Altitude = 2×1320/88 = 30 cm.",
+   "hi": "s = (34 + 88 + 78)/2 = 100, क्षेत्रफल = √(100×66×12×22) = 1320 cm² होगा। शीर्षलंब = 2×1320/88 = 30 cm होगा।"
+  }
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 43,
+  "setNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A triangular garden has vertices at coordinates A(2, 3), B(8, 11), and C(14, 7). A landscape designer wants to plant flowers covering exactly half of this triangular area. What area should be covered with flowers?",
+   "hi": "एक त्रिभुजाकार बगीचे के शीर्ष निर्देशांक A(2, 3), B(8, 11), और C(14, 7) पर हैं। एक भूदृश्य डिज़ाइनर इस त्रिभुजाकार क्षेत्र के ठीक आधे हिस्से पर फूल लगाना चाहता है। फूलों से कितना क्षेत्र ढका होना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "12 square units",
+    "36 square units",
+    "18 square units",
+    "24 square units"
+   ],
+   "hi": [
+    "12 वर्ग इकाइयाँ",
+    "36 वर्ग इकाइयाँ",
+    "18 वर्ग इकाइयाँ",
+    "24 वर्ग इकाइयाँ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Coordinate area",
+   "keyConcept": "Shoelace formula",
+   "en": "Triangle area = ½|2(11−7) + 8(7−3) + 14(3−11)| = 36 square units. Half of it is 18 square units.",
+   "hi": "त्रिभुज का क्षेत्रफल = ½|2(11−7) + 8(7−3) + 14(3−11)| = 36 वर्ग इकाई है। इसका आधा 18 वर्ग इकाई होगा।"
+  }
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 29,
+  "setNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 72°. E is a point on BC such that ∠CAE = 71°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 72° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 71° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "88°",
+    "92°",
+    "93°",
+    "89°"
+   ],
+   "hi": [
+    "88°",
+    "92°",
+    "93°",
+    "89°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Exterior angle",
+   "keyConcept": "Triangle angles",
+   "en": "In right triangle BDC, ∠C = 90° − 72° = 18°. Exterior angle ∠AEB = ∠C + ∠CAE = 18° + 71° = 89°.",
+   "hi": "समकोण त्रिभुज BDC में ∠C = 90° − 72° = 18° है। बाह्य कोण ∠AEB = ∠C + ∠CAE = 18° + 71° = 89° होगा।"
+  }
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 40,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 37.5°. If the ratio of ∠P to ∠Q is 7: 8, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 37.5° है। यदि ∠P और ∠Q का अनुपात 7 : 8 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "3°",
+    "6°",
+    "5°",
+    "2°"
+   ],
+   "hi": [
+    "3°",
+    "6°",
+    "5°",
+    "2°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Quadrilateral angles",
+   "keyConcept": "Bisectors meeting inside",
+   "en": "In triangle STR, (∠R + ∠S)/2 = 180° − 37.5° = 142.5°, so ∠R + ∠S = 285° and ∠P + ∠Q = 75°. With ratio 7:8, difference = 75/15 = 5°.",
+   "hi": "त्रिभुज STR में (∠R + ∠S)/2 = 180° − 37.5° = 142.5°, इसलिए ∠R + ∠S = 285° और ∠P + ∠Q = 75° होगा। अनुपात 7:8 से अंतर = 75/15 = 5° होगा।"
+  }
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 45,
+  "setNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A girl is standing 15 m away from a vertical flagpole. She observes the top of the flagpole at an angle of elevation of 30°. Find the height of the flagpole.",
+   "hi": "एक लड़की एक ऊर्ध्वाधर ध्वजस्तंभ से 15 m दूर खड़ी है। वह ध्वजस्तंभ के शीर्ष को 30° के उन्नयन कोण पर देखती है। ध्वजस्तंभ की ऊँचाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$15\\sqrt{3}$ m",
+    "$5\\sqrt{3}$ m",
+    "$\\frac{1}{\\sqrt{3}}$ m",
+    "$10\\sqrt{3}$ m"
+   ],
+   "hi": [
+    "$15\\sqrt{3}$ m",
+    "$5\\sqrt{3}$ m",
+    "$\\frac{1}{\\sqrt{3}}$ m",
+    "$10\\sqrt{3}$ m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Trigonometry height",
+   "keyConcept": "tan 30° = height/distance",
+   "en": "tan 30° = h/15, so h = 15/√3 = 5√3 m.",
+   "hi": "tan 30° = h/15, इसलिए h = 15/√3 = 5√3 m होगा।"
+  }
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 29,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The area of a right-angled triangle is three-fourths of the area of a rhombus, whose one diagonal is 48 cm long. The sides containing the right angle of the triangle are 36 cm and 64 cm. Find the perimeter of the rhombus.",
+   "hi": "एक समकोण त्रिभुज का क्षेत्रफल एक समचतुर्भुज के क्षेत्रफल का तीन- चौथाई है, जिसका एक विकर्ण 48 cm लंबा है। त्रिभुज के समकोण को समाहित करने वाली भुजाएँ 36 cm और 64 cm हैं। समचतुर्भुज का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "152 cm",
+    "140 cm",
+    "160 cm",
+    "184 cm"
+   ],
+   "hi": [
+    "152 cm",
+    "140 cm",
+    "160 cm",
+    "184 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Rhombus perimeter",
+   "keyConcept": "Diagonals and side",
+   "en": "Triangle area = ½×36×64 = 1152 cm², rhombus area = 1152×4/3 = 1536 cm². Other diagonal = 2×1536/48 = 64 cm, side = √(24²+32²) = 40 cm, perimeter = 160 cm.",
+   "hi": "त्रिभुज का क्षेत्रफल = ½×36×64 = 1152 cm², समचतुर्भुज का क्षेत्रफल = 1152×4/3 = 1536 cm² है। दूसरा विकर्ण = 2×1536/48 = 64 cm, भुजा = √(24²+32²) = 40 cm, परिमाप = 160 cm होगा।"
+  }
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 35,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 35 cm, 21 cm and 28 cm. What is the length of its altitude corresponding to the side with length of 21 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 35 cm,21 cm और 28 cm हैं। 21 cm लंबाई वाली भुजा के संगत इसकी ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "39 cm",
+    "28 cm",
+    "64 cm",
+    "29 cm"
+   ],
+   "hi": [
+    "39 cm",
+    "28 cm",
+    "64 cm",
+    "29 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Triangle altitude",
+   "keyConcept": "Right triangle area",
+   "en": "21-28-35 is right-angled, area = ½×21×28 = 294 cm². Altitude to side 21 = 2×294/21 = 28 cm.",
+   "hi": "21-28-35 समकोण त्रिभुज है, क्षेत्रफल = ½×21×28 = 294 cm² है। भुजा 21 पर शीर्षलंब = 2×294/21 = 28 cm होगा।"
+  }
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 46,
+  "setNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A boy standing 12 m away from a flagpole observes the top of the pole at an angle of elevation of 60°. Find the height of the flagpole. Note: Consider the height of the boy as 0 m. (Use $\\sqrt{3} \\approx 2$)",
+   "hi": "एक लड़का एक ध्वजस्तंभ से 12 m दूर खड़ा है और स्तंभ के शीर्ष को 60° के उन्नयन कोण पर देख रहा है। ध्वजस्तंभ की ऊंचाई ज्ञात कीजिए। नोट: लड़के की ऊंचाई 0 m मानें। ($\\sqrt{3} \\approx 2$ का उपयोग कीजिए)"
+  },
+  "options": {
+   "en": [
+    "20 m",
+    "24 m",
+    "18 m",
+    "22 m"
+   ],
+   "hi": [
+    "20 m",
+    "24 m",
+    "18 m",
+    "22 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Trigonometry height",
+   "keyConcept": "tan 60° = height/distance",
+   "en": "tan 60° = h/12, so h = 12√3 ≈ 12 × 2 = 24 m using √3 ≈ 2.",
+   "hi": "tan 60° = h/12, इसलिए h = 12√3 ≈ 12 × 2 = 24 m होगा, √3 ≈ 2 लेने पर।"
+  }
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 34,
+  "setNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The vertices of a triangle are A(4,−6), B(3,−2) and C(5,2). Find the area of the triangle formed by these points.",
+   "hi": "एक त्रिभुज के शीर्ष A(4,−6), B(3,−2) और C(5, 2) हैं। इन बिंदुओं से बने त्रिभुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10 sq. units",
+    "6 sq. units",
+    "5 sq. units",
+    "8 sq. units"
+   ],
+   "hi": [
+    "10 वर्ग इकाई",
+    "6 वर्ग इकाई",
+    "5 वर्ग इकाई",
+    "8 वर्ग इकाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Coordinate area formula",
+   "keyConcept": "Triangle area",
+   "en": "Area = 1/2|4(-2-2)+3(2+6)+5(-6+2)| = 1/2|−16+24−20| = 6 sq units.",
+   "hi": "क्षेत्रफल = 1/2|4(-2-2)+3(2+6)+5(-6+2)| = 1/2|−16+24−20| = 6 वर्ग इकाई।"
+  }
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 48,
+  "setNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The area of a triangle is 84 cm². If the altitude corresponding to its base is two-thirds of the base length, find the length of the base.",
+   "hi": "एक त्रिभुज जिसका क्षेत्रफल 84 cm² है। यदि इसके आधार के संगत शीर्षलंब, आधार की लंबाई का दो-तिहाई है, तो आधार की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$5\\sqrt{7}$ cm",
+    "$6\\sqrt{3}$ cm",
+    "$6\\sqrt{7}$ cm",
+    "$4\\sqrt{7}$ cm"
+   ],
+   "hi": [
+    "$5\\sqrt{7}$ cm",
+    "$6\\sqrt{3}$ cm",
+    "$6\\sqrt{7}$ cm",
+    "$4\\sqrt{7}$ cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use triangle area",
+   "keyConcept": "Base and altitude",
+   "en": "84 = 1/2×b×(2b/3)=b^2/3, so b^2=252 and b=6√7 cm.",
+   "hi": "84 = 1/2×b×(2b/3)=b^2/3, अतः b^2=252 और b=6√7 सेमी।"
+  }
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 49,
+  "setNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "From the top of a lighthouse of height 279 m, the angle of depression of a ship is 60°. Find the distance (in meters) between the ship and the foot of the lighthouse.",
+   "hi": "279 m ऊँचे एक लाइटहाउस के शीर्ष से, एक जहाज का अवनमन कोण 60° है। जहाज और लाइटहाउस के पाद (foot) के बीच की दूरी (मीटर में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$90\\sqrt{3}$",
+    "$92\\sqrt{3}$",
+    "$93\\sqrt{3}$",
+    "$89\\sqrt{3}$"
+   ],
+   "hi": [
+    "$90\\sqrt{3}$",
+    "$92\\sqrt{3}$",
+    "$93\\sqrt{3}$",
+    "$89\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use tan 60 degrees",
+   "keyConcept": "Angle of depression",
+   "en": "Distance = 279÷tan60° = 279÷√3 = 93√3 m.",
+   "hi": "दूरी = 279÷tan60° = 279÷√3 = 93√3 मीटर है।"
+  }
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 26,
+  "setNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The angle of elevation of a ladder leaning against a wall is 60° and the foot of the ladder is 5.6 m away from the wall. Find the length of the ladder.",
+   "hi": "एक दीवार के सहारे टिकी हुई सीढ़ी है जिसका उन्नयन कोण 60° है और सीढ़ी का निचला पाद दीवार से 5.6 m दूर है। सीढ़ी की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "11.2 m",
+    "14.2 m",
+    "12.2 m",
+    "10.2 m"
+   ],
+   "hi": [
+    "11.2 m",
+    "14.2 m",
+    "12.2 m",
+    "10.2 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use cos 60 degrees",
+   "keyConcept": "Ladder length",
+   "en": "cos60° = 5.6/ladder, so ladder = 5.6÷0.5 = 11.2 m.",
+   "hi": "cos60° = 5.6/सीढ़ी, अतः सीढ़ी = 5.6÷0.5 = 11.2 मीटर।"
+  }
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 27,
+  "setNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 87 cm, 108 cm, and 75 cm. What is the length (in cm) of its altitude corresponding to the side with a length of 108 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 87 cm, 108 cm, और 75 cm हैं। 108 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई (cm में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "60",
+    "24",
+    "41",
+    "17"
+   ],
+   "hi": [
+    "60",
+    "24",
+    "41",
+    "17"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Heron formula then altitude",
+   "keyConcept": "Triangle altitude",
+   "en": "Heron area = 3240 cm²; altitude to 108 cm side = 2×3240÷108 = 60 cm.",
+   "hi": "हीरोन से क्षेत्रफल = 3240 सेमी²; 108 सेमी भुजा पर शीर्षलंब = 2×3240÷108 = 60 सेमी।"
+  }
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 30,
+  "setNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 34 cm, 18 cm and 20 cm. What is the length of its altitude corresponding to the side with the length of 18 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 34 cm, 18 cm और 20 cm हैं। 18 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "22 cm",
+    "16 cm",
+    "63 cm",
+    "42 cm"
+   ],
+   "hi": [
+    "22 cm",
+    "16 cm",
+    "63 cm",
+    "42 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron formula then altitude",
+   "keyConcept": "Triangle altitude",
+   "en": "Heron area = 144 cm²; altitude to 18 cm side = 2×144÷18 = 16 cm.",
+   "hi": "हीरोन से क्षेत्रफल = 144 सेमी²; 18 सेमी भुजा पर शीर्षलंब = 2×144÷18 = 16 सेमी।"
+  }
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 50,
+  "setNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a triangle MNR, the bisectors of ∠MNR and ∠MRN are respectively NO and RO, which intersect at O. If ∠M = 60° and ∠MRN = 66°, then the value of ∠RON is:",
+   "hi": "त्रिभुज MNR में, ∠MNR और ∠MRN के समद्विभाजक क्रमशः NO और RO हैं, जो O पर प्रतिच्छेद करते हैं। यदि ∠M = 60° और ∠MRN = 66° है, तो ∠RON का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30°",
+    "130°",
+    "120°",
+    "110°"
+   ],
+   "hi": [
+    "30°",
+    "130°",
+    "120°",
+    "110°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Angle bisector theorem",
+   "keyConcept": "Incentre angle",
+   "en": "Angle RON = 90°+M/2 = 90+30 = 120°.",
+   "hi": "कोण RON = 90°+M/2 = 90+30 = 120° है।"
+  }
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 36,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The number of diagonals of an n-sided regular polygon is 665. What is the value of ‘n’?",
+   "hi": "n-भुजाओं वाले एक सम बहुभुज के विकर्णों की संख्या 665 है। ‘n’ का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "35",
+    "40",
+    "38",
+    "33"
+   ],
+   "hi": [
+    "35",
+    "40",
+    "38",
+    "33"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Polygon diagonals formula",
+   "keyConcept": "Diagonals",
+   "en": "n(n-3)/2=665 gives n^2-3n-1330=0, n=38.",
+   "hi": "n(n-3)/2=665 से n^2-3n-1330=0, n=38 मिलता है।"
+  }
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 50,
+  "setNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The area of a triangle is one-third of the area of a parallelogram, whose base is 24 cm. Find the height of the parallelogram, if the sides of the triangle are 22 cm, 18 cm and 24 cm long, respectively. (Use $\\sqrt{35}=5.9$)",
+   "hi": "एक त्रिभुज का क्षेत्रफल एक ऐसे समांतर चतुर्भुज के क्षेत्रफल का एक-तिहाई है जिसका आधार 24 cm है। समांतर चतुर्भुज की ऊँचाई ज्ञात कीजिए। यदि त्रिभुज की भुजाएँ क्रमशः 22 cm, 18 cm और 24 cm लंबी हैं। ($\\sqrt{35}=5.9$ का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "23.6 cm",
+    "18.2 cm",
+    "21.8 cm",
+    "26.4 cm"
+   ],
+   "hi": [
+    "23.6 cm",
+    "18.2 cm",
+    "21.8 cm",
+    "26.4 cm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Heron and parallelogram area",
+   "keyConcept": "Parallelogram height",
+   "en": "Triangle area=32√35≈188.8; parallelogram area three times, height=566.4÷24=23.6 cm.",
+   "hi": "त्रिभुज क्षेत्रफल=32√35≈188.8; समांतर चतुर्भुज क्षेत्रफल तीन गुना, ऊँचाई=566.4÷24=23.6 सेमी है।"
+  }
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 28,
+  "setNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The area of an isosceles triangle is 48 square units. The unequal side (base) has a length of 12 units. Find the perimeter (in units) of the triangle.",
+   "hi": "एक समद्विबाहु त्रिभुज का क्षेत्रफल 48 वर्ग इकाई है। असमान भुजा (आधार) की लंबाई 12 इकाई है।त्रिभुज का परिमाप (इकाई में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "24",
+    "32",
+    "36",
+    "28"
+   ],
+   "hi": [
+    "24",
+    "32",
+    "36",
+    "28"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Isosceles triangle altitude",
+   "keyConcept": "Perimeter",
+   "en": "Altitude=2×48÷12=8; equal side=√(6^2+8^2)=10, perimeter=32.",
+   "hi": "शीर्षलंब=2×48÷12=8; समान भुजा=√(6^2+8^2)=10, परिमाप=32 है।"
+  }
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 34,
+  "setNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A triangle has sides of length 13 cm, 14 cm and 15 cm. Find the area of the triangle.",
+   "hi": "एक त्रिभुज की भुजाओं की लंबाई 13 cm, 14 cm और 15 cm है। त्रिभुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "92 cm2",
+    "84 cm2",
+    "72 cm2",
+    "88 cm2"
+   ],
+   "hi": [
+    "92 cm2",
+    "84 cm2",
+    "72 cm2",
+    "88 cm2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Heron formula",
+   "keyConcept": "Triangle area",
+   "en": "s=21, area=√(21×8×7×6)=84 cm².",
+   "hi": "s=21, क्षेत्रफल=√(21×8×7×6)=84 सेमी² है।"
+  }
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 42,
+  "setNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "There is a polygon of 10 sides. How many triangles can be drawn using the vertices of the polygon?",
+   "hi": "10 भुजाओं वाला एक बहुभुज है। इस बहुभुज के शीर्षों का उपयोग करके कितने त्रिभुज बनाए जा सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "100",
+    "150",
+    "125",
+    "120"
+   ],
+   "hi": [
+    "100",
+    "150",
+    "125",
+    "120"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Combinations vertices",
+   "keyConcept": "Triangles polygon",
+   "en": "Triangles=C(10,3)=120.",
+   "hi": "त्रिभुज=C(10,3)=120 हैं।"
+  }
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 45,
+  "setNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A kite is flying at a height of 75 m, and the string makes an angle of 60° with the ground. What is the length of the string?",
+   "hi": "एक पतंग 75 m की ऊँचाई पर उड़ रही है, और डोर ज़मीन से 60° का कोण बनाती है। डोर की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "$50\\sqrt{3}$ m",
+    "150 m",
+    "$\\frac{75\\sqrt{3}}{2}$ m",
+    "$75\\sqrt{3}$ m"
+   ],
+   "hi": [
+    "$50\\sqrt{3}$ m",
+    "150 m",
+    "$\\frac{75\\sqrt{3}}{2}$ m",
+    "$75\\sqrt{3}$ m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Sin60 kite string",
+   "keyConcept": "Height and string",
+   "en": "sin60=75/string, string=75÷(√3/2)=50√3 m.",
+   "hi": "sin60=75/डोरी, डोरी=75÷(√3/2)=50√3 मीटर है।"
+  }
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 27,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 17°. If the ratio of ∠P to ∠Q is 8: 9, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक, बिंदु T (चतुर्भुज के अंदर) पर मिलते हैं और ∠STR = 17° है। यदि ∠P और ∠Q का अनुपात 8 : 9 है, तो ∠Q और ∠P के मापों में अंतर कितना है?"
+  },
+  "options": {
+   "en": [
+    "6°",
+    "5°",
+    "4°",
+    "2°"
+   ],
+   "hi": [
+    "6°",
+    "5°",
+    "4°",
+    "2°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use quadrilateral angle sum",
+   "keyConcept": "∠STR=(∠P+∠Q)/2 for bisectors of R,S",
+   "en": "∠P+∠Q=2×17°=34°; in ratio 8:9 the difference is 34/17=2°.",
+   "hi": "∠P+∠Q=2×17°=34°; 8:9 के अनुपात में अंतर 34/17=2° है।"
+  }
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 50,
+  "setNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "From an interior point of an equilateral triangle, three perpendiculars are drawn to its three sides which are of lengths 12.7 cm, 14.8 cm and 11.5 cm, respectively. Find the area of the equilateral triangle.",
+   "hi": "एक समबाहु त्रिभुज के एक आंतरिक बिंदु से इसकी तीनों भुजाओं पर तीन लंब खींचे गए हैं जिनकी लंबाई क्रमशः 12.7 cm, 14.8 cm और 11.5 cm है। समबाहु त्रिभुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$507\\sqrt{3}$ cm$^2$",
+    "$526\\sqrt{3}$ cm$^2$",
+    "$510\\sqrt{3}$ cm$^2$",
+    "$539\\sqrt{3}$ cm$^2$"
+   ],
+   "hi": [
+    "$507\\sqrt{3}$ cm$^2$",
+    "$526\\sqrt{3}$ cm$^2$",
+    "$510\\sqrt{3}$ cm$^2$",
+    "$539\\sqrt{3}$ cm$^2$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use Viviani's theorem",
+   "keyConcept": "Sum of perpendiculars = altitude of equilateral triangle",
+   "en": "Altitude =12.7+14.8+11.5=39 cm, side=26√3 cm, area=(√3/4)(26√3)²=507√3 cm².",
+   "hi": "शीर्षलंब =12.7+14.8+11.5=39 cm, भुजा=26√3 cm, क्षेत्रफल=(√3/4)(26√3)²=507√3 cm²।"
+  }
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 29,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral ABCD, ∠A = 32° and ∠B = 58°. The bisectors of ∠C and ∠D meet at O. What is the measure of ∠DOC?",
+   "hi": "चतुर्भुज ABCD में, ∠A = 32° और ∠B = 58° है। ∠C और ∠D के समद्विभाजक O पर मिलते हैं। ∠DOC की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "45°",
+    "33°",
+    "50°"
+   ],
+   "hi": [
+    "60°",
+    "45°",
+    "33°",
+    "50°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use quadrilateral bisector rule",
+   "keyConcept": "∠DOC=(∠A+∠B)/2",
+   "en": "∠DOC=(32°+58°)/2=45°.",
+   "hi": "∠DOC=(32°+58°)/2=45° होता है।"
+  }
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 48,
+  "setNo": 52,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If a pole is 30 m high, casts a shadow $10\\sqrt{3}$ m long on the ground, then the angle of elevation of the sun is:",
+   "hi": "यदि एक खंभा 30 m ऊँचा है और ज़मीन पर उसकी $10\\sqrt{3}$ m लंबी छाया बनती है, तो सूर्य का उन्नयन कोण कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "30°",
+    "45°",
+    "60°"
+   ],
+   "hi": [
+    "90°",
+    "30°",
+    "45°",
+    "60°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use tan of elevation",
+   "keyConcept": "tanθ=height/shadow=√3",
+   "en": "tanθ=30/(10√3)=√3, so θ=60°.",
+   "hi": "tanθ=30/(10√3)=√3, इसलिए θ=60°।"
+  }
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 29,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 71°. E is a point on BC such that ∠CAE = 55°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 71° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 55° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "66°",
+    "79°",
+    "74°",
+    "73°"
+   ],
+   "hi": [
+    "66°",
+    "79°",
+    "74°",
+    "73°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Exterior angle theorem",
+   "keyConcept": "∠C=90°−71°=19°; ∠AEB=∠C+∠CAE",
+   "en": "∠AEB=19°+55°=74°.",
+   "hi": "∠AEB=19°+55°=74° होता है।"
+  }
+ },
+ {
+  "id": 101,
+  "shiftQuestionNo": 34,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a parallelogram, the length of its two adjacent parallel sides are 11.9 cm and a cm where a is the smaller side. If the perpendicular distance between the two longer and shorter sides are 3.9 cm and 5.1 cm, find the perimeter of the parallelogram.",
+   "hi": "एक समांतर चतुर्भुज में, इसकी दो आसन्न समांतर भुजाओं की लंबाई 11.9 cm और a cm है, जहाँ a छोटी भुजा है। यदि दो बड़ी और छोटी भुजाओं के बीच लंबवत दूरी 3.9 cm और 5.1 cm है, तो समांतर चतुर्भुज का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "48.2 cm",
+    "45.6 cm",
+    "42 cm",
+    "38 cm"
+   ],
+   "hi": [
+    "48.2 cm",
+    "45.6 cm",
+    "42 cm",
+    "38 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Area = base×height both ways",
+   "keyConcept": "11.9×3.9=a×5.1",
+   "en": "a=46.41/5.1=9.1 cm, perimeter=2(11.9+9.1)=42 cm.",
+   "hi": "a=46.41/5.1=9.1 cm, परिमाप=2(11.9+9.1)=42 cm।"
+  }
+ },
+ {
+  "id": 102,
+  "shiftQuestionNo": 47,
+  "setNo": 53,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "From the top of a 50 m high tower, the angle of depression to a car on the ground is 30°, and the angle of elevation to a balloon directly above the car is 60°. Find the height of the balloon from the ground.",
+   "hi": "50 m ऊँचे एक टावर के शीर्ष से, ज़मीन पर खड़ी एक कार का अवनमन कोण 30° है, और कार के ठीक ऊपर खड़े एक गुब्बारे का उन्नयन कोण 60° है। ज़मीन से गुब्बारे की ऊँचाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "200 metres",
+    "100 metres",
+    "150 metres",
+    "250 metres"
+   ],
+   "hi": [
+    "200 मीटर",
+    "100 मीटर",
+    "150 मीटर",
+    "250 मीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use tan for distance and height",
+   "keyConcept": "Distance=50√3 m; extra height=distance×tan60°",
+   "en": "Car distance=50/tan30°=50√3 m; balloon height=50+50√3×√3=200 m.",
+   "hi": "कार की दूरी=50/tan30°=50√3 m; गुब्बारे की ऊँचाई=50+50√3×√3=200 m।"
+  }
+ },
+ {
+  "id": 103,
+  "shiftQuestionNo": 28,
+  "setNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 105 cm, 137 cm, and 88 cm. What is its area (in cm2)?",
+   "hi": "एक त्रिभुज जिसकी भुजाएं 105 cm, 137 cm और 88 cm हैं। इसका क्षेत्रफल (cm2 में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "4573",
+    "4634",
+    "4620",
+    "4598"
+   ],
+   "hi": [
+    "4573",
+    "4634",
+    "4620",
+    "4598"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Heron's formula",
+   "keyConcept": "s=(105+137+88)/2=165",
+   "en": "Area=√[165×60×28×77]=√21344400=4620 cm².",
+   "hi": "क्षेत्रफल=√[165×60×28×77]=√21344400=4620 cm²।"
+  }
+ },
+ {
+  "id": 104,
+  "shiftQuestionNo": 45,
+  "setNo": 54,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral ABCD, ∠A = 88° and ∠B = 81°. The bisectors of ∠C and ∠D meet at O. What is the measure of ∠DOC?",
+   "hi": "चतुर्भुज ABCD में, ∠A = 88° और ∠B = 81° है। ∠C और ∠D के समद्विभाजक O पर मिलते हैं। ∠DOC की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "81.5°",
+    "96°",
+    "99°",
+    "84.5°"
+   ],
+   "hi": [
+    "81.5°",
+    "96°",
+    "99°",
+    "84.5°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Quadrilateral bisector rule",
+   "keyConcept": "∠DOC=(∠A+∠B)/2",
+   "en": "∠DOC=(88°+81°)/2=84.5°.",
+   "hi": "∠DOC=(88°+81°)/2=84.5° होता है।"
+  }
+ },
+ {
+  "id": 105,
+  "shiftQuestionNo": 28,
+  "setNo": 55,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 22.5°. If the ratio of ∠P to ∠Q is 4: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के अंदर) पर मिलते हैं और ∠STR = 22.5° है। यदि ∠P और ∠Q का अनुपात 4 : 5 है, तो ∠Q और ∠P के मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "1°",
+    "6°",
+    "5°",
+    "2°"
+   ],
+   "hi": [
+    "1°",
+    "6°",
+    "5°",
+    "2°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Quadrilateral bisector rule",
+   "keyConcept": "∠P+∠Q=2×22.5°=45°, ratio 4:5",
+   "en": "Difference=45/9=5°.",
+   "hi": "अंतर=45/9=5° है।"
+  }
+ },
+ {
+  "id": 106,
+  "shiftQuestionNo": 33,
+  "setNo": 56,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 36°. If the ratio of ∠P to ∠Q is 3: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 36° है। यदि ∠P और ∠Q का अनुपात 3 : 5 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "18°",
+    "21°",
+    "25°",
+    "22°"
+   ],
+   "hi": [
+    "18°",
+    "21°",
+    "25°",
+    "22°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = (∠P + ∠Q)/2 = 36°, so P + Q = 72°; ratio 3:5 gives difference 72 × 2/8 = 18°.",
+   "hi": "∠STR = (∠P + ∠Q)/2 = 36°, अतः P + Q = 72°; अनुपात 3:5 से अंतर = 72 × 2/8 = 18°।"
+  }
+ },
+ {
+  "id": 107,
+  "shiftQuestionNo": 45,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "PQRS is a trapezium with PQ parallel to SR and $\\angle QRS=60^\\circ$. With R as centre and RQ as radius, an arc QAB is drawn which intersects SR in B. A is an arbitrary point on the arc QAB. If PQ = QR = 14 cm and SB = 8 cm, then find the area (in cm$^2$, rounded off to the nearest integer) of the region PQABSP. (Take $\\pi=\\frac{22}{7}$, and $\\sqrt{3}=1.732$)",
+   "hi": "PQRS एक समलंब चतुर्भुज है जिसमें PQ, SR के समांतर है और $\\angle QRS=60^\\circ$ है। R को केंद्र मानकर और RQ को त्रिज्या मानकर एक चाप QAB खींचा जाता है जो SR को बिंदु B पर काटता है। A, चाप QAB पर स्थित एक स्वेच्छ बिंदु है। यदि PQ = QR = 14 cm और SB = 8 cm है, तो क्षेत्र PQABSP का क्षेत्रफल (cm$^2$ में, निकटतम पूर्णांक तक पूर्णांकित) ज्ञात कीजिए। ($\\pi=\\frac{22}{7}$, और $\\sqrt{3}=1.732$ लीजिए)"
+  },
+  "options": {
+   "en": [
+    "110",
+    "102",
+    "116",
+    "96"
+   ],
+   "hi": [
+    "110",
+    "102",
+    "116",
+    "96"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Trapezium minus sector",
+   "keyConcept": "Area: trapezium and sector",
+   "en": "SR = 8+14 = 22, height = 14 sin60°; trapezium area ≈ 218.2, sector QRB = (60/360)π(14)² ≈ 102.7; difference ≈ 116 cm².",
+   "hi": "SR = 8+14 = 22, ऊँचाई = 14 sin60°; समलंब क्षेत्रफल ≈ 218.2, त्रिज्यखंड QRB = (60/360)π(14)² ≈ 102.7; अंतर ≈ 116 cm²।"
+  }
+ },
+ {
+  "id": 108,
+  "shiftQuestionNo": 50,
+  "setNo": 57,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A regular polygon has 2n sides. What is the angle made between two adjacent sides (in degrees)?",
+   "hi": "एक समबहुभुज में 2n भुजाएँ हैं। दो आसन्न भुजाओं के बीच बना कोण (डिग्री में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "$\\left(1-\\frac{1}{n}\\right)\\times180^\\circ$",
+    "$\\left(1-\\frac{1}{n}\\right)\\times90^\\circ$",
+    "$\\left(1+\\frac{1}{n}\\right)\\times90^\\circ$",
+    "$\\left(1+\\frac{1}{n}\\right)\\times180^\\circ$"
+   ],
+   "hi": [
+    "$\\left(1-\\frac{1}{n}\\right)\\times180^\\circ$",
+    "$\\left(1-\\frac{1}{n}\\right)\\times90^\\circ$",
+    "$\\left(1+\\frac{1}{n}\\right)\\times90^\\circ$",
+    "$\\left(1+\\frac{1}{n}\\right)\\times180^\\circ$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Interior angle formula",
+   "keyConcept": "Regular polygon",
+   "en": "Interior angle = (2n−2)×180/(2n) = (1 − 1/n) × 180°.",
+   "hi": "अंतःकोण = (2n−2)×180/(2n) = (1 − 1/n) × 180°।"
+  }
+ },
+ {
+  "id": 109,
+  "shiftQuestionNo": 30,
+  "setNo": 58,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 14°. If the ratio of ∠P to ∠Q is 2: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 14° है। यदि ∠P और ∠Q का अनुपात 2 : 5 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "8°",
+    "3°",
+    "16°",
+    "12°"
+   ],
+   "hi": [
+    "8°",
+    "3°",
+    "16°",
+    "12°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "P + Q = 2×14 = 28°; ratio 2:5 gives difference 28×3/7 = 12°.",
+   "hi": "P + Q = 2×14 = 28°; अनुपात 2:5 से अंतर = 28×3/7 = 12°।"
+  }
+ },
+ {
+  "id": 110,
+  "shiftQuestionNo": 27,
+  "setNo": 59,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral IJKL, ∠I = 36° and ∠J = 44°. The bisectors of ∠K and ∠L meet at Z. What is the measure of ∠LZK?",
+   "hi": "किसी चतुर्भुज IJKL में, ∠I = 36° और ∠J = 44° है। ∠K और ∠L के समद्विभाजक Z पर मिलते हैं। ∠LZK की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "40°",
+    "54°",
+    "55°",
+    "34°"
+   ],
+   "hi": [
+    "40°",
+    "54°",
+    "55°",
+    "34°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠LZK = (∠I + ∠J)/2 = (36+44)/2 = 40°.",
+   "hi": "∠LZK = (∠I + ∠J)/2 = (36+44)/2 = 40°।"
+  }
+ },
+ {
+  "id": 111,
+  "shiftQuestionNo": 35,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral MNST, ∠M = 63° and ∠N = 99°. The bisectors of ∠S and ∠T meet at O. What is the measure of ∠TOS?",
+   "hi": "एक चतुर्भुज MNST में, ∠M = 63° और ∠N = 99° है। ∠S और ∠T के समद्विभाजक O पर मिलते हैं। ∠TOS का माप कितना है?"
+  },
+  "options": {
+   "en": [
+    "81°",
+    "94°",
+    "73°",
+    "87°"
+   ],
+   "hi": [
+    "81°",
+    "94°",
+    "73°",
+    "87°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠TOS = (∠M + ∠N)/2 = (63+99)/2 = 81°.",
+   "hi": "∠TOS = (∠M + ∠N)/2 = (63+99)/2 = 81°।"
+  }
+ },
+ {
+  "id": 112,
+  "shiftQuestionNo": 44,
+  "setNo": 60,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A park, in the shape of a quadrilateral ABCD, has ∠C = 90°, AB = 36 m, BC = 42 m, CD = 40 m and AD = 36 m. What is the area (in m2, rounded off to 1 decimal place) of the park?",
+   "hi": "चतुर्भुज ABCD आकार के एक पार्क में ∠C = 90°, AB = 36 m, BC = 42 m, CD = 40 m और AD = 36 m है। पार्क का क्षेत्रफल (m2 में, 1 दशमलव स्थान तक पूर्णांकित) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "1458.6",
+    "1548.6",
+    "1584.6",
+    "1485.6"
+   ],
+   "hi": [
+    "1458.6",
+    "1548.6",
+    "1584.6",
+    "1485.6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Split quadrilateral by diagonal",
+   "keyConcept": "Area of quadrilateral",
+   "en": "Diagonal BD = √(42²+40²) ≈ 58.0; area BCD = 840, area ABD ≈ 618.6 by Heron; total ≈ 1458.6 m².",
+   "hi": "विकर्ण BD = √(42²+40²) ≈ 58.0; क्षेत्रफल BCD = 840, हीरोन से ABD ≈ 618.6; कुल ≈ 1458.6 m²।"
+  }
+ },
+ {
+  "id": 113,
+  "shiftQuestionNo": 35,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Which of the following options is NOT true about triangles?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प त्रिभुजों के बारे में सत्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "For a given area, the equilateral triangle has the least perimeter.",
+    "If the largest side of a triangle is 4 units, then its area is less than 8 square units.",
+    "There are right-angled triangles with three consecutive natural numbers as lengths of its sides.",
+    "An isosceles right-angled triangle with area 50 square units has one side with length 8 units."
+   ],
+   "hi": [
+    "किसी दिए गए क्षेत्रफल के लिए, समबाहु त्रिभुज का परिमाप सबसे कम होता है।",
+    "यदि किसी त्रिभुज की सबसे बड़ी भुजा 4 इकाई है, तो उसका क्षेत्रफल 8 वर्ग इकाई से कम होगा।",
+    "ऐसे समकोण त्रिभुज होते हैं जिनकी भुजाओं की लंबाई तीन क्रमागत प्राकृतिक संख्याएँ होती हैं।",
+    "50 वर्ग इकाई क्षेत्रफल वाले एक समद्विबाहु समकोण त्रिभुज की एक भुजा की लंबाई 8 इकाई है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Test each triangle statement",
+   "keyConcept": "Triangle properties",
+   "en": "For an isosceles right triangle of area 50, legs satisfy ½a²=50 ⇒ a=10, not 8. So D is not true (D).",
+   "hi": "क्षेत्रफल 50 वाले समद्विबाहु समकोण त्रिभुज में ½a²=50 ⇒ a=10, न कि 8। अतः D सत्य नहीं है (D)।"
+  }
+ },
+ {
+  "id": 114,
+  "shiftQuestionNo": 40,
+  "setNo": 61,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The inradius of a triangle is 8 cm and the sum of the lengths of its sides is 60 cm. Find the area (in cm2) of the triangle.",
+   "hi": "एक त्रिभुज की अन्तःत्रिज्या 8 cm है और इसकी भुजाओं की लंबाइयों का योग 60 cm है। त्रिभुज का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "280",
+    "480",
+    "260",
+    "240"
+   ],
+   "hi": [
+    "280",
+    "480",
+    "260",
+    "240"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Use Area = r × s",
+   "keyConcept": "Inradius and area",
+   "en": "Semiperimeter s = 60/2 = 30. Area = r·s = 8×30 = 240 cm² (D).",
+   "hi": "अर्धपरिमाप s = 60/2 = 30। क्षेत्रफल = r·s = 8×30 = 240 cm² (D)।"
+  }
+ },
+ {
+  "id": 115,
+  "shiftQuestionNo": 29,
+  "setNo": 62,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 24°. If the ratio of ∠P to ∠Q is 5: 7, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 24° है। यदि ∠P और ∠Q का अनुपात 5 : 7 है, तो ∠Q और ∠P की मापों का अंतर कितना है?"
+  },
+  "options": {
+   "en": [
+    "13°",
+    "16°",
+    "8°",
+    "12°"
+   ],
+   "hi": [
+    "13°",
+    "16°",
+    "8°",
+    "12°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Use quadrilateral angle sum",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = 180° − (∠R+∠S)/2 = 24° ⇒ ∠R+∠S = 312°, so ∠P+∠Q = 48°. With ratio 5:7, difference = 48×2/12 = 8° (C).",
+   "hi": "∠STR = 180° − (∠R+∠S)/2 = 24° ⇒ ∠R+∠S = 312°, अतः ∠P+∠Q = 48°। अनुपात 5:7 से अंतर = 48×2/12 = 8° (C)।"
+  }
+ },
+ {
+  "id": 116,
+  "shiftQuestionNo": 43,
+  "setNo": 63,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 90 cm, 11 cm and 97 cm. What is the length of its altitude corresponding to the side with the length of 11 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 90 cm, 11 cm और 97 cm हैं। 11 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "97 cm",
+    "72 cm",
+    "105 cm",
+    "31 cm"
+   ],
+   "hi": [
+    "97 cm",
+    "72 cm",
+    "105 cm",
+    "31 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Heron area then altitude",
+   "keyConcept": "Triangle area and altitude",
+   "en": "s = (90+11+97)/2 = 99. Area = √(99×9×88×2) = 396 cm². Altitude on 11 cm side = 2×396/11 = 72 cm (B).",
+   "hi": "s = (90+11+97)/2 = 99। क्षेत्रफल = √(99×9×88×2) = 396 cm²। 11 cm भुजा पर शीर्षलंब = 2×396/11 = 72 cm (B)।"
+  }
+ },
+ {
+  "id": 117,
+  "shiftQuestionNo": 31,
+  "setNo": 64,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral QRST, ∠Q = 96° and ∠R = 43°. The bisectors of ∠S and ∠T meet at E. What is the measure of ∠TES?",
+   "hi": "एक चतुर्भुज QRST में, ∠Q = 96° और ∠R = 43° है। ∠S और ∠T के समद्विभाजक E पर मिलते हैं। ∠TES का माप कितना है?"
+  },
+  "options": {
+   "en": [
+    "56°",
+    "78°",
+    "69.5°",
+    "70.5°"
+   ],
+   "hi": [
+    "56°",
+    "78°",
+    "69.5°",
+    "70.5°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use quadrilateral angle sum",
+   "keyConcept": "Quadrilateral bisectors",
+   "en": "∠S+∠T = 360−96−43 = 221°. ∠TES = 180 − 221/2 = 69.5° (C).",
+   "hi": "∠S+∠T = 360−96−43 = 221°। ∠TES = 180 − 221/2 = 69.5° (C)।"
+  }
+ },
+ {
+  "id": 118,
+  "shiftQuestionNo": 36,
+  "setNo": 65,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The interior angle of a regular polygon is 156°. How many sides does this polygon have?",
+   "hi": "एक समबहुभुज का आंतरिक कोण 156° है। इस बहुभुज में कितनी भुजाएं हैं?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "15",
+    "14",
+    "13"
+   ],
+   "hi": [
+    "12",
+    "15",
+    "14",
+    "13"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Exterior angle of regular polygon",
+   "keyConcept": "Regular polygon sides",
+   "en": "Exterior angle = 180−156 = 24°. Sides = 360/24 = 15 (B).",
+   "hi": "बाह्य कोण = 180−156 = 24°। भुजाएँ = 360/24 = 15 (B)।"
+  }
+ },
+ {
+  "id": 119,
+  "shiftQuestionNo": 40,
+  "setNo": 66,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 33°. E is a point on BC such that ∠CAE = 70°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 33° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 70° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "127°",
+    "132°",
+    "135°",
+    "131°"
+   ],
+   "hi": [
+    "127°",
+    "132°",
+    "135°",
+    "131°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Exterior angle",
+   "keyConcept": "∠C=57°; ∠AEB=57+70=127°",
+   "en": "In triangle BDC, ∠C=57°. Exterior ∠AEB = ∠C+∠CAE = 127°.",
+   "hi": "त्रिभुज BDC में ∠C=57°। बाह्य कोण ∠AEB = ∠C+∠CAE = 127°।"
+  }
+ },
+ {
+  "id": 120,
+  "shiftQuestionNo": 44,
+  "setNo": 66,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "ABCD is a parallelogram. P and Q are two points lying on the sides DC and AD, respectively. The area of $\\triangle APB$ is equal to:",
+   "hi": "ABCD एक समांतर चतुर्भुज है। P और Q क्रमशः भुजाओं DC और AD पर स्थित दो बिंदु हैं। $\\triangle APB$ का क्षेत्रफल किसके बराबर है?"
+  },
+  "options": {
+   "en": [
+    "the area of $\\triangle DQC$",
+    "the area of $\\triangle BQC$",
+    "the area of ($\\triangle BQC+\\triangle ABQ$)",
+    "half of the area of quadrilateral ABPD"
+   ],
+   "hi": [
+    "$\\triangle DQC$ का क्षेत्रफल",
+    "$\\triangle BQC$ का क्षेत्रफल",
+    "($\\triangle BQC+\\triangle ABQ$) का क्षेत्रफल",
+    "चतुर्भुज ABPD के क्षेत्रफल का आधा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Parallelogram areas",
+   "keyConcept": "Triangles on same base/height: APB = BQC",
+   "en": "Triangles APB and BQC each have area half the parallelogram, so they are equal.",
+   "hi": "त्रिभुज APB और BQC दोनों का क्षेत्रफल समांतर चतुर्भुज का आधा है, अतः वे बराबर हैं।"
+  }
+ },
+ {
+  "id": 121,
+  "shiftQuestionNo": 40,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a cyclic quadrilateral ABCD, the sides are AB = 10 cm, BC = 14 cm, CD = 8 cm, and DA = 12 cm. Find the area of the quadrilateral.",
+   "hi": "एक चक्रीय चतुर्भुज ABCD में, भुजाएँ AB = 10 cm, BC = 14 cm, CD = 8 cm और DA = 12 cm हैं। चतुर्भुज का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8√222 cm2",
+    "10√222 cm2",
+    "8√210 cm2",
+    "10√210 cm2"
+   ],
+   "hi": [
+    "8√222 cm2",
+    "10√222 cm2",
+    "8√210 cm2",
+    "10√210 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Brahmagupta formula",
+   "keyConcept": "s=22; area=√(12×8×14×10)=8√210",
+   "en": "Area = √(13440) = 8√210 cm².",
+   "hi": "क्षेत्रफल = √(13440) = 8√210 cm²।"
+  }
+ },
+ {
+  "id": 122,
+  "shiftQuestionNo": 42,
+  "setNo": 67,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 35 cm, 44 cm and 75 cm. What is the length of its altitude corresponding to the side with the length of 44 cm?",
+   "hi": "एक त्रिभुज की भुजाएँ 35 cm, 44 cm और 75 cm हैं। 44 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "58 cm",
+    "14 cm",
+    "65 cm",
+    "21 cm"
+   ],
+   "hi": [
+    "58 cm",
+    "14 cm",
+    "65 cm",
+    "21 cm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron + altitude",
+   "keyConcept": "Area 462; altitude=2×462/44=21 cm",
+   "en": "Heron area is 462 cm², so altitude on 44 cm side is 21 cm.",
+   "hi": "हीरोन क्षेत्रफल 462 cm² है, अतः 44 cm भुजा पर शीर्षलंब 21 cm है।"
+  }
+ },
+ {
+  "id": 123,
+  "shiftQuestionNo": 41,
+  "setNo": 68,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 80°. E is a point on BC such that ∠CAE = 37°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 80° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 37° है। ∠AEB की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "49°",
+    "45°",
+    "40°",
+    "47°"
+   ],
+   "hi": [
+    "49°",
+    "45°",
+    "40°",
+    "47°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Exterior angle",
+   "keyConcept": "∠C=10°; ∠AEB=10+37=47°",
+   "en": "∠C=10°, so exterior ∠AEB = 47°.",
+   "hi": "∠C=10°, अतः बाह्य कोण ∠AEB = 47°।"
+  }
+ },
+ {
+  "id": 124,
+  "shiftQuestionNo": 28,
+  "setNo": 69,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral IJKL, ∠I = 17° and ∠J = 51°. The bisectors of ∠K and ∠L meet at Z. What is the measure of ∠LZK?",
+   "hi": "एक चतुर्भुज IJKL में, ∠I = 17° और ∠J = 51° है। ∠K और ∠L के समद्विभाजक Z पर मिलते हैं। ∠LZK की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "43°",
+    "34°",
+    "27°",
+    "47°"
+   ],
+   "hi": [
+    "43°",
+    "34°",
+    "27°",
+    "47°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Quadrilateral bisectors",
+   "keyConcept": "∠LZK=(∠I+∠J)/2=34°",
+   "en": "Angle between bisectors of K and L equals half of (17+51) = 34°.",
+   "hi": "K और L के समद्विभाजकों के बीच का कोण (17+51) का आधा = 34° है।"
+  }
+ },
+ {
+  "id": 125,
+  "shiftQuestionNo": 28,
+  "setNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Sangeeta observes the top of a chimney at an angle of elevation of 45°. She is standing 28.7 metres away from the base of the chimney, and her eye level is 1.3 metres above the ground. What is the total height (in metres) of the chimney?",
+   "hi": "संगीता एक चिमनी के शीर्ष को 45° के उन्नयन कोण पर देख रही है। वह चिमनी के आधार से 28.7 मीटर दूर खड़ी है, और उसका नेत्र स्तर ज़मीन से 1.3 मीटर ऊपर है। चिमनी की कुल ऊँ चाई (मीटर में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "28.7",
+    "60",
+    "27.4",
+    "30"
+   ],
+   "hi": [
+    "28.7",
+    "60",
+    "27.4",
+    "30"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Height angle",
+   "keyConcept": "28.7×tan45+1.3=30 m",
+   "en": "Chimney height above eye is 28.7 m; total 30 m.",
+   "hi": "आँख से ऊपर चिमनी की ऊँचाई 28.7 m है; कुल 30 m।"
+  }
+ },
+ {
+  "id": 126,
+  "shiftQuestionNo": 32,
+  "setNo": 70,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral QRST, ∠Q = 74° and ∠R = 39°. The bisectors of ∠S and ∠T meet at E. What is the measure of ∠TES?",
+   "hi": "एक चतुर्भुज QRST में, ∠Q = 74° और ∠R = 39° है। ∠S और ∠T के समद्विभाजक E पर मिलते हैं। ∠TES की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "47°",
+    "56.5°",
+    "61.5°",
+    "43°"
+   ],
+   "hi": [
+    "47°",
+    "56.5°",
+    "61.5°",
+    "43°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Quadrilateral bisectors",
+   "keyConcept": "∠TES=(74+39)/2=56.5°",
+   "en": "Angle between bisectors equals half of (74+39) = 56.5°.",
+   "hi": "समद्विभाजकों के बीच का कोण (74+39) का आधा = 56.5° है।"
+  }
+ },
+ {
+  "id": 127,
+  "shiftQuestionNo": 46,
+  "setNo": 71,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral EFGH, ∠E = 52° and ∠F = 37°. The bisectors of ∠G and ∠H meet at X. What is the measure of ∠HXG?",
+   "hi": "एक चतुर्भुज EFGH में, ∠E = 52° और ∠F = 37° है। ∠G और ∠H के समद्विभाजक X पर मिलते हैं। ∠HXG का माप कितना है?"
+  },
+  "options": {
+   "en": [
+    "44.5°",
+    "48.5°",
+    "37°",
+    "49°"
+   ],
+   "hi": [
+    "44.5°",
+    "48.5°",
+    "37°",
+    "49°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Quadrilateral angle sum",
+   "keyConcept": "Angle H+G = 271 degrees",
+   "en": "Halves of G and H sum to 135.5 degrees, so angle HXG = 44.5 degrees.",
+   "hi": "G व H के आधों का योग 135.5°, अतः कोण HXG = 44.5°।"
+  }
+ },
+ {
+  "id": 128,
+  "shiftQuestionNo": 37,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 18°. If the ratio of ∠P to ∠Q is 2: 7, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 18° है। यदि ∠P और ∠Q का अनुपात 2 : 7 है, तो ∠Q और ∠P की मापों का अंतर कितना है?"
+  },
+  "options": {
+   "en": [
+    "20°",
+    "16°",
+    "17°",
+    "13°"
+   ],
+   "hi": [
+    "20°",
+    "16°",
+    "17°",
+    "13°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Quadrilateral bisector angle",
+   "keyConcept": "Angle P+Q = 2x18 = 36 degrees",
+   "en": "Ratio 2:7 on 36 degrees gives difference 36x5/9 = 20 degrees.",
+   "hi": "P+Q=36°, अंतर = 20°।"
+  }
+ },
+ {
+  "id": 129,
+  "shiftQuestionNo": 46,
+  "setNo": 72,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In triangle XYZ, sides XY = 12 cm, YZ = 15 cm and angle $\\angle Y=120^\\circ$. What is the length of side XZ?",
+   "hi": "त्रिभुज XYZ में, भुजा XY = 12 cm, YZ = 15 cm और कोण $\\angle Y=120^\\circ$ है। भुजा XZ की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "$5\\sqrt{61}$ cm",
+    "$\\sqrt{61}$ cm",
+    "$3\\sqrt{61}$ cm",
+    "$7\\sqrt{61}$ cm"
+   ],
+   "hi": [
+    "$5\\sqrt{61}$ cm",
+    "$\\sqrt{61}$ cm",
+    "$3\\sqrt{61}$ cm",
+    "$7\\sqrt{61}$ cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Cosine law",
+   "keyConcept": "XZ squared = 144+225-360cos120",
+   "en": "XZ squared = 549 = 9x61, so XZ = 3 sqrt61 cm.",
+   "hi": "XZ का वर्ग 549 है, इसलिए XZ = 3√61 cm।"
+  }
+ },
+ {
+  "id": 130,
+  "shiftQuestionNo": 43,
+  "setNo": 73,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 33°. E is a point on BC such that ∠CAE = 45°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 33° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 45° है। ∠AEB का माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "93°",
+    "89°",
+    "102°",
+    "95°"
+   ],
+   "hi": [
+    "93°",
+    "89°",
+    "102°",
+    "95°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Triangle exterior angle",
+   "keyConcept": "Angle C=57, AEB=C+45",
+   "en": "Angle AEB = 102 degrees.",
+   "hi": "कोण AEB = 102° है।"
+  }
+ },
+ {
+  "id": 131,
+  "shiftQuestionNo": 45,
+  "setNo": 73,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Due to an earthquake, a pole broke and its top now touches the ground at a distance of 25 m from the foot of the pole making an angle of 45° with the ground. Find the length of the pole before the earthquake.",
+   "hi": "भूकंप के कारण, एक खंभा टूट गया और अब इसका शीर्ष खंभे के आधार से 25 m की दूरी पर भूमि को स्पर्श करता है और भूमि के साथ 45° का कोण बनाता है। भूकंप से पहले खंभे की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$50\\sqrt{2}$ m",
+    "$25\\sqrt{2}$ m",
+    "$50(\\sqrt{2}+1)$ m",
+    "$25(\\sqrt{2}+1)$ m"
+   ],
+   "hi": [
+    "$50\\sqrt{2}$ m",
+    "$25\\sqrt{2}$ m",
+    "$50(\\sqrt{2}+1)$ m",
+    "$25(\\sqrt{2}+1)$ m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Broken pole geometry",
+   "keyConcept": "Standing part 25 m, broken part 25 sqrt2",
+   "en": "Total pole length is 25( sqrt2+1) m.",
+   "hi": "मूल लंबाई 25(√2+1) m है।"
+  }
+ },
+ {
+  "id": 132,
+  "shiftQuestionNo": 50,
+  "setNo": 74,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If the number of sides of a regular polygon is 18, then what is the measure of the interior angle of the polygon?",
+   "hi": "यदि किसी सम बहुभुज की भुजाओं की संख्या 18 है, तो बहुभुज के आंतरिक कोण की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "140°",
+    "150°",
+    "120°",
+    "160°"
+   ],
+   "hi": [
+    "140°",
+    "150°",
+    "120°",
+    "160°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Polygon interior angle",
+   "keyConcept": "(18-2)x180/18",
+   "en": "Interior angle is 160 degrees.",
+   "hi": "आंतरिक कोण 160° है।"
+  }
+ },
+ {
+  "id": 133,
+  "shiftQuestionNo": 26,
+  "setNo": 75,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 41 cm, 84 cm and 85 cm. What is the length of its altitude corresponding to the side with the length of 84 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 41 cm, 84 cm और 85 cm हैं। 84 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "24 cm",
+    "40 cm",
+    "20 cm",
+    "14 cm"
+   ],
+   "hi": [
+    "24 cm",
+    "40 cm",
+    "20 cm",
+    "14 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Triangle area altitude",
+   "keyConcept": "41-84-85 right triangle area 1680",
+   "en": "Altitude to 84 cm side is 2x1680/84 = 40 cm.",
+   "hi": "शीर्षलंब 40 cm है।"
+  }
+ },
+ {
+  "id": 134,
+  "shiftQuestionNo": 31,
+  "setNo": 76,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 65°. E is a point on BC such that ∠CAE = 30°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 65° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 30° है। ∠AEB की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "53°",
+    "55°",
+    "56°",
+    "50°"
+   ],
+   "hi": [
+    "53°",
+    "55°",
+    "56°",
+    "50°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use right triangle and exterior angle",
+   "keyConcept": "Triangle angles",
+   "en": "∠C = 90° − 65° = 25°; exterior ∠AEB = ∠CAE + ∠C = 30° + 25° = 55°.",
+   "hi": "∠C = 90° − 65° = 25°; बाह्य ∠AEB = ∠CAE + ∠C = 30° + 25° = 55°।"
+  }
+ },
+ {
+  "id": 135,
+  "shiftQuestionNo": 26,
+  "setNo": 77,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 21°. E is a point on BC such that ∠CAE = 27°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, D पर BD ⟂ AC है और ∠DBC = 21° है। E, BC पर एक बिंदु इस प्रकार से है कि ∠CAE = 27° है। ∠AEB की माप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "81°",
+    "96°",
+    "97°",
+    "104°"
+   ],
+   "hi": [
+    "81°",
+    "96°",
+    "97°",
+    "104°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Right triangle and exterior angle",
+   "keyConcept": "Triangle angles",
+   "en": "∠C = 90° − 21° = 69°; exterior ∠AEB = ∠CAE + ∠C = 27° + 69° = 96°.",
+   "hi": "∠C = 90° − 21° = 69°; बाह्य ∠AEB = ∠CAE + ∠C = 27° + 69° = 96°।"
+  }
+ },
+ {
+  "id": 136,
+  "shiftQuestionNo": 26,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 44°. If the ratio of ∠P to ∠Q is 5: 6, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 44° है। यदि ∠P और ∠Q का अनुपात 5 : 6 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "5°",
+    "8°",
+    "13°",
+    "7°"
+   ],
+   "hi": [
+    "5°",
+    "8°",
+    "13°",
+    "7°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = 180° − (∠R+∠S)/2 = 44° gives ∠R+∠S = 272°, so ∠P+∠Q = 88°; in ratio 5:6 the difference is 8°.",
+   "hi": "∠STR = 180° − (∠R+∠S)/2 = 44° से ∠R+∠S = 272°, अतः ∠P+∠Q = 88°; 5:6 अनुपात में अंतर 8° है।"
+  }
+ },
+ {
+  "id": 137,
+  "shiftQuestionNo": 46,
+  "setNo": 78,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A ladder 10 metres long leans against a wall making an angle of 60° with the ground. Find the height (in metres) of the wall the ladder reaches.",
+   "hi": "10 मीटर लंबी सीढ़ी एक दीवार के सहारे टिकी हुई है और भूमि के साथ 60° का कोण बनाती है। दीवार की वह ऊँचाई (मीटर में) ज्ञात कीजिए, जहाँ तक सीढ़ी पहुँचती है।"
+  },
+  "options": {
+   "en": [
+    "$10\\sqrt{2}$",
+    "$5\\sqrt{2}$",
+    "$5\\sqrt{3}$",
+    "$10\\sqrt{3}$"
+   ],
+   "hi": [
+    "$10\\sqrt{2}$",
+    "$5\\sqrt{2}$",
+    "$5\\sqrt{3}$",
+    "$10\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Use sine of angle",
+   "keyConcept": "Heights and distances",
+   "en": "Height = 10 sin60° = 10 × √3/2 = 5√3 metres.",
+   "hi": "ऊँचाई = 10 sin60° = 10 × √3/2 = 5√3 मीटर।"
+  }
+ },
+ {
+  "id": 138,
+  "shiftQuestionNo": 26,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle ABC are AB = 5 cm, BC = 6 cm and CA = 7 cm, respectively. Another triangle is formed by joining the mid-points of the sides of the triangle ABC. Find the perimeter of the second triangle in cm.",
+   "hi": "एक त्रिभुज ABC की भुजाएं क्रमशः AB = 5 cm, BC = 6 cm और CA = 7 cm हैं। त्रिभुज ABC की भुजाओं के मध्य-बिंदुओं को मिलाकर एक दूसरा त्रिभुज बनाया जाता है। दूसरे त्रिभुज का परिमाप cm में ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12",
+    "9",
+    "18",
+    "15"
+   ],
+   "hi": [
+    "12",
+    "9",
+    "18",
+    "15"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Midpoint segment is half the side",
+   "keyConcept": "Midpoint theorem",
+   "en": "The medial triangle's sides are half of 5, 6, 7, so perimeter = 18/2 = 9 cm.",
+   "hi": "मध्य-बिंदु त्रिभुज की भुजाएँ 5, 6, 7 की आधी हैं, अतः परिमाप = 18/2 = 9 cm।"
+  }
+ },
+ {
+  "id": 139,
+  "shiftQuestionNo": 28,
+  "setNo": 79,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral WXYZ, ∠W = 74° and ∠X = 58°. The bisectors of ∠Y and ∠Z meet at O. What is the measure of ∠ZOY?",
+   "hi": "किसी चतुर्भुज WXYZ में, ∠W = 74° और ∠X = 58° है। ∠Y और ∠Z के समद्विभाजक O पर मिलते हैं। ∠ZOY की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "59°",
+    "66°",
+    "68°"
+   ],
+   "hi": [
+    "60°",
+    "59°",
+    "66°",
+    "68°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠Y+∠Z = 360°−74°−58° = 228°; ∠ZOY = 180° − 228°/2 = 66°.",
+   "hi": "∠Y+∠Z = 360°−74°−58° = 228°; ∠ZOY = 180° − 228°/2 = 66°।"
+  }
+ },
+ {
+  "id": 140,
+  "shiftQuestionNo": 35,
+  "setNo": 80,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 48°. If the ratio of ∠P to ∠Q is 3: 5, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 48° है। यदि ∠P और ∠Q का अनुपात 3 : 5 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "22°",
+    "24°",
+    "27°",
+    "29°"
+   ],
+   "hi": [
+    "22°",
+    "24°",
+    "27°",
+    "29°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Use bisector angle relation",
+   "keyConcept": "Quadrilateral angles",
+   "en": "∠STR = 48° gives ∠P+∠Q = 96°; in ratio 3:5 the difference is 24°.",
+   "hi": "∠STR = 48° से ∠P+∠Q = 96°; 3:5 अनुपात में अंतर 24° है।"
+  }
+ },
+ {
+  "id": 141,
+  "shiftQuestionNo": 42,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Each exterior angle of a regular polygon is 24°. Find the number of diagonals in this polygon.",
+   "hi": "एक समबहुभुज का प्रत्येक बाह्य कोण 24° है। इस बहुभुज में विकर्णों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "90",
+    "70",
+    "60",
+    "80"
+   ],
+   "hi": [
+    "90",
+    "70",
+    "60",
+    "80"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Sides from exterior angle, then diagonals",
+   "keyConcept": "n=360/24; diagonals=n(n−3)/2",
+   "en": "n=15; diagonals=15×12/2=90.",
+   "hi": "n=15; विकर्ण=15×12/2=90।"
+  }
+ },
+ {
+  "id": 142,
+  "shiftQuestionNo": 47,
+  "setNo": 81,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A circle of radius 3 cm is drawn with its centre at one of the vertices of a regular hexagon of side 6 cm. What is the area (in cm²) of the hexagon which is NOT overlapping with the circle?",
+   "hi": "3 cm त्रिज्या वाला एक वृत्त खींचा गया है जिसका केंद्र 6 cm भुजा वाले एक सम षट्भुज के किसी एक शीर्ष पर है। उस षट्भुज का क्षेत्रफल (cm² में) कितना है जो वृत्त के साथ अतिव्यापन नहीं करता?"
+  },
+  "options": {
+   "en": [
+    "$54\\sqrt{2}+2\\pi$",
+    "$54\\sqrt{3}-3\\pi$",
+    "$54\\sqrt{3}+3\\pi$",
+    "$54\\sqrt{2}-2\\pi$"
+   ],
+   "hi": [
+    "$54\\sqrt{2}+2\\pi$",
+    "$54\\sqrt{3}-3\\pi$",
+    "$54\\sqrt{3}+3\\pi$",
+    "$54\\sqrt{2}-2\\pi$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Hexagon area minus sector",
+   "keyConcept": "Regular hexagon; 120° sector",
+   "en": "Hexagon area=(3√3/2)×36=54√3. Overlap is 120° sector radius 3: (120/360)π×9=3π. Required=54√3−3π cm².",
+   "hi": "षट्भुज क्षेत्रफल=(3√3/2)×36=54√3। अतिव्यापन 120° त्रिज्यखंड त्रिज्या 3: (120/360)π×9=3π। अभीष्ट=54√3−3π cm²।"
+  }
+ },
+ {
+  "id": 143,
+  "shiftQuestionNo": 43,
+  "setNo": 82,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The measure of each interior angle of a regular pentagon is:",
+   "hi": "किसी सम पंचभुज के प्रत्येक आंतरिक कोण का माप कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "78°",
+    "108°",
+    "128°",
+    "118°"
+   ],
+   "hi": [
+    "78°",
+    "108°",
+    "128°",
+    "118°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Interior angle formula",
+   "keyConcept": "(n−2)×180/n",
+   "en": "(5−2)×180/5=108°.",
+   "hi": "(5−2)×180/5=108°।"
+  }
+ },
+ {
+  "id": 144,
+  "shiftQuestionNo": 32,
+  "setNo": 83,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral IJKL, ∠I = 35° and ∠J = 24°. The bisectors of ∠K and ∠L meet at Z. What is the measure of ∠LZK?",
+   "hi": "एक चतुर्भुज IJKL में, ∠I = 35° और ∠J = 24° है। ∠K और ∠L के समद्विभाजक Z पर मिलते हैं। ∠LZK की माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "29.5°",
+    "34°",
+    "19.5°",
+    "27°"
+   ],
+   "hi": [
+    "29.5°",
+    "34°",
+    "19.5°",
+    "27°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Angle between bisectors",
+   "keyConcept": "∠LZK=(∠I+∠J)/2",
+   "en": "(35+24)/2=29.5°.",
+   "hi": "(35+24)/2=29.5°।"
+  }
+ },
+ {
+  "id": 145,
+  "shiftQuestionNo": 42,
+  "setNo": 84,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 66°. E is a point on BC such that ∠CAE = 35°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 66° है। BC पर एक बिंदु E इस प्रकार है कि∠CAE = 35° है। ∠AEB की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "65°",
+    "47°",
+    "59°",
+    "66°"
+   ],
+   "hi": [
+    "65°",
+    "47°",
+    "59°",
+    "66°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Exterior angle in triangle",
+   "keyConcept": "∠AEB=∠CAE+∠C",
+   "en": "∠C=90−66=24°; ∠AEB=35+24=59°.",
+   "hi": "∠C=90−66=24°; ∠AEB=35+24=59°।"
+  }
+ },
+ {
+  "id": 146,
+  "shiftQuestionNo": 27,
+  "setNo": 85,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 27.5°. If the ratio of ∠P to ∠Q is 5: 6, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 27.5° है। यदि ∠P और ∠Q का अनुपात 5 : 6 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "2°",
+    "5°",
+    "3°",
+    "8°"
+   ],
+   "hi": [
+    "2°",
+    "5°",
+    "3°",
+    "8°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Angle between bisectors",
+   "keyConcept": "∠STR=(∠P+∠Q)/2",
+   "en": "P+Q=55° in ratio 5:6, so P=25°, Q=30°, difference=5°.",
+   "hi": "P+Q=55° अनुपात 5:6 में, अतः P=25°, Q=30°, अंतर=5°।"
+  }
+ },
+ {
+  "id": 147,
+  "shiftQuestionNo": 29,
+  "setNo": 86,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are 80 cm, 44 cm, and 52 cm. What is the length of its altitude corresponding to the side with a length of 44 cm?",
+   "hi": "एक त्रिभुज की भुजाएं 80 cm, 44 cm और 52 cm हैं। 44 cm लंबाई वाली भुजा के संगत इसके शीर्षलंब की लंबाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "94 cm",
+    "48 cm",
+    "61 cm",
+    "49 cm"
+   ],
+   "hi": [
+    "94 cm",
+    "48 cm",
+    "61 cm",
+    "49 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Heron then altitude",
+   "keyConcept": "Triangle area",
+   "en": "s=88, area=√(88×8×44×36)=1056 cm²; altitude=2×1056/44=48 cm.",
+   "hi": "s=88, क्षेत्रफल=√(88×8×44×36)=1056 cm²; ऊँचाई=2×1056/44=48 cm।"
+  }
+ },
+ {
+  "id": 148,
+  "shiftQuestionNo": 28,
+  "setNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The length of each side of a rhombus is 20 cm, and the length of one of the diagonals is 24 cm. Find the area (in cm2) of the rhombus.",
+   "hi": "किसी समचतुर्भुज की प्रत्येक भुजा की लंबाई 20 cm है, और एक विकर्ण की लंबाई 24 cm है। समचतुर्भुज का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "384",
+    "268",
+    "356",
+    "284"
+   ],
+   "hi": [
+    "384",
+    "268",
+    "356",
+    "284"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Rhombus diagonals",
+   "keyConcept": "Rhombus area",
+   "en": "Half-diagonals 12 and √(20²−12²)=16, other diagonal 32; area=½×24×32=384 cm².",
+   "hi": "अर्ध-विकर्ण 12 व √(20²−12²)=16, दूसरा विकर्ण 32; क्षेत्रफल=½×24×32=384 cm²।"
+  }
+ },
+ {
+  "id": 149,
+  "shiftQuestionNo": 42,
+  "setNo": 87,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral ABCD, ∠A = 62° and ∠B = 19°. The bisectors of ∠C and ∠D meet at O. What is the measure of ∠DOC?",
+   "hi": "चतुर्भुज ABCD में, ∠A = 62° और ∠B = 19° है। ∠C और ∠D के समद्विभाजक O पर मिलते हैं। ∠DOC की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "28.5°",
+    "34°",
+    "40.5°",
+    "50°"
+   ],
+   "hi": [
+    "28.5°",
+    "34°",
+    "40.5°",
+    "50°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Angle between bisectors",
+   "keyConcept": "Quadrilateral",
+   "en": "∠DOC=(∠A+∠B)/2=(62+19)/2=40.5°.",
+   "hi": "∠DOC=(∠A+∠B)/2=(62+19)/2=40.5°।"
+  }
+ },
+ {
+  "id": 150,
+  "shiftQuestionNo": 45,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If regular polygons of side 6 and 5 are inscribed in a circle of radius R, then what is the ratio of their areas?",
+   "hi": "यदि 6 और 5 भुजाओं वाला सम बहुभुज, त्रिज्या R वाले वृत्त में अंतर्निहित हैं, तो उनके क्षेत्रफलों का अनुपात कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "$12\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$4\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$3\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$",
+    "$4\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$"
+   ],
+   "hi": [
+    "$12\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$4\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$3\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$",
+    "$4\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Regular polygon areas in circle",
+   "keyConcept": "Polygon area",
+   "en": "Hexagon area=(3√3/2)R², pentagon=(5R²/8)√(10+2√5); ratio=12√3 : 5√(10+2√5).",
+   "hi": "षट्भुज क्षेत्रफल=(3√3/2)R², पंचभुज=(5R²/8)√(10+2√5); अनुपात=12√3 : 5√(10+2√5)।"
+  }
+ },
+ {
+  "id": 151,
+  "shiftQuestionNo": 50,
+  "setNo": 88,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A ladder is placed against a vertical wall such that it makes an angle of 60° with the ground. If the foot of the ladder is 8.5 m away from the wall, then what is the height (in m) at which the ladder touches the wall? (Use $\\sqrt{3}=1.7$)",
+   "hi": "एक सीढ़ी ऊर्ध्वाधर दीवार के सहारे इस प्रकार रखी है कि वह भूमि से 60° का कोण बनाती है। यदि सीढ़ी का निचला सिरा दीवार से 8.5 m दूर है, तो सीढ़ी दीवार को कितनी ऊँचाई (m में) पर छूती है? ($\\sqrt{3}=1.7$ लें)"
+  },
+  "options": {
+   "en": [
+    "10.5",
+    "15.54",
+    "5",
+    "14.45"
+   ],
+   "hi": [
+    "10.5",
+    "15.54",
+    "5",
+    "14.45"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "tan60°=h/8.5",
+   "keyConcept": "Heights and distances",
+   "en": "h=8.5 tan60°=8.5×1.7=14.45 m.",
+   "hi": "h=8.5 tan60°=8.5×1.7=14.45 m।"
+  }
+ },
+ {
+  "id": 152,
+  "shiftQuestionNo": 49,
+  "setNo": 89,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "If regular polygons of sides 6 and 5 are inscribed in a circle of radius R, then what is the ratio of their areas?",
+   "hi": "यदि 6 और 5 भुजाओं वाले सम बहुभुजों को त्रिज्या R वाले एक वृत्त में अंतर्निहित किया जाए, तो उनके क्षेत्रफलों का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "$4\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$",
+    "$4\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$12\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$3\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$"
+   ],
+   "hi": [
+    "$4\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$",
+    "$4\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$12\\sqrt{3}:5\\sqrt{10+2\\sqrt{5}}$",
+    "$3\\sqrt{3}:5\\sqrt{10-2\\sqrt{5}}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Regular polygon areas",
+   "keyConcept": "Polygon area",
+   "en": "Hexagon:pentagon area ratio=12√3 : 5√(10+2√5).",
+   "hi": "षट्भुज:पंचभुज क्षेत्रफल अनुपात=12√3 : 5√(10+2√5)।"
+  }
+ },
+ {
+  "id": 153,
+  "shiftQuestionNo": 39,
+  "setNo": 90,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral IJKL, ∠I = 11° and ∠J = 79°. The bisectors of ∠K and ∠L meet at Z. What is the measure of ∠LZK?",
+   "hi": "किसी चतुर्भुज IJKL में, ∠I = 11° और ∠J = 79° है। ∠K और ∠L के समद्विभाजक Z पर मिलते हैं। ∠LZK की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "31°",
+    "55°",
+    "51°",
+    "45°"
+   ],
+   "hi": [
+    "31°",
+    "55°",
+    "51°",
+    "45°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Angle between bisectors",
+   "keyConcept": "Quadrilateral",
+   "en": "∠LZK=(∠I+∠J)/2=(11+79)/2=45°.",
+   "hi": "∠LZK=(∠I+∠J)/2=(11+79)/2=45°।"
+  }
+ },
+ {
+  "id": 154,
+  "shiftQuestionNo": 46,
+  "setNo": 90,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "From the top of a 60-metre-high tower, the angle of depression to a car on the ground is 30°. Find the distance from the tower to the car. (Use $\\sqrt{3}=1.7$)",
+   "hi": "60 m ऊँचे टावर के शीर्ष से, ज़मीन पर खड़ी कार का अवनमन-कोण 30° है। टावर से कार की दूरी ज्ञात कीजिए। ($\\sqrt{3}=1.7$ का उपयोग करें।)"
+  },
+  "options": {
+   "en": [
+    "128 m",
+    "102 m",
+    "98 m",
+    "118 m"
+   ],
+   "hi": [
+    "128 m",
+    "102 m",
+    "98 m",
+    "118 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "tan30°=60/distance",
+   "keyConcept": "Heights and distances",
+   "en": "Distance=60/tan30°=60√3≈60×1.7=102 m.",
+   "hi": "दूरी=60/tan30°=60√3≈60×1.7=102 m।"
+  }
+ },
+ {
+  "id": 155,
+  "shiftQuestionNo": 33,
+  "setNo": 91,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 33°. If the ratio of ∠P to ∠Q is 3: 8, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 33° है। यदि ∠P और ∠Q का अनुपात 3 : 8 है, तो ∠Q और ∠P की मापों में कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "34°",
+    "30°",
+    "26°",
+    "32°"
+   ],
+   "hi": [
+    "34°",
+    "30°",
+    "26°",
+    "32°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Quadrilateral angle sum",
+   "keyConcept": "Bisectors of R and S",
+   "en": "∠R+∠S = 2(180−33)=294°, so ∠P+∠Q=66°; in ratio 3:8 the difference is 66×5/11=30°.",
+   "hi": "∠R+∠S = 2(180−33)=294°, इसलिए ∠P+∠Q=66°; 3:8 अनुपात में अंतर 66×5/11=30° है।"
+  }
+ },
+ {
+  "id": 156,
+  "shiftQuestionNo": 44,
+  "setNo": 91,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sides of a triangle are in the ratio 3: 4: 5. A square has its perimeter equal to the perimeter of the triangle. If the difference between their areas is 48 cm², find the perimeter of the triangle.",
+   "hi": "एक त्रिभुज की भुजाएँ 3 : 4: 5 के अनुपात में हैं। एक वर्ग का परिमाप त्रिभुज के परिमाप के बराबर है। यदि उनके क्षेत्रफलों का अंतर 48 cm² है, तो त्रिभुज का परिमाप ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "52 cm",
+    "42 cm",
+    "48 cm",
+    "56 cm"
+   ],
+   "hi": [
+    "52 cm",
+    "42 cm",
+    "48 cm",
+    "56 cm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Compare triangle and square areas",
+   "keyConcept": "3-4-5 triangle",
+   "en": "With sides 3x,4x,5x, square area−triangle area = 9x²−6x²=3x²=48, so x=4 and perimeter=48 cm.",
+   "hi": "भुजाएँ 3x,4x,5x हों तो वर्ग का क्षेत्रफल−त्रिभुज का क्षेत्रफल = 9x²−6x²=3x²=48, इसलिए x=4 और परिमाप=48 cm।"
+  }
+ },
+ {
+  "id": 157,
+  "shiftQuestionNo": 33,
+  "setNo": 92,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In quadrilateral PQRS, the bisectors of ∠R and ∠S meet at the point T (inside the quadrilateral) and ∠STR = 25.5°. If the ratio of ∠P to ∠Q is 8: 9, then what is the difference between the measures of ∠Q and ∠P?",
+   "hi": "चतुर्भुज PQRS में, ∠R और ∠S के समद्विभाजक बिंदु T (चतुर्भुज के भीतर) पर मिलते हैं और ∠STR = 25.5° है। यदि ∠P और ∠Q का अनुपात 8 : 9 है, तो ∠Q और ∠P की मापों का अंतर कितना है?"
+  },
+  "options": {
+   "en": [
+    "5°",
+    "3°",
+    "1°",
+    "6°"
+   ],
+   "hi": [
+    "5°",
+    "3°",
+    "1°",
+    "6°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Quadrilateral angle sum",
+   "keyConcept": "Bisectors of R and S",
+   "en": "∠P+∠Q = 2×25.5 = 51°; ratio 8:9 gives difference 51/17 = 3°.",
+   "hi": "∠P+∠Q = 2×25.5 = 51°; 8:9 अनुपात से अंतर 51/17 = 3°।"
+  }
+ },
+ {
+  "id": 158,
+  "shiftQuestionNo": 38,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A boy bought 4 long and 5 short notebooks for ₹305. If the difference in prices of the long and short notebooks is ₹20, then find the price (in ₹) of each long and short notebook, respectively.",
+   "hi": "एक लड़के ने ₹305 में 4 लंबी और 5 छोटी नोटबुक खरीदीं। यदि लंबी और छोटी नोटबुक्स की कीमतों में ₹20 का अंतर है, तो क्रमशः प्रत्येक लंबी और छोटी नोटबुक की कीमत (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "62; 42",
+    "39; 19",
+    "45; 25",
+    "44.50; 24.50"
+   ],
+   "hi": [
+    "62; 42",
+    "39; 19",
+    "45; 25",
+    "44.50; 24.50"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Let short notebook x",
+   "keyConcept": "Linear equations",
+   "en": "4(x+20)+5x=305 gives x=25; long notebook ₹45, short ₹25.",
+   "hi": "4(x+20)+5x=305 से x=25; लंबी नोटबुक ₹45, छोटी ₹25।"
+  }
+ },
+ {
+  "id": 159,
+  "shiftQuestionNo": 43,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In △ABC, BD ⟂ AC at D and ∠DBC = 76°. E is a point on BC such that ∠CAE = 53°. What is the measure of ∠AEB?",
+   "hi": "△ABC में, बिंदु D पर BD ⟂ AC है और ∠DBC = 76° है। BC पर एक बिंदु E इस प्रकार है कि ∠CAE = 53° है। ∠AEB की माप कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "53°",
+    "78°",
+    "67°",
+    "55°"
+   ],
+   "hi": [
+    "53°",
+    "78°",
+    "67°",
+    "55°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Exterior angle of triangle",
+   "keyConcept": "Angle chase",
+   "en": "∠C = 90−76=14°; exterior ∠AEB = ∠C+∠CAE = 14+53 = 67°.",
+   "hi": "∠C = 90−76=14°; बाह्य ∠AEB = ∠C+∠CAE = 14+53 = 67°।"
+  }
+ },
+ {
+  "id": 160,
+  "shiftQuestionNo": 46,
+  "setNo": 93,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A pendulum makes an angle of swing A (in degrees), such that sinA = 1/2. Find the value of sin3A.",
+   "hi": "एक लोलक, प्रदोलन कोण (angle of swing) A (डिग्री में) इस प्रकार बनाता है कि sinA = 1/2 है। sin3A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3}{2}$",
+    "1",
+    "$\\frac{1}{2}$",
+    "$\\frac{5}{8}$"
+   ],
+   "hi": [
+    "$\\frac{3}{2}$",
+    "1",
+    "$\\frac{1}{2}$",
+    "$\\frac{5}{8}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "sinA=1/2 gives A=30°",
+   "keyConcept": "Triple angle",
+   "en": "A=30°, so sin3A = sin90° = 1.",
+   "hi": "A=30°, इसलिए sin3A = sin90° = 1।"
+  }
+ },
+ {
+  "id": 161,
+  "shiftQuestionNo": 39,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In an equilateral triangle ABC, point D lies on side BC such that, 3BD = BC. Which of the following relations is correct?",
+   "hi": "एक समबाहु त्रिभुज ABC में, बिंदु D भुजा BC पर इस प्रकार स्थित है कि 3BD = BC है। निम्नलिखित में से कौन-सा संबंध सही है?"
+  },
+  "options": {
+   "en": [
+    "7AD2=9AB2",
+    "4AD2=3AB2",
+    "3AD2=4AB2",
+    "9AD2=7AB2"
+   ],
+   "hi": [
+    "7AD2=9AB2",
+    "4AD2=3AB2",
+    "3AD2=4AB2",
+    "9AD2=7AB2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Coordinate/Pythagoras in equilateral triangle",
+   "keyConcept": "Median-type length",
+   "en": "With side s and BD=s/3, AD²=7s²/9, so 9AD²=7AB².",
+   "hi": "भुजा s और BD=s/3 हो तो AD²=7s²/9, इसलिए 9AD²=7AB²।"
+  }
+ },
+ {
+  "id": 162,
+  "shiftQuestionNo": 50,
+  "setNo": 94,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "Find the perimeter of the minor sector of a circle of radius 21 m subtending an angle of 45° at the centre. (Use $\\pi=\\frac{22}{7}$)",
+   "hi": "21 m त्रिज्या वाले वृत्त के उस लघु त्रिज्यखंड का परिमाप ज्ञात कीजिए जो केंद्र पर 45° का कोण बनाता है। ($\\pi=\\frac{22}{7}$ लें)"
+  },
+  "options": {
+   "en": [
+    "56.5 m",
+    "52.5 m",
+    "58.5 m",
+    "50.5 m"
+   ],
+   "hi": [
+    "56.5 m",
+    "52.5 m",
+    "58.5 m",
+    "50.5 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Arc length + two radii",
+   "keyConcept": "Sector perimeter",
+   "en": "Arc = 2π×21×45/360=16.5 m; perimeter = 16.5+42 = 58.5 m.",
+   "hi": "चाप = 2π×21×45/360=16.5 m; परिमाप = 16.5+42 = 58.5 m।"
+  }
+ },
+ {
+  "id": 163,
+  "shiftQuestionNo": 40,
+  "setNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The lengths of the parallel sides of a trapezium are 20 cm and 10 cm, respectively. The lengths of the two non- parallel sides are 13 cm each. Find the area (in cm2) of the trapezium.",
+   "hi": "एक समलंब की समांतर भुजाओं की लंबाइयां क्रमशः 20 cm और 10 cm हैं। दो असमांतर भुजाओं में से प्रत्येक की लंबाई 13 cm है। समलंब का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "160",
+    "180",
+    "140",
+    "120"
+   ],
+   "hi": [
+    "160",
+    "180",
+    "140",
+    "120"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Find height by Pythagoras",
+   "keyConcept": "Trapezium area",
+   "en": "Height = √(13²−5²)=12 cm; area = ½(20+10)×12 = 180 cm².",
+   "hi": "ऊँचाई = √(13²−5²)=12 cm; क्षेत्रफल = ½(20+10)×12 = 180 cm²।"
+  }
+ },
+ {
+  "id": 164,
+  "shiftQuestionNo": 50,
+  "setNo": 95,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The sum of all the interior angles of a polygon is 4500°. How many sides does the polygon have?",
+   "hi": "एक बहुभुज के सभी आंतरिक कोणों का योग 4500° है। बहुभुज में कितनी भुजाएं होगीं?"
+  },
+  "options": {
+   "en": [
+    "24",
+    "26",
+    "27",
+    "25"
+   ],
+   "hi": [
+    "24",
+    "26",
+    "27",
+    "25"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Interior angle sum (n-2)×180",
+   "keyConcept": "Polygon sides",
+   "en": "(n−2)×180=4500 gives n−2=25, so n=27 sides.",
+   "hi": "(n−2)×180=4500 से n−2=25, इसलिए n=27 भुजाएँ।"
+  }
+ },
+ {
+  "id": 165,
+  "shiftQuestionNo": 31,
+  "setNo": 96,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "A field is in the shape of a quadrilateral. One of its diagonals is 10 m long. The perpendicular distances from the other two vertices to this diagonal are 12 m and 13 m, respectively. What is the area of the field?",
+   "hi": "एक खेत चतुर्भुज के आकार का है। इसके एक विकर्ण की लंबाई 10 m है। अन्य दो शीर्षों से इस विकर्ण पर डाले गए लंबों की लंबाई क्रमशः 12 m और 13 m है। खेत का क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "125 m²",
+    "130 m²",
+    "110 m²",
+    "100 m²"
+   ],
+   "hi": [
+    "125 m²",
+    "130 m²",
+    "110 m²",
+    "100 m²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Area via diagonal",
+   "keyConcept": "Area = ½×diagonal×(sum of perpendiculars)",
+   "en": "Area = ½×10×(12+13) = 125 m².",
+   "hi": "क्षेत्रफल = ½×10×(12+13) = 125 m²।"
+  }
+ },
+ {
+  "id": 166,
+  "shiftQuestionNo": 32,
+  "setNo": 97,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a quadrilateral ABCD, ∠A = 36° and ∠B = 93°. The bisectors of ∠C and ∠D meet at O. What is the measure of ∠DOC?",
+   "hi": "एक चतुर्भुज ABCD में, ∠A = 36° और ∠B = 93° है। ∠C और ∠D के समद्विभाजक O पर मिलते हैं। ∠DOC का माप कितनी है?"
+  },
+  "options": {
+   "en": [
+    "68°",
+    "62°",
+    "64.5°",
+    "69.5°"
+   ],
+   "hi": [
+    "68°",
+    "62°",
+    "64.5°",
+    "69.5°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 1,
+  "solution": {
+   "approach": "Quadrilateral bisector angle",
+   "keyConcept": "∠DOC = (∠A+∠B)÷2",
+   "en": "∠DOC = (36+93)÷2 = 64.5°.",
+   "hi": "∠DOC = (36+93)÷2 = 64.5°।"
+  }
+ },
+ {
+  "id": 167,
+  "shiftQuestionNo": 28,
+  "setNo": 99,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "The ratio of the sum of exterior angles to the sum of interior angles of a regular polygon of n sides is 2: 43. What is the measure of an interior angle of the regular polygon?",
+   "hi": "n भुजाओं वाले एक सम बहुभुज के बाह्य कोणों के योग का आंतरिक कोणों के योग से अनुपात 2 : 43 है। सम बहुभुज के एक आंतरिक कोण का माप कितना है?"
+  },
+  "options": {
+   "en": [
+    "176°",
+    "174°",
+    "172°",
+    "170°"
+   ],
+   "hi": [
+    "176°",
+    "174°",
+    "172°",
+    "170°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 3,
+  "solution": {
+   "approach": "Polygon angle sums",
+   "keyConcept": "360 : (n−2)180 =2:43 → n=45",
+   "en": "Interior angle =(43×180)÷45=172°.",
+   "hi": "आंतरिक कोण =(43×180)÷45=172°।"
+  }
+ },
+ {
+  "id": 168,
+  "shiftQuestionNo": 35,
+  "setNo": 100,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "How many diagonals can be there in a regular polygon with 37 sides?",
+   "hi": "37 भुजाओं वाले एक सम बहुभुज में कितने विकर्ण हो सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "640",
+    "740",
+    "629",
+    "729"
+   ],
+   "hi": [
+    "640",
+    "740",
+    "629",
+    "729"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 0,
+  "solution": {
+   "approach": "Diagonals formula",
+   "keyConcept": "n(n−3)÷2, n=37",
+   "en": "Diagonals =37×34÷2=629.",
+   "hi": "विकर्ण =37×34÷2=629।"
+  }
+ },
+ {
+  "id": 169,
+  "shiftQuestionNo": 49,
+  "setNo": 101,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "chapter": "Geometry",
+  "topic": "Triangles & Circles",
+  "question": {
+   "en": "In a regular polygon, the number of diagonals is 9. Find the difference between one interior angle and one exterior angle of the polygon.",
+   "hi": "एक समबहुभुज में विकर्णों की संख्या 9 है। बहुभुज के एक अंतः कोण और एक बाह्य कोण के बीच का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "48°",
+    "55°",
+    "60°",
+    "70°"
+   ],
+   "hi": [
+    "48°",
+    "55°",
+    "60°",
+    "70°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "officialHiIndex": 2,
+  "solution": {
+   "approach": "Diagonals to sides",
+   "keyConcept": "n(n−3)/2=9 → n=6",
+   "en": "Hexagon interior120°, exterior60°, difference60°.",
+   "hi": "षट्भुज आंतरिक120°, बाह्य60°, अंतर60°।"
+  }
+ }
+]
