@@ -171,14 +171,14 @@ export default function AnswerKeyVisualAnalytics({
     <div className="space-y-5">
       {/* 1. SECTIONAL EFFICIENCY SVG VISUALIZER (Only when parsed sections exist) */}
       {Array.isArray(result?.sections) && result.sections.length > 0 && (
-        <div className="rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-4">
+        <div className="rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
-              <BarChart2 className="w-4 h-4 text-[#1D6FB8]" />
+            <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
+              <BarChart2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" />
               <span>Section-Wise Accuracy &amp; Negative Bleed Telemetry</span>
             </h3>
             {negPenalty > 0 && (
-              <span className="px-2.5 py-1 rounded-lg bg-[#FFF1F2] border border-[#F5B8C4] text-[11px] font-black text-[#BE123C]">
+              <span className="px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-rose-950/50 border border-[#F5B8C4] dark:border-rose-800/60 text-[11px] font-black text-[#BE123C] dark:text-rose-300">
                 Negative Penalty Lost: -{negPenalty} marks
               </span>
             )}
@@ -190,26 +190,26 @@ export default function AnswerKeyVisualAnalytics({
               const scorePct = sec.total > 0 ? Math.max(2, Math.min(100, Math.round((sec.rawScore / sec.total) * 100))) : 0;
               const barColor =
                 sec.accuracy >= 78
-                  ? 'from-[#1E7A46] to-[#1E7A46]'
+                  ? 'from-[#16A34A] to-[#22C55E]'
                   : sec.accuracy >= 55
-                  ? 'from-[#C24E0A] to-yellow-400'
+                  ? 'from-[#EA580C] to-amber-400'
                   : 'from-rose-500 to-rose-500';
 
               return (
                 <div key={sec.name} className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#102A43]">{sec.name}</span>
+                    <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">{sec.name}</span>
                     <div className="flex items-center gap-3 text-[11px]">
                       {bleed > 0 && (
-                        <span className="text-[#BE123C] font-bold">-{bleed} neg</span>
+                        <span className="text-[#BE123C] dark:text-rose-400 font-bold">-{bleed} neg</span>
                       )}
-                      <span className="text-[#C24E0A] font-bold">{sec.accuracy}% Acc</span>
-                      <span className="text-[#1D6FB8] font-black">
+                      <span className="text-[#EA580C] font-bold">{sec.accuracy}% Acc</span>
+                      <span className="text-[#1D6FB8] dark:text-[#38BDF8] font-black">
                         {sec.rawScore} / {sec.total}
                       </span>
                     </div>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-white overflow-hidden border border-[#DFE3E8]">
+                  <div className="w-full h-2.5 rounded-full bg-[#EEF2F6] dark:bg-[#0B0E14] overflow-hidden border border-[#DFE3E8] dark:border-[#252B3B]">
                     <div
                       className={`h-full rounded-full bg-gradient-to-r ${barColor} transition-all duration-300`}
                       style={{ width: `${scorePct}%` }}
@@ -224,20 +224,20 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 1B. SHIFT MARKS DISTRIBUTION HISTOGRAM */}
       {rankReport && (
-        <div className="rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-4">
+        <div className="rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
-                <Flame className="w-4 h-4 text-[#1D6FB8]" />
+              <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
+                <Flame className="w-4 h-4 text-[#EA580C]" />
                 <span>Shift Score Distribution Curve (Score Brackets)</span>
               </h3>
-              <p className="text-[11px] text-[#5B6570] mt-0.5">
+              <p className="text-[11px] text-[#5B6570] dark:text-slate-400 mt-0.5">
                 {rankReport.distribution?.isEstimated
                   ? 'Calibrated bell-curve benchmark for this exam level — live shift bars auto-populate as shiftmates check.'
                   : 'Real crowdsourced score brackets submitted by candidates in your exact shift.'}
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[10px] font-black text-[#1D6FB8]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[10px] font-black text-[#1D6FB8] dark:text-[#38BDF8]">
               {rankReport.distribution?.isEstimated ? 'CALIBRATED CURVE' : 'LIVE SHIFT DATA'}
             </span>
           </div>
@@ -247,9 +247,9 @@ export default function AnswerKeyVisualAnalytics({
               const barH = Math.max(14, Math.min(100, b.share * 1.9));
               return (
                 <div key={b.label} className="flex flex-col items-center justify-end h-full gap-1.5">
-                  <div className="text-[10px] font-black text-[#3D4A57]">
+                  <div className="text-[10px] font-black text-[#3D4A57] dark:text-slate-300">
                     {b.isUser && (
-                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#C24E0A] text-white rp-keep-white text-[9px] font-black">
+                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[9px] font-black">
                         YOU
                       </span>
                     )}
@@ -260,14 +260,14 @@ export default function AnswerKeyVisualAnalytics({
                       style={{ height: `${barH}%` }}
                       className={`w-full rounded-t-xl transition-all ${
                         b.isUser
-                          ? 'bg-[#C24E0A] shadow-lg shadow-[#C24E0A]/25 border border-[#F0C9A8]'
-                          : 'bg-[#EEF2F6] hover:bg-[#DCE5EE] border border-[#DFE3E8]'
+                          ? 'bg-[#EA580C] shadow-lg shadow-[#EA580C]/25 border border-[#F0C9A8]/60'
+                          : 'bg-[#EEF2F6] dark:bg-[#1B2230] hover:bg-[#DCE5EE] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B]'
                       }`}
                     />
                   </div>
                   <div
                     className={`text-[10px] font-bold truncate max-w-full ${
-                      b.isUser ? 'text-[#1D6FB8]' : 'text-[#5B6570]'
+                      b.isUser ? 'text-[#EA580C]' : 'text-[#5B6570] dark:text-slate-400'
                     }`}
                   >
                     {b.label}
@@ -281,21 +281,21 @@ export default function AnswerKeyVisualAnalytics({
 
       {/* 1C. MULTI-SHIFT DIFFICULTY & AVERAGE LEADERBOARD (When Exam Shifts Data Available) */}
       {shiftComparison?.shifts?.length > 0 && (
-        <div className="rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-3">
+        <div className="rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#C24E0A]" />
+            <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#EA580C]" />
               <span>All-Shifts Difficulty &amp; Average Leaderboard</span>
             </h3>
             {shiftComparison.global_avg !== null && (
-              <span className="px-2.5 py-1 rounded-lg bg-white border border-[#DFE3E8] text-[10px] font-bold text-[#1D6FB8]">
+              <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-bold text-[#1D6FB8] dark:text-[#38BDF8]">
                 All-Shift Mean (M_gm): {shiftComparison.global_avg}
               </span>
             )}
           </div>
-          <div className="overflow-x-auto max-w-full rounded-2xl border border-[#DFE3E8]">
+          <div className="overflow-x-auto max-w-full rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B]">
             <table className="w-full min-w-[580px] text-left text-xs">
-              <thead className="bg-white text-[#5B6570] uppercase text-[10px] font-black">
+              <thead className="bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#5B6570] dark:text-slate-400 uppercase text-[10px] font-black">
                 <tr>
                   <th className="px-3 py-2">Shift</th>
                   <th className="px-2 py-2 text-center">Checked</th>
@@ -304,140 +304,25 @@ export default function AnswerKeyVisualAnalytics({
                   <th className="px-3 py-2 text-right">Difficulty</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 bg-white">
+              <tbody className="divide-y divide-[#DFE3E8] dark:divide-[#252B3B] bg-white dark:bg-[#141822]">
                 {shiftComparison.shifts.slice(0, 8).map((sh) => {
                   const isCurrent = sh.shift_key === result?.shiftKey;
                   const gAvg = Number(shiftComparison.global_avg || sh.avg_score);
                   const diffLabel =
                     Number(sh.avg_score) <= gAvg - 2
-                      ? { txt: 'Hard (+Gain)', cls: 'bg-[#FFF1F2] text-[#BE123C]' }
+                      ? { txt: 'Hard (+Gain)', cls: 'bg-[#FFF1F2] dark:bg-rose-950/60 text-[#BE123C] dark:text-rose-300' }
                       : Number(sh.avg_score) >= gAvg + 2
-                      ? { txt: 'Easy Shift', cls: 'bg-[#ECFDF5] text-[#1E7A46]' }
-                      : { txt: 'Moderate', cls: 'bg-[#FFF3EA] text-[#C24E0A]' };
+                      ? { txt: 'Easy Shift', cls: 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#1E7A46] dark:text-emerald-300' }
+                      : { txt: 'Moderate', cls: 'bg-[#FFF3EA] dark:bg-orange-950/60 text-[#C24E0A] dark:text-orange-300' };
                   return (
-                    <tr key={sh.shift_key} className={isCurrent ? 'bg-[#EEF5FC]' : 'hover:bg-[#EEF2F6]'}>
-                      <td className="px-3 py-2 font-bold text-[#102A43] max-w-[210px] truncate">
-                        {isCurrent && <span className="text-[#1D6FB8] mr-1">★</span>}
+                    <tr key={sh.shift_key} className={isCurrent ? 'bg-[#EEF5FC] dark:bg-[#1B2230]' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1B2230]/60'}>
+                      <td className="px-3 py-2 font-bold text-[#102A43] dark:text-[#F8FAFC] max-w-[210px] truncate">
+                        {isCurrent && <span className="text-[#EA580C] mr-1">★</span>}
                         {sh.exam_title || sh.shift_key}
                       </td>
-                      <td className="px-2 py-2 text-center text-[#3D4A57] font-bold">{sh.candidates}</td>
-                      <td className="px-2 py-2 text-center text-[#1D6FB8] font-black">{sh.avg_score}</td>
-                      <td className="px-2 py-2 text-center text-[#C24E0A] font-bold">{sh.topper_score}</td>
-                      <td className="px-3 py-2 text-right">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-black ${diffLabel.cls}`}>
-                          {diffLabel.txt}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* 1B. SHIFT MARKS DISTRIBUTION HISTOGRAM */}
-      {rankReport && (
-        <div className="rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
-                <Flame className="w-4 h-4 text-[#1D6FB8]" />
-                <span>Shift Score Distribution Curve (Score Brackets)</span>
-              </h3>
-              <p className="text-[11px] text-[#5B6570] mt-0.5">
-                {rankReport.distribution?.isEstimated
-                  ? 'Calibrated bell-curve benchmark for this exam level — live shift bars auto-populate as shiftmates check.'
-                  : 'Real crowdsourced score brackets submitted by candidates in your exact shift.'}
-              </p>
-            </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[10px] font-black text-[#1D6FB8]">
-              {rankReport.distribution?.isEstimated ? 'CALIBRATED CURVE' : 'LIVE SHIFT DATA'}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-5 gap-2 items-end h-36 pt-6 px-1">
-            {distBands.map((b) => {
-              const barH = Math.max(14, Math.min(100, b.share * 1.9));
-              return (
-                <div key={b.label} className="flex flex-col items-center justify-end h-full gap-1.5">
-                  <div className="text-[10px] font-black text-[#3D4A57]">
-                    {b.isUser && (
-                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#C24E0A] text-white rp-keep-white text-[9px] font-black">
-                        YOU
-                      </span>
-                    )}
-                    {b.share}%
-                  </div>
-                  <div className="w-full flex-1 flex items-end">
-                    <div
-                      style={{ height: `${barH}%` }}
-                      className={`w-full rounded-t-xl transition-all ${
-                        b.isUser
-                          ? 'bg-[#C24E0A] shadow-lg shadow-[#C24E0A]/25 border border-[#F0C9A8]'
-                          : 'bg-[#EEF2F6] hover:bg-[#DCE5EE] border border-[#DFE3E8]'
-                      }`}
-                    />
-                  </div>
-                  <div
-                    className={`text-[10px] font-bold truncate max-w-full ${
-                      b.isUser ? 'text-[#1D6FB8]' : 'text-[#5B6570]'
-                    }`}
-                  >
-                    {b.label}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* 1C. MULTI-SHIFT DIFFICULTY & AVERAGE LEADERBOARD (When Exam Shifts Data Available) */}
-      {shiftComparison?.shifts?.length > 0 && (
-        <div className="rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#C24E0A]" />
-              <span>All-Shifts Difficulty &amp; Average Leaderboard</span>
-            </h3>
-            {shiftComparison.global_avg !== null && (
-              <span className="px-2.5 py-1 rounded-lg bg-white border border-[#DFE3E8] text-[10px] font-bold text-[#1D6FB8]">
-                All-Shift Mean (M_gm): {shiftComparison.global_avg}
-              </span>
-            )}
-          </div>
-          <div className="overflow-x-auto max-w-full rounded-2xl border border-[#DFE3E8]">
-            <table className="w-full min-w-[580px] text-left text-xs">
-              <thead className="bg-white text-[#5B6570] uppercase text-[10px] font-black">
-                <tr>
-                  <th className="px-3 py-2">Shift</th>
-                  <th className="px-2 py-2 text-center">Checked</th>
-                  <th className="px-2 py-2 text-center">Avg (M_iq)</th>
-                  <th className="px-2 py-2 text-center">Topper</th>
-                  <th className="px-3 py-2 text-right">Difficulty</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80 bg-white">
-                {shiftComparison.shifts.slice(0, 8).map((sh) => {
-                  const isCurrent = sh.shift_key === result?.shiftKey;
-                  const gAvg = Number(shiftComparison.global_avg || sh.avg_score);
-                  const diffLabel =
-                    Number(sh.avg_score) <= gAvg - 2
-                      ? { txt: 'Hard (+Gain)', cls: 'bg-[#FFF1F2] text-[#BE123C]' }
-                      : Number(sh.avg_score) >= gAvg + 2
-                      ? { txt: 'Easy Shift', cls: 'bg-[#ECFDF5] text-[#1E7A46]' }
-                      : { txt: 'Moderate', cls: 'bg-[#FFF3EA] text-[#C24E0A]' };
-                  return (
-                    <tr key={sh.shift_key} className={isCurrent ? 'bg-[#EEF5FC]' : 'hover:bg-[#EEF2F6]'}>
-                      <td className="px-3 py-2 font-bold text-[#102A43] max-w-[210px] truncate">
-                        {isCurrent && <span className="text-[#1D6FB8] mr-1">★</span>}
-                        {sh.exam_title || sh.shift_key}
-                      </td>
-                      <td className="px-2 py-2 text-center text-[#3D4A57] font-bold">{sh.candidates}</td>
-                      <td className="px-2 py-2 text-center text-[#1D6FB8] font-black">{sh.avg_score}</td>
-                      <td className="px-2 py-2 text-center text-[#C24E0A] font-bold">{sh.topper_score}</td>
+                      <td className="px-2 py-2 text-center text-[#3D4A57] dark:text-slate-300 font-bold">{sh.candidates}</td>
+                      <td className="px-2 py-2 text-center text-[#1D6FB8] dark:text-[#38BDF8] font-black">{sh.avg_score}</td>
+                      <td className="px-2 py-2 text-center text-[#EA580C] font-bold">{sh.topper_score}</td>
                       <td className="px-3 py-2 text-right">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-black ${diffLabel.cls}`}>
                           {diffLabel.txt}
@@ -530,7 +415,7 @@ export default function AnswerKeyVisualAnalytics({
           <button
             type="button"
             onClick={() => onNavigateRoute(roadmap.ctaRoute)}
-            className="px-4 py-3 rounded-2xl bg-[#C24E0A] hover:brightness-105 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-lg shadow-teal-950/50 self-start sm:self-center"
+            className="px-4 py-3 rounded-2xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-lg shadow-[#EA580C]/20 self-start sm:self-center"
           >
             <Zap className="w-4 h-4 fill-slate-950" />
             <span>{roadmap.ctaLabel}</span>

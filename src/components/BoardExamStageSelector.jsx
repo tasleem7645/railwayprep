@@ -15,22 +15,22 @@ export default function BoardExamStageSelector({
   const stageLabel = board === 'rrb' ? 'CBT Stage' : 'Stage / Tier';
 
   const selectCls = (filled) =>
-    `w-full min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#C24E0A]/25 ${
+    `w-full min-h-[48px] rounded-xl border px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#EA580C]/25 ${
       filled
-        ? 'border-[#BFD9F2] bg-[#EEF5FC] text-[#102A43]'
-        : 'border-[#E8C9B0] bg-white text-[#102A43]'
-    } disabled:opacity-50 disabled:bg-[#F7F9FB]`;
-  const labelCls = 'flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#5B6570] mb-1.5';
+        ? 'border-[#BFD9F2] dark:border-[#38BDF8]/40 bg-[#EEF5FC] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC]'
+        : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#F8FAFC]'
+    } disabled:opacity-50 disabled:bg-[#F7F9FB] dark:disabled:bg-[#0B0E14]`;
+  const labelCls = 'flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-slate-400 mb-1.5';
   const stepCls = (done) =>
     `flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black ${
-      done ? 'bg-[#1E7A46] text-white rp-keep-white' : 'bg-[#102A43] text-white rp-keep-white'
+      done ? 'bg-[#16A34A] text-white rp-keep-white' : 'bg-[#181B22] dark:bg-[#252B3B] text-white rp-keep-white'
     }`;
 
   return (
-    <div className="rounded-2xl border border-[#E8C9B0] bg-[#FFFBF6] p-3.5 sm:p-4 space-y-3">
+    <div className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3.5 sm:p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-extrabold text-[#102A43]">Select your exam first</p>
-        <span className="text-[11px] font-black uppercase tracking-wide text-[#C24E0A]">Required</span>
+        <p className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">Select your exam first</p>
+        <span className="px-2 py-0.5 rounded-md bg-[#EA580C]/10 text-[10px] font-black uppercase tracking-wide text-[#EA580C]">Required</span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>

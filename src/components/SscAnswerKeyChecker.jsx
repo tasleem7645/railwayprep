@@ -304,7 +304,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
                     Use the exam on the sheet — {pendingMismatch.detected.exam.label}
                   </button>
                 )}
-                <button className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white border border-[#E8C9B0] text-[#102A43] font-bold text-sm"
+                <button className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-sm"
                   onClick={() => runCheck(pendingMismatch.html, false, { confirmMismatch: true })}>
                   My selection is correct — check with this selection
                 </button>
@@ -312,7 +312,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
             </div>
           )}
           <input ref={fileRef} type="file" accept=".html,.htm,.txt" className="hidden" onChange={onFile} />
-          <button disabled={!selectionComplete} onClick={() => fileRef.current?.click()} className="w-full rounded-xl bg-[#C24E0A] disabled:opacity-50 text-white font-extrabold py-3">
+          <button disabled={!selectionComplete} onClick={() => fileRef.current?.click()} className="w-full rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-50 text-white rp-keep-white font-extrabold py-3 cursor-pointer">
             {selectionComplete ? 'Upload Response Sheet' : 'Select Exam and Stage/Tier First'}
           </button>
           <textarea value={pasteText} onChange={(e) => setPasteText(e.target.value)} rows={4}
