@@ -1,0 +1,2561 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Velocity-time graph",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a velocity-time graph, the negative slope represents _____.",
+   "hi": "वेग-समय ग्राफ में ऋणात्मक प्रवणता ______ को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "retardation",
+    "displacement",
+    "acceleration",
+    "distance"
+   ],
+   "hi": [
+    "मंदन",
+    "विस्थापन",
+    "त्वरण",
+    "दूरी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Velocity-time graph",
+   "keyConcept": "Workshop Calculation • Electronics Mechanic",
+   "en": "Slope of a velocity-time graph is acceleration; a negative slope means retardation.",
+   "hi": "वेग-समय ग्राफ की प्रवणता त्वरण होती है; ऋणात्मक प्रवणता का अर्थ मंदन है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "8051 I/O ports",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "How many parallel I/O ports are available in the 8051 microcontrollers?",
+   "hi": "8051 माइक्रोकंट्रोलर में कितने समानांतर I/O पोर्ट उपलब्ध होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Five",
+    "Three",
+    "Two",
+    "Four"
+   ],
+   "hi": [
+    "पाँच",
+    "तीन",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "8051 I/O ports",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "The 8051 has four 8-bit parallel I/O ports, P0 to P3.",
+   "hi": "8051 में P0 से P3 तक चार 8-बिट समानांतर I/O पोर्ट होते हैं।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Workplace safety organisation",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following organisations is responsible for enforcing workplace safety regulations in India?",
+   "hi": "भारत में कार्यस्थल सुरक्षा विनियमों को लागू करने के लिए निम्नलिखित में से कौन-सा संगठन उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "World Health Organization (WHO)",
+    "Food and Drug Administration (FDA)",
+    "Directorate General of Factory Advice Service and Labour Institutes (DGFASLI)",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "hi": [
+    "विश्व स्वास्थ्य संगठन (WHO)",
+    "खाद्य एवं औषधि प्रशासन (FDA)",
+    "महानिदेशालय, फैक्टरी सलाह सेवा और श्रम संस्थान (DGFASLI)",
+    "पर्यावरण संरक्षण एजेंसी (EPA)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Workplace safety organisation",
+   "keyConcept": "Safety • Electronics Mechanic",
+   "en": "DGFASLI is the Indian organisation concerned with factory safety advice and labour institutes.",
+   "hi": "DGFASLI भारत में फैक्टरी सुरक्षा सलाह और श्रम संस्थानों से संबंधित संगठन है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Parts of a file",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following parts of a file is the part fitted to the tang for holding the file?",
+   "hi": "निम्नलिखित में से रेती का कौन-सा भाग रेती को पकड़ने के लिए टैंग पर फिट किया गया भाग है?"
+  },
+  "options": {
+   "en": [
+    "Tip or Point",
+    "Handle",
+    "Edge",
+    "Tang"
+   ],
+   "hi": [
+    "टिप या पॉइंट",
+    "हैंडल",
+    "एज",
+    "टैंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Parts of a file",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "The handle is fitted on the tang so the file can be held.",
+   "hi": "रेती को पकड़ने के लिए हैंडल टैंग पर फिट किया जाता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Advantage of MOSFET",
+  "chapter": "Semiconductors",
+  "question": {
+   "en": "What is a key advantage of using MOSFETs in electronic circuits compared to other types of transistors?",
+   "hi": "इलेक्ट्रॉनिक परिपथों में अन्य प्रकार के ट्रांजिस्टरों की तुलना में MOSFET के उपयोग का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "High frequency response",
+    "High input impedance and low power consumption",
+    "Ability to handle higher voltages and currents than BJTs",
+    "Ability to amplify both AC and DC signals"
+   ],
+   "hi": [
+    "उच्च आवृत्ति अनुक्रिया",
+    "उच्च इनपुट प्रतिबाधा और निम्न शक्ति-उपभोग",
+    "BJT की तुलना में उच्च वोल्टता और धाराओं को संभालने की क्षमता",
+    "AC और DC दोनों सिग्नलों के प्रवर्धन की क्षमता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Advantage of MOSFET",
+   "keyConcept": "Semiconductors • Electronics Mechanic",
+   "en": "A MOSFET gate draws almost no current, giving very high input impedance and low power consumption.",
+   "hi": "MOSFET का गेट लगभग कोई धारा नहीं लेता, इसलिए इनपुट प्रतिबाधा बहुत उच्च और शक्ति-उपभोग निम्न होता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Drawing instrument box",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A drawing instrument box is used to carry all ______________ instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स का उपयोग सभी ______________ उपकरणों को ले जाने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "drawing",
+    "screening",
+    "drilling",
+    "casting"
+   ],
+   "hi": [
+    "ड्राइंग",
+    "स्क्रीनिंग",
+    "ड्रिलिंग",
+    "कास्टिंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Drawing instrument box",
+   "keyConcept": "Engineering Drawing • Electronics Mechanic",
+   "en": "A drawing instrument box carries drawing instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स में ड्राइंग उपकरण रखे जाते हैं।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Sheet size selection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When selecting a sheet size for an original drawing, what should be the primary consideration?",
+   "hi": "किसी मूल ड्राइंग के लिए शीट का आकार चुनते समय मुख्य रूप से किस पर विचार किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "The standard size of the drawing office.",
+    "The clarity and resolution required.",
+    "The orientation of the drawing (horizontal or vertical).",
+    "The size of the reproduction."
+   ],
+   "hi": [
+    "ड्राइंग ऑफिस का मानक आकार।",
+    "आवश्यक स्पष्टता और रिज़ॉल्यूशन।",
+    "ड्राइंग का अभिविन्यास (क्षैतिज या ऊर्ध्वाधर)।",
+    "पुनरुत्पादन का आकार।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sheet size selection",
+   "keyConcept": "Engineering Drawing • Electronics Mechanic",
+   "en": "Sheet size is chosen mainly so the drawing remains clear and readable at the required resolution.",
+   "hi": "शीट का आकार मुख्यतः इसलिए चुना जाता है कि ड्राइंग आवश्यक रिज़ॉल्यूशन पर स्पष्ट और पठनीय रहे।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Multimeter current measurement",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "When using a multimeter to measure current, which of the following is correct?",
+   "hi": "धारा को मापने के लिए मल्टीमीटर का उपयोग करते समय निम्नलिखित में से कौन-सा विकल्प सही है?"
+  },
+  "options": {
+   "en": [
+    "The multimeter is connected directly to the power source.",
+    "The multimeter is connected in series with the load.",
+    "The multimeter is connected only across resistive components.",
+    "The multimeter is connected in parallel with the load."
+   ],
+   "hi": [
+    "मल्टीमीटर को सीधे विद्युत स्रोत से जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ श्रेणी क्रम में जोड़ा जाता है।",
+    "मल्टीमीटर को केवल प्रतिरोधी घटकों के बीच जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ समांतर क्रम में जोड़ा जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Multimeter current measurement",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Current is measured by connecting the meter in series so the load current flows through it.",
+   "hi": "धारा मापने के लिए मीटर को श्रेणी क्रम में जोड़ा जाता है ताकि लोड धारा उसमें से बहे।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "IC 555 flip-flop",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "In the IC 555 block diagram, which type of flip-flop is used?",
+   "hi": "IC 555 ब्लॉक आरेख में किस प्रकार के फ्लिप-फ्लॉप का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "D flip-flop",
+    "RS flip-flop",
+    "T flip-flop",
+    "JK flip-flop"
+   ],
+   "hi": [
+    "D फ्लिप-फ्लॉप",
+    "RS फ्लिप-फ्लॉप",
+    "T फ्लिप-फ्लॉप",
+    "JK फ्लिप-फ्लॉप"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "IC 555 flip-flop",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "The 555 timer internally uses an RS flip-flop controlled by two comparators.",
+   "hi": "555 टाइमर में दो तुलनित्रों द्वारा नियंत्रित RS फ्लिप-फ्लॉप होता है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Switching error",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following is a switching error in electrical measuring instruments?",
+   "hi": "विद्युत माप उपकरणों में निम्नलिखित में से कौन-सी स्विचन त्रुटि है?"
+  },
+  "options": {
+   "en": [
+    "Error due to wrong calculation of subdivisions",
+    "Wrong connection of the meter",
+    "Error due to heat",
+    "Error due to vibration"
+   ],
+   "hi": [
+    "उपविभाजनों की गलत गणना के कारण त्रुटि",
+    "मीटर का गलत संयोजन",
+    "ऊष्मा के कारण त्रुटि",
+    "कंपन के कारण त्रुटि"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Switching error",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Wrong connection of the meter is a switching (connection) error.",
+   "hi": "मीटर का गलत संयोजन स्विचन (संयोजन) त्रुटि है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Inductive proximity switch",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What is the role of the LC oscillator in an inductive proximity switch?",
+   "hi": "इंडक्टिव प्रॉक्सिमिटी स्विच में LC दोलित्र की क्या भूमिका है?"
+  },
+  "options": {
+   "en": [
+    "It converts AC voltage to DC voltage.",
+    "It measures temperature changes.",
+    "It detects light intensity.",
+    "It generates a high-frequency electromagnetic field."
+   ],
+   "hi": [
+    "यह AC वोल्टता को DC वोल्टता में बदलता है।",
+    "यह तापमान परिवर्तन मापता है।",
+    "यह प्रकाश की तीव्रता का पता लगाता है।",
+    "यह उच्च-आवृत्ति विद्युतचुंबकीय क्षेत्र उत्पन्न करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Inductive proximity switch",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "The LC oscillator generates the high-frequency electromagnetic field that senses a metal target.",
+   "hi": "LC दोलित्र उच्च-आवृत्ति विद्युतचुंबकीय क्षेत्र उत्पन्न करता है जो धातु लक्ष्य को संवेदित करता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Extending ammeter range",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "How can the range of an ammeter be extended?",
+   "hi": "एमीटर की रेंज को किस प्रकार बढ़ाया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "By using a step-up transformer",
+    "By increasing the applied voltage",
+    "By connecting a shunt resistor in parallel with the ammeter",
+    "By connecting a resistor in series with the ammeter"
+   ],
+   "hi": [
+    "स्टेप-अप ट्रांसफार्मर का उपयोग करके",
+    "प्रयुक्त वोल्टता को बढ़ाकर",
+    "एमीटर के समांतर क्रम में एक शंट प्रतिरोधक को जोड़कर",
+    "एमीटर के साथ श्रेणी क्रम में एक प्रतिरोधक को जोड़कर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Extending ammeter range",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "A low-resistance shunt in parallel diverts most of the current, extending the ammeter range.",
+   "hi": "समांतर में निम्न-प्रतिरोध शंट अधिकांश धारा को विभाजित कर एमीटर की रेंज बढ़ाता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Parallax error",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "How can one avoid a parallax error while taking a reading from a moving iron type voltmeter?",
+   "hi": "चल लौह प्रकार के वोल्टमीटर से पाठ्यांक लेते समय लंबन त्रुटि से कैसे बचा जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "By seeing the needle at an angle of 90°",
+    "By seeing the image of the pointer on the mirror",
+    "By seeing straight on the needle",
+    "By seeing the needle at an angle of 45°"
+   ],
+   "hi": [
+    "सुई को 90° के कोण पर देखकर",
+    "दर्पण पर सूचक का प्रतिबिंब देखकर",
+    "सुई पर सीधा देखकर",
+    "सुई को 45° के कोण पर देखकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Parallax error",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Reading the pointer straight on (perpendicular to the scale) avoids parallax error.",
+   "hi": "सुई को स्केल के लंबवत सीधा देखने से लंबन त्रुटि नहीं होती।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Frequency meter input impedance",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Why is a high-impedance input preferred in a frequency meter?",
+   "hi": "आवृत्ति मीटर में उच्च-प्रतिबाधा इनपुट को प्राथमिकता क्यों दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "To allow better voltage regulation",
+    "To increase the power consumption of the meter",
+    "To reduce display brightness fluctuations",
+    "To prevent voltage drop across the circuit being measured"
+   ],
+   "hi": [
+    "बेहतर वोल्टता विनियमन के लिए",
+    "मीटर की विद्युत खपत को बढ़ाने के लिए",
+    "डिस्प्ले ब्राइटनेस में उच्चावचन को कम करने के लिए",
+    "मापे जा रहे परिपथ में वोल्टता पात को रोकने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Frequency meter input impedance",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "High input impedance draws negligible current, so it does not load or drop voltage in the measured circuit.",
+   "hi": "उच्च इनपुट प्रतिबाधा नगण्य धारा लेती है, इसलिए मापे जा रहे परिपथ पर भार या वोल्टता पात नहीं होता।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "3-input OR gate",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Which of the following Boolean expressions represents the behaviour of a 3-input OR gate?",
+   "hi": "निम्नलिखित में से कौन-सा बूलीय व्यंजक 3-इनपुट OR गेट के व्यवहार को निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "A + B + C",
+    "(A + B) * C",
+    "A * B * C",
+    "(A * B) + C"
+   ],
+   "hi": [
+    "A + B + C",
+    "(A + B) * C",
+    "A * B * C",
+    "(A * B) + C"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "3-input OR gate",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "OR is written with '+', so a 3-input OR gate gives A + B + C.",
+   "hi": "OR को '+' से लिखा जाता है, इसलिए 3-इनपुट OR गेट का आउटपुट A + B + C होता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Op-amp integrator capacitor",
+  "chapter": "Amplifiers & Oscillators",
+  "question": {
+   "en": "What is the role of a capacitor in an op-amp integrator circuit?",
+   "hi": "op-amp समाकलक परिपथ में संधारित्र की क्या भूमिका होती है?"
+  },
+  "options": {
+   "en": [
+    "It blocks AC signals and passes DC signals.",
+    "It stores charge and accumulates voltage over time.",
+    "It amplifies the input signal.",
+    "It acts as a voltage divider."
+   ],
+   "hi": [
+    "यह AC सिग्नल को ब्लॉक करता है और DC सिग्नल को पास करता है।",
+    "यह आवेश को स्टोर करता है और समय के साथ वोल्टता को संचित करता है।",
+    "यह इनपुट सिग्नल को बढ़ाता है।",
+    "यह वोल्टता विभाजक के रूप में कार्य करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Op-amp integrator capacitor",
+   "keyConcept": "Amplifiers & Oscillators • Electronics Mechanic",
+   "en": "The feedback capacitor accumulates charge over time, producing an output proportional to the integral of the input.",
+   "hi": "पुनर्निवेश संधारित्र समय के साथ आवेश संचित करता है, जिससे आउटपुट इनपुट के समाकल के समानुपाती होता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Knife-edge file",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following files is used for filing narrow grooves and angles above 10°?",
+   "hi": "निम्न में से कौन-सी रेती संकीर्ण खांचे और 10° से अधिक के कोण को रेतने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Knife-edge file",
+    "Half round file",
+    "Square file",
+    "Triangular file"
+   ],
+   "hi": [
+    "क्षुर-धार रेती",
+    "अर्धगोल रेती",
+    "चौरस रेती",
+    "त्रिकोण रेती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Knife-edge file",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "A knife-edge file is used for narrow grooves and angles above 10°.",
+   "hi": "क्षुर-धार रेती संकीर्ण खांचों और 10° से अधिक के कोणों के लिए उपयोग होती है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "8051 IE and IP registers",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "In the 8051, how does the interrupt enable (IE) SFR and the interrupt priority (IP) SFR work together to manage interrupt handling?",
+   "hi": "8051 में इंटरप्ट हैंडलिंग को प्रबंधित करने के लिए इंटरप्ट इनेबल (IE) SFR और इंटरप्ट प्रायोरिटी (IP) SFR एक साथ कैसे कार्य करते हैं?"
+  },
+  "options": {
+   "en": [
+    "IE sets the global interrupt enable, while IP sets the address of the interrupt service routine.",
+    "IE sets the priority levels, while IP enables or disables individual interrupts.",
+    "IE enables or disables individual interrupts, while IP sets the global interrupt enable.",
+    "IE enables or disables individual interrupts, while IP sets the priority level for each interrupt source."
+   ],
+   "hi": [
+    "IE ग्लोबल इंटरप्ट इनेबल सेट करता है, जबकि IP इंटरप्ट सर्विस रूटीन का एड्रेस सेट करता है।",
+    "IE प्रायोरिटी लेवल सेट करता है, जबकि IP इंडिविजुअल इंटरप्ट को इनेबल या डिसेबल करता है।",
+    "IE इंडिविजुअल इंटरप्ट को इनेबल या डिसेबल करता है, जबकि IP ग्लोबल इंटरप्ट इनेबल सेट करता है।",
+    "IE इंडिविजुअल इंटरप्ट को इनेबल या डिसेबल करता है, जबकि IP प्रत्येक इंटरप्ट स्रोत के लिए प्रायोरिटी लेवल सेट करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "8051 IE and IP registers",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "IE enables or disables individual interrupts; IP sets the priority level of each interrupt source.",
+   "hi": "IE इंडिविजुअल इंटरप्ट को इनेबल/डिसेबल करता है; IP प्रत्येक इंटरप्ट स्रोत की प्रायोरिटी सेट करता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Pins and clips",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "For what purpose are pins and clips used in engineering drawings?",
+   "hi": "इंजीनियरी ड्राइंग में पिन और क्लिप का उपयोग किस उद्देश्य के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To transfer dimensions and dividing lines into a number of equal parts",
+    "To draw horizontal lines, parallel lines and to guide/hold the set squares",
+    "To fasten the drawing sheet on to the drawing board firmly so that it does not shake",
+    "To support the drawing paper/tracing paper for making drawings"
+   ],
+   "hi": [
+    "विमाओं को स्थानांतरित करना और रेखाओं को बराबर भागों में बांटना",
+    "क्षैतिज रेखाएँ, समानांतर रेखाएँ खींचना और सेट स्क्वेयर को पकड़ना",
+    "ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखना ताकि वह हिले-डुले नहीं",
+    "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सपोर्ट देना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Pins and clips",
+   "keyConcept": "Engineering Drawing • Electronics Mechanic",
+   "en": "Pins and clips fasten the drawing sheet firmly to the drawing board.",
+   "hi": "पिन और क्लिप ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखते हैं।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Hollow punch",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Gaskets, seals and spacers are made using:",
+   "hi": "गास्केट, सील और अंतरक _________________ का उपयोग करके बनाए जाते हैं।"
+  },
+  "options": {
+   "en": [
+    "centre punch",
+    "hollow punch",
+    "pin punch",
+    "prick punch"
+   ],
+   "hi": [
+    "सेंटर पंच",
+    "खोखला पंच",
+    "पिन पंच",
+    "प्रिक पंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hollow punch",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "A hollow punch cuts out gaskets, seals and spacers from sheet material.",
+   "hi": "खोखला पंच शीट सामग्री से गास्केट, सील और अंतरक काटता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Full-wave rectifier transformer",
+  "chapter": "Analog Electronics",
+  "question": {
+   "en": "Which type of transformer is used in a full wave rectifier circuit with two diodes?",
+   "hi": "दो डायोड वाले पूर्ण तरंग दिष्टकारी परिपथ में किस प्रकार के ट्रांसफार्मर का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Auto-transformer",
+    "Center-tapped transformer",
+    "Step-up transformer",
+    "Current transformer"
+   ],
+   "hi": [
+    "ऑटो-ट्रांसफार्मर",
+    "सेंटर-टैप्ड ट्रांसफार्मर",
+    "स्टेप-अप ट्रांसफार्मर",
+    "धारा ट्रांसफार्मर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Full-wave rectifier transformer",
+   "keyConcept": "Analog Electronics • Electronics Mechanic",
+   "en": "A centre-tapped transformer provides the two opposite-phase voltages needed by the two diodes.",
+   "hi": "सेंटर-टैप्ड ट्रांसफार्मर दो डायोडों के लिए आवश्यक दो विपरीत-कला वोल्टताएँ देता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Extending voltmeter range",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "A/an _____ is connected in series with the voltmeter to increase the range of the voltmeter.",
+   "hi": "वोल्टमीटर की परास बढ़ाने के लिए _____ को वोल्टमीटर के साथ श्रेणी क्रम में जोड़ा जाता है।"
+  },
+  "options": {
+   "en": [
+    "inductor",
+    "capacitor",
+    "resistor",
+    "inductor and capacitor in series"
+   ],
+   "hi": [
+    "प्रेरक",
+    "संधारित्र",
+    "प्रतिरोधक",
+    "श्रेणी क्रम में जुड़े प्रेरक और संधारित्र"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Extending voltmeter range",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "A series multiplier resistor drops the extra voltage and extends the voltmeter range.",
+   "hi": "श्रेणी गुणक प्रतिरोधक अतिरिक्त वोल्टता पात करके वोल्टमीटर की परास बढ़ाता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Remaining area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A circular hole of radius 3 cm is cut from a rectangular sheet of dimensions 12 cm × 10 cm. Find the remaining area. (Take π = 3.14)",
+   "hi": "12 cm × 10 cm विमाओं वाली एक आयताकार शीट में से 3 cm त्रिज्या का एक वृत्तीय छिद्र काटा जाता है। शेष क्षेत्रफल ज्ञात कीजिए। (π = 3.14 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ],
+   "hi": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Remaining area",
+   "keyConcept": "Workshop Calculation • Electronics Mechanic",
+   "en": "Remaining area = 12×10 − 3.14×3² = 120 − 28.26 = 91.74 cm².",
+   "hi": "शेष क्षेत्रफल = 12×10 − 3.14×3² = 120 − 28.26 = 91.74 cm²।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Chain-thin line",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "According to BIS SP 46-2003, which of the following applications is correctly represented by a chain-thin line in engineering drawings?",
+   "hi": "BIS SP 46-2003 के अनुसार इंजीनियरी ड्राइंग में कौन-सा अनुप्रयोग चेन-पतली रेखा द्वारा सही ढंग से दर्शाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Center lines",
+    "Hidden edges",
+    "Dimension lines",
+    "Visible edges"
+   ],
+   "hi": [
+    "केंद्र रेखाएँ",
+    "छिपे हुए कोर",
+    "विमा रेखाएँ",
+    "दृश्यमान कोर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Chain-thin line",
+   "keyConcept": "Engineering Drawing • Electronics Mechanic",
+   "en": "Chain-thin lines are used for centre lines as per BIS SP 46-2003.",
+   "hi": "BIS SP 46-2003 के अनुसार चेन-पतली रेखाएँ केंद्र रेखाओं के लिए उपयोग होती हैं।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Colpitts oscillator",
+  "chapter": "Amplifiers & Oscillators",
+  "question": {
+   "en": "What type of oscillator uses a capacitive voltage divider as the feedback network?",
+   "hi": "किस प्रकार का दोलित्र फीडबैक नेटवर्क के रूप में कैपेसिटिव वोल्टता विभाजक का उपयोग करता है?"
+  },
+  "options": {
+   "en": [
+    "Crystal oscillator",
+    "Colpitts oscillator",
+    "RC oscillator",
+    "Hartley oscillator"
+   ],
+   "hi": [
+    "क्रिस्टल दोलित्र",
+    "कोलपिट्स दोलित्र",
+    "RC दोलित्र",
+    "हार्टले दोलित्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Colpitts oscillator",
+   "keyConcept": "Amplifiers & Oscillators • Electronics Mechanic",
+   "en": "The Colpitts oscillator uses a capacitive voltage divider in its tank/feedback network.",
+   "hi": "कोलपिट्स दोलित्र अपने टैंक/फीडबैक नेटवर्क में कैपेसिटिव वोल्टता विभाजक का उपयोग करता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Non-inverting amplifier input impedance",
+  "chapter": "Amplifiers & Oscillators",
+  "question": {
+   "en": "In a non-inverting amplifier, what is the ideal input impedance?",
+   "hi": "गैर-प्रतिलोमी प्रवर्धक में आदर्श इनपुट प्रतिबाधा क्या होती है?"
+  },
+  "options": {
+   "en": [
+    "Zero",
+    "Equal to Rf (Feedback Resistor)",
+    "Infinite",
+    "Equal to Rin (Input Resistor)"
+   ],
+   "hi": [
+    "शून्य",
+    "Rf (पुनर्निवेश प्रतिरोधक) के बराबर",
+    "अनंत",
+    "Rin (इनपुट प्रतिरोधक) के बराबर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Non-inverting amplifier input impedance",
+   "keyConcept": "Amplifiers & Oscillators • Electronics Mechanic",
+   "en": "The input goes to the op-amp's non-inverting terminal, whose ideal input impedance is infinite.",
+   "hi": "इनपुट op-amp के गैर-प्रतिलोमी टर्मिनल पर जाता है, जिसकी आदर्श इनपुट प्रतिबाधा अनंत होती है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Full adder carry-out",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What is the Boolean expression for the carry-out (Cout) output of a Full Adder?",
+   "hi": "फुल एडर के कैरी-आउट (Cout) आउटपुट के लिए बूलियन व्यंजक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Cout=(A⋅B)⊕Cin",
+    "Cout=A⊕B⊕Cin",
+    "Cout=(A⋅B)+(B⋅Cin)+(Cin⋅A)",
+    "Cout=(A⋅B)⋅Cin"
+   ],
+   "hi": [
+    "Cout = (A⋅B) ⊕ Cin",
+    "Cout = A ⊕ B ⊕ Cin",
+    "Cout = (A⋅B) + (B⋅Cin) + (Cin⋅A)",
+    "Cout = (A⋅B)⋅Cin"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Full adder carry-out",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "Carry-out is 1 when at least two inputs are 1: Cout = AB + B·Cin + Cin·A.",
+   "hi": "कैरी-आउट तब 1 होता है जब कम से कम दो इनपुट 1 हों: Cout = AB + B·Cin + Cin·A।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Transistor as switch",
+  "chapter": "Semiconductors",
+  "question": {
+   "en": "What is the advantage of using a transistor as a switch in a power electronic circuit?",
+   "hi": "पावर इलेक्ट्रॉनिक परिपथ में स्विच के रूप में ट्रांजिस्टर का उपयोग करने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "High current gain",
+    "High power gain",
+    "High voltage gain",
+    "High switching frequency and low switching losses"
+   ],
+   "hi": [
+    "उच्च धारा लब्धि",
+    "उच्च शक्ति लब्धि",
+    "उच्च वोल्टता लब्धि",
+    "उच्च स्विचन आवृत्ति और निम्न स्विचन हानि"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor as switch",
+   "keyConcept": "Semiconductors • Electronics Mechanic",
+   "en": "As a switch, a transistor offers high switching frequency with low switching losses.",
+   "hi": "स्विच के रूप में ट्रांजिस्टर उच्च स्विचन आवृत्ति और निम्न स्विचन हानि देता है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Zero resistance reading",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "When measuring the resistance of a resistor using an ohmmeter, what does a reading of zero resistance indicate?",
+   "hi": "ओममीटर का उपयोग करके किसी प्रतिरोधक का प्रतिरोध मापते समय शून्य प्रतिरोध का पाठ्यांक क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The resistor is functioning normally.",
+    "The resistor is open-circuited.",
+    "The resistor is short-circuited.",
+    "The ohmmeter is malfunctioning."
+   ],
+   "hi": [
+    "प्रतिरोधक सामान्य रूप से कार्य कर रहा है।",
+    "प्रतिरोधक विवृत परिपथित है।",
+    "प्रतिरोधक लघु परिपथित है।",
+    "ओममीटर खराब है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Zero resistance reading",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Zero resistance means the resistor is short-circuited.",
+   "hi": "शून्य प्रतिरोध का अर्थ है कि प्रतिरोधक लघु परिपथित है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "NPN transistor action",
+  "chapter": "Semiconductors",
+  "question": {
+   "en": "What is the primary action that occurs in the base region of an NPN transistor when a small positive voltage is applied to the base with respect to the emitter?",
+   "hi": "उत्सर्जक के संबंध में आधार पर छोटा धनात्मक वोल्टेज लगाने पर NPN ट्रांजिस्टर के आधार क्षेत्र में होने वाली प्राथमिक क्रिया क्या होती है?"
+  },
+  "options": {
+   "en": [
+    "The collector current is reduced.",
+    "Holes are created in the base region.",
+    "Electrons from the emitter are attracted to the base region.",
+    "The base-emitter junction is reverse-biased."
+   ],
+   "hi": [
+    "संग्राहक धारा कम हो जाती है।",
+    "आधार क्षेत्र में होलों का निर्माण होता है।",
+    "उत्सर्जक से इलेक्ट्रॉन आधार क्षेत्र की ओर आकर्षित होते हैं।",
+    "आधार-उत्सर्जक जंक्शन प्रतिलोम-बायस्ड हो जाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "NPN transistor action",
+   "keyConcept": "Semiconductors • Electronics Mechanic",
+   "en": "Forward biasing the base-emitter junction injects electrons from the emitter into the base region.",
+   "hi": "आधार-उत्सर्जक जंक्शन को अग्र बायस करने पर उत्सर्जक से इलेक्ट्रॉन आधार क्षेत्र में प्रवेश करते हैं।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Op-amp without feedback",
+  "chapter": "Amplifiers & Oscillators",
+  "question": {
+   "en": "In an ideal op-amp, what would happen if there were no feedback in the circuit?",
+   "hi": "किसी आदर्श op-amp में, यदि परिपथ में कोई पुनर्निवेश न हो तो क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "The output would remain at zero.",
+    "The output would saturate to supply limits.",
+    "The output would be unpredictable.",
+    "The gain would become unity."
+   ],
+   "hi": [
+    "आउटपुट शून्य पर रहेगा।",
+    "आउटपुट आपूर्ति सीमा तक संतृप्त हो जाएगा।",
+    "आउटपुट अप्रत्याशित होगा।",
+    "लब्धि एकांक हो जाएगी।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Op-amp without feedback",
+   "keyConcept": "Amplifiers & Oscillators • Electronics Mechanic",
+   "en": "Without feedback the open-loop gain is huge, so even a tiny input drives the output to saturation.",
+   "hi": "पुनर्निवेश के बिना खुला-पाश लब्धि बहुत अधिक होती है, इसलिए छोटा इनपुट भी आउटपुट को संतृप्ति तक ले जाता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "XOR using NOR gates",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Minimum gate required to implement XOR gate using NOR gate only are:",
+   "hi": "केवल NOR गेट का उपयोग करके XOR गेट को कार्यान्वित करने के लिए अपेक्षित न्यूनतम गेट कितने हैं?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "XOR using NOR gates",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "A minimum of five NOR gates is required to realise an XOR gate.",
+   "hi": "XOR गेट बनाने के लिए न्यूनतम पाँच NOR गेट आवश्यक हैं।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "OR gate truth table",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "Which of the following is NOT the correct truth table output for an OR gate?",
+   "hi": "निम्नलिखित में से कौन-सा OR गेट के लिए सही सत्य तालिका आउटपुट नहीं है?"
+  },
+  "options": {
+   "en": [
+    "1 if either input is 1",
+    "1 if both inputs are 1",
+    "0 if both inputs are 0",
+    "0 if either of input is 1"
+   ],
+   "hi": [
+    "1, यदि दोनों में से कोई भी इनपुट 1 है",
+    "1, यदि दोनों इनपुट 1 हैं",
+    "0, यदि दोनों इनपुट 0 हैं",
+    "0, यदि दोनों में से कोई भी इनपुट 1 है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "OR gate truth table",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "An OR gate output is 1 if any input is 1, so '0 if either input is 1' is incorrect.",
+   "hi": "OR गेट का आउटपुट किसी भी इनपुट के 1 होने पर 1 होता है, इसलिए 'किसी इनपुट के 1 होने पर 0' गलत है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Specific gravity unit",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The unit for specific gravity is _____.",
+   "hi": "विशिष्ट गुरुत्व का मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "m/s2",
+    "g/cm3",
+    "kg/m3",
+    "no unit (dimensionless)"
+   ],
+   "hi": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "कोई मात्रक नहीं है (विमाहीन)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Specific gravity unit",
+   "keyConcept": "Workshop Calculation • Electronics Mechanic",
+   "en": "Specific gravity is a ratio of densities, so it has no unit.",
+   "hi": "विशिष्ट गुरुत्व घनत्वों का अनुपात है, इसलिए इसका कोई मात्रक नहीं होता।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Voltage amplifier",
+  "chapter": "Amplifiers & Oscillators",
+  "question": {
+   "en": "Which type of circuit is used to amplify low-level signals, such as those from sensors or microphones, to a level that is sufficient to drive a load?",
+   "hi": "निम्न-स्तर के संकेतों, जैसे सेंसर या माइक्रोफ़ोन से आने वाले संकेतों को, लोड को चलाने के लिए पर्याप्त स्तर तक बढ़ाने के लिए किस प्रकार के सर्किट का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Power amplifier",
+    "Voltage amplifier",
+    "Operations-based Schmitt trigger",
+    "Current amplifier"
+   ],
+   "hi": [
+    "शक्ति प्रवर्धक",
+    "वोल्टता प्रवर्धक",
+    "ऑपरेशन-आधारित श्मिट ट्रिगर",
+    "धारा प्रवर्धक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Voltage amplifier",
+   "keyConcept": "Amplifiers & Oscillators • Electronics Mechanic",
+   "en": "A voltage amplifier raises low-level sensor/microphone signals to a usable voltage level.",
+   "hi": "वोल्टता प्रवर्धक निम्न-स्तर के सेंसर/माइक्रोफ़ोन संकेतों को उपयोगी वोल्टता स्तर तक बढ़ाता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Half-wave rectifier output",
+  "chapter": "Analog Electronics",
+  "question": {
+   "en": "What is the output waveform of a half-wave rectifier considering input as a sinusoidal AC signal?",
+   "hi": "ज्यावक्रीय AC सिग्नल इनपुट के लिए अर्ध-तरंग दिष्टकारी का आउटपुट तरंगरूप क्या है?"
+  },
+  "options": {
+   "en": [
+    "Square wave",
+    "Pulsating DC wave",
+    "Triangular wave",
+    "Perfect sine wave"
+   ],
+   "hi": [
+    "वर्ग तरंग",
+    "स्पंदमान DC तरंग",
+    "त्रिभुजाकार तरंग",
+    "पूर्ण ज्या तरंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Half-wave rectifier output",
+   "keyConcept": "Analog Electronics • Electronics Mechanic",
+   "en": "A half-wave rectifier passes one half-cycle, giving pulsating DC.",
+   "hi": "अर्ध-तरंग दिष्टकारी एक अर्ध-चक्र को गुजरने देता है, जिससे स्पंदमान DC मिलती है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Round nose pliers",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following types of pliers is used to shape loops in wires and to form curves in light metal strips?",
+   "hi": "निम्नलिखित में से किस प्रकार के प्लायर का उपयोग तारों में लूप का आकार देने और हल्की धातु की पट्टियों में वक्र बनाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Flat nose pliers",
+    "Round nose pliers",
+    "Slip-joint pliers",
+    "End cutting pliers"
+   ],
+   "hi": [
+    "चपटे मुख वाला प्लायर",
+    "गोलमुख प्लायर",
+    "सर्पण जोड़ प्लायर",
+    "अंत कर्तन प्लायर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Round nose pliers",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "Round nose pliers are used to form loops in wire and curves in light metal strips.",
+   "hi": "गोलमुख प्लायर तारों में लूप और हल्की धातु पट्टियों में वक्र बनाने के लिए उपयोग होता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Series-parallel resistors",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "A circuit consists of three resistors; 15 ohms, 10 ohms, and 20 ohms. The 15-ohm resistor is in series with the parallel combination of the 10-ohm and 20-ohm resistors. If a 24 V battery is applied across the circuit, what is the total current flowing through the circuit?",
+   "hi": "किसी परिपथ में तीन प्रतिरोधक हैं: 15 ओम, 10 ओम और 20 ओम। 10-ओम और 20-ओम प्रतिरोधकों के समांतर संयोजन के साथ 15-ओम प्रतिरोधक श्रेणी क्रम में है। यदि परिपथ में 24 V की बैटरी लगाई जाती है, तो कुल धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ],
+   "hi": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series-parallel resistors",
+   "keyConcept": "Basic Electricity • Electronics Mechanic",
+   "en": "Parallel part = (10×20)/30 = 6.67 Ω; total = 21.67 Ω; I = 24/21.67 ≈ 1.1 A.",
+   "hi": "समांतर भाग = (10×20)/30 = 6.67 Ω; कुल = 21.67 Ω; I = 24/21.67 ≈ 1.1 A।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Capacitive proximity switch",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What happens when an object enters the sensing range of a capacitive proximity switch?",
+   "hi": "जब कोई वस्तु कैपेसिटिव प्रॉक्सिमिटी स्विच की संवेदन सीमा में प्रवेश करती है तो क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "The resistance of the circuit increases.",
+    "The capacitance of the LC circuit changes.",
+    "The inductance of the LC circuit changes.",
+    "The circuit stops oscillating permanently."
+   ],
+   "hi": [
+    "परिपथ का प्रतिरोध बढ़ जाता है।",
+    "LC परिपथ की धारिता परिवर्तित होती है।",
+    "LC परिपथ का प्रेरकत्व परिवर्तित होता है।",
+    "परिपथ का दोलन स्थायी रूप से बंद हो जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Capacitive proximity switch",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "A target entering the sensing field changes the capacitance of the LC circuit.",
+   "hi": "संवेदन क्षेत्र में वस्तु के आने से LC परिपथ की धारिता परिवर्तित होती है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Wattmeter current rating with CT",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What should be the current rating of an induction type watt meter, in general, if a current transformer is used for measurement of power?",
+   "hi": "सामान्यतः, यदि विद्युत मापन के लिए धारा ट्रांसफार्मर का उपयोग किया जाता है, तो प्रेरण प्रकार के वाट मीटर की धारा रेटिंग क्या होनी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "2 A",
+    "10 A",
+    "30 A",
+    "5 A"
+   ],
+   "hi": [
+    "2 A",
+    "10 A",
+    "30 A",
+    "5 A"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Wattmeter current rating with CT",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "With a current transformer, the wattmeter current coil is generally rated 5 A, matching the CT secondary.",
+   "hi": "धारा ट्रांसफार्मर के साथ वाट मीटर की धारा कुंडली सामान्यतः 5 A रेटिंग की होती है, जो CT द्वितीयक से मेल खाती है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Transistor saturation",
+  "chapter": "Semiconductors",
+  "question": {
+   "en": "What is the condition for a transistor to operate in the saturation region?",
+   "hi": "संतृप्ति क्षेत्र में ट्रांजिस्टर के संचालन के लिए क्या शर्त है?"
+  },
+  "options": {
+   "en": [
+    "The base-emitter junction is reverse-biased and the collector-emitter junction is forward-biased.",
+    "The base-emitter junction is forward-biased and the collector-emitter junction is reverse-biased.",
+    "The base-emitter junction is reverse-biased.",
+    "The base-emitter junction is forward-biased and the collector-emitter junction is also forward-biased."
+   ],
+   "hi": [
+    "आधार-उत्सर्जक जंक्शन प्रतिलोम अभिनत हो और संग्राहक-उत्सर्जक जंक्शन अग्र अभिनत हो।",
+    "आधार-उत्सर्जक जंक्शन अग्र अभिनत हो और संग्राहक-उत्सर्जक जंक्शन प्रतिलोम अभिनत हो।",
+    "आधार-उत्सर्जक जंक्शन प्रतिलोम अभिनत हो।",
+    "आधार-उत्सर्जक जंक्शन अग्र अभिनत हो और संग्राहक-उत्सर्जक जंक्शन भी अग्र अभिनत हो।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor saturation",
+   "keyConcept": "Semiconductors • Electronics Mechanic",
+   "en": "In saturation both the base-emitter and collector junctions are forward biased.",
+   "hi": "संतृप्ति में आधार-उत्सर्जक और संग्राहक दोनों जंक्शन अग्र अभिनत होते हैं।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Sampling theorem",
+  "chapter": "Communication Systems",
+  "question": {
+   "en": "A message signal made of multiple frequency components has a maximum frequency value of 4 kHz. Find the minimum sampling frequency required according to the sampling theorem.",
+   "hi": "एकाधिक आवृत्ति घटकों से बने संदेश सिग्नल का अधिकतम आवृत्ति मान 4 kHz है। प्रतिचयन प्रमेय के अनुसार आवश्यक न्यूनतम प्रतिचयन आवृत्ति ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8 kHz",
+    "6 kHz",
+    "2 kHz",
+    "4 kHz"
+   ],
+   "hi": [
+    "8 kHz",
+    "6 kHz",
+    "2 kHz",
+    "4 kHz"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Sampling theorem",
+   "keyConcept": "Communication Systems • Electronics Mechanic",
+   "en": "By the sampling theorem, minimum sampling frequency = 2 × 4 kHz = 8 kHz.",
+   "hi": "प्रतिचयन प्रमेय के अनुसार न्यूनतम प्रतिचयन आवृत्ति = 2 × 4 kHz = 8 kHz।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Following safety procedures",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is it important for every person to follow safety procedures in the workplace?",
+   "hi": "कार्यस्थल में सुरक्षा प्रक्रियाओं का पालन करना प्रत्येक व्यक्ति के लिए क्यों महत्वपूर्ण होता है?"
+  },
+  "options": {
+   "en": [
+    "To increase overall production efficiency",
+    "To minimise risks and avoid accidents",
+    "To reduce operational costs significantly",
+    "To limit the need for frequent supervision"
+   ],
+   "hi": [
+    "समग्र उत्पादन दक्षता बढ़ाने के लिए",
+    "जोखिमों को कम करने और दुर्घटनाओं से बचने के लिए",
+    "परिचालन लागत को सार्थक रूप से कम करने के लिए",
+    "लगातार पर्यवेक्षण की आवश्यकता को सीमित करने के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Following safety procedures",
+   "keyConcept": "Safety • Electronics Mechanic",
+   "en": "Safety procedures minimise risks and prevent accidents at work.",
+   "hi": "सुरक्षा प्रक्रियाएँ कार्यस्थल पर जोखिम कम करती हैं और दुर्घटनाओं से बचाती हैं।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Heat treatment",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "What is the advantage of giving heat treatment to a material?",
+   "hi": "किसी पदार्थ को ऊष्मा उपचार देने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "To decrease the melting point of the material",
+    "To increase the weight of the material",
+    "To change it from one element to another element",
+    "To make surgical knives of sharp edges"
+   ],
+   "hi": [
+    "पदार्थ के गलनांक को कम करना",
+    "पदार्थ का वजन बढ़ाना",
+    "इसे एक तत्व से दूसरे तत्व में बदलना",
+    "तीक्ष्ण किनारों वाले सर्जिकल चाकू बनाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Heat treatment",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "Heat treatment hardens steel so sharp-edged tools such as surgical knives can be made.",
+   "hi": "ऊष्मा उपचार स्टील को कठोर करता है जिससे सर्जिकल चाकू जैसे तीक्ष्ण किनारों वाले औज़ार बनाए जा सकते हैं।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Photoelectric switch light source",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which type of light source is commonly used in photoelectric switches?",
+   "hi": "फोटोइलेक्ट्रिक स्विच में सामान्यतः किस प्रकार के प्रकाश स्रोत का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Fluorescent lamp",
+    "Infrared LED",
+    "Halogen lamp",
+    "Incandescent bulb"
+   ],
+   "hi": [
+    "प्रतिदीप्त लैंप",
+    "अवरक्त LED",
+    "हैलोजन लैंप",
+    "तापदीप्त बल्ब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Photoelectric switch light source",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Photoelectric switches commonly use an infrared LED as the light source.",
+   "hi": "फोटोइलेक्ट्रिक स्विच में सामान्यतः अवरक्त LED प्रकाश स्रोत के रूप में उपयोग होती है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Base width modulation",
+  "chapter": "Semiconductors",
+  "question": {
+   "en": "What is the effect of a decrease in base area region due to a rise in base width modulation on the collector current in a PNP transistor?",
+   "hi": "PNP ट्रांजिस्टर में बेस चौड़ाई मॉडुलन में वृद्धि के कारण प्रभावी बेस क्षेत्र में कमी का संग्राहक धारा पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "The collector current becomes zero.",
+    "The collector current increases.",
+    "The collector current remains the same.",
+    "The collector current decreases."
+   ],
+   "hi": [
+    "संग्राहक धारा शून्य हो जाती है।",
+    "संग्राहक धारा बढ़ती है।",
+    "संग्राहक धारा समान रहती है।",
+    "संग्राहक धारा घटती है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Base width modulation",
+   "keyConcept": "Semiconductors • Electronics Mechanic",
+   "en": "A narrower effective base reduces recombination, so collector current increases (Early effect).",
+   "hi": "प्रभावी बेस के संकरा होने से पुनःसंयोजन घटता है, इसलिए संग्राहक धारा बढ़ती है (अर्ली प्रभाव)।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "8051 bit-addressable RAM",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What is the primary advantage of the bit-addressable area in the 8051's internal RAM?",
+   "hi": "8051 की आंतरिक RAM में बिट-एड्रेसेबल क्षेत्र का प्राथमिक लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "It allows bit-level access to data memory, providing precise control for applications like I/O operations.",
+    "It is used for storing large amounts of data in a compressed format.",
+    "It increases the overall size of the internal RAM.",
+    "It reduces the power consumption by allowing individual bits to be turned off."
+   ],
+   "hi": [
+    "यह डेटा मेमोरी तक बिट-स्तर की पहुँच देता है, जो I/O प्रचालन जैसे अनुप्रयोगों के लिए सटीक नियंत्रण प्रदान करता है।",
+    "इसका उपयोग बड़ी मात्रा में डेटा को संपीड़ित प्रारूप में संग्रहीत करने के लिए किया जाता है।",
+    "यह आंतरिक RAM के समग्र आकार को बढ़ाता है।",
+    "यह अलग-अलग बिट बंद करने की सुविधा देकर विद्युत खपत कम करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "8051 bit-addressable RAM",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "Bit-addressable RAM allows individual bits to be accessed, giving precise control for I/O operations.",
+   "hi": "बिट-एड्रेसेबल RAM में अलग-अलग बिट तक पहुँच मिलती है, जिससे I/O प्रचालन में सटीक नियंत्रण मिलता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Flip-flops in counters",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "How are flip flops used in digital counters?",
+   "hi": "डिजिटल काउंटरों में फ्लिप-फ्लॉप का उपयोग कैसे किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Flip-flops store the count value in binary form and change state with each clock pulse.",
+    "Flip-flops convert analogue input signals to a digital count.",
+    "Flip-flops perform addition operations for the counter.",
+    "Flip-flops generate a clock signal for the counter."
+   ],
+   "hi": [
+    "फ्लिप-फ्लॉप गणन मान को द्विआधारी रूप में संग्रहीत करते हैं और प्रत्येक क्लॉक स्पंद के साथ अवस्था बदलते हैं।",
+    "फ्लिप-फ्लॉप एनालॉग इनपुट सिग्नल को डिजिटल गणन में परिवर्तित करते हैं।",
+    "फ्लिप-फ्लॉप काउंटर के लिए योग संक्रिया करते हैं।",
+    "फ्लिप-फ्लॉप काउंटर के लिए क्लॉक सिग्नल उत्पन्न करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Flip-flops in counters",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "Flip-flops store the count in binary and change state with each clock pulse.",
+   "hi": "फ्लिप-फ्लॉप गणन को द्विआधारी रूप में संग्रहीत करते हैं और प्रत्येक क्लॉक स्पंद के साथ अवस्था बदलते हैं।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Voltmeter loading effect",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "The loading effect of a voltmeter is determined by ______.",
+   "hi": "वोल्टमीटर का भारण प्रभाव ______ द्वारा निर्धारित किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "the input resistance of the voltmeter",
+    "the weight of the voltmeter",
+    "the frequency of the circuit",
+    "the size of the voltmeter display"
+   ],
+   "hi": [
+    "वोल्टमीटर के इनपुट प्रतिरोध",
+    "वोल्टमीटर के वजन",
+    "परिपथ की आवृत्ति",
+    "वोल्टमीटर डिस्प्ले के आकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Voltmeter loading effect",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Loading depends on the voltmeter's input resistance; higher resistance means less loading.",
+   "hi": "भारण वोल्टमीटर के इनपुट प्रतिरोध पर निर्भर करता है; अधिक प्रतिरोध का अर्थ कम भारण है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Hand drilling machine",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following hand-operated drilling machines is used for drilling small diameter holes up to 6 mm?",
+   "hi": "निम्नलिखित में से कौन-सी हस्त-चालित ड्रिलिंग मशीन 6 mm तक के छोटे व्यास के छेद ड्रिल करने के लिए उपयोग की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Electric hand drill",
+    "Ratchet drilling machine",
+    "Breast drilling machine",
+    "Bevel gear type drilling machine"
+   ],
+   "hi": [
+    "इलेक्ट्रिक हैंड ड्रिल",
+    "रैचेट ड्रिलिंग मशीन",
+    "ब्रेस्ट ड्रिलिंग मशीन",
+    "बेवल गियर टाइप ड्रिलिंग मशीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hand drilling machine",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "The bevel gear type hand drilling machine is used for small holes up to 6 mm.",
+   "hi": "बेवल गियर टाइप हस्त ड्रिलिंग मशीन 6 mm तक के छोटे छेदों के लिए उपयोग होती है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Shunt resistor material",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Manganese is used as a shunt resistor for extension of range in an Ammeter because _____.",
+   "hi": "एमीटर में परास विस्तार के लिए शंट प्रतिरोधक के रूप में मैंगनीज का उपयोग किया जाता है क्योंकि _____।"
+  },
+  "options": {
+   "en": [
+    "manganese is a highly resistive material",
+    "manganese is a superior conductor",
+    "there won't be any variation in resistance due to temperature",
+    "there won't be any magnetic loss"
+   ],
+   "hi": [
+    "मैंगनीज एक अत्यधिक प्रतिरोधी पदार्थ है",
+    "मैंगनीज एक उच्च चालक है",
+    "तापमान के कारण प्रतिरोध में कोई परिवर्तन नहीं होगा",
+    "कोई चुंबकीय ह्रास नहीं होगा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Shunt resistor material",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "The shunt material has a very low temperature coefficient, so its resistance stays nearly constant with temperature.",
+   "hi": "शंट पदार्थ का ताप गुणांक बहुत निम्न होता है, इसलिए तापमान के साथ उसका प्रतिरोध लगभग स्थिर रहता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Lead-acid battery positive plate",
+  "chapter": "Analog Electronics",
+  "question": {
+   "en": "In a charged lead-acid battery, what is the chemical composition of the active material of the positive plate, which converts to lead sulfate (PbSO₄) during discharge?",
+   "hi": "चार्ज की गई लेड-एसिड बैटरी में धनात्मक पट्टिका के सक्रिय पदार्थ का रासायनिक संघटन क्या है, जो विसर्जन के दौरान लेड सल्फेट (PbSO₄) में बदल जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sulphuric acid (H₂SO₄)",
+    "Lead (Pb)",
+    "Lead dioxide (PbO₂)",
+    "Lead sulfate (PbSO₄)"
+   ],
+   "hi": [
+    "सल्फ्यूरिक अम्ल (H₂SO₄)",
+    "लेड (Pb)",
+    "लेड डाइऑक्साइड (PbO₂)",
+    "लेड सल्फेट (PbSO₄)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lead-acid battery positive plate",
+   "keyConcept": "Analog Electronics • Electronics Mechanic",
+   "en": "The positive plate's active material in the charged state is lead dioxide (PbO₂); during discharge it converts to lead sulfate (PbSO₄).",
+   "hi": "चार्ज अवस्था में धनात्मक पट्टिका का सक्रिय पदार्थ लेड डाइऑक्साइड (PbO₂) होता है; विसर्जन के दौरान यह लेड सल्फेट (PbSO₄) में बदल जाता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "LVDT sensitivity",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What is the typical sensitivity of commercially available LVDTs?",
+   "hi": "व्यावसायिक रूप से उपलब्ध LVDT की सामान्य सुग्राहिता क्या है?"
+  },
+  "options": {
+   "en": [
+    "0.1 to 0.5 mV/mm",
+    "50 to 300 mV/mm",
+    "5 to 10 mV/mm",
+    "0.5 to 5 mV/mm"
+   ],
+   "hi": [
+    "0.1 से 0.5 mV/mm",
+    "50 से 300 mV/mm",
+    "5 से 10 mV/mm",
+    "0.5 से 5 mV/mm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "LVDT sensitivity",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Commercially available LVDTs typically have a sensitivity of 50 to 300 mV/mm as per the exam key.",
+   "hi": "परीक्षा कुंजी के अनुसार व्यावसायिक LVDT की सुग्राहिता सामान्यतः 50 से 300 mV/mm होती है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Transistor beta",
+  "chapter": "Semiconductors",
+  "question": {
+   "en": "What is the significance of beta (β) in a transistor?",
+   "hi": "ट्रांजिस्टर में बीटा (β) का क्या महत्व है?"
+  },
+  "options": {
+   "en": [
+    "Current gain in common base configuration",
+    "Power gain in common base configuration",
+    "Power gain in common emitter configuration",
+    "Current gain in common emitter configuration"
+   ],
+   "hi": [
+    "उभयनिष्ठ आधार विन्यास में धारा लब्धि",
+    "उभयनिष्ठ आधार विन्यास में शक्ति लब्धि",
+    "उभयनिष्ठ उत्सर्जक विन्यास में शक्ति लब्धि",
+    "उभयनिष्ठ उत्सर्जक विन्यास में धारा लब्धि"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Transistor beta",
+   "keyConcept": "Semiconductors • Electronics Mechanic",
+   "en": "Beta (β) is the current gain in common-emitter configuration, β = Ic/Ib.",
+   "hi": "बीटा (β) उभयनिष्ठ उत्सर्जक विन्यास में धारा लब्धि है, β = Ic/Ib।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Personal safety at work",
+  "chapter": "Safety",
+  "question": {
+   "en": "What should you do to ensure your personal safety at work?",
+   "hi": "कार्यस्थल पर अपनी व्यक्तिगत सुरक्षा सुनिश्चित करने के लिए आपको क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Wear personal protective equipment.",
+    "Work in a hurry without checking equipment.",
+    "Ignore warning signs and instructions.",
+    "Take risks to finish tasks quickly."
+   ],
+   "hi": [
+    "व्यक्तिगत सुरक्षा उपकरण पहनें।",
+    "उपकरणों की जाँच किए बिना जल्दबाजी में काम करें।",
+    "चेतावनी के संकेतों और निर्देशों की उपेक्षा करें।",
+    "कार्यों को शीघ्रता से पूरा करने के लिए जोखिम उठाएँ।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Personal safety at work",
+   "keyConcept": "Safety • Electronics Mechanic",
+   "en": "Wearing personal protective equipment ensures personal safety at work.",
+   "hi": "व्यक्तिगत सुरक्षा उपकरण पहनने से कार्यस्थल पर व्यक्तिगत सुरक्षा सुनिश्चित होती है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Amplitude modulation index",
+  "chapter": "Communication Systems",
+  "question": {
+   "en": "Select the correct statement regarding amplitude modulation.",
+   "hi": "आयाम मॉडुलन के संबंध में सही कथन का चयन करें।"
+  },
+  "options": {
+   "en": [
+    "The modulation index of AM is inversely proportional to peak amplitude of the analog modulating signal and the carrier signal.",
+    "The modulation index of AM is directly proportional to peak amplitude of the analog modulating signal and the carrier signal.",
+    "The modulation index of AM is directly proportional to peak amplitude of the carrier signal and inversely proportional to the peak amplitude of the analog modulating signal.",
+    "The modulation index of AM is directly proportional to peak amplitude of the analog modulating signal and inversely proportional to the peak amplitude of the carrier signal."
+   ],
+   "hi": [
+    "AM का मॉडुलन सूचकांक एनालॉग मॉडुलेटिंग सिग्नल और वाहक सिग्नल के शिखर आयाम के व्युत्क्रमानुपाती होता है।",
+    "AM का मॉडुलन सूचकांक एनालॉग मॉडुलेटिंग सिग्नल और वाहक सिग्नल के शिखर आयाम के अनुक्रमानुपाती होता है।",
+    "AM का मॉडुलन सूचकांक वाहक सिग्नल के शिखर आयाम के अनुक्रमानुपाती और एनालॉग मॉडुलेटिंग सिग्नल के शिखर आयाम के व्युत्क्रमानुपाती होता है।",
+    "AM का मॉडुलन सूचकांक एनालॉग मॉडुलेटिंग सिग्नल के शिखर आयाम के अनुक्रमानुपाती और वाहक सिग्नल के शिखर आयाम के व्युत्क्रमानुपाती होता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Amplitude modulation index",
+   "keyConcept": "Communication Systems • Electronics Mechanic",
+   "en": "Modulation index m = Vm/Vc, directly proportional to modulating signal amplitude and inversely to carrier amplitude.",
+   "hi": "मॉडुलन सूचकांक m = Vm/Vc है, जो मॉडुलेटिंग सिग्नल आयाम के अनुक्रमानुपाती और वाहक आयाम के व्युत्क्रमानुपाती है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electrical injuries",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for electrical injuries when a person comes in contact with electrical equipment?",
+   "hi": "जब कोई व्यक्ति विद्युत उपकरणों के संपर्क में आता है तो विद्युत अभिघात का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "Electrical equipment is not properly grounded.",
+    "Current flows through the body causing harm.",
+    "Devices are used for too long.",
+    "Electrical devices are too powerful."
+   ],
+   "hi": [
+    "विद्युत उपकरण उचित रूप से भू-संपर्कित नहीं होते हैं।",
+    "धारा शरीर से प्रवाहित होती है जिससे क्षति होती है।",
+    "उपकरणों का उपयोग बहुत लंबे समय तक किया जाता है।",
+    "विद्युत उपकरण बहुत शक्तिशाली होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electrical injuries",
+   "keyConcept": "Safety • Electronics Mechanic",
+   "en": "Electrical injury occurs because current flows through the body causing harm.",
+   "hi": "विद्युत अभिघात इसलिए होता है क्योंकि धारा शरीर से प्रवाहित होकर क्षति पहुँचाती है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Ohm's law",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "If the current flowing through a conductor is 5 A and the resistance of the conductor is 10 ohms, what will be the voltage across the conductor, according to Ohm's Law?",
+   "hi": "यदि किसी चालक में प्रवाहित धारा 5 A है तथा चालक का प्रतिरोध 10 ओम है, तो ओम के नियम के अनुसार चालक में वोल्टता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ],
+   "hi": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ohm's law",
+   "keyConcept": "Basic Electricity • Electronics Mechanic",
+   "en": "By Ohm's law V = IR = 5 × 10 = 50 V.",
+   "hi": "ओम के नियम से V = IR = 5 × 10 = 50 V।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Pin vice",
+  "chapter": "Workshop Tools & Practice",
+  "question": {
+   "en": "Which of the following vices consists of a handle and a small collet chuck at one end?",
+   "hi": "निम्नलिखित में से किस वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है?"
+  },
+  "options": {
+   "en": [
+    "Hand vice",
+    "Pin vice",
+    "Pipe vice",
+    "Toolmaker’s vice"
+   ],
+   "hi": [
+    "हैंड वाइस",
+    "पिन वाइस",
+    "पाइप वाइस",
+    "टूलमेकर वाइस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pin vice",
+   "keyConcept": "Workshop Tools & Practice • Electronics Mechanic",
+   "en": "A pin vice has a handle and a small collet chuck at one end for holding small work.",
+   "hi": "पिन वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है जो छोटे कार्य को पकड़ता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Non-functional dimensions are _______________.",
+   "hi": "गैर-कार्यात्मक विमाएँ _______________ होती हैं।"
+  },
+  "options": {
+   "en": [
+    "not essential for the function of the space or component",
+    "essential for the function of the space or component",
+    "derived from the values of the related features of a drawing",
+    "directly derived from the values given on a drawing"
+   ],
+   "hi": [
+    "स्थान या घटक के कार्य के लिए आवश्यक नहीं",
+    "स्थान या घटक के कार्य के लिए आवश्यक",
+    "ड्राइंग की संबंधित विशेषताओं के मानों से व्युत्पन्न",
+    "सीधे ड्राइंग पर दिए गए मानों से व्युत्पन्न"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Electronics Mechanic",
+   "en": "Non-functional dimensions are not essential for the function of the space or component.",
+   "hi": "गैर-कार्यात्मक विमाएँ स्थान या घटक के कार्य के लिए आवश्यक नहीं होतीं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Common emitter amplifier",
+  "chapter": "Amplifiers & Oscillators",
+  "question": {
+   "en": "Which of the following configurations, commonly used in audio amplifiers, has a high current gain and a good voltage gain?",
+   "hi": "श्रव्य प्रवर्धकों में आमतौर पर उपयोग किए जाने वाले किस विन्यास में उच्च धारा लब्धि और अच्छी वोल्टता लब्धि होती है?"
+  },
+  "options": {
+   "en": [
+    "Common Emitter (CE)",
+    "Common Base (CB)",
+    "Common Drain (CD)",
+    "Common Collector (CC)"
+   ],
+   "hi": [
+    "उभयनिष्ठ उत्सर्जक (CE)",
+    "उभयनिष्ठ आधार (CB)",
+    "उभयनिष्ठ ड्रेन (CD)",
+    "उभयनिष्ठ संग्राहक (CC)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Common emitter amplifier",
+   "keyConcept": "Amplifiers & Oscillators • Electronics Mechanic",
+   "en": "Common-emitter configuration gives high current gain and good voltage gain, so it is widely used in audio amplifiers.",
+   "hi": "उभयनिष्ठ उत्सर्जक विन्यास उच्च धारा लब्धि और अच्छी वोल्टता लब्धि देता है, इसलिए श्रव्य प्रवर्धकों में व्यापक उपयोग होता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "OR gate using NAND gates",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "To implement an OR gate using only NAND gates, how many NAND gates are required?",
+   "hi": "केवल NAND गेट का उपयोग करके OR गेट को कार्यान्वित करने के लिए कितने NAND गेट की आवश्यकता होती है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "OR gate using NAND gates",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "Three NAND gates are required: two as inverters for the inputs and one to combine them.",
+   "hi": "तीन NAND गेट आवश्यक हैं: दो इनपुटों के प्रतिलोमक के रूप में और एक उन्हें संयोजित करने के लिए।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Energy meter shading rings",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "The purpose of copper shading rings in an induction type single phase energy meter is:",
+   "hi": "प्रेरण प्रकार के एकल फेज ऊर्जा मीटर में कॉपर शेडिंग रिंग का क्या उद्देश्य होता है?"
+  },
+  "options": {
+   "en": [
+    "to produce phase difference between flux and voltage in a pressure coil",
+    "to produce magnetic force",
+    "to produce controlling force",
+    "to produce eddy current damping"
+   ],
+   "hi": [
+    "दाब कुंडली में फ्लक्स और वोल्टेज के बीच फेज अंतर उत्पन्न करना",
+    "चुंबकीय बल उत्पन्न करना",
+    "नियंत्रक बल उत्पन्न करना",
+    "भंवर धारा अवमंदन उत्पन्न करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Energy meter shading rings",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Copper shading rings produce the required phase difference between flux and voltage in the pressure coil.",
+   "hi": "कॉपर शेडिंग रिंग दाब कुंडली में फ्लक्स और वोल्टेज के बीच आवश्यक फेज अंतर उत्पन्न करती हैं।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Pulse code modulation",
+  "chapter": "Communication Systems",
+  "question": {
+   "en": "While using a pulse code modulator circuit, the output of the quantizer is fed to the _____.",
+   "hi": "स्पंद कूट मॉडुलक परिपथ का उपयोग करते समय क्वांटीकारक का आउटपुट _____ को भेजा जाता है।"
+  },
+  "options": {
+   "en": [
+    "decoder",
+    "encoder",
+    "mixer",
+    "multiplexer"
+   ],
+   "hi": [
+    "विकोडक (decoder)",
+    "कोडित्र (encoder)",
+    "मिश्रक (mixer)",
+    "बहुसंकेतक (multiplexer)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pulse code modulation",
+   "keyConcept": "Communication Systems • Electronics Mechanic",
+   "en": "In PCM, the quantizer output is fed to the encoder which converts it to binary code.",
+   "hi": "PCM में क्वांटीकारक का आउटपुट कोडित्र को भेजा जाता है जो उसे द्विआधारी कोड में बदलता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Power factor meter",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "The pointer of the dynamo meter type power factor meter moved to the left of the centre. Which of the following does it indicate?",
+   "hi": "डायनेमोमीटर प्रकार के शक्ति गुणक मीटर का सूचक केंद्र के बाईं ओर चला जाता है। यह क्या इंगित करता है?"
+  },
+  "options": {
+   "en": [
+    "Capacitive load and power factor lagging",
+    "Inductive load and power factor lagging",
+    "Capacitive load and power factor leading",
+    "Inductive load and power factor leading"
+   ],
+   "hi": [
+    "धारितीय भार और शक्ति गुणक पश्चता",
+    "प्रेरणिक भार और शक्ति गुणक पश्चता",
+    "धारितीय भार और शक्ति गुणक अग्रता",
+    "प्रेरणिक भार और शक्ति गुणक अग्रता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Power factor meter",
+   "keyConcept": "Measuring Instruments • Electronics Mechanic",
+   "en": "Pointer to the left of centre indicates an inductive load with lagging power factor.",
+   "hi": "केंद्र के बाईं ओर सूचक प्रेरणिक भार और पश्चगामी शक्ति गुणक इंगित करता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Equilateral triangle construction",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Arrange the following steps in the correct order to draw an equilateral triangle with each side of 35 mm. 1. Join CA and CB. 2. Draw a line and mark AB 35 mm as the side of the triangle. 3. With radius AB and center A and B, draw arcs cutting at 4. ABC is the required triangle.",
+   "hi": "35 mm की प्रत्येक भुजा वाला समबाहु त्रिभुज बनाने के लिए निम्नलिखित चरणों को सही क्रम में व्यवस्थित कीजिए। 1. CA और CB को मिलाइए। 2. एक रेखा खींचिए और त्रिभुज की भुजा के रूप में AB को 35 mm चिह्नित कीजिए। 3. त्रिज्या AB तथा A और B केंद्र मानकर C पर काटते हुए चाप बनाइए। 4. ABC अभीष्ट त्रिभुज है।"
+  },
+  "options": {
+   "en": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ],
+   "hi": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equilateral triangle construction",
+   "keyConcept": "Engineering Drawing • Electronics Mechanic",
+   "en": "First draw AB, then arcs from A and B meeting at C, join CA and CB; ABC is the triangle: 2, 3, 1, 4.",
+   "hi": "पहले AB खींचिए, फिर A और B से चाप C पर मिलाइए, CA और CB जोड़िए; ABC त्रिभुज है: 2, 3, 1, 4।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Power failure safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is an important safety measure during a power failure?",
+   "hi": "विद्युत भंग (power failure) के दौरान एक महत्वपूर्ण सुरक्षा उपाय निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Using candles for lighting",
+    "Continuing to use equipment without verifying power status",
+    "Ensuring all machines and electrical equipment are turned off",
+    "Ignoring alarm systems"
+   ],
+   "hi": [
+    "रोशनी के लिए मोमबत्तियों का उपयोग करना",
+    "विद्युत की स्थिति की पुष्टि किए बिना उपकरणों का उपयोग जारी रखना",
+    "सुनिश्चित करना कि सभी मशीनें और विद्युत उपकरण बंद हों",
+    "अलार्म सिस्टम की उपेक्षा करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Power failure safety",
+   "keyConcept": "Safety • Electronics Mechanic",
+   "en": "During a power failure, all machines and electrical equipment should be turned off for safety.",
+   "hi": "विद्युत भंग के दौरान सुरक्षा के लिए सभी मशीनें और विद्युत उपकरण बंद कर देने चाहिए।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "8051 bit-addressable locations",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "The 8051 microcontroller supports the bit-addressable memory feature that is located at the memory locations _____.",
+   "hi": "8051 माइक्रोकंट्रोलर बिट-एड्रेसेबल मेमोरी फीचर को सपोर्ट करता है, जो मेमोरी लोकेशन ____________ पर स्थित होता है।"
+  },
+  "options": {
+   "en": [
+    "RAM addresses 0x20 to 0x2F",
+    "RAM addresses 0x0 to 0x1F",
+    "RAM addresses 0x30 to 0x7F",
+    "RAM addresses 0x80 to 0xFF"
+   ],
+   "hi": [
+    "RAM एड्रेस 0x20 से 0x2F",
+    "RAM एड्रेस 0x0 से 0x1F",
+    "RAM एड्रेस 0x30 से 0x7F",
+    "RAM एड्रेस 0x80 से 0xFF"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "8051 bit-addressable locations",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "In the 8051, bit-addressable RAM locations are 0x20 to 0x2F.",
+   "hi": "8051 में बिट-एड्रेसेबल RAM लोकेशन 0x20 से 0x2F हैं।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Emergency evacuation plan",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the purpose of an emergency evacuation plan?",
+   "hi": "आपातकालीन निकासी योजना का क्या उद्देश्य है?"
+  },
+  "options": {
+   "en": [
+    "To ensure safe and orderly evacuation during emergencies",
+    "To avoid safety drills",
+    "To increase productivity",
+    "To allow workers to leave early"
+   ],
+   "hi": [
+    "आपातकालीन स्थिति के दौरान सुरक्षित और व्यवस्थित निकासी सुनिश्चित करना",
+    "सुरक्षा अभ्यासों की उपेक्षा करना",
+    "उत्पादकता में वृद्धि करना",
+    "श्रमिकों को जल्दी जाने की सुविधा प्रदान करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Emergency evacuation plan",
+   "keyConcept": "Safety • Electronics Mechanic",
+   "en": "An emergency evacuation plan ensures safe and orderly evacuation during emergencies.",
+   "hi": "आपातकालीन निकासी योजना आपात स्थिति में सुरक्षित और व्यवस्थित निकासी सुनिश्चित करती है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Full adder sum",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "What is the sum output of a Full Adder when the inputs A = 1, B = 1, and Cin = 0?",
+   "hi": "जब इनपुट A = 1, B = 1 और Cin = 0 हों, तो फुल एडर का सम आउटपुट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "0",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Full adder sum",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "Sum = A ⊕ B ⊕ Cin = 1 ⊕ 1 ⊕ 0 = 0.",
+   "hi": "सम = A ⊕ B ⊕ Cin = 1 ⊕ 1 ⊕ 0 = 0।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "JK flip-flop hold state",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "In a JK Flip-Flop, if J = 0, K = 0 and the clock pulse occurs, what will happen to the output Q?",
+   "hi": "JK फ्लिप-फ्लॉप में, यदि J = 0, K = 0 है और क्लॉक स्पंद घटित होता है, तो आउटपुट Q पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "The output will remain unchanged.",
+    "The output will be set to 1.",
+    "The output will toggle.",
+    "The output will be reset to 0."
+   ],
+   "hi": [
+    "आउटपुट अपरिवर्तित रहेगा।",
+    "आउटपुट 1 पर सेट हो जाएगा।",
+    "आउटपुट टॉगल हो जाएगा।",
+    "आउटपुट 0 पर रीसेट हो जाएगा।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "JK flip-flop hold state",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "With J = K = 0, a JK flip-flop holds its previous output.",
+   "hi": "J = K = 0 पर JK फ्लिप-फ्लॉप अपना पिछला आउटपुट बनाए रखता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "1:4 demultiplexer output",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "If a 1 : 4 demux has an input of logic 1 and the select lines (S1, S0) are set to 01, what will be the output?",
+   "hi": "यदि 1:4 डिमक्स में लॉजिक 1 का इनपुट है और वरण लाइनें (S1, S0) 01 पर सेट हैं, तो आउटपुट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Output 1 will be 1.",
+    "Output 2 will be 1.",
+    "Output 3 will be 1.",
+    "Output 0 will be 1."
+   ],
+   "hi": [
+    "आउटपुट 1, 1 होगा।",
+    "आउटपुट 2, 1 होगा।",
+    "आउटपुट 3, 1 होगा।",
+    "आउटपुट 0, 1 होगा।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "1:4 demultiplexer output",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "Select lines 01 route the input to Output 1, so Output 1 will be 1.",
+   "hi": "वरण लाइनें 01 इनपुट को आउटपुट 1 पर भेजती हैं, इसलिए आउटपुट 1 का मान 1 होगा।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "NAND gates for Boolean expression",
+  "chapter": "Digital Electronics",
+  "question": {
+   "en": "How many minimum number of NAND gates will be required to implement the Boolean expression F = A·B̅ + C using only NAND gates?",
+   "hi": "केवल NAND गेट का उपयोग करके बूलीय व्यंजक F = A·B̅ + C को लागू करने के लिए न्यूनतम कितने NAND गेट की आवश्यकता होगी?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "NAND gates for Boolean expression",
+   "keyConcept": "Digital Electronics • Electronics Mechanic",
+   "en": "F = A·B̅ + C needs NAND gates for B̅, for A·B̅, for C̅ and a final NAND combining them: 4 gates.",
+   "hi": "F = A·B̅ + C के लिए B̅, A·B̅, C̅ और अंतिम संयोजन हेतु NAND गेट चाहिए: कुल 4 गेट।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electronics-mechanic_20250502_s1_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electronics-mechanic_20250502_s1_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electronics-mechanic_20250502_s1_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Addition of fractions",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Find the value of (3/8) + (5/12).",
+   "hi": "(3/8) + (5/12) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ],
+   "hi": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Addition of fractions",
+   "keyConcept": "Workshop Calculation • Electronics Mechanic",
+   "en": "(3/8) + (5/12) = (9 + 10)/24 = 19/24.",
+   "hi": "(3/8) + (5/12) = (9 + 10)/24 = 19/24।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electronics-mechanic_20250502_s1_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electronics-mechanic_20250502_s1_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electronics-mechanic_20250502_s1_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Trigonometric ratio",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If sin θ = 3/5, find the value of cos θ.",
+   "hi": "यदि sin θ = 3/5 है, तो cos θ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ],
+   "hi": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometric ratio",
+   "keyConcept": "Workshop Calculation • Electronics Mechanic",
+   "en": "cos θ = √(1 − sin²θ) = √(1 − 9/25) = 4/5.",
+   "hi": "cos θ = √(1 − sin²θ) = √(1 − 9/25) = 4/5।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electronics-mechanic_20250502_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electronics-mechanic_20250502_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electronics-mechanic_20250502_s1_q75.svg"
+ }
+]

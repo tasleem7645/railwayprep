@@ -1,0 +1,2567 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Toroidal inductor",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Toroidal inductors are shaped like a:",
+   "hi": "टोरॉइडी प्रेरित्र की आकृति _____________ के जैसी होती है।"
+  },
+  "options": {
+   "en": [
+    "cone",
+    "ring",
+    "cube",
+    "cylinder"
+   ],
+   "hi": [
+    "शंकु",
+    "वलय",
+    "घन",
+    "बेलन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Toroidal inductor",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "A toroid is ring/doughnut shaped.",
+   "hi": "टोरॉइड वलय/डोनट आकार का होता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Cord grip use",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Apart from lamp holders, where else is a cord grip or underwriter’s knot used?",
+   "hi": "लैंप होल्डर से पृथक, कॉर्ड ग्रिप अथवा अंडरराइटर नॉट का उपयोग अन्य कहाँ किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Pull switches",
+    "Earthing systems",
+    "High-voltage substations",
+    "Circuit breaker panels"
+   ],
+   "hi": [
+    "पुल स्विच",
+    "भू-संपर्कन प्रणाली",
+    "उच्च-वोल्टेज सबस्टेशन",
+    "परिपथ वियोजक पैनल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Cord grip use",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "Cord grips/underwriter's knots are also used in pull switches to relieve strain.",
+   "hi": "कॉर्ड ग्रिप/अंडरराइटर नॉट पुल स्विच में भी तनाव घटाने हेतु उपयोग होता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Percentage to decimal",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Convert 8.5% into a decimal.",
+   "hi": "8.5% को दशमलव में बदलिए।"
+  },
+  "options": {
+   "en": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ],
+   "hi": [
+    "0.85",
+    "8.5",
+    "0.085",
+    "85"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage to decimal",
+   "keyConcept": "Workshop Calculation • Electrician",
+   "en": "8.5% = 8.5/100 = 0.085.",
+   "hi": "8.5% = 8.5/100 = 0.085।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Pendant lamp cord grip",
+  "chapter": "Safety",
+  "question": {
+   "en": "What may happen if a flexible cable in a pendant lamp is not secured with a cord grip or underwriter’s knot?",
+   "hi": "पेंडेंट लैंप में लचीली केबल को कॉर्ड ग्रिप अथवा अंडरराइटर नॉट से सुरक्षित न किए जाने पर क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "The lamp will consume more power.",
+    "The lamp will emit dim light.",
+    "The cable connection may come out, leading to a shock hazard.",
+    "The ceiling will overheat."
+   ],
+   "hi": [
+    "लैंप अधिक बिजली की खपत करेगा।",
+    "लैंप से मंद प्रकाश उत्सर्जित होगा।",
+    "केबल कनेक्शन टूट सकता है, जिससे आघात लगने का खतरा हो सकता है।",
+    "छत अतितप्त हो जाएगी।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Pendant lamp cord grip",
+   "keyConcept": "Safety • Electrician",
+   "en": "Without a cord grip the cable can pull out of terminals, creating shock hazard.",
+   "hi": "कॉर्ड ग्रिप बिना केबल टर्मिनल से निकल सकती है, जिससे आघात का खतरा होता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Workplace safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "For your safety at work, which of the following should be ensured? 1. All the required protective clothing and equipment are used. 2. Training and instruction necessary for performing tasks safely have been received.",
+   "hi": "कार्यस्थल पर आपकी सुरक्षा के लिए, निम्नलिखित में से क्या सुनिश्चित किया जाना चाहिए? 1. सभी आवश्यक सुरक्षात्मक कपड़ों और उपकरणों का उपयोग किया गया है। 2. कार्यों को सुरक्षित रूप से निष्पादित करने के लिए आवश्यक प्रशिक्षण और निर्देश प्राप्त किए गए हैं।"
+  },
+  "options": {
+   "en": [
+    "Only statement 1",
+    "Neither statement 1 nor 2",
+    "Only statement 2",
+    "Both statements 1 and 2"
+   ],
+   "hi": [
+    "केवल कथन 1",
+    "न तो कथन 1 और न ही 2",
+    "केवल कथन 2",
+    "कथन 1 और 2, दोनों"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Workplace safety",
+   "keyConcept": "Safety • Electrician",
+   "en": "Both protective equipment use and safety training must be ensured.",
+   "hi": "सुरक्षात्मक उपकरणों का उपयोग और सुरक्षा प्रशिक्षण दोनों सुनिश्चित करने चाहिए।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Star and delta relations",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "Consider the following statements for a three phase AC circuit. Statement 1: In a balanced three-phase system, the line current is always equal to the phase current in a star- connected load. Statement 2: In a delta-connected system, the phase voltage is equal to the line voltage. Select the correct option based on above statements.",
+   "hi": "तीन फेज AC परिपथ के लिए निम्नलिखित कथनों पर विचार कीजिए। कथन 1: एक संतुलित तीन-फेज प्रणाली में, लाइन धारा सदैव स्टार योजित लोड में फेज धारा के बराबर होती है। कथन 2: डेल्टा योजित प्रणाली में फेज वोल्टता, लाइन वोल्टता के बराबर होती है। उपरोक्त कथनों के आधार पर सही विकल्प का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Statement 1 is true, and Statement 2 is false.",
+    "Statement 1 is false, and Statement 2 is true.",
+    "Both Statement 1 and Statement 2 are true.",
+    "Both Statement 1 and Statement 2 are false."
+   ],
+   "hi": [
+    "कथन 1 सत्य है, और कथन 2 असत्य है।",
+    "कथन 1 असत्य है, और कथन 2 सत्य है।",
+    "कथन 1 और कथन 2 दोनों सत्य हैं।",
+    "कथन 1 और कथन 2 दोनों असत्य हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Star and delta relations",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "Star: line current = phase current. Delta: phase voltage = line voltage.",
+   "hi": "स्टार में लाइन धारा = फेज धारा; डेल्टा में फेज वोल्टता = लाइन वोल्टता।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Inductive reactance",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "If inductance (L) is doubled, what happens to inductive reactance?",
+   "hi": "यदि प्रेरकत्व (L) को दोगुना कर दिया जाए, तो प्रेरणिक प्रतिघात पर क्या प्रभाव पड़ेगा?"
+  },
+  "options": {
+   "en": [
+    "It remains the same.",
+    "It doubles.",
+    "It becomes zero.",
+    "It becomes half."
+   ],
+   "hi": [
+    "समान रहेगा",
+    "दोगुना हो जाएगा",
+    "शून्य हो जाएगा",
+    "आधा हो जाएगा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Inductive reactance",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "XL = 2πfL, so doubling L doubles XL.",
+   "hi": "XL = 2πfL, अतः L दोगुना करने से XL दोगुना होता है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Hidden lines",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which type of line is used to represent hidden edges or surfaces in a technical drawing, as per BIS SP 46-2003?",
+   "hi": "BIS SP 46-2003 के अनुसार, तकनीकी आरेख में छिपी हुई कोरों या पृष्ठों को निरूपित करने के लिए किस प्रकार की रेखा का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Continuous thin line",
+    "Continuous thick line",
+    "Dashed thin line",
+    "Chain thin line"
+   ],
+   "hi": [
+    "सतत पतली रेखा",
+    "सतत मोटी रेखा",
+    "असतत पतली रेखा",
+    "पतली चेन रेखा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hidden lines",
+   "keyConcept": "Engineering Drawing • Electrician",
+   "en": "Hidden edges are shown by dashed (medium/thin) lines as per SP 46.",
+   "hi": "छिपी कोरें SP 46 के अनुसार असतत (डैश) रेखाओं से दिखाई जाती हैं।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Transformer mineral oil",
+  "chapter": "Transformers",
+  "question": {
+   "en": "For which purpose is mineral oil provided in an oil-filled transformer?",
+   "hi": "तेल पूरित ट्रांसफार्मर में खनिज तेल किस प्रयोजन के लिए उपलब्ध कराया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Prevent moisture",
+    "Insulation purpose only",
+    "Both cooling and insulation purpose",
+    "Cooling purpose only"
+   ],
+   "hi": [
+    "नमी को रोकने",
+    "केवल इन्सुलेशन प्रयोजन",
+    "शीतलन और इन्सुलेशन दोनों प्रयोजन",
+    "केवल शीतलन प्रयोजन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Transformer mineral oil",
+   "keyConcept": "Transformers • Electrician",
+   "en": "Mineral oil provides both insulation and cooling in oil-filled transformers.",
+   "hi": "खनिज तेल तेल-पूरित ट्रांसफार्मर में रोधन और शीतलन दोनों देता है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Ideal transformer power",
+  "chapter": "Transformers",
+  "question": {
+   "en": "If 50 W of power is applied to the primary of an ideal transformer with a turns ratio of 10, the power delivered to the secondary load is:",
+   "hi": "यदि फेरा अनुपात 10 वाले एक आदर्श ट्रांसफार्मर के प्राथमिक लोड पर 50 W शक्ति प्रयुक्त की जाती है, तो द्वितीयक लोड पर वितरित शक्ति ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "500 W",
+    "100 W",
+    "50 W",
+    "5 W"
+   ],
+   "hi": [
+    "500 W",
+    "100 W",
+    "50 W",
+    "5 W"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ideal transformer power",
+   "keyConcept": "Transformers • Electrician",
+   "en": "An ideal transformer has no losses, so secondary power = primary power = 50 W.",
+   "hi": "आदर्श ट्रांसफार्मर में हानि नहीं होती, अतः द्वितीयक शक्ति = प्राथमिक शक्ति = 50 W।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "IGBT snubber circuit",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "What is the main reason for using a snubber circuit in IGBT- based circuits?",
+   "hi": "IGBT-आधारित परिपथों में स्नबर परिपथ का उपयोग करने का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "To increase the switching speed",
+    "To minimise the switching losses",
+    "To reduce the gate charge",
+    "To protect the IGBT from voltage spikes during switching"
+   ],
+   "hi": [
+    "स्विचन स्पीड को बढ़ाना",
+    "स्विचन हानियों को न्यूनतम करना",
+    "गेट आवेश को कम करना",
+    "स्विचन के दौरान वोल्टेज स्पाइक से IGBT को बचाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "IGBT snubber circuit",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "A snubber absorbs voltage spikes/transients during switching, protecting the IGBT.",
+   "hi": "स्नबर स्विचन के दौरान वोल्टता स्पाइक अवशोषित कर IGBT की रक्षा करता है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Back-to-back test",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Which parameters of two identical transformers are determined using Back-to-back test?",
+   "hi": "बैक-टू-बैक परीक्षण का उपयोग करके दो समरूप ट्रांसफार्मर के कौन-से पैरामीटर निर्धारित किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "Friction loss and resistance",
+    "Mechanical loss and inductance",
+    "Efficiency and voltage regulation",
+    "Friction loss and inductance"
+   ],
+   "hi": [
+    "घर्षण हानि और प्रतिरोध",
+    "यांत्रिक हानि और प्रेरकत्व",
+    "दक्षता और वोल्टता नियंत्रण",
+    "घर्षण हानि और प्रेरकत्व"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Back-to-back test",
+   "keyConcept": "Transformers • Electrician",
+   "en": "Sumpner's back-to-back test determines efficiency and voltage regulation at full load.",
+   "hi": "सम्पनर बैक-टू-बैक परीक्षण पूर्ण लोड पर दक्षता और वोल्टता विनियमन ज्ञात करता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Types of lines matching",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Match the descriptions with types of lines: A. A line neither parallel nor perpendicular to a horizontal plane. B. A line perpendicular to horizontal lines. C. A line that changes direction continuously. D. A line parallel to a horizontal plane. Types: 1. Horizontal line  2. Vertical line  3. Inclined line  4. Curved line.",
+   "hi": "विवरणों का रेखा प्रकारों से मिलान कीजिए: A. वह रेखा जो क्षैतिज तल के न समानांतर है न लंबवत। B. वह रेखा जो क्षैतिज रेखाओं के लंबवत है। C. वह रेखा जो निरंतर दिशा बदलती है। D. वह रेखा जो क्षैतिज तल के समानांतर है। प्रकार: 1. क्षैतिज रेखा  2. ऊर्ध्वाधर रेखा  3. आनत रेखा  4. वक्रित रेखा।"
+  },
+  "options": {
+   "en": [
+    "A - 1, B - 2, C - 3, D - 4",
+    "A - 2, B - 3, C - 4, D - 1",
+    "A - 3, B - 2, C - 4, D - 1",
+    "A - 2, B - 1, C - 4, D - 3"
+   ],
+   "hi": [
+    "A - 1, B - 2, C - 3, D - 4",
+    "A - 2, B - 3, C - 4, D - 1",
+    "A - 3, B - 2, C - 4, D - 1",
+    "A - 2, B - 1, C - 4, D - 3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Types of lines matching",
+   "keyConcept": "Engineering Drawing • Electrician",
+   "en": "Neither parallel nor perpendicular = inclined; perpendicular to horizontal = vertical; continuously changing direction = curved; parallel to horizontal plane = horizontal.",
+   "hi": "न समानांतर न लंबवत = आनत; क्षैतिज के लंबवत = ऊर्ध्वाधर; निरंतर दिशा बदलती = वक्रित; क्षैतिज तल के समानांतर = क्षैतिज।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "IGBT characteristics",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "The key feature of an IGBT is that it combines the characteristics of _____.",
+   "hi": "IGBT की मुख्य विशेषता यह है कि यह ________________ के अभिलक्षणों को संयुक्त करती है।"
+  },
+  "options": {
+   "en": [
+    "a transistor and an amplifier",
+    "a diode and a capacitor",
+    "a diode and a transistor",
+    "a BJT and a MOSFET"
+   ],
+   "hi": [
+    "ट्रांजिस्टर और प्रवर्धक",
+    "डायोड और संधारित्र",
+    "डायोड और ट्रांजिस्टर",
+    "BJT और MOSFET"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "IGBT characteristics",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "IGBT combines MOSFET gate control with BJT conduction characteristics.",
+   "hi": "IGBT में MOSFET गेट नियंत्रण और BJT चालन अभिलक्षण संयुक्त हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "End standard",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following statements is INCORRECT about end standard?",
+   "hi": "अंत मानक के संबंध में निम्नलिखित में से कौन-सा कथन गलत है?"
+  },
+  "options": {
+   "en": [
+    "It measures the distance between two parallel flat surfaces.",
+    "Faces are subject to wear.",
+    "It is slower but more accurate.",
+    "It is used to measure the distance between two engraved lines."
+   ],
+   "hi": [
+    "यह दो समानांतर समतल पृष्ठों के बीच की दूरी को मापता है।",
+    "फलक, निघर्षण के अधीन होते हैं।",
+    "यह धीमा लेकिन अधिक यथार्थ होता है।",
+    "यह दो उत्कीर्ण रेखाओं के बीच की दूरी मापने के लिए प्रयुक्त किया जाता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "End standard",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "End standards measure between parallel flat faces; engraved lines belong to line standards.",
+   "hi": "अंत मानक समानांतर समतल फलकों के बीच मापता है; उत्कीर्ण रेखाएँ रेखा मानक की हैं।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "GTO turn-off",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "Which of the following characteristics of a GTO is most important for its use in high-power switching applications?",
+   "hi": "GTO की निम्नलिखित विशेषताओं में से कौन-सी विशेषता उच्च-शक्ति स्विचन अनुप्रयोगों में इसके उपयोग के लिए सबसे महत्त्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "Its ability to be turned off by a gate signal.",
+    "Its high thermal stability.",
+    "Its ability to handle very low currents.",
+    "Its fast switching speed."
+   ],
+   "hi": [
+    "गेट सिग्नल द्वारा बंद किए जाने की इसकी क्षमता।",
+    "इसका उच्च तापीय स्थायित्व।",
+    "अति निम्न धाराओं को वहन करने की इसकी क्षमता।",
+    "इसकी द्रुत स्विचन स्पीड।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "GTO turn-off",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "A GTO can be turned off by a negative gate signal, unlike a conventional thyristor.",
+   "hi": "GTO को ऋणात्मक गेट सिग्नल से बंद किया जा सकता है, सामान्य थायरिस्टर से भिन्न।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Web chisel",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following types of chisels is used for separating metals after chain drilling?",
+   "hi": "चेन ड्रिलिंग के बाद धातुओं को अलग करने के लिए, निम्नलिखित में से किस प्रकार की छेनी का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Cross-cut chisel",
+    "Flat chisel",
+    "Web chisel",
+    "Diamond point chisel"
+   ],
+   "hi": [
+    "क्रॉस-कट छेनी",
+    "चपटी छेनी",
+    "वेब छेनी",
+    "हीरक नोक छेनी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Web chisel",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "A web chisel separates metal left between chain-drilled holes.",
+   "hi": "वेब छेनी चेन-ड्रिल छिद्रों के बीच बची धातु अलग करती है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Resistor colour code",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a four-band resistor, what does the third band represent?",
+   "hi": "चार बैंड वाले प्रतिरोधक में तीसरा बैंड क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Multiplier",
+    "First significant digit",
+    "Tolerance",
+    "Second significant digit"
+   ],
+   "hi": [
+    "गुणक",
+    "प्रथम सार्थक अंक",
+    "सहिष्णुता",
+    "द्वितीय सार्थक अंक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Resistor colour code",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "In a 4-band resistor bands are digit, digit, multiplier, tolerance.",
+   "hi": "4-बैंड प्रतिरोधक में बैंड अंक, अंक, गुणक, सहिष्णुता होते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Resistance and length",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "If the length of a resistor is doubled, what happens to its resistance, assuming all other factors remain constant?",
+   "hi": "यदि किसी प्रतिरोधक की लम्बाई दोगुनी कर दी जाए, तो उसके प्रतिरोध पर क्या प्रभाव पड़ेगा, यह मानते हुए कि अन्य सभी कारक नियत रहते हैं?"
+  },
+  "options": {
+   "en": [
+    "The resistance is doubled.",
+    "The resistance remains the same.",
+    "The resistance is halved.",
+    "The resistance quadruples."
+   ],
+   "hi": [
+    "प्रतिरोध दोगुना हो जाएगा।",
+    "प्रतिरोध नियत बना रहेगा।",
+    "प्रतिरोध आधा हो जाएगा।",
+    "प्रतिरोध चौगुना हो जाएगा।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Resistance and length",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "R = ρL/A, so doubling length doubles resistance.",
+   "hi": "R = ρL/A, अतः लंबाई दोगुनी करने से प्रतिरोध दोगुना होता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Prick punch angle",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "A 100-mm prick punch with a 7-mm diameter body could have a 2.5-mm diameter point ground to an angle of __________.",
+   "hi": "7-mm व्यास निकार्य के 100-mm प्रिक पंच में ग्राउंड से __________ के कोण पर 2.5-mm व्यास बिंदु हो सकता है।"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ],
+   "hi": [
+    "90°",
+    "30°",
+    "120°",
+    "45°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Prick punch angle",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "A prick punch point is ground to about 30°.",
+   "hi": "प्रिक पंच की नोक लगभग 30° पर घिसी होती है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Star connection voltages",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "Select the INCORRECT statement with regards to a three- phase star-connected AC circuit.",
+   "hi": "3-फेज स्टार-संयोजित AC परिपथ के संबंध में गलत कथन का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "The line voltage is the voltage between any two line of the circuit.",
+    "The phase voltage is higher than the line voltage.",
+    "The phase voltage is the voltage between the neutral point and any phase of the circuit.",
+    "The line voltage is higher than the phase voltage."
+   ],
+   "hi": [
+    "लाइन वोल्टेज, परिपथ की किसी भी दो लाइनों के बीच वोल्टेज होता है।",
+    "फेज वोल्टेज, लाइन वोल्टेज से उच्चतर होता है।",
+    "फेज वोल्टेज, न्यूट्रल बिंदु और परिपथ के किसी भी फेज के बीच वोल्टेज होता है।",
+    "लाइन वोल्टेज, फेज वोल्टेज से उच्चतर होता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Star connection voltages",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "In star, line voltage = √3 × phase voltage, so phase voltage is lower.",
+   "hi": "स्टार में लाइन वोल्टता = √3 × फेज वोल्टता, अतः फेज वोल्टता कम होती है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Ferreed relay",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "What does the term 'Ferreed' in Ferreed relay stand for?",
+   "hi": "फेर्रीड रिले में 'फेर्रीड' शब्द का क्या अर्थ है?"
+  },
+  "options": {
+   "en": [
+    "A type of current sensing relay",
+    "A combination of ferrite and reed switch",
+    "A voltage stabiliser component",
+    "A thermally operated relay"
+   ],
+   "hi": [
+    "धारा सेंसिंग रिले का एक प्रकार",
+    "फेराइट और रीड स्विच का संयोजन",
+    "वोल्टेज स्टेबलाइजर घटक",
+    "ऊष्मीयतः प्रचालित रिले"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ferreed relay",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "'Ferreed' combines ferrite and reed switch.",
+   "hi": "'फेर्रीड' फेराइट और रीड स्विच का संयोजन है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "IEEE 80 ground resistance",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "According to IEEE 80, the resistance of the ground system should be _______.",
+   "hi": "IEEE 80 के अनुसार, ग्राउंड प्रणाली का प्रतिरोध _____________________।"
+  },
+  "options": {
+   "en": [
+    "equal to the system’s total load current",
+    "moderate to prevent excessive current flow",
+    "as high as possible to ensure efficient operation",
+    "low enough to allow fault currents to safely dissipate into the earth"
+   ],
+   "hi": [
+    "प्रणाली की कुल लोड धारा के बराबर होना चाहिए",
+    "अत्यधिक विद्युत प्रवाह को रोकने के लिए मध्यम होना चाहिए",
+    "दक्ष प्रचालन सुनिश्चित करने हेतु यथासंभव उच्च होना चाहिए",
+    "इतना कम होना चाहिए कि दोष धाराएं, सुरक्षित रूप से पृथ्वी में क्षयित हो सकें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "IEEE 80 ground resistance",
+   "keyConcept": "Earthing & Protection • Electrician",
+   "en": "Ground resistance must be low enough for fault current to dissipate safely into earth.",
+   "hi": "भू-प्रतिरोध इतना कम हो कि दोष धारा सुरक्षित पृथ्वी में क्षय हो सके।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Alternator parallel operation",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "Which of the following conditions is NOT required for parallel operation of alternator?",
+   "hi": "प्रत्यावर्तित्र के समानांतर प्रचालन के लिए निम्नलिखित में से कौन-सी स्थिति आवश्यक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "They may have the same output voltage rating.",
+    "Alternator should be of the same type.",
+    "They may have different frequency.",
+    "Prime movers of alternator should have the same speed load characteristics."
+   ],
+   "hi": [
+    "उनकी आउटपुट वोल्टेज रेटिंग समान हो सकती है।",
+    "प्रत्यावर्तित्र एक ही प्रकार का होना चाहिए।",
+    "उनकी आवृत्ति अलग-अलग हो सकती है।",
+    "प्रत्यावर्तित्र के मूलगति उत्पादक में समान स्पीड लोड विशेषताएं होनी चाहिए।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Alternator parallel operation",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "Parallel alternators must have the same frequency; different frequency is not allowed.",
+   "hi": "समानांतर प्रत्यावर्तकों की आवृत्ति समान होनी चाहिए; भिन्न आवृत्ति अनुमत नहीं।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Stator slots",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "The function of slots on stator is to:",
+   "hi": "स्टेटर पर स्लॉट का कार्य ____________________ हैं।"
+  },
+  "options": {
+   "en": [
+    "provide effective cooling",
+    "excite the field system",
+    "house the armature conductors",
+    "strengthen the core"
+   ],
+   "hi": [
+    "प्रभावी शीतलन प्रदान करना",
+    "क्षेत्र प्रणाली को उत्तेजित करना",
+    "आर्मेचर चालकों को धारण करना",
+    "क्रोड को मजबूती प्रदान करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Stator slots",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "Stator slots house the armature conductors/winding.",
+   "hi": "स्टेटर स्लॉट आर्मेचर चालकों/वाइंडिंग को धारण करते हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Copper conductor",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following is the primary reason why copper is widely used as a conductor in electrical wiring?",
+   "hi": "निम्नलिखित में से कौन-सा प्राथमिक कारण है कि व्यापक रूप से तांबे का उपयोग विद्युत तारों में चालक के रूप में किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Copper has low resistance and high conductivity.",
+    "Copper has a low melting point.",
+    "Copper is abundant and inexpensive.",
+    "Copper has high resistance to electricity."
+   ],
+   "hi": [
+    "तांबे में निम्न प्रतिरोध और उच्च चालकता होती है।",
+    "तांबे का गलनांक निम्न होता है।",
+    "तांबा प्रचुर मात्रा में उपलब्ध है और सस्ता भी है।",
+    "तांबे में विद्युत के प्रति उच्च प्रतिरोध होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Copper conductor",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "Copper has low resistivity and high conductivity, with good ductility.",
+   "hi": "ताँबे की प्रतिरोधकता निम्न, चालकता उच्च और तन्यता अच्छी होती है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "DC motor fails to start",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "If a DC motor fails to start, what should be checked first?",
+   "hi": "यदि कोई DC मोटर चालू नहीं हो पाती है, तो सबसे पहले क्या जांचना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Motor shaft alignment",
+    "Field winding resistance",
+    "Commutator polishing",
+    "Power supply connections and voltage"
+   ],
+   "hi": [
+    "मोटर शाफ्ट संरेखण",
+    "क्षेत्र वाइंडिंग प्रतिरोध",
+    "दिक्परिवर्तक पॉलिशिंग",
+    "विद्युत आपूर्ति कनेक्शन और वोल्टता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "DC motor fails to start",
+   "keyConcept": "DC Machines • Electrician",
+   "en": "First check power supply connections and voltage before internal faults.",
+   "hi": "आंतरिक दोष से पहले विद्युत आपूर्ति कनेक्शन और वोल्टता जाँचें।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Series resistors",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a series circuit, three resistors of 10 ohms, 20 ohms, and R ohms are connected in series with a 12 V battery. What is the value of resistance R if current flowing in the circuit is 0.2 A?",
+   "hi": "एक श्रेणी परिपथ में, 10 ओम, 20 ओम और R ओम के तीन प्रतिरोधक 12 V बैटरी के साथ श्रेणीक्रम में जुड़े हुए हैं। यदि परिपथ में प्रवाहित धारा 0.2 A है, तो प्रतिरोध R का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "10 ohms",
+    "20 ohms",
+    "30 ohms",
+    "40 ohms"
+   ],
+   "hi": [
+    "10 ओम",
+    "20 ओम",
+    "30 ओम",
+    "40 ओम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series resistors",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "Total R = V/I = 12/0.2 = 60 Ω, so R = 60−10−20 = 30 Ω.",
+   "hi": "कुल R = V/I = 12/0.2 = 60 Ω, अतः R = 60−10−20 = 30 Ω।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "FET gate current",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "The gate current in an ideal FET is _________.",
+   "hi": "एक आदर्श FET में गेट धारा _________ होती है।"
+  },
+  "options": {
+   "en": [
+    "zero",
+    "equal to the drain current",
+    "very high",
+    "proportional to the source current"
+   ],
+   "hi": [
+    "शून्य",
+    "ड्रेन धारा के बराबर",
+    "अत्यधिक उच्च",
+    "स्रोत धारा के समानुपाती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "FET gate current",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "An ideal FET gate draws zero current due to very high input impedance.",
+   "hi": "आदर्श FET गेट अत्यधिक निवेश प्रतिबाधा के कारण शून्य धारा लेता है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "ELCB working",
+  "chapter": "Safety",
+  "question": {
+   "en": "How does an Earth Leakage Circuit Breaker (ELCB) work in an electrical system?",
+   "hi": "किसी विद्युत प्रणाली में भू-क्षरण परिपथ-वियोजक कैसे कार्य करता है?"
+  },
+  "options": {
+   "en": [
+    "It compares the incoming and outgoing currents to detect imbalance, indicating leakage to earth.",
+    "It regulates the current flowing to the earth electrode.",
+    "It detects high current flow and trips to prevent overloads.",
+    "It monitors the voltage drop in the system."
+   ],
+   "hi": [
+    "यह असंतुलन का पता लगाने के लिए आने वाली और जाने वाली धाराओं की तुलना करता है, जो भूमि पर रिसाव का संकेत देता है।",
+    "यह भू-इलेक्ट्रोड में प्रवाहित होने वाली धारा को नियंत्रित करता है।",
+    "यह अतिभार को रोकने के लिए उच्च धारा प्रवाह और विमोचन का पता लगाता है।",
+    "यह प्रणाली में वोल्टता-पात को मॉनिटर करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "ELCB working",
+   "keyConcept": "Safety • Electrician",
+   "en": "ELCB/RCCB compares live and neutral currents; imbalance indicates earth leakage.",
+   "hi": "ELCB/RCCB लाइव व न्यूट्रल धाराओं की तुलना करता है; असंतुलन भू-क्षरण दर्शाता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Plate earthing",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "What is NOT an advantage of using plate earthing over other types of earthing?",
+   "hi": "निम्नलिखित में से कौन-सा अन्य अर्थिंग प्रकारों की तुलना में प्लेट अर्थिंग का लाभ नहीं है?"
+  },
+  "options": {
+   "en": [
+    "More suitable for high-voltage systems",
+    "Low installation cost",
+    "Requires less maintenance",
+    "Provides low resistance in high-resistivity soil"
+   ],
+   "hi": [
+    "उच्च वोल्टता प्रणाली के लिए अधिक उपयुक्त है",
+    "कम संस्थापन लागत",
+    "कम अनुरक्षण की आवश्यकता होती है",
+    "उच्च प्रतिरोधकता वाली मृदा में निम्न प्रतिरोध प्रदान करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Plate earthing",
+   "keyConcept": "Earthing & Protection • Electrician",
+   "en": "Plate earthing's benefits are low resistance in high-resistivity soil with less maintenance; it is not the preferred 'more suitable for HV' choice.",
+   "hi": "प्लेट अर्थिंग का लाभ उच्च प्रतिरोधकता मृदा में निम्न प्रतिरोध और कम अनुरक्षण है; HV हेतु अधिक उपयुक्त होना इसका लाभ नहीं।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Hacksaw wave set pitch",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "The wave set of hacksaw teeth set has a pitch of ________________.",
+   "hi": "हैक्सॉ दांते सेट के वेव सेट में ________________ का अंतराल होता है।"
+  },
+  "options": {
+   "en": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ],
+   "hi": [
+    "2.0 mm",
+    "0.5 mm",
+    "0.8 mm",
+    "1.0 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hacksaw wave set pitch",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "The wave set of hacksaw teeth has a pitch of 0.8 mm.",
+   "hi": "हैक्सॉ दाँतों के वेव सेट का अंतराल 0.8 mm होता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Road test authorisation",
+  "chapter": "Safety",
+  "question": {
+   "en": "Who is authorised to conduct road tests on workshop vehicles?",
+   "hi": "कार्यशाला वाहनों पर सड़क परीक्षण कराने के लिए कौन अधिकृत होता है?"
+  },
+  "options": {
+   "en": [
+    "Only trained and certified personnel",
+    "Visitors to the workshop",
+    "Any employee",
+    "The company accountant"
+   ],
+   "hi": [
+    "केवल प्रशिक्षित एवं प्रमाणित कार्मिक",
+    "कोई भी कर्मचारी",
+    "कार्यशाला में आए विजिटर",
+    "कंपनी लेखाकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Road test authorisation",
+   "keyConcept": "Safety • Electrician",
+   "en": "Only trained and certified personnel may conduct workshop vehicle road tests.",
+   "hi": "केवल प्रशिक्षित एवं प्रमाणित कार्मिक कार्यशाला वाहनों का सड़क परीक्षण कर सकते हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "GTO switching speed",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "The typical switching speed of GTOs is _____.",
+   "hi": "GTOs की विशिष्ट स्विचन चाल, _________________ होती है।"
+  },
+  "options": {
+   "en": [
+    "relatively slow",
+    "high",
+    "very fast",
+    "infinity"
+   ],
+   "hi": [
+    "अपेक्षाकृत धीमी",
+    "उच्च",
+    "अत्यधिक तीव्र",
+    "अनंत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "GTO switching speed",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "GTO switching is relatively slow compared with MOSFET/IGBT.",
+   "hi": "MOSFET/IGBT की तुलना में GTO स्विचन अपेक्षाकृत धीमा होता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "V-block types",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following ‘V’ blocks will have one ‘V’ groove and two grooves (slots) on either side for clamping in two positions?",
+   "hi": "निम्नलिखित में से किस ‘V’ ब्लॉक में दो स्थितियों में क्लैम्पिंग के लिए दोनों ओर एक ‘V’ खांचा और दो खांचे (स्लॉट) होंगे?"
+  },
+  "options": {
+   "en": [
+    "Double level single groove ‘V’ block",
+    "Matched pair ‘V’ block",
+    "Single level double groove ‘V’ block",
+    "Single level single groove ‘V’ block"
+   ],
+   "hi": [
+    "डबल लेवल सिंगल खांचा ‘V’ ब्लॉक",
+    "सुमेलित युग्म ‘V’ ब्लॉक",
+    "सिंगल लेवल डबल खांचा ‘V’ ब्लॉक",
+    "सिंगल लेवल सिंगल खांचा ‘V’ ब्लॉक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "V-block types",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "A single-level double-groove V-block has one V groove and clamping slots on either side.",
+   "hi": "सिंगल लेवल डबल खांचा V-ब्लॉक में एक V खांचा और दोनों ओर क्लैम्पिंग स्लॉट होते हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Title block",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following statements about title block is/are true? Statement 1: The title block is situated in the bottom right- hand corner of the drawing sheet. Statement 2: The contents of the title block are standardised and cannot be modified to suit individual company needs.",
+   "hi": "टाइटल ब्लॉक के संबंध में निम्नलिखित में से कौन-सा/से कथन सत्य है/हैं? कथन 1: टाइटल ब्लॉक ड्राइंग शीट के निचले दाएं कोने में स्थित होता है। कथन 2: टाइटल ब्लॉक के कंटेंट मानकीकृत है और इसे व्यक्तिगत कंपनी की आवश्यकताओं के अनुरूप संशोधित नहीं किया जा सकता है।"
+  },
+  "options": {
+   "en": [
+    "Both statements are false",
+    "Statement 1 is false, but statement 2 is true",
+    "Statement 1 is true, but statement 2 is false",
+    "Both statements are true"
+   ],
+   "hi": [
+    "दोनों कथन असत्य हैं",
+    "कथन 1 असत्य है, लेकिन कथन 2 सत्य है",
+    "कथन 1 सत्य है, लेकिन कथन 2 असत्य है",
+    "दोनों कथन सत्य हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Title block",
+   "keyConcept": "Engineering Drawing • Electrician",
+   "en": "Title block is at bottom-right; its contents can be adapted to company needs.",
+   "hi": "टाइटल ब्लॉक निचले दाएँ कोने में होता है; इसकी सामग्री कंपनी आवश्यकता अनुसार बदली जा सकती है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Lettering height",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When creating 10 mm single-stroke capital letters in vertical style, what does the 10 mm distance between horizontal parallel lines represent?",
+   "hi": "ऊर्ध्वाधर शैली में 10 mm सिंगल-स्ट्रोक कैपिटल अक्षर बनाते समय, क्षैतिज समानांतर रेखाओं के बीच 10 mm की दूरी क्या दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Letter width",
+    "Letter height",
+    "Stroke thickness",
+    "Interline spacing"
+   ],
+   "hi": [
+    "अक्षर की चौड़ाई",
+    "अक्षर की ऊँचाई",
+    "स्ट्रोक की मोटाई",
+    "इंटरलाइन स्पेसिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Lettering height",
+   "keyConcept": "Engineering Drawing • Electrician",
+   "en": "Guideline spacing for capital letters equals letter height (10 mm).",
+   "hi": "कैपिटल अक्षरों हेतु गाइडलाइन दूरी अक्षर ऊँचाई (10 mm) के बराबर होती है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Cube lateral surface area",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Find the lateral surface area of a cube with side length 5 cm.",
+   "hi": "5 cm भुजा लंबाई वाले घन का पार्श्व पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ],
+   "hi": [
+    "125 cm²",
+    "150 cm²",
+    "200 cm²",
+    "100 cm²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cube lateral surface area",
+   "keyConcept": "Workshop Calculation • Electrician",
+   "en": "Lateral surface area = 4a² = 4×5² = 100 cm².",
+   "hi": "पार्श्व पृष्ठीय क्षेत्रफल = 4a² = 4×5² = 100 cm²।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Electrodynamometer synchroscope",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "In electrodynamometer type synchroscope, moving coil is connected:",
+   "hi": "विद्युत-गतिकमापी प्रकार के तुल्यकालदर्शी में, गतिमान कुंडली से __________ जुड़ा होता है।"
+  },
+  "options": {
+   "en": [
+    "in parallel with capacitor across terminals of incoming machines",
+    "in series with inductance across two phases of busbar",
+    "in series with resistance across busbars",
+    "between two pressure coils"
+   ],
+   "hi": [
+    "आगामी मशीनों के टर्मिनलों पर संधारित्रों के साथ समांतर क्रम में",
+    "बसबार की दो प्रावस्थाओं में प्रेरण के साथ श्रेणी क्रम में",
+    "बसबारों के अनुदिश प्रतिरोध के साथ श्रेणी क्रम में",
+    "दो दाब कुंडलियों के बीच"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrodynamometer synchroscope",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "The moving coil is connected between the two pressure coils.",
+   "hi": "गतिमान कुंडली दो दाब कुंडलियों के बीच जुड़ी होती है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Rotating field alternator rating",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "Rotating field type alternator is generally used for rating of up to _______.",
+   "hi": "घूर्णी क्षेत्र प्रकार के प्रत्यावर्तित्र का उपयोग सामान्यतः ___________ तक की रेटिंग के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "1000 VA",
+    "250 kVA",
+    "100 kVA",
+    "1000 MVA"
+   ],
+   "hi": [
+    "1000 VA",
+    "250 KVA",
+    "100 kVA",
+    "1000 MVA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Rotating field alternator rating",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "Rotating-field (stationary armature) alternators are used for large ratings up to about 1000 MVA.",
+   "hi": "घूर्णी-क्षेत्र (स्थिर आर्मेचर) प्रत्यावर्तक लगभग 1000 MVA तक की बड़ी रेटिंग हेतु उपयोग होते हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Scriber safety",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following statements is NOT correct for using scribers?",
+   "hi": "स्क्राइबर के उपयोग के संबंध में निम्नलिखित में से कौन-सा कथन सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Scriber points are very sharp, so they are to be handled very carefully.",
+    "While scribing lines, the scriber is used like a pencil.",
+    "Do not put the scriber in your pocket.",
+    "Place a cork on the point when in use to prevent accidents."
+   ],
+   "hi": [
+    "स्क्राइबर की नोक बहुत तेज़ होती हैं, इसलिए उन्हें बहुत सावधानी से हैंडल करना चाहिए।",
+    "रेखाएँ खींचते (कुरेदते) समय, स्क्राइबर का उपयोग पेंसिल की तरह किया जाता है।",
+    "स्क्राइबर को अपनी जेब में न रखें।",
+    "दुर्घटनाओं को रोकने के लिए उपयोग करते समय नोक पर कॉर्क लगाएँ।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Scriber safety",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "A cork is placed on the scriber point when NOT in use, so 'when in use' is incorrect.",
+   "hi": "कॉर्क स्क्राइबर नोक पर उपयोग न होने पर लगाया जाता है, अतः 'उपयोग करते समय' गलत है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Field winding purpose",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "What is the main purpose of the field winding in a DC generator?",
+   "hi": "DC जनित्र में क्षेत्र कुंडली का मुख्य उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To conduct load current",
+    "To produce the required magnetic field",
+    "To reduce armature reaction",
+    "To convert AC to DC"
+   ],
+   "hi": [
+    "लोड धारा का संचालन करना",
+    "आवश्यक चुंबकीय क्षेत्र उत्पन्न करना",
+    "आर्मेचर प्रतिक्रिया को कम करना",
+    "AC को DC में परिवर्तित करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Field winding purpose",
+   "keyConcept": "DC Machines • Electrician",
+   "en": "The field winding produces the required magnetic flux/field.",
+   "hi": "क्षेत्र कुंडली आवश्यक चुंबकीय फ्लक्स/क्षेत्र उत्पन्न करती है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Explosion-proof motor standard",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "For a DC motor installation with explosion-proof certification, which standard must be followed for enclosure and wiring compliance?",
+   "hi": "विस्फोट-रोधी प्रमाणीकरण वाली DC मोटर के संस्थापन हेतु, आवेष्टन और वायरिंग अनुपालन के लिए किस मानक का पालन किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "ANSI C84.1",
+    "ISO 9001",
+    "IEC 60034-1",
+    "NFPA 70"
+   ],
+   "hi": [
+    "ANSI C84.1",
+    "ISO 9001",
+    "IEC 60034-1",
+    "NFPA 70"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Explosion-proof motor standard",
+   "keyConcept": "DC Machines • Electrician",
+   "en": "Hazardous-location enclosure/wiring compliance is covered by NFPA 70 (NEC); IEC 60034-1 is the general rotating-machine standard, explosion protection is IEC 60079 series.",
+   "hi": "खतरनाक स्थान आवेष्टन/वायरिंग अनुपालन NFPA 70 (NEC) में है; IEC 60034-1 सामान्य घूर्णी मशीन मानक है, विस्फोट सुरक्षा IEC 60079 श्रेणी है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Long-shunt compound generator",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "In a long-shunt compound DC generator, the shunt field winding is connected _______.",
+   "hi": "एक लंबे शंट मिश्रित DC जनित्र में, शंट क्षेत्र कुंडली _______ जुड़ी होती है।"
+  },
+  "options": {
+   "en": [
+    "in series with the armature",
+    "in parallel with both armature and series field winding",
+    "between the series field and load",
+    "only to the load"
+   ],
+   "hi": [
+    "आर्मेचर के साथ श्रेणी में",
+    "आर्मेचर और श्रेणी क्षेत्र कुंडली दोनों के समानांतर",
+    "श्रेणी क्षेत्र और लोड के बीच",
+    "केवल लोड से"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Long-shunt compound generator",
+   "keyConcept": "DC Machines • Electrician",
+   "en": "In long shunt, shunt field is in parallel with armature plus series field together.",
+   "hi": "लंबे शंट में शंट क्षेत्र आर्मेचर व श्रेणी क्षेत्र दोनों के समानांतर होता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "5S Sustain",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following terms in the 5S concept refers to making a habit of maintaining the established procedures?",
+   "hi": "5S अवधारणा में निम्नलिखित में से कौन-सा शब्द स्थापित प्रक्रियाओं को बनाए रखने की आदत बनाने को संदर्भित करता है?"
+  },
+  "options": {
+   "en": [
+    "Shine",
+    "Set",
+    "Sort",
+    "Sustain"
+   ],
+   "hi": [
+    "शाइन",
+    "सेट",
+    "सॉर्ट",
+    "सस्टेन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "5S Sustain",
+   "keyConcept": "Safety • Electrician",
+   "en": "Sustain (Shitsuke) means maintaining established procedures as a habit.",
+   "hi": "सस्टेन का अर्थ स्थापित प्रक्रियाओं को आदत बनाकर बनाए रखना है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Solenoid inductance",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Increasing which of the following will decrease the inductance of a solenoid?",
+   "hi": "निम्नलिखित में से किसको बढ़ाने से परिनलिका का प्रेरकत्व कम हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "Core permeability",
+    "Length of the coil",
+    "Cross-sectional area",
+    "Number of turns"
+   ],
+   "hi": [
+    "क्रोड चुंबकशीलता",
+    "कुंडली की लंबाई",
+    "अनुप्रस्थ-काट क्षेत्रफल",
+    "फेरों की संख्या"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Solenoid inductance",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "L = μN²A/l, so increasing coil length l decreases inductance.",
+   "hi": "L = μN²A/l, अतः कुंडली लंबाई l बढ़ाने से प्रेरकत्व घटता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Voltmeter current",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "A voltmeter with a resistance of 10,000 ohms is connected across a circuit that has a voltage of 50 V. What is the current flowing through the voltmeter?",
+   "hi": "10,000 ओम प्रतिरोध वाला एक वोल्टमीटर 50 V वोल्टेज वाले एक परिपथ से जुड़ा हुआ है। वोल्टमीटर से प्रवाहित धारा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ],
+   "hi": [
+    "2 mA",
+    "1 mA",
+    "5 mA",
+    "4 mA"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Voltmeter current",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "I = V/R = 50/10000 = 0.005 A = 5 mA.",
+   "hi": "I = V/R = 50/10000 = 0.005 A = 5 mA।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Voltage sensing relay",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "Which component(s) is/are required to obtain a proportional DC voltage for a voltage sensing relay?",
+   "hi": "वोल्टेज सेंसिंग रिले के लिए समानुपाती DC वोल्टेज प्राप्त करने के लिए कौन-से घटक आवश्यक हैं?"
+  },
+  "options": {
+   "en": [
+    "Transformer and rectifier",
+    "Motor and generator",
+    "Resistor and inductor",
+    "Capacitor and diode"
+   ],
+   "hi": [
+    "ट्रांसफार्मर और दिष्टकारी",
+    "मोटर और जनरेटर",
+    "प्रतिरोधक और प्रेरित्र",
+    "संधारित्र और डायोड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Voltage sensing relay",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "A transformer steps down AC and a rectifier gives proportional DC for sensing.",
+   "hi": "ट्रांसफार्मर AC घटाता है और दिष्टकारी समानुपाती DC देता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "SI unit of temperature",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The SI unit of temperature is/are _____.",
+   "hi": "ताप का SI मात्रक _____ है/हैं।"
+  },
+  "options": {
+   "en": [
+    "both kelvin and celsius",
+    "celsius",
+    "kelvin",
+    "fahrenheit"
+   ],
+   "hi": [
+    "केल्विन और सेल्सियस दोनों",
+    "सेल्सियस",
+    "केल्विन",
+    "फारेनहाइट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of temperature",
+   "keyConcept": "Workshop Calculation • Electrician",
+   "en": "The SI unit of thermodynamic temperature is kelvin.",
+   "hi": "ऊष्मागतिक ताप का SI मात्रक केल्विन है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Ideal transformer winding resistance",
+  "chapter": "Transformers",
+  "question": {
+   "en": "In an ideal transformer, the primary and secondary windings resistance is:",
+   "hi": "एक आदर्श ट्रांसफार्मर में, प्राथमिक और द्वितीयक वाइंडिंग का प्रतिरोध कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "1000 ohm",
+    "0 ohm",
+    "100 ohm",
+    "1000000 ohm"
+   ],
+   "hi": [
+    "1000 ओम",
+    "0 ओम",
+    "100 ओम",
+    "1000000 ओम"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ideal transformer winding resistance",
+   "keyConcept": "Transformers • Electrician",
+   "en": "Ideal transformer windings have zero resistance and no losses.",
+   "hi": "आदर्श ट्रांसफार्मर वाइंडिंग का प्रतिरोध शून्य और हानियाँ नहीं होतीं।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "TRIAC working",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "Which of the following best describes the working of a TRIAC?",
+   "hi": "निम्नलिखित में से कौन-सा विकल्प TRIAC की कार्यप्रणाली का सर्वोत्तम वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "It is a device used to store energy.",
+    "It is a current-controlled device.",
+    "It switches both AC and DC currents.",
+    "It is a voltage-controlled device."
+   ],
+   "hi": [
+    "यह ऊर्जा को संग्रहीत करने के लिए प्रयुक्त युक्ति है।",
+    "यह धारा नियंत्रित युक्ति है।",
+    "यह AC और DC दोनों धाराओं को स्विच करता है।",
+    "यह वोल्टता नियंत्रित युक्ति है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "TRIAC working",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "A TRIAC is a gate-current-triggered bidirectional device for AC control.",
+   "hi": "TRIAC गेट-धारा से ट्रिगर होने वाली द्विदिश युक्ति है, AC नियंत्रण हेतु।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Three-phase power",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "In a balanced three-phase system, the power delivered by the system depends on ____________.",
+   "hi": "एक संतुलित 3-फेज प्रणाली में, प्रणाली द्वारा प्रदत्त शक्ति, ____________ पर निर्भर करती है।"
+  },
+  "options": {
+   "en": [
+    "phase current only",
+    "power factor only",
+    "phase voltage, phase current and power factor",
+    "phase voltage only"
+   ],
+   "hi": [
+    "केवल फेज धारा",
+    "केवल शक्ति गुणांक",
+    "फेज वोल्टता, फेज धारा और शक्ति गुणांक",
+    "केवल फेज वोल्टता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Three-phase power",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "Three-phase power P = 3 Vph Iph cosφ depends on phase voltage, phase current and power factor.",
+   "hi": "त्रि-फेज शक्ति P = 3 Vph Iph cosφ फेज वोल्टता, फेज धारा और शक्ति गुणांक पर निर्भर है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "ELCB application",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is the most common application of an Earth Leakage Circuit Breaker (ELCB)?",
+   "hi": "निम्नलिखित में से कौन-सा भू-क्षरण परिपथ-वियोजक का सबसे सामान्य अनुप्रयोग है?"
+  },
+  "options": {
+   "en": [
+    "Preventing electrical fires in buildings",
+    "Protecting high-voltage transmission lines",
+    "Detecting voltage fluctuations in the system",
+    "Protecting electrical appliances from overload"
+   ],
+   "hi": [
+    "इमारतों में विद्युतीय आग को रोकना",
+    "उच्च-वोल्टेज पारेषण लाइनों की सुरक्षा करना",
+    "प्रणाली में वोल्टेज के उच्चावच का पता लगाना",
+    "विद्युत उपकरणों को अतिभार से बचाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "ELCB application",
+   "keyConcept": "Safety • Electrician",
+   "en": "ELCB prevents earth-leakage shocks and electrical fires in buildings.",
+   "hi": "ELCB इमारतों में भू-क्षरण आघात और विद्युतीय आग रोकता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Article 24 minimum age",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the minimum age for employment in factories or mines or other hazardous employment, according to Article 24 of the Indian Constitution?",
+   "hi": "भारतीय संविधान के अनुच्छेद 24 के अनुसार, कारखानों या खदानों या अन्य खतरनाक रोजगार में नियोजन के लिए न्यूनतम आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "14 years",
+    "12 years",
+    "16 years",
+    "18 years"
+   ],
+   "hi": [
+    "14 वर्ष",
+    "12 वर्ष",
+    "16 वर्ष",
+    "18 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Article 24 minimum age",
+   "keyConcept": "Safety • Electrician",
+   "en": "Article 24 prohibits employment of children below 14 years in factories, mines and hazardous work.",
+   "hi": "अनुच्छेद 24 कारखानों, खानों और खतरनाक कार्य में 14 वर्ष से कम बच्चों के नियोजन को रोकता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Lamp control from three positions",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following switch types is required along with an intermediate switch to control a lamp from three or more positions?",
+   "hi": "किसी लैंप को तीन या तीन से अधिक स्थानों से नियंत्रित करने के लिए मध्यवर्ती स्विच के साथ निम्नलिखित में से किस स्विच प्रकार की आवश्यकता होती है?"
+  },
+  "options": {
+   "en": [
+    "Two-way switches",
+    "One-way switches",
+    "Dimmer switches",
+    "Push-button switches"
+   ],
+   "hi": [
+    "द्वि-पथी स्विच",
+    "एक-पथी स्विच",
+    "डिमर स्विच",
+    "पुश-बटन स्विच"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Lamp control from three positions",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "Two two-way switches with intermediate switch(es) control a lamp from three or more positions.",
+   "hi": "दो द्वि-पथी स्विच मध्यवर्ती स्विच के साथ लैंप को तीन या अधिक स्थानों से नियंत्रित करते हैं।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Faraday's law EMF",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "According to Faraday’s law, the magnitude of induced EMF in a DC generator depends on the _______.",
+   "hi": "फैराडे के नियम के अनुसार, DC जनित्र में प्रेरित EMF का परिमाण _______ पर निर्भर करता है।"
+  },
+  "options": {
+   "en": [
+    "length of the conductor only",
+    "resistance of the conductor",
+    "material of the conductor",
+    "rate of change of magnetic flux"
+   ],
+   "hi": [
+    "केवल चालक की लंबाई",
+    "चालक के प्रतिरोध",
+    "चालक के पदार्थ",
+    "चुंबकीय अभिवाह के परिवर्तन की दर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Faraday's law EMF",
+   "keyConcept": "DC Machines • Electrician",
+   "en": "Induced EMF magnitude depends on rate of change of magnetic flux linkage.",
+   "hi": "प्रेरित EMF का परिमाण चुंबकीय फ्लक्स बंधता के परिवर्तन दर पर निर्भर है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "SI unit of volume",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "What is the SI unit of 'volume'?",
+   "hi": "'आयतन' का SI मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Litres",
+    "Cubic centimetre",
+    "Cubic metre",
+    "Millilitres"
+   ],
+   "hi": [
+    "लीटर",
+    "घन सेंटीमीटर",
+    "घन मीटर",
+    "मिलीलीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "SI unit of volume",
+   "keyConcept": "Workshop Calculation • Electrician",
+   "en": "SI unit of volume is cubic metre (m³).",
+   "hi": "आयतन का SI मात्रक घन मीटर (m³) है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Overtaking safety",
+  "chapter": "Safety",
+  "question": {
+   "en": "When passing stationary vehicles, keep a watch on ___________ who may come out suddenly from the front of the stationary vehicle. While overtaking, it should be done on the __________ side. Always keep a good _________________ between your vehicle and others.",
+   "hi": "खड़े वाहनों को पार करते समय __________ पर नज़र रखें जो खड़े वाहन के सामने से अचानक निकल सकते हैं। ओवरटेक करते समय इसे __________ ओर से करना चाहिए। अपने वाहन और अन्यों के बीच सदैव उचित _________ बनाए रखें।"
+  },
+  "options": {
+   "en": [
+    "cyclists; left; interval",
+    "vehicles; right; gap",
+    "drivers; left; space",
+    "pedestrians; right; distance"
+   ],
+   "hi": [
+    "साइकिल चालक; बाईं; अंतराल",
+    "वाहन; दाईं; अंतर",
+    "चालक; बाईं; स्थान",
+    "पैदल यात्रियों; दाईं; दूरी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Overtaking safety",
+   "keyConcept": "Safety • Electrician",
+   "en": "Watch for pedestrians, overtake from the right, and keep a safe distance.",
+   "hi": "पैदल यात्रियों पर नज़र रखें, दाईं ओर से ओवरटेक करें और सुरक्षित दूरी रखें।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Constructing a rectangle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Which of the following information is necessary to construct a rectangle?",
+   "hi": "आयत की रचना करने के लिए निम्नलिखित में से कौन-सी जानकारी आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "Length of two adjacent sides",
+    "Length of one side and the area of the rectangle",
+    "Only the length of one side",
+    "Only the length of the diagonal"
+   ],
+   "hi": [
+    "दो आसन्न भुजाओं की लंबाई",
+    "एक भुजा की लंबाई और आयत का क्षेत्रफल",
+    "केवल एक भुजा की लंबाई",
+    "केवल विकर्ण की लंबाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Constructing a rectangle",
+   "keyConcept": "Engineering Drawing • Electrician",
+   "en": "Lengths of two adjacent sides (length and breadth) define a rectangle.",
+   "hi": "दो आसन्न भुजाओं (लंबाई व चौड़ाई) की लंबाई आयत को परिभाषित करती है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Cumulative compound motor application",
+  "chapter": "DC Machines",
+  "question": {
+   "en": "Which DC motor is preferred in steel rolling mills and elevators?",
+   "hi": "स्टील रोलिंग मिलों और एलिवेटरों में किस DC मोटर को प्राथमिकता दी जाती है?"
+  },
+  "options": {
+   "en": [
+    "Permanent Magnet DC Motor",
+    "DC Series Motor",
+    "Cumulative Compound Motor",
+    "DC Shunt Motor"
+   ],
+   "hi": [
+    "स्थायी चुंबक DC मोटर",
+    "DC सीरीज मोटर",
+    "संचयी यौगिक मोटर",
+    "DC शंट मोटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Cumulative compound motor application",
+   "keyConcept": "DC Machines • Electrician",
+   "en": "Cumulative compound motors give high torque with stable speed for rolling mills and elevators.",
+   "hi": "संचयी यौगिक मोटर रोलिंग मिल व एलिवेटर हेतु स्थिर चाल सहित उच्च बलाघूर्ण देती है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Transformer static device",
+  "chapter": "Transformers",
+  "question": {
+   "en": "Transformer is a _______.",
+   "hi": "ट्रांसफार्मर एक _______ है।"
+  },
+  "options": {
+   "en": [
+    "moving device",
+    "static device",
+    "synchronous motor as a rotating transformer",
+    "rotating device"
+   ],
+   "hi": [
+    "गतिशील युक्ति",
+    "स्थैतिक युक्ति",
+    "घूर्णी ट्रांसफार्मर के रूप में एक तुल्यकालिक मोटर",
+    "घूर्णी युक्ति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Transformer static device",
+   "keyConcept": "Transformers • Electrician",
+   "en": "A transformer has no moving parts; it is a static device.",
+   "hi": "ट्रांसफार्मर में गतिमान भाग नहीं होते; यह स्थैतिक युक्ति है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Clinical thermometer range",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "What is the typical temperature range of a mercury-based clinical thermometer?",
+   "hi": "पारा-आधारित क्लिनिकल थर्मामीटर का सामान्य ताप परिसर क्या होता है?"
+  },
+  "options": {
+   "en": [
+    "0°C to 100°C",
+    "35°C to 42°C",
+    "0°C to 50°C",
+    "−10°C to 110°C"
+   ],
+   "hi": [
+    "0°C से 100°C",
+    "35°C से 42°C",
+    "0°C से 50°C",
+    "−10°C से 110°C"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Clinical thermometer range",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "A mercury clinical thermometer typically ranges 35°C to 42°C.",
+   "hi": "पारा क्लिनिकल थर्मामीटर का सामान्य परिसर 35°C से 42°C होता है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Earth resistance statement",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "Which of the following statements about earth resistance in context of earthing is true?",
+   "hi": "अर्थिंग के संदर्भ में भू-प्रतिरोध के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "Earth resistance does not affect electrical safety.",
+    "Higher earth resistance increases the effectiveness of grounding.",
+    "Lower earth resistance improves the performance of an electrical system.",
+    "Earth resistance only affects power transmission efficiency."
+   ],
+   "hi": [
+    "भू-प्रतिरोध विद्युत सुरक्षा को प्रभावित नहीं करता है।",
+    "उच्चतर भू-प्रतिरोध ग्राउंडिंग की प्रभावशीलता को बढ़ाता है।",
+    "निम्नतर भू-प्रतिरोध विद्युत प्रणाली के निष्पादन में सुधार करता है।",
+    "भू-प्रतिरोध केवल पावर ट्रांसमिशन दक्षता को प्रभावित करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Earth resistance statement",
+   "keyConcept": "Earthing & Protection • Electrician",
+   "en": "Lower earth resistance improves safety and system performance.",
+   "hi": "निम्न भू-प्रतिरोध सुरक्षा और प्रणाली निष्पादन सुधारता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "AND-NOT logic",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "In a logic circuit, two inputs A and B are applied to an AND gate, and the output of the AND gate is connected to the input of a NOT gate. If the inputs A and B are both at logic 0, what will be the output of the entire circuit?",
+   "hi": "एक तक परिपथ में, दो इनपुट A और B को AND गेट पर अप्लाई किया जाता है, और AND गेट के आउटपुट को NOT गेट के इनपुट से जोड़ा जाता है। यदि इनपुट A और B दोनों तक 0 पर हैं, तो पूरे परिपथ का आउटपुट कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "Undefined",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "अपरिभाषित",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "AND-NOT logic",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "AND of 0,0 is 0; NOT of 0 is 1.",
+   "hi": "0,0 का AND 0 है; 0 का NOT 1 है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Thermal relay element",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which component in a thermal relay is responsible for detecting temperature changes?",
+   "hi": "थर्मल रिले में कौन-सा घटक ताप परिवर्तन का पता लगाने के लिए उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "Bimetallic element",
+    "Transformer",
+    "Electromagnet",
+    "Resistor"
+   ],
+   "hi": [
+    "द्विधात्विक अवयव",
+    "ट्रांसफार्मर",
+    "विद्युत चुम्बक",
+    "प्रतिरोधक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Thermal relay element",
+   "keyConcept": "Safety • Electrician",
+   "en": "The bimetallic element bends with temperature rise to trip the relay.",
+   "hi": "द्विधात्विक अवयव ताप वृद्धि से मुड़कर रिले ट्रिप करता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Electrode resistance measurement timing",
+  "chapter": "Earthing & Protection",
+  "question": {
+   "en": "When should the measurement of electrode resistance be conducted during the installation of an earthing system?",
+   "hi": "भू-संपर्कन प्रणाली के संस्थापन के दौरान इलेक्ट्रोड प्रतिरोध का मापन कब किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "After backfilling the earth electrode",
+    "At the time of initial design",
+    "Only when the earthing system shows signs of malfunction",
+    "Before backfilling the earth electrode"
+   ],
+   "hi": [
+    "भू-इलेक्ट्रोड के पश्च-भरण करने के बाद",
+    "प्रारंभिक डिजाइन के समय",
+    "केवल तभी जब भू-संपर्कन प्रणाली में खराबी के लक्षण दिखाई दें",
+    "भू-इलेक्ट्रोड के पश्च-भरण करने से पहले"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Electrode resistance measurement timing",
+   "keyConcept": "Earthing & Protection • Electrician",
+   "en": "Measure electrode resistance before backfilling, while the electrode is accessible.",
+   "hi": "पश्च-भरण से पहले, इलेक्ट्रोड सुलभ रहते हुए प्रतिरोध मापें।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Caution sign colour",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following colours is commonly used for caution signs?",
+   "hi": "निम्नलिखित में से कौन-सा रंग, सामान्यतः सावधानी संकेतों के लिए उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Blue",
+    "Yellow",
+    "Red",
+    "Green"
+   ],
+   "hi": [
+    "नीला",
+    "पीला",
+    "लाल",
+    "हरा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Caution sign colour",
+   "keyConcept": "Safety • Electrician",
+   "en": "Yellow is commonly used for caution/warning signs.",
+   "hi": "पीला रंग सावधानी/चेतावनी संकेतों हेतु उपयोग होता है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Insulation resistance of wiring",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "The insulation resistance of any wiring installation should NOT be less than _____ for operating voltage 1000 volt.",
+   "hi": "प्रचालन वोल्टता 1000 वोल्ट के लिए, किसी भी वायरिंग संस्थापन का विद्युत रोधन प्रतिरोध _____________ से कम नहीं होना चाहिए।"
+  },
+  "options": {
+   "en": [
+    "100 ohm",
+    "1 mega ohm",
+    "1 kilo ohm",
+    "10 ohm"
+   ],
+   "hi": [
+    "100 ओम",
+    "1 मेगा ओम",
+    "1 किलो ओम",
+    "10 ओम"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Insulation resistance of wiring",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "Insulation resistance should not be less than 1 MΩ for 1000 V operating voltage.",
+   "hi": "1000 V प्रचालन वोल्टता हेतु रोधन प्रतिरोध 1 MΩ से कम नहीं होना चाहिए।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Leg and point calipers",
+  "chapter": "Measuring Instruments",
+  "question": {
+   "en": "Which of the following calipers are used for marking lines, parallel to inside and outside edges and for locating the centre of round bars?",
+   "hi": "निम्नलिखित में से किस कैलिपर का उपयोग आंतरिक और बाह्य कोरों की समांतर रेखाओं के अंकन करने और गोल बार के केंद्र का पता लगाने के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Spring joint calipers",
+    "Leg and point calipers",
+    "Simple calipers",
+    "Firm joint calipers"
+   ],
+   "hi": [
+    "स्प्रिंग जॉइंट कैलिपर",
+    "लेग एंड पॉइंट कैलिपर",
+    "सिंपल कैलिपर",
+    "फर्म जॉइंट कैलिपर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Leg and point calipers",
+   "keyConcept": "Measuring Instruments • Electrician",
+   "en": "Leg-and-point (hermaphrodite) calipers mark parallel lines and locate round-bar centres.",
+   "hi": "लेग एंड पॉइंट कैलिपर समांतर रेखाएँ अंकित और गोल बार केंद्र ज्ञात करता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Lowest melting point metal",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "Which of the following metals has the lowest melting point?",
+   "hi": "निम्नलिखित में से किस धातु का गलनांक सबसे कम होता है?"
+  },
+  "options": {
+   "en": [
+    "Mercury",
+    "Iron",
+    "Lead",
+    "Gold"
+   ],
+   "hi": [
+    "पारा",
+    "लोहा",
+    "सीसा",
+    "सोना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Lowest melting point metal",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "Mercury melts at about −39°C, lowest among the options.",
+   "hi": "पारा लगभग −39°C पर पिघलता है, विकल्पों में सबसे कम।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Three-phase real power",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "In a three-phase system with a line-to-line voltage of 400 V and a line current of 10 A, what is the total real power in Watt, delivered to the load if the power factor is 0.9?",
+   "hi": "400 V लाइन-टु-लाइन वोल्टेज और 10 A लाइन धारा वाली 3-फेज प्रणाली में, यदि शक्ति गुणांक 0.9 है, तो लोड को प्रदान की गई कुल वास्तविक शक्ति (वाट में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "3000√3 W",
+    "4000√3 W",
+    "45000√3 W",
+    "3600√3 W"
+   ],
+   "hi": [
+    "3000√3 W",
+    "4000√3 W",
+    "45000√3 W",
+    "3600√3 W"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Three-phase real power",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "P = √3 VL IL cosφ = √3 × 400 × 10 × 0.9 = 3600√3 W ≈ 6235.4 W.",
+   "hi": "P = √3 VL IL cosφ = √3 × 400 × 10 × 0.9 = 3600√3 W ≈ 6235.4 W।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q71.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electrician_20250506_s2_q71.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q71.svg"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Delta line current",
+  "chapter": "Alternators & Three-Phase",
+  "question": {
+   "en": "In a three-phase system, if the phase current is 20 A in a delta connection, what is the line current?",
+   "hi": "एक तीन-फेज प्रणाली में, यदि डेल्टा संयोजन में फेज धारा 20 A है, तो लाइन धारा कितनी है?"
+  },
+  "options": {
+   "en": [
+    "34.64 A",
+    "20 A",
+    "10 A",
+    "11.55 A"
+   ],
+   "hi": [
+    "34.64 A",
+    "20 A",
+    "10 A",
+    "11.55 A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Delta line current",
+   "keyConcept": "Alternators & Three-Phase • Electrician",
+   "en": "In delta, line current = √3 × phase current = 1.732×20 ≈ 34.64 A.",
+   "hi": "डेल्टा में लाइन धारा = √3 × फेज धारा = 1.732×20 ≈ 34.64 A।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q72.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electrician_20250506_s2_q72.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q72.svg"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Bisecting an angle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In the process of bisecting angle BAC in the given figure, why do we draw arcs from points D and E?",
+   "hi": "दी गई आकृति में कोण BAC को समद्विभाजित करने की प्रक्रिया में, हम बिंदु D और E से चाप क्यों खींचते हैं?"
+  },
+  "options": {
+   "en": [
+    "To find midpoint AB",
+    "To mark equal lengths",
+    "To intersect line AC",
+    "To intersect above A"
+   ],
+   "hi": [
+    "मध्य-बिंदु AB ज्ञात करने के लिए",
+    "बराबर लंबाई अंकित करने के लिए",
+    "रेखा AC को प्रतिच्छेदित करने के लिए",
+    "A के ऊपर प्रतिच्छेदित करने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bisecting an angle",
+   "keyConcept": "Engineering Drawing • Electrician",
+   "en": "Arcs from D and E intersect each other to locate a point on the angle bisector.",
+   "hi": "D और E से चाप परस्पर प्रतिच्छेद कर कोण समद्विभाजक पर बिंदु देते हैं।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electrician_20250506_s2_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Equivalent resistance network",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "After solving the series and parallel combinations, what is the final equivalent resistance between A and B?",
+   "hi": "श्रेणीक्रम और समान्तर क्रम संयोजनों को हल करने के बाद, A और B के बीच अंतिम तुल्य प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "6 Ω",
+    "4 Ω",
+    "8 Ω",
+    "10 Ω"
+   ],
+   "hi": [
+    "6 Ω",
+    "4 Ω",
+    "8 Ω",
+    "10 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equivalent resistance network",
+   "keyConcept": "Basic Electricity • Electrician",
+   "en": "Reducing the series-parallel network in the figure gives equivalent resistance 6 Ω between A and B.",
+   "hi": "आकृति के श्रेणी-समानांतर नेटवर्क को सरल करने पर A-B के बीच तुल्य प्रतिरोध 6 Ω मिलता है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electrician_20250506_s2_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Electrician",
+  "subject": "Electrician",
+  "topic": "Capacitors in parallel",
+  "chapter": "Electronics Basics",
+  "question": {
+   "en": "What is the formula for the total capacitance of capacitors connected in parallel?",
+   "hi": "समांतर क्रम में जुड़े संधारित्रों की कुल धारिता का सूत्र क्या है?"
+  },
+  "options": {
+   "en": [
+    "C_TOTAL = C1 + C2 + C3 + ...",
+    "1/C_TOTAL = 1/C1 + 1/C2 + 1/C3 + ...",
+    "C_TOTAL = (C1 × C2)/(C1 + C2)",
+    "C_TOTAL = (C1 + C2)²"
+   ],
+   "hi": [
+    "C_TOTAL = C1 + C2 + C3 + ...",
+    "1/C_TOTAL = 1/C1 + 1/C2 + 1/C3 + ...",
+    "C_TOTAL = (C1 × C2)/(C1 + C2)",
+    "C_TOTAL = (C1 + C2)²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Capacitors in parallel",
+   "keyConcept": "Electronics Basics • Electrician",
+   "en": "Parallel capacitances add: C_TOTAL = C1 + C2 + C3 + ...",
+   "hi": "समानांतर धारिताएँ जुड़ती हैं: C_TOTAL = C1 + C2 + C3 + ..."
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/electrician_20250506_s2_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/electrician_20250506_s2_q75.svg"
+ }
+]
