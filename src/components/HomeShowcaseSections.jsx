@@ -109,7 +109,7 @@ function isGoalMatch(packKey, selectedGoal = '') {
   if (g.includes('alp') && (packKey === '2026' || packKey === 'cbt2' || packKey === 'cbt2-part-b')) return true;
   if (g.includes('ntpc') && (packKey === 'ntpc-grad-2025' || packKey === 'ntpc-grad-2024' || packKey === 'ntpc-ug-2025')) return true;
   if (g.includes('technician') && packKey === 'tech3-2024') return true;
-  if (g.includes('group d') && packKey === 'groupd-2025') return true;
+  if (g.includes('group d') && (packKey === 'groupd-2025' || packKey === 'groupd-2024')) return true;
   return false;
 }
 
@@ -153,7 +153,7 @@ export default function HomeShowcaseSections({
       image: '/images/track-alp.webp',
       tag: 'SHIFT 1 FREE',
       title: 'RRB ALP 2026 CBT-1 Complete Series',
-      totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
+      totalTests: packCount('2026', (t) => t.examYear !== '2025' && t.exam !== 'RRB ALP 2025' && !t.stage?.includes('CBT-2') && t.examYear !== 'groupd-2025' && t.examYear !== 'groupd-2024' && t.examYear !== 'ntpc-ug-2025' && t.examYear !== 'ntpc-grad-2025' && t.examYear !== 'ntpc-grad-2024' && t.examYear !== 'tech3-2024'),
       bullets: ['9 Official Full Shifts (75 Qs)', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
     },
     {
@@ -161,8 +161,16 @@ export default function HomeShowcaseSections({
       image: '/images/track-groupd.webp',
       tag: '48 OFFICIAL SHIFTS',
       title: 'RRB Group D Level-1 (CEN 09/2025) Series',
-      totalTests: packCount('groupd-2025', (t) => t.examYear === 'groupd-2025' || t.exam?.includes('Group D')),
+      totalTests: packCount('groupd-2025', (t) => t.examYear === 'groupd-2025'),
       bullets: ['48 Official 100-Q Full Papers', '4 Subject Sectionals Free in Shift 1', 'Expected Cutoff + Live Rank'],
+    },
+    {
+      key: 'groupd-2024',
+      image: '/images/track-groupd.webp',
+      tag: '101 OFFICIAL SHIFTS',
+      title: 'RRB Group D Level-1 (CEN 08/2024) Series',
+      totalTests: packCount('groupd-2024', (t) => t.examYear === 'groupd-2024'),
+      bullets: ['101 Official 100-Q Full Papers (Nov 2025–Feb 2026)', 'Sectionals + Chapter-wise Sets', 'Shift 1 Free • Shifts 2–3 Free on Login'],
     },
     {
       key: 'tech3-2024',
@@ -216,11 +224,14 @@ export default function HomeShowcaseSections({
   ];
 
   // Prioritize packs matching the student's selected target exam
-  const examSeriesPacks = [...rawExamSeriesPacks].sort((a, b) => {
-    const am = isGoalMatch(a.key, selectedGoal) ? 1 : 0;
-    const bm = isGoalMatch(b.key, selectedGoal) ? 1 : 0;
-    return bm - am;
-  });
+  const examSeriesPacks = rawExamSeriesPacks
+    // Group D 2024 pack appears only once its tests are actually in the catalog.
+    .filter((pack) => pack.key !== 'groupd-2024' || Number(pack.totalTests) > 0)
+    .sort((a, b) => {
+      const am = isGoalMatch(a.key, selectedGoal) ? 1 : 0;
+      const bm = isGoalMatch(b.key, selectedGoal) ? 1 : 0;
+      return bm - am;
+    });
 
   const featuredDemos = [
     railwayTests.find((t) => t.examYear === 'ntpc-grad-2025' && t.category !== 'sectional' && isGuestDemoTest(t)),

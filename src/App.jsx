@@ -32,6 +32,7 @@ import {
 } from './utils/savedTestSessions';
 import { STUDY_SYNC_EVENT, notifyStudyStateChanged } from './utils/studySyncEvents';
 import { mapTrackKeyToNestedState, normalizeSelection } from './utils/testSeriesHierarchy';
+import { isGuestDemoTest, isLoginFreeTest } from './utils/testAccess';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
 import {
   loadAttemptSummaries,
@@ -1378,64 +1379,10 @@ export default function App() {
     }
   };
 
-  // Shift 1 / Demo test of EVERY exam & EVERY section is open without login
-  const isGuestDemoTest = (test) => {
-    if (!test) return false;
-    if (test.accessTier === 'free') return true;
-    if (test.accessTier === 'pass' || test.accessTier === 'login') return false;
-    if (test.isFreeDemo) return true;
-    if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
-      return test.tech3ShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('-s1-');
-    }
-    if (test.examYear === 'ntpc-grad-2025' || test.examYear === 'ntpc-grad-2024' || test.exam?.includes('Graduate')) {
-      return test.ntpcGradShiftNo === 1;
-    }
-    if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
-      return test.ntpcUgShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('s1-');
-    }
-    if (test.examYear === 'groupd-2025' || test.exam?.includes('Group D')) {
-      return test.groupDShiftNo === 1 || test.id?.includes('shift1') || test.id?.includes('s1-');
-    }
-    if (test.category === 'cbt2-part-b' || test.stage === 'CBT-2 Part B') {
-      return test.shiftName?.includes('Shift 1') || test.title?.includes('Shift 1');
-    }
-    return (
-      test.shiftName === '03 Nov Shift 1' ||
-      test.shiftName === '13 Feb Shift 1' ||
-      test.shiftName === '28 Jul Shift 1' ||
-      test.id === 'rrb-alp-2025-cbt2-mock-01' ||
-      test.id?.includes('shift-1') ||
-      test.id?.includes('shift1') ||
-      test.id?.includes('-s1')
-    );
-  };
-
-  // Tier 2: Shifts 2 & 3 of every exam are FREE after login (Lead Capture)
-  const isLoginFreeTest = (test) => {
-    if (test?.accessTier === 'login') return true;
-    if (!test || test.accessTier) return false;
-    if (test.examYear === 'tech3-2024' || test.exam?.includes('Technician')) {
-      return test.tech3ShiftNo === 2 || test.tech3ShiftNo === 3;
-    }
-    if (test.examYear === 'ntpc-grad-2025' || test.examYear === 'ntpc-grad-2024' || test.exam?.includes('Graduate')) {
-      return test.ntpcGradShiftNo === 2 || test.ntpcGradShiftNo === 3;
-    }
-    if (test.examYear === 'ntpc-ug-2025' || test.exam?.includes('NTPC')) {
-      return test.ntpcUgShiftNo === 2 || test.ntpcUgShiftNo === 3;
-    }
-    if (test.examYear === 'groupd-2025' || test.exam?.includes('Group D')) {
-      return test.groupDShiftNo === 2 || test.groupDShiftNo === 3;
-    }
-    return (
-      test.shiftName?.includes('Shift 2') ||
-      test.shiftName?.includes('Shift 3') ||
-      test.id?.includes('shift2') ||
-      test.id?.includes('shift-2') ||
-      test.id?.includes('shift3') ||
-      test.id?.includes('shift-3')
-    );
-  };
-
+  // Access tiers: Shift 1 guest-free, Shifts 2-3 login-free, rest Pass Pro.
+  // Predicates live in utils/testAccess.js (unit-checked; Group D decided by
+  // exact groupDShiftNo only — id substrings like 'shift1' also match
+  // shift10-19/100/101 and must never grant free access).
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
     if (test?.isLiveMegaMock || test?.isLiveDaily || test?.isLivePractice || isGuestDemoTest(test) || hasPassPro) return 'open';

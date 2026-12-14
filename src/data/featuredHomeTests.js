@@ -2,10 +2,12 @@
 // Full 1,077-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 1272,
+  total: 1411,
   '2026': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
+  // Patched by scripts/generateGroupD2024Metadata.mjs as 2024 data lands.
+  'groupd-2024': 139,
   'tech3-2024': 115,
   'ntpc-grad-2024': 282,
   'ntpc-ug-2025': 368,
@@ -20,7 +22,7 @@ export const HOME_CATALOG_COUNTS = {
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 794,
   alp: 311,
-  groupd: 52,
+  groupd: 191,
   technician: 115,
 };
 
@@ -162,16 +164,18 @@ export function loadFullRailwayTests() {
       import('./tradeTestsData'),
       import('./alp2024Cbt2PartBTestsData'),
       import('./groupDTestsData'),
+      import('./groupD2024TestsData'),
       import('./ntpcUgTestsData'),
       import('./ntpcGradTestsData'),
       import('./ntpcGrad2024TestsData'),
       import('./tech3TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, ug, g25, g24, tech3]) => [
+      .then(([alp, trade, partB2024, gd, gd2024, ug, g25, g24, tech3]) => [
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
         ...(gd.GROUP_D_TESTS || []),
+        ...(gd2024.GROUP_D_2024_TESTS || []),
         ...(ug.NTPC_UG_TESTS || []),
         ...(g25.NTPC_GRAD_TESTS || []),
         ...(g24.NTPC_GRAD_2024_TESTS || []),
