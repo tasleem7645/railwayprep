@@ -11,7 +11,6 @@ import path from 'node:path';
 // means a newer deploy is live and the client refreshes itself.
 const commitSha =
   process.env.CF_PAGES_COMMIT_SHA ||
-  process.env.VERCEL_GIT_COMMIT_SHA ||
   process.env.GITHUB_SHA ||
   '';
 const BUILD_ID = `${commitSha ? commitSha.slice(0, 8) + '-' : ''}${Date.now().toString(36)}`;
