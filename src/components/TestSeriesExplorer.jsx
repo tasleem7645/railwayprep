@@ -265,6 +265,11 @@ export default function TestSeriesExplorer({
     () => fullItems.filter((i) => i.test?.tradeKey),
     [fullItems]
   );
+  // Trade-stage items for the chosen format (full trade papers vs chapter-wise)
+  const tradeModeItems = useMemo(
+    () => (currentSel.modeKey === 'chapter' ? chapterItems : fullItems).filter((i) => i.test?.tradeKey),
+    [currentSel.modeKey, chapterItems, fullItems]
+  );
 
   // Available subjects inside sectionalTests
   const availableSectionals = useMemo(() => {
@@ -290,7 +295,7 @@ export default function TestSeriesExplorer({
   const availableTrades = useMemo(() => {
     if (!selectedStage?.isTradeStage) return [];
     return CBT2_PART_B_TRADES.map((tr) => {
-      const items = tradeItems.filter((i) => i.test?.tradeKey === tr.key);
+      const items = tradeModeItems.filter((i) => i.test?.tradeKey === tr.key);
       return {
         ...tr,
         count: items.length,
@@ -299,7 +304,7 @@ export default function TestSeriesExplorer({
       };
     }).filter((tr) => tr.count > 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedStage, tradeItems, attemptSummaries]);
+  }, [selectedStage, tradeModeItems, attemptSummaries]);
 
   // Exact current step derived strictly from currentSel:
   //   exam -> stage -> year -> type -> (subject | trade) -> content
@@ -309,6 +314,9 @@ export default function TestSeriesExplorer({
     if (selectedStage?.isCbatSimulator) return 'content';
     if ((yearOptions.length > 1 || selectedExam?.forceYearStep) && !currentSel.yearKey) return 'year';
     if (selectedStage?.isTradeStage || tradeItems.length > 0) {
+      // Years with chapter-wise sets (2024 Part B) choose format before trade;
+      // full-only years (2025 Part B) keep the direct trade step.
+      if (chapterItems.length > 0 && !currentSel.modeKey) return 'type';
       if (!currentSel.tradeKey) return 'trade';
       return 'content';
     }
@@ -328,6 +336,7 @@ export default function TestSeriesExplorer({
     selectedStage,
     yearOptions.length,
     tradeItems.length,
+    chapterItems.length,
     availableSectionals.length,
   ]);
 
@@ -336,8 +345,8 @@ export default function TestSeriesExplorer({
     if (step !== 'content') return [];
     if (selectedStage?.isCbatSimulator || currentSel.modeKey === 'subject') return [];
     if (selectedStage?.isTradeStage || tradeItems.length > 0) {
-      if (!currentSel.tradeKey || currentSel.tradeKey === 'all') return tradeItems;
-      return tradeItems.filter((i) => i.test?.tradeKey === currentSel.tradeKey);
+      if (!currentSel.tradeKey || currentSel.tradeKey === 'all') return tradeModeItems;
+      return tradeModeItems.filter((i) => i.test?.tradeKey === currentSel.tradeKey);
     }
     if (currentSel.modeKey === 'full') return fullItems;
     if (currentSel.modeKey === 'sectional' || currentSel.modeKey === 'chapter') {
@@ -345,7 +354,7 @@ export default function TestSeriesExplorer({
       return subjectFilterItems.filter((i) => i.meta?.sectionKey === currentSel.sectionKey);
     }
     return scopedItems;
-  }, [step, selectedStage, tradeItems, currentSel.tradeKey, currentSel.modeKey, currentSel.sectionKey, fullItems, subjectFilterItems, scopedItems]);
+  }, [step, selectedStage, tradeItems, tradeModeItems, currentSel.tradeKey, currentSel.modeKey, currentSel.sectionKey, fullItems, subjectFilterItems, scopedItems]);
 
   const displayedItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -417,6 +426,10 @@ export default function TestSeriesExplorer({
       return;
     }
     if (step === 'trade') {
+      if (chapterItems.length > 0 && currentSel.modeKey) {
+        updateSel({ modeKey: null, tradeKey: null });
+        return;
+      }
       if (selectedExam && selectedExam.stages.length > 1) {
         updateSel({ cbtKey: null, yearKey: null, modeKey: null, tradeKey: null });
       } else {
@@ -452,7 +465,10 @@ export default function TestSeriesExplorer({
   const backButtonLabel = useMemo(() => {
     if (step === 'stage') return 'All Exams';
     if (step === 'year') return selectedExam && (selectedExam.stages.length > 1 || selectedExam.forceStageStep) ? 'Select Stage' : 'All Exams';
-    if (step === 'trade') return selectedExam && selectedExam.stages.length > 1 ? 'Select Stage' : 'All Exams';
+    if (step === 'trade') {
+      if (chapterItems.length > 0 && currentSel.modeKey) return 'Select Test Type';
+      return selectedExam && selectedExam.stages.length > 1 ? 'Select Stage' : 'All Exams';
+    }
     if (step === 'type') {
       if (yearOptions.length > 1 || selectedExam?.forceYearStep) return 'Select Year';
       if (selectedExam && selectedExam.stages.length > 1) return 'Select Stage';
@@ -466,7 +482,7 @@ export default function TestSeriesExplorer({
       return 'Select Test Type';
     }
     return 'All Exams';
-  }, [step, selectedExam, selectedStage, yearOptions.length, tradeItems.length, currentSel.modeKey, availableSectionals.length]);
+  }, [step, selectedExam, selectedStage, yearOptions.length, tradeItems.length, chapterItems.length, currentSel.modeKey, availableSectionals.length]);
 
   const pathCrumbs = useMemo(() => {
     const parts = [];
@@ -475,7 +491,7 @@ export default function TestSeriesExplorer({
     if (selectedStage) parts.push(selectedStage.shortLabel);
     if (currentSel.yearKey === 'all' && yearOptions.length > 1) parts.push('All Years');
     else if (selectedYear) parts.push(selectedYear.shortLabel || selectedYear.label);
-    if (currentSel.modeKey === 'full' && !selectedStage?.isTradeStage) parts.push('Full Mock Papers');
+    if (currentSel.modeKey === 'full') parts.push(selectedStage?.isTradeStage ? 'Trade Papers' : 'Full Mock Papers');
     else if (currentSel.modeKey === 'sectional') parts.push('Sectional Tests');
     else if (currentSel.modeKey === 'chapter') parts.push('Chapter-wise Sets');
     else if (currentSel.modeKey === 'subject') parts.push('Subject / Chapter Practice');
@@ -591,7 +607,7 @@ export default function TestSeriesExplorer({
         })),
       },
     ];
-    if (yearOptions.length > 1) {
+    if (yearOptions.length > 1 && !selectedStage?.isTradeStage) {
       groups.push({
         label: 'Combined Option',
         desc: 'Browse all exam years together in one combined track.',
@@ -630,17 +646,17 @@ export default function TestSeriesExplorer({
       tiles.push({
         icon: TYPE_TILE_META.full.icon,
         tint: TYPE_TILE_META.full.tint,
-        title: 'Full Mock Papers',
+        title: selectedStage?.isTradeStage ? 'Trade Papers' : 'Full Mock Papers',
         desc: isCatalogWarming && fullItems.length === 0
           ? 'Loading full-length official shift papers…'
           : tileDesc({
               count: fullItems.length,
               countLabel: 'full papers',
               freeCount: freeCountOf(fullItems),
-              detail: 'Complete timed CBT exam shifts',
+              detail: selectedStage?.isTradeStage ? 'Complete 75-Q qualifying trade papers' : 'Complete timed CBT exam shifts',
             }),
         progress: bucketProgress(fullItems),
-        onClick: () => updateSel({ modeKey: 'full', sectionKey: null }),
+        onClick: () => updateSel({ modeKey: 'full', sectionKey: null, tradeKey: null }),
       });
     }
 
@@ -674,12 +690,13 @@ export default function TestSeriesExplorer({
           count: chapterItems.length,
           countLabel: 'chapter-wise sets',
           freeCount: freeCountOf(chapterItems),
-          detail: 'Chapter-wise practice from every shift',
+          detail: selectedStage?.isTradeStage ? 'Chapter-wise sets inside your own trade only' : 'Chapter-wise practice from every shift',
         }),
         progress: bucketProgress(chapterItems),
         onClick: () => updateSel({
           modeKey: 'chapter',
           sectionKey: null,
+          tradeKey: null,
         }),
       });
     }
@@ -690,8 +707,10 @@ export default function TestSeriesExplorer({
         tint: TYPE_TILE_META.subject.tint,
         title: 'Subject / Chapter Practice',
         badge: 'TOPIC WISE',
-        desc: 'Practice chapter-by-chapter PYQs inside this stage & year',
-        onClick: () => updateSel({ modeKey: 'subject', sectionKey: null }),
+        desc: selectedStage?.isTradeStage
+          ? 'Practice chapter-by-chapter inside your own trade only'
+          : 'Practice chapter-by-chapter PYQs inside this stage & year',
+        onClick: () => updateSel({ modeKey: 'subject', sectionKey: null, tradeKey: null }),
       });
     }
 
@@ -755,14 +774,16 @@ export default function TestSeriesExplorer({
     const groups = [
       {
         label: `Select ITI Trade (${availableTrades.length} Trades)`,
-        desc: 'Qualifying Part-B technical papers (75 Qs • 60 Mins).',
+        desc: currentSel.modeKey === 'chapter'
+          ? 'Chapter-wise sets are built only from your own trade papers.'
+          : 'Qualifying Part-B technical papers (75 Qs • 60 Mins).',
         tiles: availableTrades.map((tr, i) => ({
           icon: Wrench,
           tint: TILE_TINTS[i % TILE_TINTS.length],
           title: tr.name,
           desc: tileDesc({
             count: tr.count,
-            countLabel: 'trade papers',
+            countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'trade papers',
             freeCount: tr.freeCount,
             detail: lang === 'hi' ? tr.nameHi : null,
           }),
@@ -780,11 +801,11 @@ export default function TestSeriesExplorer({
             tint: TILE_TINTS[0],
             title: 'All 15 ITI Trades',
             desc: tileDesc({
-              count: tradeItems.length,
-              countLabel: 'trade papers',
-              freeCount: freeCountOf(tradeItems),
+              count: tradeModeItems.length,
+              countLabel: currentSel.modeKey === 'chapter' ? 'chapter-wise sets' : 'trade papers',
+              freeCount: freeCountOf(tradeModeItems),
             }),
-            progress: bucketProgress(tradeItems),
+            progress: bucketProgress(tradeModeItems),
             onClick: () => updateSel({ tradeKey: 'all' }),
           },
         ],
@@ -792,7 +813,7 @@ export default function TestSeriesExplorer({
     }
     return groups;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [availableTrades, tradeItems, lang, attemptSummaries]);
+  }, [availableTrades, tradeModeItems, currentSel.modeKey, lang, attemptSummaries]);
 
   const progressSummary = useMemo(() => bucketProgress(baseContentItems), [baseContentItems, attemptSummaries]);
 
@@ -836,7 +857,7 @@ export default function TestSeriesExplorer({
             <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
               <div className="min-w-0">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-extrabold uppercase tracking-wider">
-                  1,077 OFFICIAL &amp; PATTERN MOCKS
+                  1,272 OFFICIAL &amp; PATTERN MOCKS
                 </span>
                 <h1 className="mt-2 text-[22px] sm:text-[26px] font-extrabold text-white tracking-tight">
                   Railway Online Test Series Hub
@@ -1012,12 +1033,14 @@ export default function TestSeriesExplorer({
                     }
                   >
                     <NestedSubjectDrillPanel
-                      cbtTests={fullItems.map((i) => i.test)}
+                      cbtTests={fullItems
+                        .filter((i) => !selectedStage?.isTradeStage || !currentSel.tradeKey || currentSel.tradeKey === 'all' || i.test?.tradeKey === currentSel.tradeKey)
+                        .map((i) => i.test)}
                       getTestAccess={getTestAccess}
                       examTitle={selectedExam?.shortTitle || ''}
                       yearLabel={selectedYear?.shortLabel || ''}
                       cbtLabel={selectedStage?.shortLabel || ''}
-                      onBackToCategories={() => updateSel({ modeKey: null })}
+                      onBackToCategories={() => updateSel(selectedStage?.isTradeStage ? { tradeKey: null } : { modeKey: null })}
                       onStartTopicQuiz={onStartTopicQuiz}
                       onOpenNcertNotes={onOpenNcertNotes}
                       onOpenPassPro={onOpenPassPro}
