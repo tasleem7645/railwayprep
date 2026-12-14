@@ -79,11 +79,11 @@ export default function ShiftLeaderboardTab({
         }`}
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="w-6 shrink-0 text-center text-[15px] font-extrabold text-[#5B6B7C] tabular-nums">
+          <span className="w-6 shrink-0 text-center text-[15px] font-extrabold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">
             {entry.rank}
           </span>
           <span
-            className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${passType.key === 'free' && entry.rank === 1 ? 'bg-[#C24E0A] text-white' : passType.avatarClass}`}
+            className={`flex w-10 h-10 shrink-0 items-center justify-center rounded-full text-[13px] font-extrabold ${passType.key === 'free' && entry.rank === 1 ? 'bg-[#EA580C] text-white' : passType.avatarClass}`}
             aria-hidden="true"
           >
             {initials(entry.display_name)}
@@ -91,21 +91,21 @@ export default function ShiftLeaderboardTab({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               {passType.vip && <Crown className="h-4 w-4 shrink-0 text-[#B45309]" aria-label="VIP pass" />}
-              <span className="font-semibold text-[#1C2733] truncate">
+              <span className="font-semibold text-[#1C2733] dark:text-[#F8FAFC] truncate">
                 {pinned ? 'Your rank' : entry.display_name}
               </span>
               <PassTypeBadge passType={passType.key} short />
               <ContributorRoleBadge role={entry.contributor_role} badge={entry.contributor_badge} short />
               {(entry.is_me || pinned) && (
-                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#C24E0A] text-white text-[10px] font-bold uppercase">
+                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#EA580C] text-white text-[10px] font-bold uppercase">
                   You
                 </span>
               )}
             </div>
-            <div className="text-[11px] text-[#68707A] tabular-nums">
+            <div className="text-[11px] text-[#68707A] dark:text-[#94A3B8] tabular-nums">
               {entry.accuracy != null && (
                 <>
-                  <b className="text-[#1E7A46]">{entry.accuracy}% acc</b>
+                  <b className="text-[#16A34A] dark:text-[#4ADE80]">{entry.accuracy}% acc</b>
                   {' • '}
                 </>
               )}
@@ -115,8 +115,8 @@ export default function ShiftLeaderboardTab({
         </div>
 
         <div className="text-right shrink-0">
-          <div className={`text-[15px] font-extrabold tabular-nums ${entry.rank === 1 ? 'text-[#C24E0A]' : 'text-[#102A43]'}`}>{entry.score}</div>
-          <div className="text-[10px] text-[#68707A] tabular-nums">
+          <div className={`text-[15px] font-extrabold tabular-nums ${entry.rank === 1 ? 'text-[#EA580C]' : 'text-[#102A43] dark:text-[#F8FAFC]'}`}>{entry.score}</div>
+          <div className="text-[10px] text-[#68707A] dark:text-[#94A3B8] tabular-nums">
             / {entry.total_marks || test.maxMarks}
           </div>
         </div>
@@ -131,22 +131,22 @@ export default function ShiftLeaderboardTab({
         {statCards.map(({ icon: Icon, label, value }) => (
           <div
             key={label}
-            className="p-3.5 rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] text-center"
+            className="p-3.5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] dark:shadow-none text-center"
           >
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] flex items-center justify-center gap-1">
-              <Icon className="w-3.5 h-3.5 text-[#C24E0A]" />
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] dark:text-[#94A3B8] flex items-center justify-center gap-1">
+              <Icon className="w-3.5 h-3.5 text-[#EA580C]" />
               <span>{label}</span>
             </div>
-            <div className="text-xl font-bold text-[#102A43] mt-1 tabular-nums">{value}</div>
+            <div className="text-xl font-bold text-[#102A43] dark:text-[#F8FAFC] mt-1 tabular-nums">{value}</div>
           </div>
         ))}
       </div>
 
       {/* Guest Save Prompt */}
       {!user && onOpenAuth && (
-        <div className="p-4 rounded-lg bg-[#EAF2F8] border border-[#C9DCEC] flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-[#1C2733] text-center sm:text-left">
-            <strong className="text-[#102A43]">Guest mode:</strong> your score of{' '}
+        <div className="p-4 rounded-xl bg-[#EAF2F8] dark:bg-[#141822] border border-[#C9DCEC] dark:border-[#252B3B] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-[#1C2733] dark:text-[#E2E8F0] text-center sm:text-left">
+            <strong className="text-[#102A43] dark:text-white">Guest mode:</strong> your score of{' '}
             <b>
               {finalScore}/{test.maxMarks}
             </b>{' '}
@@ -157,7 +157,7 @@ export default function ShiftLeaderboardTab({
             onClick={() =>
               onOpenAuth('Log in to save your test score and rank on the leaderboard:')
             }
-            className="h-[36px] px-4 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="h-[36px] px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-semibold text-[13px] flex items-center gap-1.5 shrink-0 cursor-pointer"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Save Score on Leaderboard</span>
@@ -166,16 +166,16 @@ export default function ShiftLeaderboardTab({
       )}
 
       {/* Leaderboard List Card */}
-      <div className="p-3.5 sm:p-5 rounded-3xl bg-white border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] space-y-4 min-w-0">
+      <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] dark:shadow-none space-y-4 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-[#C24E0A]" />
-            <h3 className="text-sm font-bold text-[#102A43]">Live Leaderboard (Top 10)</h3>
+            <Trophy className="w-4 h-4 text-[#EA580C]" />
+            <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Live Leaderboard (Top 10)</h3>
           </div>
           <button
             type="button"
             onClick={onRefresh}
-            className="h-[32px] px-3 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            className="h-[32px] px-3 rounded-lg bg-white dark:bg-[#1B2230] hover:bg-[#F7F9FB] dark:hover:bg-[#252B3B] border border-[#C9D1D9] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -183,20 +183,20 @@ export default function ShiftLeaderboardTab({
         </div>
 
         {error ? (
-          <div className="p-4 rounded-md bg-[#FFF3E8] border border-[#F3C9A8] text-xs text-[#B34A08]">
+          <div className="p-4 rounded-xl bg-[#FFF3E8] dark:bg-[#1B2230] border border-[#F3C9A8] dark:border-[#EA580C]/40 text-xs text-[#B34A08] dark:text-[#FB923C]">
             The live leaderboard could not be loaded right now. Your score, section analysis and
             solutions are unaffected — please try Refresh in a moment.
           </div>
         ) : loading && toppers.length === 0 ? (
-          <div className="py-10 text-center text-xs text-[#68707A]">Loading leaderboard…</div>
+          <div className="py-10 text-center text-xs text-[#68707A] dark:text-[#94A3B8]">Loading leaderboard…</div>
         ) : toppers.length === 0 ? (
-          <div className="py-8 px-4 text-center rounded-md bg-[#F7F9FB] border border-[#DFE3E8] space-y-2">
-            <div className="text-sm font-bold text-[#102A43]">
+          <div className="py-8 px-4 text-center rounded-xl bg-[#F7F9FB] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-2">
+            <div className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">
               {totalParticipants !== null && totalParticipants > 0
                 ? 'No public leaderboard entries yet'
                 : 'No recorded attempts on this test yet'}
             </div>
-            <p className="text-xs text-[#68707A] max-w-md mx-auto">
+            <p className="text-xs text-[#68707A] dark:text-[#94A3B8] max-w-md mx-auto">
               {totalParticipants !== null && totalParticipants > 0
                 ? 'Students have attempted this test, but none are listed publicly yet.'
                 : 'You are among the first students to attempt this test. Challenge your study group so the competition builds up.'}
@@ -208,17 +208,17 @@ export default function ShiftLeaderboardTab({
             {showPinnedMyRow && (
               <>
                 <div className="flex items-center gap-3 py-1" aria-hidden="true">
-                  <span className="flex-1 border-t border-dashed border-[#C9D1D9]" />
-                  <span className="text-[10px] font-semibold uppercase tracking-wide text-[#68707A]">
+                  <span className="flex-1 border-t border-dashed border-[#C9D1D9] dark:border-[#2A3347]" />
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-[#68707A] dark:text-[#94A3B8]">
                     Your position
                   </span>
-                  <span className="flex-1 border-t border-dashed border-[#C9D1D9]" />
+                  <span className="flex-1 border-t border-dashed border-[#C9D1D9] dark:border-[#2A3347]" />
                 </div>
                 {renderEntryRow(myRow, { pinned: true })}
               </>
             )}
             {showPinnedRankSummary && (
-              <div className="p-3 rounded-md border border-[#F3C9A8] bg-[#FFF3E8] text-xs font-semibold text-[#102A43] tabular-nums">
+              <div className="p-3 rounded-xl border border-[#F3C9A8] dark:border-[#EA580C]/40 bg-[#FFF3E8] dark:bg-[#1B2230] text-xs font-semibold text-[#102A43] dark:text-[#F8FAFC] tabular-nums">
                 Your rank: #{userRank}
                 {totalParticipants !== null ? ` of ${totalParticipants} students` : ''}
               </div>
@@ -233,7 +233,7 @@ export default function ShiftLeaderboardTab({
             href={`https://wa.me/?text=${encodeURIComponent(challengeText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-[36px] px-4 rounded-md bg-white hover:bg-[#F7F9FB] border border-[#C9D1D9] text-[#102A43] text-[13px] font-semibold flex items-center gap-1.5 transition-colors"
+            className="h-[36px] px-4 rounded-lg bg-white dark:bg-[#1B2230] hover:bg-[#F7F9FB] dark:hover:bg-[#252B3B] border border-[#C9D1D9] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-semibold flex items-center gap-1.5 transition-colors"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>Challenge Friends on WhatsApp</span>
