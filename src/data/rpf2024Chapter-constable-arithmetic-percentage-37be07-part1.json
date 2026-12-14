@@ -1,0 +1,954 @@
+[
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Ramesh's luggage bag initially weighed 15 kg when he started his tour. By the time of his departure, the weight of his bag had increased to 18 kg. Calculate the percentage increase in the weight of the luggage.",
+   "hi": "रमेश ने जब अपनी यात्रा शुरू की तो उसके लगेज बैग का वजन शुरुआत मे 15 kg था। उसके प्रस्थान के समय तक उसके बैग का वजन बढ़कर 18 kg हो गया था। लगेज बैग के वजन में प्रतिशत वृद्धि की गणना करें।"
+  },
+  "options": {
+   "en": [
+    "60%",
+    "20%",
+    "120%",
+    "90%"
+   ],
+   "hi": [
+    "60%",
+    "20%",
+    "120%",
+    "90%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '20%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '20%' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "2% of 13% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 13% का 2%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "15",
+    "26",
+    "0.26",
+    "0.026"
+   ],
+   "hi": [
+    "15",
+    "26",
+    "0.26",
+    "0.026"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.26' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.26' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Suppose oil prices increased from ₹99 per litre to ₹132 per litre. The increase percentage of oil prices is:",
+   "hi": "मान लीजिए कि तेल का मूल्य ₹99 प्रति लीटर से बढ़कर ₹132 प्रति लीटर हो गया। तेल के मूल्य में वृद्धि का प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "32.5%",
+    "34%",
+    "32%",
+    "33 1/3%"
+   ],
+   "hi": [
+    "32.5%",
+    "34%",
+    "32%",
+    "33 1/3%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '33 1/3%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '33 1/3%' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "If the side length of a square decreases from 7 cm to 5 cm, find the percentage decrease in its area. (Rounded off to 2 decimal places.)",
+   "hi": "यदि किसी वर्ग की भुजा की लंबाई 7 cm से घटकर 5 cm हो जाती है, तो उसके क्षेत्रफल में होने वाली प्रतिशत कमी ज्ञात कीजिए। (दशमलव के बाद 2 स्थानों तक पूर्णांकित।)"
+  },
+  "options": {
+   "en": [
+    "48.99%",
+    "49.98%",
+    "48.98%",
+    "58.98%"
+   ],
+   "hi": [
+    "48.99%",
+    "49.98%",
+    "48.98%",
+    "58.98%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '48.98%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '48.98%' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "1% of 97% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 97% का 1%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "98",
+    "0.097",
+    "97",
+    "0.97"
+   ],
+   "hi": [
+    "98",
+    "0.097",
+    "97",
+    "0.97"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.97' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.97' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The population of a town is increased from 60,000 to 61,050. How much is the percentage increase?",
+   "hi": "किसी कस्बे की जनसंख्या 60,000 से बढ़कर 61,050 हो जाती है। वृद्धि प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "1.75%",
+    "1.55%",
+    "1.65%",
+    "1.85%"
+   ],
+   "hi": [
+    "1.75%",
+    "1.55%",
+    "1.65%",
+    "1.85%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '1.75%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '1.75%' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A student’s marks in an exam increased from 72 to 90. What is the percentage increase in the student's marks?",
+   "hi": "किसी परीक्षा में एक विद्यार्थी्थी के अंक 72 से बढ़कर 90 हो गए। विद्यार्थी्थी के अंकों में कितने प्रतिशत की वृद्धि हुई?"
+  },
+  "options": {
+   "en": [
+    "20%",
+    "25%",
+    "15%",
+    "10%"
+   ],
+   "hi": [
+    "20%",
+    "25%",
+    "15%",
+    "10%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '25%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '25%' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The price of an item is initially increased by 20%, and then the new price is decreased by 10%. What is the overall percentage change in the price?",
+   "hi": "किसी वस्तु के मूल्य में आरंभ में 20% की वृद्धि की जाती है, और फिर नए मूल्य में 10% की कमी की जाती है। वस्तु के मूल्य में कुल प्रतिशत परिवर्तन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "8% increase",
+    "6% increase",
+    "6% decrease",
+    "8% decrease"
+   ],
+   "hi": [
+    "8% की वृद्धि",
+    "6% की वृद्धि",
+    "6% की कमी",
+    "8% की कमी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '8% increase' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '8% की वृद्धि' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A man buys an old scooter for ₹6,600 and spends ₹900 on its repairs. If he sells the scooter for ₹9,000, then what is his gain percentage?",
+   "hi": "एक व्यक्ति ₹6,600 में एक पुराना स्कूटर खरीदता है और उसकी मरम्मत पर ₹900 खर्च करता है। यदि वह स्कूटर को ₹9,000 में बेचता है, तो उसका लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25%",
+    "18%",
+    "20%",
+    "21%"
+   ],
+   "hi": [
+    "25%",
+    "18%",
+    "20%",
+    "21%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '20%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '20%' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The price of an item is increased by ₹25 and in percentage, its price is increased by 10%. The price of the item now is ₹____.",
+   "hi": "किसी वस्तु के मूल्य में ₹25 की वृद्धि की जाती है और प्रतिशत के रूप में, इसके मूल्य में 10% की वृद्धि होती है। अब वस्तु का मूल्य ₹____ है।"
+  },
+  "options": {
+   "en": [
+    "200",
+    "275",
+    "225",
+    "250"
+   ],
+   "hi": [
+    "200",
+    "275",
+    "225",
+    "250"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '275' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '275' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A number, 45000, is increased successively by 20% and 25%. Find the overall increase in percentage.",
+   "hi": "एक संख्या 45000 में क्रमशः 20% और 25% की क्रमिक वृद्धि की जाती है। प्रतिशत में कुल वृद्धि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "47.5%",
+    "22.5%",
+    "45%",
+    "50%"
+   ],
+   "hi": [
+    "47.5%",
+    "22.5%",
+    "45%",
+    "50%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '50%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '50%' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "2% of 7% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 7% का 2%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "0.014",
+    "9",
+    "14",
+    "0.14"
+   ],
+   "hi": [
+    "0.014",
+    "9",
+    "14",
+    "0.14"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.14' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.14' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 32% and its height is increased by 168%, then what is the percentage increase (closest integer) in its volume?",
+   "hi": "यदि एक लम्ब वृत्तीय बेलन के आधार की त्रिज्या 32% कम कर दी जाती है तथा इसकी ऊंचाई 168% बढ़ाा दी जाती है, तो इसके आयतन में प्रतिशत वृद्धि (निकटतम पूर्णांक तक) क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "46%",
+    "24%",
+    "23%",
+    "6%"
+   ],
+   "hi": [
+    "46%",
+    "24%",
+    "23%",
+    "6%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '24%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '24%' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A person buys a toy for ₹70 and sells it for ₹91. What will be his gain percentage?",
+   "hi": "एक व्यक्ति एक खिलौना ₹70 में खरीदता है और उसे ₹91 में बेचता है। उसका लाभ प्रतिशत कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "20%",
+    "50%",
+    "30%",
+    "40%"
+   ],
+   "hi": [
+    "20%",
+    "50%",
+    "30%",
+    "40%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '30%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '30%' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "1% of 93% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 93% का 1%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "0.093",
+    "94",
+    "0.93",
+    "93"
+   ],
+   "hi": [
+    "0.093",
+    "94",
+    "0.93",
+    "93"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.93' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.93' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The present cost of a apartment is ₹152629. After a year, its cost increased to ₹186783. The percentage increase (rounded off to the nearest integer) in the cost of the apartment is:",
+   "hi": "एक अपाटमेंट की वतमान कीमत ₹152629 है। एक वष बाद इसकी कीमत बढ़कर ₹186783 हो जाती है। अपाटमेंट की कीमत में प्रतिशत वृद्धि (निकटतम पूर्णांक तक पूर्णांकित) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "26",
+    "22",
+    "19",
+    "18"
+   ],
+   "hi": [
+    "26",
+    "22",
+    "19",
+    "18"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '22' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '22' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The price of edible oil is increased by 30%. To maintain the budget, Reena reduces the consumption of this oil by 18%. Find the increased percentage in expenditure due to this edible oil.",
+   "hi": "खाद्य तेल की कीमत में 30% की वृद्धि हुई है। बजट मेंटेन करने के लिए, रीना इस तेल की खपत में 18% की कमी करती है। इस खाद्य तेल के कारण व्यय में वृद्धि प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6.3%",
+    "6.9%",
+    "6.1%",
+    "6.6%"
+   ],
+   "hi": [
+    "6.3%",
+    "6.9%",
+    "6.1%",
+    "6.6%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '6.6%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '6.6%' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "1% of 96% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 96% का 1%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "0.096",
+    "97",
+    "0.96",
+    "96"
+   ],
+   "hi": [
+    "0.096",
+    "97",
+    "0.96",
+    "96"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.96' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.96' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A dealer buys an article for ₹2,200 and sells it for ₹4,000. If his overhead charges are ₹300, then what is his gain percentage?",
+   "hi": "एक व्यापारी एक वस्तु ₹2,200 में खरीदता है और उसे ₹4,000 में बेचता है। यदि उसके अतिरिक्त खच ₹300 हैं, तो उसका लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "65%",
+    "60%",
+    "40%",
+    "50%"
+   ],
+   "hi": [
+    "65%",
+    "60%",
+    "40%",
+    "50%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '60%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '60%' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The present cost of a house is ₹155120. After a year, its cost increased to ₹197932. The percentage increase (rounded off to the nearest integer) in the cost of the house is:",
+   "hi": "एक घर की वतमान कीमत ₹155120 है। एक वष बाद इसकी कीमत बढ़कर ₹197932 हो जाती है। घर की कीमत में प्रतिशत वृद्धि (निकटतम पूर्णांक तक पूर्णांकित) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "25",
+    "23",
+    "28",
+    "26"
+   ],
+   "hi": [
+    "25",
+    "23",
+    "28",
+    "26"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '28' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '28' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "If the price of an item increased from ₹3,135 to ₹4,389, what is the percentage change?",
+   "hi": "यदि किसी वस्तु का मूल्य ₹3,135 से बढ़कर ₹4,389 हो गया, तो परिवर्तन का प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "20% increase",
+    "40% decrease",
+    "40% increase",
+    "25% increase"
+   ],
+   "hi": [
+    "20% वृद",
+    "40% कमी",
+    "40% वृद",
+    "25% वृद"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '40% increase' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '40% वृद' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Mayank buys a refurbished laptop for ₹22,500 and spends ₹1,000 on its repairs. If he sells it to his friend Mithun for ₹30,000, his gain percentage (rounded to two decimal places) will be:",
+   "hi": "मयंक ने ₹22,500 में एक रिफर्बिश्ड लैपटॉप खरीदा और उसकी मरम्मत पर ₹1,000 खच किए। अगर वह इसे अपने दोस्त मिथुन को ₹30,000 म बेचता है, तो उसका लाभ प्रतिशत (दो दशमलव स्थानों तक पूर्णांकित) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "26.85%",
+    "25%",
+    "27.66%",
+    "27%"
+   ],
+   "hi": [
+    "26.85%",
+    "25%",
+    "27.66%",
+    "27%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '27.66%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '27.66%' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The present cost of a shopping complex is ₹124645. After a year, its cost increased to ₹141449. The percentage increase (rounded off to the nearest integer) in the cost of the shopping complex is:",
+   "hi": "एक शॉपिंग कॉम्प्लेक्स की वतमान कीमत ₹124645 है। एक वष बाद इसकी कीमत बढ़कर ₹141449 हो जाती है। शॉपिंग कॉम्प्लेक्स की कीमत में प्रतिशत वृद्धि (निकटतम पूर्णांक तक पूर्णांकित) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "9",
+    "13",
+    "18"
+   ],
+   "hi": [
+    "12",
+    "9",
+    "13",
+    "18"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '13' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '13' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "2% of 4% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 4% का 2%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "6",
+    "0.08",
+    "0.008"
+   ],
+   "hi": [
+    "8",
+    "6",
+    "0.08",
+    "0.008"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.08' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.08' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The population of Pune in 2023 and 2024 was 71,66,000 and 73,45,850, respectively. What was the percentage increase in the population from 2023 to 2024? (Rounded off to one decimal place)",
+   "hi": "2023 और 2024 में पुणे की जनसंख्या क्रमशः 71,66,000 और 73,45,850 थी। 2023 से 2024 तक जनसंख्या में कितने प्रतिशत की वृद्धि हुई? (दशमलव के बाद एक स्थान तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "1.8%",
+    "2.5%",
+    "4%",
+    "9.8%"
+   ],
+   "hi": [
+    "1.8%",
+    "2.5%",
+    "4%",
+    "9.8%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '2.5%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '2.5%' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "1% of 95% of a number is what percentage of that number?",
+   "hi": "किसी संख्या के 95% का 1%, उस संख्या का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "0.95",
+    "95",
+    "96",
+    "0.095"
+   ],
+   "hi": [
+    "0.95",
+    "95",
+    "96",
+    "0.095"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '0.95' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '0.95' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The cost of a television set rose from ₹16,000 to ₹19,200. Find the percentage increase.",
+   "hi": "एक टेलीविज़न सेट का मूल्य ₹16,000 से बढ़कर ₹19,200 हो जाता है। प्रतिशत वृद्धि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "16.67%",
+    "22.67%",
+    "24%",
+    "20%"
+   ],
+   "hi": [
+    "16.67%",
+    "22.67%",
+    "24%",
+    "20%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '20%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '20%' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A shirt was originally priced at ₹ 600. It is now on sale for ₹ 540. What is the percentage decrease in the price?",
+   "hi": "एक शट की मूल कीमत ₹ 600 थी। अब यह ₹ 540 में बेची जा रही है। कीमत में कितने प्रतिशत की कमी हुई है?"
+  },
+  "options": {
+   "en": [
+    "25%",
+    "15%",
+    "20%",
+    "10%"
+   ],
+   "hi": [
+    "25%",
+    "15%",
+    "20%",
+    "10%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percent means per hundred; base value is taken as 100.",
+   "keyConcept": "Percentage",
+   "en": "Percent means per hundred; base value is taken as 100. Hence, '10%' is correct.",
+   "hi": "मुख्य अवधारणा: Percentage। अतः '10%' सही है।"
+  }
+ }
+]
