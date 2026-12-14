@@ -1,0 +1,2342 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed & Distance",
+  "chapter": "Time, Speed & Distance",
+  "question": {
+   "en": "Bhanu covers 200 km in a boat in 48 hours against the stream and he takes 30 hours with the stream then find the speed of the stream?",
+   "hi": "भानु, नाव से 200 km की दूरी धारा की विपरीत दिशा में 48 घंटे में तय करता है और धारा की दिशा में 30 घंटे में तय करता है, तो धारा की चाल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3.95 km/h",
+    "1.25 km/h",
+    "3.12 km/h",
+    "4.16 km/h"
+   ],
+   "hi": [
+    "3.95 km/h",
+    "1.25 km/h",
+    "3.12 km/h",
+    "4.16 km/h"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction.",
+   "en": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction. Hence, '1.25 km/h' is correct.",
+   "hi": "चाल = दूरी/समय का प्रयोग करें; विपरीत दिशा में चालें जोड़ें और समान दिशा में घटाएँ। अतः '1.25 km/h' सही है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed & Distance",
+  "chapter": "Time, Speed & Distance",
+  "question": {
+   "en": "Raghu completes his journey in 15 hours. He covers half the distance at 28 km/h and the rest at 32 km/h. What is the length of the journey (in Km)?",
+   "hi": "रघु अपनी यात्रा 15 घंटे में पूरी करता है। वह आधी दूरी 28 km/h की चाल से और शेष दूरी 32 km/h की चाल से तय करता है। संपूण यात्रा की कुल दूरी (Km में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "448",
+    "451",
+    "443",
+    "452"
+   ],
+   "hi": [
+    "448",
+    "451",
+    "443",
+    "452"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction.",
+   "en": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction. Hence, '448' is correct.",
+   "hi": "चाल = दूरी/समय का प्रयोग करें; विपरीत दिशा में चालें जोड़ें और समान दिशा में घटाएँ। अतः '448' सही है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "LCM and HCF of two numbers are 150 and 5 respectively. If one of the numbers is 30, then find the other number.",
+   "hi": "दो संख्याओं का LCM और HCF क्रमशः 150 और 5 है। यदि उनमें से एक संख्या 30 है, तो दूसरी संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "24",
+    "27",
+    "23",
+    "25"
+   ],
+   "hi": [
+    "24",
+    "27",
+    "23",
+    "25"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '25' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '25' सही है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "What will be difference in population 3 years ago and 2 years ago of a town, whose current population is 190000 and which is increasing at a rate of 25% every year?",
+   "hi": "एक कस्बे की वतमान जनसंख्या 190000 है तथा जो प्रतिवष 25% की दर से बढ़ रही है, 3 वष पूव तथा 2 वष पूव की जनसंख्या में अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "23570",
+    "23770",
+    "24320",
+    "24670"
+   ],
+   "hi": [
+    "23570",
+    "23770",
+    "24320",
+    "24670"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '24320' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '24320' सही है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio, Proportion & Partnership",
+  "chapter": "Ratio, Proportion & Partnership",
+  "question": {
+   "en": "The average price of three items of furniture is Rs 16005. If their prices are in the ratio 3:5:7, the price of the costliest item (in Rs) is",
+   "hi": "फर्नीचर की तीन वस्तुओं का औसत मूल्य ₹ 16005 है। यदि उनके मूल्यो का अनुपात 3:5:7 है, तो सबसे महंगी वस्तु का मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3201",
+    "5335",
+    "7469",
+    "22407"
+   ],
+   "hi": [
+    "3201",
+    "5335",
+    "7469",
+    "22407"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Write quantities as ratio parts (kx) and use the given total/condition; profit shares follow capital x time.",
+   "en": "Write quantities as ratio parts (kx) and use the given total/condition; profit shares follow capital x time. Hence, '22407' is correct.",
+   "hi": "राशियों को अनुपात भागों (kx) में लिखकर दी गई शर्त लगाएँ; लाभ हिस्सा पूंजी x समय के अनुपात में बँटता है। अतः '22407' सही है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed & Distance",
+  "chapter": "Time, Speed & Distance",
+  "question": {
+   "en": "A person drove at 55 kmph for 6.5 hours, then increased his speed by 15 kmph, and reached the destination in another hour. Find the average speed (in kmph) of the person during the entire journey.",
+   "hi": "एक व्यक्ति ने 6.5 घंटे तक 55 kmph की चाल से गाड़ीी चलाई, फिर अपनी चाल को 15 kmph से बढ़ाा दी, और ठीक अगले एक घंटे में गंतव्य तक पहुँच गया। पूरी यात्रा के दौरान उस व्यक्ति की औसत चाल (kmph में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "53",
+    "59",
+    "60",
+    "57"
+   ],
+   "hi": [
+    "53",
+    "59",
+    "60",
+    "57"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction.",
+   "en": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction. Hence, '57' is correct.",
+   "hi": "चाल = दूरी/समय का प्रयोग करें; विपरीत दिशा में चालें जोड़ें और समान दिशा में घटाएँ। अतः '57' सही है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "The average of 7 numbers is 57. If each number is increased by 5, what will the new average be?",
+   "hi": "7 संख्याओं का औसत 57 है। यदि प्रत्येक संख्या में 5 की वृद की जाए, तो नया औसत कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "67",
+    "57",
+    "7",
+    "62"
+   ],
+   "hi": [
+    "67",
+    "57",
+    "7",
+    "62"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Average = total sum / number of items; work backwards from the average to get the total.",
+   "en": "Average = total sum / number of items; work backwards from the average to get the total. Hence, '62' is correct.",
+   "hi": "औसत = कुल योग / संख्या; औसत से उल्टा चलकर कुल योग निकालें। अतः '62' सही है।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A sum, when invested at 20% simple interest per annum, amounts to ₹2160 after 3 years. What is the simple interest (in ₹) on the same sum at the same rate in 1 year?",
+   "hi": "एक मूलधन, जब प्रति वष 20% साधारण ब्याज पर निवेश किया जाता है, तो 3 वर्षों के बाद उसका मिश्रधन ₹2160 हो जाता है। 1 वष में समान दर पर समान मूलधन पर साधारण ब्याज (₹ में) कितना है?"
+  },
+  "options": {
+   "en": [
+    "270",
+    "1080",
+    "540",
+    "135"
+   ],
+   "hi": [
+    "270",
+    "1080",
+    "540",
+    "135"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '270' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '270' सही है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The population of a village was 140000. It increased by 15% in the first year and increased by 20% in the second year. Its population after two years is _______.",
+   "hi": "एक गाँव की जनसंख्या 140000 थी। पहले वष में इसमें 15% की वृद हुई और दूसरे वष में 20% की वृद हुई। दो वष बाद इसकी जनसंख्या _______ है।"
+  },
+  "options": {
+   "en": [
+    "193200",
+    "161000",
+    "189000",
+    "168000"
+   ],
+   "hi": [
+    "193200",
+    "161000",
+    "189000",
+    "168000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '193200' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '193200' सही है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Time, Speed & Distance",
+  "chapter": "Time, Speed & Distance",
+  "question": {
+   "en": "A person drove at 71 kmph for 6.5 hours, then increased his speed by 15 kmph, and reached the destination in another hour. Find the average speed (in kmph) of the person during the entire journey.",
+   "hi": "एक व्यक्ति ने 6.5 घंटे तक 71 kmph की चाल से गाड़ीी चलाई, फिर अपनी चाल को 15 kmph से बढ़ाा दी, और ठीक अगले घंटे हीं गंतव्य तक पहुँच गया। पूरी यात्रा के दौरान उस व्यक्ति की औसत चाल (kmph में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "69",
+    "75",
+    "73",
+    "70"
+   ],
+   "hi": [
+    "69",
+    "75",
+    "73",
+    "70"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction.",
+   "en": "Use Speed = Distance/Time; for relative motion add speeds in opposite directions and subtract in the same direction. Hence, '73' is correct.",
+   "hi": "चाल = दूरी/समय का प्रयोग करें; विपरीत दिशा में चालें जोड़ें और समान दिशा में घटाएँ। अतः '73' सही है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Manav's average earning per month in the first three months of a year was ₹24328. In April, his earning was 50% more than the average earning in the first three months. If his average earning per month for the whole year is ₹76867, then what will be Manav's average earning (in ₹) per month from May to December?",
+   "hi": "वष के प्रथम तीन महीनों में मानव की प्रति माह औसत आय ₹24328 थी। अप्रैल में उसकी आय, प्रथम तीन महीनों की औसत आय से 50% अधिक थी। यदि पूरे वष के लिए उसकी प्रति माह औसत आय ₹76867 है, तो मई से दिसंबर तक मानव की प्रति माह औसत आय (₹ में) कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "101621",
+    "101619",
+    "101614",
+    "101616"
+   ],
+   "hi": [
+    "101621",
+    "101619",
+    "101614",
+    "101616"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '101616' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '101616' सही है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Average",
+  "chapter": "Average",
+  "question": {
+   "en": "In a box, the average weight of dozen apples is 750 g. If 5 apples each of weight of 600 g are added, what would be the new average weight? ( Up to one decimal place)",
+   "hi": "एक डिब्बे में, एक दजन सेबों का औसत वजन 750 g है। यदि 600 g वजन वाले 5 सेब इसमें रख दिए जाएं, तो नया औसत वजन कितना होगा? (एक दशमलव स्थान तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "750.35 g",
+    "750.8 g",
+    "705.325 g",
+    "705.8 g"
+   ],
+   "hi": [
+    "750.35 g",
+    "750.8 g",
+    "705.325 g",
+    "705.8 g"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Average = total sum / number of items; work backwards from the average to get the total.",
+   "en": "Average = total sum / number of items; work backwards from the average to get the total. Hence, '705.8 g' is correct.",
+   "hi": "औसत = कुल योग / संख्या; औसत से उल्टा चलकर कुल योग निकालें। अतः '705.8 g' सही है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "During sale, Raghav bought a notebook marked for ₹100 at 49% discount and a pen marked for ₹105 at 40% discount. How much (in ₹) did he save due to sale?",
+   "hi": "सेल के दौरान, राघव ने ₹100 अंकित मूल्य की एक नोटबुक को 49% छूट पर और ₹105 अंकित मूल्य की एक पेन को 40% की छूट पर खरीदा। सेल के कारण उसने कितनी बचत (₹ में) की?"
+  },
+  "options": {
+   "en": [
+    "92",
+    "94",
+    "90",
+    "91"
+   ],
+   "hi": [
+    "92",
+    "94",
+    "90",
+    "91"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '91' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '91' सही है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Geometry & Mensuration",
+  "chapter": "Geometry & Mensuration",
+  "question": {
+   "en": "The area of a square plot is 32041 m 2 . The length of each side of the plot (in m) is:",
+   "hi": "एक वगाकार भूखंड का क्षेत्रफल 32041 m2 है। भूखंड की प्रत्येक भुजा की लंबाई (m में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "177",
+    "179",
+    "157",
+    "199"
+   ],
+   "hi": [
+    "177",
+    "179",
+    "157",
+    "199"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Apply the standard area/volume formula for the figure, keeping units consistent (use given value of pi).",
+   "en": "Apply the standard area/volume formula for the figure, keeping units consistent (use given value of pi). Hence, '179' is correct.",
+   "hi": "आकृति का मानक क्षेत्रफल/आयतन सूत्र लगाएँ, इकाइयाँ समान रखें (pi का दिया मान लें)। अतः '179' सही है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest natural number which is divisible by 9, 6, 72 and 76 is:",
+   "hi": "वह सबसे छोटी प्राकृतिक संख्या ज्ञात करें जो 9, 6, 72 और 76 से विभाज्य है।"
+  },
+  "options": {
+   "en": [
+    "1327",
+    "1368",
+    "1338",
+    "1359"
+   ],
+   "hi": [
+    "1327",
+    "1368",
+    "1338",
+    "1359"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '1368' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '1368' सही है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "Sakshi invested a sum of ₹8400 at 5% per annum compound interest, componded annually. If she received an amount of ₹9261 after n years, the value of n is:",
+   "hi": "साक्षी ने वार्षिक रूप से चक्रवृद त, 5% वार्षिक चक्रवृद ब्याज पर ₹8400 की धनराशि का निवेश किया। यदि उसे n वर्षों के बाद ₹9261 की धनराशि प्राप्त हुई हो, तो n का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2.59999990463257",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "3",
+    "2.59999990463257",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2' सही है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest 1-digit number to be added to the 6-digit number 623058 so that it is completely divisible by 11 is:",
+   "hi": "वह एक अंक की सबसे छोटी संख्या बताइए, जिसे 6 अंकों की संख्या 623058 में जोड़ने पर संख्या 11 से पूणतः विभाज्य हो जाए।"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "6",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "6",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '4' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '4' सही है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "If the radius of the base of a right circular cylinder is decreased by 12% and its height is increased by 175%, then what is the percentage increase (closest integer) in its volume?",
+   "hi": "यदि एक लंब वृत्तीय बेलन के आधार की त्रिज्या में 12% की कमी की जाती है और इसकी ऊंचाई में 175% की वृद की जाती है, तो उसके आयतन म कितने प्रतिशत वृद होगी?"
+  },
+  "options": {
+   "en": [
+    "1.13",
+    "0.91",
+    "0.92",
+    "1.22"
+   ],
+   "hi": [
+    "1.13",
+    "0.91",
+    "0.92",
+    "1.22"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '1.13' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '1.13' सही है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Number System",
+  "chapter": "Number System",
+  "question": {
+   "en": "The smallest 1-digit number to be added to the 6-digit number 726490 so that it is completely divisible by 11 is:",
+   "hi": "वह एक अंक की सबसे छोटी संख्या बताइए, जिसे 6 अंकों की संख्या 726490 में जोड़ने पर संख्या 11 से पूणतः विभाज्य हो जाए।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "5",
+    "4",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "5",
+    "4",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules.",
+   "en": "Use divisibility, LCM/HCF relations (product of numbers = LCM x HCF) and remainder rules. Hence, '5' is correct.",
+   "hi": "विभाज्यता, LCM/HCF संबंध (संख्याओं का गुणनफल = LCM x HCF) और शेषफल नियम लगाएँ। अतः '5' सही है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio, Proportion & Partnership",
+  "chapter": "Ratio, Proportion & Partnership",
+  "question": {
+   "en": "The ratio of numbers of girls and boys participating in sports of a school is 1 : 5. If the number of girls is 243, determine the number of boys participating in the sports.",
+   "hi": "एक स्कूल में खेलों में भाग लेने वाली लड़कियों एवं लड़कों की संख्या का अनुपात 1 : 5 है। यदि लड़कियों की संख्या 243 है, तो खेलों में भाग लेने वाले लड़कों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1235",
+    "1190",
+    "1245",
+    "1215"
+   ],
+   "hi": [
+    "1235",
+    "1190",
+    "1245",
+    "1215"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Write quantities as ratio parts (kx) and use the given total/condition; profit shares follow capital x time.",
+   "en": "Write quantities as ratio parts (kx) and use the given total/condition; profit shares follow capital x time. Hence, '1215' is correct.",
+   "hi": "राशियों को अनुपात भागों (kx) में लिखकर दी गई शर्त लगाएँ; लाभ हिस्सा पूंजी x समय के अनुपात में बँटता है। अतः '1215' सही है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Geometry & Mensuration",
+  "chapter": "Geometry & Mensuration",
+  "question": {
+   "en": "The areas of three adjacent faces of a solid cuboid are 27 cm2, 232 cm2 and 174 cm2. What is the volume (in cm3) of the cuboid?",
+   "hi": "एक ठोस घनाभ के तीन आसन्न फलकों का क्षेत्रफल 27 cm2, 232 cm2 और 174 cm2 है। घनाभ का आयतन (cm3 में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "918",
+    "1044",
+    "1115",
+    "1059"
+   ],
+   "hi": [
+    "918",
+    "1044",
+    "1115",
+    "1059"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Apply the standard area/volume formula for the figure, keeping units consistent (use given value of pi).",
+   "en": "Apply the standard area/volume formula for the figure, keeping units consistent (use given value of pi). Hence, '1044' is correct.",
+   "hi": "आकृति का मानक क्षेत्रफल/आयतन सूत्र लगाएँ, इकाइयाँ समान रखें (pi का दिया मान लें)। अतः '1044' सही है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A shopkeeper marks an article at ₹x and offers a discount of 20% on it. He sells it for ₹351 after charging VAT of 25% on the discounted price. What is the value of ₹ x?",
+   "hi": "एक दुकानदार एक वस्तु पर ₹x अंकित करता है और उस पर 20% की छूट प्रदान करता है। वह छूट वाले मूल्य पर 25% वैट लगाने के बाद उसे ₹351 में बेचता है। ₹x का मान कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹500",
+    "₹300",
+    "₹351",
+    "₹600"
+   ],
+   "hi": [
+    "₹500",
+    "₹300",
+    "₹351",
+    "₹600"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '₹351' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '₹351' सही है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A shopkeeper lists the price of a fan at 20% above its cost price and offers a 10% discount on its list price. If he earns a profit of ₹135, then what is the list price (in ₹) of the fan?",
+   "hi": "एक दुकानदार, किसी पंखे पर उसके क्रय मूल्य से 20% अधिक मूल्य अंकित करता है और उस पर 10% की छूट देता है। यदि वह ₹135 का लाभ अर्जित करता है, तो पंखे का अंकित मूल्य (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2067",
+    "2025",
+    "2242",
+    "1929"
+   ],
+   "hi": [
+    "2067",
+    "2025",
+    "2242",
+    "1929"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '2025' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '2025' सही है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "A dishonest vendor claims that he is selling goods at their cost price. But he is weighing 725 grams for 1000 grams. What is his profit percentage (rounded off to 2 decimal places)?",
+   "hi": "एक बेईमान विक्रेता का दावा है कि वह सामानों को उनके क्रय मूल्य पर बेच रहा है। लेकिन वह 1000 ग्राम की जगह 725 ग्राम वजन तौल रहा है। उसका लाभ प्रतिशत (दो दशमलव स्थानों तक पूर्णांकित) क्या है?"
+  },
+  "options": {
+   "en": [
+    "38.02",
+    "39.3",
+    "37.93",
+    "40.58"
+   ],
+   "hi": [
+    "38.02",
+    "39.3",
+    "37.93",
+    "40.58"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '37.93' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '37.93' सही है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "850 gm of honey solution has 40% honey in it. How much honey should be added to make it 50% in the solution?",
+   "hi": "850 gm शहद के विलयन में 40% शहद है। विलयन में इसे 50% बनाने के लिए कितना शहद मिलाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "90 gm",
+    "170 gm",
+    "141 gm",
+    "212 gm"
+   ],
+   "hi": [
+    "90 gm",
+    "170 gm",
+    "141 gm",
+    "212 gm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '170 gm' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '170 gm' सही है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Data Interpretation (Graph/Table)",
+  "chapter": "Data Interpretation (Graph/Table)",
+  "question": {
+   "en": "The pie-chart shows the data of sales (in percentage) of a company in four quarters. Sales: 1st Qtr 40%, 2nd Qtr 25%, 3rd Qtr 15%, 4th Qtr 30% (as printed; note percentages sum to 110). Study the given pie-chart and answer the question that follows. If the total production in a year is 4200 units, then the difference between the sales in the 2nd and 3rd quarters is:",
+   "hi": "दिया गया पाई-चाट चार तिमाहियों में एक कंपनी की बिक्री का डेटा (प्रतिशत में) दशाता है। दिए गए पाई-चाट का अध्ययन करें और निम्नलिखित प्रश्न का उत्तर दें। Sales = बिक्री 1st Qtr = पहली तिमाही 2nd Qtr = दूसरी तिमाही 3rd Qtr = तीसरी तिमाही 4th Qtr = चौथी तिमाही यदि एक वष में कुल उत्पादन 4200 इकाई है, तो दूसरी और चौथी तिमाही में बिक्री का अंतर (इकाई में) क्‍या है?"
+  },
+  "options": {
+   "en": [
+    "210",
+    "180",
+    "200",
+    "190"
+   ],
+   "hi": [
+    "210",
+    "180",
+    "200",
+    "190"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage).",
+   "en": "Read the exact values from the graph/table first, then apply the asked operation (difference, average or percentage). Hence, '210' is correct.",
+   "hi": "पहले ग्राफ़/तालिका से सही मान पढ़ें, फिर पूछा गया परिकलन (अंतर, औसत या प्रतिशत) करें। अतः '210' सही है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification & BODMAS",
+  "chapter": "Simplification & BODMAS",
+  "question": {
+   "en": "Find the value of [(27 ÷ 9) x {80/8 + 16/2 x (5 - 3)}]",
+   "hi": "निम्नलिखित का मान ज्ञात कीजिए: [(27 ÷ 9) x {80/8 + 16/2 x (5 - 3)}]"
+  },
+  "options": {
+   "en": [
+    "63",
+    "82",
+    "81",
+    "78"
+   ],
+   "hi": [
+    "63",
+    "82",
+    "81",
+    "78"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction.",
+   "en": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction. Hence, '78' is correct.",
+   "hi": "BODMAS क्रम अपनाएँ: कोष्ठक, घात/मूल, भाग/गुणा, फिर जोड़/घटाव। अतः '78' सही है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Arithmetic (Miscellaneous)",
+  "chapter": "Arithmetic (Miscellaneous)",
+  "question": {
+   "en": "Which number should replace both the question marks in the following equation? ?/12 = 363/?",
+   "hi": "निम्नलिखित समीकरण में दोनों प्रश्न-चिह्नों के स्थान पर कौन-सी संख्या आएगी? ?/12 = 363/?"
+  },
+  "options": {
+   "en": [
+    "69",
+    "66",
+    "75",
+    "56"
+   ],
+   "hi": [
+    "69",
+    "66",
+    "75",
+    "56"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '66' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '66' सही है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Arithmetic (Miscellaneous)",
+  "chapter": "Arithmetic (Miscellaneous)",
+  "question": {
+   "en": "1/5 + 2/5 + 4/10 + 4/5 - 1 = ?",
+   "hi": "1/5 + 2/5 + 4/10 + 4/5 - 1 = ?"
+  },
+  "options": {
+   "en": [
+    "17/10",
+    "12/10",
+    "-2/10",
+    "8/10"
+   ],
+   "hi": [
+    "17/10",
+    "12/10",
+    "-2/10",
+    "8/10"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Recall the standard fact from this topic; eliminate options that contradict it.",
+   "en": "Recall the standard fact from this topic; eliminate options that contradict it. Hence, '8/10' is correct.",
+   "hi": "इस विषय का मानक तथ्य याद करें; उससे विरोधी विकल्प हटाएँ। अतः '8/10' सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification & BODMAS",
+  "chapter": "Simplification & BODMAS",
+  "question": {
+   "en": "Find the value of [(72 ÷ 3) x {88/4 + 19/1 x (8 - 7)}]",
+   "hi": "निम्नलिखित का मान ज्ञात कीजिए: [(72 ÷ 3) x {88/4 + 19/1 x (8 - 7)}]"
+  },
+  "options": {
+   "en": [
+    "998",
+    "984",
+    "987",
+    "991"
+   ],
+   "hi": [
+    "998",
+    "984",
+    "987",
+    "991"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction.",
+   "en": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction. Hence, '984' is correct.",
+   "hi": "BODMAS क्रम अपनाएँ: कोष्ठक, घात/मूल, भाग/गुणा, फिर जोड़/घटाव। अतः '984' सही है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification & BODMAS",
+  "chapter": "Simplification & BODMAS",
+  "question": {
+   "en": "Find the value of [(60 ÷ 6) x {16/2 + 15/3 x (6 - 3)}]",
+   "hi": "निम्नलिखित का मान ज्ञात कीजिए: [(60 ÷ 6) x {16/2 + 15/3 x (6 - 3)}]"
+  },
+  "options": {
+   "en": [
+    "224",
+    "221",
+    "242",
+    "230"
+   ],
+   "hi": [
+    "224",
+    "221",
+    "242",
+    "230"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction.",
+   "en": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction. Hence, '230' is correct.",
+   "hi": "BODMAS क्रम अपनाएँ: कोष्ठक, घात/मूल, भाग/गुणा, फिर जोड़/घटाव। अतः '230' सही है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Geometry & Mensuration",
+  "chapter": "Geometry & Mensuration",
+  "question": {
+   "en": "The capacity of a hemispherical bowl is 19,404 cm3. What is its curved surface area (in cm2)? (Take pi = 22/7)",
+   "hi": "एक अर्धगोलाकार कटोरे की धारिता 19,404 cm³ है। इसका वक्र पृष्ठीय क्षेत्रफल (cm² में) कितना है? (π = 22/7 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "1386",
+    "7272",
+    "2772",
+    "4158"
+   ],
+   "hi": [
+    "1386",
+    "7272",
+    "2772",
+    "4158"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Apply the standard area/volume formula for the figure, keeping units consistent (use given value of pi).",
+   "en": "Apply the standard area/volume formula for the figure, keeping units consistent (use given value of pi). Hence, '2772' is correct.",
+   "hi": "आकृति का मानक क्षेत्रफल/आयतन सूत्र लगाएँ, इकाइयाँ समान रखें (pi का दिया मान लें)। अतः '2772' सही है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Ratio, Proportion & Partnership",
+  "chapter": "Ratio, Proportion & Partnership",
+  "question": {
+   "en": "If x varies inversely as y3 - 1 and is equal to 5 when y = 3, find x when y = 7.",
+   "hi": "यदि y3 - 1 का व्युत्क्रमानुपाती x है तथा y = 3 रखने पर x का मान 5 है, तो y = 7 रखने पर x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "65/171",
+    "67/171",
+    "66/172",
+    "65/172"
+   ],
+   "hi": [
+    "65/171",
+    "67/171",
+    "66/172",
+    "65/172"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Write quantities as ratio parts (kx) and use the given total/condition; profit shares follow capital x time.",
+   "en": "Write quantities as ratio parts (kx) and use the given total/condition; profit shares follow capital x time. Hence, '65/171' is correct.",
+   "hi": "राशियों को अनुपात भागों (kx) में लिखकर दी गई शर्त लगाएँ; लाभ हिस्सा पूंजी x समय के अनुपात में बँटता है। अतः '65/171' सही है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Simplification & BODMAS",
+  "chapter": "Simplification & BODMAS",
+  "question": {
+   "en": "Find the value of [(15 x 4) x {6 ÷ 6 x (15 - 11)/2}]",
+   "hi": "निम्नलिखित का मान ज्ञात कीजिए: [(15 x 4) x {6 ÷ 6 x (15 - 11)/2}]"
+  },
+  "options": {
+   "en": [
+    "136",
+    "101",
+    "120",
+    "126"
+   ],
+   "hi": [
+    "136",
+    "101",
+    "120",
+    "126"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction.",
+   "en": "Follow BODMAS: brackets, orders (powers/roots), division/multiplication, then addition/subtraction. Hence, '120' is correct.",
+   "hi": "BODMAS क्रम अपनाएँ: कोष्ठक, घात/मूल, भाग/गुणा, फिर जोड़/घटाव। अतः '120' सही है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "Arithmetic",
+  "subject": "Arithmetic",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "question": {
+   "en": "The price (per litre) of petrol increases by 80%. By what percent should its consumption be reduced such that the expenditure on it increases by 35% only?",
+   "hi": "पेट्रोल के मूल्य में (प्रति लीटर) 80% की वृद होती है। इसकी खपत में कितने प्रतिशत की कमी कर दी जाए कि इस पर होने वाले व्यय में केवल 35% की वृद हो?"
+  },
+  "options": {
+   "en": [
+    "75%",
+    "74%",
+    "70%",
+    "72%"
+   ],
+   "hi": [
+    "75%",
+    "74%",
+    "70%",
+    "72%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively.",
+   "en": "Percentage change = (change/original value) x 100; apply successive changes multiplicatively. Hence, '75%' is correct.",
+   "hi": "प्रतिशत परिवर्तन = (परिवर्तन/मूल मान) x 100; क्रमिक परिवर्तन गुणात्मक रूप से लगाएँ। अतः '75%' सही है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Ranking & Order",
+  "chapter": "Ranking & Order",
+  "question": {
+   "en": "G, H, I, J, K and L each have different heights. Only two people are taller than K. Only J is taller than G. Only I is shorter than L. Who is the fourth tallest?",
+   "hi": "G, H, I, J, K और L प्रत्येक की ऊँचाई अलग-अलग है। केवल दो व्यक्ति K से लंबे हैं। केवल J, G से लंबा है। केवल I, L से छोटा है। चौथा सबसे लंबा व्यक्ति कौन है?"
+  },
+  "options": {
+   "en": [
+    "H",
+    "K",
+    "L",
+    "G"
+   ],
+   "hi": [
+    "H",
+    "K",
+    "L",
+    "G"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Total = position from top + position from bottom - 1; arrange comparisons in a chain.",
+   "en": "Total = position from top + position from bottom - 1; arrange comparisons in a chain. Hence, 'H' is correct.",
+   "hi": "कुल = ऊपर से स्थान + नीचे से स्थान - 1; तुलनाओं को श्रृंखला में लगाएँ। अतः 'H' सही है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy / Classification",
+  "chapter": "Analogy / Classification",
+  "question": {
+   "en": "Select the pair that follows the same pattern as that followed by the two set of pairs given below. Both pairs follow the same pattern. RWK : TUL VSM : XQN",
+   "hi": "उस युग्‍म का चयन करें जो नीचे दिए गए युग्‍मों के समान पैटन का अनुसरण करता है। दोनों युग्‍म समान पैटन का अनुसरण करते हैं। RWK : TUL VSM : XQN"
+  },
+  "options": {
+   "en": [
+    "ONT : RKV",
+    "TUH : QWK",
+    "ZOO : BMP",
+    "CZP : FBQ"
+   ],
+   "hi": [
+    "ONT : RKV",
+    "TUH : QWK",
+    "ZOO : BMP",
+    "CZP : FBQ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Find the property shared by three options; the odd one does not share it.",
+   "en": "Find the property shared by three options; the odd one does not share it. Hence, 'ZOO : BMP' is correct.",
+   "hi": "तीन विकल्पों का साझा गुण खोजें; विषम विकल्प में वह नहीं होता। अतः 'ZOO : BMP' सही है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "Each of the digits in the number 7316485 is arranged in ascending order from left to right. The position(s) of how many digits will remain unchanged as compared to that in the original number?",
+   "hi": "संख्या 7316485 में प्रत्येक अंक बाएँ से दाएँ आरोही क्रम में व्यवस्थित किया जाता है। मूल संख्या की तुलना में कितने अंकों की स्थिति/स्थितियाँ अपरिवर्तित रहेगी/रहेंगी?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "None",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "एक भी नहीं",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, 'One' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः 'एक' सही है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Amar starts from point A and drives 14 km towards West. He then takes a right turn, drives 15 km, turns right and drives 19 km. He then takes a right turn and drives 18 km. He takes a final right turn, drives 5 km and stops at point P. How far (shortest distance) and towards which direction should he drive in order to reach point A again? (All turns are 90 degrees turns only unless specified.)",
+   "hi": "अमर बिंदु A से ड्राइव करना शुरू करता है और पश्चिम की ओर 14 km तक ड्राइव करता है। फिर वह दाएं मुड़ता है, 15 km तक ड्राइव करता है, दाए मुड़ता है और 19 km तक ड्राइव करता है। फिर वह दाएं मुड़ता है और 18 km तक ड्राइव करता है। वह अंत में दाएं मुड़ता है, 5 km तक ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर दोबारा पहुंचने के लिए उसे कितनी दूर (न्‍यूनतम दूरी) तक और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90° मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "4 km to the North",
+    "1 km to the North",
+    "2 km to the North",
+    "3 km to the North"
+   ],
+   "hi": [
+    "4 km उत्‍तर की ओर",
+    "1 km उत्‍तर की ओर",
+    "2 km उत्‍तर की ओर",
+    "3 km उत्‍तर की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Draw the path with North up; use Pythagoras for the straight-line distance from start.",
+   "en": "Draw the path with North up; use Pythagoras for the straight-line distance from start. Hence, '3 km to the North' is correct.",
+   "hi": "उत्तर ऊपर रखकर पथ बनाएँ; प्रारंभ से सीधी दूरी के लिए पाइथागोरस लगाएँ। अतः '3 km उत्‍तर की ओर' सही है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Calendar / Clock",
+  "chapter": "Calendar / Clock",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Only one person has exam between P and T. S has an exam on Tuesday. P has an exam on the day immediately before Q. V has an exam on the day immediately before U and immediately after R. T has an exam on Monday. How many people have exams after R?",
+   "hi": "P, Q, R, S, T, U और V में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले सप्ताह के अलग-अलग दिन है। P और T की परीक्षाओं के बीच केवल एक व्यक्ति की परीक्षा है। S की परीक्षा मंगलवार को है। P की परीक्षा, Q की परीक्षा से ठीक पहले वाले दिन है। V की परीक्षा, U की परीक्षा से ठीक पहले वाले दिन है और R की परीक्षा के ठीक बाद वाले दिन है। T की परीक्षा सोमवार को है। R की परीक्षा के बाद कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "None",
+    "Three",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "एक भी नहीं",
+    "तीन",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed.",
+   "en": "Count odd days for calendar questions; a clock's hands gain/lose at fixed relative speed. Hence, 'Two' is correct.",
+   "hi": "कैलेंडर में विषम दिन गिनें; घड़ी की सुइयों की सापेक्ष चाल स्थिर होती है। अतः 'दो' सही है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘MIND’ is coded as ‘3879’ and ‘NEAR’ is coded as ‘4351’. What is the code for ‘N’ in that language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘MIND’ को ‘3879’ के रूप में कूटबद्ध किया गया है और ‘NEAR’ को ‘4351’ के रूप में कूटबद्ध किया गया है। उस भाषा में ‘N’ के लिए कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "3",
+    "4",
+    "5"
+   ],
+   "hi": [
+    "7",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Compare letters/positions between the given words and codes to find the shift or substitution pattern.",
+   "en": "Compare letters/positions between the given words and codes to find the shift or substitution pattern. Hence, '3' is correct.",
+   "hi": "दिए शब्दों और कूटों के अक्षरों/स्थानों की तुलना से स्थानांतरण या प्रतिस्थापन पैटर्न खोजें। अतः '3' सही है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations",
+  "question": {
+   "en": "In a certain code language, A + B means ‘A is the wife of B’, A – B means ‘A is the son of B’, A x B means ‘A is the husband of B’ and A ÷ B means ‘A is the sister of B’. Based on the above, how is P related to T if ‘P x Q ÷ R – S + T’?",
+   "hi": "किसी निश्चित कूट भाषा में, A + B का अथ है कि ‘A, B की पत्नी है’, A – B का अथ है कि ‘A, B का पुत्र है’, A x B का अथ है कि ‘A, B का पति है’ और A ÷ B का अथ है कि ‘A, B की बहन है’। यदि ‘P x Q ÷ R – S + T’ है, तो उपरोक्त जानकारी के आधार पर, P का T से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Sister’s husband",
+    "Mother’s brother",
+    "Father’s brother",
+    "Daughter’s husband"
+   ],
+   "hi": [
+    "बहन का पति",
+    "माता का भाई",
+    "पिता का भाई",
+    "पुत्री का पति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Draw a family tree generation by generation and mark gender where given.",
+   "en": "Draw a family tree generation by generation and mark gender where given. Hence, 'Daughter’s husband' is correct.",
+   "hi": "पीढ़ी-दर-पीढ़ी वंश वृक्ष बनाएँ और जहाँ दिया हो लिंग चिह्नित करें। अतः 'पुत्री का पति' सही है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in a certain way and thus form a group. Which is the letter- cluster that does NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their positions in the letter-cluster.)",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान ह और इस प्रकार एक ग्रुप बनाते हैं। वह कौन-सा अक्षर-समूह है, जो उस ग्रुप से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह, अक्षर-समूह में व्यंजनों/स्वरों की संख्या या उनके स्थानों पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "TMKE",
+    "GZXS",
+    "VOMH",
+    "DWUP"
+   ],
+   "hi": [
+    "TMKE",
+    "GZXS",
+    "VOMH",
+    "DWUP"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, 'TMKE' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः 'TMKE' सही है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism / Statements & Conclusions",
+  "chapter": "Syllogism / Statements & Conclusions",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All lions are tigers. All tigers are panthers. All panthers are cats. Conclusions: (I): All lions are panthers. (II): All tigers are cats.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। यह मानते हुए कि कथनों म दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-सा/से निष्‍कष, कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: सभी शेर, टाइगर हैं। सभी टाइगर, पैंथर हैं। सभी पैंथर, बिल्लियाँ हैं। निष्कष: (I): सभी शेर, पैंथर हैं। (II): सभी टाइगर, बिल्लियाँ हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "केवल निष्कष (I) अनुसरण करता है।",
+    "केवल निष्कष (II) अनुसरण करता है।",
+    "निष्कष (I) और (II) दोनों अनुसरण करते हैं।",
+    "न तो निष्कष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Draw Venn diagrams for the statements; a conclusion follows only if it is true in every possible diagram.",
+   "en": "Draw Venn diagrams for the statements; a conclusion follows only if it is true in every possible diagram. Hence, 'Both conclusions (I) and (II) follow.' is correct.",
+   "hi": "कथनों के वेन आरेख बनाएँ; निष्कर्ष तभी सही है जब हर संभव आरेख में सत्य हो। अतः 'निष्कष (I) और (II) दोनों अनुसरण करते हैं।' सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "Two sets of numbers are given below. In each set of numbers, certain mathematical operation(s) on the first number results in the second number. Similarly, certain mathematical operation(s) on the second number results in the third number and so on. Which of the given options follows the same set of operations as in the given sets? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting /multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 48 - 70 - 92 - 114 53 - 75 - 97 - 119",
+   "hi": "नीचे संख्याओं के दो समुच्‍चय दिए गए हैं। संख्याओं के प्रत्येक समुच्‍चय में, पहली संख्या पर कुछ गणितीय संक्रिया करने पर दूसरी संख्या प्राप्त होती है। इसी तरह, दूसरी संख्या पर कुछ गणितीय संक्रिया करने पर तीसरी संख्या प्राप्त होती है और इसी तरह आगे की संख्याएँ प्राप्त होती हैं। दिए गए विकल्‍पों में से किसमें, संक्रियाओं का वही सेट है, जैसा नीचे दिए गए समुच्‍चयों में है? (नोट: संख्याओं को उनके घटक अंकों में तोड़ेे बिना, संक्रियाएँ पूण संख्याओ पर की जानी चाहिए। उदाहरण के लिए 13 लीजिए - 13 पर संक्रिया जैसे कि 13 में जोड़ना/घटाना/गुणा करना 13 पर किया जा सकता है। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रिया करना अनुमत नहीं है।) 48 - 70 - 92 - 114 53 - 75 - 97 - 119"
+  },
+  "options": {
+   "en": [
+    "59 - 81 - 93 - 125",
+    "21 - 43 - 55 - 77",
+    "39 - 61 - 83 - 105",
+    "64 - 86 - 98 - 110"
+   ],
+   "hi": [
+    "59 - 81 - 93 - 125",
+    "21 - 43 - 55 - 77",
+    "39 - 61 - 83 - 105",
+    "64 - 86 - 98 - 110"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, '39 - 61 - 83 - 105' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः '39 - 61 - 83 - 105' सही है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series. CBE GFI KJM ONQ ?",
+   "hi": "दिए गए विकल्पों में से उस अक्षर-समूह का चयन कीजिए, जो निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर आएगा। CBE GFI KJM ONQ ?"
+  },
+  "options": {
+   "en": [
+    "STV",
+    "SRU",
+    "TRV",
+    "SRV"
+   ],
+   "hi": [
+    "STV",
+    "SRU",
+    "TRV",
+    "SRV"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, 'SRU' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः 'SRU' सही है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Which of the following letter-clusters should replace # and % so that the pattern and relationship followed between the letter-cluster pair on the left side of :: is the same as that on the right side of :: ? # : EHM :: ORW : %",
+   "hi": "निम्नलिखित में से किन अक्षर-समूहों द्वाारा # और % को प्रतिस्थापित करने पर :: के बाईं ओर के अक्षर-समूह युग्म के बीच का पैटन और संबंध :: के दाईं ओर के अक्षर-समूह युग्म के बीच के पैटन और संबंध के समान होगा? # : EHM :: ORW : %"
+  },
+  "options": {
+   "en": [
+    "# = POL, % = MLO",
+    "# = GJO, % = MPU",
+    "# = LKY, % = MMJ",
+    "# = MKO, % = MMJ"
+   ],
+   "hi": [
+    "# = POL, % = MLO",
+    "# = GJO, % = MPU",
+    "# = LKY, % = MMJ",
+    "# = MKO, % = MMJ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, '# = GJO, % = MPU' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः '# = GJO, % = MPU' सही है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "Refer to the following letter and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) * £ B K Ω G C D A @ U $ & T Y # E S % Q & R (Right) How many such symbols are there each of which is immediately preceded by a letter and also immediately followed by a letter?",
+   "hi": "निम्नलिखित अक्षर और प्रतीक श्रृंखला के आधार पर नीचे दिए गए प्रश्न का उत्तर दीजिए। गणना केवल बाईं ओर से दाईं ओर की जानी चाहिए। (बाएं) * £ B K Ω G C D A @ U $ & T Y # E S % Q & R (दाएं) ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक अक्षर तथा ठीक बाद में भी एक अक्षर है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "hi": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, '5' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः '5' सही है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Refer to the following letter, number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 7 F & C Q 7 % & # A 7 9 Q 8 * 1 5 Q V © M % (Right) If all the letters are dropped from the series, which of the following will be sixth from the left?",
+   "hi": "निम्नलिखित अक्षर, संख्या और प्रतीक शृंंखला का संदभ लें और उसके बाद आने वाले प्रश्न का उत्तर दें। गिनती केवल बाएं से दाएं की जानी चाहिए। (बाएं) 7 F & C Q 7 % & # A 7 9 Q 8 * 1 5 Q V © M % (दाएं) यदि शृंंखला से सभी अक्षरों को हटा दिया जाए, तो निम्नलिखित में से कौन- सा बाएं से छठे स्थान पर होगा?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "7",
+    "#",
+    "&"
+   ],
+   "hi": [
+    "8",
+    "7",
+    "#",
+    "&"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, '#' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः '#' सही है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Direction Sense",
+  "chapter": "Direction Sense",
+  "question": {
+   "en": "Pranay starts from Point A and drives 8 km towards the East. He then takes a right turn, drives 6 km, turns right and drives 10 km. He then takes a right turn and drives 13 km. He takes a final right turn, drives 2 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified)",
+   "hi": "प्रणय बिंदु A से चलना शुरू करता है और पूव की ओर 8 km ड्राइव करता है। फिर वह दाएं मुड़ता है, 6 km ड्राइव करता है, फिर दाएं मुड़ता है और 10 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 13 km ड्राइव करता है। वह अंतिम बार दाएं मुड़ता है, 2 km ड्राइव करता है और बिंदु P पर रुकता है। बिंदु A पर फिर से पहुंचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्‍ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "7 km to the North",
+    "6 km to the South",
+    "6 km to the North",
+    "7 km to the South"
+   ],
+   "hi": [
+    "7 km, उत्तर म",
+    "6 km, दक्षिण म",
+    "6 km, उत्तर म",
+    "7 km, दक्षिण म"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Draw the path with North up; use Pythagoras for the straight-line distance from start.",
+   "en": "Draw the path with North up; use Pythagoras for the straight-line distance from start. Hence, '7 km to the South' is correct.",
+   "hi": "उत्तर ऊपर रखकर पथ बनाएँ; प्रारंभ से सीधी दूरी के लिए पाइथागोरस लगाएँ। अतः '7 km, दक्षिण म' सही है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "P, Q, R, S, T, U and W are sitting around a circular table facing the centre of the table. R sits to the immediate right of Q. Only three people sit between R and U, when counted from the left of R. Only three people sit between Q and T. W sits to the immediate right of S. How many people sit between R and S, when counted from the left of S?",
+   "hi": "P, Q, R, S, T, U और W एक गोल मेज के परित: मेज के केंद्र की ओर अभिमुख होकर बैठे हैं। R, Q के ठीक दाईं ओर बैठा है। R के बाईं ओर से गिने जाने पर R और U के बीच केवल तीन व्यक्ति बैठे हैं। Q और T के बीच केवल तीन व्यक्ति बैठे हैं। W, S के ठीक दाईं ओर बैठा है। S के बाई ओर से गिने जाने पर R और S के बीच कितने व्यक्ति बैठे हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, 'Three' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः 'तीन' सही है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which is the letter- cluster pair that does NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their positions in the letter-cluster.)",
+   "hi": "निम्नलिखित चार अक्षर-समूह युग्मों में से तीन अक्षर-समूह युग्म किसी प्रकार समान हैं और इसलिए एक समूह बनाते हैं। वह कौन सा अक्षर-समूह युग्म है, जो उस समूह से संबंधित नहीं है? (नोट: असंगत अक्षर-समूह युग्म, अक्षर-समूह में व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "YW - SQ",
+    "TR - NL",
+    "PN - JH",
+    "KJ - FE"
+   ],
+   "hi": [
+    "YW - SQ",
+    "TR - NL",
+    "PN - JH",
+    "KJ - FE"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, 'KJ - FE' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः 'KJ - FE' सही है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "Two sets of numbers are given below. In each set of numbers, certain mathematical operation(s) on the first number result(s) in the second number. Similarly, certain mathematical operation(s) on the second number result(s) in the third number and so on. Which of the given options follows the same set of operations as in the given sets? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting /multiplying to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) 48 - 96 - 86 - 98 14 - 28 - 18 - 30",
+   "hi": "संख्याओं के दो समुच्चय नीचे दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर कुछ गणितीय संक्रियाएँ करके दूसरी संख्या प्राप्त की जाती है। इसी प्रकार, दूसरे संख्या पर कुछ गणितीय संक्रियाएँ करके तीसरी संख्या प्राप्त की जाती है और इसी प्रकार आगे भी। दिए गए विकल्‍पों में से किसमें, संक्रियाओं का वही सेट है, जैसा नीचे दिए गए समुच्‍चयों में है? (नोट: संख्याओं को उसके घटक अंकों में तोड़ेे बिना, पूण संख्याओं पर संक्रियाएँ की जानी चाहिए। उदाहरण के लिए, 13 को लीजिए – 13 पर संक्रियाएँ जैसे कि 13 में जोड़ना/घटाना/गुणा करना आदि किया जा सकता है। 13 को 1 व 3 में तोड़ना और फिर 1 व 3 पर गणितीय संक्रियाएँ करने की अनुमति नहीं है।) 48 - 96 - 86 - 98 14 - 28 - 18 - 30"
+  },
+  "options": {
+   "en": [
+    "17 - 119 - 102 - 106",
+    "17 - 68 - 55 - 56",
+    "42 - 126 - 116 - 117",
+    "24 - 48 - 38 - 50"
+   ],
+   "hi": [
+    "17 - 119 - 102 - 106",
+    "17 - 68 - 55 - 56",
+    "42 - 126 - 116 - 117",
+    "24 - 48 - 38 - 50"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, '24 - 48 - 38 - 50' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः '24 - 48 - 38 - 50' सही है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating Arrangement",
+  "chapter": "Seating Arrangement",
+  "question": {
+   "en": "96 people are standing in a row facing north. Yoon is 71st from the right end, while Fang is 36th from the left end. How many people are there between Yoon and Fang?",
+   "hi": "96 व्यक्ति उत्तर दिशा की ओर अभिमुख होकर एक पंक्ति में खड़ेे हैं। यून दाएं छोर से 71वें स्थान पर है, जबकि फैंग बाएं छोर से 36वें स्थान पर है। यून और फैंग के बीच कितने व्यक्ति खड़ेे हैं?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "6",
+    "8",
+    "9"
+   ],
+   "hi": [
+    "7",
+    "6",
+    "8",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Fix one person first, place others by the clues, and check facing direction for left/right.",
+   "en": "Fix one person first, place others by the clues, and check facing direction for left/right. Hence, '9' is correct.",
+   "hi": "एक व्यक्ति को स्थिर करके संकेतों से बाकी बैठाएँ; बाएँ/दाएँ के लिए अभिमुख दिशा जाँचें। अतः '9' सही है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "Select the number from among the given options that can replace the question mark (?) in the following series. 14 27 53 92 144 ?",
+   "hi": "दिए गए विकल्पों में से उस संख्या का चयन कीजिए, जो निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर आएगी। 14 27 53 92 144 ?"
+  },
+  "options": {
+   "en": [
+    "205",
+    "208",
+    "209",
+    "204"
+   ],
+   "hi": [
+    "205",
+    "208",
+    "209",
+    "204"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, '209' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः '209' सही है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that DOES NOT belong to that group?",
+   "hi": "अंग्रेजी वणमाला क्रम के आधार पर, निम्नलिखित चार विकल्पों में से तीन विकल्प एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा विकल्प, उस ग्रुप से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "VPZ",
+    "PKU",
+    "HCM",
+    "MHR"
+   ],
+   "hi": [
+    "VPZ",
+    "PKU",
+    "HCM",
+    "MHR"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, 'VPZ' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः 'VPZ' सही है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? GEB IGD KIF MKH ?",
+   "hi": "अंग्रेजी वणानुक्रम पर आधारित दी गई श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा? GEB IGD KIF MKH ?"
+  },
+  "options": {
+   "en": [
+    "OMI",
+    "ONJ",
+    "ONI",
+    "OMJ"
+   ],
+   "hi": [
+    "OMI",
+    "ONJ",
+    "ONI",
+    "OMJ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, 'OMJ' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः 'OMJ' सही है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘BREAKING’ is coded as ‘268’ and ‘AVIATION’ is coded as ‘364’. What is the code for ‘CAMPAIGN’ in the given code language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘BREAKING’ को ‘268’ के रूप में कूटबद्ध किया जाता है और ‘AVIATION’ को ‘364’ के रूप में कूटबद्ध किया जाता है। दी गई कूट भाषा में ‘CAMPAIGN’ के लिए कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "260",
+    "246",
+    "256",
+    "252"
+   ],
+   "hi": [
+    "260",
+    "246",
+    "256",
+    "252"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Compare letters/positions between the given words and codes to find the shift or substitution pattern.",
+   "en": "Compare letters/positions between the given words and codes to find the shift or substitution pattern. Hence, '256' is correct.",
+   "hi": "दिए शब्दों और कूटों के अक्षरों/स्थानों की तुलना से स्थानांतरण या प्रतिस्थापन पैटर्न खोजें। अतः '256' सही है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Number Series / Operations",
+  "chapter": "Number Series / Operations",
+  "question": {
+   "en": "If 1 is added to each even digit and 1 is subtracted from each odd digit in the number 2934867, how many digits will appear more than once in the new number thus formed?",
+   "hi": "यदि संख्या 2934867 में प्रत्येक सम अंक में 1 जोड़ाा जाए और प्रत्येक विषम अंक में से 1 घटाया जाए, तो इस प्रकार बनी नई संख्या में कितने अंक एक से अधिक बार आएंगे?"
+  },
+  "options": {
+   "en": [
+    "None",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "एक भी नहीं",
+    "दो",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Look for differences, ratios, squares/cubes or the stated digit/operation rule.",
+   "en": "Look for differences, ratios, squares/cubes or the stated digit/operation rule. Hence, 'None' is correct.",
+   "hi": "अंतर, अनुपात, वर्ग/घन या दिया अंक/संक्रिया नियम खोजें। अतः 'एक भी नहीं' सही है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "exam": "RRB RPF Sub-Inspector (Executive)",
+  "cen": "CEN RPF 01/2024",
+  "set": 15,
+  "heldOn": "13 Dec 2024",
+  "shift": "4:00 PM - 5:30 PM",
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet / Word Formation",
+  "chapter": "Alphabet / Word Formation",
+  "question": {
+   "en": "Each vowel in the word IAPETIC is changed to the letter immediately following it in the English alphabetical order and each consonant is changed to the letter immediately preceding it in the English alphabetical order. How many letters will appear exactly twice in the group of letters thus formed?",
+   "hi": "शब्द IAPETIC में प्रत्येक स्वर को अंग्रेजी वणमाला क्रम के अनुसार उसके ठीक बाद वाले अक्षर से बदल दिया जाता है और प्रत्येक व्यंजन को अंग्रेजी वणमाला क्रम के अनुसार उसके ठीक पहले वाले अक्षर से बदल दिया जाता है। इस प्रकार बने अक्षरों के समूह में कितने अक्षर ठीक दो बार दिखाई देंगे?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "3",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the key concept below, then verify against the options.",
+   "keyConcept": "Use letter positions (A=1...Z=26) and check each option against the stated rule.",
+   "en": "Use letter positions (A=1...Z=26) and check each option against the stated rule. Hence, '2' is correct.",
+   "hi": "अक्षर स्थान (A=1...Z=26) लेकर प्रत्येक विकल्प को दिए नियम से जाँचें। अतः '2' सही है।"
+  }
+ }
+]
