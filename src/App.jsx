@@ -2740,6 +2740,7 @@ export default function App() {
             test={activeTest}
             defaultLang={selectedLang}
             savedSession={activeSavedSession}
+            candidateName={profile?.full_name || session?.user?.user_metadata?.full_name || ''}
             onClose={handleCloseActiveTest}
             onSubmitTest={handleSubmitTest}
             onPauseAndExit={handlePauseAndExit}
