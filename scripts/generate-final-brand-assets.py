@@ -279,7 +279,7 @@ CARDS = [
     ("notes-reasoning.webp", 768, 432, "puzzle", "VISUAL NOTES", ["Reasoning"], "माइंड मैप + शॉर्टकट", "Coding • Syllogism • Clock", [("CBT Pattern", False)], .45, True, 1.08),
     ("notes-gk.webp", 768, 432, "books", "VISUAL NOTES", ["Static GK"], "सामान्य ज्ञान नोट्स", "Railway zones • History • Articles", [("High Yield Topics", False)], .62, False, 1.0),
     ("pdf-gk.webp", 768, 432, "books", "PDF PACK", ["GK PDF Pack"], "फ्री डाउनलोड", "Railway zones + static GK • Print-ready", [("Free Download", False)], .45, True, 1.1),
-    ("promo-pass-pro.webp", 960, 540, "offer", "RAILWAYPREP PRO", ["PRO Pass ₹49"], "पूरा साल, सारे एग्ज़ाम", "2,180+ Mocks • 21,483+ PYQs", [("कोई ऑटो-डेबिट नहीं", True)], .62, False, 1.0),
+    ("promo-pass-pro.webp", 960, 540, "offer", "RAILWAYPREP PRO", ["PRO Pass ₹49"], "पूरा साल, सारे एग्ज़ाम", "2,280+ Mocks • 21,483+ PYQs", [("कोई ऑटो-डेबिट नहीं", True)], .62, False, 1.0),
     ("slide-answer-key.webp", 1200, 670, "omr", "ANSWER KEY TOOL", ["Answer Key", "Checker"], "रिस्पॉन्स शीट से तुरंत रिज़ल्ट", "Raw score + shift rank", [("Free Tool", False)], .45, True, 1.05),
     ("slide-cbt-simulator.webp", 1200, 670, "speed", "CBT SIMULATOR", ["Speed Radar"], "स्पीड + एक्यूरेसी", "Per-question time analysis", [("Try Free Mock", False)], .62, False, 1.0),
     ("slide-mega-mock.webp", 1200, 670, "trophy", "LIVE MEGA MOCK", ["All-India", "Mega Mock"], "लाइव टेस्ट + एनालिसिस", "Subject-wise performance", [("Weekend Live Test", False)], .62, False, 1.0),
@@ -300,7 +300,7 @@ OG = [
     ("rrb-rpf.jpg", "student", ["RRB RPF"], "फ्री मॉक टेस्ट", "SI & Constable • GA • Arithmetic • Reasoning", [("बिना लॉगिन शुरू करो  |  ", True), ("Hindi + English", False)], .62, False, 1.0),
     ("rrb-technician.jpg", "student", ["RRB", "Technician"], "फ्री मॉक टेस्ट", "Grade I & III • Science 40 • Maths 25", [("बिना लॉगिन शुरू करो  |  ", True), ("Hindi + English", False)], .45, True, 1.05),
     ("rrb-je.jpg", "station", ["RRB JE"], "फ्री मॉक टेस्ट", "CBT-1 & CBT-2 • Technical", [("बिना लॉगिन शुरू करो  |  ", True), ("Hindi + English", False)], .45, True, 1.05),
-    ("pro-offer.jpg", "offer", ["PRO Pass ₹49"], "पूरा साल, सारे रेलवे एग्ज़ाम", "2,180+ Mocks • 21,483+ PYQs", [("कोई ऑटो-डेबिट नहीं", True)], .62, False, 1.0),
+    ("pro-offer.jpg", "offer", ["PRO Pass ₹49"], "पूरा साल, सारे रेलवे एग्ज़ाम", "2,280+ Mocks • 21,483+ PYQs", [("कोई ऑटो-डेबिट नहीं", True)], .62, False, 1.0),
 ]
 
 
