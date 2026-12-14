@@ -62,11 +62,12 @@ export default function AdminAddons({
   prefillQbank = null,
   onClearPrefill = null,
   onInspectUser = null,
+  onOpen360 = null,
 }) {
   const [rows, setRows] = useState([]);
   const [qbankPool, setQbankPool] = useState([]);
   const [live, setLive] = useState(null);
-  const [activeLiveMetric, setActiveLiveMetric] = useState('live_students_15m');
+  const [activeLiveMetric, setActiveLiveMetric] = useState(null);
   const [aiData, setAiData] = useState(null);
   const [aiTab, setAiTab] = useState('predicted');
   const [form, setForm] = useState({});
@@ -433,16 +434,26 @@ export default function AdminAddons({
               >
                 <p className={labelCls}>{label}</p>
                 <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{val ?? '—'}</p>
-                <p className="mt-0.5 text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">{active ? 'Showing details below ↓' : `${hint} →`}</p>
+                <p className="mt-0.5 text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">{active ? 'Window open' : `${hint} →`}</p>
               </button>
             );
           })}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button className={ghostCls} onClick={load}><RefreshCw className="inline w-4 h-4 mr-1" />Refresh Live Data</button>
-          <p className={subCls + ' text-xs'}>Tap any card above to inspect exact students, tests, or transactions.</p>
+          <p className={subCls + ' text-xs'}>Tap any card above to open its detailed records window.</p>
         </div>
-        <AdminDrilldownPanel metric={activeLiveMetric} onInspectUser={onInspectUser} />
+        {activeLiveMetric && (
+          <AdminDrilldownPanel
+            metric={activeLiveMetric}
+            onClose={() => setActiveLiveMetric(null)}
+            onOpen360={onOpen360}
+            onInspectUser={(email) => {
+              setActiveLiveMetric(null);
+              onInspectUser?.(email);
+            }}
+          />
+        )}
       </section>
     );
   }
@@ -707,11 +718,17 @@ export default function AdminAddons({
               <h3 className={titleCls}>{p.full_name || 'Student'}</h3>
               <p className={subCls + ' !text-[13px]'}>{p.email} • {(p.exam_preferences || []).join(', ') || 'No exam selected'}</p>
             </div>
-            <button className={ghostCls} onClick={() => act(async () => {
-              const { data, error } = await supabase.rpc('admin_student_profile', { p_user_id: p.id });
-              if (error) throw error;
-              setStudent(data);
-            }, 'Student profile loaded.', true)}>View Profile</button>
+            <button className={ghostCls} onClick={() => {
+              if (onOpen360) {
+                onOpen360(p.id);
+                return;
+              }
+              act(async () => {
+                const { data, error } = await supabase.rpc('admin_student_profile', { p_user_id: p.id });
+                if (error) throw error;
+                setStudent(data);
+              }, 'Student profile loaded.', true);
+            }}>360° Window →</button>
           </div>
           {student?.profile?.id === p.id && (
             <div className="mt-3 text-sm text-[#33475C] dark:text-[#CBD5E1] space-y-1 border-t border-[#DFE3E8] dark:border-[#252B3B] pt-2">

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, BarChart3, Bell, BookOpen, Bot, CalendarDays, CheckCircle2, ClipboardList, Crown,
   Download, Eye, Flag, Gift, Megaphone, Plus, Printer, RefreshCw, RotateCcw, Search, Send, Settings,
-  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
+  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, X, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import { ServiceHub, ServiceBackBar } from './ServiceHub';
@@ -35,7 +35,7 @@ function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, ac
       <p className={`text-[11px] font-black uppercase tracking-wider ${accent}`}>{label}</p>
       <p className="mt-1 text-2xl font-black text-[#1C2733] dark:text-[#F8FAFC]">{value ?? '—'}</p>
       {sub ? <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8]">{sub}</p> : null}
-      {onClick ? <p className="mt-1 text-[11px] font-bold text-[#EA580C]">{active ? 'Viewing details below ↓' : (hint || 'Tap for details →')}</p> : null}
+      {onClick ? <p className="mt-1 text-[11px] font-bold text-[#EA580C]">{active ? 'Window open' : (hint || 'Tap to open window →')}</p> : null}
     </Tag>
   );
 }
@@ -100,8 +100,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [crmTotal, setCrmTotal] = useState(0);
   const [crmLoading, setCrmLoading] = useState(false);
 
-  // Flexible Membership Customizer + 360 Student Modal + Bulk CRM + Manual Payment state
-  const [membershipOpenId, setMembershipOpenId] = useState(null);
+  // Flexible Membership Customizer Window Modal + 360 Student Modal + Bulk CRM + Manual Payment state
+  const [membershipModalUser, setMembershipModalUser] = useState(null);
   const [membershipDraft, setMembershipDraft] = useState({});
   const [student360Id, setStudent360Id] = useState(null);
   const [selectedUserIds, setSelectedUserIds] = useState([]);
@@ -278,10 +278,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     open('users');
   };
   const openMembershipCustom = (p) => {
-    if (membershipOpenId === p.id) {
-      setMembershipOpenId(null);
-      return;
-    }
     const plan = p.pass_pro_plan || (p.is_pass_pro ? 'admin_grant' : 'free');
     setMembershipDraft({
       plan: plan === 'free' ? 'admin_grant' : plan,
@@ -289,7 +285,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       adFree: isAdFreeUser(p),
       note: '',
     });
-    setMembershipOpenId(p.id);
+    setMembershipModalUser(p);
   };
   const toggleSelectUser = (id) => {
     setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -462,7 +458,11 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 metric={homeDrilldown.metric}
                 filter={homeDrilldown.filter}
                 onClose={() => setHomeDrilldown(null)}
-                onInspectUser={jumpToCrmUser}
+                onOpen360={(uid) => setStudent360Id(uid)}
+                onInspectUser={(email) => {
+                  setHomeDrilldown(null);
+                  jumpToCrmUser(email);
+                }}
               />
             )}
             <section className="grid md:grid-cols-2 gap-3">
@@ -691,7 +691,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
             {!crmLoading && crmRows.map((p) => {
               const adFree = isAdFreeUser(p);
-              const isCustomOpen = membershipOpenId === p.id;
               const isSelected = selectedUserIds.includes(p.id);
               return (
                 <div key={p.id} className={`${cardCls} space-y-3 ${isSelected ? '!border-[#EA580C] ring-1 ring-[#EA580C]/40' : ''}`}>
@@ -743,84 +742,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       <button className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3 !text-xs text-[#DC2626]'} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: -3650, p_plan: 'free', p_ad_free: false, p_note: 'revoke' }); if (error) throw error; }, 'Pass Pro revoked.')}>Revoke</button>
                     </div>
                   </div>
-
-                  {isCustomOpen && (
-                    <div className="rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#1E1712] p-3 space-y-2.5">
-                      <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">Flexible Membership &amp; Ad-Free Override</p>
-                      <div className="grid sm:grid-cols-3 gap-2">
-                        <select
-                          className={inputCls}
-                          value={membershipDraft.plan || 'admin_grant'}
-                          onChange={(e) => {
-                            const nextPlan = e.target.value;
-                            setMembershipDraft((s) => ({
-                              ...s,
-                              plan: nextPlan,
-                              adFree: nextPlan === 'paid' || nextPlan === 'maha_pack_vip',
-                            }));
-                          }}
-                        >
-                          <option value="admin_grant">Admin Grant (With Ads Default)</option>
-                          <option value="paid">Paid Pass Pro (Ad-Free Default)</option>
-                          <option value="maha_pack_vip">Maha Pack VIP (Ad-Free Default)</option>
-                          <option value="coupon">Coupon Pass (With Ads Default)</option>
-                          <option value="points">Points Pass (With Ads Default)</option>
-                          <option value="referral_trial">Referral Trial (With Ads Default)</option>
-                          <option value="free">Free (No Pass Pro)</option>
-                        </select>
-                        <input
-                          type="number"
-                          className={inputCls}
-                          placeholder="Days (0 = keep current)"
-                          value={membershipDraft.days ?? 30}
-                          onChange={(e) => setMembershipDraft((s) => ({ ...s, days: Number(e.target.value) }))}
-                        />
-                        <input
-                          className={inputCls}
-                          placeholder="Reason / note (optional)"
-                          value={membershipDraft.note || ''}
-                          onChange={(e) => setMembershipDraft((s) => ({ ...s, note: e.target.value }))}
-                        />
-                      </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <label className="flex items-center gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
-                          <input
-                            type="checkbox"
-                            className="accent-[#EA580C] w-4 h-4"
-                            checked={Boolean(membershipDraft.adFree)}
-                            onChange={(e) => setMembershipDraft((s) => ({ ...s, adFree: e.target.checked }))}
-                          />
-                          Ad-Free Experience (Hide All Ads for this user)
-                        </label>
-                        <div className="flex flex-wrap gap-1.5">
-                          {[0, 7, 30, 90, 365].map((d) => (
-                            <button key={d} type="button" className="rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1 text-[11px] font-bold cursor-pointer" onClick={() => setMembershipDraft((s) => ({ ...s, days: d }))}>
-                              {d === 0 ? 'Keep Expiry' : `${d}d`}
-                            </button>
-                          ))}
-                          <button
-                            type="button"
-                            className={btnCls + ' !min-h-[34px] !py-1 !px-3.5 !text-xs'}
-                            disabled={busy === `custom-${p.id}`}
-                            onClick={() => act(`custom-${p.id}`, async () => {
-                              const { error } = await supabase.rpc('admin_set_membership', {
-                                p_user_id: p.id,
-                                p_days: Number(membershipDraft.days || 0),
-                                p_plan: membershipDraft.plan || 'admin_grant',
-                                p_ad_free: Boolean(membershipDraft.adFree),
-                                p_note: membershipDraft.note || 'custom_admin',
-                              });
-                              if (error) throw error;
-                              setMembershipOpenId(null);
-                            }, `Updated membership (${membershipDraft.plan}, ${membershipDraft.adFree ? 'Ad-Free' : 'With Ads'}).`)}
-                          >
-                            Apply Membership
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
                 </div>
               );
             })}
@@ -1045,6 +966,11 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 metric="answer_key_entries"
                 filter={akDrilldownFilter}
                 onClose={() => setAkDrilldownFilter(null)}
+                onOpen360={(uid) => setStudent360Id(uid)}
+                onInspectUser={(email) => {
+                  setAkDrilldownFilter(null);
+                  jumpToCrmUser(email);
+                }}
               />
             )}
           </section>
@@ -1166,9 +1092,114 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             prefillQbank={prefillQbank}
             onClearPrefill={() => setPrefillQbank(null)}
             onInspectUser={jumpToCrmUser}
+            onOpen360={(uid) => setStudent360Id(uid)}
           />
         )}
       </div>
+      {membershipModalUser && (
+        <div
+          className="fixed inset-0 z-[65] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          onClick={(e) => { if (e.target === e.currentTarget) setMembershipModalUser(null); }}
+        >
+          <div role="dialog" aria-modal="true" aria-label="Flexible Membership & Ad-Free Override" className="w-full max-w-xl rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-2xl overflow-hidden my-auto">
+            <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">Flexible Membership &amp; Ad-Free Override</p>
+                <h3 className="text-lg font-black truncate text-white">{membershipModalUser.full_name || 'Student'}</h3>
+                <p className="text-xs text-[#CBD5E1] truncate">{membershipModalUser.email}</p>
+              </div>
+              <button type="button" onClick={() => setMembershipModalUser(null)} aria-label="Close membership window" className="rounded-lg bg-white/10 hover:bg-white/20 p-2 text-white cursor-pointer shrink-0">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 sm:p-5 space-y-4">
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-[11px] font-black uppercase tracking-wider text-[#EA580C] mb-1">Plan Type</label>
+                  <select
+                    className={inputCls}
+                    value={membershipDraft.plan || 'admin_grant'}
+                    onChange={(e) => {
+                      const nextPlan = e.target.value;
+                      setMembershipDraft((s) => ({
+                        ...s,
+                        plan: nextPlan,
+                        adFree: nextPlan === 'paid' || nextPlan === 'maha_pack_vip',
+                      }));
+                    }}
+                  >
+                    <option value="admin_grant">Admin Grant (With Ads Default)</option>
+                    <option value="paid">Paid Pass Pro (Ad-Free Default)</option>
+                    <option value="maha_pack_vip">Maha Pack VIP (Ad-Free Default)</option>
+                    <option value="coupon">Coupon Pass (With Ads Default)</option>
+                    <option value="points">Points Pass (With Ads Default)</option>
+                    <option value="referral_trial">Referral Trial (With Ads Default)</option>
+                    <option value="free">Free (No Pass Pro)</option>
+                  </select>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] mb-1">Validity Days</label>
+                    <input
+                      type="number"
+                      className={inputCls}
+                      placeholder="Days (0 = keep current)"
+                      value={membershipDraft.days ?? 30}
+                      onChange={(e) => setMembershipDraft((s) => ({ ...s, days: Number(e.target.value) }))}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] mb-1">Admin Note (Optional)</label>
+                    <input
+                      className={inputCls}
+                      placeholder="Reason / note"
+                      value={membershipDraft.note || ''}
+                      onChange={(e) => setMembershipDraft((s) => ({ ...s, note: e.target.value }))}
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[0, 7, 30, 90, 365].map((d) => (
+                    <button key={d} type="button" className="rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2A3347] px-3 py-1.5 text-xs font-bold cursor-pointer hover:border-[#EA580C]" onClick={() => setMembershipDraft((s) => ({ ...s, days: d }))}>
+                      {d === 0 ? 'Keep Expiry' : `${d}d`}
+                    </button>
+                  ))}
+                </div>
+                <label className="flex items-center gap-2 rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#1E1712] p-3 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    className="accent-[#EA580C] w-4 h-4"
+                    checked={Boolean(membershipDraft.adFree)}
+                    onChange={(e) => setMembershipDraft((s) => ({ ...s, adFree: e.target.checked }))}
+                  />
+                  Ad-Free Experience (Hide All Ads for this user)
+                </label>
+              </div>
+              <div className="flex justify-end gap-2 pt-1">
+                <button type="button" className={ghostCls} onClick={() => setMembershipModalUser(null)}>Cancel</button>
+                <button
+                  type="button"
+                  className={btnCls}
+                  disabled={busy === `custom-${membershipModalUser.id}`}
+                  onClick={() => act(`custom-${membershipModalUser.id}`, async () => {
+                    const { error } = await supabase.rpc('admin_set_membership', {
+                      p_user_id: membershipModalUser.id,
+                      p_days: Number(membershipDraft.days || 0),
+                      p_plan: membershipDraft.plan || 'admin_grant',
+                      p_ad_free: Boolean(membershipDraft.adFree),
+                      p_note: membershipDraft.note || 'custom_admin',
+                    });
+                    if (error) throw error;
+                    setMembershipModalUser(null);
+                  }, `Updated membership (${membershipDraft.plan}, ${membershipDraft.adFree ? 'Ad-Free' : 'With Ads'}).`)}
+                >
+                  Apply Membership
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       {student360Id && <AdminStudent360Modal userId={student360Id} onClose={() => setStudent360Id(null)} />}
     </main>
   );
