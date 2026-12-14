@@ -1,0 +1,2564 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Hardness indentation",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "In general, a softer material will produce an indentation that is:",
+   "hi": "सामान्यतः, मृदु पदार्थ से उत्पन्न दंतुरण कैसा होगा?"
+  },
+  "options": {
+   "en": [
+    "larger and deeper",
+    "smaller and shallower",
+    "identical in all cases",
+    "unpredictable"
+   ],
+   "hi": [
+    "बड़ा और गहरा",
+    "छोटा और उथला",
+    "सभी स्थितियों में समान",
+    "अप्रत्याशित"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Hardness indentation",
+   "keyConcept": "Materials & Heat Treatment • Machinist",
+   "en": "A softer material offers less resistance, so the indenter sinks in more, making a larger and deeper indentation.",
+   "hi": "मृदु पदार्थ कम प्रतिरोध देता है, इसलिए इंडेंटर अधिक धँसता है और बड़ा व गहरा दंतुरण बनता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Hollow punch",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Gaskets, seals and spacers are made using:",
+   "hi": "गैस्केट, सील और अंतरक (स्पेसर) किसका उपयोग करके बनाए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "centre punch",
+    "hollow punch",
+    "pin punch",
+    "prick punch"
+   ],
+   "hi": [
+    "सेंटर पंच",
+    "खोखला पंच",
+    "पिन पंच",
+    "प्रिक पंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hollow punch",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "A hollow punch cuts out circular pieces from sheet material, as needed for gaskets, seals and spacers.",
+   "hi": "खोखला पंच शीट सामग्री से वृत्ताकार टुकड़े काटता है, जैसे गैस्केट, सील और स्पेसर के लिए चाहिए।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Drawing pins and clips",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "For what purpose are pins and clips used in engineering drawings?",
+   "hi": "इंजीनियरी ड्राइंग में पिन और क्लिप का उपयोग किस उद्देश्य के लिए किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "To transfer dimensions and divide lines into a number of equal parts",
+    "To draw horizontal and parallel lines and to guide/hold the set squares",
+    "To fasten the drawing sheet on to the drawing board firmly so that it does not shake",
+    "To support the drawing paper/tracing paper for making drawings"
+   ],
+   "hi": [
+    "विमाएँ स्थानांतरित करने और रेखाओं को बराबर भागों में बाँटने के लिए",
+    "क्षैतिज और समानांतर रेखाएँ खींचने तथा सेट स्क्वेयर को संचालित/पकड़ने के लिए",
+    "ड्राइंग शीट को ड्राइंग बोर्ड पर मजबूती से स्थिर रखने के लिए ताकि वह हिले नहीं",
+    "ड्राइंग बनाने के लिए ड्राइंग पेपर/ट्रेसिंग पेपर को सहारा देने के लिए"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Drawing pins and clips",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "Pins and clips hold the sheet firmly on the board so it does not shift while drawing.",
+   "hi": "पिन और क्लिप शीट को बोर्ड पर मजबूती से पकड़ते हैं ताकि ड्राइंग करते समय वह खिसके नहीं।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Power failure",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which of the following is an important safety measure during a power failure?",
+   "hi": "विद्युत भंग (पावर फेलियर) के दौरान निम्नलिखित में से कौन-सा महत्वपूर्ण सुरक्षा उपाय है?"
+  },
+  "options": {
+   "en": [
+    "Using candles for lighting",
+    "Continuing to use equipment without verifying power status",
+    "Ensuring all machines and electrical equipment are turned off",
+    "Ignoring alarm systems"
+   ],
+   "hi": [
+    "रोशनी के लिए मोमबत्तियों का उपयोग करना",
+    "विद्युत स्थिति की पुष्टि किए बिना उपकरणों का उपयोग जारी रखना",
+    "सुनिश्चित करना कि सभी मशीनें और विद्युत उपकरण बंद हों",
+    "अलार्म सिस्टम की उपेक्षा करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Power failure",
+   "keyConcept": "Safety • Machinist",
+   "en": "Switching everything off prevents sudden restarting and accidents when power returns.",
+   "hi": "सब कुछ बंद करने से बिजली लौटने पर अचानक चालू होने और दुर्घटना से बचाव होता है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Instrument box",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "A drawing instrument box is used to carry all ________ instruments.",
+   "hi": "ड्राइंग इंस्ट्रूमेंट बॉक्स का उपयोग सभी ________ उपकरणों को ले जाने के लिए किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "drawing",
+    "screening",
+    "drilling",
+    "casting"
+   ],
+   "hi": [
+    "ड्राइंग",
+    "स्क्रीनिंग",
+    "ड्रिलिंग",
+    "कास्टिंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Instrument box",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "The instrument box carries and protects the drawing instruments.",
+   "hi": "इंस्ट्रूमेंट बॉक्स ड्राइंग उपकरणों को ले जाने और सुरक्षित रखने के लिए होता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Portable drilling machine",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "Which drilling machine is designed for operations requiring mobility and is suitable for working on large or immovable workpieces?",
+   "hi": "कौन-सी ड्रिलिंग मशीन गतिशीलता वाले कार्यों के लिए बनाई गई है और बड़े या अचल कार्यवस्तुओं पर काम के लिए उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Gang drilling machine",
+    "Sensitive drilling machine – bench mounting",
+    "Portable drilling machine",
+    "Deep hole drilling machine"
+   ],
+   "hi": [
+    "गैंग ड्रिलिंग मशीन",
+    "सेंसिटिव ड्रिलिंग मशीन – बेंच माउंटिंग",
+    "पोर्टेबल ड्रिलिंग मशीन",
+    "डीप होल ड्रिलिंग मशीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Portable drilling machine",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "A portable drill is taken to the job, so it suits large or immovable workpieces.",
+   "hi": "पोर्टेबल ड्रिल को कार्य के पास ले जाया जाता है, इसलिए यह बड़े या अचल कार्यवस्तुओं के लिए उपयुक्त है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Tolerance",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "If the basic size of the diameter of a shaft is 75 mm and a variation limit of ±0.02 mm is given, then its tolerance in mm is:",
+   "hi": "यदि किसी शाफ्ट के व्यास का मूल आमाप 75 mm है तथा विचरण सीमा ±0.02 mm दी गई है, तो mm में इसकी सह्यता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "−0.02",
+    "−0.04",
+    "+0.04",
+    "+0.02"
+   ],
+   "hi": [
+    "−0.02",
+    "−0.04",
+    "+0.04",
+    "+0.02"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Tolerance",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "Tolerance is the total variation allowed: 0.02 − (−0.02) = 0.04 mm.",
+   "hi": "सह्यता कुल अनुमत विचरण है: 0.02 − (−0.02) = 0.04 mm।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Facing",
+  "chapter": "Lathe & Turning",
+  "question": {
+   "en": "In lathe machine operation, the act of making plain ends of a job to their actual length is called ___________.",
+   "hi": "लेथ मशीन के प्रचालन में, किसी जॉब के सिरों को उनकी वास्तविक लंबाई में समतल बनाने के कार्य को ___________ कहा जाता है।"
+  },
+  "options": {
+   "en": [
+    "knurling",
+    "chamfering",
+    "facing",
+    "step turning"
+   ],
+   "hi": [
+    "नर्लिंग",
+    "चैम्फरिंग",
+    "फेसिंग",
+    "स्टेप टर्निंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Facing",
+   "keyConcept": "Lathe & Turning • Machinist",
+   "en": "Facing machines the end face flat and to the required length.",
+   "hi": "फेसिंग में सिरे का पृष्ठ समतल और आवश्यक लंबाई तक मशीन किया जाता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Measuring current",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "When using a multimeter to measure current, which of the following is correct?",
+   "hi": "धारा मापने के लिए मल्टीमीटर का उपयोग करते समय निम्नलिखित में से कौन-सा सही है?"
+  },
+  "options": {
+   "en": [
+    "The multimeter is connected directly to the power source.",
+    "The multimeter is connected in series with the load.",
+    "The multimeter is connected only across resistive components.",
+    "The multimeter is connected in parallel with the load."
+   ],
+   "hi": [
+    "मल्टीमीटर को सीधे विद्युत स्रोत से जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ श्रेणी क्रम में जोड़ा जाता है।",
+    "मल्टीमीटर को केवल प्रतिरोधी घटकों के बीच जोड़ा जाता है।",
+    "मल्टीमीटर को लोड के साथ समांतर क्रम में जोड़ा जाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Measuring current",
+   "keyConcept": "Basic Electricity • Machinist",
+   "en": "Current is measured by connecting the meter in series so the load current passes through it.",
+   "hi": "धारा मापने के लिए मीटर को श्रेणी में जोड़ा जाता है ताकि लोड धारा उसमें से गुज़रे।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Threading operation",
+  "chapter": "Drilling & Threading",
+  "question": {
+   "en": "Threading is an operation of cutting __________ on the external cylindrical surface of the job.",
+   "hi": "थ्रेडिंग, जॉब की बाह्य बेलनाकार पृष्ठ पर __________ काटने की प्रक्रिया है।"
+  },
+  "options": {
+   "en": [
+    "rectangular grooves",
+    "helical grooves",
+    "circular grooves",
+    "V-shaped grooves"
+   ],
+   "hi": [
+    "आयताकार खाँचे",
+    "कुण्डलिनी खाँचे",
+    "वृत्ताकार खाँचे",
+    "V-आकार के खाँचे"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Threading operation",
+   "keyConcept": "Drilling & Threading • Machinist",
+   "en": "A thread is a helical groove cut around a cylindrical surface.",
+   "hi": "चूड़ी बेलनाकार पृष्ठ के चारों ओर कटा कुण्डलिनी खाँचा होती है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Tapping",
+  "chapter": "Drilling & Threading",
+  "question": {
+   "en": "The process of ________ involves using a cutting tool called a tap to cut internal threads in a hole.",
+   "hi": "________ प्रक्रिया में छेद में आंतरिक चूड़ी काटने के लिए टैप नामक कर्तन औजार का उपयोग किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "facing",
+    "chamfering",
+    "tapping",
+    "knurling"
+   ],
+   "hi": [
+    "फलकन",
+    "निष्कोणन",
+    "टैपिंग",
+    "नर्लिंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Tapping",
+   "keyConcept": "Drilling & Threading • Machinist",
+   "en": "Tapping cuts internal threads in a drilled hole using a tap.",
+   "hi": "टैपिंग में टैप से ड्रिल किए छेद में आंतरिक चूड़ियाँ काटी जाती हैं।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Metric thread designation",
+  "chapter": "Drilling & Threading",
+  "question": {
+   "en": "What does the additional value 1.25 in the designation M12 × 1.25 indicate in an ISO metric thread?",
+   "hi": "ISO मीट्रिक चूड़ी में निर्देशन M12 × 1.25 में अतिरिक्त मान 1.25 क्या इंगित करता है?"
+  },
+  "options": {
+   "en": [
+    "The diameter of the thread",
+    "The depth of the internal thread",
+    "The angle of the thread form",
+    "The fine pitch of the thread"
+   ],
+   "hi": [
+    "चूड़ी का व्यास",
+    "आंतरिक चूड़ी की गहराई",
+    "चूड़ी रूप का कोण",
+    "चूड़ी का सूक्ष्म पिच"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Metric thread designation",
+   "keyConcept": "Drilling & Threading • Machinist",
+   "en": "In M12 × 1.25, 12 mm is the nominal diameter and 1.25 mm is the fine pitch.",
+   "hi": "M12 × 1.25 में 12 mm नाममात्र व्यास और 1.25 mm सूक्ष्म पिच है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Allowance",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "When the size of the shaft or male part of a job is more than the hole or female part, the difference between the two will be known as ____________.",
+   "hi": "जब किसी जॉब के शाफ्ट या मेल भाग का आमाप होल या फीमेल भाग से अधिक होता है, तो दोनों के बीच अंतर को ____________ के रूप में जाना जाएगा।"
+  },
+  "options": {
+   "en": [
+    "positive allowance",
+    "either positive or negative allowance",
+    "neither positive nor negative allowance",
+    "negative allowance"
+   ],
+   "hi": [
+    "धनात्मक छूट",
+    "या तो धनात्मक या ऋणात्मक छूट",
+    "न तो धनात्मक और न ही ऋणात्मक छूट",
+    "ऋणात्मक छूट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Allowance",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "If the shaft is larger than the hole, the allowance is negative (interference).",
+   "hi": "यदि शाफ्ट छेद से बड़ा हो तो छूट ऋणात्मक होती है (व्यतिकरण)।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Vernier scale",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "In a forward Vernier scale, the size of one Vernier scale division is:",
+   "hi": "फॉरवर्ड वर्नियर स्केल में एक वर्नियर स्केल डिवीजन का आकार कैसा होता है?"
+  },
+  "options": {
+   "en": [
+    "equal to 1 main scale division",
+    "1 mm",
+    "larger than 1 main scale division",
+    "smaller than 1 main scale division"
+   ],
+   "hi": [
+    "1 मुख्य स्केल डिवीजन के बराबर",
+    "1 mm",
+    "1 मुख्य स्केल डिवीजन से बड़ा",
+    "1 मुख्य स्केल डिवीजन से छोटा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Vernier scale",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "In a forward (direct) vernier, one vernier division is slightly smaller than one main-scale division.",
+   "hi": "फॉरवर्ड वर्नियर में एक वर्नियर डिवीजन एक मुख्य स्केल डिवीजन से थोड़ा छोटा होता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Ohm's law",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "If the current through a conductor is 5 A and its resistance is 10 ohms, what is the voltage across the conductor, by Ohm's law?",
+   "hi": "यदि किसी चालक में धारा 5 A है तथा उसका प्रतिरोध 10 ओम है, तो ओम के नियम से चालक पर वोल्टता कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ],
+   "hi": [
+    "15 V",
+    "50 V",
+    "5 V",
+    "10 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ohm's law",
+   "keyConcept": "Basic Electricity • Machinist",
+   "en": "V = IR = 5 × 10 = 50 V.",
+   "hi": "V = IR = 5 × 10 = 50 V।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Vickers hardness test",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Which hardness test uses a diamond pyramid-shaped indenter?",
+   "hi": "किस कठोरता परीक्षण में हीरे के पिरामिड आकार के इंडेंटर का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Brinell",
+    "Vickers",
+    "Shore",
+    "Rockwell"
+   ],
+   "hi": [
+    "ब्रिनेल",
+    "विकर्स",
+    "शोर",
+    "रॉकवेल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Vickers hardness test",
+   "keyConcept": "Materials & Heat Treatment • Machinist",
+   "en": "The Vickers test uses a diamond square-pyramid indenter.",
+   "hi": "विकर्स परीक्षण में हीरे का वर्ग-पिरामिड इंडेंटर उपयोग होता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Belt drives",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "When two pulleys are more than 8 metres apart, which belt drive is used for power transmission?",
+   "hi": "जब दो घिरनियाँ 8 मीटर से अधिक दूरी पर होती हैं, तो शक्ति पारेषण के लिए किस बेल्ट ड्राइव का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Circular belt",
+    "Flat belt",
+    "V-belt",
+    "Light drive"
+   ],
+   "hi": [
+    "वृत्तीय बेल्ट",
+    "सपाट बेल्ट",
+    "V-बेल्ट",
+    "लाइट ड्राइव"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Belt drives",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "Circular (rope) belts are used for long centre distances, over about 8 m.",
+   "hi": "वृत्तीय (रस्सी) बेल्ट लंबी केंद्र दूरियों, लगभग 8 m से अधिक, के लिए उपयोग होती है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Series-parallel resistors",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "A circuit has three resistors: 15 ohms, 10 ohms and 20 ohms. The 15-ohm resistor is in series with the parallel combination of the 10-ohm and 20-ohm resistors. If a 24 V battery is applied, what is the total current?",
+   "hi": "किसी परिपथ में तीन प्रतिरोधक हैं: 15 ओम, 10 ओम और 20 ओम। 15-ओम प्रतिरोधक, 10-ओम और 20-ओम के समांतर संयोजन के साथ श्रेणी में है। यदि 24 V बैटरी लगाई जाए तो कुल धारा कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ],
+   "hi": [
+    "3.1 A",
+    "0.1 A",
+    "1.1 A",
+    "2.1 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Series-parallel resistors",
+   "keyConcept": "Basic Electricity • Machinist",
+   "en": "Parallel part = (10×20)/30 = 6.67 Ω; total ≈ 21.67 Ω; I = 24/21.67 ≈ 1.1 A.",
+   "hi": "समांतर भाग = (10×20)/30 = 6.67 Ω; कुल ≈ 21.67 Ω; I = 24/21.67 ≈ 1.1 A।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Slotting machine",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "What is the main working principle of a slotting machine?",
+   "hi": "स्लॉटिंग मशीन का मुख्य कार्य सिद्धांत क्या है?"
+  },
+  "options": {
+   "en": [
+    "Both the tool and workpiece move vertically together.",
+    "The tool moves vertically while the workpiece remains stationary.",
+    "The tool reciprocates horizontally while the workpiece moves.",
+    "The workpiece reciprocates while the tool remains stationary."
+   ],
+   "hi": [
+    "औजार और कार्यवस्तु दोनों एक साथ ऊर्ध्वाधर गति करते हैं।",
+    "औजार ऊर्ध्वाधर गति करता है, जबकि कार्यवस्तु स्थिर रहती है।",
+    "औजार क्षैतिज रूप से प्रत्यागामी होता है, जबकि कार्यवस्तु गति करती है।",
+    "कार्यवस्तु प्रत्यागामी होती है, जबकि औजार स्थिर रहता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Slotting machine",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "In slotting, the ram/tool reciprocates vertically and the workpiece is fed on the table.",
+   "hi": "स्लॉटिंग में रैम/औजार ऊर्ध्वाधर प्रत्यागामी होता है और कार्यवस्तु टेबल पर फीड होती है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Hand drilling machines",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "Which hand-operated drilling machine is used for drilling small diameter holes up to 6 mm?",
+   "hi": "कौन-सी हस्त-चालित ड्रिलिंग मशीन 6 mm तक के छोटे व्यास के छेद ड्रिल करने के लिए उपयोग होती है?"
+  },
+  "options": {
+   "en": [
+    "Electric hand drill",
+    "Ratchet drilling machine",
+    "Breast drilling machine",
+    "Bevel gear type drilling machine"
+   ],
+   "hi": [
+    "इलेक्ट्रिक हैंड ड्रिल",
+    "रैचेट ड्रिलिंग मशीन",
+    "ब्रेस्ट ड्रिलिंग मशीन",
+    "बेवल गियर टाइप ड्रिलिंग मशीन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hand drilling machines",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "The bevel-gear hand drill is used for small holes up to about 6 mm.",
+   "hi": "बेवल गियर हैंड ड्रिल लगभग 6 mm तक के छोटे छेदों के लिए उपयोग होती है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Hand reamer parts",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "Which part of a hand reamer is responsible for holding and driving the tool?",
+   "hi": "हस्त रीमर का कौन-सा भाग औजार को पकड़ने और चलाने के लिए उत्तरदायी होता है?"
+  },
+  "options": {
+   "en": [
+    "Bevel lead",
+    "Shank",
+    "Body",
+    "Recess"
+   ],
+   "hi": [
+    "बेवेल लीड",
+    "शैंक",
+    "बॉडी",
+    "रिसेस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Hand reamer parts",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "The shank is held (by a wrench) and drives the reamer.",
+   "hi": "शैंक को पकड़कर (रिंच से) रीमर चलाया जाता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "MOSFET",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What is a key advantage of using MOSFETs in electronic circuits compared to other transistors?",
+   "hi": "इलेक्ट्रॉनिक परिपथों में अन्य ट्रांजिस्टरों की तुलना में MOSFET उपयोग का मुख्य लाभ क्या है?"
+  },
+  "options": {
+   "en": [
+    "High frequency response",
+    "High input impedance and low power consumption",
+    "Ability to handle higher voltages and currents than BJTs",
+    "Ability to amplify both AC and DC signals"
+   ],
+   "hi": [
+    "उच्च आवृत्ति अनुक्रिया",
+    "उच्च इनपुट प्रतिबाधा और निम्न शक्ति-उपभोग",
+    "BJT की तुलना में उच्च वोल्टता और धारा संभालने की क्षमता",
+    "AC और DC दोनों सिग्नल प्रवर्धित करने की क्षमता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "MOSFET",
+   "keyConcept": "Basic Electricity • Machinist",
+   "en": "The insulated gate gives a MOSFET very high input impedance and low drive power.",
+   "hi": "अवरोधित गेट से MOSFET को बहुत उच्च इनपुट प्रतिबाधा और कम ड्राइव शक्ति मिलती है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Grinding wheel structure",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "What is the effect of an open structure on a grinding wheel?",
+   "hi": "ग्राइंडिंग व्हील पर खुली संरचना का क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "It removes less metal and produces less heat.",
+    "It removes more metal but produces more heat.",
+    "It removes less metal and produces more heat.",
+    "It removes more metal and produces less heat."
+   ],
+   "hi": [
+    "यह कम धातु हटाता है और कम ऊष्मा उत्पन्न करता है।",
+    "यह अधिक धातु हटाता है लेकिन अधिक ऊष्मा उत्पन्न करता है।",
+    "यह कम धातु हटाता है और अधिक ऊष्मा उत्पन्न करता है।",
+    "यह अधिक धातु हटाता है और कम ऊष्मा उत्पन्न करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Grinding wheel structure",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "Open structure gives chip clearance and coolant access, so more metal is removed with less heat.",
+   "hi": "खुली संरचना चिप निकासी और शीतलक पहुँच देती है, इसलिए कम ऊष्मा के साथ अधिक धातु हटती है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Square thread",
+  "chapter": "Drilling & Threading",
+  "question": {
+   "en": "Which type of thread is usually found on the machine spindle?",
+   "hi": "मशीन स्पिंडल पर प्रायः किस प्रकार की चूड़ी पाई जाती है?"
+  },
+  "options": {
+   "en": [
+    "Square thread",
+    "Buttress thread",
+    "Unified standard thread",
+    "Knuckle thread"
+   ],
+   "hi": [
+    "वर्गाकार चूड़ी",
+    "बट्रेस चूड़ी",
+    "यूनिफाइड मानक चूड़ी",
+    "नकल चूड़ी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Square thread",
+   "keyConcept": "Drilling & Threading • Machinist",
+   "en": "Square threads transmit power efficiently and are used on machine spindles/screws.",
+   "hi": "वर्गाकार चूड़ी शक्ति कुशलतापूर्वक पारेषित करती है और मशीन स्पिंडल/पेंच पर उपयोग होती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Specific gravity",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "The unit for specific gravity is _____.",
+   "hi": "विशिष्ट गुरुत्व का मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "no unit (dimensionless)"
+   ],
+   "hi": [
+    "m/s²",
+    "g/cm³",
+    "kg/m³",
+    "कोई मात्रक नहीं (विमाहीन)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Specific gravity",
+   "keyConcept": "Workshop Calculation • Machinist",
+   "en": "Specific gravity is a ratio of densities, so it has no unit.",
+   "hi": "विशिष्ट गुरुत्व घनत्वों का अनुपात है, इसलिए इसका कोई मात्रक नहीं होता।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Riveted joint terms",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Match the riveted-joint terms with their meanings. Column I: (A) Pitch, (B) Margin, (C) Lap joint, (D) Row pitch. Column II: (P) distance between the rows of rivets, (Q) distance between an edge of the plate and the nearest rivet hole, (R) plates to be connected overlap each other, (S) distance between centres of adjoining rivets in the same row.",
+   "hi": "रिवेटेड जोड़ के शब्दों का उनके अर्थों से मिलान कीजिए। स्तंभ I: (A) पिच, (B) मार्जिन, (C) लैप जोड़, (D) पंक्ति पिच। स्तंभ II: (P) रिवेटों की पंक्तियों के बीच दूरी, (Q) प्लेट के किनारे और निकटतम रिवेट-छेद के बीच दूरी, (R) जोड़ी जाने वाली प्लेटें एक-दूसरे पर ओवरलैप होती हैं, (S) एक ही पंक्ति में आसन्न रिवेटों के केंद्रों के बीच दूरी।"
+  },
+  "options": {
+   "en": [
+    "A-S, B-R, C-Q, D-P",
+    "A-P, B-R, C-Q, D-S",
+    "A-S, B-Q, C-R, D-P",
+    "A-S, B-P, C-Q, D-R"
+   ],
+   "hi": [
+    "A-S, B-R, C-Q, D-P",
+    "A-P, B-R, C-Q, D-S",
+    "A-S, B-Q, C-R, D-P",
+    "A-S, B-P, C-Q, D-R"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Riveted joint terms",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "Pitch = centre distance in a row (S), margin = edge distance (Q), lap = overlap (R), row pitch = distance between rows (P).",
+   "hi": "पिच = पंक्ति में केंद्र दूरी (S), मार्जिन = किनारा दूरी (Q), लैप = ओवरलैप (R), पंक्ति पिच = पंक्तियों के बीच दूरी (P)।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Pin vice",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which vice consists of a handle and a small collet chuck at one end?",
+   "hi": "किस वाइस में हैंडल और एक छोर पर छोटा कॉलेट चक होता है?"
+  },
+  "options": {
+   "en": [
+    "Hand vice",
+    "Pin vice",
+    "Pipe vice",
+    "Toolmaker's vice"
+   ],
+   "hi": [
+    "हैंड वाइस",
+    "पिन वाइस",
+    "पाइप वाइस",
+    "टूलमेकर वाइस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Pin vice",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "A pin vice has a handle and a small collet chuck for holding pins and small rods.",
+   "hi": "पिन वाइस में हैंडल और पिन व छोटी छड़ें पकड़ने के लिए छोटा कॉलेट चक होता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Limits",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "The terms _____ and _____ refer to the greatest and smallest variance, respectively, specified on a basic size or nominal measurement.",
+   "hi": "_____ और _____ शब्द क्रमशः मूल आमाप या नाममात्र माप पर निर्दिष्ट सबसे बड़े और सबसे छोटे विचरण को संदर्भित करते हैं।"
+  },
+  "options": {
+   "en": [
+    "jig; fixture",
+    "low limit; high limit",
+    "limit; fit",
+    "high limit; low limit"
+   ],
+   "hi": [
+    "जिग; फिक्सचर",
+    "निम्न सीमा; उच्च सीमा",
+    "सीमा; फिट",
+    "उच्च सीमा; निम्न सीमा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Limits",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "The high limit is the greatest allowed size and the low limit the smallest.",
+   "hi": "उच्च सीमा सबसे बड़ा अनुमत आमाप और निम्न सीमा सबसे छोटा आमाप है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Telescopic gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What type of surfaces can a telescopic gauge measure?",
+   "hi": "टेलीस्कोपिक गेज किस प्रकार के पृष्ठ माप सकता है?"
+  },
+  "options": {
+   "en": [
+    "Only deep holes",
+    "Both circular and irregular bores",
+    "Only circular bores",
+    "Only external cylindrical surfaces"
+   ],
+   "hi": [
+    "केवल गहरे छिद्र",
+    "वृत्ताकार और अनियमित दोनों प्रकार के बोर",
+    "केवल वृत्ताकार बोर",
+    "केवल बाह्य बेलनाकार पृष्ठ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Telescopic gauge",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "A telescopic gauge transfers internal sizes of circular and irregular bores to a micrometer.",
+   "hi": "टेलीस्कोपिक गेज वृत्ताकार और अनियमित बोरों का आंतरिक आमाप माइक्रोमीटर तक पहुँचाता है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "CNC lathe axes",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "In a CNC lathe, the movement of the cutting tool is primarily controlled over which axes?",
+   "hi": "CNC लेथ में कर्तन औजार की गति मुख्य रूप से किन अक्षों पर नियंत्रित होती है?"
+  },
+  "options": {
+   "en": [
+    "X and Z",
+    "X and Y",
+    "Z and W",
+    "Y and Z"
+   ],
+   "hi": [
+    "X और Z",
+    "X और Y",
+    "Z और W",
+    "Y और Z"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "CNC lathe axes",
+   "keyConcept": "CNC Machining • Machinist",
+   "en": "A CNC lathe is a 2-axis machine: X (diameter) and Z (length).",
+   "hi": "CNC लेथ 2-अक्ष मशीन है: X (व्यास) और Z (लंबाई)।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Heat treatment",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "What is the advantage of giving heat treatment to a material?",
+   "hi": "किसी पदार्थ को ऊष्मा उपचार देने का क्या लाभ है?"
+  },
+  "options": {
+   "en": [
+    "To decrease the melting point of the material",
+    "To increase the weight of the material",
+    "To change it from one element to another element",
+    "To make surgical knives of sharp edges"
+   ],
+   "hi": [
+    "पदार्थ का गलनांक कम करने के लिए",
+    "पदार्थ का वजन बढ़ाने के लिए",
+    "इसे एक तत्व से दूसरे तत्व में बदलने के लिए",
+    "तीक्ष्ण किनारों वाले सर्जिकल चाकू बनाने के लिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Heat treatment",
+   "keyConcept": "Materials & Heat Treatment • Machinist",
+   "en": "Hardening by heat treatment gives sharp, wear-resistant edges, e.g. surgical knives.",
+   "hi": "ऊष्मा उपचार से कठोरीकरण तीक्ष्ण, घिसाव-रोधी किनारे देता है, जैसे सर्जिकल चाकू।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Tolerance",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "The term ______ refers to the limit of variation allowed on either side of the correct dimension to provide interchangeability in mass production.",
+   "hi": "______ शब्द सही विमा के दोनों ओर अनुमत विचरण की सीमा को कहते हैं, जो पुंज उत्पादन में अंतर्विनिमेयता देता है।"
+  },
+  "options": {
+   "en": [
+    "tolerance",
+    "low limit",
+    "fit",
+    "high limit"
+   ],
+   "hi": [
+    "सह्यता",
+    "निम्न सीमा",
+    "फिट",
+    "उच्च सीमा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Tolerance",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "Tolerance is the permissible variation from the specified dimension.",
+   "hi": "सह्यता निर्दिष्ट विमा से अनुमत विचरण है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Riveted lap joint",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "What is a single-riveted lap joint?",
+   "hi": "सिंगल-रिवेटेड लैप जॉइंट क्या है?"
+  },
+  "options": {
+   "en": [
+    "Joint made with two rows of rivets",
+    "Joint made with three rows of rivets",
+    "Joint made with only one row of rivets",
+    "Joint made with four rows of rivets"
+   ],
+   "hi": [
+    "रिवेटों की दो पंक्तियों से बना जोड़",
+    "रिवेटों की तीन पंक्तियों से बना जोड़",
+    "रिवेटों की केवल एक पंक्ति से बना जोड़",
+    "रिवेटों की चार पंक्तियों से बना जोड़"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Riveted lap joint",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "A single-riveted lap joint has one row of rivets through the overlapped plates.",
+   "hi": "सिंगल-रिवेटेड लैप जोड़ में ओवरलैप प्लेटों में रिवेटों की एक पंक्ति होती है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Velocity-time graph",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "In a velocity-time graph, the negative slope represents _____.",
+   "hi": "वेग-समय ग्राफ में ऋणात्मक प्रवणता ______ को निरूपित करती है।"
+  },
+  "options": {
+   "en": [
+    "retardation",
+    "displacement",
+    "acceleration",
+    "distance"
+   ],
+   "hi": [
+    "मंदन",
+    "विस्थापन",
+    "त्वरण",
+    "दूरी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Velocity-time graph",
+   "keyConcept": "Workshop Calculation • Machinist",
+   "en": "Slope of a v-t graph is acceleration; a negative slope means retardation.",
+   "hi": "v-t ग्राफ की प्रवणता त्वरण है; ऋणात्मक प्रवणता का अर्थ मंदन है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Cellulosic electrodes",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which characteristic of cellulosic electrodes makes them unsuitable for high-strength steels?",
+   "hi": "सेल्युलोजिक इलेक्ट्रोड की कौन-सी विशेषता उन्हें उच्च-सामर्थ्य स्टीलों के लिए अनुपयुक्त बनाती है?"
+  },
+  "options": {
+   "en": [
+    "They produce high levels of hydrogen in the weld.",
+    "They operate only on a low-voltage DC supply.",
+    "They have a very thin coating, causing rapid wear.",
+    "They create excessive slag, leading to contamination."
+   ],
+   "hi": [
+    "वे वेल्ड में हाइड्रोजन का उच्च स्तर उत्पन्न करते हैं।",
+    "वे केवल निम्न-वोल्टेज DC प्रदाय पर प्रचालित होते हैं।",
+    "उन पर बहुत पतला लेपन होता है, जिससे वे शीघ्र घिस जाते हैं।",
+    "वे अत्यधिक धातुमल बनाते हैं, जिससे संदूषण होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Cellulosic electrodes",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "High hydrogen can cause cracking in high-strength steels, so low-hydrogen electrodes are preferred.",
+   "hi": "उच्च हाइड्रोजन उच्च-सामर्थ्य स्टील में दरार कर सकता है, इसलिए निम्न-हाइड्रोजन इलेक्ट्रोड पसंद किए जाते हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Equilateral triangle",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Arrange the steps to draw an equilateral triangle of side 35 mm. 1. Join CA and CB. 2. Draw a line and mark AB = 35 mm. 3. With radius AB and centres A and B, draw arcs cutting at C. 4. ABC is the required triangle.",
+   "hi": "35 mm भुजा वाला समबाहु त्रिभुज बनाने के चरण क्रम में लगाइए। 1. CA और CB मिलाइए। 2. रेखा खींचकर AB = 35 mm चिह्नित कीजिए। 3. त्रिज्या AB तथा केंद्र A और B से C पर काटते चाप बनाइए। 4. ABC अभीष्ट त्रिभुज है।"
+  },
+  "options": {
+   "en": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ],
+   "hi": [
+    "2, 3, 1, 4",
+    "1, 2, 4, 3",
+    "2, 1, 3, 4",
+    "3, 2, 1, 4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Equilateral triangle",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "Draw the base, strike arcs from both ends to locate C, then join CA and CB.",
+   "hi": "आधार खींचिए, दोनों सिरों से चाप लगाकर C ज्ञात कीजिए, फिर CA और CB मिलाइए।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Taper dimensions",
+  "chapter": "Lathe & Turning",
+  "question": {
+   "en": "Which of the following is NOT a defining dimension of a taper?",
+   "hi": "निम्नलिखित में से कौन-सी टेपर की परिभाषित विमा नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Length of the tapered section",
+    "Included angle of the taper",
+    "Diameters at the large and small ends",
+    "Surface finish of the tapered section"
+   ],
+   "hi": [
+    "शुंडाकार परिच्छेद की लंबाई",
+    "टेपर का अंतर्गत कोण",
+    "बड़े और छोटे सिरों पर व्यास",
+    "शुंडाकार परिच्छेद की पृष्ठ फिनिश"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Taper dimensions",
+   "keyConcept": "Lathe & Turning • Machinist",
+   "en": "A taper is defined by its end diameters, length and angle, not by surface finish.",
+   "hi": "टेपर उसके सिरा व्यासों, लंबाई और कोण से परिभाषित होता है, पृष्ठ फिनिश से नहीं।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "CNC controller",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "What is the primary function of the CNC controller/console in a CNC machine?",
+   "hi": "CNC मशीन में CNC नियंत्रक/कंसोल का मुख्य कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "It serves only as a display unit without controlling the motors.",
+    "It directly moves the axes without processing any inputs.",
+    "It processes manual inputs only and ignores G-code commands.",
+    "It processes G-code and manual inputs to control axis motors."
+   ],
+   "hi": [
+    "यह मोटरों को नियंत्रित किए बिना केवल डिस्प्ले यूनिट के रूप में कार्य करता है।",
+    "यह किसी इनपुट को प्रोसेस किए बिना सीधे अक्षों को स्थानांतरित करता है।",
+    "यह केवल मैनुअल इनपुट प्रोसेस करता है और G-कोड कमांड की उपेक्षा करता है।",
+    "यह अक्ष मोटरों को नियंत्रित करने के लिए G-कोड और मैनुअल इनपुट प्रोसेस करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "CNC controller",
+   "keyConcept": "CNC Machining • Machinist",
+   "en": "The controller interprets the program/manual inputs and drives the axis motors accordingly.",
+   "hi": "नियंत्रक प्रोग्राम/मैनुअल इनपुट समझकर अक्ष मोटरों को उसी अनुसार चलाता है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Micrometer lock nut",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "A/An ________ is provided to keep the micrometer fixed so that the reading can be taken easily.",
+   "hi": "माइक्रोमीटर को स्थिर रखने के लिए ________ प्रदान किया जाता है जिससे रीडिंग सुगमता से ली जा सके।"
+  },
+  "options": {
+   "en": [
+    "sleeve or barrel",
+    "thimble",
+    "lock nut",
+    "anvil"
+   ],
+   "hi": [
+    "स्लीव या बैरल",
+    "थिम्बल",
+    "लॉक नट",
+    "ऐनविल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Micrometer lock nut",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "The lock nut locks the spindle so the reading does not change while removing the micrometer.",
+   "hi": "लॉक नट स्पिंडल को लॉक करता है ताकि माइक्रोमीटर हटाते समय रीडिंग न बदले।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Round nose pliers",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which pliers are used to shape loops in wires and form curves in light metal strips?",
+   "hi": "तारों में लूप बनाने और हल्की धातु पट्टियों में वक्र बनाने के लिए किस प्रकार के प्लायर उपयोग होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Flat nose pliers",
+    "Round nose pliers",
+    "Slip-joint pliers",
+    "End cutting pliers"
+   ],
+   "hi": [
+    "चपटे मुख वाले प्लायर",
+    "गोलमुख प्लायर",
+    "सर्पण जोड़ प्लायर",
+    "अंत कर्तन प्लायर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Round nose pliers",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "Round jaws bend wire into loops and curves without sharp corners.",
+   "hi": "गोल जबड़े तार को बिना तीक्ष्ण कोनों के लूप और वक्र में मोड़ते हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Involute spline",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "Which statement best describes an involute spline?",
+   "hi": "कौन-सा कथन इनवॉल्यूट स्पलाइन का सर्वोत्तम वर्णन करता है?"
+  },
+  "options": {
+   "en": [
+    "It features parallel keyways both internally and externally for torque transmission.",
+    "It is used for high-power transmission and is cut using hobbing cutters.",
+    "It is commonly used in feed mechanisms of milling machines for low power.",
+    "It enables longitudinal sliding of gears without transmitting any torque."
+   ],
+   "hi": [
+    "इसमें बलाघूर्ण संचरण के लिए आंतरिक और बाहरी समानांतर कीवे होते हैं।",
+    "इसका उपयोग उच्च-शक्ति संचरण के लिए होता है और इसे हॉबिंग कटर से काटा जाता है।",
+    "इसका उपयोग सामान्यतः कम शक्ति के लिए मिलिंग मशीनों के फीड क्रियाविधि में होता है।",
+    "यह बिना बलाघूर्ण संचारित किए गियर की अनुदैर्ध्य स्लाइडिंग सक्षम बनाता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Involute spline",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "Involute splines transmit high power and are produced by hobbing, like gears.",
+   "hi": "इनवॉल्यूट स्पलाइन उच्च शक्ति पारेषित करती है और गियर की तरह हॉबिंग से बनती है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Bevel gauge vs protractor",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What is the difference between a bevel gauge and a bevel protractor?",
+   "hi": "बेवल गेज और बेवल प्रोट्रैक्टर के बीच क्या अंतर है?"
+  },
+  "options": {
+   "en": [
+    "There is no difference; both tools are the same.",
+    "A bevel protractor is used for depth measurement, while a bevel gauge is used for height measurement.",
+    "A bevel gauge is fixed, while a bevel protractor is adjustable.",
+    "A bevel gauge is adjustable, while a bevel protractor provides precise angular measurements."
+   ],
+   "hi": [
+    "कोई अंतर नहीं है; दोनों औजार समान हैं।",
+    "बेवल प्रोट्रैक्टर गहराई मापने के लिए और बेवल गेज ऊँचाई मापने के लिए उपयोग होता है।",
+    "बेवल गेज स्थिर होता है, जबकि बेवल प्रोट्रैक्टर समायोज्य होता है।",
+    "बेवल गेज समायोज्य होता है, जबकि बेवल प्रोट्रैक्टर परिशुद्ध कोणीय माप देता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Bevel gauge vs protractor",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "A bevel gauge only transfers an angle; a bevel protractor reads the angle precisely on a scale.",
+   "hi": "बेवल गेज केवल कोण स्थानांतरित करता है; बेवल प्रोट्रैक्टर स्केल पर कोण परिशुद्ध पढ़ता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Ohmmeter reading",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "When measuring resistance with an ohmmeter, what does a zero-resistance reading indicate?",
+   "hi": "ओममीटर से प्रतिरोध मापते समय शून्य प्रतिरोध का पाठ्यांक क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "The resistor is functioning normally.",
+    "The resistor is open-circuited.",
+    "The resistor is short-circuited.",
+    "The ohmmeter is malfunctioning."
+   ],
+   "hi": [
+    "प्रतिरोधक सामान्य रूप से कार्य कर रहा है।",
+    "प्रतिरोधक विवृत परिपथित है।",
+    "प्रतिरोधक लघु परिपथित है।",
+    "ओममीटर खराब है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ohmmeter reading",
+   "keyConcept": "Basic Electricity • Machinist",
+   "en": "Zero resistance means a short circuit; an open circuit reads infinite resistance.",
+   "hi": "शून्य प्रतिरोध का अर्थ लघु परिपथ है; विवृत परिपथ में अनंत प्रतिरोध आता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Negative rake angle",
+  "chapter": "Lathe & Turning",
+  "question": {
+   "en": "Why is a negative top rake commonly used when turning hard metals with carbide tools?",
+   "hi": "कठोर धातुओं का कार्बाइड टूल से खरादन करते समय सामान्यतः नेगेटिव टॉप रेक क्यों उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "It reduces tool wear and improves surface finish.",
+    "It decreases cutting temperature and improves chip flow.",
+    "It enhances cutting speed and reduces power consumption.",
+    "It increases tool strength and withstands cutting forces better."
+   ],
+   "hi": [
+    "यह टूल घिसाव कम करता है और पृष्ठ फिनिश सुधारता है।",
+    "यह कर्तन तापमान कम करता है और चिप प्रवाह सुधारता है।",
+    "यह कर्तन चाल बढ़ाता है और शक्ति खपत कम करता है।",
+    "यह टूल सामर्थ्य बढ़ाता है और कर्तन बल बेहतर सहन करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Negative rake angle",
+   "keyConcept": "Lathe & Turning • Machinist",
+   "en": "Negative rake puts the brittle carbide edge in compression, making it stronger against heavy cutting forces.",
+   "hi": "नेगेटिव रेक भंगुर कार्बाइड किनारे को संपीडन में रखता है, जिससे वह भारी कर्तन बलों के लिए मज़बूत होता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "DGFASLI",
+  "chapter": "Safety",
+  "question": {
+   "en": "Which organisation is responsible for enforcing workplace safety regulations in India?",
+   "hi": "भारत में कार्यस्थल सुरक्षा विनियम लागू करने के लिए कौन-सा संगठन उत्तरदायी है?"
+  },
+  "options": {
+   "en": [
+    "World Health Organization (WHO)",
+    "Food and Drug Administration (FDA)",
+    "Directorate General of Factory Advice Service and Labour Institutes (DGFASLI)",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "hi": [
+    "विश्व स्वास्थ्य संगठन (WHO)",
+    "खाद्य एवं औषधि प्रशासन (FDA)",
+    "महानिदेशालय, फैक्टरी सलाह सेवा और श्रम संस्थान (DGFASLI)",
+    "पर्यावरण संरक्षण एजेंसी (EPA)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "DGFASLI",
+   "keyConcept": "Safety • Machinist",
+   "en": "DGFASLI is the Indian body concerned with factory safety and labour institutes.",
+   "hi": "DGFASLI फैक्टरी सुरक्षा और श्रम संस्थानों से संबंधित भारतीय निकाय है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Slip gauges",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "What is the unit for specifying slip gauges?",
+   "hi": "स्लिप गेज निर्दिष्ट करने का मात्रक क्या है?"
+  },
+  "options": {
+   "en": [
+    "Millimetres",
+    "Kilograms",
+    "Kilometres",
+    "Newtons"
+   ],
+   "hi": [
+    "मिलीमीटर",
+    "किलोग्राम",
+    "किलोमीटर",
+    "न्यूटन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Slip gauges",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "Slip gauge sizes are specified in millimetres.",
+   "hi": "स्लिप गेज आमाप मिलीमीटर में निर्दिष्ट होते हैं।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Low-pressure blowpipe",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which is a key characteristic of a low-pressure blowpipe/torch in welding?",
+   "hi": "वेल्डिंग में निम्न-दाब ब्लोपाइप/टॉर्च की मुख्य विशेषता कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "It requires an external pump to supply acetylene gas.",
+    "It directly mixes acetylene and oxygen in equal proportions.",
+    "It operates only with high-pressure acetylene cylinders.",
+    "It uses high-pressure oxygen to create a vacuum for acetylene suction."
+   ],
+   "hi": [
+    "इसमें ऐसीटिलीन गैस आपूर्ति के लिए बाह्य पंप चाहिए।",
+    "यह ऐसीटिलीन और ऑक्सीजन को समान अनुपात में सीधे मिश्रित करता है।",
+    "यह केवल उच्च-दाब ऐसीटिलीन सिलेंडरों से प्रचालित होता है।",
+    "यह ऐसीटिलीन चूषण के लिए निर्वात बनाने हेतु उच्च-दाब ऑक्सीजन का उपयोग करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Low-pressure blowpipe",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "In an injector-type blowpipe, high-pressure oxygen sucks in low-pressure acetylene.",
+   "hi": "इंजेक्टर प्रकार ब्लोपाइप में उच्च-दाब ऑक्सीजन निम्न-दाब ऐसीटिलीन को खींचती है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "M codes",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "Which M code is used in CNC milling to change the tool automatically?",
+   "hi": "CNC मिलिंग में टूल स्वचालित रूप से बदलने के लिए किस M कोड का उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "M08",
+    "M06",
+    "M30",
+    "M19"
+   ],
+   "hi": [
+    "M08",
+    "M06",
+    "M30",
+    "M19"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "M codes",
+   "keyConcept": "CNC Machining • Machinist",
+   "en": "M06 is the automatic tool-change command.",
+   "hi": "M06 स्वचालित टूल-परिवर्तन कमांड है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "PPE",
+  "chapter": "Safety",
+  "question": {
+   "en": "What should you do to ensure your personal safety at work?",
+   "hi": "कार्यस्थल पर व्यक्तिगत सुरक्षा सुनिश्चित करने के लिए आपको क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Wear personal protective equipment.",
+    "Work in a hurry without checking equipment.",
+    "Ignore warning signs and instructions.",
+    "Take risks to finish tasks quickly."
+   ],
+   "hi": [
+    "व्यक्तिगत सुरक्षा उपकरण पहनें।",
+    "उपकरण जाँचे बिना जल्दबाजी में काम करें।",
+    "चेतावनी संकेतों और निर्देशों की उपेक्षा करें।",
+    "कार्य शीघ्र पूरा करने के लिए जोखिम उठाएँ।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "PPE",
+   "keyConcept": "Safety • Machinist",
+   "en": "Wearing the correct PPE is the basic personal-safety measure.",
+   "hi": "सही व्यक्तिगत सुरक्षा उपकरण पहनना मूल व्यक्तिगत-सुरक्षा उपाय है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Marking vs mortise gauge",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "The key difference between a marking gauge and a mortise gauge is:",
+   "hi": "मार्किंग गेज और मोर्टिस गेज के बीच मुख्य अंतर क्या है?"
+  },
+  "options": {
+   "en": [
+    "method of adjustment",
+    "material of construction",
+    "number of scribing pins",
+    "size of the tool"
+   ],
+   "hi": [
+    "समायोजन की विधि",
+    "निर्माण सामग्री",
+    "स्क्राइबिंग पिनों की संख्या",
+    "औजार का आमाप"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Marking vs mortise gauge",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "A marking gauge has one scribing pin; a mortise gauge has two pins for marking both sides of a mortise.",
+   "hi": "मार्किंग गेज में एक स्क्राइबिंग पिन और मोर्टिस गेज में मोर्टिस के दोनों पक्ष चिह्नित करने के लिए दो पिन होते हैं।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Knife-edge file",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which file is used for filing narrow grooves and angles above 10°?",
+   "hi": "संकीर्ण खाँचों और 10° से अधिक कोणों को रेतने के लिए कौन-सी रेती उपयोग होती है?"
+  },
+  "options": {
+   "en": [
+    "Knife-edge file",
+    "Half round file",
+    "Square file",
+    "Triangular file"
+   ],
+   "hi": [
+    "क्षुर-धार रेती",
+    "अर्धगोल रेती",
+    "चौरस रेती",
+    "त्रिकोण रेती"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Knife-edge file",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "The thin knife-edge file reaches narrow grooves and acute angles above 10°.",
+   "hi": "पतली क्षुर-धार रेती संकीर्ण खाँचों और 10° से अधिक न्यून कोणों तक पहुँचती है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Four-jaw chuck",
+  "chapter": "Lathe & Turning",
+  "question": {
+   "en": "Workpieces that can be held successfully in a 4-jaw chuck, but may be difficult in a 3-jaw chuck, are:",
+   "hi": "वे कार्यवस्तु जिन्हें 4-जॉ चक में सफलतापूर्वक पकड़ा जा सकता है, परंतु 3-जॉ चक में कठिन हो सकता है, कौन-से हैं?"
+  },
+  "options": {
+   "en": [
+    "only round workpieces",
+    "only hexagonal workpieces",
+    "only small diameter workpieces",
+    "irregular or eccentric workpieces"
+   ],
+   "hi": [
+    "केवल गोल कार्यवस्तु",
+    "केवल षट्कोणीय कार्यवस्तु",
+    "केवल छोटे व्यास के कार्यवस्तु",
+    "अनियमित या उत्केंद्र कार्यवस्तु"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Four-jaw chuck",
+   "keyConcept": "Lathe & Turning • Machinist",
+   "en": "Independently adjustable jaws of a 4-jaw chuck hold irregular and eccentric work.",
+   "hi": "4-जॉ चक के स्वतंत्र समायोज्य जबड़े अनियमित और उत्केंद्र कार्य पकड़ते हैं।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Sheet size selection",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "When selecting a sheet size for an original drawing, what should be the primary consideration?",
+   "hi": "मूल ड्राइंग के लिए शीट आकार चुनते समय मुख्य रूप से किस पर विचार करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "The standard size of the drawing office.",
+    "The clarity and resolution required.",
+    "The orientation of the drawing (horizontal or vertical).",
+    "The size of the reproduction."
+   ],
+   "hi": [
+    "ड्राइंग ऑफिस का मानक आकार।",
+    "आवश्यक स्पष्टता और रिज़ॉल्यूशन।",
+    "ड्राइंग का अभिविन्यास (क्षैतिज या ऊर्ध्वाधर)।",
+    "पुनरुत्पादन का आकार।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Sheet size selection",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "The sheet must be large enough for the drawing to remain clear and legible.",
+   "hi": "शीट इतनी बड़ी होनी चाहिए कि ड्राइंग स्पष्ट और सुपाठ्य रहे।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Step turning tools",
+  "chapter": "Lathe & Turning",
+  "question": {
+   "en": "Which tool is NOT required to complete the step turning process?",
+   "hi": "स्टेप टर्निंग प्रक्रिया पूरी करने के लिए कौन-सा टूल आवश्यक नहीं है?"
+  },
+  "options": {
+   "en": [
+    "Snipping tool",
+    "Parting tool",
+    "Vernier caliper",
+    "Turning tool"
+   ],
+   "hi": [
+    "स्निपिंग टूल",
+    "पृथक्कारी टूल",
+    "वर्नियर कैलिपर",
+    "खरादन टूल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Step turning tools",
+   "keyConcept": "Lathe & Turning • Machinist",
+   "en": "Step turning needs turning/parting tools and measurement; a snipping tool is for sheet metal.",
+   "hi": "स्टेप टर्निंग में खरादन/पृथक्कारी टूल और मापन चाहिए; स्निपिंग टूल शीट धातु के लिए है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Toughness",
+  "chapter": "Materials & Heat Treatment",
+  "question": {
+   "en": "Toughness is the ability of a material to:",
+   "hi": "चर्मलता किसी पदार्थ की किस क्षमता को कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "resist elastic deformation",
+    "resist scratches and indentation",
+    "undergo plastic deformation without failure",
+    "absorb energy before fracture"
+   ],
+   "hi": [
+    "प्रत्यास्थ विरूपण का प्रतिरोध करने",
+    "खरोंच और दंतुरण का प्रतिरोध करने",
+    "बिना भंग के सुघट्य विरूपण से गुजरने",
+    "विभंजन से पहले ऊर्जा अवशोषित करने"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Toughness",
+   "keyConcept": "Materials & Heat Treatment • Machinist",
+   "en": "Toughness is the energy a material absorbs before fracturing.",
+   "hi": "चर्मलता वह ऊर्जा है जो पदार्थ विभंजन से पहले अवशोषित करता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "File handle",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which part of a file is fitted to the tang for holding the file?",
+   "hi": "रेती का कौन-सा भाग पकड़ने के लिए टैंग पर फिट किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Tip or point",
+    "Handle",
+    "Edge",
+    "Tang"
+   ],
+   "hi": [
+    "टिप या पॉइंट",
+    "हैंडल",
+    "एज",
+    "टैंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "File handle",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "The wooden handle is fitted on the tang so the file can be held safely.",
+   "hi": "लकड़ी का हैंडल टैंग पर फिट होता है ताकि रेती सुरक्षित पकड़ी जा सके।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Tool offset",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "Where can tool offset values be input in a CNC lathe to compensate for differences between actual and imagined tool position?",
+   "hi": "वास्तविक और कल्पित टूल स्थिति के अंतर की पूर्ति के लिए CNC लेथ में टूल ऑफसेट मान कहाँ इनपुट किए जा सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "Machine zero reference page",
+    "Program parameter settings",
+    "Work coordinate page",
+    "Geometry page"
+   ],
+   "hi": [
+    "मशीन जीरो रेफरेंस पेज",
+    "प्रोग्राम पैरामीटर सेटिंग्स",
+    "वर्क कोऑर्डिनेट पेज",
+    "ज्योमेट्री पेज"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Tool offset",
+   "keyConcept": "CNC Machining • Machinist",
+   "en": "Tool geometry/offset values are entered on the geometry (offset) page.",
+   "hi": "टूल ज्योमेट्री/ऑफसेट मान ज्योमेट्री (ऑफसेट) पेज पर दर्ज किए जाते हैं।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "CNC lathe coordinates",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "What do the X and Z coordinate systems represent in CNC lathe absolute programming?",
+   "hi": "CNC लेथ निरपेक्ष प्रोग्रामन में X और Z निर्देशांक क्या निरूपित करते हैं?"
+  },
+  "options": {
+   "en": [
+    "X represents cutting depth and Z represents tool feed rate.",
+    "X represents the diameter and Z represents a distance from the finished end.",
+    "X represents the tool position and Z represents spindle speed.",
+    "X represents the radius and Z represents a distance from the spindle centre."
+   ],
+   "hi": [
+    "X कर्तन गहराई और Z टूल फीड दर निरूपित करता है।",
+    "X व्यास और Z परिष्कृत सिरे से दूरी निरूपित करता है।",
+    "X टूल स्थिति और Z स्पिंडल चाल निरूपित करता है।",
+    "X त्रिज्या और Z स्पिंडल केंद्र से दूरी निरूपित करता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "CNC lathe coordinates",
+   "keyConcept": "CNC Machining • Machinist",
+   "en": "On a CNC lathe X is programmed as diameter and Z as distance along the axis from the finished end (work zero).",
+   "hi": "CNC लेथ पर X व्यास के रूप में और Z परिष्कृत सिरे (वर्क जीरो) से अक्ष के अनुदिश दूरी के रूप में प्रोग्राम होता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Line types",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "According to BIS SP 46-2003, which application is correctly represented by a chain-thin line in engineering drawings?",
+   "hi": "BIS SP 46-2003 के अनुसार इंजीनियरी ड्राइंग में चेन-पतली रेखा किस अनुप्रयोग को सही दर्शाती है?"
+  },
+  "options": {
+   "en": [
+    "Center lines",
+    "Hidden edges",
+    "Dimension lines",
+    "Visible edges"
+   ],
+   "hi": [
+    "केंद्र रेखाएँ",
+    "छिपे हुए कोर",
+    "विमा रेखाएँ",
+    "दृश्यमान कोर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Line types",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "Chain-thin (long dash-short dash) lines are used for centre lines.",
+   "hi": "चेन-पतली (लंबा डैश-छोटा डैश) रेखाएँ केंद्र रेखाओं के लिए उपयोग होती हैं।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Chain drive",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Which advantage of chain drive over belt drive is INCORRECT?",
+   "hi": "बेल्ट ड्राइव की तुलना में चेन ड्राइव का कौन-सा लाभ गलत है?"
+  },
+  "options": {
+   "en": [
+    "It may be used for both long and short distances.",
+    "It gives a high transmission efficiency.",
+    "The production cost of chains is relatively high.",
+    "It gives less load on the shafts."
+   ],
+   "hi": [
+    "इसका उपयोग लंबी तथा छोटी दोनों दूरियों के लिए किया जा सकता है।",
+    "यह उच्च प्रेषण दक्षता देता है।",
+    "चेन की उत्पादन लागत अपेक्षाकृत अधिक होती है।",
+    "इससे शाफ्ट पर कम भार पड़ता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Chain drive",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "High production cost is a disadvantage of chain drive, not an advantage.",
+   "hi": "उच्च उत्पादन लागत चेन ड्राइव की हानि है, लाभ नहीं।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Area of sheet",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "A circular hole of radius 3 cm is cut from a rectangular sheet of 12 cm × 10 cm. Find the remaining area. (Take π = 3.14)",
+   "hi": "12 cm × 10 cm आयताकार शीट में से 3 cm त्रिज्या का वृत्तीय छिद्र काटा जाता है। शेष क्षेत्रफल ज्ञात कीजिए। (π = 3.14 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ],
+   "hi": [
+    "100 cm²",
+    "91.74 cm²",
+    "95.86 cm²",
+    "75.74 cm²"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Area of sheet",
+   "keyConcept": "Workshop Calculation • Machinist",
+   "en": "Remaining area = 120 − 3.14×3² = 120 − 28.26 = 91.74 cm².",
+   "hi": "शेष क्षेत्रफल = 120 − 3.14×3² = 120 − 28.26 = 91.74 cm²।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Non-functional dimensions",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "Non-functional dimensions are _______________.",
+   "hi": "गैर-कार्यात्मक विमाएँ _______________ होती हैं।"
+  },
+  "options": {
+   "en": [
+    "not essential for the function of the space or component",
+    "essential for the function of the space or component",
+    "derived from the values of the related features of a drawing",
+    "directly derived from the values given on a drawing"
+   ],
+   "hi": [
+    "स्थान या घटक के कार्य के लिए आवश्यक नहीं",
+    "स्थान या घटक के कार्य के लिए आवश्यक",
+    "ड्राइंग की संबंधित विशेषताओं के मानों से व्युत्पन्न",
+    "सीधे ड्राइंग पर दिए गए मानों से व्युत्पन्न"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Non-functional dimensions",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "Non-functional dimensions are not essential to the component's function.",
+   "hi": "गैर-कार्यात्मक विमाएँ घटक के कार्य के लिए आवश्यक नहीं होतीं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Grooving tool relief",
+  "chapter": "Lathe & Turning",
+  "question": {
+   "en": "The purpose of providing a side relief angle of 1° to 2° on a grooving tool is to:",
+   "hi": "खाँचा टूल पर 1° से 2° साइड रिलीफ कोण देने का उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "reduce the cutting force",
+    "increase the cutting speed",
+    "prevent rubbing against the sides of the groove",
+    "improve the surface finish"
+   ],
+   "hi": [
+    "कर्तन बल कम करना",
+    "कर्तन गति बढ़ाना",
+    "खाँचे की साइडों पर रगड़ रोकना",
+    "पृष्ठ फिनिश सुधारना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Grooving tool relief",
+   "keyConcept": "Lathe & Turning • Machinist",
+   "en": "Side relief stops the tool sides rubbing the groove walls.",
+   "hi": "साइड रिलीफ टूल की साइडों को खाँचे की दीवारों से रगड़ने से रोकता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Tailstock L/D ratio",
+  "chapter": "CNC Machining",
+  "question": {
+   "en": "In CNC turning, what is the recommended length-to-diameter (L/D) ratio range for using a tailstock, and up to what L/D ratio can it hold the workpiece with reduced cutting parameters?",
+   "hi": "CNC टर्निंग में टेलस्टॉक उपयोग के लिए अनुशंसित लंबाई-व्यास (L/D) अनुपात परास क्या है, और समानीत कर्तन प्राचलों के साथ यह किस L/D अनुपात तक कार्यवस्तु पकड़ सकता है?"
+  },
+  "options": {
+   "en": [
+    "L/D less than 3; can hold up to L/D 5",
+    "L/D between 6 and 12; can hold up to L/D 20",
+    "L/D between 3 and 6; can hold up to L/D 10",
+    "L/D between 1 and 3; can hold up to L/D 5"
+   ],
+   "hi": [
+    "L/D 3 से कम; L/D 5 तक पकड़ सकता है",
+    "L/D 6 और 12 के बीच; L/D 20 तक पकड़ सकता है",
+    "L/D 3 और 6 के बीच; L/D 10 तक पकड़ सकता है",
+    "L/D 1 और 3 के बीच; L/D 5 तक पकड़ सकता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Tailstock L/D ratio",
+   "keyConcept": "CNC Machining • Machinist",
+   "en": "Tailstock support is recommended for L/D 3–6 and, with reduced parameters, up to about L/D 10.",
+   "hi": "टेलस्टॉक सहारा L/D 3–6 के लिए अनुशंसित है और समानीत प्राचलों के साथ लगभग L/D 10 तक संभव है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Up-milling",
+  "chapter": "Machine Tools",
+  "question": {
+   "en": "In conventional milling, also known as up-milling, how is the workpiece fed relative to the cutter's rotation?",
+   "hi": "रूढ़ मिलिंग, जिसे अप-मिलिंग भी कहते हैं, में कटर के घूर्णन के सापेक्ष कार्यवस्तु कैसे फीड होती है?"
+  },
+  "options": {
+   "en": [
+    "Perpendicular to the cutter's rotation",
+    "At an angle to the cutter's rotation",
+    "Opposite to the cutter's rotation",
+    "In the same direction as the cutter's rotation"
+   ],
+   "hi": [
+    "कटर के घूर्णन के लंबवत",
+    "कटर के घूर्णन के कोण पर",
+    "कटर के घूर्णन के विपरीत",
+    "कटर के घूर्णन की समान दिशा में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Up-milling",
+   "keyConcept": "Machine Tools • Machinist",
+   "en": "In up-milling the feed is against (opposite to) the cutter rotation at the point of contact.",
+   "hi": "अप-मिलिंग में फीड संपर्क बिंदु पर कटर घूर्णन के विपरीत होती है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Lead-acid battery",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "In a charged lead-acid battery, what is the chemical composition of the active material of the positive plate, which converts to lead sulfate (PbSO₄) during discharge?",
+   "hi": "चार्ज की गई लेड-एसिड बैटरी में धनात्मक पट्टिका के सक्रिय पदार्थ का रासायनिक संघटन क्या है, जो विसर्जन के दौरान लेड सल्फेट (PbSO₄) में बदल जाता है?"
+  },
+  "options": {
+   "en": [
+    "Sulphuric acid (H₂SO₄)",
+    "Lead (Pb)",
+    "Lead dioxide (PbO₂)",
+    "Lead sulfate (PbSO₄)"
+   ],
+   "hi": [
+    "सल्फ्यूरिक अम्ल (H₂SO₄)",
+    "लेड (Pb)",
+    "लेड डाइऑक्साइड (PbO₂)",
+    "लेड सल्फेट (PbSO₄)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Lead-acid battery",
+   "keyConcept": "Basic Electricity • Machinist",
+   "en": "The positive plate's active material in the charged state is lead dioxide (PbO₂); during discharge it converts to lead sulfate (PbSO₄).",
+   "hi": "चार्ज अवस्था में धनात्मक पट्टिका का सक्रिय पदार्थ लेड डाइऑक्साइड (PbO₂) होता है; विसर्जन के दौरान यह लेड सल्फेट (PbSO₄) में बदल जाता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Electrical injury",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the primary reason for electrical injuries when a person comes in contact with electrical equipment?",
+   "hi": "जब कोई व्यक्ति विद्युत उपकरणों के संपर्क में आता है तो विद्युत अभिघात का मुख्य कारण क्या है?"
+  },
+  "options": {
+   "en": [
+    "Electrical equipment is not properly grounded.",
+    "Current flows through the body causing harm.",
+    "Devices are used for too long.",
+    "Electrical devices are too powerful."
+   ],
+   "hi": [
+    "विद्युत उपकरण उचित रूप से भू-संपर्कित नहीं होते।",
+    "धारा शरीर से प्रवाहित होती है जिससे क्षति होती है।",
+    "उपकरणों का उपयोग बहुत लंबे समय तक किया जाता है।",
+    "विद्युत उपकरण बहुत शक्तिशाली होते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Electrical injury",
+   "keyConcept": "Safety • Machinist",
+   "en": "Injury occurs because current passes through the body.",
+   "hi": "क्षति इसलिए होती है क्योंकि धारा शरीर से गुज़रती है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Digital caliper",
+  "chapter": "Measurement & Inspection",
+  "question": {
+   "en": "An electronic digital caliper displays the measurement on a _____.",
+   "hi": "इलेक्ट्रॉनिक डिजिटल कैलीपर __________ पर मापन प्रदर्शित करता है।"
+  },
+  "options": {
+   "en": [
+    "liquid crystal display screen",
+    "dial gauge",
+    "Vernier scale",
+    "mechanical counter"
+   ],
+   "hi": [
+    "लिक्विड क्रिस्टल डिस्प्ले स्क्रीन",
+    "डायल गेज",
+    "वर्नियर स्केल",
+    "मैकेनिकल काउंटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Digital caliper",
+   "keyConcept": "Measurement & Inspection • Machinist",
+   "en": "A digital caliper shows the reading on an LCD screen.",
+   "hi": "डिजिटल कैलीपर रीडिंग LCD स्क्रीन पर दिखाता है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Emergency evacuation",
+  "chapter": "Safety",
+  "question": {
+   "en": "What is the purpose of an emergency evacuation plan?",
+   "hi": "आपातकालीन निकासी योजना का उद्देश्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "To ensure safe and orderly evacuation during emergencies",
+    "To avoid safety drills",
+    "To increase productivity",
+    "To allow workers to leave early"
+   ],
+   "hi": [
+    "आपातकालीन स्थिति में सुरक्षित और व्यवस्थित निकासी सुनिश्चित करना",
+    "सुरक्षा अभ्यासों की उपेक्षा करना",
+    "उत्पादकता बढ़ाना",
+    "श्रमिकों को जल्दी जाने की सुविधा देना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Emergency evacuation",
+   "keyConcept": "Safety • Machinist",
+   "en": "The plan ensures everyone evacuates safely and in an orderly way during an emergency.",
+   "hi": "योजना सुनिश्चित करती है कि आपातकाल में सभी सुरक्षित और व्यवस्थित रूप से निकलें।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "BSW thread",
+  "chapter": "Drilling & Threading",
+  "question": {
+   "en": "In thread cutting, 'BSW' stands for _________________.",
+   "hi": "चूड़ी कर्तन में 'BSW' का पूर्ण रूप _________________ है।"
+  },
+  "options": {
+   "en": [
+    "British Standard Whitworth",
+    "British Standard Weight",
+    "Bharath Standard Whitworth",
+    "British Stationary Whitworth"
+   ],
+   "hi": [
+    "ब्रिटिश स्टैंडर्ड व्हिटवर्थ",
+    "ब्रिटिश स्टैंडर्ड वेट",
+    "भारत स्टैंडर्ड व्हिटवर्थ",
+    "ब्रिटिश स्टेशनरी व्हिटवर्थ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "BSW thread",
+   "keyConcept": "Drilling & Threading • Machinist",
+   "en": "BSW means British Standard Whitworth thread.",
+   "hi": "BSW का अर्थ ब्रिटिश स्टैंडर्ड व्हिटवर्थ चूड़ी है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Safety procedures",
+  "chapter": "Safety",
+  "question": {
+   "en": "Why is it important for every person to follow safety procedures in the workplace?",
+   "hi": "कार्यस्थल में सुरक्षा प्रक्रियाओं का पालन करना प्रत्येक व्यक्ति के लिए क्यों महत्वपूर्ण है?"
+  },
+  "options": {
+   "en": [
+    "To increase overall production efficiency",
+    "To minimise risks and avoid accidents",
+    "To reduce operational costs significantly",
+    "To limit the need for frequent supervision"
+   ],
+   "hi": [
+    "समग्र उत्पादन दक्षता बढ़ाने के लिए",
+    "जोखिम कम करने और दुर्घटनाओं से बचने के लिए",
+    "परिचालन लागत सार्थक रूप से कम करने के लिए",
+    "बार-बार पर्यवेक्षण की आवश्यकता सीमित करने के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Safety procedures",
+   "keyConcept": "Safety • Machinist",
+   "en": "Following safety procedures minimises risk and prevents accidents.",
+   "hi": "सुरक्षा प्रक्रियाओं का पालन जोखिम कम करता है और दुर्घटनाएँ रोकता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Surface finish symbol",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "What does the given surface finish symbol represent?",
+   "hi": "दिया गया पृष्ठ परिसज्जा प्रतीक क्या निरूपित करता है?"
+  },
+  "options": {
+   "en": [
+    "Machining must be performed to remove material.",
+    "Special machining characteristics must be specified.",
+    "Material removal is not allowed on this surface.",
+    "The surface should be finished using grinding only."
+   ],
+   "hi": [
+    "सामग्री हटाने के लिए मशीनन अवश्य की जानी चाहिए।",
+    "विशेष मशीनन विशेषताएँ निर्दिष्ट की जानी चाहिए।",
+    "इस पृष्ठ पर सामग्री हटाने की अनुमति नहीं है।",
+    "पृष्ठ को केवल ग्राइंडिंग से परिसज्जित किया जाना चाहिए।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Surface finish symbol",
+   "keyConcept": "Engineering Drawing • Machinist",
+   "en": "A circle inscribed in the basic tick symbol means material removal is not permitted.",
+   "hi": "मूल टिक प्रतीक में बना वृत्त दर्शाता है कि सामग्री हटाना अनुमत नहीं है।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q72.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/machinist_20250502_s1_q72.svg",
+  "image": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q72.svg"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Addition of fractions",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "Find the value of (3/8) + (5/12).",
+   "hi": "(3/8) + (5/12) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ],
+   "hi": [
+    "17/24",
+    "19/24",
+    "8/20",
+    "7/12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Addition of fractions",
+   "keyConcept": "Workshop Calculation • Machinist",
+   "en": "LCM of 8 and 12 is 24: 9/24 + 10/24 = 19/24.",
+   "hi": "8 और 12 का लघुत्तम समापवर्त्य 24 है: 9/24 + 10/24 = 19/24।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q73.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/machinist_20250502_s1_q73.svg",
+  "image": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q73.svg"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "File grades",
+  "chapter": "Hand Tools & Fitting",
+  "question": {
+   "en": "Identify the rough file grade from the figures given below.",
+   "hi": "नीचे दी गई आकृतियों में से रफ फाइल ग्रेड की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "(b)",
+    "(d)",
+    "(c)",
+    "(a)"
+   ],
+   "hi": [
+    "(b)",
+    "(d)",
+    "(c)",
+    "(a)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "File grades",
+   "keyConcept": "Hand Tools & Fitting • Machinist",
+   "en": "The rough grade has the coarsest, largest teeth, shown in figure (a).",
+   "hi": "रफ ग्रेड के दाँत सबसे मोटे और बड़े होते हैं, जो आकृति (a) में दिखाए गए हैं।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q74.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/machinist_20250502_s1_q74.svg",
+  "image": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q74.svg"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Machinist",
+  "subject": "Machinist",
+  "topic": "Trigonometry",
+  "chapter": "Workshop Calculation",
+  "question": {
+   "en": "If sin θ = 3/5, find cos θ.",
+   "hi": "यदि sin θ = 3/5 है, तो cos θ ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ],
+   "hi": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "3/4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Workshop Calculation • Machinist",
+   "en": "cos θ = √(1 − sin²θ) = √(1 − 9/25) = 4/5.",
+   "hi": "cos θ = √(1 − sin²θ) = √(1 − 9/25) = 4/5।"
+  },
+  "image_en": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q75.svg",
+  "image_hi": "/images/alp2024-cbt2-partb/hi/machinist_20250502_s1_q75.svg",
+  "image": "/images/alp2024-cbt2-partb/en/machinist_20250502_s1_q75.svg"
+ }
+]
