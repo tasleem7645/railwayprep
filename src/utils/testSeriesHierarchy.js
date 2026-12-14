@@ -134,7 +134,7 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ntpc-ug',
     title: 'RRB NTPC Undergraduate (CEN 07/2025 & CEN 06/2024)',
     shortTitle: 'RRB NTPC UG',
-    badge: '395 Tests · CEN 07/2025 & CEN 06/2024',
+    badge: '620 Tests · CEN 07/2025 & CEN 06/2024',
     sublabel: 'Clerk & Trains Clerk · CBT-1 + CBT-2',
     stages: [
       {
@@ -142,8 +142,8 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-1 (12th Level)',
         shortLabel: 'CBT-1',
         patternInfo: '100 Qs • 90 Mins • GA 40 • Maths 30 • Reasoning 30',
-        years: ['2024'],
-        modes: ['full', 'sectional', 'subject'],
+        years: ['2025', '2024'],
+        modes: ['full', 'sectional', 'chapter', 'subject'],
       },
       {
         key: 'cbt2',
@@ -159,7 +159,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2025',
         label: '2025 Exam Cycle (CEN 07/2025)',
         shortLabel: '2025 (CEN 07/25)',
-        subtitle: 'CBT-2 Held in Sep 2026 • 1 Full Shift + 5 Sectionals',
+        subtitle: 'CBT-1 Held in May–Jun 2026 • CBT-2 Held in Sep 2026 • 32+1 Full Shifts',
       },
       {
         key: '2024',
@@ -290,7 +290,7 @@ export function resolveSectionKey(test) {
   const id = String(test.id || '').toLowerCase();
   // JE chapter titles can contain other subjects' keywords (e.g. GA
   // "Current Affairs..."); resolve JE strictly from its section.
-  if (id.startsWith('rrb-je-') || id.startsWith('rrb-groupd-')) {
+  if (id.startsWith('rrb-je-') || id.startsWith('rrb-groupd-') || id.startsWith('rrb-ntpc-ug-2025-cbt1-chapter-')) {
     const s = String(test.sections?.[0] || '').toLowerCase();
     if (s.includes('math')) return 'maths';
     if (s.includes('reason') || s.includes('intelligence')) return 'reasoning';
@@ -392,6 +392,11 @@ export function classifyCatalogTest(test) {
   if (ey === 'ntpc-grad-2025-cbt2') return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt2', modeKey, sectionKey };
   if (ey === 'ntpc-ug-2024-cbt2') return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt2', modeKey, sectionKey };
   if (ey === 'ntpc-ug-2025-cbt2') return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt2', modeKey, sectionKey };
+  // RRB NTPC UG 2025 CBT-1 (CEN 07/2025, held May-Jun 2026) — explicit,
+  // before the generic NTPC UG branch which forces the 2024 cycle.
+  if (ey === 'ntpc-ug-2025' || String(test.id || '').startsWith('rrb-ntpc-ug-2025-cbt1-')) {
+    return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt1', modeKey, sectionKey };
+  }
   if (ey === 'ntpc-ug-2024' || examName.includes('NTPC UG')) {
     return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
   }
@@ -485,8 +490,14 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'ntpc-grad-2024-cbt2') return { examKey: 'ntpc-grad', yearKey: '2024', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
   if (k === 'ntpc-grad-2025-cbt2') return { examKey: 'ntpc-grad', yearKey: '2025', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
   if (k === 'ntpc-ug-2024-cbt2') return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
-  if (k === 'ntpc-ug-2025-cbt2' || k === 'ntpc-ug-2025') return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
-  if (k === 'ntpc-ug' || k === 'ntpc-ug-2024') {
+  if (k === 'ntpc-ug-2025-cbt2') return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt2', modeKey: null, sectionKey: null, tradeKey: null };
+  if (k === 'ntpc-ug') {
+    return { examKey: 'ntpc-ug', yearKey: null, cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ntpc-ug-2025' || k === 'ntpc-ug-2025-cbt1') {
+    return { examKey: 'ntpc-ug', yearKey: '2025', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ntpc-ug-2024') {
     return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'groupd-2024') {
@@ -588,7 +599,6 @@ export function normalizeSelection(raw) {
 
   // Year: normalize legacy params, auto-fill ONLY if this exam has 1 year
   let yearKey = raw.yearKey || null;
-  if (def.key === 'ntpc-ug' && yearKey === 'all') yearKey = '2024';
   if (def.key === 'groupd' && (yearKey === '2026' || yearKey === 'all')) yearKey = '2025';
   if (def.key === 'tech3' && yearKey === 'all') yearKey = '2024';
 
