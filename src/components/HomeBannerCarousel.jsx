@@ -16,7 +16,7 @@ export default function HomeBannerCarousel({ onOpenTab, onStartFree }) {
       badgeClass: 'bg-[#DCEBFA] text-[#102A43]',
       title: 'Your Selection Journey Starts Here',
       desc: 'Focused, exam-grade practice for RRB NTPC, ALP, Group D and SSC CGL, CHSL, GD — built for serious aspirants.',
-      chips: ['2,410+ Mock Tests', '21,483+ PYQs', 'No login needed'],
+      chips: ['2,470+ Mock Tests', '21,483+ PYQs', 'No login needed'],
       cta: 'Start Practising Free',
       action: () => onStartFree?.(),
     },

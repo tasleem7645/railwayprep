@@ -1,8 +1,8 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
-// Full 2,417-test catalog loads lazily on first interaction, idle, or non-home navigation.
+// Full 2,477-test catalog loads lazily on first interaction, idle, or non-home navigation.
 
 export const HOME_CATALOG_COUNTS = {
-  total: 2417,
+  total: 2477,
   'alp-2026-cbt1': 36,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
@@ -11,16 +11,22 @@ export const HOME_CATALOG_COUNTS = {
   'tech3-2024': 115,
   'ntpc-grad-2024': 282,
   'ntpc-ug-2024': 368,
+  'ntpc-grad-2024-cbt2': 12,
+  'ntpc-grad-2025-cbt2': 6,
+  'ntpc-ug-2024-cbt2': 6,
+  'ntpc-ug-2025-cbt2': 6,
+  'ntpc-grad-cbt2-pool': 15,
+  'ntpc-ug-cbt2-pool': 15,
   'alp-cbt2-a': 54,
   'alp-cbt2-part-b': 77,
 };
 
-// Real per-exam counts from the full catalog (2,417 tests, verified 2026-12-14):
-// NTPC 794 (Grad 2025 144 + Grad 2024 282 + UG 2024 368); ALP 459; Group D 775
+// Real per-exam counts from the full catalog (2,477 tests, verified 2026-12-14):
+// NTPC 854 (CBT-1 794 + CBT-2 60: Grad 33 + UG 27); ALP 459; Group D 775
 // (2025 52 + 2024 723); Technician 115; JE 274 (CBT-1 2024 77 + 2025 68 + CBT-2 2024 129).
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
-  ntpc: 794,
+  ntpc: 854,
   alp: 459,
   groupd: 775,
   technician: 115,
@@ -172,9 +178,10 @@ export function loadFullRailwayTests() {
       import('./ntpcUgTestsData'),
       import('./ntpcGradTestsData'),
       import('./ntpcGrad2024TestsData'),
+      import('./ntpcCbt2TestsData'),
       import('./tech3TestsData'),
     ])
-      .then(([alp, trade, partB2024, gd, gd2024, ug, g25, g24, tech3]) => enrichTestsWithCycleMeta([
+      .then(([alp, trade, partB2024, gd, gd2024, ug, g25, g24, ntpcCbt2, tech3]) => enrichTestsWithCycleMeta([
         ...(alp.RAILWAY_TESTS || []),
         ...(trade.CBT2_PART_B_TESTS || []),
         ...(partB2024.ALP2024_CBT2_PART_B_TESTS || []),
@@ -183,6 +190,7 @@ export function loadFullRailwayTests() {
         ...(ug.NTPC_UG_TESTS || []),
         ...(g25.NTPC_GRAD_TESTS || []),
         ...(g24.NTPC_GRAD_2024_TESTS || []),
+        ...(ntpcCbt2.NTPC_CBT2_TESTS || []),
         ...(tech3.TECH3_TESTS || []),
       ]))
       .catch((err) => {
